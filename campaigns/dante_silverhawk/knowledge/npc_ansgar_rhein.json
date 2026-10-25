@@ -170,6 +170,43 @@
         "day": 162018,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "Em Wishiru, na noite do dia 24, Ansgar Rhein fecha-se sozinho no quarto por cima da Casa de Contas e queima uma a uma as folhas que levam a cera dele, sem guardar nenhuma e sem chamar o castelão; não sabe onde está Bastien",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "event": "E000241",
+      "confidence": "high",
+      "id": "K1363",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Bastien não voltou à Casa de Contas e não sei onde está: fugiu, morreu na estrada ou alguém o comprou; queimei esta noite todas as folhas com a minha cera",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K1369",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
     }
   ]
 }

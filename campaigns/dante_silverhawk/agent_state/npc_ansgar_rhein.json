@@ -4,16 +4,15 @@
   "plan": null,
   "intentions": [
     "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
-    "Saber quem é a moça de branco e onde a casa dorme"
+    "Saber onde está Bastien"
   ],
-  "mood": "com medo, frio",
+  "mood": "com medo",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Quando a audiência fecha, fala ao ouvido de um pajem e o manda pela porta lateral, depressa; quer saber quem é a moça de branco e onde a casa se aloja",
+    "turn": "T000177",
+    "decision": "Fecha-se sozinho no quarto por cima da Casa de Contas e queima uma a uma as folhas com a cera dele, sem guardar nenhuma e sem chamar o castelão",
     "uses_knowledge": [
-      "K1133",
-      "K1121"
+      "K1369"
     ]
   },
   "reflections": [],

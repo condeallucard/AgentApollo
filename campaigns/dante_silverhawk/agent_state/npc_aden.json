@@ -10,7 +10,6 @@
   ],
   "plan": null,
   "intentions": [
-    "Vigiar Ansgar em Wishiru esta noite e contar ao filho quem ele procura",
     "Acompanhar o filho"
   ],
   "mood": "atento",
@@ -18,12 +17,10 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000168",
-    "decision": "Do banco da lareira apagada, mexendo nas cinzas: diz que o Vislumbre foi dele, que aqui é cego para a tarde e que os segundos dão o rosto de quem atravessa; pelos Olhos do Pai diz que a alma de Leon subiu; oferece sem pedido vigiar Ansgar em Wishiru esta noite",
+    "turn": "T000177",
+    "decision": "Volta de Wishiru e conta, em três tempos, o que viu de Ansgar; pelos Olhos do Pai, a verdade de que Ansgar não sabe onde está Bastien nem o liga à casa; diz que não vê amanhã",
     "uses_knowledge": [
-      "K1294",
-      "K1147",
-      "K0972"
+      "K1366"
     ]
   },
   "reflections": [

@@ -2348,6 +2348,44 @@
         "day": 162023,
         "turn": "T000176"
       }
+    },
+    {
+      "belief": "No Solar, ao anoitecer do dia 24, Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda Hugo, Otto e Mila à ceia com a palavra de que foi treino; Mila aceita ajudar a lavar-lhe o cabelo no banho",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K1365",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Dante pediu-me, se eu pudesse e sem me sentir mal, que o ajudasse a lavar o cabelo antes da ceia; aceitei e lavei-o como lavava o da minha mãe",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1368",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
     }
   ]
 }

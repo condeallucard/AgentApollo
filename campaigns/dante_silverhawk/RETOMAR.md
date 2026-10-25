@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dentro da cúpula após a conversa sobre o Rei; noite do dia 24; relato de Aden sobre Ansgar pendente
-- **Escrito em:** 2026-10-25 17:20 UTC
+- **Próximo passo:** Quarto de Dante, noite do dia 24, depois do relato de Aden sobre Ansgar; ceia a meio
+- **Escrito em:** 2026-10-25 17:27 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

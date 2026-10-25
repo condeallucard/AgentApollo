@@ -1292,6 +1292,25 @@
         "day": 162023,
         "turn": "T000168"
       }
+    },
+    {
+      "belief": "Em Wishiru, esta noite, vi Ansgar fechar-se sozinho no quarto por cima da Casa de Contas e queimar uma a uma as folhas com a cera dele, sem guardar nenhuma, com a alma encolhida de medo; ele não sabe onde está Bastien, só que não voltou, e ainda não liga isso à casa Silverhawk",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1366",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
     }
   ]
 }

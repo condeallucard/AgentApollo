@@ -6098,6 +6098,45 @@
         "day": 162023,
         "turn": "T000176"
       }
+    },
+    {
+      "belief": "No Solar, ao anoitecer do dia 24, Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda Hugo, Otto e Mila à ceia com a palavra de que foi treino; Mila aceita ajudar a lavar-lhe o cabelo no banho",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K1364",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Aden viu esta noite, em Wishiru: Ansgar fechou-se sozinho no quarto por cima da Casa de Contas e queimou uma a uma as folhas com a cera dele, sem guardar nenhuma, sem chamar o castelão nem ninguém; a alma encolhia de medo; Ansgar não sabe onde está Bastien, só que não voltou, e ainda não liga isso à minha casa (Olhos do Pai, verdade)",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "secret": true,
+      "id": "K1367",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000177"
+      }
     }
   ]
 }

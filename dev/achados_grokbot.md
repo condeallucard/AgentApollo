@@ -292,3 +292,9 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 ## 2026-10-25 · T000173 · Inventário vazio de NPCs combatentes
 - **Problema:** Mila (espada curta no canon), Hugo (espada) e Otto têm `inventory: []`. O `engine attack --weapon espada_curta` recusa (WEAPON_NOT_CARRIED); para o treino o GM usou `desarmado` como espada de pau. Em combate real, o dano sairia errado.
 - **Sugestão:** `validate` avisar quando um NPC tem `abilities.sword.rank` e nenhuma arma no inventário; `rpg-start-campaign`/criação de NPC já gravar a arma do `combat_style`. Itens de treino (espada de madeira) como arma `improvisada` ou `treino` sem dano letal.
+
+## 2026-10-25 · T000177
+- **Problema:** o apply selou o turno mesmo com o aviso [NARRATION] ROLLS (três oráculos sem a linha 🔮 na narração). Depois de selado, só um retcon corrige.
+- **Sugestão:** transformar ROLLS em erro bloqueante no apply de turno de jogo, ou acrescentar as linhas 🔮 automaticamente, como já se faz com o menu (MENU_APPENDED).
+- **Problema:** em `npc --uses @kN`, o N conta todos os `know` do lote, não só os do próprio NPC. Errei em T000176 (NPC_UNKNOWN_KNOWLEDGE).
+- **Sugestão:** aceitar `@self` (o último know daquele NPC no lote), ou documentar o índice no rpg-turn.

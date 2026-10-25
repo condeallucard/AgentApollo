@@ -1710,6 +1710,45 @@
         "day": 162018,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0097",
+      "statement": "Esta noite, em Wishiru, Ansgar queima ou esconde papéis da Casa de Contas que levam ao nome dele? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000177",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0098",
+      "statement": "Ansgar já sabe que Bastien saiu de Wishiru com a casa Silverhawk? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000177",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0099",
+      "statement": "Dos papéis que Ansgar queima esta noite, ele guarda escondida alguma folha em vez de a queimar? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000177",
+        "day": 162023,
+        "by": "oracle"
+      }
     }
   ]
 }

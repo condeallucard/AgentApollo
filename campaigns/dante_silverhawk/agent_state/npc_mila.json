@@ -14,19 +14,19 @@
     "Fechar o muro sem pensar",
     "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
   ],
-  "mood": "solene",
+  "mood": "calada",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000176",
-    "decision": "Senta-se direita; observa que não há muita gente forte por perto; jura em silêncio com a mão na espada de pau",
+    "turn": "T000177",
+    "decision": "Aceita ajudar no banho: não é criada, mas lavou o cabelo da mãe muitos anos; lava o cabelo de Dante com método, sem deixar as criadas entrarem, e volta à porta",
     "uses_knowledge": [
-      "K1361"
+      "K1368"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000176",
+  "last_appearance_turn": "T000177",
   "static_decisions": 0
 }

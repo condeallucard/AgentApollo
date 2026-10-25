@@ -1,0 +1,296 @@
+{
+  "turn": "T000177",
+  "session": "S0005",
+  "base_revision": 172,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1164
+  },
+  "player_input": "Desfazer a cúpula, refazer as pedras do pátio com Terra para não deixar marca, ir tomar banho pedindo ajuda a Mila ou Clara, quem puder e não se sinta mal; esperar Aden sobre Ansgar antes de descer para a ceia.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda os três à ceia com a palavra de que foi treino; pede a Mila, se puder e sem se sentir mal, que o ajude a lavar o cabelo, e ela aceita; não desce à ceia e espera Aden, que volta de Wishiru e conta o que viu de Ansgar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Esta noite, em Wishiru, Ansgar queima ou esconde papéis da Casa de Contas que levam ao nome dele?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "tem medo e quer que a conta nunca chegue ao nome dele, mas queimar papel também deixa rasto",
+      "roll": 26,
+      "answer": "SIM",
+      "log_id": "D000056"
+    },
+    {
+      "question": "Ansgar já sabe que Bastien saiu de Wishiru com a casa Silverhawk?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o pajem dele vigiava o portão da estalagem quando a casa partiu com Bastien",
+      "roll": 73,
+      "answer": "NÃO, mas",
+      "log_id": "D000057"
+    },
+    {
+      "question": "Dos papéis que Ansgar queima esta noite, ele guarda escondida alguma folha em vez de a queimar?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "homem meticuloso que sobe por saber o que o senhor quer; uma folha guardada é seguro contra o castelão, mas é também prova contra ele",
+      "roll": 80,
+      "answer": "NÃO",
+      "log_id": "D000058"
+    }
+  ],
+  "resolution": "Terra pelo motor, 8 de mana. Oráculo de Ansgar saber que Bastien saiu com a casa: provável, 73, NÃO, mas, ou seja, sabe só que ele não voltou. Oráculo de queimar ou esconder papéis esta noite: incerto, 26, SIM. Oráculo de guardar alguma folha: incerto, 80, NÃO. Olhos do Pai garante a verdade do que Aden viu. Mila aceita por decisão de NPC (leal, prática, lavava o cabelo da mãe)",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Aceita ajudar no banho: não é criada, mas lavou o cabelo da mãe muitos anos; lava o cabelo de Dante com método, sem deixar as criadas entrarem, e volta à porta",
+      "uses_knowledge": [
+        "K1368"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "calada",
+        "intentions": [
+          "Guardar o Rei",
+          "Fechar o muro sem pensar",
+          "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Fecha-se sozinho no quarto por cima da Casa de Contas e queima uma a uma as folhas com a cera dele, sem guardar nenhuma e sem chamar o castelão",
+      "uses_knowledge": [
+        "K1369"
+      ],
+      "motive": [
+        "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
+      ],
+      "agent_state": {
+        "mood": "com medo",
+        "intentions": [
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele",
+          "Saber onde está Bastien"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Volta de Wishiru e conta, em três tempos, o que viu de Ansgar; pelos Olhos do Pai, a verdade de que Ansgar não sabe onde está Bastien nem o liga à casa; diz que não vê amanhã",
+      "uses_knowledge": [
+        "K1366"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Acompanhar o filho"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -8,
+      "reason": "cast:c1"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Em Wishiru, esta noite, vi Ansgar fechar-se sozinho no quarto por cima da Casa de Contas e queimar uma a uma as folhas com a cera dele, sem guardar nenhuma, com a alma encolhida de medo; ele não sabe onde está Bastien, só que não voltou, e ainda não liga isso à casa Silverhawk",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden viu esta noite, em Wishiru: Ansgar fechou-se sozinho no quarto por cima da Casa de Contas e queimou uma a uma as folhas com a cera dele, sem guardar nenhuma, sem chamar o castelão nem ninguém; a alma encolhia de medo; Ansgar não sabe onde está Bastien, só que não voltou, e ainda não liga isso à minha casa (Olhos do Pai, verdade)",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante pediu-me, se eu pudesse e sem me sentir mal, que o ajudasse a lavar o cabelo antes da ceia; aceitei e lavei-o como lavava o da minha mãe",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "Bastien não voltou à Casa de Contas e não sei onde está: fugiu, morreu na estrada ou alguém o comprou; queimei esta noite todas as folhas com a minha cera",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Esta noite, em Wishiru, Ansgar queima ou esconde papéis da Casa de Contas que levam ao nome dele? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Ansgar já sabe que Bastien saiu de Wishiru com a casa Silverhawk? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Dos papéis que Ansgar queima esta noite, ele guarda escondida alguma folha em vez de a queimar? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Em Wishiru, na noite do dia 24, Ansgar Rhein fecha-se sozinho no quarto por cima da Casa de Contas e queima uma a uma as folhas que levam a cera dele, sem guardar nenhuma e sem chamar o castelão; não sabe onde está Bastien",
+      "witnesses": [],
+      "actors": [
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_wishiru_cidade",
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "No Solar, ao anoitecer do dia 24, Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda Hugo, Otto e Mila à ceia com a palavra de que foi treino; Mila aceita ajudar a lavar-lhe o cabelo no banho",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 120
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Quarto de Dante, segunda hora depois do pôr do sol do dia 24: Aden sentado na beira da cama acabou de contar o que viu de Ansgar; a ceia vai a meio lá em baixo, com Clara, Greta, Edric, Hugo e Leon; Mila à porta",
+    "last_image": "Aden na beira da cama, de mãos vazias no colo, com cheiro de fumo de outra cidade, e a colher que alguém deixou cair lá em baixo"
+  },
+  "menu": {
+    "options": [
+      "Agradecer a Aden e descer à ceia, atrasado e de cabelo húmido, como se nada fosse.",
+      "Antes de descer, contar ao pai, a sós, o que Ansgar fez esta noite.",
+      "Perguntar a Aden se ele pode voltar a vigiar Ansgar, ou o castelão, noutra noite.",
+      "— Então ele está sozinho e com medo. Um homem assim aceita uma corda que lhe estendem. Pensar em como chegar a Ansgar antes do castelão.",
+      "Descer à ceia e sentar-se ao lado de Clara, pronto para a pergunta da névoa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante levantou-se do chão, sacudiu o pó do casaco e baixou a mão esquerda. A cúpula não caiu. Desfez-se como geada ao sol, de cima para baixo, e o mundo voltou todo de uma vez: as galinhas da cozinha, um cão a ladrar para os lados da ponte e o sino da capela a dar as horas da ceia, abafado. O céu já estava cor de ameixa.\n\nFicava o pátio. Um anel de pedras arrancadas, terra revolvida e entulho ainda morno, onde de manhã havia lajes gastas por três gerações de botas.\n\n✨ Terra de rank Intermediário, silenciosa, para devolver as pedras ao lugar e fundir o entulho no chão sem marca. Custa 8 de mana.\n\nDante nem se agachou. Bastou olhar. As lajes partidas arrastaram-se pelo chão com um rumor de mó, juntaram as metades como quem acerta um prato quebrado, e o entulho afundou na terra batida como água num pano. Em poucas respirações o pátio estava como sempre estivera, com as mesmas falhas nas juntas e o mesmo musgo nos cantos. Otto até se abaixou para passar o dedo numa fresta, e ela continuava cheia de musgo velho.\n\n— Ceia — disse Dante. — Vão lavar-se. Hugo, à mesa, se a mãe perguntar…\n\n— Treino — disse Hugo.\n\n— Treino.\n\nHugo e Otto foram para a cozinha, Otto a bater a poeira das calças e Hugo calado, ainda com aquilo do pátio nos olhos. Mila ficou, como ficava sempre, meio passo atrás à esquerda.\n\n— Mila — disse Dante, já a caminho da ala dele. — Vou tomar banho antes de descer. Preciso de ajuda com o cabelo. Se puderes, e se não te sentires mal por isso. Se não, peço a outra pessoa, e não há mal nenhum.\n\nMila pensou o tempo exato de uma respiração, que era o tempo que ela gastava para pensar em tudo.\n\n— Não sou criada, senhor — disse. — Mas lavei o cabelo à minha mãe muitos anos, e o do senhor é mais comprido que o dela. Posso.\n\nDisse aquilo como quem aceita um turno de guarda, e foi o que fez. Encheu a tina de água quente com os baldes que as criadas deixaram à porta, sem as deixar entrar, e pôs-se ao lado da tina de mangas arregaçadas. Lavou-lhe o cabelo como limpava uma lâmina: com método, das raízes às pontas, desembaraçando os nós sem puxar, em silêncio. Não olhou para mais nada além do cabelo. Só uma vez, quando a água escorreu loira e longa pela borda da tina até ao chão, disse baixinho, em dialeto do Norte, uma palavra que não era xingamento, e depois fingiu que não tinha dito nada.\n\nQuando acabou, torceu o cabelo numa toalha, pousou a fita vermelha dobrada sobre o banco e saiu para o corredor, para a porta, onde ficava sempre.\n\nDante não desceu.\n\nA ceia chegou a meio lá em baixo, com risos abafados e o barulho dos pratos a subir pela escada. Ele ficou junto à janela do quarto, de cabelo ainda húmido sobre o casaco branco limpo, a ver a noite fechar sobre Vila Alva e a esperar.\n\nLá para a segunda hora depois do pôr do sol, ouviram-se três sinos, cada vez mais longe, e a sombra de Dante na parede parou durante uma batida de coração.\n\nAden estava sentado na beira da cama, de mãos vazias no colo e com o cheiro de fumo de outra cidade na roupa.\n\n— Fui e vi — disse o Rei Sem Mãos. — O homem da cera verde não está à procura de ninguém esta noite. Está à procura de onde se esconder.\n\nOlhou para o chão, como se a cena ainda estivesse lá.\n\n— Fechou-se sozinho no quarto dele, por cima da Casa de Contas. Não chamou o castelão, não chamou pajem, não chamou ninguém. Tirou do baú as folhas que tinham a cera dele e pôs-nas no lume, uma a uma, e ficou a ver cada uma arder até ao fim. Não guardou nenhuma. Contei. Enquanto queimava, a alma dele encolhia, e não era de vergonha. Era de medo.\n\nDepois olhou para o filho, e Dante sentiu os Olhos do Pai pousarem-lhe na palavra seguinte.\n\n— Ele não sabe onde está o escrivão. Sabe só que Bastien não voltou. Não liga a falta dele à tua casa, ainda. Para ele, Bastien fugiu, ou morreu na estrada, ou alguém o comprou. É isso que o faz queimar. Um homem que ainda não sabe quem tem a corda queima tudo o que a corda pode puxar.\n\nAden calou-se. No fundo da casa, alguém lá em baixo deixou cair uma colher e riu.\n\n— Isto é o que vi — disse. — Não vejo amanhã. Não sei o que ele fará quando acabar o papel.\n\n1. Agradecer a Aden e descer à ceia, atrasado e de cabelo húmido, como se nada fosse.\n2. Antes de descer, contar ao pai, a sós, o que Ansgar fez esta noite.\n3. Perguntar a Aden se ele pode voltar a vigiar Ansgar, ou o castelão, noutra noite.\n4. — Então ele está sozinho e com medo. Um homem assim aceita uma corda que lhe estendem. Pensar em como chegar a Ansgar antes do castelão.\n5. Descer à ceia e sentar-se ao lado de Clara, pronto para a pergunta da névoa.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "intermediario",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 8,
+      "mana_before": 3810,
+      "mana_after": 3802,
+      "effective_rank": "intermediario",
+      "potency_multiplier": 1.0,
+      "damage": "2d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "as pedras arrancadas voltam ao lugar e o entulho funde-se no chão do pátio, sem marca",
+      "velocidade": null,
+      "id": "c1"
+    }
+  ],
+  "revision_after": 173,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1284,
+    "label": "K450 Primavera 24, 21:24"
+  },
+  "assigned": {
+    "events": [
+      "E000241",
+      "E000242"
+    ],
+    "knowledge": [
+      "K1363",
+      "K1364",
+      "K1365",
+      "K1366",
+      "K1367",
+      "K1368",
+      "K1369"
+    ],
+    "facts": [
+      "F0097",
+      "F0098",
+      "F0099"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T17:27:25+00:00",
+  "seal": "bea7ecd0480d166198b3948d354a63a38cc3e4a8da68ba8db6f3cf58c3bde8aa"
+}
