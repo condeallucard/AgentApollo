@@ -3,28 +3,28 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_mila"
+    "npc_isolde"
   ],
-  "situation": "Quarto de Dante no Solar, antes do amanhecer do dia 25: Aden foi embora; Mila, chamada, recebeu o recado para Edric sobre o criado de Ansgar e vai levá-lo no primeiro sino; ela continua no quarto, de braços cruzados, esperando",
+  "situation": "Arcada do Solar, manhã do dia 25, antes do desjejum: Isolde, sozinha, pede a Dante que caminhe com ela até o jardim; quer dizer algo longe de Greta e fazer uma pergunta; ela viu Mila descer da ala dele e não falou disso; Edric ordenou ao muro subir o nome de quem perguntar por escrivão",
   "recent": [
-    "Dante responde a Clara, baixo: fui eu; há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem a névoa é complicado; só quando a maioria quiser passar pelo mesmo processo",
     "Dante diz a Clara que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; pergunta se ela quer passar pelo processo e manda-a perguntar a Hugo se ele se arrepende",
     "Dante adivinha que Ansgar mandou alguém ver se Bastien está aqui e que talvez já ache que está; pergunta se dá para mandar o recado pelo sangue para que avisem o visconde em nome dele; chama Mila ao quarto antes de voltar a dormir",
     "Retcon aprovado do T000181: o Mestre negou por engano a Fala do Rei (TR0002); Dante manda o recado pelo sangue a Mila, Otto e Hugo para avisarem o visconde, e Mila chega ao quarto já sabendo",
-    "Errata do T000181 pelo retcon aprovado: Fala do Rei (TR0002); o T000182 gravou o conhecimento mas a errata não entrou"
+    "Errata do T000181 pelo retcon aprovado: Fala do Rei (TR0002); o T000182 gravou o conhecimento mas a errata não entrou",
+    "Dante pede a Mila que fique, faça carinho nele e durma com ele esta noite, só isso; avançar para o dia seguinte"
   ],
-  "last_image": "Mila no meio do quarto escuro, lanterna na mesa: mais alguma coisa, senhor?",
+  "last_image": "Isolde na arcada, de mãos juntas, olhos azuis iguais aos dele: caminha comigo até o jardim?",
   "pending_menu": {
     "options": [
-      "— Só isso. Vá descansar um pouco antes do sino. Otto pode ficar na porta.",
-      "— Fique. Sente-se. Ainda falta um pouco para o sino, e eu não quero dormir sozinho com isso na cabeça.",
-      "— Quando o criado chegar, quero você e o Otto na ponte. Ninguém pergunta por escrivão nesta estrada sem eu saber.",
-      "— Diga também ao visconde que o Bastien não deve sair do lugar onde está, nem para a janela.",
-      "— Você não pergunta mais como eu sei. Quero saber por quê."
+      "— Caminho. — E oferecer o braço à mãe, como a um nobre de Wishiru.",
+      "— Caminho, mãe. E pode perguntar. Se eu não puder responder, digo que não posso; não minto para a senhora.",
+      "Antes de ir: — Se é sobre a Mila, mãe, ela só dormiu de guarda. — E então caminhar.",
+      "— A senhora já sabe a pergunta e já sabe a resposta. Mas caminho, porque gosto de ouvir a sua voz.",
+      "Chamar pelo sangue Otto para guardar o jardim de longe, sem ser visto, e então caminhar com a mãe."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000181"
+    "served_turn": "T000184"
   },
   "pending_question": null,
-  "updated_turn": "T000183"
+  "updated_turn": "T000184"
 }

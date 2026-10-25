@@ -4453,6 +4453,132 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Mila dorme com Dante, por cima da coberta, só isso, até o primeiro sino do dia 25",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000252",
+      "turn": "T000184",
+      "day": 162024,
+      "minute": 609,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No primeiro sino do dia 25, Hugo e Mila levam a Edric o recado do criado de Ansgar; Edric manda o capitão do muro tratar bem e subir o nome de quem perguntar por escrivão, e manter Bastien fechado",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000253",
+      "turn": "T000184",
+      "day": 162024,
+      "minute": 609,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na cozinha do Solar, na manhã do dia 25, Ivo ouve a história do coro do terceiro filho e do cavalariço que o chamou de santo",
+      "witnesses": [],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000254",
+      "turn": "T000184",
+      "day": 162024,
+      "minute": 609,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O ancião mais velho manda a Edric o pacto antigo da estrada velha, do tempo do avô dele, para servir em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "npc_anciao_velho",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000255",
+      "turn": "T000184",
+      "day": 162024,
+      "minute": 609,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Em Wishiru, no dia 25, o castelão dos Eurus pergunta ao intendente Ansgar se a estrada de Vila Alva anda cheia; Ansgar diz que não sabe",
+      "witnesses": [],
+      "actors": [
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000256",
+      "turn": "T000184",
+      "day": 162024,
+      "minute": 609,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 25, Isolde espera Dante sozinha na arcada e pede que ele caminhe com ela até o jardim: tem algo a dizer longe de Greta e uma pergunta",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000257",
+      "turn": "T000184",
+      "day": 162024,
+      "minute": 609,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

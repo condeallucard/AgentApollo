@@ -3990,6 +3990,27 @@
         "day": 162024,
         "turn": "T000182"
       }
+    },
+    {
+      "belief": "No primeiro sino do dia 25, Hugo e Mila levam a Edric o recado do criado de Ansgar; Edric manda o capitão do muro tratar bem e subir o nome de quem perguntar por escrivão, e manter Bastien fechado",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000253",
+      "confidence": "high",
+      "id": "K1404",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
     }
   ]
 }

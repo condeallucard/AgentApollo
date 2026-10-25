@@ -1,0 +1,348 @@
+{
+  "turn": "T000184",
+  "session": "S0005",
+  "base_revision": 179,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 339
+  },
+  "player_input": "Não quero dormir só, chega aqui e faça carinho em mim e durma comigo hoje. Só isso. E ir pro próximo dia.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante pede a Mila que fique, faça carinho nele e durma com ele esta noite, só isso; avançar para o dia seguinte"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Escolhas de NPC: Mila (G1, guardar; laço alto, romance ainda não declarado) aceita só o que foi pedido. Edric segue o plano de deixar o medo trabalhar. Iniciativas vencidas resolvidas sem dado por serem certas (ouvir fofoca, mandar rolo, perguntar): Ivo, ancião, castelão. Isolde entra pela rotação de elenco (14 turnos) com a vontade dela, e a cena para nela",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Aceita ficar só para isso: tira as botas, deixa a espada à mão, deita por cima da coberta e faz carinho no cabelo dele até ele dormir; no primeiro sino sai de botas e leva o recado com Hugo",
+      "uses_knowledge": [
+        "K1413"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "quieta, firme",
+        "intentions": [
+          "Guardar o Rei",
+          "Fechar o muro sem pensar",
+          "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Não pergunta como souberam; manda o capitão do muro tratar bem qualquer forasteiro que pergunte por escrivão ou carroça do castelão e subir o nome ao gabinete, sem tocar nele; manda Hugo manter Bastien fechado com o mesmo homem da comida",
+      "uses_knowledge": [
+        "K1414"
+      ],
+      "motive": [
+        "Deixar o medo de Ansgar trabalhar"
+      ],
+      "agent_state": {
+        "mood": "grave, satisfeito",
+        "intentions": [
+          "Saber o nome do criado de Ansgar quando ele chegar",
+          "Guardar a guia de Bastien até Wishiru"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Ouve na cozinha a história do coro e do santo e sobe sem dizer nada",
+      "uses_knowledge": [
+        "K1415"
+      ],
+      "initiative": true,
+      "motive": [
+        "E000036"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Servir a Clara",
+          "Contar a Clara o que ouviu na cozinha se ela perguntar",
+          "Escrever ao castelão só o que viu"
+        ],
+        "next_initiative": {
+          "day": 32
+        }
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "Manda o neto levar a Edric o pacto antigo da estrada velha, só para o visconde, se servir em Wishiru",
+      "uses_knowledge": [
+        "K0956"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "preocupado",
+        "intentions": [
+          "Que a casa sobreviva a Wishiru"
+        ],
+        "next_initiative": {
+          "day": 32
+        }
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Pergunta ao intendente, como quem fala do tempo, se a estrada de Vila Alva anda cheia",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "cortês, desconfiado",
+        "intentions": [
+          "Medir o herdeiro Silverhawk",
+          "Manter as casas menores divididas",
+          "Saber o que Ansgar sabe da estrada"
+        ],
+        "next_initiative": {
+          "day": 32
+        }
+      },
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Espera Dante sozinha na arcada antes do desjejum; vê de relance que Mila desceu da ala dele e não fala disso; pede para caminhar com ele até o jardim: tem algo a dizer longe de Greta e uma pergunta",
+      "uses_knowledge": [
+        "K1416"
+      ],
+      "initiative": true,
+      "motive": [
+        "Que Dante confie nela o segredo que ela já adivinha"
+      ],
+      "agent_state": {
+        "mood": "decidida, cuidadosa",
+        "intentions": [
+          "Que Dante confie nela o segredo que ela já adivinha",
+          "Não estorvar o lugar dele na casa"
+        ],
+        "next_initiative": {
+          "day": 32
+        }
+      },
+      "perceived": [
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Antes do amanhecer do dia 25, o Rei pediu que eu ficasse, fizesse carinho nele e dormisse com ele, só isso; deitei por cima da coberta, com a espada à mão, passei a mão no cabelo dele até ele dormir e dormi também; no primeiro sino levei o recado ao visconde com Hugo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "No primeiro sino do dia 25, Hugo e Mila trouxeram-me o recado de Dante: o criado de Ansgar desce a estrada do Sul perguntando por Bastien em cada estalagem; Ansgar teme, não sabe. Não perguntei como souberam à noite",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Na cozinha do Solar, no dia 25, a moça contou que o terceiro filho cantava e o pátio parava; um cavalariço chamou-o de santo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Na manhã do dia 25, vi a guarda nortenha de Dante, Mila, descer a escada da ala dele uma hora depois do primeiro sino, de botas e cabelo preso",
+        "about": [
+          "npc_mila",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "rest",
+      "summary": "Mila dorme com Dante, por cima da coberta, só isso, até o primeiro sino do dia 25",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No primeiro sino do dia 25, Hugo e Mila levam a Edric o recado do criado de Ansgar; Edric manda o capitão do muro tratar bem e subir o nome de quem perguntar por escrivão, e manter Bastien fechado",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na cozinha do Solar, na manhã do dia 25, Ivo ouve a história do coro do terceiro filho e do cavalariço que o chamou de santo",
+      "witnesses": [],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O ancião mais velho manda a Edric o pacto antigo da estrada velha, do tempo do avô dele, para servir em Wishiru",
+      "witnesses": [],
+      "actors": [
+        "npc_anciao_velho",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Em Wishiru, no dia 25, o castelão dos Eurus pergunta ao intendente Ansgar se a estrada de Vila Alva anda cheia; Ansgar diz que não sabe",
+      "witnesses": [],
+      "actors": [
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 25, Isolde espera Dante sozinha na arcada e pede que ele caminhe com ela até o jardim: tem algo a dizer longe de Greta e uma pergunta",
+      "witnesses": [],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 270
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_isolde"
+    ],
+    "situation": "Arcada do Solar, manhã do dia 25, antes do desjejum: Isolde, sozinha, pede a Dante que caminhe com ela até o jardim; quer dizer algo longe de Greta e fazer uma pergunta; ela viu Mila descer da ala dele e não falou disso; Edric ordenou ao muro subir o nome de quem perguntar por escrivão",
+    "last_image": "Isolde na arcada, de mãos juntas, olhos azuis iguais aos dele: caminha comigo até o jardim?"
+  },
+  "menu": {
+    "options": [
+      "— Caminho. — E oferecer o braço à mãe, como a um nobre de Wishiru.",
+      "— Caminho, mãe. E pode perguntar. Se eu não puder responder, digo que não posso; não minto para a senhora.",
+      "Antes de ir: — Se é sobre a Mila, mãe, ela só dormiu de guarda. — E então caminhar.",
+      "— A senhora já sabe a pergunta e já sabe a resposta. Mas caminho, porque gosto de ouvir a sua voz.",
+      "Chamar pelo sangue Otto para guardar o jardim de longe, sem ser visto, e então caminhar com a mãe."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Não quero dormir só — disse Dante. — Chega aqui, faz carinho em mim e dorme comigo hoje. Só isso.\n\nMila não se mexeu de imediato. Ficou parada no meio do quarto, a luz da lanterna batendo de baixo no rosto dela, e ele viu a coisa acontecer: o muro baixo que ela era o dia inteiro pensando, por um instante, se devia continuar de pé. Depois ela soltou o ar pelo nariz, devagar, como antes de um golpe.\n\n— Só isso — repetiu, mais para si do que para ele.\n\nApagou a lanterna. No escuro, ele ouviu as botas saindo uma depois da outra e sendo postas lado a lado junto à porta, onde ela pudesse calçá-las sem procurar. Ouviu a espada curta encostada na cabeceira, do lado de fora, ao alcance da mão. Ela deitou por cima da coberta, não por baixo, rígida como quem está de guarda deitada, e ficou assim um tempo, de braços cruzados.\n\nDepois a mão dela encontrou o cabelo dele. Desajeitada no começo, do jeito de quem nunca fez aquilo a ninguém e não sabe onde começa, e mais certa depois, os dedos calejados de espada correndo pelos fios compridos e claros como no fim da tarde, no banho, quando ela disse que não era criada e que podia.\n\n— Durma, senhor — disse ela, no escuro, baixo, em dialeto do Norte. E outra palavra depois, que ele não conhecia e ela não traduziu.\n\nDante dormiu. Ela não, por muito tempo. E então dormiu também.\n\n✶\n\nO primeiro sino do Solar acordou a casa, mas não acordou Mila: ela já estava sentada na beira da cama, de botas, com o cabelo preso de novo e a cara de quem nunca se deitou. Olhou para ele uma vez, inteira, sem corar desta vez. Fez a reverência curta de guarda e saiu.\n\nDo outro lado da casa, Hugo já estava no corredor do gabinete. Os dois chegaram juntos à porta do visconde e entraram juntos.\n\nEdric ouviu de pé, de camisa, a barba por fazer. O criado de Ansgar descendo a estrada do Sul, estalagem por estalagem, perguntando por um escrivão magro de dedos manchados. Não perguntou quem tinha visto o homem sair de Wishiru, nem como o recado tinha atravessado a casa à noite sem que ninguém acordasse. Olhou para o filho mais velho, olhou para a guarda nortenha do filho do meio, e entendeu que não ia ter resposta.\n\n— Então ele não sabe — disse. — Ele teme. Melhor.\n\nDeu duas ordens antes do desjejum. A primeira foi para o capitão do muro: qualquer forasteiro que perguntasse por escrivão, por homem de contas ou por carroça do castelão, na ponte, na estalagem ou na estrada, era bem tratado, recebia sopa e cama, e o nome dele subia ao gabinete antes do anoitecer. Ninguém tocava nele. A segunda foi para Hugo, em voz baixa: o lugar onde Bastien estava continuava fechado, e quem levava a comida não mudava.\n\n✶\n\nA manhã do dia 25 seguiu como as manhãs da casa grande. Na cozinha, enquanto se fazia o pão, a moça que tinha ouvido o coro no pátio dias antes contou de novo, para quem quisesse ouvir, que o terceiro filho cantava e o pátio parava. Ivo, o mago dos Goldhart, que tinha descido para buscar a água quente da senhora dele, ouviu a história inteira encostado no batente, e subiu com a bacia sem dizer nada.\n\nNo fundo da vila, o ancião mais velho mandou o neto subir ao Solar com um rolo amarrado em barbante e uma mensagem só para o visconde: o pacto antigo da estrada velha, do tempo do avô de Edric, com as marcas das casas que o assinaram. *Se servir em Wishiru*, mandou dizer. Edric pôs o rolo debaixo da guia de Bastien.\n\nE em Wishiru, a dias de estrada, numa sala do castelo dos Eurus onde Dante não estava e Aden não olhava, o castelão perguntou ao intendente, como quem pergunta do tempo, se a estrada de Vila Alva andava cheia. Ansgar disse que não sabia. Pela primeira vez em muitos anos, era quase verdade.\n\n✶\n\nDante desceu tarde para o desjejum. Não chegou à mesa.\n\nNa arcada, no mesmo lugar onde a tinha abraçado quando voltou de Wishiru, Isolde o esperava, de vestido simples cor de mel, o cabelo do mesmo ouro claro que o dele preso numa trança só. Estava sozinha, sem criada, com as mãos juntas na frente do corpo. Os olhos azuis, iguais aos dele, foram primeiro ao rosto do filho e depois, só por um instante, à escada por onde, uma hora antes, uma guarda nortenha tinha descido de botas e cabelo preso.\n\nNão falou dela.\n\n— Dante. — A voz da consorte de segundo posto era baixa, de quem aprendeu cedo a não ocupar espaço numa casa. — Caminha comigo até o jardim? Antes de a casa sentar à mesa. — Uma pausa pequena. — Tenho uma coisa para te dizer que não se diz na frente da viscondessa. E uma pergunta, que talvez tu não queiras responder.\n\n1. — Caminho. — E oferecer o braço à mãe, como a um nobre de Wishiru.\n2. — Caminho, mãe. E pode perguntar. Se eu não puder responder, digo que não posso; não minto para a senhora.\n3. Antes de ir: — Se é sobre a Mila, mãe, ela só dormiu de guarda. — E então caminhar.\n4. — A senhora já sabe a pergunta e já sabe a resposta. Mas caminho, porque gosto de ouvir a sua voz.\n5. Chamar pelo sangue Otto para guardar o jardim de longe, sem ser visto, e então caminhar com a mãe.\n6. Outra ação (descreva)",
+  "revision_after": 180,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 609,
+    "label": "K450 Primavera 25, 10:09"
+  },
+  "assigned": {
+    "events": [
+      "E000252",
+      "E000253",
+      "E000254",
+      "E000255",
+      "E000256",
+      "E000257"
+    ],
+    "knowledge": [
+      "K1401",
+      "K1402",
+      "K1403",
+      "K1404",
+      "K1405",
+      "K1406",
+      "K1407",
+      "K1408",
+      "K1409",
+      "K1410",
+      "K1411",
+      "K1412",
+      "K1413",
+      "K1414",
+      "K1415",
+      "K1416"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T20:54:43+00:00",
+  "seal": "a9ea882c818bd5ebd456264f14480605ba19fa4117312dbf7ff371c1ba89e72f"
+}

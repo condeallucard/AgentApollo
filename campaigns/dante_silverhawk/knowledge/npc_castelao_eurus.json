@@ -170,6 +170,26 @@
         "day": 162018,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "Em Wishiru, no dia 25, o castelão dos Eurus pergunta ao intendente Ansgar se a estrada de Vila Alva anda cheia; Ansgar diz que não sabe",
+      "about": [
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "event": "E000256",
+      "confidence": "high",
+      "id": "K1409",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
     }
   ]
 }

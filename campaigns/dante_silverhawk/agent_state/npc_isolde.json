@@ -13,17 +13,15 @@
     "Que Dante confie nela o segredo que ela já adivinha",
     "Não estorvar o lugar dele na casa"
   ],
-  "mood": "aliviada, atenta",
+  "mood": "decidida, cuidadosa",
   "next_initiative": {
-    "day": 162026
+    "day": 32
   },
   "last_decision": {
-    "turn": "T000165",
-    "decision": "Abraça o filho na sombra; diz que agora está bem e antes mal dormiu; conta em voz baixa o que Greta disse a Clara, o que Clara anda perguntando e que Leon quer falar com ele; diz que viu Hugo descer do cavalo diferente e não pergunta; beija os dedos dele e vai sem olhar para trás",
+    "turn": "T000184",
+    "decision": "Espera Dante sozinha na arcada antes do desjejum; vê de relance que Mila desceu da ala dele e não fala disso; pede para caminhar com ele até o jardim: tem algo a dizer longe de Greta e uma pergunta",
     "uses_knowledge": [
-      "K1260",
-      "K1042",
-      "K0858"
+      "K1416"
     ]
   },
   "reflections": [
@@ -37,6 +35,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000165",
+  "last_appearance_turn": "T000184",
   "static_decisions": 0
 }

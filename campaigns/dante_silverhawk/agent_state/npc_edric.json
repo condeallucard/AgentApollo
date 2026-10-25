@@ -49,18 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Deixar o medo de Ansgar trabalhar",
+    "Saber o nome do criado de Ansgar quando ele chegar",
     "Guardar a guia de Bastien até Wishiru"
   ],
-  "mood": "grave, firme",
+  "mood": "grave, satisfeito",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000178",
-    "decision": "Não pergunta como o filho sabe; recusa por ora ir buscar Ansgar, porque traria guerra com o castelão diante do Sul; deixa a oferta de pé: se Ansgar se mexer para fugir ou para tocar Dante na estrada, Dante vai e ele assina",
+    "turn": "T000184",
+    "decision": "Não pergunta como souberam; manda o capitão do muro tratar bem qualquer forasteiro que pergunte por escrivão ou carroça do castelão e subir o nome ao gabinete, sem tocar nele; manda Hugo manter Bastien fechado com o mesmo homem da comida",
     "uses_knowledge": [
-      "K1376"
+      "K1414"
     ]
   },
   "reflections": [
@@ -92,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000178",
+  "last_appearance_turn": "T000184",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

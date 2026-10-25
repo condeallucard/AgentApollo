@@ -10,17 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Escrever ao castelão só o que viu",
-    "Servir a Clara"
+    "Servir a Clara",
+    "Contar a Clara o que ouviu na cozinha se ela perguntar",
+    "Escrever ao castelão só o que viu"
   ],
-  "mood": "cumprido",
+  "mood": "atento",
   "next_initiative": {
-    "day": 162018
+    "day": 32
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "Ao ver o pajem do castelo, oferece-se a Edric para ir antes à ceia como mestre conhecido da casa; Edric recusa: vai com a família",
-    "uses_knowledge": []
+    "turn": "T000184",
+    "decision": "Ouve na cozinha a história do coro e do santo e sobe sem dizer nada",
+    "uses_knowledge": [
+      "K1415"
+    ]
   },
   "reflections": [
     {
@@ -39,6 +42,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000143",
-  "static_decisions": 1
+  "last_appearance_turn": "T000184",
+  "static_decisions": 0
 }

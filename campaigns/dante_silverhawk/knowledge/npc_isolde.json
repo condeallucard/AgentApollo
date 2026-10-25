@@ -804,6 +804,45 @@
         "day": 162022,
         "turn": "T000165"
       }
+    },
+    {
+      "belief": "Na manhã do dia 25, Isolde espera Dante sozinha na arcada e pede que ele caminhe com ela até o jardim: tem algo a dizer longe de Greta e uma pergunta",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000257",
+      "confidence": "high",
+      "id": "K1411",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 25, vi a guarda nortenha de Dante, Mila, descer a escada da ala dele uma hora depois do primeiro sino, de botas e cabelo preso",
+      "about": [
+        "npc_mila",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1416",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
     }
   ]
 }

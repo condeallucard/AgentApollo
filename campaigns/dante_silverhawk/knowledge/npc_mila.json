@@ -2444,6 +2444,65 @@
         "day": 162024,
         "turn": "T000181"
       }
+    },
+    {
+      "belief": "Mila dorme com Dante, por cima da coberta, só isso, até o primeiro sino do dia 25",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K1402",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "No primeiro sino do dia 25, Hugo e Mila levam a Edric o recado do criado de Ansgar; Edric manda o capitão do muro tratar bem e subir o nome de quem perguntar por escrivão, e manter Bastien fechado",
+      "about": [
+        "npc_edric",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000253",
+      "confidence": "high",
+      "id": "K1405",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "Antes do amanhecer do dia 25, o Rei pediu que eu ficasse, fizesse carinho nele e dormisse com ele, só isso; deitei por cima da coberta, com a espada à mão, passei a mão no cabelo dele até ele dormir e dormi também; no primeiro sino levei o recado ao visconde com Hugo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1413",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
     }
   ]
 }

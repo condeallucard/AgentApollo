@@ -10,23 +10,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar o recado ao visconde no primeiro sino",
     "Guardar o Rei",
-    "Fechar o muro sem pensar"
+    "Fechar o muro sem pensar",
+    "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
   ],
-  "mood": "firme, atenta",
+  "mood": "quieta, firme",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000181",
-    "decision": "Entra assim que é chamada, olha o quarto todo, ouve o recado sem perguntar; decide levá-lo ao visconde no primeiro sino para não acordar a casa nem atrair a viscondessa; fica e pergunta se há mais alguma coisa",
+    "turn": "T000184",
+    "decision": "Aceita ficar só para isso: tira as botas, deixa a espada à mão, deita por cima da coberta e faz carinho no cabelo dele até ele dormir; no primeiro sino sai de botas e leva o recado com Hugo",
     "uses_knowledge": [
-      "K1397"
+      "K1413"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000181",
+  "last_appearance_turn": "T000184",
   "static_decisions": 0
 }

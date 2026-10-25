@@ -3,19 +3,20 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Que a casa sobreviva a Wishiru",
-    "Mandar a Edric o pacto antigo da estrada velha se servir"
+    "Que a casa sobreviva a Wishiru"
   ],
   "mood": "preocupado",
   "next_initiative": {
-    "day": 162017
+    "day": 32
   },
   "last_decision": {
-    "turn": "T000137",
-    "decision": "No Solar, passa o dia no arquivo da casa relendo os pactos antigos com os Eurus, para que a casa sobreviva a Wishiru; separa um que fala da estrada velha",
-    "uses_knowledge": []
+    "turn": "T000184",
+    "decision": "Manda o neto levar a Edric o pacto antigo da estrada velha, só para o visconde, se servir em Wishiru",
+    "uses_knowledge": [
+      "K0956"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000137",
+  "last_appearance_turn": "T000184",
   "static_decisions": 0
 }

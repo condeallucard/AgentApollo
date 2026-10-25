@@ -7,16 +7,16 @@
     "Manter as casas menores divididas",
     "Saber o que Ansgar sabe da estrada"
   ],
-  "mood": "cortês, contrariado",
-  "next_initiative": null,
+  "mood": "cortês, desconfiado",
+  "next_initiative": {
+    "day": 32
+  },
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Fica um instante sem sorrir; depois inclina a cabeça e concede diante do salão: bem dito, herdeiro; o portão dos Eurus guarda a paz do Sul e há de lembrar da promessa. Encerra a audiência. Não gira mais o anel",
-    "uses_knowledge": [
-      "K1132"
-    ]
+    "turn": "T000184",
+    "decision": "Pergunta ao intendente, como quem fala do tempo, se a estrada de Vila Alva anda cheia",
+    "uses_knowledge": []
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000148"
+  "last_appearance_turn": "T000184"
 }

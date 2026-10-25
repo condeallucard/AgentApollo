@@ -1960,6 +1960,43 @@
         "day": 162018,
         "turn": "T000142"
       }
+    },
+    {
+      "belief": "Na cozinha do Solar, na manhã do dia 25, Ivo ouve a história do coro do terceiro filho e do cavalariço que o chamou de santo",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000254",
+      "confidence": "high",
+      "id": "K1406",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "Na cozinha do Solar, no dia 25, a moça contou que o terceiro filho cantava e o pátio parava; um cavalariço chamou-o de santo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K1415",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
     }
   ]
 }

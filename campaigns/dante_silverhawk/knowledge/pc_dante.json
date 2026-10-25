@@ -6373,6 +6373,46 @@
         "day": 162024,
         "turn": "T000182"
       }
+    },
+    {
+      "belief": "Mila dorme com Dante, por cima da coberta, só isso, até o primeiro sino do dia 25",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K1401",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 25, Isolde espera Dante sozinha na arcada e pede que ele caminhe com ela até o jardim: tem algo a dizer longe de Greta e uma pergunta",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000257",
+      "confidence": "high",
+      "id": "K1412",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000184"
+      }
     }
   ]
 }
