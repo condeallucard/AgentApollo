@@ -88,7 +88,9 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
         ch = c.character(cid) or {}
         st = c.load(f"agent_state/{cid}.json", {})
         wants, step = npc_wants(st)
-        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {st.get('mood') or 'humor não gravado'} · quer: "
+        age = c.age_of(ch)  # a idade de hoje pelo birth: o texto da aparência envelhece (achado do Grok Bot, dante T000117)
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''}) · "
+                f"{st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
                 + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
         own = [i for i in mem if i.get("event") not in together]
@@ -164,7 +166,7 @@ def recap(c: Campaign) -> dict:
         if not edge or src == pc_id or int(edge.get("bond", 0)) < int(rot.get("bond_at_least", 2)):
             continue
         last = c.load(f"agent_state/{src}.json", {}).get("last_appearance_turn")
-        gap = now - (int(str(last)[1:]) if last else 0)
+        gap = c.play_gap(last, now)
         if gap > int(rot.get("absent_turns_warning", 10)):
             absent.append({"npc": src, "turns": gap})
     cfg = meta.get("config") or {}

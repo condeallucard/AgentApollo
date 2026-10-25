@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-24 · Grok Bot, dante_silverhawk T000111–T000146 (`origin/mestre-grokbot` até `69bda6c`) · **13 achados**, em
+  `7efd35d` (registro `docs/research/grokbot_dante_t111_t146.md`; simulação `dev/playtest/leva39_sim.py`).
+  - **Turno de jogo sem narração recusa** (decisão do autor; `NARRATIVE_MISSING`): a causa do turno vazio selado
+    (T000115/T000132/T000145) e da rolagem sem 🎲 (T000120); o mestre do Grok não grava a narração desde o T000113. Pendente
+    no `turn add` sem esconder o erro de estado do lote.
+  - **Poder novo de dom por regra de mesa ou marco**, nunca oráculo (decisão do autor; `gm/dice_and_oracle.md`, "Quem age?").
+  - **Peça `travel`** (decisão do autor): grupo, relógio no passo do PC ou da coluna (`--world-pace`), `--hours`, rota
+    gravada em `world/locations/*.json#routes`.
+  - `schedule 14` = dia da estação, passado recusa; `@k`/`@f`/SCH por extenso na saída do `turn add`; ator/testemunha em
+    cena conta como aparição; `Campaign.play_gap` (meta fora do PATRON_* e da rotação); `event_amend` em `meta.retcon`;
+    idade no 🫂; `SCENE_STALE`; 👁️ no `check` (`checks.json#shared_reading`). Echt/Blut Vene: já decidido com o Grok.
+
 - 2026-10-24 · Grok Bot, dante_silverhawk T000107–T000110 (`origin/mestre-grokbot` até `3666656`) · **7 achados**, em
   `1f857e8` (registro `docs/research/grokbot_dante_t107_t110.md`; simulação `dev/playtest/leva38_sim.py`).
   - **Raspando 0–1** (decisão do autor; `checks.json#margin_bands`, `gm/dice_and_oracle.md`).

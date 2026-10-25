@@ -807,12 +807,12 @@ def _cast_rotation(c: Campaign, rep: Report, chars: dict) -> None:
         last = c.load(rel).get("last_appearance_turn")
         if patron and stem == patron.get("id"):
             limit = limits.get(patron.get("presence"))
-            gap = now - int(str(last or "T0")[1:] or 0)
+            gap = c.play_gap(last, now)
             if limit and gap > int(limit):
                 rep.warn("PATRON_SILENT", f"patrono '{patron.get('presence')}' sem aparecer há {gap} turnos: o dial de presença é vinculante (SM XI-3, M4)", rel)
             offer = c.universe.rules("origins").get("patron", {}).get("unasked_offer", {})
             if limit and patron.get("counterpart") in (offer.get("counterparts") or []):
-                gap = now - int(str(c.load(rel).get("last_blessing_turn") or "T0")[1:] or 0)
+                gap = c.play_gap(c.load(rel).get("last_blessing_turn"), now)
                 if gap > int(limit):  # achado klein_caelwyn T000129: o patrono 'presente' e de graça só comentava
                     rep.warn("PATRON_STINGY", f"patrono '{patron.get('counterpart')}' sem oferecer bênção há {gap} turnos: a próxima cena "
                                               "em que ele aparece, mesmo sem agir, traz uma pequena sem pedido, ou o apply recusa "
