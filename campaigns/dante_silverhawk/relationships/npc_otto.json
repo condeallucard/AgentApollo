@@ -28,6 +28,22 @@
           "why": "fim da sessão S0004: fica"
         }
       ]
+    },
+    {
+      "to": "npc_hugo",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o primogênito fique ao lado do Rei e não contra ele",
+      "wound": "",
+      "last_scene": "T000152",
+      "history": [
+        {
+          "turn": "T000154",
+          "change": 2,
+          "why": "laço não gravado: anos servindo a casa com Hugo; guardou a espada dele na noite do sangue (T000152)"
+        }
+      ]
     }
   ]
 }

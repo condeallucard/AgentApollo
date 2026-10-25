@@ -1,0 +1,144 @@
+{
+  "turn": "T000154",
+  "session": "S0005",
+  "base_revision": 149,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1176
+  },
+  "player_input": "Registrar laços que subiram e os que faltam (pedido do Daniel)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Registro de laços pedido pelo Daniel: Hugo para Dante sobe por cena (aceitou o Rei e estendeu o braço no T000153); laços faltantes de Otto e Mila com Hugo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Meta: sem dado; registro de laços",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].attitude",
+      "value": "friendly"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].wants",
+      "value": "Estar ao lado do irmão como Rei, sem perder a casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000153"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000154",
+        "change": 1,
+        "attitude": "hostile → friendly",
+        "why": "cenas T000144–T000153: o irmão abriu a porta a ele e à família, contou o preço inteiro, e Hugo aceitou o Rei e estendeu o braço para o corte (social.json#bond_rules)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_hugo",
+        "bond": 2,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que o primogênito fique ao lado do Rei e não contra ele",
+        "wound": "",
+        "last_scene": "T000152",
+        "history": [
+          {
+            "turn": "T000154",
+            "change": 2,
+            "why": "laço não gravado: anos servindo a casa com Hugo; guardou a espada dele na noite do sangue (T000152)"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_hugo",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que ele prove a lealdade ao Rei antes de saber mais",
+        "wound": "",
+        "last_scene": "T000147",
+        "history": [
+          {
+            "turn": "T000154",
+            "change": 1,
+            "why": "laço não gravado: revistaram e interrogaram Bastien juntos no marco; mandou cautela ao Rei sobre ele (T000144)"
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 150,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1176,
+    "label": "K450 Primavera 19, 19:36"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T03:29:58+00:00",
+  "seal": "3ceb770cb630c2f003b60efddc7010a80edcd47de46c2dc85f8510338a05329f"
+}

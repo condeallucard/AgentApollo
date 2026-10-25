@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 0,
-      "attitude": "hostile",
+      "bond": 1,
+      "attitude": "friendly",
       "romance": false,
-      "wants": "Que ele fique fora da sucessão",
+      "wants": "Estar ao lado do irmão como Rei, sem perder a casa",
       "wound": "O pai olha para ele",
-      "last_scene": null,
+      "last_scene": "T000153",
       "history": [
         [
           {
@@ -21,6 +21,12 @@
           "turn": "T000036",
           "change": 0,
           "why": "fim da sessão S0004: fica"
+        },
+        {
+          "turn": "T000154",
+          "change": 1,
+          "attitude": "hostile → friendly",
+          "why": "cenas T000144–T000153: o irmão abriu a porta a ele e à família, contou o preço inteiro, e Hugo aceitou o Rei e estendeu o braço para o corte (social.json#bond_rules)"
         }
       ]
     }

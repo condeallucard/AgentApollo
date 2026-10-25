@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000153 servido: noite do dia 19; Hugo de braço estendido; Edric pergunta se a lealdade ao Rei está acima da casa e do pai: ESPERA Dante. Pendentes fim de sessão: laços Otto/Mila→Hugo; fechar após ritual.
-- **Escrito em:** 2026-10-25 03:28 UTC
+- **Próximo passo:** T000153 servido (T000154 = registro de laços): noite do dia 19; Hugo de braço estendido; Edric pergunta se a lealdade ao Rei está acima da casa e do pai: ESPERA Dante. Laços sobem por cena (±1/turno): gravar na hora. Fechar após ritual.
+- **Escrito em:** 2026-10-25 03:30 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -20,6 +20,22 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_hugo",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que ele prove a lealdade ao Rei antes de saber mais",
+      "wound": "",
+      "last_scene": "T000147",
+      "history": [
+        {
+          "turn": "T000154",
+          "change": 1,
+          "why": "laço não gravado: revistaram e interrogaram Bastien juntos no marco; mandou cautela ao Rei sobre ele (T000144)"
+        }
+      ]
     }
   ]
 }
