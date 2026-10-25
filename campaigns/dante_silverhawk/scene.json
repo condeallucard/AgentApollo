@@ -9,26 +9,26 @@
     "npc_mila",
     "npc_bastien"
   ],
-  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo, Echt, viu o Blut Vene e recebeu acordado o saber herdado; chamou Dante de meu Rei diante do pai; Edric pergunta o que dizer a Greta, que chega por carta no dia 21 e verá o filho mudado em casa",
+  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Edric foi dormir no quarto do fundo, partida ao primeiro sino, quatro dias até o Solar; Hugo, Echt, ficou a sós com Dante e manda pelo sangue alívio e uma pergunta sem palavras; para Greta, Hugo dirá só que fez as pazes com o irmão",
   "recent": [
-    "Dante conta antes a Hugo e Edric o que Mila mandou pelo sangue (o pajem viu a carroça vazia e subiu ao castelo) e explica a Hugo: herda o fragmento e a vontade; o poder do Rei é distribuir poder; o preço é lealdade absoluta; em troca, poder, conhecimento e uma linhagem de sangue. Hugo estende o braço; Edric pergunta se é lealdade acima da casa e do pai",
     "Registro de laços pedido pelo Daniel: Hugo para Dante sobe por cena (aceitou o Rei e estendeu o braço no T000153); laços faltantes de Otto e Mila com Hugo",
     "Dante responde ao pai: sim, é o poder e o segredo dele; quem recebe poder e conhecimento paga com lealdade, escolha simples como jurar à casa; não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele. Edric aceita com ressalva: a casa ainda é dele enquanto respirar, e vai cobrar a palavra família; manda cortar e fica",
     "Dante dá ao pai a palavra (a casa é sua, não quer problema com a família, pode cobrar); a Hugo diz: bem-vindo ao Império da Luz, a lealdade não pode ser revogada, prepare-se para um renascimento; corta o pulso de Hugo e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Hugo vira Quincy Echt, acordado; Edric pergunta o que o filho mais velho é agora",
-    "Dante pega a mão de Hugo e mostra o Blut Vene; o eco acende em Hugo e o saber herdado chega a ele acordado; Dante pede que Hugo responda ao pai (ele sabe e sente o que é o Rei Quincy, Yhwach, que é Dante) e diga o que vê nele e se entende por que é o Rei. Hugo responde ao pai e chama Dante de meu Rei; Edric prova o nome e pergunta o que diz a Greta"
+    "Dante pega a mão de Hugo e mostra o Blut Vene; o eco acende em Hugo e o saber herdado chega a ele acordado; Dante pede que Hugo responda ao pai (ele sabe e sente o que é o Rei Quincy, Yhwach, que é Dante) e diga o que vê nele e se entende por que é o Rei. Hugo responde ao pai e chama Dante de meu Rei; Edric prova o nome e pergunta o que diz a Greta",
+    "Dante diz ao pai que Greta não saberá dos poderes: ninguém nunca soube dele, é forte de forma inimaginável, seus poderes são quase inexplicáveis para gente comum e até os Echt tentam entender; o resto cabe a Hugo. Hugo, guardando o segredo, diz que contará à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; o sangue e o nome não são dele para contar. Edric aceita, marca o primeiro sino e sai"
   ],
-  "last_image": "As mãos dos irmãos já apagadas sobre a mesa; Edric de pé, esperando a resposta sobre Greta",
+  "last_image": "Os dois irmãos a sós sob a vela baixa; a linha vermelha no pulso de Hugo fechando rápido demais",
   "pending_menu": {
     "options": [
-      "— Nada, pai. O que é do sangue fica no sangue. Hugo escolhe quando contar à mãe.",
-      "— A verdade curta: Hugo jurou ao irmão e o irmão a ele. O resto ela só sabe se vier pela porta.",
-      "Deixar Hugo decidir ali mesmo, diante do pai, o que vai dizer à mãe dele.",
-      "— Diz que fui eu, pai. Se ela quiser cobrar alguém, que cobre o Rei.",
-      "— Diz a ela que a porta também é a mesma. Para qualquer um da família."
+      "Responder à pergunta sem palavras de Hugo: perguntar em voz alta o que ele quer saber.",
+      "Falar com Hugo pela mente, como fala com Otto e Mila, e deixar que ele responda em sentimento.",
+      "Começar ali mesmo o primeiro treino de Blut Vene de Hugo, antes de dormir.",
+      "Mandar Hugo dormir e ficar acordado vigiando a estalagem até o primeiro sino.",
+      "Descer e contar a Otto e Mila, pelo sangue ou em pessoa, que Hugo agora é dos nossos."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000157"
+    "served_turn": "T000158"
   },
   "pending_question": null,
-  "updated_turn": "T000157"
+  "updated_turn": "T000158"
 }

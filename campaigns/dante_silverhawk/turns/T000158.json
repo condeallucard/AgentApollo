@@ -1,0 +1,166 @@
+{
+  "turn": "T000158",
+  "session": "S0005",
+  "base_revision": 153,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1199
+  },
+  "player_input": "Pai em questão dos poderes, ela não vai saber. Ninguém nunca soube de mim, e acredite, eu sou forte numa forma inimaginável. Meus poderes, a maioria são quase inexplicáveis para pessoas normais, até eles estão tentando entender alguma coisa. Agora sobre o resto cabe a Hugo. Olhar para ele para ele responder.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz ao pai que Greta não saberá dos poderes: ninguém nunca soube dele, é forte de forma inimaginável, seus poderes são quase inexplicáveis para gente comum e até os Echt tentam entender; o resto cabe a Hugo. Hugo, guardando o segredo, diz que contará à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; o sangue e o nome não são dele para contar. Edric aceita, marca o primeiro sino e sai"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Hugo decide pelos quereres e pelo vínculo do Fragmento (sabe o que não se fala); Edric aceita sem oposição; nenhum laço muda (Hugo já subiu no T000156)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Sente pelo sangue que há segredos do Rei que não se falam; responde ao pai que dirá à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele depois do castelo, porque ela veria isso de qualquer jeito; o sangue, o nome e o que viu não são dele para contar, são de Dante. Depois manda a Dante pelo sangue alívio e uma pergunta sem palavras",
+      "uses_knowledge": [
+        "K1225",
+        "K0854",
+        "K1111"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "aliviado, leal",
+        "intentions": [
+          "Guardar o segredo do Rei diante da mãe",
+          "Ficar ao lado do Rei",
+          "Aprender o Blut Vene de verdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Endurece o maxilar com 'ninguém nunca soube de mim'; aceita a resposta de Hugo como verdade que consegue sustentar; prevê que Greta vai odiar ver o filho ao lado de Dante; dirá a ela que perguntou e ninguém respondeu; marca a partida ao primeiro sino, quatro dias até o Solar, e vai dormir no quarto do fundo",
+      "uses_knowledge": [
+        "K1226"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não pede o sangue para si",
+      "agent_state": {
+        "mood": "assombrado, resignado",
+        "intentions": [
+          "Partir ao primeiro sino",
+          "Sustentar diante de Greta a meia-verdade",
+          "Cobrar a palavra família"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Pelo sangue sei que há segredos do Rei que não se falam, nem ao pai nem à mãe; para Greta direi só que fiz as pazes com o irmão e escolhi ficar ao lado dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante diz que ninguém nunca soube dele, que é forte de forma inimaginável e que seus poderes são quase inexplicáveis; Greta não saberá dos poderes. Hugo dirá à mãe só que fez as pazes com o irmão e escolheu ficar ao lado dele; o resto não é dele para contar",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, Dante diz ao pai que Greta não saberá dos poderes e deixa o resto a Hugo; Hugo guarda o segredo do Rei e dirá à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; Edric aceita, marca o primeiro sino e sai",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Edric foi dormir no quarto do fundo, partida ao primeiro sino, quatro dias até o Solar; Hugo, Echt, ficou a sós com Dante e manda pelo sangue alívio e uma pergunta sem palavras; para Greta, Hugo dirá só que fez as pazes com o irmão",
+    "last_image": "Os dois irmãos a sós sob a vela baixa; a linha vermelha no pulso de Hugo fechando rápido demais"
+  },
+  "menu": {
+    "options": [
+      "Responder à pergunta sem palavras de Hugo: perguntar em voz alta o que ele quer saber.",
+      "Falar com Hugo pela mente, como fala com Otto e Mila, e deixar que ele responda em sentimento.",
+      "Começar ali mesmo o primeiro treino de Blut Vene de Hugo, antes de dormir.",
+      "Mandar Hugo dormir e ficar acordado vigiando a estalagem até o primeiro sino.",
+      "Descer e contar a Otto e Mila, pelo sangue ou em pessoa, que Hugo agora é dos nossos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desviou os olhos do pai.\n\n— Pai, quanto aos poderes, ela não vai saber. Ninguém nunca soube de mim. E, acredite, eu sou forte de uma forma que o senhor não consegue imaginar. A maior parte do que eu faço é quase impossível de explicar para gente comum. Até eles — e indicou Hugo com o queixo, pensando também nos dois que dormiam no andar de baixo — ainda estão tentando entender alguma coisa. — Fez uma pausa. — O resto cabe ao Hugo.\n\nE virou-se para o irmão, esperando.\n\nEdric ouviu aquilo como ouvia as contas do castelão: sem piscar e guardando cada número. \"Ninguém nunca soube de mim.\" O visconde demorou um instante nessa frase. Não disse nada, mas o maxilar endureceu de leve, o jeito de um pai que acaba de entender quanto tempo esteve olhando para o filho errado na mesa do jantar.\n\nHugo sentiu o peso do olhar dos dois e, por baixo dele, outra coisa: a presença quente do irmão do outro lado do sangue, e mais longe, mais fracas, as de Otto e de Mila. Ninguém lhe disse o que calar. Ele simplesmente sabia, do mesmo jeito que agora sabia o nome do Rei, que havia portas naquela casa nova que não se abrem com a boca.\n\n— Para a mãe — disse ele devagar, como quem escolhe as pedras de um muro —, eu digo que fiz as pazes com meu irmão. Que vi o que ele fez no castelo, com o menino e com o castelão, e escolhi ficar do lado dele. — Encarou o pai. — Isso é verdade, e é o que ela vai ver na minha cara de qualquer jeito. Não adianta esconder isso dela, ela ia farejar. Mas o sangue, o nome, o que eu vi agora… isso não é meu para contar. É dele.\n\nNão disse \"do Rei\" diante do pai uma segunda vez. Disse \"dele\", e a palavra pesou do mesmo jeito.\n\nEdric soltou um riso curto, sem graça nenhuma.\n\n— Ela vai odiar isso mais do que qualquer segredo. — Passou a mão na barba. — O filho dela de mãos dadas com o filho que ela passou a vida inteira sem olhar. — Não houve maldade na palavra, só a medida exata do problema. — Muito bem. É uma verdade que eu consigo sustentar. Se ela me perguntar mais, eu digo que perguntei a mesma coisa e ninguém me respondeu. — Olhou para Dante. — O que, aliás, é verdade também.\n\nPegou a vela de cima da mesa e foi até a porta. Parou com a mão no trinco.\n\n— Primeiro sino. Quatro dias de estrada até o Solar, e eu quero os três na carroça antes que a cidade acorde e o castelão invente mais uma conversa. — Abriu a porta e a sombra dele cresceu no corredor. — Durmam, se é que gente como vocês dorme.\n\nA porta fechou. Os passos do visconde se afastaram pelo corredor de tábuas e pararam no quarto do fundo.\n\nFicaram os dois irmãos no quarto, a vela de sebo baixa, o pulso de Hugo ainda marcado por uma linha vermelha que já começava a fechar mais rápido do que deveria. Hugo olhou para ela, depois para Dante. Não falou nada. Pelo sangue, porém, veio de Hugo uma coisa que não era palavra: um alívio enorme, quase infantil, misturado com uma pergunta que ele ainda não sabia fazer.\n\n1. Responder à pergunta sem palavras de Hugo: perguntar em voz alta o que ele quer saber.\n2. Falar com Hugo pela mente, como fala com Otto e Mila, e deixar que ele responda em sentimento.\n3. Começar ali mesmo o primeiro treino de Blut Vene de Hugo, antes de dormir.\n4. Mandar Hugo dormir e ficar acordado vigiando a estalagem até o primeiro sino.\n5. Descer e contar a Otto e Mila, pelo sangue ou em pessoa, que Hugo agora é dos nossos.\n6. Outra ação (descreva)",
+  "revision_after": 154,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1214,
+    "label": "K450 Primavera 19, 20:14"
+  },
+  "assigned": {
+    "events": [
+      "E000216"
+    ],
+    "knowledge": [
+      "K1222",
+      "K1223",
+      "K1224",
+      "K1225",
+      "K1226"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T13:01:14+00:00",
+  "seal": "c633722e78e685876360da2a48c395a2c4659f040850b306eae283a289bc68dd"
+}

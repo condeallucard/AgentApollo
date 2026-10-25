@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000157 servido: noite do dia 19; Hugo (Echt) recebeu o saber acordado e chamou Dante de meu Rei; Edric pergunta o que dizer a Greta: ESPERA Dante. Partida ao primeiro sino (travel, 4 dias ao Solar). Fechar após a noite.
-- **Escrito em:** 2026-10-25 04:56 UTC
+- **Próximo passo:** T000158: Edric foi dormir (primeiro sino, travel 4 dias ao Solar); Hugo a sós com Dante, mandou alívio e pergunta sem palavras pelo sangue; aguardando Dante. Fechar após a noite.
+- **Escrito em:** 2026-10-25 13:01 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

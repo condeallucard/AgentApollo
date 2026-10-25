@@ -3636,6 +3636,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, Dante diz ao pai que Greta não saberá dos poderes e deixa o resto a Hugo; Hugo guarda o segredo do Rei e dirá à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele; Edric aceita, marca o primeiro sino e sai",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000216",
+      "turn": "T000158",
+      "day": 162018,
+      "minute": 1214,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

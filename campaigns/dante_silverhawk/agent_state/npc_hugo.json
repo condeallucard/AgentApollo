@@ -10,19 +10,21 @@
   ],
   "plan": null,
   "intentions": [
+    "Guardar o segredo do Rei diante da mãe",
     "Ficar ao lado do Rei",
-    "Aprender o Blut Vene de verdade",
-    "Decidir o que dizer à mãe"
+    "Aprender o Blut Vene de verdade"
   ],
-  "mood": "reverente, firme",
+  "mood": "aliviado, leal",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000157",
-    "decision": "Acende o Blut Vene em eco ao do irmão; recebe acordado o saber herdado; responde ao pai em voz baixa: vejo um rei de verdade de um povo que ainda não existe, chamam-no Yhwach; dá um pedaço de si a quem jura; os olhos veem o que vem antes de vir, e foi assim que soube do menino; entendo por que é Rei: tudo o que tenho dentro veio dele, não dá para ficar acima de quem te fez. Diz a Dante: entendo, meu Rei",
+    "turn": "T000158",
+    "decision": "Sente pelo sangue que há segredos do Rei que não se falam; responde ao pai que dirá à mãe só que fez as pazes com o irmão e escolheu ficar do lado dele depois do castelo, porque ela veria isso de qualquer jeito; o sangue, o nome e o que viu não são dele para contar, são de Dante. Depois manda a Dante pelo sangue alívio e uma pergunta sem palavras",
     "uses_knowledge": [
-      "K1220"
+      "K1225",
+      "K0854",
+      "K1111"
     ]
   },
   "reflections": [
@@ -44,7 +46,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000157",
+  "last_appearance_turn": "T000158",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
