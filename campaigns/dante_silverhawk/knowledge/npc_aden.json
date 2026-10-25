@@ -1368,6 +1368,45 @@
         "day": 162024,
         "turn": "T000180"
       }
+    },
+    {
+      "belief": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K1392",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "O filho acertou o caminho do criado de Ansgar e acertou pela metade o resto: Ansgar teme, não sabe",
+      "about": [
+        "pc_dante",
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1396",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000181"
+      }
     }
   ]
 }

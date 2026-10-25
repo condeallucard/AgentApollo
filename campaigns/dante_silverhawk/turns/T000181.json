@@ -1,0 +1,191 @@
+{
+  "turn": "T000181",
+  "session": "S0005",
+  "base_revision": 176,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 324
+  },
+  "player_input": "Mandou alguém vim ver se acha Bastien aqui. E talvez ele já acha que ele esteja aqui. Enviar pelo sangue a mensagem pra eles avisarem ao visconde em nome de Dante se for possível. Chamar Mila para o quarto antes de Dante dormir.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante adivinha que Ansgar mandou alguém ver se Bastien está aqui e que talvez já ache que está; pergunta se dá para mandar o recado pelo sangue para que avisem o visconde em nome dele; chama Mila ao quarto antes de voltar a dormir"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Palpite do jogador conferido com a decisão já gravada de Ansgar (mandou o criado): o caminho bate; 'ele já acha' fica pela metade (teme, não sabe). Recado pelo sangue: não há na ficha poder de mensagem pelo Fragmento ou pela Letra (Distribuição da Alma: cura, ensina, cresce), então Aden responde que não; Dante chama Mila à porta. Mila (G1) adia o recado ao primeiro sino para não acordar Greta",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Confirma que o criado desce a estrada de Vila Alva perguntando por Bastien; diz que Ansgar teme, não sabe; responde que o sangue não leva palavras e aponta Mila à porta; some",
+      "uses_knowledge": [
+        "K1396"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Acompanhar o filho",
+          "Dizer ao filho quando o criado de Ansgar estiver perto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Entra assim que é chamada, olha o quarto todo, ouve o recado sem perguntar; decide levá-lo ao visconde no primeiro sino para não acordar a casa nem atrair a viscondessa; fica e pergunta se há mais alguma coisa",
+      "uses_knowledge": [
+        "K1397"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "firme, atenta",
+        "intentions": [
+          "Levar o recado ao visconde no primeiro sino",
+          "Guardar o Rei",
+          "Fechar o muro sem pensar"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden confirmou: o criado de Ansgar saiu pelo portão do Sul de Wishiru antes do sino, num cavalo de aluguel, para descer a estrada de Vila Alva perguntando em cada estalagem por Bastien; Ansgar não sabe que Bastien está aqui, mas teme; são dias de estrada. O sangue que dei não leva palavras",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "O filho acertou o caminho do criado de Ansgar e acertou pela metade o resto: Ansgar teme, não sabe",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Antes do amanhecer do dia 25, o senhor chamou-me ao quarto e mandou que eu avisasse o visconde, em nome dele: Ansgar, em Wishiru, mandou um criado descer a estrada do Sul perguntando por Bastien; chega em dias. Não perguntei como ele sabe",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien",
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Antes do amanhecer do dia 25, Dante chama Mila ao quarto e manda avisar o visconde, em nome dele, do criado de Ansgar; Mila vai levar o recado no primeiro sino",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila"
+    ],
+    "situation": "Quarto de Dante no Solar, antes do amanhecer do dia 25: Aden foi embora; Mila, chamada, recebeu o recado para Edric sobre o criado de Ansgar e vai levá-lo no primeiro sino; ela continua no quarto, de braços cruzados, esperando",
+    "last_image": "Mila no meio do quarto escuro, lanterna na mesa: mais alguma coisa, senhor?"
+  },
+  "menu": {
+    "options": [
+      "— Só isso. Vá descansar um pouco antes do sino. Otto pode ficar na porta.",
+      "— Fique. Sente-se. Ainda falta um pouco para o sino, e eu não quero dormir sozinho com isso na cabeça.",
+      "— Quando o criado chegar, quero você e o Otto na ponte. Ninguém pergunta por escrivão nesta estrada sem eu saber.",
+      "— Diga também ao visconde que o Bastien não deve sair do lugar onde está, nem para a janela.",
+      "— Você não pergunta mais como eu sei. Quero saber por quê."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não se levantou. Ficou sentado na beira da cama, os cabelos claros soltos sobre os ombros, e olhou para o lugar onde o pai estava, junto à janela, como quem olha um tabuleiro já arrumado.\n\n— Mandou alguém vir ver se acha o Bastien aqui. — A voz saiu baixa e sem dúvida. — E talvez ele já ache que o Bastien está aqui.\n\nAden ficou um tempo calado. Depois inclinou a cabeça, e a manga vazia do lado direito balançou de leve, como se a mão que não existia tivesse feito um gesto de aprovação.\n\n— Acertou o caminho. O criado saiu pelo portão do Sul antes do sino, num cavalo de aluguel, com a ordem de descer a estrada de Vila Alva e perguntar em cada estalagem por um escrivão magro de dedos manchados. — Fez uma pausa. — Sobre o resto, acertou pela metade. Ele ainda não sabe. Ele teme. Um homem que só sabe que o escrivão não voltou, e que a última estrada que o escrivão desceu leva à sua porta, começa a temer a sua porta. É dias de estrada até aqui. O fio que eu lhe dei vai dizer quando ele estiver perto.\n\nDante pensou nos três que carregavam o seu sangue, dormindo em algum lugar daquele Solar.\n\n— Dá para mandar o recado pelo sangue? Que eles avisem o visconde, em meu nome.\n\nAden sorriu sem abrir os olhos.\n\n— O sangue que você deu cura, ensina e cresce. Palavra ele não leva. — Virou o rosto para a porta. — Mas a que guarda a sua porta está acordada. Ela sempre está.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\nDante sentiu pelo fluxo de mana o que já sabia: uma alma do outro lado da porta, de pé, encostada na parede, firme como um muro baixo.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor.\n\nDante contou-lhe o que precisava: que Ansgar, em Wishiru, mandara um criado descer a estrada do Sul perguntando por Bastien; que o homem chegaria em dias; que o visconde precisava saber, em nome dele.\n\nMila ouviu de pé, sem perguntar como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde — disse. — Antes disso ele dorme, e o recado não foge. Se eu acordar a casa agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?\n\n1. — Só isso. Vá descansar um pouco antes do sino. Otto pode ficar na porta.\n2. — Fique. Sente-se. Ainda falta um pouco para o sino, e eu não quero dormir sozinho com isso na cabeça.\n3. — Quando o criado chegar, quero você e o Otto na ponte. Ninguém pergunta por escrivão nesta estrada sem eu saber.\n4. — Diga também ao visconde que o Bastien não deve sair do lugar onde está, nem para a janela.\n5. — Você não pergunta mais como eu sei. Quero saber por quê.\n6. Outra ação (descreva)",
+  "revision_after": 177,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 339,
+    "label": "K450 Primavera 25, 05:39"
+  },
+  "assigned": {
+    "events": [
+      "E000250",
+      "E000251"
+    ],
+    "knowledge": [
+      "K1391",
+      "K1392",
+      "K1393",
+      "K1394",
+      "K1395",
+      "K1396",
+      "K1397"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T20:42:32+00:00",
+  "seal": "79ed73a85e3ed7f6b016d9a67034b76927bd46498bb82dfbc99b7b869bb796bf"
+}

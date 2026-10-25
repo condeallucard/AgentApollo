@@ -3,28 +3,28 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_aden"
+    "npc_mila"
   ],
-  "situation": "Quarto de Dante no Solar, antes do amanhecer do dia 25: Aden voltou de Wishiru e pede que Dante adivinhe primeiro o que Ansgar fez além de queimar papel (mandou o próprio criado sair de casa às escuras); Dante tem um fio na alma desse criado",
+  "situation": "Quarto de Dante no Solar, antes do amanhecer do dia 25: Aden foi embora; Mila, chamada, recebeu o recado para Edric sobre o criado de Ansgar e vai levá-lo no primeiro sino; ela continua no quarto, de braços cruzados, esperando",
   "recent": [
-    "Dentro da cúpula muda, Dante senta-se no chão com Otto, Mila e Hugo e conta-lhes um pouco do que é o Rei dos Quincy; diz que eles aprendem para ensinar os futuros Quincy, que a casa está aberta a convencer gente com habilidade única, de preferência Avançado ou mais, com o nome trazido a ele e a decisão dele; e que, se alguém perguntar pela névoa, foi só o treino",
     "Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda os três à ceia com a palavra de que foi treino; pede a Mila, se puder e sem se sentir mal, que o ajude a lavar o cabelo, e ela aceita; não desce à ceia e espera Aden, que volta de Wishiru e conta o que viu de Ansgar",
     "Dante diz só a Mila que viu que ela o olhou e que acha que ela gosta de cuidar dele; agradece a Aden e pergunta se ele volta a vigiar Ansgar; conta ao pai, a sós, o que Ansgar fez esta noite e diz que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; desce e senta-se ao lado de Clara",
     "Dante responde a Clara, baixo: fui eu; há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem a névoa é complicado; só quando a maioria quiser passar pelo mesmo processo",
-    "Dante diz a Clara que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; pergunta se ela quer passar pelo processo e manda-a perguntar a Hugo se ele se arrepende"
+    "Dante diz a Clara que quem quiser atravessar o processo e estiver do lado dele poderá ver dentro da névoa; pergunta se ela quer passar pelo processo e manda-a perguntar a Hugo se ele se arrepende",
+    "Dante adivinha que Ansgar mandou alguém ver se Bastien está aqui e que talvez já ache que está; pergunta se dá para mandar o recado pelo sangue para que avisem o visconde em nome dele; chama Mila ao quarto antes de voltar a dormir"
   ],
-  "last_image": "Aden de pé junto à janela, olhos fechados para o Norte: agora diga",
+  "last_image": "Mila no meio do quarto escuro, lanterna na mesa: mais alguma coisa, senhor?",
   "pending_menu": {
     "options": [
-      "— Mandou alguém perguntar por Bastien: nas cocheiras, no portão, a quem viu sair carroça no dia em que ele sumiu.",
-      "— Mandou recado ao castelão. Medo de ser o último a falar.",
-      "— Mandou alguém atrás de quem compra a prata. Se o escrivão foi comprado, o comprador sabe.",
-      "— Mandou o criado embora com o que sobrou, dinheiro ou selo, para longe de Wishiru antes que alguém viesse buscar.",
-      "Não adivinhar: — Diga o senhor, pai. Eu acho que ele mandou procurar o escrivão, mas quero ouvir."
+      "— Só isso. Vá descansar um pouco antes do sino. Otto pode ficar na porta.",
+      "— Fique. Sente-se. Ainda falta um pouco para o sino, e eu não quero dormir sozinho com isso na cabeça.",
+      "— Quando o criado chegar, quero você e o Otto na ponte. Ninguém pergunta por escrivão nesta estrada sem eu saber.",
+      "— Diga também ao visconde que o Bastien não deve sair do lugar onde está, nem para a janela.",
+      "— Você não pergunta mais como eu sei. Quero saber por quê."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000180"
+    "served_turn": "T000181"
   },
   "pending_question": null,
-  "updated_turn": "T000180"
+  "updated_turn": "T000181"
 }

@@ -6293,6 +6293,65 @@
         "day": 162024,
         "turn": "T000180"
       }
+    },
+    {
+      "belief": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K1391",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Antes do amanhecer do dia 25, Dante chama Mila ao quarto e manda avisar o visconde, em nome dele, do criado de Ansgar; Mila vai levar o recado no primeiro sino",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000251",
+      "confidence": "high",
+      "id": "K1393",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Aden confirmou: o criado de Ansgar saiu pelo portão do Sul de Wishiru antes do sino, num cavalo de aluguel, para descer a estrada de Vila Alva perguntando em cada estalagem por Bastien; Ansgar não sabe que Bastien está aqui, mas teme; são dias de estrada. O sangue que dei não leva palavras",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "secret": true,
+      "id": "K1395",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000181"
+      }
     }
   ]
 }

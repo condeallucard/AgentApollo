@@ -4403,6 +4403,48 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000250",
+      "turn": "T000181",
+      "day": 162024,
+      "minute": 339,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes do amanhecer do dia 25, Dante chama Mila ao quarto e manda avisar o visconde, em nome dele, do criado de Ansgar; Mila vai levar o recado no primeiro sino",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000251",
+      "turn": "T000181",
+      "day": 162024,
+      "minute": 339,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
