@@ -1,0 +1,190 @@
+{
+  "turn": "T000153",
+  "session": "S0005",
+  "base_revision": 148,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1171
+  },
+  "player_input": "Contar antes o que Mila mandou pelo sangue. Explicar: Você herda meu fragmento e vontade. Meu poder é distribuir poder, mas tem um preço, a lealdade absoluta, em troca além de poder, você ganha o conhecimento e ganha uma linhagem de sangue. Por isso o Rei.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante conta antes a Hugo e Edric o que Mila mandou pelo sangue (o pajem viu a carroça vazia e subiu ao castelo) e explica a Hugo: herda o fragmento e a vontade; o poder do Rei é distribuir poder; o preço é lealdade absoluta; em troca, poder, conhecimento e uma linhagem de sangue. Hugo estende o braço; Edric pergunta se é lealdade acima da casa e do pai"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: fala e reações pelos quereres e pelo que cada um sabe",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve a notícia do pajem e pensa alto: o castelão vai receber o encapuzado da manhã e a palha da tarde, uma desmente ou explica a outra; primeiro sino, nem um minuto depois. Ao ouvir lealdade absoluta, não se mexe da janela e pergunta seco ao filho mais novo: a ti, acima da casa, acima do teu pai? Quer ouvir com a boca dele antes do corte",
+      "uses_knowledge": [
+        "K1201",
+        "K1203"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não proíbe o ritual nem sai do quarto",
+      "agent_state": {
+        "mood": "frio, alarmado por dentro",
+        "intentions": [
+          "Saber se a lealdade ao Rei passa por cima da casa",
+          "Partir ao primeiro sino"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Entende que Mila falou com Dante através de paredes; ouve o preço, desabotoa o punho e estende o braço por cima da mesa, palma para cima: linhagem, então é coisa que fica; está bem, corta. Não recolhe o braço quando o pai pergunta",
+      "uses_knowledge": [
+        "K1200",
+        "K1202"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "decidido",
+        "intentions": [
+          "Sangrar esta noite",
+          "Ouvir o que o irmão responde ao pai"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante disse que Mila mandou pelo sangue: o pajem dos Eurus viu a carroça vazia à tarde e subiu para o castelo",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante disse que Mila mandou pelo sangue: o pajem dos Eurus viu a carroça vazia à tarde e subiu para o castelo",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante explicou o preço do sangue: eu herdo o fragmento e a vontade dele; o poder do Rei é distribuir poder; o preço é lealdade absoluta; em troca ganho poder, conhecimento e uma linhagem de sangue; por isso o Rei",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante explicou a Hugo o preço do sangue: herda o fragmento e a vontade dele; o poder dele é distribuir poder; o preço é lealdade absoluta; em troca, poder, conhecimento e uma linhagem de sangue; por isso o chamam Rei",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, à noite, Dante conta a Hugo e Edric que o pajem viu a carroça vazia e subiu ao castelo, e explica a Hugo o preço do sangue (fragmento e vontade, lealdade absoluta; em troca poder, conhecimento e linhagem); Hugo estende o braço para o corte; Edric pergunta se é lealdade acima da casa e do pai",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo de braço estendido sobre a mesa pronto para o corte; Edric, da janela, exige saber se a lealdade absoluta ao Rei está acima da casa e do pai; partida ao primeiro sino",
+    "last_image": "O braço de Hugo aberto sobre a mesa à luz da candeia; Edric na janela esperando a resposta do filho mais novo"
+  },
+  "menu": {
+    "options": [
+      "Responder ao pai com franqueza: — Sim. Acima da casa. Mas a casa também está dentro do Reino.",
+      "Responder ao pai sem negar nem afirmar: — Ninguém deixa de ser Silverhawk por sangrar. O senhor vai ver isso em Hugo amanhã.",
+      "Devolver a pergunta ao pai: — E o senhor, pai, pediria menos de quem jura à casa?",
+      "Ignorar a pergunta por ora e cortar o braço de Hugo, deixando que o pai veja a resposta acontecer.",
+      "Pedir a Hugo que responda ao pai por si mesmo, já que é ele quem vai pagar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não pegou a faca ainda. Olhou primeiro para o pai, na janela, depois para o irmão.\n\n— Antes, uma coisa. Mila me mandou pelo sangue, à tarde: o pajem saiu de trás dos couros, parou no portão e olhou a carroça vazia o tempo de contar até dez. Depois subiu para o castelo. Não correndo. Rápido.\n\nEdric descruzou os braços só o bastante para apertar a ponte do nariz com dois dedos.\n\n— Então ele leva duas coisas ao castelão — disse, mais para si do que para os filhos. — O encapuzado de manhã e a palha de tarde. Uma desmente a outra, ou uma explica a outra. — Voltou a cruzar os braços. — Primeiro sino. Nem um minuto depois.\n\nHugo tinha escutado tudo sem se mexer, mas a menção ao sangue o fez olhar o irmão de outro jeito, como se só agora entendesse que a moça lá embaixo tinha falado com Dante através de uma parede e um andar inteiro.\n\nEntão Dante respondeu o que ele tinha perguntado. A candeia da mesa jogava uma luz baixa e dourada no rosto dele, e havia ali uma calma que não era de rapaz de dezoito anos, era de coisa mais velha, posta atrás de uns olhos bonitos demais para enganar alguém sobre o que diziam.\n\n— Você herda meu fragmento e minha vontade. Meu poder é distribuir poder. Mas tem um preço: a lealdade absoluta. Em troca, além do poder, você ganha o conhecimento e ganha uma linhagem de sangue. Por isso o Rei.\n\nO quarto ficou em silêncio. Lá embaixo, alguém riu no salão da ceia, e o riso subiu abafado pelo assoalho.\n\nHugo soltou o ar devagar. Desabotoou o punho esquerdo, que ainda estava fechado, e estendeu o braço por cima da mesa, a palma para cima, as veias do pulso azuis à luz da candeia.\n\n— Linhagem — repetiu. — Então é coisa que fica. Está bem. Corta.\n\nMas foi Edric quem falou primeiro. Não se mexeu da janela, não levantou a voz. Só a voz ficou mais seca, a voz das mesas de contrato.\n\n— Lealdade absoluta. — Os olhos dele não estavam no braço de Hugo, estavam em Dante. — A ti. Acima da casa? Acima do teu pai? Responde isso antes de abrir a pele do meu herdeiro, Dante. Porque, se a resposta for sim, eu quero ouvir com a tua boca.\n\nHugo não recolheu o braço. Ficou esperando, a palma aberta entre os dois.\n\n1. Responder ao pai com franqueza: — Sim. Acima da casa. Mas a casa também está dentro do Reino.\n2. Responder ao pai sem negar nem afirmar: — Ninguém deixa de ser Silverhawk por sangrar. O senhor vai ver isso em Hugo amanhã.\n3. Devolver a pergunta ao pai: — E o senhor, pai, pediria menos de quem jura à casa?\n4. Ignorar a pergunta por ora e cortar o braço de Hugo, deixando que o pai veja a resposta acontecer.\n5. Pedir a Hugo que responda ao pai por si mesmo, já que é ele quem vai pagar.\n6. Outra ação (descreva)",
+  "revision_after": 149,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1176,
+    "label": "K450 Primavera 19, 19:36"
+  },
+  "assigned": {
+    "events": [
+      "E000212"
+    ],
+    "knowledge": [
+      "K1197",
+      "K1198",
+      "K1199",
+      "K1200",
+      "K1201",
+      "K1202",
+      "K1203"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T03:28:52+00:00",
+  "seal": "a6c6a8d788ce975188ace44302b6d459c8463a333149d154304ee6a1189da7ad"
+}

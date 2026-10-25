@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Sangrar esta noite e aceitar o Rei",
-    "Saber antes do corte o que vira"
+    "Sangrar esta noite",
+    "Ouvir o que o irmão responde ao pai"
   ],
-  "mood": "decidido, contido",
+  "mood": "decidido",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000152",
-    "decision": "Guarda o corredor dos fundos a tarde toda, espada nos joelhos, sem falar com ninguém. À noite deixa a espada com Otto, sobe de mangas arregaçadas, fecha a porta e diz: pensei a tarde toda, aceito, aceito o Rei; só quer ouvir do irmão, antes do corte, o que ele vira depois",
+    "turn": "T000153",
+    "decision": "Entende que Mila falou com Dante através de paredes; ouve o preço, desabotoa o punho e estende o braço por cima da mesa, palma para cima: linhagem, então é coisa que fica; está bem, corta. Não recolhe o braço quando o pai pergunta",
     "uses_knowledge": [
-      "K1193"
+      "K1200",
+      "K1202"
     ]
   },
   "reflections": [
@@ -43,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000152",
+  "last_appearance_turn": "T000153",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

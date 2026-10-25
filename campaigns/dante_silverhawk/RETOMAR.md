@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000152 servido: anoitecer do dia 19, quarto de Dante; Hugo aceita o Rei e pergunta o que vira antes do corte; Edric assiste da janela; pajem viu carroça vazia e subiu ao castelo. ESPERA Dante. Fechar após o ritual.
-- **Escrito em:** 2026-10-25 03:08 UTC
+- **Próximo passo:** T000153 servido: noite do dia 19; Hugo de braço estendido; Edric pergunta se a lealdade ao Rei está acima da casa e do pai: ESPERA Dante. Pendentes fim de sessão: laços Otto/Mila→Hugo; fechar após ritual.
+- **Escrito em:** 2026-10-25 03:28 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

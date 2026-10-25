@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Ver o ritual de Hugo com os próprios olhos",
-    "Partir amanhã ao primeiro sino",
-    "Decidir sobre a porta longe de Wishiru"
+    "Saber se a lealdade ao Rei passa por cima da casa",
+    "Partir ao primeiro sino"
   ],
-  "mood": "desconfiado, atento, sem recusar",
+  "mood": "frio, alarmado por dentro",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000152",
-    "decision": "Não responde de pronto; passa o polegar no sinete. Diz que não perguntou de portas, perguntou como o filho sabe onde está o menino. Mas aceita: esta noite estará no quarto, não para sangrar, para ver o que o filho faz ao primogênito; o resto, se houver, longe dali. À noite entra primeiro e fica de pé na janela, braços cruzados, sem participar",
+    "turn": "T000153",
+    "decision": "Ouve a notícia do pajem e pensa alto: o castelão vai receber o encapuzado da manhã e a palha da tarde, uma desmente ou explica a outra; primeiro sino, nem um minuto depois. Ao ouvir lealdade absoluta, não se mexe da janela e pergunta seco ao filho mais novo: a ti, acima da casa, acima do teu pai? Quer ouvir com a boca dele antes do corte",
     "uses_knowledge": [
-      "K1192"
+      "K1201",
+      "K1203"
     ]
   },
   "reflections": [
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000152",
+  "last_appearance_turn": "T000153",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }
