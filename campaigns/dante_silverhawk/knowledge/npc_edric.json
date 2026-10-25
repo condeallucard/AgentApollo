@@ -2763,6 +2763,45 @@
         "day": 162023,
         "turn": "T000167"
       }
+    },
+    {
+      "belief": "Dante decide no gabinete: não acusar o castelão; guia e Bastien guardados; encher a estrada de Vila Alva com Hugo na ponte e Leon nas contas; aos anciãos só os salteadores; Edric confirma e dá as ordens; Greta bate à porta pedindo a manhã",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000231",
+      "confidence": "high",
+      "id": "K1290",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "Dante decide: não acusar o castelão; guia no meu peito e Bastien vivo e escondido com Otto; encher a estrada de Vila Alva (Hugo na ponte, Leon nas contas da ponte e do portão dos Eurus); aos anciãos só os salteadores e a estrada limpa; a Greta a verdade possível",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1296",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
     }
   ]
 }

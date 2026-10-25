@@ -49,20 +49,20 @@
     "current_step": 4
   },
   "intentions": [
-    "Responder aos anciãos à tarde sobre os presos",
-    "Ouvir Greta de porta fechada",
-    "Decidir com Dante o que fazer com a guia"
+    "Responder aos anciãos à tarde: os salteadores e a estrada limpa",
+    "Dizer a Greta a verdade possível: Hugo lidera a ponte",
+    "Guardar a guia no peito"
   ],
-  "mood": "grave",
+  "mood": "grave, satisfeito",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000167",
-    "decision": "Vê Leon entrar; não o manda sair; dá-lhe a guia para ler os números e os portões; depois pergunta a Dante o que fazer, com os anciãos à tarde e Greta pedindo a manhã",
+    "turn": "T000168",
+    "decision": "Ouve o filho, dobra a guia e guarda-a no peito; dá a ponte a Hugo e as contas a Leon até o fim da semana; diz a Leon que fica na casa de porta fechada",
     "uses_knowledge": [
-      "K1112",
-      "K1285"
+      "K1296",
+      "K1112"
     ]
   },
   "reflections": [
@@ -94,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000167",
+  "last_appearance_turn": "T000168",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

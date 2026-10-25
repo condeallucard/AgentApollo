@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
+    "A manhã com Edric de porta fechada",
     "Perguntar a Dante o que Hugo jurou",
-    "Saber quem a casa esconde, no gabinete",
     "Que Hugo herde sem disputa"
   ],
-  "mood": "ferida, determinada",
+  "mood": "fria, decidida",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000166",
-    "decision": "Ouve o filho dizer que jurou por escolha; a voz muda; toca o rosto dele sem pressa; decide perguntar a Dante o que é de Dante e manda Hugo dormir",
+    "turn": "T000168",
+    "decision": "Bate duas vezes à porta do gabinete e cobra a manhã que pediu a Edric",
     "uses_knowledge": [
-      "K1269",
-      "K0222"
+      "K1299",
+      "K1258"
     ]
   },
   "reflections": [
@@ -36,7 +36,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000164",
+  "last_appearance_turn": "T000168",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

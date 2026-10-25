@@ -1252,6 +1252,46 @@
         "day": 162018,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "No gabinete, Aden, visto só por Dante, diz que aqui é cego para o futuro; pelos Olhos do Pai diz que a alma de Leon subiu; oferece sem pedido vigiar Ansgar em Wishiru esta noite; Dante aceita",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000230",
+      "confidence": "high",
+      "id": "K1287",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "No gabinete, Dante me pede em pensamento ajuda com o Vislumbre para achar o caminho mais forte; digo que aqui não vejo nem a tarde; vejo que a alma de Leon subiu quando Dante lhe abriu a porta; ofereço ir a Wishiru esta noite e vigiar Ansgar, e ele aceita",
+      "about": [
+        "pc_dante",
+        "npc_leon",
+        "npc_ansgar"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1294",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
     }
   ]
 }

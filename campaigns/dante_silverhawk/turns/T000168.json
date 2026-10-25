@@ -1,0 +1,300 @@
+{
+  "turn": "T000168",
+  "session": "S0005",
+  "base_revision": 163,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 404
+  },
+  "player_input": "Aden, me dá uma ajuda? Já que ele tá sem aparecer, peço ajuda dele pro Almighty e escolher a forma mais estratégica, qualquer coisa delegando pessoas também. Pode fazer Dante falando a resposta.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante chama Aden em pensamento e pede ajuda com o Vislumbre para escolher o caminho mais estratégico; Aden diz que aqui é cego para o futuro e que os segundos dão o rosto de quem atravessa o caminho; pelos Olhos do Pai diz que a alma de Leon subiu quando Dante lhe abriu a porta; oferece sem pedido vigiar Ansgar em Wishiru esta noite, e Dante aceita. Dante responde ao pai: não acusar o castelão, guia e Bastien guardados, encher a estrada (Hugo na ponte, Leon nas contas), aos anciãos só os salteadores, a Greta a verdade possível. Edric confirma; Greta bate à porta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa com o patrono (Olhos do Pai I) e decisão de casa; laço Leon→Dante +1 (3→4)",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Do banco da lareira apagada, mexendo nas cinzas: diz que o Vislumbre foi dele, que aqui é cego para a tarde e que os segundos dão o rosto de quem atravessa; pelos Olhos do Pai diz que a alma de Leon subiu; oferece sem pedido vigiar Ansgar em Wishiru esta noite",
+      "uses_knowledge": [
+        "K1294",
+        "K1147",
+        "K0972"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Vigiar Ansgar em Wishiru esta noite e contar ao filho quem ele procura",
+          "Acompanhar o filho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve o filho, dobra a guia e guarda-a no peito; dá a ponte a Hugo e as contas a Leon até o fim da semana; diz a Leon que fica na casa de porta fechada",
+      "uses_knowledge": [
+        "K1296",
+        "K1112"
+      ],
+      "motive": [
+        "npc_leon"
+      ],
+      "agent_state": {
+        "mood": "grave, satisfeito",
+        "intentions": [
+          "Responder aos anciãos à tarde: os salteadores e a estrada limpa",
+          "Dizer a Greta a verdade possível: Hugo lidera a ponte",
+          "Guardar a guia no peito"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Recebe as contas; olha Dante, não o pai, de olhos brilhantes",
+      "uses_knowledge": [
+        "K1298"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "comovido",
+        "intentions": [
+          "Contar as carroças da ponte e o pedágio dos Eurus até o fim da semana",
+          "Ficar do lado do irmão mais novo, desta vez em voz alta"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Bate duas vezes à porta do gabinete e cobra a manhã que pediu a Edric",
+      "uses_knowledge": [
+        "K1299",
+        "K1258"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "fria, decidida",
+        "intentions": [
+          "A manhã com Edric de porta fechada",
+          "Perguntar a Dante o que Hugo jurou",
+          "Que Hugo herde sem disputa"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 4
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_leon.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000168",
+        "change": "+1 (3→4)",
+        "why": "Dante abriu-lhe a porta do gabinete e deu-lhe as contas da ponte e do portão dos Eurus diante do pai"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "No gabinete, Dante me pede em pensamento ajuda com o Vislumbre para achar o caminho mais forte; digo que aqui não vejo nem a tarde; vejo que a alma de Leon subiu quando Dante lhe abriu a porta; ofereço ir a Wishiru esta noite e vigiar Ansgar, e ele aceita",
+        "about": [
+          "pc_dante",
+          "npc_leon",
+          "npc_ansgar"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden: o Vislumbre foi dele; aqui ele não vê nem a tarde; os segundos dão o rosto de quem atravessa o caminho; a alma de Leon subiu quando abri a porta e ele é meu se o usar; esta noite Aden vigia Ansgar em Wishiru e depois me conta",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante decide: não acusar o castelão; guia no meu peito e Bastien vivo e escondido com Otto; encher a estrada de Vila Alva (Hugo na ponte, Leon nas contas da ponte e do portão dos Eurus); aos anciãos só os salteadores e a estrada limpa; a Greta a verdade possível",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me dá a ponte: terminar o trecho afundado com os salteadores, guarda na cabeça da ponte e espalhar às carroças do Sul que a estrada dos Silverhawk está limpa",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dante me dá as contas: carroças por semana na ponte, antes e depois do outono, e quanto o portão dos Eurus cobra a mais; o pai quer os números na mesa dele até o fim da semana e me deixa ficar na casa de porta fechada",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na manhã do dia 24 bati à porta do gabinete de Edric, onde ele estava com Dante, Hugo e Leon de porta fechada, para cobrar a manhã que pedi",
+        "about": [
+          "npc_edric",
+          "pc_dante",
+          "npc_leon"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Aden, visto só por Dante, diz que aqui é cego para o futuro; pelos Olhos do Pai diz que a alma de Leon subiu; oferece sem pedido vigiar Ansgar em Wishiru esta noite; Dante aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: Aden vigia Ansgar Rhein em Wishiru esta noite e conta a Dante quem ele procura quando souber que a estrada encheu (oferecida, sem pedido; aceita)",
+        "accepted": true
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Dante decide no gabinete: não acusar o castelão; guia e Bastien guardados; encher a estrada de Vila Alva com Hugo na ponte e Leon nas contas; aos anciãos só os salteadores; Edric confirma e dá as ordens; Greta bate à porta pedindo a manhã",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_hugo",
+      "npc_leon",
+      "npc_greta"
+    ],
+    "time_label": "Primavera 24, primeira hora",
+    "situation": "Gabinete de Edric: decidido não acusar o castelão e encher a estrada (Hugo na ponte, Leon nas contas); guia no peito de Edric; Aden vai vigiar Ansgar em Wishiru esta noite; Greta bate à porta e cobra a manhã com Edric",
+    "last_image": "Duas batidas secas na porta do gabinete e a voz calma de Greta: 'Pedi-te a manhã'"
+  },
+  "menu": {
+    "options": [
+      "Abrir eu mesmo a porta: '— Bom dia, senhora. O gabinete é seu.' e sair com Hugo e Leon.",
+      "Ficar: '— Pai, se ela quer perguntar o que o Hugo jurou, que pergunte agora, a mim, com o senhor presente.'",
+      "Sair e, pelo sangue, dizer a Hugo que fique e conte à mãe, diante do pai, que lidera a ponte.",
+      "Sair com Leon para começar as contas na ponte, e deixar o pai e Hugo com Greta.",
+      "Sair, procurar Mila e Otto e ver como está o Bastien antes dos anciãos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Antes de responder ao pai, Dante olhou para o canto do gabinete onde a luz da janela não chegava.\n\nAden estava ali. Ninguém mais o via. Estava sentado no banco baixo da lareira apagada, com os cotovelos nos joelhos, e mexia nas cinzas frias com um pedaço de lenha, como um velho que não tem pressa nenhuma. Quando o filho o chamou em pensamento, três badaladas soaram longe, em lugar nenhum, e sumiram. Por um batimento, a sombra de Dante ficou parada no chão enquanto ele se mexia.\n\n*Pai. Me ajuda. O Vislumbre. Qual é o caminho mais forte daqui?*\n\nAden não levantou os olhos das cinzas.\n\n— O que tens nos olhos foi meu. — A primeira batida. — Lá eu via mil anos. Aqui não vejo nem a tarde. — A segunda. Então ergueu o rosto, com aquele carinho seco de quem nunca pôde abraçar. — Os teus segundos não te dão o caminho. Dão-te o rosto de quem o atravessa.\n\nPousou a lenha nas cinzas.\n\n— Uma coisa eu vejo agora, porque tem alma e está à vista. — Apontou com o queixo para Leon, que ainda segurava a guia com os dedos de tinta. — O do meio. A alma dele subiu quando abriste a porta do corredor, e ainda não desceu. Ele é teu, se o usares.\n\n⚙️ Olhos do Pai (I): uma vez por cena, Aden conta a verdade sobre o que viu na mana e nas almas ao redor.\n\nE então, sem que o filho pedisse, como um pai que põe uma moeda no bolso do menino antes de ele sair:\n\n— Esta noite eu vou a Wishiru. Fico um passo atrás, à esquerda, do homem do anel de ferro, e vejo quem ele vai ver quando souber que a estrada encheu. — Três batidas outra vez, mais baixas. — Depois te conto. Não custa nada.\n\n🌌 Bênção pequena, oferecida sem pedido: Aden vigia Ansgar Rhein em Wishiru por uma noite e conta a Dante quem ele procura. É só informação, passageira, e não fica como bônus guardado.\n\n*Vai, pai*, disse Dante sem palavras. *E obrigado.*\n\nAden já não estava no banco. As cinzas tinham um risco novo.\n\nDante voltou os olhos azul-claros para a mesa. Por um instante a íris partiu-se em duas, com o anel avermelhado, e ele olhou o rosto do pai, o de Hugo e o de Leon. Não procurava o futuro, só o lugar onde cada um ia pisar.\n\n— Não acusamos o castelão — disse. — Não há assinatura nesta folha, e diante dele nós somos uma casa de ponte. Se mostrarmos a guia, ele diz que é falsa e nós perdemos a única prova. Ela fica onde está, no seu peito, pai, e o Bastien fica vivo e escondido. Otto continua com ele. — Fez uma pausa. — Mas a mão que pingou a cera vive do dinheiro da estrada vazia. Então nós enchemos a estrada.\n\nVirou-se para Hugo.\n\n— A ponte é tua. Os salteadores já trabalham na pedra da estrada de Vila Alva. Termina o trecho afundado, põe guarda na cabeça da ponte e manda dizer a cada carroça do Sul que a estrada dos Silverhawk está limpa e enforcou o bando. Quem passa conta. Em uma estação o Sul volta.\n\nDepois para Leon, que tinha parado de respirar.\n\n— As contas são tuas. Quero números: quantas carroças passam pela ponte por semana, quantas passavam antes do outono, e quanto o portão dos Eurus cobra a mais. Quando a nossa conta subir, a dele desce, e quem perde dinheiro se mexe primeiro. Aí vemos quem empalidece.\n\nPor fim, para o pai:\n\n— Aos anciãos, à tarde, os salteadores e a estrada limpa. Mais nada sai deste gabinete. E à madrasta, de manhã, a verdade que ela pode ouvir: o Hugo lidera a ponte, eu ajudo, e a casa ganha com isso.\n\nEdric ficou um longo momento calado. Depois tirou o peso de bronze de cima da guia, dobrou a folha em três e guardou-a outra vez no peito do gibão.\n\n— Hugo, a ponte. Leon, as contas, e até o fim da semana na minha mesa. — Olhou o filho do meio por cima da mesa. — Tu ficas nesta casa como ficaste nesta manhã. Com a porta fechada.\n\nLeon abriu a boca, fechou-a e baixou a cabeça. Quando a levantou, os olhos atrás dos óculos estavam brilhantes. Olhou para Dante, não para o pai.\n\n⚙️ O laço de Leon com Dante sobe de 3 para 4. Dante abriu-lhe a porta do gabinete e deu-lhe as contas na frente do pai.\n\nAlguém bateu na porta. Foram duas batidas curtas e secas, de quem sabe que vai ser atendida.\n\n— Edric. — Era a voz de Greta, do outro lado da madeira, calma como conta conferida. — Pedi-te a manhã.\n\n1. Abrir eu mesmo a porta: '— Bom dia, senhora. O gabinete é seu.' e sair com Hugo e Leon.\n2. Ficar: '— Pai, se ela quer perguntar o que o Hugo jurou, que pergunte agora, a mim, com o senhor presente.'\n3. Sair e, pelo sangue, dizer a Hugo que fique e conte à mãe, diante do pai, que lidera a ponte.\n4. Sair com Leon para começar as contas na ponte, e deixar o pai e Hugo com Greta.\n5. Sair, procurar Mila e Otto e ver como está o Bastien antes dos anciãos.\n6. Outra ação (descreva)",
+  "revision_after": 164,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 429,
+    "label": "K450 Primavera 24, 07:09"
+  },
+  "assigned": {
+    "events": [
+      "E000230",
+      "E000231"
+    ],
+    "knowledge": [
+      "K1287",
+      "K1288",
+      "K1289",
+      "K1290",
+      "K1291",
+      "K1292",
+      "K1293",
+      "K1294",
+      "K1295",
+      "K1296",
+      "K1297",
+      "K1298",
+      "K1299"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T14:57:19+00:00",
+  "seal": "72bd45073c93e5216209546f20d185c2da273bd3af16401e9d2ca04b95f4a28a"
+}

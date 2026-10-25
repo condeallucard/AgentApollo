@@ -5848,6 +5848,65 @@
         "day": 162023,
         "turn": "T000167"
       }
+    },
+    {
+      "belief": "No gabinete, Aden, visto só por Dante, diz que aqui é cego para o futuro; pelos Olhos do Pai diz que a alma de Leon subiu; oferece sem pedido vigiar Ansgar em Wishiru esta noite; Dante aceita",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000230",
+      "confidence": "high",
+      "id": "K1288",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "Dante decide no gabinete: não acusar o castelão; guia e Bastien guardados; encher a estrada de Vila Alva com Hugo na ponte e Leon nas contas; aos anciãos só os salteadores; Edric confirma e dá as ordens; Greta bate à porta pedindo a manhã",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000231",
+      "confidence": "high",
+      "id": "K1289",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "Aden: o Vislumbre foi dele; aqui ele não vê nem a tarde; os segundos dão o rosto de quem atravessa o caminho; a alma de Leon subiu quando abri a porta e ele é meu se o usar; esta noite Aden vigia Ansgar em Wishiru e depois me conta",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_aden",
+      "id": "K1295",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000168"
+      }
     }
   ]
 }

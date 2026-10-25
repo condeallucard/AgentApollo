@@ -10,21 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar do lado do irmão mais novo, desta vez em voz alta",
-    "Provar pelas contas quem ganha com a estrada vazia"
+    "Contar as carroças da ponte e o pedágio dos Eurus até o fim da semana",
+    "Ficar do lado do irmão mais novo, desta vez em voz alta"
   ],
-  "mood": "esquece o medo no assunto",
+  "mood": "comovido",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000167",
-    "decision": "Aceita o convite de Dante; no gabinete lê a guia em voz alta e liga a Casa de Contas do castelão ao portão dos Eurus e à estrada do Sul vazia",
+    "turn": "T000168",
+    "decision": "Recebe as contas; olha Dante, não o pai, de olhos brilhantes",
     "uses_knowledge": [
-      "K1281",
-      "K1282",
-      "K0973",
-      "K0974"
+      "K1298"
     ]
   },
   "reflections": [
@@ -46,7 +43,7 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000167",
+  "last_appearance_turn": "T000168",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

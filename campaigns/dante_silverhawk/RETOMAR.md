@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Gabinete de Edric, primeira hora do dia 24: Dante responde o que fazer com a guia (Leon ligou o castelão ao portão dos Eurus). Depois: Greta quer a manhã com Edric e quer perguntar a Dante o que Hugo jurou; anciãos à tarde sobre os presos. Patrono Aden silencioso.
-- **Escrito em:** 2026-10-25 14:47 UTC
+- **Próximo passo:** Greta bate à porta do gabinete cobrando a manhã com Edric (dia 24, primeira hora). Decidido: não acusar o castelão; Hugo na ponte; Leon nas contas até o fim da semana; anciãos à tarde só os salteadores. Aden vigia Ansgar em Wishiru esta noite e conta a Dante amanhã (bênção pequena aceita).
+- **Escrito em:** 2026-10-25 14:57 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -3958,6 +3958,56 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Aden, visto só por Dante, diz que aqui é cego para o futuro; pelos Olhos do Pai diz que a alma de Leon subiu; oferece sem pedido vigiar Ansgar em Wishiru esta noite; Dante aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "blessing": {
+        "size": "pequena",
+        "what": "informação: Aden vigia Ansgar Rhein em Wishiru esta noite e conta a Dante quem ele procura quando souber que a estrada encheu (oferecida, sem pedido; aceita)",
+        "accepted": true
+      },
+      "id": "E000230",
+      "turn": "T000168",
+      "day": 162023,
+      "minute": 429,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante decide no gabinete: não acusar o castelão; guia e Bastien guardados; encher a estrada de Vila Alva com Hugo na ponte e Leon nas contas; aos anciãos só os salteadores; Edric confirma e dá as ordens; Greta bate à porta pedindo a manhã",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_leon",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000231",
+      "turn": "T000168",
+      "day": 162023,
+      "minute": 429,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
