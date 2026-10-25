@@ -921,6 +921,62 @@
         "day": 162024,
         "turn": "T000185"
       }
+    },
+    {
+      "belief": "Na manhã do dia 25, no jardim das ervas, Dante conta a Isolde que ainda vê quem o guarda e, com o consentimento dela, dá-lhe o Fragmento pelo sangue; Isolde vira Quincy Echt, isenta do Auswählen",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000260",
+      "confidence": "high",
+      "id": "K1425",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "No jardim das ervas, Dan disse-me que ainda vê quem falava com ele quando era pequeno, e que esse alguém o guarda até hoje; convidou-me a ser dos brancos; o preço é lealdade; aceitei, e recebi uma gota do sangue dele: agora o sinto por dentro, o peso e a calma do que ele carrega",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1426",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "Dan vai falar com a viscondessa antes que ela escolha entre besteira e aliança; pedi que fale hoje, antes do jantar",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1427",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000186"
+      }
     }
   ]
 }

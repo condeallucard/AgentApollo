@@ -3,29 +3,28 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_isolde",
-    "npc_aden"
+    "npc_isolde"
   ],
-  "situation": "Jardim das ervas atrás da capela, manhã do dia 25, antes do desjejum: Isolde contou que Greta, com medo, foi ao quarto dela perguntar o que Dante é; agora pergunta se ele ainda fala com quem ela o ouvia falar quando criança; Aden sentado no banco, visível só a Dante, espera",
+  "situation": "Jardim das ervas, manhã do dia 25, segundo sino do desjejum: Isolde acaba de receber o Fragmento e vai sentar ao lado de Greta sem medo; pediu que Dante fale com Greta hoje, antes do jantar; Aden saiu do banco",
   "recent": [
-    "Dante adivinha que Ansgar mandou alguém ver se Bastien está aqui e que talvez já ache que está; pergunta se dá para mandar o recado pelo sangue para que avisem o visconde em nome dele; chama Mila ao quarto antes de voltar a dormir",
     "Retcon aprovado do T000181: o Mestre negou por engano a Fala do Rei (TR0002); Dante manda o recado pelo sangue a Mila, Otto e Hugo para avisarem o visconde, e Mila chega ao quarto já sabendo",
     "Errata do T000181 pelo retcon aprovado: Fala do Rei (TR0002); o T000182 gravou o conhecimento mas a errata não entrou",
     "Dante pede a Mila que fique, faça carinho nele e durma com ele esta noite, só isso; avançar para o dia seguinte",
-    "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir"
+    "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir",
+    "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)"
   ],
-  "last_image": "Isolde de mãos juntas entre o alecrim e a hortelã: tu ainda falas com ele?",
+  "last_image": "Isolde fazendo, sem perceber, uma pequena reverência ao banco vazio",
   "pending_menu": {
     "options": [
-      "— Falo, mãe. Desde antes de nascer. Ele é bom para mim. Não posso dizer quem ele é, ainda.",
-      "— Falo. Ele está aqui agora, sentado no seu banco. — E deixar o silêncio dizer o resto.",
-      "— Isso eu não posso responder. Ainda. Mas a senhora nunca precisou ter medo dele.",
-      "— A senhora quer saber se o seu filho é louco, ou se o seu filho tem alguém que o guarda. É a segunda.",
-      "Sobre Greta primeiro: — Obrigado por me contar. Vou falar com a viscondessa antes que ela escolha. — E então responder à pergunta da mãe."
+      "Ir ao desjejum logo atrás da mãe e sentar onde ela possa ver Greta e ele ao mesmo tempo.",
+      "Pelo sangue, à mãe: *Não precisa ter medo de mais nada nesta casa.* E entrar.",
+      "Pular o desjejum e procurar Greta já, sozinha, antes que ela fale com a Clara ou com o Hugo.",
+      "Pelo sangue, a Hugo: *A tua mãe foi ao quarto da minha ontem. Hoje eu falo com ela. Fica do meu lado quando eu falar.*",
+      "— Mãe, a senhora fez uma reverência ao banco. — Com um meio sorriso. — Ele gostou."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000185"
+    "served_turn": "T000186"
   },
   "pending_question": null,
-  "updated_turn": "T000185"
+  "updated_turn": "T000186"
 }

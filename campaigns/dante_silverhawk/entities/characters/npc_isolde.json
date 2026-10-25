@@ -59,7 +59,20 @@
     },
     "touki": null,
     "techniques": [],
-    "traits": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue (uma gota) na manhã do dia 25 da primavera de K450, no jardim das ervas atrás da capela do Solar, sem testemunha além do patrono: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda, pelo rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene (Iniciante); percepção espiritual; Dante o vê pelo Olhar do Rei e fala na mente dela (TR0002, devolve só sentimento); usa os nomes alemães de Dante (TR0001). Não dá Touki, tanque de mana, atributos nem Vollständig. Isenta do Auswählen (TR0003). Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000186"
+      }
+    ],
     "languages": [
       "lingua_humana"
     ]

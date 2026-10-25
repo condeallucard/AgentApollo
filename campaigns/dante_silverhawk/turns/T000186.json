@@ -1,0 +1,231 @@
+{
+  "turn": "T000186",
+  "session": "S0005",
+  "base_revision": 181,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 624
+  },
+  "player_input": "Sobre Greta primeiro: — Obrigado por me contar. Vou falar com a viscondessa antes que ela escolha. — E então responder à pergunta da mãe. Sobre mim, sim, ainda vejo e ele me guarda até hoje. A senhora deveria entrar, e virar alguém dos brancos. [OOC: se der, Dante dá à mãe, ela exceção ao Auswählen; poligamia/consortes existem no mundo]",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Isolde (laço 5, devota) decide pelo que quer (a confiança do filho) e consente; Fragmento pela TR0001 (adulta que consente, reserva 5); exceção ao Auswählen criada como TR0003 a pedido do jogador; nada a curar nela. Ciúme por Mila: o motor só cobra quando quem começa o romance é casado (apply.py JEALOUSY_UNPLAYED); a casa tem consortes (Edric), então nada a retirar",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Ri sem som ao ouvir que ele ainda vê quem o guarda; pergunta o que custa ser dos brancos; aceita por estar cansada de vê-lo de fora; recebe a gota; decide sentar ao lado de Greta no desjejum sem medo e pede que Dante fale com ela antes do jantar",
+      "uses_knowledge": [
+        "K1426"
+      ],
+      "motive": [
+        "Que Dante confie nela o segredo que ela já adivinha"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "serena, acordada",
+        "intentions": [
+          "Sentar ao lado de Greta sem medo",
+          "Que Dante fale com Greta antes do jantar",
+          "Guardar o segredo dos brancos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Levanta-se do banco e diz ao filho que esta ele não vai retomar nunca; que diga, e fica dito",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "terno",
+        "intentions": [
+          "Acompanhar o filho",
+          "Dizer ao filho quando o criado de Ansgar estiver perto"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_isolde.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue (uma gota) na manhã do dia 25 da primavera de K450, no jardim das ervas atrás da capela do Solar, sem testemunha além do patrono: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda, pelo rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene (Iniciante); percepção espiritual; Dante o vê pelo Olhar do Rei e fala na mente dela (TR0002, devolve só sentimento); usa os nomes alemães de Dante (TR0001). Não dá Touki, tanque de mana, atributos nem Vollständig. Isenta do Auswählen (TR0003). Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000186"
+      },
+      "reason": "dom:pc_dante (Fragmento, TR0001; consentimento de Isolde no T000186)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_isolde",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_isolde (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0003",
+        "name": "Mãe fora do Auswählen (regra de mesa, só esta campanha)",
+        "scope": "mundo",
+        "turn": "T000186",
+        "text": "O Auswählen de Dante nunca alcança Isolde: o Fragmento e o que ela aprender com ele não são retomados em vida por nenhum caminho do Auswählen. Na morte dela, o fragmento volta a Dante como em todo portador (Distribuição da Alma). Exceção pessoal, não se estende a mais ninguém sem nova regra de mesa.",
+        "source": "Daniel, mesa de 2026-10-25 (t208): deixe Dante dar para a mãe, mas ela sendo exceção pro Auswählen"
+      },
+      "reason": "regra de mesa pedida pelo jogador (t208)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_isolde.json",
+      "path": "edges[0].history",
+      "value": {
+        "turn": "T000186",
+        "change": 0,
+        "why": "aceitou o sangue do filho e o sente por dentro; vínculo já no máximo"
+      },
+      "reason": "registro"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "No jardim das ervas, Dan disse-me que ainda vê quem falava com ele quando era pequeno, e que esse alguém o guarda até hoje; convidou-me a ser dos brancos; o preço é lealdade; aceitei, e recebi uma gota do sangue dele: agora o sinto por dentro, o peso e a calma do que ele carrega",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dan vai falar com a viscondessa antes que ela escolha entre besteira e aliança; pedi que fale hoje, antes do jantar",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Prometi à mãe falar com a viscondessa antes que ela escolha; a mãe pediu que seja hoje, antes do jantar",
+        "about": [
+          "npc_greta",
+          "npc_isolde"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_isolde"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 25, no jardim das ervas, Dante conta a Isolde que ainda vê quem o guarda e, com o consentimento dela, dá-lhe o Fragmento pelo sangue; Isolde vira Quincy Echt, isenta do Auswählen",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_isolde"
+    ],
+    "situation": "Jardim das ervas, manhã do dia 25, segundo sino do desjejum: Isolde acaba de receber o Fragmento e vai sentar ao lado de Greta sem medo; pediu que Dante fale com Greta hoje, antes do jantar; Aden saiu do banco",
+    "last_image": "Isolde fazendo, sem perceber, uma pequena reverência ao banco vazio"
+  },
+  "menu": {
+    "options": [
+      "Ir ao desjejum logo atrás da mãe e sentar onde ela possa ver Greta e ele ao mesmo tempo.",
+      "Pelo sangue, à mãe: *Não precisa ter medo de mais nada nesta casa.* E entrar.",
+      "Pular o desjejum e procurar Greta já, sozinha, antes que ela fale com a Clara ou com o Hugo.",
+      "Pelo sangue, a Hugo: *A tua mãe foi ao quarto da minha ontem. Hoje eu falo com ela. Fica do meu lado quando eu falar.*",
+      "— Mãe, a senhora fez uma reverência ao banco. — Com um meio sorriso. — Ele gostou."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não respondeu logo à pergunta. Primeiro olhou a mãe, as mãos juntas, os dois dedos que ainda lembravam o pulso dele.\n\n— Obrigado por me contar — disse. — Vou falar com a viscondessa antes que ela escolha.\n\nIsolde fechou os olhos um instante, aliviada como quem pôs uma carta pesada na mão certa.\n\n— Sobre mim — continuou ele, e a voz desceu ao tom grave e calmo que a casa inteira já tinha aprendido a ouvir —, sim. Ainda vejo. E ele me guarda até hoje.\n\nAtrás dele, no banco gasto, Aden inclinou a cabeça para Isolde, como quem cumprimenta uma dama que não o pode ver.\n\nIsolde não chorou. Abriu a boca, fechou, e o que saiu foi um riso pequeno, sem som, de quem passou dezoito anos com uma pergunta no peito e ouve a resposta numa manhã qualquer, no meio da hortelã.\n\n— Ele te guarda — repetiu. — Então eu fiquei do lado de fora da porta à toa.\n\n— A senhora deveria entrar — disse Dante. — E virar alguém dos brancos.\n\nEla entendeu a primeira metade antes da segunda. Os olhos azuis foram ao casaco branco dele, depois à ala onde dormia Hugo, que voltou de Wishiru diferente, à guarda nortenha que descia a escada dele de madrugada, ao escudeiro que cantava com vento nos dedos. Ela tinha visto todos, um por um, e não tinha perguntado nada.\n\n— Os teus brancos — disse, devagar. — O Hugo. A moça do Norte. O rapaz Otto. — Não era pergunta. — O que custa, Dan?\n\n— Lealdade. Dou poder e saber. Cobro lealdade.\n\nIsolde quase riu de novo.\n\n— Isso tu tens desde que nasceste. — Tirou as mãos de junto do corpo e estendeu as duas para ele, as palmas para cima, como quem pede uma coisa a um rei e dá uma coisa a um filho na mesma hora. — Eu quero. Não por poder. Porque estou cansada de te ver de fora.\n\nDante pôs a ponta do polegar no dente e mordeu. Uma gota só, vermelha e escura sobre a pele clara, e por dentro dela uma coisa que não era sangue: uma luz azul fina, quase nada, que nenhum padre de Milis saberia nomear.\n\nAden se levantou do banco.\n\n— Esta não — disse ao filho, baixo, de olhos fechados. — Esta tu não vais retomar nunca. Diz, e fica dito.\n\nDante disse, só por dentro, e ficou dito.\n\nA gota caiu na palma da mãe e não escorreu. Afundou na pele como água em terra seca. Isolde arfou uma vez, não de dor: o rosto dela se abriu como quem ouve, de repente, uma voz conhecida num quarto vazio. Os joelhos cederam um nada e Dante a segurou pelos cotovelos. Não havia nada nela para o fragmento curar; ele procurou, não achou ferida que a alma dela não soubesse fechar sozinha, e só assentou, quieto, no peito, ao lado do coração.\n\nE então ela o sentiu por dentro. Não as palavras: o peso. A calma. A coisa enorme e contida que ele segurava o dia inteiro, e que nunca tinha visto inteira.\n\n— Ah — disse Isolde, muito baixo, segurando os braços dele. — Então é isso. Então é isso que tu carregas.\n\nDo outro lado do jardim, além da capela, o sino do desjejum tocou pela segunda vez.\n\nEla se endireitou. Alisou o vestido cor de mel com as duas mãos, ajeitou a trança, e quando olhou de novo para o filho era outra vez a consorte de segundo posto que não ocupava espaço: só os olhos estavam diferentes. Mais acordados.\n\n— Vou sentar à mesa ao lado da Greta — disse. — E vou comer. E ela vai ver que eu não tenho medo. — Tocou o pulso dele com dois dedos. — Fala com ela hoje, Dan. Antes do jantar.\n\nE, sem perceber, olhou direto para o banco vazio onde Aden estivera, e fez uma pequena reverência.\n\n1. Ir ao desjejum logo atrás da mãe e sentar onde ela possa ver Greta e ele ao mesmo tempo.\n2. Pelo sangue, à mãe: *Não precisa ter medo de mais nada nesta casa.* E entrar.\n3. Pular o desjejum e procurar Greta já, sozinha, antes que ela fale com a Clara ou com o Hugo.\n4. Pelo sangue, a Hugo: *A tua mãe foi ao quarto da minha ontem. Hoje eu falo com ela. Fica do meu lado quando eu falar.*\n5. — Mãe, a senhora fez uma reverência ao banco. — Com um meio sorriso. — Ele gostou.\n6. Outra ação (descreva)",
+  "revision_after": 182,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 644,
+    "label": "K450 Primavera 25, 10:44"
+  },
+  "assigned": {
+    "events": [
+      "E000260"
+    ],
+    "knowledge": [
+      "K1424",
+      "K1425",
+      "K1426",
+      "K1427",
+      "K1428"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T21:31:50+00:00",
+  "seal": "d3c6e87c89002d67af34103fc5047d8830f1aeeb6e38823c1f1c77da38162a10"
+}

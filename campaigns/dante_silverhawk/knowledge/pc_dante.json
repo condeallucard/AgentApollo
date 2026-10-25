@@ -6433,6 +6433,45 @@
         "day": 162024,
         "turn": "T000185"
       }
+    },
+    {
+      "belief": "Na manhã do dia 25, no jardim das ervas, Dante conta a Isolde que ainda vê quem o guarda e, com o consentimento dela, dá-lhe o Fragmento pelo sangue; Isolde vira Quincy Echt, isenta do Auswählen",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000260",
+      "confidence": "high",
+      "id": "K1424",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "Prometi à mãe falar com a viscondessa antes que ela escolha; a mãe pediu que seja hoje, antes do jantar",
+      "about": [
+        "npc_greta",
+        "npc_isolde"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_isolde",
+      "id": "K1428",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000186"
+      }
     }
   ]
 }

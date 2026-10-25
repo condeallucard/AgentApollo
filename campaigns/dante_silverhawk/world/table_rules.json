@@ -20,6 +20,14 @@
       "turn": "T000121",
       "text": "Dante fala na mente de quem carrega o Fragmento dele, pela ligação do sangue, sem voz; as palavras chegam claras, com a intenção junto. O portador não responde em palavras, só devolve o que sente. Poder já jogado no T000121 (nasceu por oráculo, d100 1); fica como decisão de mesa. Daqui em diante, poder novo de dom nasce só por regra de mesa com o jogador ou por marco, nunca pelo oráculo.",
       "source": "Daniel, pop-up da leva 39 (2026-10-24): mesa ou marco; docs/research/grokbot_dante_t111_t146.md §9"
+    },
+    {
+      "id": "TR0003",
+      "name": "Mãe fora do Auswählen (regra de mesa, só esta campanha)",
+      "scope": "mundo",
+      "turn": "T000186",
+      "text": "O Auswählen de Dante nunca alcança Isolde: o Fragmento e o que ela aprender com ele não são retomados em vida por nenhum caminho do Auswählen. Na morte dela, o fragmento volta a Dante como em todo portador (Distribuição da Alma). Exceção pessoal, não se estende a mais ninguém sem nova regra de mesa.",
+      "source": "Daniel, mesa de 2026-10-25 (t208): deixe Dante dar para a mãe, mas ela sendo exceção pro Auswählen"
     }
   ]
 }

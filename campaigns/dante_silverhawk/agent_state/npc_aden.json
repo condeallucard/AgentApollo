@@ -13,13 +13,13 @@
     "Acompanhar o filho",
     "Dizer ao filho quando o criado de Ansgar estiver perto"
   ],
-  "mood": "atento, terno",
+  "mood": "terno",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000185",
-    "decision": "Senta no banco do jardim, virado para Isolde, e espera o filho responder",
+    "turn": "T000186",
+    "decision": "Levanta-se do banco e diz ao filho que esta ele não vai retomar nunca; que diga, e fica dito",
     "uses_knowledge": []
   },
   "reflections": [

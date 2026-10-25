@@ -311,3 +311,8 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 ## 2026-10-25 · T000181 (regra de mesa esquecida)
 - **O Mestre contradisse a TR0002 (Fala do Rei)**: o Aden disse "o sangue não leva palavras", mas `world/table_rules.json` TR0002 (T000121/T000151) diz que o Dante fala na mente dos portadores do Fragmento. Já foi usado em T000137, T000155, T000166 e T000172. Causa: o Mestre procurou só em `entities/characters/pc_dante.json`, e nem o `turn new` nem a régua do PC listam as regras de mesa. Sugestão: o `turn new` deve imprimir as regras de mesa ativas (TR*) na régua do PC, ou o poder deve entrar em `pc_dante.json` como poder com `source: TR0002`. Também cabe um check no apply: uma narração que nega um poder da TR* gera aviso.
 - Ao fazer o retcon, o T000182 foi aplicado com event_amend vazio, porque um assert do script falhou antes e o lote seguiu sem ele. O turn add não reclamou de `set event_amend ''`. Sugestão: recusar event_amend vazio, e dizer na doc que o trecho `old` da narração não pode incluir o menu anexado (AMEND_MENU). Corrigido no T000183.
+
+## 2026-10-25 · T000186
+- **Aspas simples dentro de um valor JSON quebram o `op` inline** (BAD_PIECE "um valor só"). O `--from arq` resolve, mas a mensagem não sugere isso. Sugestão: a mensagem do BAD_PIECE deveria dizer "use --from <arquivo> para valor com aspas".
+- **Dar o Fragmento são três ops à mão** (trait no NPC, reserva no PC, histórico do vínculo), copiadas do T000156. Sugestão: um pedaço `gift fragment <npc> --consent` que monte os três a partir da TR0001.
+- **O ciúme não é cobrado nesse caso**: o JEALOUSY_UNPLAYED só olha quem começa o romance e é casado. Avisei o Daniel no T000185 que o motor cobraria reação da Clara; foi erro meu, não do motor.
