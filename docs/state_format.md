@@ -241,7 +241,10 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
-  contradiz: "sem mãos", "olhos sempre fechados"; o `turn new` e o recap a
+  contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
+  no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
+  `fixed` de quem ela toca: "herdeiro da casa: Dante (F0092)", achado do Grok
+  Bot, dante T000153; o `turn new` e o recap a
   mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (o rumo do afeto;
   "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
 - **Ofício social** (`profile.social_category`, opcional: comum, profissional,
@@ -691,6 +694,10 @@ tick, se o dia mudou) e `seal` (sha256 do registro sem o selo; turno
 aplicado que muda depois é `TURN_TAMPERED`, e o primeiro turno selado fica
 em `campaign.json#sealed_from`). `resealed` (lista de `at`, `reason`,
 `seal_was`) é do `turn reseal`, para o registro reconstruído com /retcon.
+`amended` (lista de `turn`, `field`, `old`, `new`, `reason`, `seal_was`) é a
+errata de um `meta.retcon` (`event_amend` com `turn`): a narração, uma
+decisão de NPC ou o resumo de um evento do registro selado trocam um trecho,
+e o turno é selado de novo; o menu não muda (a escolha vale pelo número).
 
 ### Operações (`state_changes`)
 

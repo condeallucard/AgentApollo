@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-25 · Grok Bot, dante_silverhawk T000153–T000159 (`origin/mestre-grokbot` até `430bb27`) · **3 achados**, em
+  `44ad335` (registro `docs/research/grokbot_dante_t153_t159.md`; simulação `dev/playtest/leva40_sim.py`).
+  - **Errata do registro selado** (decisão do autor): no `meta.retcon`, `event_amend` com `turn` troca um trecho da
+    narração, de uma decisão de NPC ou do resumo de um evento do registro (`AMEND_OLD`, `AMEND_MENU`); o antigo fica em
+    `amended`, o turno é selado de novo e o evento leva junto o do ledger (T000153, T000157, T000159).
+  - **`turn reset`** (decisão do autor): o turno proposto volta ao começo com rolagens, feitiços e oráculo; a saída do
+    `turn add` diz "somados ao que já estava" (T000159: o lote reenviado duplicou evento e decisão).
+  - **📌 guarda a posição** (decisão do autor): herdeiro, título, cargo e casamento no `profile.fixed`
+    (`docs/state_format.md`); sem detector de título (1 acerto em 148).
+
 - 2026-10-24 · Grok Bot, dante_silverhawk T000111–T000146 (`origin/mestre-grokbot` até `69bda6c`) · **13 achados**, em
   `7efd35d` (registro `docs/research/grokbot_dante_t111_t146.md`; simulação `dev/playtest/leva39_sim.py`).
   - **Turno de jogo sem narração recusa** (decisão do autor; `NARRATIVE_MISSING`): a causa do turno vazio selado

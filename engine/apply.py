@@ -42,7 +42,7 @@ def _words(text: str) -> set[str]:
 DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "turns_since_offstage_event": 0, "scheduled": []}
 # campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
 ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
-                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed"}
+                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed", "amended"}
 # registro de estado que o GM escreve: fora do teto de tamanho no turno de cena (o que precisa ficar gravado não se corta)
 TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors", "npc_decisions", "memory")
 
@@ -1707,15 +1707,71 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     return ids
 
 
+TURN_AMEND = re.compile(r"^(?:narrative|npc_decisions\[(\d+)\]\.decision|events\[(\d+)\]\.summary)$")
+
+
+def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> None:
+    """Errata no registro selado: troca um trecho que aparece uma vez, o antigo fica em ``amended`` e o turno é selado de
+    novo; o menu fica de fora (decisão do autor, 2026-10-19: a escolha vale pelo número). Achados do Grok Bot, dante T000153
+    e T000157 (a narração selada com o herdeiro e o prazo errados, que a retomada relê para o estilo) e T000159 (o lote
+    reenviado deixou uma decisão do Hugo com fato inventado)."""
+    m = TURN_AMEND.match(str(a.get("field") or ""))
+    if not m or not a.get("old") or not isinstance(a.get("old"), str) or not isinstance(a.get("new"), str) or not a.get("reason"):
+        rep.error("SCHEMA", f'{where}: {{"turn": "T…", "field": "narrative|npc_decisions[n].decision|events[n].summary", '
+                            f'"old": "trecho", "new": "…", "reason": "…"}}')
+        return
+    rel = turn_rel(c, str(a["turn"]))
+    target = c.load_copy(rel) if c.exists(rel) else None
+    if not target or target.get("status") != "applied":
+        rep.error("REF", f"{where}: o turno {a['turn']} não existe ou não foi aplicado")
+        return
+    dec, ev = m.groups()
+    seq = target.get("npc_decisions") if dec else target.get("events") if ev else None
+    idx = int(dec or ev or 0)
+    if seq is not None and not (isinstance(seq, list) and idx < len(seq)):
+        rep.error("REF", f"{where}: {a['turn']} não tem {a['field']}")
+        return
+    holder, key = (target, "narrative") if seq is None else (seq[idx], "decision" if dec else "summary")
+    text = str(holder.get(key) or "")
+    if text.count(a["old"]) != 1:
+        rep.error("AMEND_OLD", f"{where}: o trecho aparece {text.count(a['old'])} vez(es) em {a['turn']} {a['field']}: "
+                               f"use um trecho que aparece uma vez")
+        return
+    start = text.index(a["old"])
+    end = text.find("\n", start + len(a["old"]))
+    if key == "narrative" and re.search(r"^\s*\d\.\s", text[text.rfind("\n", 0, start) + 1:end if end >= 0 else None], re.M):
+        rep.error("AMEND_MENU", f"{where}: a errata não mexe no menu (decisão do autor, 2026-10-19: a escolha vale pelo número)")
+        return
+    holder[key] = text.replace(a["old"], a["new"], 1)
+    target.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": a["old"], "new": a["new"],
+                                             "reason": a["reason"], "seal_was": target.get("seal")})
+    if target.get("seal"):
+        target["seal"] = turn_seal(target)
+    c.stage(rel, target)
+    ids = (target.get("assigned") or {}).get("events") or []
+    eid = ids[idx] if ev and idx < len(ids) else None
+    rel_ev = eid and next((r for r in c.listdir("events") if any(e.get("id") == eid for e in c.load(r).get("events", []))), None)
+    if rel_ev:  # o mesmo evento no ledger, enquanto o resumo dele for o do registro
+        data = c.load_copy(rel_ev)
+        led = next(e for e in data["events"] if e.get("id") == eid)
+        if led.get("summary") == text:
+            led.setdefault("amended", []).append({"turn": turn["turn"], "field": "summary", "old": text, "reason": a["reason"]})
+            led["summary"] = holder[key]
+            c.stage(rel_ev, data)
+
+
 def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
     """Evento aplicado só se corrige por /retcon aprovado (AGENTS.md §4): o campo recebe o valor novo e o antigo fica em
     ``amended``, como a nota do memory.amend (achado do Grok Bot, dante T000112: o public_summary "true" do E000180 não
-    tinha caminho; o events/ é do engine)."""
+    tinha caminho; o events/ é do engine). Com ``turn`` em vez de ``event``, é a errata do registro selado (_amend_turn)."""
     for i, a in enumerate(turn.get("event_amend") or []):
         where = f"event_amend[{i}]"
         if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
             rep.error("RETRACT_RETCON_ONLY", f"{where}: corrigir evento aplicado só em turno meta.retcon (/retcon aprovado)")
             return
+        if isinstance(a, dict) and "turn" in a:
+            _amend_turn(c, turn, a, where, rep)
+            continue
         if not isinstance(a, dict) or a.get("field") not in ("summary", "public_summary") or "value" not in a or not a.get("reason"):
             rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"summary|public_summary\", \"value\": \"…\", \"reason\": \"…\"}}")
             continue

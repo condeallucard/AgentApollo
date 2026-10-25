@@ -15,7 +15,7 @@ import shlex
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .apply import ENGINE_FIELDS, ApplyResult, ValidationFailed, apply_turn, turn_rel
+from .apply import ENGINE_FIELDS, TURN_RECORD, ApplyResult, ValidationFailed, apply_turn, turn_rel
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import EngineError, Report
@@ -100,6 +100,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
+o lote soma ao turno, nunca troca: para refazer tudo, turn reset <c> <T> (as rolagens ficam)
 o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Montador de turno)"""
 
 
@@ -586,6 +587,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     if not before or before.get("status") != "proposed":
         raise EngineError("NO_PROPOSED_TURN", f"não há turno proposto {tid}: crie com `turn new <c> --input \"…\" --type …`")
     turn = copy.deepcopy(before)
+    summed = bool(before.get("narrative") or any(before.get(k) for k in TURN_RECORD if k != "memory")
+                  or any((before.get("memory") or {}).values()))
     parser = piece_parser()
     origin = []
     for n, line in enumerate(lines, 1):
@@ -634,11 +637,12 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     words = lambda s: " ".join(str(s or "").split()[:6])  # noqa: E731
     refs = [f"@{i} {e.get('type')} «{words(e.get('summary'))}»" for i, e in enumerate(turn.get("events") or [])]
     # os @k e @f contam do 0 como o @n, e o agendado diz o dia por extenso (achados do Grok Bot, dante T000132 e T000140)
-    refs += [f"@k{i} {k.get('holder')} «{words((k.get('item') or {}).get('belief'))}»" for i, k in enumerate(turn.get("knowledge_changes") or [])]
+    refs += [f"@k{i} {k.get('holder')} «{words((k.get('item') or {}).get('belief')) or 'retira ' + str(k.get('retract'))}»"
+             for i, k in enumerate(turn.get("knowledge_changes") or [])]
     refs += [f"@f{i} «{words(f.get('statement'))}»" for i, f in enumerate(turn.get("facts") or [])]
     refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value'])} «{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
-    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "events": events, "refs": refs, "pending": errors, "warnings": warnings,
+    return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn)}
 
 
@@ -667,6 +671,21 @@ def discard_turn(c: Campaign, ref: str) -> str:
     c.stage("campaign.json", meta)
     c.commit()
     return data.get("turn")
+
+
+def reset_turn(c: Campaign, ref: str) -> str:
+    """Volta o turno proposto ao começo (mesmo id, relógio e revisão) para refazer o lote: o turn add soma, nunca troca
+    (achado do Grok Bot, dante T000159: o lote corrigido somou ao primeiro, que só tinha dado aviso, e o turno saiu com 2
+    eventos e 2 decisões do Hugo). O que o engine gravou (rolagens, feitiços, oráculo) fica: o dado não rola de novo."""
+    rel = turn_rel(c, ref)
+    data = c.load_copy(rel)
+    if data.get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"só se refaz turno proposto ({data.get('turn')} está {data.get('status')})")
+    intent = data.get("intent") or {}
+    fresh = blank_turn(c, data.get("player_input") or "", intent.get("type") or "", intent.get("actor"))
+    fresh.update({k: data[k] for k in ("turn", "session", "base_revision", "clock_before", "rolls", "casts", "oracle") if k in data})
+    c.write_now(rel, fresh)
+    return data["turn"]
 
 
 def reseal_turn(c: Campaign, ref: str, reason: str) -> str:
