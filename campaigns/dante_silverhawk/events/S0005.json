@@ -4030,6 +4030,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante responde a Greta que o que ela pergunta é o motivo de Hugo ter voltado vivo e que não tem perigo; Edric conta o que viu de Hugo sem falar dos poderes; Greta pede a Dante que conte o que puder e diga se aquilo pode matar Hugo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000233",
+      "turn": "T000171",
+      "day": 162023,
+      "minute": 439,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -50,7 +50,7 @@
   },
   "intentions": [
     "Que Greta aceite o lugar de Dante sem ferir Hugo",
-    "Dizer a Greta a verdade possível: Hugo lidera a ponte",
+    "Guardar os poderes de Dante longe de Greta",
     "Responder aos anciãos à tarde"
   ],
   "mood": "grave",
@@ -58,10 +58,11 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000169",
-    "decision": "Deixa Greta entrar; quando ela retém Dante, assente e diz que ele fica: melhor que ela pergunte diante dele que nas costas",
+    "turn": "T000171",
+    "decision": "Conta a Greta só o que viu de Hugo em Wishiru (o castelo, o nome do herdeiro, a escolha na estalagem, o sono em paz), sem falar dos poderes; o resto diz que não viu ou não é dele",
     "uses_knowledge": [
-      "K1304"
+      "K1312",
+      "K1226"
     ]
   },
   "reflections": [
@@ -93,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000169",
+  "last_appearance_turn": "T000171",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

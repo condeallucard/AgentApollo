@@ -1478,6 +1478,10 @@
       "learned": {
         "day": 162023,
         "turn": "T000168"
+      },
+      "retracted": {
+        "turn": "T000170",
+        "reason": "retcon:Greta estava atrás da porta do gabinete e não ouviu a decisão; entrou em --actors do evento por erro do GM (aprovado pelo jogador, t194u)"
       }
     },
     {
@@ -1539,6 +1543,65 @@
       "learned": {
         "day": 162023,
         "turn": "T000169"
+      }
+    },
+    {
+      "belief": "No gabinete, Dante responde a Greta que o que ela pergunta é o motivo de Hugo ter voltado vivo e que não tem perigo; Edric conta o que viu de Hugo sem falar dos poderes; Greta pede a Dante que conte o que puder e diga se aquilo pode matar Hugo",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000233",
+      "confidence": "high",
+      "id": "K1308",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "Dante me disse: o que pergunto é o motivo de Hugo ter voltado vivo e inteiro, e não tem perigo; o pai pode dizer o que viu; o que é dele que Hugo não pode contar é quase tudo; e que eu não pedi para ele contar",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1310",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "Edric me disse o que viu: Hugo entrou no castelo ao lado do irmão, ficou de pé diante do castelão quando ouviu o nome do herdeiro, escolheu o lado de Dante por vontade na estalagem e dorme em paz pela primeira vez desde a academia; o resto Edric não viu ou não é dele",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1311",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000171"
       }
     }
   ]

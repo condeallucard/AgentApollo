@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber de Dante o que Hugo jurou",
-    "Que Hugo herde sem disputa",
-    "A manhã com Edric de porta fechada"
+    "Saber se o que Dante tem pode matar Hugo",
+    "Que Hugo herde sem disputa"
   ],
-  "mood": "fria, firme",
+  "mood": "contida, vulnerável",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000169",
-    "decision": "Manda Hugo e Leon sair; retém Dante com Edric presente; pergunta-lhe o que Hugo jurou e o que é dele que Hugo não pode contar",
+    "turn": "T000171",
+    "decision": "Ouve o marido; admite que não pediu; pede a Dante que conte o que puder e diga pelo menos se aquilo pode algum dia matar Hugo",
     "uses_knowledge": [
-      "K1303",
+      "K1310",
+      "K1311",
       "K1269"
     ]
   },
@@ -36,7 +36,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000169",
+  "last_appearance_turn": "T000171",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

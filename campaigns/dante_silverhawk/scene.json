@@ -6,26 +6,26 @@
     "npc_edric",
     "npc_greta"
   ],
-  "situation": "Gabinete de Edric, manhã do dia 24, porta fechada: Greta, Edric e Dante; Hugo e Leon foram ao desjejum; Greta pergunta a Dante o que Hugo jurou e o que é dele que Hugo não pode contar",
+  "situation": "Gabinete de Edric, manhã do dia 24: Greta pede a Dante, diante de Edric, que conte o que puder do que tem Hugo na mão e diga se algum dia aquilo o pode matar",
   "recent": [
-    "Dante responde a Greta que é assunto da casa, que pergunte ao pai; diz que não é o chefe da operação, que o chefe é Hugo, líder da ponte, e que foi a Wishiru para o pai oficializar o casamento e comunicar a herança. Greta estranha o nome de Hugo à frente; Edric confirma que é assunto dele e de Hugo, diz que o contrato foi lido e selado e adia o resto para o gabinete. Greta entra rumo ao quarto de Hugo; Edric marca o gabinete à primeira hora; Isolde espera Dante na arcada",
-    "Dante abraça Isolde na arcada e pergunta como ela está; ela conta que Greta contou a Clara os termos e o pacto, que Clara pergunta pela rotina dele e pelos dois de libré azul, que Leon quer falar com ele antes do pai, e que notou Hugo diferente sem perguntar nada. À noite, Greta interroga Hugo no quarto dele; Hugo falha em esconder (Enganação 8 vs Intuição 16) e Greta lê que ele jurou algo grande a Dante, sem saber o quê; Dante sente pelo sangue a angústia de Hugo",
     "Pelo sangue, Dante diz a Hugo que fale com o coração e não engane a mãe, que só não conte os segredos dele, e que o segredo não é grande demais para Hugo. Hugo diz a Greta que jurou lealdade ao irmão por escolha, que não conta o que é de Dante, e que escolheu o lado dele, que é o lado da casa. Greta decide perguntar a Dante e manda Hugo dormir. Na manhã do dia 24, Leon espera Dante no corredor antes do gabinete e pergunta o que o escrivão disse e quem assina a ordem da prata",
     "Dante chama Aden em pensamento e pede ajuda com o Vislumbre para escolher o caminho mais estratégico; Aden diz que aqui é cego para o futuro e que os segundos dão o rosto de quem atravessa o caminho; pelos Olhos do Pai diz que a alma de Leon subiu quando Dante lhe abriu a porta; oferece sem pedido vigiar Ansgar em Wishiru esta noite, e Dante aceita. Dante responde ao pai: não acusar o castelão, guia e Bastien guardados, encher a estrada (Hugo na ponte, Leon nas contas), aos anciãos só os salteadores, a Greta a verdade possível. Edric confirma; Greta bate à porta",
-    "Dante espera em silêncio: fica só se o pai e Greta quiserem; se for para sair, sai. Edric deixa Greta entrar; ela manda Hugo e Leon tomar o desjejum; Dante dá o passo para sair e Greta o retém; Edric confirma que ele fica; Greta pergunta o que Hugo jurou e o que é de Dante que Hugo não pode contar"
+    "Dante espera em silêncio: fica só se o pai e Greta quiserem; se for para sair, sai. Edric deixa Greta entrar; ela manda Hugo e Leon tomar o desjejum; Dante dá o passo para sair e Greta o retém; Edric confirma que ele fica; Greta pergunta o que Hugo jurou e o que é de Dante que Hugo não pode contar",
+    "Retcon aprovado: retirar de Greta o conhecimento K1293 da decisão do gabinete, que ela não ouviu",
+    "Dante responde a Greta: o que ela pergunta é o motivo de Hugo ter voltado vivo e inteiro, e não tem perigo; o pai pode dizer o que viu; o que é dele que Hugo não pode contar é quase tudo; ela não pediu para ele contar. Edric conta o que viu sem falar dos poderes; Greta pede: o que é de Dante que tem Hugo na mão, e se algum dia isso o pode matar"
   ],
-  "last_image": "Greta de queixo erguido para Dante, mãos cruzadas diante do veludo",
+  "last_image": "Greta de pé diante de Dante, sem se aproximar, pondo na mesa a última moeda",
   "pending_menu": {
     "options": [
-      "— Jurou ficar do meu lado, senhora, como eu fico do dele. O que é meu é como eu luto, e isso não se conta nem à minha mãe.",
-      "— Jurou lealdade ao herdeiro da casa. E o que é meu não é perigo para ele: é a razão de ele ter voltado vivo e inteiro.",
-      "— Pergunte ao pai o que ele viu em Wishiru. O que ele puder contar, conte. O resto eu guardo.",
-      "— O Hugo me jurou o que eu jurei a ele: que ninguém desta casa toca no outro. Isso inclui a senhora e a mim.",
-      "Olhar o pai em silêncio, e deixar que ele decida quanto se diz."
+      "— Não vai matá-lo. Enquanto eu viver, o que ele carrega o protege. Se eu morrer, volta para mim, e ele fica como era.",
+      "— O que ele tem é um pedaço meu. Cura, protege e o deixa mais forte. Não mata. Mais do que isso não conto.",
+      "— Pode, senhora, se ele trair a casa. Como uma espada pode. Ele não vai.",
+      "— Amanhã. Venha ao pátio ao amanhecer ver o Hugo treinar comigo, e a senhora vai ver mais do que eu sei dizer.",
+      "Olhar para o pai antes de responder, e só então dizer quanto se pode."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000169"
+    "served_turn": "T000171"
   },
   "pending_question": null,
-  "updated_turn": "T000169"
+  "updated_turn": "T000171"
 }

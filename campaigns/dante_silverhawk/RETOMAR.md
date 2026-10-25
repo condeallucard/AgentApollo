@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Gabinete, manhã do dia 24: Greta pergunta a Dante, diante de Edric, o que Hugo jurou e o que é dele. Pendente: retcon do K1293 de Greta (vazamento do evento do gabinete), se Daniel aprovar. Aden vigia Ansgar em Wishiru esta noite.
-- **Escrito em:** 2026-10-25 15:05 UTC
+- **Próximo passo:** Gabinete, manhã do dia 24: Greta pede a Dante que conte o que puder e diga se aquilo pode matar Hugo. Pendente: errata T000171 'desde que voltou da academia' (canon inexistente) se Daniel aprovar. Aden vigia Ansgar esta noite.
+- **Escrito em:** 2026-10-25 15:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
