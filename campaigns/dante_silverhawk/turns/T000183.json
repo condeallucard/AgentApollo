@@ -1,0 +1,89 @@
+{
+  "turn": "T000183",
+  "session": "S0005",
+  "base_revision": 178,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 339
+  },
+  "player_input": "Errata do T000181 (retcon aprovado, Fala do Rei)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Errata do T000181 pelo retcon aprovado: Fala do Rei (TR0002); o T000182 gravou o conhecimento mas a errata não entrou"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado por Daniel (t205): troca o trecho final da narração, duas decisões de NPC e um resumo de evento do T000181",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000181",
+      "field": "narrative",
+      "old": "Dante pensou nos três que carregavam o seu sangue, dormindo em algum lugar daquele Solar.\n\n— Dá para mandar o recado pelo sangue? Que eles avisem o visconde, em meu nome.\n\nAden sorriu sem abrir os olhos.\n\n— O sangue que você deu cura, ensina e cresce. Palavra ele não leva. — Virou o rosto para a porta. — Mas a que guarda a sua porta está acordada. Ela sempre está.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\nDante sentiu pelo fluxo de mana o que já sabia: uma alma do outro lado da porta, de pé, encostada na parede, firme como um muro baixo.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor.\n\nDante contou-lhe o que precisava: que Ansgar, em Wishiru, mandara um criado descer a estrada do Sul perguntando por Bastien; que o homem chegaria em dias; que o visconde precisava saber, em nome dele.\n\nMila ouviu de pé, sem perguntar como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde — disse. — Antes disso ele dorme, e o recado não foge. Se eu acordar a casa agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?",
+      "new": "Aden ficou de olhos fechados, virado para o Norte, como quem ainda escuta a estrada.\n\nDante não chamou ninguém em voz alta. Fechou os olhos também e mandou pelo sangue, ao mesmo tempo, para os três que carregavam um pedaço dele, espalhados pelo Solar adormecido, a voz calma do Rei:\n\n*Ansgar mandou um criado descer a estrada do Sul perguntando pelo Bastien. Chega em dias. Avisem o visconde, em meu nome.*\n\nAs respostas não vieram em palavras. Vieram como vem o sangue de volta ao coração. Da ala de Hugo, um despertar pesado e logo firme, de homem que dorme de espada ao lado da cama. Do quarto pequeno junto à escada, onde Otto dormia, um sobressalto e depois uma vontade de vento, de pôr as botas. E de muito perto, do outro lado da porta, nenhum sobressalto: só uma atenção que já estava acordada, encostada na parede, firme como um muro baixo.\n\nAden inclinou a cabeça um nada, satisfeito.\n\n— Assim — disse. — Agora o recado anda sem acordar a casa.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor. — Não perguntou o que ele queria. O recado já estava nela, inteiro, com a intenção junto. — Ansgar, o criado, a estrada do Sul. Ouvi.\n\nNão perguntou como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde, ou o Hugo leva, que é filho e entra no gabinete sem bater — disse. — Antes disso ele dorme, e o recado não foge. Se a casa acordar agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano"
+    },
+    {
+      "turn": "T000181",
+      "field": "npc_decisions[0].decision",
+      "old": "responde que o sangue não leva palavras e aponta Mila à porta",
+      "new": "ouve o filho mandar o recado pelo sangue aos três portadores e aprova",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano"
+    },
+    {
+      "turn": "T000181",
+      "field": "npc_decisions[1].decision",
+      "old": "ouve o recado sem perguntar",
+      "new": "chega já com o recado recebido pelo sangue, sem perguntar como ele sabe",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano"
+    },
+    {
+      "turn": "T000181",
+      "field": "events[0].summary",
+      "old": "Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "new": "Aden confirma o caminho do criado; Dante manda pelo sangue a Mila, Otto e Hugo que avisem o visconde em nome dele",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano"
+    }
+  ],
+  "revision_after": 179,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 339,
+    "label": "K450 Primavera 25, 05:39"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T20:50:17+00:00",
+  "seal": "253df03c2aa95832f40fdd75b059d6eaaebf04a4c96912f642806dae73b10794"
+}

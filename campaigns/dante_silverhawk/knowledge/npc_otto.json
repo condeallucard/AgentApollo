@@ -1785,6 +1785,26 @@
         "day": 162023,
         "turn": "T000176"
       }
+    },
+    {
+      "belief": "Antes do amanhecer do dia 25, o Rei disse-me pelo sangue: Ansgar mandou um criado descer a estrada do Sul perguntando pelo Bastien, chega em dias; avisar o visconde em nome dele",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien",
+        "npc_edric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1400",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000182"
+      }
     }
   ]
 }

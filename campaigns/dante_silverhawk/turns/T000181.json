@@ -23,7 +23,7 @@
   "npc_decisions": [
     {
       "npc": "npc_aden",
-      "decision": "Confirma que o criado desce a estrada de Vila Alva perguntando por Bastien; diz que Ansgar teme, não sabe; responde que o sangue não leva palavras e aponta Mila à porta; some",
+      "decision": "Confirma que o criado desce a estrada de Vila Alva perguntando por Bastien; diz que Ansgar teme, não sabe; ouve o filho mandar o recado pelo sangue aos três portadores e aprova; some",
       "uses_knowledge": [
         "K1396"
       ],
@@ -43,7 +43,7 @@
     },
     {
       "npc": "npc_mila",
-      "decision": "Entra assim que é chamada, olha o quarto todo, ouve o recado sem perguntar; decide levá-lo ao visconde no primeiro sino para não acordar a casa nem atrair a viscondessa; fica e pergunta se há mais alguma coisa",
+      "decision": "Entra assim que é chamada, olha o quarto todo, chega já com o recado recebido pelo sangue, sem perguntar como ele sabe; decide levá-lo ao visconde no primeiro sino para não acordar a casa nem atrair a viscondessa; fica e pergunta se há mais alguma coisa",
       "uses_knowledge": [
         "K1397"
       ],
@@ -112,7 +112,7 @@
   "events": [
     {
       "type": "social",
-      "summary": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "summary": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado; Dante manda pelo sangue a Mila, Otto e Hugo que avisem o visconde em nome dele",
       "witnesses": [],
       "actors": [
         "pc_dante",
@@ -161,7 +161,7 @@
   },
   "mentions": [],
   "content_flags": [],
-  "narrative": "Dante não se levantou. Ficou sentado na beira da cama, os cabelos claros soltos sobre os ombros, e olhou para o lugar onde o pai estava, junto à janela, como quem olha um tabuleiro já arrumado.\n\n— Mandou alguém vir ver se acha o Bastien aqui. — A voz saiu baixa e sem dúvida. — E talvez ele já ache que o Bastien está aqui.\n\nAden ficou um tempo calado. Depois inclinou a cabeça, e a manga vazia do lado direito balançou de leve, como se a mão que não existia tivesse feito um gesto de aprovação.\n\n— Acertou o caminho. O criado saiu pelo portão do Sul antes do sino, num cavalo de aluguel, com a ordem de descer a estrada de Vila Alva e perguntar em cada estalagem por um escrivão magro de dedos manchados. — Fez uma pausa. — Sobre o resto, acertou pela metade. Ele ainda não sabe. Ele teme. Um homem que só sabe que o escrivão não voltou, e que a última estrada que o escrivão desceu leva à sua porta, começa a temer a sua porta. É dias de estrada até aqui. O fio que eu lhe dei vai dizer quando ele estiver perto.\n\nDante pensou nos três que carregavam o seu sangue, dormindo em algum lugar daquele Solar.\n\n— Dá para mandar o recado pelo sangue? Que eles avisem o visconde, em meu nome.\n\nAden sorriu sem abrir os olhos.\n\n— O sangue que você deu cura, ensina e cresce. Palavra ele não leva. — Virou o rosto para a porta. — Mas a que guarda a sua porta está acordada. Ela sempre está.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\nDante sentiu pelo fluxo de mana o que já sabia: uma alma do outro lado da porta, de pé, encostada na parede, firme como um muro baixo.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor.\n\nDante contou-lhe o que precisava: que Ansgar, em Wishiru, mandara um criado descer a estrada do Sul perguntando por Bastien; que o homem chegaria em dias; que o visconde precisava saber, em nome dele.\n\nMila ouviu de pé, sem perguntar como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde — disse. — Antes disso ele dorme, e o recado não foge. Se eu acordar a casa agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?\n\n1. — Só isso. Vá descansar um pouco antes do sino. Otto pode ficar na porta.\n2. — Fique. Sente-se. Ainda falta um pouco para o sino, e eu não quero dormir sozinho com isso na cabeça.\n3. — Quando o criado chegar, quero você e o Otto na ponte. Ninguém pergunta por escrivão nesta estrada sem eu saber.\n4. — Diga também ao visconde que o Bastien não deve sair do lugar onde está, nem para a janela.\n5. — Você não pergunta mais como eu sei. Quero saber por quê.\n6. Outra ação (descreva)",
+  "narrative": "Dante não se levantou. Ficou sentado na beira da cama, os cabelos claros soltos sobre os ombros, e olhou para o lugar onde o pai estava, junto à janela, como quem olha um tabuleiro já arrumado.\n\n— Mandou alguém vir ver se acha o Bastien aqui. — A voz saiu baixa e sem dúvida. — E talvez ele já ache que o Bastien está aqui.\n\nAden ficou um tempo calado. Depois inclinou a cabeça, e a manga vazia do lado direito balançou de leve, como se a mão que não existia tivesse feito um gesto de aprovação.\n\n— Acertou o caminho. O criado saiu pelo portão do Sul antes do sino, num cavalo de aluguel, com a ordem de descer a estrada de Vila Alva e perguntar em cada estalagem por um escrivão magro de dedos manchados. — Fez uma pausa. — Sobre o resto, acertou pela metade. Ele ainda não sabe. Ele teme. Um homem que só sabe que o escrivão não voltou, e que a última estrada que o escrivão desceu leva à sua porta, começa a temer a sua porta. É dias de estrada até aqui. O fio que eu lhe dei vai dizer quando ele estiver perto.\n\nAden ficou de olhos fechados, virado para o Norte, como quem ainda escuta a estrada.\n\nDante não chamou ninguém em voz alta. Fechou os olhos também e mandou pelo sangue, ao mesmo tempo, para os três que carregavam um pedaço dele, espalhados pelo Solar adormecido, a voz calma do Rei:\n\n*Ansgar mandou um criado descer a estrada do Sul perguntando pelo Bastien. Chega em dias. Avisem o visconde, em meu nome.*\n\nAs respostas não vieram em palavras. Vieram como vem o sangue de volta ao coração. Da ala de Hugo, um despertar pesado e logo firme, de homem que dorme de espada ao lado da cama. Do quarto pequeno junto à escada, onde Otto dormia, um sobressalto e depois uma vontade de vento, de pôr as botas. E de muito perto, do outro lado da porta, nenhum sobressalto: só uma atenção que já estava acordada, encostada na parede, firme como um muro baixo.\n\nAden inclinou a cabeça um nada, satisfeito.\n\n— Assim — disse. — Agora o recado anda sem acordar a casa.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor. — Não perguntou o que ele queria. O recado já estava nela, inteiro, com a intenção junto. — Ansgar, o criado, a estrada do Sul. Ouvi.\n\nNão perguntou como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde, ou o Hugo leva, que é filho e entra no gabinete sem bater — disse. — Antes disso ele dorme, e o recado não foge. Se a casa acordar agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?\n\n1. — Só isso. Vá descansar um pouco antes do sino. Otto pode ficar na porta.\n2. — Fique. Sente-se. Ainda falta um pouco para o sino, e eu não quero dormir sozinho com isso na cabeça.\n3. — Quando o criado chegar, quero você e o Otto na ponte. Ninguém pergunta por escrivão nesta estrada sem eu saber.\n4. — Diga também ao visconde que o Bastien não deve sair do lugar onde está, nem para a janela.\n5. — Você não pergunta mais como eu sei. Quero saber por quê.\n6. Outra ação (descreva)",
   "revision_after": 177,
   "clock_after": {
     "absolute_day": 162024,
@@ -187,5 +187,39 @@
     "memory": []
   },
   "applied_at": "2026-10-25T20:42:32+00:00",
-  "seal": "79ed73a85e3ed7f6b016d9a67034b76927bd46498bb82dfbc99b7b869bb796bf"
+  "seal": "b833d6442989c3f00fc6f7b53ded2f3a4d9676abdfa7c2fd3e80484fc12e71b7",
+  "amended": [
+    {
+      "turn": "T000183",
+      "field": "narrative",
+      "old": "Dante pensou nos três que carregavam o seu sangue, dormindo em algum lugar daquele Solar.\n\n— Dá para mandar o recado pelo sangue? Que eles avisem o visconde, em meu nome.\n\nAden sorriu sem abrir os olhos.\n\n— O sangue que você deu cura, ensina e cresce. Palavra ele não leva. — Virou o rosto para a porta. — Mas a que guarda a sua porta está acordada. Ela sempre está.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\nDante sentiu pelo fluxo de mana o que já sabia: uma alma do outro lado da porta, de pé, encostada na parede, firme como um muro baixo.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor.\n\nDante contou-lhe o que precisava: que Ansgar, em Wishiru, mandara um criado descer a estrada do Sul perguntando por Bastien; que o homem chegaria em dias; que o visconde precisava saber, em nome dele.\n\nMila ouviu de pé, sem perguntar como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde — disse. — Antes disso ele dorme, e o recado não foge. Se eu acordar a casa agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?",
+      "new": "Aden ficou de olhos fechados, virado para o Norte, como quem ainda escuta a estrada.\n\nDante não chamou ninguém em voz alta. Fechou os olhos também e mandou pelo sangue, ao mesmo tempo, para os três que carregavam um pedaço dele, espalhados pelo Solar adormecido, a voz calma do Rei:\n\n*Ansgar mandou um criado descer a estrada do Sul perguntando pelo Bastien. Chega em dias. Avisem o visconde, em meu nome.*\n\nAs respostas não vieram em palavras. Vieram como vem o sangue de volta ao coração. Da ala de Hugo, um despertar pesado e logo firme, de homem que dorme de espada ao lado da cama. Do quarto pequeno junto à escada, onde Otto dormia, um sobressalto e depois uma vontade de vento, de pôr as botas. E de muito perto, do outro lado da porta, nenhum sobressalto: só uma atenção que já estava acordada, encostada na parede, firme como um muro baixo.\n\nAden inclinou a cabeça um nada, satisfeito.\n\n— Assim — disse. — Agora o recado anda sem acordar a casa.\n\nTrês sinos, cada vez mais longe, e o canto da janela ficou vazio.\n\n— Mila.\n\nA porta se abriu antes de o nome terminar. Ela entrou com a lanterna baixa, a cicatriz da sobrancelha esquerda pegando a luz, e fechou a porta atrás de si sem que ele precisasse pedir. Correu os olhos pelo quarto inteiro, a janela, os cantos, a cama, como fazia em qualquer lugar onde ele estivesse, e só então olhou para ele. Se ainda havia algum vermelho da noite anterior no pescoço dela, a lanterna não deixou ver.\n\n— Senhor. — Não perguntou o que ele queria. O recado já estava nela, inteiro, com a intenção junto. — Ansgar, o criado, a estrada do Sul. Ouvi.\n\nNão perguntou como ele sabia. Não perguntava mais.\n\n— No primeiro sino eu levo ao visconde, ou o Hugo leva, que é filho e entra no gabinete sem bater — disse. — Antes disso ele dorme, e o recado não foge. Se a casa acordar agora, a viscondessa vai querer saber por quê.\n\nPousou a lanterna na mesa ao lado da porta. Não saiu. Ficou ali, os braços cruzados, esperando, no meio do quarto escuro onde só ele sabia que, até um minuto antes, havia um rei.\n\n— Mais alguma coisa, senhor?",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano",
+      "seal_was": "79ed73a85e3ed7f6b016d9a67034b76927bd46498bb82dfbc99b7b869bb796bf"
+    },
+    {
+      "turn": "T000183",
+      "field": "npc_decisions[0].decision",
+      "old": "responde que o sangue não leva palavras e aponta Mila à porta",
+      "new": "ouve o filho mandar o recado pelo sangue aos três portadores e aprova",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano",
+      "seal_was": "fcc5383efb6a0fafdc53e86b575c9366cae61ecdd9262bbd6305931e72eac204"
+    },
+    {
+      "turn": "T000183",
+      "field": "npc_decisions[1].decision",
+      "old": "ouve o recado sem perguntar",
+      "new": "chega já com o recado recebido pelo sangue, sem perguntar como ele sabe",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano",
+      "seal_was": "199e9653b92caa195a08bf72834f249ae8179209a182b2e877eb8ce80eeee9ea"
+    },
+    {
+      "turn": "T000183",
+      "field": "events[0].summary",
+      "old": "Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "new": "Aden confirma o caminho do criado; Dante manda pelo sangue a Mila, Otto e Hugo que avisem o visconde em nome dele",
+      "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano",
+      "seal_was": "f867ad2db9cc9904f1c83051eec93677df7c723b319ae3db56047c9d3a0b6bcb"
+    }
+  ]
 }

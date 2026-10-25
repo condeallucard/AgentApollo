@@ -1,0 +1,109 @@
+{
+  "turn": "T000182",
+  "session": "S0005",
+  "base_revision": 177,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 339
+  },
+  "player_input": "Retcon do T000181 com a Fala do Rei (TR0002), aprovado por Daniel",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon aprovado do T000181: o Mestre negou por engano a Fala do Rei (TR0002); Dante manda o recado pelo sangue a Mila, Otto e Hugo para avisarem o visconde, e Mila chega ao quarto já sabendo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado por Daniel (t205): TR0002 Fala do Rei vale; o recado vai pelo sangue aos três portadores; a errata troca o trecho da narração, duas decisões e um resumo de evento do T000181",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Correção (retcon do T000181): o sangue leva palavras, pela Fala do Rei (TR0002); mandei pelo sangue a Mila, Otto e Hugo que avisem o visconde do criado de Ansgar, em meu nome",
+        "about": [
+          "npc_mila",
+          "npc_otto",
+          "npc_hugo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Antes do amanhecer do dia 25, o Rei disse-me pelo sangue: Ansgar mandou um criado descer a estrada do Sul perguntando pelo Bastien, chega em dias; avisar o visconde em nome dele",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien",
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Antes do amanhecer do dia 25, o Rei disse-me pelo sangue: Ansgar mandou um criado descer a estrada do Sul perguntando pelo Bastien, chega em dias; avisar o visconde em nome dele",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien",
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": "",
+  "revision_after": 178,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 339,
+    "label": "K450 Primavera 25, 05:39"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1398",
+      "K1399",
+      "K1400"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T20:49:44+00:00",
+  "seal": "69593c734f2e77d7e6f2db6e3b55cb929eca407ec450827166fa29b5ece1853a"
+}

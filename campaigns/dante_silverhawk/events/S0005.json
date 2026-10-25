@@ -4406,7 +4406,7 @@
     },
     {
       "type": "social",
-      "summary": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+      "summary": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado; Dante manda pelo sangue a Mila, Otto e Hugo que avisem o visconde em nome dele",
       "witnesses": [],
       "actors": [
         "pc_dante",
@@ -4423,7 +4423,15 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000183",
+          "field": "summary",
+          "old": "Antes do amanhecer do dia 25, Dante adivinha que Ansgar mandou alguém procurar Bastien na estrada de Vila Alva; Aden confirma o caminho do criado e diz que o sangue não leva recado",
+          "reason": "Retcon aprovado por Daniel (t205): a TR0002 Fala do Rei permite falar pelo sangue aos portadores do Fragmento; o Mestre negou o poder por engano"
+        }
+      ]
     },
     {
       "type": "social",
