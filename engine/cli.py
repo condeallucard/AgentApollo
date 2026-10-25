@@ -217,8 +217,13 @@ def cmd_check(args) -> int:
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo)
+    pc, present = c.meta.get("player_character"), set(c.load("scene.json", {}).get("present") or [])
+    share = (args.skill in (c.universe.rules("checks").get("shared_reading") or {}).get("skills", []) and args.actor != pc
+             and {args.actor, pc} <= present)
+    res["shared"] = f"👁️ {pc} está na cena: pode ler o mesmo, se o jogador quiser (pergunte ou ponha no menu; rules/checks.json#shared_reading)" \
+        if share else None
     return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("band"), res.get("casual"),
-                                                       res["scale"], res.get("failure")) if x), warnings=_loose(c, args))
+                                                       res["scale"], res.get("failure"), res["shared"]) if x), warnings=_loose(c, args))
 
 
 def cmd_cast(args) -> int:

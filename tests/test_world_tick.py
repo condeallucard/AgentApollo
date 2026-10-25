@@ -333,7 +333,7 @@ class TickTest(SandboxCase):
         limit = int(self.u.rules("narration")["clean_world"]["after_scenes"])
         alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("🌑 Mundo limpo")]  # noqa: E731
         self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present"}}})
-        self.play(state_changes=[op("world", "set", "world/locations/loc_vila.json", "state",
+        self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "world/locations/loc_vila.json", "state",
                                     "Vila de lavradores; no moinho, dois homens servem por dívida impagável ao moleiro")])
         quiet = [self.play(narrative="A vila acorda.") for _ in range(limit)]
         self.assertEqual([bool(alarm(r)) for r in quiet], [False] * (limit - 1) + [True])
@@ -574,7 +574,7 @@ class ScheduledHourTest(SandboxCase):
                             resolution="x")
         tid, _ = turns_mod.new_turn(self.reopen(), "vou ao conselho", "social.talk")
         turns_mod.add_pieces(self.c, ['event social "O conselho da vila se reúne com Ana" --fulfills SCH0009',
-                                      "set resolution 'o conselho'"])
+                                      "set resolution 'o conselho'", "set narrative 'O conselho se reúne.'"])
         res = apply_turn(self.reopen(), tid)
         self.assertEqual((self.sched()["status"], self.sched()["fulfilled_by"]), ("done", res["assigned"]["events"][0]))
         self.play(time={"advance_minutes": DAY})

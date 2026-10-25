@@ -213,6 +213,8 @@ class SandboxCase(unittest.TestCase):
         intent = fields.pop("intent", None)
         turn["intent"] = {**turn["intent"], "type": "explore.search", "summary": "ação de teste", **(intent or {})}
         turn["resolution"] = "ação de teste"  # turno sem nada é TURN_EMPTY; o teste que o quer passa resolution=""
+        if turn["player_input"] and not turn["intent"]["type"].startswith(("meta.", "creation.", "world.")):
+            turn["narrative"] = "Ação de teste."  # turno de jogo sem narração é NARRATIVE_MISSING; o teste que o quer passa narrative=""
         for key, value in fields.items():
             turn[key] = copy.deepcopy(value)
         c.write_now(rel, turn)

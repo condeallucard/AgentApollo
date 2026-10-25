@@ -239,7 +239,7 @@ class TurnBuilderTest(SandboxCase):
             'event social "Ana conta na praça como os lobos fugiram" --witnesses npc_bruno',
             'rumor "A moça da vila espantou os lobos sozinha" --origin loc_vila --about pc_ana --event @0',
             'schedule +3 "O moleiro paga a dívida" --at manhã --location loc_vila --actors npc_bruno --agenda',
-            'schedule 99999 "A feira de outono"',
+            f'schedule {today + 400} "A feira de outono"',
             'thread th_lobos "Os lobos voltam" --nature aventura --hook "a matilha perdeu o vau" --clock 4 --cadence 10',
             "set narrative 'A praça escuta.'",
         ])
@@ -247,7 +247,7 @@ class TurnBuilderTest(SandboxCase):
         c = self.reopen()
         self.assertEqual(c.load("world/rumors.json")["rumors"][-1]["about_event"], res["assigned"]["events"][0])
         sch = c.load("agent_state/world.json")["scheduled"]
-        self.assertEqual([(s["id"], s["day"], s.get("at")) for s in sch[1:]], [("SCH0002", today + 3, "manhã"), ("SCH0003", 99999, None)])
+        self.assertEqual([(s["id"], s["day"], s.get("at")) for s in sch[1:]], [("SCH0002", today + 3, "manhã"), ("SCH0003", today + 400, None)])
         self.assertEqual(sch[1]["event"], {"type": "world", "location": "loc_vila", "actors": ["npc_bruno"]})
         thread = c.load("threads.json")["threads"][-1]
         self.assertEqual(thread["clock"], {"segments": 4, "filled": 0, "cadence_days": 10, "next_tick_day": today + 10})
@@ -341,7 +341,8 @@ class TurnBuilderTest(SandboxCase):
         for sheet in (eva, santa):
             del sheet["stats"]["hp"]
         tid, rel = self.new("conheço Eva e Irene")
-        turns.add_pieces(self.c, [["op", "create", "npc_eva", json.dumps(eva)], ["op", "create", "npc_irene", json.dumps(santa)]])
+        turns.add_pieces(self.c, [["op", "create", "npc_eva", json.dumps(eva)], ["op", "create", "npc_irene", json.dumps(santa)],
+                                  "set narrative 'Eva e Irene chegam.'"])
         values = [op["value"]["stats"]["hp"] for op in self.c.load(rel)["state_changes"]]
         floor = self.u.rules("attributes")["derived"]["hp_max"]["rank_floor"]["santo"]
         self.assertEqual(values, [{"max": 14, "current": 14}, {"max": floor, "current": floor}])
@@ -404,7 +405,7 @@ class GrokT27T38Test(SandboxCase):
     def test_turn_without_any_piece_is_refused(self):
         """Medido: no histórico, só os 2 vazios do Grok (T000027, T000038) e nenhum dos 203 do klein não têm pedaço,
         resolução nem narração."""
-        self.assert_refused("TURN_EMPTY", resolution="")
+        self.assert_refused("TURN_EMPTY", resolution="", narrative="")
         self.play(resolution="Ana espera; nada muda")  # resolução sozinha vale (meta sem mudança de estado)
 
     def test_config_merges_deep(self):
@@ -423,7 +424,7 @@ class GrokT27T38Test(SandboxCase):
         turns.add_pieces(self.c, ['event social "Ana sorri para Bruno" --witnesses npc_bruno',
                                   'know npc_bruno "Ana está nervosa" --about pc_ana --source deduced --confidence medium',
                                   'npc npc_bruno "pergunta se ela está bem" --uses @k0',
-                                  "set resolution 'Bruno repara'"])
+                                  "set resolution 'Bruno repara'", "set narrative 'Bruno repara.'"])
         res = apply_turn(self.reopen(), tid)
         mine = next(i["id"] for i in knowledge_of(self.reopen(), "npc_bruno") if i.get("belief") == "Ana está nervosa")
         self.assertIn(mine, res["assigned"]["knowledge"])
@@ -458,3 +459,144 @@ class GrokT27T38Test(SandboxCase):
             cli.main(["turn", "new", str(self.c.root), "--input", "olho Bruno", "--type", "social.talk"])
         self.assertIn("(npc_bruno), a narração nunca contradiz: sem a mão esquerda · manca da perna direita", out.getvalue())
         self.assertIn("📌", memory.recap_text(memory.recap(self.reopen())))
+
+
+class GrokT111T146Test(SandboxCase):
+    """Achados do Grok Bot (dante_silverhawk T000111–T000146; registro em docs/research/grokbot_dante_t111_t146.md).
+    Decisões do autor (2026-10-24, pop-up): turno de jogo sem narração recusa; viagem pela peça travel; poder novo de dom
+    por regra de mesa ou marco (gm/dice_and_oracle.md, tabela 'Quem age?')."""
+
+    def test_play_turn_needs_its_narrative(self):
+        """T000115/T000132/T000145: o lote recusado deixava no turno só o oráculo, e o apply o selava (o TURN_EMPTY contava o
+        oráculo). Medido: 36 turnos da dante sem narração desde o T000113, 0 dos turnos de jogo aplicados da klein."""
+        oracle_only = {"resolution": "", "narrative": "", "facts": [{"statement": "Há pano branco no solar? → SIM", "by": "oracle", "about": []}]}
+        self.assert_refused("NARRATIVE_MISSING", **oracle_only)
+        self.play(intent={"type": "meta.ledger"}, resolution="ajuste de mesa")  # mesa e tick não narram
+        turns.advance_time(self.c, 60)
+        self.play(narrative="Bruno coça a barba.")
+
+    def test_plain_schedule_number_is_the_day_of_this_season(self):
+        """T000116: 'schedule 14' virou o dia absoluto 14 e venceu no mesmo apply; T000140: o GM somou 162000 + dia (o
+        absoluto do dia 18 é 161999 + 18) e marcou a ceia um dia depois. A saída diz o dia por extenso."""
+        tid, _ = turns.new_turn(self.c, "marco a feira", "social.talk")
+        res = turns.add_pieces(self.c, ['schedule 14 "A feira de Teste" --at manhã'])
+        sch = self.c.load(f"turns/{tid}.json")["state_changes"][-1]["value"]
+        self.assertEqual(sch["day"], self.c.today() + 13)
+        self.assertTrue(any(r.endswith("→ dia 14 da primavera, manhã «A feira de Teste»") for r in res["refs"]), res["refs"])
+        turns.discard_turn(self.c, tid)
+        turns.advance_time(self.c, 2 * 1440)
+        turns.new_turn(self.c, "marco de novo", "social.talk")
+        for past in ("2", str(self.c.today() - 1)):
+            with self.assertRaises(EngineError) as ctx:
+                turns.add_pieces(self.c, [f'schedule {past} "x"'])
+            self.assertIn("já passou", ctx.exception.message)
+
+    def test_builder_lists_k_and_f_refs_from_zero(self):
+        """T000132: a ajuda dizia 'o n-ésimo know' e o GM usou @k1 para o primeiro."""
+        turns.new_turn(self.c, "Bruno e Carla me olham", "social.talk")
+        res = turns.add_pieces(self.c, ['know npc_bruno "Ana está nervosa" --about pc_ana --source deduced',
+                                        'know npc_carla "Ana mente" --about pc_ana --source deduced',
+                                        'fact "o vau seca no verão" --about loc_vila'])
+        self.assertIn("@k1 npc_carla «Ana mente»", res["refs"])
+        self.assertIn("@f0 «o vau seca no verão»", res["refs"])
+
+    def test_who_acts_in_scene_appears_without_mentions(self):
+        """T000113: a bênção de Aden (ator do evento) não contou sem `set mentions`, e PATRON_SILENT/STINGY seguiram."""
+        ev = {"type": "social", "summary": "Bruno acena da porta", "actors": ["npc_bruno"], "location": "loc_vila", "importance": 2}
+        res = self.play(events=[ev], mentions=[])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["last_appearance_turn"], res["turn"])
+        self.play(events=[dict(ev, summary="Bruno vende lã em Ars", offscreen=True, location="loc_ars")], mentions=[])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["last_appearance_turn"], res["turn"])  # fora de cena não aparece
+
+    def test_patron_silence_counts_only_play_turns(self):
+        """T000111–T000112: 'sem bênção há 9 turnos' contava retcon e revisão."""
+        from engine.validate import validate_campaign
+        from support import create
+
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "graca_livre", "intervention": "i"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
+                                 create("gm", "agent_state/npc_patrono.json", {"npc": "npc_patrono", "goals": [], "plan": None, "intentions": [],
+                                                                               "mood": None, "next_initiative": None, "last_decision": None,
+                                                                               "reflections": []})],
+                  mentions=[PC, "npc_patrono"])
+        limit = self.u.rules("origins")["patron"]["silence_warning_turns"]["presente"]
+        for _ in range(limit + 2):
+            self.play(intent={"type": "meta.review"}, resolution="revisão de mesa")
+        codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
+        self.assertFalse({"PATRON_SILENT", "PATRON_STINGY"} & set(codes), codes)
+        for _ in range(limit + 1):
+            self.play()
+        codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
+        self.assertTrue({"PATRON_SILENT", "PATRON_STINGY"} <= set(codes), codes)
+
+    def test_npc_block_shows_age_from_birth(self):
+        """T000117: o GM narrou 24 e 20 anos lidos da aparência; pelo birth eram 23 e 19."""
+        from engine import memory
+
+        self.assertTrue(any("(npc_bruno, 20 anos)" in ln for ln in memory.npc_lines(self.c, [PC, "npc_bruno"])))
+
+    def test_day_turning_without_new_scene_warns(self):
+        """T000119–T000121: a cena ficou na 'noite do dia 13' por dias; o TIME_LABEL_CLOCK só via o rótulo. Medido: klein 1 de 17
+        viradas de dia (o T000226), dante 4 de 16."""
+        res = self.play(time={"advance_minutes": 1440})
+        self.assertIn("SCENE_STALE", [w["code"] for w in res["warnings"]])
+        res = self.play(time={"advance_minutes": 1440}, scene={"time_label": "manhã", "situation": "a praça no terceiro dia"})
+        self.assertNotIn("SCENE_STALE", [w["code"] for w in res["warnings"]])
+
+    def test_applied_event_is_amended_only_by_retcon(self):
+        """T000112: o public_summary "true" do E000180 não tinha caminho (events/ é do engine). /retcon aprovado corrige;
+        o valor antigo fica em amended."""
+        res = self.play(events=[{"type": "social", "summary": "Ana jura na praça", "actors": [PC], "location": "loc_vila",
+                                 "importance": 3, "public_summary": "x"}])
+        eid = res["assigned"]["events"][0]
+        fix = [{"event": eid, "field": "public_summary", "value": "Ana jura vingança na praça", "reason": "resumo público errado"}]
+        self.assert_refused("RETRACT_RETCON_ONLY", event_amend=fix)
+        self.assert_refused("SCHEMA", intent={"type": "meta.retcon"}, event_amend=[dict(fix[0], field="day")])
+        self.assert_refused("REF", intent={"type": "meta.retcon"}, event_amend=[dict(fix[0], event="E999999")])
+        self.play(intent={"type": "meta.retcon"}, event_amend=fix)
+        c = self.reopen()
+        ev = next(e for rel in c.listdir("events") for e in c.load(rel)["events"] if e["id"] == eid)
+        self.assertEqual((ev["public_summary"], ev["amended"][0]["old"]), ("Ana jura vingança na praça", "x"))
+
+    def test_travel_moves_the_party_and_remembers_the_route(self):
+        """T000123–T000129: 4 dias de estrada custaram 5 turnos, 7 fichas movidas à mão e um oráculo para a distância."""
+        tid, _ = turns.new_turn(self.c, "vou à mata com Bruno", "travel.go")
+        turns.add_pieces(self.c, ["travel loc_mata --party npc_bruno --days 2 --hours 3 --mode estrada", "set narrative 'A estrada sobe.'"])
+        apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        self.assertEqual(c.clock["minute"], 480 + 180)  # saiu às 8h, chega às 11h do segundo dia
+        self.assertEqual((c.character(PC)["location"], c.character("npc_bruno")["location"], c.today()), ("loc_mata", "loc_mata", 162002))
+        self.assertEqual(c.location("loc_vila")["routes"], [{"to": "loc_mata", "days": 2, "mode": "estrada"}])
+        self.assertEqual(c.load("scene.json")["location"], "loc_mata")
+        tid, _ = turns.new_turn(c, "volto sozinha", "travel.go")
+        turns.add_pieces(c, ["travel loc_vila", "set narrative 'A volta.'"])  # a rota gravada, no outro sentido
+        apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        self.assertEqual((c.character(PC)["location"], c.character("npc_bruno")["location"], c.today()), ("loc_vila", "loc_mata", 162004))
+        # o dial do PC encurta a estrada dele; com a coluna (--world-pace) o passo é o do mundo (rules/travel.json#pc_travel_dial)
+        self.play(intent={"type": "meta.config"}, config={"travel": "reduzido"}, resolution="ritmo de viagem")
+        for line, day in (("travel loc_mata", 162004), ("travel loc_vila --world-pace", 162006)):
+            tid, _ = turns.new_turn(self.reopen(), line, "travel.go")
+            turns.add_pieces(self.c, [line, "set narrative 'Estrada.'"])
+            apply_turn(self.reopen(), tid)
+            self.assertEqual(self.reopen().today(), day, line)
+        c = self.reopen()
+        turns.new_turn(c, "vou longe", "travel.go")
+        for line, why in (("travel loc_vila", "diferente de onde o PC está"), ("travel loc_mundo_seis_faces", "--days N")):
+            with self.assertRaises(EngineError) as ctx:
+                turns.add_pieces(c, [line])
+            self.assertIn(why, ctx.exception.message)
+
+    def test_check_reminds_that_the_pc_can_read_too(self):
+        """T000142: Mila rolou para ler Ansgar e o PC, ao lado, não teve a chance (rules/checks.json#shared_reading)."""
+        def run(actor):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                cli.main(["check", str(self.c.root), "--actor", actor, "--skill", "intuicao", "--vs", "npc_carla"])
+            return out.getvalue()
+        self.assertIn(f"👁️ {PC} está na cena", run("npc_bruno"))
+        self.assertNotIn("👁️", run(PC))
+        self.assertNotIn("👁️", run("npc_davi"))  # quem rola fora da cena (em Ars) não chama o PC

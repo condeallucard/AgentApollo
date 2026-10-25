@@ -72,7 +72,7 @@ def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
 # achado do Grok Bot (dante T000027, T000038): o apply gravava turno vazio; no histórico, só esses 2 de 242 não têm nada disto
 CONTENT = ("rolls", "casts", "oracle", "npc_decisions", "state_changes", "knowledge_changes", "facts", "rumors", "events",
-           "config", "scene", "menu", "resolution", "narrative")
+           "config", "scene", "menu", "resolution", "narrative", "event_amend")
 
 
 def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
@@ -113,6 +113,13 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
             and not any((turn.get("memory") or {}).values()) and not (intent.get("type") or "").startswith("world."):
         rep.error("TURN_EMPTY", "turno sem nenhum pedaço, resolução nem narração: quase sempre o lote do `turn add` foi recusado "
                                 "(confira a saída dele); monte de novo ou descarte (`turn discard`)")
+    # a resposta ao jogador vive no turno: sem ela a auditoria (🎲, menu, agência) não roda, e o turno de lote recusado passava só
+    # com o oráculo (decisão do autor, 2026-10-24; achado do Grok Bot, dante T000115/T000132/T000145: 36 turnos sem narração);
+    # vale também no turno em branco, para o `turn add` tratá-lo como pendente e não recusar o primeiro lote sem narração
+    if relevant and str(turn.get("player_input") or "").strip() and not turn.get("narrative") \
+            and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
+        rep.error("NARRATIVE_MISSING", "turno de jogo sem a narração que o jogador lê: set narrative --from <arquivo> (o texto inteiro, "
+                                       "com 🎲/⚙️ e o menu) antes do apply; se o lote do `turn add` foi recusado, monte de novo")
 
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
@@ -149,6 +156,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     end_abs = int(clock_after["absolute_day"])
 
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
+    _amend_events(c, turn, rep)
     k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n> (achado do Grok Bot, dante T000029)
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
@@ -160,6 +168,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
     _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
+    stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {})]
+    if end_abs > start_abs and relevant and stale:  # a retomada lê a cena (achado do Grok Bot, dante T000120: 'noite do dia 13' por dias)
+        rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
+                                f"(o recap e a retomada partem dela)")
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
         tick = compute_tick(c, start_abs, end_abs, clock_after)
@@ -186,7 +198,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_menu_tags(c, turn, rep)
     _check_turn_size(c, turn, rep)
 
-    if not rep.ok:
+    # a narração que falta não para aqui: o `turn add` a carrega pendente, e o lote ainda passa pela validação do estado
+    if [e for e in rep.errors if e["code"] != "NARRATIVE_MISSING"]:
         c.discard()
         raise _fail(rep)
 
@@ -222,7 +235,11 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if not post.ok:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
+        post.errors += rep.errors
         raise _fail(post)
+    if not rep.ok:  # só a narração faltava
+        c.discard()
+        raise _fail(rep)
     if dry_run:
         c.discard()
         return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[],
@@ -1690,6 +1707,29 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     return ids
 
 
+def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
+    """Evento aplicado só se corrige por /retcon aprovado (AGENTS.md §4): o campo recebe o valor novo e o antigo fica em
+    ``amended``, como a nota do memory.amend (achado do Grok Bot, dante T000112: o public_summary "true" do E000180 não
+    tinha caminho; o events/ é do engine)."""
+    for i, a in enumerate(turn.get("event_amend") or []):
+        where = f"event_amend[{i}]"
+        if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+            rep.error("RETRACT_RETCON_ONLY", f"{where}: corrigir evento aplicado só em turno meta.retcon (/retcon aprovado)")
+            return
+        if not isinstance(a, dict) or a.get("field") not in ("summary", "public_summary") or "value" not in a or not a.get("reason"):
+            rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"summary|public_summary\", \"value\": \"…\", \"reason\": \"…\"}}")
+            continue
+        rel = next((r for r in c.listdir("events") if any(e.get("id") == a.get("event") for e in c.load(r).get("events", []))), None)
+        if rel is None:
+            rep.error("REF", f"{where}: evento {a.get('event')} não existe")
+            continue
+        data = c.load_copy(rel)
+        ev = next(e for e in data["events"] if e.get("id") == a["event"])
+        ev.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": ev.get(a["field"]), "reason": a["reason"]})
+        ev[a["field"]] = a["value"]
+        c.stage(rel, data)
+
+
 def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
     scene = c.load_copy("scene.json", DEFAULT_SCENE)
     upd = turn.get("scene") or {}
@@ -1932,7 +1972,7 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
             ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
         return
     limit = (rules.get("silence_warning_turns") or {}).get(patron.get("presence"))
-    gap = int(turn["turn"][1:]) - 1 - int(str(state.get("last_blessing_turn") or "T0")[1:] or 0)
+    gap = c.play_gap(state.get("last_blessing_turn"), int(turn["turn"][1:]) - 1)
     if not limit or gap <= int(limit):
         return
     done = state.get("blessing_deferred")
@@ -1949,7 +1989,10 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
 
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
-    for m in turn.get("mentions", []) or []:
+    # quem age ou vê em cena apareceu, com ou sem `set mentions` (achado do Grok Bot, dante T000113: a bênção de Aden não contou)
+    acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])
+             if c.exists(f"agent_state/{w}.json")]
+    for m in dict.fromkeys(list(turn.get("mentions", []) or []) + acted):
         if not c.entity_exists(m):
             rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
             continue

@@ -28,6 +28,7 @@
     "enganacao": {"name": "Enganação", "attribute": "CAR", "verbs": "mentir, blefar, disfarçar a intenção", "arts": [], "against": "pessoa", "social": true, "resists_with": "intuicao"},
     "vontade": {"name": "Vontade", "attribute": "CAR", "verbs": "resistir a medo, pressão de mana, tentação, dor da alma (teste de quem age; a resistência social de NPC é o CAR, forms.social_vs_sheet)", "arts": []}
   },
+  "shared_reading": {"source": "rpg_adaptation (achado do Grok Bot, dante_silverhawk T000142: Mila rolou para ler Ansgar e o PC, ao lado e com motivo, não teve a chance; o jogador pediu para rolar também)", "skills": ["percepcao", "intuicao"], "rule": "NPC em cena rola leitura de quem está ali: o PC presente pode ler o mesmo; o check lembra, o jogador decide (pergunta ou opção do menu) e ninguém rola por ele"},
   "degrees": {
     "source": "rpg_adaptation",
     "note": "Graus de sucesso inspirados no PF2e; o SM só usa sucesso/falha e 'margem 5+' no clash",

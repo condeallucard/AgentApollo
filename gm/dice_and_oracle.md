@@ -133,6 +133,7 @@ escala contra o PC (Justiça Absoluta).
 | "o mercador aceita a proposta?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
 | "a irmã vai junto à corte?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
 | "a irmã está em casa?" | onde o NPC está, rotina fora de cena | oráculo |
+| "o dom deixa o PC falar na mente deles?" | poder que a ficha não tem | regra de mesa com o jogador ou marco, nunca dado |
 | "o PC chega antes do anoitecer?" | regra que calcula | `rules/travel.json`, relógio |
 | "há carvão no quarto?" | detalhe banal do lugar | o GM decide pelo óbvio, sem dado |
 
@@ -145,10 +146,8 @@ escala contra o PC (Justiça Absoluta).
   existem; o oráculo diz só qual ou como (`ORACLE_CERTAIN`). O específico
   ou o que dá vantagem ao PC vai como `provavel`.
 - O engine recusa sem gastar dado a escolha de personagem registrado
-  (`ORACLE_IS_CHOICE`) e a tentativa ou decisão (`ORACLE_IS_CHECK`; o
-  reflexivo de lugar, "se encontram", é fato). As listas de
-  `rules/checks.json#oracle` são rede, não a regra: grupo sem nome e o que
-  está em `#oracle.known_gaps` escapam, e vale a tabela.
+  (`ORACLE_IS_CHOICE`) e a tentativa ou decisão (`ORACLE_IS_CHECK`); as
+  listas de `rules/checks.json#oracle` são rede: vale a tabela.
 
 ### 2. Investigação em duas partes
 
