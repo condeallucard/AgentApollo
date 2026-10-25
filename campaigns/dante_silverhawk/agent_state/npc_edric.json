@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Proteger o contrato selado",
+    "Ver o ritual de Hugo com os próprios olhos",
     "Partir amanhã ao primeiro sino",
-    "Saber como o herdeiro vê através das paredes"
+    "Decidir sobre a porta longe de Wishiru"
   ],
-  "mood": "firme, desconfiado do filho",
+  "mood": "desconfiado, atento, sem recusar",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Pesa um instante. Não toca no menino: pajem do castelão agarrado por nós vira queixa à mesa dos Eurus antes da ceia, e o contrato ainda cheira a cera. Que o menino veja o que convém: Bastien sai da carroça pela porta da cozinha para o quarto dos fundos; a lona fica aberta, a carroça vazia. Sair hoje é fuga e fuga é confissão; partimos amanhã ao primeiro sino. Depois pergunta ao herdeiro, baixo: e como sabes onde ele está daqui?",
+    "turn": "T000152",
+    "decision": "Não responde de pronto; passa o polegar no sinete. Diz que não perguntou de portas, perguntou como o filho sabe onde está o menino. Mas aceita: esta noite estará no quarto, não para sangrar, para ver o que o filho faz ao primogênito; o resto, se houver, longe dali. À noite entra primeiro e fica de pé na janela, braços cruzados, sem participar",
     "uses_knowledge": [
-      "K1183"
+      "K1192"
     ]
   },
   "reflections": [
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000143",
+  "last_appearance_turn": "T000152",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

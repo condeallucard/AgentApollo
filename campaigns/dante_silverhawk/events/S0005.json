@@ -3519,6 +3519,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na estalagem, Dante abre ao pai a porta do branco; Edric não diz sim nem não, mas estará no quarto à noite para ver; Dante aceita Hugo de guarda nos fundos e sobe; à tarde o pajem dos Eurus vê a carroça vazia e sobe para o castelo; à noite Hugo e Edric vêm ao quarto de Dante e Hugo diz que aceita o Rei e pergunta o que vira",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000211",
+      "turn": "T000152",
+      "day": 162018,
+      "minute": 1171,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

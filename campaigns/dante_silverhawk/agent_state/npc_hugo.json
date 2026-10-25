@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar o quarto dos fundos à tarde",
-    "Pensar até a noite se aceita o Rei"
+    "Sangrar esta noite e aceitar o Rei",
+    "Saber antes do corte o que vira"
   ],
-  "mood": "sério",
+  "mood": "decidido, contido",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Desencosta do batente: se é para o menino ver carroça vazia, eu fico de gibão na porta do quarto dos fundos esta tarde, que filho de visconde vigiando quarto não é coisa que pajem estranhe. Olha o irmão de lado, sem perguntar nada",
+    "turn": "T000152",
+    "decision": "Guarda o corredor dos fundos a tarde toda, espada nos joelhos, sem falar com ninguém. À noite deixa a espada com Otto, sobe de mangas arregaçadas, fecha a porta e diz: pensei a tarde toda, aceito, aceito o Rei; só quer ouvir do irmão, antes do corte, o que ele vira depois",
     "uses_knowledge": [
-      "K1184"
+      "K1193"
     ]
   },
   "reflections": [
@@ -43,7 +43,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000143",
+  "last_appearance_turn": "T000152",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

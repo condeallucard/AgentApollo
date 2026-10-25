@@ -10,22 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Reparar a falha",
-    "Guardar a carroça e Bastien"
+    "Vigiar o portão",
+    "Guardar a espada de Hugo esta noite"
   ],
-  "mood": "envergonhado",
+  "mood": "atento",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Diante do Rei, cabeça baixa, conta sem desculpa: virou-se para um carroceiro, o menino já baixava a lona, viu o homem encapuzado e não a cara, fugiu pela rua dos curtidores; não largou a carroça para correr atrás. Pede para ser punido se o Rei achar justo",
+    "turn": "T000152",
+    "decision": "Escova os cavalos no pátio e vigia o portão; vê o pajem olhar a carroça vazia e subir para o castelo; não faz nada, só conta a Mila",
     "uses_knowledge": [
-      "K1157"
+      "K1194"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000140",
+  "last_appearance_turn": "T000152",
   "static_decisions": 0
 }

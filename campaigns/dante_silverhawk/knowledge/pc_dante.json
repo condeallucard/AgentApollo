@@ -5453,6 +5453,48 @@
         "day": 162018,
         "turn": "T000150"
       }
+    },
+    {
+      "belief": "Na estalagem, Dante abre ao pai a porta do branco; Edric não diz sim nem não, mas estará no quarto à noite para ver; Dante aceita Hugo de guarda nos fundos e sobe; à tarde o pajem dos Eurus vê a carroça vazia e sobe para o castelo; à noite Hugo e Edric vêm ao quarto de Dante e Hugo diz que aceita o Rei e pergunta o que vira",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000211",
+      "confidence": "high",
+      "id": "K1186",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Pela ligação do sangue, Mila mandou que o pajem dos Eurus viu a carroça vazia e foi embora rumo ao castelo",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mila",
+      "secret": true,
+      "id": "K1196",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000152"
+      }
     }
   ]
 }

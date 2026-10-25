@@ -2380,6 +2380,48 @@
         "day": 162018,
         "turn": "T000150"
       }
+    },
+    {
+      "belief": "Na estalagem, Dante abre ao pai a porta do branco; Edric não diz sim nem não, mas estará no quarto à noite para ver; Dante aceita Hugo de guarda nos fundos e sobe; à tarde o pajem dos Eurus vê a carroça vazia e sobe para o castelo; à noite Hugo e Edric vêm ao quarto de Dante e Hugo diz que aceita o Rei e pergunta o que vira",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000211",
+      "confidence": "high",
+      "id": "K1187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "O herdeiro disse que esta noite Hugo vai saber o que ele é, e que, se eu quiser, a porta é a mesma para mim",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1192",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000152"
+      }
     }
   ]
 }

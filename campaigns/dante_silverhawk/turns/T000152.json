@@ -1,0 +1,248 @@
+{
+  "turn": "T000152",
+  "session": "S0005",
+  "base_revision": 147,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 716
+  },
+  "player_input": "Abrir também ao pai: — Hoje à noite o Hugo vai saber. Se o senhor quiser, a porta é a mesma. Responder a Hugo e ir para o quarto.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante abre também ao pai a porta do branco (hoje à noite Hugo vai saber; se o pai quiser, a porta é a mesma), aceita Hugo de guarda no quarto dos fundos e sobe para o quarto; a tarde passa até a noite, quando Hugo e Edric vêm ao quarto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Edric, Hugo, Otto e Mila decidem pelos quereres; o pajem vendo a carroça vazia à luz do dia não pede teste",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Não responde de pronto; passa o polegar no sinete. Diz que não perguntou de portas, perguntou como o filho sabe onde está o menino. Mas aceita: esta noite estará no quarto, não para sangrar, para ver o que o filho faz ao primogênito; o resto, se houver, longe dali. À noite entra primeiro e fica de pé na janela, braços cruzados, sem participar",
+      "uses_knowledge": [
+        "K1192"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não diz sim nem não à porta; não sangra esta noite",
+      "agent_state": {
+        "mood": "desconfiado, atento, sem recusar",
+        "intentions": [
+          "Ver o ritual de Hugo com os próprios olhos",
+          "Partir amanhã ao primeiro sino",
+          "Decidir sobre a porta longe de Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Guarda o corredor dos fundos a tarde toda, espada nos joelhos, sem falar com ninguém. À noite deixa a espada com Otto, sobe de mangas arregaçadas, fecha a porta e diz: pensei a tarde toda, aceito, aceito o Rei; só quer ouvir do irmão, antes do corte, o que ele vira depois",
+      "uses_knowledge": [
+        "K1193"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "decidido, contido",
+        "intentions": [
+          "Sangrar esta noite e aceitar o Rei",
+          "Saber antes do corte o que vira"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Escova os cavalos no pátio e vigia o portão; vê o pajem olhar a carroça vazia e subir para o castelo; não faz nada, só conta a Mila",
+      "uses_knowledge": [
+        "K1194"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Vigiar o portão",
+          "Guardar a espada de Hugo esta noite"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica de vigília calma no pátio; manda ao Rei pelo sangue, sem palavras, que o menino viu e foi",
+      "uses_knowledge": [
+        "K1195"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "vigilante, calma",
+        "intentions": [
+          "Guardar o Rei",
+          "Estar perto no ritual de Hugo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O herdeiro disse que esta noite Hugo vai saber o que ele é, e que, se eu quiser, a porta é a mesma para mim",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me aceitou de guarda na porta do quarto dos fundos esta tarde",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Pouco depois do terceiro sino da tarde, o pajem dos Eurus olhou demorado a carroça vazia de lona aberta e subiu a rua rápido na direção do castelo",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Otto me contou que o pajem dos Eurus viu a carroça vazia e subiu para o castelo; mandei isso ao Rei pelo sangue",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pela ligação do sangue, Mila mandou que o pajem dos Eurus viu a carroça vazia e foi embora rumo ao castelo",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na estalagem, Dante abre ao pai a porta do branco; Edric não diz sim nem não, mas estará no quarto à noite para ver; Dante aceita Hugo de guarda nos fundos e sobe; à tarde o pajem dos Eurus vê a carroça vazia e sobe para o castelo; à noite Hugo e Edric vêm ao quarto de Dante e Hugo diz que aceita o Rei e pergunta o que vira",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_hugo",
+        "npc_otto",
+        "npc_mila",
+        "npc_bastien"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 455
+  },
+  "scene": {
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, começo da noite do dia 19: Hugo, de mangas arregaçadas e sem espada, aceita o Rei e pede para saber o que vira antes do corte; Edric de pé na janela para assistir; o pajem viu a carroça vazia e subiu para o castelo à tarde; partida amanhã ao primeiro sino",
+    "last_image": "Hugo diante do irmão, mangas arregaçadas, esperando a resposta antes do corte; Edric imóvel na janela"
+  },
+  "menu": {
+    "options": [
+      "Responder a Hugo com a verdade inteira antes do corte: o que é o Fragmento, o branco, o Echt e o que muda nele.",
+      "Responder curto e cortar: — Você vira meu. E eu viro teu. O resto o sangue te ensina esta noite.",
+      "Pedir que Mila e Otto subam, para Hugo ver de perto o que são os brancos antes de sangrar.",
+      "Falar primeiro com o pai, já que ele está ali: perguntar se ele quer ouvir a resposta ou sair do quarto.",
+      "Contar antes o que Mila mandou pelo sangue: o pajem viu a carroça vazia e subiu para o castelo."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desviou os olhos do pai. A luz do meio-dia entrava enviesada pelo portão da Estalagem da Porta do Sul e batia no rosto dele de um jeito que fazia a moça do balcão, do outro lado do pátio, esquecer a caneca que enxugava: os traços limpos demais para um rapaz de estrada, os olhos claros e quietos de quem já sabe a resposta antes da pergunta. Edric conhecia aquele rosto desde o berço e, ainda assim, por um instante, pareceu olhar para um estranho.\n\n— Hoje à noite o Hugo vai saber — disse Dante, baixo, só para o pai. — Se o senhor quiser, a porta é a mesma.\n\nO visconde não respondeu logo. Passou o polegar pelo anel de sinete, um gesto velho de quem pesa contratos, e olhou primeiro para Hugo encostado no batente, depois para a carroça com a lona aberta, depois de novo para o filho mais novo.\n\n— Não te perguntei de portas — disse por fim. — Perguntei como sabes onde está um menino que nenhum de nós vê. — Soltou o ar pelo nariz. — Mas está bem. Esta noite eu estarei no quarto. Não para sangrar. Para ver o que fazes ao meu filho mais velho. O resto, se houver resto, falamos longe daqui.\n\nEra um homem que não dizia sim, mas também não tinha dito não.\n\nDante virou-se para o irmão. Hugo já tinha desencostado do batente, a mão no cinto, esperando.\n\n— Fica com a porta dos fundos, irmão — disse Dante. — Ninguém estranha um Silverhawk de guarda. É isso mesmo.\n\nHugo fez que sim com o queixo, uma vez, sério, e foi atrás de Bastien pela porta da cozinha. O escriba passou encolhido, de capuz baixo, e Dante ouviu, dois corredores adiante, o estalo da tranca correndo por dentro.\n\nDante subiu para o quarto.\n\n⚙️ A tarde passa (≈7 horas, até o começo da noite do dia 19). Nada pede o Dante até o anoitecer.\n\nA tarde em Wishiru se arrastou quente e cheia de moscas. Do pátio vinha o barulho de Otto escovando os cavalos com mais cuidado do que precisavam, e, de vez em quando, a voz de Mila respondendo baixo a alguma coisa. Pela ligação do sangue chegava a Dante, sem palavras, o que ela sentia: atenção, uma vigília calma, nenhum medo.\n\nPouco depois do terceiro sino da tarde, Otto viu o menino de libré verde sair de trás das pilhas de couro da rua dos curtidores. O pajem atravessou a rua devagar, como quem não quer nada, parou diante do portão da estalagem e olhou demorado para a carroça: a lona aberta, a caixa vazia, palha e mais nada. Ficou ali o tempo de contar até dez. Depois foi embora, não correndo, mas rápido, subindo a rua na direção do castelo. Otto não fez nada. Só contou a Mila, e Mila deixou a notícia descer pelo sangue até o quarto de cima como uma pedra caindo n'água: o menino viu e foi.\n\nNo corredor dos fundos, Hugo passou a tarde inteira sentado num banco contra a parede, a espada atravessada nos joelhos. Não falou com ninguém. Quando a criada trouxe pão, ele comeu sem tirar os olhos da porta trancada.\n\nA noite caiu cedo, com cheiro de fumaça de cozinha. Acenderam as candeias do pátio. E, quando o sino da ceia já tinha tocado e se calado, bateram à porta do quarto de Dante.\n\nEram dois. Edric entrou primeiro, sem pedir licença, e foi ficar de pé junto à janela, os braços cruzados, longe da cama e da mesa, como quem veio assistir e não participar. Hugo entrou atrás. Tinha deixado a espada com Otto lá embaixo e vinha de mãos vazias, as mangas do gibão já arregaçadas até o cotovelo.\n\nFechou a porta. Olhou para a faca na cintura do irmão, depois para o rosto dele.\n\n— Pensei a tarde toda — disse Hugo. — Aceito. Aceito o Rei. — A voz não tremeu, mas ele engoliu em seco antes de continuar. — Só quero ouvir de ti, antes do corte, o que é que eu viro depois.\n\nEdric, na janela, não disse nada. Mas também não desviou os olhos.\n\n1. Responder a Hugo com a verdade inteira antes do corte: o que é o Fragmento, o branco, o Echt e o que muda nele.\n2. Responder curto e cortar: — Você vira meu. E eu viro teu. O resto o sangue te ensina esta noite.\n3. Pedir que Mila e Otto subam, para Hugo ver de perto o que são os brancos antes de sangrar.\n4. Falar primeiro com o pai, já que ele está ali: perguntar se ele quer ouvir a resposta ou sair do quarto.\n5. Contar antes o que Mila mandou pelo sangue: o pajem viu a carroça vazia e subiu para o castelo.\n6. Outra ação (descreva)",
+  "revision_after": 148,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1171,
+    "label": "K450 Primavera 19, 19:31"
+  },
+  "assigned": {
+    "events": [
+      "E000211"
+    ],
+    "knowledge": [
+      "K1186",
+      "K1187",
+      "K1188",
+      "K1189",
+      "K1190",
+      "K1191",
+      "K1192",
+      "K1193",
+      "K1194",
+      "K1195",
+      "K1196"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T03:08:05+00:00",
+  "seal": "f90f575d6b9127458ce7c0ac2333c7c6f8f0e07968756c0d5f6a37a6cff2d001"
+}

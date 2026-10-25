@@ -345,10 +345,10 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 4,
   "turns_since_theme": {
-    "slavery": 1,
+    "slavery": 2,
     "violence": 0,
-    "tragedy": 1
+    "tragedy": 2
   }
 }
