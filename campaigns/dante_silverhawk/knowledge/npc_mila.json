@@ -2224,6 +2224,50 @@
         "day": 162023,
         "turn": "T000167"
       }
+    },
+    {
+      "belief": "Treino especial no pátio: Hugo, Mila e Otto contra Dante por três horas; nenhum o toca; Clara e Leon assistem da galeria; Clara desce e diz que ele estava a segurar-se",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K1334",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Treino da tarde no pátio: os três contra o Rei, com o pó de Otto e Hugo de isca; ninguém o tocou; meu golpe pelo flanco passou um dedo ao lado; o muro fecha melhor quando não penso nele",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1342",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
     }
   ]
 }

@@ -1,0 +1,399 @@
+{
+  "turn": "T000173",
+  "session": "S0005",
+  "base_revision": 168,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 454
+  },
+  "player_input": "Então além de ter olhos verdes e se arrumar de forma linda, você ainda repara em tudo? É ótimo saber isso de quem vai dividir a casa comigo. Vou treinar à tarde com os 3, você pode ver. Pelo sangue a Hugo: a mãe provavelmente vai perguntar o que ele vê de mim, e ele pode dizer; à tarde treino com os 3 ao mesmo tempo. Ir treinar: treino especial dos 3 contra Dante.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "No desjejum, Dante elogia Clara (olhos verdes, arruma-se lindamente e repara em tudo) e convida-a a ver o treino da tarde; pelo sangue avisa Hugo de que a mãe vai perguntar o que ele vê dele e que pode dizer, e que à tarde treina com os três. Greta ouve Hugo ao meio-dia; Edric dá aos anciãos os salteadores e a estrada limpa. À tarde, treino especial dos três contra Dante: nenhum o toca; Clara assiste da galeria e desce para dizer que ele estava a segurar-se"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+6",
+      "mode": "dis",
+      "dice": [
+        8,
+        10
+      ],
+      "kept": 8,
+      "modifier": 6,
+      "total": 14,
+      "source": "engine",
+      "purpose": "ataque em pc_dante",
+      "actor": "npc_mila",
+      "log_id": "D000055",
+      "dc": 22,
+      "dc_basis": "CA de pc_dante (ficha)",
+      "margin": -8,
+      "degree": "failure",
+      "attack": true,
+      "provenance": "FOR 14 → mod +2 (ficha npc_mila) · espada=avancado → +4 (rules/ranks.json#attack_bonus) · dano 1 + mod +2 + escola deus_espada +2 (rules/combat.json) · CA 22 de pc_dante (ficha) · escala: avancado vs rei → disadvantage",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Escala: Hugo (Intermediário) contra Rei é narrado; Mila 14 contra CA 22, falha (desvantagem pela escala). Treino em cena de ~3 h somado",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Não cora; responde que ele diz o que pensa diante de testemunhas; aceita ver o treino; assiste da galeria e desce ao pátio para dizer que ele estava a segurar-se o tempo todo",
+      "uses_knowledge": [
+        "K1338",
+        "K1339",
+        "K0223"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "impressionada, controlada",
+        "intentions": [
+          "Saber quem é o terceiro filho por trás do rosto bonito",
+          "Saber quanto ele segura",
+          "Um casamento que seja sociedade e não compra"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Engasga-se com o pão; ao meio-dia conta à mãe o que vê de Dante sem mentir; à tarde ataca de frente como isca, com a espada de treino",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "dorido, em paz",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Aprender o Blut Vene de verdade",
+          "Cuidar da ponte"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Sai do gabinete antes do meio-dia e vai direto a Hugo perguntar o que ele vê de Dante",
+      "uses_knowledge": [
+        "K1341",
+        "K1269"
+      ],
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "abalada",
+        "intentions": [
+          "Pensar no que Hugo lhe contou",
+          "Que Hugo herde sem disputa"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Combina o plano com Hugo e Otto e ataca pelo flanco esquerdo coberta pelo pó",
+      "uses_knowledge": [
+        "K1342"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "ofegante, satisfeita",
+        "intentions": [
+          "Guardar o Rei",
+          "Fechar o muro sem pensar"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Abre o combate com uma rajada de pó contra os olhos de Dante; prepara a segunda e é morto de mentira",
+      "uses_knowledge": [
+        "K1343"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "esgotado",
+        "intentions": [
+          "Soltar o vento sem medo"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino em cena: tarde do dia 24, três contra Dante, rajadas de pó (~3 h)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino em cena: tarde do dia 24, três contra Dante, muro e Blut Vene (~3 h)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino em cena: tarde do dia 24, três contra Dante, Blut Vene contra a palma do irmão (~3 h)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "ensino:npc_hugo,npc_mila,npc_otto — luta com os alunos, ~3 h × 1"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "No desjejum, Dante disse diante de Hugo e Leon que eu, além de olhos verdes e de me arrumar lindamente, reparo em tudo, e que é ótimo saber isso de quem vai dividir a casa com ele; convidou-me a ver o treino da tarde",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "No pátio, à tarde, vi Dante, de mãos vazias, enfrentar Hugo, Mila e Otto ao mesmo tempo por três horas: parou a espada de Hugo com a palma, desviou Mila por um dedo, apareceu diante de Otto sem passo; nenhum o tocou e ele não se despenteou; estava a segurar-se o tempo todo",
+        "about": [
+          "pc_dante",
+          "npc_hugo",
+          "npc_mila",
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Pelo sangue, o Rei me disse que minha mãe vai perguntar o que vejo dele e que posso dizer; e que à tarde treina conosco três ao mesmo tempo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Ao meio-dia Hugo me contou o que vê de Dante, sem mentir",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Treino da tarde no pátio: os três contra o Rei, com o pó de Otto e Hugo de isca; ninguém o tocou; meu golpe pelo flanco passou um dedo ao lado; o muro fecha melhor quando não penso nele",
+        "about": [
+          "pc_dante",
+          "npc_hugo",
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Treino da tarde no pátio: os três contra o Rei; meu pó não o cegou; ele apareceu diante de mim sem passo e disse 'morto'; o vento obedece a quem não tem medo de o soltar",
+        "about": [
+          "pc_dante",
+          "npc_hugo",
+          "npc_mila"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Vi da galeria, atrás de uma coluna, Dante enfrentar Hugo, Mila e Otto juntos por três horas sem ser tocado; Clara desceu ao pátio para falar com ele",
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante elogia Clara diante de Hugo e Leon e convida-a a ver o treino; pelo sangue avisa Hugo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia Greta sai do gabinete e ouve de Hugo o que ele vê de Dante; à tarde Edric dá aos anciãos os salteadores a trabalhar e a estrada limpa, e mais nada",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    },
+    {
+      "type": "training",
+      "summary": "Treino especial no pátio: Hugo, Mila e Otto contra Dante por três horas; nenhum o toca; Clara e Leon assistem da galeria; Clara desce e diz que ele estava a segurar-se",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 660
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto",
+      "npc_leon"
+    ],
+    "time_label": "Primavera 24, pôr do sol",
+    "situation": "Pátio de treino do Solar ao pôr do sol do dia 24: os três sentados no chão, cobertos de pó; Clara desceu da galeria e está a dois passos de Dante; Leon junto à coluna; Aden parte esta noite para vigiar Ansgar em Wishiru",
+    "last_image": "Clara diante de Dante no pátio vermelho de sol: 'O senhor estava a segurar-se. O tempo todo.'"
+  },
+  "menu": {
+    "options": [
+      "— Sempre, senhora. Se eu soltasse, não haveria pátio.",
+      "— Estava. É assim que se ensina: deixa-se o outro chegar um dedo mais perto de cada vez.",
+      "— A senhora repara mesmo em tudo. O que mais viu?",
+      "Oferecer-lhe o braço e acompanhá-la de volta à casa, perguntando o que achou dos três.",
+      "— E a senhora, segura-se em quê?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante sentou-se na cadeira que ela tinha guardado. Tão de perto, a diferença de altura obrigava-o a inclinar um pouco a cabeça, e o cabelo loiro claro deslizou-lhe pelo ombro do casaco branco.\n\n— Então, além de ter olhos verdes e de se arrumar de forma tão bonita, a senhora ainda repara em tudo? — disse, sem baixar a voz. — É ótimo saber isso de quem vai dividir a casa comigo.\n\nDo outro lado da mesa, Leon deixou cair o caderno de contas. Hugo enfiou um pedaço de pão inteiro na boca para não ter de dizer nada.\n\nClara não corou. Pousou a chávena no pires, sem um som.\n\n— Reparo — disse. — E o senhor diz o que pensa diante de testemunhas. Também é bom saber. — Os olhos verdes desceram ao casaco branco e voltaram a subir. — Hoje não treinou.\n\n— Treino à tarde, com os três — respondeu Dante. — A senhora pode ver.\n\n— Verei.\n\nEnquanto ela servia o chá a si mesma, Dante mandou pelo sangue, para o irmão que mastigava do outro lado da mesa:\n\n*A tua mãe provavelmente vai te perguntar o que vês de mim. Podes dizer. E à tarde treino com vocês três ao mesmo tempo.*\n\nHugo engasgou-se com o pão. Leon bateu-lhe nas costas sem perceber porquê. O que veio pelo sangue foi uma mistura de alívio e de um medo muito específico: o de quem acaba de ouvir que vai apanhar de três lados.\n\nA manhã passou. Greta saiu do gabinete pouco antes do sino do meio-dia e foi direto para a ala de Hugo, e Hugo, pela primeira vez na vida, contou à mãe uma coisa que ela não sabia sem precisar de mentir. Dante sentiu através do sangue o momento exato: um aperto, um fôlego, e depois aquela coisa quente outra vez, de quem não caiu. À tarde, Edric recebeu os anciãos no salão de porta fechada e deu-lhes os salteadores a trabalhar na pedra e a estrada limpa, e mais nada.\n\nQuando o sol desceu para a altura dos telhados, o pátio de treino estava varrido. Clara Goldhart estava na galeria, de pé junto ao parapeito, com o vestido verde-musgo e as mãos juntas à frente. Ao lado dela, meio escondido atrás de uma coluna, Leon tinha arranjado uma desculpa para trazer o caderno.\n\nNo meio do pátio, Dante estava sozinho, de mãos vazias.\n\nDo outro lado estavam os três. Hugo, de camisa, com uma espada de treino de madeira pesada. Mila, de trança ruiva presa alta, também com madeira, mais curta, do comprimento da espada dela. Otto, pequeno e ruivo, sem espada nenhuma, com os dedos a mexer-se no ar como quem já sente o vento antes de ele vir.\n\n— Os três ao mesmo tempo — disse Dante. — Sem pressa. Quero ver o que vocês fazem juntos.\n\nEles tinham combinado alguma coisa, e via-se. Otto abriu as mãos, e uma rajada baixa varreu o pátio, levantou o pó entre as pedras e jogou-o num véu castanho contra os olhos de Dante. Hugo atacou de frente, pela fumaça, com um golpe largo e honesto, de quem se oferece de isca. Mila não estava onde devia estar. Tinha corrido pela esquerda, colada à parede, contando com o pó e com o irmão.\n\nDante não fechou os olhos. Por um instante a íris partiu-se em duas, com o anel avermelhado, e o pó deixou de importar.\n\n⚖️ Hugo, de espada Intermediário, contra Dante, de Rei: são três ranks ou mais de distância. O golpe não chega, e isso é narrado, sem dado.\n\nA espada de Hugo bateu na palma aberta de Dante e parou ali, como se tivesse acertado um muro de pedra. O Blut Vene acendeu-se azul na pele e apagou-se. Dante fechou os dedos à volta da madeira e não a largou.\n\nFoi nesse momento que Mila saiu do pó pela esquerda. O plano era bom: o golpe vinha no flanco aberto, com a mão direita dele presa à espada de Hugo.\n\n🗡️ Mila ataca Dante com a espada de treino, com desvantagem pela escala (Avançado contra Rei): 1d20+6 = 14 contra CA 22. Falha.\n\nO ombro de Dante saiu da frente da madeira de Mila por um dedo de largura, sem pressa, como se ele já estivesse ali antes de o golpe ser pensado. A espada dela cortou o ar onde ele tinha estado. Dante puxou a madeira de Hugo, que ainda segurava, e o irmão mais velho, que não a largou, veio junto e foi parar em cima de Mila. Os dois caíram embolados nas pedras.\n\nOtto tinha a segunda rajada pronta. Quando a soltou, Dante já estava diante dele. Não houve passo, foi Hirenkyaku, e o rapaz só viu o branco do casaco aparecer onde antes estava o pó. Dante pousou dois dedos na testa dele, sem força nenhuma.\n\n— Morto — disse, com suavidade.\n\nO vento de Otto desfez-se num assobio.\n\nDurante as três horas seguintes, ele repetiu aquilo vezes sem conta, até o sol ficar vermelho. Mudou as posições, deixou-os planear de novo e de novo, e corrigiu cada um no meio do golpe. Ao Hugo mostrou onde o Blut Vene se apaga quando ele respira mal. À Mila, que o muro dela fecha melhor quando ela não pensa no muro. Ao Otto, que o vento obedece a quem não tem medo de o soltar. Nenhum dos três chegou a tocá-lo. Mas, na última vez, o pó de Otto durou mais, a madeira de Hugo não se partiu na palma do irmão, e Mila chegou um dedo mais perto do que na primeira.\n\n⚙️ Treino em cena de cerca de 3 h. Otto soma 3 h de Vento, e Mila e Hugo 3 h cada de Barreira. Dante, que luta com eles, soma 3 h de Espada por ensino.\n\nQuando por fim os três se sentaram no chão, ofegantes e cobertos de pó, Dante ergueu os olhos para a galeria.\n\nClara não tinha saído do lugar. Desceu as escadas devagar, com uma mão no corrimão de pedra e a saia apanhada na outra, e atravessou o pátio até ficar a dois passos dele. Leon ficou para trás, junto à coluna, com o caderno apertado contra o peito.\n\nEla olhou para os três no chão. Depois olhou para ele, que não tinha um fio do cabelo fora do lugar.\n\n— O senhor estava a segurar-se — disse Clara. Não era uma pergunta. — O tempo todo.\n\n1. — Sempre, senhora. Se eu soltasse, não haveria pátio.\n2. — Estava. É assim que se ensina: deixa-se o outro chegar um dedo mais perto de cada vez.\n3. — A senhora repara mesmo em tudo. O que mais viu?\n4. Oferecer-lhe o braço e acompanhá-la de volta à casa, perguntando o que achou dos três.\n5. — E a senhora, segura-se em quê?\n6. Outra ação (descreva)",
+  "revision_after": 169,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1114,
+    "label": "K450 Primavera 24, 18:34"
+  },
+  "assigned": {
+    "events": [
+      "E000236",
+      "E000237",
+      "E000238"
+    ],
+    "knowledge": [
+      "K1325",
+      "K1326",
+      "K1327",
+      "K1328",
+      "K1329",
+      "K1330",
+      "K1331",
+      "K1332",
+      "K1333",
+      "K1334",
+      "K1335",
+      "K1336",
+      "K1337",
+      "K1338",
+      "K1339",
+      "K1340",
+      "K1341",
+      "K1342",
+      "K1343",
+      "K1344"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T15:55:49+00:00",
+  "seal": "177d31c610648e4f1225c15f01a0c10cfa192d6de104164c69a4bc811fcd5609"
+}

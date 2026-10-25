@@ -10,20 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Verificar com Hugo o que ele vê de Dante",
-    "A manhã com Edric de porta fechada",
+    "Pensar no que Hugo lhe contou",
     "Que Hugo herde sem disputa"
   ],
-  "mood": "abalada, contida",
+  "mood": "abalada",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000172",
-    "decision": "Lembra o pátio do dia 3, visto da janela; pergunta a Edric se sabia; pede a Dante que saia para ter a manhã com Edric",
+    "turn": "T000173",
+    "decision": "Sai do gabinete antes do meio-dia e vai direto a Hugo perguntar o que ele vê de Dante",
     "uses_knowledge": [
-      "K1320",
-      "K1321",
+      "K1341",
       "K1269"
     ]
   },

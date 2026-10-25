@@ -1,32 +1,34 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "Primavera 24, primeira hora",
+  "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
     "npc_clara",
     "npc_hugo",
+    "npc_mila",
+    "npc_otto",
     "npc_leon"
   ],
-  "situation": "Sala do desjejum do Solar, manhã do dia 24: Clara à cabeceira, com um lugar guardado para Dante; Hugo e Leon à mesa; Greta e Edric de porta fechada no gabinete; anciãos à tarde",
+  "situation": "Pátio de treino do Solar ao pôr do sol do dia 24: os três sentados no chão, cobertos de pó; Clara desceu da galeria e está a dois passos de Dante; Leon junto à coluna; Aden parte esta noite para vigiar Ansgar em Wishiru",
   "recent": [
-    "Dante chama Aden em pensamento e pede ajuda com o Vislumbre para escolher o caminho mais estratégico; Aden diz que aqui é cego para o futuro e que os segundos dão o rosto de quem atravessa o caminho; pelos Olhos do Pai diz que a alma de Leon subiu quando Dante lhe abriu a porta; oferece sem pedido vigiar Ansgar em Wishiru esta noite, e Dante aceita. Dante responde ao pai: não acusar o castelão, guia e Bastien guardados, encher a estrada (Hugo na ponte, Leon nas contas), aos anciãos só os salteadores, a Greta a verdade possível. Edric confirma; Greta bate à porta",
     "Dante espera em silêncio: fica só se o pai e Greta quiserem; se for para sair, sai. Edric deixa Greta entrar; ela manda Hugo e Leon tomar o desjejum; Dante dá o passo para sair e Greta o retém; Edric confirma que ele fica; Greta pergunta o que Hugo jurou e o que é de Dante que Hugo não pode contar",
     "Retcon aprovado: retirar de Greta o conhecimento K1293 da decisão do gabinete, que ela não ouviu",
     "Dante responde a Greta: o que ela pergunta é o motivo de Hugo ter voltado vivo e inteiro, e não tem perigo; o pai pode dizer o que viu; o que é dele que Hugo não pode contar é quase tudo; ela não pediu para ele contar. Edric conta o que viu sem falar dos poderes; Greta pede: o que é de Dante que tem Hugo na mão, e se algum dia isso o pode matar",
-    "Dante diz a Greta que aquilo não vai matar Hugo: se algo acontecer será porque ele não treinou e a vida aconteceu; o que deu foi poder e escudo para aguentar um bandido e voltar inteiro. De graça: ninguém da casa sabe o tamanho real do poder dele; quem o vê, vê uma estrela, um sol sem fundo; Hugo entendeu no pátio; ele sempre segurou e ainda segura; ela pode verificar com Hugo, que vê um pouco dele. Greta lembra o pátio, pergunta a Edric se sabia, pede a Dante que saia; Dante sai. No desjejum, Clara o espera com um lugar ao lado dela"
+    "Dante diz a Greta que aquilo não vai matar Hugo: se algo acontecer será porque ele não treinou e a vida aconteceu; o que deu foi poder e escudo para aguentar um bandido e voltar inteiro. De graça: ninguém da casa sabe o tamanho real do poder dele; quem o vê, vê uma estrela, um sol sem fundo; Hugo entendeu no pátio; ele sempre segurou e ainda segura; ela pode verificar com Hugo, que vê um pouco dele. Greta lembra o pátio, pergunta a Edric se sabia, pede a Dante que saia; Dante sai. No desjejum, Clara o espera com um lugar ao lado dela",
+    "No desjejum, Dante elogia Clara (olhos verdes, arruma-se lindamente e repara em tudo) e convida-a a ver o treino da tarde; pelo sangue avisa Hugo de que a mãe vai perguntar o que ele vê dele e que pode dizer, e que à tarde treina com os três. Greta ouve Hugo ao meio-dia; Edric dá aos anciãos os salteadores e a estrada limpa. À tarde, treino especial dos três contra Dante: nenhum o toca; Clara assiste da galeria e desce para dizer que ele estava a segurar-se"
   ],
-  "last_image": "Clara de verde-musgo, com a palma aberta para a cadeira vazia ao lado dela",
+  "last_image": "Clara diante de Dante no pátio vermelho de sol: 'O senhor estava a segurar-se. O tempo todo.'",
   "pending_menu": {
     "options": [
-      "Sentar ao lado dela: '— Bom dia, senhora. Hoje o treino foi de palavras, no gabinete do meu pai.'",
-      "— Treino à tarde, depois dos anciãos. Se quiser ver, a galeria é sua.",
-      "Sentar e perguntar a Clara como passou estes dias no Solar, e o que precisa.",
-      "— A senhora repara em tudo. É bom saber isso de quem vai dividir a casa comigo.",
-      "Sentar, e pelo sangue avisar Hugo de que a mãe vai perguntar a ele o que vê de mim."
+      "— Sempre, senhora. Se eu soltasse, não haveria pátio.",
+      "— Estava. É assim que se ensina: deixa-se o outro chegar um dedo mais perto de cada vez.",
+      "— A senhora repara mesmo em tudo. O que mais viu?",
+      "Oferecer-lhe o braço e acompanhá-la de volta à casa, perguntando o que achou dos três.",
+      "— E a senhora, segura-se em quê?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000172"
+    "served_turn": "T000173"
   },
   "pending_question": null,
-  "updated_turn": "T000172"
+  "updated_turn": "T000173"
 }

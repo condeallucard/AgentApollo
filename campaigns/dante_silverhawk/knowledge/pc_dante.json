@@ -6008,6 +6008,52 @@
         "day": 162023,
         "turn": "T000172"
       }
+    },
+    {
+      "belief": "No desjejum, Dante elogia Clara diante de Hugo e Leon e convida-a a ver o treino; pelo sangue avisa Hugo",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000236",
+      "confidence": "high",
+      "id": "K1325",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Treino especial no pátio: Hugo, Mila e Otto contra Dante por três horas; nenhum o toca; Clara e Leon assistem da galeria; Clara desce e diz que ele estava a segurar-se",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K1332",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
     }
   ]
 }

@@ -3805,6 +3805,91 @@
         "day": 162023,
         "turn": "T000172"
       }
+    },
+    {
+      "belief": "No desjejum, Dante elogia Clara diante de Hugo e Leon e convida-a a ver o treino; pelo sangue avisa Hugo",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000236",
+      "confidence": "high",
+      "id": "K1327",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Ao meio-dia Greta sai do gabinete e ouve de Hugo o que ele vê de Dante; à tarde Edric dá aos anciãos os salteadores a trabalhar e a estrada limpa, e mais nada",
+      "about": [
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000237",
+      "confidence": "high",
+      "id": "K1330",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Treino especial no pátio: Hugo, Mila e Otto contra Dante por três horas; nenhum o toca; Clara e Leon assistem da galeria; Clara desce e diz que ele estava a segurar-se",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K1333",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Pelo sangue, o Rei me disse que minha mãe vai perguntar o que vejo dele e que posso dizer; e que à tarde treina conosco três ao mesmo tempo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1340",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
     }
   ]
 }

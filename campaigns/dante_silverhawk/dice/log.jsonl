@@ -52,3 +52,4 @@
 {"id": "D000052", "expr": "1d20+5", "mode": "normal", "dice": [3], "kept": 3, "modifier": 5, "total": 8, "source": "engine", "purpose": "", "turn": "T000165", "actor": "npc_hugo", "at": "2026-10-25T14:25:41+00:00"}
 {"id": "D000053", "expr": "1d20", "mode": "normal", "dice": [4], "kept": 4, "modifier": 0, "total": 4, "source": "engine", "purpose": "treino:vento", "turn": "T000167", "actor": "npc_otto", "at": "2026-10-25T14:46:34+00:00"}
 {"id": "D000054", "expr": "1d20", "mode": "normal", "dice": [19], "kept": 19, "modifier": 0, "total": 19, "source": "engine", "purpose": "treino:barreira", "turn": "T000167", "actor": "npc_mila", "at": "2026-10-25T14:46:34+00:00"}
+{"id": "D000055", "expr": "1d20+6", "mode": "dis", "dice": [8, 10], "kept": 8, "modifier": 6, "total": 14, "source": "engine", "purpose": "ataque em pc_dante", "turn": "T000173", "actor": "npc_mila", "at": "2026-10-25T15:54:43+00:00"}

@@ -288,3 +288,7 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 ## 2026-10-25 · T000168 · `event --actors` dá conhecimento a quem está atrás da porta
 - **Problema:** pus `npc_greta` em `--actors` do evento da decisão do gabinete porque ela bate à porta no fim. O apply gravou para ela o K1293 (a decisão inteira: não acusar o castelão, guia, Bastien), que ela não ouviu. Nenhum aviso.
 - **Sugestão:** separar `--actors` (presentes, recebem o evento) de `--mentions`/`--arrives` (citados, não recebem), ou avisar quando um ator do evento não está em `scene.present` no início do turno. Arquivos: `engine/apply.py` (knowledge por evento), `engine/knowledge.py`.
+
+## 2026-10-25 · T000173 · Inventário vazio de NPCs combatentes
+- **Problema:** Mila (espada curta no canon), Hugo (espada) e Otto têm `inventory: []`. O `engine attack --weapon espada_curta` recusa (WEAPON_NOT_CARRIED); para o treino o GM usou `desarmado` como espada de pau. Em combate real, o dano sairia errado.
+- **Sugestão:** `validate` avisar quando um NPC tem `abilities.sword.rank` e nenhuma arma no inventário; `rpg-start-campaign`/criação de NPC já gravar a arma do `combat_style`. Itens de treino (espada de madeira) como arma `improvisada` ou `treino` sem dano letal.

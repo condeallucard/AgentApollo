@@ -10,23 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Esconder Bastien no Solar",
-    "Guardar o portão",
-    "Receber Hugo entre os brancos"
+    "Soltar o vento sem medo"
   ],
-  "mood": "atento",
+  "mood": "esgotado",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000162",
-    "decision": "Tira Bastien da carroça pelo lado da sombra, põe nele uma capa da casa e um saco de aveia nos braços e leva-o rente ao muro para a porta da cozinha como se fossem moços de estrebaria",
+    "turn": "T000173",
+    "decision": "Abre o combate com uma rajada de pó contra os olhos de Dante; prepara a segunda e é morto de mentira",
     "uses_knowledge": [
-      "K1243"
+      "K1343"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000164",
+  "last_appearance_turn": "T000173",
   "static_decisions": 0
 }

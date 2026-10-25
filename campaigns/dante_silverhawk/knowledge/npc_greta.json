@@ -1662,6 +1662,46 @@
         "day": 162023,
         "turn": "T000172"
       }
+    },
+    {
+      "belief": "Ao meio-dia Greta sai do gabinete e ouve de Hugo o que ele vê de Dante; à tarde Edric dá aos anciãos os salteadores a trabalhar e a estrada limpa, e mais nada",
+      "about": [
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000237",
+      "confidence": "high",
+      "id": "K1329",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Ao meio-dia Hugo me contou o que vê de Dante, sem mentir",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K1341",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
     }
   ]
 }

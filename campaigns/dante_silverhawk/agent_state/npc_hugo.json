@@ -11,17 +11,18 @@
   "plan": null,
   "intentions": [
     "Ficar ao lado do Rei",
+    "Aprender o Blut Vene de verdade",
     "Cuidar da ponte"
   ],
-  "mood": "inquieto",
+  "mood": "dorido, em paz",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000169",
-    "decision": "Pergunta pelo sangue se fica; sai quando o pai faz sinal",
+    "turn": "T000173",
+    "decision": "Engasga-se com o pão; ao meio-dia conta à mãe o que vê de Dante sem mentir; à tarde ataca de frente como isca, com a espada de treino",
     "uses_knowledge": [
-      "K1305"
+      "K1340"
     ]
   },
   "reflections": [
@@ -43,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000172",
+  "last_appearance_turn": "T000173",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

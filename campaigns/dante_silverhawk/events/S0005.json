@@ -4097,6 +4097,76 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum, Dante elogia Clara diante de Hugo e Leon e convida-a a ver o treino; pelo sangue avisa Hugo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000236",
+      "turn": "T000173",
+      "day": 162023,
+      "minute": 1114,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia Greta sai do gabinete e ouve de Hugo o que ele vê de Dante; à tarde Edric dá aos anciãos os salteadores a trabalhar e a estrada limpa, e mais nada",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true,
+      "id": "E000237",
+      "turn": "T000173",
+      "day": 162023,
+      "minute": 1114,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Treino especial no pátio: Hugo, Mila e Otto contra Dante por três horas; nenhum o toca; Clara e Leon assistem da galeria; Clara desce e diz que ele estava a segurar-se",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000238",
+      "turn": "T000173",
+      "day": 162023,
+      "minute": 1114,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

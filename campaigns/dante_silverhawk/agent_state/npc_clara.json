@@ -17,19 +17,20 @@
   "plan": null,
   "intentions": [
     "Saber quem é o terceiro filho por trás do rosto bonito",
-    "Saber quem a casa esconde",
+    "Saber quanto ele segura",
     "Um casamento que seja sociedade e não compra"
   ],
-  "mood": "atenta, cortês",
+  "mood": "impressionada, controlada",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000172",
-    "decision": "Espera Dante no desjejum com um lugar guardado ao lado dela; cumprimenta-o como noivo e nota que hoje ele não treinou",
+    "turn": "T000173",
+    "decision": "Não cora; responde que ele diz o que pensa diante de testemunhas; aceita ver o treino; assiste da galeria e desce ao pátio para dizer que ele estava a segurar-se o tempo todo",
     "uses_knowledge": [
-      "K1323",
-      "K1153"
+      "K1338",
+      "K1339",
+      "K0223"
     ]
   },
   "reflections": [
@@ -59,6 +60,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000172",
+  "last_appearance_turn": "T000173",
   "static_decisions": 0
 }

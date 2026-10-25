@@ -1789,6 +1789,91 @@
         "day": 162023,
         "turn": "T000172"
       }
+    },
+    {
+      "belief": "No desjejum, Dante elogia Clara diante de Hugo e Leon e convida-a a ver o treino; pelo sangue avisa Hugo",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000236",
+      "confidence": "high",
+      "id": "K1326",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Treino especial no pátio: Hugo, Mila e Otto contra Dante por três horas; nenhum o toca; Clara e Leon assistem da galeria; Clara desce e diz que ele estava a segurar-se",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_clara",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K1336",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "No desjejum, Dante disse diante de Hugo e Leon que eu, além de olhos verdes e de me arrumar lindamente, reparo em tudo, e que é ótimo saber isso de quem vai dividir a casa com ele; convidou-me a ver o treino da tarde",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1338",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "No pátio, à tarde, vi Dante, de mãos vazias, enfrentar Hugo, Mila e Otto ao mesmo tempo por três horas: parou a espada de Hugo com a palma, desviou Mila por um dedo, apareceu diante de Otto sem passo; nenhum o tocou e ele não se despenteou; estava a segurar-se o tempo todo",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1339",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000173"
+      }
     }
   ]
 }

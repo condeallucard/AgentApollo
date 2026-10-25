@@ -11,21 +11,21 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Medir o novo do sangue"
+    "Fechar o muro sem pensar"
   ],
-  "mood": "alerta",
+  "mood": "ofegante, satisfeita",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Manda ao Rei pela ligação surpresa e logo uma aceitação seca, de soldado que vê nome novo na lista da guarda",
+    "turn": "T000173",
+    "decision": "Combina o plano com Hugo e Otto e ataca pelo flanco esquerdo coberta pelo pó",
     "uses_knowledge": [
-      "K1215"
+      "K1342"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000164",
+  "last_appearance_turn": "T000173",
   "static_decisions": 0
 }
