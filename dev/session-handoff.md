@@ -398,6 +398,19 @@
    simulado numa cópia da dante (dois Auswählen, `validate` limpo). Simulação jogada na klein:
    `dev/playtest/leva38_sim.py` → `dev/playtest/leva38/transcript.md`. Regras 178 976/179 000. OOC do SESSÃO e recado ao
    Grok no chat (perguntar se colaram). Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6.
+39. **2026-10-24 (feito, no `main`): os achados do Grok do T000111–T000146** (`origin/mestre-grokbot` até `aa758db`, registro lá em `c361158`; código em `7efd35d`;
+   registro `docs/research/grokbot_dante_t111_t146.md`; o autor confirmou que colou o OOC da 38, e o Grok já tinha aplicado
+   o recado dela). Causa comum de três achados: o mestre do Grok **parou de gravar a narração** no turno desde o T000113
+   (36 turnos), então a auditoria ficou cega e o turno de lote recusado selava só com o oráculo. Decisões do autor pelo
+   pop-up (as recomendadas): **`NARRATIVE_MISSING` recusa** turno de jogo sem narração (klein 0 casos); **poder novo de
+   dom nasce por regra de mesa ou marco**, nunca oráculo (`gm/dice_and_oracle.md`); **peça `travel`** (move o grupo,
+   relógio no passo do PC ou da coluna com `--world-pace`, `--hours` da chegada, rota gravada no local). Sem decisão:
+   `schedule 14` = dia da estação e passado recusa; `@k`/`@f`/SCH listados no `turn add`; ator/testemunha em cena conta
+   como aparição; `play_gap` (meta fora do PATRON_* e da rotação); `event_amend` em `meta.retcon`; idade no 🫂;
+   `SCENE_STALE`; lembrete 👁️ no `check` (`checks.json#shared_reading`). Echt/Blut Vene já decidido com o Grok
+   (`echt_desperto`). Simulação jogada `dev/playtest/leva39_sim.py` (achou o `NARRATIVE_MISSING` recusando o primeiro lote e
+   a chegada na mesma hora da saída; os dois corrigidos). Regras 178 972/179 000. OOC do SESSÃO e recado ao Grok no chat
+   (perguntar se colaram). Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta duplicada de `dev/achados.md`.
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
@@ -411,8 +424,9 @@
 
 ## 1. Estado
 
-- Tudo no **`main`**. `validate` válido nas campanhas (na `klein_caelwyn`, só `REWARD_DUE` do E000301, de jogo; a
-  `dante_silverhawk` do Grok, numa cópia com o engine novo, só `UNUSED_TRAIT`).
+- Tudo no **`main`**. `validate` válido nas campanhas (na `klein_caelwyn`, `REWARD_DUE` do E000301 e o
+  `TIME_LABEL_CLOCK` do rótulo "dia 17" que o T000226 deixou, ambos de jogo; a `dante_silverhawk` do Grok, numa cópia com
+  o engine novo, `UNUSED_TRAIT` e `PATRON_STINGY`).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 
