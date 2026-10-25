@@ -50,17 +50,17 @@
   },
   "intentions": [
     "Voltar à estalagem com o contrato selado",
-    "Responder ele mesmo à carta de Greta"
+    "Saber o que o pajem viu"
   ],
-  "mood": "satisfeito",
+  "mood": "tenso",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Assina com Ivo a cópia dos Goldhart, sem pressa; ao passar por Dante diz baixo: bem respondido, herdeiro; e vai à frente",
+    "turn": "T000147",
+    "decision": "Ouve Mila sem parar o passo, aperta a cópia do contrato sob o braço e apressa-se para a estalagem; não volta ao castelo",
     "uses_knowledge": [
-      "K1134"
+      "K1160"
     ]
   },
   "reflections": [

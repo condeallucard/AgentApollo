@@ -1989,6 +1989,65 @@
         "day": 162018,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "No pátio do castelo, Dante diz a Hugo que é o Senhor, o rei dos brancos, e que hoje, se quiser, ele sangra e vê o resto; Hugo aperta a mão e diz hoje; Dante manda Mila correr à estalagem",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000206",
+      "confidence": "high",
+      "id": "K1156",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na Estalagem da Porta do Sul, o pajem de Ansgar espia por baixo da lona da carroça Silverhawk antes que Otto o veja e foge pela rua dos curtidores; Mila chega tarde, depois de avisar Edric na rua",
+      "about": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K1158",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "O Rei me mandou correr à estalagem: o pajem de Ansgar vai lá; avisar Otto e avisar o senhor Edric no caminho",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1159",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
     }
   ]
 }

@@ -1429,6 +1429,44 @@
         "day": 162017,
         "turn": "T000138"
       }
+    },
+    {
+      "belief": "Na Estalagem da Porta do Sul, o pajem de Ansgar espia por baixo da lona da carroça Silverhawk antes que Otto o veja e foge pela rua dos curtidores; Mila chega tarde, depois de avisar Edric na rua",
+      "about": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K1157",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Um pajem de libré verde dos Eurus rondou a carroça e espiou por baixo da lona antes que eu o visse; fugiu antes que eu o pegasse; logo depois chegou Mila correndo, mandada pelo Rei para me avisar",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1161",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
     }
   ]
 }

@@ -4,29 +4,28 @@
   "present": [
     "pc_dante",
     "npc_hugo",
-    "npc_mila",
     "npc_aden"
   ],
-  "situation": "Pátio do castelo, manhã do dia 19: Hugo aceitou pagar o preço do branco e quer ouvir que Rei é esse; Aden mostrou a Dante o pajem de Ansgar indo para a Estalagem da Porta do Sul, onde Otto guarda a carroça e Bastien",
+  "situation": "Pátio do castelo, perto do meio-dia do dia 19: Hugo aceitou sangrar hoje e pergunta onde e quem segura a faca; Mila correu à estalagem e chegou tarde: pelo laço, Dante sente o sobressalto de Otto e a raiva fria dela; o pajem de Ansgar espiou a carroça",
   "recent": [
-    "Dante segue a linha do pai diante do castelão: a casa limpou a estrada sozinha, ele segurou uma ponta e fez seu dever; persuasão sucesso; a ceia termina; na volta, Edric pergunta a Dante o que dará ao castelão amanhã",
     "Dante diz ao pai o que dará ao castelão: a promessa de que quem roubou a estrada vai responder. Na manhã do dia 19, na audiência, Edric lê o contrato com os Goldhart e diz Dante herdeiro; o castelão pede algo ao herdeiro e Dante dá a promessa; Mila tenta ler Ansgar (falha crítica)",
     "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora",
     "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não",
-    "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul"
+    "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul",
+    "Dante manda Mila correr à estalagem para avisar Otto do pajem e avisar Edric no caminho; e responde a Hugo: sou o Senhor, o rei dos brancos; hoje, se quiser, ele sangra e vê o resto. Mila chega tarde; o pajem espiou a carroça antes de Otto o ver"
   ],
-  "last_image": "A mão de Hugo estendida, esperando a resposta e o aperto",
+  "last_image": "A mão de Hugo apertando a de Dante, e a rua por onde Mila sumiu",
   "pending_menu": {
     "options": [
-      "Apertar a mão e dizer a verdade curta: — O Rei sou eu, Hugo. Rei dos que vestem branco. Hoje à noite você sangra e vê o resto.",
-      "Apertar a mão e adiar: — Você ouviu certo. Agora não: o pajem do Ansgar corre para onde o Otto guarda o Bastien. Vem comigo.",
-      "Mandar Mila na frente para a estalagem, a avisar Otto, e ficar para responder ao irmão",
-      "Pelo laço, avisar Otto em pensamento do pajem que vem, e responder Hugo com calma",
-      "Ir direto ao pai e contar do pajem, deixando Hugo para depois"
+      "Responder e ir: — Na estalagem, hoje à noite. A faca é minha. Agora anda comigo, irmão.",
+      "Correr à estalagem agora com Hugo, a pé, rápido",
+      "Mandar Hugo atrás do pajem pela rua dos curtidores, enquanto Dante vai à carroça",
+      "Pelo laço, dizer a Otto: não sai da carroça, eu chego já; e responder a Hugo no caminho",
+      "Voltar ao castelo e pedir a Ansgar, cortês, o pajem que ele perdeu"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000146"
+    "served_turn": "T000147"
   },
   "pending_question": null,
-  "updated_turn": "T000146"
+  "updated_turn": "T000147"
 }

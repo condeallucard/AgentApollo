@@ -3398,6 +3398,49 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio do castelo, Dante diz a Hugo que é o Senhor, o rei dos brancos, e que hoje, se quiser, ele sangra e vê o resto; Hugo aperta a mão e diz hoje; Dante manda Mila correr à estalagem",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade",
+      "id": "E000206",
+      "turn": "T000147",
+      "day": 162018,
+      "minute": 690,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na Estalagem da Porta do Sul, o pajem de Ansgar espia por baixo da lona da carroça Silverhawk antes que Otto o veja e foge pela rua dos curtidores; Mila chega tarde, depois de avisar Edric na rua",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "offscreen": true,
+      "id": "E000207",
+      "turn": "T000147",
+      "day": 162018,
+      "minute": 690,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

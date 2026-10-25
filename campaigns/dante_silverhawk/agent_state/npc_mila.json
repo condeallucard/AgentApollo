@@ -11,17 +11,17 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Guardar o segredo do branco"
+    "Guardar a carroça com Otto até o Rei chegar"
   ],
-  "mood": "atenta",
+  "mood": "irritada consigo",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000144",
-    "decision": "Atrás do senhor, não diz nada; pelo laço manda um sentimento só: cautela, não contra Hugo, mas pelo que custa contar",
+    "turn": "T000147",
+    "decision": "Obedece sem palavra: corre pela rua do mercado; passa por Edric e lhe diz numa frase só que um pajem dos Eurus vai à estalagem; chega à carroça tarde, o pajem já fugia pela outra rua; manda ao Rei pelo laço uma raiva fria",
     "uses_knowledge": [
-      "K1141"
+      "K1159"
     ]
   },
   "reflections": [],

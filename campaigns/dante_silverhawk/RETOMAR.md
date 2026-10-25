@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000146 servido (T000145 = só o oráculo do pajem, bug registrado): Hugo aceita pagar o branco e quer ouvir que Rei é esse; Aden mostrou o pajem de Ansgar indo à Estalagem da Porta do Sul (Otto+Bastien). Clara fora de cena escreveu a Ivo (vetor). ESPERA a resposta de Dante. Fechar em seguida. 🎲 inline; Dante rola leituras junto.
-- **Escrito em:** 2026-10-24 23:05 UTC
+- **Próximo passo:** T000147 servido: Hugo disse hoje e pergunta onde e quem segura a faca; Mila chegou tarde à estalagem, o pajem de Ansgar espiou sob a lona da carroça (Bastien) e fugiu pela rua dos curtidores; Edric avisado, indo à estalagem. ESPERA Dante. Fechar em seguida. 🎲 inline; Dante rola leituras junto.
+- **Escrito em:** 2026-10-25 00:51 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

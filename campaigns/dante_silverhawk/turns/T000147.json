@@ -1,0 +1,316 @@
+{
+  "turn": "T000147",
+  "session": "S0005",
+  "base_revision": 142,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 680
+  },
+  "player_input": "Mandar Mila na frente à estalagem para avisar Otto e mandar avisar Edric também. A Hugo: Eu sou o Senhor, Otto já te disse. O rei dos brancos. Hoje se quiser você sangra e vê o resto.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Mila correr à estalagem para avisar Otto do pajem e avisar Edric no caminho; e responde a Hugo: sou o Senhor, o rei dos brancos; hoje, se quiser, ele sangra e vê o resto. Mila chega tarde; o pajem espiou a carroça antes de Otto o ver"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_mila",
+      "purpose": "Mila corre pelas ruas de Wishiru e chega à Estalagem da Porta do Sul antes do pajem de Ansgar, que saiu uns dez minutos antes (CD 15 à mão: menino com vantagem de tempo, Mila guarda treinada)",
+      "attribute": "FOR",
+      "dc": 15,
+      "dc_basis": "CD 15 ⚠️ À MÃO (sem tabela)",
+      "manual": true,
+      "form": "mao",
+      "derived": false,
+      "skill": "atletismo",
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 2,
+      "total": 5,
+      "margin": -10,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000046",
+      "provenance": "Atletismo → FOR (rules/checks.json#skills) · FOR 14 → mod +2 (ficha npc_mila) · CD 15 ⚠️ À MÃO (sem tabela)",
+      "id": "r1"
+    },
+    {
+      "actor": "npc_otto",
+      "purpose": "Otto, de guarda à carroça, percebe o pajem dos Eurus rondando antes que ele espie por baixo da lona (CD 10 à mão: menino sem treino)",
+      "attribute": "CON",
+      "dc": 10,
+      "dc_basis": "CD 10 ⚠️ À MÃO (sem tabela) · se alguém escondeu, a CD é a passiva dele: --dc passive:<quem escondeu>:<ATR do jeito que escondeu> (rules/checks.json#skills)",
+      "manual": true,
+      "form": "mao",
+      "derived": false,
+      "skill": "percepcao",
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 2,
+      "total": 9,
+      "margin": -1,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000047",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 14 → mod +2 (ficha npc_otto) · CD 10 ⚠️ À MÃO (sem tabela) · se alguém escondeu, a CD é a passiva dele: --dc passive:<quem escondeu>:<ATR do jeito que escondeu> (rules/checks.json#skills)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Atletismo de Mila para chegar antes do pajem: FOR 1d20+2 = 3+2 = 5 vs CD 15 à mão, falha (margem -10): chega tarde. Percepção de Otto contra o pajem: CON 1d20+2 = 7+2 = 9 vs CD 10 à mão, falha por 1: o pajem espia sob a lona e foge. O que o menino viu fica para o lado de Ansgar. Hugo decide pelo que quer",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Obedece sem palavra: corre pela rua do mercado; passa por Edric e lhe diz numa frase só que um pajem dos Eurus vai à estalagem; chega à carroça tarde, o pajem já fugia pela outra rua; manda ao Rei pelo laço uma raiva fria",
+      "uses_knowledge": [
+        "K1159"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "irritada consigo",
+        "intentions": [
+          "Guardar o Rei",
+          "Guardar a carroça com Otto até o Rei chegar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve Mila sem parar o passo, aperta a cópia do contrato sob o braço e apressa-se para a estalagem; não volta ao castelo",
+      "uses_knowledge": [
+        "K1160"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "tenso",
+        "intentions": [
+          "Voltar à estalagem com o contrato selado",
+          "Saber o que o pajem viu"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Distraído por um carroceiro que pedia passagem, só vê o menino de libré verde quando ele já baixa a lona; grita, o menino foge pela rua dos curtidores; Otto não larga a carroça para correr atrás. Manda ao Rei um sobressalto e uma vergonha",
+      "uses_knowledge": [
+        "K1161"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "envergonhado, alerta",
+        "intentions": [
+          "Guardar a carroça e Bastien",
+          "Contar ao Rei o que viu"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Ouve rei dos brancos sem rir desta vez. Aperta a mão do irmão com força de espadachim. Hoje, diz. Vê a moça de branco sair correndo e entende sozinho que é a estrada de novo. E pergunta, já andando: onde, e quem segura a faca?",
+      "uses_knowledge": [
+        "K1162"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "decidido",
+        "intentions": [
+          "Sangrar hoje e ver o resto",
+          "Ir com o irmão à estalagem"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O Rei me mandou correr à estalagem: o pajem de Ansgar vai lá; avisar Otto e avisar o senhor Edric no caminho",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Mila, de branco, passou por mim correndo na rua do mercado: o herdeiro manda avisar que um pajem dos Eurus vai à nossa estalagem",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Um pajem de libré verde dos Eurus rondou a carroça e espiou por baixo da lona antes que eu o visse; fugiu antes que eu o pegasse; logo depois chegou Mila correndo, mandada pelo Rei para me avisar",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante me disse: é o Senhor de que Otto falou, o rei dos brancos; hoje, se eu quiser, sangro e vejo o resto",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pelo laço, chegaram de Otto um sobressalto e uma vergonha, e logo de Mila uma raiva fria de quem chegou tarde: o pajem chegou à carroça antes dela",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "medium",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do castelo, Dante diz a Hugo que é o Senhor, o rei dos brancos, e que hoje, se quiser, ele sangra e vê o resto; Hugo aperta a mão e diz hoje; Dante manda Mila correr à estalagem",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na Estalagem da Porta do Sul, o pajem de Ansgar espia por baixo da lona da carroça Silverhawk antes que Otto o veja e foge pela rua dos curtidores; Mila chega tarde, depois de avisar Edric na rua",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Pátio do castelo, perto do meio-dia do dia 19: Hugo aceitou sangrar hoje e pergunta onde e quem segura a faca; Mila correu à estalagem e chegou tarde: pelo laço, Dante sente o sobressalto de Otto e a raiva fria dela; o pajem de Ansgar espiou a carroça",
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_aden"
+    ],
+    "last_image": "A mão de Hugo apertando a de Dante, e a rua por onde Mila sumiu"
+  },
+  "menu": {
+    "options": [
+      "Responder e ir: — Na estalagem, hoje à noite. A faca é minha. Agora anda comigo, irmão.",
+      "Correr à estalagem agora com Hugo, a pé, rápido",
+      "Mandar Hugo atrás do pajem pela rua dos curtidores, enquanto Dante vai à carroça",
+      "Pelo laço, dizer a Otto: não sai da carroça, eu chego já; e responder a Hugo no caminho",
+      "Voltar ao castelo e pedir a Ansgar, cortês, o pajem que ele perdeu"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 143,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 690,
+    "label": "K450 Primavera 19, 11:30"
+  },
+  "assigned": {
+    "events": [
+      "E000206",
+      "E000207"
+    ],
+    "knowledge": [
+      "K1154",
+      "K1155",
+      "K1156",
+      "K1157",
+      "K1158",
+      "K1159",
+      "K1160",
+      "K1161",
+      "K1162",
+      "K1163"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T00:51:27+00:00",
+  "seal": "c1e7f804f40a6507ec8f6bb8b0c45d8b976eccb609a1a4ffdb62d0f3fed02aac"
+}

@@ -5311,6 +5311,45 @@
         "day": 162018,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "No pátio do castelo, Dante diz a Hugo que é o Senhor, o rei dos brancos, e que hoje, se quiser, ele sangra e vê o resto; Hugo aperta a mão e diz hoje; Dante manda Mila correr à estalagem",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000206",
+      "confidence": "high",
+      "id": "K1154",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Pelo laço, chegaram de Otto um sobressalto e uma vergonha, e logo de Mila uma raiva fria de quem chegou tarde: o pajem chegou à carroça antes dela",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "medium",
+      "secret": true,
+      "id": "K1163",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
     }
   ]
 }

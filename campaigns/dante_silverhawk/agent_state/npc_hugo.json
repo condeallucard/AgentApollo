@@ -10,19 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Pagar o preço do branco",
-    "Ouvir do irmão que Rei é esse",
-    "Não ser o último a saber"
+    "Sangrar hoje e ver o resto",
+    "Ir com o irmão à estalagem"
   ],
-  "mood": "decidido, inquieto",
+  "mood": "decidido",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000146",
-    "decision": "Ouve a palavra Rei e para de respirar um instante. Herdada, repete, e ri sem graça nenhuma: o pai me tirou a casa esta manhã e o irmão me oferece a verdade de herança. Estende a mão como para fechar negócio de cavalo: pago. Sangue eu já dei na estrada. Mas antes de sangrar quero ouvir da tua boca que Rei é esse, porque eu ouvi, Dante; não finge que não disse",
+    "turn": "T000147",
+    "decision": "Ouve rei dos brancos sem rir desta vez. Aperta a mão do irmão com força de espadachim. Hoje, diz. Vê a moça de branco sair correndo e entende sozinho que é a estrada de novo. E pergunta, já andando: onde, e quem segura a faca?",
     "uses_knowledge": [
-      "K1149"
+      "K1162"
     ]
   },
   "reflections": [

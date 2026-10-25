@@ -2278,6 +2278,24 @@
         "day": 162018,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "Mila, de branco, passou por mim correndo na rua do mercado: o herdeiro manda avisar que um pajem dos Eurus vai à nossa estalagem",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mila",
+      "id": "K1160",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000147"
+      }
     }
   ]
 }
