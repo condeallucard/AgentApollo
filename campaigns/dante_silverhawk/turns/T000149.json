@@ -1,0 +1,155 @@
+{
+  "turn": "T000149",
+  "session": "S0005",
+  "base_revision": 144,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 710
+  },
+  "player_input": "The Almighty. Dante procura com a percepção o menino; conforme o que vê, vai atrás dele (percepção, agilidade) ou fica e diz ao pai se partem amanhã cedo.",
+  "intent": {
+    "type": "scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Antes de responder ao pai, Dante abre o Vislumbre do Todo-Poderoso e varre as ruas em volta da estalagem: acha o pajem sozinho, agachado atrás das pilhas de couro na esquina da rua dos curtidores, vigiando o portão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante, com o Vislumbre do Todo-Poderoso aberto, varre as ruas em volta da estalagem e acha o pajem de libré verde escondido na multidão do meio-dia",
+      "attribute": "CON",
+      "dc": 9,
+      "dc_basis": "CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 7,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há um menino de libré verde nas ruas em volta da Estalagem da Porta do Sul agora?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Sobe: Ansgar mandou saber onde a casa dorme e quem é a moça de branco, um pajem assim fica rondando. Desce: já se passou quase uma hora e ele foi visto, então o caminho seguro era o castelo",
+      "roll": 39,
+      "answer": "SIM",
+      "log_id": "D000049"
+    },
+    {
+      "question": "Há um adulto dos Eurus vigiando a estalagem junto com o menino?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Desce: Ansgar mandou só um pajem, às pressas, pela porta lateral. Sobe: um intendente com medo pode ter mandado alguém atrás do menino",
+      "roll": 72,
+      "answer": "NÃO",
+      "log_id": "D000050"
+    }
+  ],
+  "resolution": "Oráculo: há um menino de libré verde nas ruas em volta? (incerto 50%, d100 39, SIM); há adulto dos Eurus junto? (improvável 30%, d100 72, NÃO). Percepção de Dante: CON 20+4 do Todo-Poderoso = 24 contra passiva comum 9, três faixas acima: feito casual, sem dado",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O pajem de libré verde de Ansgar está sozinho, agachado atrás das pilhas de couro na esquina da rua dos curtidores, a uns quarenta passos, vigiando o portão da estalagem; nenhum adulto dos Eurus com ele",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há um menino de libré verde nas ruas em volta da Estalagem da Porta do Sul agora? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há um adulto dos Eurus vigiando a estalagem junto com o menino? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No pátio da estalagem, Dante abre o Vislumbre e acha o pajem de Ansgar sozinho, vigiando o portão da esquina da rua dos curtidores",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: Dante achou o pajem de Ansgar sozinho, a quarenta passos, atrás das pilhas de couro da rua dos curtidores; Edric espera a resposta; Bastien quer sair hoje; Hugo pensa",
+    "last_image": "O menino de libré verde espiando o portão entre dois fardos de couro"
+  },
+  "menu": {
+    "options": [
+      "Pegá-lo: o Passo Hirenkyaku até as costas do menino e a mão no ombro, sem ferir",
+      "Deixá-lo ver o que convém: dizer ao pai que partem amanhã cedo, e mostrar ao menino uma carroça vazia",
+      "Mandar Hugo, de gibão da casa, conversar com o menino como filho do visconde: perguntar quem o mandou",
+      "Deixar o menino ir e mandar Otto segui-lo de longe até o castelo",
+      "Ao pai, primeiro: contar o que vê e perguntar a ele o que prefere"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 145,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 711,
+    "label": "K450 Primavera 19, 11:51"
+  },
+  "assigned": {
+    "events": [
+      "E000209"
+    ],
+    "knowledge": [
+      "K1175",
+      "K1176"
+    ],
+    "facts": [
+      "F0095",
+      "F0096"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T01:34:42+00:00",
+  "seal": "7994199b489e6b885c3a006d55a77c1a15340f5b9342e448cde10f69ab1c4a46"
+}

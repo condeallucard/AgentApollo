@@ -9,26 +9,26 @@
     "npc_mila",
     "npc_bastien"
   ],
-  "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: o pajem de Ansgar viu um homem encapuzado e amarrado na carroça; Bastien pede para sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer antes da noite; Hugo pensa até a noite se aceita o Rei",
+  "situation": "Pátio da Estalagem da Porta do Sul, meio-dia do dia 19: Dante achou o pajem de Ansgar sozinho, a quarenta passos, atrás das pilhas de couro da rua dos curtidores; Edric espera a resposta; Bastien quer sair hoje; Hugo pensa",
   "recent": [
-    "Dante lê Ansgar no instante da promessa (feito casual, com sobra: sem ser visto) e responde firme e cortês ao castelão que casa maior responde maior, com mais responsabilidade pela paz e a ordem (persuasão sucesso); a audiência fecha; no pátio Hugo pergunta o que ele é agora",
     "Dante responde a Hugo como irmão: o resto a gente constrói e ele decide quanto quer; e abre a porta do branco a ele e a qualquer um da família. Hugo, tocado e desconfiado, pergunta o preço e o que é a estrela antes de dizer sim ou não",
     "Dante diz a Hugo o preço do branco: sangue e lealdade; ele não ajoelha ao irmão, fica ao lado do Rei; e depois de pagar, toda a verdade é herdada. Hugo agarra a palavra Rei e diz que paga; Aden dá uma bênção pequena sem pedido: mostra a Dante que o pajem de Ansgar vai para a Estalagem da Porta do Sul",
     "Dante manda Mila correr à estalagem para avisar Otto do pajem e avisar Edric no caminho; e responde a Hugo: sou o Senhor, o rei dos brancos; hoje, se quiser, ele sangra e vê o resto. Mila chega tarde; o pajem espiou a carroça antes de Otto o ver",
-    "Dante diz a Hugo: na estalagem, hoje à noite, a faca é dele; que pense, porque aceitar é virar subordinado e aceitá-lo como Rei, e isso é inevitável; e leva o irmão à estalagem. Lá, Otto conta o pajem; Bastien, apavorado, pede para sair de Wishiru"
+    "Dante diz a Hugo: na estalagem, hoje à noite, a faca é dele; que pense, porque aceitar é virar subordinado e aceitá-lo como Rei, e isso é inevitável; e leva o irmão à estalagem. Lá, Otto conta o pajem; Bastien, apavorado, pede para sair de Wishiru",
+    "Antes de responder ao pai, Dante abre o Vislumbre do Todo-Poderoso e varre as ruas em volta da estalagem: acha o pajem sozinho, agachado atrás das pilhas de couro na esquina da rua dos curtidores, vigiando o portão"
   ],
-  "last_image": "Edric de costas para a porta fechada do pátio, esperando o herdeiro",
+  "last_image": "O menino de libré verde espiando o portão entre dois fardos de couro",
   "pending_menu": {
     "options": [
-      "Tirar Bastien hoje: Otto e Mila o levam pela Porta do Sul a pé, encapuzado, para esperar a casa fora da cidade",
-      "Ficar e trocar a carga: esconder Bastien num quarto da estalagem e deixar a carroça vazia para quem vier olhar",
-      "Ao pai: — Partimos amanhã cedo como planejado; esta noite eu guardo a carroça eu mesmo.",
-      "Ir na frente: Dante procura o pajem pela rua dos curtidores antes que ele chegue ao castelo",
-      "Responder a Otto antes de tudo (perdoar, punir ou dar-lhe a guarda da noite)"
+      "Pegá-lo: o Passo Hirenkyaku até as costas do menino e a mão no ombro, sem ferir",
+      "Deixá-lo ver o que convém: dizer ao pai que partem amanhã cedo, e mostrar ao menino uma carroça vazia",
+      "Mandar Hugo, de gibão da casa, conversar com o menino como filho do visconde: perguntar quem o mandou",
+      "Deixar o menino ir e mandar Otto segui-lo de longe até o castelo",
+      "Ao pai, primeiro: contar o que vê e perguntar a ele o que prefere"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000148"
+    "served_turn": "T000149"
   },
   "pending_question": null,
-  "updated_turn": "T000148"
+  "updated_turn": "T000149"
 }

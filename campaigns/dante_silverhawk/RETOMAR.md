@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000148 servido: na estalagem, Otto contou o pajem (viu homem encapuzado, não a cara); Bastien pede sair de Wishiru hoje; Edric pergunta ao herdeiro o que fazer antes da noite; Hugo pensa até a noite se aceita o Rei (ritual à noite na estalagem, faca de Dante). ESPERA Dante. 🎲 inline; Dante rola leituras junto.
-- **Escrito em:** 2026-10-25 01:10 UTC
+- **Próximo passo:** T000149 servido: Dante achou o pajem sozinho atrás dos couros da rua dos curtidores, vigiando o portão; decide pegar, enganar ou seguir; Edric espera a resposta (partir amanhã?), Bastien quer sair hoje, Hugo pensa; ritual de Hugo à noite. ESPERA. 🎲 inline.
+- **Escrito em:** 2026-10-25 01:34 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

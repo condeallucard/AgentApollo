@@ -3466,6 +3466,26 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No pátio da estalagem, Dante abre o Vislumbre e acha o pajem de Ansgar sozinho, vigiando o portão da esquina da rua dos curtidores",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000209",
+      "turn": "T000149",
+      "day": 162018,
+      "minute": 711,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

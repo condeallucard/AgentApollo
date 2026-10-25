@@ -1684,6 +1684,32 @@
         "day": 162018,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0095",
+      "statement": "Há um menino de libré verde nas ruas em volta da Estalagem da Porta do Sul agora? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000149",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0096",
+      "statement": "Há um adulto dos Eurus vigiando a estalagem junto com o menino? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000149",
+        "day": 162018,
+        "by": "oracle"
+      }
     }
   ]
 }

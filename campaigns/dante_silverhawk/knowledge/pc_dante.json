@@ -5392,6 +5392,43 @@
         "day": 162018,
         "turn": "T000148"
       }
+    },
+    {
+      "belief": "No pátio da estalagem, Dante abre o Vislumbre e acha o pajem de Ansgar sozinho, vigiando o portão da esquina da rua dos curtidores",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000209",
+      "confidence": "high",
+      "id": "K1175",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000149"
+      }
+    },
+    {
+      "belief": "O pajem de libré verde de Ansgar está sozinho, agachado atrás das pilhas de couro na esquina da rua dos curtidores, a uns quarenta passos, vigiando o portão da estalagem; nenhum adulto dos Eurus com ele",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1176",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000149"
+      }
     }
   ]
 }
