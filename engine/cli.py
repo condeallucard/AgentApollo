@@ -131,7 +131,7 @@ def cmd_turn_add(args) -> int:
         res = turns.add_pieces(c, lines)
     except ValidationFailed as exc:
         return _out(args, False, None, f"❌ lote recusado; nada gravado no {turns.next_turn_id(c)}", exc.report.errors, exc.report.warnings)
-    text = [f"✅ {res['added']} pedaço(s) no {res['turn']}"]
+    text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (", somados ao que já estava (refazer: turn reset)" if res["summed"] else "")]
     text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo (achado do Grok Bot, dante T000107)
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
@@ -145,6 +145,12 @@ def cmd_turn_discard(args) -> int:
     c = Campaign.open(args.campaign)
     tid = turns.discard_turn(c, args.turn)
     return _out(args, True, {"turn": tid}, f"🗑️  {tid} descartado")
+
+
+def cmd_turn_reset(args) -> int:
+    c = Campaign.open(args.campaign)
+    tid = turns.reset_turn(c, args.turn)
+    return _out(args, True, {"turn": tid}, f"↩️  {tid} de volta ao começo (rolagens, feitiços e oráculo ficam)")
 
 
 def cmd_turn_reseal(args) -> int:
@@ -467,7 +473,7 @@ def build_parser() -> argparse.ArgumentParser:
                               ("validate", cmd_validate, "auditar a campanha")):
         add(name, func, help_).add_argument("campaign")
 
-    sp = add("turn", None, "turnos: new | add | discard | reseal")
+    sp = add("turn", None, "turnos: new | add | reset | discard | reseal")
     tsub = sp.add_subparsers(dest="turn_cmd", required=True)
     tn = tsub.add_parser("new", help="criar o próximo registro de turno")
     tn.add_argument("campaign")
@@ -482,6 +488,11 @@ def build_parser() -> argparse.ArgumentParser:
     tadd.add_argument("piece", nargs=argparse.REMAINDER)
     tadd.add_argument("--json", action="store_true")
     tadd.set_defaults(func=cmd_turn_add)
+    trt = tsub.add_parser("reset", help="refazer o turno proposto do começo (mesmo id; rolagens, feitiços e oráculo ficam)")
+    trt.add_argument("campaign")
+    trt.add_argument("turn")
+    trt.add_argument("--json", action="store_true")
+    trt.set_defaults(func=cmd_turn_reset)
     td = tsub.add_parser("discard", help="descartar turno proposto")
     td.add_argument("campaign")
     td.add_argument("turn")

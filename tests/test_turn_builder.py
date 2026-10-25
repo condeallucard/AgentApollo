@@ -21,6 +21,7 @@ from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 from engine.knowledge import knowledge_ids, knowledge_of
 from engine.ops import apply_op
+from engine.validate import validate_campaign
 
 
 class TurnBuilderTest(SandboxCase):
@@ -600,3 +601,63 @@ class GrokT111T146Test(SandboxCase):
         self.assertIn(f"👁️ {PC} está na cena", run("npc_bruno"))
         self.assertNotIn("👁️", run(PC))
         self.assertNotIn("👁️", run("npc_davi"))  # quem rola fora da cena (em Ars) não chama o PC
+
+
+class GrokT153T159Test(SandboxCase):
+    """Achados do Grok Bot (dante_silverhawk T000153–T000159; registro em docs/research/grokbot_dante_t153_t159.md).
+    Decisões do autor (2026-10-25, pop-up): errata do registro selado no meta.retcon (o menu fica de fora) e turn reset."""
+
+    NARR = "Edric olha o filho. — Meu herdeiro, Hugo.\nGreta o verá daqui a uma estação.\n\n1. a\n2. b\n3. c\n4. d\n5. e\n6. Outra ação (descreva)"
+
+    def retcon(self, *fix):
+        return dict(intent={"type": "meta.retcon"}, resolution="errata", event_amend=list(fix))
+
+    def test_sealed_narrative_takes_an_errata_by_retcon(self):
+        """T000153 ('meu herdeiro' para Hugo, F0092) e T000157 ('daqui a uma estação' eram 4 dias): o disco ficou com o erro,
+        e a retomada relê a narração dos últimos turnos para o estilo."""
+        tid = self.play(narrative=self.NARR, menu={"options": ["a", "b", "c", "d", "e"]})["turn"]
+        fix = {"turn": tid, "field": "narrative", "old": "daqui a uma estação", "new": "daqui a poucos dias", "reason": "rota de 4 dias"}
+        self.assert_refused("RETRACT_RETCON_ONLY", event_amend=[fix])
+        self.assert_refused("AMEND_OLD", **self.retcon(dict(fix, old="daqui a um ano")))
+        self.assert_refused("AMEND_MENU", **self.retcon(dict(fix, old="2. b", new="2. c")))
+        self.assert_refused("SCHEMA", **self.retcon(dict(fix, field="resolution")))
+        self.play(**self.retcon(fix, dict(fix, old="Meu herdeiro", new="Meu filho mais velho", reason="F0092")))
+        c = self.reopen()
+        turn = c.load(f"turns/{tid}.json")
+        self.assertIn("Meu filho mais velho, Hugo.\nGreta o verá daqui a poucos dias.", turn["narrative"])
+        self.assertEqual([a["old"] for a in turn["amended"]], ["daqui a uma estação", "Meu herdeiro"])
+        self.assertNotIn("TURN_TAMPERED", [e["code"] for e in validate_campaign(c).errors])
+
+    def test_errata_reaches_npc_decision_and_event_summary(self):
+        """T000159: o lote reenviado deixou 2 eventos e 2 decisões do Hugo, uma com fato inventado. A errata do evento do
+        registro corrige também o mesmo evento no ledger."""
+        res = self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "Bruno conta que a mãe o mandava à cozinha", "uses_knowledge": []}],
+                        events=[{"type": "social", "summary": "Bruno lembra da cozinha", "actors": [PC, "npc_bruno"], "location": "loc_vila", "importance": 2}])
+        tid, eid = res["turn"], res["assigned"]["events"][0]
+        self.play(**self.retcon({"turn": tid, "field": "npc_decisions[0].decision", "old": "que a mãe o mandava à cozinha",
+                                 "new": "que ria dele à mesa", "reason": "fato inventado"},
+                                {"turn": tid, "field": "events[0].summary", "old": "da cozinha", "new": "da mesa", "reason": "fato inventado"}))
+        c = self.reopen()
+        turn = c.load(f"turns/{tid}.json")
+        ev = next(e for rel in c.listdir("events") for e in c.load(rel)["events"] if e["id"] == eid)
+        self.assertEqual((turn["npc_decisions"][0]["decision"], turn["events"][0]["summary"], ev["summary"], ev["amended"][0]["old"]),
+                         ("Bruno conta que ria dele à mesa", "Bruno lembra da mesa", "Bruno lembra da mesa", "Bruno lembra da cozinha"))
+        self.assert_refused("REF", **self.retcon({"turn": tid, "field": "npc_decisions[3].decision", "old": "x", "new": "y", "reason": "z"}))
+
+    def test_reset_redoes_the_batch_and_keeps_the_dice(self):
+        """T000159: o primeiro lote só deu aviso e foi gravado; o reenvio corrigido somou em vez de trocar."""
+        tid, _ = turns.new_turn(self.c, "pergunto ao Bruno", "social.talk")
+        with contextlib.redirect_stdout(io.StringIO()):
+            cli.main(["roll", "1d20", "--campaign", str(self.c.root), "--turn", tid])
+        first = turns.add_pieces(self.reopen(), ['event social "Bruno responde" --actors pc_ana,npc_bruno --location loc_vila'])
+        again = turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila'])
+        self.assertEqual((first["summed"], again["summed"], len(self.c.load(f"turns/{tid}.json")["events"])), (False, True, 2))
+        rolls = self.c.load(f"turns/{tid}.json")["rolls"]
+        self.assertEqual(len(rolls), 1)
+        self.assertEqual(turns.reset_turn(self.c, tid), tid)
+        turn = self.c.load(f"turns/{tid}.json")
+        self.assertEqual((turn["events"], turn["rolls"], turn["player_input"], turn["intent"]["type"]), ([], rolls, "pergunto ao Bruno", "social.talk"))
+        turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila', "set narrative 'Bruno dá de ombros.'"])
+        apply_turn(self.reopen(), tid)
+        with self.assertRaises(EngineError):
+            turns.reset_turn(self.reopen(), tid)
