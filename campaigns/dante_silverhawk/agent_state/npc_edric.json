@@ -49,20 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Entender o que Hugo virou",
-    "Cobrar a palavra família",
-    "Partir ao primeiro sino"
+    "Saber o que dizer a Greta",
+    "Partir ao primeiro sino",
+    "Cobrar a palavra família"
   ],
-  "mood": "abalado por dentro, contido",
+  "mood": "assombrado, prático",
   "next_initiative": {
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Inclina a cabeça um dedo ao receber a palavra; dá meio passo esperando clarão e não vem nada; depois vai à mesa, põe a mão no ombro de Hugo e pede ao filho mais novo, em palavras que ele entenda, o que o filho mais velho é agora",
+    "turn": "T000157",
+    "decision": "Tira a mão do ombro de Hugo e passa no rosto; prova o nome Yhwach; volta às contas da casa: a carta de Greta chega em dois dias e em casa ela vai olhar o filho e saber que algo mudou, Greta sempre sabe; pergunta ao filho mais novo o que diz a ela",
     "uses_knowledge": [
-      "K1212",
-      "K1213"
+      "K1221"
     ]
   },
   "reflections": [
@@ -94,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000156",
+  "last_appearance_turn": "T000157",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

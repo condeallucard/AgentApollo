@@ -283,3 +283,7 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Problema:** na narração do T000153, Edric chama Hugo de "meu herdeiro", mas Dante foi nomeado herdeiro diante do castelão no dia 19 (F0021, T000135). O GM escreveu de memória de prosa, sem consultar o fato. O engine não vê isso porque a narração é texto livre.
 - **Correção na mesa:** no T000155, Edric chama Hugo de "meu filho mais velho". A narração selada do T000153 continua com o erro, porque `event_amend` só aceita `summary` e `public_summary`.
 - **Sugestão:** (a) o `turn add`/`apply` poderia avisar quando a narração usa um título ("herdeiro", "visconde", "castelão") ligado a um NPC que o canon não sustenta, cruzando com os fatos de sucessão; (b) permitir `narrative` em `set event_amend`/`meta.retcon` para corrigir um erro de prosa no próprio turno.
+
+## 2026-10-25 · T000157 · narração selada com erro de prazo
+- **Problema:** a narração gravada do T000157 diz que Greta verá Hugo "em casa, daqui a uma estação". A rota Solar–Wishiru leva 4 dias e a partida é no dia 20, então são poucos dias. O erro foi visto depois do `apply`. O jogador recebeu o texto corrigido ("daqui a poucos dias"), mas o disco ficou com o errado.
+- **Sugestão:** é o mesmo caso do T000153. Permitir `narrative` no `event_amend` de um `meta.retcon` (guardando o original em `amended`) para que o disco volte a bater com o que o jogador leu. Outra opção é um `turn preview` que mostre a narração antes de selar, sem custo extra.

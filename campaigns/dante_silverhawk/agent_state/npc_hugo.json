@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender o que sente",
-    "Ficar ao lado do Rei"
+    "Ficar ao lado do Rei",
+    "Aprender o Blut Vene de verdade",
+    "Decidir o que dizer à mãe"
   ],
-  "mood": "desperto, maravilhado, firme",
+  "mood": "reverente, firme",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Endurece, prende o ar, sente o fio do irmão atrás das costelas; solta o pulso devagar, abre e fecha a mão; acordado e sem medo, diz rouco que sente o irmão e os de baixo, como se a casa toda tivesse sangue",
+    "turn": "T000157",
+    "decision": "Acende o Blut Vene em eco ao do irmão; recebe acordado o saber herdado; responde ao pai em voz baixa: vejo um rei de verdade de um povo que ainda não existe, chamam-no Yhwach; dá um pedaço de si a quem jura; os olhos veem o que vem antes de vir, e foi assim que soube do menino; entendo por que é Rei: tudo o que tenho dentro veio dele, não dá para ficar acima de quem te fez. Diz a Dante: entendo, meu Rei",
     "uses_knowledge": [
-      "K1214"
+      "K1220"
     ]
   },
   "reflections": [
@@ -43,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000156",
+  "last_appearance_turn": "T000157",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

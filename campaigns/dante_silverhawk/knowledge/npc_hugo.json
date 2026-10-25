@@ -3350,6 +3350,45 @@
         "day": 162018,
         "turn": "T000156"
       }
+    },
+    {
+      "belief": "No quarto de Dante, Dante mostra o Blut Vene de mãos dadas com Hugo; o eco acende em Hugo e o saber herdado chega a ele acordado; Hugo diz ao pai que o irmão é o Rei Quincy, Yhwach, e o chama de meu Rei; Edric pergunta o que dirá a Greta",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000215",
+      "confidence": "high",
+      "id": "K1219",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Recebi o saber herdado acordado, de mãos dadas com o Rei: quem é o Rei: Dante, o Rei Quincy, Yhwach; dá a alma pelo sangue, a gota (Fragmento) que faz Echt e a taça (a Letra, Schrift) que dá um poder com nome; seus olhos veem o que vem antes de vir (O Todo-Poderoso); o que o Rei dá volta ao Rei quando o portador morre, com o que aprendeu; as técnicas Quincy só de nome e forma, o treino segue",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K1220",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000157"
+      }
     }
   ]
 }

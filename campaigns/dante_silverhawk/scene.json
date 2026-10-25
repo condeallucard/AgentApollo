@@ -9,26 +9,26 @@
     "npc_mila",
     "npc_bastien"
   ],
-  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo acaba de virar Quincy Echt, acordado, sentindo o irmão e os brancos; Edric com a mão no ombro dele pede a Dante, em palavras que entenda, o que o filho mais velho é agora",
+  "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo, Echt, viu o Blut Vene e recebeu acordado o saber herdado; chamou Dante de meu Rei diante do pai; Edric pergunta o que dizer a Greta, que chega por carta no dia 21 e verá o filho mudado em casa",
   "recent": [
-    "Dante abre também ao pai a porta do branco (hoje à noite Hugo vai saber; se o pai quiser, a porta é a mesma), aceita Hugo de guarda no quarto dos fundos e sobe para o quarto; a tarde passa até a noite, quando Hugo e Edric vêm ao quarto",
     "Dante conta antes a Hugo e Edric o que Mila mandou pelo sangue (o pajem viu a carroça vazia e subiu ao castelo) e explica a Hugo: herda o fragmento e a vontade; o poder do Rei é distribuir poder; o preço é lealdade absoluta; em troca, poder, conhecimento e uma linhagem de sangue. Hugo estende o braço; Edric pergunta se é lealdade acima da casa e do pai",
     "Registro de laços pedido pelo Daniel: Hugo para Dante sobe por cena (aceitou o Rei e estendeu o braço no T000153); laços faltantes de Otto e Mila com Hugo",
     "Dante responde ao pai: sim, é o poder e o segredo dele; quem recebe poder e conhecimento paga com lealdade, escolha simples como jurar à casa; não tem a ver com a casa, mas a casa está dentro do Reino porque é a casa e a família dele. Edric aceita com ressalva: a casa ainda é dele enquanto respirar, e vai cobrar a palavra família; manda cortar e fica",
-    "Dante dá ao pai a palavra (a casa é sua, não quer problema com a família, pode cobrar); a Hugo diz: bem-vindo ao Império da Luz, a lealdade não pode ser revogada, prepare-se para um renascimento; corta o pulso de Hugo e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Hugo vira Quincy Echt, acordado; Edric pergunta o que o filho mais velho é agora"
+    "Dante dá ao pai a palavra (a casa é sua, não quer problema com a família, pode cobrar); a Hugo diz: bem-vindo ao Império da Luz, a lealdade não pode ser revogada, prepare-se para um renascimento; corta o pulso de Hugo e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Hugo vira Quincy Echt, acordado; Edric pergunta o que o filho mais velho é agora",
+    "Dante pega a mão de Hugo e mostra o Blut Vene; o eco acende em Hugo e o saber herdado chega a ele acordado; Dante pede que Hugo responda ao pai (ele sabe e sente o que é o Rei Quincy, Yhwach, que é Dante) e diga o que vê nele e se entende por que é o Rei. Hugo responde ao pai e chama Dante de meu Rei; Edric prova o nome e pergunta o que diz a Greta"
   ],
-  "last_image": "Edric com a mão no ombro de Hugo, olhando o filho mais novo; o pulso de Hugo fechando à luz da candeia",
+  "last_image": "As mãos dos irmãos já apagadas sobre a mesa; Edric de pé, esperando a resposta sobre Greta",
   "pending_menu": {
     "options": [
-      "Dizer ao pai, simples: — O mesmo filho, pai. Com o meu sangue. Ele agora sente o que eu sinto e vai aprender o que eu sei.",
-      "Explicar em detalhe: Quincy, Echt, o Blut Vene, o treino que ainda precisa e o que nunca mais se desfaz.",
-      "Falar primeiro com Hugo pela voz do Rei, só na mente dele, antes de responder ao pai.",
-      "Pedir que Hugo mesmo responda ao pai, já que agora sente o que é.",
-      "Mostrar ao pai: pedir a Hugo que tente o Blut Vene de novo, ali, diante dele."
+      "— Nada, pai. O que é do sangue fica no sangue. Hugo escolhe quando contar à mãe.",
+      "— A verdade curta: Hugo jurou ao irmão e o irmão a ele. O resto ela só sabe se vier pela porta.",
+      "Deixar Hugo decidir ali mesmo, diante do pai, o que vai dizer à mãe dele.",
+      "— Diz que fui eu, pai. Se ela quiser cobrar alguém, que cobre o Rei.",
+      "— Diz a ela que a porta também é a mesma. Para qualquer um da família."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000156"
+    "served_turn": "T000157"
   },
   "pending_question": null,
-  "updated_turn": "T000156"
+  "updated_turn": "T000157"
 }

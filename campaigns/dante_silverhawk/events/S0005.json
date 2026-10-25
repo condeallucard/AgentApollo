@@ -3612,6 +3612,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, Dante mostra o Blut Vene de mãos dadas com Hugo; o eco acende em Hugo e o saber herdado chega a ele acordado; Hugo diz ao pai que o irmão é o Rei Quincy, Yhwach, e o chama de meu Rei; Edric pergunta o que dirá a Greta",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "id": "E000215",
+      "turn": "T000157",
+      "day": 162018,
+      "minute": 1199,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

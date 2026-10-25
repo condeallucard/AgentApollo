@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000156 servido: noite do dia 19; Hugo virou Quincy Echt acordado (reserva 5); Edric pergunta o que o filho mais velho é agora: ESPERA Dante. Sonho de saber de Hugo quando ele dormir. Partida ao primeiro sino (travel). Fechar após a noite.
-- **Escrito em:** 2026-10-25 04:30 UTC
+- **Próximo passo:** T000157 servido: noite do dia 19; Hugo (Echt) recebeu o saber acordado e chamou Dante de meu Rei; Edric pergunta o que dizer a Greta: ESPERA Dante. Partida ao primeiro sino (travel, 4 dias ao Solar). Fechar após a noite.
+- **Escrito em:** 2026-10-25 04:56 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

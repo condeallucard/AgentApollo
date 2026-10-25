@@ -1,0 +1,173 @@
+{
+  "turn": "T000157",
+  "session": "S0005",
+  "base_revision": 152,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1189
+  },
+  "player_input": "Pegar na mão de Hugo e mostrar o Blut Vene. Pedir que Hugo mesmo responda ao pai, já que agora sente o que é. — Ele agora sabe e sente o que é o Rei Quincy, Yhwach que é o Dante. Dizer que Hugo pode dizer o que ele vê em mim, e se agora ele entende o porque que eu sou o Rei.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante pega a mão de Hugo e mostra o Blut Vene; o eco acende em Hugo e o saber herdado chega a ele acordado; Dante pede que Hugo responda ao pai (ele sabe e sente o que é o Rei Quincy, Yhwach, que é Dante) e diga o que vê nele e se entende por que é o Rei. Hugo responde ao pai e chama Dante de meu Rei; Edric prova o nome e pergunta o que diz a Greta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: demonstração sem oposição; saber herdado do Fragmento chega acordado (mesmo conteúdo do sonho de Otto e Mila, K1074), sem rank nem técnica; Hugo e Edric decidem pelos quereres",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Acende o Blut Vene em eco ao do irmão; recebe acordado o saber herdado; responde ao pai em voz baixa: vejo um rei de verdade de um povo que ainda não existe, chamam-no Yhwach; dá um pedaço de si a quem jura; os olhos veem o que vem antes de vir, e foi assim que soube do menino; entendo por que é Rei: tudo o que tenho dentro veio dele, não dá para ficar acima de quem te fez. Diz a Dante: entendo, meu Rei",
+      "uses_knowledge": [
+        "K1220"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "reverente, firme",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Aprender o Blut Vene de verdade",
+          "Decidir o que dizer à mãe"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Tira a mão do ombro de Hugo e passa no rosto; prova o nome Yhwach; volta às contas da casa: a carta de Greta chega em dois dias e em casa ela vai olhar o filho e saber que algo mudou, Greta sempre sabe; pergunta ao filho mais novo o que diz a ela",
+      "uses_knowledge": [
+        "K1221"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não pede o sangue para si esta noite",
+      "agent_state": {
+        "mood": "assombrado, prático",
+        "intentions": [
+          "Saber o que dizer a Greta",
+          "Partir ao primeiro sino",
+          "Cobrar a palavra família"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Recebi o saber herdado acordado, de mãos dadas com o Rei: quem é o Rei: Dante, o Rei Quincy, Yhwach; dá a alma pelo sangue, a gota (Fragmento) que faz Echt e a taça (a Letra, Schrift) que dá um poder com nome; seus olhos veem o que vem antes de vir (O Todo-Poderoso); o que o Rei dá volta ao Rei quando o portador morre, com o que aprendeu; as técnicas Quincy só de nome e forma, o treino segue",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Vi o Blut Vene de Dante, linhas de luz azul nas veias, e o eco nas de Hugo; Hugo me disse que o irmão é rei de verdade de um povo de branco, que o chamam Yhwach, que dá um pedaço de si a quem jura, que os olhos dele veem o que vem antes de vir e que foi assim que soube do menino; Hugo o chamou de meu Rei",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Dante, Dante mostra o Blut Vene de mãos dadas com Hugo; o eco acende em Hugo e o saber herdado chega a ele acordado; Hugo diz ao pai que o irmão é o Rei Quincy, Yhwach, e o chama de meu Rei; Edric pergunta o que dirá a Greta",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Quarto de Dante na Estalagem da Porta do Sul, noite do dia 19: Hugo, Echt, viu o Blut Vene e recebeu acordado o saber herdado; chamou Dante de meu Rei diante do pai; Edric pergunta o que dizer a Greta, que chega por carta no dia 21 e verá o filho mudado em casa",
+    "last_image": "As mãos dos irmãos já apagadas sobre a mesa; Edric de pé, esperando a resposta sobre Greta"
+  },
+  "menu": {
+    "options": [
+      "— Nada, pai. O que é do sangue fica no sangue. Hugo escolhe quando contar à mãe.",
+      "— A verdade curta: Hugo jurou ao irmão e o irmão a ele. O resto ela só sabe se vier pela porta.",
+      "Deixar Hugo decidir ali mesmo, diante do pai, o que vai dizer à mãe dele.",
+      "— Diz que fui eu, pai. Se ela quiser cobrar alguém, que cobre o Rei.",
+      "— Diz a ela que a porta também é a mesma. Para qualquer um da família."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não respondeu ao pai de imediato. Estendeu a mão por cima da mesa e pegou a de Hugo, a do pulso cortado, palma contra palma.\n\n— Olha, pai.\n\nSob a pele de Dante a luz veio primeiro. Não como chama, mas como um mapa: linhas finas, azul-pálidas, abrindo-se pelo dorso da mão, subindo pelo pulso, desenhando as veias como se alguém as tivesse traçado com tinta de estrela. O Blut Vene do Rei não tremia: estava ali, inteiro, calmo, do jeito que uma parede de castelo está.\n\nE a mão de Hugo respondeu. O mesmo desenho, mais fraco, mais nervoso, acendeu sob a pele dele como eco, falhou, voltou, e ficou, acompanhando o do irmão enquanto as mãos estavam juntas.\n\n⚙️ Blut Vene de Hugo: Iniciante, nascido com o Fragmento (TR0001). Aqui ele só acompanha o do Rei com a mão na mão. Sem dado, porque ninguém está tentando nada contra ninguém.\n\nE, junto com a luz, veio o resto.\n\nNão houve sono, nem sonho. Foi como abrir uma porta numa sala que sempre tinha estado ali. Hugo viu, de olhos abertos, um homem de branco num trono que não era deste mundo, um exército de brancos atrás dele, arcos feitos de luz, um nome que ninguém dizia sem baixar a voz. Viu que esse rei repartia a alma em gotas e que cada gota voltava a ele quando o portador morria, com tudo o que tinha aprendido. Viu a taça que dava a Letra. Viu os olhos que enxergam o que vem antes de vir. E viu, por baixo de tudo, que aquele rei estava sentado naquela mesa de estalagem, segurando a mão dele.\n\n⚙️ O saber herdado do Fragmento (o mesmo que Otto e Mila tiveram em sonho na noite do dia 17) chega a Hugo acordado, em clarões, porque o Rei está segurando a mão dele. É só saber: nome e forma. Não dá rank nem técnica nova. O treino continua obrigatório.\n\nHugo soltou o ar devagar, sem soltar a mão.\n\n— Pede ao Hugo que responda ele mesmo, pai — disse Dante. — Ele agora sabe e sente o que é o Rei Quincy. Yhwach. Que sou eu. — E, virando-se para o irmão: — Diz a ele o que você vê em mim. E se agora entende por que eu sou o Rei.\n\nHugo levou um tempo. Quando falou, não foi para o irmão. Foi para o pai, e com a voz baixa de quem conta uma coisa grande demais para a sala.\n\n— Eu vejo um rei, pai. Não um rapaz que sabe espada e magia. Um rei de verdade, de um povo que ainda não existe. Ele tem um nome que não é o nosso: Yhwach. Os outros o chamam assim, os de branco. — Engoliu. — Ele dá um pedaço de si a quem jura, e esse pedaço faz da gente o povo dele. Os olhos dele veem o que vem antes de vir. Ele sabia do menino nos couros pelo mesmo caminho. — Olhou para as duas mãos acesas sobre a mesa. — E entendo por que é Rei. Não é porque mandou. É porque tudo o que tem dentro de mim agora veio dele. Não dá para ficar acima de quem te fez.\n\nVirou-se para Dante, e pela primeira vez na vida aquele olhar de irmão mais velho não tinha nada de medida.\n\n— Entendo, Dante. Meu Rei.\n\nA luz das veias se apagou quando as mãos se soltaram.\n\nEdric ficou muito quieto. Tirou a mão do ombro de Hugo e a passou no rosto, da testa ao queixo, como quem lava a cara sem água.\n\n— Yhwach — repetiu, devagar, provando o nome como se prova um vinho estrangeiro. Depois a voz voltou ao chão, às contas, à casa. — Muito bem. Já vi. Agora me escuta, Dante. — Apontou com o queixo para Hugo. — A mãe dele vai chegar por carta daqui a dois dias, e em casa, daqui a uma estação, vai olhar para esse filho e saber que alguma coisa mudou. A Greta sempre sabe. O que eu digo a ela?\n\n1. — Nada, pai. O que é do sangue fica no sangue. Hugo escolhe quando contar à mãe.\n2. — A verdade curta: Hugo jurou ao irmão e o irmão a ele. O resto ela só sabe se vier pela porta.\n3. Deixar Hugo decidir ali mesmo, diante do pai, o que vai dizer à mãe dele.\n4. — Diz que fui eu, pai. Se ela quiser cobrar alguém, que cobre o Rei.\n5. — Diz a ela que a porta também é a mesma. Para qualquer um da família.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Isolde (npc_isolde), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Que Dante volte inteiro (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Hugo Silverhawk (npc_hugo), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) (depois: descoberta); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 153,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1199,
+    "label": "K450 Primavera 19, 19:59"
+  },
+  "assigned": {
+    "events": [
+      "E000215"
+    ],
+    "knowledge": [
+      "K1217",
+      "K1218",
+      "K1219",
+      "K1220",
+      "K1221"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T04:55:53+00:00",
+  "seal": "8da5a302994177604750f62231dee58a298160c936077a6281a831831e6d5bf2"
+}
