@@ -2810,7 +2810,7 @@
         "npc_edric"
       ],
       "importance": 4,
-      "public_summary": "true",
+      "public_summary": "Na manhã do dia 13, o mago de terra do bando foi enforcado na cabeça da ponte da estrada do Sul, à vista de três carroças de mercadores",
       "fulfills": "SCH0017",
       "location": "loc_solar_silverhawk",
       "id": "E000180",
@@ -2822,7 +2822,15 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000151",
+          "field": "public_summary",
+          "old": "true",
+          "reason": "retcon:public_summary gravado como true por erro do GM (T000107); só o visível"
+        }
+      ]
     },
     {
       "type": "discovery",

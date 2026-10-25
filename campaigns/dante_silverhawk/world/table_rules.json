@@ -12,6 +12,14 @@
         "linhagem:pc_dante"
       ],
       "echt_desperto": "Quem recebe o Fragmento já desperta: o Echt tem Blut Vene usável no nível Iniciante (só a técnica, sem a disciplina Barreira) e sobe com treino; o resto das técnicas o portador só conhece (nome e forma) até treinar e ter rank para usar (Daniel t139u)"
+    },
+    {
+      "id": "TR0002",
+      "name": "Fala do Rei (regra de mesa, só esta campanha)",
+      "scope": "mundo",
+      "turn": "T000121",
+      "text": "Dante fala na mente de quem carrega o Fragmento dele, pela ligação do sangue, sem voz; as palavras chegam claras, com a intenção junto. O portador não responde em palavras, só devolve o que sente. Poder já jogado no T000121 (nasceu por oráculo, d100 1); fica como decisão de mesa. Daqui em diante, poder novo de dom nasce só por regra de mesa com o jogador ou por marco, nunca pelo oráculo.",
+      "source": "Daniel, pop-up da leva 39 (2026-10-24): mesa ou marco; docs/research/grokbot_dante_t111_t146.md §9"
     }
   ]
 }

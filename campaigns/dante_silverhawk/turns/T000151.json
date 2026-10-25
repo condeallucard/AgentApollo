@@ -1,0 +1,82 @@
+{
+  "turn": "T000151",
+  "session": "S0005",
+  "base_revision": 146,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 716
+  },
+  "player_input": "Recado do Dev leva 39: retcon do public_summary do E000180 e fala_do_rei como regra de mesa",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon de mesa: corrige o public_summary 'true' do E000180 e grava a fala_do_rei como regra de mesa (decisão do Daniel, leva 39)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Meta: sem dado",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0002",
+        "name": "Fala do Rei (regra de mesa, só esta campanha)",
+        "scope": "mundo",
+        "turn": "T000121",
+        "text": "Dante fala na mente de quem carrega o Fragmento dele, pela ligação do sangue, sem voz; as palavras chegam claras, com a intenção junto. O portador não responde em palavras, só devolve o que sente. Poder já jogado no T000121 (nasceu por oráculo, d100 1); fica como decisão de mesa. Daqui em diante, poder novo de dom nasce só por regra de mesa com o jogador ou por marco, nunca pelo oráculo.",
+        "source": "Daniel, pop-up da leva 39 (2026-10-24): mesa ou marco; docs/research/grokbot_dante_t111_t146.md §9"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "event": "E000180",
+      "field": "public_summary",
+      "value": "Na manhã do dia 13, o mago de terra do bando foi enforcado na cabeça da ponte da estrada do Sul, à vista de três carroças de mercadores",
+      "reason": "retcon:public_summary gravado como true por erro do GM (T000107); só o visível"
+    }
+  ],
+  "revision_after": 147,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 716,
+    "label": "K450 Primavera 19, 11:56"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T01:58:29+00:00",
+  "seal": "32e93e13861ee56d2369808cf20e452b5fd432fc704003070b47906962a013ca"
+}
