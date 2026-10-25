@@ -298,3 +298,8 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Sugestão:** transformar ROLLS em erro bloqueante no apply de turno de jogo, ou acrescentar as linhas 🔮 automaticamente, como já se faz com o menu (MENU_APPENDED).
 - **Problema:** em `npc --uses @kN`, o N conta todos os `know` do lote, não só os do próprio NPC. Errei em T000176 (NPC_UNKNOWN_KNOWLEDGE).
 - **Sugestão:** aceitar `@self` (o último know daquele NPC no lote), ou documentar o índice no rpg-turn.
+
+## 2026-10-25 · T000179
+- **PATRON_SILENT / PATRON_STINGY falso positivo**: Aden aparece e age em T000177–T000178 (relato de Olhos do Pai, aceita vigiar Ansgar, decisão `npc npc_aden`), mas o contador diz "9 turnos sem aparecer". Parece contar só `event --actors npc_aden`, ignorando `npc npc_aden` e `know npc_aden`. Sugestão: em `engine/` (checagem do patrono), contar também npc_decisions e know do patrono como aparição.
+- **TIME_LABEL_CLOCK falso positivo**: a narração cita "ao pôr do sol" como fato passado (Clara viu a névoa ao pôr do sol), o relógio está às 22:14 e o aviso dispara. Sugestão: ignorar rótulos de hora dentro de falas e discurso indireto, ou checar só `scene.situation` e o cabeçalho.
+- **ORACLE_IS_CHECK em "ouve"**: correto pela regra, mas faltou ao Mestre um caminho barato para "alguém longe ouve?". Hoje é preciso montar um check de percepção para um NPC sem foco na cena. Sugestão: em gm/dice_and_oracle.md, dizer que nesse caso o Mestre enquadra a distância e o tom e decide sem rolar.

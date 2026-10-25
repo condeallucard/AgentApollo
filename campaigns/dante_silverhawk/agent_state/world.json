@@ -3,7 +3,7 @@
     "day": 162023,
     "minute": 359
   },
-  "turns_since_npc_initiative": 4,
+  "turns_since_npc_initiative": 5,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -345,10 +345,10 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 23,
-    "violence": 2,
-    "tragedy": 0
+    "slavery": 24,
+    "violence": 3,
+    "tragedy": 1
   }
 }

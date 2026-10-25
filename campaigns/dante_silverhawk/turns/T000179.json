@@ -1,0 +1,129 @@
+{
+  "turn": "T000179",
+  "session": "S0005",
+  "base_revision": 174,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1324
+  },
+  "player_input": "Fui eu, tem coisas que é melhor que os outros não vejam. E isso é proteção. Para eu treinar sem a névoa é complicado. Só quando a maioria quiser passar pelo mesmo processo.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Clara, baixo: fui eu; há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem a névoa é complicado; só quando a maioria quiser passar pelo mesmo processo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cena social sem teste: Dante fala baixo ao lado de Clara, e o riso de Leon cobre a conversa, por isso ninguém mais ouve. Clara (G2, saber o que a casa esconde; laço 1, ainda não leal) recebe uma verdade parcial e puxa o fio: processo, quantos, que maioria. Nada do segredo Quincy foi dito",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Repara que é a primeira resposta verdadeira que recebe na casa; pergunta baixo proteção de quem, que processo é esse, quantos já passaram e a que maioria se refere; lembra-lhe que é a noiva e que vai viver do lado de dentro da névoa",
+      "uses_knowledge": [
+        "K1381"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "intrigada, divertida",
+        "intentions": [
+          "Saber o que é o processo por que os homens de Dante passam",
+          "Saber quem é o terceiro filho por trás do rosto bonito"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Na ceia, Dante disse-me baixo que a névoa sobre o pátio foi ele: há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem ela é complicado, só quando a maioria quiser passar pelo mesmo processo. Não é treino de mestre de armas: é coisa por que se passa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na ceia da noite do dia 24, Dante admite baixo a Clara que a névoa sobre o pátio foi ele, por proteção, e fala de um processo por que a maioria teria de passar; Clara pergunta que processo é e quantos já passaram",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_hugo",
+      "npc_greta",
+      "npc_leon"
+    ],
+    "situation": "Sala de jantar do Solar, fim da ceia da noite do dia 24: Dante admitiu baixo a Clara que a névoa foi ele, por proteção, e falou de um processo; Clara, inclinada para ele, pergunta que processo, quantos já passaram e que maioria; ninguém mais ouviu; Aden vai vigiar Ansgar quando Dante dormir",
+    "last_image": "Clara inclinada meio palmo: sou a vossa noiva, mais cedo ou mais tarde vou viver do lado de dentro dessa névoa"
+  },
+  "menu": {
+    "options": [
+      "— Os meus homens. E por ora, só eles. — E deixar a pergunta da noiva por responder, com um sorriso.",
+      "— Um processo que não se conta à mesa. Pergunte-me outra vez quando estivermos em Wishiru, e se ainda quiser saber, respondo.",
+      "Devolver-lhe: — E a senhora? Se lhe dissessem que há um processo que muda quem o atravessa, quereria passar por ele?",
+      "— Proteção deles e sua. O que não se vê não se cobiça. — E levantar-se para a acompanhar até à escada.",
+      "Dizer-lhe a verdade sobre o limite: — Quando for minha mulher e eu souber que é do meu lado, verá a névoa por dentro. Antes disso, não."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desviou os olhos dos dela. Falou baixo, no tom de quem continua a conversa do tempo, o bastante para a voz não passar do prato dela.\n\n— Fui eu. Há coisas que é melhor que os outros não vejam. E isso é proteção. — Pegou no copo, sem beber. — Treinar sem a névoa é complicado. Só quando a maioria quiser passar pelo mesmo processo.\n\nPor um instante Clara Goldhart não disse nada. Era a primeira vez nessa noite, e talvez desde que chegara de Wishiru, que alguém daquela casa lhe respondia com uma coisa em vez de um sorriso. Ela pareceu dar por isso ao mesmo tempo que ele: as sobrancelhas subiram um nada e os cantos da boca acompanharam-nas.\n\n— Fostes vós — repetiu, tão baixo quanto ele. Não era pergunta. Pousou o copo e alinhou-o com o prato, devagar, como quem arruma uma peça no tabuleiro. — Uma névoa que se faz, num céu limpo, para que a janela da galeria não veja o pátio. — Olhou de relance, e só de relance, para a ponta da mesa onde Hugo comia como quem tinha lutado a tarde inteira, e para Greta, que continuava a mexer na comida sem a levar à boca. Depois voltou a ele. — E a isso chamais proteção. De quem, senhor? Deles, ou nossa?\n\nDo outro lado da mesa, Leon riu de qualquer coisa que o ancião disse sobre pedágios, e o som cobriu o resto.\n\nClara inclinou-se meio palmo, o bastante para o perfume de flor seca chegar antes da voz.\n\n— E \"o mesmo processo\". — Disse as palavras como se as provasse. — Não é coisa que se aprenda com um mestre de armas, pois não? É coisa por que se passa. — Os olhos verdes ficaram nos dele, divertidos e muito acordados. — Quantos já passaram? E a que maioria vos referis: à dos vossos homens, ou à desta casa?\n\nNão esperou a resposta para sorrir.\n\n— Não me digais que não posso perguntar. Sou a vossa noiva. Mais cedo ou mais tarde, vou viver do lado de dentro dessa névoa.\n\n1. — Os meus homens. E por ora, só eles. — E deixar a pergunta da noiva por responder, com um sorriso.\n2. — Um processo que não se conta à mesa. Pergunte-me outra vez quando estivermos em Wishiru, e se ainda quiser saber, respondo.\n3. Devolver-lhe: — E a senhora? Se lhe dissessem que há um processo que muda quem o atravessa, quereria passar por ele?\n4. — Proteção deles e sua. O que não se vê não se cobiça. — E levantar-se para a acompanhar até à escada.\n5. Dizer-lhe a verdade sobre o limite: — Quando for minha mulher e eu souber que é do meu lado, verá a névoa por dentro. Antes disso, não.\n6. Outra ação (descreva)",
+  "revision_after": 175,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1334,
+    "label": "K450 Primavera 24, 22:14"
+  },
+  "assigned": {
+    "events": [
+      "E000245"
+    ],
+    "knowledge": [
+      "K1379",
+      "K1380",
+      "K1381"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T19:46:17+00:00",
+  "seal": "532e1804bc71d87f2c6fff566acfd4bb848a40ab68bc337582d291bb8418cb4e"
+}

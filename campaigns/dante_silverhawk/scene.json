@@ -8,26 +8,26 @@
     "npc_greta",
     "npc_leon"
   ],
-  "situation": "Sala de jantar do Solar, fim da ceia da noite do dia 24: Dante sentado ao lado de Clara, que acaba de lhe falar da névoa sobre o pátio; Greta à mesa sem comer; Leon com um ancião; Hugo a comer; Edric ficou no gabinete; Aden vai vigiar Ansgar quando Dante dormir",
+  "situation": "Sala de jantar do Solar, fim da ceia da noite do dia 24: Dante admitiu baixo a Clara que a névoa foi ele, por proteção, e falou de um processo; Clara, inclinada para ele, pergunta que processo, quantos já passaram e que maioria; ninguém mais ouviu; Aden vai vigiar Ansgar quando Dante dormir",
   "recent": [
-    "Retcon aprovado: errata na narração do T000171 (sem a academia, que não existe no cânone de Hugo) e o conhecimento de Greta regravado sem ela",
     "Dante responde a Clara que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; pede-lhe que entre e manda Leon acompanhá-la. Ergue uma cúpula de barreira de Rei, fosca, que não deixa sair luz, som nem vista, e mostra a Otto, Mila e Hugo o Qual Kreis: flechas grandes de reishi de todos os lados contra as paredes da cúpula, que não racha",
     "Dentro da cúpula muda, Dante senta-se no chão com Otto, Mila e Hugo e conta-lhes um pouco do que é o Rei dos Quincy; diz que eles aprendem para ensinar os futuros Quincy, que a casa está aberta a convencer gente com habilidade única, de preferência Avançado ou mais, com o nome trazido a ele e a decisão dele; e que, se alguém perguntar pela névoa, foi só o treino",
     "Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda os três à ceia com a palavra de que foi treino; pede a Mila, se puder e sem se sentir mal, que o ajude a lavar o cabelo, e ela aceita; não desce à ceia e espera Aden, que volta de Wishiru e conta o que viu de Ansgar",
-    "Dante diz só a Mila que viu que ela o olhou e que acha que ela gosta de cuidar dele; agradece a Aden e pergunta se ele volta a vigiar Ansgar; conta ao pai, a sós, o que Ansgar fez esta noite e diz que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; desce e senta-se ao lado de Clara"
+    "Dante diz só a Mila que viu que ela o olhou e que acha que ela gosta de cuidar dele; agradece a Aden e pergunta se ele volta a vigiar Ansgar; conta ao pai, a sós, o que Ansgar fez esta noite e diz que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; desce e senta-se ao lado de Clara",
+    "Dante responde a Clara, baixo: fui eu; há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem a névoa é complicado; só quando a maioria quiser passar pelo mesmo processo"
   ],
-  "last_image": "Clara de copo na mão, olhos verdes postos em Dante: nunca vi névoa assim em Wishiru",
+  "last_image": "Clara inclinada meio palmo: sou a vossa noiva, mais cedo ou mais tarde vou viver do lado de dentro dessa névoa",
   "pending_menu": {
     "options": [
-      "— Treino — com um sorriso, e nada mais.",
-      "— Foi treino. Os meus homens aprendem coisas que não se ensinam com a porta aberta. Um dia, se quiser, conto-lhe.",
-      "— Em Wishiru não há quem a faça. Aqui há. — E mudar de assunto para o vestido dela.",
-      "Devolver-lhe a pergunta: — E o que é que a senhora acha que era?",
-      "Responder com a verdade possível: — Fui eu. Não gosto que vejam o meu treino. Até a senhora."
+      "— Os meus homens. E por ora, só eles. — E deixar a pergunta da noiva por responder, com um sorriso.",
+      "— Um processo que não se conta à mesa. Pergunte-me outra vez quando estivermos em Wishiru, e se ainda quiser saber, respondo.",
+      "Devolver-lhe: — E a senhora? Se lhe dissessem que há um processo que muda quem o atravessa, quereria passar por ele?",
+      "— Proteção deles e sua. O que não se vê não se cobiça. — E levantar-se para a acompanhar até à escada.",
+      "Dizer-lhe a verdade sobre o limite: — Quando for minha mulher e eu souber que é do meu lado, verá a névoa por dentro. Antes disso, não."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000178"
+    "served_turn": "T000179"
   },
   "pending_question": null,
-  "updated_turn": "T000178"
+  "updated_turn": "T000179"
 }

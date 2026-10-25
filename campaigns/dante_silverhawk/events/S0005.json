@@ -4296,6 +4296,27 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ceia da noite do dia 24, Dante admite baixo a Clara que a névoa sobre o pátio foi ele, por proteção, e fala de um processo por que a maioria teria de passar; Clara pergunta que processo é e quantos já passaram",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000245",
+      "turn": "T000179",
+      "day": 162023,
+      "minute": 1334,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

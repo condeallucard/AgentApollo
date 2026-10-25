@@ -6196,6 +6196,26 @@
         "day": 162023,
         "turn": "T000178"
       }
+    },
+    {
+      "belief": "Na ceia da noite do dia 24, Dante admite baixo a Clara que a névoa sobre o pátio foi ele, por proteção, e fala de um processo por que a maioria teria de passar; Clara pergunta que processo é e quantos já passaram",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K1379",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000179"
+      }
     }
   ]
 }

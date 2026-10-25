@@ -1951,6 +1951,44 @@
         "day": 162023,
         "turn": "T000178"
       }
+    },
+    {
+      "belief": "Na ceia da noite do dia 24, Dante admite baixo a Clara que a névoa sobre o pátio foi ele, por proteção, e fala de um processo por que a maioria teria de passar; Clara pergunta que processo é e quantos já passaram",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K1380",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000179"
+      }
+    },
+    {
+      "belief": "Na ceia, Dante disse-me baixo que a névoa sobre o pátio foi ele: há coisas que é melhor que os outros não vejam, e isso é proteção; treinar sem ela é complicado, só quando a maioria quiser passar pelo mesmo processo. Não é treino de mestre de armas: é coisa por que se passa",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1381",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000179"
+      }
     }
   ]
 }
