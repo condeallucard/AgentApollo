@@ -1,0 +1,89 @@
+{
+  "turn": "T000174",
+  "session": "S0005",
+  "base_revision": 169,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1114
+  },
+  "player_input": "Pode fazer as correções (errata: academia no T000171).",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon aprovado: errata na narração do T000171 (sem a academia, que não existe no cânone de Hugo) e o conhecimento de Greta regravado sem ela"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon: errata T000171 e K1311 de Greta substituído",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "retract": "K1311",
+      "reason": "retcon: o item citava uma academia que não existe no cânone de Hugo; regravado sem ela (t197u)"
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Edric me disse o que viu: Hugo entrou no castelo ao lado do irmão, ficou de pé diante do castelão quando ouviu o nome do herdeiro, escolheu o lado de Dante por vontade na estalagem e dorme em paz como há muito tempo não dormia; o resto Edric não viu ou não é dele",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000171",
+      "field": "narrative",
+      "old": "E vi-o dormir em paz pela primeira vez desde que voltou da academia.",
+      "new": "E vi-o dormir em paz, como há muito tempo não dormia.",
+      "reason": "retcon: não existe academia no cânone de Hugo (invenção do GM); aprovado pelo jogador, t197u"
+    }
+  ],
+  "revision_after": 170,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1114,
+    "label": "K450 Primavera 24, 18:34"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1345"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T15:57:05+00:00",
+  "seal": "c82c3f375532c13213c6d9dc91cbd5cf58c39d0039a33006997a93fded335ad9"
+}

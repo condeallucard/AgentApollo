@@ -1602,6 +1602,10 @@
       "learned": {
         "day": 162023,
         "turn": "T000171"
+      },
+      "retracted": {
+        "turn": "T000174",
+        "reason": "retcon: o item citava uma academia que não existe no cânone de Hugo; regravado sem ela (t197u)"
       }
     },
     {
@@ -1701,6 +1705,25 @@
       "learned": {
         "day": 162023,
         "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Edric me disse o que viu: Hugo entrou no castelo ao lado do irmão, ficou de pé diante do castelão quando ouviu o nome do herdeiro, escolheu o lado de Dante por vontade na estalagem e dorme em paz como há muito tempo não dormia; o resto Edric não viu ou não é dele",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1345",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000174"
       }
     }
   ]
