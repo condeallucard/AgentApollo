@@ -2503,6 +2503,25 @@
         "day": 162024,
         "turn": "T000184"
       }
+    },
+    {
+      "belief": "Hugo passou-me a ordem do Rei: um vestido branco para a senhora Isolde; levei às costureiras, o melhor pano branco que houver, sem explicar mais",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K1450",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000188"
+      }
     }
   ]
 }

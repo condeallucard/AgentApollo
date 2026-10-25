@@ -10,20 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Falar com Dante a sós na sala de costura",
     "Saber o que é Dante",
-    "Que Hugo não se perca por um juramento que ela não entende"
+    "Saber o que Dante fez com Hugo",
+    "Não perder Hugo"
   ],
-  "mood": "insone, tensa",
+  "mood": "com medo, orgulhosa",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000187",
-    "decision": "Sem dormir, procura na cara de Isolde o que não achou no quarto; vê Hugo pedir licença a Dante com os olhos; fica sentada quando Edric sai e chama Dante à sala de costura, sozinho",
+    "turn": "T000188",
+    "decision": "Ouve 'branco' e liga o casaco, o escudeiro, a moça do Norte e o filho; tranca-se com Dante na sala de costura, conta a visita a Isolde, o que viu de Hugo, recusa a desculpa do treino, diz que não lutará contra o herdeiro mas não perderá o filho, e pergunta o que Dante é e o que fez com Hugo",
     "uses_knowledge": [
+      "K1437",
       "K1423",
-      "K1437"
+      "K1448"
     ]
   },
   "reflections": [
@@ -36,7 +37,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000187",
+  "last_appearance_turn": "T000188",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

@@ -10,20 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Mostrar a Greta que não tem medo",
     "Que Dante fale com Greta antes do jantar",
     "Guardar o segredo dos brancos"
   ],
-  "mood": "serena, feliz",
+  "mood": "comovida",
   "next_initiative": {
     "day": 32
   },
   "last_decision": {
-    "turn": "T000187",
-    "decision": "Devolve pelo sangue uma alegria transbordante; senta-se ao lado de Greta pela primeira vez em dezoito anos, diz bom-dia sem medo e come calma",
+    "turn": "T000188",
+    "decision": "Fica vermelha e calada à mesa; devolve pelo sangue uma emoção que não cabe em palavra",
     "uses_knowledge": [
       "K1427",
-      "K1436"
+      "K1447"
     ]
   },
   "reflections": [
@@ -37,6 +36,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000187",
+  "last_appearance_turn": "T000188",
   "static_decisions": 0
 }

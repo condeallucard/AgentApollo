@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar perto do Rei hoje",
-    "Responder a Clara só com licença do Rei",
+    "Levar Clara à vila e deixá-la comprar o que quiser",
+    "Responder a Clara a verdade que o Rei permitir",
     "Dizer à mãe que foi treino"
   ],
-  "mood": "alerta, leal",
+  "mood": "leal, atento",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000187",
-    "decision": "Devolve pelo sangue firmeza (estou aqui); no desjejum arrasta a cadeira para perto de Dante e olha para ele antes de responder ao pedido de Clara",
+    "turn": "T000188",
+    "decision": "Obedece de pronto; pega cinco pratas com Otto, passa a Mila a ordem do vestido e prepara o passeio de Clara pela vila",
     "uses_knowledge": [
-      "K1404",
-      "K1435"
+      "K1435",
+      "K1445"
     ]
   },
   "reflections": [
@@ -45,7 +45,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000187",
+  "last_appearance_turn": "T000188",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

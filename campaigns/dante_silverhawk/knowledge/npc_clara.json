@@ -2071,6 +2071,49 @@
         "day": 162024,
         "turn": "T000187"
       }
+    },
+    {
+      "belief": "Depois do desjejum do dia 25 Dante paga a Clara um passeio pela vila com Hugo e manda fazer um vestido branco para Isolde; na sala de costura, de porta trancada, Greta pergunta a Dante o que ele é e o que fez com Hugo",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000262",
+      "confidence": "high",
+      "id": "K1443",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000188"
+      }
+    },
+    {
+      "belief": "Dante mandou Hugo levar-me a conhecer a vila com dinheiro dele e deixar-me comprar o que eu quiser; e mandou fazer um vestido branco para a mãe dele",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1446",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000188"
+      }
     }
   ]
 }

@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Perguntar a Hugo no pomar se ele se arrepende do processo",
+    "No passeio pela vila, perguntar a Hugo longe de Greta se ele se arrepende do processo",
     "Saber quem é o terceiro filho por trás do rosto bonito"
   ],
-  "mood": "atenta",
+  "mood": "curiosa, surpresa",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000187",
-    "decision": "Pede a Hugo, como quem pede o sal, que a acompanhe ao pomar depois do desjejum",
+    "turn": "T000188",
+    "decision": "Fica sem resposta um instante e aceita, com um meio sorriso, o passeio pago à vila",
     "uses_knowledge": [
-      "K1388",
-      "K1438"
+      "K1438",
+      "K1446"
     ]
   },
   "reflections": [
@@ -58,6 +58,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000187",
+  "last_appearance_turn": "T000188",
   "static_decisions": 0
 }

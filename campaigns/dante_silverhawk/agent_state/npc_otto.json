@@ -11,17 +11,18 @@
   "plan": null,
   "intentions": [
     "Soltar o vento sem medo",
-    "Dizer que foi treino se perguntarem"
+    "Guardar a chave da arca do Rei"
   ],
-  "mood": "leve",
+  "mood": "tranquilo",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000176",
-    "decision": "Pergunta pela névoa e pelas janelas; deita-se e diz que sempre quis ser o primeiro em alguma coisa",
+    "turn": "T000188",
+    "decision": "Tira da arca de Dante, de que guarda a chave, cinco pratas contadas para Hugo, sem perguntar",
     "uses_knowledge": [
-      "K1362"
+      "K1400",
+      "K1449"
     ]
   },
   "reflections": [],

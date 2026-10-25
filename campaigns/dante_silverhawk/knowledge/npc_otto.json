@@ -1805,6 +1805,25 @@
         "day": 162024,
         "turn": "T000182"
       }
+    },
+    {
+      "belief": "Hugo pediu-me, por ordem do Rei, dinheiro da arca dele; dei cinco pratas contadas, sem perguntar para quê",
+      "about": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K1449",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000188"
+      }
     }
   ]
 }

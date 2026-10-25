@@ -4667,6 +4667,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois do desjejum do dia 25 Dante paga a Clara um passeio pela vila com Hugo e manda fazer um vestido branco para Isolde; na sala de costura, de porta trancada, Greta pergunta a Dante o que ele é e o que fez com Hugo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000262",
+      "turn": "T000188",
+      "day": 162024,
+      "minute": 709,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

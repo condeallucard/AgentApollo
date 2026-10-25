@@ -1,0 +1,327 @@
+{
+  "turn": "T000188",
+  "session": "S0005",
+  "base_revision": 183,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 689
+  },
+  "player_input": "Hugo, pegue um pouco do meu dinheiro com Otto e faça ela conhecer a vila, e deixe ela comprar o que quiser. Mande as costureiras fazerem um vestido branco para Isolde; diga a Otto ou Mila, Hugo. E seguir com Greta.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ordens a NPCs leais cumpridas; 500 cobres (5 pratas) da arca de Dante, chave com Otto, para Hugo; o vestido será pago na entrega (sem preço de roupa em economy.json); Greta decide pelo que quer e lembra (Hugo, medo, visita a Isolde)",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Fica sem resposta um instante e aceita, com um meio sorriso, o passeio pago à vila",
+      "uses_knowledge": [
+        "K1438",
+        "K1446"
+      ],
+      "motive": [
+        "Perguntar a Hugo no pomar se ele se arrepende do processo"
+      ],
+      "agent_state": {
+        "mood": "curiosa, surpresa",
+        "intentions": [
+          "No passeio pela vila, perguntar a Hugo longe de Greta se ele se arrepende do processo",
+          "Saber quem é o terceiro filho por trás do rosto bonito"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Obedece de pronto; pega cinco pratas com Otto, passa a Mila a ordem do vestido e prepara o passeio de Clara pela vila",
+      "uses_knowledge": [
+        "K1435",
+        "K1445"
+      ],
+      "motive": [
+        "Ficar ao lado do Rei"
+      ],
+      "agent_state": {
+        "mood": "leal, atento",
+        "intentions": [
+          "Levar Clara à vila e deixá-la comprar o que quiser",
+          "Responder a Clara a verdade que o Rei permitir",
+          "Dizer à mãe que foi treino"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Tira da arca de Dante, de que guarda a chave, cinco pratas contadas para Hugo, sem perguntar",
+      "uses_knowledge": [
+        "K1400",
+        "K1449"
+      ],
+      "motive": [
+        "Dizer que foi treino se perguntarem"
+      ],
+      "agent_state": {
+        "mood": "tranquilo",
+        "intentions": [
+          "Soltar o vento sem medo",
+          "Guardar a chave da arca do Rei"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Leva às costureiras a ordem do vestido branco para Isolde, o melhor pano, sem explicar",
+      "uses_knowledge": [
+        "K1413",
+        "K1450"
+      ],
+      "motive": [
+        "Guardar o Rei"
+      ],
+      "agent_state": {
+        "mood": "calma",
+        "intentions": [
+          "Guardar o Rei",
+          "Ver o vestido de Isolde pronto"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Fica vermelha e calada à mesa; devolve pelo sangue uma emoção que não cabe em palavra",
+      "uses_knowledge": [
+        "K1427",
+        "K1447"
+      ],
+      "motive": [
+        "Mostrar a Greta que não tem medo"
+      ],
+      "agent_state": {
+        "mood": "comovida",
+        "intentions": [
+          "Que Dante fale com Greta antes do jantar",
+          "Guardar o segredo dos brancos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve 'branco' e liga o casaco, o escudeiro, a moça do Norte e o filho; tranca-se com Dante na sala de costura, conta a visita a Isolde, o que viu de Hugo, recusa a desculpa do treino, diz que não lutará contra o herdeiro mas não perderá o filho, e pergunta o que Dante é e o que fez com Hugo",
+      "uses_knowledge": [
+        "K1437",
+        "K1423",
+        "K1448"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "com medo, orgulhosa",
+        "intentions": [
+          "Saber o que é Dante",
+          "Saber o que Dante fez com Hugo",
+          "Não perder Hugo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -500,
+      "reason": "Otto entrega a Hugo cinco pratas da arca de Dante, por ordem dele, para as compras de Clara na vila"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "money.copper",
+      "value": 500,
+      "reason": "recebe de Otto cinco pratas de Dante para as compras de Clara na vila"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Depois do desjejum do dia 25 o Rei mandou-me pegar dinheiro dele com Otto, levar a senhorita Goldhart a conhecer a vila e deixá-la comprar o que quiser, e mandar fazer um vestido branco para a mãe dele; Otto deu-me cinco pratas, Mila foi às costureiras",
+        "about": [
+          "npc_clara",
+          "npc_isolde",
+          "npc_otto",
+          "npc_mila"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante mandou Hugo levar-me a conhecer a vila com dinheiro dele e deixar-me comprar o que eu quiser; e mandou fazer um vestido branco para a mãe dele",
+        "about": [
+          "pc_dante",
+          "npc_hugo",
+          "npc_isolde"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dan mandou as costureiras fazerem-me um vestido branco, diante da mesa inteira",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante mandou fazer um vestido branco para Isolde, o mesmo branco do casaco dele, do escudeiro e da moça do Norte; Hugo respondeu sim, irmão",
+        "about": [
+          "pc_dante",
+          "npc_isolde",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Hugo pediu-me, por ordem do Rei, dinheiro da arca dele; dei cinco pratas contadas, sem perguntar para quê",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Hugo passou-me a ordem do Rei: um vestido branco para a senhora Isolde; levei às costureiras, o melhor pano branco que houver, sem explicar mais",
+        "about": [
+          "pc_dante",
+          "npc_isolde"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Depois do desjejum do dia 25 Dante paga a Clara um passeio pela vila com Hugo e manda fazer um vestido branco para Isolde; na sala de costura, de porta trancada, Greta pergunta a Dante o que ele é e o que fez com Hugo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_greta"
+    ],
+    "situation": "Sala de costura de Greta, no alto da torre velha, porta trancada, fim da manhã do dia 25: Greta, de pé, pergunta a Dante o que ele é e o que fez com Hugo; Hugo leva Clara à vila com cinco pratas de Dante; Mila encomendou o vestido branco de Isolde",
+    "last_image": "Greta de costas para a porta trancada, as mãos fechadas na saia, um fio de cabelo solto na têmpora"
+  },
+  "menu": {
+    "options": [
+      "— A viscondessa merece a verdade inteira. — Sentar no banco baixo e contar: o Rei, o sangue, o que Hugo escolheu.",
+      "— Eu não fiz nada com o Hugo que ele não tenha pedido. Pergunte a ele de novo, e diga que eu deixei ele contar tudo.",
+      "Pelo sangue, a Hugo: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* E à Greta: — Hoje à noite ele mesmo conta.",
+      "— Eu sou o que vai manter esta casa de pé quando Wishiru vier. E o Hugo é o primeiro dos meus. Ele não está perdido; está do meu lado.",
+      "— A senhora quer saber mesmo? Só existe um jeito de saber de verdade, e é o mesmo que o Hugo atravessou."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante se levantou devagar, e a mesa inteira percebeu, como sempre percebia. Pousou a mão no ombro de Hugo ao passar por trás da cadeira dele.\n\n— Hugo, pega um pouco do meu dinheiro com o Otto — disse, sem baixar a voz, para Clara ouvir também. — Leva a senhorita para conhecer a vila. E deixa ela comprar o que quiser.\n\nClara Goldhart ergueu os olhos verdes do prato. Por um instante não teve resposta pronta, coisa rara nela. Depois inclinou a cabeça, um nada, como quem aceita uma jogada que não esperava.\n\n— Generoso — disse. — Vou ver se o pomar da vila é tão bonito quanto o daqui.\n\n— E diz ao Otto ou à Mila — continuou Dante, ainda com a mão no ombro do irmão — que mandem as costureiras fazer um vestido branco para a minha mãe.\n\nDo outro lado da mesa, Isolde parou com o pão a meio caminho da boca. Não disse nada. Só ficou muito vermelha, e pelo fio do sangue subiu uma coisa que não cabia em palavra nenhuma.\n\nHugo se levantou de pronto.\n\n— Sim, irmão.\n\nGreta ouviu tudo. Branco. A palavra caiu na mesa e ficou ali, entre o mel e as maçãs, e ela olhou para o casaco branco de Dante, depois para o uniforme novo que o escudeiro dele andava usando, depois para o filho dela, de pé, pronto para obedecer. Levantou-se sem uma palavra e saiu na frente.\n\nNo corredor de baixo, Hugo encontrou Otto já vindo da ala do senhor, e Otto, sem perguntar para quê, tirou da arca de Dante, de que guardava a chave, cinco pratas contadas e pôs na mão dele. Mila desceu para a ala das criadas com o recado do vestido, e a costureira mais velha, que tinha feito o vestido de noiva da viscondessa vinte e seis anos atrás, quis saber de que pano. \"Branco\", disse Mila. \"O melhor que tiver.\" Não explicou mais nada.\n\nA sala de costura de Greta ficava no alto da torre velha, com uma janela estreita voltada para a estrada do Sul. Cestos de lã cardada, um bastidor com um falcão de prata pela metade, uma cadeira de espaldar alto e um banco baixo. Duas criadas bordavam perto da janela. Greta as mandou sair com um gesto só, e elas saíram sem olhar para Dante.\n\nA viscondessa fechou a porta, passou a tranca, e ficou de costas para ela.\n\nTinha olheiras fundas. O cabelo, sempre preso com rigor, tinha um fio solto na têmpora que ela não tinha notado. Mas a voz, quando veio, era a da mulher que tinha governado aquela casa por vinte e seis anos.\n\n— Ontem à noite eu fui ao quarto da sua mãe. A primeira vez em dezoito anos. Perguntei o que você é. — Uma pausa. — Ela me respondeu que você é o filho dela. Só isso. E hoje de manhã ela sentou do meu lado, sem medo nenhum, como se tivesse dormido nos braços de um santo.\n\nDeu dois passos para dentro da sala. Não se sentou.\n\n— O Hugo voltou de Wishiru dormindo em paz. Meu filho, que não dorme em paz desde os quinze anos. Hoje ele puxou a cadeira para perto de você, e quando a moça Goldhart falou com ele, ele olhou para você antes de responder. Para você, Dante. Não para mim, não para o pai.\n\nAs mãos dela se fecharam devagar na saia.\n\n— E agora vestido branco para a sua mãe. O mesmo branco do seu casaco, do escudeiro, da moça do Norte. — Respirou fundo. — Eu não sou boba. Eu sei contar. Não me diga que foi treino. O Hugo me disse que foi treino e eu fingi que acreditei porque ele é meu filho.\n\nEncarou Dante nos olhos, e ali, por baixo do orgulho, estava o medo que Isolde tinha descrito no jardim. Uma mulher sozinha diante de uma coisa que não entende.\n\n— Eu não vou lutar contra o herdeiro do Edric. Não tenho com quê, e não sou idiota. Mas eu não vou perder o meu filho para uma coisa que não sei o nome. — A voz falhou, uma vez só. — Então me diga. O que você é? E o que você fez com o Hugo?\n\n1. — A viscondessa merece a verdade inteira. — Sentar no banco baixo e contar: o Rei, o sangue, o que Hugo escolheu.\n2. — Eu não fiz nada com o Hugo que ele não tenha pedido. Pergunte a ele de novo, e diga que eu deixei ele contar tudo.\n3. Pelo sangue, a Hugo: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* E à Greta: — Hoje à noite ele mesmo conta.\n4. — Eu sou o que vai manter esta casa de pé quando Wishiru vier. E o Hugo é o primeiro dos meus. Ele não está perdido; está do meu lado.\n5. — A senhora quer saber mesmo? Só existe um jeito de saber de verdade, e é o mesmo que o Hugo atravessou.\n6. Outra ação (descreva)",
+  "revision_after": 184,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 709,
+    "label": "K450 Primavera 25, 11:49"
+  },
+  "assigned": {
+    "events": [
+      "E000262"
+    ],
+    "knowledge": [
+      "K1440",
+      "K1441",
+      "K1442",
+      "K1443",
+      "K1444",
+      "K1445",
+      "K1446",
+      "K1447",
+      "K1448",
+      "K1449",
+      "K1450"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T23:39:04+00:00",
+  "seal": "1f1506e114d6a4c2fdf6c1596df69db718c2a00f6f538c0d8b804d2a1c9a1c0b"
+}

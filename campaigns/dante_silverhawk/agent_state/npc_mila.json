@@ -11,18 +11,18 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Fechar o muro sem pensar",
-    "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
+    "Ver o vestido de Isolde pronto"
   ],
-  "mood": "quieta, firme",
+  "mood": "calma",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000184",
-    "decision": "Aceita ficar só para isso: tira as botas, deixa a espada à mão, deita por cima da coberta e faz carinho no cabelo dele até ele dormir; no primeiro sino sai de botas e leva o recado com Hugo",
+    "turn": "T000188",
+    "decision": "Leva às costureiras a ordem do vestido branco para Isolde, o melhor pano, sem explicar",
     "uses_knowledge": [
-      "K1413"
+      "K1413",
+      "K1450"
     ]
   },
   "reflections": [],

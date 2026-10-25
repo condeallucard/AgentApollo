@@ -3,31 +3,28 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_isolde",
-    "npc_greta",
-    "npc_hugo",
-    "npc_clara"
+    "npc_greta"
   ],
-  "situation": "Fim do desjejum do dia 25 no salão: Edric saiu com o pacto; Greta, sentada, chamou Dante à sala de costura, sozinho; Clara pediu a Hugo que a leve ao pomar e Hugo espera o olhar de Dante; Isolde come calma ao lado de Greta",
+  "situation": "Sala de costura de Greta, no alto da torre velha, porta trancada, fim da manhã do dia 25: Greta, de pé, pergunta a Dante o que ele é e o que fez com Hugo; Hugo leva Clara à vila com cinco pratas de Dante; Mila encomendou o vestido branco de Isolde",
   "recent": [
-    "Errata do T000181 pelo retcon aprovado: Fala do Rei (TR0002); o T000182 gravou o conhecimento mas a errata não entrou",
     "Dante pede a Mila que fique, faça carinho nele e durma com ele esta noite, só isso; avançar para o dia seguinte",
     "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir",
     "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)",
-    "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante"
+    "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante",
+    "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura"
   ],
-  "last_image": "Isolde passando mel no pão, sorrindo por baixo da mesa pelo fio do sangue",
+  "last_image": "Greta de costas para a porta trancada, as mãos fechadas na saia, um fio de cabelo solto na têmpora",
   "pending_menu": {
     "options": [
-      "Liberar Hugo com um aceno para ir ao pomar com Clara, e seguir Greta até a sala de costura.",
-      "Pelo sangue, a Hugo: *Vai com ela. Responde a verdade sobre se te arrepende, e só isso.* E ir à sala de costura.",
-      "— Viscondessa, vou agora. — Levantar e oferecer o braço a Greta, na frente de todos.",
-      "Antes de sair, a Clara: — Ele te conta. E depois a senhorita me conta o que achou.",
-      "Pelo sangue, a Isolde: *Fique aqui até ela voltar. Ela vai precisar ver a senhora calma de novo.* E ir."
+      "— A viscondessa merece a verdade inteira. — Sentar no banco baixo e contar: o Rei, o sangue, o que Hugo escolheu.",
+      "— Eu não fiz nada com o Hugo que ele não tenha pedido. Pergunte a ele de novo, e diga que eu deixei ele contar tudo.",
+      "Pelo sangue, a Hugo: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* E à Greta: — Hoje à noite ele mesmo conta.",
+      "— Eu sou o que vai manter esta casa de pé quando Wishiru vier. E o Hugo é o primeiro dos meus. Ele não está perdido; está do meu lado.",
+      "— A senhora quer saber mesmo? Só existe um jeito de saber de verdade, e é o mesmo que o Hugo atravessou."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000187"
+    "served_turn": "T000188"
   },
   "pending_question": null,
-  "updated_turn": "T000187"
+  "updated_turn": "T000188"
 }
