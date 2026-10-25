@@ -1913,6 +1913,44 @@
         "day": 162023,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Na ceia da noite do dia 24, Dante chega atrasado e senta-se ao lado de Clara; ela fala-lhe da névoa só sobre o pátio ao pôr do sol",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K1373",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Dante desceu atrasado à ceia, de cabelo húmido e casaco limpo, sem um arranhão nas mãos, e sentou-se no lugar que lhe guardei",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1377",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
     }
   ]
 }

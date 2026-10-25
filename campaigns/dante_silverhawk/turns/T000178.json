@@ -1,0 +1,274 @@
+{
+  "turn": "T000178",
+  "session": "S0005",
+  "base_revision": 173,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1284
+  },
+  "player_input": "Dizer só a Mila: Vi que você me olhou e tudo bem, eu também acho que você gosta de cuidar de mim. Agradecer a Aden e perguntar se pode voltar a vigiar Ansgar. Antes de descer, contar ao pai a sós o que Ansgar fez esta noite: a oferta de ir buscar ele ainda está de pé, isso está indo longe demais. Descer e sentar ao lado de Clara.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz só a Mila que viu que ela o olhou e que acha que ela gosta de cuidar dele; agradece a Aden e pergunta se ele volta a vigiar Ansgar; conta ao pai, a sós, o que Ansgar fez esta noite e diz que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; desce e senta-se ao lado de Clara"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cena social sem teste: decisões de NPC pelo que cada um sabe e quer. Mila (G1 guardar, sem romance por ora) cora e não nega. Edric (grave, quer a casa inteira) recusa por ora uma ação que daria guerra ao castelão. Clara (G2, saber o que a casa esconde) pergunta pela névoa",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Cora até às orelhas; responde que cuidar é guardar, senhor; não nega e volta a cruzar os braços",
+      "uses_knowledge": [
+        "K1374"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "corada, calada",
+        "intentions": [
+          "Guardar o Rei",
+          "Fechar o muro sem pensar",
+          "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Aceita voltar a vigiar Ansgar: vai quando o filho dormir e volta antes de ele acordar; pede que o filho diga primeiro o que acha se Ansgar fizer outra coisa",
+      "uses_knowledge": [
+        "K1375"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Vigiar Ansgar em Wishiru quando o filho dormir",
+          "Acompanhar o filho"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Não pergunta como o filho sabe; recusa por ora ir buscar Ansgar, porque traria guerra com o castelão diante do Sul; deixa a oferta de pé: se Ansgar se mexer para fugir ou para tocar Dante na estrada, Dante vai e ele assina",
+      "uses_knowledge": [
+        "K1376"
+      ],
+      "motive": [
+        "Que Greta aceite o lugar de Dante sem ferir Hugo"
+      ],
+      "agent_state": {
+        "mood": "grave, firme",
+        "intentions": [
+          "Deixar o medo de Ansgar trabalhar",
+          "Guardar a guia de Bastien até Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Guarda-lhe lugar outra vez; observa o cabelo húmido e as mãos sem arranhão; fala, em tom leve, da névoa só sobre o pátio ao pôr do sol com céu limpo",
+      "uses_knowledge": [
+        "K1377"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "curiosa, divertida",
+        "intentions": [
+          "Saber o que a casa faz no pátio quando fecha a porta",
+          "Saber quem é o terceiro filho por trás do rosto bonito"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ansgar_rhein.json",
+      "value": {
+        "from": "npc_ansgar_rhein",
+        "edges": [
+          {
+            "to": "npc_bastien",
+            "bond": 1,
+            "attitude": "cold",
+            "wants": "Que Bastien nunca diga o nome dele"
+          }
+        ]
+      },
+      "reason": "laço que faltava: Ansgar assina o que Bastien leva e teme que ele fale"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "À porta do quarto, Dante disse-me, só a mim, que viu que eu o olhei, que está tudo bem e que também acha que eu gosto de cuidar dele; respondi que cuidar é guardar, e não neguei",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "O filho agradeceu e pediu que eu voltasse a vigiar Ansgar; vou a Wishiru quando ele dormir e volto antes de acordar",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante contou-me a sós que Ansgar se fechou esta noite no quarto por cima da Casa de Contas e queimou as folhas com a cera dele, sem chamar o castelão, e que não sabe onde está Bastien nem o liga à nossa casa; disse que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; não lhe perguntei como sabe",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien",
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante desceu atrasado à ceia, de cabelo húmido e casaco limpo, sem um arranhão nas mãos, e sentou-se no lugar que lhe guardei",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O pai disse: buscar o intendente do castelão traz um homem e leva uma guerra com o castelão; ainda não; enquanto Ansgar não souber onde está Bastien fica com medo onde está; se ele se mexer para fugir ou para me tocar na estrada, vou eu e o pai assina",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_castelao_eurus"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No Solar, na noite do dia 24, Dante conta ao pai, a sós no gabinete, o que Ansgar fez em Wishiru e oferece ir buscá-lo; Edric diz ainda não, por medo de guerra com o castelão, mas deixa a oferta de pé",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na ceia da noite do dia 24, Dante chega atrasado e senta-se ao lado de Clara; ela fala-lhe da névoa só sobre o pátio ao pôr do sol",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_hugo",
+      "npc_greta",
+      "npc_leon"
+    ],
+    "situation": "Sala de jantar do Solar, fim da ceia da noite do dia 24: Dante sentado ao lado de Clara, que acaba de lhe falar da névoa sobre o pátio; Greta à mesa sem comer; Leon com um ancião; Hugo a comer; Edric ficou no gabinete; Aden vai vigiar Ansgar quando Dante dormir",
+    "last_image": "Clara de copo na mão, olhos verdes postos em Dante: nunca vi névoa assim em Wishiru"
+  },
+  "menu": {
+    "options": [
+      "— Treino — com um sorriso, e nada mais.",
+      "— Foi treino. Os meus homens aprendem coisas que não se ensinam com a porta aberta. Um dia, se quiser, conto-lhe.",
+      "— Em Wishiru não há quem a faça. Aqui há. — E mudar de assunto para o vestido dela.",
+      "Devolver-lhe a pergunta: — E o que é que a senhora acha que era?",
+      "Responder com a verdade possível: — Fui eu. Não gosto que vejam o meu treino. Até a senhora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Antes de mais nada, Dante abriu a porta do quarto só o bastante para ver Mila no corredor, encostada à parede com os braços cruzados, de guarda como sempre.\n\n— Mila.\n\nEla endireitou-se.\n\n— Vi que você me olhou — disse ele, baixo, só para ela. — E tudo bem. Eu também acho que você gosta de cuidar de mim.\n\nPor um instante Mila não teve relatório nenhum para dar. A cicatriz da sobrancelha esquerda subiu um pouco, e um vermelho que não era do lume da lanterna subiu-lhe pelo pescoço até às orelhas. Abriu a boca, fechou-a, e por fim disse, olhando para um ponto fixo um palmo acima do ombro dele:\n\n— Cuidar é guardar, senhor.\n\nDepois, mais baixo, em dialeto do Norte, uma palavra que ele já tinha ouvido nessa noite, e voltou a cruzar os braços com mais força do que era preciso. Não negou. Também não disse mais nada.\n\nDante fechou a porta.\n\nAden continuava na beira da cama, como se não tivesse ouvido nada, o que naturalmente era mentira.\n\n— Obrigado, pai — disse Dante. — Podes voltar a vigiá-lo?\n\nO Rei Sem Mãos inclinou a cabeça.\n\n— Posso. Mas enquanto estou em Wishiru não estou aqui, e daqui também gosto de ver. — Fez uma pausa, a olhar as mãos vazias. — Vou quando dormires, e volto antes de acordares. Se ele fizer alguma coisa que não seja queimar papel, contas-me tu primeiro o que achas, e eu digo-te se acertaste.\n\nTrês sinos, cada vez mais longe, e a cama ficou vazia.\n\n✶\n\nO gabinete do pai ficava no caminho para a escada. A porta estava encostada e havia luz por baixo. Edric não tinha descido à ceia, ou já tinha subido. Estava sentado à mesa, com a guia de Bastien dobrada debaixo do tinteiro e uma taça de vinho por beber ao lado.\n\nDante entrou e fechou a porta atrás de si.\n\nContou-lhe tudo de pé, sem rodeios: Ansgar fechado sozinho no quarto por cima da Casa de Contas, a queimar folha a folha o que tinha a cera dele, sem chamar o castelão nem ninguém, e a não saber onde está Bastien. Ansgar acha que o escrivão fugiu, morreu ou foi comprado, e ainda não o liga à casa Silverhawk.\n\n— A oferta de ir buscar ele ainda está de pé — disse Dante por fim. — Isto está a ir longe demais.\n\nEdric não perguntou como o filho sabia. Ficou a olhar para a taça de vinho por tempo suficiente para Dante perceber que essa pergunta tinha passado pela cabeça dele e que ele a tinha posto de lado de propósito.\n\n— Se tu fores buscar o intendente do castelão — disse por fim, devagar —, trazes um homem e levas uma guerra. Não com Ansgar. Com o castelão, que vai dizer diante de todo o Sul que a casa Silverhawk lhe roubou um servo de dentro de casa. E aí já ninguém lê guia nenhuma. Lê-se só que fomos nós a entrar.\n\nBateu com o dedo na guia, debaixo do tinteiro.\n\n— Ele está a queimar o papel. Ótimo. Que queime. Um homem que queima o papel ainda não fugiu. Enquanto não souber onde está o escrivão, fica onde está, com medo, e o medo trabalha para nós. — Levantou os olhos para o filho. — A oferta fica de pé. Não te digo não. Digo-te ainda não. Se ele se mexer para fugir, ou para te tocar na estrada, vais tu, e eu assino.\n\nDepois pegou na taça e bebeu metade, que era a forma dele de acabar uma conversa.\n\n— Desce. Estás atrasado, e a tua noiva guardou-te lugar outra vez.\n\n✶\n\nA sala de jantar ainda cheirava a assado e a cera de vela. A ceia ia a meio do fim: Leon a discutir números de pedágio com um ancião em voz baixa, Hugo a comer como quem tinha lutado a tarde inteira, e Greta à cabeceira do lado das mulheres, de olhos postos no prato, a mexer na comida sem a comer. Quando Dante entrou, de cabelo ainda húmido solto pelas costas do casaco branco, a mesa baixou meio tom, como sempre baixava.\n\nO lugar ao lado de Clara estava vazio, com um prato coberto à frente.\n\nDante sentou-se nele.\n\nClara não olhou logo para ele. Acabou de partir um pedaço de pão com uma calma de quem tem a noite toda, pousou-o no prato e só então virou a cabeça. Os olhos verdes passaram-lhe pelo cabelo molhado, pelo casaco limpo e pelas mãos sem um arranhão.\n\n— Fui à janela da galeria esta tarde, depois de entrar — disse ela, num tom de conversa leve, o mesmo com que se fala do tempo. — Havia névoa sobre o pátio, senhor. Só sobre o pátio. Ao pôr do sol, com o céu limpo.\n\nPegou no copo e bebeu um gole, sem desviar os olhos dele.\n\n— Nunca vi névoa assim em Wishiru.\n\n1. — Treino — com um sorriso, e nada mais.\n2. — Foi treino. Os meus homens aprendem coisas que não se ensinam com a porta aberta. Um dia, se quiser, conto-lhe.\n3. — Em Wishiru não há quem a faça. Aqui há. — E mudar de assunto para o vestido dela.\n4. Devolver-lhe a pergunta: — E o que é que a senhora acha que era?\n5. Responder com a verdade possível: — Fui eu. Não gosto que vejam o meu treino. Até a senhora.\n6. Outra ação (descreva)",
+  "revision_after": 174,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1324,
+    "label": "K450 Primavera 24, 22:04"
+  },
+  "assigned": {
+    "events": [
+      "E000243",
+      "E000244"
+    ],
+    "knowledge": [
+      "K1370",
+      "K1371",
+      "K1372",
+      "K1373",
+      "K1374",
+      "K1375",
+      "K1376",
+      "K1377",
+      "K1378"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T17:48:14+00:00",
+  "seal": "939f100dbe03c053bd2243a39e093d0be699c67b9eaae8164c0fe2a94db10f80"
+}

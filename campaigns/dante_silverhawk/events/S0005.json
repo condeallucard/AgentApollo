@@ -4254,6 +4254,48 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Solar, na noite do dia 24, Dante conta ao pai, a sós no gabinete, o que Ansgar fez em Wishiru e oferece ir buscá-lo; Edric diz ainda não, por medo de guerra com o castelão, mas deixa a oferta de pé",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000243",
+      "turn": "T000178",
+      "day": 162023,
+      "minute": 1324,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ceia da noite do dia 24, Dante chega atrasado e senta-se ao lado de Clara; ela fala-lhe da névoa só sobre o pátio ao pôr do sol",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000244",
+      "turn": "T000178",
+      "day": 162023,
+      "minute": 1324,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

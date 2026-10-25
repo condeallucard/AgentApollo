@@ -1311,6 +1311,25 @@
         "day": 162023,
         "turn": "T000177"
       }
+    },
+    {
+      "belief": "O filho agradeceu e pediu que eu voltasse a vigiar Ansgar; vou a Wishiru quando ele dormir e volto antes de acordar",
+      "about": [
+        "pc_dante",
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1375",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
     }
   ]
 }

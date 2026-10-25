@@ -10,6 +10,7 @@
   ],
   "plan": null,
   "intentions": [
+    "Vigiar Ansgar em Wishiru quando o filho dormir",
     "Acompanhar o filho"
   ],
   "mood": "atento",
@@ -17,10 +18,10 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000177",
-    "decision": "Volta de Wishiru e conta, em três tempos, o que viu de Ansgar; pelos Olhos do Pai, a verdade de que Ansgar não sabe onde está Bastien nem o liga à casa; diz que não vê amanhã",
+    "turn": "T000178",
+    "decision": "Aceita voltar a vigiar Ansgar: vai quando o filho dormir e volta antes de ele acordar; pede que o filho diga primeiro o que acha se Ansgar fizer outra coisa",
     "uses_knowledge": [
-      "K1366"
+      "K1375"
     ]
   },
   "reflections": [

@@ -6137,6 +6137,65 @@
         "day": 162023,
         "turn": "T000177"
       }
+    },
+    {
+      "belief": "No Solar, na noite do dia 24, Dante conta ao pai, a sós no gabinete, o que Ansgar fez em Wishiru e oferece ir buscá-lo; Edric diz ainda não, por medo de guerra com o castelão, mas deixa a oferta de pé",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000243",
+      "confidence": "high",
+      "id": "K1370",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Na ceia da noite do dia 24, Dante chega atrasado e senta-se ao lado de Clara; ela fala-lhe da névoa só sobre o pátio ao pôr do sol",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K1372",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "O pai disse: buscar o intendente do castelão traz um homem e leva uma guerra com o castelão; ainda não; enquanto Ansgar não souber onde está Bastien fica com medo onde está; se ele se mexer para fugir ou para me tocar na estrada, vou eu e o pai assina",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_castelao_eurus"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "secret": true,
+      "id": "K1378",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
     }
   ]
 }

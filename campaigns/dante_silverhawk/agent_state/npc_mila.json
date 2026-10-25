@@ -14,15 +14,15 @@
     "Fechar o muro sem pensar",
     "Reparar em quem na estrada tem algo só seu e é Avançado ou mais"
   ],
-  "mood": "calada",
+  "mood": "corada, calada",
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000177",
-    "decision": "Aceita ajudar no banho: não é criada, mas lavou o cabelo da mãe muitos anos; lava o cabelo de Dante com método, sem deixar as criadas entrarem, e volta à porta",
+    "turn": "T000178",
+    "decision": "Cora até às orelhas; responde que cuidar é guardar, senhor; não nega e volta a cruzar os braços",
     "uses_knowledge": [
-      "K1368"
+      "K1374"
     ]
   },
   "reflections": [],

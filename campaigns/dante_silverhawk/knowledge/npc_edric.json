@@ -2943,6 +2943,46 @@
         "day": 162023,
         "turn": "T000173"
       }
+    },
+    {
+      "belief": "No Solar, na noite do dia 24, Dante conta ao pai, a sós no gabinete, o que Ansgar fez em Wishiru e oferece ir buscá-lo; Edric diz ainda não, por medo de guerra com o castelão, mas deixa a oferta de pé",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000243",
+      "confidence": "high",
+      "id": "K1371",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Dante contou-me a sós que Ansgar se fechou esta noite no quarto por cima da Casa de Contas e queimou as folhas com a cera dele, sem chamar o castelão, e que não sabe onde está Bastien nem o liga à nossa casa; disse que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; não lhe perguntei como sabe",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1376",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
     }
   ]
 }

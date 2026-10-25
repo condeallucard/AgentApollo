@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Quarto de Dante, noite do dia 24, depois do relato de Aden sobre Ansgar; ceia a meio
-- **Escrito em:** 2026-10-25 17:27 UTC
+- **Próximo passo:** Ceia da noite do dia 24: Clara acaba de perguntar pela névoa no pátio
+- **Escrito em:** 2026-10-25 17:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

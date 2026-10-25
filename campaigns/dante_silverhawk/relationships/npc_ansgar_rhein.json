@@ -1,0 +1,11 @@
+{
+  "from": "npc_ansgar_rhein",
+  "edges": [
+    {
+      "to": "npc_bastien",
+      "bond": 1,
+      "attitude": "cold",
+      "wants": "Que Bastien nunca diga o nome dele"
+    }
+  ]
+}

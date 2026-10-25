@@ -2386,6 +2386,24 @@
         "day": 162023,
         "turn": "T000177"
       }
+    },
+    {
+      "belief": "À porta do quarto, Dante disse-me, só a mim, que viu que eu o olhei, que está tudo bem e que também acha que eu gosto de cuidar dele; respondi que cuidar é guardar, e não neguei",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1374",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000178"
+      }
     }
   ]
 }

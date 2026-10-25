@@ -19,16 +19,15 @@
     "Saber o que a casa faz no pátio quando fecha a porta",
     "Saber quem é o terceiro filho por trás do rosto bonito"
   ],
-  "mood": "intrigada",
+  "mood": "curiosa, divertida",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Agradece a vila; aceita entrar com Leon; regista que os três ficam; vê da janela a névoa sobre o pátio",
+    "turn": "T000178",
+    "decision": "Guarda-lhe lugar outra vez; observa o cabelo húmido e as mãos sem arranhão; fala, em tom leve, da névoa só sobre o pátio ao pôr do sol com céu limpo",
     "uses_knowledge": [
-      "K1350",
-      "K1351"
+      "K1377"
     ]
   },
   "reflections": [
@@ -58,6 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000173",
+  "last_appearance_turn": "T000178",
   "static_decisions": 0
 }

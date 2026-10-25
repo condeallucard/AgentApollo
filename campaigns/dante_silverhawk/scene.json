@@ -3,28 +3,31 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_aden"
+    "npc_clara",
+    "npc_hugo",
+    "npc_greta",
+    "npc_leon"
   ],
-  "situation": "Quarto de Dante, segunda hora depois do pôr do sol do dia 24: Aden sentado na beira da cama acabou de contar o que viu de Ansgar; a ceia vai a meio lá em baixo, com Clara, Greta, Edric, Hugo e Leon; Mila à porta",
+  "situation": "Sala de jantar do Solar, fim da ceia da noite do dia 24: Dante sentado ao lado de Clara, que acaba de lhe falar da névoa sobre o pátio; Greta à mesa sem comer; Leon com um ancião; Hugo a comer; Edric ficou no gabinete; Aden vai vigiar Ansgar quando Dante dormir",
   "recent": [
-    "No desjejum, Dante elogia Clara (olhos verdes, arruma-se lindamente e repara em tudo) e convida-a a ver o treino da tarde; pelo sangue avisa Hugo de que a mãe vai perguntar o que ele vê dele e que pode dizer, e que à tarde treina com os três. Greta ouve Hugo ao meio-dia; Edric dá aos anciãos os salteadores e a estrada limpa. À tarde, treino especial dos três contra Dante: nenhum o toca; Clara assiste da galeria e desce para dizer que ele estava a segurar-se",
     "Retcon aprovado: errata na narração do T000171 (sem a academia, que não existe no cânone de Hugo) e o conhecimento de Greta regravado sem ela",
     "Dante responde a Clara que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; pede-lhe que entre e manda Leon acompanhá-la. Ergue uma cúpula de barreira de Rei, fosca, que não deixa sair luz, som nem vista, e mostra a Otto, Mila e Hugo o Qual Kreis: flechas grandes de reishi de todos os lados contra as paredes da cúpula, que não racha",
     "Dentro da cúpula muda, Dante senta-se no chão com Otto, Mila e Hugo e conta-lhes um pouco do que é o Rei dos Quincy; diz que eles aprendem para ensinar os futuros Quincy, que a casa está aberta a convencer gente com habilidade única, de preferência Avançado ou mais, com o nome trazido a ele e a decisão dele; e que, se alguém perguntar pela névoa, foi só o treino",
-    "Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda os três à ceia com a palavra de que foi treino; pede a Mila, se puder e sem se sentir mal, que o ajude a lavar o cabelo, e ela aceita; não desce à ceia e espera Aden, que volta de Wishiru e conta o que viu de Ansgar"
+    "Dante desfaz a cúpula e devolve as pedras do pátio com Terra, sem marca; manda os três à ceia com a palavra de que foi treino; pede a Mila, se puder e sem se sentir mal, que o ajude a lavar o cabelo, e ela aceita; não desce à ceia e espera Aden, que volta de Wishiru e conta o que viu de Ansgar",
+    "Dante diz só a Mila que viu que ela o olhou e que acha que ela gosta de cuidar dele; agradece a Aden e pergunta se ele volta a vigiar Ansgar; conta ao pai, a sós, o que Ansgar fez esta noite e diz que a oferta de ir buscá-lo está de pé porque isto está a ir longe demais; desce e senta-se ao lado de Clara"
   ],
-  "last_image": "Aden na beira da cama, de mãos vazias no colo, com cheiro de fumo de outra cidade, e a colher que alguém deixou cair lá em baixo",
+  "last_image": "Clara de copo na mão, olhos verdes postos em Dante: nunca vi névoa assim em Wishiru",
   "pending_menu": {
     "options": [
-      "Agradecer a Aden e descer à ceia, atrasado e de cabelo húmido, como se nada fosse.",
-      "Antes de descer, contar ao pai, a sós, o que Ansgar fez esta noite.",
-      "Perguntar a Aden se ele pode voltar a vigiar Ansgar, ou o castelão, noutra noite.",
-      "— Então ele está sozinho e com medo. Um homem assim aceita uma corda que lhe estendem. Pensar em como chegar a Ansgar antes do castelão.",
-      "Descer à ceia e sentar-se ao lado de Clara, pronto para a pergunta da névoa."
+      "— Treino — com um sorriso, e nada mais.",
+      "— Foi treino. Os meus homens aprendem coisas que não se ensinam com a porta aberta. Um dia, se quiser, conto-lhe.",
+      "— Em Wishiru não há quem a faça. Aqui há. — E mudar de assunto para o vestido dela.",
+      "Devolver-lhe a pergunta: — E o que é que a senhora acha que era?",
+      "Responder com a verdade possível: — Fui eu. Não gosto que vejam o meu treino. Até a senhora."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000177"
+    "served_turn": "T000178"
   },
   "pending_question": null,
-  "updated_turn": "T000177"
+  "updated_turn": "T000178"
 }
