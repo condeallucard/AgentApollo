@@ -4167,6 +4167,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "No pátio do Solar, ao pôr do sol do dia 24, depois de mandar Clara e Leon entrar, Dante ergue uma cúpula de barreira fosca e muda e mostra a Hugo, Mila e Otto o Qual Kreis contra as paredes; a cúpula não racha; de fora vê-se só uma névoa branca sobre o pátio",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000239",
+      "turn": "T000175",
+      "day": 162023,
+      "minute": 1134,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

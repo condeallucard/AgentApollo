@@ -12,15 +12,15 @@
   "intentions": [
     "Contar as carroças da ponte e o pedágio dos Eurus até o fim da semana"
   ],
-  "mood": "retraído",
+  "mood": "curioso",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000169",
-    "decision": "Sai de imediato, de olhos baixos",
+    "turn": "T000175",
+    "decision": "Acompanha Clara para dentro sem perguntar",
     "uses_knowledge": [
-      "K1306"
+      "K1352"
     ]
   },
   "reflections": [

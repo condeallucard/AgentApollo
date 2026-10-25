@@ -3,32 +3,30 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_clara",
     "npc_hugo",
     "npc_mila",
-    "npc_otto",
-    "npc_leon"
+    "npc_otto"
   ],
-  "situation": "Pátio de treino do Solar ao pôr do sol do dia 24: os três sentados no chão, cobertos de pó; Clara desceu da galeria e está a dois passos de Dante; Leon junto à coluna; Aden parte esta noite para vigiar Ansgar em Wishiru",
+  "situation": "Dentro da cúpula muda sobre o pátio de treino, ao pôr do sol do dia 24: entulho fumegante à volta do centro; Hugo, Mila e Otto atrás de Dante depois do Qual Kreis; Clara viu da janela uma névoa sobre o pátio; Aden parte esta noite para Wishiru",
   "recent": [
-    "Retcon aprovado: retirar de Greta o conhecimento K1293 da decisão do gabinete, que ela não ouviu",
     "Dante responde a Greta: o que ela pergunta é o motivo de Hugo ter voltado vivo e inteiro, e não tem perigo; o pai pode dizer o que viu; o que é dele que Hugo não pode contar é quase tudo; ela não pediu para ele contar. Edric conta o que viu sem falar dos poderes; Greta pede: o que é de Dante que tem Hugo na mão, e se algum dia isso o pode matar",
     "Dante diz a Greta que aquilo não vai matar Hugo: se algo acontecer será porque ele não treinou e a vida aconteceu; o que deu foi poder e escudo para aguentar um bandido e voltar inteiro. De graça: ninguém da casa sabe o tamanho real do poder dele; quem o vê, vê uma estrela, um sol sem fundo; Hugo entendeu no pátio; ele sempre segurou e ainda segura; ela pode verificar com Hugo, que vê um pouco dele. Greta lembra o pátio, pergunta a Edric se sabia, pede a Dante que saia; Dante sai. No desjejum, Clara o espera com um lugar ao lado dela",
     "No desjejum, Dante elogia Clara (olhos verdes, arruma-se lindamente e repara em tudo) e convida-a a ver o treino da tarde; pelo sangue avisa Hugo de que a mãe vai perguntar o que ele vê dele e que pode dizer, e que à tarde treina com os três. Greta ouve Hugo ao meio-dia; Edric dá aos anciãos os salteadores e a estrada limpa. À tarde, treino especial dos três contra Dante: nenhum o toca; Clara assiste da galeria e desce para dizer que ele estava a segurar-se",
-    "Retcon aprovado: errata na narração do T000171 (sem a academia, que não existe no cânone de Hugo) e o conhecimento de Greta regravado sem ela"
+    "Retcon aprovado: errata na narração do T000171 (sem a academia, que não existe no cânone de Hugo) e o conhecimento de Greta regravado sem ela",
+    "Dante responde a Clara que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; pede-lhe que entre e manda Leon acompanhá-la. Ergue uma cúpula de barreira de Rei, fosca, que não deixa sair luz, som nem vista, e mostra a Otto, Mila e Hugo o Qual Kreis: flechas grandes de reishi de todos os lados contra as paredes da cúpula, que não racha"
   ],
-  "last_image": "Clara diante de Dante no pátio vermelho de sol: 'O senhor estava a segurar-se. O tempo todo.'",
+  "last_image": "A cúpula de leite ainda erguida, muda, e o anel de entulho fumegante no centro vazio do pátio",
   "pending_menu": {
     "options": [
-      "— Sempre, senhora. Se eu soltasse, não haveria pátio.",
-      "— Estava. É assim que se ensina: deixa-se o outro chegar um dedo mais perto de cada vez.",
-      "— A senhora repara mesmo em tudo. O que mais viu?",
-      "Oferecer-lhe o braço e acompanhá-la de volta à casa, perguntando o que achou dos três.",
-      "— E a senhora, segura-se em quê?"
+      "— Agora vocês. Mila, ergue o teu muro aqui dentro; vou lançar uma flecha só, pequena, e quero que ela pare nele.",
+      "Desfazer a cúpula, refazer as pedras do pátio com Terra e mandar os três ao banho e à ceia.",
+      "Perguntar a cada um, ali dentro, o que sentiu, e o que querem aprender primeiro.",
+      "— Isto não sai daqui. Se alguém perguntar pela névoa, foi o vento do Otto a correr mal.",
+      "Sentar com eles no chão dentro da cúpula e contar um pouco do que é o Rei dos Quincy."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000173"
+    "served_turn": "T000175"
   },
   "pending_question": null,
-  "updated_turn": "T000174"
+  "updated_turn": "T000175"
 }

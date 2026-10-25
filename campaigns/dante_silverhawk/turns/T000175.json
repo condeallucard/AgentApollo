@@ -1,0 +1,305 @@
+{
+  "turn": "T000175",
+  "session": "S0005",
+  "base_revision": 170,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1114
+  },
+  "player_input": "Estava. É assim que se ensina: deixa-se o outro chegar um dedo mais perto de cada vez. Se eu me soltar não haveria o pátio e talvez a vila. Se for possível, dar uma amostra, com barreira erguida, do poder Quincy: Qualkreis! Flechas batendo nas barreiras erguidas. Só isolado e com quem for leal a Dante vendo, para eles verem o poder Quincy do sonho.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Clara que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; pede-lhe que entre e manda Leon acompanhá-la. Ergue uma cúpula de barreira de Rei, fosca, que não deixa sair luz, som nem vista, e mostra a Otto, Mila e Hugo o Qual Kreis: flechas grandes de reishi de todos os lados contra as paredes da cúpula, que não racha"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conjuração pelo motor: barreira de Rei silenciosa, 125 de mana; Qual Kreis de Santo silencioso, 50 de mana; as flechas de Santo partem-se na barreira de Rei",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Agradece a vila; aceita entrar com Leon; regista que os três ficam; vê da janela a névoa sobre o pátio",
+      "uses_knowledge": [
+        "K1350",
+        "K1351"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "intrigada",
+        "intentions": [
+          "Saber o que a casa faz no pátio quando fecha a porta",
+          "Saber quem é o terceiro filho por trás do rosto bonito"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Acompanha Clara para dentro sem perguntar",
+      "uses_knowledge": [
+        "K1352"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "curioso",
+        "intentions": [
+          "Contar as carroças da ponte e o pedágio dos Eurus até o fim da semana"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Fica de pé atrás do irmão e reconhece o que viu acordado, agora com som e pedra",
+      "uses_knowledge": [
+        "K1353"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "reverente",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Aprender o Blut Vene de verdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -125,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Dante disse-me no pátio que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; depois pediu-me que entrasse, porque o treino era da casa, e mandou Leon acompanhar-me; Hugo, Mila e Otto ficaram com ele",
+        "about": [
+          "pc_dante",
+          "npc_hugo",
+          "npc_mila",
+          "npc_otto"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Ao sair do pátio, vi pela janela uma névoa baixa e esbranquiçada erguer-se sobre o pátio de treino ao fim da tarde, onde não devia haver névoa",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Dante mandou-me acompanhar Clara para dentro: o treino daí em diante era da casa; Hugo, Mila e Otto ficaram; depois vi uma névoa branca sobre o pátio",
+        "about": [
+          "pc_dante",
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dentro de uma cúpula muda que o Rei ergueu sobre o pátio, ele mostrou-nos o Qual Kreis: pilares de reishi como relâmpago viraram arcos e dispararam flechas grandes contra a cúpula, que não rachou; disse que isto é o pequeno, que o que carregamos vem daqui e sobe por treino",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dentro de uma cúpula muda que o Rei ergueu sobre o pátio, ele mostrou-nos o Qual Kreis: arcos de relâmpago e flechas grandes de todos os lados contra a cúpula, que não rachou; disse que isto é o pequeno e que o que carregamos vem daqui",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dentro de uma cúpula muda que o Rei ergueu sobre o pátio, ele mostrou-nos o Qual Kreis: arcos de relâmpago e flechas grandes contra a cúpula, que não rachou; disse que isto é o pequeno e que o que carregamos vem daqui",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "No pátio do Solar, ao pôr do sol do dia 24, depois de mandar Clara e Leon entrar, Dante ergue uma cúpula de barreira fosca e muda e mostra a Hugo, Mila e Otto o Qual Kreis contra as paredes; a cúpula não racha; de fora vê-se só uma névoa branca sobre o pátio",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto"
+    ],
+    "situation": "Dentro da cúpula muda sobre o pátio de treino, ao pôr do sol do dia 24: entulho fumegante à volta do centro; Hugo, Mila e Otto atrás de Dante depois do Qual Kreis; Clara viu da janela uma névoa sobre o pátio; Aden parte esta noite para Wishiru",
+    "last_image": "A cúpula de leite ainda erguida, muda, e o anel de entulho fumegante no centro vazio do pátio"
+  },
+  "menu": {
+    "options": [
+      "— Agora vocês. Mila, ergue o teu muro aqui dentro; vou lançar uma flecha só, pequena, e quero que ela pare nele.",
+      "Desfazer a cúpula, refazer as pedras do pátio com Terra e mandar os três ao banho e à ceia.",
+      "Perguntar a cada um, ali dentro, o que sentiu, e o que querem aprender primeiro.",
+      "— Isto não sai daqui. Se alguém perguntar pela névoa, foi o vento do Otto a correr mal.",
+      "Sentar com eles no chão dentro da cúpula e contar um pouco do que é o Rei dos Quincy."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Estava — disse Dante. — É assim que se ensina: deixa-se o outro chegar um dedo mais perto de cada vez. — Olhou o pátio vermelho de sol, as pedras gastas e os três sentados no pó. — Se eu me soltasse, não haveria pátio. E talvez não houvesse vila.\n\nDisse aquilo sem orgulho nenhum, como quem informa o peso de uma pedra.\n\nClara sustentou-lhe o olhar o tempo de três batidas do coração. Depois inclinou a cabeça, muito ligeiramente, como se guardasse a frase numa gaveta para a ler mais tarde.\n\n— Então agradeço a vila, senhor — disse.\n\n— Agora vou pedir à senhora que entre — disse Dante, com a mesma cortesia. — Daqui para a frente o treino é da casa. Leon, acompanha-a, por favor.\n\nLeon deu um salto atrás da coluna, como apanhado em falta, e veio oferecer o braço à noiva do irmão. Clara aceitou-o. Antes de se virar, porém, olhou outra vez os três no chão: Hugo, Mila e Otto, que se tinham levantado e não faziam menção de sair. Os olhos verdes registaram isso também. Depois foi-se, com o vestido verde-musgo a varrer as pedras, e a porta da galeria fechou-se atrás dos dois.\n\nDante esperou até deixar de ouvir os passos.\n\nEntão ergueu a mão esquerda, e o ar do pátio mudou.\n\n✨ Barreira de Rei, silenciosa: uma cúpula fosca sobre o pátio de treino, que não deixa sair luz, som nem vista. Custa 125 de mana.\n\nNão houve canto nem clarão. Do chão de pedra à altura dos telhados ergueu-se uma cúpula da cor do leite, fina como vidro soprado, e o mundo lá fora ficou mudo. O cacarejo das galinhas da cozinha, o sino distante da capela e o vento nas telhas desapareceram. Por dentro, as paredes curvas brilhavam de leve, lisas e frias, e não deixavam ver nada do Solar. Quem olhasse de fora, das janelas da casa, veria apenas uma névoa baixa e esbranquiçada sobre o pátio, ao fim da tarde, onde não devia haver névoa nenhuma.\n\nHugo engoliu em seco. Mila pôs-se meio passo à frente de Otto sem pensar. Otto olhava para cima de boca aberta.\n\n— Vocês viram no sonho — disse Dante, e a voz dele soava estranha ali dentro, sem eco. — Hugo, tu viste acordado, de mão dada comigo. — Vou mostrar-vos como é de verdade. Fiquem atrás de mim.\n\nOs três obedeceram. Dante deu dois passos para o centro vazio do pátio, abriu a mão direita voltada para a terra batida e disse o nome, baixo, como quem chama um cão velho:\n\n— Qual Kreis.\n\n✨ Qual Kreis, técnica de Terra, ao rank Santo, silenciosa. Custa 50 de mana e dá 8d8 de dano. A barreira da cúpula é de Rei, então as flechas de Santo partem-se nela.\n\nO ar no centro do pátio estalou.\n\nPrimeiro foi um som, aquele estalido seco que precede a tempestade. Depois vieram as luzes: pilares finos de reishi azul-branco subiram da pedra em círculo, crepitando como relâmpago preso, uma dúzia, depois duas, até cercarem o vazio como as grades de uma jaula. Os pilares dobraram-se. Cada um curvou-se sobre si mesmo e abriu-se num arco enorme, mais alto que um homem, com a corda vibrando de luz, todos virados para fora, para as paredes de leite da cúpula.\n\nDispararam juntos.\n\nNão foram flechas como as de Mila. Eram lanças de luz da grossura de um braço, dezenas delas, de todos os lados ao mesmo tempo. Atravessaram o pátio num silvo único e rebentaram contra a barreira em flores de faísca azul. A cúpula inteira tremeu como um sino tocado por dentro, e não rachou. As flechas que bateram rente ao chão arrancaram as pedras do pátio e lançaram terra e entulho contra as paredes curvas, que os seguraram como uma mão segura água.\n\nDurou o tempo de quatro respirações. Depois os arcos apagaram-se um a um, como velas sopradas, e o último estalido morreu.\n\nFicou o cheiro de pedra queimada e um anel de entulho fumegante à volta do centro vazio, onde nada tinha estado.\n\nOtto sentou-se no chão sem dar por isso. Mila tinha a mão na espada de pau como se ela servisse para alguma coisa. Hugo não se mexeu. Estava a olhar para as costas do irmão, para o casaco branco intacto e para o cabelo loiro claro que nem o vento das flechas tinha despenteado. Pelo sangue chegou a Dante uma coisa que já não era medo. Era aquele reconhecimento do que ele vira acordado, de mão dada com o irmão, agora com som, cheiro e pedra.\n\n— Isto é o pequeno — disse Dante, sem se virar. — Era isso que vocês tinham de ver. O que vocês carregam vem daqui. E sobe por treino.\n\nBaixou a mão. A cúpula continuava erguida, muda, à espera dele.\n\n1. — Agora vocês. Mila, ergue o teu muro aqui dentro; vou lançar uma flecha só, pequena, e quero que ela pare nele.\n2. Desfazer a cúpula, refazer as pedras do pátio com Terra e mandar os três ao banho e à ceia.\n3. Perguntar a cada um, ali dentro, o que sentiu, e o que querem aprender primeiro.\n4. — Isto não sai daqui. Se alguém perguntar pela névoa, foi o vento do Otto a correr mal.\n5. Sentar com eles no chão dentro da cúpula e contar um pouco do que é o Rei dos Quincy.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "barreira",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 125,
+      "mana_before": 3985,
+      "mana_after": 3860,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.0,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "cúpula fosca sobre o pátio de treino, que não deixa sair luz, som nem vista; por dentro, paredes de alvo",
+      "velocidade": null,
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "santo",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 3985,
+      "mana_after": 3935,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.0,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "Qual Kreis: pilares de reishi estalam como relâmpago no centro vazio do pátio, viram grandes arcos e disparam flechas grandes de todos os lados contra as paredes da cúpula",
+      "velocidade": null,
+      "id": "c2"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162023,
+    "to_day": 162023,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone cult_escravidao «Norte do Central: legal e banal, selo mágico de obediência, escravidão por dívida. Milis: ilegal na doutrina, mas o mercado funciona dentro de Millishion. Tráfico de crianças bestiais: Grande Floresta → portos → salões n». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 171,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1134,
+    "label": "K450 Primavera 24, 18:54"
+  },
+  "assigned": {
+    "events": [
+      "E000239"
+    ],
+    "knowledge": [
+      "K1346",
+      "K1347",
+      "K1348",
+      "K1349",
+      "K1350",
+      "K1351",
+      "K1352",
+      "K1353",
+      "K1354",
+      "K1355"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T17:11:13+00:00",
+  "seal": "bc4af702a1f51f282e645c199e85e9ac715bc8507c65c213cb4a3d8520fad659"
+}

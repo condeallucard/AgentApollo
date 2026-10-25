@@ -16,21 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quem é o terceiro filho por trás do rosto bonito",
-    "Saber quanto ele segura",
-    "Um casamento que seja sociedade e não compra"
+    "Saber o que a casa faz no pátio quando fecha a porta",
+    "Saber quem é o terceiro filho por trás do rosto bonito"
   ],
-  "mood": "impressionada, controlada",
+  "mood": "intrigada",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "Não cora; responde que ele diz o que pensa diante de testemunhas; aceita ver o treino; assiste da galeria e desce ao pátio para dizer que ele estava a segurar-se o tempo todo",
+    "turn": "T000175",
+    "decision": "Agradece a vila; aceita entrar com Leon; regista que os três ficam; vê da janela a névoa sobre o pátio",
     "uses_knowledge": [
-      "K1338",
-      "K1339",
-      "K0223"
+      "K1350",
+      "K1351"
     ]
   },
   "reflections": [

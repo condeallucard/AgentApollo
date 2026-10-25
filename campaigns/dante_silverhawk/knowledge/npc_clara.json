@@ -1874,6 +1874,45 @@
         "day": 162023,
         "turn": "T000173"
       }
+    },
+    {
+      "belief": "Dante disse-me no pátio que estava a segurar-se, que é assim que se ensina, e que, se se soltasse, não haveria pátio e talvez não houvesse vila; depois pediu-me que entrasse, porque o treino era da casa, e mandou Leon acompanhar-me; Hugo, Mila e Otto ficaram com ele",
+      "about": [
+        "pc_dante",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1350",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000175"
+      }
+    },
+    {
+      "belief": "Ao sair do pátio, vi pela janela uma névoa baixa e esbranquiçada erguer-se sobre o pátio de treino ao fim da tarde, onde não devia haver névoa",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1351",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000175"
+      }
     }
   ]
 }

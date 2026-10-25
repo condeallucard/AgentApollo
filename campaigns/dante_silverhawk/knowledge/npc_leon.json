@@ -1783,6 +1783,25 @@
         "day": 162023,
         "turn": "T000173"
       }
+    },
+    {
+      "belief": "Dante mandou-me acompanhar Clara para dentro: o treino daí em diante era da casa; Hugo, Mila e Otto ficaram; depois vi uma névoa branca sobre o pátio",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1352",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000175"
+      }
     }
   ]
 }
