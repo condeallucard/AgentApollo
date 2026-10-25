@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000150 servido: Edric: não tocar no pajem, carroça vazia à vista, Bastien no quarto dos fundos (Hugo guarda), partida amanhã ao primeiro sino; Edric pergunta como o herdeiro sabe onde o menino está: ESPERA. Ritual de Hugo à noite. Fechar após a noite. 🎲 inline.
-- **Escrito em:** 2026-10-25 01:38 UTC
+- **Próximo passo:** T000152 servido: anoitecer do dia 19, quarto de Dante; Hugo aceita o Rei e pergunta o que vira antes do corte; Edric assiste da janela; pajem viu carroça vazia e subiu ao castelo. ESPERA Dante. Fechar após o ritual.
+- **Escrito em:** 2026-10-25 03:08 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
