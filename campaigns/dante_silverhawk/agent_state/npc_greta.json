@@ -10,20 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "A manhã com Edric de porta fechada",
-    "Perguntar a Dante o que Hugo jurou",
-    "Que Hugo herde sem disputa"
+    "Saber de Dante o que Hugo jurou",
+    "Que Hugo herde sem disputa",
+    "A manhã com Edric de porta fechada"
   ],
-  "mood": "fria, decidida",
+  "mood": "fria, firme",
   "next_initiative": {
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000168",
-    "decision": "Bate duas vezes à porta do gabinete e cobra a manhã que pediu a Edric",
+    "turn": "T000169",
+    "decision": "Manda Hugo e Leon sair; retém Dante com Edric presente; pergunta-lhe o que Hugo jurou e o que é dele que Hugo não pode contar",
     "uses_knowledge": [
-      "K1299",
-      "K1258"
+      "K1303",
+      "K1269"
     ]
   },
   "reflections": [
@@ -36,7 +36,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000168",
+  "last_appearance_turn": "T000169",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

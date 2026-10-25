@@ -2802,6 +2802,46 @@
         "day": 162023,
         "turn": "T000168"
       }
+    },
+    {
+      "belief": "Greta entra no gabinete, manda Hugo e Leon sair e retém Dante com Edric presente; pergunta o que Hugo jurou e o que é de Dante que Hugo não pode contar",
+      "about": [
+        "npc_greta",
+        "npc_edric",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000232",
+      "confidence": "high",
+      "id": "K1301",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "Greta entra no gabinete, manda Hugo e Leon sair e retém Dante; deixo-o ficar para que ela pergunte diante de mim; ela pergunta o que Hugo jurou e o que é de Dante",
+      "about": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1304",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000169"
+      }
     }
   ]
 }

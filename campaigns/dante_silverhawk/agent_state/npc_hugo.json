@@ -11,19 +11,17 @@
   "plan": null,
   "intentions": [
     "Ficar ao lado do Rei",
-    "Vestir o branco",
-    "Aprender o Blut Vene de verdade"
+    "Cuidar da ponte"
   ],
-  "mood": "em paz, orgulhoso",
+  "mood": "inquieto",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000166",
-    "decision": "Para de procurar a mentira; diz à mãe que jurou lealdade ao irmão em Wishiru por escolha, que não conta o que é de Dante, que viu o castelo e o nome de herdeiro e escolheu o lado do irmão, que é o lado da casa; depois dorme",
+    "turn": "T000169",
+    "decision": "Pergunta pelo sangue se fica; sai quando o pai faz sinal",
     "uses_knowledge": [
-      "K1268",
-      "K1232"
+      "K1305"
     ]
   },
   "reflections": [

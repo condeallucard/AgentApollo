@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Greta bate à porta do gabinete cobrando a manhã com Edric (dia 24, primeira hora). Decidido: não acusar o castelão; Hugo na ponte; Leon nas contas até o fim da semana; anciãos à tarde só os salteadores. Aden vigia Ansgar em Wishiru esta noite e conta a Dante amanhã (bênção pequena aceita).
-- **Escrito em:** 2026-10-25 14:57 UTC
+- **Próximo passo:** Gabinete, manhã do dia 24: Greta pergunta a Dante, diante de Edric, o que Hugo jurou e o que é dele. Pendente: retcon do K1293 de Greta (vazamento do evento do gabinete), se Daniel aprovar. Aden vigia Ansgar em Wishiru esta noite.
+- **Escrito em:** 2026-10-25 15:05 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

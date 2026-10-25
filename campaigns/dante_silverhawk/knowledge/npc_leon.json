@@ -1677,6 +1677,25 @@
         "day": 162023,
         "turn": "T000168"
       }
+    },
+    {
+      "belief": "Greta mandou-me sair do gabinete com Hugo; Dante ficou com ela e o pai",
+      "about": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1306",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000169"
+      }
     }
   ]
 }

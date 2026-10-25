@@ -284,3 +284,7 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 ## 2026-10-25 · T000167 · Treino de viagem/corte não chega ao relógio
 - **Problema:** `training_clock.hours_rule` só conta horas de prática *em cena*; viagem (`travel --days`) e dias sem cena de treino não somam nada. Otto/Mila ficaram parados em 12 h de 18 a 24 da primavera e o jogador cobrou ("não é justo com eles"). O GM teve de inventar ~3 h/dia à mão com `op inc training.<arte>.hours`.
 - **Sugestão:** `travel`/`time.advance` com `--training "npc_otto:vento,npc_mila:barreira" [--hours-per-day 3]` (ou rotina de treino fixa na ficha, `training.<arte>.routine_h_per_day`) que some as horas e as de ensino do tutor (×0,5) e já dispare `TRAINING_WEEK_DUE`. Arquivos: `engine/rules.py#training_weeks_due`, `universes/mushoku_tensei/rules/progression.json#training_clock`.
+
+## 2026-10-25 · T000168 · `event --actors` dá conhecimento a quem está atrás da porta
+- **Problema:** pus `npc_greta` em `--actors` do evento da decisão do gabinete porque ela bate à porta no fim. O apply gravou para ela o K1293 (a decisão inteira: não acusar o castelão, guia, Bastien), que ela não ouviu. Nenhum aviso.
+- **Sugestão:** separar `--actors` (presentes, recebem o evento) de `--mentions`/`--arrives` (citados, não recebem), ou avisar quando um ator do evento não está em `scene.present` no início do turno. Arquivos: `engine/apply.py` (knowledge por evento), `engine/knowledge.py`.

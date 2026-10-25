@@ -1,0 +1,228 @@
+{
+  "turn": "T000169",
+  "session": "S0005",
+  "base_revision": 164,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 429
+  },
+  "player_input": "Esperar, Dante só fica se eles quiserem; se for para sair, ele sai.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante espera em silêncio: fica só se o pai e Greta quiserem; se for para sair, sai. Edric deixa Greta entrar; ela manda Hugo e Leon tomar o desjejum; Dante dá o passo para sair e Greta o retém; Edric confirma que ele fica; Greta pergunta o que Hugo jurou e o que é de Dante que Hugo não pode contar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Dante espera e deixa os outros decidirem; Greta o retém e Edric confirma",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Deixa Greta entrar; quando ela retém Dante, assente e diz que ele fica: melhor que ela pergunte diante dele que nas costas",
+      "uses_knowledge": [
+        "K1304"
+      ],
+      "motive": [
+        "npc_greta"
+      ],
+      "agent_state": {
+        "mood": "grave",
+        "intentions": [
+          "Que Greta aceite o lugar de Dante sem ferir Hugo",
+          "Dizer a Greta a verdade possível: Hugo lidera a ponte",
+          "Responder aos anciãos à tarde"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Manda Hugo e Leon sair; retém Dante com Edric presente; pergunta-lhe o que Hugo jurou e o que é dele que Hugo não pode contar",
+      "uses_knowledge": [
+        "K1303",
+        "K1269"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "fria, firme",
+        "intentions": [
+          "Saber de Dante o que Hugo jurou",
+          "Que Hugo herde sem disputa",
+          "A manhã com Edric de porta fechada"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Pergunta pelo sangue se fica; sai quando o pai faz sinal",
+      "uses_knowledge": [
+        "K1305"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "inquieto",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Cuidar da ponte"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Sai de imediato, de olhos baixos",
+      "uses_knowledge": [
+        "K1306"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "retraído",
+        "intentions": [
+          "Contar as carroças da ponte e o pedágio dos Eurus até o fim da semana"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "No gabinete, mandei Hugo e Leon sair e retive Dante com Edric presente; Edric deixou-o ficar; perguntei a Dante o que Hugo jurou e o que é dele que Hugo não pode contar",
+        "about": [
+          "pc_dante",
+          "npc_edric",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Greta entra no gabinete, manda Hugo e Leon sair e retém Dante; deixo-o ficar para que ela pergunte diante de mim; ela pergunta o que Hugo jurou e o que é de Dante",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Greta mandou-me sair do gabinete com Leon para tomar o desjejum; o pai fez sinal; Dante ficou com ela e o pai",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_leon",
+      "item": {
+        "belief": "Greta mandou-me sair do gabinete com Hugo; Dante ficou com ela e o pai",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Greta entra no gabinete, manda Hugo e Leon sair e retém Dante com Edric presente; pergunta o que Hugo jurou e o que é de Dante que Hugo não pode contar",
+      "witnesses": [],
+      "actors": [
+        "npc_greta",
+        "npc_edric",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_greta"
+    ],
+    "situation": "Gabinete de Edric, manhã do dia 24, porta fechada: Greta, Edric e Dante; Hugo e Leon foram ao desjejum; Greta pergunta a Dante o que Hugo jurou e o que é dele que Hugo não pode contar",
+    "last_image": "Greta de queixo erguido para Dante, mãos cruzadas diante do veludo"
+  },
+  "menu": {
+    "options": [
+      "— Jurou ficar do meu lado, senhora, como eu fico do dele. O que é meu é como eu luto, e isso não se conta nem à minha mãe.",
+      "— Jurou lealdade ao herdeiro da casa. E o que é meu não é perigo para ele: é a razão de ele ter voltado vivo e inteiro.",
+      "— Pergunte ao pai o que ele viu em Wishiru. O que ele puder contar, conte. O resto eu guardo.",
+      "— O Hugo me jurou o que eu jurei a ele: que ninguém desta casa toca no outro. Isso inclui a senhora e a mim.",
+      "Olhar o pai em silêncio, e deixar que ele decida quanto se diz."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não se mexeu. Ficou de pé junto à mesa, com as mãos soltas ao lado do corpo e o cabelo loiro claro caído sobre o branco do casaco, e esperou. O gabinete era do pai, e a manhã ela tinha pedido ao pai. Não era ele quem abria aquela porta.\n\nEdric olhou para os três filhos, depois para a porta, e soltou um suspiro curto pelo nariz.\n\n— Entra, Greta.\n\nEla entrou como entrava em todos os lugares daquela casa, sem pressa e sem pedir licença ao chão. Vestia veludo azul-escuro, tinha o colar de safiras fechado no pescoço e os olhos já tinham contado quem estava na sala antes de os pés pararem. Viu Hugo, de casaco branco apertado nos punhos. Viu Leon, com tinta nos dedos e os olhos ainda brilhantes. E viu Dante, que não tinha dado um passo nem para sair nem para ficar.\n\n— Hugo. Leon. — A voz não subiu. — Vão tomar o desjejum. O vosso pai e eu temos a manhã.\n\nLeon obedeceu de imediato, baixando os olhos como sempre fazia quando o ar pesava. Hugo demorou meio fôlego. Olhou para o irmão, e pelo sangue veio até Dante uma pergunta sem palavras, *fico?*, que se desfez sozinha quando o pai fez um gesto pequeno com o queixo para a porta. Hugo saiu atrás de Leon e fechou a porta devagar.\n\nDante deu o primeiro passo para segui-los.\n\n— Tu não.\n\nGreta não olhou para ele ao dizer isso. Olhava para Edric, e Edric, depois de um instante, assentiu uma vez. Era o assentimento de quem já esperava aquilo e decidiu deixar acontecer na frente dele, não nas costas.\n\n— Fica, Dante — disse o pai. — Ela vai perguntar de qualquer maneira. Melhor que seja aqui.\n\nGreta virou-se então, enfim, para o enteado. Teve de levantar o queixo para o olhar nos olhos, e levantou-o sem nenhuma pressa.\n\n— O meu filho disse-me ontem à noite que te jurou lealdade. Em Wishiru. Por escolha dele. — Cada frase vinha conferida antes de sair. — E disse que há coisas que são tuas e que ele não me conta, porque não são dele. — Cruzou as mãos diante do veludo. — Disse-me que o que é teu, tu é que me dizes. Naturalmente, eu vim perguntar.\n\nFez uma pausa curta.\n\n— O que é que o meu filho te jurou, Dante? E o que é teu que ele não me pode contar?\n\n1. — Jurou ficar do meu lado, senhora, como eu fico do dele. O que é meu é como eu luto, e isso não se conta nem à minha mãe.\n2. — Jurou lealdade ao herdeiro da casa. E o que é meu não é perigo para ele: é a razão de ele ter voltado vivo e inteiro.\n3. — Pergunte ao pai o que ele viu em Wishiru. O que ele puder contar, conte. O resto eu guardo.\n4. — O Hugo me jurou o que eu jurei a ele: que ninguém desta casa toca no outro. Isso inclui a senhora e a mim.\n5. Olhar o pai em silêncio, e deixar que ele decida quanto se diz.\n6. Outra ação (descreva)",
+  "revision_after": 165,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 434,
+    "label": "K450 Primavera 24, 07:14"
+  },
+  "assigned": {
+    "events": [
+      "E000232"
+    ],
+    "knowledge": [
+      "K1300",
+      "K1301",
+      "K1302",
+      "K1303",
+      "K1304",
+      "K1305",
+      "K1306"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T15:04:55+00:00",
+  "seal": "8e97876423d50b03696202e7c5a127887177b5f4154d9c2a3e84e4f02a8f3146"
+}
