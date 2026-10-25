@@ -4642,6 +4642,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Desjejum do dia 25: Isolde senta-se ao lado de Greta sem medo; Hugo fica perto de Dante; Clara chama Hugo ao pomar; Greta chama Dante à sala de costura, sozinho",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000261",
+      "turn": "T000187",
+      "day": 162024,
+      "minute": 689,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

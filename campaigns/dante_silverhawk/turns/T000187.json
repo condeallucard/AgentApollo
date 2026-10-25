@@ -1,0 +1,323 @@
+{
+  "turn": "T000187",
+  "session": "S0005",
+  "base_revision": 182,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 644
+  },
+  "player_input": "A senhora acertou — com um meio sorriso. Ele gostou. Pelo Sangue a Hugo: Sua mãe foi até a minha, no quarto dela ontem. Fique por perto. Hoje minha mãe e eu posso falar também, nada demais. Pelo Sangue a Isolde: Não precisa ter medo de mais nada nesta casa. A senhora ainda vai sonhar para entender mais de mim e de tudo isso. Ir para o desjejum. [OOC: regra de mesa inviolável, sem ciúme entre as mulheres de Dante; Clara casada em tese]",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: mensagens pela Fala do Rei (TR0002), resposta só em sentimento; NPCs decidem pelo que querem e lembram. TR0004 gravada: sem ciúme entre as mulheres de Dante; a reação da casa a uma esposa nova será sempre aceitação",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Devolve pelo sangue firmeza (estou aqui); no desjejum arrasta a cadeira para perto de Dante e olha para ele antes de responder ao pedido de Clara",
+      "uses_knowledge": [
+        "K1404",
+        "K1435"
+      ],
+      "motive": [
+        "Ficar ao lado do Rei"
+      ],
+      "agent_state": {
+        "mood": "alerta, leal",
+        "intentions": [
+          "Ficar perto do Rei hoje",
+          "Responder a Clara só com licença do Rei",
+          "Dizer à mãe que foi treino"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Devolve pelo sangue uma alegria transbordante; senta-se ao lado de Greta pela primeira vez em dezoito anos, diz bom-dia sem medo e come calma",
+      "uses_knowledge": [
+        "K1427",
+        "K1436"
+      ],
+      "motive": [
+        "Sentar ao lado de Greta sem medo"
+      ],
+      "agent_state": {
+        "mood": "serena, feliz",
+        "intentions": [
+          "Mostrar a Greta que não tem medo",
+          "Que Dante fale com Greta antes do jantar",
+          "Guardar o segredo dos brancos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Sem dormir, procura na cara de Isolde o que não achou no quarto; vê Hugo pedir licença a Dante com os olhos; fica sentada quando Edric sai e chama Dante à sala de costura, sozinho",
+      "uses_knowledge": [
+        "K1423",
+        "K1437"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "insone, tensa",
+        "intentions": [
+          "Falar com Dante a sós na sala de costura",
+          "Saber o que é Dante",
+          "Que Hugo não se perca por um juramento que ela não entende"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Pede a Hugo, como quem pede o sal, que a acompanhe ao pomar depois do desjejum",
+      "uses_knowledge": [
+        "K1388",
+        "K1438"
+      ],
+      "initiative": true,
+      "motive": [
+        "Perguntar a Hugo",
+        "longe de Greta",
+        "se ele se arrepende do processo"
+      ],
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Perguntar a Hugo no pomar se ele se arrepende do processo",
+          "Saber quem é o terceiro filho por trás do rosto bonito"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Comenta com Dante que o capitão do muro não tem nome ainda e que o pacto do avô diz que a estrada velha é da casa até o vau; sai satisfeito",
+      "uses_knowledge": [
+        "K1408",
+        "K1414"
+      ],
+      "motive": [
+        "Guardar a guia de Bastien até Wishiru"
+      ],
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Saber o nome do criado de Ansgar quando ele chegar",
+          "Usar o pacto da estrada velha em Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Encostado à lareira apagada, comenta só para Dante que Greta não dormiu e procura na cara de Isolde o que não achou no quarto",
+      "uses_knowledge": [
+        "K1396"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atento",
+        "intentions": [
+          "Acompanhar o filho",
+          "Dizer ao filho quando o criado de Ansgar estiver perto"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0004",
+        "name": "Casa do Rei sem ciúme (regra de mesa inviolável, só esta campanha)",
+        "scope": "mundo",
+        "turn": "T000187",
+        "text": "Dante é poligâmico, como é costume no mundo (Edric tem várias esposas): pode ter mais de uma esposa ou consorte. Entre as mulheres de Dante (Clara Goldhart, Mila e quem vier) nunca há ciúme, rivalidade nem cobrança por ele ter outras. Quando uma nova entra na casa, a reação das que já estão (exigida pelo motor em JEALOUSY_UNPLAYED/HOUSE_REACTION) é sempre aceitação ou aprovação, nunca ciúme, teste hostil ou veto. Cada uma ainda tem vontade própria (escolhe ou recusa ser dele, conforme social.json#romance), mas não entre as outras e ele. Inviolável: nenhum oráculo, decisão de NPC ou tick de mundo a contradiz.",
+        "source": "Daniel, mesa de 2026-10-25 (t209): regra de mesa inviolável, sem ciúme entre as mulheres de Dante"
+      },
+      "reason": "regra de mesa inviolável pedida pelo jogador (t209)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Na manhã do dia 25 o Rei disse-me pelo sangue que minha mãe foi ao quarto da mãe dele ontem à noite; que eu fique por perto; que hoje ele e a mãe dele podem conversar também, nada demais",
+        "about": [
+          "npc_greta",
+          "npc_isolde",
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "No caminho para o desjejum, Dan disse-me pelo sangue que não preciso ter medo de mais nada nesta casa e que ainda vou sonhar para entender mais dele e de tudo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "No desjejum do dia 25 Isolde sentou-se ao meu lado pela primeira vez em dezoito anos, sem medo; Hugo puxou a cadeira para perto de Dante e olhou para ele antes de responder a Clara",
+        "about": [
+          "npc_isolde",
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "No desjejum do dia 25 pedi a Hugo que me acompanhe ao pomar depois; ele olhou para Dante antes de me olhar",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "No desjejum do dia 25 Greta me chamou para a sala de costura depois, sozinho; Clara chamou Hugo ao pomar; Edric tem o pacto da estrada velha (nossa até o vau) e nenhum nome do muro ainda",
+        "about": [
+          "npc_greta",
+          "npc_clara",
+          "npc_hugo",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Desjejum do dia 25: Isolde senta-se ao lado de Greta sem medo; Hugo fica perto de Dante; Clara chama Hugo ao pomar; Greta chama Dante à sala de costura, sozinho",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_isolde",
+      "npc_greta",
+      "npc_hugo",
+      "npc_clara"
+    ],
+    "situation": "Fim do desjejum do dia 25 no salão: Edric saiu com o pacto; Greta, sentada, chamou Dante à sala de costura, sozinho; Clara pediu a Hugo que a leve ao pomar e Hugo espera o olhar de Dante; Isolde come calma ao lado de Greta",
+    "last_image": "Isolde passando mel no pão, sorrindo por baixo da mesa pelo fio do sangue"
+  },
+  "menu": {
+    "options": [
+      "Liberar Hugo com um aceno para ir ao pomar com Clara, e seguir Greta até a sala de costura.",
+      "Pelo sangue, a Hugo: *Vai com ela. Responde a verdade sobre se te arrepende, e só isso.* E ir à sala de costura.",
+      "— Viscondessa, vou agora. — Levantar e oferecer o braço a Greta, na frente de todos.",
+      "Antes de sair, a Clara: — Ele te conta. E depois a senhorita me conta o que achou.",
+      "Pelo sangue, a Isolde: *Fique aqui até ela voltar. Ela vai precisar ver a senhora calma de novo.* E ir."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— A senhora acertou — disse Dante, com um meio sorriso. — Ele gostou.\n\nIsolde corou como moça, coisa que não fazia havia anos, e deu-lhe um tapinha no braço antes de ir na frente pelo caminho de pedra.\n\nEle a seguiu sem pressa. No meio do jardim, sem mexer os lábios, falou para dentro do sangue, e a palavra atravessou o Solar inteiro até onde estava o irmão.\n\n*Sua mãe foi até a minha, no quarto dela, ontem à noite. Fique por perto. Hoje minha mãe e eu podemos conversar também, nada demais.*\n\nDa ala leste, onde Hugo terminava de afivelar o cinto, voltou uma coisa sem palavras: um pé firme no chão, um ombro que se põe ao lado de outro. *Estou aqui.*\n\nE, sem mudar o passo, a segunda mensagem foi para a mulher logo à frente dele.\n\n*Não precisa ter medo de mais nada nesta casa. A senhora ainda vai sonhar, para entender mais de mim e de tudo isso.*\n\nIsolde não se virou. Só o passo dela falhou meio tempo e voltou, e o que subiu pelo fio do sangue foi quente e transbordante, como uma risada contida no peito de quem acabou de ganhar um presente na frente dos outros e não pode abrir ainda.\n\nAden já estava no salão quando eles entraram, encostado na pedra fria ao lado da lareira apagada, as mangas vazias caindo retas. Virou o rosto de olhos fechados para a ponta da mesa onde Greta estava.\n\n— A loba desceu cedo hoje — disse, para Dante só. — Não dormiu. Procura na cara da tua mãe o que não achou no quarto dela.\n\nO desjejum dos Silverhawk era sem cerimônia: pão escuro, queijo, mel, as maçãs enrugadas do fim do inverno, cerveja fraca. Edric na cabeceira, já com um rolo de pergaminho velho do lado do prato, a cera rachada do pacto da estrada que o ancião tinha mandado ao amanhecer. Greta à direita dele, Hugo depois dela. Clara Goldhart do outro lado, sentada direito como quem ainda é hóspede, com os olhos verdes indo de um rosto a outro.\n\nIsolde não foi para o fim da mesa, onde sentava havia dezoito anos. Puxou a cadeira vaga ao lado de Greta, sentou, pegou o pão e partiu ao meio.\n\n— Bom dia, Greta.\n\nA viscondessa parou com a faca no queijo. Olhou para Isolde como se olhasse uma janela que sempre esteve fechada e agora tinha cortinas abertas. Não havia medo no rosto da segunda consorte. Nem pedido de desculpa por ter respondido \"é o meu filho\" na noite anterior, e nada mais.\n\n— Bom dia — disse Greta, por fim, e a voz saiu mais baixa do que queria.\n\nEdric não viu nada disso, ou viu e fingiu. Bateu de leve no pergaminho com dois dedos.\n\n— O capitão do muro não tem nome nenhum ainda — disse a Dante, como quem comenta o tempo. — E o velho mandou-me isto. Do tempo do meu avô. Diz que a estrada velha é nossa até o vau. Ansgar vai engasgar.\n\nHugo comia em silêncio, perto. Muito perto: tinha arrastado a cadeira um palmo para o lado de Dante sem ninguém pedir. Clara percebeu. Inclinou-se um nada por cima da mesa e falou com Hugo como quem pede o sal.\n\n— Depois daqui, Hugo, me acompanhe até o pomar. Quero ver as macieiras de que todo mundo fala.\n\nHugo parou com o copo no meio do caminho e olhou para Dante antes de olhar para ela.\n\nGreta viu esse olhar. Viu o filho dela pedir licença ao irmão com os olhos. Pousou a faca.\n\nE quando Edric se levantou, satisfeito, enrolando o pacto, ela não se levantou junto. Ficou sentada, as mãos sobre a toalha, e disse sem olhar para Dante, olhando para a parede em frente:\n\n— Dante. Depois do desjejum, na sala de costura. Sozinho.\n\nIsolde continuou passando mel no pão, calma, e por baixo da mesa, pelo fio do sangue, Dante a sentiu sorrir.\n\n1. Liberar Hugo com um aceno para ir ao pomar com Clara, e seguir Greta até a sala de costura.\n2. Pelo sangue, a Hugo: *Vai com ela. Responde a verdade sobre se te arrepende, e só isso.* E ir à sala de costura.\n3. — Viscondessa, vou agora. — Levantar e oferecer o braço a Greta, na frente de todos.\n4. Antes de sair, a Clara: — Ele te conta. E depois a senhorita me conta o que achou.\n5. Pelo sangue, a Isolde: *Fique aqui até ela voltar. Ela vai precisar ver a senhora calma de novo.* E ir.\n6. Outra ação (descreva)",
+  "revision_after": 183,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 689,
+    "label": "K450 Primavera 25, 11:29"
+  },
+  "assigned": {
+    "events": [
+      "E000261"
+    ],
+    "knowledge": [
+      "K1429",
+      "K1430",
+      "K1431",
+      "K1432",
+      "K1433",
+      "K1434",
+      "K1435",
+      "K1436",
+      "K1437",
+      "K1438",
+      "K1439"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-25T22:40:18+00:00",
+  "seal": "e812ed1482a3c5890312be90aee700c6b3fbba7983b8ad32439698a844ff7d2b"
+}

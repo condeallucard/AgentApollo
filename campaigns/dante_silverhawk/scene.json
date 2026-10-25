@@ -3,28 +3,31 @@
   "time_label": "Primavera 24, pôr do sol",
   "present": [
     "pc_dante",
-    "npc_isolde"
+    "npc_isolde",
+    "npc_greta",
+    "npc_hugo",
+    "npc_clara"
   ],
-  "situation": "Jardim das ervas, manhã do dia 25, segundo sino do desjejum: Isolde acaba de receber o Fragmento e vai sentar ao lado de Greta sem medo; pediu que Dante fale com Greta hoje, antes do jantar; Aden saiu do banco",
+  "situation": "Fim do desjejum do dia 25 no salão: Edric saiu com o pacto; Greta, sentada, chamou Dante à sala de costura, sozinho; Clara pediu a Hugo que a leve ao pomar e Hugo espera o olhar de Dante; Isolde come calma ao lado de Greta",
   "recent": [
-    "Retcon aprovado do T000181: o Mestre negou por engano a Fala do Rei (TR0002); Dante manda o recado pelo sangue a Mila, Otto e Hugo para avisarem o visconde, e Mila chega ao quarto já sabendo",
     "Errata do T000181 pelo retcon aprovado: Fala do Rei (TR0002); o T000182 gravou o conhecimento mas a errata não entrou",
     "Dante pede a Mila que fique, faça carinho nele e durma com ele esta noite, só isso; avançar para o dia seguinte",
     "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir",
-    "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)"
+    "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)",
+    "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante"
   ],
-  "last_image": "Isolde fazendo, sem perceber, uma pequena reverência ao banco vazio",
+  "last_image": "Isolde passando mel no pão, sorrindo por baixo da mesa pelo fio do sangue",
   "pending_menu": {
     "options": [
-      "Ir ao desjejum logo atrás da mãe e sentar onde ela possa ver Greta e ele ao mesmo tempo.",
-      "Pelo sangue, à mãe: *Não precisa ter medo de mais nada nesta casa.* E entrar.",
-      "Pular o desjejum e procurar Greta já, sozinha, antes que ela fale com a Clara ou com o Hugo.",
-      "Pelo sangue, a Hugo: *A tua mãe foi ao quarto da minha ontem. Hoje eu falo com ela. Fica do meu lado quando eu falar.*",
-      "— Mãe, a senhora fez uma reverência ao banco. — Com um meio sorriso. — Ele gostou."
+      "Liberar Hugo com um aceno para ir ao pomar com Clara, e seguir Greta até a sala de costura.",
+      "Pelo sangue, a Hugo: *Vai com ela. Responde a verdade sobre se te arrepende, e só isso.* E ir à sala de costura.",
+      "— Viscondessa, vou agora. — Levantar e oferecer o braço a Greta, na frente de todos.",
+      "Antes de sair, a Clara: — Ele te conta. E depois a senhorita me conta o que achou.",
+      "Pelo sangue, a Isolde: *Fique aqui até ela voltar. Ela vai precisar ver a senhora calma de novo.* E ir."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000186"
+    "served_turn": "T000187"
   },
   "pending_question": null,
-  "updated_turn": "T000186"
+  "updated_turn": "T000187"
 }

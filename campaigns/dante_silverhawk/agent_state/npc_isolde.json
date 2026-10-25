@@ -10,19 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Sentar ao lado de Greta sem medo",
+    "Mostrar a Greta que não tem medo",
     "Que Dante fale com Greta antes do jantar",
     "Guardar o segredo dos brancos"
   ],
-  "mood": "serena, acordada",
+  "mood": "serena, feliz",
   "next_initiative": {
     "day": 32
   },
   "last_decision": {
-    "turn": "T000186",
-    "decision": "Ri sem som ao ouvir que ele ainda vê quem o guarda; pergunta o que custa ser dos brancos; aceita por estar cansada de vê-lo de fora; recebe a gota; decide sentar ao lado de Greta no desjejum sem medo e pede que Dante fale com ela antes do jantar",
+    "turn": "T000187",
+    "decision": "Devolve pelo sangue uma alegria transbordante; senta-se ao lado de Greta pela primeira vez em dezoito anos, diz bom-dia sem medo e come calma",
     "uses_knowledge": [
-      "K1426"
+      "K1427",
+      "K1436"
     ]
   },
   "reflections": [
@@ -36,6 +37,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000186",
+  "last_appearance_turn": "T000187",
   "static_decisions": 0
 }

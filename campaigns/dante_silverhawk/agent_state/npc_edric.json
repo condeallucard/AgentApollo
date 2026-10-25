@@ -50,16 +50,17 @@
   },
   "intentions": [
     "Saber o nome do criado de Ansgar quando ele chegar",
-    "Guardar a guia de Bastien até Wishiru"
+    "Usar o pacto da estrada velha em Wishiru"
   ],
-  "mood": "grave, satisfeito",
+  "mood": "satisfeito",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000184",
-    "decision": "Não pergunta como souberam; manda o capitão do muro tratar bem qualquer forasteiro que pergunte por escrivão ou carroça do castelão e subir o nome ao gabinete, sem tocar nele; manda Hugo manter Bastien fechado com o mesmo homem da comida",
+    "turn": "T000187",
+    "decision": "Comenta com Dante que o capitão do muro não tem nome ainda e que o pacto do avô diz que a estrada velha é da casa até o vau; sai satisfeito",
     "uses_knowledge": [
+      "K1408",
       "K1414"
     ]
   },
@@ -92,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000184",
+  "last_appearance_turn": "T000187",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

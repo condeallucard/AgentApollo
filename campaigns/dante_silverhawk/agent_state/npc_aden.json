@@ -13,14 +13,16 @@
     "Acompanhar o filho",
     "Dizer ao filho quando o criado de Ansgar estiver perto"
   ],
-  "mood": "terno",
+  "mood": "atento",
   "next_initiative": {
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000186",
-    "decision": "Levanta-se do banco e diz ao filho que esta ele não vai retomar nunca; que diga, e fica dito",
-    "uses_knowledge": []
+    "turn": "T000187",
+    "decision": "Encostado à lareira apagada, comenta só para Dante que Greta não dormiu e procura na cara de Isolde o que não achou no quarto",
+    "uses_knowledge": [
+      "K1396"
+    ]
   },
   "reflections": [
     {

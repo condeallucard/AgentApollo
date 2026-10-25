@@ -316,3 +316,7 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Aspas simples dentro de um valor JSON quebram o `op` inline** (BAD_PIECE "um valor só"). O `--from arq` resolve, mas a mensagem não sugere isso. Sugestão: a mensagem do BAD_PIECE deveria dizer "use --from <arquivo> para valor com aspas".
 - **Dar o Fragmento são três ops à mão** (trait no NPC, reserva no PC, histórico do vínculo), copiadas do T000156. Sugestão: um pedaço `gift fragment <npc> --consent` que monte os três a partir da TR0001.
 - **O ciúme não é cobrado nesse caso**: o JEALOUSY_UNPLAYED só olha quem começa o romance e é casado. Avisei o Daniel no T000185 que o motor cobraria reação da Clara; foi erro meu, não do motor.
+
+## 2026-10-25 · T000187
+- **Regra de mesa não alcança o motor**: a TR0004 (sem ciúme entre as mulheres de Dante) mora em `world/table_rules.json`, mas `_check_marriages` (`engine/apply.py` ~1050–1092) segue pedindo JEALOUSY_UNPLAYED/HOUSE_REACTION sem ler as TRs. Hoje dá para cumprir com uma decisão de "aprovação", mas o mestre precisa lembrar. Sugestão: campo opcional `engine_flags` na TR (ex.: `{"house_reaction":"approve"}`) que o check respeite, ou ao menos o `turn new` imprimir as TRs ativas.
+- **Relógio da cena**: o desjejum caiu às 11:29 porque as cenas da manhã somaram minutos; o TIME_LABEL_CLOCK apontou "pôr do sol" que não está na narração deste turno (falso positivo de novo, provavelmente vindo de scene.json antigo).

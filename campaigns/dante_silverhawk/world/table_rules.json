@@ -28,6 +28,14 @@
       "turn": "T000186",
       "text": "O Auswählen de Dante nunca alcança Isolde: o Fragmento e o que ela aprender com ele não são retomados em vida por nenhum caminho do Auswählen. Na morte dela, o fragmento volta a Dante como em todo portador (Distribuição da Alma). Exceção pessoal, não se estende a mais ninguém sem nova regra de mesa.",
       "source": "Daniel, mesa de 2026-10-25 (t208): deixe Dante dar para a mãe, mas ela sendo exceção pro Auswählen"
+    },
+    {
+      "id": "TR0004",
+      "name": "Casa do Rei sem ciúme (regra de mesa inviolável, só esta campanha)",
+      "scope": "mundo",
+      "turn": "T000187",
+      "text": "Dante é poligâmico, como é costume no mundo (Edric tem várias esposas): pode ter mais de uma esposa ou consorte. Entre as mulheres de Dante (Clara Goldhart, Mila e quem vier) nunca há ciúme, rivalidade nem cobrança por ele ter outras. Quando uma nova entra na casa, a reação das que já estão (exigida pelo motor em JEALOUSY_UNPLAYED/HOUSE_REACTION) é sempre aceitação ou aprovação, nunca ciúme, teste hostil ou veto. Cada uma ainda tem vontade própria (escolhe ou recusa ser dele, conforme social.json#romance), mas não entre as outras e ele. Inviolável: nenhum oráculo, decisão de NPC ou tick de mundo a contradiz.",
+      "source": "Daniel, mesa de 2026-10-25 (t209): regra de mesa inviolável, sem ciúme entre as mulheres de Dante"
     }
   ]
 }

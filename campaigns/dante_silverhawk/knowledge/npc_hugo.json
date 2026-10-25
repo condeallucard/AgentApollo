@@ -4011,6 +4011,50 @@
         "day": 162024,
         "turn": "T000184"
       }
+    },
+    {
+      "belief": "Desjejum do dia 25: Isolde senta-se ao lado de Greta sem medo; Hugo fica perto de Dante; Clara chama Hugo ao pomar; Greta chama Dante à sala de costura, sozinho",
+      "about": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000261",
+      "confidence": "high",
+      "id": "K1432",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 25 o Rei disse-me pelo sangue que minha mãe foi ao quarto da mãe dele ontem à noite; que eu fique por perto; que hoje ele e a mãe dele podem conversar também, nada demais",
+      "about": [
+        "npc_greta",
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "secret": true,
+      "id": "K1435",
+      "fact": null,
+      "accurate": true,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000187"
+      }
     }
   ]
 }

@@ -6472,6 +6472,51 @@
         "day": 162024,
         "turn": "T000186"
       }
+    },
+    {
+      "belief": "Desjejum do dia 25: Isolde senta-se ao lado de Greta sem medo; Hugo fica perto de Dante; Clara chama Hugo ao pomar; Greta chama Dante à sala de costura, sozinho",
+      "about": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000261",
+      "confidence": "high",
+      "id": "K1429",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "No desjejum do dia 25 Greta me chamou para a sala de costura depois, sozinho; Clara chamou Hugo ao pomar; Edric tem o pacto da estrada velha (nossa até o vau) e nenhum nome do muro ainda",
+      "about": [
+        "npc_greta",
+        "npc_clara",
+        "npc_hugo",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1439",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000187"
+      }
     }
   ]
 }
