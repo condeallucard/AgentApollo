@@ -1,0 +1,101 @@
+{
+  "turn": "T000196",
+  "session": "S0005",
+  "base_revision": 191,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1140
+  },
+  "player_input": "Recado do Dev leva 42: topologia do sangue no texto de TR0001/TR0002; arma do Edric (NPC_UNARMED)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Turno meta: topologia do sangue gravada em TR0001/TR0002; arma do Edric no inventário",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0001].text",
+      "value": "Linhagem, não raça (fora de rules/races.json). COMO SE VIRA QUINCY: (1) fragmento da alma do Dante pelo sangue, adulto que consente = Echt; a taça da Letra também dá a linhagem; (2) nascendo: pai e mãe Quincy = Echt, um só = Gemischt (o Dante conta como Quincy; filho dele é o eco de origins.heritage.descendants); filho de portador nasce com linhagem_quincy (source linhagem:pc_dante, sem reserva): exceção ao lent_power.not só aqui; herda a linhagem, nunca a Letra; linhagem herdada não volta ao Dante na morte, só o Auswählen a toma; (3) não se aprende. O QUE DÁ (traço linhagem_quincy): mana_absorb do ambiente, sem o multiplicador 0,5 (só do Dante); técnicas Quincy de base hospedadas nas disciplinas da ficha do Dante: Heilig Pfeil/Bogen e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento, pelo rank do portador na disciplina, subindo por treino (técnica nova = marco menor), teto Avançado sem Letra; o Echt nasce com Blut Vene (quem recebe o sangue já o tem), o Gemischt o aprende treinando; Vene e Arterie não ligam juntas; sem always_on_barrier; o Dante não regula o Blut deles. Percepção espiritual só narrativa. Não dá Touki, tanque de mana nem atributos. Bênçãos que falam de portador de Letra seguem só para a Letra. NOMES: o Dante dá os nomes alemães aos seus (exceção de mesa ao names_are_pc_vocabulary); o mundo de fora chama pelo que conhece. SCHUTZSTAFFEL: até 5 portadores de Letra marcados pelo Dante, fora dos alvos do Auswählen por padrão e primeiros a receber na redistribuição; não os protege se ele decidir tomar deles. AUSWÄHLEN sobre a linhagem: ver abilities.heritage Auswählen na ficha do Dante. TOPOLOGIA DO SANGUE: o sangue liga só o Rei a cada Quincy, um a um; nunca os portadores entre si. Um portador não sente os outros nem sabe quando alguém entra (TR0005).",
+      "reason": "recado do Dev leva 42: topologia do sangue na TR0001"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0002].text",
+      "value": "Dante fala na mente de quem carrega o Fragmento dele, pela ligação do sangue, sem voz; as palavras chegam claras, com a intenção junto. O portador não responde em palavras, só devolve o que sente. Poder já jogado no T000121 (nasceu por oráculo, d100 1); fica como decisão de mesa. Daqui em diante, poder novo de dom nasce só por regra de mesa com o jogador ou por marco, nunca pelo oráculo. TOPOLOGIA: a Fala vai só do Rei a cada portador e o sentimento volta só ao Rei; um portador não fala com outro portador nem o sente pelo sangue.",
+      "reason": "recado do Dev leva 42: topologia do sangue na TR0002"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_edric.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_espada_edric",
+        "name": "Espada longa de cinto",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 1200,
+        "tags": [
+          "arma"
+        ]
+      },
+      "reason": "NPC_UNARMED: senhor do Solar com espada na ficha e sem arma"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "inventory.equipped.main_hand",
+      "value": "item_espada_edric",
+      "reason": "NPC_UNARMED"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 192,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1140,
+    "label": "K450 Primavera 25, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T18:00:56+00:00",
+  "seal": "bffdc75ef47a6c21d47c0bb5520387e19caabb383ca62453b084d1b8eceb0bcc"
+}

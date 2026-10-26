@@ -82,3 +82,44 @@ A regra de quem ouve continua a geral (`origins.json#heritage.sound`: quem está
 
 ## Feitiços com nome livre (decisão do autor, 18/10)
 Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxicação etc.) é limitada pelo rank: o rank é o teto do que Dante manipula. O nome e o canto que ele diz em cena são livres e não vão para a ficha, mas têm consequência na história: um Kirchenlied cantado perto de Milis pode fazer a Igreja vê-lo como santo (fio lento de Milis).
+
+## Mesa do Grok Bot (correções do Daniel; antigo gm/estilo_mesa.md, fundido na leva 42)
+> Cada correção nova do Daniel entra aqui no mesmo turno, com o turno. O disco vence a memória da conversa.
+
+### Língua
+- Português do Brasil. Nada de "vós", "pois não", "a + infinitivo" ("a mexer"), "húmido". O "tu" da Isolde pode ficar.
+- Prosa de história, sem lista. Fecha com 5 opções + "6. Outra ação (descreva)" e um OOC curto.
+
+### Diálogo
+- Conversa de ida e volta: o NPC reage entre as falas do Dante; nunca todas as falas num bloco (t216).
+- Nunca pôr na boca do Dante palavra que o Daniel não escreveu: repartir sim, inventar não.
+- A beleza do Dante aparece na narração e os NPCs reparam nela.
+
+### Cânone e fatos
+- Persistir primeiro, narrar depois; dado só pelo engine.
+- Não inventar cânone (passado, dívidas, títulos, cargos, lugares): se não está no disco, perguntar ou deixar vago.
+- Antes de negar um poder, conferir `world/table_rules.json`. Oráculo só para fatos do mundo; decisão de NPC sai do que ele quer e sabe. Dom novo só por regra de mesa ou marco (TR0002). Retcon só com OK do Daniel.
+
+### Ritmo
+- "Avançar até algo me parar": pular tempo morto, parar na próxima escolha do Dante.
+- O mestre nunca corta ato ou cena por conta própria; quem pula é o jogador.
+- Treino de companheiro em viagem ou salto de tempo fica em segundo plano.
+- Quando um companheiro tenta ler alguém, o Dante também pode tentar e rolar.
+
+### Técnica (t221)
+- Cena social com resistência ou incerteza: `check` pelo engine contra a passiva do NPC; CAR 24 dá feito casual por escala e a sobra é narrada (do T000174 ao T000192 isso caiu para zero; não repetir).
+- Refeição ou salão: todos que estão no Solar e caberiam ali (Clara com Ivo atrás, Leon, Isolde, Otto e Mila de guarda, Aden).
+- Aden abençoa sem pedido de tempos em tempos (graça livre; nem toda cena, nem nunca).
+- Chegada ou ameaça anunciada vira `schedule`. Evento: actor/witness só quem está na cena.
+- Laço que sobe: gravar na hora. Ordem que o Dante dá a um NPC vira objetivo em `agent_state/<npc>.goals`.
+
+### Lore fixo do Quincy (a fonte manda: TR0001–TR0005)
+- O sangue liga o Rei a cada Quincy, um a um; nunca é rede entre portadores (TR0005).
+- Isolde é Oráculo do Aden e fica fora do Auswählen (TR0003, TR0005); Greta, quando entrar, fica sujeita.
+- Poder Quincy só isolado (névoa ou barreira) e só para gente leal; desculpa padrão "foi o treino".
+- TR0004 inviolável: Dante poligâmico, nunca há ciúme entre as mulheres dele.
+
+### Arquivos
+- Este DNA é a persistência de estilo da mesa (o recap o imprime inteiro).
+- `dev/achados_grokbot.md` é para o Daniel levar ao Claude: todo achado em "Abertos", com turno, problema e recomendação concreta (o que mudar, em qual arquivo).
+- Git: só `mestre-grokbot`; merge de origin/main no começo e de origin/mestre-grokbot antes do push; nunca main, nunca force-push. Não mexer em klein_caelwyn nem demo_roa.

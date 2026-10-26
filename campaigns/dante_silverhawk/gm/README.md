@@ -11,4 +11,4 @@ Tudo que é preso a esta campanha e não é estado do engine mora aqui, nunca em
 
 O engine não lê nem valida esta pasta.
 
-- `estilo_mesa.md`: preferências e correções do Daniel para esta mesa. Ler em toda retomada, depois do RETOMAR.md.
+- (O antigo `estilo_mesa.md` foi fundido em `memory/narration_dna.md`, seção "Mesa do Grok Bot", na leva 42; o recap o imprime.)

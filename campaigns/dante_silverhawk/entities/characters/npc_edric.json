@@ -69,8 +69,22 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
-    "equipped": {}
+    "carried": [
+      {
+        "id": "item_espada_edric",
+        "name": "Espada longa de cinto",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 1200,
+        "tags": [
+          "arma"
+        ],
+        "weapon": "espada"
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_espada_edric"
+    }
   },
   "money": {
     "copper": 20000

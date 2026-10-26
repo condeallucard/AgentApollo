@@ -102,7 +102,8 @@
         "value_copper": 1200,
         "tags": [
           "arma"
-        ]
+        ],
+        "weapon": "espada"
       },
       {
         "id": "item_couraca_mila",

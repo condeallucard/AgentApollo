@@ -4722,8 +4722,7 @@
       "actors": [
         "pc_dante",
         "npc_greta",
-        "npc_hugo",
-        "npc_clara"
+        "npc_hugo"
       ],
       "location": "loc_solar_silverhawk",
       "importance": 7,
@@ -4736,7 +4735,20 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000197",
+          "field": "actors",
+          "old": [
+            "pc_dante",
+            "npc_greta",
+            "npc_hugo",
+            "npc_clara"
+          ],
+          "reason": "retcon:T000194 — Clara estava no pátio"
+        }
+      ]
     },
     {
       "type": "social",
