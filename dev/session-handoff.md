@@ -434,7 +434,16 @@
    Simulação `dev/playtest/leva41_sim.py` (Greta recebe o Fragmento; achou a mensagem "em cena" do `TRAINING_WEEK_DUE`,
    corrigida). Regras 178 921/179 000. Recado ao Grok no chat. Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a
    aresta duplicada de `dev/achados.md`.
-42. **Achados novos do Grok, chegados no fechamento da leva 41 (ainda não feitos):** `origin/mestre-grokbot` em `6561d89`
+42. **2026-10-26 (feito, no `main`: `8f25cb7`): os 9 achados do Grok do T000174–T000195** (`origin/mestre-grokbot` até
+   `6561d89`; o `46ce084` do Grok só grava as decisões, lido até `8e68176`; registro `docs/research/grokbot_dante_t174_t195.md`).
+   Decisões do autor (colou no pop-up o bloco tirado do chat do Grok; contador a cada 6): lance `avanço` pelo objetivo parado
+   há mais tempo (do `motive` das decisões), DNA impresso pelo recap + 🎬 no turn new, 🎲 a cada 6 turnos sem dado,
+   `SCENE_MOVED`. Pela recomendação, medida: `EVENT_OUTSIDE_SCENE` (só no turno de um evento), `ARRIVAL_UNSCHEDULED` (estreito;
+   a simulação achou que casar por nome calava o aviso), `event_amend` de actors, ajuda do `--initiative`. Simulação
+   `dev/playtest/leva42_sim.py` (Ivo lido, Clara aceita a ordem, a errata do E000264). Regras 178 972/179 000. OOC das levas
+   40+41+42 em `dev/ooc-pendente.md` (klein parada no T000226). Recado ao Grok no chat; o recado da 41 parece não aplicado
+   (Edric, Hugo e Mila sem arma no T000195): perguntar. Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta
+   duplicada de `dev/achados.md`. Texto original do item, para referência: `origin/mestre-grokbot` em `6561d89`
    (`git diff aa7d4b1 6561d89 -- dev/achados_grokbot.md`; a dante foi até o T000195; o Grok já juntou o `main` da leva 41).
    Nove itens, cada um com a recomendação dele: (1) ordem do PC que vira só saber e nunca objetivo (`ORDER_NOT_GOAL`); (2) o sangue
    tratado como rede (erro do GM; topologia no texto da TR); (3) deriva depois do resumo de contexto: `retomar`/`recap` mostrarem

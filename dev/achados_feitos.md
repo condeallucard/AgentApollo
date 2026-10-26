@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-26 · Grok Bot, dante_silverhawk T000174–T000195 (`origin/mestre-grokbot` até `6561d89`) · **9 achados**, em
+  `8f25cb7` (registro `docs/research/grokbot_dante_t174_t195.md`; simulação `dev/playtest/leva42_sim.py`).
+  - **Ordem que nunca vira ação** (decisão do autor; T000176–T000192): o lance `avanço` cita o objetivo ativo parado há
+    mais tempo (a última decisão que o citou em `motive`), não a 1ª intenção; ordem aceita vira objetivo (`agents/npc.md`).
+    Sem detector de ordem (~35% certos e não pega o T000176).
+  - **Deriva depois do resumo** (decisão do autor; T000174): o recap imprime o `memory/narration_dna.md` inteiro e o
+    turn new lembra (🎬); o `gm/estilo_mesa.md` do Grok vai para o DNA dele.
+  - **Rolagens sumiram** (decisão do autor; T000174–T000192): 🎲 no turn new a cada 6 turnos de jogo sem dado, oráculo,
+    ⚖️ nem ⚙️ (`checks.json#roll_streak`; klein 4 e dante 4 vezes no histórico).
+  - **Mesa esvaziada** (decisão do autor; T000192): o 🏠 já fazia o `MEAL_ABSENT`; o Ivo faltava pela ficha em Wishiru.
+    O apply põe o NPC presente no lugar da cena (`SCENE_MOVED`).
+  - Pela recomendação, medida: `EVENT_OUTSIDE_SCENE` no turno de um evento só (klein 5, dante 3; T000190), `event_amend`
+    de `actors`/`witnesses` (T000194), `ARRIVAL_UNSCHEDULED` com o padrão estreito (klein 2, dante 5; T000181), ajuda do
+    `--initiative` (T000195). Sangue como rede (T000191): dado da campanha, no recado.
+
 - 2026-10-25 · Grok Bot, dante_silverhawk T000162–T000188 (`origin/mestre-grokbot` até `91ea3e0`) · **19 achados**, em
   `e8d0992` (registro `docs/research/grokbot_dante_t162_t188.md`; simulação `dev/playtest/leva41_sim.py`).
   - **Rolagem sem a linha não sela** (decisão do autor; `ROLLS_UNSHOWN`): turno de jogo com rolagem ou d100 do oráculo
