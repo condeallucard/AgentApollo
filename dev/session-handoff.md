@@ -441,8 +441,8 @@
    `SCENE_MOVED`. Pela recomendação, medida: `EVENT_OUTSIDE_SCENE` (só no turno de um evento), `ARRIVAL_UNSCHEDULED` (estreito;
    a simulação achou que casar por nome calava o aviso), `event_amend` de actors, ajuda do `--initiative`. Simulação
    `dev/playtest/leva42_sim.py` (Ivo lido, Clara aceita a ordem, a errata do E000264). Regras 178 972/179 000. OOC das levas
-   40+41+42 em `dev/ooc-pendente.md` (klein parada no T000226). Recado ao Grok no chat; o recado da 41 parece não aplicado
-   (Edric, Hugo e Mila sem arma no T000195): perguntar. Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta
+   40+41+42 em `dev/ooc-pendente.md` (klein parada no T000226). Recado ao Grok (com o que falta da 41: Edric, Hugo e Mila sem
+   arma no T000195) em `dev/recado-grok-pendente.md`: o autor ainda não colou. Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta
    duplicada de `dev/achados.md`. Texto original do item, para referência: `origin/mestre-grokbot` em `6561d89`
    (`git diff aa7d4b1 6561d89 -- dev/achados_grokbot.md`; a dante foi até o T000195; o Grok já juntou o `main` da leva 41).
    Nove itens, cada um com a recomendação dele: (1) ordem do PC que vira só saber e nunca objetivo (`ORDER_NOT_GOAL`); (2) o sangue
