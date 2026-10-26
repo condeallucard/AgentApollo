@@ -10,22 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Ouvir Hugo antes de decidir",
-    "Perguntar a Edric por que negou e por que a deixou de fora",
-    "Decidir se entra"
+    "Receber o sangue de Dante hoje à noite, depois do jantar",
+    "Olhar Edric à mesa guardando um segredo dele",
+    "Não perder Hugo"
   ],
-  "mood": "abalada, amolecendo",
+  "mood": "comovida, decidida",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000190",
-    "decision": "Ouve, interrompe e discute: diz que sabia de Isolde; fere-se ao saber que Edric sabia e a deixou de fora, guarda a pergunta para ele; chama o pertencer de coleira e cede; admite que Hugo dorme desde Wishiru; ao ouvir Hugo bater, olha para Dante pedindo licença para abrir",
+    "turn": "T000191",
+    "decision": "Aceita que Edric prefere não saber; abre a Hugo, ouve dele o sangue, a cicatriz, o sono e o lugar ao lado de Dante; chora, toca o rosto do filho e diz a Dante: sim, entra hoje à noite depois do jantar, para olhar Edric à mesa guardando um segredo dele",
     "uses_knowledge": [
-      "K1462",
-      "K1314",
-      "K1437",
-      "K1423"
+      "K1468",
+      "K1469",
+      "K1462"
     ]
   },
   "reflections": [
@@ -38,7 +37,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000190",
+  "last_appearance_turn": "T000191",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

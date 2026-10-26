@@ -4737,6 +4737,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de costura Dante explica que Edric prefere não saber e que só pede lealdade inabalável; Hugo conta à mãe o sangue, a cicatriz e o sono; Greta chora, toca o rosto do filho e diz a Dante que entra hoje à noite, depois do jantar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 8,
+      "id": "E000265",
+      "turn": "T000191",
+      "day": 162024,
+      "minute": 780,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

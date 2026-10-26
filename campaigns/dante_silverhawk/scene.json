@@ -6,26 +6,26 @@
     "npc_greta",
     "npc_hugo"
   ],
-  "situation": "Sala de costura de Greta, começo da tarde do dia 25: Hugo bate à porta trancada; Greta, de pé, olha para Dante pedindo licença para abrir; a oferta única de Dante vale até ela ouvir Hugo; Clara ficou no pátio",
+  "situation": "Sala de costura de Greta, começo da tarde do dia 25: Greta aceitou entrar e pediu que seja hoje à noite, depois do jantar, para olhar Edric à mesa guardando um segredo dele; Hugo ao lado dela; Dante à janela",
   "recent": [
-    "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)",
     "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante",
     "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura",
     "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali",
-    "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo"
+    "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo",
+    "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável"
   ],
-  "last_image": "Greta de pé entre a tranca e Dante, pedindo licença com os olhos",
+  "last_image": "Greta endireitando as costas depois de soltar o rosto de Hugo: Sim, Dante. Eu entro. Hoje à noite.",
   "pending_menu": {
     "options": [
-      "Acenar que sim e dar um passo para trás: — A porta é sua, viscondessa. E a verdade dele é dele.",
-      "Abrir a porta você mesmo e, pelo sangue, a Hugo: *Pode contar tudo à tua mãe. Tudo.*",
-      "Pelo sangue, a Hugo: *Conta o que viveu, não o que eu sou.* Depois deixar Greta abrir.",
-      "— Abra. Eu fico. Se ela perguntar algo que só eu posso responder, eu respondo.",
-      "Abrir e sair da sala: deixar mãe e filho a sós e esperar no corredor."
+      "— Hoje à noite, então. Depois do jantar, no meu quarto. O Hugo vem junto.",
+      "— Aceito o prazo. Mas a senhora chega à mesa já sabendo o que vai sentir: pelo sangue, a Isolde vai sentir a senhora entrar.",
+      "— Hoje à noite. E até lá, nenhum jogo, viscondessa. Nem com o Edric, nem com os anciãos.",
+      "Pelo sangue, à Isolde: *A Greta disse sim. Hoje à noite.* E à Greta: — A minha mãe vai estar lá, se a senhora quiser.",
+      "— Sim. E antes do jantar a senhora vai ver uma coisa que o Hugo já viu: o que eu seguro. Na barreira, só nós três."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000190"
+    "served_turn": "T000191"
   },
   "pending_question": null,
-  "updated_turn": "T000190"
+  "updated_turn": "T000191"
 }

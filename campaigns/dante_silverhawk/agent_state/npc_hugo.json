@@ -10,17 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar à mãe o que o Rei permitir",
-    "Ficar ao lado do Rei"
+    "Ficar ao lado do Rei",
+    "Estar com a mãe quando ela entrar"
   ],
-  "mood": "firme, apreensivo",
+  "mood": "aliviado, comovido",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000190",
-    "decision": "Volta a galope da vila, deixa Clara no pátio e bate à porta da mãe",
+    "turn": "T000191",
+    "decision": "Conta à mãe o que viveu em Wishiru, mostra a cicatriz do pulso, diz que dorme, que seu lugar é ao lado do Rei e que não se arrepende nenhum dia; deixa a mãe tocar seu rosto",
     "uses_knowledge": [
+      "K1470",
       "K1464"
     ]
   },
@@ -43,7 +44,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000190",
+  "last_appearance_turn": "T000191",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

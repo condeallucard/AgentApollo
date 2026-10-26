@@ -1,0 +1,185 @@
+{
+  "turn": "T000191",
+  "session": "S0005",
+  "base_revision": 186,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 760
+  },
+  "player_input": "A porta é sua, viscondessa. E a verdade dele é dele. Vou ficar aqui... ele não te falou porque eu mesmo neguei; ele negou sem ouvir nada; prefere não saber... Lealdade inabalável é a única coisa que eu peço.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Hugo conta o que viveu por permissão de Dante, sem mostrar poder; Greta decide pelo que quer (não perder Hugo), pelo que viu (Isolde sem medo, Hugo dormindo) e pela ferida de Edric: aceita, com prazo de hoje à noite",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Aceita que Edric prefere não saber; abre a Hugo, ouve dele o sangue, a cicatriz, o sono e o lugar ao lado de Dante; chora, toca o rosto do filho e diz a Dante: sim, entra hoje à noite depois do jantar, para olhar Edric à mesa guardando um segredo dele",
+      "uses_knowledge": [
+        "K1468",
+        "K1469",
+        "K1462"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "comovida, decidida",
+        "intentions": [
+          "Receber o sangue de Dante hoje à noite, depois do jantar",
+          "Olhar Edric à mesa guardando um segredo dele",
+          "Não perder Hugo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Conta à mãe o que viveu em Wishiru, mostra a cicatriz do pulso, diz que dorme, que seu lugar é ao lado do Rei e que não se arrepende nenhum dia; deixa a mãe tocar seu rosto",
+      "uses_knowledge": [
+        "K1470",
+        "K1464"
+      ],
+      "motive": [
+        "Ficar ao lado do Rei"
+      ],
+      "agent_state": {
+        "mood": "aliviado, comovido",
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Estar com a mãe quando ela entrar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante me disse que Edric não me contou porque Dante negou; que Edric negou sem ouvir nada e prefere não saber, e Dante honrou isso; que ele não força ninguém e só pede lealdade inabalável",
+        "about": [
+          "pc_dante",
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Hugo me contou na sala de costura: em Wishiru, no quarto de Dante, com Edric presente, ouviu o preço (lealdade), pediu o sangue, Dante cortou os dois pulsos e os juntou; sente Dante e os outros; dorme desde então; o lugar dele é ao lado de Dante, continua meu filho e não se arrepende nenhum dia",
+        "about": [
+          "npc_hugo",
+          "pc_dante",
+          "npc_edric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Contei à minha mãe, diante do Rei, o que vivi em Wishiru: o preço, o sangue, o corte, que sinto o Rei e os outros, que durmo, que meu lugar é ao lado dele e que não me arrependo; ela pôs a mão no meu rosto e disse a Dante que entra hoje à noite, depois do jantar",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de costura Dante explica que Edric prefere não saber e que só pede lealdade inabalável; Hugo conta à mãe o sangue, a cicatriz e o sono; Greta chora, toca o rosto do filho e diz a Dante que entra hoje à noite, depois do jantar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_greta",
+      "npc_hugo"
+    ],
+    "situation": "Sala de costura de Greta, começo da tarde do dia 25: Greta aceitou entrar e pediu que seja hoje à noite, depois do jantar, para olhar Edric à mesa guardando um segredo dele; Hugo ao lado dela; Dante à janela",
+    "last_image": "Greta endireitando as costas depois de soltar o rosto de Hugo: Sim, Dante. Eu entro. Hoje à noite."
+  },
+  "menu": {
+    "options": [
+      "— Hoje à noite, então. Depois do jantar, no meu quarto. O Hugo vem junto.",
+      "— Aceito o prazo. Mas a senhora chega à mesa já sabendo o que vai sentir: pelo sangue, a Isolde vai sentir a senhora entrar.",
+      "— Hoje à noite. E até lá, nenhum jogo, viscondessa. Nem com o Edric, nem com os anciãos.",
+      "Pelo sangue, à Isolde: *A Greta disse sim. Hoje à noite.* E à Greta: — A minha mãe vai estar lá, se a senhora quiser.",
+      "— Sim. E antes do jantar a senhora vai ver uma coisa que o Hugo já viu: o que eu seguro. Na barreira, só nós três."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante acenou que sim e deu um passo para trás, para perto da janela.\n\n— A porta é sua, viscondessa. E a verdade dele é dele. — Fez uma pausa. — Eu vou ficar aqui. Se a senhora fizer uma pergunta que ele não possa responder, eu respondo.\n\nGreta já tinha a mão na tranca, mas não a puxou. Ficou ouvindo, de costas para ele.\n\n— E ele não lhe contou porque eu mesmo neguei. O Edric negou sem nem ouvir nada. Então, em tese, ele realmente não sabe. Eu só honrei a vontade dele de não saber. Ele sabe, mas prefere não saber. E isso também é uma opção. Entende? Como eu disse, eu não forço ninguém. Até porque a única coisa que eu peço é lealdade inabalável.\n\nOs ombros de Greta desceram um pouco, como se alguém tivesse tirado um peso de cima deles e posto outro no lugar.\n\n— Prefere não saber — repetiu ela. — É bem o Edric. Vinte e seis anos e ele sempre preferiu não saber de uma porção de coisas. — Não havia raiva na voz, só cansaço. — Pelo menos não foi para me deixar de fora. Foi para ficar de fora ele também.\n\nPuxou a tranca.\n\nHugo estava no patamar, de botas sujas da estrada, o cabelo grudado na testa, o casaco branco aberto no peito. Olhou primeiro para a mãe. Depois, por cima do ombro dela, para Dante à janela. O Rei não disse nada pelo sangue. Hugo entendeu do mesmo jeito.\n\n— Mãe.\n\n— Entra. — Greta deu passagem e trancou a porta de novo atrás dele. Não voltou para a cadeira. Ficou de pé diante do filho, muito perto, e Dante notou que ela precisava levantar o queixo para olhá-lo. — Ele disse que você me conta. Então conta.\n\nHugo respirou fundo.\n\n— Em Wishiru, no quarto dele, à noite. O pai estava lá. Ele me disse o preço antes. Lealdade, e ele não escondeu nada disso. — Engoliu. — Eu estendi o braço. Ninguém me pediu duas vezes, mãe. Eu pedi.\n\n— Pediu o quê?\n\n— O sangue dele. Ele cortou o pulso dele e o meu e juntou os dois. — Hugo virou o braço esquerdo e mostrou a linha fina, já fechada, na parte de dentro. — Foi só isso de corte.\n\nGreta olhou para a cicatriz por um tempo longo. Não a tocou.\n\n— Doeu?\n\n— O corte, não. — Hugo hesitou. — O que veio depois foi... como acordar. Eu senti ele. Senti os outros. Desde aquela noite eu sei onde ele está, como a gente sabe onde está a própria mão.\n\n— E de noite? — A voz dela falhou. — Você não anda mais pelo corredor.\n\nHugo ficou vermelho, o que Dante não via nele desde menino.\n\n— Não, mãe. Eu durmo. Desde os quinze anos eu acordava achando que ia perder alguma coisa. Que o pai ia me tirar o lugar. Que eu não ia aguentar. — Olhou para o irmão de relance e voltou para ela. — Agora eu sei o meu lugar. Não precisa mais de ninguém me dar.\n\n— O seu lugar era de herdeiro.\n\n— O meu lugar é do lado dele. — Disse sem levantar a voz, do mesmo jeito que Dante falava. — E isso não me tirou de você. Eu continuo sendo seu filho. Só que eu escolhi uma coisa sozinho pela primeira vez na vida.\n\nGreta fechou os olhos. Quando abriu, estavam úmidos, e ela não fez nada para esconder.\n\n— Você se arrepende?\n\n— Nenhum dia.\n\nA resposta veio tão rápido que ela riu. Um riso pequeno, molhado, que escapou antes que ela pudesse segurar. Levou a mão ao rosto do filho, coisa que Dante nunca a tinha visto fazer, e Hugo deixou.\n\nFicou assim por um momento. Depois se virou para a janela, para Dante, com a mão ainda no rosto de Hugo.\n\n— Lealdade inabalável — disse ela. — É isso o preço.\n\nNão era pergunta, mas ela esperou a resposta assim mesmo.\n\n— E se eu disser sim — continuou, antes que ele falasse —, eu quero uma coisa antes. Hoje à noite, depois do jantar. Não agora. Quero olhar o Edric na cara à mesa sabendo o que vou fazer, e ele sem saber, como ele prefere. — Um canto da boca dela subiu, o primeiro sorriso de verdade que Dante via na viscondessa em anos. — Que pelo menos uma vez nesta casa seja eu a guardar um segredo dele.\n\nSoltou o rosto de Hugo e endireitou as costas, de novo a dona do Solar.\n\n— Sim, Dante. Eu entro. Hoje à noite.\n\n1. — Hoje à noite, então. Depois do jantar, no meu quarto. O Hugo vem junto.\n2. — Aceito o prazo. Mas a senhora chega à mesa já sabendo o que vai sentir: pelo sangue, a Isolde vai sentir a senhora entrar.\n3. — Hoje à noite. E até lá, nenhum jogo, viscondessa. Nem com o Edric, nem com os anciãos.\n4. Pelo sangue, à Isolde: *A Greta disse sim. Hoje à noite.* E à Greta: — A minha mãe vai estar lá, se a senhora quiser.\n5. — Sim. E antes do jantar a senhora vai ver uma coisa que o Hugo já viu: o que eu seguro. Na barreira, só nós três.\n6. Outra ação (descreva)",
+  "revision_after": 187,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 780,
+    "label": "K450 Primavera 25, 13:00"
+  },
+  "assigned": {
+    "events": [
+      "E000265"
+    ],
+    "knowledge": [
+      "K1465",
+      "K1466",
+      "K1467",
+      "K1468",
+      "K1469",
+      "K1470"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T04:55:35+00:00",
+  "seal": "0b813cf50fcccc3205af791582fb6117ca0fbb87585370704c24c864f5b9349e"
+}
