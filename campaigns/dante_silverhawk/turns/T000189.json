@@ -1,0 +1,179 @@
+{
+  "turn": "T000189",
+  "session": "S0005",
+  "base_revision": 184,
+  "status": "proposed",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 709
+  },
+  "player_input": "Viscondessa, eu sei que você tem medo... Eu sou o Rei... essa vai ser a única vez que eu vou te oferecer para entrar... Pelo sangue a Hugo: volta da vila antes do jantar. À Greta: hoje à noite ele mesmo conta. Ver o que Greta responde e pergunta.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: fala de Dante sem teste (oferta e verdade, não engano); Greta decide pelo que quer (não perder Hugo) e lembra (pátio, Isolde, vestido branco): adia a decisão até ouvir Hugo e pergunta; Hugo obedece pela Fala do Rei (TR0002)",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Senta-se pela primeira vez diante de Dante; admite que talvez seja vilã por ter perdido; pergunta Rei de quê e de quem, se Isolde entrou (vestido branco, medo perdido numa noite), e se entrar o que vira, se continua sendo ela, mãe de Hugo e mulher de Edric, e se Edric sabe",
+      "uses_knowledge": [
+        "K1320",
+        "K1448",
+        "K1437",
+        "@k0"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "abalada, fazendo contas",
+        "intentions": [
+          "Ouvir Hugo antes de decidir",
+          "Saber se Isolde entrou",
+          "Saber se continua sendo ela se entrar",
+          "Saber o que Edric sabe"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Sente a ordem do Rei pelo sangue, devolve um sim firme com aperto, e diz a Clara que precisam voltar mais cedo",
+      "uses_knowledge": [
+        "@k1"
+      ],
+      "motive": [
+        "Ficar ao lado do Rei"
+      ],
+      "agent_state": {
+        "mood": "firme, apreensivo",
+        "intentions": [
+          "Voltar com Clara antes do jantar",
+          "Contar à mãe o que o Rei permitir"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Repara na mudança de Hugo, olha para ele um segundo a mais e paga a fita",
+      "uses_knowledge": [
+        "@k2"
+      ],
+      "motive": [
+        "Perguntar a Hugo no pomar se ele se arrepende do processo"
+      ],
+      "agent_state": {
+        "mood": "desconfiada, curiosa",
+        "intentions": [
+          "Perguntar a Hugo no caminho de volta se ele se arrepende do processo",
+          "Saber o que fez Hugo parar no meio da frase"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante me disse na sala de costura que eu sou a vilã hoje; que ele é o Rei, sempre se conteve, é mais forte do que posso imaginar e poderia acabar com a vila com um soco, e lembrei que poupou Hugo no pátio; que protege quem aceita querer verdade, proteção, conhecimento e lealdade; que esta é a única vez que me oferece entrar, que se eu não aceitar depois de ouvir Hugo é minha escolha, e que Hugo mesmo me conta hoje à noite",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Na vila, com Clara, o Rei falou-me pelo sangue: voltar antes do jantar, minha mãe precisa ouvir de mim",
+        "about": [
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Na rua das tendas da vila, Hugo parou no meio de uma frase, mudou de rosto e disse que precisavam voltar mais cedo",
+        "about": [
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de costura Dante diz a Greta que é o Rei e lhe oferece uma única vez entrar depois de ouvir Hugo; pelo sangue chama Hugo da vila; Greta senta e pergunta Rei de quem, se Isolde entrou, e o que vira se entrar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 11
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_greta"
+    ],
+    "situation": "Sala de costura de Greta, meio-dia do dia 25: Greta sentada, Dante de pé esperando; ela pergunta Rei de quê e de quem, se Isolde entrou, o que vira se entrar e se Edric sabe; Hugo volta da vila com Clara antes do jantar; a oferta a Greta é única e vale até ela ouvir Hugo",
+    "last_image": "Greta sentada na cadeira de espaldar alto, a mão trêmula no braço da cadeira, o sino da capela batendo meio-dia"
+  },
+  "menu": {
+    "options": [
+      "— Rei dos brancos. De quem escolhe entrar. A Isolde entrou, sim, por vontade dela. E a senhora continua sendo a senhora, só que mais.",
+      "— A Isolde é dela para contar, não minha. Pergunte a ela. O que importa agora é a senhora.",
+      "— O Edric sabe o que viu, e o que viu foi o bastante. O resto ele não precisa ouvir de mim; se a senhora entrar, decide o que contar a ele.",
+      "— Ninguém vira meu. Quem entra continua sendo quem é, só que nunca mais sozinho. Pergunte ao Hugo se ele deixou de ser seu filho.",
+      "Não responder mais nada: — As outras respostas são do Hugo. — e esperar em silêncio à janela pela volta dele."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não se sentou.\n\n— Viscondessa, eu sei que a senhora tem medo, porque a senhora mesma se isolou. Quis virar todos contra mim, e nem o seu filho ficou. A senhora é a vilã, hoje. Eu não tenho motivo nenhum para lhe contar nada. Mas vou contar o que posso, porque eu gosto do seu \"naturalmente\".\n\nGreta não se mexeu. Só o queixo subiu um dedo, como sobe o de quem leva um tapa em público e se recusa a pôr a mão no rosto.\n\n— Eu sou o Rei. Eu sempre me contive. Sou muito mais forte do que a senhora pode sequer imaginar. Posso acabar com a vila com um soco meu.\n\nNão precisou dizer o resto. Greta tinha estado na varanda do pátio no dia em que Hugo, o filho dela, avançou contra o meio-irmão com espada de verdade e voltou para casa andando. Ela tinha visto o filho se levantar do chão. Tinha visto Dante baixar a mão. Na época achou que era sorte. Agora a lembrança voltou com outro peso, e ela empalideceu.\n\n— E eu sou aquele que protege quem aceita querer a verdade, a proteção, o conhecimento e a lealdade. — A voz dele não subiu. — E, Greta, esta vai ser a única vez que eu vou lhe oferecer para entrar. Eu não vou aceitar mais esses seus jogos. Hoje a gente termina com isso. Se a senhora não aceitar depois do Hugo, é porque não quer, e escolheu também. Não entrar é uma escolha. Entrar também é.\n\nFez uma pausa.\n\n— E sobre quem o Hugo é, daqui a pouco ele chega e a senhora pergunta a ele. Eu vou esperar aqui.\n\nLonge dali, na rua das tendas de Vila Alva, Hugo parou no meio de uma frase. Clara Goldhart, que segurava uma fita azul contra a luz, viu o rosto dele mudar. A voz do Rei estava dentro dele, clara como se viesse do ombro: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* Hugo não tinha palavra para mandar de volta, só aquilo que o sangue deixava subir. E o que subiu foi um sim sem hesitação, com um fundo de aperto, o de um filho que sabe que vai ter de olhar a mãe nos olhos.\n\n— Precisamos voltar mais cedo, senhorita — disse ele. — Termine a fita.\n\nClara olhou para ele um segundo a mais do que o necessário. Pagou a fita.\n\nNa torre, Dante olhou para Greta.\n\n— Hoje à noite ele mesmo conta.\n\nA viscondessa ficou um tempo calada. Depois fez algo que Dante nunca a tinha visto fazer na frente de ninguém da casa: puxou a cadeira de espaldar alto e sentou, devagar, como se as pernas tivessem decidido por ela. Ajeitou o fio de cabelo solto na têmpora. A mão tremia.\n\n— Vilã. — Repetiu a palavra baixinho, provando o gosto. — Vinte e seis anos segurando esta casa... e o filho da Isolde me chama de vilã. — Riu sem nenhuma alegria. — Talvez seja. Eu quis que os anciãos te olhassem torto. Quis que o Edric duvidasse. Não deu certo com nenhum deles, e o meu próprio filho atravessou o corredor e foi sentar do seu lado. Pode ser que vilã seja o nome certo para quem perde assim.\n\nEla ergueu os olhos para ele, e o orgulho ainda estava lá, mas por baixo dele agora havia outra coisa: conta. Greta Silverhawk estava fazendo as contas, como sempre fez.\n\n— Rei. — Disse como quem segura um objeto estranho. — Rei de quê, Dante? Não de Asura. Não desta casa, enquanto o Edric vive. Rei de quem?\n\nNão esperou a resposta para a próxima.\n\n— A Isolde entrou, não entrou? — A voz baixou. — O vestido branco. Ela sentou do meu lado hoje de manhã como se nunca tivesse tido medo de mim na vida. Ninguém perde dezoito anos de medo numa noite. A não ser que alguém tire.\n\nE a última veio depressa, antes que ela mudasse de ideia.\n\n— E se eu entrar. O que eu viro? Continuo sendo eu? Continuo sendo a mãe do Hugo, a mulher do Edric, ou passo a ser... sua? — Os dedos apertaram o braço da cadeira. — E o Edric sabe? O que eu vou dizer ao Edric?\n\nDo lado de fora, o sino da capela bateu meio-dia. Hugo e Clara ainda estavam na estrada da vila."
+}
