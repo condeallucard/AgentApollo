@@ -1,0 +1,44 @@
+{
+  "turn": "T000190",
+  "session": "S0005",
+  "base_revision": 185,
+  "status": "proposed",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 720
+  },
+  "player_input": "Rei dos Brancos... Minha mãe entrou por vontade própria... Edric sabe, ele mesmo negou... Ninguém vira meu... Hugo não deixou de ser seu filho... Hugo vindo logo. Conversa de verdade.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}
