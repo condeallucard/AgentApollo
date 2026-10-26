@@ -4827,6 +4827,61 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Jantar do dia 25 no salão do Solar: Dante pergunta a Clara do passeio com um sorriso; ela mostra a fita azul, conta que pechinchou e, diante da mesa, pergunta a Dante o que Hugo fez de que não se arrepende e por que voltou da vila mudado",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000269",
+      "turn": "T000193",
+      "day": 162024,
+      "minute": 1110,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, visto só por Dante, encostado à lareira do salão, diz onde o criado de Ansgar dorme e que ele chega ao Solar amanhã de manhã",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação sem pedido: onde o criado de Ansgar dorme esta noite (estalagem da ponte de Vila Alva) e que chega ao portão do Solar na manhã do dia 26"
+      },
+      "id": "E000270",
+      "turn": "T000193",
+      "day": 162024,
+      "minute": 1110,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

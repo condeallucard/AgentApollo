@@ -19,12 +19,10 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000192",
-    "decision": "Ouve que Isolde pode guiá-la, lembra que foi ao quarto dela com medo e ela respondeu sem medo; diz que vai pensar se chama, sem prometer; confirma o quarto de Dante depois do jantar e no jantar olha Edric longamente sem nada dizer",
+    "turn": "T000193",
+    "decision": "Calada a jantar inteiro, olhando Edric",
     "uses_knowledge": [
-      "K1482",
-      "K1466",
-      "K1469"
+      "K1482"
     ]
   },
   "reflections": [
@@ -37,7 +35,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000192",
+  "last_appearance_turn": "T000193",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
-  "static_decisions": 1
+  "static_decisions": 0
 }

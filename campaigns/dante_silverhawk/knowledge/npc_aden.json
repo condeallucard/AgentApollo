@@ -1407,6 +1407,44 @@
         "day": 162024,
         "turn": "T000181"
       }
+    },
+    {
+      "belief": "Aden, visto só por Dante, encostado à lareira do salão, diz onde o criado de Ansgar dorme e que ele chega ao Solar amanhã de manhã",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000270",
+      "confidence": "high",
+      "id": "K1496",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "O criado de Ansgar dorme na estalagem da ponte de Vila Alva na noite do dia 25 e chega ao Solar na manhã do dia 26",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1502",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000193"
+      }
     }
   ]
 }

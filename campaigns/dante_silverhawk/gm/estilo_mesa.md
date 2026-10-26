@@ -27,6 +27,13 @@
 - Treino de companheiro em viagem ou em salto de tempo fica registrado em segundo plano.
 - Quando um companheiro tenta ler alguém, o Dante também tem a chance de tentar e rolar.
 
+## Técnica (t221)
+- Cena social com resistência ou incerteza: testar pelo engine (`check` com passiva do NPC; CAR 24 do Dante dá feito casual por escala e a sobra é narrada). Era assim até o T000173; do T000174 ao T000192 caiu para zero.
+- Refeição ou salão: pôr na cena todos que estão no Solar e caberiam ali (Clara com Mestre Ivo atrás, Leon, Isolde, Otto e Mila de guarda, Aden quando presente). Aden é patrono presente: aparece e abençoa sem pedido de tempos em tempos (PATRON_SILENT/STINGY).
+- O carisma do Dante (CAR 24, lenda ambulante) aparece em cena: a conversa baixa meio tom, as criadas erram o passo.
+- Ameaça ou chegada anunciada vira `schedule`, não só saber.
+- Evento: actor/witness só quem está na cena.
+
 ## Registro
 - Laço que sobe na cena: gravar na hora. NPC_TIE_UNRECORDED: preencher na hora, não deixar para depois.
 - Ordem ou missão que o Dante dá a um NPC: além do `know`, virar objetivo em `agent_state/<npc>.goals`. Senão o NPC nunca age (T000192).

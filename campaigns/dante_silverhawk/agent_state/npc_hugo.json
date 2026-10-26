@@ -24,10 +24,10 @@
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000192",
-    "decision": "Promete à mãe estar lá; no patamar diz a Dante que ela vai chamar a Isolde; à tarde vai ao pátio e começa com Otto e Mila a procurar nomes para o Rei",
+    "turn": "T000193",
+    "decision": "Brinca que Clara pechinchou a fita; quando ela conta da vila, cala e se ocupa do pão",
     "uses_knowledge": [
-      "K1483",
+      "K1500",
       "K1470"
     ]
   },
@@ -50,8 +50,8 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000192",
+  "last_appearance_turn": "T000193",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 1
 }

@@ -3,15 +3,18 @@
   "time_label": "anoitecer do dia 25",
   "present": [
     "pc_dante",
+    "npc_clara",
+    "npc_hugo",
     "npc_greta",
     "npc_edric",
-    "npc_hugo",
     "npc_isolde",
-    "npc_clara",
+    "npc_leon",
+    "npc_ivo",
     "npc_otto",
-    "npc_mila"
+    "npc_mila",
+    "npc_aden"
   ],
-  "situation": "Salão do Solar, jantar do dia 25: Greta acabou de sentar ao lado de Edric e olhou longamente para ele; depois do jantar, no quarto de Dante, ela recebe o sangue com Hugo presente e Isolde se Greta a chamar",
+  "situation": "Salão do Solar, meio do jantar do dia 25: Clara perguntou a Dante, diante da mesa, o que Hugo fez de que não se arrepende (não precisa ser hoje); Ivo atento atrás dela; Aden avisou que o criado de Ansgar chega amanhã de manhã; depois do jantar, Greta recebe o Fragmento no quarto de Dante",
   "recent": [
     "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante",
     "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura",
@@ -19,18 +22,18 @@
     "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo",
     "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável"
   ],
-  "last_image": "Greta olha Edric em silêncio antes de sentar; ele mexe no cálice e não percebe",
+  "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Jantar normal, sem olhar para Greta: — Pai, alguma notícia do criado do Ansgar na estrada do Sul?",
-      "Pelo sangue, a Otto, Mila e Hugo: *Depois do jantar, o Hugo sobe comigo. Otto e Mila guardam o corredor.*",
-      "Olhar para a Isolde do outro lado da mesa e erguer o cálice para ela, sem dizer nada",
-      "— Viscondessa, a senhora está bonita hoje. — Na frente de todos, só para ver o que ela faz",
-      "Comer em silêncio e subir assim que o Edric levantar"
+      "— Hoje não, Clara. Mas você vai saber, e de mim. — Sorrir e erguer o cálice para ela",
+      "— O Hugo me fez uma promessa e cumpriu. — Olhar para o Hugo. — É só isso que se diz numa mesa",
+      "Pelo sangue, a Otto e Mila: *Amanhã de manhã chega o criado do Ansgar. Ninguém abre o portão sem mim.* E, à mesa, mudar de assunto: — Pai, amanhã cedo vamos ter visita",
+      "— Depois do jantar, Clara. Na galeria. Só nós dois. — E olhar para o Ivo, atrás dela",
+      "Rir e devolver: — E a senhorita acha que manda mais quem pergunta ou quem responde?"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000192"
+    "served_turn": "T000193"
   },
   "pending_question": null,
-  "updated_turn": "T000192"
+  "updated_turn": "T000193"
 }

@@ -19,10 +19,11 @@
     "day": 32
   },
   "last_decision": {
-    "turn": "T000184",
-    "decision": "Ouve na cozinha a história do coro e do santo e sobe sem dizer nada",
+    "turn": "T000193",
+    "decision": "De pé atrás de Clara, guarda tudo calado e aperta a atenção em Dante quando Clara fala de Hugo",
     "uses_knowledge": [
-      "K1415"
+      "K1499",
+      "K1406"
     ]
   },
   "reflections": [
@@ -42,6 +43,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000184",
-  "static_decisions": 0
+  "last_appearance_turn": "T000193",
+  "static_decisions": 1
 }

@@ -1,0 +1,342 @@
+{
+  "turn": "T000193",
+  "session": "S0005",
+  "base_revision": 188,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1080
+  },
+  "player_input": "Jantar normal, com o carisma de Dante. À Clara, com um sorriso: — Clara, como foi a volta na cidade com meu irmão? Conseguiu comprar algo para si?",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante, com o sorriso e o carisma dele, pergunta a Clara do passeio na vila; sucesso: ela baixa a guarda de Goldhart e responde de verdade, até a curiosidade dela sobre Hugo; falha: ela responde no tom polido da corte e guarda a pergunta para depois",
+      "attribute": "CAR",
+      "dc": 12,
+      "dc_basis": "CD 12 = 10 + mod CON de npc_clara (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 12 = 10 + mod CON de npc_clara (ficha) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "Dias até o criado de Ansgar chegar ao Solar pela estrada do Sul (Aden disse no dia 25 que chega em dias)",
+      "log_id": "D000059",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão de Dante (CAR 24) contra a passiva de Clara (CD 12): sucesso automático por escala, com sobra (mais fundo: ela baixa a guarda e pergunta às claras); dias até o criado de Ansgar chegar: 1d3 = 1; bênção pequena de Aden sem pedido",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Baixa a guarda com o sorriso de Dante: mostra a fita azul que comprou e conta que pechinchou; depois, sério, conta que Hugo parou na vila como quem ouve chamar e responde 'nenhum dia', e pergunta a Dante o que ele fez, sem exigir que seja hoje",
+      "uses_knowledge": [
+        "K1498",
+        "K1457",
+        "K1463"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "De pé atrás de Clara, guarda tudo calado e aperta a atenção em Dante quando Clara fala de Hugo",
+      "uses_knowledge": [
+        "K1499",
+        "K1406"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Brinca que Clara pechinchou a fita; quando ela conta da vila, cala e se ocupa do pão",
+      "uses_knowledge": [
+        "K1500",
+        "K1470"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Encostado à lareira, só para Dante, diz que Clara pergunta na hora certa e, sem pedido, conta onde o criado de Ansgar dorme e quando chega",
+      "uses_knowledge": [
+        "K1502",
+        "K1396"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Calada a jantar inteiro, olhando Edric",
+      "uses_knowledge": [
+        "K1482"
+      ],
+      "keeps": "já decidiu entrar hoje à noite e quer olhar Edric guardando o segredo",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_isolde",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "Que a mãe do Rei fique protegida dentro do Solar",
+        "history": [
+          "T000193: Isolde é do sangue do Rei; Mila a guarda como guarda a casa dele"
+        ]
+      },
+      "reason": "NPC_TIE_UNRECORDED: laço que faltava, gravado na hora"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0022",
+        "day": 162025,
+        "description": "O criado de Ansgar Rhein chega ao portão do Solar Silverhawk perguntando por Bastien",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_ansgar_rhein"
+          ],
+          "importance": 5
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "No jantar do dia 25 perguntei a Dante, diante da mesa, o que Hugo fez de que não se arrepende e por que voltou da vila mudado; disse que não precisa ser hoje",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "No jantar do dia 25 a senhorita Clara perguntou a Dante o que Hugo fez de que não se arrepende; Hugo parou na vila como quem ouve alguém chamar",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "No jantar Clara contou à mesa que parei na vila como quem ouve chamar e que respondi 'nenhum dia'; perguntou a Dante o que eu fiz",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden, sem pedido, no jantar do dia 25: o criado de Ansgar dorme esta noite na estalagem da ponte de Vila Alva perguntando por Bastien e bate no portão do Solar amanhã de manhã",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "O criado de Ansgar dorme na estalagem da ponte de Vila Alva na noite do dia 25 e chega ao Solar na manhã do dia 26",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Jantar do dia 25 no salão do Solar: Dante pergunta a Clara do passeio com um sorriso; ela mostra a fita azul, conta que pechinchou e, diante da mesa, pergunta a Dante o que Hugo fez de que não se arrepende e por que voltou da vila mudado",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Aden, visto só por Dante, encostado à lareira do salão, diz onde o criado de Ansgar dorme e que ele chega ao Solar amanhã de manhã",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "informação sem pedido: onde o criado de Ansgar dorme esta noite (estalagem da ponte de Vila Alva) e que chega ao portão do Solar na manhã do dia 26"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_clara",
+      "npc_hugo",
+      "npc_greta",
+      "npc_edric",
+      "npc_isolde",
+      "npc_leon",
+      "npc_ivo",
+      "npc_otto",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Salão do Solar, meio do jantar do dia 25: Clara perguntou a Dante, diante da mesa, o que Hugo fez de que não se arrepende (não precisa ser hoje); Ivo atento atrás dela; Aden avisou que o criado de Ansgar chega amanhã de manhã; depois do jantar, Greta recebe o Fragmento no quarto de Dante",
+    "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante"
+  },
+  "menu": {
+    "options": [
+      "— Hoje não, Clara. Mas você vai saber, e de mim. — Sorrir e erguer o cálice para ela",
+      "— O Hugo me fez uma promessa e cumpriu. — Olhar para o Hugo. — É só isso que se diz numa mesa",
+      "Pelo sangue, a Otto e Mila: *Amanhã de manhã chega o criado do Ansgar. Ninguém abre o portão sem mim.* E, à mesa, mudar de assunto: — Pai, amanhã cedo vamos ter visita",
+      "— Depois do jantar, Clara. Na galeria. Só nós dois. — E olhar para o Ivo, atrás dela",
+      "Rir e devolver: — E a senhorita acha que manda mais quem pergunta ou quem responde?"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "O salão do Solar tinha a mesa comprida posta para a família inteira, e as velas novas ainda pingavam.\n\nEdric ocupava a cabeceira, com Greta à direita dele, de cabelo preso e calada. Isolde estava mais adiante, no lugar de sempre, com as mãos quietas ao lado do prato. Leon tinha uma tábua de contas dobrada ao lado do cálice, como se o jantar fosse só uma pausa entre duas somas. Hugo se sentou perto de Dante sem pensar duas vezes, e Clara Goldhart ficou na frente dos dois, com Mestre Ivo de pé atrás da cadeira dela, como cabe ao homem de confiança da casa Goldhart, com os olhos sempre um pouco em cima de Dante. Na porta do salão, Otto e Mila montavam guarda de casaco branco.\n\nJunto à lareira apagada, onde nenhum criado olhava, Aden estava encostado na pedra, de braços cruzados. Só Dante o via.\n\nQuando Dante se acomodou, a conversa da mesa baixou meio tom, do jeito que sempre baixava, e ninguém soube dizer por quê. A criada que servia o vinho errou o passo, corou e acertou na segunda tentativa.\n\nDante esperou o pão passar, virou-se para Clara e sorriu. Não era o meio sorriso que guardava para o pai, nem o sorriso educado que dava aos Eurus. Era o outro.\n\n— Clara, como foi a volta na cidade com meu irmão? Conseguiu comprar algo para si?\n\n🎲 Persuasão de Dante (CAR 24) contra a passiva de Clara (CD 12): sucesso automático por escala, sem dado e com sobra. A sobra foi em profundidade: ela baixa a guarda.\n\nPor um instante, a herdeira dos Goldhart esqueceu a resposta pronta. Dante viu acontecer: os ombros dela desceram meio dedo, a mão parou a caminho do cálice, e o rosto de moça de corte, que ela vestia desde o desjejum, simplesmente saiu do lugar.\n\n— Consegui. — Ela enfiou a mão na manga e tirou uma fita azul, dobrada com cuidado. — Só isso. Havia tecido de Wishiru nas tendas e uma faca de cabo de osso que o Hugo quis me empurrar, mas eu não precisava de mais nada. — Pôs a fita ao lado do prato, à vista. — Foi a primeira coisa que alguém me deixou escolher nesta viagem sem perguntar quanto custava à minha casa.\n\nHugo enfiou o nariz no cálice.\n\n— Ela pechinchou — disse ele. — Com a vendedora de fitas. Por uma fita.\n\n— É um costume dos Goldhart — respondeu Clara, sem tirar os olhos de Dante. — A gente não paga o primeiro preço nem ao próprio pai.\n\nDo outro lado da mesa, Isolde riu baixinho. Leon levantou os olhos das contas pela primeira vez e quase sorriu também. Edric continuava cortando a carne, mas devagar, prestando atenção. Greta não disse nada. Olhava para o marido.\n\nEntão Clara se inclinou um pouco sobre a mesa e baixou a voz, sem cochichar, no tom de quem fala sério entre duas garfadas:\n\n— Foi um bom passeio até a rua das tendas. Lá o seu irmão parou no meio de uma frase, mudou de rosto como quem ouve alguém chamar e disse que precisávamos voltar. — Fez uma pausa. — Na estrada, perguntei se ele se arrependia do que tinha feito. Ele disse \"nenhum dia\" e não virou a cabeça.\n\nHugo ficou muito interessado no pão.\n\nAtrás da cadeira de Clara, Mestre Ivo não mexeu um músculo, mas Dante sentiu a atenção dele se apertar, como um homem que conta passos no escuro.\n\n— Eu não perguntei ao Hugo o que ele fez — continuou Clara. — Achei que, se eu quisesse saber, devia perguntar a quem manda nele. — O sorriso dela voltou, menor e mais verdadeiro que o da corte. — Estou perguntando, Dante. Não precisa ser hoje. Mas estou perguntando.\n\nJunto à lareira, Aden descruzou os braços.\n\n— Ela é boa — disse, só para o filho. — Pergunta na hora certa. — E, sem que Dante pedisse, acrescentou: — O criado do Ansgar dorme esta noite na estalagem da ponte de Vila Alva. Pergunta pelo Bastien a cada copo. Amanhã de manhã ele bate no teu portão.\n\nDepois voltou a cruzar os braços, como se não tivesse dito nada.\n\n🎲 1d3 = 1: em quantos dias o criado de Ansgar chega ao Solar. Ele chega amanhã de manhã, e a chegada ficou agendada.\n\nA mesa esperava. Ninguém tinha percebido que esperava, mas esperava.\n\n1. — Hoje não, Clara. Mas você vai saber, e de mim. — Sorrir e erguer o cálice para ela\n2. — O Hugo me fez uma promessa e cumpriu. — Olhar para o Hugo. — É só isso que se diz numa mesa\n3. Pelo sangue, a Otto e Mila: *Amanhã de manhã chega o criado do Ansgar. Ninguém abre o portão sem mim.* E, à mesa, mudar de assunto: — Pai, amanhã cedo vamos ter visita\n4. — Depois do jantar, Clara. Na galeria. Só nós dois. — E olhar para o Ivo, atrás dela\n5. Rir e devolver: — E a senhorita acha que manda mais quem pergunta ou quem responde?\n6. Outra ação (descreva)",
+  "revision_after": 189,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1110,
+    "label": "K450 Primavera 25, 18:30"
+  },
+  "assigned": {
+    "events": [
+      "E000269",
+      "E000270"
+    ],
+    "knowledge": [
+      "K1486",
+      "K1487",
+      "K1488",
+      "K1489",
+      "K1490",
+      "K1491",
+      "K1492",
+      "K1493",
+      "K1494",
+      "K1495",
+      "K1496",
+      "K1497",
+      "K1498",
+      "K1499",
+      "K1500",
+      "K1501",
+      "K1502"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T06:40:46+00:00",
+  "seal": "d6f4f7e9b96fd78a01946d6991022bcbcf31f4b9b88faf397c55f3213a5501ef"
+}

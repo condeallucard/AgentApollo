@@ -42,6 +42,15 @@
           "why": "laço não gravado: revistaram e interrogaram Bastien juntos no marco; mandou cautela ao Rei sobre ele (T000144)"
         }
       ]
+    },
+    {
+      "to": "npc_isolde",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "Que a mãe do Rei fique protegida dentro do Solar",
+      "history": [
+        "T000193: Isolde é do sangue do Rei; Mila a guarda como guarda a casa dele"
+      ]
     }
   ]
 }
