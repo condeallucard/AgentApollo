@@ -434,6 +434,15 @@
    Simulação `dev/playtest/leva41_sim.py` (Greta recebe o Fragmento; achou a mensagem "em cena" do `TRAINING_WEEK_DUE`,
    corrigida). Regras 178 921/179 000. Recado ao Grok no chat. Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a
    aresta duplicada de `dev/achados.md`.
+42. **Achados novos do Grok, chegados no fechamento da leva 41 (ainda não feitos):** `origin/mestre-grokbot` em `6561d89`
+   (`git diff aa7d4b1 6561d89 -- dev/achados_grokbot.md`; a dante foi até o T000195; o Grok já juntou o `main` da leva 41).
+   Nove itens, cada um com a recomendação dele: (1) ordem do PC que vira só saber e nunca objetivo (`ORDER_NOT_GOAL`); (2) o sangue
+   tratado como rede (erro do GM; topologia no texto da TR); (3) deriva depois do resumo de contexto: `retomar`/`recap` mostrarem
+   `campaigns/<c>/gm/estilo_mesa.md`; (4) rolagens sumiram em 19 turnos sociais (`SOCIAL_NO_CHECK`, contador no recap); (5) mesa
+   esvaziada: quem está no local e fora da cena (`MEAL_ABSENT`); (6) actor de evento fora da cena vaza saber de novo (T000190; na
+   leva 41 ficou só a ajuda do `event`: rever com este segundo caso); (7) `event_amend` com `actors`/`witnesses`; (8) chegada que
+   existe só no saber (`ARRIVAL_UNSCHEDULED`); (9) `npc --initiative false` recusado (flag sem valor na ajuda). **Próximo passo:**
+   ler a lista inteira, medir cada um no histórico, e seguir o fluxo (micro e macro, pesquisa, decisões pelo pop-up, simulação).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
