@@ -52,3 +52,7 @@
 ## Git
 - Só na `mestre-grokbot`. No começo: fetch e merge origin/main. No fim: merge origin/mestre-grokbot e push. Nunca na main, nunca force-push.
 - Não mexer em klein_caelwyn nem em demo_roa.
+
+## Para que serve cada arquivo (t222)
+- `gm/estilo_mesa.md` (este arquivo) é a minha persistência: preferências e correções da mesa, lidas em toda retomada.
+- `dev/achados_grokbot.md` é para o Daniel levar ao Claude. Todo achado vai em "Abertos", com o problema, o turno e uma **recomendação** concreta (o que mudar e em qual arquivo). Não fica achado sem recomendação.

@@ -4221,6 +4221,10 @@
       "learned": {
         "day": 162024,
         "turn": "T000191"
+      },
+      "retracted": {
+        "turn": "T000194",
+        "reason": "retcon: TR0005 (t218) — o sangue liga o Rei a cada Quincy, não é rede; Hugo sente só o Rei"
       }
     },
     {
@@ -4340,6 +4344,25 @@
       "learned": {
         "day": 162024,
         "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Contei à minha mãe, diante do Rei, o que vivi em Wishiru: o preço, o sangue, o corte, que sinto o Rei e sei onde ele está, que durmo, que meu lugar é ao lado dele e que não me arrependo; ela pôs a mão no meu rosto e disse a Dante que entra hoje à noite, depois do jantar",
+      "about": [
+        "npc_greta",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1503",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000194"
       }
     }
   ]

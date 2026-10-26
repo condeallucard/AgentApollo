@@ -13,7 +13,36 @@
 
 ## Abertos
 
-(nenhum)
+> Cada item: o que aconteceu, por que importa, e a **recomendação para o Claude** (o que mudar, onde). Daniel leva ao Dev e decide.
+
+### 2026-10-26 · dante_silverhawk T000174–T000194 (mesa t218–t222)
+
+1. **Ordem do PC que vira só saber, nunca objetivo** (T000176 → T000192). A missão de recrutar (K1362) ficou no `knowledge` de Otto, Mila e Hugo, sem `agent_state.goals`, e por 16 turnos nenhum deles agiu, porque NPC só age pelo que quer. Conserto manual: G2 nos três (T000192) e G3 do portão em Otto e Mila (T000195).
+   **Recomendação:** em `engine/turns.py` (montador do `turn add`), avisar `ORDER_NOT_GOAL` quando um `know` com `--source told` ou Fala do Rei, vindo de `pc_*`, tiver verbo de ordem (achar, levar, vigiar, não abrir…) e o NPC não ganhar `op append agent_state/<npc> goals` no mesmo lote. Também uma linha em `.agents/skills/rpg-npc-act` dizendo "ordem do PC = objetivo".
+
+2. **Sangue tratado como rede, erro de mestre** (T000191). A opção 2 do menu e a fala do Hugo ("senti os outros") fizeram o sangue ligar portadores entre si. O Daniel corrigiu: o sangue liga só o Rei a cada Quincy (TR0005). Corrigido no T000194 por retcon: narração por errata, K1470 e K1469 retirados e regravados (K1503, K1504).
+   **Recomendação:** a topologia do sangue entrar no texto da TR0001/TR0002 (`campaigns/dante_silverhawk/world/table_rules.json`), que o 📜 do `turn new` já mostra a cada turno, para que o mestre não precise lembrar de uma TR separada.
+
+3. **Deriva depois do resumo de contexto** (T000174 em diante). No Grok Bot a conversa é resumida quando cresce, e o tom e as correções do Daniel se perdem. O `retomar` reconstrói só o cursor (RETOMAR.md), não o estilo. Conserto do meu lado: `campaigns/dante_silverhawk/gm/estilo_mesa.md`, lido em toda retomada, e o RETOMAR começando por "LER ANTES".
+   **Recomendação:** o `engine retomar` (e o `recap`) imprimir o caminho e as primeiras linhas de `campaigns/<c>/gm/estilo_mesa.md` quando o arquivo existir, e a skill `.agents/skills/rpg-resume` incluir esse arquivo na ordem de leitura. Assim vale para qualquer mestre, não só para mim.
+
+4. **Rolagens sumiram** (T000174–T000192). De T000141 a T000173 eram 1 a 2 rolagens por turno; de T000174 a T000192, zero em 19 turnos, com cenas sociais tensas com a Greta que pediam teste. O mestre resolvia tudo pela "decisão do NPC" e esquecia de testar a ação do PC. Retomado no T000193 (Persuasão) e no T000195 (Intuição do Ivo).
+   **Recomendação:** `engine/validate.py` avisar `SOCIAL_NO_CHECK` em turno `social.*` com NPC cujo motivo contraria o PC (ou que esconde algo) e sem `check` nem escala anotada. Um contador no `recap` também ajuda: "turnos seguidos sem rolagem: N".
+
+5. **Mesa esvaziada** (T000184–T000192). O Ivo, que tem o objetivo ativo de medir o Dante, sumiu por 8 turnos, e o jantar do T000192 não tinha Ivo nem Aden em `scene.present`.
+   **Recomendação:** no `turn new`, em local de refeição ou salão, listar quem está no `loc` (e o patrono presente) mas fora de `scene.present` (`MEAL_ABSENT`, aviso). O dado já existe: o 🫂 do `turn new` lista o elenco.
+
+6. **Actor de evento fora da cena vaza saber** (T000190). A Clara entrou como actor do evento da sala de costura (E000264) e ganhou K1461 (Rei dos Brancos, Isolde entrou), embora estivesse no pátio. Retirado no T000194 por retcon.
+   **Recomendação:** em `engine/apply.py`, avisar (ou recusar) quando `actors` ou `witnesses` de um evento não estão no `scene.present` do turno.
+
+7. **`event_amend` não corrige actors** (T000194, novo). A errata cobre `summary`, `public_summary` e o trecho do registro, mas o E000264 continua listando `npc_clara` em `actors`. Hoje é inofensivo, porque o K dela foi retirado, mas uma consulta futura de "quem esteve lá" pelo ledger vai errar.
+   **Recomendação:** aceitar `field: "actors"|"witnesses"` em `event_amend` (`engine/apply.py`, perto de `_amend_event`), guardando o antigo em `amended`, como já é para o resumo.
+
+8. **Ameaça ou chegada que existe só no saber** (T000181 → T000193). O criado de Ansgar ("chega em dias") ficou em K e no RETOMAR, sem `schedule`, então o mundo nunca o traria. Agendado no T000193 (1d3 = 1, manhã do dia 26).
+   **Recomendação:** `engine/validate.py` avisar `ARRIVAL_UNSCHEDULED` quando um K novo contiver "chega", "vem", "amanhã" ou "em dias" e o lote não tiver `schedule` com os mesmos atores. Também uma linha em `.agents/skills/rpg-world-tick`.
+
+9. **`npc --initiative` é só um sinal, sem valor** (T000195, pequeno). Escrevi `--initiative false` e o lote todo foi recusado (`BAD_PIECE`, nada gravado).
+   **Recomendação:** no `turn add --help` (`engine/turns.py`), mostrar `--initiative` como flag sem valor, ou aceitar `true` e `false`.
 
 ## Resolvidos
 
@@ -282,14 +311,3 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Aplicado na campanha (Daniel aprovou, t113u):**
   - T000108 (meta.retcon): retirados K0362–K0368, linhas de mesa do E000069 ("Retcon do T000040…") que estavam vivas como coisa vista. Nenhum fato se perdeu: cada um dos sete já sabe a luta pela ficção (K0369–K0375).
   - T000109 (meta.review): decisão 5. O Corte do Adeus recebeu `advantage` com `when` "golpe de espada contra quem guarda ou apara diante dele" e `counter` "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)".
-
-## 2026-10-26 · T000192 (mesa t218)
-- **Ordem do PC que vira só saber, não objetivo.** A missão de recrutar dada no T000176 (K1362) ficou no `knowledge` de Otto, Mila e Hugo, mas não entrou em `agent_state.goals`. Por isso a iniciativa nunca os moveu (NPC só age pelo que QUER). Conserto manual no T000192 (G2 nos três). Sugestão: quando um `know --source told --via pc_*` contiver uma ordem ou missão, o `turn add` avisar ORDER_NOT_GOAL e sugerir `op append agent_state/<npc> goals`.
-- **Sangue em rede, erro de mestre.** O menu do T000191 (opção 2) e a fala do Hugo no T000191 ("sinto o Rei e os outros", K1467/K1470) trataram o sangue como rede entre portadores. Daniel corrigiu: o sangue liga só o Rei a cada Quincy. Agora está gravado na TR0005. A fala do Hugo continua no disco e depende de retcon aprovado. Sugestão: pôr a topologia na TR0001/TR0002 para o mestre não a improvisar.
-- **Deriva depois do resumo de contexto.** Daniel sentiu o mestre "mudar" depois de certo ponto. Causa provável: a conversa é resumida e os detalhes viram resumo. O fluxo `retomar` só reconstrói o cursor (RETOMAR.md, 1 KB), não o tom nem as preferências da mesa. Sugestão: um `gm/estilo_mesa.md` curto, lido pelo `retomar`, com as preferências do Daniel (diálogo de verdade, pt-BR, sem inventar cânone, avançar até algo parar) e as correções de mesa.
-
-## 2026-10-26 · T000193 (mesa t221): queda técnica depois do T000173
-- **Rolagens sumiram.** T000141–T000173: 1 a 2 rolagens por turno em média (CAR contra passiva, leituras de CON, furtividade, treino semanal, ataque). T000174–T000192: zero rolagens em 19 turnos, com cenas sociais tensas com Greta que pediam teste. Causa: mestre resolvendo tudo pela "decisão do NPC" e esquecendo de testar a ação do PC. Sugestão: o `turn add` avisar SOCIAL_NO_CHECK quando houver tipo social, NPC com motivo contrário ao PC e nenhuma rolagem ou escala; e a regra no `gm/estilo_mesa.md`.
-- **Mesa esvaziada.** Ivo (criado de confiança de Clara, goal de medir Dante) não apareceu do T000184 ao T000192; no jantar do T000192 o `scene.present` não tinha Ivo nem Aden. Sugestão: em refeição/salão, o `turn add` listar quem está em `loc` e ausente do `present` (MEAL_ABSENT).
-- **Evento com actor errado = vazamento de saber.** T000190: Clara entrou como actor do evento da sala de costura e ganhou K1461 (Rei dos Brancos, Isolde entrou), embora tenha ficado no pátio. Conserto pede turno meta.retcon (retract), aguardando OK do Daniel. Sugestão: avisar quando um actor do evento não está em `scene.present` do turno.
-- **Ameaça só no saber.** O criado de Ansgar ("chega em dias") ficou em K e no RETOMAR, sem `schedule`; o mundo nunca o traria. Agendado no T000193 (1d3 = 1, manhã do dia 26).

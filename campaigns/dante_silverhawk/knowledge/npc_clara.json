@@ -2175,6 +2175,10 @@
       "learned": {
         "day": 162024,
         "turn": "T000190"
+      },
+      "retracted": {
+        "turn": "T000194",
+        "reason": "retcon: Clara não estava na sala de costura no T000190 (ficou no pátio); entrou por engano como actor do E000264"
       }
     },
     {

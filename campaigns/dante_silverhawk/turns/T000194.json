@@ -1,0 +1,111 @@
+{
+  "turn": "T000194",
+  "session": "S0005",
+  "base_revision": 189,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1110
+  },
+  "player_input": "Retcon aprovado pelo Daniel (t222): Clara não estava na sala de costura (K1461); o sangue não é rede, Hugo sente só o Rei (TR0005)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon aprovado (t222): retira K1461 de Clara (não estava na sala de costura, T000190); corrige 'sinto o Rei e os outros' para 'sinto o Rei' no T000191 (TR0005), no saber de Hugo e Greta e na narração"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon de mesa: sem ação no mundo.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "retract": "K1461",
+      "reason": "retcon: Clara não estava na sala de costura no T000190 (ficou no pátio); entrou por engano como actor do E000264"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K1470",
+      "reason": "retcon: TR0005 (t218) — o sangue liga o Rei a cada Quincy, não é rede; Hugo sente só o Rei"
+    },
+    {
+      "holder": "npc_greta",
+      "retract": "K1469",
+      "reason": "retcon: TR0005 (t218) — o sangue liga o Rei a cada Quincy, não é rede; Hugo sente só o Rei"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Contei à minha mãe, diante do Rei, o que vivi em Wishiru: o preço, o sangue, o corte, que sinto o Rei e sei onde ele está, que durmo, que meu lugar é ao lado dele e que não me arrependo; ela pôs a mão no meu rosto e disse a Dante que entra hoje à noite, depois do jantar",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Hugo me contou na sala de costura: em Wishiru, no quarto de Dante, com Edric presente, ouviu o preço (lealdade), pediu o sangue, Dante cortou os dois pulsos e os juntou; sente Dante e sabe onde ele está; dorme desde então; o lugar dele é ao lado de Dante, continua meu filho e não se arrepende nenhum dia",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000191",
+      "field": "narrative",
+      "old": "Eu senti ele. Senti os outros. Desde aquela noite",
+      "new": "Eu senti ele. Desde aquela noite",
+      "reason": "retcon: TR0005 (t218) — o sangue liga o Rei a cada Quincy, não é rede; Hugo sente só o Rei"
+    }
+  ],
+  "revision_after": 190,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1110,
+    "label": "K450 Primavera 25, 18:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1503",
+      "K1504"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T15:56:21+00:00",
+  "seal": "d60e7e15de3e1cd91c2b950b6f9d2b9e8e93290d2d5cef5fb00193936a83f65c"
+}

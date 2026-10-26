@@ -1996,6 +1996,10 @@
       "learned": {
         "day": 162024,
         "turn": "T000191"
+      },
+      "retracted": {
+        "turn": "T000194",
+        "reason": "retcon: TR0005 (t218) — o sangue liga o Rei a cada Quincy, não é rede; Hugo sente só o Rei"
       }
     },
     {
@@ -2076,6 +2080,25 @@
       "learned": {
         "day": 162024,
         "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Hugo me contou na sala de costura: em Wishiru, no quarto de Dante, com Edric presente, ouviu o preço (lealdade), pediu o sangue, Dante cortou os dois pulsos e os juntou; sente Dante e sabe onde ele está; dorme desde então; o lugar dele é ao lado de Dante, continua meu filho e não se arrepende nenhum dia",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1504",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000194"
       }
     }
   ]

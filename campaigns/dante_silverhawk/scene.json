@@ -16,11 +16,11 @@
   ],
   "situation": "Salão do Solar, meio do jantar do dia 25: Clara perguntou a Dante, diante da mesa, o que Hugo fez de que não se arrepende (não precisa ser hoje); Ivo atento atrás dela; Aden avisou que o criado de Ansgar chega amanhã de manhã; depois do jantar, Greta recebe o Fragmento no quarto de Dante",
   "recent": [
-    "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante",
     "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura",
     "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali",
     "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo",
-    "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável"
+    "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável",
+    "Retcon aprovado (t222): retira K1461 de Clara (não estava na sala de costura, T000190); corrige 'sinto o Rei e os outros' para 'sinto o Rei' no T000191 (TR0005), no saber de Hugo e Greta e na narração"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
@@ -35,5 +35,5 @@
     "served_turn": "T000193"
   },
   "pending_question": null,
-  "updated_turn": "T000193"
+  "updated_turn": "T000194"
 }
