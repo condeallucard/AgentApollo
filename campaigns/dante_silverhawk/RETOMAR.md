@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000196-198 meta (recado do Dev leva 42: topologia do sangue na TR0001/TR0002, E000264 sem Clara, espadas com weapon); estilo_mesa fundido no memory/narration_dna.md. T000199: Dante leu Ivo (feito casual: Ivo vai escrever ao castelão só o que viu, inclusive que o herdeiro sabia da visita antes); boa-noite; Clara pergunta de novo amanhã; Greta chamou Isolde no pé da escada; no quarto de Dante: Greta pronta, Hugo na porta, Isolde à janela, Aden no canto; Otto e Mila no salão. Menu pendente: 1 Fragmento como ao Hugo (pulso dela e o próprio, uma gota em silêncio); 2 Hugo conta à mãe o que sentiu; 3 Isolde diz à Greta o que vai sentir; 4 perguntar se é por Hugo ou por ela; 5 perguntar ao Aden a mana da Greta; 6 outra. Ao dar: gm/tools/linhagem.py fragmento (linhagem_quincy, reserva 5, histórico; sujeita ao Auswählen). Manhã do dia 26: criado de Ansgar no portão (G3 Otto/Mila). Pendentes: vestido branco, Greta perguntar a Edric, G2 recrutamento sem nomes, carta de Ivo ao castelão.
-- **Escrito em:** 2026-10-26 18:03 UTC
+- **Próximo passo:** T000200: Greta aceitou (lealdade é o compromisso) e recebeu o Fragmento como Hugo; Quincy Echt acordada, sujeita ao Auswählen, reserva 5 (total 25). Aden abençoou: entrou de pé, mana limpa. Isolde com pano no pulso dela; Hugo perto. Menu pendente: 1 Fala do Rei na mente da Greta pela primeira vez; 2 deixar Hugo e a mãe a sós e sair com Isolde ao corredor; 3 mostrar a Greta um fio de reishi na palma; 4 perguntar o que ela dirá ao pai; 5 mandar todos dormir (criado do Ansgar de manhã); 6 outra. Correção do Daniel t226: menos prosa, mais conversa, cortes de cena (livro interativo + mangá/anime). Pendentes: criado de Ansgar manhã do dia 26 (G3 Otto/Mila), vestido branco, Greta perguntar a Edric, G2 recrutamento, carta de Ivo, Clara pergunta de novo amanhã.
+- **Escrito em:** 2026-10-26 21:56 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

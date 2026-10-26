@@ -1,0 +1,261 @@
+{
+  "turn": "T000200",
+  "session": "S0005",
+  "base_revision": 195,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1170
+  },
+  "player_input": "Greta, lealdade é o compromisso. Porque depois que acontecer, não terá como não ser leal. Você aceita? (Se aceitar: opção 1, o Fragmento como ao Hugo.)",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Greta que lealdade é o compromisso, pois depois do sangue não há como não ser leal, e pergunta se ela aceita; ela aceita, e ele dá o Fragmento como deu ao Hugo: corta o pulso dela e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Greta vira Quincy Echt, acordada"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: consentimento de Greta (T000191 e agora); Fragmento por TR0001 como no T000156; reserva 5 de mana; Greta acordada; sujeita ao Auswählen",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Aceita: diz que foi leal à casa a vida inteira sem que lhe perguntassem e que ao menos Dante pergunta; estende o pulso; depois do sangue reconhece o frio como sendo Dante e diz que está acordada demais",
+      "uses_knowledge": [
+        "K1539",
+        "K1529",
+        "K1482"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não olha para o filho enquanto se recompõe",
+      "consent": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Dá um passo para fora da porta e chama a mãe",
+      "uses_knowledge": [
+        "K1540",
+        "K1530"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "fica no quarto",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Chega perto, põe um pano molhado no pulso de Greta e lhe diz que o primeiro minuto é o pior",
+      "uses_knowledge": [
+        "K1541",
+        "K1531"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "veio porque Greta chamou",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Abençoa sem ser pedido, só para Dante: entrou de pé e vai ficar de pé; a mana dela é limpa e não se curva",
+      "uses_knowledge": [
+        "K1542",
+        "K1512"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "fica no canto",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_greta.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue na noite do dia 25, no quarto de Dante, com Hugo, Isolde e Aden presentes: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000200",
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)",
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      },
+      "reason": "dom emprestado: Fragmento a npc_greta (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_greta",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_greta (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[0].history",
+      "value": {
+        "turn": "T000200",
+        "change": 0,
+        "why": "Entrou pelo compromisso: aceitou que depois do sangue não há como não ser leal ('pelo menos você pergunta')."
+      },
+      "reason": "registro"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na noite do dia 25, no quarto dele, Dante me disse que lealdade é o compromisso, que depois do sangue eu não teria como não ser leal, e perguntou se eu aceitava; aceitei, ele cortou meu pulso e o dele e uma gota passou; agora sinto um fio frio até ele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "greta_entrou"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Na noite do dia 25 vi minha mãe aceitar o sangue do Rei no quarto dele; ela disse que estava acordada demais",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "hugo_mae"
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Na noite do dia 25 Greta aceitou o sangue do Rei no quarto dele, e eu fiquei com ela no primeiro minuto",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "isolde_greta"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Na noite do dia 25 Greta recebeu o Fragmento do Rei; a mana dela é limpa e não se curva",
+        "about": [
+          "npc_greta",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "aden_greta"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 25, no quarto de Dante, Greta aceita a lealdade como compromisso e recebe o Fragmento do Rei por uma gota de sangue (pulso dela e o de Dante, em silêncio); vira Quincy Echt, acordada",
+      "witnesses": [
+        "npc_hugo",
+        "npc_isolde",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Noite do dia 25, quarto de Dante: Greta acabou de virar Quincy Echt, acordada, com Isolde segurando um pano no pulso dela, Hugo perto, Aden no canto; Otto e Mila no salão; manhã seguinte: criado de Ansgar no portão"
+  },
+  "menu": {
+    "options": [
+      "Pela Fala do Rei, falar pela primeira vez na mente da Greta",
+      "Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor",
+      "Mostrar a Greta, só aqui, o que é a luz azul (um fio de reishi na palma)",
+      "Perguntar a Greta o que ela vai dizer ao pai sobre esta noite",
+      "Mandar todos dormir: amanhã cedo vem o criado do Ansgar"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Greta. — Dante não se mexeu do lugar. — Lealdade é o compromisso. Porque depois que acontecer, não terá como não ser leal. Você aceita?\n\nGreta olhou para ele. Depois para Hugo, encostado na porta. Depois de volta.\n\n— Você me pergunta isso agora? Com o meu filho aí atrás?\n\n— Pergunto.\n\nSilêncio. Hugo abriu a boca. Isolde, da janela, só balançou a cabeça para ele, e ele fechou.\n\n— Eu já fui leal a esta casa a vida inteira sem que ninguém me perguntasse — disse Greta. — Pelo menos você pergunta.\n\nEla estendeu o braço, com a palma para cima e a manga já puxada até o cotovelo.\n\n— Aceito.\n\n---\n\nA faca saiu da cintura. A vela tremeu.\n\nO corte foi rápido, primeiro o pulso dela e depois o dele. Greta não fechou os olhos. Dante encostou um pulso no outro e não disse nada.\n\nUma gota.\n\nNada de luz. Greta endureceu inteira, como quem entra em água gelada, e o ar parou no peito dela.\n\n*Por dentro, um fio.*\n\nEla sentiu o quarto ficar espesso, como se o ar tivesse grão. E, no meio de tudo, perto o bastante para tocar, uma coisa fria e enorme, um sol pequeno no peito de Dante.\n\nDebaixo da pele do antebraço, por um batimento, um desenho fino de luz azul correu nas veias e sumiu.\n\n⚙️ O Fragmento do Rei foi dado a Greta por uma gota de sangue, de livre vontade. Greta agora é Quincy Echt (TR0001) e nasce com o Blut Vene no nível Iniciante. Ela fica sujeita ao Auswählen. Mais 5 de mana do Dante ficam reservados para o Fragmento dela, e as reservas somam 25.\n\nDo lado de Dante, o fio novo acendeu atrás das costelas, ao lado dos outros. Era o fio dela, diferente do do Hugo: mais seco e mais firme, de quem não pede nada.\n\nGreta soltou o ar de uma vez.\n\n— É você — disse, rouca, olhando para Dante. — Esse frio todo… é você.\n\n— Mãe? — Hugo deu um passo para fora da porta.\n\n— Estou bem. — Ela não olhou para o filho. Continuava olhando para o próprio pulso. — Estou… acordada demais.\n\nIsolde se afastou da janela e chegou perto sem pressa. Pegou um pano da mesa do jarro, molhou e pôs no pulso de Greta.\n\n— O primeiro minuto é o pior — disse Isolde. — Depois, o mundo fica só… mais alto.\n\nGreta deixou que ela segurasse o pano. Não agradeceu. Também não tirou a mão.\n\n---\n\nNo canto entre o armário e a parede, Aden ergueu a cabeça. As mangas vazias não se mexeram.\n\nA voz chegou a Dante, e só a ele, em três batidas:\n\n*Entrou de pé. Vai ficar de pé. A mana dela é limpa e não se curva.*\n\nIsolde virou o rosto para o canto e, por um instante, quase sorriu.\n\n1. Pela Fala do Rei, falar pela primeira vez na mente da Greta\n2. Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor\n3. Mostrar a Greta, só aqui, o que é a luz azul (um fio de reishi na palma)\n4. Perguntar a Greta o que ela vai dizer ao pai sobre esta noite\n5. Mandar todos dormir: amanhã cedo vem o criado do Ansgar\n6. Outra ação (descreva)",
+  "revision_after": 196,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1180,
+    "label": "K450 Primavera 25, 19:40"
+  },
+  "assigned": {
+    "events": [
+      "E000274"
+    ],
+    "knowledge": [
+      "K1534",
+      "K1535",
+      "K1536",
+      "K1537",
+      "K1538",
+      "K1539",
+      "K1540",
+      "K1541",
+      "K1542"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T21:56:45+00:00",
+  "seal": "7df599679d92d9999f2cd71f9a3fd9190370ac1bc5cf7239d05f06b5e6041d81"
+}

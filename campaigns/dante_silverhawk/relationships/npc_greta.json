@@ -21,6 +21,11 @@
           "turn": "T000036",
           "change": 0,
           "why": "fim da sessão S0004: fica"
+        },
+        {
+          "turn": "T000200",
+          "change": 0,
+          "why": "Entrou pelo compromisso: aceitou que depois do sangue não há como não ser leal ('pelo menos você pergunta')."
         }
       ]
     },

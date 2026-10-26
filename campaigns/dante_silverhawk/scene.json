@@ -8,26 +8,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Noite do dia 25, quarto de Dante: Greta pronta para o Fragmento, Hugo na porta, Isolde à janela, Aden no canto; Otto e Mila no salão",
+  "situation": "Noite do dia 25, quarto de Dante: Greta acabou de virar Quincy Echt, acordada, com Isolde segurando um pano no pulso dela, Hugo perto, Aden no canto; Otto e Mila no salão; manhã seguinte: criado de Ansgar no portão",
   "recent": [
-    "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo",
     "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável",
     "Retcon aprovado (t222): retira K1461 de Clara (não estava na sala de costura, T000190); corrige 'sinto o Rei e os outros' para 'sinto o Rei' no T000191 (TR0005), no saber de Hugo e Greta e na narração",
     "Jantar do dia 25: Dante adia a resposta a Clara com um brinde e promete que ela vai saber por ele; pela Fala do Rei manda Otto e Mila não abrirem o portão ao criado de Ansgar sem ele; avisa o pai da visita; Edric disfarça diante da mesa; Ivo lê que a visita é esperada e séria",
-    "Dante lê Ivo de volta; dá boa-noite e sobe ao quarto com Greta e Hugo; Greta chama Isolde"
+    "Dante lê Ivo de volta; dá boa-noite e sobe ao quarto com Greta e Hugo; Greta chama Isolde",
+    "Dante diz a Greta que lealdade é o compromisso, pois depois do sangue não há como não ser leal, e pergunta se ela aceita; ela aceita, e ele dá o Fragmento como deu ao Hugo: corta o pulso dela e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Greta vira Quincy Echt, acordada"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Dar o Fragmento como deu ao Hugo: cortar o pulso dela e o próprio, e deixar uma gota do sangue do Rei passar em silêncio",
-      "Antes do sangue, deixar o Hugo contar à mãe o que sentiu na noite em que entrou",
-      "Antes do sangue, pedir à Isolde que diga à Greta o que ela vai sentir",
-      "Perguntar a Greta, olhando nos olhos dela, se é por Hugo ou por ela mesma que ela entra",
-      "Perguntar ao Aden, do canto, o que ele vê na mana da Greta agora"
+      "Pela Fala do Rei, falar pela primeira vez na mente da Greta",
+      "Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor",
+      "Mostrar a Greta, só aqui, o que é a luz azul (um fio de reishi na palma)",
+      "Perguntar a Greta o que ela vai dizer ao pai sobre esta noite",
+      "Mandar todos dormir: amanhã cedo vem o criado do Ansgar"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000199"
+    "served_turn": "T000200"
   },
   "pending_question": null,
-  "updated_turn": "T000199"
+  "updated_turn": "T000200"
 }

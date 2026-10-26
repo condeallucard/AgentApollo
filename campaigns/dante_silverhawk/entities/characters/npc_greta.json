@@ -53,7 +53,22 @@
     },
     "touki": null,
     "techniques": [],
-    "traits": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue na noite do dia 25, no quarto de Dante, com Hugo, Isolde e Aden presentes: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000200",
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)",
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      }
+    ],
     "languages": [
       "lingua_humana"
     ]

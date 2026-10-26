@@ -6785,6 +6785,26 @@
         "day": 162024,
         "turn": "T000199"
       }
+    },
+    {
+      "belief": "Na noite do dia 25, no quarto de Dante, Greta aceita a lealdade como compromisso e recebe o Fragmento do Rei por uma gota de sangue (pulso dela e o de Dante, em silêncio); vira Quincy Echt, acordada",
+      "about": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000274",
+      "confidence": "high",
+      "id": "K1537",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000200"
+      }
     }
   ]
 }

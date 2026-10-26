@@ -101,6 +101,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - Antes de negar um poder, conferir `world/table_rules.json`. Oráculo só para fatos do mundo; decisão de NPC sai do que ele quer e sabe. Dom novo só por regra de mesa ou marco (TR0002). Retcon só com OK do Daniel.
 
 ### Ritmo
+- (t226) Menos prosa, mais conversa: a narração é livro interativo (RPG) misturado com mangá/anime em terceira pessoa. Use cortes de cena (`---`) como livros e animes fazem; blocos curtos de ação entre falas, nada de parágrafos longos de clima.
 - "Avançar até algo me parar": pular tempo morto, parar na próxima escolha do Dante.
 - O mestre nunca corta ato ou cena por conta própria; quem pula é o jogador.
 - Treino de companheiro em viagem ou salto de tempo fica em segundo plano.

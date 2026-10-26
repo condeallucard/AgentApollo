@@ -67,6 +67,11 @@
           "to": "npc_isolde",
           "trait": "linhagem_quincy",
           "amount": 5
+        },
+        {
+          "to": "npc_greta",
+          "trait": "linhagem_quincy",
+          "amount": 5
         }
       ]
     },

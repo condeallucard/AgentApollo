@@ -19,9 +19,11 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000199",
-    "decision": "No pé da escada chama Isolde para subir com ela",
+    "turn": "T000200",
+    "decision": "Aceita: diz que foi leal à casa a vida inteira sem que lhe perguntassem e que ao menos Dante pergunta; estende o pulso; depois do sangue reconhece o frio como sendo Dante e diz que está acordada demais",
     "uses_knowledge": [
+      "K1539",
+      "K1529",
       "K1482"
     ]
   },
@@ -35,7 +37,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000199",
+  "last_appearance_turn": "T000200",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
-  "static_decisions": 1
+  "static_decisions": 0
 }
