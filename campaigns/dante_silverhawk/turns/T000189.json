@@ -2,8 +2,8 @@
   "turn": "T000189",
   "session": "S0005",
   "base_revision": 184,
-  "status": "proposed",
-  "applied": null,
+  "status": "applied",
+  "applied": "tool",
   "clock_before": {
     "absolute_day": 162024,
     "minute": 709
@@ -28,7 +28,7 @@
         "K1320",
         "K1448",
         "K1437",
-        "@k0"
+        "K1455"
       ],
       "initiative": true,
       "motive": [
@@ -51,7 +51,7 @@
       "npc": "npc_hugo",
       "decision": "Sente a ordem do Rei pelo sangue, devolve um sim firme com aperto, e diz a Clara que precisam voltar mais cedo",
       "uses_knowledge": [
-        "@k1"
+        "K1456"
       ],
       "motive": [
         "Ficar ao lado do Rei"
@@ -71,7 +71,7 @@
       "npc": "npc_clara",
       "decision": "Repara na mudança de Hugo, olha para ele um segundo a mais e paga a fita",
       "uses_knowledge": [
-        "@k2"
+        "K1457"
       ],
       "motive": [
         "Perguntar a Hugo no pomar se ele se arrepende do processo"
@@ -175,5 +175,30 @@
   },
   "mentions": [],
   "content_flags": [],
-  "narrative": "Dante não se sentou.\n\n— Viscondessa, eu sei que a senhora tem medo, porque a senhora mesma se isolou. Quis virar todos contra mim, e nem o seu filho ficou. A senhora é a vilã, hoje. Eu não tenho motivo nenhum para lhe contar nada. Mas vou contar o que posso, porque eu gosto do seu \"naturalmente\".\n\nGreta não se mexeu. Só o queixo subiu um dedo, como sobe o de quem leva um tapa em público e se recusa a pôr a mão no rosto.\n\n— Eu sou o Rei. Eu sempre me contive. Sou muito mais forte do que a senhora pode sequer imaginar. Posso acabar com a vila com um soco meu.\n\nNão precisou dizer o resto. Greta tinha estado na varanda do pátio no dia em que Hugo, o filho dela, avançou contra o meio-irmão com espada de verdade e voltou para casa andando. Ela tinha visto o filho se levantar do chão. Tinha visto Dante baixar a mão. Na época achou que era sorte. Agora a lembrança voltou com outro peso, e ela empalideceu.\n\n— E eu sou aquele que protege quem aceita querer a verdade, a proteção, o conhecimento e a lealdade. — A voz dele não subiu. — E, Greta, esta vai ser a única vez que eu vou lhe oferecer para entrar. Eu não vou aceitar mais esses seus jogos. Hoje a gente termina com isso. Se a senhora não aceitar depois do Hugo, é porque não quer, e escolheu também. Não entrar é uma escolha. Entrar também é.\n\nFez uma pausa.\n\n— E sobre quem o Hugo é, daqui a pouco ele chega e a senhora pergunta a ele. Eu vou esperar aqui.\n\nLonge dali, na rua das tendas de Vila Alva, Hugo parou no meio de uma frase. Clara Goldhart, que segurava uma fita azul contra a luz, viu o rosto dele mudar. A voz do Rei estava dentro dele, clara como se viesse do ombro: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* Hugo não tinha palavra para mandar de volta, só aquilo que o sangue deixava subir. E o que subiu foi um sim sem hesitação, com um fundo de aperto, o de um filho que sabe que vai ter de olhar a mãe nos olhos.\n\n— Precisamos voltar mais cedo, senhorita — disse ele. — Termine a fita.\n\nClara olhou para ele um segundo a mais do que o necessário. Pagou a fita.\n\nNa torre, Dante olhou para Greta.\n\n— Hoje à noite ele mesmo conta.\n\nA viscondessa ficou um tempo calada. Depois fez algo que Dante nunca a tinha visto fazer na frente de ninguém da casa: puxou a cadeira de espaldar alto e sentou, devagar, como se as pernas tivessem decidido por ela. Ajeitou o fio de cabelo solto na têmpora. A mão tremia.\n\n— Vilã. — Repetiu a palavra baixinho, provando o gosto. — Vinte e seis anos segurando esta casa... e o filho da Isolde me chama de vilã. — Riu sem nenhuma alegria. — Talvez seja. Eu quis que os anciãos te olhassem torto. Quis que o Edric duvidasse. Não deu certo com nenhum deles, e o meu próprio filho atravessou o corredor e foi sentar do seu lado. Pode ser que vilã seja o nome certo para quem perde assim.\n\nEla ergueu os olhos para ele, e o orgulho ainda estava lá, mas por baixo dele agora havia outra coisa: conta. Greta Silverhawk estava fazendo as contas, como sempre fez.\n\n— Rei. — Disse como quem segura um objeto estranho. — Rei de quê, Dante? Não de Asura. Não desta casa, enquanto o Edric vive. Rei de quem?\n\nNão esperou a resposta para a próxima.\n\n— A Isolde entrou, não entrou? — A voz baixou. — O vestido branco. Ela sentou do meu lado hoje de manhã como se nunca tivesse tido medo de mim na vida. Ninguém perde dezoito anos de medo numa noite. A não ser que alguém tire.\n\nE a última veio depressa, antes que ela mudasse de ideia.\n\n— E se eu entrar. O que eu viro? Continuo sendo eu? Continuo sendo a mãe do Hugo, a mulher do Edric, ou passo a ser... sua? — Os dedos apertaram o braço da cadeira. — E o Edric sabe? O que eu vou dizer ao Edric?\n\nDo lado de fora, o sino da capela bateu meio-dia. Hugo e Clara ainda estavam na estrada da vila."
+  "narrative": "Dante não se sentou.\n\n— Viscondessa, eu sei que a senhora tem medo, porque a senhora mesma se isolou. Quis virar todos contra mim, e nem o seu filho ficou. A senhora é a vilã, hoje. Eu não tenho motivo nenhum para lhe contar nada. Mas vou contar o que posso, porque eu gosto do seu \"naturalmente\".\n\nGreta não se mexeu. Só o queixo subiu um dedo, como sobe o de quem leva um tapa em público e se recusa a pôr a mão no rosto.\n\n— Eu sou o Rei. Eu sempre me contive. Sou muito mais forte do que a senhora pode sequer imaginar. Posso acabar com a vila com um soco meu.\n\nNão precisou dizer o resto. Greta tinha estado na varanda do pátio no dia em que Hugo, o filho dela, avançou contra o meio-irmão com espada de verdade e voltou para casa andando. Ela tinha visto o filho se levantar do chão. Tinha visto Dante baixar a mão. Na época achou que era sorte. Agora a lembrança voltou com outro peso, e ela empalideceu.\n\n— E eu sou aquele que protege quem aceita querer a verdade, a proteção, o conhecimento e a lealdade. — A voz dele não subiu. — E, Greta, esta vai ser a única vez que eu vou lhe oferecer para entrar. Eu não vou aceitar mais esses seus jogos. Hoje a gente termina com isso. Se a senhora não aceitar depois do Hugo, é porque não quer, e escolheu também. Não entrar é uma escolha. Entrar também é.\n\nFez uma pausa.\n\n— E sobre quem o Hugo é, daqui a pouco ele chega e a senhora pergunta a ele. Eu vou esperar aqui.\n\nLonge dali, na rua das tendas de Vila Alva, Hugo parou no meio de uma frase. Clara Goldhart, que segurava uma fita azul contra a luz, viu o rosto dele mudar. A voz do Rei estava dentro dele, clara como se viesse do ombro: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* Hugo não tinha palavra para mandar de volta, só aquilo que o sangue deixava subir. E o que subiu foi um sim sem hesitação, com um fundo de aperto, o de um filho que sabe que vai ter de olhar a mãe nos olhos.\n\n— Precisamos voltar mais cedo, senhorita — disse ele. — Termine a fita.\n\nClara olhou para ele um segundo a mais do que o necessário. Pagou a fita.\n\nNa torre, Dante olhou para Greta.\n\n— Hoje à noite ele mesmo conta.\n\nA viscondessa ficou um tempo calada. Depois fez algo que Dante nunca a tinha visto fazer na frente de ninguém da casa: puxou a cadeira de espaldar alto e sentou, devagar, como se as pernas tivessem decidido por ela. Ajeitou o fio de cabelo solto na têmpora. A mão tremia.\n\n— Vilã. — Repetiu a palavra baixinho, provando o gosto. — Vinte e seis anos segurando esta casa... e o filho da Isolde me chama de vilã. — Riu sem nenhuma alegria. — Talvez seja. Eu quis que os anciãos te olhassem torto. Quis que o Edric duvidasse. Não deu certo com nenhum deles, e o meu próprio filho atravessou o corredor e foi sentar do seu lado. Pode ser que vilã seja o nome certo para quem perde assim.\n\nEla ergueu os olhos para ele, e o orgulho ainda estava lá, mas por baixo dele agora havia outra coisa: conta. Greta Silverhawk estava fazendo as contas, como sempre fez.\n\n— Rei. — Disse como quem segura um objeto estranho. — Rei de quê, Dante? Não de Asura. Não desta casa, enquanto o Edric vive. Rei de quem?\n\nNão esperou a resposta para a próxima.\n\n— A Isolde entrou, não entrou? — A voz baixou. — O vestido branco. Ela sentou do meu lado hoje de manhã como se nunca tivesse tido medo de mim na vida. Ninguém perde dezoito anos de medo numa noite. A não ser que alguém tire.\n\nE a última veio depressa, antes que ela mudasse de ideia.\n\n— E se eu entrar. O que eu viro? Continuo sendo eu? Continuo sendo a mãe do Hugo, a mulher do Edric, ou passo a ser... sua? — Os dedos apertaram o braço da cadeira. — E o Edric sabe? O que eu vou dizer ao Edric?\n\nDo lado de fora, o sino da capela bateu meio-dia. Hugo e Clara ainda estavam na estrada da vila.\n\n1. — Rei dos brancos. De quem escolhe entrar. A Isolde entrou, sim, por vontade dela. E a senhora continua sendo a senhora, só que mais.\n2. — A Isolde é dela para contar, não minha. Pergunte a ela. O que importa agora é a senhora.\n3. — O Edric sabe o que viu, e o que viu foi o bastante. O resto ele não precisa ouvir de mim; se a senhora entrar, decide o que contar a ele.\n4. — Ninguém vira meu. Quem entra continua sendo quem é, só que nunca mais sozinho. Pergunte ao Hugo se ele deixou de ser seu filho.\n5. Não responder mais nada: — As outras respostas são do Hugo. — e esperar em silêncio à janela pela volta dele.\n6. Outra ação (descreva)",
+  "revision_after": 185,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 720,
+    "label": "K450 Primavera 25, 12:00"
+  },
+  "assigned": {
+    "events": [
+      "E000263"
+    ],
+    "knowledge": [
+      "K1451",
+      "K1452",
+      "K1453",
+      "K1454",
+      "K1455",
+      "K1456",
+      "K1457"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T03:15:11+00:00",
+  "seal": "ab7a522ac72ba2328ae47e11db1a4b98c2b975721489dcb809c09bd07b1d8434"
 }

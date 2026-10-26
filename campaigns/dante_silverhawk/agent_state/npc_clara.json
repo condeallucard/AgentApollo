@@ -16,19 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "No passeio pela vila, perguntar a Hugo longe de Greta se ele se arrepende do processo",
-    "Saber quem é o terceiro filho por trás do rosto bonito"
+    "Perguntar a Hugo no caminho de volta se ele se arrepende do processo",
+    "Saber o que fez Hugo parar no meio da frase"
   ],
-  "mood": "curiosa, surpresa",
+  "mood": "desconfiada, curiosa",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Fica sem resposta um instante e aceita, com um meio sorriso, o passeio pago à vila",
+    "turn": "T000189",
+    "decision": "Repara na mudança de Hugo, olha para ele um segundo a mais e paga a fita",
     "uses_knowledge": [
-      "K1438",
-      "K1446"
+      "K1457"
     ]
   },
   "reflections": [
@@ -58,6 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000188",
+  "last_appearance_turn": "T000189",
   "static_decisions": 0
 }

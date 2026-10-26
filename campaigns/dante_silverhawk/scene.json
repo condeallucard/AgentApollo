@@ -5,26 +5,26 @@
     "pc_dante",
     "npc_greta"
   ],
-  "situation": "Sala de costura de Greta, no alto da torre velha, porta trancada, fim da manhã do dia 25: Greta, de pé, pergunta a Dante o que ele é e o que fez com Hugo; Hugo leva Clara à vila com cinco pratas de Dante; Mila encomendou o vestido branco de Isolde",
+  "situation": "Sala de costura de Greta, meio-dia do dia 25: Greta sentada, Dante de pé esperando; ela pergunta Rei de quê e de quem, se Isolde entrou, o que vira se entrar e se Edric sabe; Hugo volta da vila com Clara antes do jantar; a oferta a Greta é única e vale até ela ouvir Hugo",
   "recent": [
-    "Dante pede a Mila que fique, faça carinho nele e durma com ele esta noite, só isso; avançar para o dia seguinte",
     "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir",
     "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)",
     "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante",
-    "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura"
+    "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura",
+    "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali"
   ],
-  "last_image": "Greta de costas para a porta trancada, as mãos fechadas na saia, um fio de cabelo solto na têmpora",
+  "last_image": "Greta sentada na cadeira de espaldar alto, a mão trêmula no braço da cadeira, o sino da capela batendo meio-dia",
   "pending_menu": {
     "options": [
-      "— A viscondessa merece a verdade inteira. — Sentar no banco baixo e contar: o Rei, o sangue, o que Hugo escolheu.",
-      "— Eu não fiz nada com o Hugo que ele não tenha pedido. Pergunte a ele de novo, e diga que eu deixei ele contar tudo.",
-      "Pelo sangue, a Hugo: *Volta da vila antes do jantar. Tua mãe precisa ouvir de ti.* E à Greta: — Hoje à noite ele mesmo conta.",
-      "— Eu sou o que vai manter esta casa de pé quando Wishiru vier. E o Hugo é o primeiro dos meus. Ele não está perdido; está do meu lado.",
-      "— A senhora quer saber mesmo? Só existe um jeito de saber de verdade, e é o mesmo que o Hugo atravessou."
+      "— Rei dos brancos. De quem escolhe entrar. A Isolde entrou, sim, por vontade dela. E a senhora continua sendo a senhora, só que mais.",
+      "— A Isolde é dela para contar, não minha. Pergunte a ela. O que importa agora é a senhora.",
+      "— O Edric sabe o que viu, e o que viu foi o bastante. O resto ele não precisa ouvir de mim; se a senhora entrar, decide o que contar a ele.",
+      "— Ninguém vira meu. Quem entra continua sendo quem é, só que nunca mais sozinho. Pergunte ao Hugo se ele deixou de ser seu filho.",
+      "Não responder mais nada: — As outras respostas são do Hugo. — e esperar em silêncio à janela pela volta dele."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000188"
+    "served_turn": "T000189"
   },
   "pending_question": null,
-  "updated_turn": "T000188"
+  "updated_turn": "T000189"
 }

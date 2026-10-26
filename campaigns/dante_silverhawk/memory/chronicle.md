@@ -76,3 +76,4 @@
 - K450 Primavera 14 [fora de cena]: Em Wishiru, a Casa de Contas do castelão dá pela falta de Bastien e da prata do marco: quem assina a ordem sabe que a estrada caiu e manda saber o que houve em Vila Alva (E000187)
 - K450 Primavera 25: Na manhã do dia 25, no jardim das ervas, Dante conta a Isolde que ainda vê quem o guarda e, com o consentimento dela, dá-lhe o Fragmento pelo sangue; Isolde vira Quincy Echt, isenta do Auswählen (E000260)
 - K450 Primavera 25: Depois do desjejum do dia 25 Dante paga a Clara um passeio pela vila com Hugo e manda fazer um vestido branco para Isolde; na sala de costura, de porta trancada, Greta pergunta a Dante o que ele é e o que fez com Hugo (E000262)
+- K450 Primavera 25: Na sala de costura Dante diz a Greta que é o Rei e lhe oferece uma única vez entrar depois de ouvir Hugo; pelo sangue chama Hugo da vila; Greta senta e pergunta Rei de quem, se Isolde entrou, e o que vira se entrar (E000263)

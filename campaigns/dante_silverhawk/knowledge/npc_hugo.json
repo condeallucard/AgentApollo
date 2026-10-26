@@ -4099,6 +4099,47 @@
         "day": 162024,
         "turn": "T000188"
       }
+    },
+    {
+      "belief": "Na sala de costura Dante diz a Greta que é o Rei e lhe oferece uma única vez entrar depois de ouvir Hugo; pelo sangue chama Hugo da vila; Greta senta e pergunta Rei de quem, se Isolde entrou, e o que vira se entrar",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000263",
+      "confidence": "high",
+      "id": "K1453",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Na vila, com Clara, o Rei falou-me pelo sangue: voltar antes do jantar, minha mãe precisa ouvir de mim",
+      "about": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1456",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000189"
+      }
     }
   ]
 }

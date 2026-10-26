@@ -4691,6 +4691,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de costura Dante diz a Greta que é o Rei e lhe oferece uma única vez entrar depois de ouvir Hugo; pelo sangue chama Hugo da vila; Greta senta e pergunta Rei de quem, se Isolde entrou, e o que vira se entrar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000263",
+      "turn": "T000189",
+      "day": 162024,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -10,21 +10,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que é Dante",
-    "Saber o que Dante fez com Hugo",
-    "Não perder Hugo"
+    "Ouvir Hugo antes de decidir",
+    "Saber se Isolde entrou",
+    "Saber se continua sendo ela se entrar",
+    "Saber o que Edric sabe"
   ],
-  "mood": "com medo, orgulhosa",
+  "mood": "abalada, fazendo contas",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Ouve 'branco' e liga o casaco, o escudeiro, a moça do Norte e o filho; tranca-se com Dante na sala de costura, conta a visita a Isolde, o que viu de Hugo, recusa a desculpa do treino, diz que não lutará contra o herdeiro mas não perderá o filho, e pergunta o que Dante é e o que fez com Hugo",
+    "turn": "T000189",
+    "decision": "Senta-se pela primeira vez diante de Dante; admite que talvez seja vilã por ter perdido; pergunta Rei de quê e de quem, se Isolde entrou (vestido branco, medo perdido numa noite), e se entrar o que vira, se continua sendo ela, mãe de Hugo e mulher de Edric, e se Edric sabe",
     "uses_knowledge": [
+      "K1320",
+      "K1448",
       "K1437",
-      "K1423",
-      "K1448"
+      "K1455"
     ]
   },
   "reflections": [
@@ -37,7 +39,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000188",
+  "last_appearance_turn": "T000189",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }
