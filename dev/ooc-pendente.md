@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 e 41
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40, 41 e 42
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em duas levas (40 e 41). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em três levas (40, 41 e 42). Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - ROLLS_UNSHOWN: turno de jogo com rolagem ou oráculo cuja linha 🎲/🔮 com o total não está na narração não sela. O
@@ -30,6 +30,20 @@ O QUE ENTROU (leva 41):
   Thomas, Rolf e Hagen Brask.
 - economy.json tem vestuário: roupa_simples 50–150 cobres, roupa_boa 500–1.500, roupa_nobre 2.000–10.000,
   roupa_gala_sob_medida 10.000–60.000. Dinheiro não tem lugar: onde está é ficção, e vira fato quando importa.
+
+O QUE ENTROU (leva 42; só avisos, nada trava):
+- O recap imprime o memory/narration_dna.md inteiro, e o turn new lembra (🎬) de relê-lo se a conversa foi resumida.
+  Correção do jogador sobre estilo ou condução desta mesa entra no DNA, com o turno.
+- 🎲 no turn new a cada 6 turnos de jogo seguidos sem dado, oráculo, ⚖️ nem ⚙️: cena com resistência pede check; o que
+  a ficha do Klein passa sem dado mostra a ⚖️ do scale.
+- NPC em scene.present com a ficha em outro lugar: o apply o põe no lugar da cena (SCENE_MOVED). O patrono fica.
+- EVENT_OUTSIDE_SCENE: no turno de um evento só, ator ou testemunha que não estava na cena antes nem depois sabe o evento
+  inteiro; ponha a pessoa em scene.present ou tire-a do evento.
+- ARRIVAL_UNSCHEDULED: K com chegada ou compromisso no futuro ("chega amanhã", "em poucos dias") sem schedule; o mundo
+  só traz o que está agendado (o PC sabendo: --agenda).
+- O lance "avanço" da iniciativa cita o objetivo parado há mais tempo (não mais a 1ª intenção). Ordem ou pedido do Klein
+  que um NPC aceita vira objetivo (op append agent_state/<npc> goals), não intenção.
+- event_amend aceita "field": "actors"|"witnesses" (a lista que fica). --initiative e --consent são sinais sem valor.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

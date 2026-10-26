@@ -74,10 +74,9 @@ tem endereço. Nenhum bloco pode faltar; o que não existe registra-se vazio.
 | 📆 Data, idade, estação | `world/clock.json` |
 | 📍 Onde parou + último menu | `scene.json` (`pending_menu`) |
 
-**Calibração de estilo (SM §42-A, 7.6):** numa conversa nova, antes da
-primeira narração, leia `memory/narration_dna.md` e as últimas linhas de
-`turns/` (campo `narrative`) para absorver COMO esta campanha é narrada.
-Abrir a retomada em estilo diferente é violação de load.
+**Calibração de estilo (SM §42-A, 7.6):** o `recap` traz o DNA inteiro;
+numa conversa nova, leia também o `narrative` dos últimos `turns/` antes
+de narrar. Retomar em estilo diferente é violação de load.
 
 ## Depois de atualizar o engine
 

@@ -272,15 +272,20 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
     eligible: list[tuple[str, str]] = []
     _, step = npc_wants(st)
-    goal = next((g for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id") and g.get("status", "active") == "active"),
-                None)
+    # o objetivo parado há mais tempo (o último turno em que uma decisão dele o citou em motive), depois a prioridade; a
+    # intenção é do momento e só vale sem objetivo (decisão do autor, 2026-10-26; achado do Grok Bot, dante T000176–T000192: a
+    # ordem aceita em G2/G3 nunca virava lance, porque a 1ª intenção 'Guardar o Rei' vencia sempre)
+    goals = [g for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id") and g.get("status", "active") == "active"]
+    cited = {str(m): t["turn"] for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
+             for d in t.get("npc_decisions") or [] if d.get("npc") == npc for m in d.get("motive") or []} if goals else {}
+    goal = min(goals, key=lambda g: (cited.get(g["id"], ""), -int(g.get("priority") or 0)), default=None)
     ref = want = None
     if step:
         ref, want = (st.get("plan") or {}).get("goal") or "plano", step
-    elif st.get("intentions"):
-        ref, want = "i1", st["intentions"][0]
     elif goal:
         ref, want = goal["id"], goal.get("text")
+    elif st.get("intentions"):
+        ref, want = "i1", st["intentions"][0]
     if ref:
         eligible.append(("avanco", f"avança o próprio plano: {want} (motivo: {ref}); desfecho incerto = check com a ficha dele, e "
                                    f"a falha é revés"))

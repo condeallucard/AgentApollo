@@ -772,3 +772,100 @@ class GrokT162T188Test(SandboxCase):
         self.assertEqual([m[:40] for m in warned()], ["npc_eva está em cena com espada avancado"])
         self.play(state_changes=[op("gm", "set", "entities/characters/npc_eva.json", "inventory", {"carried": [ARMS[0]], "equipped": {}})])
         self.assertEqual(warned(), [])
+
+
+class GrokT174T195Test(SandboxCase):
+    """Achados do Grok Bot (dante_silverhawk T000174–T000195; registro em docs/research/grokbot_dante_t174_t195.md).
+    Decisões do autor (2026-10-26, pop-up): objetivo antes da intenção no lance 'avanço', DNA no recap, lembrete a cada 6
+    turnos sem dado, a ficha do NPC acompanha a cena; o resto pela recomendação do Grok, medido nas duas mesas."""
+
+    def warns(self, res, code):
+        return [w["message"] for w in res["warnings"] if w["code"] == code]
+
+    def test_accepted_order_becomes_the_initiative_move(self):
+        """T000176–T000192: a ordem do Rei virou G2/G3 de Otto e Mila, e o lance 'avanço' citava sempre a 1ª intenção."""
+        from engine.world import initiative_moves
+        from support import create
+
+        davi = {"npc": "npc_davi", "plan": None, "intentions": ["ficar perto de Ana"], "mood": None, "next_initiative": None,
+                "last_decision": None, "reflections": [], "goals": [
+                    {"id": "G1", "text": "guardar a vila", "priority": 5, "status": "active"},
+                    {"id": "G2", "text": "achar quem tem dom e levar o nome a Ana", "priority": 4, "status": "active"}]}
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json", davi)])
+        avanco = lambda: dict(initiative_moves(self.reopen(), "npc_davi"))["avanco"]  # noqa: E731
+        self.assertIn("(motivo: G1)", avanco())  # a intenção é do momento: o objetivo vem antes, pela prioridade
+        self.play(npc_decisions=[{"npc": "npc_davi", "decision": "dobra a ronda no muro", "uses_knowledge": [],
+                                  "perceived": [], "initiative": True, "motive": ["G1"]}])
+        self.assertIn("(motivo: G2)", avanco())  # a ordem, parada há mais tempo: G1 acabou de andar
+
+    def test_turns_without_dice_remind_every_six(self):
+        """T000174–T000192: 19 turnos sociais com resistência e nenhum teste do PC (o Grok só notou no 19º)."""
+        for _ in range(5):
+            self.play()
+        self.assertEqual(turns.rollless_streak(self.reopen()), 5)
+        self.play(narrative="⚖️ escala: Ana passa sem dado.")  # o que a ficha passa sem dado conta como régua
+        self.assertEqual(turns.rollless_streak(self.reopen()), 0)
+        for _ in range(6):
+            self.play()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["turn", "new", str(self.c.root), "--input", "convenço o Bruno", "--type", "social.persuade"])
+        self.assertIn("🎲 6 turnos de jogo seguidos sem dado", out.getvalue())
+        self.assertIn("🎬 Estilo e correções desta mesa", out.getvalue())
+
+    def test_recap_brings_the_narration_dna(self):
+        """T000174: depois do resumo da conversa o tom e as correções do jogador se perderam; o DNA dizia que o recap o mostrava
+        e o recap não mostrava."""
+        from engine import memory
+
+        (self.c.root / "memory/narration_dna.md").write_text("# DNA\n\n## Vozes\n- Bruno fala curto e ri do próprio medo.\n",
+                                                             encoding="utf-8")
+        self.assertIn("- Bruno fala curto e ri do próprio medo.", memory.recap_text(memory.recap(self.reopen())))
+
+    def test_npc_in_scene_is_where_the_scene_is(self):
+        """T000192: Ivo jantou no Solar com a ficha em Wishiru, e o 🏠 do turn new nunca o listava entre os de casa."""
+        res = self.play(scene={"present": [PC, "npc_bruno", "npc_carla", "npc_davi"]}, mentions=[PC, "npc_davi"])
+        self.assertEqual(self.char("npc_davi")["location"], "loc_vila")
+        self.assertEqual(len(self.warns(res, "SCENE_MOVED")), 1)
+        self.assertEqual(self.warns(self.play(), "SCENE_MOVED"), [])
+
+    def test_event_actor_outside_the_scene_warns(self):
+        """T000190: Clara, no pátio, entrou como actor do evento da sala de costura e ganhou o segredo dele."""
+        ev = {"type": "social", "summary": "Ana conta a Bruno o segredo do poço", "actors": [PC, "npc_bruno"], "location": "loc_vila",
+              "witnesses": [], "importance": 4}
+        self.assertEqual(self.warns(self.play(events=[ev]), "EVENT_OUTSIDE_SCENE"), [])
+        leak = dict(ev, actors=[PC, "npc_bruno", "npc_davi"])
+        self.assertEqual(len(self.warns(self.play(events=[leak]), "EVENT_OUTSIDE_SCENE")), 1)
+        far = dict(ev, summary="Na estrada, Davi entrega a carta", actors=[PC, "npc_davi"], location="loc_mata")
+        self.assertEqual(self.warns(self.play(events=[leak, far]), "EVENT_OUTSIDE_SCENE"), [])  # montagem: vários eventos
+
+    def test_arrival_only_in_knowledge_warns(self):
+        """T000181: o criado de Ansgar 'chega em dias' ficou 12 turnos só no saber, sem schedule, e o mundo nunca o trouxe."""
+        from support import op
+
+        self.play(intent={"type": "meta.config"}, config={"language": "pt-BR"}, resolution="mesa")
+        know = lambda b: [{"holder": "npc_bruno", "item": {"belief": b, "about": [], "source": "told", "via": PC,  # noqa: E731
+                                                           "confidence": "high"}}]
+        msg = "O mensageiro de Ars chega em poucos dias com a carta do conde"
+        self.assertEqual(len(self.warns(self.play(knowledge_changes=know(msg)), "ARRIVAL_UNSCHEDULED")), 1)
+        sch = op("world", "append", "agent_state/world.json", "scheduled", {"id": "SCH0009", "day": self.c.today() + 3,
+              "status": "pending", "description": "O mensageiro de Ars chega", "event": {"type": "world", "location": "loc_vila"}})
+        self.assertEqual(self.warns(self.play(knowledge_changes=know(msg), state_changes=[sch]), "ARRIVAL_UNSCHEDULED"), [])
+        retold = know("Bruno contou que a feira mensal enche a praça depois de amanhã")  # já é o SCH0001
+        self.assertEqual(self.warns(self.play(knowledge_changes=retold), "ARRIVAL_UNSCHEDULED"), [])
+        place = know("O mensageiro da Feira de Ars chega amanhã com a carta")  # só o nome em comum não cala
+        self.assertEqual(len(self.warns(self.play(knowledge_changes=place), "ARRIVAL_UNSCHEDULED")), 1)
+        self.assertEqual(self.warns(self.play(knowledge_changes=know("O mensageiro chegou ontem")), "ARRIVAL_UNSCHEDULED"), [])
+
+    def test_errata_fixes_who_was_in_the_event(self):
+        """T000194: o retcon tirou o K de Clara, e o E000264 seguia com ela em actors (o ledger diz quem esteve lá)."""
+        ev = {"type": "social", "summary": "Ana conta a Bruno o segredo do poço", "actors": [PC, "npc_bruno", "npc_carla"],
+              "location": "loc_vila", "witnesses": [], "importance": 4}
+        eid = self.play(events=[ev])["assigned"]["events"][0]
+        fix = {"event": eid, "field": "actors", "value": [PC, "npc_bruno"], "reason": "Carla estava no pátio"}
+        retcon = dict(intent={"type": "meta.retcon"}, resolution="errata")
+        self.assert_refused("SCHEMA", event_amend=[dict(fix, value="npc_bruno")], **retcon)
+        self.play(event_amend=[fix], **retcon)
+        led = next(e for rel in self.reopen().listdir("events") for e in self.c.load(rel)["events"] if e.get("id") == eid)
+        self.assertEqual(led["actors"], [PC, "npc_bruno"])
+        self.assertEqual(led["amended"][0]["old"], [PC, "npc_bruno", "npc_carla"])

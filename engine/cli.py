@@ -95,6 +95,13 @@ def cmd_turn_new(args) -> int:
     soul = R.soul_ruler(c.universe, (c.meta.get("config") or {}).get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"
+    if c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo (achado do Grok Bot, dante T000174)
+        text += "\n🎬 Estilo e correções desta mesa: memory/narration_dna.md (o recap o mostra inteiro; releia se a conversa foi resumida)"
+    every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)
+    streak = turns.rollless_streak(c) if every else 0
+    if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)
+        text += (f"\n🎲 {streak} turnos de jogo seguidos sem dado, oráculo nem ⚖️: cena com resistência ou incerteza pede check "
+                 f"(--vs quem resiste); o que a ficha passa sem dado mostra a ⚖️ do scale (rules/checks.json#roll_streak)")
     from .memory import fixed_lines, npc_lines, place_lines
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
@@ -109,7 +116,7 @@ def cmd_turn_new(args) -> int:
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
-                             "npcs": npcs, "place": place, "rewards_due": due}, text)
+                             "npcs": npcs, "place": place, "rewards_due": due, "roll_streak": streak}, text)
 
 
 def cmd_turn_add(args) -> int:

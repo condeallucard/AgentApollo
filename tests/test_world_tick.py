@@ -517,15 +517,19 @@ class SceneLocationTest(SandboxCase):
         self.play(state_changes=[op("gm", "set", f"entities/characters/{PC}.json", "location", "loc_asura")])
         self.assertEqual(self.mismatched(), [])
 
-    def test_patron_is_not_moved(self):
-        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "location", "loc_asura")],
-                  scene={"location": "loc_vila", "present": [PC, "npc_bruno"]})
-        self.assertEqual(len(self.mismatched()), 1)
+    def test_npc_follows_the_scene_and_the_patron_is_not_moved(self):
+        """Era só aviso para o NPC também; desde a decisão do autor de 2026-10-26 (achado do Grok Bot, dante T000192: Ivo no
+        jantar do Solar com a ficha em Wishiru) o apply põe o NPC presente no lugar da cena. O patrono fica onde está."""
+        away = op("gm", "set", "entities/characters/npc_bruno.json", "location", "loc_asura")
+        self.play(state_changes=[away], scene={"location": "loc_vila", "present": [PC, "npc_bruno"]})
+        self.assertEqual((self.char("npc_bruno")["location"], self.mismatched()), ("loc_vila", []))
         meta = self.c.path("campaign.json")
         data = json.loads(meta.read_text(encoding="utf-8"))
         data.setdefault("config", {})["patron"] = {"id": "npc_bruno", "presence": "presente"}  # só o id importa aqui
         meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        self.assertEqual(self.mismatched(), [])
+        self.reopen()  # o config escrito à mão: o self.c guardava o campaign.json de antes
+        self.play(state_changes=[away])
+        self.assertEqual((self.char("npc_bruno")["location"], self.mismatched()), ("loc_asura", []))
 
 
 class ScheduledHourTest(SandboxCase):
