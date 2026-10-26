@@ -34,7 +34,7 @@ outro lado?** (`rules/checks.json#forms`).
 |---|---|---|
 | **Mundo** | ninguém resiste: decifrar, escalar, segurar a abóbada, fechadura, rio, pista sem autor | `--dc mundo:<rank>` (a tabela de ameaça pelo rank do **obstáculo**; `threat:` é o mesmo número) |
 | **Pessoa** | alguém resiste sem fazer a mesma coisa: vigia, ouve a mentira, aguenta a ameaça, guarda o bolso | `--dc vs:<quem>`, a **passiva de quem resiste**: ficha `vs:<id>` (o engine calcula; perícia **social**: o CAR dele, ou o CON contra Enganação, + o ofício; rank de arte não conta); extra sem ficha `vs:<categoria>` (comum 9, profissional 13, elite_mortal 15, santo_mente_treinada 17, rei_entidade_menor 19); grupo `vs:a,b,comum`, a maior |
-| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só a lista de `#contests` (do SM: leitura_duelo, clash, contramagia, finta, desarme; de mesa: queda_de_braco, corrida, debate, jogo_de_estrategia; aparar é `attack --apara`) |
+| **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só os casos de `#contests` (aparar é `attack --apara`) |
 
 - **A tabela de ameaça mede monstro, não quem olha:** perícia de pessoa
   (Furtividade, Intuição, Persuasão, Intimidação, Enganação) com `mundo:`
@@ -135,7 +135,7 @@ escala contra o PC (Justiça Absoluta).
 | "a irmã está em casa?" | onde o NPC está, rotina fora de cena | oráculo |
 | "o dom deixa o PC falar na mente deles?" | poder que a ficha não tem | regra de mesa com o jogador ou marco, nunca dado |
 | "o PC chega antes do anoitecer?" | regra que calcula | `rules/travel.json`, relógio |
-| "há carvão no quarto?" | detalhe banal do lugar | o GM decide pelo óbvio, sem dado |
+| "há carvão no quarto?", "o guarda longe ouve?" | banal, ou a ficção já diz (distância, tom) | o GM decide pelo óbvio; na dúvida que pesa, `check` de quem ouve |
 
 - **NPC: fato ou escolha?** Onde ele está, a rotina e o que sabe ou viu são
   fato. Escolha que muda a cena ou o plano dele (ir junto, deixar o posto,

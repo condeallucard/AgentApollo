@@ -60,6 +60,15 @@ def with_menu(turn: dict) -> str | None:
     return text.rstrip() + "\n\n" + "\n".join(lines)
 
 
+def unseen_rolls(turn: dict) -> list:
+    """Rolagens do turno cujo total não aparece numa linha 🎲/🔮 da narração; o d100 do oráculo também é rolagem visível
+    (achado do Grok Bot, dante_silverhawk T000020)."""
+    rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
+    rolls += [{"id": o.get("log_id"), "total": o["roll"]} for o in turn.get("oracle", []) or [] if o.get("roll") is not None]
+    lines = [ln for ln in (turn.get("narrative") or "").splitlines() if "🎲" in ln or "🔮" in ln]
+    return [r.get("id") for r in rolls if not any(re.search(rf"(?<!\d){r['total']}(?!\d)", ln) for ln in lines)]
+
+
 def audit_turn(c: Campaign, turn: dict) -> dict:
     rules = c.universe.rules("narration")
     text = turn.get("narrative") or ""
@@ -79,11 +88,8 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'} (turno que emendou no "
                                             f"seguinte vai com menu null)")
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
-    # o d100 do oráculo também é rolagem visível, na linha 🔮 (achado do Grok Bot, dante_silverhawk T000020)
-    rolls += [{"id": o.get("log_id"), "total": o["roll"]} for o in turn.get("oracle", []) or [] if o.get("roll") is not None]
-    if rolls:
-        roll_lines = [ln for ln in text.splitlines() if "🎲" in ln or "🔮" in ln]
-        unseen = [r.get("id") for r in rolls if not any(re.search(rf"(?<!\d){r['total']}(?!\d)", ln) for ln in roll_lines)]
+    if rolls or any(o.get("roll") is not None for o in turn.get("oracle", []) or []):
+        unseen = unseen_rolls(turn)
         prov = all("⚙️" in text for r in rolls if r.get("dc") is not None)
         add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem a linha 🎲/🔮 com o total (o 🔮 leva o d100): {unseen}" + ("" if prov else "; falta a linha ⚙️"))
     sourced = [r for r in turn.get("rolls", []) or [] if "derived" in r]  # registro anterior às formas não tem o campo
@@ -98,6 +104,11 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     narrator = "\n".join(_narration_only(ln) for ln in text.splitlines() if not re.match(r"\s*\d\.\s", ln))
     agency = [m.group(0) for p in rules["agency_patterns"]["patterns"] for m in re.finditer(p, narrator, re.I)]
     add("AGENCY", not agency, f"decide/sente pelo PC: {', '.join(agency[:3])}" if agency else "")
+    lang = (c.meta.get("config") or {}).get("language")
+    register = (rules.get("language_register") or {}).get(lang) if lang else None
+    if register:  # a deriva de língua (achado do Grok Bot, dante T000176–T000179: pt-BR virando português de Portugal)
+        drift = [m.group(0) for p in register.get("drift") or [] for m in re.finditer(p, text, re.I)]
+        add("LANGUAGE", not drift, f"fora do {lang}: {', '.join(drift[:4])} — {register.get('note')}" if drift else "")
     paras = _prose(text)
     if turn.get("relevant", True) and text:
         reg = register_of(turn, rules)

@@ -4,6 +4,22 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-25 · Grok Bot, dante_silverhawk T000162–T000188 (`origin/mestre-grokbot` até `91ea3e0`) · **19 achados**, em
+  `e8d0992` (registro `docs/research/grokbot_dante_t162_t188.md`; simulação `dev/playtest/leva41_sim.py`).
+  - **Rolagem sem a linha não sela** (decisão do autor; `ROLLS_UNSHOWN`): turno de jogo com rolagem ou d100 do oráculo
+    sem a linha 🎲/🔮 com o total (T000177; klein 11 de 179 turnos, dante 5 de 88).
+  - **Treino fora de cena** (decisão do autor): `--training "quem:arte"` no `travel` e no `time advance`, até 3 h por
+    dia inteiro (`progression.json#training_clock.offscreen_hours_per_day`; T000167).
+  - **Vestuário** em `economy.json#items`, faixa medieval (decisão do autor; T000188); **dinheiro sem lugar** é ficção
+    (decisão do autor; só `docs/state_format.md`).
+  - **`linhagem.py fragmento`** no branch do Grok (decisão do autor; T000186): o dom do Fragmento em três linhas.
+  - Sem decisão: 📜 regras de mesa e 🗣️ língua no 📌 do `turn new` e do recap, com o aviso `LANGUAGE` da deriva para o
+    PT-PT (T000176–T000181); decisão de NPC em cena conta como aparição (PATRON_SILENT, T000179); rótulo de hora velho
+    refeito pelo apply (TIME_LABEL_CLOCK, T000179/T000187); `know --label` e `npc --uses @<rótulo>` (T000176, T000188);
+    `event_amend` vazio recusa (T000182); `BAD_PIECE` sugere `--from` (T000186); `NPC_UNARMED` (T000173); ajuda do
+    `event` sobre quem chega no fim (T000168); "o guarda longe ouve?" na tabela do oráculo (T000179). Fora: recusa por
+    ator fora da cena (314/190 casos legítimos), `engine_flags` na TR, nota do ORACLE_IS_CHOICE (já coberta).
+
 - 2026-10-25 · Grok Bot, dante_silverhawk T000153–T000159 (`origin/mestre-grokbot` até `430bb27`) · **3 achados**, em
   `44ad335` (registro `docs/research/grokbot_dante_t153_t159.md`; simulação `dev/playtest/leva40_sim.py`).
   - **Errata do registro selado** (decisão do autor): no `meta.retcon`, `event_amend` com `turn` troca um trecho da

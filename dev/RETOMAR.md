@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md itens 40 e 41. Leva 40 feita (achados do Grok T000153–T000159 em 44ad335; registro no mestre-grokbot 4cb8001); o Grok já aplicou o recado dela (T000163). PRIMEIRO pergunte ao autor se colou o OOC da leva 40 no SESSÃO. Depois: a leva 41, os ~18 achados novos do Grok (origin/mestre-grokbot 91ea3e0, T000162–T000188; lista agrupada no item 41; git diff 4cb8001 91ea3e0 -- dev/achados_grokbot.md). Espera: recomendação 6 (narration --depth depois de ~20 turnos na klein), j3 (T07) e os 3 achados dele, F6, a aresta duplicada de dev/achados.md. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-26 02:23 UTC
+- **Próximo passo:** Leia dev/session-handoff.md item 41. Leva 41 feita (achados do Grok T000162–T000188 em e8d0992; registro e linhagem.py fragmento no mestre-grokbot aa7d4b1). PRIMEIRO pergunte ao autor se colou no Grok o recado da leva 41. O OOC das levas 40+41 para o SESSÃO está em dev/ooc-pendente.md: a klein parou no T000226 (o autor joga no Grok); pergunte quando ele voltar a ela. Depois: git fetch e os achados novos do Grok (git diff aa7d4b1 origin/mestre-grokbot -- dev/achados_grokbot.md). Espera: recomendação 6 (narration --depth depois de ~20 turnos na klein), j3 (T07) e os 3 achados dele, F6, a aresta duplicada de dev/achados.md. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-26 03:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

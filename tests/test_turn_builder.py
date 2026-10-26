@@ -661,3 +661,114 @@ class GrokT153T159Test(SandboxCase):
         apply_turn(self.reopen(), tid)
         with self.assertRaises(EngineError):
             turns.reset_turn(self.reopen(), tid)
+
+
+class GrokT162T188Test(SandboxCase):
+    """Achados do Grok Bot (dante_silverhawk T000162–T000188; registro em docs/research/grokbot_dante_t162_t188.md).
+    Decisões do autor (2026-10-25, pop-up): rolagem sem a linha não sela; treino fora de cena pelo --training do travel e do
+    time advance (teto rules/progression.json#training_clock.offscreen_hours_per_day)."""
+
+    strict_rolls = True
+
+    def test_roll_without_its_line_does_not_seal(self):
+        """T000177: o apply selou 3 oráculos sem a linha 🔮 (medido: klein 11 de 179 turnos, dante 5 de 88)."""
+        tid, _ = turns.new_turn(self.c, "pergunto ao Bruno", "social.talk")
+        with contextlib.redirect_stdout(io.StringIO()):
+            cli.main(["roll", "1d20", "--campaign", str(self.c.root), "--turn", tid])
+        total = self.reopen().load(f"turns/{tid}.json")["rolls"][0]["total"]
+        with self.assertRaises(ValidationFailed) as ctx:
+            turns.add_pieces(self.c, ["set narrative 'Bruno dá de ombros.'"])
+        self.assertIn("ROLLS_UNSHOWN", ctx.exception.report.codes())
+        turns.add_pieces(self.reopen(), [["set", "narrative", f"Bruno dá de ombros.\n🎲 1d20 = {total}"]])
+        apply_turn(self.reopen(), tid)
+        self.play(intent={"type": "meta.review"}, resolution="mesa", narrative="")  # mesa não narra dado
+
+    def test_empty_errata_list_is_refused(self):
+        """T000182: `set event_amend ''` selou o retcon sem a errata (o lote dela tinha caído antes)."""
+        for empty in ("", []):
+            self.assert_refused("SCHEMA", intent={"type": "meta.retcon"}, resolution="errata", event_amend=empty)
+
+    def test_know_label_is_cited_by_the_decision(self):
+        """T000176 e T000188: o @k<n> conta todos os know do turno; o @k6 num lote de 6 (do @k0 ao @k5) derrubou o lote."""
+        tid, _ = turns.new_turn(self.c, "conto ao Bruno", "social.talk")
+        res = turns.add_pieces(self.c, ['know npc_carla "Ana anda armada" --about pc_ana --source witnessed',
+                                        'know npc_bruno "Ana caça os lobos" --about pc_ana --source told --via pc_ana --label bruno1',
+                                        'npc npc_bruno "promete ajudar" --uses @bruno1'])
+        self.assertIn("@k1 @bruno1 npc_bruno «Ana caça os lobos»", res["refs"])
+        self.assertEqual(self.c.load(f"turns/{tid}.json")["npc_decisions"][0]["uses_knowledge"], ["@k1"])
+        for bad, why in (("npc npc_bruno 'x' --uses @carla1", "nenhum know --label carla1"),
+                         ("know npc_bruno 'y' --about pc_ana --source deduced --label bruno1", "rótulo único"),
+                         ("know npc_bruno 'y' --about pc_ana --source deduced --label k2", "rótulo único")):
+            with self.assertRaises(EngineError) as ctx:
+                turns.add_pieces(self.c, [bad])
+            self.assertIn(why, ctx.exception.message)
+        turns.add_pieces(self.c, ["set narrative 'Bruno aperta a mão dela.'"])
+        apply_turn(self.reopen(), tid)
+
+    def test_training_on_the_road_and_on_days_off(self):
+        """T000167: Otto e Mila treinavam na estrada e nos dias sem cena; o relógio só somava hora de cena e o GM inventava 3 h/dia."""
+        tid, _ = turns.new_turn(self.c, "vou à mata com Bruno", "travel.go")
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, ["travel loc_mata --party npc_bruno --days 2 --training npc_bruno:fogo --hours-per-day 4"])
+        self.assertIn("de 1 a 3", ctx.exception.message)
+        turns.add_pieces(self.c, ["travel loc_mata --party npc_bruno --days 2 --training npc_bruno:fogo,pc_ana:agua", "set narrative 'Estrada.'"])
+        apply_turn(self.reopen(), tid)
+        self.assertEqual((self.char("npc_bruno")["training"]["fogo"]["hours"], self.char()["training"]["agua"]["hours"]), (6, 6))
+        with self.assertRaises(EngineError):
+            turns.advance_time(self.reopen(), 300, training="npc_bruno:fogo")  # não vira um dia
+        turns.advance_time(self.reopen(), 5 * 1440, kind="time.rest", training="npc_bruno:fogo", hours_per_day=3)
+        self.assertEqual(self.char("npc_bruno")["training"]["fogo"]["hours"], 21)
+        self.assertIn("TRAINING_WEEK_DUE", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+
+    def test_npc_who_decides_in_scene_appears(self):
+        """T000179: Aden decidiu em 5 turnos (relato, aceita vigiar) e o PATRON_SILENT contava 9 sem ele."""
+        res = self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "Bruno aceita vigiar o vau", "uses_knowledge": []}], mentions=[])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["last_appearance_turn"], res["turn"])
+        self.play(scene={"present": [PC]}, resolution="Bruno sai")
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "Bruno dorme cedo em casa", "uses_knowledge": []}], mentions=[])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["last_appearance_turn"], res["turn"])  # fora da cena não aparece
+
+    def test_stale_scene_label_is_redone_from_the_clock(self):
+        """T000179 e T000187: 'Primavera 24, pôr do sol' ficou na cena até as 11:29 do dia 25; o TIME_LABEL_CLOCK acusava a
+        narração, que não tinha culpa."""
+        self.play(time={"advance_minutes": 600}, scene={"situation": "a praça vazia"})  # 8h → 18h, o rótulo 'manhã' ficou
+        c = self.reopen()
+        self.assertEqual(c.load("scene.json")["time_label"], f"anoitecer do dia {c.clock['day']}")
+        self.assertNotIn("TIME_LABEL_CLOCK", [w["code"] for w in validate_campaign(c).warnings])
+        self.play(scene={"time_label": "manhã"})  # o rótulo que o GM grava vale, e o aviso volta
+        self.assertIn("TIME_LABEL_CLOCK", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+
+    def test_language_and_table_rules_reach_every_turn(self):
+        """T000176–T000179: a voz solene puxou o pt-BR para o português de Portugal; T000181: o GM negou a Fala do Rei (TR0002),
+        que mora em world/table_rules.json, e o turn new não a mostrava."""
+        from engine.narration import audit_turn
+        from support import op
+
+        tr = {"id": "TR0001", "name": "Fala do Rei (regra de mesa, só esta campanha)", "scope": "mundo", "text": "Ana fala na mente."}
+        self.play(intent={"type": "meta.config"}, config={"language": "pt-BR"}, resolution="mesa",
+                  state_changes=[op("gm", "set", "world/table_rules.json", "rules", [tr])])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["turn", "new", str(self.c.root), "--input", "olho o rio", "--type", "explore.look"])
+        self.assertIn("📜 Regras de mesa", out.getvalue())
+        self.assertIn("TR0001 Fala do Rei\n", out.getvalue() + "\n")
+        self.assertIn("🗣️ pt-BR", out.getvalue())
+
+        def lang(text):
+            return next((ch for ch in audit_turn(self.reopen(), {"narrative": text})["checks"] if ch["code"] == "LANGUAGE"), None)
+        self.assertFalse(lang("Ele estava a olhar o rio húmido; vós sabeis.")["ok"])
+        self.assertTrue(lang("Ele estava olhando o rio úmido. — Vossa Senhoria manda, pois não?")["ok"])
+
+    def test_swordsman_in_scene_without_a_weapon_warns(self):
+        """T000173: Mila, Hugo e Otto com espada na ficha e inventário vazio; o attack recusou e o GM usou desarmado."""
+        from support import ARMS, create, op
+
+        def warned():
+            return [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "NPC_UNARMED"]
+        self.assertEqual(warned(), [])  # Carla leva a espada
+        eva = character("npc_eva", name="Eva", location="loc_vila", sword_rank="avancado")
+        self.play(state_changes=[create("rules", "entities/characters/npc_eva.json", eva)], scene={"present": [PC, "npc_eva"]},
+                  mentions=[PC, "npc_eva"])
+        self.assertEqual([m[:40] for m in warned()], ["npc_eva está em cena com espada avancado"])
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_eva.json", "inventory", {"carried": [ARMS[0]], "equipped": {}})])
+        self.assertEqual(warned(), [])

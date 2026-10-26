@@ -710,13 +710,23 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
             rep.warn("NPC_NO_TOPICS", f"{who} está em cena com profile.unique e sem 2–3 profile.topics (assuntos que a pessoa "
                                       f"puxa sozinha: ofício, opinião, preocupação; policies/gm_conduct.md, 'Marca, não bordão')",
                      "scene.json")
+        sword = (ch.get("abilities") or {}).get("sword")
+        inv = ch.get("inventory") if isinstance(ch.get("inventory"), dict) else {}
+        if (ch.get("kind") == "npc" and isinstance(sword, dict) and sword.get("rank")
+                and not any(isinstance(i, dict) and i.get("weapon") for i in inv.get("carried") or [])
+                and not any(R.trait_mechanics(c.universe, t).get("conjured_weapon") for t in (ch.get("abilities") or {}).get("traits") or []
+                            if isinstance(t, dict))):
+            # a ficha nasceu sem a arma e o attack recusa (achado do Grok Bot, dante T000173: Mila, Hugo e Otto; klein 5 espadachins)
+            rep.warn("NPC_UNARMED", f"{who} está em cena com espada {sword['rank']} e nenhuma arma no inventário: o attack recusaria "
+                                    f"(WEAPON_NOT_CARRIED); grave a que ele tem (item com \"weapon\" em inventory.carried; espada de "
+                                    f"treino = improvisada com --nonlethal)", "scene.json")
         if ch.get("stub"):
             rep.error("STUB_IN_SCENE", f"{who} entra em cena ainda como esboço: complete a ficha (aparência, atributos, "
                                        f"'stub' fora) no mesmo turno da primeira aparição (SM §6)", "scene.json")
     off = cal_mod.label_mismatch(c.universe.calendar(), scene.get("time_label") or "", c.clock)
     if off:
         rep.warn("TIME_LABEL_CLOCK", f"a cena diz uma hora e o relógio outra ({off}): avance o relógio com 'time' no turno "
-                                     f"que consumiu as horas (persistir antes de narrar)", "scene.json")
+                                     f"que consumiu as horas (persistir antes de narrar); rótulo velho, o próximo apply o refaz pelo relógio", "scene.json")
     menu = scene.get("pending_menu")
     if menu and len(menu.get("options", [])) != 5:
         rep.warn("MENU_SHAPE", "menu deveria ter 5 opções + a livre (SM §38)", "scene.json")

@@ -24,6 +24,7 @@ from .sm_rules import check_rewards
 from .magic import check_casts
 from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
 from .memory import shown_memories
+from .narration import unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
@@ -120,6 +121,13 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
             and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
         rep.error("NARRATIVE_MISSING", "turno de jogo sem a narração que o jogador lê: set narrative --from <arquivo> (o texto inteiro, "
                                        "com 🎲/⚙️ e o menu) antes do apply; se o lote do `turn add` foi recusado, monte de novo")
+    # o dado nunca sai da imaginação e o jogador o vê no ponto da história: rolagem sem a linha não sela (decisão do autor,
+    # 2026-10-25; achado do Grok Bot, dante T000177: 3 oráculos sem 🔮; medido klein 11 de 179 turnos, dante 5 de 88)
+    if relevant and turn.get("narrative") and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
+        unseen = unseen_rolls(turn)
+        if unseen:
+            rep.error("ROLLS_UNSHOWN", f"rolagem sem a linha 🎲/🔮 com o total na narração: {', '.join(map(str, unseen))} (o 🔮 leva o "
+                                       f"d100); ponha a linha no ponto da história com set narrative antes do apply")
 
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
@@ -167,8 +175,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
-    _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
-    stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {})]
+    relabeled = _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
+    stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
     if end_abs > start_abs and relevant and stale:  # a retomada lê a cena (achado do Grok Bot, dante T000120: 'noite do dia 13' por dias)
         rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
                                 f"(o recap e a retomada partem dela)")
@@ -1764,6 +1772,10 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
     """Evento aplicado só se corrige por /retcon aprovado (AGENTS.md §4): o campo recebe o valor novo e o antigo fica em
     ``amended``, como a nota do memory.amend (achado do Grok Bot, dante T000112: o public_summary "true" do E000180 não
     tinha caminho; o events/ é do engine). Com ``turn`` em vez de ``event``, é a errata do registro selado (_amend_turn)."""
+    if "event_amend" in turn and not (isinstance(turn["event_amend"], list) and turn["event_amend"]):
+        # achado do Grok Bot, dante T000182: `set event_amend ''` selou o retcon sem a errata, que o lote anterior tinha perdido
+        rep.error("SCHEMA", "event_amend vazio não corrige nada: uma lista de erratas (confira o lote que a montou)")
+        return
     for i, a in enumerate(turn.get("event_amend") or []):
         where = f"event_amend[{i}]"
         if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
@@ -1786,12 +1798,18 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         c.stage(rel, data)
 
 
-def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
+def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> bool:
     scene = c.load_copy("scene.json", DEFAULT_SCENE)
     upd = turn.get("scene") or {}
     for key in ("location", "time_label", "present", "situation", "recent", "last_image", "pending_question"):
         if key in upd:
             scene[key] = upd[key]
+    cal, relabeled = c.universe.calendar(), False
+    if "time_label" not in upd and cal_mod.label_mismatch(cal, scene.get("time_label") or "", c.clock):
+        # o rótulo velho mentia ao recap e acendia o TIME_LABEL_CLOCK (achado do Grok Bot, dante T000179/T000187: 'pôr do sol'
+        # do dia 24 às 11:29 do dia 25): o engine o refaz pelo relógio; o rótulo que o GM grava continua valendo
+        scene["time_label"] = f"{cal_mod.period_of(cal, c.clock)} do dia {c.clock['day']}"
+        relabeled = True
     if "recent" not in upd and relevant:  # turno de mesa (retcon, config) não vira lembrança de cena
         line = (turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
         if line:
@@ -1803,6 +1821,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> None:
         scene["pending_menu"] = None
     scene["updated_turn"] = turn["turn"]
     c.stage("scene.json", scene)
+    return relabeled
 
 
 def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list[dict]) -> list[str]:
@@ -2048,6 +2067,9 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     # quem age ou vê em cena apareceu, com ou sem `set mentions` (achado do Grok Bot, dante T000113: a bênção de Aden não contou)
     acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])
              if c.exists(f"agent_state/{w}.json")]
+    # quem decide em cena também (achado do Grok Bot, dante T000179: Aden decidiu em 5 turnos e o PATRON_SILENT contava 9 sem ele)
+    here = c.load("scene.json", {}).get("present") or []  # a cena do fim do turno (o _apply_scene já rodou)
+    acted += [d.get("npc") for d in turn.get("npc_decisions") or [] if d.get("npc") in here and c.exists(f"agent_state/{d.get('npc')}.json")]
     for m in dict.fromkeys(list(turn.get("mentions", []) or []) + acted):
         if not c.entity_exists(m):
             rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
