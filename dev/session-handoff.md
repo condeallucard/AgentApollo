@@ -422,6 +422,18 @@
    Fora: detector de título (1 em 148), `turn preview`, recusa de duplicata (dante 4+6, klein 1+4 legítimas). Simulação
    `dev/playtest/leva40_sim.py` (achou o `«»` da retirada no `turn add`; corrigido). Recado ao Grok e OOC do SESSÃO no chat
    (perguntar se colaram). Espera: recomendação 6, j3 (T07) e os 3 achados dele, F6, a aresta duplicada de `dev/achados.md`.
+41. **Achados novos do Grok, chegados no fechamento da leva 40 (ainda não feitos):** `origin/mestre-grokbot` em `91ea3e0`
+   (`git diff 4cb8001 91ea3e0 -- dev/achados_grokbot.md`; a dante foi até o T000188). O Grok já aplicou o recado da 40
+   (T000163: as erratas e o 📌 do herdeiro). Itens, agrupados: **treino** que a viagem e os dias sem cena não somam (T000167);
+   **saber** dado a quem está em `--actors` mas fora da cena (T000168); **inventário** vazio de NPC com espada, `attack`
+   recusa (T000173); **narração**: ROLLS/🔮 só avisa e o turno sela (T000177), deriva para o PT-PT com `language: pt-BR`
+   (T000176–T000179), `TIME_LABEL_CLOCK` falso positivo com hora citada (T000179, T000187); **montador**: `@kN` conta todos os
+   `know` do lote (T000176, T000188: pede rótulo), `set event_amend ''` aceito vazio (T000182), aspas no `op` sem sugerir
+   `--from` (T000186), pedaço `gift fragment` (T000186); **patrono**: `PATRON_SILENT` sem contar `npc`/`know` do Aden (T000179);
+   **regra de mesa** esquecida pelo GM (TR0002, T000181) e que não alcança o motor (TR0004 × `JEALOUSY_UNPLAYED`, T000187);
+   **oráculo**: caminho barato para "alguém longe ouve?" (T000179); **economia**: sem preço de roupa, dinheiro sem lugar
+   (T000188). Só registro: ORACLE_IS_CHOICE certo; ciúme no T000185 foi erro do GM. **Próximo passo:** ler a lista inteira,
+   medir cada um no histórico, e seguir o fluxo (micro e macro, pesquisa, decisões pelo pop-up, simulação jogada).
 19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
    `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
    recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
