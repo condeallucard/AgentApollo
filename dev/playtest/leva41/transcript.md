@@ -32,8 +32,9 @@ Primavera 24, pôr do sol  ·  relógio: dia 25, 11:49
 ### oráculo (onde está o NPC é fato do mundo)
 
 ```
-🔮 Oráculo (improvavel, 30%): Hugo e Clara já voltaram da vila para o Solar? → d100 = 42 → NÃO
+🔮 Oráculo (improvavel, 30%): Hugo e Clara já voltaram da vila para o Solar? → d100 = 29 → SIM, mas
 ⚙️ faixa improvavel: saíram depois do desjejum para um passeio pago; é quase meio-dia
+   (SIM, mas: sim, com um custo, um limite ou uma complicação que já cabe no estado)
 🧵 Dois herdeiros e um terceiro filho
 ```
 
@@ -90,9 +91,9 @@ Dante não se mexeu do lugar. Deixou a pergunta dela assentar na sala inteira, e
 
 Greta ficou olhando para ele como quem mede um poço antes de descer. O medo continuava ali, por baixo do queixo erguido; não foi embora. Só mudou de lugar.
 
-🔮 Oráculo (improvável): Hugo e Clara já voltaram da vila? → d100 = 42 → NÃO
+🔮 Oráculo (improvável): Hugo e Clara já voltaram da vila? → d100 = 29 → SIM, mas
 
-Pela janela estreita, o pátio lá embaixo seguia vazio; Hugo e a moça Goldhart ainda estavam na vila. Greta virou o rosto para a janela, só um instante, e voltou.
+Lá embaixo, no pátio, ouviu-se o casco de um cavalo na pedra e a risada de Clara subindo pela torre. E logo os passos de Hugo na escada da torre, de dois em dois degraus, chamando pela mãe. Greta virou o rosto para a janela, só um instante, e voltou.
 
 — Dói? — perguntou. E logo, antes que ele respondesse: — Ele escolheu? De olhos abertos?
 

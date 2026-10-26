@@ -4,7 +4,7 @@ o know --label, a decisão de Aden contando como aparição, o Fragmento pelo li
 NPC_UNARMED. O Dev é o GM pelos mesmos comandos do Grok (turn new → turn add → apply).
 
 Rodar: python dev/playtest/leva41_sim.py   → transcript em dev/playtest/leva41/transcript.md (o workspace real não é tocado)
-O linhagem.py com o fragmento vem do branch mestre-grokbot (ou de LINHAGEM=<arquivo>, antes do push).
+A dante vem do 91ea3e0 (T000188) e o linhagem.py do aa7d4b1 (branch mestre-grokbot).
 """
 from __future__ import annotations
 
@@ -22,10 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from driver import REPO, sandbox  # noqa: E402
 
 root = sandbox("leva41")
-tar = subprocess.run(["git", "archive", "origin/mestre-grokbot", "campaigns/dante_silverhawk"], cwd=REPO, capture_output=True, check=True).stdout
+# a dante como estava no T000188 (91ea3e0) e o linhagem.py com o fragmento (aa7d4b1): o Grok segue jogando no branch
+tar = subprocess.run(["git", "archive", "91ea3e0", "campaigns/dante_silverhawk"], cwd=REPO, capture_output=True, check=True).stdout
 tarfile.open(fileobj=io.BytesIO(tar)).extractall(root)
-if os.environ.get("LINHAGEM"):
-    (root / "campaigns/dante_silverhawk/gm/tools/linhagem.py").write_bytes(Path(os.environ["LINHAGEM"]).read_bytes())
+(root / "campaigns/dante_silverhawk/gm/tools/linhagem.py").write_bytes(subprocess.run(
+    ["git", "show", "aa7d4b1:campaigns/dante_silverhawk/gm/tools/linhagem.py"], cwd=REPO, capture_output=True, check=True).stdout)
 OUT = REPO / "dev" / "playtest" / "leva41"
 OUT.mkdir(exist_ok=True)
 LOG: list[str] = []
