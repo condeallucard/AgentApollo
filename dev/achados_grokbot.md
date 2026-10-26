@@ -17,6 +17,8 @@
 
 ### 2026-10-26 · dante_silverhawk T000174–T000194 (mesa t218–t222)
 
+**Decisões do Daniel (t224, pop-up do Claude):** 1 regra + iniciativa (sem detector); 3 só o DNA (`memory/narration_dna.md` impresso pelo recap; o Grok junta o estilo_mesa nele); 4 contador a cada 6 turnos sem rolagem; 5 o apply move a ficha do NPC posto em cena. Os outros seguem a recomendação.
+
 1. **Ordem do PC que vira só saber, nunca objetivo** (T000176 → T000192). A missão de recrutar (K1362) ficou no `knowledge` de Otto, Mila e Hugo, sem `agent_state.goals`, e por 16 turnos nenhum deles agiu, porque NPC só age pelo que quer. Conserto manual: G2 nos três (T000192) e G3 do portão em Otto e Mila (T000195).
    **Recomendação:** em `engine/turns.py` (montador do `turn add`), avisar `ORDER_NOT_GOAL` quando um `know` com `--source told` ou Fala do Rei, vindo de `pc_*`, tiver verbo de ordem (achar, levar, vigiar, não abrir…) e o NPC não ganhar `op append agent_state/<npc> goals` no mesmo lote. Também uma linha em `.agents/skills/rpg-npc-act` dizendo "ordem do PC = objetivo".
 
