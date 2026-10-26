@@ -11,22 +11,21 @@
   "plan": null,
   "intentions": [
     "Ouvir Hugo antes de decidir",
-    "Saber se Isolde entrou",
-    "Saber se continua sendo ela se entrar",
-    "Saber o que Edric sabe"
+    "Perguntar a Edric por que negou e por que a deixou de fora",
+    "Decidir se entra"
   ],
-  "mood": "abalada, fazendo contas",
+  "mood": "abalada, amolecendo",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000189",
-    "decision": "Senta-se pela primeira vez diante de Dante; admite que talvez seja vilã por ter perdido; pergunta Rei de quê e de quem, se Isolde entrou (vestido branco, medo perdido numa noite), e se entrar o que vira, se continua sendo ela, mãe de Hugo e mulher de Edric, e se Edric sabe",
+    "turn": "T000190",
+    "decision": "Ouve, interrompe e discute: diz que sabia de Isolde; fere-se ao saber que Edric sabia e a deixou de fora, guarda a pergunta para ele; chama o pertencer de coleira e cede; admite que Hugo dorme desde Wishiru; ao ouvir Hugo bater, olha para Dante pedindo licença para abrir",
     "uses_knowledge": [
-      "K1320",
-      "K1448",
+      "K1462",
+      "K1314",
       "K1437",
-      "K1455"
+      "K1423"
     ]
   },
   "reflections": [
@@ -39,7 +38,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000189",
+  "last_appearance_turn": "T000190",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

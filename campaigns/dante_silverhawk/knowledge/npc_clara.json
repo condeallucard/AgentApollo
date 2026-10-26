@@ -2154,6 +2154,47 @@
         "day": 162024,
         "turn": "T000189"
       }
+    },
+    {
+      "belief": "Na sala de costura Dante diz a Greta que é o Rei dos Brancos, que Isolde entrou, que Edric sabe e negou, e que ninguém vira dele; Greta discute, fere-se por Edric a ter deixado de fora, admite que Hugo dorme desde Wishiru; Hugo chega a galope da vila e bate à porta",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000264",
+      "confidence": "high",
+      "id": "K1461",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000190"
+      }
+    },
+    {
+      "belief": "Na volta da vila, a cavalo, perguntei a Hugo se ele se arrependia do que tinha feito; ele respondeu 'nenhum dia' sem virar a cabeça",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hugo",
+      "id": "K1463",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000190"
+      }
     }
   ]
 }

@@ -10,18 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Voltar com Clara antes do jantar",
-    "Contar à mãe o que o Rei permitir"
+    "Contar à mãe o que o Rei permitir",
+    "Ficar ao lado do Rei"
   ],
   "mood": "firme, apreensivo",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000189",
-    "decision": "Sente a ordem do Rei pelo sangue, devolve um sim firme com aperto, e diz a Clara que precisam voltar mais cedo",
+    "turn": "T000190",
+    "decision": "Volta a galope da vila, deixa Clara no pátio e bate à porta da mãe",
     "uses_knowledge": [
-      "K1456"
+      "K1464"
     ]
   },
   "reflections": [
@@ -43,7 +43,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000189",
+  "last_appearance_turn": "T000190",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

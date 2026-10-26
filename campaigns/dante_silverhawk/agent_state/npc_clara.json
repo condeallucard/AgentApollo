@@ -16,18 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Perguntar a Hugo no caminho de volta se ele se arrepende do processo",
-    "Saber o que fez Hugo parar no meio da frase"
+    "Saber quem é o terceiro filho por trás do rosto bonito",
+    "Saber o que Hugo fez e não se arrepende"
   ],
-  "mood": "desconfiada, curiosa",
+  "mood": "pensativa",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000189",
-    "decision": "Repara na mudança de Hugo, olha para ele um segundo a mais e paga a fita",
+    "turn": "T000190",
+    "decision": "Na estrada pergunta a Hugo se ele se arrepende; ouve 'nenhum dia' e não insiste; fica no pátio",
     "uses_knowledge": [
-      "K1457"
+      "K1463"
     ]
   },
   "reflections": [
@@ -57,6 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000189",
+  "last_appearance_turn": "T000190",
   "static_decisions": 0
 }

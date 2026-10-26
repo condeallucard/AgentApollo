@@ -1,30 +1,31 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "Primavera 24, pôr do sol",
+  "time_label": "meio-dia do dia 25",
   "present": [
     "pc_dante",
-    "npc_greta"
+    "npc_greta",
+    "npc_hugo"
   ],
-  "situation": "Sala de costura de Greta, meio-dia do dia 25: Greta sentada, Dante de pé esperando; ela pergunta Rei de quê e de quem, se Isolde entrou, o que vira se entrar e se Edric sabe; Hugo volta da vila com Clara antes do jantar; a oferta a Greta é única e vale até ela ouvir Hugo",
+  "situation": "Sala de costura de Greta, começo da tarde do dia 25: Hugo bate à porta trancada; Greta, de pé, olha para Dante pedindo licença para abrir; a oferta única de Dante vale até ela ouvir Hugo; Clara ficou no pátio",
   "recent": [
-    "Dante oferece o braço a Isolde e caminha com ela ao jardim; diz que ela pode perguntar e que, se não puder responder, dirá que não pode, sem mentir",
     "Dante agradece a Isolde e diz que falará com a viscondessa antes que ela escolha; responde que ainda vê quem o guarda; convida a mãe a entrar e virar alguém dos brancos; com o consentimento dela, dá-lhe o Fragmento pelo sangue, isenta do Auswählen (TR0003)",
     "Dante diz à mãe que ela acertou; pelo sangue manda Hugo ficar por perto (Greta foi ao quarto de Isolde) e tranquiliza Isolde (ela ainda vai sonhar para entender); vai ao desjejum. Regra de mesa TR0004: sem ciúme entre as mulheres de Dante",
     "Dante manda Hugo pegar dinheiro dele com Otto e levar Clara para conhecer a vila, comprando o que quiser; manda pedir às costureiras um vestido branco para Isolde (via Otto ou Mila); segue Greta à sala de costura",
-    "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali"
+    "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali",
+    "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo"
   ],
-  "last_image": "Greta sentada na cadeira de espaldar alto, a mão trêmula no braço da cadeira, o sino da capela batendo meio-dia",
+  "last_image": "Greta de pé entre a tranca e Dante, pedindo licença com os olhos",
   "pending_menu": {
     "options": [
-      "— Rei dos brancos. De quem escolhe entrar. A Isolde entrou, sim, por vontade dela. E a senhora continua sendo a senhora, só que mais.",
-      "— A Isolde é dela para contar, não minha. Pergunte a ela. O que importa agora é a senhora.",
-      "— O Edric sabe o que viu, e o que viu foi o bastante. O resto ele não precisa ouvir de mim; se a senhora entrar, decide o que contar a ele.",
-      "— Ninguém vira meu. Quem entra continua sendo quem é, só que nunca mais sozinho. Pergunte ao Hugo se ele deixou de ser seu filho.",
-      "Não responder mais nada: — As outras respostas são do Hugo. — e esperar em silêncio à janela pela volta dele."
+      "Acenar que sim e dar um passo para trás: — A porta é sua, viscondessa. E a verdade dele é dele.",
+      "Abrir a porta você mesmo e, pelo sangue, a Hugo: *Pode contar tudo à tua mãe. Tudo.*",
+      "Pelo sangue, a Hugo: *Conta o que viveu, não o que eu sou.* Depois deixar Greta abrir.",
+      "— Abra. Eu fico. Se ela perguntar algo que só eu posso responder, eu respondo.",
+      "Abrir e sair da sala: deixar mãe e filho a sós e esperar no corredor."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000189"
+    "served_turn": "T000190"
   },
   "pending_question": null,
-  "updated_turn": "T000189"
+  "updated_turn": "T000190"
 }

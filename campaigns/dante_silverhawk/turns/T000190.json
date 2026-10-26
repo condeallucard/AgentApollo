@@ -2,8 +2,8 @@
   "turn": "T000190",
   "session": "S0005",
   "base_revision": 185,
-  "status": "proposed",
-  "applied": null,
+  "status": "applied",
+  "applied": "tool",
   "clock_before": {
     "absolute_day": 162024,
     "minute": 720
@@ -13,19 +13,143 @@
     "type": "social",
     "actor": "pc_dante",
     "targets": [],
-    "summary": ""
+    "summary": "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo"
   },
   "relevant": true,
   "consulted": [],
   "rolls": [],
   "oracle": [],
-  "resolution": "",
-  "npc_decisions": [],
+  "resolution": "Sem dado: conversa sem engano; Greta reage pelo que quer e lembra (Hugo, Isolde, a manhã do gabinete em que perguntou a Edric); Hugo cumpre a Fala do Rei; Clara pergunta pelo que quer",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve, interrompe e discute: diz que sabia de Isolde; fere-se ao saber que Edric sabia e a deixou de fora, guarda a pergunta para ele; chama o pertencer de coleira e cede; admite que Hugo dorme desde Wishiru; ao ouvir Hugo bater, olha para Dante pedindo licença para abrir",
+      "uses_knowledge": [
+        "K1462",
+        "K1314",
+        "K1437",
+        "K1423"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_hugo"
+      ],
+      "agent_state": {
+        "mood": "abalada, amolecendo",
+        "intentions": [
+          "Ouvir Hugo antes de decidir",
+          "Perguntar a Edric por que negou e por que a deixou de fora",
+          "Decidir se entra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Volta a galope da vila, deixa Clara no pátio e bate à porta da mãe",
+      "uses_knowledge": [
+        "K1464"
+      ],
+      "motive": [
+        "Ficar ao lado do Rei"
+      ],
+      "agent_state": {
+        "mood": "firme, apreensivo",
+        "intentions": [
+          "Contar à mãe o que o Rei permitir",
+          "Ficar ao lado do Rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Na estrada pergunta a Hugo se ele se arrepende; ouve 'nenhum dia' e não insiste; fica no pátio",
+      "uses_knowledge": [
+        "K1463"
+      ],
+      "motive": [
+        "Saber quem é o terceiro filho por trás do rosto bonito"
+      ],
+      "agent_state": {
+        "mood": "pensativa",
+        "intentions": [
+          "Saber quem é o terceiro filho por trás do rosto bonito",
+          "Saber o que Hugo fez e não se arrepende"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
   "state_changes": [],
-  "knowledge_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante me disse na sala de costura que é o Rei dos Brancos, de quem escolhe entrar; que Isolde entrou por vontade própria; que eu continuaria sendo eu, só que mais; que Edric sabe, que Dante não lhe ofereceu por respeito e Edric negou sem ele pedir; que ninguém vira dele, quem entra nunca mais fica sozinho; que Hugo continua meu filho e melhora treinando com ele, como Otto e Mila",
+        "about": [
+          "pc_dante",
+          "npc_isolde",
+          "npc_edric",
+          "npc_hugo",
+          "npc_otto",
+          "npc_mila"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Na volta da vila, a cavalo, perguntei a Hugo se ele se arrependia do que tinha feito; ele respondeu 'nenhum dia' sem virar a cabeça",
+        "about": [
+          "npc_hugo",
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Voltei da vila a galope por ordem do Rei, deixei Clara no pátio e bati à porta da sala de costura da minha mãe; na estrada Clara perguntou se eu me arrependia e respondi 'nenhum dia'",
+        "about": [
+          "npc_greta",
+          "npc_clara",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
   "facts": [],
   "rumors": [],
-  "events": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de costura Dante diz a Greta que é o Rei dos Brancos, que Isolde entrou, que Edric sabe e negou, e que ninguém vira dele; Greta discute, fere-se por Edric a ter deixado de fora, admite que Hugo dorme desde Wishiru; Hugo chega a galope da vila e bate à porta",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    }
+  ],
   "memory": {
     "episodic": "",
     "persistent": [],
@@ -34,11 +158,53 @@
     "chronicle": null
   },
   "time": {
-    "advance_minutes": 0
+    "advance_minutes": 40
   },
-  "scene": {},
-  "menu": null,
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_greta",
+      "npc_hugo"
+    ],
+    "situation": "Sala de costura de Greta, começo da tarde do dia 25: Hugo bate à porta trancada; Greta, de pé, olha para Dante pedindo licença para abrir; a oferta única de Dante vale até ela ouvir Hugo; Clara ficou no pátio",
+    "last_image": "Greta de pé entre a tranca e Dante, pedindo licença com os olhos"
+  },
+  "menu": {
+    "options": [
+      "Acenar que sim e dar um passo para trás: — A porta é sua, viscondessa. E a verdade dele é dele.",
+      "Abrir a porta você mesmo e, pelo sangue, a Hugo: *Pode contar tudo à tua mãe. Tudo.*",
+      "Pelo sangue, a Hugo: *Conta o que viveu, não o que eu sou.* Depois deixar Greta abrir.",
+      "— Abra. Eu fico. Se ela perguntar algo que só eu posso responder, eu respondo.",
+      "Abrir e sair da sala: deixar mãe e filho a sós e esperar no corredor."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
   "mentions": [],
   "content_flags": [],
-  "narrative": ""
+  "narrative": "— Rei dos Brancos — disse Dante. — De quem escolhe entrar.\n\nGreta não piscou.\n\n— Os brancos. O casaco, o escudeiro, a moça do Norte.\n\n— Esses mesmos.\n\n— E a Isolde?\n\n— Minha mãe entrou por vontade própria.\n\nA viscondessa soltou o ar pelo nariz, quase um riso, quase um soluço.\n\n— Eu sabia. Eu soube na hora em que ela puxou a cadeira do meu lado. — Olhou para as próprias mãos. — Dezoito anos ela baixou os olhos quando eu entrava numa sala. Hoje ela me deu bom-dia.\n\n— E a senhora continua sendo a senhora — disse Dante. — Só que mais.\n\n— Mais. — Greta repetiu a palavra devagar, desconfiada, como se ela pudesse morder. — E o Edric? Você vai me dizer que ele não sabe?\n\n— O Edric sabe.\n\nEla levantou a cabeça de uma vez.\n\n— Eu não ofereci a ele — continuou Dante, no mesmo tom. — Seria um desrespeito ao meu pai. Ele mesmo negou, sem eu pedir.\n\nO silêncio que veio foi diferente dos outros. Greta ficou olhando para a janela estreita, para a estrada do Sul lá embaixo, e Dante viu o maxilar dela trabalhar.\n\n— Ele sabia — disse ela, mais para si do que para ele. — Na manhã do gabinete, quando eu perguntei se ele sabia, ele me olhou e não disse nada. Vinte e seis anos e ele me deixou do lado de fora. — Virou-se para Dante. — E negou. Por quê? Por orgulho? Por medo?\n\nNão esperou a resposta. Balançou a cabeça como quem afasta uma mosca.\n\n— Não. Essa eu pergunto a ele. — Endireitou as costas na cadeira. — Agora me responde a outra. Se eu entrar, eu passo a ser sua?\n\n— Ninguém vira meu. Quem entra continua sendo quem é, só que nunca mais sozinho.\n\n— Isso é o que todo homem diz antes de pôr a coleira.\n\n— E é isso que aumenta a confiança e o bem-estar — disse Dante, sem se ofender. — Pertencer a uma coisa maior. Ninguém deixou de ser o que já é. Só melhorou.\n\nGreta riu, curto e seco.\n\n— Pertencer. Eu pertenço a esta casa há vinte e seis anos, Dante. Sei bem o que é pertencer a uma coisa maior. — Mas a voz já não tinha a mesma ponta. — E o meu filho? O Hugo também \"melhorou\"?\n\n— O Hugo não deixou de ser seu filho. Ele melhorou e continua melhorando. Treina comigo, que sou um professor para o nível dele, e se esforça. O Otto e a Mila também.\n\n— O cavalariço e a moça do Norte. — Ela fechou os olhos um instante. — Meu filho, primogênito do visconde, treinando na mesma fila que o cavalariço.\n\n— Na mesma fila — confirmou Dante. — E os três estão mais fortes do que estavam na primavera passada.\n\nGreta abriu os olhos. Ia dizer alguma coisa, e não disse. Olhou para o bastidor do falcão de prata, bordado pela metade, e passou o polegar no fio sem puxar.\n\n— Ele dorme — disse por fim, baixinho. — Desde os quinze anos o Hugo acordava no meio da noite e andava pelo corredor. Eu ouvia os passos. Desde Wishiru, não ouço mais.\n\nFoi então que bateram à porta.\n\nNão era batida de criada. Eram três pancadas firmes, de punho fechado. Do outro lado, a voz de Hugo, ainda sem fôlego da subida da torre:\n\n— Mãe. Sou eu.\n\nTinha voltado a galope. Clara tinha ficado no pátio com o cavalariço e uma fita azul na mão. Na estrada, ela perguntou a Hugo, de cavalo para cavalo, se ele se arrependia do que tinha feito, e ele respondeu \"nenhum dia\" sem virar a cabeça. Ela não insistiu.\n\nGreta se levantou. Olhou para a tranca, depois para Dante, e nos olhos dela havia uma pergunta que nunca tinha feito a ele: posso?\n\nPela primeira vez, a viscondessa estava pedindo licença ao filho da Isolde.\n\n1. Acenar que sim e dar um passo para trás: — A porta é sua, viscondessa. E a verdade dele é dele.\n2. Abrir a porta você mesmo e, pelo sangue, a Hugo: *Pode contar tudo à tua mãe. Tudo.*\n3. Pelo sangue, a Hugo: *Conta o que viveu, não o que eu sou.* Depois deixar Greta abrir.\n4. — Abra. Eu fico. Se ela perguntar algo que só eu posso responder, eu respondo.\n5. Abrir e sair da sala: deixar mãe e filho a sós e esperar no corredor.\n6. Outra ação (descreva)",
+  "revision_after": 186,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 760,
+    "label": "K450 Primavera 25, 12:40"
+  },
+  "assigned": {
+    "events": [
+      "E000264"
+    ],
+    "knowledge": [
+      "K1458",
+      "K1459",
+      "K1460",
+      "K1461",
+      "K1462",
+      "K1463",
+      "K1464"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T04:47:43+00:00",
+  "seal": "6c9e8a999621ae64dd1826ad15f337819c9f4802d6f12b24039b065ac5e7a39f"
 }
