@@ -10,3 +10,5 @@ Tudo que é preso a esta campanha e não é estado do engine mora aqui, nunca em
   As convenções de ficha que ele lê estão no topo do arquivo.
 
 O engine não lê nem valida esta pasta.
+
+- `estilo_mesa.md`: preferências e correções do Daniel para esta mesa. Ler em toda retomada, depois do RETOMAR.md.
