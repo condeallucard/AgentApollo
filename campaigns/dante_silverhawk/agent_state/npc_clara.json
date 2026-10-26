@@ -24,11 +24,10 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Aceita o adiamento e brinda: vai cobrar a resposta de Dante",
+    "turn": "T000199",
+    "decision": "Dá boa-noite e avisa baixo que amanhã pergunta de novo",
     "uses_knowledge": [
-      "K1516",
-      "K1498"
+      "K1381"
     ]
   },
   "reflections": [
@@ -58,6 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000195",
-  "static_decisions": 0
+  "last_appearance_turn": "T000199",
+  "static_decisions": 1
 }

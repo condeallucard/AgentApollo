@@ -24,11 +24,10 @@
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Brinca que Clara pechinchou a fita; quando ela conta da vila, cala e se ocupa do pão",
+    "turn": "T000199",
+    "decision": "Oferece o braço à mãe e guarda a porta do quarto por dentro",
     "uses_knowledge": [
-      "K1500",
-      "K1470"
+      "K1360"
     ]
   },
   "reflections": [
@@ -50,8 +49,8 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000195",
+  "last_appearance_turn": "T000199",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1
+  "static_decisions": 2
 }

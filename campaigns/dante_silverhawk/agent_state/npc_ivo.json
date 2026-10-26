@@ -19,11 +19,10 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Lê no rosto de Edric que a visita é esperada e séria e guarda a leitura sem dizer nada",
+    "turn": "T000199",
+    "decision": "Sente o olhar de Dante, baixa a cabeça cortês; guarda tudo para a carta ao castelão; segue Clara ao sair",
     "uses_knowledge": [
-      "K1519",
-      "K1499"
+      "K1125"
     ]
   },
   "reflections": [
@@ -43,6 +42,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000195",
-  "static_decisions": 0
+  "last_appearance_turn": "T000199",
+  "static_decisions": 1
 }

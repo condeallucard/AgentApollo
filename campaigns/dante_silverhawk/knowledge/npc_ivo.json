@@ -2077,6 +2077,65 @@
         "day": 162024,
         "turn": "T000195"
       }
+    },
+    {
+      "belief": "Dante lê Mestre Ivo de volta: Ivo guardou que Edric esperava a visita e que o herdeiro sabia antes; vai escrever ao castelão só o que viu",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000272",
+      "confidence": "high",
+      "id": "K1520",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000199"
+      }
+    },
+    {
+      "belief": "Fim do jantar: Dante dá boa-noite; Clara diz que pergunta de novo amanhã; Greta e Hugo sobem com ele; no pé da escada Greta chama Isolde, que vai; os quatro no quarto de Dante, porta fechada",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000273",
+      "confidence": "high",
+      "id": "K1525",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000199"
+      }
+    },
+    {
+      "belief": "Dante leu de volta o olhar dele à mesa, de frente e sem disfarçar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1533",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000199"
+      }
     }
   ]
 }

@@ -4925,6 +4925,58 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante lê Mestre Ivo de volta: Ivo guardou que Edric esperava a visita e que o herdeiro sabia antes; vai escrever ao castelão só o que viu",
+      "witnesses": [
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000272",
+      "turn": "T000199",
+      "day": 162024,
+      "minute": 1170,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Fim do jantar: Dante dá boa-noite; Clara diz que pergunta de novo amanhã; Greta e Hugo sobem com ele; no pé da escada Greta chama Isolde, que vai; os quatro no quarto de Dante, porta fechada",
+      "witnesses": [
+        "npc_edric",
+        "npc_clara",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000273",
+      "turn": "T000199",
+      "day": 162024,
+      "minute": 1170,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

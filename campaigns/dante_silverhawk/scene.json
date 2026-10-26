@@ -3,37 +3,31 @@
   "time_label": "anoitecer do dia 25",
   "present": [
     "pc_dante",
-    "npc_clara",
-    "npc_hugo",
     "npc_greta",
-    "npc_edric",
+    "npc_hugo",
     "npc_isolde",
-    "npc_leon",
-    "npc_ivo",
-    "npc_otto",
-    "npc_mila",
     "npc_aden"
   ],
-  "situation": "Fim do jantar do dia 25 no salão: Clara aceitou o adiamento e vai cobrar; Otto e Mila guardam a ordem do portão; Ivo leu que a visita de amanhã é séria; a seguir, Greta recebe o Fragmento no quarto de Dante com Hugo",
+  "situation": "Noite do dia 25, quarto de Dante: Greta pronta para o Fragmento, Hugo na porta, Isolde à janela, Aden no canto; Otto e Mila no salão",
   "recent": [
-    "Dante diz a Greta que ela é a vilã hoje, que ele é o Rei, sempre se conteve, pode acabar com a vila com um soco (lembrando que poupou Hugo no pátio), protege quem quer verdade, proteção, conhecimento e lealdade; oferece uma única vez que ela entre, depois de ouvir Hugo; não entrar também é escolha; pelo sangue manda Hugo voltar da vila antes do jantar; diz a Greta que Hugo mesmo conta à noite e espera ali",
     "Dante responde a Greta: Rei dos Brancos, de quem escolhe entrar; Isolde entrou por vontade própria; Greta continua ela, só que mais; Edric sabe, Dante não lhe ofereceu por respeito e ele mesmo negou sem Dante pedir; ninguém vira dele, quem entra continua quem é e nunca mais sozinho, pertencer a algo maior; Hugo não deixou de ser filho dela, melhora treinando com Dante, como Otto e Mila; Hugo chega logo",
     "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável",
     "Retcon aprovado (t222): retira K1461 de Clara (não estava na sala de costura, T000190); corrige 'sinto o Rei e os outros' para 'sinto o Rei' no T000191 (TR0005), no saber de Hugo e Greta e na narração",
-    "Jantar do dia 25: Dante adia a resposta a Clara com um brinde e promete que ela vai saber por ele; pela Fala do Rei manda Otto e Mila não abrirem o portão ao criado de Ansgar sem ele; avisa o pai da visita; Edric disfarça diante da mesa; Ivo lê que a visita é esperada e séria"
+    "Jantar do dia 25: Dante adia a resposta a Clara com um brinde e promete que ela vai saber por ele; pela Fala do Rei manda Otto e Mila não abrirem o portão ao criado de Ansgar sem ele; avisa o pai da visita; Edric disfarça diante da mesa; Ivo lê que a visita é esperada e séria",
+    "Dante lê Ivo de volta; dá boa-noite e sobe ao quarto com Greta e Hugo; Greta chama Isolde"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Levantar da mesa, dar boa-noite a todos e chamar Greta e Hugo ao quarto",
-      "Ler o Mestre Ivo de volta (Intuição): o que ele guardou do rosto do pai",
-      "Antes do quarto, uma palavra a sós com Clara na galeria",
-      "Pelo sangue, à Isolde: avisar que a Greta pode chamá-la esta noite",
-      "Passar pelo gabinete com o pai antes do quarto, para combinar a manhã do criado"
+      "Dar o Fragmento como deu ao Hugo: cortar o pulso dela e o próprio, e deixar uma gota do sangue do Rei passar em silêncio",
+      "Antes do sangue, deixar o Hugo contar à mãe o que sentiu na noite em que entrou",
+      "Antes do sangue, pedir à Isolde que diga à Greta o que ela vai sentir",
+      "Perguntar a Greta, olhando nos olhos dela, se é por Hugo ou por ela mesma que ela entra",
+      "Perguntar ao Aden, do canto, o que ele vê na mana da Greta agora"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000195"
+    "served_turn": "T000199"
   },
   "pending_question": null,
-  "updated_turn": "T000198"
+  "updated_turn": "T000199"
 }

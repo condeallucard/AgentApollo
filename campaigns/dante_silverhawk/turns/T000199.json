@@ -1,0 +1,232 @@
+{
+  "turn": "T000199",
+  "session": "S0005",
+  "base_revision": 194,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1140
+  },
+  "player_input": "Ler o Mestre Ivo de volta (Intuição): o que ele guardou do rosto do pai. Levantar da mesa, dar boa-noite a todos e chamar Greta e Hugo ao quarto. E talvez Isolde se ela chamar.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante lê Ivo de volta; dá boa-noite e sobe ao quarto com Greta e Hugo; Greta chama Isolde"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "ler o que Ivo guardou do rosto de Edric",
+      "attribute": "CON",
+      "dc": 11,
+      "dc_basis": "CD 11 = 10 + mod CAR de npc_ivo (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intuicao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Intuição → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 11 = 10 + mod CAR de npc_ivo (ficha) · faixa: CON 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Intuição de Dante contra a guarda de Ivo: feito casual por escala (CON 24 vs CD 11), sem dado; Greta decide chamar Isolde (já tinha ido ao quarto dela com medo e ela respondeu sem medo); Isolde aceita",
+  "npc_decisions": [
+    {
+      "npc": "npc_ivo",
+      "decision": "Sente o olhar de Dante, baixa a cabeça cortês; guarda tudo para a carta ao castelão; segue Clara ao sair",
+      "uses_knowledge": [
+        "K1125"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Dá boa-noite e avisa baixo que amanhã pergunta de novo",
+      "uses_knowledge": [
+        "K1381"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "No pé da escada chama Isolde para subir com ela",
+      "uses_knowledge": [
+        "K1482"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Aceita e sobe ao lado de Greta: ninguém devia fazer isso sozinha",
+      "uses_knowledge": [
+        "K1260"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Oferece o braço à mãe e guarda a porta do quarto por dentro",
+      "uses_knowledge": [
+        "K1360"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Mestre Ivo guardou do rosto de Edric que a visita era esperada e marcada, e que Dante sabia antes; vai pôr isso por escrito ao castelão, só o que viu",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Dante leu de volta o olhar dele à mesa, de frente e sem disfarçar",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante lê Mestre Ivo de volta: Ivo guardou que Edric esperava a visita e que o herdeiro sabia antes; vai escrever ao castelão só o que viu",
+      "witnesses": [
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Fim do jantar: Dante dá boa-noite; Clara diz que pergunta de novo amanhã; Greta e Hugo sobem com ele; no pé da escada Greta chama Isolde, que vai; os quatro no quarto de Dante, porta fechada",
+      "witnesses": [
+        "npc_edric",
+        "npc_clara",
+        "npc_leon",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_greta",
+      "npc_hugo",
+      "npc_isolde",
+      "npc_aden"
+    ],
+    "situation": "Noite do dia 25, quarto de Dante: Greta pronta para o Fragmento, Hugo na porta, Isolde à janela, Aden no canto; Otto e Mila no salão"
+  },
+  "menu": {
+    "options": [
+      "Dar o Fragmento como deu ao Hugo: cortar o pulso dela e o próprio, e deixar uma gota do sangue do Rei passar em silêncio",
+      "Antes do sangue, deixar o Hugo contar à mãe o que sentiu na noite em que entrou",
+      "Antes do sangue, pedir à Isolde que diga à Greta o que ela vai sentir",
+      "Perguntar a Greta, olhando nos olhos dela, se é por Hugo ou por ela mesma que ela entra",
+      "Perguntar ao Aden, do canto, o que ele vê na mana da Greta agora"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 25 · noite*\n\nAs peras cozidas chegaram em pratos de barro ainda quentes, e o salão ficou por um momento só no barulho das colheres. Dante não tocou na dele. Olhou para o velho atrás da cadeira de Clara do mesmo jeito que o velho tinha olhado para Edric, sem pressa e de frente, e deixou o Vislumbre fazer o resto.\n\n`🎲 Intuição de Dante: feito casual, sem dado (CON 24, sobre-humano, contra CD 11, a guarda de Mestre Ivo)`\n\nNão foi preciso esforço. Para Dante, Ivo era tão fácil de ler quanto um livro de contas aberto na mesa. O velho tinha guardado três coisas do rosto de Edric e as tinha posto em ordem, como faz quem passou a vida em academia. Primeiro, o *eu sei* rápido demais, de quem já tinha a resposta pronta. Depois, o capitão do muro avisado antes do jantar, o que queria dizer que a visita tinha hora marcada. Por fim, a piada sobre pão no alforje, que tinha saído um tom mais leve do que deveria. Em cima das três vinha uma quarta, a única que de fato pesava para ele: o herdeiro sabia antes do pai abrir a boca.\n\nE Dante viu para onde aquilo ia. Não ia para a boca de Ivo, que continuava fechada, nem para o ouvido de Clara esta noite. Ia para o papel. O velho ia escrever ao castelão, e ia escrever só o que tinha visto, sem uma palavra a mais, porque era assim que ele servia. A linha nova da conta dele era o próprio Dante.\n\nIvo sentiu o olhar. Ergueu os olhos, encontrou os de Dante por meio segundo e baixou a cabeça um dedo, cortês e sem pressa, como um servo cumprimenta o filho da casa. Não piscou. Só as mãos, cruzadas à frente do casaco, se apertaram uma vez e se soltaram.\n\nJunto à lareira apagada, Aden inclinou a cabeça para o velho, de olhos fechados, as mangas vazias caídas ao lado do corpo. A voz chegou a Dante de lá, em três batidas:\n\n*Ele não mente no papel. Também não esquece nada. O castelão vai ler você.*\n\nDante se levantou.\n\nA mesa inteira sentiu, como sempre sentia. Uma criada que vinha com a jarra parou no meio do passo e quase derramou o vinho. Leon ergueu os olhos das contas. Dante deu boa-noite à mesa sem fazer disso uma cerimônia, primeiro à cabeceira e depois a cada lado, e a sala respondeu num murmúrio desencontrado de gente que não esperava o jantar acabar ali.\n\n— Boa noite, meu terceiro — disse Edric, e voltou à carne. Não olhou para a esposa.\n\nClara fez a pequena reverência de mesa, sem se levantar.\n\n— Boa noite, Dante. — E, mais baixo, só para ele: — Amanhã eu pergunto de novo.\n\nAtrás dela, Ivo já estava de pé, pronto para segui-la quando ela saísse, e não tirou os olhos do centro da mesa.\n\nDante passou pela cadeira de Greta e só olhou para ela. Bastou isso. Ela pousou o guardanapo dobrado ao lado do prato, alisou duas vezes uma ruga que não existia na saia e se levantou. Hugo largou o pão no meio da mordida e se levantou também, mais rápido do que precisava, empurrando a cadeira com um rangido que fez Leon fazer careta.\n\n— Mãe — disse Hugo, e ofereceu o braço.\n\nGreta aceitou. A mão dela estava fria e firme. No pé da escada, porém, ela parou e se virou para trás, para a mesa, onde Isolde ainda estava sentada com o cálice entre dois dedos.\n\nPor um instante ninguém disse nada. Greta tinha passado a tarde dizendo que ia pensar, e não era mulher de pedir nada a ninguém naquela casa, muito menos à outra.\n\n— Isolde. — A voz saiu mais baixa do que ela queria, e ela a corrigiu na segunda tentativa: — Você vem?\n\nIsolde pousou o cálice. Não sorriu, nem aquele meio sorriso de ironia que guardava para os jantares. Levantou-se, ajeitou a manga e atravessou o salão sem pressa, como se fosse a coisa mais natural do mundo ser chamada pela primeira esposa do marido para subir uma escada.\n\n— Vou — disse. E, ao passar por Greta, no tom mais leve que tinha: — Ninguém devia fazer isso sozinha. Eu fiz.\n\nGreta assentiu uma vez, seca, e as duas subiram lado a lado, com Hugo um degrau atrás, sem saber o que fazer com os braços.\n\nNa porta do salão, Otto e Mila não se mexeram, mas Dante sentiu os dois pelo sangue, cada um no seu canto da ligação, atentos. Ninguém ia passar pelo corredor de cima naquela noite sem que um deles soubesse.\n\nO quarto de Dante estava como sempre: a janela aberta para a escuridão das macieiras, a cama feita, o jarro de água na mesa, uma vela acesa que alguma criada tinha deixado. Hugo fechou a porta e encostou nela as costas, como quem guarda uma ponte. Isolde ficou perto da janela, de onde via todos. Greta ficou no meio do quarto, de pé, as mãos juntas à frente do corpo, e olhou para Dante.\n\nNão estava com medo da maneira que estivera de tarde. Estava com medo de outro jeito, o de quem já decidiu e só espera a dor ter forma.\n\nAden não tinha subido a escada, e mesmo assim estava ali, no canto entre o armário e a parede, o manto branco quieto, a cabeça inclinada para Greta. Perto da janela, Isolde virou o rosto um pouco para aquele canto, como sempre sabia onde ele estava, e voltou a olhar para a outra mulher.\n\nA vela estalou uma vez.\n\n1. Dar o Fragmento como deu ao Hugo: cortar o pulso dela e o próprio, e deixar uma gota do sangue do Rei passar em silêncio\n2. Antes do sangue, deixar o Hugo contar à mãe o que sentiu na noite em que entrou\n3. Antes do sangue, pedir à Isolde que diga à Greta o que ela vai sentir\n4. Perguntar a Greta, olhando nos olhos dela, se é por Hugo ou por ela mesma que ela entra\n5. Perguntar ao Aden, do canto, o que ele vê na mana da Greta agora\n6. Outra ação (descreva)",
+  "revision_after": 195,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1170,
+    "label": "K450 Primavera 25, 19:30"
+  },
+  "assigned": {
+    "events": [
+      "E000272",
+      "E000273"
+    ],
+    "knowledge": [
+      "K1520",
+      "K1521",
+      "K1522",
+      "K1523",
+      "K1524",
+      "K1525",
+      "K1526",
+      "K1527",
+      "K1528",
+      "K1529",
+      "K1530",
+      "K1531",
+      "K1532",
+      "K1533"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T18:03:38+00:00",
+  "seal": "ba16863580f24e4f5445bc7a752166f141a15e20be679b943e5fee7802dbb0f2"
+}
