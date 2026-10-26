@@ -7,6 +7,7 @@ O engine não importa nem chama este arquivo.
     python3 campaigns/dante_silverhawk/gm/tools/linhagem.py registro
     python3 campaigns/dante_silverhawk/gm/tools/linhagem.py auswahlen --alvos primarios|todos|id,id [--receptores id,id] [--reviver id,id]
                                                                       [--velhos id,id] [--nao-velhos id,id]
+    python3 campaigns/dante_silverhawk/gm/tools/linhagem.py fragmento <npc> --porque "<a linha do vínculo>" [--quando "na manhã do dia 25…"]
     python3 campaigns/dante_silverhawk/gm/tools/linhagem.py check
     python3 campaigns/dante_silverhawk/gm/tools/linhagem.py selftest
 
@@ -232,6 +233,47 @@ def auswahlen(m: Mesa, a) -> int:
     return 0
 
 
+def fragment_lines(pc: str, npc: str, model: dict, edge: int | None, tid: str, quando: str, porque: str) -> list[str]:
+    """As três linhas do dom do Fragmento (TR0001), copiadas do T000156/T000186 (achado do Grok Bot T000186; decisão do Daniel,
+    2026-10-25: no ajudante, não no engine): o traço do último portador como modelo, a reserva 5 no Dante, a linha do vínculo."""
+    trait = {k: v for k, v in model.items() if k not in ("stage", "stage_base")}
+    trait.update(id=LINE, source=f"dom:{pc}", sangue="Echt", granted_turn=tid)
+    head, sep, tail = str(model.get("effect") or "").partition(": Quincy Echt (TR0001).")
+    trait["effect"] = f"Fragmento da alma de Dante recebido pelo sangue{(' ' + quando) if quando else ''}: Quincy Echt (TR0001).{tail}" if sep \
+        else str(model.get("effect") or "")
+    why = "dom emprestado: Fragmento a " + npc + " (TR0001, reserva 5)"
+    lines = [f"op append {npc} abilities.traits {shlex.quote(json.dumps(trait, ensure_ascii=False))} --reason {shlex.quote(why)}",
+             f"op append {pc} stats.mana.reserved {shlex.quote(json.dumps({'to': npc, 'trait': LINE, 'amount': 5}))} --reason {shlex.quote(why)}"]
+    if edge is not None:
+        hist = {"turn": tid, "change": 0, "why": porque}
+        lines.append(f"op append relationships/{npc} edges[{edge}].history {shlex.quote(json.dumps(hist, ensure_ascii=False))} --reason registro")
+    return lines
+
+
+def fragmento(m: Mesa, a) -> int:
+    tid = next_turn_id(m.c)
+    npc = a.npc
+    if npc not in m.chars or npc == m.pc or m.chars[npc].get("status") == "dead":
+        print(f"❌ {npc}: NPC vivo com ficha")
+        return 1
+    if m.line(npc):
+        print(f"❌ {m.name(npc)} já tem {LINE} ({m.line(npc).get('source')})")
+        return 1
+    models = [m.line(cid) for cid in m.carriers() if (m.line(cid) or {}).get("source") == f"dom:{m.pc}"]
+    if not models:
+        print("❌ nenhum portador de fragmento para servir de modelo do traço")
+        return 1
+    rel = m.c.load(f"relationships/{npc}.json", {}) or {}
+    edge = next((i for i, e in enumerate(rel.get("edges") or []) if e.get("to") == m.pc), None)
+    lines = [f"# Fragmento a {m.name(npc)} — rascunho para `engine turn add` no {tid} (TR0001; nada foi gravado)",
+             *fragment_lines(m.pc, npc, models[-1], edge, tid, a.quando or "", a.porque),
+             f"# falta a decisão dela/dele: npc {npc} \"…\" --consent (TR0001: adulto que consente; a escolha é do NPC)"]
+    print("\n".join(lines))
+    if edge is None:
+        print(f"⚠️ {m.name(npc)} sem aresta para {m.pc} em relationships/: a linha do vínculo ficou de fora", file=sys.stderr)
+    return 0
+
+
 def check(m: Mesa) -> int:
     """Conferência local: avisa, nunca bloqueia (§4 item 3)."""
     warns = []
@@ -264,6 +306,15 @@ def selftest() -> int:
     assert outcome(4, False, av, sa) == "parte"      # Santo jovem
     assert outcome(5, True, av, sa) == "morre"       # Rei velho
     assert [gain(r) for r in ("intermediario", "avancado", "santo", "rei", "deus")] == [None, "menor", "medio", "maior", "maior"]
+    model = {"id": LINE, "kind": "dom", "source": "dom:pc_d", "effect": "Fragmento… da mãe: Quincy Echt (TR0001). Coleta de reishi.",
+             "mechanics": {"mana_absorb": True}}
+    out = fragment_lines("pc_d", "npc_x", model, 0, "T000009", "no dia 3", "aceitou o sangue")
+    assert [shlex.split(x)[:4] for x in out] == [["op", "append", "npc_x", "abilities.traits"], ["op", "append", "pc_d", "stats.mana.reserved"],
+                                                 ["op", "append", "relationships/npc_x", "edges[0].history"]]
+    trait = json.loads(shlex.split(out[0])[4])
+    assert trait["effect"] == "Fragmento da alma de Dante recebido pelo sangue no dia 3: Quincy Echt (TR0001). Coleta de reishi."
+    assert trait["mechanics"] == {"mana_absorb": True} and trait["granted_turn"] == "T000009" and json.loads(shlex.split(out[1])[4])["amount"] == 5
+    assert len(fragment_lines("pc_d", "npc_x", model, None, "T000009", "", "x")) == 2  # sem aresta, sem a linha do vínculo
     print("✅ selftest")
     return 0
 
@@ -277,6 +328,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("registro")
     sub.add_parser("check")
     sub.add_parser("selftest")
+    f = sub.add_parser("fragmento")
+    f.add_argument("npc")
+    f.add_argument("--porque", required=True, help="a linha do histórico do vínculo (por que importa para ele/ela)")
+    f.add_argument("--quando", help="quando e onde, para o effect do traço")
     a = sub.add_parser("auswahlen")
     a.add_argument("--alvos", required=True, help="primarios (Gemischt e herdados) | todos | id,id")
     for flag in ("--receptores", "--reviver", "--velhos", "--nao-velhos"):
@@ -285,7 +340,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "selftest":
         return selftest()
     m = Mesa()
-    return {"registro": registro, "check": check}[args.cmd](m) if args.cmd != "auswahlen" else auswahlen(m, args)
+    if args.cmd in ("auswahlen", "fragmento"):
+        return {"auswahlen": auswahlen, "fragmento": fragmento}[args.cmd](m, args)
+    return {"registro": registro, "check": check}[args.cmd](m)
 
 
 if __name__ == "__main__":
