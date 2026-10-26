@@ -4364,6 +4364,27 @@
         "day": 162024,
         "turn": "T000194"
       }
+    },
+    {
+      "belief": "No jantar do dia 25 Dante adia a resposta a Clara com um brinde (ela vai saber por ele; ela diz que cobra) e avisa o pai que amanhã cedo há visita; Edric diz que sabe, que o capitão do muro está avisado, e chama de gente da estrada",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K1508",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000195"
+      }
     }
   ]
 }

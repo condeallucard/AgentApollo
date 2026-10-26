@@ -1,0 +1,332 @@
+{
+  "turn": "T000195",
+  "session": "S0005",
+  "base_revision": 190,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1110
+  },
+  "player_input": "Hoje não, Clara. Mas você vai saber, e por mim. — Sorrir e erguer o cálice para ela. Pelo sangue, a Otto e Mila: Amanhã de manhã chega o criado do Ansgar. Ninguém abre o portão sem mim. E, à mesa, mudar de assunto: — Pai, amanhã cedo vamos ter visita.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Jantar do dia 25: Dante adia a resposta a Clara com um brinde e promete que ela vai saber por ele; pela Fala do Rei manda Otto e Mila não abrirem o portão ao criado de Ansgar sem ele; avisa o pai da visita; Edric disfarça diante da mesa; Ivo lê que a visita é esperada e séria"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_ivo",
+      "purpose": "Ivo lê no rosto de Edric se a 'visita de amanhã' é coisa séria",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 = 10 + mod CAR de npc_edric (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intuicao",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 5,
+      "total": 19,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000060",
+      "provenance": "Intuição → CON (rules/checks.json#skills) · CON 16 → mod +3 (ficha npc_ivo) · ofício profissional +2 (ficha npc_ivo; rules/checks.json#forms.social_vs_sheet) · CD 12 = 10 + mod CAR de npc_edric (ficha)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Brinde aceito; ordem do portão dada a Otto e Mila; Edric sabe da visita; Ivo lê (sucesso) que é esperada e séria.",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Aceita o adiamento e brinda: vai cobrar a resposta de Dante",
+      "uses_knowledge": [
+        "K1516",
+        "K1498"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "ela mesma disse que não precisava ser hoje",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Responde que sabe da visita e disfarça diante dos Goldhart como gente da estrada",
+      "uses_knowledge": [
+        "K1414"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não quer guerra com o castelão nem os Goldhart sabendo de Bastien",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Lê no rosto de Edric que a visita é esperada e séria e guarda a leitura sem dizer nada",
+      "uses_knowledge": [
+        "K1519",
+        "K1499"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "veio medir Dante e levar a resposta a quem pediu",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Recebe a Fala do Rei e devolve firmeza; fica no posto",
+      "uses_knowledge": [
+        "K1517"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "keeps": "a ordem é do Rei",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe a Fala do Rei e devolve um sim quente e rápido; fica no posto",
+      "uses_knowledge": [
+        "K1518"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "keeps": "a ordem é do Rei",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_otto.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Ordem do Rei (dia 25): na manhã do dia 26 chega o criado de Ansgar; ninguém abre o portão do Solar a ele sem o Rei",
+        "priority": 5,
+        "status": "active"
+      },
+      "reason": "ordem do Rei pela Fala no jantar do dia 25 (estilo_mesa: ordem vira objetivo)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_mila.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Ordem do Rei (dia 25): na manhã do dia 26 chega o criado de Ansgar; ninguém abre o portão do Solar a ele sem o Rei",
+        "priority": 5,
+        "status": "active"
+      },
+      "reason": "ordem do Rei pela Fala no jantar do dia 25 (estilo_mesa: ordem vira objetivo)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_edric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ansgar_rhein",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "Que o intendente não descubra Bastien nem ligue a casa à prata, sem guerra com o castelão"
+      },
+      "reason": "laço que faltava (NPC_TIE_UNRECORDED): Ansgar assina a ordem da prata (K1062)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ansgar_rhein",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "Que ninguém dele passe o portão do Rei"
+      },
+      "reason": "laço que faltava (NPC_TIE_UNRECORDED): ordem do Rei sobre o criado de Ansgar"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ansgar_rhein",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "Que ninguém dele passe o portão do Rei"
+      },
+      "reason": "laço que faltava (NPC_TIE_UNRECORDED): ordem do Rei sobre o criado de Ansgar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "No jantar do dia 25 Dante me disse 'hoje não, Clara, mas você vai saber, e por mim' e ergueu o cálice; respondi que eu cobro",
+        "about": [
+          "pc_dante",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "clara_promessa"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na noite do dia 25, no jantar, o Rei me disse pelo sangue: amanhã de manhã chega o criado do Ansgar; ninguém abre o portão sem ele",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "otto_portao"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na noite do dia 25, no jantar, o Rei me disse pelo sangue: amanhã de manhã chega o criado do Ansgar; ninguém abre o portão sem ele",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "mila_portao"
+    },
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "No jantar do dia 25 Dante avisou o pai de uma visita amanhã cedo; Edric já sabia, disse que o capitão do muro está avisado e chamou de gente da estrada; pelo rosto do visconde a visita era esperada e séria, e o filho sabia dela antes de qualquer recado",
+        "about": [
+          "pc_dante",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "ivo_leitura"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar do dia 25 Dante adia a resposta a Clara com um brinde (ela vai saber por ele; ela diz que cobra) e avisa o pai que amanhã cedo há visita; Edric diz que sabe, que o capitão do muro está avisado, e chama de gente da estrada",
+      "witnesses": [
+        "npc_greta",
+        "npc_isolde",
+        "npc_leon",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Fim do jantar do dia 25 no salão: Clara aceitou o adiamento e vai cobrar; Otto e Mila guardam a ordem do portão; Ivo leu que a visita de amanhã é séria; a seguir, Greta recebe o Fragmento no quarto de Dante com Hugo"
+  },
+  "menu": {
+    "options": [
+      "Levantar da mesa, dar boa-noite a todos e chamar Greta e Hugo ao quarto",
+      "Ler o Mestre Ivo de volta (Intuição): o que ele guardou do rosto do pai",
+      "Antes do quarto, uma palavra a sós com Clara na galeria",
+      "Pelo sangue, à Isolde: avisar que a Greta pode chamá-la esta noite",
+      "Passar pelo gabinete com o pai antes do quarto, para combinar a manhã do criado"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante deixou a pergunta assentar sobre a mesa por um instante. Depois sorriu para ela, o mesmo sorriso de antes, e ergueu o cálice.\n\n— Hoje não, Clara. Mas você vai saber, e por mim.\n\nClara olhou o cálice erguido, depois o rosto dele, como quem confere se o preço dito é o preço que vai ser cobrado. Então ergueu o dela, sem pressa.\n\n— Por você, então — disse. — Eu cobro.\n\nOs cálices não se tocaram, a mesa era larga demais, mas o gesto bastou. Hugo soltou o ar que vinha prendendo desde a palavra \"arrepende\" e atacou o pão com vontade nova. Leon voltou às contas. Isolde baixou os olhos para o prato com um meio sorriso de quem guarda o que viu. Greta continuava olhando o marido.\n\nAtrás da cadeira de Clara, Mestre Ivo não mudou de postura.\n\nEnquanto o vinho descia, sem que nenhum músculo do rosto dele se mexesse, Dante falou pelo sangue para os dois casacos brancos da porta.\n\n*Amanhã de manhã chega o criado do Ansgar. Ninguém abre o portão sem mim.*\n\n⚙️ Fala do Rei (TR0002): a palavra vai do Rei a Otto e a Mila, um de cada vez; cada um devolve só o que sente.\n\nDe Otto voltou uma coisa curta e pesada, como uma tranca que cai no lugar. De Mila voltou algo mais quente e mais rápido, um sim que já estava de pé antes de a ordem terminar. Nenhum dos dois virou a cabeça. Otto só mudou o peso de um pé para o outro, e Mila desceu a mão até a altura do cinto, onde não havia nada para segurar.\n\nDante pousou o cálice e se virou para a cabeceira.\n\n— Pai, amanhã cedo vamos ter visita.\n\nEdric terminou de cortar o pedaço de carne antes de responder. Era o jeito dele de ganhar tempo sem parecer que ganhava.\n\n— Eu sei — disse. — O capitão do muro já está avisado. — E, para a mesa inteira, no tom de quem fala de tempo e colheita: — Gente da estrada. Vem perguntar o que não lhe diz respeito e volta com pão no alforje.\n\nGreta finalmente desviou os olhos do marido para o enteado, e voltou para o marido. Não perguntou nada.\n\n🎲 Intuição de Mestre Ivo (CON 1d20+5) = 19 contra CD 12, a passiva de Edric: sucesso limpo, margem +7.\n\nMestre Ivo não precisou de mais que aquilo. Dante viu o olhar do velho ir de Edric a ele e de volta a Edric, e viu o que o homem de confiança dos Goldhart guardou: o visconde já esperava essa visita, ela não era coisa de pão no alforje, e o filho sabia dela antes de qualquer criado entrar no salão para dar recado. Ivo não disse nada e não mexeu as mãos. Só ficou um pouco mais atento, como um homem que acrescenta uma linha a uma conta que ainda não fechou.\n\nClara não percebeu, ou fingiu muito bem. Pegou a fita azul da mesa e enrolou no dedo.\n\nOs criados trouxeram as peras cozidas. Na lareira apagada, Aden continuava de braços cruzados, olhando a mesa como quem olha a própria família. A noite lá fora tinha escurecido por inteiro, e o jantar ia chegando ao fim. Depois dele vinha o quarto de Dante, onde Greta tinha dito sim.\n\n1. Levantar da mesa, dar boa-noite a todos e chamar Greta e Hugo ao quarto\n2. Ler o Mestre Ivo de volta (Intuição): o que ele guardou do rosto do pai\n3. Antes do quarto, uma palavra a sós com Clara na galeria\n4. Pelo sangue, à Isolde: avisar que a Greta pode chamá-la esta noite\n5. Passar pelo gabinete com o pai antes do quarto, para combinar a manhã do criado\n6. Outra ação (descreva)",
+  "revision_after": 191,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1140,
+    "label": "K450 Primavera 25, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000271"
+    ],
+    "knowledge": [
+      "K1505",
+      "K1506",
+      "K1507",
+      "K1508",
+      "K1509",
+      "K1510",
+      "K1511",
+      "K1512",
+      "K1513",
+      "K1514",
+      "K1515",
+      "K1516",
+      "K1517",
+      "K1518",
+      "K1519"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T15:59:26+00:00",
+  "seal": "1e04003e75ae702a5f138a16c31f9205448a903a4480d1a5df863f66f7b5e22f"
+}

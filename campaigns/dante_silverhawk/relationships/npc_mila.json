@@ -51,6 +51,12 @@
       "history": [
         "T000193: Isolde é do sangue do Rei; Mila a guarda como guarda a casa dele"
       ]
+    },
+    {
+      "to": "npc_ansgar_rhein",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "Que ninguém dele passe o portão do Rei"
     }
   ]
 }

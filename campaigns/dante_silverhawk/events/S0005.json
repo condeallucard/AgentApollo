@@ -4882,6 +4882,37 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar do dia 25 Dante adia a resposta a Clara com um brinde (ela vai saber por ele; ela diz que cobra) e avisa o pai que amanhã cedo há visita; Edric diz que sabe, que o capitão do muro está avisado, e chama de gente da estrada",
+      "witnesses": [
+        "npc_greta",
+        "npc_isolde",
+        "npc_leon",
+        "npc_hugo",
+        "npc_ivo",
+        "npc_otto",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000271",
+      "turn": "T000195",
+      "day": 162024,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

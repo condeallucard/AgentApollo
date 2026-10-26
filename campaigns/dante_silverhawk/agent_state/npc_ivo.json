@@ -16,14 +16,14 @@
   ],
   "mood": "atento",
   "next_initiative": {
-    "day": 32
+    "day": 162027
   },
   "last_decision": {
-    "turn": "T000193",
-    "decision": "De pé atrás de Clara, guarda tudo calado e aperta a atenção em Dante quando Clara fala de Hugo",
+    "turn": "T000195",
+    "decision": "Lê no rosto de Edric que a visita é esperada e séria e guarda a leitura sem dizer nada",
     "uses_knowledge": [
-      "K1499",
-      "K1406"
+      "K1519",
+      "K1499"
     ]
   },
   "reflections": [
@@ -43,6 +43,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000193",
-  "static_decisions": 1
+  "last_appearance_turn": "T000195",
+  "static_decisions": 0
 }

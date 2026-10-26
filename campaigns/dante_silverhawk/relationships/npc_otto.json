@@ -57,6 +57,12 @@
           "why": "Otto escondeu Bastien no Solar por ordem do Rei; não o conhece além do marco"
         }
       ]
+    },
+    {
+      "to": "npc_ansgar_rhein",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "Que ninguém dele passe o portão do Rei"
     }
   ]
 }

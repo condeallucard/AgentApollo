@@ -56,6 +56,12 @@
       "attitude": "friendly",
       "wants": "Que ela aceite o lugar de Dante sem ferir Hugo",
       "wound": "Pediu a sós Hugo à frente, e o terceiro diz que ela manobra para Hugo levar vantagem"
+    },
+    {
+      "to": "npc_ansgar_rhein",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "Que o intendente não descubra Bastien nem ligue a casa à prata, sem guerra com o castelão"
     }
   ]
 }

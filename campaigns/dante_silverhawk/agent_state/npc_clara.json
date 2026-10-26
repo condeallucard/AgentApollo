@@ -24,12 +24,11 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Baixa a guarda com o sorriso de Dante: mostra a fita azul que comprou e conta que pechinchou; depois, sério, conta que Hugo parou na vila como quem ouve chamar e responde 'nenhum dia', e pergunta a Dante o que ele fez, sem exigir que seja hoje",
+    "turn": "T000195",
+    "decision": "Aceita o adiamento e brinda: vai cobrar a resposta de Dante",
     "uses_knowledge": [
-      "K1498",
-      "K1457",
-      "K1463"
+      "K1516",
+      "K1498"
     ]
   },
   "reflections": [
@@ -59,6 +58,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000193",
-  "static_decisions": 1
+  "last_appearance_turn": "T000195",
+  "static_decisions": 0
 }

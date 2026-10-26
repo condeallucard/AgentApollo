@@ -12,6 +12,12 @@
       "text": "Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele",
       "priority": 4,
       "status": "active"
+    },
+    {
+      "id": "G3",
+      "text": "Ordem do Rei (dia 25): na manhã do dia 26 chega o criado de Ansgar; ninguém abre o portão do Solar a ele sem o Rei",
+      "priority": 5,
+      "status": "active"
     }
   ],
   "plan": null,
@@ -24,15 +30,14 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000192",
-    "decision": "Na mureta, conta nos dedos gente da estrada e da vila que pode ter algo só seu; nenhum nome serve ainda",
+    "turn": "T000195",
+    "decision": "Recebe a Fala do Rei e devolve firmeza; fica no posto",
     "uses_knowledge": [
-      "K1484",
-      "K1362"
+      "K1517"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000193",
+  "last_appearance_turn": "T000195",
   "static_decisions": 0
 }
