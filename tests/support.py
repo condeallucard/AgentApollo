@@ -18,6 +18,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
@@ -89,7 +90,7 @@ def setup_fields() -> dict:
     pc = character(PC, "pc", name="Ana", birth=(432, "primavera", 1), attrs={"INT": 14, "CON": 15, "CAR": 12, "FOR": 8},
                    hp=12, mana=(100, 100), disciplines={"agua": "intermediario"}, guild_rank="E", money=1000)
     bruno = character("npc_bruno", name="Bruno", attrs={"FOR": 14}, hp=14, guild_rank="D", disciplines={"fogo": "iniciante"})
-    carla = character("npc_carla", name="Carla", faction_ids=["fac_guarda"], sword_rank="intermediario")
+    carla = character("npc_carla", name="Carla", faction_ids=["fac_guarda"], sword_rank="intermediario", carried=[ARMS[0]])
     davi = character("npc_davi", name="Davi", location="loc_ars")
     ops = [
         create("world", "world/locations/loc_vila.json",
@@ -171,6 +172,7 @@ class SandboxCase(unittest.TestCase):
 
     with_campaign = True
     copy_demo = False
+    strict_rolls = False  # o fixture narra "Ação de teste." antes de rolar: só o teste do ROLLS_UNSHOWN liga a recusa
 
     def setUp(self) -> None:
         self._tmp = tempfile.mkdtemp(prefix="rpg-test-")
@@ -185,6 +187,10 @@ class SandboxCase(unittest.TestCase):
         self._old_root = os.environ.get("RPG_ROOT")
         os.environ["RPG_ROOT"] = str(self.root)
         clear_cache()
+        if not self.strict_rolls:
+            patcher = mock.patch("engine.apply.unseen_rolls", return_value=[])
+            patcher.start()
+            self.addCleanup(patcher.stop)
         if self.with_campaign:
             new_campaign(CID, pc=PC, title="Teste", pool_lines=50)
             self.c = Campaign.open(CID)

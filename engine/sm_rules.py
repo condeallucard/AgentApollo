@@ -35,7 +35,7 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     _cast_rotation(c, rep, chars)
     for cid, ch in chars.items():  # treino em cena que já soma uma semana (rules/progression.json#training_clock.hours_rule)
         for art, weeks, left in R.training_weeks_due(c.universe, ch):
-            rep.warn("TRAINING_WEEK_DUE", f"{cid}: {left} h de treino de {art} em cena desde o último engine train = {weeks} semana(s): "
+            rep.warn("TRAINING_WEEK_DUE", f"{cid}: {left} h de treino de {art} (cena ou --training) desde o último engine train = {weeks} semana(s): "
                                           f"engine train --actor {cid} --art {art} --weeks {weeks} (rules/progression.json#training_clock)",
                      c.character_path(cid))
 

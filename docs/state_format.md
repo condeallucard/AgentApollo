@@ -90,7 +90,9 @@ número livre de cada série.
 ```
 `time_label` é texto livre, mas o período ("começo da noite", "fim da manhã") e o "dia N"
 são lidos pelo `validate`: fora de `rules/calendar.json#day_periods` (folga de 1 h) dá
-`TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`. Quem está em
+`TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`; o rótulo que o turno
+não regravou e que o relógio desmente o apply refaz como "<período> do dia N" (achado do Grok Bot,
+dante_silverhawk T000179/T000187: o "pôr do sol" do dia 24 ficou até as 11:29 do dia 25). Quem está em
 `present` tem a ficha no `location` da cena (`SCENE_LOCATION_MISMATCH`; o patrono fica de fora).
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
@@ -227,6 +229,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 }
 ```
 
+- **Dinheiro** (`money`): o que a pessoa pode gastar, sem lugar. Onde está (bolsa, arca, com quem
+  guarda) é ficção; quando importa (roubo, acesso, "pega com o Otto"), vira fato com `about`
+  (decisão do autor, 2026-10-25; achado do Grok Bot, dante_silverhawk T000188).
 - **Esboço** (`"stub": true`): NPC citado e nunca visto em cena. Exige só
   `id`, `kind: "npc"`, `status` e `profile.name`; nada de aparência ou
   números inventados (`null` ou ausentes). Não rola, não é alvo e não
@@ -347,7 +352,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `swordsmanship.json#own_school`). Escola do catálogo não leva `mechanics`.
 - Arma: item com `"weapon": "<arma>"` em `inventory.carried`, ou traço com
   `mechanics.conjured_weapon`; sem isso, `attack --weapon` recusa
-  (`WEAPON_NOT_CARRIED`; desarmado e improvisada sempre valem).
+  (`WEAPON_NOT_CARRIED`; desarmado e improvisada sempre valem; espada de treino = improvisada com
+  `--nonlethal`). NPC com `abilities.sword` em cena sem arma avisa `NPC_UNARMED`: a ficha nasce com a
+  arma que ele leva (achado do Grok Bot, dante_silverhawk T000173).
 - Traço com `mechanics.parry_with: "<disciplina>"` apara com o rank dela
   (`combat.json#defense.parry_with`). `ac_max` de traço não soma entre
   traços: vale o maior.

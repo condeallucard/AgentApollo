@@ -41,6 +41,13 @@
     "source": "rpg_adaptation (achado do Grok Bot, dante_silverhawk T000051–T000052): o summary do evento vira conhecimento de todos os presentes e vaza a dedução de alguém quando narra o pensamento dele, não quando repete o que se viu ou se disse em voz alta; SUMMARY_MAY_LEAK só com um destes verbos no summary. Medido em 2026-10-19 na klein_caelwyn e na dante_silverhawk: 13 avisos viram 6, e os 5 vazamentos reais ficam",
     "verbs": ["deduz", "deduzem", "deduziu", "conclui", "concluem", "concluiu", "entende", "entendem", "entendeu", "percebe", "percebem", "percebeu", "suspeita", "suspeitam", "desconfia", "desconfiam", "adivinha", "adivinham", "liga", "ligam", "reconhece", "reconhecem", "finge", "fingem", "sabia", "sabiam", "faz contas", "fazem contas", "calcula", "calculam"]
   },
+  "language_register": {
+    "source": "rpg_adaptation (achado do Grok Bot, dante_silverhawk T000176–T000179: com config.language pt-BR, a voz solene da alma puxou a narração para o português de Portugal, e o Daniel notou; medido: dante 7 turnos, todos de T000169 a T000179; klein 0 em 179). Por língua da campanha (config.language): note sai no turn new; drift é aviso da auditoria (LANGUAGE)",
+    "pt-BR": {
+      "note": "pt-BR: você/o senhor, gerúndio (está olhando, ficou ouvindo), úmido; sem vós nem 'estar a + infinitivo': solene não é lusitano",
+      "drift": ["\\bv[óo]s\\b", "\\bvoss[oa]s?\\b(?!\\s+(senhoria|majestade|alteza|excel[êe]ncia|gra[çc]a|merc[êe]|emin[êe]ncia|santidade))", "\\b(est[aáo]\\w*|estiv\\w*|fica\\w*|ficou|anda\\w*) a [a-zçã]+[aei]r\\b", "\\b(h[úu]mid\\w*|facto|raparig\\w*|equipa|casa de banho|comboio|ecr[ãa])\\b"]
+    }
+  },
   "clean_world": {
     "source": "rpg_adaptation, decisão do autor (2026-10-22, pop-up; docs/research/profundidade_gm_llm/relatorio.md, direções a e b; policies/content.md §2: sanitizar é violação M13)",
     "after_scenes": 20,

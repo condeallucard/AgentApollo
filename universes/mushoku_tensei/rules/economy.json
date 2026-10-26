@@ -244,6 +244,46 @@
       "base": 1500,
       "source": "rpg_adaptation",
       "note": "O SM §24 não lista bens miúdos; faixas ancoradas na régua de poder de compra do SM (1 cobre ≈ refeição pobre · 10 ≈ diária simples · 100 ≈ semana modesta) e abaixo de 'equipamento inicial usado' (100–300), que é o conjunto inteiro"
+    },
+    "roupa_simples": {
+      "category": "vestuario",
+      "range": [
+        50,
+        150
+      ],
+      "base": 100,
+      "source": "rpg_adaptation",
+      "note": "Decisão do autor (2026-10-25; achado do Grok Bot, dante_silverhawk T000188: o vestido sob encomenda não tinha preço). Muda de lã de trabalhador (túnica, calça, capuz). Ancorada na Inglaterra do fim da Idade Média: túnica de lã ≈ 3 s ≈ 9–12 dias de salário de artesão (3–4 d/dia); aqui ≈ 10 dias de diária simples = 1 prata, a semana modesta"
+    },
+    "roupa_boa": {
+      "category": "vestuario",
+      "range": [
+        500,
+        1500
+      ],
+      "base": 800,
+      "source": "rpg_adaptation",
+      "note": "Lã fina tingida, linho, sob medida de alfaiate: mercador próspero, mestre de guilda, cavaleiro em dia comum (≈ 1–2 meses de vida modesta). Mesma decisão do autor que roupa_simples"
+    },
+    "roupa_nobre": {
+      "category": "vestuario",
+      "range": [
+        2000,
+        10000
+      ],
+      "base": 4000,
+      "source": "rpg_adaptation",
+      "note": "Seda, veludo, bordado, botões de metal: a roupa da baixa e média nobreza em corte (1–5 Ouros, meses a um ano de vida modesta). Mesma decisão do autor que roupa_simples"
+    },
+    "roupa_gala_sob_medida": {
+      "category": "vestuario",
+      "range": [
+        10000,
+        60000
+      ],
+      "base": 20000,
+      "source": "rpg_adaptation",
+      "note": "Vestido de gala ou de casamento da alta nobreza, encomendado (5–30 Ouros). No fim do século XIV um vestido da moda custava £10–£50, anos de salário de artesão. Mesma decisão do autor que roupa_simples"
     }
   },
   "price_rules": {

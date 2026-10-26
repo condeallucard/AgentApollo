@@ -63,7 +63,9 @@
     "spend": "o marco pendente vira um marco menor (#milestones.menor): +1 atributo (inc com reason 'treino:<arte>') ou técnica nova com source 'treino:<arte>'; no mesmo turno, inc training.<arte>.clock.pendentes −1 (engine TRAINING_SPEND/TRAINING_CLOCK)",
     "hours_note": "training.<arte>.hours continua contando para a promoção de rank (#training_days)",
     "hours_per_week": 20,
-    "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio (quem ensina: #tutor.teaching_hours). O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)"
+    "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio (quem ensina: #tutor.teaching_hours). O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)",
+    "offscreen_hours_per_day": 3,
+    "offscreen_source": "rpg_adaptation (decisão do autor, 2026-10-25; achado do Grok Bot, dante_silverhawk T000167: Otto e Mila treinavam na estrada e nos dias sem cena, e o GM inventava ~3 h/dia à mão): travel e time advance com --training 'quem:arte' somam até 3 h por dia inteiro que passa em training.<arte>.hours. 3 h ≈ 20 h/semana ÷ 7 dias, o mesmo ritmo do skip com foco (1 semana do relógio por semana do calendário); a prática deliberada rende pouco além de 2–4 h/dia (Ericsson, Krampe e Tesch-Römer 1993). Quem ensina praticando junto entra na lista; só corrigindo, metade à mão (#tutor.teaching_hours)"
   },
   "milestones": {
     "menor": [

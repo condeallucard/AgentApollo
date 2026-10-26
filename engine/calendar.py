@@ -74,6 +74,13 @@ def period_in(cal: dict, text: str) -> str | None:
     return next((p for p in sorted(periods, key=len, reverse=True) if re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", lab)), None)
 
 
+def period_of(cal: dict, clock: dict) -> str:
+    """O período mais estreito de ``day_periods`` que contém a hora do relógio (o 🕰️ do cabeçalho)."""
+    h = int(clock.get("minute", 0)) / 60
+    fits = [(hi - lo, p) for p, (lo, hi) in cal.get("day_periods", {}).items() if lo <= h < hi or lo <= h + 24 < hi]
+    return min(fits)[1] if fits else f"{int(h):02d}h"
+
+
 def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     """O rótulo de hora da cena ("começo da noite do dia 3") contradiz o relógio? Períodos em ``day_periods``;
     "começo/início de" pega a primeira metade, "fim de" a segunda; folga de 1 h."""

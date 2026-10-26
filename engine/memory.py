@@ -34,6 +34,16 @@ def fixed_lines(c: Campaign) -> list[str]:
         fixed = [prof["fixed"]] if isinstance(prof.get("fixed"), str) else prof.get("fixed") or []
         if fixed:
             out.append(f"📌 Fixo de {prof.get('name') or cid} ({cid}), a narração nunca contradiz: {' · '.join(fixed)}")
+    # a regra de mesa também (achado do Grok Bot, dante T000181: o GM procurou só na ficha e negou a Fala do Rei, TR0002)
+    rules = [(r.get("id"), re.sub(r"\s*\([^)]*\)\s*$", "", str(r.get("name") or (r.get("lei") or {}).get("tema") or "")))
+             for r in c.load("world/table_rules.json", {"rules": []}).get("rules") or [] if isinstance(r, dict)]
+    rules = [f"{i} {name}".strip() for i, name in rules]
+    if rules:
+        out.append(f"📜 Regras de mesa (world/table_rules.json; a narração nunca contradiz, leia a que a cena toca): {' · '.join(rules)}")
+    lang = (c.meta.get("config") or {}).get("language")
+    note = (((c.universe.rules("narration").get("language_register") or {}).get(lang) or {}).get("note")) if lang else None
+    if note:  # e a língua (achado do Grok Bot, dante T000176–T000179: a voz solene puxou o pt-BR para o português de Portugal)
+        out.append(f"🗣️ {note}")
     return out
 
 

@@ -335,7 +335,7 @@ def cmd_time_advance(args) -> int:
     c = Campaign.open(args.campaign)
     minutes = int(args.minutes or 0) + int(args.hours or 0) * 60 + int(args.days or 0) * int(c.universe.calendar()["minutes_per_day"])
     try:
-        res = turns.advance_time(c, minutes, kind=args.kind, note=args.note)
+        res = turns.advance_time(c, minutes, kind=args.kind, note=args.note, training=args.training, hours_per_day=args.hours_per_day)
     except ValidationFailed as exc:
         return _out(args, False, None, "❌ tick recusado; nada foi gravado", exc.report.errors, exc.report.warnings)
     tick = res.get("world_tick") or {"report": [], "pending": []}
@@ -636,6 +636,8 @@ def build_parser() -> argparse.ArgumentParser:
     ta.add_argument("--days", type=int)
     ta.add_argument("--note")
     ta.add_argument("--kind", default="world.tick", help="world.tick | time.skip | time.travel | time.rest")
+    ta.add_argument("--training", help="'quem:arte,…' treina nos dias que passam (training.<arte>.hours)")
+    ta.add_argument("--hours-per-day", type=int, help="horas de treino por dia, até o teto da regra (padrão: o teto)")
     ta.add_argument("--json", action="store_true")
     ta.set_defaults(func=cmd_time_advance)
 

@@ -85,8 +85,9 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
-  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n) --perceived --initiative --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --consent --agent-state JSON --fulfills SCH…
-  know <quem> <crença> --source …  --about --via --confidence --secret --false --fact
+                                   (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
+  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --initiative --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --consent --agent-state JSON --fulfills SCH…
+  know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
@@ -95,6 +96,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   travel <loc destino> --party a,b --days N (distância no ritmo do mundo; sem ela, a rota gravada) --hours H --mode --world-pace
                                    (move o PC e o grupo, avança o relógio no ritmo do PC, ou no da coluna com --world-pace,
                                    grava a rota nova; a cena é montagem)
+                                   --training "quem:arte,…" [--hours-per-day H] (treino na estrada: H h por dia, teto 3)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
   menu <1> <2> <3> <4> <5>         --free
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
@@ -136,6 +138,7 @@ def piece_parser() -> argparse.ArgumentParser:
     for flag in ("--about", "--via", "--fact"):
         k.add_argument(flag)
     k.add_argument("--confidence", default="high")
+    k.add_argument("--label")
     k.add_argument("--secret", action="store_true")
     k.add_argument("--false", action="store_true", dest="inaccurate")
     for flag in ("--group", "--where"):  # grupo de extras sem ficha, no primeiro saber dele (holder _group_<nome>)
@@ -166,6 +169,8 @@ def piece_parser() -> argparse.ArgumentParser:
     tv.add_argument("--hours", type=float)
     tv.add_argument("--mode")
     tv.add_argument("--world-pace", action="store_true")
+    tv.add_argument("--training")
+    tv.add_argument("--hours-per-day", type=int)
     th = sub.add_parser("thread", add_help=False)
     th.add_argument("id")
     th.add_argument("title")
@@ -256,7 +261,8 @@ def _op(c: Campaign, turn: dict, a) -> tuple:
             if a.match:
                 op["match"] = _obj(a.match, "--match")
         elif len(rest) + bool(a.src) != 1:
-            raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: um valor só (texto com espaço vai entre aspas)")
+            raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: um valor só (texto com espaço vai entre aspas; "
+                                           f"valor com aspas dentro, como JSON com apóstrofo: --from <arquivo>)")
         else:
             op["value"] = _value(rest[0] if rest else None, a.src)
     if a.reason:
@@ -290,8 +296,19 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
     return "events", len(turn["events"]) - 1, None
 
 
+def _label_ref(turn: dict, ref: str) -> str:
+    """'@<rótulo>' do know --label vira '@k<n>' (achado do Grok Bot, dante T000176 e T000188: o @k<n> conta todos os know do
+    turno, e o índice errado derrubava o lote)."""
+    if not ref.startswith("@") or re.fullmatch(r"@[kf]?\d+", ref):
+        return ref
+    hit = next((i for i, k in enumerate(turn.get("knowledge_changes") or []) if k.get("label") == ref[1:]), None)
+    if hit is None:
+        raise EngineError("BAD_PIECE", f"{ref}: nenhum know --label {ref[1:]} neste turno (o know vem antes da decisão)")
+    return f"@k{hit}"
+
+
 def _npc(c: Campaign, turn: dict, a) -> tuple:
-    d = {"npc": a.npc, "decision": a.decision, "uses_knowledge": _ids(a.uses)}  # perceived sem valor: _late_defaults
+    d = {"npc": a.npc, "decision": a.decision, "uses_knowledge": [_label_ref(turn, x) for x in _ids(a.uses)]}  # perceived sem valor: _late_defaults
     if a.perceived is not None:
         d["perceived"] = _ids(a.perceived)
     if a.initiative:
@@ -316,6 +333,10 @@ def _know(c: Campaign, turn: dict, a) -> tuple:
         if value is not None:
             item[key] = value
     kc = {"holder": a.holder, "item": item}
+    if a.label:
+        if re.fullmatch(r"[kf]?\d+", a.label) or any(k.get("label") == a.label for k in turn.get("knowledge_changes") or []):
+            raise EngineError("BAD_PIECE", f"know --label {a.label}: rótulo único no turno e que não seja número (@k3 já é índice)")
+        kc["label"] = a.label
     if a.group:
         kc["group"] = {k: v for k, v in (("who", a.group), ("size", a.size), ("where", a.where)) if v is not None}
     turn.setdefault("knowledge_changes", []).append(kc)
@@ -405,6 +426,29 @@ def _route(c: Campaign, a: str, b: str) -> dict | None:
     return next((r for r in (c.universe.rules("travel").get("routes") or {}).get("list", []) if {r.get("from"), r.get("to")} == {a, b}), None)
 
 
+def training_ops(c: Campaign, spec: str, days: int, per_day: int | None = None) -> list[dict]:
+    """Treino fora de cena nos dias que passam (decisão do autor, 2026-10-25; achado do Grok Bot, dante T000167: Otto e Mila
+    treinavam na estrada e o relógio só somava hora de cena): 'quem:arte,…' ganha horas/dia × dias inteiros em
+    training.<arte>.hours, que viram semana do relógio (TRAINING_WEEK_DUE). Teto em progression.json#training_clock."""
+    cap = int(c.universe.rules("progression")["training_clock"]["offscreen_hours_per_day"])
+    hours = cap if per_day is None else int(per_day)
+    if not 0 < hours <= cap:
+        raise EngineError("BAD_PIECE", f"--hours-per-day: de 1 a {cap} (rules/progression.json#training_clock.offscreen_hours_per_day)")
+    if days < 1:
+        raise EngineError("BAD_PIECE", "--training: conta os dias inteiros que passam, e este passo não vira um dia")
+    known = {"espada"} | {d for g in c.universe.rules("magic")["disciplines"].values() if isinstance(g, list) for d in g}
+    ops = []
+    for item in _ids(spec):
+        who, _, art = item.partition(":")
+        ch = c.character(who)
+        if ch is None or art not in known:
+            raise EngineError("BAD_PIECE", f"--training quem:arte (ficha e espada ou disciplina de rules/magic.json), não '{item}'")
+        has = isinstance(((ch.get("training") or {}).get(art) or {}).get("hours"), (int, float))
+        ops.append({"by": "rules", "op": "inc" if has else "set", "file": c.character_path(who), "path": f"training.{art}.hours",
+                    "value": hours * days, "reason": f"treino:{art} fora de cena ({days} dia(s) × {hours} h)"})
+    return ops
+
+
 def _travel(c: Campaign, turn: dict, a) -> tuple:
     """O grupo do PC viaja (decisão do autor, 2026-10-24; achado do Grok Bot, dante T000123–T000129: 4 dias custaram 5 turnos,
     7 fichas movidas à mão e um oráculo para a distância, que não ficava gravada). Move o grupo, avança o relógio pelos dias
@@ -435,6 +479,8 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
     tm = turn.setdefault("time", {})
     # --hours: a hora da chegada (saiu ao meio-dia, chega ao fim da tarde), fora do dial; o set time.advance_minutes trocaria os dias
     tm["advance_minutes"] = int(tm.get("advance_minutes") or 0) + round(days * float(dial) * int(c.universe.calendar()["minutes_per_day"]))         + round(float(a.hours or 0) * 60)
+    if a.training:
+        turn["state_changes"] += training_ops(c, a.training, int(days * float(dial)), a.hours_per_day)
     scene = turn.setdefault("scene", {})
     scene.setdefault("location", a.to)
     scene.setdefault("present", party)
@@ -521,9 +567,7 @@ def header_line(c: Campaign, turn: dict) -> str:
     clock = cal_mod.advance(cal, c.clock, int((turn.get("time") or {}).get("advance_minutes") or 0))
     loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
     place = ((c.location(loc) if loc else None) or {}).get("name") or "?"
-    h = int(clock.get("minute", 0)) / 60
-    fits = [(hi - lo, p) for p, (lo, hi) in cal.get("day_periods", {}).items() if lo <= h < hi or lo <= h + 24 < hi]
-    period = min(fits)[1] if fits else f"{int(h):02d}h"
+    period = cal_mod.period_of(cal, clock)
     labels = cal.get("season_labels", {})
     season = labels.get(clock["season"], clock["season"]).lower()
     today = int(clock["absolute_day"])
@@ -597,7 +641,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         try:
             argv = shlex.split(line) if isinstance(line, str) else [str(x) for x in line]
         except ValueError as exc:  # aspas sem par
-            raise EngineError("BAD_PIECE", f"linha {n}: {exc}; nada gravado") from None
+            raise EngineError("BAD_PIECE", f"linha {n}: {exc} (valor com aspas dentro: --from <arquivo>); nada gravado") from None
         if not argv:
             continue
         text = shlex.join(argv)
@@ -637,7 +681,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     words = lambda s: " ".join(str(s or "").split()[:6])  # noqa: E731
     refs = [f"@{i} {e.get('type')} «{words(e.get('summary'))}»" for i, e in enumerate(turn.get("events") or [])]
     # os @k e @f contam do 0 como o @n, e o agendado diz o dia por extenso (achados do Grok Bot, dante T000132 e T000140)
-    refs += [f"@k{i} {k.get('holder')} «{words((k.get('item') or {}).get('belief')) or 'retira ' + str(k.get('retract'))}»"
+    refs += [f"@k{i}{' @' + k['label'] if k.get('label') else ''} {k.get('holder')} «{words((k.get('item') or {}).get('belief')) or 'retira ' + str(k.get('retract'))}»"
              for i, k in enumerate(turn.get("knowledge_changes") or [])]
     refs += [f"@f{i} «{words(f.get('statement'))}»" for i, f in enumerate(turn.get("facts") or [])]
     refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value'])} «{words(s['value'].get('description'))}»"
@@ -704,7 +748,8 @@ def reseal_turn(c: Campaign, ref: str, reason: str) -> str:
     return data["turn"]
 
 
-def advance_time(c: Campaign, minutes: int, kind: str = "world.tick", note: str | None = None) -> ApplyResult:
+def advance_time(c: Campaign, minutes: int, kind: str = "world.tick", note: str | None = None, training: str | None = None,
+                 hours_per_day: int | None = None) -> ApplyResult:
     """Turno de passagem de tempo, aplicado na hora (roda o tick do mundo)."""
     if minutes <= 0:
         raise EngineError("BAD_ARGS", "informe --minutes, --hours ou --days positivo")
@@ -717,6 +762,8 @@ def advance_time(c: Campaign, minutes: int, kind: str = "world.tick", note: str 
     turn["intent"]["summary"] = note or f"Passagem de tempo ({minutes} min)"
     turn["memory"]["episodic"] = note or f"Passagem de tempo: {minutes // per_day} dia(s), {minutes % per_day} min"
     turn["time"]["advance_minutes"] = minutes
+    if training:
+        turn["state_changes"] = training_ops(c, training, minutes // per_day, hours_per_day)
     c.write_now(rel, turn)
     try:
         return apply_turn(c, tid)
