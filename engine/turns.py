@@ -51,6 +51,21 @@ def actions_in(player_input: str) -> int:
     return len(set(re.findall(r"(?:^|\s)\(?(\d{1,2})[).](?=\s)", player_input or "")))
 
 
+def rollless_streak(c: Campaign) -> int:
+    """Turnos de jogo narrados seguidos, até o último, sem dado nem oráculo no registro e sem ⚖️/⚙️ na narração
+    (rules/checks.json#roll_streak; achado do Grok Bot, dante T000174–T000192: 19 turnos sociais sem testar o PC)."""
+    n = 0
+    for rel in reversed(c.listdir("turns")):
+        t = c.load(rel)
+        if t.get("status") != "applied" or not t.get("narrative") \
+                or ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
+            continue
+        if t.get("rolls") or t.get("oracle") or "⚖" in t["narrative"] or "⚙" in t["narrative"]:
+            return n
+        n += 1
+    return n
+
+
 def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tuple[str, bool]:
     """Cria ``turns/T*.json`` (proposto). Devolve (id, já_existia)."""
     tid = next_turn_id(c)
@@ -86,7 +101,8 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
-  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --initiative --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --consent --agent-state JSON --fulfills SCH…
+  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH…
+                                   --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)

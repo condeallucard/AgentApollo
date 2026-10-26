@@ -485,6 +485,9 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 ```
 
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+O lance `avanco` da iniciativa cita o objetivo ativo parado há mais tempo (o último turno em que uma decisão do NPC o
+citou em `motive`; desempate: `priority`). Ordem do PC que o NPC aceita é objetivo,
+não intenção: a intenção é do momento e a próxima decisão a troca.
 `turns_since_theme` é do engine: por tema `present` do config, turnos de cena narrados sem ele; a cada
 `rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo").
 `turns_since_offstage_event` é do engine: turnos de cena sem evento longe do PC; a cada

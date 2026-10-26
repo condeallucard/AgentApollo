@@ -3,6 +3,8 @@
 > Cápsula de ESTILO desta campanha: o que garante que outro agente, numa
 > conversa nova, narre do mesmo jeito. Preencher na primeira sessão e
 > atualizar quando o estilo se firmar. O recap mostra este arquivo.
+> Correção do jogador sobre estilo ou condução desta mesa entra aqui, com o
+> turno (o resumo da conversa a perde; este arquivo volta a cada retomada).
 
 ## Decupagem típica
 (como as cenas abrem, como cortam, extensão por tipo de cena)

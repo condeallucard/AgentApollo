@@ -211,6 +211,7 @@ def recap(c: Campaign) -> dict:
         "patron": patron,
         "config": cfg,
         "narration_dna_filled": "## Trechos-exemplo reais\n(" not in dna and bool(dna.strip()),
+        "narration_dna": dna.strip(),
         "anomaly_reaction": anomaly_reaction_due(c),
         "echoes_due": echoes_due(c),
         "rewards_due": rewards_due(c),
@@ -296,6 +297,10 @@ def recap_text(data: dict) -> str:
         lines.append(f"🌌 Patrono: {p.get('name')} ({p.get('domain')}) · presença {p.get('presence')} · contrapartida {p.get('counterpart')} — é NPC do mundo vivo")
     if data.get("absent_bond_npcs"):
         lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} ({a['turns']} turnos)" for a in data["absent_bond_npcs"]))
+    if data.get("narration_dna"):  # o estilo da mesa volta com a retomada, não só quando alguém lembra de abrir o arquivo
+        # (decisão do autor, 2026-10-26; achado do Grok Bot, dante T000174: o resumo da conversa perdia o tom e as correções)
+        lines.append("🎬 DNA da narração (memory/narration_dna.md; estilo e correções desta mesa, leia antes de narrar):")
+        lines.append(data["narration_dna"])
     if not data.get("narration_dna_filled"):
         lines.append("🎬 memory/narration_dna.md ainda sem trechos-exemplo: preencha ao fim da sessão (SM §42-A)")
     if data["last_session_summary"]:

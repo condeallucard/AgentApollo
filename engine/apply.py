@@ -175,7 +175,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
-    relabeled = _apply_scene(c, turn, relevant)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
+    _check_event_scene(c, turn, rep)  # antes do _apply_scene: compara com a cena de antes do turno
+    _check_arrivals(c, turn, rep)
+    relabeled = _apply_scene(c, turn, relevant, rep)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
     if end_abs > start_abs and relevant and stale:  # a retomada lê a cena (achado do Grok Bot, dante T000120: 'noite do dia 13' por dias)
         rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
@@ -1784,8 +1786,14 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         if isinstance(a, dict) and "turn" in a:
             _amend_turn(c, turn, a, where, rep)
             continue
-        if not isinstance(a, dict) or a.get("field") not in ("summary", "public_summary") or "value" not in a or not a.get("reason"):
-            rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"summary|public_summary\", \"value\": \"…\", \"reason\": \"…\"}}")
+        fields = ("summary", "public_summary", "actors", "witnesses")
+        if not isinstance(a, dict) or a.get("field") not in fields or "value" not in a or not a.get("reason"):
+            rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"{'|'.join(fields)}\", \"value\": \"…\", \"reason\": \"…\"}}")
+            continue
+        # quem esteve lá, pelo ledger (achado do Grok Bot, dante T000194: o E000264 seguia com Clara depois do retcon do K dela)
+        if a["field"] in ("actors", "witnesses") and not (isinstance(a["value"], list) and all(
+                isinstance(w, str) and (w.startswith("_") or c.entity_exists(w)) for w in a["value"])):
+            rep.error("SCHEMA", f"{where}: {a['field']} é a lista de ids que fica; o saber de quem sai se retira à parte (knowledge_changes com retract)")
             continue
         rel = next((r for r in c.listdir("events") if any(e.get("id") == a.get("event") for e in c.load(r).get("events", []))), None)
         if rel is None:
@@ -1798,7 +1806,60 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         c.stage(rel, data)
 
 
-def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> bool:
+def _patron_id(c: Campaign) -> str | None:
+    patron = (c.meta.get("config") or {}).get("patron")
+    return patron.get("id") if isinstance(patron, dict) else None
+
+
+def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
+    """Ator e testemunha sabem o evento inteiro. No turno de um evento só, no lugar da cena e sem o PC viajar, quem não estava
+    na cena nem antes nem depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26; achado do Grok Bot, dante
+    T000190: Clara, no pátio, ganhou o segredo da sala de costura). Medido: klein 5 e dante 3 casos, quase todos reais; sem o
+    filtro, 63 e 31, quase todos montagem (vários eventos) ou recado de longe."""
+    events, pc = turn.get("events") or [], c.meta.get("player_character")
+    if len(events) != 1 or events[0].get("offscreen") or any(
+            o.get("file") == c.character_path(pc) and o.get("path") == "location" for o in turn.get("state_changes") or []):
+        return
+    old, new, e = c.load("scene.json", {}), turn.get("scene") or {}, events[0]
+    who = (e.get("actors") or []) + (e.get("witnesses") or [])
+    if pc not in who or not e.get("location") or e["location"] not in (old.get("location"), new.get("location")):
+        return
+    here = set(old.get("present") or []) | set(new.get("present") or [])
+    out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")})
+    if out:
+        rep.warn("EVENT_OUTSIDE_SCENE", f"evento @0: {', '.join(out)} não estava na cena antes nem depois do turno e sabe o evento "
+                                        f"inteiro: se estava lá, ponha em scene.present; se não, tire do evento (quem soube de "
+                                        f"longe vai num know com o que soube)")
+
+
+def _check_arrivals(c: Campaign, turn: dict, rep: Report) -> None:
+    """Chegada ou compromisso com prazo que vive só no saber nunca vem: o mundo traz o que tem schedule (achado do Grok Bot,
+    dante T000181: o criado de Ansgar 'chega em dias' ficou 12 turnos só em K). As palavras são da língua da campanha
+    (rules/narration.json#language_register.<config.language>.arrival; medido: klein 2, dante 5, 5 certos). Sem aviso se o
+    lote agenda ou se um agendado pendente divide 2+ palavras com o K (minúsculas de 5+ letras, fora as da chegada): o nome
+    de lugar ou casa calava o aviso (simulação da leva 42: 'Wishiru' e 'Goldhart' no prazo do decreto)."""
+    lang = (c.meta.get("config") or {}).get("language")
+    pattern = (((c.universe.rules("narration").get("language_register") or {}).get(lang) or {}).get("arrival")) if lang else None
+    if not pattern or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    if any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
+           for o in turn.get("state_changes") or []):
+        return
+    words = lambda text: set(re.findall(r"\b[a-zà-ÿ]{5,}\b", text))  # noqa: E731
+    pending = [words(f"{s.get('description') or ''} {(s.get('event') or {}).get('summary') or ''}")
+               for s in c.load("agent_state/world.json", {}).get("scheduled") or [] if s.get("status") == "pending"]
+    for kc in turn.get("knowledge_changes") or []:
+        belief = str((kc.get("item") or {}).get("belief") or "")
+        hits = [m.group(0) for m in re.finditer(pattern, belief, re.I)]
+        own = words(belief) - words(" ".join(hits))
+        if hits and not any(len(own & p) >= 2 for p in pending):
+            rep.warn("ARRIVAL_UNSCHEDULED", f"o saber do turno marca chegada ou compromisso («{belief[:100]}») e nenhum agendado o "
+                                            f"carrega: o mundo só o traz com schedule <dia|+N> \"…\" --at <período> --actors … "
+                                            f"(o PC sabendo: --agenda)")
+            return
+
+
+def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
     scene = c.load_copy("scene.json", DEFAULT_SCENE)
     upd = turn.get("scene") or {}
     for key in ("location", "time_label", "present", "situation", "recent", "last_image", "pending_question"):
@@ -1821,6 +1882,18 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool) -> bool:
         scene["pending_menu"] = None
     scene["updated_turn"] = turn["turn"]
     c.stage("scene.json", scene)
+    # quem está na cena está no lugar dela: a ficha esquecida em outro lugar tirava o NPC do 🏠 do turn new (decisão do autor,
+    # 2026-10-26; achado do Grok Bot, dante T000192: Ivo no jantar do Solar com a ficha em Wishiru); o PC anda pelo travel
+    patron = _patron_id(c)
+    for who in scene.get("present") or []:
+        ch = c.character(who) if scene.get("location") and who != patron else None
+        if ch and ch.get("kind") == "npc" and ch.get("status") != "dead" and ch.get("location") != scene["location"]:
+            rel = f"entities/characters/{who}.json"
+            doc = c.load_copy(rel)
+            rep.warn("SCENE_MOVED", f"{who} estava na ficha em {doc.get('location')}: o apply o põe em {scene['location']}, onde "
+                                    f"está a cena (se ele não está lá, tire-o de scene.present)")
+            doc["location"] = scene["location"]
+            c.stage(rel, doc)
     return relabeled
 
 

@@ -19,7 +19,8 @@ Com subagentes, entregue exatamente isso ao subagente (`gm/knowledge.md`).
   como assunto (`policies/gm_conduct.md`, "Marca, não bordão").
 - Persegue os próprios objetivos: avança o plano, muda de ideia, recusa,
   mente (registre a mentira como `told` com `accurate: false` para quem a
-  ouviu), toma iniciativa.
+  ouviu), toma iniciativa. Ordem do PC que ele aceita vira objetivo
+  (`goals`; o prazo, `schedule`), não intenção, que a próxima decisão troca.
 - Fora de cena (iniciativa vencida): escolhe o próximo passo do plano; o
   GM resolve (oráculo/regras) e registra eventos com testemunhas reais.
 - Romance com vontade própria: interesse conquistado, nunca automático;
