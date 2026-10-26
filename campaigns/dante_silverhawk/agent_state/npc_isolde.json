@@ -18,11 +18,11 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000200",
-    "decision": "Chega perto, põe um pano molhado no pulso de Greta e lhe diz que o primeiro minuto é o pior",
+    "turn": "T000202",
+    "decision": "Responde por Dante que Hugo não perguntou",
     "uses_knowledge": [
-      "K1541",
-      "K1531"
+      "K1550",
+      "K1541"
     ]
   },
   "reflections": [
@@ -36,6 +36,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000200",
+  "last_appearance_turn": "T000202",
   "static_decisions": 0
 }

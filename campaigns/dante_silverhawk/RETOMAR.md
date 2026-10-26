@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000200: Greta aceitou (lealdade é o compromisso) e recebeu o Fragmento como Hugo; Quincy Echt acordada, sujeita ao Auswählen, reserva 5 (total 25). Aden abençoou: entrou de pé, mana limpa. Isolde com pano no pulso dela; Hugo perto. Menu pendente: 1 Fala do Rei na mente da Greta pela primeira vez; 2 deixar Hugo e a mãe a sós e sair com Isolde ao corredor; 3 mostrar a Greta um fio de reishi na palma; 4 perguntar o que ela dirá ao pai; 5 mandar todos dormir (criado do Ansgar de manhã); 6 outra. Correção do Daniel t226: menos prosa, mais conversa, cortes de cena (livro interativo + mangá/anime). Pendentes: criado de Ansgar manhã do dia 26 (G3 Otto/Mila), vestido branco, Greta perguntar a Edric, G2 recrutamento, carta de Ivo, Clara pergunta de novo amanhã.
-- **Escrito em:** 2026-10-26 21:56 UTC
+- **Próximo passo:** T000201 retcon (Daniel OK t228): Dante é sentido como estrela imensa e contida, nunca frio (T000200 e T000156 corrigidos). T000202: Wissen dado à Greta (toque + palavra; ela viu Dante como estrela e soube o que é; só saber, sem rank). Hugo reclamou que com ele não fez; Isolde: 'você não perguntou'; Aden: 'ela viu inteiro e não se ajoelhou, guarde esta'. Menu pendente: 1 dar Wissen ao Hugo; 2 Fala do Rei na mente da Greta pela 1ª vez; 3 perguntar o que ela dirá ao pai; 4 deixar Hugo e a mãe a sós e sair com Isolde; 5 mandar todos dormir (criado do Ansgar de manhã); 6 outra. Pendentes: criado de Ansgar manhã dia 26 (G3 Otto/Mila), vestido branco, Greta perguntar a Edric, G2 recrutamento, carta de Ivo, Clara pergunta de novo.
+- **Escrito em:** 2026-10-26 23:34 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

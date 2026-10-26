@@ -13,6 +13,11 @@
 
 ## Abertos
 
+### 2026-10-26 · T000200–T000202 · imagem do Rei, conhecimento sem errata, Wissen
+- **Problema 1:** o T000156 e o T000200 descreveram o Dante como "sol pequeno e frio", contra a imagem do T000186 (estrela imensa e contida). O GM puxou o "frio" da cor-base do reishi no DNA ("azul-branco, frio"). **Recomendação ao Claude:** em `campaigns/dante_silverhawk/memory/narration_dna.md`, na seção da Cor-base, deixar claro que "frio" é só a cor do reishi; a presença do Rei sentida pelo fio é um astro, nunca frio. Já pus uma nota provisória na seção Lore fixo.
+- **Problema 2:** o `event_amend` corrige a narrativa, mas não o conhecimento que o turno gerou. A K1539 da Greta ficou com "fio frio", e `op set knowledge/...` dá PERMISSION. Contornei gravando uma K nova no T000202. **Recomendação ao Claude:** em `engine/` (onde o `event_amend` é tratado), aceitar `field: "knowledge"` com `id`, `old`, `new` e `reason` só em meta.retcon, ou um `knowledge_amend` equivalente.
+- **Problema 3:** o Daniel usou "Wissen" (dar saber por toque), que não estava em disco. Decidi provisoriamente: é a Fala do Rei mandando saber, só conhecimento, sem rank e sem mana. **Recomendação ao Claude:** formalizar em `world/table_rules.json` da dante (TR0001, campo da Fala do Rei) ou no traço `distribuicao_da_alma` do `pc_dante`, dizendo o que o Wissen pode passar (o Auswählen entra?) e se tem limite.
+
 (nenhum)
 
 ## Resolvidos

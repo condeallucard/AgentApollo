@@ -1,0 +1,82 @@
+{
+  "turn": "T000201",
+  "session": "S0005",
+  "base_revision": 196,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1180
+  },
+  "player_input": "Retcon OK do Daniel (t228): a Greta (e o Hugo no T000156) sentem o Dante como uma mega estrela, um astro, não como frio",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon pedido pelo Daniel (t227/t228): quem recebe o Fragmento sente Dante como astro, uma estrela imensa e contida (como Isolde no T000186), não como frio; corrige T000200 e T000156"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000200",
+      "field": "narrative",
+      "old": "uma coisa fria e enorme, um sol pequeno no peito de Dante",
+      "new": "uma coisa enorme, acesa e contida no peito de Dante, como uma estrela grande demais para caber num quarto, segurada por dentro",
+      "reason": "retcon t227/t228: Dante é sentido como astro, uma estrela imensa e contida (T000186), não como frio"
+    },
+    {
+      "turn": "T000200",
+      "field": "narrative",
+      "old": "— É você — disse, rouca, olhando para Dante. — Esse frio todo… é você.",
+      "new": "— É você — disse, rouca, olhando para Dante. — Tudo isso… é você.",
+      "reason": "retcon t227/t228: Dante é sentido como astro, não como frio"
+    },
+    {
+      "turn": "T000156",
+      "field": "narrative",
+      "old": "um sol pequeno e frio dentro dele",
+      "new": "uma estrela imensa e contida dentro dele",
+      "reason": "retcon t227/t228: mesma correção da imagem do Rei (astro, não frio)"
+    }
+  ],
+  "revision_after": 197,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1180,
+    "label": "K450 Primavera 25, 19:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T23:33:11+00:00",
+  "seal": "cf6b8ffc4f32fc7c40512dc7592a251b9017187b245908c971b74fe6d2076746"
+}

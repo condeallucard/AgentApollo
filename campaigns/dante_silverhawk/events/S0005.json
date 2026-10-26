@@ -5002,6 +5002,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 25, no quarto de Dante, ele toca a mão de Greta e diz 'Wissen': pelo Fragmento ela vê Dante como uma estrela imensa e contida e recebe o saber do que é agora (sem rank)",
+      "witnesses": [
+        "npc_hugo",
+        "npc_isolde",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000275",
+      "turn": "T000202",
+      "day": 162024,
+      "minute": 1185,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

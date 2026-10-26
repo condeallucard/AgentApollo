@@ -8,26 +8,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Noite do dia 25, quarto de Dante: Greta acabou de virar Quincy Echt, acordada, com Isolde segurando um pano no pulso dela, Hugo perto, Aden no canto; Otto e Mila no salão; manhã seguinte: criado de Ansgar no portão",
+  "situation": "Noite do dia 25, quarto de Dante: Greta, Quincy Echt, recebeu o Wissen e viu Dante como estrela; Hugo quer o mesmo; Isolde ao lado de Greta; Aden no canto; manhã seguinte: criado de Ansgar no portão",
   "recent": [
-    "Dante dá a porta a Greta e fica para responder o que Hugo não puder; explica que Edric não contou porque Dante negou contar, que Edric negou sem ouvir nada e prefere não saber, que Dante honrou isso e não força ninguém, e que só pede lealdade inabalável",
-    "Retcon aprovado (t222): retira K1461 de Clara (não estava na sala de costura, T000190); corrige 'sinto o Rei e os outros' para 'sinto o Rei' no T000191 (TR0005), no saber de Hugo e Greta e na narração",
     "Jantar do dia 25: Dante adia a resposta a Clara com um brinde e promete que ela vai saber por ele; pela Fala do Rei manda Otto e Mila não abrirem o portão ao criado de Ansgar sem ele; avisa o pai da visita; Edric disfarça diante da mesa; Ivo lê que a visita é esperada e séria",
     "Dante lê Ivo de volta; dá boa-noite e sobe ao quarto com Greta e Hugo; Greta chama Isolde",
-    "Dante diz a Greta que lealdade é o compromisso, pois depois do sangue não há como não ser leal, e pergunta se ela aceita; ela aceita, e ele dá o Fragmento como deu ao Hugo: corta o pulso dela e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Greta vira Quincy Echt, acordada"
+    "Dante diz a Greta que lealdade é o compromisso, pois depois do sangue não há como não ser leal, e pergunta se ela aceita; ela aceita, e ele dá o Fragmento como deu ao Hugo: corta o pulso dela e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Greta vira Quincy Echt, acordada",
+    "Retcon pedido pelo Daniel (t227/t228): quem recebe o Fragmento sente Dante como astro, uma estrela imensa e contida (como Isolde no T000186), não como frio; corrige T000200 e T000156",
+    "Dante põe a mão sobre a de Greta e diz 'Wissen': pelo Fragmento, ela vê Dante como ele é (uma estrela imensa e contida) e recebe o saber do que agora é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento na morte); só saber, sem rank"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
+      "Dar o Wissen ao Hugo também, agora que ele pediu",
       "Pela Fala do Rei, falar pela primeira vez na mente da Greta",
-      "Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor",
-      "Mostrar a Greta, só aqui, o que é a luz azul (um fio de reishi na palma)",
       "Perguntar a Greta o que ela vai dizer ao pai sobre esta noite",
+      "Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor",
       "Mandar todos dormir: amanhã cedo vem o criado do Ansgar"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000200"
+    "served_turn": "T000202"
   },
   "pending_question": null,
-  "updated_turn": "T000200"
+  "updated_turn": "T000202"
 }

@@ -19,12 +19,11 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000200",
-    "decision": "Aceita: diz que foi leal à casa a vida inteira sem que lhe perguntassem e que ao menos Dante pergunta; estende o pulso; depois do sangue reconhece o frio como sendo Dante e diz que está acordada demais",
+    "turn": "T000202",
+    "decision": "Volta da visão de pé, pergunta se ele carrega aquilo o dia inteiro e brinca que achava que o difícil da casa era o Edric",
     "uses_knowledge": [
-      "K1539",
-      "K1529",
-      "K1482"
+      "K1548",
+      "K1538"
     ]
   },
   "reflections": [
@@ -37,7 +36,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000200",
+  "last_appearance_turn": "T000202",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
   "static_decisions": 0
 }

@@ -2181,6 +2181,44 @@
         "day": 162024,
         "turn": "T000200"
       }
+    },
+    {
+      "belief": "Na noite do dia 25, no quarto de Dante, ele toca a mão de Greta e diz 'Wissen': pelo Fragmento ela vê Dante como uma estrela imensa e contida e recebe o saber do que é agora (sem rank)",
+      "about": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1547",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000202"
+      }
+    },
+    {
+      "belief": "Na noite do dia 25 Dante tocou minha mão e disse 'Wissen'; vi pelo fio o que ele é, uma estrela imensa e acesa, segurada por dentro; e soube sem aprender: o ar tem grão que responde (reishi), tenho veias azuis que endurecem contra golpe (Blut Vene), há um arco de luz e um passo que some (só nome e forma, falta treino), o Rei fala por dentro, e quando eu morrer o fio volta para ele com o que aprendi",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K1548",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000202"
+      }
     }
   ]
 }

@@ -1,0 +1,214 @@
+{
+  "turn": "T000202",
+  "session": "S0005",
+  "base_revision": 197,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1180
+  },
+  "player_input": "Como tem um fragmento meu dentro dela, vou tocar nela e dizer 'Wissen' para ela ver e receber mais conhecimento.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante põe a mão sobre a de Greta e diz 'Wissen': pelo Fragmento, ela vê Dante como ele é (uma estrela imensa e contida) e recebe o saber do que agora é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento na morte); só saber, sem rank"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: decisão de mesa (t227) — Wissen é a Fala do Rei mandando saber pelo Fragmento, ao toque; só conhecimento, sem rank nem mana",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Volta da visão de pé, pergunta se ele carrega aquilo o dia inteiro e brinca que achava que o difícil da casa era o Edric",
+      "uses_knowledge": [
+        "K1548",
+        "K1538"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não se ajoelha",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Reclama que com ele o irmão não fez isso",
+      "uses_knowledge": [
+        "K1549",
+        "K1540"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "fica na porta",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Responde por Dante que Hugo não perguntou",
+      "uses_knowledge": [
+        "K1550",
+        "K1541"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não se vira",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Diz só a Dante: ela viu inteiro e não se ajoelhou, guarde esta",
+      "uses_knowledge": [
+        "K1551",
+        "K1542"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "fica no canto",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na noite do dia 25 Dante tocou minha mão e disse 'Wissen'; vi pelo fio o que ele é, uma estrela imensa e acesa, segurada por dentro; e soube sem aprender: o ar tem grão que responde (reishi), tenho veias azuis que endurecem contra golpe (Blut Vene), há um arco de luz e um passo que some (só nome e forma, falta treino), o Rei fala por dentro, e quando eu morrer o fio volta para ele com o que aprendi",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      },
+      "label": "greta_wissen"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Na noite do dia 25 Dante pôs a mão na de minha mãe e disse 'Wissen', e ela viu e soube coisas que comigo ele não fez",
+        "about": [
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "hugo_wissen"
+    },
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Na noite do dia 25 Dante deu à Greta, com a mão e a palavra 'Wissen', o saber do que ela agora é",
+        "about": [
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "isolde_wissen"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Na noite do dia 25 Greta viu o filho inteiro pelo Wissen e não se ajoelhou",
+        "about": [
+          "pc_dante",
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "aden_wissen"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 25, no quarto de Dante, ele toca a mão de Greta e diz 'Wissen': pelo Fragmento ela vê Dante como uma estrela imensa e contida e recebe o saber do que é agora (sem rank)",
+      "witnesses": [
+        "npc_hugo",
+        "npc_isolde",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Noite do dia 25, quarto de Dante: Greta, Quincy Echt, recebeu o Wissen e viu Dante como estrela; Hugo quer o mesmo; Isolde ao lado de Greta; Aden no canto; manhã seguinte: criado de Ansgar no portão"
+  },
+  "menu": {
+    "options": [
+      "Dar o Wissen ao Hugo também, agora que ele pediu",
+      "Pela Fala do Rei, falar pela primeira vez na mente da Greta",
+      "Perguntar a Greta o que ela vai dizer ao pai sobre esta noite",
+      "Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor",
+      "Mandar todos dormir: amanhã cedo vem o criado do Ansgar"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante se aproximou. Isolde tirou o pano do pulso de Greta e deu um passo para o lado sem que ninguém pedisse.\n\nEle pôs a mão sobre a dela, por cima do corte.\n\n— Wissen.\n\n---\n\n*Branco.*\n\nGreta não fechou os olhos, mas o quarto sumiu mesmo assim.\n\nNo lugar dele havia o fio, o mesmo que tinha acabado de nascer no pulso dela. E, na outra ponta do fio, ela viu o que tinha sentido antes sem entender.\n\nUma estrela.\n\nNão era a chama de uma vela nem o sol de verão. Era uma coisa imensa e acesa, grande demais para qualquer céu que ela conhecesse, e mesmo assim segurada inteira por dentro, quieta, como quem prende o fôlego a vida inteira e não se cansa.\n\nE o saber veio junto, sem palavras, como quem lembra uma coisa que nunca aprendeu.\n\n*O ar tem grão, e o grão responde.* Era o reishi.\n*Debaixo da pele, uma rede de veias azuis que endurece quando o golpe chega.* Era o Blut Vene, e já era dela.\n*Um arco de luz. Um passo que some e reaparece.* Eram nomes e formas, ainda sem força: isso o treino ia dar.\n*Uma voz que chega sem som, e a intenção junto.* Era o Rei falando por dentro.\n*E, no fim, quando o corpo cair, o fio volta para a estrela com tudo o que aprendeu.*\n\n---\n\nO quarto voltou.\n\nGreta estava de pé, com a mão dele ainda sobre a sua. Respirava curto.\n\n⚙️ Wissen (decisão de mesa, t227): pelo Fragmento, um toque e a palavra fazem a Fala do Rei mandar saber em vez de recado. Greta passa a entender o que agora é: o reishi, o Blut Vene, os nomes e formas das técnicas, a Fala do Rei e a volta do fragmento na morte. É só saber, não dá rank: as técnicas continuam pedindo treino. Sem dado e sem custo de mana.\n\n— Você… — Greta engoliu. — Você carrega *aquilo*? O dia inteiro? Sentado à mesa, comendo pera?\n\n— Carrego.\n\nEla soltou um riso curto, quase ofendido.\n\n— E eu achando que o difícil desta casa era o Edric.\n\nHugo, da porta, olhou para a mão do irmão sobre a da mãe.\n\n— Comigo você não fez isso.\n\n— Você não perguntou — disse Isolde, sem se virar.\n\nHugo abriu a boca, fechou, e coçou a nuca.\n\n---\n\nNo canto, Aden inclinou a cabeça para Greta, como quem lê uma página recém-escrita.\n\nA voz veio só para Dante:\n\n*Ela viu inteiro e não se ajoelhou. Guarde esta.*\n\n1. Dar o Wissen ao Hugo também, agora que ele pediu\n2. Pela Fala do Rei, falar pela primeira vez na mente da Greta\n3. Perguntar a Greta o que ela vai dizer ao pai sobre esta noite\n4. Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor\n5. Mandar todos dormir: amanhã cedo vem o criado do Ansgar\n6. Outra ação (descreva)",
+  "revision_after": 198,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1185,
+    "label": "K450 Primavera 25, 19:45"
+  },
+  "assigned": {
+    "events": [
+      "E000275"
+    ],
+    "knowledge": [
+      "K1543",
+      "K1544",
+      "K1545",
+      "K1546",
+      "K1547",
+      "K1548",
+      "K1549",
+      "K1550",
+      "K1551"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T23:34:10+00:00",
+  "seal": "221efb83ef6575e3d0bef6f66a129758ff63179855980600fced9f9cd27a012f"
+}

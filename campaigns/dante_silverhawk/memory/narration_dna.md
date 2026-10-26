@@ -115,6 +115,8 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - Laço que sobe: gravar na hora. Ordem que o Dante dá a um NPC vira objetivo em `agent_state/<npc>.goals`.
 
 ### Lore fixo do Quincy (a fonte manda: TR0001–TR0005)
+- (t227) **A presença do Rei pelo fio:** quem tem o Fragmento sente/vê Dante como um astro, uma estrela imensa e acesa, contida por dentro (Isolde no T000186: o peso, a calma, a coisa enorme e contida). NUNCA como frio. O azul-frio é só a cor do reishi, não a sensação do Rei.
+- (t227) **Wissen:** Dante toca o portador e diz 'Wissen'; pela Fala do Rei, manda saber em vez de recado. O portador vê Dante como estrela e entende o que é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento). Só conhecimento: não dá rank, sem dado, sem mana. Decisão de mesa provisória (T000202) até o Dev formalizar.
 - O sangue liga o Rei a cada Quincy, um a um; nunca é rede entre portadores (TR0005).
 - Isolde é Oráculo do Aden e fica fora do Auswählen (TR0003, TR0005); Greta, quando entrar, fica sujeita.
 - Poder Quincy só isolado (névoa ou barreira) e só para gente leal; desculpa padrão "foi o treino".
