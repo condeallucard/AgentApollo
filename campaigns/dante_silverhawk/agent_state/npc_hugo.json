@@ -6,6 +6,12 @@
       "text": "Ser nomeado herdeiro diante dos Eurus",
       "priority": 5,
       "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
@@ -18,11 +24,11 @@
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000191",
-    "decision": "Conta à mãe o que viveu em Wishiru, mostra a cicatriz do pulso, diz que dorme, que seu lugar é ao lado do Rei e que não se arrepende nenhum dia; deixa a mãe tocar seu rosto",
+    "turn": "T000192",
+    "decision": "Promete à mãe estar lá; no patamar diz a Dante que ela vai chamar a Isolde; à tarde vai ao pátio e começa com Otto e Mila a procurar nomes para o Rei",
     "uses_knowledge": [
-      "K1470",
-      "K1464"
+      "K1483",
+      "K1470"
     ]
   },
   "reflections": [
@@ -44,7 +50,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000191",
+  "last_appearance_turn": "T000192",
   "trajectory": "rival humilhado que virou aluno sob acordo; irmão de armas se o acordo durar, ferida se o irmão o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0

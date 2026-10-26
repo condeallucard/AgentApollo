@@ -1,0 +1,340 @@
+{
+  "turn": "T000192",
+  "session": "S0005",
+  "base_revision": 187,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 780
+  },
+  "player_input": "Pelo sangue, à Isolde: A Greta disse sim. Hoje à noite. E à Greta: — A minha mãe vai estar lá, se a senhora quiser alguém para te guiar; se quiser, chame ela. Hoje à noite, então. Depois do jantar, no meu quarto. O Hugo vem junto também.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cena social sem teste: Greta já decidiu (T000191); Isolde só devolve sentimento (TR0002); o recrutamento virou objetivo G2 dos três e a tarde rendeu conversa sem nome, sem oráculo",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Devolve pelo sangue susto e depois alívio inteiro; vai estar pronta se Greta chamar",
+      "uses_knowledge": [
+        "K1481",
+        "K1427"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve que Isolde pode guiá-la, lembra que foi ao quarto dela com medo e ela respondeu sem medo; diz que vai pensar se chama, sem prometer; confirma o quarto de Dante depois do jantar e no jantar olha Edric longamente sem nada dizer",
+      "uses_knowledge": [
+        "K1482",
+        "K1466",
+        "K1469"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Promete à mãe estar lá; no patamar diz a Dante que ela vai chamar a Isolde; à tarde vai ao pátio e começa com Otto e Mila a procurar nomes para o Rei",
+      "uses_knowledge": [
+        "K1483",
+        "K1470"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Na mureta, conta nos dedos gente da estrada e da vila que pode ter algo só seu; nenhum nome serve ainda",
+      "uses_knowledge": [
+        "K1484",
+        "K1362"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Na mureta, recusa os nomes de Otto um a um; nenhum ficou de pé",
+      "uses_knowledge": [
+        "K1485"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0005",
+        "name": "Isolde, Oráculo do Aden (regra de mesa, só esta campanha)",
+        "scope": "mundo",
+        "turn": "T000192",
+        "text": "Isolde nasceu com um dom inato, como os Quincy de habilidade extraordinária (Haschwalth nasceu com o dom igual ao do Yhwach de dar poder): ela percebe onde Aden, o Rei das Almas, está, mesmo sem vê-lo nem senti-lo, quase uma mediunidade. Não é bênção direta de Aden. É a razão, dentro da ficção, da TR0003: quem foi escolhida pelo próprio Rei das Almas não é alcançada pelo Auswählen de Dante. Ela não ouve Aden nem fala com ele; só sabe onde ele está. ESCLARECIMENTO SOBRE O SANGUE (vale para todos): a ligação do sangue vai do Rei a cada Quincy, um a um. Não é uma rede entre os portadores: um Quincy não sente os outros nem sabe quando alguém entra; só Dante vê e fala com cada um (TR0002).",
+        "source": "Daniel, mesa de 2026-10-26 (t218): Isolde como Oráculo do Aden; o sangue é do Rei para o Quincy, não uma rede"
+      },
+      "reason": "Daniel t218: Isolde Oráculo do Aden; o sangue vai do Rei a cada Quincy, não é rede"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_isolde.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "oraculo_aden",
+        "kind": "dom",
+        "name": "Oráculo do Aden (dom inato)",
+        "source": "inato",
+        "effect": "Percebe onde Aden, o Rei das Almas, está, mesmo sem vê-lo nem senti-lo, quase uma mediunidade; não o ouve nem fala com ele. Por esse dom ela fica fora do Auswählen (TR0003, TR0005).",
+        "mechanics": {},
+        "granted_turn": "T000192"
+      },
+      "reason": "TR0005: dom inato de Isolde (Oráculo do Aden), pedido de Daniel"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_otto.json",
+      "path": "goals",
+      "value": {
+        "id": "G2",
+        "text": "Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "conserto: a missão de recrutar do T000176 (K1362) ficou só no saber e nunca virou objetivo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_mila.json",
+      "path": "goals",
+      "value": {
+        "id": "G2",
+        "text": "Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "conserto: a missão de recrutar do T000176 ficou só no saber e nunca virou objetivo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_hugo.json",
+      "path": "goals",
+      "value": {
+        "id": "G2",
+        "text": "Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "conserto: a missão de recrutar do T000176 ficou só no saber e nunca virou objetivo"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Dan me disse pelo sangue: a Greta disse sim, hoje à noite",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Dante disse que a mãe dele vai estar lá hoje à noite, no quarto dele, se eu quiser alguém para me guiar; é só chamar a Isolde",
+        "about": [
+          "npc_isolde"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Hoje à noite, depois do jantar, no quarto do Rei, minha mãe entra; eu vou junto e a Isolde, se minha mãe chamar",
+        "about": [
+          "npc_greta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Tarde do dia 25, na mureta do pátio, com Mila e Hugo: procuramos nomes de gente com habilidade única para levar ao Rei; nenhum ficou de pé ainda",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Tarde do dia 25, na mureta do pátio, com Otto e Hugo: procuramos nomes de gente com habilidade única para levar ao Rei; nenhum ficou de pé ainda",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante avisa Isolde pelo sangue que Greta disse sim; diz a Greta que Isolde estará lá se ela a chamar; marca hoje à noite, depois do jantar, no quarto dele, com Hugo; Greta diz que vai pensar se chama Isolde e encerra a conversa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "À tarde, Otto, Mila e Hugo conversam na mureta do pátio sobre nomes de gente com habilidade única para levar ao Rei; nenhum nome ainda",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Sino do jantar do dia 25; Greta senta ao lado de Edric e o olha longamente sem dizer nada; ele não percebe",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 300
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_greta",
+      "npc_edric",
+      "npc_hugo",
+      "npc_isolde",
+      "npc_clara",
+      "npc_otto",
+      "npc_mila"
+    ],
+    "situation": "Salão do Solar, jantar do dia 25: Greta acabou de sentar ao lado de Edric e olhou longamente para ele; depois do jantar, no quarto de Dante, ela recebe o sangue com Hugo presente e Isolde se Greta a chamar",
+    "last_image": "Greta olha Edric em silêncio antes de sentar; ele mexe no cálice e não percebe"
+  },
+  "menu": {
+    "options": [
+      "Jantar normal, sem olhar para Greta: — Pai, alguma notícia do criado do Ansgar na estrada do Sul?",
+      "Pelo sangue, a Otto, Mila e Hugo: *Depois do jantar, o Hugo sobe comigo. Otto e Mila guardam o corredor.*",
+      "Olhar para a Isolde do outro lado da mesa e erguer o cálice para ela, sem dizer nada",
+      "— Viscondessa, a senhora está bonita hoje. — Na frente de todos, só para ver o que ela faz",
+      "Comer em silêncio e subir assim que o Edric levantar"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desviou os olhos de Greta, mas por dentro buscou outra pessoa.\n\nAchou a mãe do jeito que achava sempre, um fio fino de sangue que ia dele até ela, e mais nada no caminho. Isolde estava em algum lugar do Solar, quieta.\n\n*A Greta disse sim. Hoje à noite.*\n\nA resposta não veio em palavras, porque nunca vinha. Veio um calor que subiu pelo fio, primeiro um susto pequeno e depois um alívio tão inteiro que Dante quase sorriu ali mesmo, na frente da viscondessa. Era o alívio de quem passou anos dividindo a mesa com uma mulher que tinha medo de tudo e agora podia parar de ter medo por ela.\n\n— A minha mãe vai estar lá — disse Dante, em voz alta. — Se a senhora quiser alguém para te guiar, chame ela.\n\nGreta ergueu as sobrancelhas.\n\n— A Isolde. — Não era pergunta. Ela olhou para a porta trancada, como se a outra pudesse estar do lado de fora. — Fui ao quarto dela, com medo, perguntar o que você era. Ela me respondeu sem medo nenhum. — Soltou o ar devagar. — Eu me lembro de ter achado aquilo um insulto.\n\n— E hoje?\n\n— Hoje eu acho que ela já sabia de alguma coisa que eu não sabia. — Greta passou a mão na saia, alisando um amassado que não existia. — Vou pensar se chamo. Não prometo.\n\n— Não precisa prometer. — Dante deu de ombros. — Hoje à noite, então. Depois do jantar, no meu quarto. O Hugo vem junto também.\n\nHugo, que estava encostado na parede perto da porta, endireitou o corpo como se tivesse sido chamado para a fila do pátio.\n\n— Eu vou estar lá, mãe.\n\n— Eu sei. — Greta olhou para o filho e depois para Dante, e havia nela uma coisa que ainda não tinha nome, nem confiança nem rendição. — No seu quarto. Depois do jantar. — Repetiu as palavras como quem confere uma conta. — E até lá eu sou a viscondessa de sempre.\n\n— Até lá a senhora é quem quiser ser.\n\nEla quase riu outra vez, e dessa vez segurou. Destrancou a porta e a abriu para os dois, sinal de que a conversa tinha acabado e de que, na sala de costura, quem ainda mandava era ela.\n\nNo corredor, Hugo andou ao lado do irmão em silêncio até a escada. Só falou no patamar, baixo:\n\n— Ela vai chamar a Isolde.\n\n— Talvez.\n\n— Vai. — Hugo esfregou a cicatriz do pulso com o polegar. — Ela nunca pediu ajuda a ninguém nesta casa. Mas também nunca disse sim a ninguém nesta casa.\n\nA tarde desceu devagar sobre o Solar. Hugo voltou ao pátio, onde Otto e Mila treinavam à sombra do muro, e os três ficaram um bom tempo juntos depois, sentados na mureta. Dante não ouviu a conversa, mas pelo jeito como Otto contava nos dedos e Mila negava com a cabeça, falavam do que ele tinha pedido na cúpula: quem, na estrada, na vila ou em Wishiru, tinha alguma coisa só sua e valia a pena trazer ao Rei. Nenhum nome ficou de pé naquela tarde. Mas os três estavam procurando.\n\nQuando o sino da capela chamou para o jantar, a luz já estava cor de cobre nas janelas altas. No salão, os criados acendiam as velas da mesa comprida. Edric já estava sentado na cabeceira, mexendo no cálice. Greta entrou de cabelo preso e tomou o lugar dela ao lado do marido.\n\nAntes de sentar, olhou para ele por um instante longo, sem dizer nada.\n\nEdric não percebeu.\n\n1. Jantar normal, sem olhar para Greta: — Pai, alguma notícia do criado do Ansgar na estrada do Sul?\n2. Pelo sangue, a Otto, Mila e Hugo: *Depois do jantar, o Hugo sobe comigo. Otto e Mila guardam o corredor.*\n3. Olhar para a Isolde do outro lado da mesa e erguer o cálice para ela, sem dizer nada\n4. — Viscondessa, a senhora está bonita hoje. — Na frente de todos, só para ver o que ela faz\n5. Comer em silêncio e subir assim que o Edric levantar\n6. Outra ação (descreva)",
+  "revision_after": 188,
+  "clock_after": {
+    "absolute_day": 162024,
+    "minute": 1080,
+    "label": "K450 Primavera 25, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000266",
+      "E000267",
+      "E000268"
+    ],
+    "knowledge": [
+      "K1471",
+      "K1472",
+      "K1473",
+      "K1474",
+      "K1475",
+      "K1476",
+      "K1477",
+      "K1478",
+      "K1479",
+      "K1480",
+      "K1481",
+      "K1482",
+      "K1483",
+      "K1484",
+      "K1485"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-26T06:22:47+00:00",
+  "seal": "68f9a5bfb3eb81c77bfd0df94782019a0041c5598ef87bd49a8beb3cfdea4214"
+}

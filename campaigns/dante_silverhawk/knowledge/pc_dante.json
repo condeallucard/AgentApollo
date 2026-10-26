@@ -6605,6 +6605,47 @@
         "day": 162024,
         "turn": "T000191"
       }
+    },
+    {
+      "belief": "Dante avisa Isolde pelo sangue que Greta disse sim; diz a Greta que Isolde estará lá se ela a chamar; marca hoje à noite, depois do jantar, no quarto dele, com Hugo; Greta diz que vai pensar se chama Isolde e encerra a conversa",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000266",
+      "confidence": "high",
+      "id": "K1471",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000192"
+      }
+    },
+    {
+      "belief": "Sino do jantar do dia 25; Greta senta ao lado de Edric e o olha longamente sem dizer nada; ele não percebe",
+      "about": [
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000268",
+      "confidence": "high",
+      "id": "K1477",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000192"
+      }
     }
   ]
 }

@@ -36,6 +36,14 @@
       "turn": "T000187",
       "text": "Dante é poligâmico, como é costume no mundo (Edric tem várias esposas): pode ter mais de uma esposa ou consorte. Entre as mulheres de Dante (Clara Goldhart, Mila e quem vier) nunca há ciúme, rivalidade nem cobrança por ele ter outras. Quando uma nova entra na casa, a reação das que já estão (exigida pelo motor em JEALOUSY_UNPLAYED/HOUSE_REACTION) é sempre aceitação ou aprovação, nunca ciúme, teste hostil ou veto. Cada uma ainda tem vontade própria (escolhe ou recusa ser dele, conforme social.json#romance), mas não entre as outras e ele. Inviolável: nenhum oráculo, decisão de NPC ou tick de mundo a contradiz.",
       "source": "Daniel, mesa de 2026-10-25 (t209): regra de mesa inviolável, sem ciúme entre as mulheres de Dante"
+    },
+    {
+      "id": "TR0005",
+      "name": "Isolde, Oráculo do Aden (regra de mesa, só esta campanha)",
+      "scope": "mundo",
+      "turn": "T000192",
+      "text": "Isolde nasceu com um dom inato, como os Quincy de habilidade extraordinária (Haschwalth nasceu com o dom igual ao do Yhwach de dar poder): ela percebe onde Aden, o Rei das Almas, está, mesmo sem vê-lo nem senti-lo, quase uma mediunidade. Não é bênção direta de Aden. É a razão, dentro da ficção, da TR0003: quem foi escolhida pelo próprio Rei das Almas não é alcançada pelo Auswählen de Dante. Ela não ouve Aden nem fala com ele; só sabe onde ele está. ESCLARECIMENTO SOBRE O SANGUE (vale para todos): a ligação do sangue vai do Rei a cada Quincy, um a um. Não é uma rede entre os portadores: um Quincy não sente os outros nem sabe quando alguém entra; só Dante vê e fala com cada um (TR0002).",
+      "source": "Daniel, mesa de 2026-10-26 (t218): Isolde como Oráculo do Aden; o sangue é do Rei para o Quincy, não uma rede"
     }
   ]
 }

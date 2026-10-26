@@ -1060,6 +1060,24 @@
         "day": 162024,
         "turn": "T000188"
       }
+    },
+    {
+      "belief": "Dan me disse pelo sangue: a Greta disse sim, hoje à noite",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1481",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162024,
+        "turn": "T000192"
+      }
     }
   ]
 }

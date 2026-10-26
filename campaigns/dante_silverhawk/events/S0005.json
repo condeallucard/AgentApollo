@@ -4759,6 +4759,74 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante avisa Isolde pelo sangue que Greta disse sim; diz a Greta que Isolde estará lá se ela a chamar; marca hoje à noite, depois do jantar, no quarto dele, com Hugo; Greta diz que vai pensar se chama Isolde e encerra a conversa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000266",
+      "turn": "T000192",
+      "day": 162024,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À tarde, Otto, Mila e Hugo conversam na mureta do pátio sobre nomes de gente com habilidade única para levar ao Rei; nenhum nome ainda",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000267",
+      "turn": "T000192",
+      "day": 162024,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Sino do jantar do dia 25; Greta senta ao lado de Edric e o olha longamente sem dizer nada; ele não percebe",
+      "witnesses": [
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000268",
+      "turn": "T000192",
+      "day": 162024,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

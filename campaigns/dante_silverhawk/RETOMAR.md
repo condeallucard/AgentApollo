@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000191: Greta aceitou (consentimento gravado) receber o sangue de Dante hoje à noite, depois do jantar do dia 25, para olhar Edric à mesa guardando um segredo dele; Hugo está com ela e Dante na sala de costura, começo da tarde. Esperando a resposta de Dante ao menu do T000191. Pendentes: dar o Fragmento a Greta à noite (traço linhagem_quincy, reserva 5 de mana, histórico; ela fica sujeita ao Auswählen, só Isolde é exceção pela TR0003); vestido branco de Isolde (pagar na entrega, faixa nobre se a regra de roupa entrar no main); Clara ouviu de Hugo 'nenhum dia'; criado de Ansgar na estrada do Sul; Edric prefere não saber (fala de Dante no T000190/191). TRs em world/table_rules.json (TR0004 inviolável).
-- **Escrito em:** 2026-10-26 04:56 UTC
+- **Próximo passo:** T000192: jantar do dia 25 começou; Greta olhou Edric em silêncio. Depois do jantar, no quarto de Dante, Greta recebe o Fragmento (traço linhagem_quincy, reserva 5 de mana, histórico; ela SUJEITA ao Auswählen), Hugo presente, Isolde se Greta chamar (disse que vai pensar). TR0005: Isolde Oráculo do Aden (dom inato, percebe onde Aden está) e o sangue liga só o Rei a cada Quincy, não é rede. Otto, Mila e Hugo têm G2 de recrutar (nenhum nome ainda). Pendentes: vestido branco, criado de Ansgar na estrada do Sul, Greta perguntar a Edric, fala do Hugo 'sinto os outros' (T000191) aguardando retcon.
+- **Escrito em:** 2026-10-26 06:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

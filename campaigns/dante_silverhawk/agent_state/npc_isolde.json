@@ -18,11 +18,11 @@
     "day": 32
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Fica vermelha e calada à mesa; devolve pelo sangue uma emoção que não cabe em palavra",
+    "turn": "T000192",
+    "decision": "Devolve pelo sangue susto e depois alívio inteiro; vai estar pronta se Greta chamar",
     "uses_knowledge": [
-      "K1427",
-      "K1447"
+      "K1481",
+      "K1427"
     ]
   },
   "reflections": [
@@ -36,6 +36,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000188",
-  "static_decisions": 0
+  "last_appearance_turn": "T000192",
+  "static_decisions": 1
 }

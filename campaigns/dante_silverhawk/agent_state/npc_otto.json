@@ -6,6 +6,12 @@
       "text": "Servir Dante e ser o primeiro da casa dele",
       "priority": 5,
       "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
@@ -15,18 +21,18 @@
   ],
   "mood": "tranquilo",
   "next_initiative": {
-    "day": 162017
+    "day": 162026
   },
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Tira da arca de Dante, de que guarda a chave, cinco pratas contadas para Hugo, sem perguntar",
+    "turn": "T000192",
+    "decision": "Na mureta, conta nos dedos gente da estrada e da vila que pode ter algo só seu; nenhum nome serve ainda",
     "uses_knowledge": [
-      "K1400",
-      "K1449"
+      "K1484",
+      "K1362"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000176",
+  "last_appearance_turn": "T000192",
   "static_decisions": 0
 }

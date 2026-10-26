@@ -71,6 +71,15 @@
           "mana_absorb": true
         },
         "granted_turn": "T000186"
+      },
+      {
+        "id": "oraculo_aden",
+        "kind": "dom",
+        "name": "Oráculo do Aden (dom inato)",
+        "source": "inato",
+        "effect": "Percebe onde Aden, o Rei das Almas, está, mesmo sem vê-lo nem senti-lo, quase uma mediunidade; não o ouve nem fala com ele. Por esse dom ela fica fora do Auswählen (TR0003, TR0005).",
+        "mechanics": {},
+        "granted_turn": "T000192"
       }
     ],
     "languages": [

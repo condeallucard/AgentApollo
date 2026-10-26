@@ -19,12 +19,12 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000191",
-    "decision": "Aceita que Edric prefere não saber; abre a Hugo, ouve dele o sangue, a cicatriz, o sono e o lugar ao lado de Dante; chora, toca o rosto do filho e diz a Dante: sim, entra hoje à noite depois do jantar, para olhar Edric à mesa guardando um segredo dele",
+    "turn": "T000192",
+    "decision": "Ouve que Isolde pode guiá-la, lembra que foi ao quarto dela com medo e ela respondeu sem medo; diz que vai pensar se chama, sem prometer; confirma o quarto de Dante depois do jantar e no jantar olha Edric longamente sem nada dizer",
     "uses_knowledge": [
-      "K1468",
-      "K1469",
-      "K1462"
+      "K1482",
+      "K1466",
+      "K1469"
     ]
   },
   "reflections": [
@@ -37,7 +37,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000191",
+  "last_appearance_turn": "T000192",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
-  "static_decisions": 0
+  "static_decisions": 1
 }
