@@ -13,19 +13,25 @@
 
 ## Abertos
 
-### 2026-10-27 · T000001–T000208 · **GRANDE** · Arco criado pelo GM sem ponteiro de fim: 208 turnos, 26 dias de jogo, PC preso em casa (reclamação do Daniel, t239/t240)
+### 2026-10-27 · T000001–T000208 · **GRANDE** · Arco do GM inflado sem fim: 208 turnos, 26 dias de jogo, PC preso em casa (Daniel, t239–t241)
 
-- **Problema:** dois arcos que nasceram de iniciativa do GM (`thread_pretendente`, a Clara; `thread_segredo`/`thread_lacre_verde`, os homens da ponte → Bastien → castelão → Coroa) foram inflando até virar um arco de escala S. Em 208 turnos passaram só 26 dias de jogo. Cada turno abriu um fio novo (Bastien, Teo, a carta, Ivo) e nenhum fechou. A viagem a Wishiru, que era o desfecho, ficou adiada. O PC passou a reagir ao enredo (ficar em casa, reagir, dormir), sem explorar cidade, taverna nem viagem. Ivo sumiu, Clara ficou parada, e o casamento e a conversão da família saíram como resposta forçada ao arco, não como escolha livre.
-- **Evidência:** `threads.json` tem `clock.segments/filled/cadence_days/on_complete` (o ponteiro existe), mas a cadência é em DIAS de jogo; como o tempo quase não anda (26 dias em 208 turnos), os relógios não enchem e o `on_complete` nunca chega. Nenhuma regra conta TURNOS por arco nem obriga a convergir. `rewards.json` paga por feito (`feat_rank` até S), não por arco, e não existe faixa acima de S.
+- **Problema:** os fios da Clara (`thread_pretendente`) e da ponte, que viraram Bastien, o castelão e a Coroa (`thread_segredo` e `thread_lacre_verde`), nasceram de iniciativa do GM e cresceram até a escala S. Em 208 turnos passaram só 26 dias de jogo. Cada cena abriu fio novo (Bastien, Teo, a carta) e nenhuma fechou. Ivo sumiu, Clara parou, e a viagem a Wishiru, que era o desfecho, nunca saiu. O PC ficou em casa reagindo e dormindo, sem cidade, taverna nem exploração.
+- **O sistema JÁ tinha a regra; o GM (Demiurgus) não cumpriu:**
+  - `universes/mushoku_tensei/policies/gm_conduct.md` §3: "a iniciativa de NPC entra na altitude da cena e não abre arco sozinha; arco é escolha do jogador";
+  - §7: "alternar aventura e vida"; "side quest nunca cresce mais que o fio principal escolhido pelo jogador";
+  - `threads.json`: relógios com `on_complete` (o ponteiro de fim);
+  - `THREAD_STALE` (`engine/validate.py`, cenas mortas seguidas).
+- **Por que o motor não pegou:**
+  1. `THREAD_STALE` só conta turnos com `intent.thread`. Dos 208 turnos, 182 não têm `intent.thread`; `thread_lacre_verde` tem 2 e `thread_segredo` tem 3. O alarme ficou cego.
+  2. Os relógios andam por `cadence_days`. Com 26 dias em 208 turnos, quase não encheram, e o `on_complete` não chegou.
+  3. Nada conta o tamanho de um fio em turnos, nem o tempo que o PC passa no mesmo lugar sem escolher.
 - **Recomendação para o Claude:**
-  1. `threads.json`: campo `budget` por fio (`turns_max` e `days_max`, ou os dois) e `end_pointer` (a cena concreta que encerra o arco). Arco criado pelo GM nasce com escala máxima declarada (`scale_cap`, ex.: Casa ou Território) e só sobe com o sim do jogador. O `turn new` mostra o fio com orçamento estourado (aviso `THREAD_OVER_BUDGET`) e o GM passa a CONVERGIR: nenhum fio novo nesse arco até ele fechar.
-  2. Relógio também por turno de cena (ex.: `cadence_turns`), para não depender do tempo de jogo andar.
-  3. Cota de agência: a cada N turnos (ex.: 15), uma cena ou opção de menu fora do arco ativo (explorar, cidade, ofício, lazer). Aviso `PC_CAGED` se o PC ficar N turnos no mesmo local reagindo a fio de GM.
-  4. `rewards.json`: recompensa de ARCO (além da de feito) e faixa acima de S para arco desse tamanho (o Daniel pede S++), mais um acerto de treino para os Quincy treinados no período (`train` retroativo pelos dias, ou marco de arco).
-  5. `gm/governance.md`/DEMIURGUS.md: "arco do GM entrega no prazo; a viagem prometida acontece".
-- **Status:** aberto. Na mesa, o Demiurgus fecha os dois arcos em 2–3 turnos dentro da história e entrega a recompensa no maior rank que as regras atuais permitem (S), deixando o S++ para o Claude.
-
-(nenhum)
+  - (a) `intent.thread` obrigatório em turno social/ação quando a cena toca um fio (o `turn new` sugere pelo `related` do fio e pelos presentes), ou inferir o fio pelo `related`.
+  - (b) `budget` por fio em turnos (`turns_max`) e `end_pointer` (a cena que fecha). Estourado: `THREAD_OVER_BUDGET` no `turn new`, e o GM só converge (nenhum fio novo ligado a ele).
+  - (c) Escala de fio criado por iniciativa de NPC limitada à altitude da cena (§3) até o jogador escolher puxar; aviso se um fio sobe de escala sem o sim dele.
+  - (d) `PC_CAGED`: N turnos (ex.: 20) no mesmo local só reagindo a fio de GM. O próximo menu traz uma saída para o mundo (cidade, taverna, viagem, ofício).
+  - (e) `rewards.json`: hoje paga só por feito e vai até S. Falta recompensa de ARCO e uma faixa acima de S para arco desse tamanho (Daniel pede S++), além de acerto de treino dos Quincy pelos dias do arco.
+- **Na mesa agora:** o Demiurgus fecha os dois arcos em 2–3 turnos dentro da história e paga no teto das regras atuais (feito S). O S++ fica para o Claude.
 
 ## Resolvidos
 
