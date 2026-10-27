@@ -1,0 +1,333 @@
+{
+  "turn": "T000208",
+  "session": "S0005",
+  "base_revision": 203,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 390
+  },
+  "player_input": "Pela Fala do Rei, mandar Otto vigiar a porta do Bastien enquanto o criado estiver na casa. Mandar dar pão ao criado na cozinha e lá oferecer ficar com a carta, dizendo que a casa a guarda até saber se esse homem existe.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Otto, pela Fala do Rei, vigiar a porta de Bastien enquanto o criado estiver na casa; leva o criado à cozinha, onde Mila lhe dá pão, e lá pede a carta dizendo que a casa a guarda até saber se o homem existe. CAR 24 casual em escala: o criado entrega a carta lacrada (meio sol na cera), diz o nome, Teo, servo de Ansgar há onze anos, e se oferece para negar aos homens do castelão e vir avisar a casa se perguntarem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Convencer o criado de Ansgar a deixar a carta guardada com a casa até saber se o homem existe (ordem do patrão: só na mão de Bastien)",
+      "attribute": "CAR",
+      "dc": 9,
+      "dc_basis": "CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms) · faixa: CAR 24 (sobre-humano (herói de era)) vs tarefa 'gente comum' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Fala do Rei a Otto: sem dado (TR0002). Persuasão CAR 24 vs vs:comum (CD 9): feito casual, 3 faixas, escala, sem dado: o criado entrega a carta, dá o nome (Teo) e se oferece como aliado contra o castelão",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Pela Fala do Rei, encosta-se na parede em frente à porta de Bastien e guarda: ninguém passa, ele não sai",
+      "uses_knowledge": [
+        "K1586"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não fala com Bastien",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Serve pão, queijo e leite ao criado na cozinha e observa",
+      "uses_knowledge": [
+        "K1585"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "fica ao lado do Rei",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Ouve alguém parar do lado de fora e para de andar no quarto",
+      "uses_knowledge": [
+        "K1587"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "fica quieto, tranca por dentro",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_teo.json",
+      "value": {
+        "id": "npc_teo",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Teo",
+          "race": "race_humano",
+          "sex": "m",
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Homem de uns trinta anos, magro, chapéu de feltro gasto que muda de mão quando fica nervoso; faca curta na cinta; cavalo alugado",
+          "personality": "Leal, cuidadoso, fala mais do que quer quando está diante de alguém maior",
+          "voice": "Fala baixo, 'senhor' a cada frase, jura pela mãe",
+          "background": "Criado de Ansgar Rhein há onze anos, como o pai dele serviu o pai de Ansgar; mandado pela estrada velha procurar o escrivão Bastien",
+          "wants": "Que mestre Ansgar volte a dormir",
+          "wound": "Limpou sozinho a cinza das folhas queimadas e não sabe o que eram",
+          "unique": "Toca o canto do embrulho da sela para conferir se a carta ainda está lá",
+          "topics": [
+            "mestre Ansgar",
+            "a Casa de Contas",
+            "as estalagens da estrada velha"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 420,
+            "season": "verao",
+            "day": 3
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": []
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_faca_curta_teo",
+              "name": "Faca curta",
+              "qty": 1,
+              "weight_kg": 0.3,
+              "value_copper": 20,
+              "tags": [
+                "arma",
+                "faca"
+              ]
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 30
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "criado de Ansgar diz o nome na cozinha (T000208)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na cozinha do Solar, na alvorada do dia 26, o criado de Ansgar me entregou a carta de Ansgar para Bastien (papel grosso, dobrado três vezes, lacre de cera escura com meio sol, ainda fechado); disse chamar-se Teo, servir Ansgar há onze anos (o pai dele serviu o pai de Ansgar), e ofereceu, sem eu pedir, dizer aos homens do castelão que não achou ninguém e vir avisar a casa se perguntarem",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "dante_carta"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na cozinha do Solar, na alvorada do dia 26, o criado de Ansgar deu a Dante a carta lacrada para Bastien, disse chamar-se Teo, servo de Ansgar há onze anos, e se ofereceu para negar aos homens do castelão e vir avisar a casa se perguntarem",
+        "about": [
+          "npc_ansgar_rhein",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "mila_carta"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na alvorada do dia 26, Dante me mandou pela Fala do Rei vigiar a porta do escrivão Bastien enquanto o criado de Ansgar estivesse na casa: ninguém passa, ele não sai",
+        "about": [
+          "npc_bastien",
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "otto_porta"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Na alvorada do dia 26 alguém se encostou do lado de fora da minha porta trancada e ficou ali, parado",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "bastien_porta"
+    },
+    {
+      "holder": "npc_teo",
+      "item": {
+        "belief": "Na cozinha do Solar Silverhawk, na alvorada do dia 26, entreguei a Dante, o herdeiro, a carta de mestre Ansgar para Bastien, disse meu nome e prometi negar aos homens do castelão e vir avisar a casa se perguntarem",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "teo_carta"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cozinha do Solar, o criado de Ansgar, Teo, entrega a Dante a carta lacrada de Ansgar para Bastien, diz o nome e se oferece para negar aos homens do castelão e avisar a casa; Otto guarda a porta de Bastien pela Fala do Rei",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_teo",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_teo"
+    ],
+    "situation": "Alvorada do dia 26, cozinha do Solar: Dante tem a carta lacrada de Ansgar para Bastien (meio sol na cera, fechada); Teo, criado de Ansgar, comeu, deu o nome e se ofereceu para negar aos homens do castelão e avisar a casa; Otto guarda a porta de Bastien no corredor dos fundos; Edric no gabinete; regra de Edric: não dizer, não negar, não confirmar Bastien"
+  },
+  "menu": {
+    "options": [
+      "Subir ao gabinete e pôr a carta lacrada na mesa de Edric",
+      "Levar a carta fechada até a porta do Bastien e ver o rosto dele ao receber",
+      "Abrir o lacre sozinho, antes de qualquer outro",
+      "Aceitar a oferta de Teo e combinar como ele avisa a casa sem ser visto",
+      "Mandar Teo de volta a Ansgar dizendo apenas que o recado chegou"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "⚙️ Fala do Rei (TR0002): ordem a quem tem o Fragmento, sem dado e sem custo.\n\nDante não virou a cabeça para Otto. Só pensou a ordem, e ela caiu dentro do rapaz como uma pedra num poço fundo.\n\n*A porta do escrivão. Enquanto este homem estiver na casa, ninguém passa por ela, nem ele sai.*\n\nOtto piscou uma vez. Depois se afastou do muro devagar, como quem vai buscar lenha, e entrou pela porta lateral sem olhar para trás. O vento do pátio mudou de lado quando ele passou.\n\n— Mila — disse Dante em voz alta. — Pão para o nosso visitante. Na cozinha, perto do fogo. Ele andou a noite inteira.\n\nO criado abriu a boca e fechou de novo.\n\n— Senhor, eu não preciso…\n\n— Precisa.\n\n---\n\nA cozinha do Solar ainda estava meio escura. A cozinheira soprava as brasas do dia anterior, e o cheiro de massa crua subia das gamelas. Ela viu quem entrava e quase deixou cair a pá.\n\nMila pôs na frente do criado um pão de ontem, uma cunha de queijo e uma caneca de leite morno. Ele comeu os dois primeiros bocados de pé, depois sentou sem perceber que tinha sentado.\n\nNo banco do canto, junto ao saco de farinha, Aden estava sentado com as mangas vazias caídas no colo, os olhos fechados voltados para o fogo. Ninguém mais o via.\n\n*Uma carta que não é tua,* disse ele, sem pressa, *e já está mais perto da tua mão do que da dele.*\n\nDante puxou um banquinho e sentou do outro lado da mesa, na altura do criado. Esperou ele terminar o leite.\n\n— A carta — disse.\n\nO homem parou a caneca no meio do caminho.\n\n— A casa a guarda até saber se esse homem existe.\n\n---\n\n⚙️ Persuasão · CAR 24 contra a vontade de um criado comum, que tem ordem do patrão: feito casual, sem dado. 📐 escala: muda a categoria, o que era um vira vários.\n\nNão houve discussão.\n\nO criado olhou para a caneca, depois para Dante, e foi como se a ordem de Ansgar, *só na mão dele e em mais nenhuma*, tivesse ficado pequena demais para caber naquela cozinha. Ele se levantou, foi até a porta, onde tinha deixado o embrulho da sela, e voltou com a carta já fora do pano.\n\nEra um quadrado de papel grosso, dobrado três vezes, com um lacre de cera escura onde se via meio sol entalhado. Ele a pôs na mesa e empurrou com dois dedos até o lado de Dante.\n\n— Se ele existir, senhor — disse —, ela está no lugar certo. Se não existir, também está.\n\nDepois fez o que ninguém tinha pedido.\n\n— Teo. — Bateu de leve no próprio peito. — Meu nome é Teo. Sirvo mestre Ansgar há onze anos, e meu pai serviu o pai dele.\n\nMila, no fogão, parou a colher.\n\n— E se os homens do castelão aparecerem na Casa de Contas perguntando o que eu vim fazer na estrada velha — continuou Teo, mais baixo, olhando para as brasas —, eu digo que procurei em todas as estalagens e não achei ninguém. E venho contar aqui que eles perguntaram.\n\nNo canto, Aden inclinou a cabeça para o lado, como quem escuta uma música bonita tocada longe.\n\n*Veio buscar um homem,* disse. *Vai embora deixando dois.*\n\n---\n\nLá em cima, no corredor dos fundos, Otto estava encostado na parede em frente a uma porta trancada, braços cruzados, com o ar parado em volta dele.\n\nDo outro lado da madeira, alguém tinha parado de andar.\n\nNa mesa da cozinha, a carta de Ansgar estava ao lado da mão de Dante, com o lacre ainda inteiro.\n\n1. Subir ao gabinete e pôr a carta lacrada na mesa de Edric\n2. Levar a carta fechada até a porta do Bastien e ver o rosto dele ao receber\n3. Abrir o lacre sozinho, antes de qualquer outro\n4. Aceitar a oferta de Teo e combinar como ele avisa a casa sem ser visto\n5. Mandar Teo de volta a Ansgar dizendo apenas que o recado chegou\n6. Outra ação (descreva)",
+  "revision_after": 204,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 415,
+    "label": "K450 Primavera 26, 06:55"
+  },
+  "assigned": {
+    "events": [
+      "E000281"
+    ],
+    "knowledge": [
+      "K1580",
+      "K1581",
+      "K1582",
+      "K1583",
+      "K1584",
+      "K1585",
+      "K1586",
+      "K1587",
+      "K1588"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T13:22:27+00:00",
+  "seal": "0ba94b0aa8024deaf7e538a514638999a0f228ad4aacfb56cd9b7612028bf2af"
+}

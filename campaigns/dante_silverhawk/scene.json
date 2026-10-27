@@ -3,29 +3,29 @@
   "time_label": "alvorada do dia 26",
   "present": [
     "pc_dante",
-    "npc_otto",
-    "npc_mila"
+    "npc_mila",
+    "npc_teo"
   ],
-  "situation": "Alvorada do dia 26, pátio do Solar: o criado de Ansgar contou o medo do patrão (folhas com a cera queimadas, medo do que Bastien levou, 'que esteja com alguém que não seja o castelão') e mostrou a carta de Ansgar só para a mão de Bastien; Edric olha da janela; regra de Edric: não dizer, não negar, não confirmar Bastien",
+  "situation": "Alvorada do dia 26, cozinha do Solar: Dante tem a carta lacrada de Ansgar para Bastien (meio sol na cera, fechada); Teo, criado de Ansgar, comeu, deu o nome e se ofereceu para negar aos homens do castelão e avisar a casa; Otto guarda a porta de Bastien no corredor dos fundos; Edric no gabinete; regra de Edric: não dizer, não negar, não confirmar Bastien",
   "recent": [
-    "Retcon pedido pelo Daniel (t227/t228): quem recebe o Fragmento sente Dante como astro, uma estrela imensa e contida (como Isolde no T000186), não como frio; corrige T000200 e T000156",
     "Dante põe a mão sobre a de Greta e diz 'Wissen': pelo Fragmento, ela vê Dante como ele é (uma estrela imensa e contida) e recebe o saber do que agora é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento na morte); só saber, sem rank",
     "Dante deixa Hugo e Greta a sós e sai com Isolde para o corredor; depois todos vão dormir. Hugo fica sem Wissen: Daniel diz que Hugo já sabe essas coisas. Manhã do dia 26, antes do sol: o criado de Ansgar espera do lado de fora do portão fechado, com Otto e Mila do lado de dentro",
     "Dante manda Mila avisar Edric pela Fala do Rei e lê o criado de Ansgar da janela (Percepção 26, com sobra: carta lacrada no embrulho). Edric ordena: abrir, deixar entrar só até o pátio, água ao cavalo; Dante recebe como herdeiro; Edric observa da janela do gabinete; ninguém diz o nome de Bastien, não nega nem confirma; Bastien fica fechado. Dante cumpre; o criado entra até o pátio e pergunta por Bastien",
-    "Dante ouve sem responder e pergunta o que Ansgar quer com o escrivão; com o CAR (feito casual, sem dado) faz o criado contar o medo de Ansgar: queimou na noite do dia 24 todas as folhas com a cera dele, sem chamar o castelão, e teme o que Bastien levou; disse 'se estiver vivo, que esteja com alguém que não seja o castelão'. A carta no embrulho é de Ansgar para Bastien, só para a mão dele; o criado não sabe o que diz"
+    "Dante ouve sem responder e pergunta o que Ansgar quer com o escrivão; com o CAR (feito casual, sem dado) faz o criado contar o medo de Ansgar: queimou na noite do dia 24 todas as folhas com a cera dele, sem chamar o castelão, e teme o que Bastien levou; disse 'se estiver vivo, que esteja com alguém que não seja o castelão'. A carta no embrulho é de Ansgar para Bastien, só para a mão dele; o criado não sabe o que diz",
+    "Dante manda Otto, pela Fala do Rei, vigiar a porta de Bastien enquanto o criado estiver na casa; leva o criado à cozinha, onde Mila lhe dá pão, e lá pede a carta dizendo que a casa a guarda até saber se o homem existe. CAR 24 casual em escala: o criado entrega a carta lacrada (meio sol na cera), diz o nome, Teo, servo de Ansgar há onze anos, e se oferece para negar aos homens do castelão e vir avisar a casa se perguntarem"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Pedir a carta, dizendo que a casa a guarda até saber se esse homem existe",
-      "Mandar dar pão ao criado na cozinha e subir ao gabinete para decidir com Edric",
-      "Pela Fala do Rei, mandar Otto vigiar a porta de Bastien enquanto o criado estiver na casa",
-      "Perguntar ao criado o que Bastien levou, se ele sabe",
-      "Dizer que o recado chegou, e mandá-lo esperar a resposta na estalagem da ponte"
+      "Subir ao gabinete e pôr a carta lacrada na mesa de Edric",
+      "Levar a carta fechada até a porta do Bastien e ver o rosto dele ao receber",
+      "Abrir o lacre sozinho, antes de qualquer outro",
+      "Aceitar a oferta de Teo e combinar como ele avisa a casa sem ser visto",
+      "Mandar Teo de volta a Ansgar dizendo apenas que o recado chegou"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000205"
+    "served_turn": "T000208"
   },
   "pending_question": null,
-  "updated_turn": "T000207"
+  "updated_turn": "T000208"
 }

@@ -5143,6 +5143,30 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha do Solar, o criado de Ansgar, Teo, entrega a Dante a carta lacrada de Ansgar para Bastien, diz o nome e se oferece para negar aos homens do castelão e avisar a casa; Otto guarda a porta de Bastien pela Fala do Rei",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_teo",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000281",
+      "turn": "T000208",
+      "day": 162025,
+      "minute": 415,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

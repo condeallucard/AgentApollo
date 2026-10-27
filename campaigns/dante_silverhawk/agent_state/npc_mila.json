@@ -30,14 +30,14 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000204",
-    "decision": "Leva o aviso do Rei ao visconde correndo e volta para a lança",
+    "turn": "T000208",
+    "decision": "Serve pão, queijo e leite ao criado na cozinha e observa",
     "uses_knowledge": [
-      "K1568"
+      "K1585"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000205",
+  "last_appearance_turn": "T000208",
   "static_decisions": 0
 }

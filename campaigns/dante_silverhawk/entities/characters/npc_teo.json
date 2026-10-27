@@ -1,0 +1,94 @@
+{
+  "id": "npc_teo",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Teo",
+    "race": "race_humano",
+    "sex": "m",
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Homem de uns trinta anos, magro, chapéu de feltro gasto que muda de mão quando fica nervoso; faca curta na cinta; cavalo alugado",
+    "personality": "Leal, cuidadoso, fala mais do que quer quando está diante de alguém maior",
+    "voice": "Fala baixo, 'senhor' a cada frase, jura pela mãe",
+    "background": "Criado de Ansgar Rhein há onze anos, como o pai dele serviu o pai de Ansgar; mandado pela estrada velha procurar o escrivão Bastien",
+    "wants": "Que mestre Ansgar volte a dormir",
+    "wound": "Limpou sozinho a cinza das folhas queimadas e não sabe o que eram",
+    "unique": "Toca o canto do embrulho da sela para conferir se a carta ainda está lá",
+    "topics": [
+      "mestre Ansgar",
+      "a Casa de Contas",
+      "as estalagens da estrada velha"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 420,
+      "season": "verao",
+      "day": 3
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 10,
+      "CON": 12,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": []
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_faca_curta_teo",
+        "name": "Faca curta",
+        "qty": 1,
+        "weight_kg": 0.3,
+        "value_copper": 20,
+        "tags": [
+          "arma",
+          "faca"
+        ]
+      }
+    ],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 30
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000206 (meta.retcon: K1539/K1214/K1227/K1228 retirados, Hugo com o saber certo de astro) e T000207 (meta.config: Wissen formal em TR0002; Auswählen só se Dante quiser). Cena: T000205, pátio, criado de Ansgar com a carta para Bastien; Edric na janela. Menu: 1 pedir a carta; 2 pão na cozinha e subir a Edric; 3 Fala do Rei: Otto vigia a porta de Bastien; 4 perguntar o que Bastien levou; 5 mandar esperar resposta na estalagem da ponte; 6 outra. Pendentes: iniciativas fora de cena (anciao_velho, bastien, castelao_eurus); vestido branco; Greta pergunta a Edric; G2; carta de Ivo; Clara.
-- **Escrito em:** 2026-10-27 04:53 UTC
+- **Próximo passo:** Menu do T000208 pendente (cozinha do Solar, alvorada do dia 26, Dante com a carta lacrada de Ansgar para Bastien; Teo, criado de Ansgar, se ofereceu como aliado; Otto guarda a porta de Bastien): 1 subir ao gabinete e pôr a carta na mesa de Edric; 2 levar a carta fechada à porta do Bastien e ver o rosto dele; 3 abrir o lacre sozinho; 4 aceitar a oferta de Teo e combinar como ele avisa; 5 mandar Teo de volta dizendo só que o recado chegou; 6 outra. Fios: iniciativas offscreen (anciao_velho, bastien, castelao_eurus), vestido branco, Greta pergunta a Edric, G2 recrutas, carta de Ivo ao castelão, Clara pergunta de novo, regra de Edric sobre Bastien.
+- **Escrito em:** 2026-10-27 13:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

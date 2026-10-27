@@ -11,10 +11,10 @@
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Não discute com o visconde; pede só, rouco, que a porta do quarto tenha tranca por dentro",
+    "turn": "T000208",
+    "decision": "Ouve alguém parar do lado de fora e para de andar no quarto",
     "uses_knowledge": [
-      "K1185"
+      "K1587"
     ]
   },
   "reflections": [],
