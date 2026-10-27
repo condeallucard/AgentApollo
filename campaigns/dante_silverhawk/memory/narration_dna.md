@@ -93,6 +93,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - (t265) **Narração no PRESENTE do indicativo** (linha 21 deste DNA). Daniel cobrou: de T000213 a T000222 a prosa saiu no passado. Antes de mandar a cena, conferir o tempo verbal.
 
 ### Diálogo
+- (t273) **Cena é conversa, não resumo:** Daniel cobrou o T000230 (pátio), que saiu como prosa resumida em terceira pessoa, com NPCs mudos e linhas ⚙️ explicando motivo de NPC. Toda cena com gente presente tem fala de ida e volta, cada NPC na voz dele (§Vozes: Otto 'meu senhor', Mila relatório e conta os armados, Hugo provoca alto, Clara faz conta de cabeça), Aden em três batidas em itálico, e o Dante visto e reparado. Linha ⚙️ só com mudança mecânica real (dado, treino, recurso); decisão de NPC nunca vira linha ⚙️, aparece no gesto e na fala. Antes de mandar, conferir: tem diálogo? cada NPC falou na voz dele? está no presente? 600–900 palavras na cena social.
 - Conversa de ida e volta: o NPC reage entre as falas do Dante; nunca todas as falas num bloco (t216).
 - Nunca pôr na boca do Dante palavra que o Daniel não escreveu: repartir sim, inventar não.
 - Exceção (t230): fala curta do Dante que nasce do momento, coerente com o que ele já fez, que não revela nem muda segredo e não gera consequência, pode entrar e enriquece (ex.: "— Carrego." no T000202). Se mexer em segredo, decisão ou consequência, não entra.
