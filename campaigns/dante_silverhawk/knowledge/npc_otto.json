@@ -2114,6 +2114,35 @@
         "day": 162041,
         "turn": "T000225"
       }
+    },
+    {
+      "belief": "No salão do Solar, Edric anuncia à casa inteira que a Câmara condenou os Eurus e que a Casa Silverhawk virou feudo da Coroa com assento, pelo pedido do herdeiro Dante; a casa comemora; Edric chama Dante de herdeiro diante de Hugo e Greta",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo",
+        "npc_mila",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_isolde",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1667",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000228"
+      }
     }
   ]
 }

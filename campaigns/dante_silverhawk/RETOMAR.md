@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Meio-dia do dia 42, pátio do Solar: a casa inteira na porta, Greta viu Edric rindo, Edric espera Dante falar. Menu T000225: 1 contar ele mesmo no pátio (feudo da Coroa, assento na Câmara); 2 deixar Edric contar; 3 contar só a Greta e Hugo no gabinete; 4 notícia para o jantar e ver o treino dos Quincy; 5 ir até Clara (lã dos Goldhart voltou); 6 outra. Fios: cartas SCH0023 chegam dia 45; Teo (criado de Ansgar) está no Solar e Edric quer o nome dele; iniciativas fora de cena (anciao_velho, clara, leon); recado do Dev vindo de Daniel.
-- **Escrito em:** 2026-10-27 19:40 UTC
+- **Próximo passo:** Tarde do dia 42, salão do Solar: Edric anunciou o feudo da Coroa e chamou Dante de herdeiro diante de Hugo e Greta; Greta parou de rir e olhou Hugo. Menu T000228: 1 ficar no estrado; 2 ir até Greta antes do jantar; 3 ir até Clara (lã dos Goldhart); 4 ver o treino de Otto, Mila e Hugo; 5 chamar Hugo à parte; 6 outra. Fios: jantar da casa à noite; Bastien abre o livro do feudo amanhã; primeira portagem da Estrada do Sul; cartas SCH0023 no dia 45; Teo está no Solar; Aden deve bênção pequena na próxima cena dele (PATRON_STINGY); Casa precisa de ficha de domínio (rpg-domain) antes de mesada; rotina de treino 3 h/dia na ficha.
+- **Escrito em:** 2026-10-27 20:11 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

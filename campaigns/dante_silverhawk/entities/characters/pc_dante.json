@@ -574,7 +574,8 @@
         "marcos": 1,
         "pendentes": 0,
         "hours_at": 100
-      }
+      },
+      "routine": 3
     },
     "terra": {
       "hours": 105.75,
@@ -585,7 +586,8 @@
         "marcos": 1,
         "pendentes": 0,
         "hours_at": 100
-      }
+      },
+      "routine": 3
     },
     "vento": {
       "hours": 94.0,
@@ -596,7 +598,8 @@
         "marcos": 1,
         "pendentes": 0,
         "hours_at": 80
-      }
+      },
+      "routine": 3
     },
     "barreira": {
       "hours": 94.0,
@@ -607,7 +610,8 @@
         "marcos": 1,
         "pendentes": 0,
         "hours_at": 80
-      }
+      },
+      "routine": 3
     }
   },
   "inventory": {

@@ -1,0 +1,123 @@
+{
+  "turn": "T000227",
+  "session": "S0005",
+  "base_revision": 222,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162041,
+    "minute": 765
+  },
+  "player_input": "rotina de treino na ficha (leva 47): 3 h por dia em cada arte, como a compensação do t259 supôs; Daniel: os NPCs já decidiram",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Rotina de treino gravada na ficha: 3 h por dia em cada arte de Dante (espada, terra, vento, barreira), Otto (vento), Mila (barreira, espada) e Hugo (espada, barreira), a mesma taxa da compensação do t259.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine",
+      "value": 3
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 223,
+  "clock_after": {
+    "absolute_day": 162041,
+    "minute": 765,
+    "label": "K450 Primavera 42, 12:45"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T20:09:38+00:00",
+  "seal": "11a53aa2abbaf8b5c38bdb135011d48668ba3f79aeb417b4916ad21400b46225"
+}

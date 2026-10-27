@@ -15,26 +15,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Meio-dia do dia 42, pátio do Solar Silverhawk: Dante, Edric e Bastien voltaram de Ars (3 dias de estrada). As cartas da Coroa só chegam no dia 45, então ninguém no Solar sabe que a casa virou feudo da Coroa. A casa inteira está na porta (Greta, Hugo, Mila, Leon, Clara com Ivo, Otto na guarita, Isolde na janela); Greta viu Edric rindo, e Edric espera Dante falar.",
+  "situation": "Tarde do dia 42 no salão do Solar: Edric anunciou à casa inteira o julgamento da Câmara e o feudo da Coroa com assento, deu o feito a Dante e o chamou de herdeiro diante de Hugo e Greta; marcou jantar da casa toda à noite e Bastien abre o livro do feudo amanhã. Greta parou de rir ao ouvir \"meu herdeiro\" e olhou Hugo; Isolde olha Greta da escada; Leon olha a mãe. Dante está no estrado à direita de Edric.",
   "recent": [
-    "Retcon: os três marcos do T000218 viram +1 INT cada (o Daniel pediu atributos; as técnicas escolhidas já eram inatas do Dante como Yhwach)",
     "Dante desce, para diante da mureta e espera para ver quem vem falar com ele",
     "Regra de mesa TR0007: rank das habilidades de fora (melhor processamento de magia) e dos arcos elementais (rank do elemento)",
     "Retcon: as técnicas Quincy do Dante saem das disciplinas elementais e vão para a herança, que usa o maior rank da ficha (TR0007)",
-    "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk"
+    "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk",
+    "Dante deixa Edric decidir como anunciar a notícia de Ars à casa"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Contar ele mesmo, ali no pátio, diante da casa toda: a Casa Silverhawk agora é feudo da Coroa, com assento na Câmara",
-      "Deixar Edric contar, como chefe da casa, e ficar ao lado dele enquanto ele conta",
-      "Levar só Greta e Hugo ao gabinete e contar primeiro a eles, antes de a casa saber",
-      "Dizer que a notícia fica para o jantar, com todos à mesa, e ir primeiro ver o que os Quincy treinaram sem ele",
-      "Ir até Clara Goldhart na escada: a lã dos Goldhart também voltou, e ela é quem deve contar ao pai dela"
+      "Ficar ao lado do pai no estrado e deixar a casa vir até ele",
+      "Descer do estrado e ir até Greta, no banco, antes do jantar",
+      "Ir até Clara Goldhart na lareira: a lã dos Goldhart voltou, e é ela quem conta ao pai dela",
+      "Chamar Otto, Mila e Hugo ao pátio depois do salão e ver o que treinaram enquanto ele estava fora",
+      "Chamar Hugo à parte, depois do salão: o pai disse herdeiro diante dele"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000225"
+    "served_turn": "T000228"
   },
   "pending_question": null,
-  "updated_turn": "T000226"
+  "updated_turn": "T000228"
 }

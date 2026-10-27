@@ -57,10 +57,11 @@
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000214",
-    "decision": "Ri do herdeiro com afeto quando o pequeno vence: 'Eu disse', e dá dois tapas no ombro dele",
+    "turn": "T000228",
+    "decision": "Reúne a casa inteira no salão e anuncia ele mesmo o julgamento e o feudo da Coroa, dá o feito ao herdeiro, chama Dante de herdeiro diante de todos e marca jantar da casa toda",
     "uses_knowledge": [
-      "K1637"
+      "K1643",
+      "K1607"
     ]
   },
   "reflections": [
@@ -92,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000225",
+  "last_appearance_turn": "T000228",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 1
 }

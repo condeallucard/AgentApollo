@@ -90,7 +90,8 @@
         "marcos": 0,
         "pendentes": 0,
         "hours_at": 80
-      }
+      },
+      "routine": 3
     },
     "barreira": {
       "hours": 105,
@@ -101,7 +102,8 @@
         "marcos": 0,
         "pendentes": 0,
         "hours_at": 100
-      }
+      },
+      "routine": 3
     }
   },
   "inventory": {
