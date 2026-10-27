@@ -11,6 +11,8 @@ RECUSAS NOVAS (travam o apply):
   turn add recusa o lote da narração e diz qual rolagem falta; ponha a linha no ponto da história.
 - event_amend vazio recusa (set event_amend '' não passa mais).
 - EDGE_DUPLICATE: uma aresta por par em relationships/; para mudar a que existe, op set edges[to=<id>].…
+- NPC_ENTERING_UNREAD (turn add): quem entra na cena com plano gravado não decide no lote que o põe nela; mande
+  antes o set scene.present, leia o 🫂 dele e depois a decisão.
 
 O QUE ENTROU (leva 40):
 - Errata do registro selado, só em meta.retcon aprovado: set event_amend '[{"turn": "T…", "field":

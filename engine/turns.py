@@ -702,6 +702,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         origin.append({"line": n, "text": text, "field": field, "index": index, "file": file})
     if not origin:
         raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
+    _entering_unread(c, before, turn, origin)
     _late_defaults(c, turn, origin)
     errors, warnings = _dry_run(c, rel, turn)
     # shortcut: erro pendente que para o apply antes do validate final esconde o erro de estado do lote novo
@@ -732,6 +733,23 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn)}
+
+
+def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:
+    """Quem entra na cena com plano gravado não decide no lote que o põe nela: o 🫂 dele só saía depois da decisão
+    escrita, e na simulação o GM fez o Ulrich esconder o guarda que o plano dele mandava apontar (leva 45, decisão do
+    autor, 2026-10-27). A recusa traz o 🫂; o lote seguinte decide já lido."""
+    from .memory import npc_wants
+
+    was = set(c.load("scene.json", {}).get("present", [])) | set((before.get("scene") or {}).get("present") or [])
+    entering = set((turn.get("scene") or {}).get("present") or []) - was
+    batch = [turn["npc_decisions"][o["index"]].get("npc") for o in origin if o["field"] == "npc_decisions"]
+    unread = [n for n in dict.fromkeys(batch) if n in entering and any(npc_wants(c.load(f"agent_state/{n}.json", {})))]
+    if unread:
+        lines = [ln for ln in entering_lines(c, turn) if any(f"({n}" in ln for n in unread)]
+        raise EngineError("NPC_ENTERING_UNREAD", f"{', '.join(unread)} entra na cena e decide no mesmo lote, sem o plano "
+                                                 f"gravado lido: mande antes o lote que o põe na cena (scene.present) e "
+                                                 f"depois a decisão, conferida com o que ele quer; nada gravado\n" + "\n".join(lines))
 
 
 def entering_lines(c: Campaign, turn: dict) -> list[str]:

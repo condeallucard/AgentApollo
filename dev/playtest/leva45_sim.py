@@ -69,7 +69,9 @@ def main() -> None:
         shown += [ln] if block else []
     md += shown + ["```", ""]
     pieces = (HERE / "T000227_pecas.txt").read_text(encoding="utf-8").replace("{DIR}", HERE.as_posix())
+    second = (HERE / "T000227_pecas_2.txt").read_text(encoding="utf-8")  # quem entra decide no lote seguinte (NPC_ENTERING_UNREAD)
     md += ["### turn add, apply e auditoria", "", "```", engine(root, "turn", "add", "klein_caelwyn", stdin=pieces),
+           engine(root, "turn", "add", "klein_caelwyn", stdin=second),
            engine(root, "apply", "klein_caelwyn", "T000227"), engine(root, "narration", "klein_caelwyn", "--turn", "T000227"),
            "```", "", "### A narração", "", (HERE / "T000227_narrativa.md").read_text(encoding="utf-8"), ""]
 

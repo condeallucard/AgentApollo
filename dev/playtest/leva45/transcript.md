@@ -87,7 +87,16 @@
 ### turn add, apply e auditoria
 
 ```
-✅ 20 pedaço(s) no T000227
+✅ 19 pedaço(s) no T000227
+   @0 social «No quarto do herdeiro, ao amanhecer,»
+   @1 social «Na porta norte do Palácio de»
+   o turno já passa no apply
+🧭 Cabeçalho: 📍 Palácio de Prata · 🕰️ Dia 18 da primavera de K450, alvorada
+🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):
+   Conde Ulrich Varn (npc_ulrich, 53 anos) · grave · quer: Revistar a porta norte com o Guardião antes da troca, começando por Karl; Trocar a guarda das outras portas em silêncio · ⏳ sem prazo
+      voz: Bate a bengala no chão para fechar uma frase
+      lembra: K0979 Diante da corte, o Guardião Klein recusa pedir recompensa ('já sofri muito com os meus olhos e com os boatos; nada, paguem os dezesseis ouro… · K1332 No gabinete, o Guardião devolve a escolha à rainha: 'sou só um guardião, e eu guardei'; Ariel guarda o disco de Milis na gaveta como trunfo,…
+✅ 1 pedaço(s) no T000227, somados ao que já estava (refazer: turn reset)
    @0 social «No quarto do herdeiro, ao amanhecer,»
    @1 social «Na porta norte do Palácio de»
    o turno já passa no apply

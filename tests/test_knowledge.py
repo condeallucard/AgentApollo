@@ -15,6 +15,7 @@ from support import PC, SandboxCase, character, create, op
 
 from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
+from engine.errors import EngineError
 from engine.knowledge import knowledge_ids, knowledge_of, who_knows
 
 
@@ -196,6 +197,24 @@ class KnowledgeTest(SandboxCase):
         self.assertFalse(any("(npc_bruno" in ln for ln in res["npcs_entering"]))  # o Bruno o turn new já mostrou
         warned = [w for w in apply_turn(self.reopen(), tid)["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]
         self.assertFalse(warned, warned)
+
+    def test_npc_with_a_plan_entering_and_deciding_in_the_same_batch_is_refused(self):
+        """Leva 45 (decisão do autor, 2026-10-27): na simulação, o GM fez o Ulrich esconder o guarda que o plano gravado
+        dele mandava apontar; o 🫂 de quem entra só saía depois da decisão escrita. Quem entra na cena com plano gravado
+        não decide no lote que o põe nela: a recusa traz o 🫂 dele, e o lote seguinte decide já lido. Sem plano, passa."""
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json",
+                                        {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["vender o mapa ao Bruno"],
+                                         "mood": "ansioso", "next_initiative": None, "last_decision": None, "reflections": []})])
+        tid, _ = turns_mod.new_turn(self.reopen(), "chamo o Davi", "social.talk")
+        enter = f"set scene.present {PC},npc_bruno,npc_carla,npc_davi"
+        with self.assertRaises(EngineError) as ctx:
+            turns_mod.add_pieces(self.reopen(), [enter, "npc npc_davi 'esconde o mapa de Ana'"])
+        self.assertEqual(ctx.exception.code, "NPC_ENTERING_UNREAD")
+        self.assertIn("quer: vender o mapa ao Bruno", ctx.exception.message)  # o 🫂 dele vem na recusa
+        self.assertEqual(self.reopen().load(f"turns/{tid}.json")["npc_decisions"], [])  # nada gravado
+        turns_mod.add_pieces(self.reopen(), [enter])
+        res = turns_mod.add_pieces(self.reopen(), ["npc npc_davi 'oferece o mapa a Bruno na frente de Ana'"])
+        self.assertEqual(res["added"], 1)
 
     def test_tie_cited_without_relationship_is_warned_and_shown_between_them(self):
         """Decisões do autor (2026-10-22): o laço que a ficha ou o que o NPC quer cita sem relação gravada ganha aviso

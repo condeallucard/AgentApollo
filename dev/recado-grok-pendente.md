@@ -21,4 +21,6 @@ NPC que deixam uma interrogação"). Vale para as duas mesas; a klein era a pior
    um herdeiro, T000204, é o modelo); o mundo não para. Nem todo mundo é espirituoso.
 4. O 🫂 do turn new mostra a voz da ficha de cada NPC em cena (profile.voice): a fala sai nela.
 5. EDGE_DUPLICATE (recusa): uma aresta por par em relationships/.
+6. NPC_ENTERING_UNREAD (recusa no turn add): quem entra na cena com plano gravado não decide no lote que o põe nela;
+   mande antes o set scene.present, leia o 🫂 dele e depois a decisão.
 ```
