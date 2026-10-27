@@ -436,104 +436,120 @@
       },
       {
         "name": "Blut Vene",
-        "discipline": "barreira",
+        "discipline": "heranca",
         "stage": "inicial",
-        "effect": "barreira sempre ligada; para golpe até Rei sem custo, acima paga a mana do rank do golpe"
+        "effect": "barreira sempre ligada; para golpe até Rei sem custo, acima paga a mana do rank do golpe",
+        "anchor": "blut_vene"
       },
       {
         "name": "Blut Arterie",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "inicial",
-        "effect": "soco ou espada carregados pelo rank de Terra ou Golpe Divino"
+        "effect": "soco ou espada carregados pelo rank de Terra ou Golpe Divino",
+        "anchor": "blut_arterie"
       },
       {
         "name": "Blut Vene Anhaben",
-        "discipline": "barreira",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele"
+        "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele",
+        "anchor": "blut_vene"
       },
       {
         "name": "Kirchenlied: Sankt Zwinger",
-        "discipline": "barreira",
+        "discipline": "heranca",
         "stage": "inicial",
-        "effect": "cinco faixas de luz caem dos cinco dedos, desenham a estrela no chão e erguem colunas em círculo: santuário que protege quem ele escolhe; quem entra sem permissão é desfeito pela luz (dano de feitiço do rank). Canto completo = canto pleno (sobrecarga ×3 sem a mana extra), com a janela de interrupção do canto. Canto (suposição da mesa): 'Kirchenlied. Cinco dedos, cinco cordas, cinco luzes. Que o chão se lembre da estrela. Quem pisar no santuário sem ser chamado, que a luz de Deus o desfaça onde está. — Sankt Zwinger.'"
+        "effect": "cinco faixas de luz caem dos cinco dedos, desenham a estrela no chão e erguem colunas em círculo: santuário que protege quem ele escolhe; quem entra sem permissão é desfeito pela luz (dano de feitiço do rank). Canto completo = canto pleno (sobrecarga ×3 sem a mana extra), com a janela de interrupção do canto. Canto (suposição da mesa): 'Kirchenlied. Cinco dedos, cinco cordas, cinco luzes. Que o chão se lembre da estrela. Quem pisar no santuário sem ser chamado, que a luz de Deus o desfaça onde está. — Sankt Zwinger.'",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Sankt Altar",
-        "discipline": "barreira",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, 'Altar da Usurpação': os feixes roubam o poder do alvo e o dão a ele). Contida, enquanto a Usurpação está travada: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele; destravada, é o canal da Usurpação"
+        "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, 'Altar da Usurpação': os feixes roubam o poder do alvo e o dão a ele). Contida, enquanto a Usurpação está travada: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele; destravada, é o canal da Usurpação",
+        "anchor": "usurpacao"
       },
       {
         "name": "Heilig Pfeil",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "inicial",
-        "effect": "flechas e rajadas (Erobern) disparadas do indicador, sem arco"
+        "effect": "flechas e rajadas (Erobern) disparadas do indicador, sem arco",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Sankt Bogen",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "inicial",
-        "effect": "arco gigante que dispara sozinho em qualquer ponto à vista"
+        "effect": "arco gigante que dispara sozinho em qualquer ponto à vista",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Espada Larga de Reishi",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "inicial",
-        "effect": "espada conjurada da mana, sem arma física"
+        "effect": "espada conjurada da mana, sem arma física",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Qual Kreis",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "contida",
         "effect": "ofensivo: constructos de mana pura estalam como relâmpago em volta do alvo, viram grandes arcos e disparam flechas grandes de todos os lados; flecha aparada ou que erra passa a força a pedra e entulho, que soterram o alvo. Não é muro nem barricada; sem canto no cânone (não é Kirchenlied)",
         "aliases": [],
-        "canon": "Bleach TYBW anime ep. 373 (Qual Kreis, 'Círculo do Tormento', Yhwach): pilares de Reishi crepitando como relâmpago em volta do alvo viram Heilig Bogen grandes que disparam Heilig Pfeil grandes de todos os lados; as flechas podem ser interceptadas, ou batem em objetos e soterram o alvo em entulho"
+        "canon": "Bleach TYBW anime ep. 373 (Qual Kreis, 'Círculo do Tormento', Yhwach): pilares de Reishi crepitando como relâmpago em volta do alvo viram Heilig Bogen grandes que disparam Heilig Pfeil grandes de todos os lados; as flechas podem ser interceptadas, ou batem em objetos e soterram o alvo em entulho",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Solidificação",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "trono, ponte, escadaria de mana sólida"
+        "effect": "trono, ponte, escadaria de mana sólida",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Heizen",
-        "discipline": "terra",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "corta tudo no retângulo entre quatro tubos Gintō carregados com antecedência (círculo de uso único). Canto canônico: 'Renze Forumeru Vento i Gurāru!'"
+        "effect": "corta tudo no retângulo entre quatro tubos Gintō carregados com antecedência (círculo de uso único). Canto canônico: 'Renze Forumeru Vento i Gurāru!'",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Chamas Azuis",
-        "discipline": "fogo",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "queimam o que não queima"
+        "effect": "queimam o que não queima",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Onda Concussiva",
-        "discipline": "vento",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "pressão invisível"
+        "effect": "pressão invisível",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Hirenkyaku",
-        "discipline": "vento",
+        "discipline": "heranca",
         "stage": "contida",
         "effect": "passo de mana pura",
         "mechanics": {
           "speed_band": 2
-        }
+        },
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Seele Schneider",
-        "discipline": "golpe_divino",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "serra de mana contra espírito e morto-vivo (suposição)"
+        "effect": "serra de mana contra espírito e morto-vivo (suposição)",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Dou a mim mesmo",
-        "discipline": "cura",
+        "discipline": "heranca",
         "stage": "contida",
-        "effect": "restaura o próprio corpo e os sentidos"
+        "effect": "restaura o próprio corpo e os sentidos",
+        "anchor": "coleta_mana_pura"
       },
       {
         "name": "Fragmento",

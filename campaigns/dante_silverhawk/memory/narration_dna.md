@@ -126,6 +126,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - (t261) **Fragmento = Yhwach:** o Fragmento de Alma do Dante já é Yhwach, o Rei Quincy; melhoria do Fragmento e melhoria do Quincy são a mesma coisa (poder do Rei Quincy).
 - (t260, t262) Quando o Daniel disser 'pode escolher', o GM escolhe os marcos. Nunca dar como 'técnica nova' o que o Yhwach já faz no cânone: isso já é inato do Dante (flechas em salva, Hirenkyaku, Blut Vene manifestado pelo toque). Na dúvida, o marco vira atributo (T000221: os três marcos viraram +1 INT). Mila também treina espada.
 - (t263) **Rank do que é de fora (TR0007):** habilidade Quincy do Yhwach é inata e roda no melhor processamento de magia do personagem (Dante: Rei), não no rank da disciplina que a hospeda. Arco feito com magia elemental do mundo (ex.: ErdBogen, de Terra) roda no rank do elemento.
+- (t268, T000224) **Técnica Quincy é herança:** toda técnica Quincy do Dante fica em `abilities.heritage` com discipline `heranca` e anchor num traço (blut_vene, blut_arterie, usurpacao ou coleta_mana_pura); roda no maior rank da ficha (Rei) e se lança com `cast --discipline heranca`. Nunca no rank de Terra, Barreira ou Vento.
 - Poder Quincy só isolado (névoa ou barreira) e só para gente leal; desculpa padrão "foi o treino".
 - TR0004 inviolável: Dante poligâmico, nunca há ciúme entre as mulheres dele.
 
