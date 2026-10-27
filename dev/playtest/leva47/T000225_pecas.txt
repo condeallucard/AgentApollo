@@ -1,0 +1,13 @@
+set intent.type explore.travel
+set intent.summary "Dante deixa o coliseu, parte com Edric e Bastien para o Solar e pergunta ao pai, na estrada, como fica o dinheiro da casa"
+set resolution "Sem dado: ninguém resiste. Edric decide a mesada do herdeiro (dois ouros por estação) e cria a conta da casa como feudo da Coroa"
+travel loc_solar_silverhawk --party npc_edric,npc_bastien --world-pace --hours 5
+event social "Na estrada de Ars ao Solar, Dante pergunta a Edric como fica o dinheiro da casa agora que é feudo da Coroa; Edric responde que a casa paga a vida do herdeiro, e que dinheiro na mão são dois ouros por estação, pagos na virada pelo intendente; o resto se pede a ele, com o motivo" --actors pc_dante,npc_edric --witnesses npc_bastien --location loc_solar_silverhawk --importance 3
+npc npc_edric "Diz ao filho que a casa paga cavalo, roupa, mesa e os homens, como sempre; dinheiro na mão, dois ouros por estação, pagos na virada pelo intendente; o que passar disso se pede a ele, com o motivo" --uses K1612,K1607 --perceived @0 --motive G2 --keeps "um herdeiro de feudo da Coroa não conta pratas na arquibancada, e um pai que paga tudo não aprende o que o filho quer"
+op create world/domains/dom_silverhawk.json --from "{DIR}/dom_silverhawk.json" --by rules
+set scene.time_label "fim da tarde do dia 51, Solar Silverhawk"
+set scene.situation "Fim da tarde do dia 51: Dante, Edric e Bastien chegam ao Solar depois de doze dias de estrada; no pátio, Otto, Mila e Hugo treinam à sombra do muro"
+set memory.episodic "Dias 39 a 51: Dante volta de Ars ao Solar com Edric e Bastien. Na estrada, Edric fixa a mesada do herdeiro em dois ouros por estação, pagos na virada; a casa paga a vida, e o que passar disso se pede a ele."
+set mentions '["pc_dante", "npc_edric", "npc_bastien", "npc_otto", "npc_mila", "npc_hugo", "loc_solar_silverhawk", "loc_ars"]'
+menu "Descer do cavalo e entrar na fila do pátio ao lado de Hugo, com a espada de Reishi na mão" "Pedir a Edric, ainda no pátio, o primeiro adiantamento: \"Um ouro agora, pai. Eu digo para quê.\"" "Chamar Bastien ao gabinete e perguntar quanto a casa deve, e a quem" "Ir ver Greta antes de qualquer um" "Subir ao quarto, tirar o pó da estrada e dormir até a manhã"
+set narrative --from "{DIR}/T000225_narrativa.md"

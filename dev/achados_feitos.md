@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-27 · Grok Bot, os sete Abertos da dante T000210–T000223 (`origin/mestre-grokbot` até `b44d6c9`) · **leva 47**
+  (registro `docs/research/grokbot_dante_t210_t223.md`; simulação `dev/playtest/leva47_sim.py`). Decisões do autor pelo
+  pop-up, todas as recomendadas; três detectores do Grok medidos e trocados.
+  - **Rotina de treino** (`progression.json#training_clock.routine`, `engine/apply.py#_routine_training`): o detector por
+    palavra errava ~4 em 5 e não pegaria os 28 dias sem treino do T000216; a rotina na ficha soma sozinha a cada dia que
+    fecha. `TRAINING_ROUTINE` e `TRAINING_WEEK_DUE` numa linha só (a simulação deu 7 linhas por apply).
+  - **Mesada da casa** (`domain.json#household`, `engine/domain.py#season_plan`): a casa paga a vida; a mesada que o chefe
+    decide fica em `mesadas` da ficha de domínio e o fechamento da estação a paga.
+  - **Marco não vende o que a obra de origem já faz** (`progression.json#milestones.origin_work`); a TR0007 fica regra de
+    mesa (o `heranca` já faz o que ela pede). Tiers de marco = chaves com lista.
+  - **Duelo entre figurantes** (`checks.json#contests.extras`, molde do fortune roll do Blades), **manobra do NPC contra o
+    PC** no `rpg-npc-act` (o detector por verbo dava 28 disparos, quase todos negação), **`ROLLS_AT_END`** na auditoria
+    (3 em 80 turnos com dado, todos reais), **`set location` recusado** e o `SCENE_LOCATION_MISMATCH` com o verbo certo.
+
 - 2026-10-27 · Grok Bot, leva 45 × regras antigas, dante T000184–T000209 (`origin/mestre-grokbot` até `5968059`) · **leva 46**.
   Medido nas duas mesas antes de aceitar.
   - **Patrono calado conta** (`engine/apply.py#_said`): o nome dele na prosa é aparição, sem `mentions`; no menu, não. Dante:

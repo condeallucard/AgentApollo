@@ -156,5 +156,37 @@ class TrainingYieldTest(SandboxCase):
         self.assertEqual(self.train(20, 7)["clock"]["progress"], 13 * 2 + 7)  # folga 1 por semana
 
 
+class TrainingRoutineTest(SandboxCase):
+    """Rotina de treino (rules/progression.json#training_clock.routine; decisão do autor, 2026-10-27; achado do Grok Bot,
+    dante T000216: 28 dias sem treino porque ninguém lembrou de gravar): cada dia que fecha soma as horas sozinho."""
+
+    def setUp(self):
+        super().setUp()
+        self.play(state_changes=[op("rules", "set", PCF, "training.agua", {"hours": 0, "routine": 3})])
+
+    def hours(self):
+        return self.char()["training"]["agua"]["hours"]
+
+    def test_each_day_that_closes_adds_the_routine(self):
+        from engine.turns import advance_time
+
+        self.play(time={"advance_minutes": 120})  # o dia não fecha: nada
+        self.assertEqual(self.hours(), 0)
+        res = advance_time(self.reopen(), 2 * 1440)
+        self.assertIn("TRAINING_ROUTINE", [w["code"] for w in res["warnings"]])
+        self.assertEqual(self.hours(), 6)
+
+    def test_day_already_trained_and_pause_do_not_add(self):
+        self.play(state_changes=[op("rules", "inc", PCF, "training.agua.hours", 2, reason="treino em cena")])
+        self.play(time={"advance_minutes": 1440})  # o dia de hoje já teve o treino da cena
+        self.assertEqual(self.hours(), 2)
+        self.play(time={"advance_minutes": 1440}, state_changes=[op("rules", "set", PCF, "training.agua.routine", 0)])
+        self.play(time={"advance_minutes": 1440})
+        self.assertEqual(self.hours(), 2)
+
+    def test_routine_above_the_offscreen_cap_is_refused(self):
+        self.assert_refused("TRAINING_ROUTINE", state_changes=[op("rules", "set", PCF, "training.agua.routine", 5)])
+
+
 if __name__ == "__main__":
     unittest.main()

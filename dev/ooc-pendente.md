@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 45
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 47
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em seis levas (40 a 45). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em oito levas (40 a 47). Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - ROLLS_UNSHOWN: turno de jogo com rolagem ou oráculo cuja linha 🎲/🔮 com o total não está na narração não sela. O
@@ -85,6 +85,28 @@ O QUE ENTROU (leva 45, mestrar com motivo; pedido do jogador: reações sem sent
 - Antes de escrever a decisão de quem ENTRA na cena, leia o que ele quer (o 🫂 de quem entra, knows, agent_state): a
   decisão segue o plano gravado, salvo motivo. Na simulação, o Ulrich quase escondeu o guarda que o plano dele mandava
   apontar ("começando por Karl").
+
+O QUE ENTROU (leva 46): o 📐 do "com sobra" e da "escala" diz por onde sai a folga (social e presença mexem em gente;
+  o corpo no mundo físico; vento, chão e luz só por poder), e o PATRON_STINGY diz como a bênção pequena sem pedido entra:
+  pelo ato, no meio da cena, nunca no fecho.
+
+O QUE ENTROU (leva 47; achados do Grok):
+- RECUSA NOVA: set location no turn add (o turno não tem lugar e nada se movia). A ficha anda com
+  op set <id> location <loc>; o Klein e o grupo que viajam, com travel.
+- Rotina de treino: quando o jogador declarar uma (quem, arte, h/dia, até 3), grave training.<arte>.routine na ficha;
+  cada dia que fecha soma sozinho (aviso TRAINING_ROUTINE, uma linha), e o TRAINING_WEEK_DUE agora vem numa linha só.
+  Pergunte ao jogador se o Klein (ou a Mirabel, pelo plano dela) tem rotina; só grave com o sim dele.
+- Mesada: a casa paga a vida de quem é dela; dinheiro na mão é mesada que o chefe decide, gravada na ficha de domínio
+  (mesadas) e paga no fechamento da estação (rules/domain.json#household). A do Klein (ordem do Gerhardt, 2 ouros por
+  estação) só vai para uma ficha de domínio da casa Caelwyn com o OK do jogador; até lá, segue como está.
+- NPC que mente ou manobra contra o Klein (oferta com segunda intenção) rola: check --actor <npc> --skill enganacao
+  --vs pc_klein. Com a CON do Klein, quase sempre sai sem dado, com sobra, e ele vê a manobra.
+- ROLLS_AT_END (auditoria do turn add): duas ou mais linhas 🎲/🔮 todas depois da prosa. O dado vai no ponto da história,
+  e o desfecho vem depois dele.
+- Duelo entre dois figurantes sem ficha em que o Klein não age (aposta, arena): rules/checks.json#contests.extras (o
+  rank de cada um é fato; escala antes; d20 + bônus do rank com roll --turn).
+- Marco nunca dá como técnica nova o que a obra de origem já faz (o que o Gojo faz no cânone é da herança e sobe por
+  estágio): progression.json#milestones.origin_work.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

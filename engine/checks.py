@@ -485,7 +485,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     for who, a, r_of in ((actor, attr, rank_of), (vs, vs_attr, vs_rank_of)):
         ch = _who(c, who, turn)
         if ch is None:
-            raise EngineError("REF", f"inexistente: {who}")
+            raise EngineError("REF", f"inexistente: {who} (dois sem ficha e sem o PC agir: rules/checks.json#contests.extras)")
         if a and u.attribute(a) not in allowed:
             raise EngineError("CONTEST_ATTRIBUTE", f"'{case}' usa {'/'.join(allowed)}, não {u.attribute(a)} (rules/checks.json#contests)")
         a = u.attribute(a) if a else max(allowed, key=lambda x: R.effective_attribute(u, ch, x)[0])

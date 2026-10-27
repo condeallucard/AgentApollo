@@ -75,13 +75,13 @@ e testemunhas reais (quem estava lá).
 1. Declare o período e o foco.
 2. Avance em passos (semana ou mês): `time advance … --kind time.skip`.
    A cada passo, trate as pendências.
-3. Processe **todos os fluxos**: treino (`--training quem:arte` no `time
-   advance` e no `travel`; tempos e tutor em `rules/progression.json`; o
-   rank só sobe com o feito em cena), relógio de treino da
-   arte em foco (`engine train … --weeks N`: o marco vira +1 atributo ou
-   técnica nova, escolha do jogador), finanças (renda − custo de vida), vínculos (evoluem, mas o nível
-   **não sobe** em skip), família, mundo (política, guerras, preços,
-   mortes), fama (rumores).
+3. Processe **todos os fluxos**: treino (a rotina da ficha soma só;
+   fora dela, `--training quem:arte` no `time advance` e no `travel`; o rank
+   só sobe com o feito em cena), relógio de treino (`engine train` do que
+   o `TRAINING_WEEK_DUE` lista; o marco é escolha do jogador),
+   finanças (renda − custo de vida; mesada no fechamento da estação),
+   vínculos (evoluem, mas o nível **não sobe** em skip), família, mundo
+   (política, guerras, preços, mortes), fama (rumores).
 4. **Interrompa** se surgir: carta que muda tudo, morte próxima, catástrofe,
    oportunidade única, decisão que é do jogador.
 5. Volte com uma cena que **mostre** o tempo passado.

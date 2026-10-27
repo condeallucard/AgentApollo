@@ -134,6 +134,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_seasons(c, turn, rep)
     check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
+    _routine_training(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
@@ -930,7 +931,7 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
                 rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
                                             f"({stages[new].get('unlock')}; SM XI-5, §36)")
     # traço travado até um marco (traits[].locked_until, achado do Grok Bot dante_silverhawk T000005): a trava sai pelo marco
-    order = [k for k in c.universe.rules("progression")["milestones"] if k != "validation"]
+    order = [k for k, v in c.universe.rules("progression")["milestones"].items() if isinstance(v, list)]
     now = {t.get("id"): t for t in (after.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
     for t in (before.get("abilities") or {}).get("traits", []) or []:
         lock = str(t.get("locked_until") or "") if isinstance(t, dict) else ""
@@ -1911,6 +1912,45 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
             doc["location"] = scene["location"]
             c.stage(rel, doc)
     return relabeled
+
+
+def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:
+    """Rotina de treino (decisão do autor, 2026-10-27; achado do Grok Bot, dante T000216: 28 dias do lacre verde sem treino
+    porque ninguém lembrou de gravar): training.<arte>.routine = h/dia. Cada dia que fecha no turno soma as horas, salvo o
+    dia que já teve treino gravado daquela arte (cena ou --training), marcado em training.<arte>.routine_day."""
+    ops = turn.setdefault("state_changes", [])
+    clock = c.load("world/clock.json")
+    minutes = max(0, int((turn.get("time") or {}).get("advance_minutes", 0) or 0))
+    start = int(clock["absolute_day"])
+    end = int(cal_mod.advance(c.universe.calendar(), clock, minutes)["absolute_day"]) if minutes else start
+    explicit = {(o.get("file"), o.get("path")) for o in ops}
+    if end == start and not any(str(path).startswith("training.") for _, path in explicit):
+        return
+    added: dict[str, list[str]] = {}
+    for cid, ch in c.characters().items():
+        rel = c.character_path(cid)
+        for art, t in (ch.get("training") or {}).items():
+            if not isinstance(t, dict) or not t.get("routine") or ch.get("status") == "dead" \
+                    or (rel, f"training.{art}.routine") in explicit:  # pausa ou troca no próprio turno
+                continue
+            done = int(t.get("routine_day", start - 1))
+            mark = max(start, end - 1)
+            if (rel, f"training.{art}.hours") not in explicit:
+                days = len([d for d in range(start, end) if d > done])
+                if not days:
+                    continue
+                hours = t["routine"] * days
+                ops.append({"by": "rules", "op": "inc" if isinstance(t.get("hours"), (int, float)) else "set", "file": rel,
+                            "path": f"training.{art}.hours", "value": hours, "reason": f"treino:{art} rotina ({days} dia(s) × {t['routine']} h)"})
+                added.setdefault(cid, []).append(f"{art} +{hours} h")
+            if mark > done:
+                ops.append({"by": "rules", "op": "set", "file": rel, "path": f"training.{art}.routine_day", "value": mark,
+                            "reason": f"treino:{art} rotina"})
+    if added:
+        summed = "; ".join(cid + " " + ", ".join(arts) for cid, arts in added.items())
+        rep.warn("TRAINING_ROUTINE", f"a rotina de treino somou: {summed}; "
+                                     f"quem não treinou pausa no mesmo turno (op set <id> training.<arte>.routine 0) — "
+                                     f"rules/progression.json#training_clock.routine")
 
 
 def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list[dict]) -> list[str]:

@@ -14,13 +14,14 @@ Contrato: `agents/npc.md`. Isolamento de conhecimento: `gm/knowledge.md`.
    cat campaigns/<c>/agent_state/<npc>.json
    ```
    + o que ele percebe agora (eventos deste turno em que é testemunha;
-   quem está presente). Se a ferramenta tiver subagentes, delegue entregando
-   exatamente isso e nada mais.
+   quem está presente); ao subagente, só isso (`AGENTS.md` §9).
 2. **Decidir** como ele, pelos objetivos, pela personalidade e, se for NPC de
    vínculo, pela `trajectory` dele (o que procura, evita, oferece sem ser
    pedido; pode iniciar e declarar-se; afeto nunca vira cobrança —
    `policies/gm_conduct.md`, "NPC de vínculo"): reagir,
-   avançar o plano, recusar, mentir, tomar iniciativa. Em cena, a conversa
+   avançar o plano, recusar, mentir, tomar iniciativa. Mentir ou manobrar o PC
+   (oferta com outro fim) é `check --actor <npc> --skill enganacao
+   --vs <pc>`. Em cena, a conversa
    sai dos assuntos dele (`profile.topics`), do ofício e da intenção na cena;
    a marca (`profile.unique`) só no gatilho, uma vez por cena. Fora de cena: o
    próximo passo do plano; incerteza → regras (desfecho do que ele tenta é `check`

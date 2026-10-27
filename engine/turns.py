@@ -549,6 +549,9 @@ def _menu(c: Campaign, turn: dict, a) -> tuple:
 
 def _set(c: Campaign, turn: dict, a) -> tuple:
     head = re.split(r"[.\[]", a.field, maxsplit=1)[0]
+    if head == "location":  # o turno não tem lugar: o campo ficava gravado sem mover ninguém (achado do Grok Bot, dante T000210)
+        raise EngineError("BAD_PIECE", "o turno não tem lugar: a ficha anda com op set <id> location <loc> (o PC e o grupo que "
+                                       "viajam: travel <loc>); o lugar da cena é set scene.location")
     if head in ENGINE_FIELDS:
         raise EngineError("BAD_PIECE", f"'{head}' é do engine: rolagem vem de check/roll/attack --turn, feitiço de cast --turn, "
                                        f"oráculo de oracle --turn; o resto o apply preenche")

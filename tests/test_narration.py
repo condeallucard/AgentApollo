@@ -155,6 +155,21 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(rolls_ok(GOOD, "Chove na vila?"))
         self.assertTrue(rolls_ok("🔮 Oráculo (provavel, 70%): Venta na vila? → d100 = 39 → SIM\n\n" + GOOD, "Venta na vila?"))
 
+    def test_dice_lines_in_a_block_after_the_prose_are_flagged(self):
+        """Achado do Grok Bot (dante_silverhawk T000211): o 🎲 da persuasão e o do treino saíram juntos depois do último
+        parágrafo (policies/narration.md §6 itens 2–3: no ponto da história). Medido: 3 em 80 turnos com dado, todos assim."""
+        def at_end_ok(text):
+            tid = self.propose(menu=MENU, narrative=text)
+            apply_turn(self.reopen(), tid)
+            res = {ch["code"]: ch["ok"] for ch in narration.audit(self.reopen(), [tid])["turns"][0]["checks"]}
+            return res.get("ROLLS_AT_END")
+
+        roll1, roll2 = "🎲 Persuasão: 8 + 11 = 19 contra CD 16, SUCESSO", "🎲 Treino de espada: 2d20 = 19"
+        paras = GOOD.split("\n\n")
+        self.assertFalse(at_end_ok("\n\n".join(paras[:3] + [roll1, roll2] + paras[3:])))
+        self.assertTrue(at_end_ok("\n\n".join([paras[0], roll1, paras[1], roll2] + paras[2:])))
+        self.assertIsNone(at_end_ok("\n\n".join(paras[:3] + [roll1] + paras[3:])))  # um dado só no fim (iniciativa, oráculo do menu) passa
+
     def test_first_appearance_needs_a_body(self):
         npc = character("npc_elsa", name="Elsa", location="loc_vila")
         npc["profile"]["appearance"] = "ruiva sardenta de tranças longas, avental de ferreira"

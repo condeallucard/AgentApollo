@@ -367,7 +367,8 @@ class TurnBuilderTest(SandboxCase):
         self.new()
         for line, hint in (("set rolls []", "check"), ("event social x --extra {quebrado", "linha 1"),
                            ("feitiço agua", "op"), ("op set pc_ana", "valor"), ("op set carroça x 1", "pc_"),
-                           ('event social "sem fim', "linha 1"), ("set narrative --from nao_existe.md", "nao_existe.md")):
+                           ('event social "sem fim', "linha 1"), ("set narrative --from nao_existe.md", "nao_existe.md"),
+                           ("set location loc_vila", "op set <id> location")):  # achado do Grok Bot, dante T000210
             with self.subTest(line=line):
                 with self.assertRaises(EngineError) as ctx:
                     turns.add_pieces(self.c, [line])
