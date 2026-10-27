@@ -13,27 +13,27 @@
 
 ## Abertos
 
-### 2026-10-27 · T000001–T000208 · **GRANDE** · Arco do GM inflado sem fim: 208 turnos, 26 dias de jogo, PC preso em casa (Daniel, t239–t241)
-
-- **Problema:** os fios da Clara (`thread_pretendente`) e da ponte, que viraram Bastien, o castelão e a Coroa (`thread_segredo` e `thread_lacre_verde`), nasceram de iniciativa do GM e cresceram até a escala S. Em 208 turnos passaram só 26 dias de jogo. Cada cena abriu fio novo (Bastien, Teo, a carta) e nenhuma fechou. Ivo sumiu, Clara parou, e a viagem a Wishiru, que era o desfecho, nunca saiu. O PC ficou em casa reagindo e dormindo, sem cidade, taverna nem exploração.
-- **O sistema JÁ tinha a regra; o GM (Demiurgus) não cumpriu:**
-  - `universes/mushoku_tensei/policies/gm_conduct.md` §3: "a iniciativa de NPC entra na altitude da cena e não abre arco sozinha; arco é escolha do jogador";
-  - §7: "alternar aventura e vida"; "side quest nunca cresce mais que o fio principal escolhido pelo jogador";
-  - `threads.json`: relógios com `on_complete` (o ponteiro de fim);
-  - `THREAD_STALE` (`engine/validate.py`, cenas mortas seguidas).
-- **Por que o motor não pegou:**
-  1. `THREAD_STALE` só conta turnos com `intent.thread`. Dos 208 turnos, 182 não têm `intent.thread`; `thread_lacre_verde` tem 2 e `thread_segredo` tem 3. O alarme ficou cego.
-  2. Os relógios andam por `cadence_days`. Com 26 dias em 208 turnos, quase não encheram, e o `on_complete` não chegou.
-  3. Nada conta o tamanho de um fio em turnos, nem o tempo que o PC passa no mesmo lugar sem escolher.
-- **Recomendação para o Claude:**
-  - (a) `intent.thread` obrigatório em turno social/ação quando a cena toca um fio (o `turn new` sugere pelo `related` do fio e pelos presentes), ou inferir o fio pelo `related`.
-  - (b) `budget` por fio em turnos (`turns_max`) e `end_pointer` (a cena que fecha). Estourado: `THREAD_OVER_BUDGET` no `turn new`, e o GM só converge (nenhum fio novo ligado a ele).
-  - (c) Escala de fio criado por iniciativa de NPC limitada à altitude da cena (§3) até o jogador escolher puxar; aviso se um fio sobe de escala sem o sim dele.
-  - (d) `PC_CAGED`: N turnos (ex.: 20) no mesmo local só reagindo a fio de GM. O próximo menu traz uma saída para o mundo (cidade, taverna, viagem, ofício).
-  - (e) `rewards.json`: hoje paga só por feito e vai até S. Falta recompensa de ARCO e uma faixa acima de S para arco desse tamanho (Daniel pede S++), além de acerto de treino dos Quincy pelos dias do arco.
-- **Na mesa agora:** o Demiurgus fecha os dois arcos em 2–3 turnos dentro da história e paga no teto das regras atuais (feito S). O S++ fica para o Claude.
-
 ## Resolvidos
+
+- 2026-10-27 · dante_silverhawk T000001–T000208 · **GRANDE · arco do GM inflado: resolvido** (Claude, leva 44, main
+  `cfb0a74`; registro em `docs/research/grokbot_dante_arco.md`; simulação jogada em `dev/playtest/leva44_sim.py`, que
+  refaz o T000165 dos dois jeitos). O Daniel pediu crítica e referências, e corrigiu a medição no meio: **reagir ao que o
+  Mestre trouxe não é escolher o arco** ("não tinha como sair; se eu saísse o mundo gira e eu perdia a história"). Medido:
+  o lacre verde nasceu no T000099, do pedido "passe essa quest logo"; depois disso o `threads.json` não mudou e o arco
+  cresceu nas cenas; o motor foi a iniciativa (18 dos últimos 30 turnos de jogo com iniciativa de NPC, contra o piso de 1
+  a cada 3). O ritmo em dias não é o defeito (a klein faz 10 turnos por dia de jogo, a dante 6). Decisões do Daniel pelo
+  pop-up: (1) **🏠 Teto de iniciativa** no `turn new` (`rules/social.json#initiative_ceiling`): 8 dos últimos 10 turnos
+  com iniciativa de NPC; só age em cena quem tem prazo que vence agora (no replay: dante 6 vezes, klein 0). (2) **🚪 saída
+  no menu**, o teu (d) (`rules/narration.json#long_stay`): 20 turnos de jogo no lugar da cena (dante 6, klein 1). (3)
+  **`SKIP_SHORT`**: pedido de avanço e o turno andou menos de 1 hora, ou não virou o dia pedido (teu T000165 e T000184).
+  (4) **o teu (a), inferido**: o `THREAD_STALE` conta o turno sem `intent.thread` que põe em cena alguém só do fio (as
+  pessoas do `about` dos fatos do mistério; lugar só pelo `related`). Pelo `related` puro marcava 113 a 150 dos teus 150
+  turnos; pelas pessoas, 12 cenas do Bastien, e o 1º aviso sairia no T000127. Hoje avisa o lacre verde (8 cenas mortas).
+  (5) o teu (e): **fechar o arco é um feito pela escala de quem ele afeta**, sem recompensa de arco nem S++; o castelão e
+  a Coroa dão B ou A, não S. Fora, medido: (b) orçamento de turnos por fio (turno é a unidade errada; o fio nem foi tocado
+  depois do T000099) e (c) aviso de escala (a escala não é campo; o arco cresceu na prosa), que fica em texto
+  (`gm_conduct.md` §3) com o 🏠 de trava. Treino dos Quincy: sem acerto retroativo (o que a cena mostrou vai por `train`).
+  O que falta na campanha está no recado do Daniel.
 
 - 2026-10-27 · dante_silverhawk T000200–T000205 e a pesquisa externa do Chief · **resolvidos** (Claude, leva 43, main `66f7497`; registro em `docs/research/grokbot_dante_t200_t205.md`; simulação jogada em `dev/playtest/leva43_sim.py`; decisões do Daniel pelo pop-up: pack estreito, 'evitar' e termo novo de fora, Wissen só saber, `hosts/grokbot/` fica aqui). O Daniel pediu crítica e medição antes de aplicar, então cada item foi medido nas duas mesas: (1) **imagem do Rei "frio"**: a causa é a linha 48 do teu DNA; correção na fonte, em forma positiva, no recado. A lista "evitar" (A3) ficou de fora: 36 frases tuas com "frio/fria", 1–2 erradas, e "herdeiro" + "Hugo" só em frases certas; o erro é de sentido, e a palavra proibida lida a cada turno puxa a própria palavra (ReboundBench). (2) **errata que não corrige o saber** (e A5): o `retract` já existia (você o usou no T000170 e no T000194); entrou o aviso `AMEND_KNOWLEDGE`, que no teu T000201 teria listado o K1539 e o **K1214** do Hugo ("sol frio" e "sinto Mila e Otto", contra a TR0005), e no T000163 o K1227/K1228 (a infância inventada); a peça de retirar está no `turn add --help`. Sem `knowledge_amend`. (3) **Wissen**: decisão do Daniel, só saber, sem poder; o Auswählen só passa se o Dante quiser mostrar (no recado, para a TR0001). (A1) **📇 no `turn new`**: até 3 NPCs citados fora da cena e do lugar, uma linha cada (onde está, o que quer, o último K sobre o PC). (A2a) fora: 50 dos teus turnos nomeiam NPC fora da cena na prosa, quase todos certos. (A4) fora: 8 termos teus, 2 reais (Wissen). (A6) a classificação dos 39 retcons está no registro; sem arquivo novo. **Proposta do `hosts/`**: fica neste branch; o checkpoint (a) entrou no projeto como `/salvar` gravando o cursor e o `retomar` avisando cursor velho; (b) e (c) já existiam (🧭/📍 no topo, ordem do `rpg-resume`). **T000204–T000205**: (1) `DC_HAND_CASUAL`: CD à mão com atributo 18+ recusa (no histórico, só o teu T000204 e o T000125 da klein); (2) o `CHECK_UNASKED` só recusa quando ia rolar, e o casual sai com o 📐 (com sobra ou escala) e o ✨: o CAR 24 do Dante contra o criado sai "escala" com as três imagens da ficha; a doc diz que o casual nunca é limpo nem raspando; (3) o DEMIURGUS ganhou (a), (c) e (d) neste commit. O que falta na campanha está no recado do Daniel.
 
