@@ -81,14 +81,14 @@
   },
   "training": {
     "barreira": {
-      "hours": 33,
+      "hours": 89,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
-        "progress": 9,
+        "progress": 14,
         "marcos": 0,
         "pendentes": 0,
-        "hours_at": 20
+        "hours_at": 80
       }
     }
   },

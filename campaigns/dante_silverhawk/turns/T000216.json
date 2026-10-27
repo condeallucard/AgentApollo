@@ -1,0 +1,124 @@
+{
+  "turn": "T000216",
+  "session": "S0005",
+  "base_revision": 211,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 660
+  },
+  "player_input": "retcon: treinamento compensatório do arco do lacre verde (dias 10 a 38): ninguém treinou por erro do GM; ordem do Daniel (t259)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon: treinamento compensatório do arco do lacre verde (dias 10 a 38) para o Dante e os Quincy da casa, por erro do GM que travou o treino; 3 h por dia por arte, como no treino fora de cena, menos o que o arco já gravou"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Treinamento compensatório do lacre verde: 84 h por arte (28 dias x 3 h) menos o já gravado no arco. Dante: espada +39, terra +48, vento +35,5, barreira +35,5. Otto vento +56; Mila barreira +56; Hugo barreira +81, espada +78,25. As semanas do relógio rolam no turno seguinte (engine train).",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 39,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 48,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 35.5,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 35.5,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 56,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 56,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 81,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 78.25,
+      "reason": "compensacao:lacre_verde dias 10-38 (28 dias x 3 h, menos o já gravado no arco), ordem do Daniel t259"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 212,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 660,
+    "label": "K450 Primavera 39, 11:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T18:29:33+00:00",
+  "seal": "6d78fb8bf207b69f3c8943c5b5c4cccc7e8b598e2d383af6725be28d763bcd8a"
+}

@@ -82,14 +82,26 @@
   },
   "training": {
     "espada": {
-      "hours": 5.75,
+      "hours": 84.0,
       "target_rank": "avancado",
-      "tutor": "pc_dante"
+      "tutor": "pc_dante",
+      "clock": {
+        "progress": 21,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      }
     },
     "barreira": {
-      "hours": 15,
+      "hours": 96,
       "target_rank": "iniciante",
-      "tutor": "pc_dante"
+      "tutor": "pc_dante",
+      "clock": {
+        "progress": 0,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      }
     }
   },
   "inventory": {

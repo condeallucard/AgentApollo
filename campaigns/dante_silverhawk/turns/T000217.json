@@ -1,0 +1,347 @@
+{
+  "turn": "T000217",
+  "session": "S0005",
+  "base_revision": 212,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 660
+  },
+  "player_input": "retcon: semanas do relógio do treinamento compensatório do lacre verde",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        8,
+        7
+      ],
+      "kept": 15,
+      "modifier": 0,
+      "total": 15,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "pc_dante",
+      "log_id": "D000071",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 15,
+        "from_day": 162038
+      },
+      "id": "r1"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        2,
+        14
+      ],
+      "kept": 16,
+      "modifier": 0,
+      "total": 16,
+      "source": "engine",
+      "purpose": "treino:terra",
+      "actor": "pc_dante",
+      "log_id": "D000072",
+      "training": {
+        "art": "terra",
+        "dc": 10,
+        "weekly_mod": 12,
+        "from_day": 162038
+      },
+      "id": "r2"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        7,
+        7
+      ],
+      "kept": 14,
+      "modifier": 0,
+      "total": 14,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "pc_dante",
+      "log_id": "D000073",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 10,
+        "from_day": 162038
+      },
+      "id": "r3"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        2,
+        3
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "pc_dante",
+      "log_id": "D000074",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 12,
+        "from_day": 162038
+      },
+      "id": "r4"
+    },
+    {
+      "formula": "3d20",
+      "mode": "normal",
+      "dice": [
+        20,
+        18,
+        4
+      ],
+      "kept": 42,
+      "modifier": 0,
+      "total": 42,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "npc_otto",
+      "log_id": "D000075",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 1,
+        "from_day": 162038
+      },
+      "id": "r5"
+    },
+    {
+      "formula": "3d20",
+      "mode": "normal",
+      "dice": [
+        3,
+        13,
+        19
+      ],
+      "kept": 35,
+      "modifier": 0,
+      "total": 35,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_mila",
+      "log_id": "D000076",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162038
+      },
+      "id": "r6"
+    },
+    {
+      "formula": "4d20",
+      "mode": "normal",
+      "dice": [
+        17,
+        12,
+        14,
+        2
+      ],
+      "kept": 45,
+      "modifier": 0,
+      "total": 45,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "npc_hugo",
+      "log_id": "D000077",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 4,
+        "from_day": 162038
+      },
+      "id": "r7"
+    },
+    {
+      "formula": "4d20",
+      "mode": "normal",
+      "dice": [
+        10,
+        20,
+        3,
+        5
+      ],
+      "kept": 38,
+      "modifier": 0,
+      "total": 38,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_hugo",
+      "log_id": "D000078",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162038
+      },
+      "id": "r8"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Semanas do treinamento compensatório rolada no engine train. Dante: espada 108/200; terra fecha o 1º marco (pendente); vento 28 e barreira 18, cada uma com 1 marco pendente. Otto vento 15/50; Mila barreira 14/50; Hugo espada 21/50, barreira 0/50.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 108,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 100
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.clock",
+      "value": {
+        "progress": 32,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:terra"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 28,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 18,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 15,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 14,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 21,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:barreira"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 213,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 660,
+    "label": "K450 Primavera 39, 11:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T18:29:50+00:00",
+  "seal": "ef4bf6b2f7804ba86f8752d99f10cef3c2aa67b0c68c4d836bd92391455ad174"
+}
