@@ -1,0 +1,67 @@
+{
+  "turn": "T000207",
+  "session": "S0005",
+  "base_revision": 202,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 390
+  },
+  "player_input": "Recado do Dev leva 43, item 3c: formalizar o Wissen na regra de mesa da Fala do Rei (Daniel t237)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0002].text",
+      "value": "Dante fala na mente de quem carrega o Fragmento dele, pela ligação do sangue, sem voz; as palavras chegam claras, com a intenção junto. O portador não responde em palavras, só devolve o que sente. Poder já jogado no T000121 (nasceu por oráculo, d100 1); fica como decisão de mesa. Daqui em diante, poder novo de dom nasce só por regra de mesa com o jogador ou por marco, nunca pelo oráculo. TOPOLOGIA: a Fala vai só do Rei a cada portador e o sentimento volta só ao Rei; um portador não fala com outro portador nem o sente pelo sangue. WISSEN (decisão do Daniel, t237): é a Fala do Rei mandando SABER, pelo toque e a palavra 'Wissen', a quem tem o Fragmento: passa o que é verdade (reishi, Blut Vene, nomes e formas das técnicas, a Fala do Rei, a volta do fragmento na morte) e o portador vê o Rei como astro; nunca poder, rank, mana nem técnica usável; sem dado e sem custo. O Auswählen só passa se o Dante quiser mostrá-lo; por padrão, não passa."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 203,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 390,
+    "label": "K450 Primavera 26, 06:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T04:53:33+00:00",
+  "seal": "780e798364fe0b2a0c0024f1ab6b9d5ae9de2df22fc0f61cc78a8c3ae5f517f2"
+}

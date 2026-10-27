@@ -1,0 +1,94 @@
+{
+  "turn": "T000206",
+  "session": "S0005",
+  "base_revision": 201,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 390
+  },
+  "player_input": "Recado do Dev leva 43, item 3a: retirar K1539, K1214, K1227, K1228 (seguiram erros já corrigidos) e regravar o saber certo do Hugo (Daniel t237)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "retract": "K1539",
+      "reason": "retcon:t227/t228 — o Rei pelo fio é astro, não frio (T000201)"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K1214",
+      "reason": "retcon:t227/t228 e TR0005 — astro, não frio; o sangue liga só ao Rei (T000201, T000194)"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K1227",
+      "reason": "retcon:leva 40 — infância e maus-trato inventados; o certo é o K1229 (T000163)"
+    },
+    {
+      "holder": "npc_hugo",
+      "retract": "K1228",
+      "reason": "retcon:leva 40 — infância e maus-trato inventados; o certo é o K1230 (T000163)"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Recebi o sangue do Rei: sinto o ar cheio de partículas que me respondem, e o meu irmão dentro de mim como um astro, uma estrela enorme e acesa, segurada por dentro; a lealdade não se revoga; sou do Império da Luz",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "hugo_astro"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 202,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 390,
+    "label": "K450 Primavera 26, 06:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1579"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T04:53:12+00:00",
+  "seal": "fac5a73e62b18699e01939b0e63818bafd21fc86e713098e8e0757c2914821a2"
+}

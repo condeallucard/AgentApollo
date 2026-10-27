@@ -3349,6 +3349,10 @@
       "learned": {
         "day": 162018,
         "turn": "T000156"
+      },
+      "retracted": {
+        "turn": "T000206",
+        "reason": "retcon:t227/t228 e TR0005 — astro, não frio; o sangue liga só ao Rei (T000201, T000194)"
       }
     },
     {
@@ -3447,6 +3451,10 @@
       "learned": {
         "day": 162018,
         "turn": "T000159"
+      },
+      "retracted": {
+        "turn": "T000206",
+        "reason": "retcon:leva 40 — infância e maus-trato inventados; o certo é o K1230 (T000163)"
       }
     },
     {
@@ -4484,6 +4492,24 @@
       "learned": {
         "day": 162024,
         "turn": "T000202"
+      }
+    },
+    {
+      "belief": "Recebi o sangue do Rei: sinto o ar cheio de partículas que me respondem, e o meu irmão dentro de mim como um astro, uma estrela enorme e acesa, segurada por dentro; a lealdade não se revoga; sou do Império da Luz",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1579",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000206"
       }
     }
   ]

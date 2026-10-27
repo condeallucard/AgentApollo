@@ -45,7 +45,7 @@
 
 ## Paleta sensorial Quincy (pedido do jogador, 2026-10-19; correção do jogador no mesmo dia; pesquisa em `gm/research/quincy_visual.md`)
 A regra de quem ouve continua a geral (`origins.json#heritage.sound`: quem está na área ouve, volume pela escala). Esta paleta diz O QUE se ouve e se vê, para não ser toda hora coro e sino. No anime, coro e sino são trilha de momento sagrado e grande; o uso comum é efeito.
-- **Cor-base:** reishi azul-branco, frio, como luz de lua em gelo; o fio mais claro que o corpo. Símbolo: o Quincy Zeichen (cruz de cinco pontas/pentáculo). **Tudo é azul**, inclusive o Sankt Altar e o Auswählen. Preto-tinta só no Schatten e na escuridão que for do próprio Yhwach (no cânone, o reiatsu negro só vem depois que ele absorve o Rei das Almas). Vermelho só nos olhos do Todo-Poderoso.
+- **Cor-base:** o reishi tem a COR azul-branca de luz de lua em gelo; o fio é mais claro que o corpo. A presença do Rei sentida pelo fio é um astro: uma estrela imensa e acesa, contida por dentro (Isolde no T000186). Símbolo: o Quincy Zeichen (cruz de cinco pontas/pentáculo). **Tudo é azul**, inclusive o Sankt Altar e o Auswählen. Preto-tinta só no Schatten e na escuridão que for do próprio Yhwach (no cânone, o reiatsu negro só vem depois que ele absorve o Rei das Almas). Vermelho só nos olhos do Todo-Poderoso.
 - **Escada de som (pelo tipo e pela escala):**
   0. **Silêncio** — o que está sempre ligado ou contido: o Vislumbre (o Todo-Poderoso contido), Blut Vene sem golpe, Coleta de Mana Pura, faísca mínima. No máximo o ar esfria um grau.
   1. **Sussurro** — o reishi se juntando: um zumbido cristalino, como dedo molhado na borda de uma taça; um estalo de geada. Hirenkyaku: um sopro, poeira que se deita, nenhum passo. Blut: um baque surdo, como coração batendo uma vez dentro do golpe parado.
@@ -117,8 +117,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - Laço que sobe: gravar na hora. Ordem que o Dante dá a um NPC vira objetivo em `agent_state/<npc>.goals`.
 
 ### Lore fixo do Quincy (a fonte manda: TR0001–TR0005)
-- (t227) **A presença do Rei pelo fio:** quem tem o Fragmento sente/vê Dante como um astro, uma estrela imensa e acesa, contida por dentro (Isolde no T000186: o peso, a calma, a coisa enorme e contida). NUNCA como frio. O azul-frio é só a cor do reishi, não a sensação do Rei.
-- (t227) **Wissen:** Dante toca o portador e diz 'Wissen'; pela Fala do Rei, manda saber em vez de recado. O portador vê Dante como estrela e entende o que é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento). Só conhecimento: não dá rank, sem dado, sem mana. Decisão de mesa provisória (T000202) até o Dev formalizar.
+- (t227) **Wissen:** Dante toca o portador e diz 'Wissen'; pela Fala do Rei, manda saber em vez de recado. O portador vê Dante como estrela e entende o que é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento). Só conhecimento: não dá rank, sem dado, sem mana. Regra formal em TR0002 (T000207): o Auswählen só passa se Dante quiser mostrar.
 - O sangue liga o Rei a cada Quincy, um a um; nunca é rede entre portadores (TR0005).
 - Isolde é Oráculo do Aden e fica fora do Auswählen (TR0003, TR0005); Greta, quando entrar, fica sujeita.
 - Poder Quincy só isolado (névoa ou barreira) e só para gente leal; desculpa padrão "foi o treino".

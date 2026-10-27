@@ -5619,6 +5619,10 @@
       "learned": {
         "day": 162018,
         "turn": "T000159"
+      },
+      "retracted": {
+        "turn": "T000206",
+        "reason": "retcon:leva 40 — infância e maus-trato inventados; o certo é o K1229 (T000163)"
       }
     },
     {
