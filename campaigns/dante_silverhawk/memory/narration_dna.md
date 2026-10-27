@@ -90,6 +90,8 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - Português do Brasil. Nada de "vós", "pois não", "a + infinitivo" ("a mexer"), "húmido". O "tu" da Isolde pode ficar.
 - Prosa de história, sem lista. Fecha com 5 opções + "6. Outra ação (descreva)" e um OOC curto.
 
+- (t265) **Narração no PRESENTE do indicativo** (linha 21 deste DNA). Daniel cobrou: de T000213 a T000222 a prosa saiu no passado. Antes de mandar a cena, conferir o tempo verbal.
+
 ### Diálogo
 - Conversa de ida e volta: o NPC reage entre as falas do Dante; nunca todas as falas num bloco (t216).
 - Nunca pôr na boca do Dante palavra que o Daniel não escreveu: repartir sim, inventar não.
