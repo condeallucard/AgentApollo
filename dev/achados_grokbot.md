@@ -13,6 +13,16 @@
 
 ## Abertos
 
+### 2026-10-27 · dante_silverhawk T000001–T000213 · Treino mostrado na prosa e nunca gravado
+- **Problema:** 47 turnos de jogo falam de treino na narração e só 11 gravaram horas em `training.<arte>.hours`. Os outros 36 (lista no levantamento da compensação, T000214) mostraram Dante, Otto, Mila e Hugo treinando sem nada entrar no relógio. O Daniel cobrou uma compensação única pelo arco do lacre verde (t255–t256). O erro é meu, mas nada no motor avisou.
+- **Por quê importa:** o relógio de treino é a progressão do PC e dos companheiros. Treino que some deixa a ficha atrás da história, e o acerto retroativo (vetado na leva 44 quando não há cena) vira uma discussão em vez de um registro.
+- **Recomendação ao Claude:** (1) um aviso `TRAINING_UNLOGGED` no `turn add`/`apply` (`engine/apply.py`) quando a narração de um turno de jogo tiver palavra de treino (treino, treinou, forma, golpes, praticou) com PC ou NPC que tem bloco `training` em cena, e o turno não mexer em `training.*.hours` nem rodar `engine train`; (2) um item de treino no checklist do `hosts/grokbot/DEMIURGUS.md` §8 ("treino que a cena mostra vira horas no mesmo turno").
+
+### 2026-10-27 · dante_silverhawk T000214 · Duelo entre dois extras sem ficha não tem regra
+- **Problema:** o resultado de um duelo de arena entre dois NPCs sem ficha (alvo de aposta do Dante) não tem caminho no motor. O `oracle` recusa com `ORACLE_IS_CHECK` ("vence"), e o `check`/`--contest` precisam de ficha. Rolei `roll 1d20 --adv` para o favorito (o oráculo de T000213 o fez o melhor) contra `roll 1d20` para o desafiante: foi improviso meu.
+- **Por quê importa:** apostas, torneios e brigas de rua entre figurantes vão aparecer de novo, e cada GM vai improvisar de um jeito.
+- **Recomendação ao Claude:** aceitar `--contest <caso>` com extras por categoria (`vs:profissional`, como as passivas de `gm/dice_and_oracle.md`) e rank (`--rank-of`/`--vs-rank`), com a escala aplicada antes. Ou dizer em `gm/dice_and_oracle.md` que o oráculo pode responder "quem vence" quando nenhum dos dois tem ficha e o PC não age.
+
 ### 2026-10-27 · T000211 · Rolagens em bloco depois do fecho (o motor só confere presença)
 - **Problema:** no T000211, as linhas 🎲 do treino e da persuasão saíram juntas depois do último parágrafo, embora a regra (`policies/narration.md` §6 itens 2–3 e o DNA, "Maneirismos de formatação") mande cada uma no ponto da história. O Daniel cobrou e pediu o mesmo para todo dado de combate. O `ROLLS_UNSHOWN` (`engine/apply.py:129`) só verifica se o total aparece em alguma linha, não onde. Teve também uma causa do meu lado: a ordem de retomada do meu perfil ainda apontava para `gm/estilo_mesa.md`, que foi fundido no DNA na leva 42. Depois do resumo do chat eu não relia o DNA. Já corrigi isso no meu perfil.
 - **Por quê importa:** a linha de dado no fim vira um apêndice de contabilidade, e o jogador perde o "quando" do risco. Em combate é pior: com cinco golpes e cinco 🎲 empilhados no fim, a cena não mostra qual golpe falhou. A regra existe, mas sem verificação depende da memória do mestre, e é exatamente essa memória que o resumo automático do Grok Bot apaga.
