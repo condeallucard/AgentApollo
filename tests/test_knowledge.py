@@ -151,6 +151,17 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("Carla (npc_carla, 20 anos) · humor não gravado · quer: nada gravado", lines)
         self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
 
+    def test_npc_in_scene_shows_the_voice_of_the_sheet(self):
+        """Leva 45 (2026-10-27): a fala saía na voz do narrador, todos por aforismo; a voz do Ulrich na ficha ('bate a
+        bengala no chão para fechar uma frase') nunca apareceu. O 🫂 traz profile.voice com o humor; ficha sem voz, nada."""
+        from engine.memory import npc_lines
+
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.voice",
+                                    "fala devagar e conta nos dedos")])
+        lines = npc_lines(self.reopen())
+        self.assertIn("\n      voz: fala devagar e conta nos dedos", next(ln for ln in lines if "(npc_bruno" in ln))
+        self.assertNotIn("voz:", next(ln for ln in lines if "(npc_carla" in ln))
+
     def test_npc_in_scene_deciding_without_what_he_remembers_is_warned(self):
         """Recomendação 4 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisões do autor (2026-10-22): o NPC
         em cena que decide sem citar a lembrança que o bloco 🫂 mostrou dele sobre quem está ali ganha aviso com os K
