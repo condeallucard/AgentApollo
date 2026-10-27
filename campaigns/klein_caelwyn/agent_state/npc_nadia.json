@@ -6,10 +6,13 @@
   "mood": null,
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000185",
-    "decision": "Termina o contrato, assina, paga e sai da Lanterna Velha pela porta da rua, passando a dois passos da mesa do Wyn; olha um segundo para ele e para a mão presa na de Kira",
-    "uses_knowledge": []
+    "turn": "T000223",
+    "decision": "Reconhece o Wyn, o de cabelo branco da mesa da mulher-cão, acena uma vez e volta a oleiar a espada",
+    "uses_knowledge": [
+      "K1155"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000198"
+  "last_appearance_turn": "T000198",
+  "static_decisions": 1
 }

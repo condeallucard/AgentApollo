@@ -1,0 +1,19 @@
+{
+  "npc": "npc_lene",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Receber os onze cobres do barqueiro"
+  ],
+  "mood": "de conta exata",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000226",
+    "decision": "Guarda o boné no corpete e espera os onze cobres do barqueiro",
+    "uses_knowledge": [
+      "K1360"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0
+}

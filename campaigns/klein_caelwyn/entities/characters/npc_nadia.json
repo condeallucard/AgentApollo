@@ -22,7 +22,12 @@
     "earth_background": null,
     "wants": "Uma mesa onde ninguém pergunte de quem ela é filha",
     "wound": "",
-    "unique": "Lê contratos inteiros antes de assinar, até a última linha"
+    "unique": "Lê contratos inteiros antes de assinar, até a última linha",
+    "topics": [
+      "contratos de escolta e as cláusulas que ninguém lê",
+      "estradas do Norte Central e quem as guarda",
+      "mesas onde ninguém pergunta de quem ela é filha"
+    ]
   },
   "stats": {
     "attributes": {

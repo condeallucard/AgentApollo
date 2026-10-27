@@ -1,0 +1,19 @@
+{
+  "npc": "npc_suri",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Saber o que o Wyn da cobra veio fazer na rua e não fez"
+  ],
+  "mood": "intrigada",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000226",
+    "decision": "Vê o Wyn ir embora sem responder, dá a aposta por perdida e paga um cobre ao acendedor",
+    "uses_knowledge": [
+      "K1362"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0
+}

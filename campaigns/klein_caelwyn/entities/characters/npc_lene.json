@@ -1,0 +1,82 @@
+{
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": null,
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_rua_das_lanternas",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [],
+  "id": "npc_lene",
+  "profile": {
+    "name": "Lene",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 423,
+      "season": "verao",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "social_category": "comum",
+    "appearance": "Humana de uns vinte e sete anos, 1,55 m, baixa e toda em curvas: quadris largos, coxas grossas, seios grandes e fartos num corpete vermelho desamarrado no alto; sardas do pescoço ao colo; cabelo castanho cacheado preso com um lápis de carvão; senta no degrau de pernas abertas para firmar o corpo",
+    "personality": "Desbocada, prática, de riso fácil e conta exata; não perdoa calote",
+    "voice": "Voz de cais, alta e rápida, xinga rindo",
+    "background": "Moça da Casa do Sino, na Rua das Lanternas; nascida na cidade baixa, filha de barqueiro",
+    "earth_background": null,
+    "wants": "Juntar o bastante para ter o próprio degrau",
+    "wound": "",
+    "unique": "Guarda o boné, o cinto ou a faca de quem lhe deve, até pagar",
+    "topics": [
+      "os calotes do cais e quem deve a quem na rua",
+      "o preço das coisas na cidade baixa, que só sobe",
+      "o dia em que vai ter o próprio degrau"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 11,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 9,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "money": {
+    "copper": 340
+  }
+}

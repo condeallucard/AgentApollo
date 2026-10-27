@@ -99,6 +99,43 @@
         "day": 162016,
         "turn": "T000216"
       }
+    },
+    {
+      "belief": "Fora de cena, à noite, Emil procura o conde Ulrich no corpo da guarda e, com medo, conta os nomes dos três guardas das portas que vão ao culto de Milis e que Karl, da porta norte, falou a sós com o templário no dia 15",
+      "about": [
+        "npc_emil"
+      ],
+      "source": "witnessed",
+      "event": "E000339",
+      "confidence": "high",
+      "id": "K1354",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000223"
+      }
+    },
+    {
+      "belief": "Três outros guardas das portas vão ao culto da capela de Milis; um deles, Karl, da porta norte, falou a sós com o templário de capa branca depois do culto do dia 15",
+      "about": [
+        "npc_emil"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1363",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000223"
+      }
     }
   ]
 }

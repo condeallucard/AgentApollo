@@ -26,6 +26,12 @@
           "why": "achou o disco de Milis na inspeção, deixou a escolha à coroa e disse que só guardou"
         }
       ]
+    },
+    {
+      "to": "npc_emil",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "Que Emil fique na guarda, longe da capela, e o ajude a achar os outros"
     }
   ]
 }

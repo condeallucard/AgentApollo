@@ -21,6 +21,12 @@
           "why": "só os doces de mel pedidos fora de cena"
         }
       ]
+    },
+    {
+      "to": "npc_gerhardt",
+      "bond": 0,
+      "attitude": "hostile",
+      "wants": "Que ele nunca mais pise em Ars nem chegue perto do filho"
     }
   ]
 }
