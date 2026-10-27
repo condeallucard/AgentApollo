@@ -550,7 +550,7 @@
   },
   "training": {
     "espada": {
-      "hours": 65.25,
+      "hours": 65.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -642,7 +642,7 @@
     "equipped": {}
   },
   "money": {
-    "copper": 3500
+    "copper": 1500
   },
   "location": "loc_ars",
   "conditions": [],

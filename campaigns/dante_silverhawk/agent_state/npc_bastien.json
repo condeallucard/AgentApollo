@@ -11,13 +11,13 @@
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000213",
-    "decision": "Enquanto o lacre seca, pede ao visconde, de chapéu na mão, para não voltar a Wishiru: quer servir à Casa Silverhawk, que agora tem portagem e precisa de quem saiba contas",
+    "turn": "T000214",
+    "decision": "Faz a conta do que resta sem que peçam e avisa que a banca vai pagar menos no desafiante agora",
     "uses_knowledge": [
-      "K1632"
+      "K1638"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000213",
+  "last_appearance_turn": "T000214",
   "static_decisions": 0
 }

@@ -44,6 +44,14 @@
       "turn": "T000192",
       "text": "Isolde nasceu com um dom inato, como os Quincy de habilidade extraordinária (Haschwalth nasceu com o dom igual ao do Yhwach de dar poder): ela percebe onde Aden, o Rei das Almas, está, mesmo sem vê-lo nem senti-lo, quase uma mediunidade. Não é bênção direta de Aden. É a razão, dentro da ficção, da TR0003: quem foi escolhida pelo próprio Rei das Almas não é alcançada pelo Auswählen de Dante. Ela não ouve Aden nem fala com ele; só sabe onde ele está. ESCLARECIMENTO SOBRE O SANGUE (vale para todos): a ligação do sangue vai do Rei a cada Quincy, um a um. Não é uma rede entre os portadores: um Quincy não sente os outros nem sabe quando alguém entra; só Dante vê e fala com cada um (TR0002).",
       "source": "Daniel, mesa de 2026-10-26 (t218): Isolde como Oráculo do Aden; o sangue é do Rei para o Quincy, não uma rede"
+    },
+    {
+      "id": "TR0006",
+      "name": "Marco do Dante (regra de mesa, só esta campanha)",
+      "scope": "mundo",
+      "turn": "T000214",
+      "text": "Marco menor do Dante (rules/progression.json#milestones.menor) vira +1 atributo ou técnica nova; a técnica nova só pode ser melhoria ligada ao Fragmento de Alma dele e aos poderes Quincy dele, que são os de Yhwach (TR0001, TR0002). Fora disso, o marco vira atributo. Companheiros seguem a TR0001 (técnicas Quincy de base nas disciplinas).",
+      "source": "Daniel, t257 (2026-10-27)"
     }
   ]
 }

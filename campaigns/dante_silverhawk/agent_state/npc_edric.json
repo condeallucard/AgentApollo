@@ -57,10 +57,10 @@
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000213",
-    "decision": "Escreve as cartas da casa em decretos curtos, para Greta saber por ele antes do boato; aceita Bastien como escrivão do feudo novo, porque a portagem da Estrada do Sul precisa de contas e o homem já provou que diz a verdade na Câmara",
+    "turn": "T000214",
+    "decision": "Ri do herdeiro com afeto quando o pequeno vence: 'Eu disse', e dá dois tapas no ombro dele",
     "uses_knowledge": [
-      "K1631"
+      "K1637"
     ]
   },
   "reflections": [
@@ -92,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000213",
+  "last_appearance_turn": "T000214",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

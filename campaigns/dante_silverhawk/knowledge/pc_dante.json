@@ -7194,6 +7194,45 @@
         "day": 162038,
         "turn": "T000213"
       }
+    },
+    {
+      "belief": "No coliseu de Ars, Dante aposta 20 pratas no favorito do primeiro duelo, que ele leu como o melhor espadachim; o favorito toma o primeiro toque, mas escorrega na areia molhada e o desafiante de fora leva o duelo por três toques; Dante perde a aposta",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000290",
+      "confidence": "high",
+      "id": "K1633",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000214"
+      }
+    },
+    {
+      "belief": "Apostei 20 pratas no favorito do primeiro duelo do coliseu de Ars; ele era o melhor espadachim, mas escorregou na areia molhada e o desafiante de fora venceu; me restam 15 pratas",
+      "about": [
+        "loc_ars"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1636",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000214"
+      }
     }
   ]
 }
