@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leia dev/session-handoff.md item 45 (leva 45 feita: suíte 341 s -> ~50 s com tests/paralelo.py; patrono por gatilho PATRON_CLOSING, reação com estímulo (Swain) em policies/narration.md §5, voz no 🫂, ponytail fora do jogo no AGENTS.md §2, EDGE_DUPLICATE, NPC_ENTERING_UNREAD; teto de regra 179 900; simulação dev/playtest/leva45_sim.py). PRIMEIRO lembre o autor de colar no Grok o recado da leva 45 em dev/recado-grok-pendente.md e, depois que o Demiurgus aplicar (conferir em origin/mestre-grokbot), apague o arquivo. O OOC das levas 40–45 para o SESSÃO está em dev/ooc-pendente.md (klein parada no T000226; perguntar quando ele voltar a ela). Depois: git fetch e ler origin/mestre-grokbot:dev/achados_grokbot.md (Abertos, estava vazio). Testes: python3 tests/paralelo.py. Espera: recomendação 6 (narration --depth depois de ~20 turnos na klein), j3 (T07), F6. Não tocar no cursor da campanha nem em campaigns/.
-- **Escrito em:** 2026-10-27 15:39 UTC
+- **Próximo passo:** Leia dev/session-handoff.md item 46 (leva 46 feita: patrono calado conta pelo nome na prosa, bênção pequena sem pedido não é gatilho de fala, 📐 diz por onde sai a folga). PRIMEIRO pergunte ao autor se colou no Grok o recado da leva 46 (dev/recado-grok-pendente.md); quando o Demiurgus aplicar (conferir em origin/mestre-grokbot), apague o arquivo. O OOC das levas 40–45 para o SESSÃO está em dev/ooc-pendente.md (klein parada no T000226; a 46 não muda nada lá além do 📐 e do PATRON_STINGY, que já se explicam). Depois: git fetch e ler origin/mestre-grokbot:dev/achados_grokbot.md (Abertos). design/ é de outra sessão (Designer): não commitar. Testes: python3 tests/paralelo.py. Espera: recomendação 6 (narration --depth depois de ~20 turnos na klein), j3 (T07), F6. Não tocar no cursor da campanha nem em campaigns/.
+- **Escrito em:** 2026-10-27 15:57 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
