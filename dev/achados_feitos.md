@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-27 · Grok Bot, leva 45 × regras antigas, dante T000184–T000209 (`origin/mestre-grokbot` até `5968059`) · **leva 46**.
+  Medido nas duas mesas antes de aceitar.
+  - **Patrono calado conta** (`engine/apply.py#_said`): o nome dele na prosa é aparição, sem `mentions`; no menu, não. Dante:
+    4 turnos fora da conta (T000184, T000199, T000204, T000208). A `scene.present` que o Grok propôs pegaria 0 (o Aden nunca
+    está lá) e esconderia o patrono que some da prosa. De carona: o nome com vírgula ("Aden, o Rei Sem Mãos") não casava.
+  - **Bênção pequena sem pedido não é gatilho de fala** (`origins.json#patron.unasked_offer.how`, impresso no
+    `PATRON_STINGY` do apply e do validate; "bênção" do `presence_form.presente` virou "bênção pedida ou grande"): sorte e
+    percepção mudas, informação numa fala curta, nunca no fecho. Rejeitado: "muda por padrão" (bênção de informação muda vira
+    o gesto com interrogação) e o (c) do `PATRON_CLOSING` (já conta o turno; a bênção fecha a cena 2 em 16 na dante, contra
+    25 em 59 dos turnos sem bênção). O mínimo a cada 9 turnos fica: as 4 últimas da dante cabiam na cena.
+  - **Por onde sai a folga** (`checks.json#margin_bands.medium`, no 📐 de "com sobra" e "escala"): social mexe em gente, no
+    cálculo e no ato; corpo no mundo físico; vento, chão e luz só por poder (T000205, T000208).
+
 - 2026-10-27 · pedido do autor (klein e dante: "reações sem sentido, prosa rasa, pequenas reações de NPC que deixam
   uma interrogação"; "ou o patrono fica longe demais, ou perto demais") e o achado da aresta duplicada (2026-10-22,
   `relacoes_sim` T000230) · **leva 45** (simulação `dev/playtest/leva45_sim.py`, transcript em `dev/playtest/leva45/`).

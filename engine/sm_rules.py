@@ -818,4 +818,5 @@ def _cast_rotation(c: Campaign, rep: Report, chars: dict) -> None:
                                               "em que ele aparece, mesmo sem agir, traz uma pequena sem pedido, ou o apply recusa "
                                               f"(no montador: event … --actors {stem} --extra '{{\"blessing\": {{\"size\": \"pequena\", "
                                               f"\"what\": \"…\"}}}}'; adiar uma vez: set blessing_deferred \"<motivo>\"; "
+                                              f"como: {offer.get('how', '')}; "
                                               "rules/origins.json#patron.unasked_offer)", rel)

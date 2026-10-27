@@ -16,6 +16,7 @@ from support import PC, REPO, SandboxCase, character, create, op
 
 from engine import canon as canon_mod
 from engine import magic, memory
+from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 from engine.universe import clear_cache, get_universe
@@ -341,12 +342,21 @@ class CreationStateTest(SandboxCase):
         self.assertIn("PATRON_STINGY", codes)
         stingy = next(w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "PATRON_STINGY")
         self.assertIn("--extra '{\"blessing\"", stingy)  # a sintaxe do montador (achado do Grok Bot, dante T000020)
+        # achado do Grok Bot sobre a leva 45: a bênção era gatilho de fala, e o mínimo virava fala a cada 9 turnos
+        how = self.u.rules("origins")["patron"]["unasked_offer"]["how"]
+        self.assertIn("não é gatilho de fala", how)
+        self.assertIn(how, stingy)
         self.assertNotIn("scene_importance_min", self.u.rules("origins")["patron"]["unasked_offer"])
         self.assertNotIn("PATRON_SILENT", codes)
         # decisão do autor de 2026-10-19 (achado do Grok Bot, dante T000060), que troca a obrigação em toda cena em que ele
         # age: livre quando quiser; passado o limiar, a cena em que ele aparece, mesmo sem agir, traz uma ou o apply recusa
         self.play()  # ausente: a contagem segue, nada é devido
         self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"])
+        tid = self.propose(mentions=["npc_patrono"])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, tid)
+        turns_mod.discard_turn(self.c, tid)
+        self.assertIn(how, str(ctx.exception.report.errors))  # a recusa diz como, na hora de narrar
         res = self.play(mentions=["npc_patrono"], blessing_deferred="ele só passa ao fundo do velório")  # a válvula: uma vez
         self.assertEqual(self.c.load("agent_state/npc_patrono.json")["blessing_deferred"]["turn"], res["turn"])
         self.assertIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])  # não zera
@@ -360,6 +370,28 @@ class CreationStateTest(SandboxCase):
         self.assertNotIn("PATRON_STINGY", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("blessing_deferred", self.c.load("agent_state/npc_patrono.json"))
         self.assertIn("passageira", self.u.rules("origins")["patron"]["unasked_offer"]["rule"])
+
+    def test_quiet_patron_named_in_prose_appears(self):
+        """Achado do Grok Bot sobre a leva 45 (dante T000184–T000208): 'calado ainda é presente e conta como aparição', mas
+        só contava com mentions, evento ou decisão, e o Aden só na prosa ficou fora 4 vezes (PATRON_SILENT falso, o mínimo
+        da bênção sem cobrar). Pela scene.present não pegaria nenhuma: ele nunca está lá. O nome na prosa conta, mesmo com
+        a vírgula do título; só no menu, não (SM XI-3, M4; rules/origins.json#patron.unasked_offer)."""
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        name = "Aden, o Rei Sem Mãos"
+        patron = {"id": "npc_patrono", "name": name, "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "investidor", "intervention": "i"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json",
+                                        character("npc_patrono", name=name, location="loc_mundo_seis_faces")),
+                                 create("gm", "agent_state/npc_patrono.json", {"npc": "npc_patrono", "goals": [], "plan": None, "intentions": [],
+                                                                               "mood": None, "next_initiative": None, "last_decision": None,
+                                                                               "reflections": []})])
+        last = lambda: self.c.load("agent_state/npc_patrono.json").get("last_appearance_turn")  # noqa: E731
+        before = last()
+        self.play(narrative="Ana sobe a escada fria.", menu={"options": ["Perguntar a Aden", "b", "c", "d", "e"]})
+        self.assertEqual(last(), before)
+        res = self.play(narrative="No canto, Aden encosta o ombro na estante e não diz nada.")
+        self.assertEqual(last(), res["turn"])
 
 
 class WorldStructuresTest(SandboxCase):

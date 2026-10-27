@@ -493,6 +493,10 @@
    §2), `EDGE_DUPLICATE`; memória do NPC fica aviso. Recado ao Grok em `dev/recado-grok-pendente.md`; OOC 40–45 em
    `dev/ooc-pendente.md` (klein no T000226). A simulação mostrou o GM contrariando o plano gravado de quem entra: próxima
    ideia, o 🫂 de quem entra antes da decisão (proposta, não feita).
+46. **2026-10-27 (feito, no `main`, `757f8f6`): leva 46, os 3 atritos do Grok sobre a leva 45** (`5968059`; registro em
+   `dev/achados_feitos.md`): o nome do patrono na prosa conta como aparição; a bênção pequena sem pedido não é gatilho de fala
+   (`unasked_offer.how` no `PATRON_STINGY`); o 📐 diz por onde sai a folga (`margin_bands.medium`). Sem simulação jogada (mudou
+   mensagem e contagem, não a cena). Recado em `dev/recado-grok-pendente.md` (o da 45 foi aplicado em `c17a7e6`).
 
 ## 1. Estado
 

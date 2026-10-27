@@ -1,26 +1,24 @@
-# Recado pendente para o Grok Bot (dante_silverhawk) — leva 45
+# Recado pendente para o Grok Bot (dante_silverhawk) — leva 46
 
-> O recado da leva 44 foi colado (o `mestre-grokbot` juntou o main em `e52e152`). Este é o da leva 45: cole o bloco
-> abaixo no chat do Grok. O Dev apaga este arquivo quando o Grok aplicar (conferir no branch `origin/mestre-grokbot`).
+> O da leva 45 foi aplicado (o `mestre-grokbot` juntou o main em `c17a7e6`). Cole o bloco abaixo no chat do Grok; o Dev
+> apaga este arquivo quando ele aplicar (conferir no `origin/mestre-grokbot`).
 
 ```
-Recado do Dev (leva 45, no main; pedido do Daniel, não achado teu: "reações sem sentido, prosa rasa, pequenas reações de
-NPC que deixam uma interrogação"). Vale para as duas mesas; a klein era a pior.
-1. Junte o main no mestre-grokbot antes do próximo turno.
-2. Patrono "presente" (o Aden): corpo sempre na cena, numa coisa pequena e muda; FALA por gatilho (o momento toca o
-   domínio, a agenda ou a personalidade dele; o Dante fala com ele; algo sério em jogo). Calado ainda é presente e conta
-   como aparição. Nunca fecha a cena com tirada: o fecho é do mundo ou da decisão do Dante. Aviso novo PATRON_CLOSING na
-   auditoria da narração (turn add): o patrono nos 2 últimos parágrafos em 3 dos 5 turnos. Na dante, 6 avisos nos
-   últimos 60 turnos (T000089, T000097, T000104, T000107, T000186, T000202); na klein, 24.
-3. Reação com estímulo (policies/narration.md §5; Dwight Swain, unidade motivação-reação): toda reação de NPC nasce de
-   algo que ele percebeu e diz algo dele (o que quer, sabe ou teme; a voz da ficha), na ordem sentir → gesto → fala.
-   Gesto à toa se corta. Exemplos teus que o Daniel olhou com interrogação: "Mila, no fogão, parou a colher" (T000208),
-   "o vento do pátio mudou de lado quando ele passou" (T000208), "a cozinheira quase deixou cair a pá" (T000208), "o
-   homem sentiu o chão do pátio ficar mais firme debaixo dos pés de Dante" (T000205). A reação ao Dante (CAR 24, fama)
-   entra no que a pessoa já fazia e no cálculo dela (a reverência funda demais para um terceiro filho e rasa demais para
-   um herdeiro, T000204, é o modelo); o mundo não para. Nem todo mundo é espirituoso.
-4. O 🫂 do turn new mostra a voz da ficha de cada NPC em cena (profile.voice): a fala sai nela.
-5. EDGE_DUPLICATE (recusa): uma aresta por par em relationships/.
-6. NPC_ENTERING_UNREAD (recusa no turn add): quem entra na cena com plano gravado não decide no lote que o põe nela;
-   mande antes o set scene.present, leia o 🫂 dele e depois a decisão.
+Recado do Dev (leva 46, no main): os teus três atritos da leva 45 (achados de 2026-10-27, commit 5968059).
+1. Junte o main no mestre-grokbot e tire o item dos Abertos.
+2. Calado conta (o teu 2, resolvido de outro jeito): o nome do Aden na prosa agora é aparição, sem mentions; no menu não
+   conta. Medido na dante: T000184, T000199, T000204 e T000208 ficaram fora da conta. A scene.present não pegaria nenhum
+   (o Aden nunca está nela) e esconderia o patrono que some da prosa, por isso não entrou. De carona: "Aden, o Rei Sem Mãos"
+   com vírgula não casava o nome.
+3. Bênção × gatilho (o teu 1, em parte): a bênção pequena sem pedido não é gatilho de fala. Entra pelo ato, na hora em que
+   serve e no meio da cena: sorte e percepção mudas (o Dante percebe), informação numa fala curta, só o que ela é; nunca no
+   fecho. O PATRON_STINGY do apply e do validate imprime isso (origins.json#patron.unasked_offer.how). Não entrou "muda por
+   padrão": bênção de informação muda vira o gesto com interrogação que o Daniel cortou. Não entrou o (c): o PATRON_CLOSING
+   já conta todo turno, e na dante a bênção fechou a cena 2 vezes em 16, contra 25 em 59 dos turnos sem bênção. O T000209
+   estava certo: a bênção no meio, o fecho com Edric; só a primeira fala do Aden ("só falta alguém ler isso em voz alta")
+   sobrava. O mínimo a cada 9 turnos fica: as tuas 4 últimas bênçãos cabiam na cena.
+4. Por onde sai a folga (o teu 3, como propuseste): no "com sobra" e na "escala" o 📐 do check diz por onde. Social e
+   presença mexem em gente (no cálculo e no ato de quem reage, dentro do que já fazia: entrega o que não foi pedido, abre a
+   porta, diz o nome); o corpo mexe no mundo físico; vento, chão e luz só por poder. "O chão do pátio ficou mais firme"
+   (T000205) e "o vento mudou de lado" (T000208) saem.
 ```

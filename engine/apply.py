@@ -2138,13 +2138,19 @@ def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
     na klein_caelwyn, 30 de 886 menções de NPC). Quem está num evento do turno apareceu."""
     if any(who in (e.get("actors") or []) + (e.get("witnesses") or []) for e in turn.get("events") or []):
         return False
+    menu, prose = _said(c, turn, who)
+    return menu and not prose
+
+
+def _said(c: Campaign, turn: dict, who: str) -> tuple[bool, bool]:
+    """(no menu, na prosa): o primeiro nome (sem a vírgula de 'Aden, o Rei Sem Mãos') ou um alias de quem, no turno."""
     p = (c.character(who) or {}).get("profile") or {}
-    names = [n for n in [(p.get("name") or "").split(" ")[0], *(p.get("aliases") or [])] if n]
+    names = [n for n in [re.split(r"[\s,(]", p.get("name") or "")[0], *(p.get("aliases") or [])] if n]
     lines = (turn.get("narrative") or "").splitlines()
     prose = "\n".join(s for s in lines if not re.match(r"\s*\d\.\s", s))
     menu = "\n".join([s for s in lines if re.match(r"\s*\d\.\s", s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []])
     said = lambda txt: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731
-    return said(menu) and not said(prose)
+    return said(menu), said(prose)
 
 
 def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) -> None:
@@ -2169,7 +2175,7 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
                                f"\"pequena\", \"what\": \"…\"}}}}')" +
               (f"; já adiada no {done['turn']} ({done['reason']}): sem válvula agora" if done else
                "; se nenhuma cabe sem forçar, adie UMA vez: set blessing_deferred \"<motivo>\"") +
-              " (rules/origins.json#patron.unasked_offer)")
+              f". Como: {(rules.get('unasked_offer') or {}).get('how', '')} (rules/origins.json#patron.unasked_offer)")
 
 
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
@@ -2181,6 +2187,11 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     # quem decide em cena também (achado do Grok Bot, dante T000179: Aden decidiu em 5 turnos e o PATRON_SILENT contava 9 sem ele)
     here = c.load("scene.json", {}).get("present") or []  # a cena do fim do turno (o _apply_scene já rodou)
     acted += [d.get("npc") for d in turn.get("npc_decisions") or [] if d.get("npc") in here and c.exists(f"agent_state/{d.get('npc')}.json")]
+    # o patrono calado também: o nome dele na prosa é aparição (achado do Grok Bot, leva 45: dante T000184–T000208, 4 sem
+    # mentions; a scene.present não pegaria nenhum, e a lista parada esconderia o patrono que some da prosa)
+    patron = _patron_id(c)
+    if patron and c.exists(f"agent_state/{patron}.json") and _said(c, turn, patron)[1]:
+        acted.append(patron)
     for m in dict.fromkeys(list(turn.get("mentions", []) or []) + acted):
         if not c.entity_exists(m):
             rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
