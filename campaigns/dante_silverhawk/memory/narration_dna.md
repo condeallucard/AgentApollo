@@ -93,6 +93,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 ### Diálogo
 - Conversa de ida e volta: o NPC reage entre as falas do Dante; nunca todas as falas num bloco (t216).
 - Nunca pôr na boca do Dante palavra que o Daniel não escreveu: repartir sim, inventar não.
+- Exceção (t230): fala curta do Dante que nasce do momento, coerente com o que ele já fez, que não revela nem muda segredo e não gera consequência, pode entrar e enriquece (ex.: "— Carrego." no T000202). Se mexer em segredo, decisão ou consequência, não entra.
 - A beleza do Dante aparece na narração e os NPCs reparam nela.
 
 ### Cânone e fatos
