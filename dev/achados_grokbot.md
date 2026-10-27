@@ -289,3 +289,88 @@ As decisões 1–8 desta seção também estão no main no mesmo commit (registr
 - **Aplicado na campanha (Daniel aprovou, t113u):**
   - T000108 (meta.retcon): retirados K0362–K0368, linhas de mesa do E000069 ("Retcon do T000040…") que estavam vivas como coisa vista. Nenhum fato se perdeu: cada um dos sete já sabe a luta pela ficção (K0369–K0375).
   - T000109 (meta.review): decisão 5. O Corte do Adeus recebeu `advantage` com `when` "golpe de espada contra quem guarda ou apara diante dele" e `counter` "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)".
+
+## Achados da pesquisa externa (Chief, 27/10/2026)
+
+Pesquisa do Chief (Grok Bot) a pedido do Daniel sobre mestres de RPG movidos a LLM (memória, consistência, gatilho de contexto, checagem antes de narrar), cruzada com este repositório na `mestre-grokbot` (`1094c50`). Page completa, com a tabela de projetos e papers, custos e o que não vale a pena: [Demiurgus: estado da arte em mestres de RPG com LLM](https://cursor.com/canvas/store-d36832ca-64ae-4f43-be1e-75ddb95fb90a/4342a624-e267-45a7-bcdc-8010c6ddc618).
+
+**Separação (decisão do Daniel):** o desenvolvimento é no Claude Code, onde ele roda outras campanhas e não há problema de arquivo grande no contexto. **A** vale em qualquer ambiente e é para o Claude tratar em `engine/`, regras, skills ou schema. **B** só existe no Grok Bot (resumo automático do chat, tamanho do recap no retomar, custo de uso, comportamento do Demiurgus) e se resolve no perfil e no procedimento do Demiurgus, sem mudar código. Nada aqui é correção aplicada; o autor decide. Estas são hipóteses lidas no código e nos arquivos: a pesquisa não rodou campanha. Itens já abertos acima só são citados.
+
+### A) Projeto, para tratar no Claude Code
+
+- **Problema 1 · Não há gatilho de contexto por nome ou lugar (pack de cena)** — *hipótese de lacuna, confiança média.*
+  - **Evidência:** `engine/cli.py:74-118` (`cmd_turn_new`) recebe a fala do jogador (`args.input`), mas monta 📌/🫂/🏠 só do estado: `fixed_lines(c)`, `npc_lines(c)` e `place_lines(c)` (`engine/memory.py:26`, `:80`, `:126`) olham `scene.present` e o lugar da cena. O `npc_lines` até aceita `present` (`memory.py:80`), mas o `turn new` não passa nada. Resultado: se o jogador cita um NPC, lugar ou fio que não está na cena ("pergunto ao Ivo sobre o mago de Wishiru"), nada é carregado até o GM buscar à mão (`gm/memory.md`, "Lembrar sem depender do contexto": `grep -rn` por id). O `canon search` (`engine/cli.py:392-411`, `engine/canon.py:30`) só varre o cânone do universo, não NPC, lugar e fio da campanha.
+  - **Impacto:** esquecimento de NPC e fato fora da cena atual; é o tipo de falha que o `turn new` já resolve para quem está em cena.
+  - **Recomendação ao Claude:** no `turn new`, varrer `player_input` (e o menu aberto da cena) por nome, `profile.aliases`, apelido de facção e de local, e anexar as linhas curtas de quem for citado (📌 fixo, o que quer, 1 ou 2 K de peso, fios abertos do lugar), com um nível de recursão e teto de linhas. Determinístico, sem LLM e sem embeddings: tudo é achável por id e apelido. O vocabulário já existe em `engine/narration.py:221-241` (`name_vocab`). Sempre manter quem está em cena e os 📌. Cuidado com falso negativo: apelido ausente = esquecimento silencioso.
+  - **Referência externa:** World Info do SillyTavern (varredura por palavra-chave, recursão e orçamento): https://docs.sillytavern.app/usage/core-concepts/worldinfo/ · Story Cards e Memory do AI Dungeon: https://help.aidungeon.com/faq/the-memory-system
+  - **Confiança:** média. A lacuna é leitura do código; o ganho real depende de medir quantos esquecimentos vêm de fato fora da cena (ver Problema 6).
+
+- **Problema 2 · A checagem do texto narrado contra o estado cobre nomes, fala e dado, mas não os 📌 nem quem fala fora da cena** — *hipótese, confiança média.*
+  - **Evidência:** o que existe: `NAME_UNREGISTERED` (aviso, `engine/apply.py:2161-2165`, `engine/narration.py:250`), `SPEAKER`, `AGENCY`, `LANGUAGE`, `ROLLS_UNSHOWN`, `NPC_UNARMED` e `EVENT_OUTSIDE_SCENE` (`apply.py:1830`, só para evento). O que não achei: nenhum código lê `profile.fixed` para conferir a prosa (`grep fixed engine/apply.py engine/narration.py engine/validate.py` vazio; só é impresso em `memory.py:26-36`); nenhum aviso para NPC que fala ou age na prosa sem estar em `scene.present`.
+  - **Impacto:** o "o que a narração nunca contradiz" (📌) depende só de o GM ler e obedecer. Foi assim que o T000156 e o T000200 passaram com "frio".
+  - **Recomendação ao Claude:** auditoria barata no `turn add`/`apply`, só aviso (nunca reescreve): (a) NPC com ficha nomeado em fala ou ação e fora de `scene.present` nem em evento do lote; (b) palavra de uma lista proibida de `profile.fixed` (ver Problema 3) na mesma frase do nome da entidade; (c) número de HP, ouro ou item da prosa contra a ficha, onde der para extrair. Medir primeiro nas narrações gravadas, como a leva 42 já fez, e só ligar o que tiver bom acerto: o `ORDER_NOT_GOAL` ficou de fora com ~35% certos e o `ARRIVAL_UNSCHEDULED` só entrou no padrão estreito (o largo dava 39 casos, um terço certos; ver Resolvidos, leva 42, itens 1 e 8).
+  - **Referência externa:** CriticaLLM, juiz antes da narração (e o risco de restringir demais o mundo de fantasia): https://arxiv.org/html/2610.21525 · ConStory-Bench, taxonomia de erros de consistência (mais comuns em fatos e tempo): https://arxiv.org/abs/2603.05890 · Orchestrated Reality, Plan, Diff, Validate, Apply: https://arxiv.org/html/2606.16014 (trabalho em andamento, sem tamanho de efeito).
+  - **Confiança:** média para a lacuna, baixa para o acerto de (a) e (c) até medir. Auditoria por script, não por LLM, de propósito.
+
+- **Problema 3 · Detalhe fora do schema deriva: `profile.fixed` é texto livre, só mostrado ("frio" × "astro")** — *confiança alta no fato, média na sugestão.*
+  - **Evidência:** este arquivo, Problema 1 de 2026-10-26 (linhas 16-17): o T000156 e o T000200 descreveram o Dante como "sol pequeno e frio", contra o T000186; a origem foi a cor-base do reishi em `campaigns/dante_silverhawk/memory/narration_dna.md:48` ("azul-branco, frio"); a correção foi texto no DNA (`:119`, t227) e um retcon (T000201). Nada no engine impede a recaída. Mesma família: termos da mesa que a ficha não define (Problema 4).
+  - **Impacto:** o mesmo desvio volta toda vez que a fonte do equívoco (o DNA) permanece e o GM é trocado ou resumido.
+  - **Recomendação ao Claude:** dar forma ao que hoje é frase solta: `profile.fixed` aceitar itens estruturados `{"fato": "…", "evitar": ["frio", "gelo"], "em": "presença do Rei"}`, com o 📌 mostrando o fato e o "evitar" no `turn new`, e o Problema 2(b) conferindo. Alternativa mais barata: só o campo `evitar`, sem checagem, que já aparece na linha 📌 junto do nome.
+  - **Referência externa:** estados rastreados do agente World State do Talemate (local, hora, condição física reforçados no contexto): https://vegu-ai.github.io/talemate/user-guide/agents/world-state/ · Orchestrated Reality descreve o mesmo caso (traço físico que some): https://arxiv.org/html/2606.16014
+  - **Confiança:** alta de que o desvio ocorreu (dois turnos e um retcon); média de que o campo estruturado evite a recaída (hipótese).
+
+- **Problema 4 · Termo novo do jogador sem registro só aparece depois (Wissen)** — *confiança média.*
+  - **Evidência:** o Daniel usou "Wissen" no T000202 e o termo não estava em disco; o GM decidiu "provisoriamente" e gravou no DNA (`narration_dna.md:120`, t227: "Decisão de mesa provisória (T000202) até o Dev formalizar"); este arquivo, Problema 3 de 2026-10-26 (linha 19). O engine já tem o detector de nome sem registro (`unregistered_names`, `engine/narration.py:250`), mas ele só roda sobre a narrativa no `apply` (`apply.py:2161`), depois de o GM já ter narrado. Não é aplicado à fala do jogador no `turn new`.
+  - **Impacto:** a definição do termo nasce dentro da narração, em texto livre do DNA, sem local fixo, e pode ser reinterpretada depois.
+  - **Recomendação ao Claude:** no `turn new`, passar `player_input` por `unregistered_names`/`name_vocab` e, se sobrar termo desconhecido (com maiúscula, nome de técnica), avisar na saída: "termo novo do jogador: decida e registre (table_rules ou ficha) antes de narrar, ou pergunte numa linha". Junto, onde formalizar o Wissen continua em aberto no Problema 3 de 2026-10-26.
+  - **Referência externa:** nenhuma específica; ideia do próprio engine reaproveitando o detector de nomes. Princípio de "registrar antes de narrar": Orchestrated Reality (https://arxiv.org/html/2606.16014).
+  - **Confiança:** média.
+
+- **Problema 5 · `event_amend` não corrige o conhecimento dos NPCs** — *já aberto acima (Problema 2 de 2026-10-26); aqui só reforço, confiança alta.*
+  - **Evidência:** `engine/apply.py:1789` aceita só `summary|public_summary|actors|witnesses` em evento, e `_amend_turn` (`apply.py:1723-1733`) só `narrative|npc_decisions[n].decision|events[n].summary`; a K1539 da Greta ficou com "fio frio" e `op set knowledge/...` dá PERMISSION (linha 18 deste arquivo).
+  - **Impacto:** correção deixa o estado de um lado e o que o NPC sabe do outro (canon dividido).
+  - **Recomendação ao Claude:** o `knowledge_amend` ou `field: "knowledge"` em `meta.retcon` já proposto no Problema 2 de 2026-10-26, com `id`, `old`, `new` e `reason`, guardando o antigo em `amended`, como os demais campos.
+  - **Referência externa:** sem fonte direta; o AI Dungeon admite que editar o histórico não atualiza o resumo (https://help.aidungeon.com/faq/the-memory-system), a mesma classe de falha.
+  - **Confiança:** alta.
+
+- **Problema 6 · Cada retcon deveria virar caso de teste da auditoria que o teria pegado** — *sugestão, confiança baixa a média.*
+  - **Evidência:** os retcons T000105 (Hugo "segundo filho", "Errata Hugo" acima) e T000201 (Rei "frio") são erros reais e já descritos neste arquivo, mas o repositório não os usa como fixture de regressão; `tests/` tem 558 testes (linha 158 deste arquivo), sem caso derivado de erro de narração.
+  - **Impacto:** sem classificar os erros (estado, regra, cânone, conhecimento, esquecimento por falha de recuperação ou de registro) não dá para saber qual dos Problemas 1 a 4 compensa primeiro.
+  - **Recomendação ao Claude:** um `dev/erros_narracao.md` curto com a taxonomia (as categorias do ConStory servem de ponto de partida) e, para cada retcon, o texto antes do retcon como fixture que uma auditoria nova deve pegar; sem chamar modelo, só o script. Alimenta a medição que o `narration --depth` ainda não faz.
+  - **Referência externa:** ConStory-Bench (19 subtipos de erro em 5 categorias): https://arxiv.org/abs/2603.05890 · DNDMind, testes de regras, citações, memória de campanha e JSON com provedor simulado, sem custo de API (post de outro autor, não diz ser Grok Bot): https://x.com/Aeowulf95/status/2109826606269096081
+  - **Confiança:** baixa a média (organização de trabalho, não bug).
+
+### B) Específico do Grok Bot, sem ação no projeto
+
+Estes itens só existem porque o Demiurgus roda no chat do Grok Bot (resumo automático, contexto, custo de uso). **Não pedem mudança em `engine/`, regras, skills nem schema**: resolvem-se no perfil e no procedimento do Demiurgus. Nenhum corta o DNA nem encurta a narração; onde há risco para o estilo, está marcado e exige o teste A/B com `narration --depth` antes de qualquer mudança.
+
+- **Problema 1 · Retomar grande a cada resumo automático** — *medido, confiança alta no tamanho.*
+  - **Evidência:** `python3 -m engine recap` medido em 27/10: dante_silverhawk ≈ 27,7 KB, klein_caelwyn ≈ 21,0 KB (algo como 6 a 9 mil tokens, estimativa por bytes), a cada `retomar` depois de um resumo automático do chat. A maior parte é o DNA: `narration_dna.md` com 16,97 KB na dante (o recap o imprime inteiro por decisão do Daniel, leva 42, item 3).
+  - **Impacto:** custo de usage e, em contexto longo, fatos importantes diluídos no meio (Lost in the Middle). No Claude Code isso não é problema.
+  - **Procedimento (perfil do Demiurgus):** `retomar` completo só no início de sessão e logo depois de um resumo automático; durante a sessão, usar os blocos já enxutos do `turn new` (📌, 🫂, 🏠, 🎬) em vez de reler o recap. Ao retomar, ler primeiro os 📌/📜/🗣️ (o crítico no início) e reler essas linhas curtas logo antes de narrar (no fim). Não mudar o recap para todos os ambientes.
+  - **Referência externa:** Lost in the Middle (informação no meio de contexto longo é usada pior): https://arxiv.org/abs/2307.03172 · ConStory-Bench: https://arxiv.org/abs/2603.05890
+  - **Risco para a narração:** nenhum (só muda a ordem e a frequência da leitura).
+
+- **Problema 2 · Tamanho do DNA de narração no contexto** — *decisão de não cortar; confiança alta de que o DNA sustenta o estilo.*
+  - **Evidência:** `campaigns/dante_silverhawk/memory/narration_dna.md`, 16,97 KB, ≈ 60% do recap da dante; a narração é o ponto forte do bot.
+  - **Procedimento:** **não reduzir**. Se o Daniel quiser economizar usage, o único caminho seguro é testar: uma sessão com o DNA completo e outra com um resumo de cerca de 2 KB (regras mais um trecho exemplar), comparando por `narration --depth` e por leitura do Daniel, antes de qualquer decisão. Sem esse teste, fica como está.
+  - **Referência externa:** Letta/MemGPT, blocos de memória sempre no contexto com limite de tamanho contra memória de arquivo sob demanda: https://www.letta.com/blog/memory-blocks/ (referência de desenho, não de corte).
+  - **Risco para a narração:** alto se cortado sem teste; nenhum se mantido.
+
+- **Problema 3 · "Estado agora" para sobreviver aos resumos automáticos** — *confiança média.*
+  - **Evidência:** o resumo do Grok perde o que não está em arquivo; o `turn new` já traz o essencial (`engine/cli.py:74-118`), mas o que o GM carrega entre turnos é a conversa resumida.
+  - **Procedimento:** o Demiurgus fecha cada turno com um bloco interno de 5 a 8 linhas (cena e hora, quem está presente e o que sabe, 📌 da cena, HP e ouro, idioma, o que mudou desde o último fechar) tirado do próprio `turn new`/`apply`, e o relê depois de qualquer resumo, junto do `retomar`. Custo pequeno por turno (algumas centenas de tokens, estimativa).
+  - **Referência externa:** estados rastreados do Talemate, reforçados no contexto: https://vegu-ai.github.io/talemate/user-guide/agents/world-state/ · Plot Essentials sempre incluídos no AI Dungeon: https://help.aidungeon.com/faq/the-memory-system
+  - **Risco para a narração:** nenhum.
+
+- **Problema 4 · Revisão por LLM só em turno de risco** — *confiança baixa a média.*
+  - **Procedimento:** nos turnos de alto risco (combate decisivo, revelação, primeiro turno depois de um resumo, mudança grande de cena), o Demiurgus passa um checklist de 6 itens (📌, quem sabe o quê, estado e números, regra, idioma, nomes novos) **só listando violações, sem reescrever**, para não achatar o estilo. Nos demais, a auditoria do engine basta.
+  - **Referência externa:** Self-Refine (gerar, criticar, refinar; custo multiplicado): https://arxiv.org/abs/2303.17651 · CriticaLLM (viés e restrição excessiva): https://arxiv.org/html/2610.21525
+  - **Risco para a narração:** baixo se só listar; médio se reescrever. Mais usage, só nesses turnos.
+
+- **Problema 5 · Subagente por NPC só quando importa** — *hipótese minha, sem evidência nas fontes.*
+  - **Procedimento:** avaliar usar o subagente de NPC só para quem tem segredo, objetivo próprio ou diálogo longo, e deixar o NPC trivial ao Narrador com a ficha. Reduz usage; risco médio para a voz do NPC, então só com teste e a decisão do Daniel.
+  - **Referência externa:** a separação de papéis ajuda mas custa mais (Static vs Agentic GM): https://arxiv.org/abs/2502.19519 · a doc do Director do Talemate avisa que ele pode atrapalhar modelos menores: https://github.com/vegu-ai/talemate
+
+- **Problema 6 · Contexto da comunidade Grok Bot (informativo)** — *evidência fraca.*
+  - Há templates de RPG (Tavern DM, The Table, Dnd, Sage) e relatos de usage esgotado ao experimentar mestre de RPG; nenhum mostra a configuração interna. O criador do Tavern DM diz que dados e HP rodam em código e o DM só narra, a mesma tese do AgentApolo: https://x.com/ChefMcMakin/status/2112586686689362134 · relato de limite semanal esgotado (SuperGrok, não Grok Bot): https://x.com/MarieleRedclaw/status/2112566034515497427 · detalhes na seção 6 da Page. Não achei ninguém com engine e arquivos comparáveis.
