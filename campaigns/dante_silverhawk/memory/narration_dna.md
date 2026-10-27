@@ -6,7 +6,8 @@
 - Terceira pessoa próxima de Dante, **presente do indicativo**. Português do Brasil (nada de "vós", "pois não", "a + infinitivo", "húmido"; o "tu" da Isolde pode).
 - Romance com ritmo de anime/mangá: frase de livro, imagem concreta de corte asurana; contraste de volume (o sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha). Cortes de cena com `---`, blocos curtos entre falas, sem parágrafo longo de clima.
 - **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: 1–2 parágrafos, treino em segundo plano.
-- Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora (a beleza dele, que os NPCs reparam) → quem fala → a camada de baixo (mana, Aden) → para no instante antes da escolha.
+- Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora → quem fala → a camada de baixo (mana, Aden) → para no instante antes da escolha.
+- A beleza do Dante aparece, mas variada: quem repara faz isso dentro da própria agenda (o vendedor olha o casaco, calcula quem tem bolsa e oferece ao pai); nunca a rua inteira parando.
 - O poder se mostra pela reação do mundo, nunca por "apesar de todo o seu poder". Nada de ID, arquivo ou nome de regra na prosa.
 
 ## Falas
@@ -20,7 +21,7 @@
 - Nomes novos curtos e fáceis de lembrar.
 
 ## Linhas de mecânica e menu
-- Sem rolagem nem mudança mecânica, sem linha. Cada 🎲/⚙️/🔮/🤝/✨/📣 em `code span`, num parágrafo próprio, **no ponto da história em que acontece** (🔮 antes do trecho que decide); depois do último parágrafo, só o menu. ⚙️ é para mecânica real (dado, treino, recurso), nunca para explicar motivo de NPC (t249, t273).
+- Sem rolagem nem mudança mecânica, sem linha. Cada 🎲/⚙️/🔮/🤝/✨/📣 em `code span`, num parágrafo próprio, **no ponto da história em que acontece** (🔮 antes do trecho que decide); depois do último parágrafo, só o menu. ⚙️ diz o número e a regra, nunca o motivo de NPC nem o plano do mestre (nada de prever quando o arco fecha). Rolagens repetidas (vários oráculos ou duelos) viram uma linha que resume e um parágrafo que mostra.
 - Menu: 5 opções + "6. Outra ação (descreva)", na voz do PC; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto e a linha 📍.
 - Cabeçalho: uma linha em itálico, lugar · data · período (*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*); repete só quando lugar ou período mudam. 📅 leve numa segunda linha só quando mudou ou vence.
 
