@@ -16,6 +16,7 @@
 ### 2026-10-27 · T000218–T000221 · Arco Quincy hospedado na Terra e técnicas do Yhwach tratadas como novas
 - **Problema:** a TR0001 hospeda Heilig Pfeil, Sankt Bogen e Blut Arterie na disciplina Terra. O Daniel entende o arco como habilidade inata dos Quincy, não como magia de Terra. Além disso, o GM deu como marco técnicas que o Yhwach já faz no cânone (salva de flechas, Hirenkyaku sem rastro, Blut Vene pelo toque), e o Daniel recusou.
 - **Por que importa:** o rank do arco do Dante depende do rank de Terra (hoje Rei), e o treino de Terra passa a contar como treino do arco. Sem uma lista do que é inato do Yhwach, o GM pode "vender" ao jogador poder que ele já tinha.
+- **Decisão do Daniel (t263, TR0007):** habilidade de fora usa o melhor processamento de magia do personagem (Dante: Rei); imitação elemental (ErdBogen) usa o rank do elemento. Falta levar isso ao motor e à TR0001.
 - **Recomendação ao Claude:** (1) decidir com o Daniel se o arco Quincy sai da Terra para uma disciplina própria (ex.: `quincy` ou a `heranca`), com o rank dele; (2) escrever em `campaigns/dante_silverhawk/world/table_rules.json` (ou na ficha, em `abilities.heritage`) a lista do que é inato do Yhwach, para o marco não repetir; (3) na regra de gasto de marco (`rules/progression.json#training_clock.spend`), checar se a técnica nova já está coberta pela herança.
 
 ### 2026-10-27 · dante_silverhawk T000001–T000213 · Treino mostrado na prosa e nunca gravado

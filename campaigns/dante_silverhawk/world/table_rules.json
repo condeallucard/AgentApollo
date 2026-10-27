@@ -52,6 +52,14 @@
       "turn": "T000214",
       "text": "Marco menor do Dante (rules/progression.json#milestones.menor) vira +1 atributo ou técnica nova; a técnica nova só pode ser melhoria ligada ao Fragmento de Alma dele e aos poderes Quincy dele, que são os de Yhwach (TR0001, TR0002). Fora disso, o marco vira atributo. Companheiros seguem a TR0001 (técnicas Quincy de base nas disciplinas).",
       "source": "Daniel, t257 (2026-10-27)"
+    },
+    {
+      "id": "TR0007",
+      "name": "Rank das habilidades de fora e dos arcos elementais (regra de mesa, só esta campanha)",
+      "scope": "mundo",
+      "turn": "T000223",
+      "text": "Habilidades de fora do mundo (Quincy do Yhwach: Heilig Pfeil, Sankt Bogen, Blut, Hirenkyaku e as outras) são inatas e usam o melhor rank de processamento de magia que o personagem tem, não o de uma disciplina que as hospeda; no Dante, Rei. Imitação feita com a magia elemental de Mushoku Tensei (ex.: ErdBogen, arco de Terra no molde do arco Quincy) usa o rank daquele elemento. Corrige a hospedagem por disciplina da TR0001 no que toca ao rank. Nunca dar como técnica nova de marco o que o Yhwach já faz no cânone (TR0006).",
+      "source": "Daniel, t262–t263 (2026-10-27)"
     }
   ]
 }

@@ -1,0 +1,75 @@
+{
+  "turn": "T000223",
+  "session": "S0005",
+  "base_revision": 218,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 765
+  },
+  "player_input": "Daniel t263: habilidades de fora usam o melhor processamento de magia do personagem (Dante: Rei); arcos elementais como o ErdBogen usam o rank do elemento",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Regra de mesa TR0007: rank das habilidades de fora (melhor processamento de magia) e dos arcos elementais (rank do elemento)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "TR0007 gravada. Arco e técnicas Quincy do Dante rodam em Rei pelo melhor processamento de magia dele; o ErdBogen, arco de Terra no molde Quincy, roda no rank de Terra.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0007",
+        "name": "Rank das habilidades de fora e dos arcos elementais (regra de mesa, só esta campanha)",
+        "scope": "mundo",
+        "turn": "T000223",
+        "text": "Habilidades de fora do mundo (Quincy do Yhwach: Heilig Pfeil, Sankt Bogen, Blut, Hirenkyaku e as outras) são inatas e usam o melhor rank de processamento de magia que o personagem tem, não o de uma disciplina que as hospeda; no Dante, Rei. Imitação feita com a magia elemental de Mushoku Tensei (ex.: ErdBogen, arco de Terra no molde do arco Quincy) usa o rank daquele elemento. Corrige a hospedagem por disciplina da TR0001 no que toca ao rank. Nunca dar como técnica nova de marco o que o Yhwach já faz no cânone (TR0006).",
+        "source": "Daniel, t262–t263 (2026-10-27)"
+      },
+      "reason": "Daniel t262–t263"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 219,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 765,
+    "label": "K450 Primavera 39, 12:45"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T19:13:43+00:00",
+  "seal": "c190cb982a5143fe144a6295cb5dc9c13a83732697a44cbdda544c5ff1238e2b"
+}

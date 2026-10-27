@@ -8,11 +8,11 @@
   ],
   "situation": "Fim da manhã do dia 39, diante da mureta do coliseu de Ars: Dante desceu e ficou à frente; o homem da banca não veio, mas mandou um rapaz subir pela escada do norte depois de ver o saco de pratas; o desafiante pequeno do primeiro duelo veio e perguntou por que Dante achou que o grande era melhor do que ele.",
   "recent": [
-    "Retcon: treinamento compensatório do arco do lacre verde (dias 10 a 38) para o Dante e os Quincy da casa, por erro do GM que travou o treino; 3 h por dia por arte, como no treino fora de cena, menos o que o arco já gravou",
     "Retcon: treino compensatório de espada da Mila (28 dias x 3 h) e gasto dos três marcos pendentes do Dante em técnicas do Rei Quincy (TR0006), escolhidas pelo GM a pedido do Daniel",
     "Dante segue apostando tudo no que a leitura disser, até perder tudo ou passar das 35 pratas com que entrou",
     "Retcon: os três marcos do T000218 viram +1 INT cada (o Daniel pediu atributos; as técnicas escolhidas já eram inatas do Dante como Yhwach)",
-    "Dante desce, para diante da mureta e espera para ver quem vem falar com ele"
+    "Dante desce, para diante da mureta e espera para ver quem vem falar com ele",
+    "Regra de mesa TR0007: rank das habilidades de fora (melhor processamento de magia) e dos arcos elementais (rank do elemento)"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
@@ -27,5 +27,5 @@
     "served_turn": "T000222"
   },
   "pending_question": null,
-  "updated_turn": "T000222"
+  "updated_turn": "T000223"
 }
