@@ -246,6 +246,26 @@
         "day": 162024,
         "turn": "T000184"
       }
+    },
+    {
+      "belief": "O criado de Ansgar entra no pátio do Solar só até a pedra, faz reverência a Dante e pergunta por Bastien, escrivão da casa de Ansgar",
+      "about": [
+        "npc_ansgar_rhein",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1564",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000204"
+      }
     }
   ]
 }

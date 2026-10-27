@@ -1,0 +1,260 @@
+{
+  "turn": "T000204",
+  "session": "S0005",
+  "base_revision": 199,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 355
+  },
+  "player_input": "Mandar avisar Edric antes de qualquer coisa. E Dante age conforme ordem do Edric.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Mila avisar Edric pela Fala do Rei e lê o criado de Ansgar da janela (Percepção 26, com sobra: carta lacrada no embrulho). Edric ordena: abrir, deixar entrar só até o pátio, água ao cavalo; Dante recebe como herdeiro; Edric observa da janela do gabinete; ninguém diz o nome de Bastien, não nega nem confirma; Bastien fica fechado. Dante cumpre; o criado entra até o pátio e pergunta por Bastien"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Da janela, ler o criado de Ansgar no portão: armado? escondendo algo?",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 ⚠️ À MÃO (sem tabela) · se alguém escondeu, a CD é a passiva dele: --dc passive:<quem escondeu>:<ATR do jeito que escondeu> (rules/checks.json#skills)",
+      "manual": true,
+      "form": "mao",
+      "derived": false,
+      "skill": "percepcao",
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        19
+      ],
+      "kept": 19,
+      "modifier": 7,
+      "total": 26,
+      "margin": 14,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000061",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · CD 12 ⚠️ À MÃO (sem tabela) · se alguém escondeu, a CD é a passiva dele: --dc passive:<quem escondeu>:<ATR do jeito que escondeu> (rules/checks.json#skills)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Percepção (CON) de Dante 26 vs CD 12: sucesso com sobra (carta lacrada no embrulho). Ordem de Edric cumprida por Dante, como Daniel escolheu",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Leva o aviso do Rei ao visconde correndo e volta para a lança",
+      "uses_knowledge": [
+        "K1568"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não fala com o criado",
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Ordena: abrir, só até o pátio, água ao cavalo, Dante recebe como herdeiro, ele observa da janela, ninguém diz Bastien nem nega nem confirma, Bastien fechado; não quer guerra com o castelão nem entregar quem pediu abrigo",
+      "uses_knowledge": [
+        "K1567",
+        "K1403",
+        "K1371"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não desce ao pátio",
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Seu criado, enviado por estalagens da estrada de Vila Alva, chega ao Solar e pergunta por Bastien no pátio",
+      "uses_knowledge": [
+        "K1385",
+        "K1369"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "não sabe que Bastien está ali",
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na madrugada do dia 26, da janela, li o criado de Ansgar: é o rosto do fio que Aden me deu; cavalo de aluguel cansado da estrada; só uma faca curta de viajante; olha as janelas, não os muros; no embrulho da sela, o canto de uma carta lacrada com o lacre virado para dentro",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "dante_le_criado"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Na madrugada do dia 26 Mila me avisou, a mando de Dante, que o criado de Ansgar estava no portão; ordenei a Dante: abrir, só até o pátio, água ao cavalo, ele recebe como herdeiro, eu olho da janela do gabinete, ninguém diz o nome de Bastien, nem nega nem confirma, Bastien fica fechado",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "edric_ordem"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na madrugada do dia 26 o Rei me mandou pelo sangue avisar o visconde do homem de Ansgar no portão; avisei, e depois Dante desceu e mandou abrir",
+        "about": [
+          "npc_edric",
+          "npc_ansgar_rhein"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "mila_aviso"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na madrugada do dia 26 Dante desceu ao pátio e mandou abrir o portão ao criado de Ansgar, que entrou só até a pedra do pátio e perguntou por um escrivão chamado Bastien",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "otto_patio"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na madrugada do dia 26 Mila avisa Edric do criado de Ansgar; Edric ordena a Dante que o receba no pátio como herdeiro, sem dizer, negar nem confirmar Bastien, e observa da janela",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "O criado de Ansgar entra no pátio do Solar só até a pedra, faz reverência a Dante e pergunta por Bastien, escrivão da casa de Ansgar",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_ansgar_rhein",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_otto",
+      "npc_mila"
+    ],
+    "situation": "Alvorada do dia 26, pátio do Solar: Dante recebe o criado de Ansgar como herdeiro, por ordem de Edric (que olha da janela do gabinete); o criado, parado na pedra do pátio, acaba de perguntar por Bastien; regra de Edric: não dizer, não negar, não confirmar; carta lacrada no embrulho da sela; Otto e Mila no portão"
+  },
+  "menu": {
+    "options": [
+      "Ouvir sem responder e perguntar o que mestre Ansgar quer com esse escrivão",
+      "Perguntar pela carta no embrulho da sela e para quem ela é",
+      "Oferecer pão e descanso ao homem, como a casa faz, e deixá-lo falar à mesa",
+      "Dizer que o herdeiro de uma casa não sabe de cor os escrivões de outra",
+      "Usar o CAR para fazê-lo contar por que Ansgar tem medo"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não desceu.\n\nFicou na janela e mandou pelo fio, curto, para Mila:\n\n*Vai ao meu pai. Agora. Diz que o homem do Ansgar está no portão.*\n\nLá embaixo, Mila apoiou a lança na parede da guarita, disse uma palavra a Otto e atravessou o pátio correndo, sem fazer barulho nas pedras.\n\n---\n\nEnquanto ela subia, Dante olhou o homem.\n\n🎲 Percepção (CON) 1d20+7 = 19+7 = **26** contra CD 12. Sucesso, e com sobra.\n\nMesmo de longe e com a luz ainda cinza, ele leu o homem inteiro. Era o mesmo rosto do fio que Aden tinha deixado na alma de Dante dois dias antes: ele o reconheceria em qualquer estrada. O cavalo era de aluguel, com o suor da estrada já seco no pescoço. No cinto havia só uma faca curta de viajante, nada de espada. O homem não olhava para os muros nem contava guardas: olhava para as janelas.\n\nE, com a sobra, Dante viu mais uma coisa. Do embrulho atravessado na sela aparecia o canto de uma carta, com o lacre virado para dentro.\n\n---\n\nO gabinete de Edric já tinha luz. O visconde dormia pouco desde Wishiru.\n\nMila entrou, falou, e saiu de novo para o corredor. Um instante depois, a voz do pai subiu a escada, sem gritar, só alta o bastante:\n\n— Dante.\n\nQuando ele chegou à porta do gabinete, Edric estava de pé junto da mesa, de camisa, com o cinto da espada ainda na cadeira.\n\n— Já sei, a Mila disse. — Ele esfregou o rosto. — Escuta como vai ser.\n\nContou nos dedos.\n\n— Abre-se o portão. Ele entra até o pátio, nem um passo além. Dá-se água ao cavalo, porque quem nega água a cavalo de mensageiro arruma briga sem querer. — Segundo dedo. — Quem recebe é você. O herdeiro desta casa foi dito em Wishiru diante do castelão, então que o homem do Ansgar veja o herdeiro e não o visconde. — Terceiro. — Eu fico na janela daqui. Ele não precisa saber que estou olhando.\n\nEle fez uma pausa.\n\n— E o nome do Bastien não sai da boca de ninguém desta casa. Se ele perguntar, você ouve. Não nega, não confirma. O Bastien fica onde está, fechado.\n\nEdric olhou para o filho por um tempo.\n\n— Não quero guerra com o castelão por causa de um escrivão. Mas também não entrego homem que veio pedir abrigo debaixo do meu teto. Entendeu o tamanho?\n\n---\n\nDante desceu.\n\nO pátio estava frio de madrugada. Otto o viu chegar e endireitou as costas. Mila voltou para o lado da lança.\n\nUm gesto, e o portão abriu.\n\nO criado de Ansgar desmontou antes de entrar, com o chapéu na mão. Andou até onde a pedra do pátio começava e parou exatamente ali, como se alguém já tivesse dito a ele até onde podia ir.\n\nFez uma reverência um pouco funda demais para um terceiro filho e um pouco rasa demais para um herdeiro. Era o tamanho de quem não sabe ainda qual dos dois tem na frente.\n\n— Bom dia, senhor. Venho da parte de mestre Ansgar Rhein, de Wishiru. — Os olhos dele foram para as janelas outra vez, rápido, e voltaram. — Procuro um homem da casa dele. Um escrivão. Bastien.\n\n1. Ouvir sem responder e perguntar o que mestre Ansgar quer com esse escrivão\n2. Perguntar pela carta no embrulho da sela e para quem ela é\n3. Oferecer pão e descanso ao homem, como a casa faz, e deixá-lo falar à mesa\n4. Dizer que o herdeiro de uma casa não sabe de cor os escrivões de outra\n5. Usar o CAR para fazê-lo contar por que Ansgar tem medo\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162025,
+    "to_day": 162025,
+    "report": [
+      "📅 venceu, com o PC no lugar: O criado de Ansgar Rhein chega ao portão do Solar Silverhawk perguntando por Bastien — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0022 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 200,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 380,
+    "label": "K450 Primavera 26, 06:20"
+  },
+  "assigned": {
+    "events": [
+      "E000278",
+      "E000279"
+    ],
+    "knowledge": [
+      "K1558",
+      "K1559",
+      "K1560",
+      "K1561",
+      "K1562",
+      "K1563",
+      "K1564",
+      "K1565",
+      "K1566",
+      "K1567",
+      "K1568",
+      "K1569"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T03:45:38+00:00",
+  "seal": "bd1ddd7874049e3be02fecb9fa44248127d0872413529246de93220c614c176d"
+}

@@ -348,7 +348,7 @@
       "id": "SCH0022",
       "day": 162025,
       "description": "O criado de Ansgar Rhein chega ao portão do Solar Silverhawk perguntando por Bastien",
-      "status": "pending",
+      "status": "due",
       "event": {
         "type": "social",
         "location": "loc_solar_silverhawk",
@@ -358,13 +358,14 @@
         "importance": 5
       },
       "at": "manhã",
-      "agenda": true
+      "agenda": true,
+      "reminder": true
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 8,
-    "violence": 0,
-    "tragedy": 18
+    "slavery": 9,
+    "violence": 1,
+    "tragedy": 19
   }
 }

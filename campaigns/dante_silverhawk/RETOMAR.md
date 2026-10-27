@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000203: noite passou (Hugo sem Wissen: Daniel disse que Hugo já sabe). Dia 26 alvorada: criado de Ansgar a cavalo fora do portão fechado; Otto e Mila dentro, sem abrir. Agenda: ele vai perguntar por Bastien (não revelado ainda). Menu: 1 descer e receber; 2 Fala do Rei p/ Otto pedir nome e recado sem abrir; 3 avisar Edric; 4 fazê-lo esperar até o desjejum; 5 descer com Hugo; 6 outra. Pendentes: iniciativas fora de cena vencidas (anciao_velho, ansgar_rhein, bastien, castelao_eurus) a resolver via rpg-npc-act; OK do Daniel ainda não dado p/ retcon do '— Carrego.' (T000202); vestido branco; Greta pergunta a Edric; G2 recrutamento; carta de Ivo; Clara pergunta de novo.
-- **Escrito em:** 2026-10-27 03:34 UTC
+- **Próximo passo:** T000204: Edric mandou receber o criado de Ansgar no pátio (Dante recebe como herdeiro; Edric olha da janela do gabinete; nome de Bastien: não dizer, não negar, não confirmar; Bastien fechado). Criado parado na pedra do pátio perguntou por Bastien; carta lacrada no embrulho da sela (Percepção 26). Menu: 1 perguntar o que Ansgar quer; 2 perguntar pela carta; 3 pão e mesa; 4 'herdeiro não sabe escrivões de outra casa'; 5 CAR p/ ele contar o medo de Ansgar; 6 outra. Pendentes: iniciativas fora de cena (anciao_velho, bastien, castelao_eurus); vestido branco; Greta pergunta a Edric; G2 recrutamento; carta de Ivo; Clara pergunta de novo. DNA t230: fala curta do Dante sem consequência pode.
+- **Escrito em:** 2026-10-27 03:45 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

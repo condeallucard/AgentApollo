@@ -2664,6 +2664,66 @@
         "day": 162025,
         "turn": "T000203"
       }
+    },
+    {
+      "belief": "Na madrugada do dia 26 Mila avisa Edric do criado de Ansgar; Edric ordena a Dante que o receba no pátio como herdeiro, sem dizer, negar nem confirmar Bastien, e observa da janela",
+      "about": [
+        "npc_edric",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000278",
+      "confidence": "high",
+      "id": "K1560",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000204"
+      }
+    },
+    {
+      "belief": "O criado de Ansgar entra no pátio do Solar só até a pedra, faz reverência a Dante e pergunta por Bastien, escrivão da casa de Ansgar",
+      "about": [
+        "npc_ansgar_rhein",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1562",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000204"
+      }
+    },
+    {
+      "belief": "Na madrugada do dia 26 o Rei me mandou pelo sangue avisar o visconde do homem de Ansgar no portão; avisei, e depois Dante desceu e mandou abrir",
+      "about": [
+        "npc_edric",
+        "npc_ansgar_rhein"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1568",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000204"
+      }
     }
   ]
 }

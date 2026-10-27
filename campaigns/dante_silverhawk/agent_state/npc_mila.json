@@ -30,14 +30,14 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Recebe a Fala do Rei e devolve um sim quente e rápido; fica no posto",
+    "turn": "T000204",
+    "decision": "Leva o aviso do Rei ao visconde correndo e volta para a lança",
     "uses_knowledge": [
-      "K1518"
+      "K1568"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000203",
+  "last_appearance_turn": "T000204",
   "static_decisions": 0
 }

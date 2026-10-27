@@ -7,15 +7,18 @@
     "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
   ],
   "mood": "com medo",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162028
+  },
   "last_decision": {
-    "turn": "T000180",
-    "decision": "Sem mais papel para queimar e sem saber de Bastien, manda antes da primeira hora o próprio criado sair de casa às escuras",
+    "turn": "T000204",
+    "decision": "Seu criado, enviado por estalagens da estrada de Vila Alva, chega ao Solar e pergunta por Bastien no pátio",
     "uses_knowledge": [
+      "K1385",
       "K1369"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000184"
+  "last_appearance_turn": "T000204"
 }
