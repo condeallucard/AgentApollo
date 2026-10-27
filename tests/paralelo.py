@@ -4,7 +4,7 @@
     python3 tests/paralelo.py test_combat.py -j 4
 
 Cada teste já tem o próprio sandbox e o próprio RPG_ROOT (``support.py``), então os arquivos não se enxergam.
-Mesmo veredito de ``python3 -m unittest discover -s tests``: sai com 1 se algum arquivo falhar e mostra a saída dele.
+Sai com 1 se algum arquivo falhar e mostra a saída dele.
 """
 
 from __future__ import annotations

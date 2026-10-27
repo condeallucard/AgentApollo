@@ -170,7 +170,7 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 
 ## Testes
 
-`python3 -m unittest discover -s tests -v`. Os testes conferem engine ×
+`python3 tests/paralelo.py`. Os testes conferem engine ×
 regra (nenhuma tabela duplicada em Python) e cada checagem tem um caso que
 reprova e um que passa. Mapa dos testes por requisito: `tests/README.md`.
 

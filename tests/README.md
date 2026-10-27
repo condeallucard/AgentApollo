@@ -1,13 +1,11 @@
 # tests/ — o que cada teste protege
 
 ```bash
-python3 tests/paralelo.py                     # a suíte inteira, um processo por arquivo e por núcleo
-python3 -m unittest tests.test_combat -v      # só o arquivo que a mudança toca, no dia a dia
-python3 -m unittest discover -s tests -v      # em série, com o nome de cada teste
+python3 tests/paralelo.py                  # a suíte inteira, um processo por arquivo e por núcleo
+python3 tests/paralelo.py test_combat.py   # só o arquivo que a mudança toca, no dia a dia
 ```
 
-Antes do commit, a suíte inteira tem que passar (o `paralelo.py` dá o mesmo
-veredito, em ~1 min em vez de ~3).
+Antes do commit, a suíte inteira tem que passar. Roda igual no Linux (nuvem).
 
 Só biblioteca padrão. Cada teste roda numa cópia temporária do workspace
 (`RPG_ROOT`, ver `support.py`): o jogo real nunca é tocado. O mundo de teste

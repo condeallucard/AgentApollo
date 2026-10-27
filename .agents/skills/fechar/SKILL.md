@@ -13,7 +13,7 @@ arquivos (AGENTS.md §3 — nunca dependa do histórico da conversa).
    descarte turnos propostos, reflexões de NPC, resumo da sessão,
    `python3 -m engine session close <c> --next "<próximo passo>"`.
 3. **Modo DESENVOLVIMENTO** →
-   - nada pela metade: rode `python3 -m unittest discover -s tests` e faça
+   - nada pela metade: rode `python3 tests/paralelo.py` e faça
      commit (e push, se a branch tem remoto) do que foi feito;
    - achados ainda abertos vão para `dev/achados.md`;
    - escreva o cursor:

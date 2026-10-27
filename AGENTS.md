@@ -264,9 +264,8 @@ Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
 - **Novo universo:** `universes/<novo>/` (sem alterar `engine/`).
 - **Nova skill:** `.agents/skills/<nome>/SKILL.md` (`name`, `description`)
   + linha em §15.
-- **Testes:** `python3 -m unittest discover -s tests -v` (biblioteca
-  padrão). Todo teste cita a regra ou invariante que protege, e toda checagem
-  nova nasce com um caso que reprova e um que passa.
+- **Testes:** `python3 tests/paralelo.py` (biblioteca padrão). Todo teste
+  cita a regra ou invariante que protege, e toda checagem nova nasce com um caso que reprova e um que passa.
 - Os arquivos do autor (`universes/mushoku_tensei/source/`) são
   **matéria-prima**: o conteúdo é transposto para os módulos e o jogo nunca
   os carrega. Não se editam; saem do projeto quando o mapa
