@@ -1,15 +1,16 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 44
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 45
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em cinco levas (40 a 44). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em seis levas (40 a 45). Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - ROLLS_UNSHOWN: turno de jogo com rolagem ou oráculo cuja linha 🎲/🔮 com o total não está na narração não sela. O
   turn add recusa o lote da narração e diz qual rolagem falta; ponha a linha no ponto da história.
 - event_amend vazio recusa (set event_amend '' não passa mais).
+- EDGE_DUPLICATE: uma aresta por par em relationships/; para mudar a que existe, op set edges[to=<id>].…
 
 O QUE ENTROU (leva 40):
 - Errata do registro selado, só em meta.retcon aprovado: set event_amend '[{"turn": "T…", "field":
@@ -66,6 +67,22 @@ O QUE ENTROU (leva 44; só avisos, nada trava; achado do Grok: o Mestre trazia N
   de 1 hora, ou não virou o dia pedido. O pulo só para no que não espera; iniciativa de NPC vira evento da montagem.
 - THREAD_STALE enxerga o mistério sem intent.thread: quem os fatos do fio citam (about) em cena conta como cena do fio.
 - Fechar um arco é um feito pela escala de quem ele afeta (feat_rank), sem nada acima de S.
+
+O QUE ENTROU (leva 45, mestrar com motivo; pedido do jogador: reações sem sentido, prosa rasa, o Apeiron em toda cena):
+- Modo de resposta curta do agente (ponytail) não vale em jogo (AGENTS.md §2): a narração segue policies/narration.md.
+- Apeiron "presente": corpo sempre na cena, numa coisa pequena e muda, do jeito dele; FALA por gatilho (o momento toca o
+  domínio, a agenda ou a personalidade dele; o Klein fala com ele; algo sério em jogo). Calado ainda é presente e conta
+  como aparição. Nunca fecha a cena com tirada: o fecho é do mundo ou da decisão do Klein. PATRON_CLOSING (auditoria)
+  avisa quando ele está nos 2 últimos parágrafos em 3 dos 5 turnos; nos últimos 28 turnos ele fechou 25.
+- Reação com estímulo (policies/narration.md §5): toda reação de NPC nasce de algo que ele percebeu e diz algo dele (o
+  que quer, sabe ou teme; a voz da ficha), na ordem sentir → gesto → fala. Gesto à toa se corta ("a colher de Mirabel
+  para a meio caminho", "um barqueiro recua sem saber por quê"). A reação ao Klein (CAR, fama) entra no que a pessoa já
+  fazia; o mundo não para. Nem todo mundo é espirituoso: gente comum hesita, erra e fala do próprio assunto.
+- O 🫂 mostra a voz da ficha de cada NPC (Ulrich bate a bengala para fechar a frase; Osric pigarreia antes de toda
+  notícia): a fala sai nela, não na do narrador.
+- Antes de escrever a decisão de quem ENTRA na cena, leia o que ele quer (o 🫂 de quem entra, knows, agent_state): a
+  decisão segue o plano gravado, salvo motivo. Na simulação, o Ulrich quase escondeu o guarda que o plano dele mandava
+  apontar ("começando por Karl").
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

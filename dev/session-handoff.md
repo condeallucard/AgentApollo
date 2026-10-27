@@ -485,6 +485,14 @@
    catálogo de recompensa e os tipos de eco viraram ponteiro para os JSON, o "Sem teto" da narração ficou ponteiro do
    `content.md` §1.1 sem perder nada. Recado ao Grok em `dev/recado-grok-pendente.md` (o da leva 43 foi aplicado em
    `8b7455c`); OOC da klein com a leva 44 em `dev/ooc-pendente.md` (ainda não colado: a klein segue no T000226).
+45. **2026-10-27 (feito, no `main`): leva 45, mestrar com motivo, e a suíte de testes** (pedido do autor, sem achado do
+   Grok; registro em `dev/achados_feitos.md`; simulação `dev/playtest/leva45_sim.py`). Antes, a suíte: 341 s → ~54 s
+   (`ec4d733` mundo pronto por processo, `456b5df` `tests/paralelo.py`, `6569abe` README com trava, `aba3849` o projeto
+   só aponta para o `paralelo.py`; sandboxes em `%TEMP%pg-testes`, pasta na exceção do Defender). Depois, pelo pop-up:
+   patrono por gatilho (`PATRON_CLOSING`), reação com estímulo (Swain), voz no 🫂, ponytail fora do jogo (`AGENTS.md`
+   §2), `EDGE_DUPLICATE`; memória do NPC fica aviso. Recado ao Grok em `dev/recado-grok-pendente.md`; OOC 40–45 em
+   `dev/ooc-pendente.md` (klein no T000226). A simulação mostrou o GM contrariando o plano gravado de quem entra: próxima
+   ideia, o 🫂 de quem entra antes da decisão (proposta, não feita).
 
 ## 1. Estado
 
