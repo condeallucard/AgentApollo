@@ -1783,6 +1783,27 @@
         "day": 162025,
         "by": "event"
       }
+    },
+    {
+      "id": "F0102",
+      "statement": "Em Wishiru, no gabinete do castelão, Mestre Ansgar Rhein confirmou que a letra da carta é dele e deixou escapar, diante dos Silverhawk, que não põe cera em nada que o castelão não mande; o castelão o calou e ofereceu entregá-lo à Casa Silverhawk: o castelão Oswin sabia da estrada",
+      "about": [
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "fac_casa_eurus",
+        "fac_casa_silverhawk"
+      ],
+      "tags": [
+        "lacre_verde",
+        "castelao_sabe"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000210",
+        "day": 162025,
+        "by": "event"
+      }
     }
   ]
 }

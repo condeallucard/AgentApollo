@@ -13,7 +13,14 @@
 
 ## Abertos
 
-### 2026-10-27 · Leva 45 × regras antigas: três atritos (dante_silverhawk, após T000209)
+### 2026-10-27 · T000210 · `set location` no lote não move a ficha do PC
+- Problema: no lote, `set location loc_wishiru_cidade` grava `turn.location` e passa calado; a ficha do Dante ficou em `loc_solar_silverhawk` e o SCENE_LOCATION_MISMATCH continuou depois do apply. NPCs em `scene.present` são movidos pelo apply (SCENE_MOVED), o PC não.
+- Por quê importa: o aviso manda "set location", e o GM faz exatamente isso sem efeito; a viagem dentro de um turno (sem `time advance --kind time.travel`) deixa o PC no lugar errado.
+- Recomendação: ou o apply move o PC junto com a cena (como já faz com NPC), ou o texto do SCENE_LOCATION_MISMATCH dá o comando certo (`op set entities/characters/pc_dante.json location …`).
+
+## Resolvidos
+
+### 2026-10-27 · [resolvido na leva 46] Leva 45 × regras antigas: três atritos (dante_silverhawk, após T000209)
 
 Contexto: o Daniel pediu que eu levasse ao Claude os pontos em que a leva 45 (patrono presente e mudo, reação com estímulo) bate de frente com regras que já existiam. Tudo foi lido no código depois do merge c17a7e6.
 
@@ -33,7 +40,6 @@ Contexto: o Daniel pediu que eu levasse ao Claude os pontos em que a leva 45 (pa
 - Recomendação: escrever junto da regra do feito casual (`rules/attributes.json#casual_feats` e o texto do 📐/✨ que o `check` imprime) que o impacto aparece **no cálculo e no ato de quem assiste**, dentro do que a pessoa já fazia: o criado entrega a carta e o nome porque fez a conta (T000208, Teo), a reverência funda demais para terceiro filho (T000204). Atributo físico pode mexer no mundo físico (FOR quebra, DES alcança); CAR e presença mexem em gente, nunca em vento, chão ou luz.
 
 
-## Resolvidos
 
 - 2026-10-27 · dante_silverhawk T000001–T000208 · **GRANDE · arco do GM inflado: resolvido** (Claude, leva 44, main
   `cfb0a74`; registro em `docs/research/grokbot_dante_arco.md`; simulação jogada em `dev/playtest/leva44_sim.py`, que

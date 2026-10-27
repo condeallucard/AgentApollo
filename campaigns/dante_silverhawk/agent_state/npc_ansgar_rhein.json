@@ -11,14 +11,14 @@
     "day": 162028
   },
   "last_decision": {
-    "turn": "T000205",
-    "decision": "Pelo criado: quer Bastien vivo e longe do castelão, e manda carta só para a mão dele",
+    "turn": "T000210",
+    "decision": "Vendo a própria letra aberta na mesa do senhor e o escrivão na porta, confirma a letra e tenta se salvar dizendo que não põe cera sem o senhor, olhando para o castelão; cala-se quando mandado",
     "uses_knowledge": [
-      "K1369",
-      "K1385"
+      "K1604",
+      "K1410"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000205"
+  "last_appearance_turn": "T000210"
 }

@@ -12,11 +12,15 @@
     "day": 32
   },
   "last_decision": {
-    "turn": "T000184",
-    "decision": "Pergunta ao intendente, como quem fala do tempo, se a estrada de Vila Alva anda cheia",
-    "uses_knowledge": []
+    "turn": "T000210",
+    "decision": "Recebe os Silverhawk logo, para medir o herdeiro; lê a carta, pergunta a Ansgar se a letra é dele, cala-o quando ele quase diz que o senhor manda a cera, e oferece a cabeça do intendente e a estrada guardada como favor, perguntando ao herdeiro se não é justo a conta acabar com quem assinou",
+    "uses_knowledge": [
+      "K1603",
+      "K1120",
+      "K1409"
+    ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000184"
+  "last_appearance_turn": "T000210"
 }

@@ -1,0 +1,11 @@
+{
+  "from": "npc_castelao_eurus",
+  "edges": [
+    {
+      "to": "npc_ansgar_rhein",
+      "bond": 1,
+      "attitude": "cold",
+      "wants": "Que o intendente leve sozinho a conta da estrada de Vila Alva"
+    }
+  ]
+}

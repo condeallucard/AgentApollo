@@ -183,7 +183,7 @@
       ],
       "clock": {
         "segments": 6,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 10,
         "next_tick_day": 162029
       },

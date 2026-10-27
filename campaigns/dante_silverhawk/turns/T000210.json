@@ -1,0 +1,282 @@
+{
+  "turn": "T000210",
+  "session": "S0005",
+  "base_revision": 205,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 430
+  },
+  "player_input": "Ir a Wishiru resolver de vez: levar guia, carta, pacto e Bastien ao castelão; mostrar que o próprio castelão é corrupto; cobrar a promessa (quem roubou a estrada vai responder) e fazer a Casa subir politicamente",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante decide ir a Wishiru resolver de vez: parte com Edric, Otto e Bastien levando a guia, a carta de Ansgar e o pacto da estrada velha; chegam ao fim da tarde e o castelão Oswin os recebe no gabinete, com Ansgar ao ouvido; Edric põe os três papéis na mesa e cobra a promessa do dia 19 (quem roubou a estrada vai responder)",
+    "thread": "thread_lacre_verde"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: o castelão escolheu receber (decisão de NPC). Ansgar quebra sob o olhar do senhor: o fato responde à pergunta aberta 'o castelão sabe?' (sim, coerente com F0066). Relógio do fio 3→4 de 6. O fechamento (feito B ou A pela escala) vem no próximo turno, pela escolha de Dante de como cobrar",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Leva o herdeiro, o escrivão e os papéis a Wishiru; põe os três na mesa do castelão e cobra a promessa do dia 19; depois deixa a resposta com Dante",
+      "uses_knowledge": [
+        "K1602",
+        "K1371",
+        "K1408"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não aceita nem recusa a oferta pelo filho",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Recebe os Silverhawk logo, para medir o herdeiro; lê a carta, pergunta a Ansgar se a letra é dele, cala-o quando ele quase diz que o senhor manda a cera, e oferece a cabeça do intendente e a estrada guardada como favor, perguntando ao herdeiro se não é justo a conta acabar com quem assinou",
+      "uses_knowledge": [
+        "K1603",
+        "K1120",
+        "K1409"
+      ],
+      "motive": [
+        "Manter as casas menores divididas"
+      ],
+      "keeps": "nunca admite que sabia",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Vendo a própria letra aberta na mesa do senhor e o escrivão na porta, confirma a letra e tenta se salvar dizendo que não põe cera sem o senhor, olhando para o castelão; cala-se quando mandado",
+      "uses_knowledge": [
+        "K1604",
+        "K1410"
+      ],
+      "motive": [
+        "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
+      ],
+      "keeps": "não diz a ordem inteira",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Fica atrás de Edric e treme olhando o castelão, não Ansgar; não fala sem ser perguntado",
+      "uses_knowledge": [
+        "K1605"
+      ],
+      "motive": [
+        "Sair de Wishiru vivo"
+      ],
+      "keeps": "não diz nada sem ser perguntado",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].clock.filled",
+      "value": 4,
+      "reason": "a casa pôs os três papéis na mesa do castelão; Ansgar quebrou e o castelão ofereceu entregá-lo (T000210)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_castelao_eurus.json",
+      "value": {
+        "from": "npc_castelao_eurus",
+        "edges": [
+          {
+            "to": "npc_ansgar_rhein",
+            "bond": 1,
+            "attitude": "cold",
+            "wants": "Que o intendente leve sozinho a conta da estrada de Vila Alva"
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "No gabinete do castelão em Wishiru, Edric pôs a guia, a carta e o pacto na mesa; Ansgar confirmou a letra e deixou escapar 'o senhor sabe, eu não ponho cera em nada que o senhor não…', olhando para o castelão; o castelão o calou e ofereceu entregar Ansgar à casa e guardar a estrada de Vila Alva como favor; Bastien tremia olhando o castelão, não Ansgar",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "dante_gabinete"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "No gabinete do castelão, pus os três papéis na mesa e cobrei a promessa do meu terceiro; Ansgar quase disse que não põe cera sem o senhor dele; o castelão o calou e me ofereceu a cabeça do intendente e a estrada guardada pelos Eurus. A promessa foi do meu terceiro: a resposta é dele",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "edric_gabinete"
+    },
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "No meu gabinete, ao entardecer do dia 26, o visconde Silverhawk pôs na minha mesa a guia com a cera de Ansgar, a carta de Ansgar ao escrivão e o pacto da estrada velha, com o escrivão Bastien na porta; o herdeiro disse que trouxe o que dava ao portão. Ansgar deixou escapar diante deles que não põe cera sem mim; calei-o e ofereci a cabeça dele e a estrada guardada como favor",
+        "about": [
+          "fac_casa_silverhawk",
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "oswin_gabinete"
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "A minha carta a Bastien estava aberta na mesa do senhor, e Bastien na porta com os Silverhawk; disse que a letra é minha e quase disse que o senhor manda a cera; o senhor me calou e me ofereceu aos Silverhawk",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_bastien",
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "ansgar_gabinete"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Fui levado ao gabinete do castelão com os Silverhawk; a carta de Ansgar estava na mesa; Ansgar quase disse que o senhor manda a cera, e o senhor o calou e o ofereceu aos Silverhawk",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "bastien_gabinete"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Em Wishiru, no gabinete do castelão, Mestre Ansgar Rhein confirmou que a letra da carta é dele e deixou escapar, diante dos Silverhawk, que não põe cera em nada que o castelão não mande; o castelão o calou e ofereceu entregá-lo à Casa Silverhawk: o castelão Oswin sabia da estrada",
+      "about": [
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "fac_casa_eurus",
+        "fac_casa_silverhawk"
+      ],
+      "tags": [
+        "lacre_verde",
+        "castelao_sabe"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao entardecer do dia 26, no gabinete do castelão dos Eurus em Wishiru, Edric põe na mesa a guia, a carta de Ansgar e o pacto, e cobra a promessa de Dante do dia 19; Ansgar confirma a letra e deixa escapar que não põe cera sem o castelão; Oswin o cala, oferece entregá-lo à Casa Silverhawk e guardar a estrada de Vila Alva como favor, e pergunta ao herdeiro se não é justo a conta acabar com quem assinou",
+      "witnesses": [
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_wishiru_cidade",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 600
+  },
+  "scene": {
+    "location": "loc_wishiru_cidade",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_bastien",
+      "npc_castelao_eurus",
+      "npc_ansgar_rhein"
+    ],
+    "situation": "Entardecer do dia 26, gabinete do castelão Oswin Eurus Greyrat em Wishiru: na nogueira, a guia, a carta de Ansgar e o pacto; Ansgar calado ao lado do senhor depois de deixar escapar que não põe cera sem ele; Bastien atrás de Edric; o castelão ofereceu a cabeça de Ansgar e a estrada guardada como favor e perguntou ao herdeiro se não é justo; Edric deixou a resposta com Dante; lã saindo pela Porta do Sul lá fora"
+  },
+  "menu": {
+    "options": [
+      "Aceitar a cabeça do Ansgar, mas cobrar o preço da casa: a prata da estrada de volta, a estrada guardada pelos Eurus, e um assento da Casa Silverhawk na Casa de Contas de Wishiru",
+      "Responder ao castelão, só para ele ouvir, que a conta acaba com quem a mandou, e guardar a carta e o Ansgar vivos como coleira: os Silverhawk pedem e os Eurus pagam, sem a Coroa saber",
+      "Levar a carta, a guia, o Ansgar e o Bastien à Coroa: a Casa Silverhawk acusa o castelão dos Eurus diante do rei",
+      "Cobrar em público: o castelão diz, no salão e diante dos mercadores do Sul, quem é o mercador da Porta do Sul, e paga a lã aos Goldhart",
+      "Deixar o castelão com a noite para pensar e descer com Edric à cidade baixa: taverna perto da Porta do Sul, vinho, e voltar ao castelo de manhã com a resposta"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Saíram antes de o sol secar o pátio: Edric no cavalo baio, Bastien encolhido na sela do cavalo de carga, e Dante a passo ao lado dos dois, porque um herdeiro que chega correndo chega com medo. A guia estava no peito de Edric, e a carta e o pacto, no alforje.\n\nDez horas de estrada. A ponte dos Goldhart, sem cobrador. O Bosque Cinzento, calado.\n\n---\n\nWishiru os recebeu ao entardecer, com a pedra clara dos muros tingida de laranja e a Porta do Sul entupida de carroças. Na terceira da fila, fardos de lã crua, amarrados com corda de castelo.\n\nEdric viu, e Dante também. Nenhum dos dois disse nada.\n\nNo portão do castelo, o guarda leu o nome da casa e não mandou esperar. Mandou subir.\n\n---\n\nO gabinete do castelão era menor que o salão do dia 19 e muito mais caro: tapete do Norte, vidro na janela e uma mesa de nogueira sem um papel fora do lugar.\n\nLorde Oswin Eurus Greyrat se levantou devagar. Ao lado dele, meio passo atrás, Mestre Ansgar Rhein segurava uma pasta de couro contra o peito.\n\n— Visconde Edric Silverhawk. Herdeiro Dante Silverhawk. — A voz baixa, sem pressa. — Dois dias de estrada em um só. Que notícia é tão boa que não pôde esperar o meu mensageiro?\n\nAnsgar olhou o terceiro homem na porta. Bastien olhou o chão.\n\n---\n\nEdric não sentou. Tirou a guia do peito e a pôs na nogueira. Do alforje, tirou a carta de meio sol, aberta, e o pacto da estrada velha. Alinhou os três, como quem paga uma conta.\n\n— No dia dezenove, neste castelo, o meu terceiro prometeu que quem roubou a estrada de Vila Alva ia responder. — Bateu um dedo em cada papel. — Esta é a guia da Casa de Contas, com a cera do seu intendente. Esta é a carta dele ao escrivão que a levava. E aquele é o escrivão.\n\nDante falou uma vez só, sem levantar a voz.\n\n— O senhor perguntou o que eu dava ao portão. Trouxe.\n\n---\n\nO castelão pegou a carta. Leu duas linhas, e o dedo parou em *\"o senhor me perguntou se a estrada anda cheia\"*.\n\nNão ergueu os olhos para os Silverhawk. Ergueu para o lado.\n\n— Mestre Ansgar. É a sua letra?\n\nAnsgar tinha visto a própria letra na mesa do senhor, aberta diante de uma casa menor, e o escrivão que devia ter fugido parado na porta. A pasta escorregou um dedo contra o peito, e ele a apertou de volta.\n\n— É, senhor. — A voz saiu fina. — Mas o senhor sabe, senhor... eu não ponho cera em nada que o senhor não…\n\n— Basta.\n\nO castelão disse sem levantar a voz, mas Ansgar fechou a boca como se tivesse levado um tapa.\n\nDante viu o que a sala inteira tinha visto. O intendente não tinha olhado para os Silverhawk ao dizer \"o senhor sabe\". Tinha olhado para o homem que o ia entregar.\n\nE Bastien, encolhido atrás de Edric, tremia olhando o castelão. Nem tinha olhado para Ansgar.\n\n---\n\nOswin pousou a carta, alisou a dobra com o polegar e sorriu para Edric como se oferecesse vinho.\n\n— Visconde. Uma casa grande tem muitas mãos, e às vezes uma delas rouba. — Inclinou a cabeça para Ansgar sem olhar para ele. — Esta mão é sua para julgar. E a estrada de Vila Alva passa a ser guardada pelos Eurus, como favor meu à Casa Silverhawk, para que nenhuma carroça sua pague portão de ninguém. — A pergunta veio com a mesma voz de elogio. — Não é justo, herdeiro Dante Silverhawk, que a conta acabe com quem a assinou?\n\nJunto à janela de vidro, Aden estava de pé, olhos fechados, com a manga vazia apoiada no peitoril. Não disse nada.\n\n---\n\nEdric não respondeu. Virou só um pouco o rosto para o filho. A promessa tinha sido de Dante.\n\nLá fora, na Porta do Sul, um carroceiro gritou para abrirem caminho para a lã.\n\n⚙️ Viagem de 10 horas: o Solar ficou ao amanhecer e Wishiru veio ao entardecer do dia 26. Sem teste, porque o castelão escolheu receber. Ansgar quebrou sob o olhar do senhor e deixou escapar que não põe cera sem a ordem dele; isso responde à pergunta aberta: o castelão sabia. O relógio do lacre verde foi de 3 para 4 de 6. O arco fecha no próximo turno, com a escolha de como a casa cobra.\n\n1. Aceitar a cabeça do Ansgar, mas cobrar o preço da casa: a prata da estrada de volta, a estrada guardada pelos Eurus, e um assento da Casa Silverhawk na Casa de Contas de Wishiru\n2. Responder ao castelão, só para ele ouvir, que a conta acaba com quem a mandou, e guardar a carta e o Ansgar vivos como coleira: os Silverhawk pedem e os Eurus pagam, sem a Coroa saber\n3. Levar a carta, a guia, o Ansgar e o Bastien à Coroa: a Casa Silverhawk acusa o castelão dos Eurus diante do rei\n4. Cobrar em público: o castelão diz, no salão e diante dos mercadores do Sul, quem é o mercador da Porta do Sul, e paga a lã aos Goldhart\n5. Deixar o castelão com a noite para pensar e descer com Edric à cidade baixa: taverna perto da Porta do Sul, vinho, e voltar ao castelo de manhã com a resposta\n6. Outra ação (descreva)\n",
+  "location": "loc_wishiru_cidade",
+  "revision_after": 206,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 1030,
+    "label": "K450 Primavera 26, 17:10"
+  },
+  "assigned": {
+    "events": [
+      "E000284"
+    ],
+    "knowledge": [
+      "K1596",
+      "K1597",
+      "K1598",
+      "K1599",
+      "K1600",
+      "K1601",
+      "K1602",
+      "K1603",
+      "K1604",
+      "K1605"
+    ],
+    "facts": [
+      "F0102"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T16:04:22+00:00",
+  "seal": "e26e7fc143bd8e49eae1a164d7bcbadead511d91cbdf41418edd10932a112f8f"
+}

@@ -286,6 +286,48 @@
         "day": 162025,
         "turn": "T000205"
       }
+    },
+    {
+      "belief": "Ao entardecer do dia 26, no gabinete do castelão dos Eurus em Wishiru, Edric põe na mesa a guia, a carta de Ansgar e o pacto, e cobra a promessa de Dante do dia 19; Ansgar confirma a letra e deixa escapar que não põe cera sem o castelão; Oswin o cala, oferece entregá-lo à Casa Silverhawk e guardar a estrada de Vila Alva como favor, e pergunta ao herdeiro se não é justo a conta acabar com quem assinou",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1600",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "A minha carta a Bastien estava aberta na mesa do senhor, e Bastien na porta com os Silverhawk; disse que a letra é minha e quase disse que o senhor manda a cera; o senhor me calou e me ofereceu aos Silverhawk",
+      "about": [
+        "npc_castelao_eurus",
+        "npc_bastien",
+        "fac_casa_silverhawk"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1604",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000210"
+      }
     }
   ]
 }
