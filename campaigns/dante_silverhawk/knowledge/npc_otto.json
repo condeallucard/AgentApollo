@@ -1946,6 +1946,26 @@
         "day": 162024,
         "turn": "T000199"
       }
+    },
+    {
+      "belief": "Antes do sol do dia 26, o criado de Ansgar chega a cavalo e espera do lado de fora do portão fechado do solar; Otto e Mila, do lado de dentro, não abrem, como Dante ordenou",
+      "about": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000277",
+      "confidence": "high",
+      "id": "K1555",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000203"
+      }
     }
   ]
 }

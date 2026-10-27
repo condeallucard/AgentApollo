@@ -1,33 +1,29 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "anoitecer do dia 25",
+  "time_label": "alvorada do dia 26",
   "present": [
-    "pc_dante",
-    "npc_greta",
-    "npc_hugo",
-    "npc_isolde",
-    "npc_aden"
+    "pc_dante"
   ],
-  "situation": "Noite do dia 25, quarto de Dante: Greta, Quincy Echt, recebeu o Wissen e viu Dante como estrela; Hugo quer o mesmo; Isolde ao lado de Greta; Aden no canto; manhã seguinte: criado de Ansgar no portão",
+  "situation": "Madrugada do dia 26, antes do sol: Dante no quarto vê pela janela o criado de Ansgar a cavalo do lado de fora do portão fechado; Otto e Mila do lado de dentro, sem abrir, esperando Dante",
   "recent": [
-    "Jantar do dia 25: Dante adia a resposta a Clara com um brinde e promete que ela vai saber por ele; pela Fala do Rei manda Otto e Mila não abrirem o portão ao criado de Ansgar sem ele; avisa o pai da visita; Edric disfarça diante da mesa; Ivo lê que a visita é esperada e séria",
     "Dante lê Ivo de volta; dá boa-noite e sobe ao quarto com Greta e Hugo; Greta chama Isolde",
     "Dante diz a Greta que lealdade é o compromisso, pois depois do sangue não há como não ser leal, e pergunta se ela aceita; ela aceita, e ele dá o Fragmento como deu ao Hugo: corta o pulso dela e o próprio e deixa uma gota do sangue do Rei passar em silêncio. Greta vira Quincy Echt, acordada",
     "Retcon pedido pelo Daniel (t227/t228): quem recebe o Fragmento sente Dante como astro, uma estrela imensa e contida (como Isolde no T000186), não como frio; corrige T000200 e T000156",
-    "Dante põe a mão sobre a de Greta e diz 'Wissen': pelo Fragmento, ela vê Dante como ele é (uma estrela imensa e contida) e recebe o saber do que agora é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento na morte); só saber, sem rank"
+    "Dante põe a mão sobre a de Greta e diz 'Wissen': pelo Fragmento, ela vê Dante como ele é (uma estrela imensa e contida) e recebe o saber do que agora é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento na morte); só saber, sem rank",
+    "Dante deixa Hugo e Greta a sós e sai com Isolde para o corredor; depois todos vão dormir. Hugo fica sem Wissen: Daniel diz que Hugo já sabe essas coisas. Manhã do dia 26, antes do sol: o criado de Ansgar espera do lado de fora do portão fechado, com Otto e Mila do lado de dentro"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Dar o Wissen ao Hugo também, agora que ele pediu",
-      "Pela Fala do Rei, falar pela primeira vez na mente da Greta",
-      "Perguntar a Greta o que ela vai dizer ao pai sobre esta noite",
-      "Deixar Hugo e a mãe a sós um minuto, e sair com Isolde para o corredor",
-      "Mandar todos dormir: amanhã cedo vem o criado do Ansgar"
+      "Descer ao portão e receber o criado de Ansgar pessoalmente",
+      "Pela Fala do Rei, mandar Otto perguntar o nome e o recado, sem abrir",
+      "Mandar avisar Edric antes de qualquer coisa",
+      "Fazê-lo esperar até o desjejum, e só então mandar abrir",
+      "Descer com Hugo, para ele ver como se recebe gente de fora"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000202"
+    "served_turn": "T000203"
   },
   "pending_question": null,
-  "updated_turn": "T000202"
+  "updated_turn": "T000203"
 }

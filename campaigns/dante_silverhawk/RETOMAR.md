@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000201 retcon (Daniel OK t228): Dante é sentido como estrela imensa e contida, nunca frio (T000200 e T000156 corrigidos). T000202: Wissen dado à Greta (toque + palavra; ela viu Dante como estrela e soube o que é; só saber, sem rank). Hugo reclamou que com ele não fez; Isolde: 'você não perguntou'; Aden: 'ela viu inteiro e não se ajoelhou, guarde esta'. Menu pendente: 1 dar Wissen ao Hugo; 2 Fala do Rei na mente da Greta pela 1ª vez; 3 perguntar o que ela dirá ao pai; 4 deixar Hugo e a mãe a sós e sair com Isolde; 5 mandar todos dormir (criado do Ansgar de manhã); 6 outra. Pendentes: criado de Ansgar manhã dia 26 (G3 Otto/Mila), vestido branco, Greta perguntar a Edric, G2 recrutamento, carta de Ivo, Clara pergunta de novo.
-- **Escrito em:** 2026-10-26 23:34 UTC
+- **Próximo passo:** T000203: noite passou (Hugo sem Wissen: Daniel disse que Hugo já sabe). Dia 26 alvorada: criado de Ansgar a cavalo fora do portão fechado; Otto e Mila dentro, sem abrir. Agenda: ele vai perguntar por Bastien (não revelado ainda). Menu: 1 descer e receber; 2 Fala do Rei p/ Otto pedir nome e recado sem abrir; 3 avisar Edric; 4 fazê-lo esperar até o desjejum; 5 descer com Hugo; 6 outra. Pendentes: iniciativas fora de cena vencidas (anciao_velho, ansgar_rhein, bastien, castelao_eurus) a resolver via rpg-npc-act; OK do Daniel ainda não dado p/ retcon do '— Carrego.' (T000202); vestido branco; Greta pergunta a Edric; G2 recrutamento; carta de Ivo; Clara pergunta de novo.
+- **Escrito em:** 2026-10-27 03:34 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

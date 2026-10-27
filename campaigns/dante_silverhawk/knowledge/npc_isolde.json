@@ -1220,6 +1220,46 @@
         "day": 162024,
         "turn": "T000202"
       }
+    },
+    {
+      "belief": "Na noite do dia 25 Dante sai com Isolde para o corredor e deixa Hugo e Greta a sós no quarto; depois todos vão dormir",
+      "about": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1554",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000203"
+      }
+    },
+    {
+      "belief": "Na noite do dia 25 Dante deixou Hugo e Greta a sós e saiu comigo para o corredor; eu disse a ele que hoje ele perguntou em vez de mandar, e que a casa vai lembrar disso",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1557",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000203"
+      }
     }
   ]
 }

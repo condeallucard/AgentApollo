@@ -5027,6 +5027,50 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 25 Dante sai com Isolde para o corredor e deixa Hugo e Greta a sós no quarto; depois todos vão dormir",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "id": "E000276",
+      "turn": "T000203",
+      "day": 162025,
+      "minute": 355,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Antes do sol do dia 26, o criado de Ansgar chega a cavalo e espera do lado de fora do portão fechado do solar; Otto e Mila, do lado de dentro, não abrem, como Dante ordenou",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000277",
+      "turn": "T000203",
+      "day": 162025,
+      "minute": 355,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

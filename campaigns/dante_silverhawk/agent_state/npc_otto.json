@@ -30,14 +30,14 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Recebe a Fala do Rei e devolve firmeza; fica no posto",
+    "turn": "T000203",
+    "decision": "Não abre o portão ao criado de Ansgar e espera Dante, conforme a ordem pela Fala do Rei",
     "uses_knowledge": [
       "K1517"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000199",
+  "last_appearance_turn": "T000203",
   "static_decisions": 0
 }

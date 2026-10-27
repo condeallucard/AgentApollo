@@ -18,10 +18,10 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000202",
-    "decision": "Responde por Dante que Hugo não perguntou",
+    "turn": "T000203",
+    "decision": "Deixa o pano com Greta, sai com Dante, diz que ele perguntou em vez de mandar e que a casa vai lembrar disso; nota onde Aden está",
     "uses_knowledge": [
-      "K1550",
+      "K1557",
       "K1541"
     ]
   },
@@ -36,6 +36,6 @@
     }
   ],
   "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
-  "last_appearance_turn": "T000202",
+  "last_appearance_turn": "T000203",
   "static_decisions": 0
 }

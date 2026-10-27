@@ -1,0 +1,166 @@
+{
+  "turn": "T000203",
+  "session": "S0005",
+  "base_revision": 198,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162024,
+    "minute": 1185
+  },
+  "player_input": "Acredito que o Hugo já sabe dessas coisas, mas tudo bem se quiser fazer Wissen nele. Eu fiz na Greta porque Demiurgus acabou esquecendo como eles me veem quando entram e viram Quincy. Sair com Isolde e deixar eles dois só, e ir dormir",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante deixa Hugo e Greta a sós e sai com Isolde para o corredor; depois todos vão dormir. Hugo fica sem Wissen: Daniel diz que Hugo já sabe essas coisas. Manhã do dia 26, antes do sol: o criado de Ansgar espera do lado de fora do portão fechado, com Otto e Mila do lado de dentro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: cena de transição e noite. Otto e Mila cumprem a ordem do jantar do dia 25 (G3)",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Deixa o pano com Greta, sai com Dante, diz que ele perguntou em vez de mandar e que a casa vai lembrar disso; nota onde Aden está",
+      "uses_knowledge": [
+        "K1557",
+        "K1541"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não ouve a conversa de Hugo e Greta",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Não abre o portão ao criado de Ansgar e espera Dante, conforme a ordem pela Fala do Rei",
+      "uses_knowledge": [
+        "K1517"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "keeps": "portão fechado",
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_isolde",
+      "item": {
+        "belief": "Na noite do dia 25 Dante deixou Hugo e Greta a sós e saiu comigo para o corredor; eu disse a ele que hoje ele perguntou em vez de mandar, e que a casa vai lembrar disso",
+        "about": [
+          "pc_dante",
+          "npc_greta",
+          "npc_hugo"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "isolde_corredor"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 25 Dante sai com Isolde para o corredor e deixa Hugo e Greta a sós no quarto; depois todos vão dormir",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1
+    },
+    {
+      "type": "world",
+      "summary": "Antes do sol do dia 26, o criado de Ansgar chega a cavalo e espera do lado de fora do portão fechado do solar; Otto e Mila, do lado de dentro, não abrem, como Dante ordenou",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 610
+  },
+  "scene": {
+    "present": [
+      "pc_dante"
+    ],
+    "situation": "Madrugada do dia 26, antes do sol: Dante no quarto vê pela janela o criado de Ansgar a cavalo do lado de fora do portão fechado; Otto e Mila do lado de dentro, sem abrir, esperando Dante"
+  },
+  "menu": {
+    "options": [
+      "Descer ao portão e receber o criado de Ansgar pessoalmente",
+      "Pela Fala do Rei, mandar Otto perguntar o nome e o recado, sem abrir",
+      "Mandar avisar Edric antes de qualquer coisa",
+      "Fazê-lo esperar até o desjejum, e só então mandar abrir",
+      "Descer com Hugo, para ele ver como se recebe gente de fora"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante soltou a mão de Greta. Olhou para Hugo, depois para a mãe dele, e foi para a porta.\n\nIsolde entendeu antes do gesto terminar. Pegou o pano molhado da bacia, dobrou e o deixou na mão de Greta.\n\n— Troca de hora em hora. Amanhã já não arde.\n\nHugo se afastou da porta para eles passarem. Quando Dante passou, o irmão não disse nada, mas também não voltou para o batente: ficou ali, no meio do quarto, de frente para a mãe.\n\nA porta fechou.\n\n---\n\nO corredor estava escuro, só com a lamparina do fim, perto da escada. Isolde andou alguns passos e parou junto da janela estreita, de onde se via o pátio e, mais longe, o portão.\n\n— Ele vai perguntar a ela se doeu — disse, baixo. — E ela vai dizer que não.\n\nLá dentro, a voz de Hugo, abafada. Depois a de Greta, mais curta. Nada que desse para entender, e nenhum dos dois tentou.\n\nIsolde virou o rosto para o filho.\n\n— Hoje você não mandou em ninguém. Perguntou. — Ela pôs a mão no braço dele, rápido, e tirou. — Isso a casa vai lembrar mais do que o sangue.\n\nNo canto da escada, onde a lamparina não chegava, Isolde olhou um instante para o nada. Para o lugar exato onde Aden estava.\n\n— Ele veio junto — disse, e quase sorriu.\n\n---\n\nCada um para o seu quarto.\n\nA noite do solar passou sem barulho: um cão no pátio, a ronda trocando perto da meia-noite, o vento nas telhas. No quarto de Dante, o fio de Greta pulsava manso, novo, e o de Hugo, mais antigo, firme ao lado dele. Os outros, Otto, Mila, Isolde, quietos no lugar de sempre.\n\n---\n\n*Dia 26. Antes do sol.*\n\nO céu ainda estava cinza quando o fio de Otto deu um puxão. Não era alarme, era atenção.\n\nPela janela, lá embaixo, Dante viu um homem a cavalo parado do lado de fora do portão fechado. Capa de viagem, um embrulho atravessado na sela. Otto, do lado de dentro, não tinha aberto. Mila estava dois passos atrás dele, com a lança apoiada.\n\nO criado de Ansgar tinha chegado, como avisado. E esperava.\n\n1. Descer ao portão e receber o criado de Ansgar pessoalmente\n2. Pela Fala do Rei, mandar Otto perguntar o nome e o recado, sem abrir\n3. Mandar avisar Edric antes de qualquer coisa\n4. Fazê-lo esperar até o desjejum, e só então mandar abrir\n5. Descer com Hugo, para ele ver como se recebe gente de fora\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162024,
+    "to_day": 162025,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: avança o próprio plano: Saber onde está Bastien (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Bastien (npc_bastien), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_bastien) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Sair de Wishiru vivo (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 199,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 355,
+    "label": "K450 Primavera 26, 05:55"
+  },
+  "assigned": {
+    "events": [
+      "E000276",
+      "E000277"
+    ],
+    "knowledge": [
+      "K1552",
+      "K1553",
+      "K1554",
+      "K1555",
+      "K1556",
+      "K1557"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T03:34:32+00:00",
+  "seal": "0bb727e759fa52056766d36c1894b73d50840a0ee1cc893649e646861f4f974b"
+}
