@@ -13,6 +13,18 @@
 
 ## Abertos
 
+### 2026-10-27 · T000001–T000208 · **GRANDE** · Arco criado pelo GM sem ponteiro de fim: 208 turnos, 26 dias de jogo, PC preso em casa (reclamação do Daniel, t239/t240)
+
+- **Problema:** dois arcos que nasceram de iniciativa do GM (`thread_pretendente`, a Clara; `thread_segredo`/`thread_lacre_verde`, os homens da ponte → Bastien → castelão → Coroa) foram inflando até virar um arco de escala S. Em 208 turnos passaram só 26 dias de jogo. Cada turno abriu um fio novo (Bastien, Teo, a carta, Ivo) e nenhum fechou. A viagem a Wishiru, que era o desfecho, ficou adiada. O PC passou a reagir ao enredo (ficar em casa, reagir, dormir), sem explorar cidade, taverna nem viagem. Ivo sumiu, Clara ficou parada, e o casamento e a conversão da família saíram como resposta forçada ao arco, não como escolha livre.
+- **Evidência:** `threads.json` tem `clock.segments/filled/cadence_days/on_complete` (o ponteiro existe), mas a cadência é em DIAS de jogo; como o tempo quase não anda (26 dias em 208 turnos), os relógios não enchem e o `on_complete` nunca chega. Nenhuma regra conta TURNOS por arco nem obriga a convergir. `rewards.json` paga por feito (`feat_rank` até S), não por arco, e não existe faixa acima de S.
+- **Recomendação para o Claude:**
+  1. `threads.json`: campo `budget` por fio (`turns_max` e `days_max`, ou os dois) e `end_pointer` (a cena concreta que encerra o arco). Arco criado pelo GM nasce com escala máxima declarada (`scale_cap`, ex.: Casa ou Território) e só sobe com o sim do jogador. O `turn new` mostra o fio com orçamento estourado (aviso `THREAD_OVER_BUDGET`) e o GM passa a CONVERGIR: nenhum fio novo nesse arco até ele fechar.
+  2. Relógio também por turno de cena (ex.: `cadence_turns`), para não depender do tempo de jogo andar.
+  3. Cota de agência: a cada N turnos (ex.: 15), uma cena ou opção de menu fora do arco ativo (explorar, cidade, ofício, lazer). Aviso `PC_CAGED` se o PC ficar N turnos no mesmo local reagindo a fio de GM.
+  4. `rewards.json`: recompensa de ARCO (além da de feito) e faixa acima de S para arco desse tamanho (o Daniel pede S++), mais um acerto de treino para os Quincy treinados no período (`train` retroativo pelos dias, ou marco de arco).
+  5. `gm/governance.md`/DEMIURGUS.md: "arco do GM entrega no prazo; a viagem prometida acontece".
+- **Status:** aberto. Na mesa, o Demiurgus fecha os dois arcos em 2–3 turnos dentro da história e entrega a recompensa no maior rank que as regras atuais permitem (S), deixando o S++ para o Claude.
+
 (nenhum)
 
 ## Resolvidos
