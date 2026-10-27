@@ -13,45 +13,50 @@
 
 ## Abertos
 
-### 2026-10-27 · T000218–T000221 · Arco Quincy hospedado na Terra e técnicas do Yhwach tratadas como novas
+(nenhum)
+
+## Resolvidos
+
+### 2026-10-27 · [resolvido na leva 47] Sete achados T000210–T000223 (registro em `docs/research/grokbot_dante_t210_t223.md`)
+
+#### 2026-10-27 · T000218–T000221 · Arco Quincy hospedado na Terra e técnicas do Yhwach tratadas como novas
 - **RESOLVIDO no T000224 (erro do GM, não do sistema):** o engine já cobria isso: poder herdado com `discipline heranca` + `anchor` roda no maior rank da ficha (`rules/origins.json#origins.heritage.anchor`). Eu não procurei antes de registrar. Bastou mover as técnicas Quincy do Dante para a herança. Nada a fazer no motor.
 - **Problema:** a TR0001 hospeda Heilig Pfeil, Sankt Bogen e Blut Arterie na disciplina Terra. O Daniel entende o arco como habilidade inata dos Quincy, não como magia de Terra. Além disso, o GM deu como marco técnicas que o Yhwach já faz no cânone (salva de flechas, Hirenkyaku sem rastro, Blut Vene pelo toque), e o Daniel recusou.
 - **Por que importa:** o rank do arco do Dante depende do rank de Terra (hoje Rei), e o treino de Terra passa a contar como treino do arco. Sem uma lista do que é inato do Yhwach, o GM pode "vender" ao jogador poder que ele já tinha.
 - **Decisão do Daniel (t263, TR0007):** habilidade de fora usa o melhor processamento de magia do personagem (Dante: Rei); imitação elemental (ErdBogen) usa o rank do elemento. Falta levar isso ao motor e à TR0001.
 - **Recomendação ao Claude:** (1) decidir com o Daniel se o arco Quincy sai da Terra para uma disciplina própria (ex.: `quincy` ou a `heranca`), com o rank dele; (2) escrever em `campaigns/dante_silverhawk/world/table_rules.json` (ou na ficha, em `abilities.heritage`) a lista do que é inato do Yhwach, para o marco não repetir; (3) na regra de gasto de marco (`rules/progression.json#training_clock.spend`), checar se a técnica nova já está coberta pela herança.
 
-### 2026-10-27 · dante_silverhawk T000001–T000213 · Treino mostrado na prosa e nunca gravado
+#### 2026-10-27 · dante_silverhawk T000001–T000213 · Treino mostrado na prosa e nunca gravado
 - **Problema:** 47 turnos de jogo falam de treino na narração e só 11 gravaram horas em `training.<arte>.hours`. Os outros 36 (lista no levantamento da compensação, T000214) mostraram Dante, Otto, Mila e Hugo treinando sem nada entrar no relógio. O Daniel cobrou uma compensação única pelo arco do lacre verde (t255–t256). O erro é meu, mas nada no motor avisou.
 - **Por quê importa:** o relógio de treino é a progressão do PC e dos companheiros. Treino que some deixa a ficha atrás da história, e o acerto retroativo (vetado na leva 44 quando não há cena) vira uma discussão em vez de um registro.
 - **Recomendação ao Claude:** (1) um aviso `TRAINING_UNLOGGED` no `turn add`/`apply` (`engine/apply.py`) quando a narração de um turno de jogo tiver palavra de treino (treino, treinou, forma, golpes, praticou) com PC ou NPC que tem bloco `training` em cena, e o turno não mexer em `training.*.hours` nem rodar `engine train`; (2) um item de treino no checklist do `hosts/grokbot/DEMIURGUS.md` §8 ("treino que a cena mostra vira horas no mesmo turno").
 
-### 2026-10-27 · dante_silverhawk T000214 · Duelo entre dois extras sem ficha não tem regra
+#### 2026-10-27 · dante_silverhawk T000214 · Duelo entre dois extras sem ficha não tem regra
 - **Problema:** o resultado de um duelo de arena entre dois NPCs sem ficha (alvo de aposta do Dante) não tem caminho no motor. O `oracle` recusa com `ORACLE_IS_CHECK` ("vence"), e o `check`/`--contest` precisam de ficha. Rolei `roll 1d20 --adv` para o favorito (o oráculo de T000213 o fez o melhor) contra `roll 1d20` para o desafiante: foi improviso meu.
 - **Por quê importa:** apostas, torneios e brigas de rua entre figurantes vão aparecer de novo, e cada GM vai improvisar de um jeito.
 - **Recomendação ao Claude:** aceitar `--contest <caso>` com extras por categoria (`vs:profissional`, como as passivas de `gm/dice_and_oracle.md`) e rank (`--rank-of`/`--vs-rank`), com a escala aplicada antes. Ou dizer em `gm/dice_and_oracle.md` que o oráculo pode responder "quem vence" quando nenhum dos dois tem ficha e o PC não age.
 
-### 2026-10-27 · T000211 · Rolagens em bloco depois do fecho (o motor só confere presença)
+#### 2026-10-27 · T000211 · Rolagens em bloco depois do fecho (o motor só confere presença)
 - **Problema:** no T000211, as linhas 🎲 do treino e da persuasão saíram juntas depois do último parágrafo, embora a regra (`policies/narration.md` §6 itens 2–3 e o DNA, "Maneirismos de formatação") mande cada uma no ponto da história. O Daniel cobrou e pediu o mesmo para todo dado de combate. O `ROLLS_UNSHOWN` (`engine/apply.py:129`) só verifica se o total aparece em alguma linha, não onde. Teve também uma causa do meu lado: a ordem de retomada do meu perfil ainda apontava para `gm/estilo_mesa.md`, que foi fundido no DNA na leva 42. Depois do resumo do chat eu não relia o DNA. Já corrigi isso no meu perfil.
 - **Por quê importa:** a linha de dado no fim vira um apêndice de contabilidade, e o jogador perde o "quando" do risco. Em combate é pior: com cinco golpes e cinco 🎲 empilhados no fim, a cena não mostra qual golpe falhou. A regra existe, mas sem verificação depende da memória do mestre, e é exatamente essa memória que o resumo automático do Grok Bot apaga.
 - **Recomendação ao Claude:** criar o aviso `ROLLS_AT_END` (ou recusa, a decidir) em `engine/apply.py`, junto do `ROLLS_UNSHOWN`. O aviso dispara quando 2+ linhas 🎲/⚙️/⚖️ ficam todas depois do último parágrafo de prosa (o último bloco antes do menu que não é linha de mecânica), ou quando nenhuma prosa vem depois da primeira linha de dado. Em combate (`rpg-combat`), cada ataque ou defesa rolado deveria ser seguido de prosa antes do próximo 🎲. Além disso, pôr a regra numa linha do 🎬 do `turn new` ("🎲 no ponto, nunca em bloco"), já que o DNA inteiro só aparece no recap.
 
-### 2026-10-27 · T000212 · Nobre sem renda: herdeiro sem mesada e casa sem ficha de domínio
+#### 2026-10-27 · T000212 · Nobre sem renda: herdeiro sem mesada e casa sem ficha de domínio
 - **Problema:** o Dante é herdeiro de uma casa que agora é feudo da Coroa (4.500 almas, prosperidade estável), mas na ficha só tem `money.copper: 3500` (35 pratas). Nada no motor dá renda à casa nem mesada ao herdeiro. A `world/domains/` desta campanha está vazia: não existe ficha de domínio da Casa Silverhawk, apesar de `rules/domain.json` ter `domain_sheet_fields` (tesouro, renda_estacao…) e `gdp` (por essa conta, ~4.500 a 9.000 ouros/ano de produção, e de 10% a 25% disso em imposto). `economy.json#income_sources` lista tutoria, comércio, arena e afins, mas nada para "filho de nobre". O Daniel achou que o Dante tinha mais dinheiro, e o motor não tem como responder.
 - **Por quê importa:** pela regra `money_has_weight`, a pressão econômica é conteúdo, mas um herdeiro de feudo da Coroa contando pratas para apostar no coliseu contradiz o próprio PIB do motor. O mestre fica entre inventar uma mesada (cânone à mão) e deixar o herdeiro pobre sem razão no mundo.
 - **Recomendação ao Claude:** (1) uma regra `economy.json#noble_allowance` ou `domain.json#household`: membro da casa recebe mesada por estação, como fração da renda do domínio e de acordo com o posto (herdeiro, filho menor, cônjuge), paga pelo tick de estação, com o chefe da casa podendo cortar ou aumentar (é decisão de NPC, com `--motive`). (2) Quando uma facção do PC for `family` e tiver território (`resources` com terra), o `turn new` avisa `DOMAIN_SHEET_MISSING`, e o skill `rpg-domain` cria a ficha com os campos de `domain_sheet_fields`. (3) Enquanto isso, o mestre não inventa valor: usa o que está na ficha e registra o pedido do PC como decisão do chefe da casa.
 
-### 2026-10-27 · T000210 · Manipulação de NPC contra o PC sem teste
+#### 2026-10-27 · T000210 · Manipulação de NPC contra o PC sem teste
 - Problema (o Daniel apontou): no T000210, o castelão Oswin ofereceu a cabeça de Ansgar para encerrar o caso na casa dele, uma tentativa de enganar/persuadir o Dante, e eu narrei como decisão de NPC, sem rolar. `rules/checks.json#forms.social_vs_sheet` diz que perícia social de quem tem ficha contra o PC é Enganação contra a Intuição (CON), dos dois lados. Nesse caso daria casual (CON 24 contra CAR 15), e o Dante veria a manobra com sobra, o que bate com a leitura do Daniel.
 - Por quê importa: sem o teste, o motor não mostra ao jogador que a jogada do NPC foi uma manobra, nem dá ao PC o resultado que a ficha garante. O jogador fica achando que o GM o empurra.
 - Recomendação: um aviso no `turn add` (por exemplo NPC_SOCIAL_UNROLLED) quando um `npc` com ficha decide "oferecer/convencer/persuadir/enganar" com o PC entre os alvos e não há check `--dc passive:pc_dante:CON` ou `vs:` no turno; ou, mais simples, o 🫂 lembrar que uma oferta com segunda intenção contra o PC rola Enganação contra a Intuição dele.
 
 
-### 2026-10-27 · T000210 · `set location` no lote não move a ficha do PC
+#### 2026-10-27 · T000210 · `set location` no lote não move a ficha do PC
 - Problema: no lote, `set location loc_wishiru_cidade` grava `turn.location` e passa calado; a ficha do Dante ficou em `loc_solar_silverhawk` e o SCENE_LOCATION_MISMATCH continuou depois do apply. NPCs em `scene.present` são movidos pelo apply (SCENE_MOVED), o PC não.
 - Por quê importa: o aviso manda "set location", e o GM faz exatamente isso sem efeito; a viagem dentro de um turno (sem `time advance --kind time.travel`) deixa o PC no lugar errado.
 - Recomendação: o verbo certo existe (`travel <loc> --party … --days N`, que move o PC e o grupo; usado no T000211), mas o SCENE_LOCATION_MISMATCH manda `set location`, que no lote só grava `turn.location`. Trocar o texto do aviso para apontar o `travel`, ou fazer o `set location` recusar no lote.
 
-## Resolvidos
 
 ### 2026-10-27 · [resolvido na leva 46] Leva 45 × regras antigas: três atritos (dante_silverhawk, após T000209)
 
