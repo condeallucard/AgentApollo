@@ -57,11 +57,12 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000205",
-    "decision": "Da janela, inclina-se para ver a carta; não desce nem interrompe",
+    "turn": "T000209",
+    "decision": "Abre a carta endereçada a Bastien (carta que procura um homem que não está na casa é carta para o senhor da casa), lê a revelação da lã e junta os três papéis; muda o 'ainda não' do dia 24 para 'não é guerra, é conta' e pergunta ao herdeiro o que fazer",
     "uses_knowledge": [
-      "K1576",
-      "K1403"
+      "K1594",
+      "K1371",
+      "K1408"
     ]
   },
   "reflections": [
@@ -93,7 +94,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000205",
+  "last_appearance_turn": "T000209",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

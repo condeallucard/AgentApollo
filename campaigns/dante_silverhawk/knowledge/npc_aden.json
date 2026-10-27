@@ -1564,6 +1564,44 @@
         "day": 162025,
         "turn": "T000203"
       }
+    },
+    {
+      "belief": "No gabinete, Aden roça a carta com a manga vazia e dá a Dante, sem pedido, o olho para a letra de Ansgar",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000283",
+      "confidence": "high",
+      "id": "K1591",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "No gabinete, ouvi a carta de Ansgar aberta por Edric: o intendente pede ao escrivão que não diga o que sabe; o medo dele está escrito",
+      "about": [
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1595",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000209"
+      }
     }
   ]
 }

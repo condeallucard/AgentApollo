@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Menu do T000208 pendente (cozinha do Solar, alvorada do dia 26, Dante com a carta lacrada de Ansgar para Bastien; Teo, criado de Ansgar, se ofereceu como aliado; Otto guarda a porta de Bastien): 1 subir ao gabinete e pôr a carta na mesa de Edric; 2 levar a carta fechada à porta do Bastien e ver o rosto dele; 3 abrir o lacre sozinho; 4 aceitar a oferta de Teo e combinar como ele avisa; 5 mandar Teo de volta dizendo só que o recado chegou; 6 outra. Fios: iniciativas offscreen (anciao_velho, bastien, castelao_eurus), vestido branco, Greta pergunta a Edric, G2 recrutas, carta de Ivo ao castelão, Clara pergunta de novo, regra de Edric sobre Bastien.
-- **Escrito em:** 2026-10-27 13:22 UTC
+- **Próximo passo:** Menu do T000209 pendente (gabinete de Edric, manhã do dia 26; carta de Ansgar aberta com R3; guia, escrivão e carta: 'não é guerra, é conta'): 1 partir hoje a Wishiru com guia, carta, pacto e Bastien; 2 buscar Ansgar vivo antes da audiência; 3 Bastien escolhe diante do pai se fala; 4 Leon e Hugo seguem a carroça da lã na Porta do Sul; 5 saída: papéis com Edric e descer à Vila Alva com Isolde (taverna, feira); 6 outra. FECHAR o arco lacre verde em 2-3 turnos (decisão leva 44: fechamento é feito, feat_rank pela escala: castelão B, Coroa A). Teo na cozinha com Mila; Otto na porta do Bastien.
+- **Escrito em:** 2026-10-27 14:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

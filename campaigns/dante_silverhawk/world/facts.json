@@ -1762,6 +1762,27 @@
         "day": 162025,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0101",
+      "statement": "A lã roubada na estrada de Vila Alva sai de Wishiru pela Porta do Sul na carroça de um mercador que compra do castelo dos Eurus e é revendida pela metade, quebrando o preço dos Goldhart; Ansgar Rhein escreveu isso a Bastien numa carta, pedindo que ele não diga, e que a guia levada por Bastien é a única folha com a cera de Ansgar que sobrou",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien",
+        "fac_casa_eurus",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "lacre_verde",
+        "R3"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000209",
+        "day": 162025,
+        "by": "event"
+      }
     }
   ]
 }

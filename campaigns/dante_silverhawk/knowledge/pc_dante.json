@@ -6988,6 +6988,66 @@
         "day": 162025,
         "turn": "T000208"
       }
+    },
+    {
+      "belief": "No gabinete do Solar, Edric abre a carta de Ansgar para Bastien que Dante trouxe: a guia de Bastien é a única folha com a cera do intendente; a lã roubada é revendida pela metade por um mercador do castelo, quebrando os Goldhart. Edric junta guia, escrivão e carta e pergunta ao herdeiro o que fazer",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1589",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "No gabinete, Aden roça a carta com a manga vazia e dá a Dante, sem pedido, o olho para a letra de Ansgar",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000283",
+      "confidence": "high",
+      "id": "K1592",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "No gabinete, Edric abriu a carta de Ansgar para Bastien: Ansgar manda Bastien não voltar; queimou tudo com a cera dele e a guia que Bastien levou é a única folha com o sinal dele que sobra; o castelão perguntou se a estrada de Vila Alva anda cheia; a lã da estrada sai pela Porta do Sul na carroça de um mercador que compra do castelo e é revendida pela metade, quebrando o preço dos Goldhart; 'qualquer porta serve, menos a do castelo'",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien",
+        "fac_casa_goldhart"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1593",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000209"
+      }
     }
   ]
 }

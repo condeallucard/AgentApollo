@@ -5167,6 +5167,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No gabinete do Solar, Edric abre a carta de Ansgar para Bastien que Dante trouxe: a guia de Bastien é a única folha com a cera do intendente; a lã roubada é revendida pela metade por um mercador do castelo, quebrando os Goldhart. Edric junta guia, escrivão e carta e pergunta ao herdeiro o que fazer",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000282",
+      "turn": "T000209",
+      "day": 162025,
+      "minute": 430,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Aden roça a carta com a manga vazia e dá a Dante, sem pedido, o olho para a letra de Ansgar",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "blessing": {
+        "size": "pequena",
+        "what": "Dante reconhece a letra e o sinal de Ansgar Rhein em qualquer papel, mesmo raspado, copiado ou queimado pela metade"
+      },
+      "id": "E000283",
+      "turn": "T000209",
+      "day": 162025,
+      "minute": 430,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

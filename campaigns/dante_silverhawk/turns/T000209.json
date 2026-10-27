@@ -1,0 +1,220 @@
+{
+  "turn": "T000209",
+  "session": "S0005",
+  "base_revision": 204,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 415
+  },
+  "player_input": "Subir ao Gabinete e pôr a carta lacrada na mesa de Edric.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante sobe ao gabinete e põe a carta lacrada de Ansgar na mesa de Edric; diz o nome do criado, Teo. Edric abre a carta: Ansgar manda Bastien não voltar, diz que a guia que Bastien levou é a única folha com a cera dele que existe, que o castelão perguntou se a estrada anda cheia, e que a lã da estrada sai pela Porta do Sul na carroça de um mercador que compra do castelo e é vendida pela metade (R3). Edric junta guia, Bastien e carta: 'não é guerra, é conta' e pergunta ao herdeiro o que fazer",
+    "thread": "thread_lacre_verde"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Dante entrega a carta ao pai. Decisão de NPC (Edric, G2): abre a carta. THREAD_STALE (8 cenas mortas no lacre verde) cumprido: a carta entrega R3 por outro caminho (Ansgar), com custo, porque o castelão já pergunta pela estrada. Relógio do fio 1→3 de 6",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Abre a carta endereçada a Bastien (carta que procura um homem que não está na casa é carta para o senhor da casa), lê a revelação da lã e junta os três papéis; muda o 'ainda não' do dia 24 para 'não é guerra, é conta' e pergunta ao herdeiro o que fazer",
+      "uses_knowledge": [
+        "K1594",
+        "K1371",
+        "K1408"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não decide pelo herdeiro; guarda a guia no peito",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "De pé, encostado na estante dos livros de contas, comenta que o medo do intendente já está escrito e só falta ser lido em voz alta no lugar certo",
+      "uses_knowledge": [
+        "K1595"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não diz o que fazer",
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].mystery.revelations[id=R3].found",
+      "value": "@f0",
+      "reason": "carta de Ansgar a Bastien, aberta por Edric (T000209)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].clock.filled",
+      "value": 3,
+      "reason": "a casa tem guia, escrivão e a carta com a letra do intendente: o fio converge para Wishiru"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "No gabinete, Edric abriu a carta de Ansgar para Bastien: Ansgar manda Bastien não voltar; queimou tudo com a cera dele e a guia que Bastien levou é a única folha com o sinal dele que sobra; o castelão perguntou se a estrada de Vila Alva anda cheia; a lã da estrada sai pela Porta do Sul na carroça de um mercador que compra do castelo e é revendida pela metade, quebrando o preço dos Goldhart; 'qualquer porta serve, menos a do castelo'",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien",
+          "fac_casa_goldhart"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "dante_leu_carta"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante pôs na minha mesa a carta de Ansgar para Bastien e disse que o criado se chama Teo; abri a carta: Ansgar manda Bastien não voltar, a guia que Bastien levou é a única folha com a cera dele que sobra, o castelão perguntou pela estrada, e a lã roubada sai pela Porta do Sul na carroça de um mercador que compra do castelo e é revendida pela metade, quebrando os Goldhart. Com a guia, o escrivão e a carta, não é guerra, é conta",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien",
+          "npc_teo",
+          "fac_casa_goldhart"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "edric_carta"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "No gabinete, ouvi a carta de Ansgar aberta por Edric: o intendente pede ao escrivão que não diga o que sabe; o medo dele está escrito",
+        "about": [
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "aden_carta"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A lã roubada na estrada de Vila Alva sai de Wishiru pela Porta do Sul na carroça de um mercador que compra do castelo dos Eurus e é revendida pela metade, quebrando o preço dos Goldhart; Ansgar Rhein escreveu isso a Bastien numa carta, pedindo que ele não diga, e que a guia levada por Bastien é a única folha com a cera de Ansgar que sobrou",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien",
+        "fac_casa_eurus",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "lacre_verde",
+        "R3"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No gabinete do Solar, Edric abre a carta de Ansgar para Bastien que Dante trouxe: a guia de Bastien é a única folha com a cera do intendente; a lã roubada é revendida pela metade por um mercador do castelo, quebrando os Goldhart. Edric junta guia, escrivão e carta e pergunta ao herdeiro o que fazer",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Aden roça a carta com a manga vazia e dá a Dante, sem pedido, o olho para a letra de Ansgar",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "blessing": {
+        "size": "pequena",
+        "what": "Dante reconhece a letra e o sinal de Ansgar Rhein em qualquer papel, mesmo raspado, copiado ou queimado pela metade"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric"
+    ],
+    "situation": "Manhã do dia 26, gabinete de Edric: na mesa, a carta de Ansgar aberta (R3: a lã revendida pela metade por um mercador do castelo; a guia de Bastien é a única folha com a cera do intendente), o pacto da estrada velha, a guia no peito de Edric; Bastien no corredor dos fundos com Otto na porta; Teo comendo na cozinha com Mila. Edric: 'não é guerra, é conta', e pergunta ao herdeiro o que fazer"
+  },
+  "menu": {
+    "options": [
+      "Partir hoje para Wishiru com a guia, a carta, o pacto e o Bastien, e pôr as contas na mesa do castelão",
+      "Ir buscar o Ansgar em Wishiru antes de qualquer audiência e trazê-lo vivo para o Solar",
+      "Levar a carta ao Bastien e fazê-lo escolher, diante do pai, se fala em Wishiru",
+      "Mandar Leon e Hugo à Porta do Sul seguir a carroça da lã, para o castelão não ter como negar",
+      "Deixar os papéis com Edric até amanhã e descer hoje à Vila Alva com Isolde, para a taverna e a feira (a casa espera; a estrada não)"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "A escada dos fundos ainda estava fria da noite. Dante subiu sem pressa, com a carta entre dois dedos, e o lacre de meio sol virado para a palma.\n\nA porta do gabinete estava aberta, e Edric não estava mais na janela. Estava sentado atrás da mesa, com as mãos cruzadas sobre o pacto antigo da estrada velha, que o ancião tinha mandado, como se tivesse passado a madrugada esperando exatamente aquilo subir a escada.\n\nDante pôs a carta na mesa, entre as mãos do pai.\n\n— Do intendente. Para o escrivão.\n\nEdric olhou o lacre e não tocou.\n\n— Ele te deu.\n\nNão era pergunta.\n\n— O nome dele?\n\n— Teo.\n\nEdric repetiu o nome baixo, uma vez, como quem guarda uma moeda no bolso. Depois puxou a faca de papel da gaveta.\n\n— Uma carta que chega à minha casa procurando um homem que não está na minha casa — disse — é uma carta para mim.\n\nRompeu o meio sol com uma volta só.\n\n---\n\nLeu em silêncio. Depois leu de novo, e na segunda vez os lábios se mexeram.\n\nEntão virou o papel para Dante.\n\n> *Bastien,*\n> *não volte. Queimei tudo o que tinha a minha cera. A guia que você levou na capa é a única folha com o meu sinal que ainda existe, e ela não está comigo.*\n> *Ontem o senhor me perguntou se a estrada de Vila Alva anda cheia. Eu disse que não sei. Se ele perguntar a você, diga o mesmo, e diga que não sabe de fardo nenhum. Não sabe que a lã da estrada sai pela Porta do Sul na carroça do mercador que compra do castelo, nem que ele a vende pela metade, nem a quem isso quebra.*\n> *Se está com quem o acolheu, fique. Qualquer porta serve, menos a do castelo.*\n> *A.*\n\n---\n\nEdric se encostou na cadeira.\n\n— A lã — disse. — A lã dos Goldhart. Ele rouba a estrada, revende pela metade por um homem do castelo e quebra o preço da casa da noiva do meu filho. — Bateu dois dedos no papel. — Para nós sobrar só o contrato.\n\nNo canto do gabinete, junto à estante, Aden estava de pé, com o ombro encostado nos livros de contas, e a cabeça inclinada para o papel como se lesse de olhos fechados.\n\n*O homem que assina pede ao homem que carrega que não diga o que sabe,* disse ele. *O medo dele já está escrito, filho. Só falta alguém ler isso em voz alta no lugar certo.*\n\nA manga vazia dele roçou o papel, de leve, e um som curto, como de corda de alaúde que alguém abafa com o dedo, passou pelo gabinete e sumiu.\n\n*Fica com a letra dele, filho. Daqui em diante, qualquer folha que tenha passado pela mão desse homem vai te parecer escrita em voz alta.*\n\n🌌 Bênção pequena do Aden, sem pedido: Dante reconhece a letra e o sinal de Ansgar Rhein em qualquer papel, mesmo raspado, copiado ou queimado pela metade.\n\nEdric dobrou a carta pelas mesmas três dobras e a pôs em cima do pacto da estrada velha.\n\n— A guia está no meu peito. O escrivão está no fundo do corredor. E agora isto, com a letra dele. — Ergueu os olhos para Dante. — Eu disse ainda não, na noite do dia vinte e quatro, porque tinha medo de guerra com o castelão. Com três papéis na mão, não é guerra. É conta.\n\nPela janela, lá embaixo, o cavalo alugado de Teo bebia no cocho do pátio.\n\n— O que o herdeiro faz com isto?\n\n1. Partir hoje para Wishiru com a guia, a carta, o pacto e o Bastien, e pôr as contas na mesa do castelão\n2. Ir buscar o Ansgar em Wishiru antes de qualquer audiência e trazê-lo vivo para o Solar\n3. Levar a carta ao Bastien e fazê-lo escolher, diante do pai, se fala em Wishiru\n4. Mandar Leon e Hugo à Porta do Sul seguir a carroça da lã, para o castelão não ter como negar\n5. Deixar os papéis com Edric até amanhã e descer hoje à Vila Alva com Isolde, para a taverna e a feira (a casa espera; a estrada não)\n6. Outra ação (descreva)",
+  "revision_after": 205,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 430,
+    "label": "K450 Primavera 26, 07:10"
+  },
+  "assigned": {
+    "events": [
+      "E000282",
+      "E000283"
+    ],
+    "knowledge": [
+      "K1589",
+      "K1590",
+      "K1591",
+      "K1592",
+      "K1593",
+      "K1594",
+      "K1595"
+    ],
+    "facts": [
+      "F0101"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T14:38:41+00:00",
+  "seal": "7318e104fc27dad1963955df2c9b96f66435528ecad3f509e42e4c951a5cbb63"
+}

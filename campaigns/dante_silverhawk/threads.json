@@ -183,7 +183,7 @@
       ],
       "clock": {
         "segments": 6,
-        "filled": 1,
+        "filled": 3,
         "cadence_days": 10,
         "next_tick_day": 162029
       },
@@ -222,7 +222,8 @@
               "o pai de Clara e o mercado de lã de Wishiru",
               "Leon e as contas do pedágio",
               "o portão dos mercadores do Sul"
-            ]
+            ],
+            "found": "F0101"
           },
           {
             "id": "R4",
