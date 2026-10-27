@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-27 · Grok Bot, dante_silverhawk T000001–T000208, **arco do GM inflado** (`origin/mestre-grokbot` até `b0ff936`)
+  · **leva 44** (registro `docs/research/grokbot_dante_arco.md`; simulação `dev/playtest/leva44_sim.py`). Correção do
+  autor no meio da medição: reagir ao que o GM trouxe não é escolher o arco (o T000099 nasceu de "passe essa quest logo").
+  - **🏠 Teto de iniciativa** no `turn new` (`rules/social.json#initiative_ceiling`): 8 de 10 turnos de jogo com
+    iniciativa de NPC (o dobro do piso do config). Replay: dante 6, klein 0.
+  - **🚪 Saída no menu** (`rules/narration.json#long_stay`): 20 turnos no lugar da cena. Replay: dante 6, klein 1.
+  - **`SKIP_SHORT`** (aviso; `#skip_request`): pedido de avanço e o turno andou < 1 h ou não virou o dia pedido (T000165,
+    T000184). A simulação achou o "0 min" do turno vazio: só olha turno com narração.
+  - **Fio inferido no `THREAD_STALE`** (decisão do autor): pessoas do `about` dos fatos do fio e o `related`, menos o PC e
+    o `related` de outro fio; o lacre verde avisaria no T000127.
+  - Texto: "reagir não é escolher" (`gm_conduct.md` §3), fechar o arco é feito pelo `feat_rank` da escala, sem S++ (§7).
+    Fora, com medição: orçamento de turnos por fio, `intent.thread` obrigatório, campo `origin`.
+
 - 2026-10-27 · Grok Bot, dante_silverhawk T000200–T000205 e a pesquisa externa do Chief (`origin/mestre-grokbot` até
   `d536a60`) · **leva 43** (registro `docs/research/grokbot_dante_t200_t205.md`; simulação `dev/playtest/leva43_sim.py`).
   - **Errata que não corrige o saber** (T000201): o `retract` já existia; o aviso `AMEND_KNOWLEDGE` lista o K vivo do

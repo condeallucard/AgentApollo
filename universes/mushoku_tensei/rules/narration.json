@@ -33,6 +33,21 @@
     "body_shown_note": "BODY_SHOWN: em turno 'nudez', a prosa usa ao menos esta fração das palavras (5+ letras) do profile.body de quem se despe no beat, nunca menos de 3; pedido do autor (2026-10-06): a descrição inteira entra, não um pedaço",
     "rule": "turno com content_flags de beat_flags avança no máximo beat_max_minutes (BEAT_SKIPPED); pular a cena só se o jogador pediu, com as palavras dele em 'skip_requested'"
   },
+  "skip_request": {
+    "source": "rpg_adaptation, decisão do autor (2026-10-27, pop-up; achado do Grok Bot, dante_silverhawk T000001–T000208, 'arco do GM inflado': o jogador pediu 'pode avançar até algo que me pare' no T000165 e o turno andou 50 min; 'ir pro próximo dia' no T000184 e andou 4h30, cortado por iniciativa de NPC); The Alexandrian, 'The Art of Pacing' (cortar o que não é escolha)",
+    "pattern": "\\b(?:pode[s]? (?:pular|avan[çc]ar)|pul[ae]r? (?:pra|para|at[ée])\\b|avan[çc]ar? (?:pra|para|at[ée])\\b|at[ée] algo que me|(?:pro|para o|ao) (?:pr[óo]ximo|outro) dia|passe? .{0,25}\\blogo\\b|skip\\b|deixa[r]? (?:a noite|o dia|a estrada) (?:passar|rolar))",
+    "next_day": "(?:pr[óo]ximo|outro) dia",
+    "min_minutes": 60,
+    "rule": "SKIP_SHORT (aviso): o jogador pediu para avançar (player_input ou skip_requested) e o turno andou menos de min_minutes, ou pediu o próximo dia e o dia não virou. O turno composto para só por decisão que só o PC toma e não espera o fim do pulo, por perigo ou pelo que o jogador nomeou; iniciativa de NPC no meio do pulo vira evento da montagem (policies/narration.md §1-A, turno composto)",
+    "note": "Medido em 2026-10-27 com o padrão estreito: dante 9 pedidos, 2 curtos (T000165, T000184); klein 13 pedidos, 1 curto (T000195, composto que andou 40 min com o OOC 'para voltar ao skip'). O padrão largo ('pula', 'avança' soltos) pegava pulo de luta e fala"
+  },
+  "long_stay": {
+    "source": "rpg_adaptation, decisão do autor (2026-10-27, pop-up; achado do Grok Bot, dante_silverhawk T000001–T000208: 49 e 35 turnos de jogo seguidos no solar, o jogador sem saída: 'se eu saísse, o mundo gira e eu perdia a história'); menu de policies/narration.md §6.4 ('o que o lugar oferece, o que vem')",
+    "turns": 20,
+    "every": 10,
+    "rule": "🚪 no turn new: com 'turns' turnos de jogo seguidos no mesmo lugar (e de novo a cada 'every'), o menu traz uma saída (outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele. Não é recusa nem empurrão: ficar é escolha do jogador quando havia saída",
+    "note": "Medido em 2026-10-27, replay do turn new no histórico (lugar da cena ou do evento de cada turno de jogo): dante 6 vezes em 2 corridas no solar (T000038, T000054, T000067, T000068; T000185, T000199); klein 1 (T000136, 20 turnos no solar, a leitura dos livros de K439)"
+  },
   "agency_patterns": {
     "source": "SM §38-A, policies/narration.md §1 — sentir, pensar ou decidir pelo PC",
     "patterns": ["\\bvocê (sente|pensa|decide|resolve|acha|teme|odeia|ama|deseja|lembra-se|se arrepende|se apaixona)\\b", "\\b(seu|teu) coração (dispara|aperta|acelera)\\b", "\\bvocê não consegue evitar\\b", "\\bvocê sabe que\\b"]

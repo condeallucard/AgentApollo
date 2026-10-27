@@ -473,12 +473,24 @@
    `$(git ls-files --deleted -- RETOMAR.md)` da migração e o item "faixa inferior" duplicado saíram para caber). Recado ao
    Grok em `dev/recado-grok-pendente.md` (DNA linha 48, retirar os 4 K, Wissen na TR0001); OOC da klein em
    `dev/ooc-pendente.md` com a leva 43. Espera: recomendação 6, j3 (T07), F6, a aresta duplicada de `dev/achados.md`.
+44. **2026-10-27 (feito, no `main`): leva 44, o aberto GRANDE do Grok "arco do GM inflado" (dante T000001–T000208)**
+   (`origin/mestre-grokbot` até `b0ff936`; registro `docs/research/grokbot_dante_arco.md`; simulação
+   `dev/playtest/leva44_sim.py`). O autor pediu crítica e referências, e corrigiu a medição no meio: **reagir ao que o GM
+   trouxe não é escolher o arco** (o lacre verde nasceu do "passe essa quest logo" do T000099; depois disso o
+   `threads.json` não mudou e o arco cresceu nas cenas; 18 de 30 turnos com iniciativa de NPC). Decisões pelo pop-up:
+   🏠 teto de iniciativa (`social.json#initiative_ceiling`, 8 de 10 com cadência 3), 🚪 saída no menu
+   (`narration.json#long_stay`, 20 turnos), `SKIP_SHORT` (`#skip_request`), fio inferido no `THREAD_STALE` (pessoas do
+   `about` dos fatos do fio; lugar só pelo `related`), fechar o arco é feito pela escala (sem S++). Fora, medido:
+   orçamento de turnos por fio, `intent.thread` obrigatório, campo `origin`. Orçamento de regra no teto (179 000): o
+   catálogo de recompensa e os tipos de eco viraram ponteiro para os JSON, o "Sem teto" da narração ficou ponteiro do
+   `content.md` §1.1 sem perder nada. Recado ao Grok em `dev/recado-grok-pendente.md` (o da leva 43 foi aplicado em
+   `8b7455c`); OOC da klein com a leva 44 em `dev/ooc-pendente.md` (ainda não colado: a klein segue no T000226).
 
 ## 1. Estado
 
 - Tudo no **`main`**. `validate` válido nas campanhas (na `klein_caelwyn`, `REWARD_DUE` do E000301 e o
   `TIME_LABEL_CLOCK` do rótulo "dia 17" que o T000226 deixou, ambos de jogo; a `dante_silverhawk` do Grok, numa cópia com
-  o engine novo, `UNUSED_TRAIT` e `PATRON_STINGY`).
+  o engine novo, válida, com o `THREAD_STALE` do lacre verde, que a leva 44 passou a enxergar).
 - `dev/playtest/rodada2/narra.py` quebrava num `check` social recusado por `CHECK_UNASKED`: corrigido (o jogador
   escolhe a etiqueta `[Persuasão · CAR]`, o roteiro rola `--skill persuasao`).
 

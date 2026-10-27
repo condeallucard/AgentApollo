@@ -589,6 +589,34 @@ def _validate_threads(c: Campaign, rep: Report) -> None:
         rep.warn("FEW_THREADS", f"{active} fios ativos; o mundo aberto pede 3–5 (SM §38)", "threads.json")
 
 
+def thread_anchors(c: Campaign, t: dict) -> set[str]:
+    """Quem e onde é só deste fio: o related e as pessoas do 'about' dos fatos do fio (a verdade, as revelações achadas e o
+    fato que cita o fio em about ou tags), menos o PC e o que está no related de outro fio ativo (o pai que está em toda
+    cena). Lugar só pelo related: o lugar de um fato (a estalagem onde se achou a pista) puxava toda cena dali. Infere o
+    fio do turno sem intent.thread (decisão do autor, 2026-10-27; achado do Grok Bot, dante: 182 de 208 turnos sem
+    intent.thread e o THREAD_STALE cego; com as pessoas dos fatos, 12 cenas do Bastien e o 1º aviso no T000127)."""
+    tid, m = t.get("id"), t.get("mystery") or {}
+    linked = {str((m.get("truth") or {}).get("source") or "")} | {str(r.get("found") or "") for r in m.get("revelations") or []}
+    out = set(t.get("related") or [])
+    for f in c.load("world/facts.json", {"facts": []}).get("facts", []):
+        if f.get("id") in linked or tid in (f.get("about") or []) or tid in (f.get("tags") or []):
+            out |= {x for x in f.get("about") or [] if c.character(x) or c.faction(x)}
+    others = {x for o in c.load("threads.json", {"threads": []}).get("threads", [])
+              if o.get("id") != tid and o.get("status") == "active" for x in o.get("related") or []}
+    return out - others - {tid, c.meta.get("player_character")}
+
+
+def turn_touches(turn: dict, anchors: set[str]) -> bool:
+    """O turno de jogo põe em cena (presente, decide, age, é alvo) alguém ou algum lugar só do fio."""
+    if not anchors or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
+        return False
+    scene, evs = turn.get("scene") or {}, [e for e in turn.get("events") or [] if not e.get("offscreen")]
+    seen = {*(scene.get("present") or []), scene.get("location"), *((turn.get("intent") or {}).get("targets") or []),
+            *(d.get("npc") for d in turn.get("npc_decisions") or []), *(a for e in evs for a in e.get("actors") or []),
+            *(e.get("location") for e in evs)}
+    return bool(anchors & seen)
+
+
 def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
     """Fio de mistério (checks.json#mystery; 88334ff:dev/plano_fios_longos.md): verdade antes das pistas, quadro e caminhos."""
     rule = R.mystery_rules(c.universe)
@@ -620,6 +648,7 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
                                          f"pede {rule.get('min_paths', 3)} ou 'anywhere' (um NÃO fecha um caminho, não o fio)",
                      "threads.json")
     # Cenas mortas seguidas (cena do fio sem mudança no quadro): a próxima entrega a revelação por outro caminho.
+    anchors = thread_anchors(c, t)
     dead = 0
     for rel in c.listdir("turns"):
         turn = c.load(rel)
@@ -629,7 +658,8 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
                for op in turn.get("state_changes") or []):
             dead = 0
         elif (turn.get("intent") or {}).get("thread") == tid or \
-                any(o.get("thread") == tid or tid in (o.get("fishing") or []) for o in turn.get("oracle") or []):
+                any(o.get("thread") == tid or tid in (o.get("fishing") or []) for o in turn.get("oracle") or []) or \
+                not (turn.get("intent") or {}).get("thread") and turn_touches(turn, anchors):
             dead += 1
     if dead >= int(rule.get("dead_scenes", 2)):
         # com todas achadas, não há 'próxima revelação' (achado do Grok Bot, dante_silverhawk T000086)

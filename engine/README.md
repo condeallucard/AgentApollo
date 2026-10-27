@@ -82,7 +82,11 @@ sobre quem está ali, com o K (`rules/social.json#npc_in_scene`). O 📌 do `tur
 mostra inteiro) e, a cada `rules/checks.json#roll_streak.every` turnos de jogo seguidos sem 🎲/🔮/⚖️/⚙️, que cena com
 resistência pede check (🎲). O 📇 traz até 3 NPCs que a fala do jogador (ou a opção do menu pelo número) cita pelo nome
 ou apelido e que não estão na cena nem no lugar dela: onde estão, o que querem e o último K sobre o PC (nome que serve a
-dois fica de fora).
+dois fica de fora). O 🏠 Teto de iniciativa sai quando, nos últimos `rules/social.json#initiative_ceiling.window` turnos
+de jogo, os turnos com iniciativa de NPC chegam a `factor` vezes o piso do config (ao cruzar e a cada janela); o 🚪, com
+`rules/narration.json#long_stay.turns` turnos de jogo seguidos no lugar da cena (e a cada `every`): o menu traz uma
+saída. O apply avisa `SKIP_SHORT` quando o jogador pediu para avançar (`#skip_request.pattern`, no `player_input` ou
+em `skip_requested`) e o turno andou menos de `min_minutes`, ou não virou o dia que ele pediu.
 `memory.amend` (`set memory.amend --append '{"id": "M…", "note": "…"}'`) esclarece uma memória sem reescrevê-la.
 Tempo no `--since` e no `schedule`: dias (`-40`, `+3`) ou `semanas`/`estações`/`anos` pelo calendário do universo
 (`"-4 anos"`, `"+2 estações"`; semana = 7 dias); número sem sinal é o dia absoluto.

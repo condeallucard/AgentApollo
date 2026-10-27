@@ -2072,6 +2072,27 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
                                   f"pediu, com as palavras dele em 'skip_requested'")
 
 
+def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
+    """Pedido de avanço honrado (rules/narration.json#skip_request; achado do Grok Bot, dante T000165 e T000184: 'pode
+    avançar até algo que me pare' andou 50 min, 'ir pro próximo dia' andou 4h30, cortados por iniciativa de NPC)."""
+    rule = c.universe.rules("narration").get("skip_request") or {}
+    if not rule or not turn.get("narrative") or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
+        return  # sem narração o tempo do turno ainda não é o final (o lote recusado dava 'andou 0 min')
+    words = str(turn.get("skip_requested") or "") + " " + str(turn.get("player_input") or "")
+    asked = re.search(rule["pattern"], words, re.I)
+    if not asked:
+        return
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    start = int((turn.get("clock_before") or c.load("world/clock.json", {})).get("minute", 0) or 0)
+    next_day = bool(re.search(rule.get("next_day") or r"$^", asked.group(0), re.I))
+    if (start + minutes) // int(c.universe.calendar()["minutes_per_day"]) if next_day else minutes >= int(rule.get("min_minutes", 60)):
+        return
+    rep.warn("SKIP_SHORT", f"o jogador pediu para avançar («{asked.group(0)}») e o turno andou {minutes} min"
+                           + (" sem virar o dia" if next_day else "") + ": o pulo para só por decisão que só o PC toma e não "
+                           "espera, por perigo ou pelo que ele nomeou; iniciativa de NPC no meio vira evento da montagem "
+                           "(policies/narration.md §1-A)")
+
+
 MENU_TAG = re.compile(r"\[([^\]]+)\]")
 
 
@@ -2153,6 +2174,7 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
 
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
+    _check_skip_asked(c, turn, rep)
     # quem age ou vê em cena apareceu, com ou sem `set mentions` (achado do Grok Bot, dante T000113: a bênção de Aden não contou)
     acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])
              if c.exists(f"agent_state/{w}.json")]

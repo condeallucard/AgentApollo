@@ -66,6 +66,33 @@ def rollless_streak(c: Campaign) -> int:
     return n
 
 
+def _scene_turns(c: Campaign) -> list[dict]:
+    """Turnos de jogo aplicados, do mais novo ao mais velho (fora de meta, criação e mundo, como no rollless_streak)."""
+    return [t for t in (c.load(rel) for rel in reversed(c.listdir("turns"))) if t.get("status") == "applied"
+            and not ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world."))]
+
+
+def initiative_load(c: Campaign, window: int) -> list[int]:
+    """Por turno de jogo, do mais novo ao mais velho: quantos dos 'window' turnos até ele tiveram decisão de NPC com
+    initiative (rules/social.json#initiative_ceiling; achado do Grok Bot, dante T000116–T000205: 8 de 10)."""
+    flags = [any(d.get("initiative") for d in t.get("npc_decisions") or []) for t in _scene_turns(c)]
+    return [sum(flags[i:i + window]) for i in range(max(0, len(flags) - window + 1))]
+
+
+def stay_streak(c: Campaign) -> tuple[int, str]:
+    """Turnos de jogo seguidos no lugar da cena atual, até o último (o lugar do turno é scene.location ou o do evento
+    em cena; turno sem lugar fica no anterior). Achado do Grok Bot, dante T000162–T000208: 35 turnos no solar."""
+    here = c.load("scene.json", {}).get("location") or ""
+    n = 0
+    for t in _scene_turns(c):
+        loc = (t.get("scene") or {}).get("location") or next(
+            (e["location"] for e in t.get("events") or [] if e.get("location") and not e.get("offscreen")), None)
+        if loc and loc != here:
+            break
+        n += 1
+    return n, here
+
+
 def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tuple[str, bool]:
     """Cria ``turns/T*.json`` (proposto). Devolve (id, já_existia)."""
     tid = next_turn_id(c)
