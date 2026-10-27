@@ -83,5 +83,7 @@
     "completed": {},
     "consecutive": 0
   },
-  "faction_ids": []
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
 }

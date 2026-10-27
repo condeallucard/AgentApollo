@@ -1848,6 +1848,37 @@
         "day": 162038,
         "by": "event"
       }
+    },
+    {
+      "id": "F0105",
+      "statement": "No primeiro duelo da manhã no coliseu de Ars, o desafiante de fora é melhor espadachim do que o favorito da casa? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000213",
+        "day": 162038,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0106",
+      "statement": "No coliseu de Ars, a casa de apostas da manhã paga dois para um no desafiante de fora e um para dois no favorito da casa, no primeiro duelo do dia 39 da primavera de K450",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "coliseu",
+        "aposta"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000213",
+        "day": 162038,
+        "by": "event"
+      }
     }
   ]
 }

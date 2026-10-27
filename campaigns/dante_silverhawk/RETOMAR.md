@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000212 aplicado: Casa Silverhawk feudo imediato da Coroa com assento na Câmara (recompensa A do E000285 entregue); Edric devotado (vínculo 4). Cena: degraus do Palácio de Prata, manhã do dia 39, Edric pergunta o que Dante quer ver em Ars. Menu: 1 taverna nos bulevares com Edric; 2 cartas ao Solar e aos Goldhart; 3 coliseu; 4 treinar no pátio e firmar marcos de vento e barreira; 5 🚪 voltar a Vila Alva e tomar posse do feudo; 6 outra. Pendentes: marcos de treino vento e barreira (+1 atributo ou técnica, escolha do Daniel); recuperação de mana do sono (3802/4000) a aplicar no próximo turno; iniciativas vencidas (Edric, Bastien em cena; anciao_velho, clara, leon fora); fio da Clara sem fecho. Correção: rolagens no ponto da história, nunca em bloco no fim (narration_dna t249).
-- **Escrito em:** 2026-10-27 16:52 UTC
+- **Próximo passo:** T000213 aplicado: cartas da casa enviadas (chegam no dia 45, SCH0023); Bastien escrivão do feudo; no coliseu de Ars, Dante leu a arena (ninguém passa de avançado) e o primeiro duelo (oráculo: o favorito é o melhor); banca paga 2:1 no desafiante e 1:2 no favorito; Dante tem 35 pratas. Menu: 1 apostar 20 no favorito; 2 apostar 35 no favorito; 3 ler os duelos seguintes; 4 perguntar ao arauto pela bolsa da arena; 5 🚪 bulevares; 6 outra. Ao resolver a aposta: o duelo rola pelo engine (favorito 1 rank acima ou mesmo rank com vantagem) e o dinheiro muda em money.copper. Pendentes: marcos de treino vento e barreira; iniciativas fora de cena (anciao_velho, clara, leon); fio da Clara. Achados novos: ROLLS_AT_END e nobre sem renda.
+- **Escrito em:** 2026-10-27 17:18 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

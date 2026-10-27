@@ -8,16 +8,16 @@
   ],
   "mood": "apavorado, obediente",
   "next_initiative": {
-    "day": 162021
+    "day": 162042
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Assiste o treino do herdeiro na estrada; chamado na Câmara, confirma a guia, a cera e o marco, rápido e inteiro",
+    "turn": "T000213",
+    "decision": "Enquanto o lacre seca, pede ao visconde, de chapéu na mão, para não voltar a Wishiru: quer servir à Casa Silverhawk, que agora tem portagem e precisa de quem saiba contas",
     "uses_knowledge": [
-      "K1615"
+      "K1632"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000212",
+  "last_appearance_turn": "T000213",
   "static_decisions": 0
 }

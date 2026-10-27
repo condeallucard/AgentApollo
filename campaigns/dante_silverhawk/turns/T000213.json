@@ -1,0 +1,239 @@
+{
+  "turn": "T000213",
+  "session": "S0005",
+  "base_revision": 208,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 420
+  },
+  "player_input": "Escrever com Edric as cartas ao Solar e aos Goldhart: Greta, Hugo e Clara sabem pela casa, não pelo boato. Depois ir ao coliseu de Ars ver os duelos da manhã, medir os melhores espadachins da capital e aproveitar para apostar (Dante tá pobre).",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Manhã do dia 39 em Ars: Dante e Edric escrevem as cartas ao Solar (Greta, Hugo) e aos Goldhart (Clara); Bastien pede um lugar na casa e Edric o toma como escrivão do feudo novo; depois, no coliseu, Dante lê os duelistas da manhã e o primeiro duelo antes de apostar",
+    "thread": "none"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "No primeiro duelo da manhã no coliseu de Ars, o desafiante de fora é melhor espadachim do que o favorito da casa?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "o favorito é o nome da casa de apostas e já venceu ali; o desafiante é um desconhecido",
+      "roll": 55,
+      "answer": "NÃO",
+      "log_id": "D000068"
+    }
+  ],
+  "resolution": "Leitura dos duelistas: escala, espada Rei contra avançado, narrada sem dado. O oráculo diz que o favorito é o melhor (d100 55 contra 30%, NÃO). A aposta fica com o jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_bastien",
+      "decision": "Enquanto o lacre seca, pede ao visconde, de chapéu na mão, para não voltar a Wishiru: quer servir à Casa Silverhawk, que agora tem portagem e precisa de quem saiba contas",
+      "uses_knowledge": [
+        "K1632"
+      ],
+      "initiative": true,
+      "motive": [
+        "Uma tranca por dentro"
+      ],
+      "keeps": "não volta a Wishiru: lá, sem Ansgar e sem castelão, ele é o escrivão que falou",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Escreve as cartas da casa em decretos curtos, para Greta saber por ele antes do boato; aceita Bastien como escrivão do feudo novo, porque a portagem da Estrada do Sul precisa de contas e o homem já provou que diz a verdade na Câmara",
+      "uses_knowledge": [
+        "K1631"
+      ],
+      "initiative": true,
+      "motive": [
+        "Peso em Wishiru pelo casamento com os Goldhart"
+      ],
+      "keeps": "devoto ao herdeiro, ainda é o visconde: quem entra na casa é ele quem decide",
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 173,
+      "reason": "repouso da noite do dia 38 para o 39 (T000212, 13 h): mana volta ao máximo menos a reserva dos Fragmentos (3975)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0023",
+        "day": 162044,
+        "description": "As cartas de Edric chegam pelo correio da Coroa: ao Solar Silverhawk (Greta e Hugo) e aos Goldhart (Clara): a Casa Silverhawk é feudo da Coroa, com assento na Câmara",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_greta",
+            "npc_hugo",
+            "npc_clara"
+          ],
+          "importance": 6
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "faction_ids",
+      "value": [
+        "fac_casa_silverhawk"
+      ],
+      "reason": "Edric o toma como escrivão do feudo novo (T000213)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Escrevi a Greta, a Hugo e aos Goldhart que a casa é feudo da Coroa, antes que o boato chegue; tomei Bastien como escrivão do feudo novo, para a portagem da Estrada do Sul",
+        "about": [
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "cartas"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "O visconde Silverhawk me fez escrivão do feudo novo da Coroa: vou cuidar das contas da portagem da Estrada do Sul, com a casa às minhas costas",
+        "about": [
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "escrivao"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No primeiro duelo da manhã no coliseu de Ars, o desafiante de fora é melhor espadachim do que o favorito da casa? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No coliseu de Ars, a casa de apostas da manhã paga dois para um no desafiante de fora e um para dois no favorito da casa, no primeiro duelo do dia 39 da primavera de K450",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "coliseu",
+        "aposta"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na hospedaria em Ars, Edric dita e escreve as cartas da casa: a Greta e a Hugo no Solar, e aos Goldhart, a Clara, contando que a Casa Silverhawk agora é feudo da Coroa com assento na Câmara; Dante acrescenta uma linha de próprio punho na carta de Clara; Bastien pede para ficar na casa e Edric o faz escrivão do feudo novo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No coliseu de Ars, Dante assiste aos duelos da manhã e mede os espadachins da arena: nenhum passa de avançado; no primeiro duelo, lê que o favorito da casa é mesmo o melhor espadachim, contra o que a plateia esperava do desafiante de fora",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 210
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_bastien"
+    ],
+    "situation": "Fim da manhã do dia 39, coliseu de Ars: cartas da casa enviadas pelo correio da Coroa; Bastien agora escrivão do feudo; Dante já leu que o favorito do primeiro duelo é o melhor espadachim; na banca de apostas, a casa paga 2 para 1 no desafiante e 1 para 2 no favorito; Dante tem 35 pratas"
+  },
+  "menu": {
+    "options": [
+      "Apostar 20 pratas no favorito e ganhar 10 se ele vencer",
+      "Apostar as 35 pratas no favorito e ganhar 17 se ele vencer",
+      "Não apostar no primeiro e ler os duelos seguintes, um por um, procurando onde a banca erra mais",
+      "Descer à mureta e perguntar ao arauto como se entra na arena pela bolsa dos duelos",
+      "🚪 Sair do coliseu com Edric e Bastien e descer aos bulevares de Ars"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Ars, hospedaria · primavera de K450, dia 39 · manhã*\n*Hoje: as cartas da casa saem pelo correio da Coroa*\n\nA hospedaria cheirava a cera derretida.\n\nEdric tinha mandado tirar a mesa do café e pôr ali o tinteiro, três folhas boas e o sinete do falcão. Escrevia em pé, como dava ordens, e lia alto cada frase antes de passar a pena.\n\n— *A Greta, minha senhora.* — Molhou a pena. — *A casa saiu de Wishiru. Somos da Coroa. Temos cadeira na Câmara. Foi o herdeiro quem pediu, e o juiz deu inteiro. Volto antes do verão. Não acredite em boato que chegue antes desta.*\n\nOlhou a folha e franziu a testa.\n\n— Curta demais?\n\n— Ela vai ler três vezes — disse Dante.\n\nEdric riu pelo nariz e assinou.\n\nA de Hugo saiu mais curta ainda: *Seu irmão tirou a casa de joelhos. Guarde o Solar até eu voltar.*\n\nA terceira era para os Goldhart, na letra mais redonda que ele tinha, com os títulos inteiros e a notícia no meio, para Clara ler junto com o pai dela.\n\nEdric empurrou a folha e a pena para o filho.\n\n— Uma linha sua. É a sua noiva, não a minha.\n\nDante escreveu uma linha só, embaixo da assinatura do pai.\n\n*Pergunte de novo quando eu voltar.*\n\nEdric leu de cabeça torta, não entendeu, entendeu que não era para ele e dobrou a carta em três.\n\n---\n\nBastien estava no canto, segurando o chapéu com as duas mãos, enquanto o lacre secava. Esperou o visconde soprar o terceiro sinete para dar um passo à frente.\n\n— Senhor visconde. — A voz saiu rápida, como sempre que ele tinha medo. — Eu não posso voltar para Wishiru. Lá eu sou o escrivão que falou na Câmara. — Engoliu. — O senhor agora tem portagem na Estrada do Sul, senhor. Portagem tem conta. Eu sei fazer conta.\n\nEdric olhou o homem de cima a baixo, como olhava cavalo na feira.\n\n— Disse a verdade diante da Coroa com o castelão na sala. — Pegou a quarta folha e escreveu duas linhas. — Escrivão do feudo de Vila Alva. Contas da ponte e da estrada. Mesa e cama no Solar.\n\nBastien leu o papel duas vezes, como Greta ia ler a carta dela. Depois fez a reverência funda de Wishiru e, no meio dela, pareceu lembrar que aquela não era mais a casa dele. Endireitou-se e fez uma mais curta, a dos Silverhawk.\n\nAs três cartas saíram ao meio da manhã pelo correio da Coroa, numa sacola de couro com o selo branco. Em seis dias chegam ao Solar e ao Monte Goldhart, antes de qualquer carroça.\n\n---\n\n*Coliseu de Ars · fim da manhã*\n\nO coliseu era uma tigela de pedra do tamanho de uma aldeia, e a manhã tinha enchido só um terço dele: artesãos de folga, estudantes, soldados de licença, criados de casa nobre com a bolsa do patrão. O cheiro era de areia molhada, cerveja e laranja descascada.\n\nDante subiu os degraus com Edric de um lado e Bastien atrás, e um vendedor de laranjas parou no meio do grito para olhar. Viu um rapaz alto de casaco branco com botões de prata, cabelo que pegava a luz e um rosto que não combinava com degrau de arquibancada. Fez a conta de quem tinha bolsa ali e desceu dois degraus atrás deles, oferecendo laranja só ao homem mais velho.\n\nNa areia, os duelos da manhã já tinham começado: pares de espadachins com lâmina de treino sem fio, um juiz de bandeira, três toques e acabou. Dante sentou e olhou.\n\nNão precisou de mais nada para medir a arena. Cada duelista que entrava trazia o corpo inteiro escrito no jeito de pisar: o peso no calcanhar de trás, o ombro que avisava o golpe meio segundo antes, a respiração que subia antes da estocada. O Vislumbre punha cada golpe um instante à frente do braço que o dava.\n\n`⚖️ Espada de rank Rei contra os espadachins da arena, que no máximo chegam a avançado: dois ranks acima, então a leitura é narrada, sem dado.`\n\nNinguém naquela areia passava de avançado. Dois eram bons de verdade, com escola de Deus-Água no pé de trás. O resto era músculo e coragem.\n\n---\n\nO arauto subiu na mureta e gritou o primeiro duelo pago do dia.\n\nO favorito da casa entrou pelo portão norte, um asurano grande de cabeça raspada, e a plateia bateu o pé na pedra antes de ele chegar ao meio da areia. Pelo portão sul entrou o desafiante de fora, mais baixo e mais magro, de cabelo preso e túnica de viagem. Andava leve, com a ponta da lâmina baixa e solta, e a arquibancada de baixo começou a murmurar. Alguns achavam que ali tinha coisa escondida.\n\nEdric se inclinou para o filho.\n\n— O pequeno. Olhe o pé dele. Anda como quem já matou.\n\n`🔮 O desafiante de fora é melhor espadachim do que o favorito? Oráculo, improvável (30%): d100 = 55, NÃO.`\n\nDante olhou o pé do pequeno. Era leve mesmo, e era bonito. Mas era o pé de quem aprendeu a andar leve para a plateia ver. O peso caía no lado errado na virada, e a ponta solta da lâmina tremia meio dedo quando ele respirava. O grande parecia lento, só que nunca levantava o calcanhar de trás. Era tudo o que a casa sabia dele e não dizia.\n\n— O grande — disse Dante.\n\nEdric olhou de novo, não viu o que o filho viu e acreditou do mesmo jeito.\n\nEmbaixo, junto à mureta, um homem de avental de couro e tabuinha de cera gritava a banca da manhã. Pagava dois para um no desafiante, porque metade da arquibancada tinha caído no pé bonito, e um para dois no favorito.\n\nBastien fez a conta antes de qualquer um, baixinho, por hábito.\n\n— No grande, senhor, a cada duas pratas o senhor ganha uma. — Pigarreou. — O senhor tem trinta e cinco.\n\nNo alto da arquibancada, sozinho numa fileira vazia, Aden estava sentado com o manto branco dobrado sobre os joelhos e o rosto voltado para a areia, de olhos fechados, como se ouvisse as lâminas antes de elas baterem.\n\nO juiz de bandeira subiu na mureta. O homem da banca bateu a tabuinha na pedra: as apostas fecham quando a bandeira descer.\n\n1. Apostar 20 pratas no favorito e ganhar 10 se ele vencer\n2. Apostar as 35 pratas no favorito e ganhar 17 se ele vencer\n3. Não apostar no primeiro e ler os duelos seguintes, um por um, procurando onde a banca erra mais\n4. Descer à mureta e perguntar ao arauto como se entra na arena pela bolsa dos duelos\n5. 🚪 Sair do coliseu com Edric e Bastien e descer aos bulevares de Ars\n6. Outra ação (descreva)\n",
+  "revision_after": 209,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 630,
+    "label": "K450 Primavera 39, 10:30"
+  },
+  "assigned": {
+    "events": [
+      "E000288",
+      "E000289"
+    ],
+    "knowledge": [
+      "K1626",
+      "K1627",
+      "K1628",
+      "K1629",
+      "K1630",
+      "K1631",
+      "K1632"
+    ],
+    "facts": [
+      "F0105",
+      "F0106"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T17:18:43+00:00",
+  "seal": "538a00af59a65bc112bba3efe420c948f76aa4e6cd2337a23160d93a2ad130f8"
+}

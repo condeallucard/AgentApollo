@@ -7153,6 +7153,47 @@
         "day": 162038,
         "turn": "T000212"
       }
+    },
+    {
+      "belief": "Na hospedaria em Ars, Edric dita e escreve as cartas da casa: a Greta e a Hugo no Solar, e aos Goldhart, a Clara, contando que a Casa Silverhawk agora é feudo da Coroa com assento na Câmara; Dante acrescenta uma linha de próprio punho na carta de Clara; Bastien pede para ficar na casa e Edric o faz escrivão do feudo novo",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000288",
+      "confidence": "high",
+      "id": "K1626",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "No coliseu de Ars, Dante assiste aos duelos da manhã e mede os espadachins da arena: nenhum passa de avançado; no primeiro duelo, lê que o favorito da casa é mesmo o melhor espadachim, contra o que a plateia esperava do desafiante de fora",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000289",
+      "confidence": "high",
+      "id": "K1629",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000213"
+      }
     }
   ]
 }

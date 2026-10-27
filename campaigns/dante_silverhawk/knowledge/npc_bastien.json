@@ -411,6 +411,45 @@
         "day": 162038,
         "turn": "T000212"
       }
+    },
+    {
+      "belief": "Na hospedaria em Ars, Edric dita e escreve as cartas da casa: a Greta e a Hugo no Solar, e aos Goldhart, a Clara, contando que a Casa Silverhawk agora é feudo da Coroa com assento na Câmara; Dante acrescenta uma linha de próprio punho na carta de Clara; Bastien pede para ficar na casa e Edric o faz escrivão do feudo novo",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000288",
+      "confidence": "high",
+      "id": "K1628",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000213"
+      }
+    },
+    {
+      "belief": "O visconde Silverhawk me fez escrivão do feudo novo da Coroa: vou cuidar das contas da portagem da Estrada do Sul, com a casa às minhas costas",
+      "about": [
+        "fac_casa_silverhawk"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1632",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000213"
+      }
     }
   ]
 }

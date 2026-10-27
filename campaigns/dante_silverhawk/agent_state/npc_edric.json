@@ -54,13 +54,13 @@
   ],
   "mood": "satisfeito",
   "next_initiative": {
-    "day": 162027
+    "day": 162042
   },
   "last_decision": {
-    "turn": "T000212",
-    "decision": "Ouve o pedido do herdeiro em pé, sem saber que viria; quando o juiz concede, ri alto na Câmara pela primeira vez na vida, abraça Dante diante das casas e o chama de filho e de herdeiro, não de terceiro",
+    "turn": "T000213",
+    "decision": "Escreve as cartas da casa em decretos curtos, para Greta saber por ele antes do boato; aceita Bastien como escrivão do feudo novo, porque a portagem da Estrada do Sul precisa de contas e o homem já provou que diz a verdade na Câmara",
     "uses_knowledge": [
-      "K1623"
+      "K1631"
     ]
   },
   "reflections": [
@@ -92,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000212",
+  "last_appearance_turn": "T000213",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

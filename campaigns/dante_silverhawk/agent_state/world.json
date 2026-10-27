@@ -3,7 +3,7 @@
     "day": 162038,
     "minute": 420
   },
-  "turns_since_npc_initiative": 6,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -361,12 +361,28 @@
       "agenda": true,
       "reminder": true,
       "missed": true
+    },
+    {
+      "id": "SCH0023",
+      "day": 162044,
+      "description": "As cartas de Edric chegam pelo correio da Coroa: ao Solar Silverhawk (Greta e Hugo) e aos Goldhart (Clara): a Casa Silverhawk é feudo da Coroa, com assento na Câmara",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "npc_greta",
+          "npc_hugo",
+          "npc_clara"
+        ],
+        "importance": 6
+      }
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 2,
-    "violence": 7,
-    "tragedy": 25
+    "slavery": 3,
+    "violence": 0,
+    "tragedy": 26
   }
 }
