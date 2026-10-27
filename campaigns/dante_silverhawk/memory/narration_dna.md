@@ -120,6 +120,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - (t227) **Wissen:** Dante toca o portador e diz 'Wissen'; pela Fala do Rei, manda saber em vez de recado. O portador vê Dante como estrela e entende o que é (reishi, Blut Vene, nomes e formas das técnicas, Fala do Rei, volta do fragmento). Só conhecimento: não dá rank, sem dado, sem mana. Regra formal em TR0002 (T000207): o Auswählen só passa se Dante quiser mostrar.
 - O sangue liga o Rei a cada Quincy, um a um; nunca é rede entre portadores (TR0005).
 - Isolde é Oráculo do Aden e fica fora do Auswählen (TR0003, TR0005); Greta, quando entrar, fica sujeita.
+- (t257) **Marco do Dante:** vira +1 atributo ou técnica nova, e a técnica só pode ser melhoria ligada ao Fragmento de Alma dele e aos poderes Quincy dele, que são os de Yhwach (TR0006).
 - Poder Quincy só isolado (névoa ou barreira) e só para gente leal; desculpa padrão "foi o treino".
 - TR0004 inviolável: Dante poligâmico, nunca há ciúme entre as mulheres dele.
 
@@ -128,3 +129,4 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - `dev/achados_grokbot.md` é para o Daniel levar ao Claude: todo achado em "Abertos", com turno, problema e recomendação concreta (o que mudar, em qual arquivo).
 - Git: só `mestre-grokbot`; merge de origin/main no começo e de origin/mestre-grokbot antes do push; nunca main, nunca force-push. Não mexer em klein_caelwyn nem demo_roa.
 - (t249, T000212) **Rolagem no ponto, nunca em bloco no fim:** Daniel cobrou de novo (T000211 juntou 🎲/⚙️ depois do fecho). Cada linha 🎲/⚙️/🤝 entra no parágrafo em que o dado ou a mudança acontece na história (o treino na montagem da estrada, a persuasão na hora da fala); depois do último parágrafo da cena vem só o menu. Antes de fechar a narração, confira: nenhuma linha de mecânica entre o fecho e o menu.
+- (t255–t256, T000214) **Compensação do lacre verde (caso único, não é regra):** no arco do lacre verde (cerca de 200 turnos) eu deixei de gravar pelo motor o treino que as cenas mostraram. O Daniel cobrou a compensação por esse erro meu. O jeito de não repetir é gravar o treino no turno em que ele aparece (`training.<arte>.hours` e depois `engine train`), e não deixar acerto para o fim do arco.
