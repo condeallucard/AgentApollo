@@ -1,0 +1,98 @@
+{
+  "turn": "T000219",
+  "session": "S0005",
+  "base_revision": 214,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 660
+  },
+  "player_input": "retcon: semanas do treino compensatório de espada da Mila",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "4d20",
+      "mode": "normal",
+      "dice": [
+        20,
+        13,
+        7,
+        15
+      ],
+      "kept": 55,
+      "modifier": 0,
+      "total": 55,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "npc_mila",
+      "log_id": "D000079",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 7,
+        "from_day": 162038
+      },
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Mila treina espada 4 semanas: progresso 43/50, sem marco ainda.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 43,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      },
+      "reason": "relogio_treino:espada"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 215,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 660,
+    "label": "K450 Primavera 39, 11:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T18:34:24+00:00",
+  "seal": "2c657a598c5bd37c52e9ca3fde61ead06b0a335dc7115b6343b027ddbc39e2d2"
+}

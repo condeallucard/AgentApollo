@@ -1879,6 +1879,45 @@
         "day": 162038,
         "by": "event"
       }
+    },
+    {
+      "id": "F0107",
+      "statement": "No segundo duelo pago da manhã do dia 39 no coliseu de Ars, o azarão é melhor espadachim do que o favorito da banca? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000220",
+        "day": 162038,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0108",
+      "statement": "No terceiro duelo pago da manhã do dia 39 no coliseu de Ars, o azarão é melhor espadachim do que o favorito da banca? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000220",
+        "day": 162038,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0109",
+      "statement": "No quarto duelo pago da manhã do dia 39 no coliseu de Ars, o azarão é melhor espadachim do que o favorito da banca? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000220",
+        "day": 162038,
+        "by": "oracle"
+      }
     }
   ]
 }

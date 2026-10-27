@@ -121,6 +121,8 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - O sangue liga o Rei a cada Quincy, um a um; nunca é rede entre portadores (TR0005).
 - Isolde é Oráculo do Aden e fica fora do Auswählen (TR0003, TR0005); Greta, quando entrar, fica sujeita.
 - (t257) **Marco do Dante:** vira +1 atributo ou técnica nova, e a técnica só pode ser melhoria ligada ao Fragmento de Alma dele e aos poderes Quincy dele, que são os de Yhwach (TR0006).
+- (t261) **Fragmento = Yhwach:** o Fragmento de Alma do Dante já é Yhwach, o Rei Quincy; melhoria do Fragmento e melhoria do Quincy são a mesma coisa (poder do Rei Quincy).
+- (t260) Quando o Daniel disser 'pode escolher', o GM escolhe os marcos; para o Dante, o mais forte dentro da TR0006 (T000218: Chuva do Rei, Passo Sem Rastro, Vene sobre o Sangue). Mila também treina espada.
 - Poder Quincy só isolado (névoa ou barreira) e só para gente leal; desculpa padrão "foi o treino".
 - TR0004 inviolável: Dante poligâmico, nunca há ciúme entre as mulheres dele.
 

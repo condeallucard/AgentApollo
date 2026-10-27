@@ -90,6 +90,17 @@
         "pendentes": 0,
         "hours_at": 80
       }
+    },
+    "espada": {
+      "hours": 84,
+      "target_rank": "santo",
+      "tutor": "pc_dante",
+      "clock": {
+        "progress": 43,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 80
+      }
     }
   },
   "inventory": {

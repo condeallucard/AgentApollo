@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000216-217: treinamento compensatório do lacre verde (ordem do Daniel t259) aplicado e semanas roladas. Dante tem 3 marcos pendentes (terra, vento, barreira): Daniel escolhe; cada um vira +1 atributo ou técnica ligada ao Fragmento ou ao Quincy de Yhwach (TR0006); gastar com inc training.<arte>.clock.pendentes -1 no mesmo turno. Menu aberto no coliseu de Ars (T000214): 1 ler e apostar no 2º duelo com 15 pratas; 2 só ler os duelos; 3 falar com o desafiante; 4 arauto e bolsa da arena; 5 🚪 bulevares; 6 outra. Pendentes: iniciativas fora de cena (anciao_velho, clara, leon); cartas chegam no dia 45.
-- **Escrito em:** 2026-10-27 18:29 UTC
+- **Próximo passo:** T000220: Dante ganhou três apostas seguidas no coliseu de Ars e tem 50 pratas e 62 cobres. Menu aberto: 1 portão sul, falar com o desafiante pequeno; 2 responder ao homem da banca, que perguntou o nome do Dante; 3 procurar a favorita do último duelo; 4 arauto e bolsa dos duelos; 5 🚪 sair para os bulevares; 6 outra. Marcos do Dante gastos no T000218. Mila espada 43/50. Pendentes: iniciativas fora de cena (anciao_velho, clara, leon); cartas chegam no dia 45.
+- **Escrito em:** 2026-10-27 18:36 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

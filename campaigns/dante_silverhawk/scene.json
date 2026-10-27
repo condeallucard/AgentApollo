@@ -6,26 +6,26 @@
     "npc_edric",
     "npc_bastien"
   ],
-  "situation": "Fim da manhã do dia 39, coliseu de Ars: Dante perdeu 20 pratas no favorito do primeiro duelo (o melhor espadachim escorregou na areia molhada); restam 15 pratas; o desafiante pequeno ficou olhando para Dante; o arauto anuncia o segundo duelo pago",
+  "situation": "Fim da manhã do dia 39, coliseu de Ars: Dante apostou tudo três vezes no melhor espadachim pela leitura e ganhou as três; saiu com 50 pratas e 62 cobres (entrou com 35). O homem da banca perguntou o nome dele; o desafiante pequeno do primeiro duelo espera no portão sul; a favorita do último duelo olhou duas vezes para a fileira do Dante. Os duelos pagos da manhã acabaram.",
   "recent": [
-    "Na primeira hora do dia 39, na Câmara da Coroa, Dante pede como herdeiro que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio; a Coroa concede e a casa ganha assento na Câmara; Edric recebe a glória do filho",
-    "Manhã do dia 39 em Ars: Dante e Edric escrevem as cartas ao Solar (Greta, Hugo) e aos Goldhart (Clara); Bastien pede um lugar na casa e Edric o toma como escrivão do feudo novo; depois, no coliseu, Dante lê os duelistas da manhã e o primeiro duelo antes de apostar",
     "Dante confere a leitura do primeiro duelo antes de apostar (consistente: o favorito é o melhor), aposta 20 pratas no favorito e perde: o desafiante leva o duelo por três toques",
     "Retcon: compensação única do arco do lacre verde, treino que a prosa mostrou e o GM não gravou",
-    "Retcon: treinamento compensatório do arco do lacre verde (dias 10 a 38) para o Dante e os Quincy da casa, por erro do GM que travou o treino; 3 h por dia por arte, como no treino fora de cena, menos o que o arco já gravou"
+    "Retcon: treinamento compensatório do arco do lacre verde (dias 10 a 38) para o Dante e os Quincy da casa, por erro do GM que travou o treino; 3 h por dia por arte, como no treino fora de cena, menos o que o arco já gravou",
+    "Retcon: treino compensatório de espada da Mila (28 dias x 3 h) e gasto dos três marcos pendentes do Dante em técnicas do Rei Quincy (TR0006), escolhidas pelo GM a pedido do Daniel",
+    "Dante segue apostando tudo no que a leitura disser, até perder tudo ou passar das 35 pratas com que entrou"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Ler o par do segundo duelo e apostar o que a leitura disser, com as 15 pratas que restam",
-      "Não apostar mais e só ler os duelos seguintes, para medir os melhores espadachins da capital",
-      "Descer ao portão sul e falar com o desafiante pequeno, que ficou olhando para Dante",
-      "Descer à mureta e perguntar ao arauto como se entra na arena pela bolsa dos duelos",
-      "🚪 Sair do coliseu com Edric e Bastien e descer aos bulevares de Ars"
+      "Guardar as 50 pratas e descer ao portão sul para falar com o desafiante pequeno, que ainda espera ali",
+      "Descer à mureta e responder ao homem da banca, que perguntou o nome do Dante",
+      "Procurar a favorita do último duelo, que olhou duas vezes para a fileira do casaco branco",
+      "Perguntar ao arauto como se entra na arena pela bolsa dos duelos",
+      "🚪 Sair do coliseu com Edric e Bastien e descer aos bulevares de Ars com o ganho"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000214"
+    "served_turn": "T000220"
   },
   "pending_question": null,
-  "updated_turn": "T000217"
+  "updated_turn": "T000220"
 }

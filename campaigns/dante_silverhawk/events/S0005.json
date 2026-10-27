@@ -5382,6 +5382,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aposta tudo três vezes no favorito, que a leitura dele aponta como melhor espadachim (oráculos NÃO), e ganha os três duelos pagos que faltavam na manhã: 15 → 50 pratas e 62 cobres; o homem da banca pergunta o nome dele",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000291",
+      "turn": "T000220",
+      "day": 162038,
+      "minute": 750,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
