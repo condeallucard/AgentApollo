@@ -12,7 +12,7 @@ Protocolo: `gm/patron.md` (SM XI-3). Dados: `campaign.json#config.patron`.
 2. **Presença** é vinculante (tabela de `gm/patron.md`): nem mudo, nem
    onipresente. A **forma** é a régua 🌌 do `turn new`:
    `presente` tem corpo e lugar na cena e responde de onde está, nunca só
-   voz na cabeça (isso é `ativo`).
+   voz na cabeça (isso é `ativo`); fala por gatilho e não fecha a cena.
 3. **Bênção pedida** = cena de vínculo: pequena com naturalidade; grande →
    conceder, negociar (investidor: a agenda dele, em cena) ou "ainda não"
    com razão verdadeira. **Nunca** vira side quest obrigatória.

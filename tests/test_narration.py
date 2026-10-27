@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import unittest
 
 from support import PC, SandboxCase, character, create, op
@@ -36,6 +37,21 @@ class NarrationAuditTest(SandboxCase):
     def test_good_narration_passes(self):
         checks = self.audit(narrative=GOOD, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])
         self.assertTrue(all(checks.values()), checks)
+
+    def test_patron_closing_every_scene_is_flagged(self):
+        """Leva 45 (2026-10-27, decisão do autor): o patrono 'presente' fechava a cena com tirada em 25 de 28 turnos da
+        klein (Grok, 7 de 29): presença virou fala por turno. Corpo sim, fala por gatilho; o fecho é do mundo ou do PC.
+        Aviso quando ele está nos últimos parágrafos em 3 dos 5 turnos de jogo (rules/origins.json#patron.closing)."""
+        meta = self.c.path("campaign.json")
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["patron"] = {"id": "npc_davi", "name": "Davi, o Vazio", "presence": "presente"}
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        prose = GOOD.split("\n\n" + MENU_TXT)[0]
+        closing = prose + "\n\nNo alto da cerca, Davi ri baixo. — Rastro de bêbado.\n\n" + MENU_TXT
+        mute = "Davi, sentado na cerca, balança um pé.\n\n" + GOOD  # presente no meio da cena, sem fechar
+        seen = [self.audit(narrative=n, player_input="sigo o rastro", mentions=[PC, "npc_bruno", "npc_davi"]).get("PATRON_CLOSING")
+                for n in (closing, closing, mute, closing, closing)]
+        self.assertEqual(seen, [True, True, None, False, False])  # 3 de 5 fecha; a cena com ele mudo não conta nem avisa
 
     def test_earth_is_the_planet_not_the_discipline_nor_the_soil(self):
         """Achado klein_caelwyn T000055: NO_EARTH acusou 'Terra' na linha ⚙️ ('rank terra=santo', com travessão).

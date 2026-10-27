@@ -460,7 +460,7 @@
         "source": "rpg_adaptation: o SM XI-3 dá o quanto o patrono aparece (dial 1) e permite aparição material (dial 3), mas não a forma de cada nível; régua de mesa pedida pelo jogador (achado klein_caelwyn T000081/T000089: o patrono 'presente' virou voz dentro da cabeça, que é a forma do 'ativo')",
         "distante": "fora de cena: só marco e quase-morte o trazem; no resto, sinal mudo (um reflexo, um cheiro, uma moeda que cai do lado certo)",
         "ativo": "voz e sonho, sem corpo em cena: fala de dentro, comenta sem ser chamado nos momentos relevantes",
-        "presente": "com corpo e lugar na cena (sentado, encostado, de pé num canto), sempre fazendo alguma coisa, visível só ao PC (patron.visibility); comenta sem ser chamado e, invocado (também em pensamento), responde do lugar onde está; o sinal de intervenção (um som que some) acompanha a aparição, não a substitui; nunca só voz dentro da cabeça, que é o 'ativo'"
+        "presente": "com corpo e lugar na cena (sentado, encostado, de pé num canto), visível só ao PC (patron.visibility), quase sempre fazendo uma coisa pequena e muda, do jeito dele; fala por gatilho, não por turno: o momento toca o domínio, a agenda ou a personalidade dele, o PC fala com ele (também em pensamento; responde de onde está) ou há algo sério em jogo (perigo, decisão grande, marco, bênção). Fora disso fica calado, e calado ainda é presente. Nunca fecha a cena com tirada: o fecho é do mundo ou da decisão do PC (patron.closing). O sinal de intervenção (um som que some) acompanha a aparição, não a substitui; nunca só voz dentro da cabeça, que é o 'ativo'"
       },
       "counterpart": {
         "graca_livre": "dá porque quer (pai, torcedor, devedor); sem fatura — escolha legítima",
@@ -502,6 +502,14 @@
       "ativo": 15,
       "presente": 8,
       "source": "rpg_interpretation: o SM proíbe patrono ativo/presente mudo 'por arcos' (XI-3, M4); o engine avisa depois de N turnos de cena sem aparição"
+    },
+    "closing": {
+      "source": "rpg_adaptation, decisão do autor (2026-10-27, leva 45): 'ou o patrono fica longe demais, ou perto demais'. O dial juntava estar em cena e falar em cena; medido nos últimos 40 turnos, o patrono nos 2–3 últimos parágrafos em 25 de 28 turnos de jogo da klein (e o NPC que mais decide, 25 de 78) e 7 de 29 da dante. Régua: os companheiros de Baldur's Gate 3, sempre junto e comentando só o que toca os valores ou o assunto deles",
+      "presences": ["ativo", "presente"],
+      "window": 5,
+      "limit": 3,
+      "paragraphs": 2,
+      "rule": "PATRON_CLOSING (auditoria da narração, no turn add e no engine narration): o nome do patrono num dos 'paragraphs' últimos parágrafos de prosa em 'limit' dos 'window' turnos de jogo até este. Presença calada no meio da cena não conta. Aviso, não recusa"
     }
   },
   "existing_character_paths": {
