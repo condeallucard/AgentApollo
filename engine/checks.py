@@ -53,10 +53,12 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
     return max(ranks, key=u.rank_index) if ranks else None
 
 
-def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None) -> None:
+def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None, rolls: bool) -> None:
     """Teste social do PC (CD social): quem pede o dado é o jogador, pela etiqueta que escolheu no menu, ou alguém que
     resiste (--vs). Sem um nem outro não há teste: a régua decide (gm/dice_and_oracle.md, "Quando NÃO rolar"). Com
-    etiqueta escolhida, a perícia é a da etiqueta (achado klein_caelwyn T000093: Intimidação contra um pedido respeitoso)."""
+    etiqueta escolhida, a perícia é a da etiqueta (achado klein_caelwyn T000093: Intimidação contra um pedido respeitoso).
+    ``rolls``: o feito casual não rola e passa, com o 📐 do tamanho (achado do Grok Bot, dante T000205: o CAR 24 contra um
+    criado saía como erro, e o GM narrava abaixo de 'com sobra')."""
     from .apply import turn_rel
 
     said = R.fold((c.load(turn_rel(c, turn), {}) if turn else {}).get("player_input") or "")
@@ -66,9 +68,9 @@ def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: 
     if chosen and skill not in chosen:
         raise EngineError("SKILL_NOT_CHOSEN", f"o jogador escolheu {', '.join(table[s]['name'] for s in chosen)}: role essa perícia "
                                               f"(--skill {chosen[0]}), não outra; a perícia segue a intenção de quem age")
-    if not chosen and not vs and not any(f"· {R.fold(attr)}" in t for t in tags):
+    if rolls and not chosen and not vs and not any(f"· {R.fold(attr)}" in t for t in tags):
         raise EngineError("CHECK_UNASKED", "teste social do PC que o jogador não escolheu e que ninguém resiste: sem oposição não há "
-                                           "teste, a régua decide o impacto (narre no piso). Se alguém resiste, declare --vs <quem>; "
+                                           "teste, a régua decide o impacto (narre a faixa dele, nunca abaixo). Se alguém resiste, declare --vs <quem>; "
                                            "se há risco real, ofereça a etiqueta no menu e deixe o jogador escolher "
                                            "(gm/dice_and_oracle.md, 'Quando NÃO rolar')")
 
@@ -302,6 +304,12 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         raise EngineError("DC_WRONG_FORM", f"{entry['name']} sempre tem alguém do outro lado: a CD é a passiva de quem resiste, "
                                            f"--dc vs:<id> (ficha) ou vs:<categoria> ({cats}); grupo: vs:a,b,comum (a maior). A ameaça "
                                            f"mede monstro, não quem olha (SM §35; rules/checks.json#forms; achado klein_caelwyn T000146)")
+    casual_gap = int((u.rules("attributes").get("task_bands") or {}).get("casual_if_gap_at_least", 2))
+    if (spec[0].isdigit() or spec[0] == "fixed") and R.band_index(u, value) >= casual_gap:
+        # achado do Grok Bot, dante T000204: CON 24 com --dc 12 rolou, e o feito casual nem foi medido (klein T000125, o outro)
+        raise EngineError("DC_HAND_CASUAL", f"{attr} {value} pode fazer isto sem esforço (feito casual, SM §6), e a CD à mão não diz "
+                                            f"a faixa da tarefa: --dc mundo:<rank> (ninguém resiste), social:<categoria>, vs:<quem> "
+                                            f"ou passive:<quem>:<ATR> (rules/attributes.json#task_bands)")
     task_band = None
     if spec[0] == "vs":
         (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn), False
@@ -312,9 +320,6 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if manual_dc and skill and entry.get("hidden_dc"):  # achado klein_caelwyn T000125: CD 18 à mão contra a passiva 13 da autora
         dc_note += f" · se alguém escondeu, a CD é a passiva dele: --dc {entry['hidden_dc']} (rules/checks.json#skills)"
     is_pc = actor == c.meta.get("player_character")
-    if is_pc and (spec[0] == "social" or (spec[0] == "vs" and entry.get("social"))):
-        ids = [w for w in spec[-1].split(",") if spec[0] == "vs" and c.character(w.strip())]  # quem tem ficha resiste de fato
-        _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None))
 
     prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if domain_note:
@@ -360,6 +365,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             scale, gap, why = "auto_success", R.band_index(u, value) - tb, "faixas acima"
             prov.append(f"faixa: {attr} {value} ({names[R.band_index(u, value)]}) vs tarefa '{names[tb]}' → {gap} faixas acima: "
                         f"feito casual, sem dado (SM §6; rules/attributes.json#task_bands)")
+
+    if is_pc and (spec[0] == "social" or (spec[0] == "vs" and entry.get("social"))):
+        ids = [w for w in spec[-1].split(",") if spec[0] == "vs" and c.character(w.strip())]  # quem tem ficha resiste de fato
+        _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None), rolls=scale != "auto_success")
 
     total_mod = mod + int(rank_bonus) + trade_bonus + int(bonus)
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus),
@@ -418,7 +427,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                               tecnica_alvo=tecnica_alvo, spell_rank=rank)
             record["defended"] = defense["defended"]
     band, impact = R.attribute_band(u, value)
-    scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar no piso)"
+    scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar a faixa, nunca abaixo)"
     if attr == "AGI" and R.speed(u, ch):
         scale_line += f" · {R.speed(u, ch)}"
     out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}

@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40, 41 e 42
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40, 41, 42 e 43
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em três levas (40, 41 e 42). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em quatro levas (40, 41, 42 e 43). Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - ROLLS_UNSHOWN: turno de jogo com rolagem ou oráculo cuja linha 🎲/🔮 com o total não está na narração não sela. O
@@ -44,6 +44,19 @@ O QUE ENTROU (leva 42; só avisos, nada trava):
 - O lance "avanço" da iniciativa cita o objetivo parado há mais tempo (não mais a 1ª intenção). Ordem ou pedido do Klein
   que um NPC aceita vira objetivo (op append agent_state/<npc> goals), não intenção.
 - event_amend aceita "field": "actors"|"witnesses" (a lista que fica). --initiative e --consent são sinais sem valor.
+
+O QUE ENTROU (leva 43):
+- DC_HAND_CASUAL (trava o check): CD à mão para quem tem o atributo 18+ esconde o feito casual; a CD vem da tabela
+  (--dc mundo:<rank>, social:<categoria>, vs:<quem> ou passive:<quem>:<ATR>).
+- Feito casual = no mínimo "com sobra" (2 faixas) ou "escala" (3+), nunca limpo nem raspando. O check social do Klein
+  sem etiqueta contra quem está 2+ faixas abaixo não dá mais CHECK_UNASKED: sai sem dado, com o 📐 e o ✨.
+- 📇 no turn new: quem o jogador cita (na fala ou na opção do menu) e não está na cena nem no lugar dela, com onde está,
+  o que quer e o último K sobre o Klein.
+- AMEND_KNOWLEDGE: a errata de um turno avisa o K que ainda diz o que ela tirou; retire com
+  set knowledge_changes '{"holder": "…", "retract": "K…", "reason": "retcon:<motivo>"}' --append.
+- /salvar agora grava o cursor (python3 -m engine retomar --mode jogo --campaign klein_caelwyn --next "…"), e o retomar
+  avisa quando o cursor é mais velho que o último turno. O desta mesa é de 22/10 e diz "abrir a S0009": a S0009 já está
+  aberta; grave o cursor no próximo /salvar.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

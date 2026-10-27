@@ -869,3 +869,53 @@ class GrokT174T195Test(SandboxCase):
         led = next(e for rel in self.reopen().listdir("events") for e in self.c.load(rel)["events"] if e.get("id") == eid)
         self.assertEqual(led["actors"], [PC, "npc_bruno"])
         self.assertEqual(led["amended"][0]["old"], [PC, "npc_bruno", "npc_carla"])
+
+
+class GrokT200T202Test(SandboxCase):
+    """Achados do Grok Bot (dante_silverhawk T000200–T000202 e a pesquisa externa do Chief; registro em
+    docs/research/grokbot_dante_t200_t205.md). Decisões do autor (2026-10-27, pop-up): pack estreito de quem o jogador
+    cita fora da cena; o 'evitar' e o aviso de termo novo ficam de fora (mediram mal)."""
+
+    def warns(self, res, code):
+        return [w["message"] for w in res["warnings"] if w["code"] == code]
+
+    def test_errata_points_to_knowledge_that_still_says_it(self):
+        """T000201: a errata trocou o 'frio' da narração do T000200, e o K1539 da Greta e o K1214 do Hugo seguiram 'frio'."""
+        know = lambda b: [{"holder": "npc_bruno", "item": {"belief": b, "about": [PC], "source": "witnessed",  # noqa: E731
+                                                           "confidence": "high"}}]
+        res = self.play(narrative="Bruno sente um fio frio até Ana.", knowledge_changes=know("sinto um fio frio até Ana"))
+        tid, kid = res["turn"], res["assigned"]["knowledge"][0]
+        self.play(knowledge_changes=know("o poço da vila é frio"))  # outro turno: a errata não fala dele
+        fix = {"turn": tid, "field": "narrative", "old": "um fio frio", "new": "um astro aceso", "reason": "retcon:imagem do Rei"}
+        retcon = dict(intent={"type": "meta.retcon"}, resolution="errata", event_amend=[fix])
+        msg = self.warns(self.play(**retcon), "AMEND_KNOWLEDGE")
+        self.assertEqual(len(msg), 1)
+        self.assertIn(f"{kid} npc_bruno «frio»", msg[0])
+        self.assertEqual(msg[0].count(" npc_bruno «"), 1)
+        fix2 = dict(fix, old="um astro aceso", new="uma estrela contida")  # o mesmo retcon já retira o K: cala
+        out = [{"holder": "npc_bruno", "retract": kid, "reason": "retcon:imagem do Rei"}]
+        self.assertEqual(self.warns(self.play(**dict(retcon, event_amend=[fix2], knowledge_changes=out)), "AMEND_KNOWLEDGE"), [])
+
+    def test_turn_new_brings_who_the_player_names_from_outside_the_scene(self):
+        """Pesquisa do Grok Bot (A1, World Info do SillyTavern): 'avisar Konrad', 'escrever a Lorenz' (klein T000197–T000198)
+        citam quem não está na cena, e nada dele chegava ao GM até ele buscar à mão."""
+        from engine.memory import cited_lines
+
+        know = [{"holder": "npc_davi", "item": {"belief": "Ana prometeu voltar a Ars", "about": [PC], "source": "told", "via": PC,
+                                               "confidence": "high"}}]
+        menu = ["Ficar na praça", "Escrever a Davi", "c", "d", "e"]
+        self.play(knowledge_changes=know, narrative="A praça.\n\n" + "\n".join(f"{i}. {o}" for i, o in enumerate(menu + ["Outra ação (descreva)"], 1)),
+                  menu={"options": menu})
+        c = self.reopen()
+        lines = cited_lines(c, "Mando um recado a Davi e conto a Bruno")
+        self.assertEqual(len(lines), 2, lines)  # Bruno está na cena: o 🫂 já o traz
+        self.assertIn("Davi (npc_davi) · em ", lines[1])
+        self.assertIn("lembra do PC: K", lines[1])
+        self.assertIn("Ana prometeu voltar a Ars", lines[1])
+        self.assertEqual(cited_lines(c, "2"), lines[:1] + [lines[1]])  # a opção do menu pelo número
+        self.assertEqual(cited_lines(c, "1"), [])
+        self.assertEqual(cited_lines(c, "olho a davina"), [])  # minúscula não é nome
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(c.root), "--input", "Mando um recado a Davi"])
+        self.assertIn("📇 Citados pelo jogador, fora da cena", buf.getvalue())

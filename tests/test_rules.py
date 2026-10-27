@@ -18,6 +18,7 @@ import unittest
 from support import PC, SandboxCase, op
 
 from engine import checks, cli
+from engine import turns as turns_mod
 from engine.apply import apply_turn
 from engine import dice as dice_mod
 from engine import rules as R
@@ -530,6 +531,35 @@ class WhoResistsTest(SandboxCase):
             checks.run_check(self.c, *a, **kw)
         return ctx.exception.code
 
+    def superhuman(self, attr: str) -> None:
+        feats = ["fala e a sala inteira escuta", "um olhar basta"]
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", f"stats.attributes.{attr}", 24),
+                                 op("rules", "set", f"entities/characters/{PC}.json", f"stats.casual_feats.{attr}", feats)])
+
+    def test_casual_social_feat_is_not_an_unasked_roll(self):
+        """Achado do Grok Bot (dante T000205; o autor no t236): CAR 24 contra um criado comum, sem etiqueta, dava CHECK_UNASKED,
+        sem 📐 nem ✨, e o GM narrou no mínimo. O feito casual não rola: passa, e o tamanho é o do 📐 (3 faixas = escala)."""
+        ask = dict(player_input="Usar o CAR para fazê-lo contar por que o mestre tem medo")
+        free = self.propose(**ask)
+        self.assertEqual(self.code(PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")
+        turns_mod.discard_turn(self.c, free)
+        self.superhuman("CAR")
+        free = self.propose(self.reopen(), **ask)
+        res = checks.run_check(self.c, PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10))
+        self.assertEqual((res["roll"]["degree"], res["roll"]["dice"]), ("auto_success", []))
+        self.assertIn("📐 escala", res["band"])
+        self.assertIn("✨ feito casual da ficha: fala e a sala inteira escuta", res["casual"])
+        self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")  # 1 faixa: rolaria
+
+    def test_hand_dc_hides_the_casual_feat(self):
+        """Achado do Grok Bot (dante T000204): CON 24 com --dc 12 rolou (26, com sobra), e o feito casual nem foi medido;
+        no histórico, 2 casos assim (klein T000125, dante T000204), os dois com a faixa da tabela à mão."""
+        self.superhuman("CON")
+        self.reopen()
+        self.assertEqual(self.code(PC, "CON", "12"), "DC_HAND_CASUAL")
+        self.assertEqual(checks.run_check(self.c, PC, "CON", "mundo:F", rng=scripted(10))["roll"]["degree"], "auto_success")
+        checks.run_check(self.c, "npc_bruno", "FOR", "12", rng=scripted(10))  # FOR 14: a CD à mão segue valendo
+
     def test_person_skill_refuses_the_threat_table_and_hand_dc(self):
         for dc in ("threat:B", "mundo:B", "18"):
             self.assertEqual(self.code(PC, None, dc, skill="furtividade"), "DC_WRONG_FORM", dc)
@@ -809,7 +839,7 @@ class SkillCheckTest(SandboxCase):
         self.assertIn("10× (≈ 70 m/s) (AGI 18, +2 faixa por Ao)", R.speed(self.u, ao))  # vale o maior; somados dariam 50×
         self.assertIn("fenômeno", R.speed(self.u, character("npc_x", attrs={"AGI": 45})))
         self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "stats.attributes.AGI", 22)])
-        self.assertIn("deslocamento 3×", checks.run_check(self.reopen(), PC, "AGI", "15", rng=scripted(10))["scale"])
+        self.assertIn("deslocamento 3×", checks.run_check(self.reopen(), PC, "AGI", "mundo:A", rng=scripted(10))["scale"])
         self.assertTrue(any("deslocamento 3×" in line for line in R.scale_ruler(self.u, self.char())))
         from engine import memory
 

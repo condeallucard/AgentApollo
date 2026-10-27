@@ -11,13 +11,13 @@ Protocolo completo: `gm/save_and_resume.md`.
 ```bash
 python3 -m engine validate <c>
 python3 -m engine narration <c> --last <turnos da sessão>   # medir a narração (gm/narration_review.md)
+python3 -m engine retomar --mode jogo --campaign <c> --next "<onde parou>"   # cursor sem fechar a sessão
 ```
 O estado já está em disco a cada `apply`, mas o git só guarda o que é
 commitado. Feche com o commit **de campanha**, separado de desenvolvimento:
 ```bash
-git add -A campaigns/<c> $(git ls-files --deleted -- RETOMAR.md) && git commit -m "campanha <c>: até T<n>"
+git add -A campaigns/<c> && git commit -m "campanha <c>: até T<n>"
 ```
-O `$(…)` leva a remoção do cursor antigo da raiz.
 
 ## `/sair`
 1. Aplique ou descarte turnos `proposed`.
