@@ -13,6 +13,26 @@
 
 ## Abertos
 
+### 2026-10-27 · Leva 45 × regras antigas: três atritos (dante_silverhawk, após T000209)
+
+Contexto: o Daniel pediu que eu levasse ao Claude os pontos em que a leva 45 (patrono presente e mudo, reação com estímulo) bate de frente com regras que já existiam. Tudo foi lido no código depois do merge c17a7e6.
+
+**1. PATRON_STINGY × "Aden fala só por gatilho"**
+- Problema: com `presence: presente`, o Aden está em toda cena. O `_patron_owes` (`engine/apply.py` ~2151) dispara sempre que o patrono aparece e o gap passa do limiar, mesmo quando ele está calado, e aí recusa o apply sem uma bênção. Ou seja: a cada N turnos o motor obriga uma bênção numa cena qualquer. Na prática, eu narrava a bênção com fala, que é o jeito fácil de mostrar quem deu o quê. Isso gerou tirada do patrono no fim da cena (T000209 é exemplo: a bênção veio com duas falas do Aden perto do fecho).
+- Por quê importa: a leva 45 diz que o Aden fala por gatilho e nunca fecha a cena, mas o STINGY cria um "gatilho artificial" a cada N turnos, sem que o momento toque o domínio dele.
+- Recomendação: (a) escrever em `origins.json#patron.unasked_offer` e no `narration.md` §5 que a bênção pequena sem pedido é, por padrão, **muda** (um gesto, um toque, um efeito que o Dante percebe), com o 🌌 no ⚙️; fala só se houver gatilho da leva 45. (b) O PATRON_STINGY passa a sugerir no texto do erro: "bênção muda, num gesto; fala só por gatilho". (c) Opcional: o PATRON_CLOSING conta como reincidente quando o parágrafo com o evento de bênção é um dos 2 últimos — a bênção vai para o meio da cena.
+
+**2. "Calado conta como aparição": o motor conta?**
+- O que achei: `last_appearance_turn` (`engine/apply.py` ~2178-2192) conta quem está em `mentions`, nos actors/witnesses de evento ou em `npc_decisions` com a pessoa presente. Presença muda só conta se eu lembrar de pôr o Aden em `set mentions`. `scene.present` sozinho não conta.
+- Por quê importa: se eu esquecer, o PATRON_SILENT acusa silêncio e me empurra a fazer o Aden agir ou falar, o contrário do que a leva 45 pede.
+- Recomendação: o patrono com `presence: presente` que esteja em `scene.present` no fim do turno conta como aparição automaticamente (ou o `turn new` lembra no 🫂: "Aden em cena: entra em mentions, mudo serve").
+
+**3. Feito casual "com sobra / escala" × reação com estímulo**
+- Problema: a regra do feito casual (CAR 24 contra criado = 3 faixas, "escala") me obriga a mostrar impacto maior que um sucesso limpo. Sem orientação de *onde* pôr esse impacto, eu o pus no mundo físico: "o chão do pátio ficou mais firme" (T000205), "o vento mudou de lado" (T000208). São exatamente os gestos sem estímulo que a leva 45 corta.
+- Por quê importa: as duas regras, lidas juntas, se contradizem: uma pede impacto visível, a outra proíbe reação sem estímulo, e o GM resolve inventando efeito ambiente.
+- Recomendação: escrever junto da regra do feito casual (`rules/attributes.json#casual_feats` e o texto do 📐/✨ que o `check` imprime) que o impacto aparece **no cálculo e no ato de quem assiste**, dentro do que a pessoa já fazia: o criado entrega a carta e o nome porque fez a conta (T000208, Teo), a reverência funda demais para terceiro filho (T000204). Atributo físico pode mexer no mundo físico (FOR quebra, DES alcança); CAR e presença mexem em gente, nunca em vento, chão ou luz.
+
+
 ## Resolvidos
 
 - 2026-10-27 · dante_silverhawk T000001–T000208 · **GRANDE · arco do GM inflado: resolvido** (Claude, leva 44, main
