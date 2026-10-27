@@ -7,8 +7,13 @@ python3 -m unittest discover -s tests -v
 Só biblioteca padrão. Cada teste roda numa cópia temporária do workspace
 (`RPG_ROOT`, ver `support.py`): o jogo real nunca é tocado. O mundo de teste
 é criado pelo mesmo caminho do jogo — um turno `creation.setup` aplicado
-pelo engine —, então os testes exercitam o protocolo de verdade. Cada
-checagem tem o caso que reprova e o caso que passa.
+pelo engine —, uma vez por processo; cada teste copia o mundo pronto e mexe
+só na própria cópia. Cada checagem tem o caso que reprova e o caso que passa.
+
+Os sandboxes ficam em `<TEMP>/rpg-testes` (no Windows,
+`%LOCALAPPDATA%\Temp\rpg-testes`). Fora da exceção do antivírus, cada
+arquivo novo é examinado e a suíte fica várias vezes mais lenta; exclua só
+essa pasta, nunca o `%TEMP%` inteiro.
 
 | Requisito | Arquivo | O que é conferido |
 |---|---|---|

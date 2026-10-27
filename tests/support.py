@@ -3,12 +3,13 @@
 Cada teste roda numa cópia temporária de ``universes/``, ``agents/`` e
 ``campaigns/_template`` apontada por ``RPG_ROOT``: o workspace real nunca é
 tocado (lição L-18 do narutorpg). O mundo de teste é criado pelo MESMO
-caminho do jogo — um turno ``creation.setup`` aplicado pelo engine —, então
-cada teste exercita o protocolo de verdade, não um atalho.
+caminho do jogo — um turno ``creation.setup`` aplicado pelo engine —, uma vez
+por processo; cada teste copia o mundo pronto e mexe só na própria cópia.
 """
 
 from __future__ import annotations
 
+import atexit
 import copy
 import hashlib
 import json
@@ -33,6 +34,9 @@ from engine.universe import clear_cache, get_universe  # noqa: E402
 CID = "teste"
 PC = "pc_ana"
 START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
+# pasta só dos sandboxes: no Windows, excluí-la do antivírus corta o exame de cada arquivo novo sem abrir o %TEMP% inteiro
+SANDBOXES = Path(tempfile.gettempdir()) / "rpg-testes"
+_GOLDEN: dict[bool, Path] = {}  # workspace pronto por processo, com e sem a campanha de teste
 
 
 # ---------------------------------------------------------------- fichas
@@ -168,33 +172,47 @@ def setup_fields() -> dict:
 
 # ---------------------------------------------------------------- sandbox
 class SandboxCase(unittest.TestCase):
-    """Cada teste ganha um workspace temporário (RPG_ROOT) e, por padrão, a campanha de teste."""
+    """Cada teste ganha um workspace temporário (RPG_ROOT), cópia do mundo pronto, e por padrão a campanha de teste."""
 
     with_campaign = True
     copy_demo = False
     strict_rolls = False  # o fixture narra "Ação de teste." antes de rolar: só o teste do ROLLS_UNSHOWN liga a recusa
 
     def setUp(self) -> None:
-        self._tmp = tempfile.mkdtemp(prefix="rpg-test-")
+        SANDBOXES.mkdir(exist_ok=True)
+        self._tmp = tempfile.mkdtemp(prefix="rpg-test-", dir=SANDBOXES)
         self.root = Path(self._tmp)
-        # source/ é matéria-prima do autor: o jogo nunca a carrega (AGENTS §16), e copiá-la era ~38% da cópia
-        shutil.copytree(REPO / "universes", self.root / "universes", ignore=shutil.ignore_patterns("source"))
-        shutil.copytree(REPO / "agents", self.root / "agents")
-        (self.root / "campaigns").mkdir()
-        shutil.copytree(REPO / "campaigns" / "_template", self.root / "campaigns" / "_template")
-        if self.copy_demo:
-            shutil.copytree(REPO / "campaigns" / "demo_roa", self.root / "campaigns" / "demo_roa")
         self._old_root = os.environ.get("RPG_ROOT")
-        os.environ["RPG_ROOT"] = str(self.root)
-        clear_cache()
         if not self.strict_rolls:
             patcher = mock.patch("engine.apply.unseen_rolls", return_value=[])
             patcher.start()
             self.addCleanup(patcher.stop)
+        shutil.copytree(self._golden(), self.root, dirs_exist_ok=True)
+        if self.copy_demo:
+            shutil.copytree(REPO / "campaigns" / "demo_roa", self.root / "campaigns" / "demo_roa")
+        os.environ["RPG_ROOT"] = str(self.root)
+        clear_cache()
         if self.with_campaign:
-            new_campaign(CID, pc=PC, title="Teste", pool_lines=50)
             self.c = Campaign.open(CID)
-            self.play(**setup_fields())
+
+    def _golden(self) -> Path:
+        """O workspace é montado UMA vez por processo e cada teste copia a pasta pronta: refazer cópia, campanha e turno
+        de criação a cada teste era ~450 ms de 600 testes (81% da suíte no Windows, 2026-10-27). Isolamento igual."""
+        if self.with_campaign not in _GOLDEN:
+            root = Path(tempfile.mkdtemp(prefix="rpg-golden-", dir=SANDBOXES))
+            atexit.register(shutil.rmtree, root, True)
+            # source/ é matéria-prima do autor: o jogo nunca a carrega (AGENTS §16), e copiá-la era ~38% da cópia
+            shutil.copytree(REPO / "universes", root / "universes", ignore=shutil.ignore_patterns("source"))
+            shutil.copytree(REPO / "agents", root / "agents")
+            (root / "campaigns").mkdir()
+            shutil.copytree(REPO / "campaigns" / "_template", root / "campaigns" / "_template")
+            if self.with_campaign:
+                os.environ["RPG_ROOT"] = str(root)
+                clear_cache()
+                new_campaign(CID, pc=PC, title="Teste", pool_lines=50)
+                self.play(Campaign.open(CID), **setup_fields())
+            _GOLDEN[self.with_campaign] = root
+        return _GOLDEN[self.with_campaign]
 
     def tearDown(self) -> None:
         if self._old_root is None:
