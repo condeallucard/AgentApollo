@@ -143,6 +143,49 @@ def place_lines(c: Campaign, cap: int = 8) -> list[str]:
     return out
 
 
+CAPITAL = re.compile(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}")
+
+
+def cited_lines(c: Campaign, text: str, cap: int = 3) -> list[str]:
+    """Quem o jogador cita (na fala ou na opção do menu que ele escolheu pelo número) e não está na cena: onde está, o que
+    quer e o que lembra do PC (decisão do autor, 2026-10-27; pesquisa do Grok Bot, World Info do SillyTavern). Medido: a fala
+    cita alguém fora da cena em 50 de 171 turnos de jogo da klein e 25 de 151 da dante. Nome com maiúscula; o que serve a
+    dois (sobrenome da casa) fica de fora, e quem está no lugar da cena já vem no 🏠. shortcut: só NPC por nome e apelido; lugar e facção quando fizer falta."""
+    from .knowledge import own_items
+
+    scene = c.load("scene.json", {})
+    opts = (scene.get("pending_menu") or {}).get("options") or []
+    m = re.match(r"\s*(?:op[çc][ãa]o\s*)?(\d)\b", text or "", re.I)
+    if m and 0 < int(m.group(1)) <= len(opts):
+        text = f"{text} {opts[int(m.group(1)) - 1]}"
+    owners: dict[str, set[str]] = {}
+    for cid, ch in c.characters().items():
+        p = ch.get("profile") or {}
+        for w in CAPITAL.findall(" ".join([str(p.get("name") or ""), *map(str, p.get("aliases") or [])])):
+            owners.setdefault(w, set()).add(cid)
+    patron = (c.meta.get("config") or {}).get("patron")
+    skip = set(scene.get("present") or []) | {patron.get("id") if isinstance(patron, dict) else None}
+    cited = [x for w in CAPITAL.findall(text or "") if len(owners.get(w, ())) == 1 for x in owners[w]]
+    cited = [x for x in dict.fromkeys(cited) if x not in skip and (c.character(x) or {}).get("kind") == "npc"
+             and (c.character(x) or {}).get("location") != scene.get("location")]  # quem está no lugar já vem no 🏠
+    pc, out = c.meta.get("player_character"), []
+    for cid in cited[:cap]:
+        ch = c.character(cid) or {}
+        wants, step = npc_wants(c.load(f"agent_state/{cid}.json", {}))
+        loc = (c.location(ch.get("location") or "") or {}).get("name") or ch.get("location") or "lugar não gravado"
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {'morto · ' if ch.get('status') == 'dead' else ''}"
+                f"em {loc} · quer: {'; '.join(wants) or step or 'nada gravado'}")
+        mem = [i for i in own_items(c, cid) if pc in (i.get("about") or [])]
+        if mem:
+            b = str(mem[-1].get("belief") or "")
+            line += f"\n      lembra do PC: {mem[-1].get('id')} {b[:140] + ('…' if len(b) > 140 else '')}"
+        out.append(line)
+    if out:
+        more = f" (+{len(cited) - cap})" if len(cited) > cap else ""
+        out.insert(0, f"📇 Citados pelo jogador, fora da cena{more} (onde estão, o que querem e lembram do PC; o resto no knows <id>):")
+    return out
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe
@@ -409,9 +452,26 @@ def cursor_path(mode: str, campaign: str | None = None) -> Path:
 def _read_cursor(path: Path, legacy: bool = False) -> dict:
     fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m)
     campaign = fields.get("Campanha", "—").strip()
-    return {"file": path.relative_to(repo_root()).as_posix(), "mode": fields.get("Modo", "?").strip(),
-            "campaign": None if campaign == "—" else campaign, "next": fields.get("Próximo passo", "").strip(),
-            "written": fields.get("Escrito em", "").strip(), "legacy": legacy}
+    x = {"file": path.relative_to(repo_root()).as_posix(), "mode": fields.get("Modo", "?").strip(),
+         "campaign": None if campaign == "—" else campaign, "next": fields.get("Próximo passo", "").strip(),
+         "written": fields.get("Escrito em", "").strip(), "legacy": legacy}
+    x["stale_after"] = _applied_after(x)
+    return x
+
+
+def _applied_after(x: dict) -> str | None:
+    """O último turno da mesa, se foi aplicado depois do cursor: o /salvar não regravava o cursor, e a klein ficou com
+    'abrir a S0009' e quatro turnos jogados depois (achado do Grok Bot, 2026-10-27). O recap vence o cursor."""
+    if not x["campaign"] or not x["written"]:
+        return None
+    root = campaigns_dir() / x["campaign"]
+    try:
+        tid = json.loads((root / "campaign.json").read_text(encoding="utf-8"))["current"]["turn"]
+        at = json.loads((root / "turns" / f"{tid}.json").read_text(encoding="utf-8")).get("applied_at")
+        written = datetime.strptime(x["written"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+        return tid if at and datetime.fromisoformat(at).replace(second=0, microsecond=0) > written else None
+    except (OSError, KeyError, TypeError, ValueError):  # cursor ou campanha à mão, sem o turno: nada a comparar
+        return None
 
 
 def list_cursors() -> list[dict]:
@@ -431,6 +491,9 @@ def cursors_text(cursors: list[dict]) -> str:
         old = " · antigo, da raiz (sai quando essa mesa fechar de novo)" if x["legacy"] else ""
         lines.append(f"- {x['mode']} · {x['campaign'] or 'dev'} · {x['written'] or 'sem data'} · {x['file']}{old}")
         lines.append(f"  próximo passo: {x['next'] or '—'}")
+        if x.get("stale_after"):
+            lines.append(f"  ⚠️ o {x['stale_after']} foi aplicado depois deste cursor: a cena e o menu vêm do recap, não do "
+                         f"próximo passo (o /salvar regrava o cursor)")
     return "\n".join(lines)
 
 

@@ -113,6 +113,16 @@
    disciplina). Registro em `dev/achados_feitos.md`. `dev/plano_montador_turno.md` saiu da árvore
    (`b85dd9d:dev/plano_montador_turno.md`). OOC do SESSÃO e recado ao Grok entregues ao autor no chat (perguntar
    se colou). Seguem esperando: j3 (T07) e os 3 achados dele, F6, os 9 atritos do replay da poda.
+19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
+   `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
+   recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
+   resolvidos. Abertos novos (~20, `dante_silverhawk` T000003–T000009): Suprema travada sem campo no esquema;
+   rumor sem peça no montador (`FAME_UNSOURCED`); estado editado à mão por falta de peça no montador; fio criado à
+   mão; `NAME_UNREGISTERED` em apelido de facção ("Cervos"), em "Dan" e em "Vossa (Senhoria)"; `NO_IDS` do
+   `narration` na linha ⚙️ em code span; tom grosseiro sem efeito no teste social; regra de cabeçalho; memória sem
+   emenda (M0003); `agent_state.plan` livre; iniciativa do mundo vivo sem teste; revisão de vínculo só lista; fala do
+   PC no menu (regra nova do jogador). **Próximo passo:** ler a lista inteira, agrupar (montador, nomes, narração,
+   memória/agente, social), e seguir o fluxo de sempre (micro e macro, pesquisa, decisões pelo pop-up em português).
 20. **Leva de 2026-10-18, tarde (feita, no `main`, `28b2b2a` e seguintes): os 19 achados do item 19**, com as decisões
    do autor pelo pop-up (registro em `dev/achados_feitos.md` e `docs/research/grokbot_dante_t3_t9.md`). O maior: **a
    resistência social contra ficha é 10 + mod do CAR (CON contra Enganação) + o treino do ofício**
@@ -452,16 +462,17 @@
    leva 41 ficou só a ajuda do `event`: rever com este segundo caso); (7) `event_amend` com `actors`/`witnesses`; (8) chegada que
    existe só no saber (`ARRIVAL_UNSCHEDULED`); (9) `npc --initiative false` recusado (flag sem valor na ajuda). **Próximo passo:**
    ler a lista inteira, medir cada um no histórico, e seguir o fluxo (micro e macro, pesquisa, decisões pelo pop-up, simulação).
-19. **Achados novos do Grok, chegados no fechamento (resolvidos no item 20):** `origin/mestre-grokbot` em
-   `7fa93f7` (`git diff 6aeeeb4 origin/mestre-grokbot -- dev/achados_grokbot.md`). O Grok juntou o `main`, aplicou o
-   recado (T000003 `meta.config`; T000005 com Água e Desintoxicação em Santo aceitas pelo jogador) e moveu os
-   resolvidos. Abertos novos (~20, `dante_silverhawk` T000003–T000009): Suprema travada sem campo no esquema;
-   rumor sem peça no montador (`FAME_UNSOURCED`); estado editado à mão por falta de peça no montador; fio criado à
-   mão; `NAME_UNREGISTERED` em apelido de facção ("Cervos"), em "Dan" e em "Vossa (Senhoria)"; `NO_IDS` do
-   `narration` na linha ⚙️ em code span; tom grosseiro sem efeito no teste social; regra de cabeçalho; memória sem
-   emenda (M0003); `agent_state.plan` livre; iniciativa do mundo vivo sem teste; revisão de vínculo só lista; fala do
-   PC no menu (regra nova do jogador). **Próximo passo:** ler a lista inteira, agrupar (montador, nomes, narração,
-   memória/agente, social), e seguir o fluxo de sempre (micro e macro, pesquisa, decisões pelo pop-up em português).
+43. **2026-10-27 (feito, no `main`): leva 43, os achados do Grok do T000200–T000205 e a pesquisa externa do Chief**
+   (`origin/mestre-grokbot` até `d536a60`; registro `docs/research/grokbot_dante_t200_t205.md`; simulação
+   `dev/playtest/leva43_sim.py`). O autor pediu pesquisa e crítica antes de aplicar. Decisões pelo pop-up: 📇 estreito no
+   `turn new` (até 3 NPCs citados fora da cena e do lugar), lista "evitar" e termo novo de fora, Wissen só saber (o
+   Auswählen só se o Dante quiser mostrar), `hosts/grokbot/` no branch do Grok. Pela medição: `AMEND_KNOWLEDGE` (o
+   `retract` já existia; pegou K1539, K1214, K1227, K1228 da dante), `/salvar` grava o cursor e o `retomar` avisa o cursor
+   velho (a klein estava assim), `DC_HAND_CASUAL` (CD à mão com atributo 18+), `CHECK_UNASKED` só quando ia rolar (o casual
+   sai com 📐 e ✨: o t236 do autor). O DEMIURGUS ganhou (a), (c) e (d) no branch do Grok. Regras 179 000/179 000 (o
+   `$(git ls-files --deleted -- RETOMAR.md)` da migração e o item "faixa inferior" duplicado saíram para caber). Recado ao
+   Grok em `dev/recado-grok-pendente.md` (DNA linha 48, retirar os 4 K, Wissen na TR0001); OOC da klein em
+   `dev/ooc-pendente.md` com a leva 43. Espera: recomendação 6, j3 (T07), F6, a aresta duplicada de `dev/achados.md`.
 
 ## 1. Estado
 

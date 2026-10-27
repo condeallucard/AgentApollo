@@ -8,6 +8,7 @@ sessão só abre/fecha por declaração (narutorpg 49-3).
 from __future__ import annotations
 
 import json
+import re
 import unittest
 
 from support import CID, PC, SandboxCase, op, snapshot
@@ -316,6 +317,21 @@ class SessionTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             memory.write_retomar("jogo", next_step="sem campanha")
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
+
+    def test_cursor_older_than_the_last_turn_warns(self):
+        """Achado do Grok Bot (2026-10-27): o /salvar não regravava o cursor, e a klein ficou com 'abrir a S0009' e quatro
+        turnos jogados depois (T000223–T000226). O retomar diz que o recap vence."""
+        path = self.root / "campaigns" / CID / "RETOMAR.md"
+        mine = lambda: next(x for x in memory.list_cursors() if x["campaign"] == CID)  # noqa: E731
+        memory.write_retomar("jogo", campaign=CID, next_step="voltar à praça")
+        self.assertIsNone(mine()["stale_after"])  # o turno do sandbox é de antes do cursor
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace(re.search(r"\*\*Escrito em:\*\* (.*)", text).group(1), "2026-01-01 00:00 UTC"), encoding="utf-8")
+        tid = self.play()["turn"]
+        self.assertEqual(mine()["stale_after"], tid)
+        self.assertIn(f"⚠️ o {tid} foi aplicado depois deste cursor", memory.cursors_text(memory.list_cursors()))
+        memory.write_retomar("jogo", campaign=CID, next_step="depois do turno")  # o /salvar regrava
+        self.assertIsNone(mine()["stale_after"])
 
     def test_turn_from_closed_session_is_refused(self):
         tid = self.propose()

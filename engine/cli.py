@@ -102,13 +102,15 @@ def cmd_turn_new(args) -> int:
     if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)
         text += (f"\n🎲 {streak} turnos de jogo seguidos sem dado, oráculo nem ⚖️: cena com resistência ou incerteza pede check "
                  f"(--vs quem resiste); o que a ficha passa sem dado mostra a ⚖️ do scale (rules/checks.json#roll_streak)")
-    from .memory import fixed_lines, npc_lines, place_lines
+    from .memory import cited_lines, fixed_lines, npc_lines, place_lines
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
     npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)
     text += "".join(f"\n{line}" for line in npcs)
     place = place_lines(c)  # quem vive no lugar e não está na cena (lugar vivo)
     text += "".join(f"\n{line}" for line in place)
+    cited = cited_lines(c, args.input or "")  # quem a fala do jogador traz de fora da cena
+    text += "".join(f"\n{line}" for line in cited)
     from .sm_rules import rewards_due
 
     due = rewards_due(c)
@@ -116,7 +118,7 @@ def cmd_turn_new(args) -> int:
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
-                             "npcs": npcs, "place": place, "rewards_due": due, "roll_streak": streak}, text)
+                             "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "roll_streak": streak}, text)
 
 
 def cmd_turn_add(args) -> int:

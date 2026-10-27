@@ -89,20 +89,20 @@ faixa, nem mais nem menos; a folga entrega mais do que a ficha já faz, nunca
 efeito novo. Vale no `check` e no `attack` (no golpe, também no dano:
 `combat.json#critical.by_band`).
 
-**Sem dado, a distância escolhe o tamanho:** 2 ranks acima = com sobra, 3+ =
-escala, com a régua do rank ("a sério"); atributo 2+ faixas acima da tarefa
-(`attributes.json#task_bands`) é **feito casual** — o ✨ traz as imagens de
-`stats.casual_feats` da ficha, e a prosa sai delas (SM §6: narrar no piso da
-faixa, nunca abaixo).
+**Sem dado, a distância escolhe o tamanho:** 2 ranks ou 2 faixas acima =
+**com sobra**, 3+ = **escala**, nunca limpo ou raspando. Atributo 2+ faixas
+acima da tarefa (`attributes.json#task_bands`) é **feito casual**: o ✨ traz
+as imagens de `stats.casual_feats`, e a prosa sai delas no tamanho do 📐 (SM
+§6), também no social sem pedido. CD à mão com atributo 18+:
+`DC_HAND_CASUAL`.
 
 ## Quando NÃO rolar
 
 - Não há resistência real nem custo relevante: sucesso limpo.
-- Escala (2+ ranks acima), contada pela **arte que age** contra o rank da
-  tarefa. Quest de guilda vale `guild_rank_to_rank` (C = Avançado, então
+- Escala (2+ ranks acima, pela **arte que age** contra o rank da tarefa;
+  ou 2+ faixas: feito casual). Quest de guilda vale `guild_rank_to_rank` (C = Avançado, então
   Santo fica só +1: rola com vantagem) e grava a arte em `resolved_by`
   (`QUEST_SCALE`).
-- Tarefa de faixa de atributo inferior (SM §6).
 - "A cena é importante" não é motivo para rolar nem para subir a CD.
 - **Teste social do PC** (CD `social:`) só se o jogador escolheu a etiqueta
   no menu ou se alguém resiste de fato (`--vs`); fora disso o `check`

@@ -1718,6 +1718,7 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
 
 
 TURN_AMEND = re.compile(r"^(?:narrative|npc_decisions\[(\d+)\]\.decision|events\[(\d+)\]\.summary)$")
+WORD4 = re.compile(r"[^\W\d_]{4,}")  # 4 letras: "frio"
 
 
 def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> None:
@@ -1753,6 +1754,21 @@ def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> No
         rep.error("AMEND_MENU", f"{where}: a errata não mexe no menu (decisão do autor, 2026-10-19: a escolha vale pelo número)")
         return
     holder[key] = text.replace(a["old"], a["new"], 1)
+    # o saber nascido no turno corrigido que ainda diz o que a errata tirou (achado do Grok Bot, dante T000201: o K1539 da Greta
+    # e o K1214 do Hugo seguiam "frio"). Medido na dante: 4 K velhos de verdade em 4 retcons com errata, 6 falsos num só.
+    words = lambda s: {w.lower() for w in WORD4.findall(s or "")}  # noqa: E731
+    gone = words(a["old"]) - words(holder[key])
+    out = {kc.get("retract") for kc in turn.get("knowledge_changes") or []}  # o que o mesmo retcon já retira
+    stale = []
+    for r in c.listdir("knowledge") if gone else []:
+        for i in c.load(r).get("items", []):
+            hit = gone & words(i.get("belief"))
+            if hit and not i.get("retracted") and i.get("id") not in out and (i.get("learned") or {}).get("turn") == a["turn"]:
+                stale.append(f"{i.get('id')} {r.rsplit('/', 1)[-1].removesuffix('.json')} «{' '.join(sorted(hit))}»")
+    if stale:
+        rep.warn("AMEND_KNOWLEDGE", f"{where}: o saber nascido em {a['turn']} ainda diz o que a errata tirou: {' · '.join(stale)}; "
+                                    f"se é o mesmo erro, retire (set knowledge_changes '{{\"holder\": \"…\", \"retract\": \"K…\", "
+                                    f"\"reason\": \"retcon:<motivo>\"}}' --append) e grave o certo com know")
     target.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": a["old"], "new": a["new"],
                                              "reason": a["reason"], "seal_was": target.get("seal")})
     if target.get("seal"):

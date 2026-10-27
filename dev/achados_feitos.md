@@ -4,6 +4,22 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-27 · Grok Bot, dante_silverhawk T000200–T000205 e a pesquisa externa do Chief (`origin/mestre-grokbot` até
+  `d536a60`) · **leva 43** (registro `docs/research/grokbot_dante_t200_t205.md`; simulação `dev/playtest/leva43_sim.py`).
+  - **Errata que não corrige o saber** (T000201): o `retract` já existia; o aviso `AMEND_KNOWLEDGE` lista o K vivo do
+    turno corrigido que ainda tem a palavra tirada (pegou K1539, K1214, K1227 e K1228); a peça de retirar está no
+    `turn add --help`. Sem `knowledge_amend`.
+  - **Pack de quem o jogador cita** (decisão do autor; pesquisa A1): 📇 no `turn new`, até 3 NPCs fora da cena e do lugar
+    (klein 43 e dante 15 turnos no histórico).
+  - **Cursor velho** (proposta de `hosts/`, item a): o `/salvar` grava o cursor; o `retomar` avisa ⚠️ quando o último
+    turno da mesa é posterior (a klein estava assim). O `$(git ls-files --deleted -- RETOMAR.md)` da migração saiu.
+  - **CD à mão esconde o casual** (T000204): `DC_HAND_CASUAL` com atributo 2+ faixas acima da gente comum (2 casos no
+    histórico, os dois certos). **Casual social sem etiqueta** (T000205; o autor no t236): o `CHECK_UNASKED` só recusa
+    quando ia rolar; o casual passa com o 📐 (com sobra ou escala) e o ✨.
+  - De fora, medidos: NPC fora da cena na narração (125 e 50 turnos), lista "evitar" (o erro é de sentido; 36 frases
+    com "frio", 1–2 erradas), termo novo do jogador (2 de 20), taxonomia em arquivo. `hosts/grokbot/` fica no branch do
+    Grok (decisão do autor); o DEMIURGUS ganhou (a), (c) e (d) lá. Wissen, DNA linha 48 e os K velhos: no recado.
+
 - 2026-10-26 · Grok Bot, dante_silverhawk T000174–T000195 (`origin/mestre-grokbot` até `6561d89`) · **9 achados**, em
   `8f25cb7` (registro `docs/research/grokbot_dante_t174_t195.md`; simulação `dev/playtest/leva42_sim.py`).
   - **Ordem que nunca vira ação** (decisão do autor; T000176–T000192): o lance `avanço` cita o objetivo ativo parado há
