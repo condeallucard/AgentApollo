@@ -5404,6 +5404,28 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce e para diante da mureta do coliseu; o homem da banca manda um rapaz subir pela escada do norte; o desafiante pequeno do primeiro duelo vem até Dante e pergunta por que ele achou que o grande era melhor",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 2,
+      "id": "E000292",
+      "turn": "T000222",
+      "day": 162038,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

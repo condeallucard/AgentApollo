@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000220: Dante ganhou três apostas seguidas no coliseu de Ars e tem 50 pratas e 62 cobres. Menu aberto: 1 portão sul, falar com o desafiante pequeno; 2 responder ao homem da banca, que perguntou o nome do Dante; 3 procurar a favorita do último duelo; 4 arauto e bolsa dos duelos; 5 🚪 sair para os bulevares; 6 outra. Marcos do Dante gastos no T000218. Mila espada 43/50. Pendentes: iniciativas fora de cena (anciao_velho, clara, leon); cartas chegam no dia 45.
-- **Escrito em:** 2026-10-27 18:36 UTC
+- **Próximo passo:** T000222: diante da mureta do coliseu de Ars, o desafiante pequeno do primeiro duelo pergunta por que Dante achou que o grande era melhor; o homem da banca mandou um rapaz subir pela escada do norte. Menu: 1 dizer a verdade (a areia decidiu); 2 perguntar de onde vem e quem o ensinou; 3 oferecer serviço na casa; 4 responder curto e olhar a banca; 5 🚪 partir para o Solar; 6 outra. T000221: os 3 marcos do Dante viraram +1 INT cada (INT 21). Pendentes: iniciativas fora de cena (anciao_velho, clara, leon); cartas chegam no dia 45.
+- **Escrito em:** 2026-10-27 19:12 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

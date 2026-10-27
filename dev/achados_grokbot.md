@@ -13,6 +13,11 @@
 
 ## Abertos
 
+### 2026-10-27 · T000218–T000221 · Arco Quincy hospedado na Terra e técnicas do Yhwach tratadas como novas
+- **Problema:** a TR0001 hospeda Heilig Pfeil, Sankt Bogen e Blut Arterie na disciplina Terra. O Daniel entende o arco como habilidade inata dos Quincy, não como magia de Terra. Além disso, o GM deu como marco técnicas que o Yhwach já faz no cânone (salva de flechas, Hirenkyaku sem rastro, Blut Vene pelo toque), e o Daniel recusou.
+- **Por que importa:** o rank do arco do Dante depende do rank de Terra (hoje Rei), e o treino de Terra passa a contar como treino do arco. Sem uma lista do que é inato do Yhwach, o GM pode "vender" ao jogador poder que ele já tinha.
+- **Recomendação ao Claude:** (1) decidir com o Daniel se o arco Quincy sai da Terra para uma disciplina própria (ex.: `quincy` ou a `heranca`), com o rank dele; (2) escrever em `campaigns/dante_silverhawk/world/table_rules.json` (ou na ficha, em `abilities.heritage`) a lista do que é inato do Yhwach, para o marco não repetir; (3) na regra de gasto de marco (`rules/progression.json#training_clock.spend`), checar se a técnica nova já está coberta pela herança.
+
 ### 2026-10-27 · dante_silverhawk T000001–T000213 · Treino mostrado na prosa e nunca gravado
 - **Problema:** 47 turnos de jogo falam de treino na narração e só 11 gravaram horas em `training.<arte>.hours`. Os outros 36 (lista no levantamento da compensação, T000214) mostraram Dante, Otto, Mila e Hugo treinando sem nada entrar no relógio. O Daniel cobrou uma compensação única pelo arco do lacre verde (t255–t256). O erro é meu, mas nada no motor avisou.
 - **Por quê importa:** o relógio de treino é a progressão do PC e dos companheiros. Treino que some deixa a ficha atrás da história, e o acerto retroativo (vetado na leva 44 quando não há cena) vira uma discussão em vez de um registro.

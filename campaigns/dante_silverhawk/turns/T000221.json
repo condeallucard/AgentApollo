@@ -1,0 +1,172 @@
+{
+  "turn": "T000221",
+  "session": "S0005",
+  "base_revision": 216,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 750
+  },
+  "player_input": "Daniel t262: as três técnicas do T000218 já são inatas do Dante como Yhwach; troca os três marcos por atributos",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon: os três marcos do T000218 viram +1 INT cada (o Daniel pediu atributos; as técnicas escolhidas já eram inatas do Dante como Yhwach)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Os três marcos do Dante (terra, vento, barreira) viram +1 INT cada: INT 18 → 21. INT é o atributo das três artes que fecharam o marco e o mais baixo da ficha. As três técnicas do T000218 saem da ficha.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.techniques",
+      "value": [
+        {
+          "name": "Leitura do Todo-Poderoso",
+          "rank": "rei",
+          "effect": "lê o próximo movimento: o golpe vai onde a defesa não estará",
+          "source": "criada:estilo_do_rei",
+          "mechanics": {
+            "initiative": 2,
+            "advantage": {
+              "when": "alvo que já agiu diante dele nesta luta",
+              "counter": "ser de fora do dado, de escala Deus, ou quem age pela primeira vez"
+            },
+            "ignores_parry_below": true
+          }
+        },
+        {
+          "name": "Palma de Blut Vene",
+          "rank": "rei",
+          "effect": "apara com a palma nua em Blut Vene, inclusive feitiço-projétil",
+          "source": "criada:estilo_do_rei",
+          "mechanics": {
+            "advantage": {
+              "when": "aparar com a palma",
+              "counter": "magia em área, ou o que não se segura com a mão"
+            },
+            "parries_spells": true
+          }
+        },
+        {
+          "name": "Passo Hirenkyaku",
+          "rank": "rei",
+          "effect": "passo de mana pura: some e reaparece às costas do alvo",
+          "source": "criada:estilo_do_rei",
+          "mechanics": {
+            "initiative": 2,
+            "speed_band": 2,
+            "advantage": {
+              "when": "golpe logo depois de reaparecer às costas do alvo",
+              "counter": "terreno fechado, ou quem lê a mana do passo"
+            }
+          }
+        },
+        {
+          "name": "Mão do Rei",
+          "rank": "rei",
+          "effect": "agarra e prende logo depois de uma aparada (a cabeça no chão, a espada na palma)",
+          "source": "criada:estilo_do_rei",
+          "mechanics": {
+            "advantage": {
+              "when": "agarrar ou prender logo depois de uma aparada bem-sucedida",
+              "counter": "inimigo que não troca golpe e fica à distância"
+            }
+          }
+        },
+        {
+          "name": "Flecha do Indicador",
+          "rank": "rei",
+          "effect": "Heilig Pfeil do indicador, sem arco nem gesto",
+          "source": "criada:estilo_do_rei",
+          "mechanics": {
+            "advantage": {
+              "when": "disparo contra quem se mantém à distância",
+              "counter": "cobertura total, ou barreira de rank igual"
+            }
+          }
+        },
+        {
+          "name": "Corte do Adeus",
+          "rank": "rei",
+          "effect": "o corte diagonal de cima para baixo com a espada larga, do ombro esquerdo do outro ao quadril, que passa pela guarda como se ela não estivesse lá (o corte com que Yhwach parte Yamamoto em dois)",
+          "source": "treino:espada",
+          "mechanics": {
+            "ignores_parry_below": true,
+            "ignores_school_ac": true,
+            "advantage": {
+              "when": "golpe de espada contra quem guarda ou apara diante dele",
+              "counter": "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)"
+            }
+          }
+        }
+      ],
+      "reason": "retcon t262: tira Chuva do Rei, Passo Sem Rastro e Vene sobre o Sangue (já inatos do Yhwach)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.attributes.INT",
+      "value": 1,
+      "reason": "treino:terra marco 1 (retcon t262, atributo no lugar da técnica)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.attributes.INT",
+      "value": 1,
+      "reason": "treino:vento marco 1 (retcon t262, atributo no lugar da técnica)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.attributes.INT",
+      "value": 1,
+      "reason": "treino:barreira marco 1 (retcon t262, atributo no lugar da técnica)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 217,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 750,
+    "label": "K450 Primavera 39, 12:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T19:11:34+00:00",
+  "seal": "960c9020ac39f98e227297b6e295a23d570c2c7d88b5d29658ab01d3d8dce6e6"
+}

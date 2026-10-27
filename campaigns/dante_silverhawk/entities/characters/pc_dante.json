@@ -35,7 +35,7 @@
       "FOR": 20,
       "AGI": 21,
       "VIT": 21,
-      "INT": 18,
+      "INT": 21,
       "CON": 20,
       "CAR": 20
     },
@@ -208,43 +208,6 @@
             "when": "golpe de espada contra quem guarda ou apara diante dele",
             "counter": "nenhum na obra (Bleach ch.510 / TYBW ep6 The Fire)"
           }
-        }
-      },
-      {
-        "name": "Chuva do Rei",
-        "rank": "rei",
-        "effect": "Heilig Pfeil em salva: o Rei abre a mão para o céu e centenas de flechas de reishi azul caem sobre uma área à vista, como a chuva de flechas com que o Rei Quincy varre um exército",
-        "source": "treino:terra",
-        "mechanics": {
-          "advantage": {
-            "when": "disparo contra grupo, ou contra alvo que tenta se esconder entre outros",
-            "counter": "cobertura total, ou barreira de rank igual sobre a área"
-          },
-          "limit": "atinge todos os alvos que Dante escolher numa área à vista"
-        }
-      },
-      {
-        "name": "Passo Sem Rastro",
-        "rank": "rei",
-        "effect": "melhoria do Passo Hirenkyaku: a mana pura do passo é recolhida pela Coleta no mesmo instante, e o passo não deixa rastro de mana para ser lido",
-        "source": "treino:vento",
-        "mechanics": {
-          "initiative": 2,
-          "speed_band": 2,
-          "advantage": {
-            "when": "golpe logo depois de reaparecer às costas do alvo",
-            "counter": "terreno fechado (quem lê mana não acha o passo)"
-          },
-          "limit": "melhoria do Passo Hirenkyaku: substitui o contra-jogo dele"
-        }
-      },
-      {
-        "name": "Vene sobre o Sangue",
-        "rank": "rei",
-        "effect": "o Blut Vene do Rei corre pela ligação do Fragmento e cobre a pele de um portador dele que Dante toca, até o fim da cena; o golpe que passa de Rei cobra a mana do Dante",
-        "source": "treino:barreira",
-        "mechanics": {
-          "limit": "um portador do Fragmento tocado por vez, até o fim da cena; para golpe até Rei sem custo; acima disso, paga a mana do rank do golpe da reserva do Dante; cai se Dante dormir (O Sono do Pai)"
         }
       }
     ],

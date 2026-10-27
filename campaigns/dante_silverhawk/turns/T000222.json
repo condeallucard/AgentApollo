@@ -1,0 +1,98 @@
+{
+  "turn": "T000222",
+  "session": "S0005",
+  "base_revision": 217,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 750
+  },
+  "player_input": "Descer e ficar na frente, ver quem fala com Dante. Se ninguém falar, prosseguir para a volta ao Solar Silverhawk.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante desce, para diante da mureta e espera para ver quem vem falar com ele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: decisões de extras pelo que querem. O desafiante pequeno esperou no portão sul e quer saber por que Dante apostou contra ele; o homem da banca, que perguntou o nome, não sai da mureta e manda avisar alguém pela escada do norte.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante desce e para diante da mureta do coliseu; o homem da banca manda um rapaz subir pela escada do norte; o desafiante pequeno do primeiro duelo vem até Dante e pergunta por que ele achou que o grande era melhor",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Fim da manhã do dia 39, diante da mureta do coliseu de Ars: Dante desceu e ficou à frente; o homem da banca não veio, mas mandou um rapaz subir pela escada do norte depois de ver o saco de pratas; o desafiante pequeno do primeiro duelo veio e perguntou por que Dante achou que o grande era melhor do que ele."
+  },
+  "menu": {
+    "options": [
+      "Dizer a verdade: o grande era o melhor espadachim dos dois, e quem decidiu a luta foi a areia molhada",
+      "Perguntar de onde ele vem e quem o ensinou a entrar por baixo daquele jeito",
+      "Perguntar se ele quer servir à casa Silverhawk, que tem um feudo novo para guardar",
+      "Responder curto e olhar para o homem da banca, que mandou um rapaz subir pela escada do norte",
+      "🚪 Encerrar a conversa e partir com Edric e Bastien de volta ao Solar Silverhawk"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Coliseu de Ars · dia 39 da primavera de K450 · fim da manhã*\n\nDante desceu a arquibancada sem pressa. Os degraus de pedra estavam cheios de gente indo embora, e a gente abria caminho sem saber por quê: um passo para o lado, uma conversa que parava no meio, uma moça que esqueceu de descer o próximo degrau só para olhar o rosto dele passar.\n\nEdric veio atrás, ainda rindo baixo. Bastien vinha por último, com o saco de couro abraçado contra o peito.\n\nNa frente da mureta, onde a areia encontrava a pedra, Dante parou e ficou. Não procurou ninguém. Só ficou ali, de casaco branco, alto, com as mãos para trás.\n\nO homem da banca o viu primeiro. Parou de contar os ossos marcados, olhou para ele e depois para o saco nos braços de Bastien. Não saiu da mureta. Chamou um rapaz com dois dedos e falou alguma coisa no ouvido dele, e o rapaz sumiu pela escada do norte.\n\nQuem veio foi o pequeno.\n\nEle desencostou do portão sul e atravessou a areia em linha reta, ainda com a túnica de viagem suja de pó, a lâmina de treino devolvida e as mãos vazias. De perto, era mais novo do que parecia lá de cima. Parou a dois passos, olhou o casaco, depois o rosto, e demorou um instante a mais no rosto, como todo mundo.\n\n— Você apostou contra mim de manhã.\n\nEdric ergueu uma sobrancelha. Bastien apertou o saco.\n\n— E depois ganhou três seguidas — continuou o rapaz. — No grisalho, no gordo e na Trança. Eu vi daqui de baixo. Você nem olhava a luta, olhava os pés.\n\nEle cruzou os braços de novo, mas agora não era para se encostar em nada.\n\n— Quero saber por que você achou que o grande era melhor do que eu.\n\n1. Dizer a verdade: o grande era o melhor espadachim dos dois, e quem decidiu a luta foi a areia molhada\n2. Perguntar de onde ele vem e quem o ensinou a entrar por baixo daquele jeito\n3. Perguntar se ele quer servir à casa Silverhawk, que tem um feudo novo para guardar\n4. Responder curto e olhar para o homem da banca, que mandou um rapaz subir pela escada do norte\n5. 🚪 Encerrar a conversa e partir com Edric e Bastien de volta ao Solar Silverhawk\n6. Outra ação (descreva)\n",
+  "world_tick": {
+    "from_day": 162038,
+    "to_day": 162038,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_bastien (T000214): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 218,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 765,
+    "label": "K450 Primavera 39, 12:45"
+  },
+  "assigned": {
+    "events": [
+      "E000292"
+    ],
+    "knowledge": [
+      "K1642",
+      "K1643",
+      "K1644"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T19:12:26+00:00",
+  "seal": "0f8fe25fe921220169716625f3ab61252061873e6829f3d19abd79a259c7fa78"
+}

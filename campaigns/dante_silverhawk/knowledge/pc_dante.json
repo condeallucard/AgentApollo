@@ -7254,6 +7254,27 @@
         "day": 162038,
         "turn": "T000220"
       }
+    },
+    {
+      "belief": "Dante desce e para diante da mureta do coliseu; o homem da banca manda um rapaz subir pela escada do norte; o desafiante pequeno do primeiro duelo vem até Dante e pergunta por que ele achou que o grande era melhor",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000292",
+      "confidence": "high",
+      "id": "K1642",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162038,
+        "turn": "T000222"
+      }
     }
   ]
 }

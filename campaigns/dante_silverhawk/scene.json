@@ -6,26 +6,26 @@
     "npc_edric",
     "npc_bastien"
   ],
-  "situation": "Fim da manhã do dia 39, coliseu de Ars: Dante apostou tudo três vezes no melhor espadachim pela leitura e ganhou as três; saiu com 50 pratas e 62 cobres (entrou com 35). O homem da banca perguntou o nome dele; o desafiante pequeno do primeiro duelo espera no portão sul; a favorita do último duelo olhou duas vezes para a fileira do Dante. Os duelos pagos da manhã acabaram.",
+  "situation": "Fim da manhã do dia 39, diante da mureta do coliseu de Ars: Dante desceu e ficou à frente; o homem da banca não veio, mas mandou um rapaz subir pela escada do norte depois de ver o saco de pratas; o desafiante pequeno do primeiro duelo veio e perguntou por que Dante achou que o grande era melhor do que ele.",
   "recent": [
-    "Dante confere a leitura do primeiro duelo antes de apostar (consistente: o favorito é o melhor), aposta 20 pratas no favorito e perde: o desafiante leva o duelo por três toques",
-    "Retcon: compensação única do arco do lacre verde, treino que a prosa mostrou e o GM não gravou",
     "Retcon: treinamento compensatório do arco do lacre verde (dias 10 a 38) para o Dante e os Quincy da casa, por erro do GM que travou o treino; 3 h por dia por arte, como no treino fora de cena, menos o que o arco já gravou",
     "Retcon: treino compensatório de espada da Mila (28 dias x 3 h) e gasto dos três marcos pendentes do Dante em técnicas do Rei Quincy (TR0006), escolhidas pelo GM a pedido do Daniel",
-    "Dante segue apostando tudo no que a leitura disser, até perder tudo ou passar das 35 pratas com que entrou"
+    "Dante segue apostando tudo no que a leitura disser, até perder tudo ou passar das 35 pratas com que entrou",
+    "Retcon: os três marcos do T000218 viram +1 INT cada (o Daniel pediu atributos; as técnicas escolhidas já eram inatas do Dante como Yhwach)",
+    "Dante desce, para diante da mureta e espera para ver quem vem falar com ele"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Guardar as 50 pratas e descer ao portão sul para falar com o desafiante pequeno, que ainda espera ali",
-      "Descer à mureta e responder ao homem da banca, que perguntou o nome do Dante",
-      "Procurar a favorita do último duelo, que olhou duas vezes para a fileira do casaco branco",
-      "Perguntar ao arauto como se entra na arena pela bolsa dos duelos",
-      "🚪 Sair do coliseu com Edric e Bastien e descer aos bulevares de Ars com o ganho"
+      "Dizer a verdade: o grande era o melhor espadachim dos dois, e quem decidiu a luta foi a areia molhada",
+      "Perguntar de onde ele vem e quem o ensinou a entrar por baixo daquele jeito",
+      "Perguntar se ele quer servir à casa Silverhawk, que tem um feudo novo para guardar",
+      "Responder curto e olhar para o homem da banca, que mandou um rapaz subir pela escada do norte",
+      "🚪 Encerrar a conversa e partir com Edric e Bastien de volta ao Solar Silverhawk"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000220"
+    "served_turn": "T000222"
   },
   "pending_question": null,
-  "updated_turn": "T000220"
+  "updated_turn": "T000222"
 }
