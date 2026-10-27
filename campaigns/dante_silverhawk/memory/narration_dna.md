@@ -94,6 +94,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - Conversa de ida e volta: o NPC reage entre as falas do Dante; nunca todas as falas num bloco (t216).
 - Nunca pôr na boca do Dante palavra que o Daniel não escreveu: repartir sim, inventar não.
 - Exceção (t230): fala curta do Dante que nasce do momento, coerente com o que ele já fez, que não revela nem muda segredo e não gera consequência, pode entrar e enriquece (ex.: "— Carrego." no T000202). Se mexer em segredo, decisão ou consequência, não entra.
+- Feito casual (t236): atributo sobre-humano contra tarefa 2+ faixas abaixo não rola e se narra com impacto **no mínimo de "sucesso, e com sobra"** (3+ faixas: "escala"), usando as imagens ✨ de stats.casual_feats; nunca mais fraco que um "com sobra" rolado. CD sempre por faixa (mundo:/social:/vs:/passive:), nunca à mão.
 - A beleza do Dante aparece na narração e os NPCs reparam nela.
 
 ### Cânone e fatos
