@@ -1,0 +1,6 @@
+{"id": "dom_silverhawk", "nome": "Casa Silverhawk (feudo imediato da Coroa)", "escala": "viscondado", "escala_populacao": "vila_grande",
+ "populacao": 4500, "capital": "loc_solar_silverhawk", "prosperidade": "mediano", "imposto": 0.15,
+ "tesouro_copper": 200000, "renda_estacao": 337500, "despesa_estacao": 300000,
+ "fontes": ["imposto da Vila Alva e do Bosque Cinzento (4.500 almas × 1 ouro/ano × 15 %, rules/domain.json#gdp; número da simulação)"],
+ "ministros": [], "militar": {"guarda": 30}, "sentimento": {},
+ "mesadas": [{"para": "pc_dante", "copper": 4000, "decidido": "T000225, Edric na estrada: dois ouros por estação ao herdeiro; a casa paga cavalo, roupa, mesa e os homens"}]}

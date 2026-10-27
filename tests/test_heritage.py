@@ -95,6 +95,8 @@ class HeritageTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, path, None, reason="marco:maior:venceu o wyrm")])
         self.assertIsNone(self.char()["abilities"]["traits"][-1]["locked_until"])
         self.assert_refused("SCHEMA", intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, path, "medio")])
+        # o texto da regra do marco (milestones.origin_work, leva 47) não é um nível de marco
+        self.assert_refused("SCHEMA", intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, path, "marco:origin_work")])
 
     def test_reading_the_player_and_the_contained_stage(self):
         """Decisões do autor de 2026-10-20 (achados do Grok Bot, dante_silverhawk T000089–T000093), só regra: o 'mapear por

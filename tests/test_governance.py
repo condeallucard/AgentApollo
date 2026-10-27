@@ -107,6 +107,18 @@ class SeasonCloseTest(GovernanceCase):
         apply_turn(self.reopen(), tid)
         self.assertEqual(dom_mod.season_plan(self.reopen(), "dom_vale")["record"]["label"], "Outono de 450")
 
+    def test_household_allowance_is_paid_by_the_season(self):
+        """rules/domain.json#household (decisão do autor, 2026-10-27; achado do Grok Bot, dante T000212): a mesada que o chefe
+        decidiu fica na ficha do domínio, o fechamento a paga a quem é da casa e a conta como despesa; mal formada é recusada."""
+        self.assert_refused("SCHEMA", intent={"type": "world.domain"},
+                            state_changes=[create("rules", DOM, sheet(mesadas=[{"para": PC, "copper": 400}]))])
+        before = self.char()["money"]["copper"]
+        self.found(mesadas=[{"para": PC, "copper": 400, "decidido": "T0 pelo chefe: o herdeiro vive na corte"}])
+        tid = self.season_turn()
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char()["money"]["copper"], before + 400)
+        self.assertEqual(self.load(DOM)["tesouro_copper"], 100000 + 250000 - (180000 + 40000 + 400))
+
     def test_debt_interest_enters_the_season(self):
         """SM §30-A-2: tesouro negativo só com dívida registrada; juros por estação são despesa."""
         self.assert_refused("DEBT_UNREGISTERED", intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(tesouro_copper=-50000))])

@@ -224,7 +224,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 rep.error("SCHEMA", f"traço '{trait['id']}': barrier_off_when é lista de condições de rules/combat.json#conditions "
                                     f"({off_when!r})", where)
             lock = trait.get("locked_until")  # travado até o marco: não se usa ainda (apply.py#_check_release_unlock)
-            tiers = [k for k in u.rules("progression")["milestones"] if k != "validation"]
+            tiers = [k for k, v in u.rules("progression")["milestones"].items() if isinstance(v, list)]
             if lock is not None and lock not in [f"marco:{t}" for t in tiers]:
                 rep.error("SCHEMA", f"traço '{trait['id']}': locked_until = 'marco:<{'|'.join(tiers)}>' ({lock!r})", where)
             passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
@@ -735,7 +735,8 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
         # o patrono aparece de fora do mundo, sem sair do lugar dele (rules/origins.json#patron.dials.presence_form)
         if scene.get("location") and ch.get("location") != scene["location"] and who != (patron.get("id") if isinstance(patron, dict) else None):
             rep.warn("SCENE_LOCATION_MISMATCH", f"{who} está em cena em {scene['location']}, e a ficha diz {ch.get('location')}: "
-                                                f"mova a ficha (set location) no turno que o leva (achado klein_caelwyn T000127)", "scene.json")
+                                                f"mova a ficha no turno que o leva, op set {who} location {scene['location']} (o PC "
+                                                f"que viaja: travel), ou tire-o de scene.present (achado klein_caelwyn T000127)", "scene.json")
         prof = ch.get("profile") or {}
         topics = prof.get("topics")
         if (ch.get("kind") == "npc" and prof.get("unique") and who != (patron.get("id") if isinstance(patron, dict) else None)

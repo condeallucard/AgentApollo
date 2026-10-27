@@ -15,7 +15,11 @@
     "asura": [10000000, null]
   },
   "crowd_rule": "Evento público extraordinário em cidade grande atrai centenas a milhares; fama dentro da mesma cidade espalha em horas",
-  "domain_sheet_fields": ["nome", "escala", "populacao", "capital", "tesouro_copper", "renda_estacao", "despesa_estacao", "fontes", "militar", "conselho", "faccoes_internas", "vizinhos", "problemas_abertos"],
+  "domain_sheet_fields": ["nome", "escala", "populacao", "capital", "tesouro_copper", "renda_estacao", "despesa_estacao", "fontes", "militar", "conselho", "faccoes_internas", "vizinhos", "problemas_abertos", "mesadas"],
+  "household": {
+    "source": "rpg_adaptation (decisão do autor, 2026-10-27; achado do Grok Bot, dante_silverhawk T000212: herdeiro de feudo da Coroa com 35 pratas e a casa sem ficha de domínio). Molde: o padrão de vida do Pendragon e do D&D 5e (a casa sustenta quem é dela) e o Resources do Burning Wheel (o que passa disso se pede); na klein, a mesada do Klein foi decisão do Gerhardt",
+    "rule": "quem é da casa vive à custa dela: comida, cama, roupa, cavalo e criado do padrão da casa não saem da bolsa. Dinheiro na mão é mesada que o chefe da casa decide (decisão de NPC com motivo; o PC chefe decide a dos seus), dentro do que o domínio rende; gasto grande se pede ao chefe em cena. A mesada fica na ficha do domínio, mesadas: [{para, copper, decidido}], e o fechamento da estação (domain --season) a paga e a conta como despesa. Casa com terra e sem ficha de domínio: crie a ficha (rpg-domain, renda pelo #gdp) antes de fixar valor; o GM nunca inventa mesada"
+  },
   "season_cycle": {
     "source": "SM §30",
     "steps": ["renda − despesa = saldo", "≥ 1 evento de domínio por estação", "projetos avançam", "o conselho age com personalidade"],

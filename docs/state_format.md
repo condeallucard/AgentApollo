@@ -158,9 +158,9 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // Herança do PC (exceção da mesa ao names_are_pc_vocabulary; a Herança em ficha de NPC segue HERITAGE_NOT_PC)
 {"rules": [{"id": "TR0001", "text": "escravidão abolida no domínio", "scope": "dominio:dom_vale", "turn": "T000040"}]}
 
-// world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/governance.md
+// world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/governance.md; mesadas da casa: rules/domain.json#household
 // turno de fechamento: "domain_seasons" (escrito por `domain --season --turn`) + "domain_reports": [{"domain", "pasta", "ministro", "relatorio"}]
-{"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}}
+{"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}, "mesadas": [{"para": "pc_…", "copper": 400, "decidido": "T… pelo chefe: …"}]}
 
 // world/encounter.json — só durante combate
 {"id": "enc_0001", "active": true, "round": 2, "order": ["pc_rudi", "npc_bandido_1"], "participants": [{"id": "pc_rudi", "side": "pc", "initiative": 17}], "log": []}
@@ -321,6 +321,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `hours_at` = horas de treino em cena já viradas semana: com
   `hours − hours_at ≥ 20` o validate avisa `TRAINING_WEEK_DUE`, e cada semana
   rolada consome 20 h (`training_clock.hours_per_week`).
+  `training.<arte>.routine` = h/dia da rotina declarada (0 a 3): cada dia
+  que fecha num turno soma sozinho, salvo o dia já treinado daquela arte
+  (`routine_day`, escrito pelo apply; `training_clock.routine`).
 - **Contêiner dimensional:** item com `"container": "<id do traço>"` fica
   num traço do dono que declara `mechanics.dimensional_storage`
   (ex.: `bolso_do_viajante`, SM XI-4) e não conta na carga (`OVERLOADED`).

@@ -33,11 +33,20 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     _prices(c, rep)
     _population(c, rep)
     _cast_rotation(c, rep, chars)
-    for cid, ch in chars.items():  # treino em cena que já soma uma semana (rules/progression.json#training_clock.hours_rule)
-        for art, weeks, left in R.training_weeks_due(c.universe, ch):
-            rep.warn("TRAINING_WEEK_DUE", f"{cid}: {left} h de treino de {art} (cena ou --training) desde o último engine train = {weeks} semana(s): "
-                                          f"engine train --actor {cid} --art {art} --weeks {weeks} (rules/progression.json#training_clock)",
-                     c.character_path(cid))
+    cap = c.universe.rules("progression")["training_clock"]["offscreen_hours_per_day"]
+    for cid, ch in chars.items():
+        bad = [art for art, t in (ch.get("training") or {}).items() if isinstance(t, dict) and "routine" in t
+               and not (isinstance(t["routine"], (int, float)) and 0 <= t["routine"] <= cap)]
+        if bad:
+            rep.error("TRAINING_ROUTINE", f"{cid}: training.<arte>.routine de 0 a {cap} h/dia em {', '.join(bad)} "
+                                          f"(rules/progression.json#training_clock.routine)", c.character_path(cid))
+    # treino que já soma uma semana (rules/progression.json#training_clock.hours_rule); uma linha só: com a rotina, várias
+    # artes vencem juntas (leva 47: 7 linhas por apply na simulação da dante)
+    due = [f"{cid} {art} {left} h → engine train --actor {cid} --art {art} --weeks {weeks}"
+           for cid, ch in chars.items() for art, weeks, left in R.training_weeks_due(c.universe, ch)]
+    if due:
+        rep.warn("TRAINING_WEEK_DUE", f"treino (cena, --training ou rotina) que já soma semana desde o último engine train: "
+                                      f"{'; '.join(due)} (rules/progression.json#training_clock)")
 
 
 # ---------------------------------------------------------------- criação (SM §5-A, §8, XI-1..XI-5)
@@ -87,7 +96,7 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                 rep.error("PATRON_DIAL", f"patron.counterpart inválido: {patron['counterpart']} (SM XI-3)", where)
             if c.character(patron["id"]) is None:
                 rep.error("REF", f"o patrono {patron['id']} precisa existir como entidade (entities/characters/) — é NPC do mundo vivo (SM XI-3)", where)
-            tiers = [k for k in u.rules("progression").get("milestones", {}) if k not in ("validation", "source")]
+            tiers = [k for k, v in u.rules("progression").get("milestones", {}).items() if isinstance(v, list)]
             for r in patron.get("revealed_to") or []:
                 ok = (isinstance(r, dict) and c.entity_exists(r.get("id") or "") and str(r.get("marco") or "").split(":", 1)[0] in tiers
                       and len(str(r.get("marco")).split(":", 1)) == 2 and str(r["marco"]).split(":", 1)[1].strip())
@@ -318,6 +327,10 @@ def _domains(c: Campaign, rep: Report, chars: dict) -> None:
             _bank(c, d["banco"], rep, rel, chars)
         _wars(c, d, rep, rel, chars)
         _attraction(c, d, rep, rel)
+        for m in d.get("mesadas", []) or []:  # rules/domain.json#household
+            if m.get("para") not in chars or not isinstance(m.get("copper"), int) or m["copper"] < 0 or not m.get("decidido"):
+                rep.error("SCHEMA", f"mesada {{para: <ficha>, copper: <int ≥ 0>, decidido: <turno e motivo do chefe>}}, não {m} "
+                                    f"(rules/domain.json#household)", rel)
         for m in d.get("ministros", []) or []:
             if m.get("npc") not in chars:
                 rep.error("MINISTER_REF", f"ministro precisa ser NPC estabelecido: {m.get('npc')} (SM §30-A)", rel)

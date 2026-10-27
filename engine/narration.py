@@ -106,6 +106,14 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         unseen = unseen_rolls(turn)
         prov = all("⚙️" in text for r in rolls if r.get("dc") is not None)
         add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem a linha 🎲/🔮 com o total (o 🔮 leva o d100): {unseen}" + ("" if prov else "; falta a linha ⚙️"))
+    # o dado no ponto da história (policies/narration.md §6 itens 2–3): 2+ linhas 🎲/🔮 todas depois da prosa são o bloco de
+    # contabilidade do fim (achado do Grok Bot, dante T000211; medido em 2026-10-27: 3 em 80 turnos com dado, todos assim)
+    body = [s for s in (ln.strip().lstrip("`") for ln in text.splitlines()) if s and not re.match(r"\d\.\s", s)]
+    dice = [i for i, s in enumerate(body) if s.startswith(("🎲", "🔮"))]
+    prose = [i for i, s in enumerate(body) if re.match(r"[\w—\"“*(]", s)]
+    if len(dice) >= 2 and prose:
+        add("ROLLS_AT_END", dice[0] < prose[-1], f"as {len(dice)} linhas 🎲/🔮 ficam todas depois da prosa: cada uma vai no ponto "
+                                                  f"da história em que o dado cai, e a prosa do desfecho vem depois dela")
     sourced = [r for r in turn.get("rolls", []) or [] if "derived" in r]  # registro anterior às formas não tem o campo
     if sourced:  # CD que não saiu de ficha nem de tabela: a métrica do piloto (88334ff:dev/plano_cd_quem_resiste.md §4)
         loose = [f"{r.get('id')} ({r.get('dc_basis', '')[:40]})" for r in sourced if r["derived"] is False]

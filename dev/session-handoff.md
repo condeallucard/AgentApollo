@@ -497,6 +497,14 @@
    `dev/achados_feitos.md`): o nome do patrono na prosa conta como aparição; a bênção pequena sem pedido não é gatilho de fala
    (`unasked_offer.how` no `PATRON_STINGY`); o 📐 diz por onde sai a folga (`margin_bands.medium`). Sem simulação jogada (mudou
    mensagem e contagem, não a cena). Recado em `dev/recado-grok-pendente.md` (o da 45 foi aplicado em `c17a7e6`).
+47. **2026-10-27 (feito, no `main`): leva 47, os sete Abertos do Grok da dante T000210–T000223** (`origin/mestre-grokbot`
+   até `b44d6c9`; registro `docs/research/grokbot_dante_t210_t223.md`; simulação `dev/playtest/leva47_sim.py`). Pelo
+   pop-up, as recomendadas: rotina de treino na ficha somada pelo apply (o detector por palavra do Grok errava ~4 em 5),
+   mesada da casa na ficha de domínio paga pelo fechamento da estação, TR0007 fica na dante e só o marco vira geral
+   (`milestones.origin_work`), duelo entre figurantes por rank (`contests.extras`). Sem pop-up: manobra do NPC no
+   `rpg-npc-act`, `ROLLS_AT_END`, `set location` recusado. Recado em `dev/recado-grok-pendente.md` (o da 46 foi aplicado
+   em `d7b6066`); OOC das levas 40–47 em `dev/ooc-pendente.md` (klein no T000226). Limite visto e deixado: domínio criado
+   no meio da estação fecha primeiro a estação corrente.
 
 ## 1. Estado
 

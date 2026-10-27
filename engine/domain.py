@@ -143,7 +143,10 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
                 p["status"] = "concluido"
                 concluidos.append(p.get("nome") or p.get("id"))
         projetos.append(p)
-    despesa = declared + juros + tributo + custo_proj
+    # mesada de quem é da casa, decidida pelo chefe (rules/domain.json#household; achado do Grok Bot, dante T000212)
+    mesadas = [(m.get("para"), m["copper"]) for m in d.get("mesadas", []) or []
+               if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0]
+    despesa = declared + juros + tributo + custo_proj + sum(v for _, v in mesadas)
     saldo = renda - despesa
     tesouro = int(d.get("tesouro_copper", 0))
     delegados = [{"pasta": m.get("pasta"), "ministro": m.get("npc"), "verba_copper": int(m.get("verba_estacao_copper", 0)),
@@ -151,7 +154,8 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
                  for m in d.get("ministros", []) or [] if int(m.get("verba_estacao_copper", 0) or 0) > 0]
     behind = current - idx
     record = {"domain": domain_id, "season_index": idx, "label": label, "renda": renda, "despesa_declarada": declared,
-              "juros": juros, "tributo": tributo, "projetos_custo": custo_proj, "despesa": despesa, "saldo": saldo,
+              "juros": juros, "tributo": tributo, "projetos_custo": custo_proj, "mesadas": sum(v for _, v in mesadas),
+              "despesa": despesa, "saldo": saldo,
               "tesouro_antes": tesouro, "tesouro_depois": tesouro + saldo, "concluidos": concluidos, "delegados": delegados}
     reason = f"domain_season:{domain_id}"
     ops = [{"by": "rules", "op": "set", "file": rel, "path": "tesouro_copper", "value": tesouro + saldo, "reason": reason},
@@ -160,6 +164,8 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
             "value": {"estacao": idx, "label": label, "renda": renda, "despesa": despesa, "saldo": saldo}, "reason": reason}]
     if projetos:
         ops.append({"by": "rules", "op": "set", "file": rel, "path": "projetos", "value": projetos, "reason": reason})
+    ops += [{"by": "rules", "op": "inc", "file": c.character_path(who), "path": "money.copper", "value": v, "reason": reason}
+            for who, v in mesadas]
     if "historico" not in d:
         ops.insert(2, {"by": "rules", "op": "set", "file": rel, "path": "historico", "value": [], "reason": reason})
     pending = [f"≥ 1 evento de domínio com \"domain\": \"{domain_id}\" (colheita, disputa, vizinho, bandidos, oportunidade — SM §30)"]
@@ -192,7 +198,7 @@ def season_text(plan: dict) -> str:
     r = plan["record"]
     lines = [f"🏛️ Fechamento da estação — {r['domain']} · {r['label']}",
              f"   renda {r['renda']} − despesa {r['despesa']} (declarada {r['despesa_declarada']} + juros {r['juros']} + tributo {r['tributo']}"
-             f" + projetos {r['projetos_custo']}) = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} cobres"]
+             f" + projetos {r['projetos_custo']} + mesadas {r['mesadas']}) = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} cobres"]
     lines += [f"   ▶ {p}" for p in plan["pending"]]
     return "\n".join(lines)
 

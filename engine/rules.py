@@ -539,7 +539,8 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
     hit = next((w for i, w in enumerate(toks) if ability(i, w)), None)
     if hit:
         return "ORACLE_IS_CHECK", (f"'{hit}' pergunta se alguém CONSEGUE ou DECIDE algo: é teste com a ficha de quem age (check, "
-                                   f"com a regra de escala) — ou, se é o que um NPC pensa, quer ou aceita, decisão do NPC (rpg-npc-act). "
+                                   f"com a regra de escala; dois sem ficha e sem o PC agir: rules/checks.json#contests.extras) — ou, "
+                                   f"se é o que um NPC pensa, quer ou aceita, decisão do NPC (rpg-npc-act). "
                                    f"Pergunte ao oráculo só o fato do mundo, sem o verbo de perceber ou conseguir ('há "
                                    f"criados no pátio?', não 'há criados que veem o treino?') e role a descoberta à parte "
                                    f"(gm/dice_and_oracle.md)")
