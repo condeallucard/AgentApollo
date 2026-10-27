@@ -33,4 +33,3 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
-- 2026-10-22 · simulação `dev/playtest/relacoes_sim.py` (T000230) · **Aresta duplicada aceita.** O GM da simulação acrescentou Mirabel → Lorenz, que a campanha já tinha; o `apply` aceitou duas arestas para o mesmo `to`, e o 🫂 mostrou "entre eles" duas vezes com atitudes diferentes. Esperado: recusa (ou o `op append` virar `set` na aresta que existe). Suspeitos: `engine/apply.py#_check_file_invariants` (relationships), `engine/validate.py` (relações).

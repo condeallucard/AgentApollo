@@ -58,6 +58,16 @@ class RelationshipTest(SandboxCase):
                {"to": "npc_fantasma", "bond": 0, "attitude": "neutral", "romance": False, "history": []})])
         self.assertIn("POST_STATE_INVALID", codes)
 
+    def test_second_edge_to_the_same_person_is_refused(self):
+        """Uma aresta por par: a segunda para o mesmo 'to' dava duas atitudes no 🫂 (achado 2026-10-22, relacoes_sim T000230)."""
+        codes = self.assert_refused("EDGE_DUPLICATE", state_changes=[
+            op("npc:npc_bruno", "append", BRUNO_REL, "edges",
+               {"to": PC, "bond": 1, "attitude": "hostile", "romance": False, "history": []})])
+        self.assertIn("POST_STATE_INVALID", codes)
+        self.play(state_changes=[op("npc:npc_bruno", "append", BRUNO_REL, "edges",  # outra pessoa, mesma ficha: passa
+                                    {"to": "npc_carla", "bond": 1, "attitude": "neutral", "romance": False, "history": []})])
+        self.assertEqual(bond_of(self, to="npc_carla")["bond"], 1)
+
 
 class RomancePolicyTest(SandboxCase):
     def add(self, cid, **kw):

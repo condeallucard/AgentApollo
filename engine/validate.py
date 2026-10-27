@@ -426,11 +426,15 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
         if src not in chars:
             rep.error("REF", f"relação de entidade inexistente: {src}", rel)
             continue
+        seen: set = set()
         for e in data.get("edges", []):
             tgt = e.get("to")
             if tgt not in chars:
                 rep.error("REF", f"relação para entidade inexistente: {tgt}", rel)
                 continue
+            if tgt in seen:  # duas arestas para o mesmo par davam duas atitudes no 🫂 (relacoes_sim T000230)
+                rep.error("EDGE_DUPLICATE", f"segunda aresta de {src} para {tgt}: mude a que existe (op set edges[to={tgt}].…)", rel)
+            seen.add(tgt)
             bond = e.get("bond")
             if not isinstance(bond, int) or not 0 <= bond <= 5:
                 rep.error("BAD_BOND", f"bond fora de 0–5: {bond} (SM §32)", rel)
