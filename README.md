@@ -45,7 +45,7 @@ Cinco camadas separadas por campanha: **WORLD STATE** (`world/`,
 | `universes/mushoku_tensei/` | regras (JSON), políticas, cânone com fonte e confiança, adaptação, originais em `source/` |
 | `campaigns/` | `_template/` e as campanhas (saves vivos) |
 | `docs/` | auditoria, pesquisa, arquitetura, formato de estado, guia do jogador |
-| `tests/` | testes (`python3 -m unittest discover -s tests -v`) |
+| `tests/` | testes (`python3 tests/paralelo.py`) |
 
 ## Documentos
 

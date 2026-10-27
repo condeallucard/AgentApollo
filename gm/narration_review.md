@@ -29,6 +29,7 @@ python3 -m engine narration <c> --turn T…
 | `SPEAKER` | fala do PC logo depois do gesto de outro leva quem fala |
 | `PERSIST_FIRST` | nada é narrado antes de existir no estado (aparência de NPC, epíteto) |
 | `NAMES` | nome próprio na prosa tem registro; no `apply`, aviso `NAME_UNREGISTERED` |
+| `PATRON_CLOSING` | o patrono não fecha a cena em 3 dos 5 últimos turnos |
 
 Cada falha traz o porquê; a regra fina está em `rules/narration.json`.
 
@@ -51,7 +52,7 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
 5. **Mundo vivo** — NPC com a voz e o conhecimento da ficha dele; o lugar
    reage; quem não está na cena não sabe; NPC fala dos assuntos dele, e a
    marca (`unique`) não vira bordão (o mesmo gesto em beats seguidos
-   reprova).
+   reprova); toda reação tem estímulo e porquê (gesto à toa reprova).
 6. **Fidelidade ao registro** — nada além do aplicado: nenhum traço físico,
    nome, preço ou fato inventado na hora.
 7. **Peso e as duas faces** — tema pesado com detalhe concreto, sem sermão

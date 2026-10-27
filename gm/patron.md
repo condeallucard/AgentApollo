@@ -25,7 +25,7 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
 |---|---|
 | `id` | entidade em `entities/characters/<id>.json` (kind `npc`) |
 | `name`, `domain`, `personality`, `why_this_soul` | quem é; a personalidade GOVERNA os diais |
-| `presence` | `distante` (só marcos e quase-morte) · `ativo` (sonhos e voz em momentos relevantes, comentário ocasional) · `presente` (conversável quando invocado) — **vinculante**; a **forma** de cada nível está em `rules/origins.json#patron.dials.presence_form` e sai como régua 🌌 no `recap` e em todo `turn new` |
+| `presence` | `distante` · `ativo` · `presente` — **vinculante**; o que cada nível é e a forma dele estão em `rules/origins.json#patron.dials` (régua 🌌 no `recap` e em todo `turn new`) |
 | `counterpart` | `graca_livre` (dá porque quer, sem fatura) · `investidor` (bênção grande vem com a agenda dele, negociada EM CENA, nunca retroativa) |
 | `intervention` | texto: como e quanto ele aparece materialmente (personalidade × força × conexão) |
 
@@ -47,9 +47,11 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   personalidade com motivo verdadeiro, nunca ignorância do que estava à
   vista dele. Registre o que ele viu em `knowledge/<id>.json`.
 - **A forma segue o dial (régua 🌌).** `ativo` é voz e sonho, sem corpo.
-  `presente` é **corpo e lugar na cena**, fazendo alguma coisa; quando o PC
-  fala com ele (também em pensamento), a resposta vem de onde ele está. O
-  sinal de intervenção (um som que some) acompanha a aparição, não a
+  `presente` é **corpo e lugar na cena**, numa coisa pequena e muda; **fala
+  por gatilho** (toca o domínio ou agenda dele, o PC fala com ele, algo
+  sério em jogo) e responde de onde está. Calado ainda é presente; o fecho
+  da cena é do mundo ou do PC (`PATRON_CLOSING`). O sinal
+  de intervenção (um som que some) acompanha a aparição, não a
   substitui. Patrono `presente` narrado só como voz na cabeça é o dial
   errado. Só o PC o vê e ouve: mostrá-lo a alguém é marco a pedido do
   jogador (`config.patron.revealed_to`; `PATRON_HIDDEN`). Onde costuma

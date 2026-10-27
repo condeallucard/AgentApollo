@@ -1,14 +1,22 @@
 # tests/ — o que cada teste protege
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 tests/paralelo.py                  # a suíte inteira, um processo por arquivo e por núcleo
+python3 tests/paralelo.py test_combat.py   # só o arquivo que a mudança toca, no dia a dia
 ```
+
+Antes do commit, a suíte inteira tem que passar. Roda igual no Linux (nuvem).
 
 Só biblioteca padrão. Cada teste roda numa cópia temporária do workspace
 (`RPG_ROOT`, ver `support.py`): o jogo real nunca é tocado. O mundo de teste
 é criado pelo mesmo caminho do jogo — um turno `creation.setup` aplicado
-pelo engine —, então os testes exercitam o protocolo de verdade. Cada
-checagem tem o caso que reprova e o caso que passa.
+pelo engine —, uma vez por processo; cada teste copia o mundo pronto e mexe
+só na própria cópia. Cada checagem tem o caso que reprova e o caso que passa.
+
+Os sandboxes ficam em `<TEMP>/rpg-testes` (no Windows,
+`%LOCALAPPDATA%\Temp\rpg-testes`). Fora da exceção do antivírus, cada
+arquivo novo é examinado e a suíte fica várias vezes mais lenta; exclua só
+essa pasta, nunca o `%TEMP%` inteiro.
 
 | Requisito | Arquivo | O que é conferido |
 |---|---|---|
@@ -28,3 +36,20 @@ checagem tem o caso que reprova e o caso que passa.
 | Contrato do workspace | `test_project.py` | `AGENTS.md` enxuto, `CLAUDE.md` → `AGENTS.md`, skills no padrão aberto, só stdlib, CLI com envelope JSON, demo válida, outro universo funciona |
 | Fidelidade ao mundo do autor | `test_fidelity.py` | ordem das Potências = SM §4; Deus Dragão sem nome; nenhum Hitogami; camada e fonte em todo fato; obra que contradiz o projeto é recusada; âncoras de preço/recompensa; Criação Express; erros 1–43/M1–M18; patrono; soberania, escopo, fama, população, domínio; engine de magia; política de conteúdo; o jogo não depende de `source/` |
 | Ponta a ponta | `test_scenario.py` | combate pelo protocolo completo, fechar e reabrir, continuar |
+| Combate pelas tabelas | `test_combat.py` | Estilo na iniciativa; monstro criado no combate rola na hora; comando falho não rola e rerrolagem é recusada; dano da arma e do monstro pela tabela; PV para no zero; soco do Deus-Norte escala; crítico dobra os dados, não o modificador; não letal; dano de rank Deus é narrado; folga mede a escala; acerto sem dado pela distância de rank; "com sobra" +½ dos dados |
+| Defesa ativa | `test_defense.py` | aparar é disputa depois do acerto; 20 natural não se apara; aparar exige espada, esquivar não; Deus-Água (vantagem, contra só com folga 10); Deus-Espada nega a vantagem; finta do Norte; arma improvisada; feitiço só com a Quebra de Feitiço; protetor no alcance |
+| Falar a magia | `test_magic_speech.py` | `--forma` obrigatória; quem conjura em silêncio canta pleno por padrão; o efeito acha rank e sobrecarga; potência em mana; efeito do topo exige conjurador do rank; mista com os dois ranks e o teste de CON; cura mostra a escala de cura |
+| Técnicas com mecânica | `test_techniques.py` | Estilo dá vantagem quando declarado; técnica do catálogo leva a mecânica ao ataque; deltas de atributo e iniciativa; técnica nova exige mecânica e origem; vocabulário fechado; técnica antiga sem origem é sinalizada |
+| Treino | `test_training.py` | folga enche o relógio e fecha marco; falha desconta com piso zero; pulo longo rola em blocos; relógio só anda por dado; gasto de marco; reencarnado criança rende o dobro, com bênção até ×4; horas de cena viram semana; 10 anos no meio do treino encerram o dobro |
+| Herança de outra obra | `test_heritage.py` | estágio só por marco do tier; retcon aprovado corrige o estágio; liberação com custo e teto, por poder; liberação total esgota; liberação vista vira fama de anomalia; intransferível; barreira (rank, o que atinge, custo acima do rank) |
+| Build overpower | `test_build_overpower.py` | escola própria na ficha sob o teto do catálogo; arma carregada ou conjurada; traço que apara com rank de disciplina; ver o golpe não acumula; só o PC vê o patrono até o jogador mostrá-lo; estágio sobe só com a bênção que cresce |
+| Criação de campanha | `test_creation.py` | quem contou sem ficha; verdade do mistério aponta fato do mesmo turno; feito anterior à campanha mantém a data narrada e semeia fama se teve testemunha; teto de tamanho do turno; turno de criação sem ator |
+| Fio de mistério | `test_mystery.py` | nasce com a verdade; três caminhos por revelação; quadro com 1–3 perguntas; oráculo serve só o quadro; pescaria recusada antes do dado; cenas mortas (`THREAD_STALE`); cena do fio inferida por quem está nela; recap mostra o quadro |
+| Auditoria da narração | `test_narration.py` | narração boa passa e ruim é pega; agência só do narrador; fala do PC nomeia quem fala; dados e consequência aparecem; menu em linhas simples; primeira aparição com corpo; CD sem fonte; nome sem ficha na prosa; persistir antes de narrar |
+| Recompensa com impacto | `test_rewards.py` | feito novo declara o rank; eco não paga e a dívida chega ao recap e ao `turn new`; recompensa muda a ficha no mesmo turno, com o peso do feito; só catálogo com uso hoje; entrega agendada sem repetir; atributo raro e coerente; bênção para PC com patrono e rank alto |
+| Fama e santidade | `test_sainthood.py` | fama viaja de boca em boca e com o rumor; rumor sobre o PC sem linha de fama avisa; fama sob outro nome à parte; feito exige eco positivo; devoção lenta e pública; título é concedido, nunca proclamado; culto a alguém real e a Igreja reage |
+| Romance e família | `test_family.py` | vínculo cresce uma cena por vez, com um porquê; erro de vínculo se corrige por retcon num turno; casamento mútuo, consentido e celebrado; a casa reage; romance novo de PC casado é sentido em casa; filhos têm pais adultos |
+| Governo de território | `test_governance.py` | conta da estação e projetos; fechamento com evento e relatório, um por estação; tesouro à mão recusado; juros da dívida; orçamento, delegação e ministérios; militar proporcional; tratado, regente e suserano; imposto fora da faixa avisa; ministro morto deixa o posto vazio |
+| Leis por região | `test_laws.py` | o mesmo ato é comércio no Norte e crime em Milis; escravo em Milis; a venda transfere o dono do selo, que existe e muda com causa; governante abole no próprio domínio |
+| Banco do Reencarnado | `test_bank.py` | só o reencarnado funda banco; ouro não nasce de decreto; papel-moeda exige reserva; corrida bancária precisa de causa real; vizinhos notam o monopólio |
+| Guerra e população | `test_war.py` | guerra em 3 camadas, na ordem; gente não aparece por decreto; atração leva semanas e meses |

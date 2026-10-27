@@ -103,6 +103,8 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
                 f"{st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
                 + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
+        if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
+            line += f"\n      voz: {ch['profile']['voice']}"
         own = [i for i in mem if i.get("event") not in together]
         if own:
             line += "\n      lembra: " + " · ".join(f"{i.get('id')} {clip(i.get('belief') or '')}" for i in own)

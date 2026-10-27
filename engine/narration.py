@@ -69,6 +69,20 @@ def unseen_rolls(turn: dict) -> list:
     return [r.get("id") for r in rolls if not any(re.search(rf"(?<!\d){r['total']}(?!\d)", ln) for ln in lines)]
 
 
+def _game_turns_before(c: Campaign, tid: str | None, n: int) -> list[dict]:
+    """Os n turnos de jogo aplicados antes de tid, do mais novo ao mais velho (fora de meta, criação e mundo)."""
+    out: list[dict] = []
+    for rel in reversed(c.listdir("turns")):
+        if len(out) >= n:
+            break
+        t = c.load(rel)
+        if (tid and str(t.get("turn") or "") >= tid) or t.get("status") != "applied" or not t.get("narrative") \
+                or ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
+            continue
+        out.append(t)
+    return out
+
+
 def audit_turn(c: Campaign, turn: dict) -> dict:
     rules = c.universe.rules("narration")
     text = turn.get("narrative") or ""
@@ -169,6 +183,18 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             if (c.character(who) or {}).get("kind") == "npc" and len(words & seen_words) < need:
                 thin.append(who)
         add("BODY_SHOWN", not thin, f"corpo de {', '.join(thin)} narrado sem o que a ficha descreve (profile.body)" if thin else "")
+    patron = (c.meta.get("config") or {}).get("patron")
+    closing = (c.universe.rules("origins").get("patron") or {}).get("closing") or {}
+    pname = re.split(r"[,(]", patron.get("name") or "")[0].strip() if isinstance(patron, dict) else ""
+    if pname and patron.get("presence") in (closing.get("presences") or []):
+        tail = int(closing.get("paragraphs", 2))
+        closes = lambda t: any(re.search(rf"\b{re.escape(pname)}\b", p) for p in _prose(t.get("narrative") or "")[-tail:])  # noqa: E731
+        if closes(turn):  # presença calada não conta: só o fecho (leva 45; klein 25 de 28 turnos, Grok 7 de 29)
+            prev = _game_turns_before(c, turn.get("turn"), int(closing["window"]) - 1)
+            n = 1 + sum(map(closes, prev))
+            add("PATRON_CLOSING", n < int(closing["limit"]),
+                f"{pname} fecha a cena em {n} dos últimos {len(prev) + 1} turnos de jogo: fala por gatilho, e o fecho é do "
+                f"mundo ou do PC (rules/origins.json#patron.closing)")
     pc_id = c.meta.get("player_character")
     names = {cid: _sheet_names(ch) for cid, ch in c.characters().items()}
     owned, unowned = pc_speech(text, turn.get("player_input") or "", names.get(pc_id, set()),

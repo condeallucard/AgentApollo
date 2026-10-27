@@ -10,7 +10,7 @@
 3) campanha geracional: filhos crescendo no skip, educação, herança da casa entre filhos de mães diferentes, pais do PC envelhecendo;
 4) desafio de posto nas Sete Potências (monumento, fama global, fila de desafiantes) e duelo de elite em 4 fases;
 5) o Deus Exterior em milagre e contrapartida sob estresse (presença, custo, quase-morte).
-Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 -m unittest discover -s tests -v` inteiro e faça commit em main (só arquivos de dev, nunca campaigns/; push normal no fim, nunca forçado). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, grave o cursor do Dev (`python3 -m engine retomar --mode dev --next …`; o da campanha é da mesa de jogo) e registre o resultado neste arquivo.
+Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 tests/paralelo.py` inteiro e faça commit em main (só arquivos de dev, nunca campaigns/; push normal no fim, nunca forçado). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, grave o cursor do Dev (`python3 -m engine retomar --mode dev --next …`; o da campanha é da mesa de jogo) e registre o resultado neste arquivo.
 ```
 
 ## Piloto j3 do jogador cego (em andamento, pausado no T07 de 30, 2026-10-11)

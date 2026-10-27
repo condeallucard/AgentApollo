@@ -4,6 +4,22 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-27 · pedido do autor (klein e dante: "reações sem sentido, prosa rasa, pequenas reações de NPC que deixam
+  uma interrogação"; "ou o patrono fica longe demais, ou perto demais") e o achado da aresta duplicada (2026-10-22,
+  `relacoes_sim` T000230) · **leva 45** (simulação `dev/playtest/leva45_sim.py`, transcript em `dev/playtest/leva45/`).
+  Medido nos últimos 40 turnos: o patrono nos últimos parágrafos em 25 de 28 turnos da klein (7 de 29 na dante) e o NPC
+  que mais decide na klein (25 de 78); K citado em 31% das decisões (dante 97%); 41 de 44 NPCs com voz na ficha e a fala
+  na voz do narrador.
+  - **Patrono por gatilho** (`6eeaa3c`): `presente` = corpo e uma coisa muda; fala quando toca domínio, agenda ou
+    personalidade, quando o PC fala com ele ou com algo sério em jogo; nunca fecha a cena. `PATRON_CLOSING` na
+    auditoria (`origins.json#patron.closing`, 3 de 5). Replay em 60 turnos: klein 24, dante 6.
+  - **Reação com estímulo** (`96766a1`, Swain): `policies/narration.md` §5; o painel antes do menu é gente da cena.
+    Teto de regra 179 000 → 179 900 (o autor aceita subir quando cortar arrisca perder regra viva).
+  - **Voz no 🫂** (`de7af8e`): `profile.voice` de cada NPC em cena. **Ponytail fora do jogo** (`fddb460`, `AGENTS.md`
+    §2). **`EDGE_DUPLICATE`** (`5801412`): uma aresta por par.
+  - A simulação pegou o GM (o Claude) contrariando a intenção gravada do Ulrich ("começando por Karl"); o 🫂 de quem
+    entra só aparece depois do lote com a decisão. Fica: memória do NPC como aviso (decisão do autor), não recusa.
+
 - 2026-10-27 · Grok Bot, dante_silverhawk T000001–T000208, **arco do GM inflado** (`origin/mestre-grokbot` até `b0ff936`)
   · **leva 44** (registro `docs/research/grokbot_dante_arco.md`; simulação `dev/playtest/leva44_sim.py`). Correção do
   autor no meio da medição: reagir ao que o GM trouxe não é escolher o arco (o T000099 nasceu de "passe essa quest logo").

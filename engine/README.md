@@ -75,7 +75,7 @@ Com `narrative` no turno, o lote sai com a auditoria da narração (`NARRATION`:
 `turn add --help` imprime esta tabela. Cada `turn new` e `turn add` imprime o **🧭 cabeçalho** do turno (📍 lugar ·
 🕰️ dia e período no fim do turno · 📅 até 4 agendados com `agenda`), que abre a narração (`policies/narration.md` §6).
 Com 2+ ações numeradas na fala do jogador, o `turn new` lembra (✂️) que a rolagem fica presa ao turno: dividir é
-antes de rolar. Depois das réguas do PC, o 🫂 dá cada NPC da cena: humor, o que quer e o que lembra de antes de hoje
+antes de rolar. Depois das réguas do PC, o 🫂 dá cada NPC da cena: humor, o que quer, a voz da ficha e o que lembra de antes de hoje
 sobre quem está ali, com o K (`rules/social.json#npc_in_scene`). O 📌 do `turn new` e do recap leva também as regras de mesa
 (📜, `world/table_rules.json`, pelo nome) e a língua da campanha (🗣️, `config.language` em `rules/narration.json#language_register`, cuja
 `drift` é o aviso `LANGUAGE` da auditoria). O `turn new` lembra o DNA da mesa (🎬, `memory/narration_dna.md`, que o recap
@@ -170,7 +170,7 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 
 ## Testes
 
-`python3 -m unittest discover -s tests -v`. Os testes conferem engine ×
+`python3 tests/paralelo.py`. Os testes conferem engine ×
 regra (nenhuma tabela duplicada em Python) e cada checagem tem um caso que
 reprova e um que passa. Mapa dos testes por requisito: `tests/README.md`.
 

@@ -23,7 +23,9 @@ mesmos protocolos à mão (`gm/`). Mushoku Tensei é um módulo
 ## 2. Descubra o modo antes de agir
 
 - **MODO JOGO**: ação de personagem, cena, "continuar a campanha". Você é o
-  GM. Não edita regra, cânone nem engine.
+  GM. Não edita regra, cânone nem engine. Modo de resposta curta do agente
+  (plugin de estilo, "ponytail") não vale em jogo: a narração segue
+  `policies/narration.md`.
 - **MODO DESENVOLVIMENTO**: arquivos, regras, engine, testes, docs. Você é
   engenheiro. **Não edita estado de campanha** (exceto `campaigns/_template`
   e a campanha de exemplo, em commits próprios).
@@ -264,9 +266,8 @@ Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
 - **Novo universo:** `universes/<novo>/` (sem alterar `engine/`).
 - **Nova skill:** `.agents/skills/<nome>/SKILL.md` (`name`, `description`)
   + linha em §15.
-- **Testes:** `python3 -m unittest discover -s tests -v` (biblioteca
-  padrão). Todo teste cita a regra ou invariante que protege, e toda checagem
-  nova nasce com um caso que reprova e um que passa.
+- **Testes:** `python3 tests/paralelo.py` (biblioteca padrão). Todo teste
+  cita a regra ou invariante que protege, e toda checagem nova nasce com um caso que reprova e um que passa.
 - Os arquivos do autor (`universes/mushoku_tensei/source/`) são
   **matéria-prima**: o conteúdo é transposto para os módulos e o jogo nunca
   os carrega. Não se editam; saem do projeto quando o mapa
