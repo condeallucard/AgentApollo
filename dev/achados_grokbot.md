@@ -13,10 +13,16 @@
 
 ## Abertos
 
+### 2026-10-27 · T000210 · Manipulação de NPC contra o PC sem teste
+- Problema (o Daniel apontou): no T000210, o castelão Oswin ofereceu a cabeça de Ansgar para encerrar o caso na casa dele, uma tentativa de enganar/persuadir o Dante, e eu narrei como decisão de NPC, sem rolar. `rules/checks.json#forms.social_vs_sheet` diz que perícia social de quem tem ficha contra o PC é Enganação contra a Intuição (CON), dos dois lados. Nesse caso daria casual (CON 24 contra CAR 15), e o Dante veria a manobra com sobra, o que bate com a leitura do Daniel.
+- Por quê importa: sem o teste, o motor não mostra ao jogador que a jogada do NPC foi uma manobra, nem dá ao PC o resultado que a ficha garante. O jogador fica achando que o GM o empurra.
+- Recomendação: um aviso no `turn add` (por exemplo NPC_SOCIAL_UNROLLED) quando um `npc` com ficha decide "oferecer/convencer/persuadir/enganar" com o PC entre os alvos e não há check `--dc passive:pc_dante:CON` ou `vs:` no turno; ou, mais simples, o 🫂 lembrar que uma oferta com segunda intenção contra o PC rola Enganação contra a Intuição dele.
+
+
 ### 2026-10-27 · T000210 · `set location` no lote não move a ficha do PC
 - Problema: no lote, `set location loc_wishiru_cidade` grava `turn.location` e passa calado; a ficha do Dante ficou em `loc_solar_silverhawk` e o SCENE_LOCATION_MISMATCH continuou depois do apply. NPCs em `scene.present` são movidos pelo apply (SCENE_MOVED), o PC não.
 - Por quê importa: o aviso manda "set location", e o GM faz exatamente isso sem efeito; a viagem dentro de um turno (sem `time advance --kind time.travel`) deixa o PC no lugar errado.
-- Recomendação: ou o apply move o PC junto com a cena (como já faz com NPC), ou o texto do SCENE_LOCATION_MISMATCH dá o comando certo (`op set entities/characters/pc_dante.json location …`).
+- Recomendação: o verbo certo existe (`travel <loc> --party … --days N`, que move o PC e o grupo; usado no T000211), mas o SCENE_LOCATION_MISMATCH manda `set location`, que no lote só grava `turn.location`. Trocar o texto do aviso para apontar o `travel`, ou fazer o `set location` recusar no lote.
 
 ## Resolvidos
 

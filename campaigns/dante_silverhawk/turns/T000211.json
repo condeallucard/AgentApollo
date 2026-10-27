@@ -1,0 +1,585 @@
+{
+  "turn": "T000211",
+  "session": "S0005",
+  "base_revision": 206,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 1030
+  },
+  "player_input": "Subir à Coroa: levar a carta, a guia, Ansgar e Bastien a Ars e acusar o castelão dos Eurus diante do tribunal do rei",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante recusa a cabeça de Ansgar ('a conta acaba com quem mandou assinar') e leva a casa à Coroa: 12 dias de estrada Wishiru→Ars com Edric, Bastien e Ansgar preso; Dante treina toda manhã; Ansgar pede para testemunhar como homem que recebeu ordem; na Câmara da Coroa, Oswin diz que se julga a mão, não a casa; Dante: 'pergunte a ela de quem é o braço'; Ansgar diz que a ordem veio do castelão; Bastien confirma a guia; a Câmara destitui Oswin do assento de Wishiru, manda os Eurus pagarem a prata aos Silverhawk e a lã aos Goldhart, Ansgar à prisão do Palácio; a Coroa pede que a Casa Silverhawk diga amanhã o que pede",
+    "thread": "thread_lacre_verde"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "acusar o castelão Oswin Eurus Greyrat diante da Câmara da Coroa em Ars, com a guia, a carta, Ansgar e Bastien",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_castelao_eurus Carisma 16 (CAR 15, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+11",
+      "mode": "adv",
+      "dice": [
+        2,
+        8
+      ],
+      "kept": 8,
+      "modifier": 11,
+      "total": 19,
+      "margin": 3,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000063",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_castelao_eurus Carisma 16 (CAR 15, treino elite_mortal +4) (rules/checks.json#forms)",
+      "id": "r1"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        9,
+        10
+      ],
+      "kept": 19,
+      "modifier": 0,
+      "total": 19,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "pc_dante",
+      "log_id": "D000064",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 15,
+        "from_day": 162025
+      },
+      "id": "r2"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        5,
+        14
+      ],
+      "kept": 19,
+      "modifier": 0,
+      "total": 19,
+      "source": "engine",
+      "purpose": "treino:terra",
+      "actor": "pc_dante",
+      "log_id": "D000065",
+      "training": {
+        "art": "terra",
+        "dc": 10,
+        "weekly_mod": 12,
+        "from_day": 162025
+      },
+      "id": "r3"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        6,
+        20
+      ],
+      "kept": 26,
+      "modifier": 0,
+      "total": 26,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "pc_dante",
+      "log_id": "D000066",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 10,
+        "from_day": 162025
+      },
+      "id": "r4"
+    },
+    {
+      "formula": "2d20",
+      "mode": "normal",
+      "dice": [
+        18,
+        3
+      ],
+      "kept": 21,
+      "modifier": 0,
+      "total": 21,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "pc_dante",
+      "log_id": "D000067",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 12,
+        "from_day": 162025
+      },
+      "id": "r5"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão de Dante (CAR, vantagem pelo antecedente governo e corte) vs passiva de Oswin (CD 16): 19, sucesso limpo. A Câmara aceita a acusação inteira. Fechamento do lacre verde: feito A (escala do reino, decisão leva 44). Recompensa A a entregar pelo pedido da casa no próximo turno (prazo: 7 dias / 10 turnos)",
+  "npc_decisions": [
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Calado e entregue pelo senhor, pede a Edric na estrada para ir a Ars como homem que recebeu ordem; na Câmara, vendo o castelão não olhar para ele, diz que a ordem da prata era do castelão",
+      "uses_knowledge": [
+        "K1614",
+        "K1410"
+      ],
+      "motive": [
+        "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
+      ],
+      "keeps": "salva a vida, não o nome",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Vem a Ars pela convocação com três advogados; diz à Câmara que se julga a mão, não a casa; não olha para Ansgar",
+      "uses_knowledge": [
+        "K1613",
+        "K1120"
+      ],
+      "motive": [
+        "Manter as casas menores divididas"
+      ],
+      "keeps": "nunca admite que sabia",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Leva a casa a Ars; ouve Ansgar sem prometer e lhe solta a mão para comer; põe os três papéis na mesa da Câmara",
+      "uses_knowledge": [
+        "K1612",
+        "K1408"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não pede nada antes do filho",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Assiste o treino do herdeiro na estrada; chamado na Câmara, confirma a guia, a cera e o marco, rápido e inteiro",
+      "uses_knowledge": [
+        "K1615"
+      ],
+      "motive": [
+        "Sair de Wishiru vivo"
+      ],
+      "keeps": "fica atrás de quem o protege",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_ars.json",
+      "value": {
+        "id": "loc_ars",
+        "canon_ref": "loc_ars",
+        "name": "Ars",
+        "kind": "cidade",
+        "parent": "loc_regiao_do_rei",
+        "fauna_band": null,
+        "size": "metropole",
+        "population": null,
+        "state": "Capital de Asura e maior cidade do mundo: Palácio de Prata no alto da colina, bulevares, coliseu, templos de Milis, aquedutos, sedes das grandes companhias de comércio; a Câmara da Coroa julga as querelas entre casas nobres",
+        "changes": []
+      },
+      "reason": "a Casa Silverhawk leva o lacre verde à Coroa (T000211)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_ansgar_rhein.json",
+      "path": "location",
+      "value": "loc_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_solar_silverhawk.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ars",
+          "days": 12,
+          "mode": "a cavalo, com escolta"
+        }
+      ]
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 36,
+      "reason": "treino:espada fora de cena (12 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 36,
+      "reason": "treino:terra fora de cena (12 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 36,
+      "reason": "treino:vento fora de cena (12 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 36,
+      "reason": "treino:barreira fora de cena (12 dia(s) × 3 h)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_ars.json",
+      "path": "aliases",
+      "value": [
+        "Câmara da Coroa",
+        "Câmara",
+        "Palácio de Prata"
+      ],
+      "reason": "a Câmara da Coroa julga as casas em Ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].clock.filled",
+      "value": 6,
+      "reason": "veredito da Câmara da Coroa (T000211)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_lacre_verde].status",
+      "value": "resolved",
+      "reason": "fechado na Coroa por escolha do Dante (T000211): feito A pela escala do reino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_eurus].relation_to_pc",
+      "value": "hostile",
+      "reason": "a Casa Silverhawk derrubou o castelão na Coroa (T000211)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 58,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 60
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.clock",
+      "value": {
+        "progress": 46,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 40
+      },
+      "reason": "relogio_treino:terra"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 40
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 40
+      },
+      "reason": "relogio_treino:barreira"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na Câmara da Coroa em Ars, Ansgar testemunhou que Oswin mandou a ordem da prata; Bastien confirmou a guia; o juiz destituiu Oswin do assento de Wishiru, mandou os Eurus pagarem a prata à casa e a lã aos Goldhart, Ansgar à prisão do Palácio vivo; a Coroa pede que a Casa Silverhawk diga amanhã na primeira hora o que pede",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_ansgar_rhein",
+          "fac_casa_eurus"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "dante_camara"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Meu terceiro recusou a cabeça de Ansgar e me levou a Ars; na Câmara da Coroa, Ansgar disse que a ordem era do castelão, Oswin perdeu o assento de Wishiru, os Eurus pagam a prata da estrada; amanhã a casa diz à Coroa o que pede",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_ansgar_rhein",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "edric_camara"
+    },
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "O herdeiro Silverhawk recusou a cabeça de Ansgar e me levou à Câmara da Coroa em Ars; Ansgar disse que a ordem era minha; a Câmara me tirou o assento de Wishiru e condenou a casa a pagar a prata aos Silverhawk e a lã aos Goldhart",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein",
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "oswin_camara"
+    },
+    {
+      "holder": "npc_ansgar_rhein",
+      "item": {
+        "belief": "O senhor me calou e me ofereceu aos Silverhawk; na estrada pedi a Edric para ir a Ars como homem que recebeu ordem; na Câmara da Coroa disse que a ordem da prata era do castelão; a Câmara o destituiu e me mandou vivo à prisão do Palácio",
+        "about": [
+          "npc_castelao_eurus",
+          "npc_edric"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "ansgar_camara"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Fui a Ars com os Silverhawk; vi o herdeiro treinar toda manhã na estrada; na Câmara da Coroa confirmei a guia e o marco; Ansgar disse que a ordem era do castelão, e o castelão perdeu Wishiru",
+        "about": [
+          "pc_dante",
+          "npc_castelao_eurus",
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "bastien_camara"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na Câmara da Coroa em Ars, no dia 38 da primavera de K450, Ansgar Rhein testemunhou que o castelão Oswin Eurus Greyrat mandou escrever a ordem da prata da estrada de Vila Alva; a Câmara destituiu Oswin do assento de Wishiru até o rei dizer outra coisa, condenou a Casa Eurus a pagar a prata da estrada à Casa Silverhawk e a lã aos Goldhart, e mandou Ansgar vivo à prisão do Palácio de Prata",
+      "about": [
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "fac_casa_eurus",
+        "fac_casa_silverhawk",
+        "fac_casa_goldhart"
+      ],
+      "tags": [
+        "lacre_verde",
+        "coroa",
+        "veredito"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "faction",
+      "summary": "Na Câmara da Coroa em Ars, a Casa Silverhawk acusa o castelão dos Eurus: Ansgar testemunha que a ordem da prata da estrada de Vila Alva veio de Oswin; a Câmara destitui Oswin do assento de Wishiru, condena a Casa Eurus a pagar a prata aos Silverhawk e a lã aos Goldhart e manda Ansgar à prisão do Palácio; a Coroa pede que a Casa Silverhawk diga o que pede",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 9,
+      "public_summary": "A Câmara da Coroa em Ars destituiu o castelão dos Eurus do assento de Wishiru, a pedido da Casa Silverhawk, por roubar a estrada de Vila Alva",
+      "feat": true,
+      "feat_rank": "A"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 17280
+  },
+  "scene": {
+    "location": "loc_ars",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_bastien",
+      "npc_ansgar_rhein",
+      "npc_castelao_eurus"
+    ],
+    "situation": "Entardecer do dia 38, Câmara da Coroa em Ars: veredito dado (Oswin destituído do assento de Wishiru; Eurus pagam prata aos Silverhawk e lã aos Goldhart; Ansgar à prisão do Palácio); a Coroa espera o pedido da Casa Silverhawk na primeira hora de amanhã; Edric e Bastien com Dante; casas nobres descendo os degraus"
+  },
+  "menu": {
+    "options": [
+      "Pedir que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio",
+      "Pedir a Porta do Sul de Wishiru: a portagem e a justiça do portão dos mercadores do Sul passam à Casa Silverhawk",
+      "Pedir voto na Câmara da Coroa: Edric feito conde, com assento entre as casas que julgam casas",
+      "Pedir ao Tesouro do Palácio de Prata um artefato à escolha do Dante",
+      "Deixar o pedido para a primeira hora e descer hoje com Edric aos bulevares de Ars: taverna, coliseu e a noite da maior cidade do mundo"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Não — disse Dante.\n\nO castelão ainda sorria quando ele continuou.\n\n— A conta não acaba com quem assinou. Acaba com quem mandou assinar. — Pegou a carta da nogueira e a dobrou nas três dobras de Edric. — O senhor ofereceu a cabeça do seu intendente para que ninguém pergunte pela sua. Eu vou perguntar em Ars.\n\nOswin parou de sorrir. Não se levantou.\n\n— Herdeiro Dante Silverhawk — disse, mais devagar ainda —, o senhor sabe quantos dias há entre Wishiru e o Palácio de Prata?\n\n— Doze — respondeu Edric. — Partimos amanhã.\n\n---\n\nDoze dias de estrada, montada em quatro cenas.\n\nNo segundo dia, Ansgar ia amarrado no cavalo de carga e não comia. No quarto, pediu para falar com Edric. Não pediu perdão. Pediu outra coisa:\n\n— Senhor visconde... o senhor viu como o senhor me calou. Se eu for a Ars como mão que roubou, eu morro como mão que roubou. — Engoliu. — Se eu for como homem que recebeu ordem, senhor, eu digo a ordem.\n\nEdric ouviu, não prometeu nada e mandou soltarem a mão direita dele para comer.\n\nTodo amanhecer, antes de a coluna se mexer, Dante treinava no campo ao lado da estrada: espada de reishi, terra que subia e voltava sem marca, vento, a barreira acesa sobre a pele como orvalho. Bastien assistia de longe, embrulhado na capa, e no sexto dia parou de chamá-lo de \"senhor\" com medo. Passou a dizer \"senhor\" do jeito de quem pede um lugar atrás dele.\n\nNo décimo dia, viram a colina de Ars e o Palácio de Prata no alto, branco como um dente.\n\nNo décimo segundo, o castelão chegou pela convocação da Coroa, com três advogados e o brasão dos Eurus lavado de novo.\n\n---\n\nA Câmara da Coroa era um salão de pedra cinza e bancos em degraus, cheio de casas nobres que tinham vindo assistir a uma casa maior cair ou se salvar.\n\nO juiz, um velho de toga cinza, leu o nome das duas casas e mandou abrir os papéis.\n\nEdric pôs na mesa da Câmara os três papéis, na mesma ordem da nogueira: a guia, a carta e o pacto.\n\nOswin falou primeiro, com a voz baixa de sempre.\n\n— Excelência. Uma casa do tamanho da minha tem mil mãos. Uma delas roubou. Eu mesmo a entreguei ao visconde Silverhawk, no meu gabinete. — Abriu as mãos. — Pergunto à Câmara se é a casa que se julga, ou a mão.\n\nOs bancos murmuraram, e dois senhores do Oeste concordaram com a cabeça.\n\nDante se levantou.\n\nNão ergueu a voz. Não precisou. Os bancos de cima se inclinaram para ouvir, como se a sala tivesse ficado menor em volta dele.\n\n— A mão está aqui, Excelência. Pergunte a ela de quem é o braço.\n\n---\n\nAnsgar se levantou com as pernas tremendo. Olhou o castelão uma vez, e o castelão não olhou para ele. Foi isso que o decidiu.\n\n— A ordem da prata da estrada de Vila Alva, Excelência, eu escrevi. Quem a mandou escrever foi o senhor castelão, no gabinete dele, na primeira semana do inverno. — A voz falhou e voltou. — O senhor queria a estrada vazia, para os mercadores do Sul pagarem no portão dele e para a Casa Silverhawk se ajoelhar aos Goldhart pela dívida. Eu tenho as datas, Excelência. Eu queimei os papéis, mas não queimei a cabeça.\n\nBastien, chamado em seguida, só confirmou a guia, a cera e o caminho do marco do riacho. Falou rápido e baixo, de olho nos guardas, mas falou inteiro.\n\n---\n\nO juiz leu a carta duas vezes. Depois olhou o castelão por cima dos papéis.\n\n— Lorde Oswin Eurus Greyrat. A Coroa não julga mãos. — Pousou a carta. — A Câmara tira do senhor o assento de Wishiru até o rei dizer outra coisa, manda a Casa Eurus pagar a prata da estrada à Casa Silverhawk e a lã aos Goldhart, e manda o intendente Ansgar Rhein para a prisão do Palácio, vivo, para dizer as datas.\n\nOs três advogados dos Eurus ficaram calados ao mesmo tempo.\n\nNo último degrau da galeria, Aden estava sentado com as mangas vazias no colo e a cabeça inclinada, como quem escuta um sino longe.\n\nO juiz se virou para os Silverhawk.\n\n— A Coroa paga a quem lhe devolve uma estrada. Amanhã, na primeira hora, a Casa Silverhawk diz o que pede.\n\nLá fora, os sinos de Ars começaram a bater o fim da tarde, e as casas nobres desciam os degraus já contando de que lado iam jantar.\n\n🎲 Persuasão (CAR, com vantagem pelo antecedente de governo e corte) contra a passiva do castelão: 8 + 11 = 19 contra CD 16, SUCESSO limpo.\n🎲 Treino de espada, 2 semanas: 2d20 = 19 [9, 10]. Treino de terra, 2 semanas: 2d20 = 19 [5, 14]. Treino de vento, 2 semanas: 2d20 = 26 [6, 20]. Treino de barreira, 2 semanas: 2d20 = 21 [18, 3].\n⚙️ Doze dias de estrada de Wishiru a Ars, no ritmo da coluna. Dante treinou 3 horas por dia, nos 12 dias, em espada, terra, vento e barreira. Saíram dois marcos de treino, um de vento e um de barreira; cada um vira +1 de atributo ou uma técnica nova, à sua escolha. Ansgar testemunhou para salvar a vida, e a Câmara destituiu Oswin do assento de Wishiru e condenou a Casa Eurus a pagar a prata e a lã. O lacre verde está fechado, como feito de rank A na escala do reino. A recompensa de rank A vem pelo pedido da casa.\n\n1. Pedir que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio\n2. Pedir a Porta do Sul de Wishiru: a portagem e a justiça do portão dos mercadores do Sul passam à Casa Silverhawk\n3. Pedir voto na Câmara da Coroa: Edric feito conde, com assento entre as casas que julgam casas\n4. Pedir ao Tesouro do Palácio de Prata um artefato à escolha do Dante\n5. Deixar o pedido para a primeira hora e descer hoje com Edric aos bulevares de Ars: taverna, coliseu e a noite da maior cidade do mundo\n6. Outra ação (descreva)\n",
+  "world_tick": {
+    "from_day": 162025,
+    "to_day": 162037,
+    "report": [
+      "⏰ Casa Goldhart: 'Termos do casamento Silverhawk–Goldhart' 3/4",
+      "🧵 fio 'A noiva da prata' 3/4",
+      "🧵 fio 'A estrela azul na estrada' 5/6",
+      "📅 passou sem cena (aconteceu sem o PC): O criado de Ansgar Rhein chega ao portão do Solar Silverhawk perguntando por Bastien (SCH0022)",
+      "🗣️ rumor R0001 chegou a loc_wishiru",
+      "🗣️ rumor R0003 chegou a loc_wishiru",
+      "🗣️ rumor R0006 chegou a loc_wishiru"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: avança o próprio plano: Saber quem é o terceiro filho por trás do rosto bonito (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Hugo Silverhawk (npc_hugo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Paz na casa (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 7"
+    ],
+    "events": [
+      "E000286"
+    ]
+  },
+  "revision_after": 207,
+  "clock_after": {
+    "absolute_day": 162037,
+    "minute": 1030,
+    "label": "K450 Primavera 38, 17:10"
+  },
+  "assigned": {
+    "events": [
+      "E000285",
+      "E000286"
+    ],
+    "knowledge": [
+      "K1606",
+      "K1607",
+      "K1608",
+      "K1609",
+      "K1610",
+      "K1611",
+      "K1612",
+      "K1613",
+      "K1614",
+      "K1615",
+      "K1616",
+      "K1617",
+      "K1618"
+    ],
+    "facts": [
+      "F0103"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T16:40:28+00:00",
+  "seal": "1f1c9407a89c8b2bd81a9bee25ea33683b0d7734c34886aefb5708490611c913"
+}

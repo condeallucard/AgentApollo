@@ -12,15 +12,14 @@
     "day": 32
   },
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Recebe os Silverhawk logo, para medir o herdeiro; lê a carta, pergunta a Ansgar se a letra é dele, cala-o quando ele quase diz que o senhor manda a cera, e oferece a cabeça do intendente e a estrada guardada como favor, perguntando ao herdeiro se não é justo a conta acabar com quem assinou",
+    "turn": "T000211",
+    "decision": "Vem a Ars pela convocação com três advogados; diz à Câmara que se julga a mão, não a casa; não olha para Ansgar",
     "uses_knowledge": [
-      "K1603",
-      "K1120",
-      "K1409"
+      "K1613",
+      "K1120"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000210"
+  "last_appearance_turn": "T000211"
 }

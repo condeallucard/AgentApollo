@@ -11,13 +11,13 @@
     "day": 162021
   },
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Fica atrás de Edric e treme olhando o castelão, não Ansgar; não fala sem ser perguntado",
+    "turn": "T000211",
+    "decision": "Assiste o treino do herdeiro na estrada; chamado na Câmara, confirma a guia, a cera e o marco, rápido e inteiro",
     "uses_knowledge": [
-      "K1605"
+      "K1615"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000210",
+  "last_appearance_turn": "T000211",
   "static_decisions": 0
 }

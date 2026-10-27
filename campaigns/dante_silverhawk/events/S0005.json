@@ -5238,6 +5238,53 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "Na Câmara da Coroa em Ars, a Casa Silverhawk acusa o castelão dos Eurus: Ansgar testemunha que a ordem da prata da estrada de Vila Alva veio de Oswin; a Câmara destitui Oswin do assento de Wishiru, condena a Casa Eurus a pagar a prata aos Silverhawk e a lã aos Goldhart e manda Ansgar à prisão do Palácio; a Coroa pede que a Casa Silverhawk diga o que pede",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 9,
+      "public_summary": "A Câmara da Coroa em Ars destituiu o castelão dos Eurus do assento de Wishiru, a pedido da Casa Silverhawk, por roubar a estrada de Vila Alva",
+      "feat": true,
+      "feat_rank": "A",
+      "id": "E000285",
+      "turn": "T000211",
+      "day": 162037,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_solar_silverhawk",
+      "actors": [
+        "npc_ansgar_rhein"
+      ],
+      "importance": 5,
+      "summary": "O criado de Ansgar Rhein chega ao portão do Solar Silverhawk perguntando por Bastien",
+      "offscreen": true,
+      "day": 162025,
+      "id": "E000286",
+      "turn": "T000211",
+      "minute": 1030,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

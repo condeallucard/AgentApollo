@@ -17,6 +17,60 @@
         "day": 162001,
         "turn": "T000011"
       }
+    },
+    {
+      "belief": "Há quatro anos uma estrela azul desceu sobre a caravana do visconde na estrada do Sul, e quem matou a fera foi o terceiro filho, um menino de catorze anos, com flechas de luz: 'o da estrela azul'",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0001",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1616",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162037,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "O terceiro filho do visconde treina no pátio com uma espada de luz azul que nasce da mão, e quando ela aparece canta um coro de templo e dobra um sino; o cavalariço jura que é santo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0003",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1617",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162037,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "No Bosque Cinzento o terceiro filho do visconde, que todos achavam ser mago só de pedra, fechou a estrada velha com um muro de fogo à frente de uma carroça de salteadores, sem dizer palavra, e depois cantou e ergueu um anel de fogo em volta do homem que fazia a lama; a fumaça se viu de longe",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0006",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1618",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162037,
+        "turn": "T000211"
+      }
     }
   ]
 }

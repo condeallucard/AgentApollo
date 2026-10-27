@@ -57,11 +57,10 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Leva o herdeiro, o escrivão e os papéis a Wishiru; põe os três na mesa do castelão e cobra a promessa do dia 19; depois deixa a resposta com Dante",
+    "turn": "T000211",
+    "decision": "Leva a casa a Ars; ouve Ansgar sem prometer e lhe solta a mão para comer; põe os três papéis na mesa da Câmara",
     "uses_knowledge": [
-      "K1602",
-      "K1371",
+      "K1612",
       "K1408"
     ]
   },
@@ -94,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000210",
+  "last_appearance_turn": "T000211",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

@@ -1,33 +1,33 @@
 {
-  "location": "loc_wishiru_cidade",
-  "time_label": "entardecer do dia 26",
+  "location": "loc_ars",
+  "time_label": "entardecer do dia 38",
   "present": [
     "pc_dante",
     "npc_edric",
     "npc_bastien",
-    "npc_castelao_eurus",
-    "npc_ansgar_rhein"
+    "npc_ansgar_rhein",
+    "npc_castelao_eurus"
   ],
-  "situation": "Entardecer do dia 26, gabinete do castelão Oswin Eurus Greyrat em Wishiru: na nogueira, a guia, a carta de Ansgar e o pacto; Ansgar calado ao lado do senhor depois de deixar escapar que não põe cera sem ele; Bastien atrás de Edric; o castelão ofereceu a cabeça de Ansgar e a estrada guardada como favor e perguntou ao herdeiro se não é justo; Edric deixou a resposta com Dante; lã saindo pela Porta do Sul lá fora",
+  "situation": "Entardecer do dia 38, Câmara da Coroa em Ars: veredito dado (Oswin destituído do assento de Wishiru; Eurus pagam prata aos Silverhawk e lã aos Goldhart; Ansgar à prisão do Palácio); a Coroa espera o pedido da Casa Silverhawk na primeira hora de amanhã; Edric e Bastien com Dante; casas nobres descendo os degraus",
   "recent": [
-    "Dante manda Mila avisar Edric pela Fala do Rei e lê o criado de Ansgar da janela (Percepção 26, com sobra: carta lacrada no embrulho). Edric ordena: abrir, deixar entrar só até o pátio, água ao cavalo; Dante recebe como herdeiro; Edric observa da janela do gabinete; ninguém diz o nome de Bastien, não nega nem confirma; Bastien fica fechado. Dante cumpre; o criado entra até o pátio e pergunta por Bastien",
     "Dante ouve sem responder e pergunta o que Ansgar quer com o escrivão; com o CAR (feito casual, sem dado) faz o criado contar o medo de Ansgar: queimou na noite do dia 24 todas as folhas com a cera dele, sem chamar o castelão, e teme o que Bastien levou; disse 'se estiver vivo, que esteja com alguém que não seja o castelão'. A carta no embrulho é de Ansgar para Bastien, só para a mão dele; o criado não sabe o que diz",
     "Dante manda Otto, pela Fala do Rei, vigiar a porta de Bastien enquanto o criado estiver na casa; leva o criado à cozinha, onde Mila lhe dá pão, e lá pede a carta dizendo que a casa a guarda até saber se o homem existe. CAR 24 casual em escala: o criado entrega a carta lacrada (meio sol na cera), diz o nome, Teo, servo de Ansgar há onze anos, e se oferece para negar aos homens do castelão e vir avisar a casa se perguntarem",
     "Dante sobe ao gabinete e põe a carta lacrada de Ansgar na mesa de Edric; diz o nome do criado, Teo. Edric abre a carta: Ansgar manda Bastien não voltar, diz que a guia que Bastien levou é a única folha com a cera dele que existe, que o castelão perguntou se a estrada anda cheia, e que a lã da estrada sai pela Porta do Sul na carroça de um mercador que compra do castelo e é vendida pela metade (R3). Edric junta guia, Bastien e carta: 'não é guerra, é conta' e pergunta ao herdeiro o que fazer",
-    "Dante decide ir a Wishiru resolver de vez: parte com Edric, Otto e Bastien levando a guia, a carta de Ansgar e o pacto da estrada velha; chegam ao fim da tarde e o castelão Oswin os recebe no gabinete, com Ansgar ao ouvido; Edric põe os três papéis na mesa e cobra a promessa do dia 19 (quem roubou a estrada vai responder)"
+    "Dante decide ir a Wishiru resolver de vez: parte com Edric, Otto e Bastien levando a guia, a carta de Ansgar e o pacto da estrada velha; chegam ao fim da tarde e o castelão Oswin os recebe no gabinete, com Ansgar ao ouvido; Edric põe os três papéis na mesa e cobra a promessa do dia 19 (quem roubou a estrada vai responder)",
+    "Dante recusa a cabeça de Ansgar ('a conta acaba com quem mandou assinar') e leva a casa à Coroa: 12 dias de estrada Wishiru→Ars com Edric, Bastien e Ansgar preso; Dante treina toda manhã; Ansgar pede para testemunhar como homem que recebeu ordem; na Câmara da Coroa, Oswin diz que se julga a mão, não a casa; Dante: 'pergunte a ela de quem é o braço'; Ansgar diz que a ordem veio do castelão; Bastien confirma a guia; a Câmara destitui Oswin do assento de Wishiru, manda os Eurus pagarem a prata aos Silverhawk e a lã aos Goldhart, Ansgar à prisão do Palácio; a Coroa pede que a Casa Silverhawk diga amanhã o que pede"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Aceitar a cabeça do Ansgar, mas cobrar o preço da casa: a prata da estrada de volta, a estrada guardada pelos Eurus, e um assento da Casa Silverhawk na Casa de Contas de Wishiru",
-      "Responder ao castelão, só para ele ouvir, que a conta acaba com quem a mandou, e guardar a carta e o Ansgar vivos como coleira: os Silverhawk pedem e os Eurus pagam, sem a Coroa saber",
-      "Levar a carta, a guia, o Ansgar e o Bastien à Coroa: a Casa Silverhawk acusa o castelão dos Eurus diante do rei",
-      "Cobrar em público: o castelão diz, no salão e diante dos mercadores do Sul, quem é o mercador da Porta do Sul, e paga a lã aos Goldhart",
-      "Deixar o castelão com a noite para pensar e descer com Edric à cidade baixa: taverna perto da Porta do Sul, vinho, e voltar ao castelo de manhã com a resposta"
+      "Pedir que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio",
+      "Pedir a Porta do Sul de Wishiru: a portagem e a justiça do portão dos mercadores do Sul passam à Casa Silverhawk",
+      "Pedir voto na Câmara da Coroa: Edric feito conde, com assento entre as casas que julgam casas",
+      "Pedir ao Tesouro do Palácio de Prata um artefato à escolha do Dante",
+      "Deixar o pedido para a primeira hora e descer hoje com Edric aos bulevares de Ars: taverna, coliseu e a noite da maior cidade do mundo"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000210"
+    "served_turn": "T000211"
   },
   "pending_question": null,
-  "updated_turn": "T000210"
+  "updated_turn": "T000211"
 }

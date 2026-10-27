@@ -330,6 +330,49 @@
         "day": 162025,
         "turn": "T000210"
       }
+    },
+    {
+      "belief": "A Câmara da Coroa em Ars destituiu o castelão dos Eurus do assento de Wishiru, a pedido da Casa Silverhawk, por roubar a estrada de Vila Alva",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1610",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162037,
+        "turn": "T000211"
+      }
+    },
+    {
+      "belief": "Fui a Ars com os Silverhawk; vi o herdeiro treinar toda manhã na estrada; na Câmara da Coroa confirmei a guia e o marco; Ansgar disse que a ordem era do castelão, e o castelão perdeu Wishiru",
+      "about": [
+        "pc_dante",
+        "npc_castelao_eurus",
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1615",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162037,
+        "turn": "T000211"
+      }
     }
   ]
 }

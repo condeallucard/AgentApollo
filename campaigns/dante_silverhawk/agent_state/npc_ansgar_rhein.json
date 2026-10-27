@@ -11,14 +11,14 @@
     "day": 162028
   },
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Vendo a própria letra aberta na mesa do senhor e o escrivão na porta, confirma a letra e tenta se salvar dizendo que não põe cera sem o senhor, olhando para o castelão; cala-se quando mandado",
+    "turn": "T000211",
+    "decision": "Calado e entregue pelo senhor, pede a Edric na estrada para ir a Ars como homem que recebeu ordem; na Câmara, vendo o castelão não olhar para ele, diz que a ordem da prata era do castelão",
     "uses_knowledge": [
-      "K1604",
+      "K1614",
       "K1410"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000210"
+  "last_appearance_turn": "T000211"
 }

@@ -1,0 +1,17 @@
+{
+  "id": "loc_ars",
+  "canon_ref": "loc_ars",
+  "name": "Ars",
+  "kind": "cidade",
+  "parent": "loc_regiao_do_rei",
+  "fauna_band": null,
+  "size": "metropole",
+  "population": null,
+  "state": "Capital de Asura e maior cidade do mundo: Palácio de Prata no alto da colina, bulevares, coliseu, templos de Milis, aquedutos, sedes das grandes companhias de comércio; a Câmara da Coroa julga as querelas entre casas nobres",
+  "changes": [],
+  "aliases": [
+    "Câmara da Coroa",
+    "Câmara",
+    "Palácio de Prata"
+  ]
+}

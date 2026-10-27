@@ -550,30 +550,48 @@
   },
   "training": {
     "espada": {
-      "hours": 29.25,
+      "hours": 65.25,
+      "target_rank": "imperial",
+      "tutor": null,
+      "clock": {
+        "progress": 58,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 60
+      }
+    },
+    "terra": {
+      "hours": 48.75,
+      "target_rank": "imperial",
+      "tutor": null,
+      "clock": {
+        "progress": 46,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 40
+      }
+    },
+    "vento": {
+      "hours": 49.5,
+      "target_rank": "rei",
+      "tutor": null,
+      "clock": {
+        "progress": 0,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 40
+      }
+    },
+    "barreira": {
+      "hours": 49.5,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
         "progress": 0,
         "marcos": 1,
-        "pendentes": 0,
-        "hours_at": 20
+        "pendentes": 1,
+        "hours_at": 40
       }
-    },
-    "terra": {
-      "hours": 12.75,
-      "target_rank": "imperial",
-      "tutor": null
-    },
-    "vento": {
-      "hours": 13.5,
-      "target_rank": "rei",
-      "tutor": null
-    },
-    "barreira": {
-      "hours": 13.5,
-      "target_rank": "imperial",
-      "tutor": null
     }
   },
   "inventory": {
@@ -626,7 +644,7 @@
   "money": {
     "copper": 3500
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],
