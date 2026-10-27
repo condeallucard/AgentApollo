@@ -16,16 +16,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quem é o terceiro filho por trás do rosto bonito",
-    "Saber o que Hugo fez e não se arrepende"
+    "Contar ela mesma ao pai que a lã voltou e como foi a Câmara",
+    "Saber se Dante responde à frase dela ou a deixa no ar"
   ],
-  "mood": "pensativa",
+  "mood": "decidida, tocada",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000230",
-    "decision": "Vem sozinha ao pátio de treino, enquanto a casa se ocupa da notícia, e pergunta a Dante como uma frase dele na Câmara devolveu a lã do pai dela",
+    "turn": "T000232",
+    "decision": "Aceita contar ela mesma ao pai que a lã voltou e como, e admite a Dante que ele sempre falou assim, só não com ela",
     "uses_knowledge": [
       "K0223",
       "K1523"
@@ -58,6 +58,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000230",
-  "static_decisions": 2
+  "last_appearance_turn": "T000232",
+  "static_decisions": 0
 }

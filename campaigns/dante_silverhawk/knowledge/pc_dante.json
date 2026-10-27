@@ -7416,6 +7416,46 @@
         "day": 162041,
         "turn": "T000230"
       }
+    },
+    {
+      "belief": "Dante manda Otto, Mila e Hugo continuarem o treino e conta a Clara Goldhart a Câmara, da carta de Ansgar ao selo branco, incluindo que a frase foi dele",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1689",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000232"
+      }
+    },
+    {
+      "belief": "Dante diz a Clara que quem conta ao Barão Goldhart é ela mesma, não carta da casa nem Ivo",
+      "about": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000301",
+      "confidence": "high",
+      "id": "K1691",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000232"
+      }
     }
   ]
 }

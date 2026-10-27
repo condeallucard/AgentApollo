@@ -15,26 +15,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Começo da tarde do dia 42, pátio de treino do Solar: Otto, Mila e Hugo mostraram a Dante o treino feito enquanto ele estava fora; Aden deu de bênção a visão do defeito da espada de Mila (pé de trás gira para fora no recuo). Clara Goldhart veio sozinha (Ivo ficou na porta do salão) e pergunta a Dante como foi a frase dele na Câmara, que devolveu a lã do pai dela; olha só para ele.",
+  "situation": "Meio da tarde do dia 42, pátio de treino do Solar: Otto, Mila e Hugo voltaram ao treino por ordem de Dante. Dante contou a Clara Goldhart a Câmara, da carta de Ansgar ao selo branco, e disse a frase dele; disse também que quem conta ao Barão é ela mesma. Clara aceitou levar a notícia ao pai pela própria boca e admitiu que o 'rapaz bonito da mesa' falava assim, só não com ela; espera a resposta dele.",
   "recent": [
-    "Regra de mesa TR0007: rank das habilidades de fora (melhor processamento de magia) e dos arcos elementais (rank do elemento)",
     "Retcon: as técnicas Quincy do Dante saem das disciplinas elementais e vão para a herança, que usa o maior rank da ficha (TR0007)",
     "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk",
     "Dante deixa Edric decidir como anunciar a notícia de Ars à casa",
-    "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece"
+    "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece",
+    "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Contar a Clara como foi na Câmara, do primeiro dia ao selo branco",
-      "Perguntar o que ela quer saber de verdade, já que veio sozinha",
-      "Corrigir o pé de trás de Mila ali mesmo, diante de Clara, e deixar que ela veja",
-      "Mandar Otto, Mila e Hugo continuarem e levar Clara para o banco do jardim, longe do pátio",
-      "Dizer a Clara que quem conta ao pai dela é ela mesma, e que ele responde o que ela perguntar"
+      "— Não falava com você porque você não perguntava.",
+      "Perguntar se ela vai escrever ao pai hoje ou ir a Wishiru dizer em pessoa",
+      "Deixar a frase dela no ar e chamar Mila para corrigir o pé de trás diante de Clara",
+      "Convidar Clara para o jantar da casa hoje à noite, ao lado dele",
+      "Despedir-se de Clara e voltar ao treino com Otto, Mila e Hugo"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000230"
+    "served_turn": "T000232"
   },
   "pending_question": null,
-  "updated_turn": "T000231"
+  "updated_turn": "T000232"
 }

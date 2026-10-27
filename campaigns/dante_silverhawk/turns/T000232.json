@@ -1,0 +1,154 @@
+{
+  "turn": "T000232",
+  "session": "S0005",
+  "base_revision": 227,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162041,
+    "minute": 895
+  },
+  "player_input": "Mandar Otto, Mila e Hugo continuarem e contar a Clara como foi na Câmara. Dizer a Clara também que quem fala ao pai dela é ela mesma.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Dante conta fatos sem segredo e sem resistência. Clara decide pelo G2 (saber quem é o terceiro filho) e aceita levar a notícia ao pai pela própria boca.",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Aceita contar ela mesma ao pai que a lã voltou e como, e admite a Dante que ele sempre falou assim, só não com ela",
+      "uses_knowledge": [
+        "K0223",
+        "K1523"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "mood",
+      "value": "decidida, tocada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "intentions",
+      "value": [
+        "Contar ela mesma ao pai que a lã voltou e como foi a Câmara",
+        "Saber se Dante responde à frase dela ou a deixa no ar"
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "A frase da Câmara que fez Ansgar falar foi de Dante; a Câmara mandou a Casa Eurus pagar a lã aos Goldhart",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante manda Otto, Mila e Hugo continuarem o treino e conta a Clara Goldhart a Câmara, da carta de Ansgar ao selo branco, incluindo que a frase foi dele",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Clara que quem conta ao Barão Goldhart é ela mesma, não carta da casa nem Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Meio da tarde do dia 42, pátio de treino do Solar: Otto, Mila e Hugo voltaram ao treino por ordem de Dante. Dante contou a Clara Goldhart a Câmara, da carta de Ansgar ao selo branco, e disse a frase dele; disse também que quem conta ao Barão é ela mesma. Clara aceitou levar a notícia ao pai pela própria boca e admitiu que o 'rapaz bonito da mesa' falava assim, só não com ela; espera a resposta dele."
+  },
+  "menu": {
+    "options": [
+      "— Não falava com você porque você não perguntava.",
+      "Perguntar se ela vai escrever ao pai hoje ou ir a Wishiru dizer em pessoa",
+      "Deixar a frase dela no ar e chamar Mila para corrigir o pé de trás diante de Clara",
+      "Convidar Clara para o jantar da casa hoje à noite, ao lado dele",
+      "Despedir-se de Clara e voltar ao treino com Otto, Mila e Hugo"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 42 · meio da tarde*\n\nO balde do poço bate na pedra, lá atrás, e a corda range de volta.\n\nDante não tira os olhos de Clara.\n\n— Continuem — diz, sem virar a cabeça.\n\nHugo veste o gibão pela metade e volta ao poste. Mila retoma a sequência do começo, entrada, corte alto, recuo. Otto chama o vento baixo, rente ao chão, e a poeira gira longe dos dois. O pátio volta a ter barulho, e o barulho deixa um espaço vazio no meio, onde ficam ele e Clara.\n\nEla percebe. Cruza as mãos na frente do vestido.\n\n— Mandou todos trabalharem para eu não ter plateia — diz. — Ou para você não ter.\n\n— Para você perguntar o que veio perguntar.\n\n---\n\n— Começou com uma carta — diz Dante. — O criado do intendente chegou aqui de madrugada, procurando o escrivão. Meu pai abriu a carta.\n\n— O intendente dos Eurus. — Clara aperta os olhos. — Ansgar.\n\n— Ansgar. A carta dizia que a lã da estrada saía pela Porta do Sul na carroça de um mercador do castelo e era vendida pela metade.\n\nEla solta o ar pelo nariz, curto.\n\n— Pela metade. — Os lábios mexem sem som, e Dante vê a conta acontecer. — Três temporadas. É exatamente o que faltou ao meu pai no livro.\n\n— Fomos a Wishiru no mesmo dia. O castelão leu a carta, olhou para Ansgar e mandou calar. Depois quis nos dar a cabeça dele e encerrar a conta ali.\n\n— E vocês não aceitaram.\n\n— Eu não aceitei.\n\nClara levanta o rosto. Fica um tempo assim, medindo.\n\n— Doze dias até Ars — diz Dante. — Ansgar amarrado no cavalo de carga. Na Câmara, Oswin falou primeiro. Disse que uma casa grande tem mil mãos, que uma delas roubou e que ele mesmo a tinha entregado. Perguntou se a Câmara julgava a casa ou a mão.\n\n— Uma boa frase — diz ela, seca. — Meu pai teria balançado a cabeça.\n\n— Dois senhores do Oeste balançaram.\n\n— E então?\n\n— Então eu disse: \"A mão está aqui, Excelência. Pergunte a ela de quem é o braço.\"\n\n---\n\nO pátio não para. A espada de Mila bate, o poste estala com o golpe de Hugo, e Clara não ouve nenhum dos dois.\n\n— Foi você — diz, baixo.\n\n— Fui eu.\n\n— Ansgar falou depois disso?\n\n— Olhou para o castelão, e o castelão não olhou de volta. Foi o que bastou. Contou quem mandou escrever a ordem, e quando. O juiz tirou de Oswin o assento de Wishiru, mandou a Casa Eurus pagar a prata da estrada a nós e a lã a vocês. — Uma pausa curta. — No dia seguinte, ele selou o feudo. Cera branca.\n\n— A da Coroa. — Ela fecha os olhos um segundo. — Quatro aldeias, uma ponte, uma portagem e um assento.\n\n— E meu pai riu.\n\nClara abre os olhos, surpresa de verdade pela primeira vez.\n\n— O visconde riu? Na Câmara?\n\n— Na Câmara.\n\nEla quase sorri. Desiste no meio, mas o canto da boca já tinha ido.\n\n---\n\n— Meu pai vai querer saber tudo isso — diz. — Cada palavra, na ordem. Ele confia em carta selada mais do que em filha.\n\n— Então quem conta é você.\n\nEla pisca.\n\n— Como?\n\n— Quem conta ao seu pai é você — diz Dante. — Não é carta da minha casa nem recado do Ivo. Você ouviu de mim, então fala por você.\n\nClara não responde logo. Desce os olhos para o poste lascado, para a poeira que Otto deita no chão, para as próprias mãos cruzadas. Os lábios mexem outra vez, e dessa vez não é conta.\n\n— Você sabe o que está me dando? — pergunta, enfim.\n\n— Sei.\n\n— A primeira notícia boa da casa Goldhart em três anos, saindo da minha boca e não da do Ivo. — Ela endireita os ombros, devagar. — Meu pai vai ouvir de mim que a lã voltou. E vai ter de perguntar a mim como.\n\nJunto ao muro do poço, Aden continua sentado, as mangas vazias no colo, o rosto voltado para Clara de olhos fechados. Não diz nada.\n\nClara dá meio passo atrás, como quem guarda algo no bolso.\n\n— O rapaz bonito da mesa não falava assim — diz. — Eu disse isso agora há pouco. — Respira. — Estava errada. Ele falava, sim. Só não falava comigo.\n\nDo poste, Hugo para o golpe no meio e olha para os dois por cima do ombro. Mila não para. Conta os passos baixinho, e o pé de trás gira para fora outra vez no recuo.\n\nClara espera, com o queixo erguido e as mãos ainda cruzadas, para ver se Dante deixa a frase dela no ar ou se responde.\n\n1. — Não falava com você porque você não perguntava.\n2. Perguntar se ela vai escrever ao pai hoje ou ir a Wishiru dizer em pessoa\n3. Deixar a frase dela no ar e chamar Mila para corrigir o pé de trás diante de Clara\n4. Convidar Clara para o jantar da casa hoje à noite, ao lado dele\n5. Despedir-se de Clara e voltar ao treino com Otto, Mila e Hugo\n6. Outra ação (descreva)",
+  "revision_after": 228,
+  "clock_after": {
+    "absolute_day": 162041,
+    "minute": 925,
+    "label": "K450 Primavera 42, 15:25"
+  },
+  "assigned": {
+    "events": [
+      "E000300",
+      "E000301"
+    ],
+    "knowledge": [
+      "K1686",
+      "K1687",
+      "K1688",
+      "K1689",
+      "K1690",
+      "K1691",
+      "K1692",
+      "K1693"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T20:47:24+00:00",
+  "seal": "cbf32b12b1ae514595d4d637c888231e56ecdd37eea1a77cf9fea51fec37e9ee"
+}

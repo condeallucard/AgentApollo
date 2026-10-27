@@ -5599,6 +5599,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda Otto, Mila e Hugo continuarem o treino e conta a Clara Goldhart a Câmara, da carta de Ansgar ao selo branco, incluindo que a frase foi dele",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000300",
+      "turn": "T000232",
+      "day": 162041,
+      "minute": 925,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Clara que quem conta ao Barão Goldhart é ela mesma, não carta da casa nem Ivo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000301",
+      "turn": "T000232",
+      "day": 162041,
+      "minute": 925,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
