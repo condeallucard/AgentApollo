@@ -433,6 +433,9 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}
     if mband:  # a folga mede a escala: o narrador entrega a faixa, nem mais nem menos (rules/checks.json#margin_bands)
         out["band"] = f"📐 {mband['name']}: {mband['means']}"
+        medium = u.rules("checks")["margin_bands"].get("medium") or {}
+        if mband["name"] in (medium.get("bands") or []):  # por onde sai a folga (achado do Grok Bot, dante T000205/T000208)
+            out["band"] += f" · por onde: {medium['rule']}"
         if scale == "auto_success" and rank and why == "ranks acima":
             out["band"] += f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
     casual = ((ch.get("stats") or {}).get("casual_feats") or {}).get(attr) if why == "faixas acima" else None

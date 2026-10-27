@@ -548,6 +548,8 @@ class WhoResistsTest(SandboxCase):
         res = checks.run_check(self.c, PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10))
         self.assertEqual((res["roll"]["degree"], res["roll"]["dice"]), ("auto_success", []))
         self.assertIn("📐 escala", res["band"])
+        # T000205/T000208: sem dizer por onde, a escala do CAR foi para o chão e o vento; ela sai em gente
+        self.assertIn("por onde: a folga sai pelo que se testou: perícia social e presença mexem em gente", res["band"])
         self.assertIn("✨ feito casual da ficha: fala e a sala inteira escuta", res["casual"])
         self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")  # 1 faixa: rolaria
 

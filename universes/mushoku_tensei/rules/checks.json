@@ -51,6 +51,11 @@
       {"min": 20, "name": "escala", "means": "muda a CATEGORIA: o que era um vira vários, o golpe vira o fim da troca, a noite de treino vira a semana"}
     ],
     "never_new_power": "a folga entrega mais do que a ficha já faz, nunca efeito novo",
+    "medium": {
+      "source": "rpg_adaptation, achado do Grok Bot (dante T000205 e T000208, CAR 24 contra criado = escala): sem dizer por onde, o GM pôs a folga do CAR no chão e no vento; policies/narration.md §5 (reação com estímulo)",
+      "bands": ["com sobra", "escala"],
+      "rule": "a folga sai pelo que se testou: perícia social e presença mexem em gente, no cálculo e no ato de quem reage, dentro do que já fazia (entrega o que não foi pedido, abre a porta, diz o nome); o corpo mexe no mundo físico; vento, chão e luz só mudam por poder (magia, herança, técnica)"
+    },
     "by_gap": {"2": "com sobra", "3": "escala"},
     "by_gap_note": "sem rolagem por escala (2+ ranks, SM §34; 2+ faixas de atributo, SM §6) a distância escolhe o tamanho: rolar contra o que não ameaça é o erro 29, e o bench mostrou 10–30% de 'raspando' se rolasse"
   },
