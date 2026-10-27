@@ -12,14 +12,13 @@
     "day": 32
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Vem a Ars pela convocação com três advogados; diz à Câmara que se julga a mão, não a casa; não olha para Ansgar",
+    "turn": "T000212",
+    "decision": "Ouve a concessão sem mudar o rosto, faz a Edric a reverência que um senhor faz a um igual e sai pela porta lateral sem esperar o fim",
     "uses_knowledge": [
-      "K1613",
-      "K1120"
+      "K1624"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000211"
+  "last_appearance_turn": "T000212"
 }

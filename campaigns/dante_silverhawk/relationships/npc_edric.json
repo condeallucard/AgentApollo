@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 3,
-      "attitude": "friendly",
+      "bond": 4,
+      "attitude": "devoted",
       "romance": false,
-      "wants": "Que ele sirva à casa sem ofuscá-la",
+      "wants": "Que o falcão voe com ele à frente, e que ele me deixe ver",
       "wound": "",
-      "last_scene": "T000014",
+      "last_scene": "T000212",
       "history": [
         {
           "turn": "T000014",
@@ -27,6 +27,12 @@
           "turn": "T000036",
           "change": 0,
           "why": "fim da sessão S0004: fica"
+        },
+        {
+          "turn": "T000212",
+          "change": 1,
+          "attitude": "friendly → devoted",
+          "why": "promessa cumprida na Câmara da Coroa: o herdeiro tirou a casa da suserania dos Eurus e deu a ela feudo e assento, além do plano de Edric"
         }
       ]
     },

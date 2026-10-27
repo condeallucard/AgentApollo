@@ -127,3 +127,4 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - Este DNA é a persistência de estilo da mesa (o recap o imprime inteiro).
 - `dev/achados_grokbot.md` é para o Daniel levar ao Claude: todo achado em "Abertos", com turno, problema e recomendação concreta (o que mudar, em qual arquivo).
 - Git: só `mestre-grokbot`; merge de origin/main no começo e de origin/mestre-grokbot antes do push; nunca main, nunca force-push. Não mexer em klein_caelwyn nem demo_roa.
+- (t249, T000212) **Rolagem no ponto, nunca em bloco no fim:** Daniel cobrou de novo (T000211 juntou 🎲/⚙️ depois do fecho). Cada linha 🎲/⚙️/🤝 entra no parágrafo em que o dado ou a mudança acontece na história (o treino na montagem da estrada, a persuasão na hora da fala); depois do último parágrafo da cena vem só o menu. Antes de fechar a narração, confira: nenhuma linha de mecânica entre o fecho e o menu.

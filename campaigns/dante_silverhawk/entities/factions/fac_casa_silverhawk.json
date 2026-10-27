@@ -5,8 +5,8 @@
   "kind": "nobre",
   "sovereignty": {
     "kind": "vassala",
-    "of": "fac_casa_eurus",
-    "note": "viscondado de Vila Alva, vassalo dos Eurus Greyrat"
+    "of": "loc_asura",
+    "note": "feudo imediato da Coroa de Asura desde o dia 39 da primavera de K450 (Câmara da Coroa, pedido do herdeiro Dante); fora da suserania dos Eurus; assento com voto na Câmara da Coroa"
   },
   "heraldry": {
     "animal": "falcão",
@@ -20,8 +20,10 @@
   "agenda": "Ganhar peso em Wishiru: casar o terceiro filho com a prata dos Goldhart e escolher herdeiro antes que o visconde adoeça de vez",
   "resources": [
     "Vila Alva e quatro aldeias",
-    "a ponte da estrada do Sul",
-    "uma guarda de 40 homens"
+    "o Bosque Cinzento",
+    "a Estrada do Sul e a ponte, com a portagem",
+    "uma guarda de 40 homens",
+    "assento com voto na Câmara da Coroa"
   ],
   "members": [
     "npc_edric",

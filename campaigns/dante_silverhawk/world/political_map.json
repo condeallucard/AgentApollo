@@ -18,7 +18,8 @@
       "population": 4500,
       "prosperity": "estavel",
       "relation_to_pc": "family",
-      "agenda": "Peso em Wishiru pelo casamento com os Goldhart; sucessão antes que o visconde adoeça"
+      "agenda": "Firmar o feudo novo da Coroa e o assento na Câmara; casar o herdeiro com a prata dos Goldhart",
+      "sovereignty": "imediata da Coroa, com assento na Câmara"
     },
     {
       "id": "fac_casa_goldhart",

@@ -1,0 +1,294 @@
+{
+  "turn": "T000212",
+  "session": "S0005",
+  "base_revision": 207,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162037,
+    "minute": 1030
+  },
+  "player_input": "Dante pede à Coroa que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio (feudo autônomo, com assento na Câmara da Coroa). Edric reage.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Na primeira hora do dia 39, na Câmara da Coroa, Dante pede como herdeiro que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio; a Coroa concede e a casa ganha assento na Câmara; Edric recebe a glória do filho",
+    "thread": "thread_lacre_verde"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: a Coroa já tinha prometido o pedido (recompensa A garantida, rewards.json#delivery); o pedido do herdeiro é concedido inteiro",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve o pedido do herdeiro em pé, sem saber que viria; quando o juiz concede, ri alto na Câmara pela primeira vez na vida, abraça Dante diante das casas e o chama de filho e de herdeiro, não de terceiro",
+      "uses_knowledge": [
+        "K1623"
+      ],
+      "motive": [
+        "Peso em Wishiru pelo casamento com os Goldhart"
+      ],
+      "keeps": "o costume e o decreto: é visconde de uma casa nova e quer que a Câmara veja",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "Ouve a concessão sem mudar o rosto, faz a Edric a reverência que um senhor faz a um igual e sai pela porta lateral sem esperar o fim",
+      "uses_knowledge": [
+        "K1624"
+      ],
+      "motive": [
+        "Manter as casas menores divididas"
+      ],
+      "keeps": "perdeu o assento e o vassalo, não a casa; conta para depois",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_silverhawk.json",
+      "path": "sovereignty",
+      "value": {
+        "kind": "vassala",
+        "of": "loc_asura",
+        "note": "feudo imediato da Coroa de Asura desde o dia 39 da primavera de K450 (Câmara da Coroa, pedido do herdeiro Dante); fora da suserania dos Eurus; assento com voto na Câmara da Coroa"
+      },
+      "reason": "recompensa A do feito E000285, pedida por Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_silverhawk.json",
+      "path": "resources",
+      "value": [
+        "Vila Alva e quatro aldeias",
+        "o Bosque Cinzento",
+        "a Estrada do Sul e a ponte, com a portagem",
+        "uma guarda de 40 homens",
+        "assento com voto na Câmara da Coroa"
+      ],
+      "reason": "recompensa A do feito E000285"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_silverhawk].agenda",
+      "value": "Firmar o feudo novo da Coroa e o assento na Câmara; casar o herdeiro com a prata dos Goldhart",
+      "reason": "recompensa A (T000212)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_silverhawk].sovereignty",
+      "value": "imediata da Coroa, com assento na Câmara",
+      "reason": "recompensa A (T000212)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 4,
+      "reason": "promessa cumprida: Dante prometeu cobrar dos Eurus e cobrou, e no pedido deu à casa mais do que Edric sonhou (social.json#bond_rules)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].attitude",
+      "value": "devoted",
+      "reason": "a casa saiu de vassala para feudo da Coroa pela boca do herdeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].wants",
+      "value": "Que o falcão voe com ele à frente, e que ele me deixe ver",
+      "reason": "o medo de ser ofuscado acabou na Câmara"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000212"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_edric.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000212",
+        "change": 1,
+        "attitude": "friendly → devoted",
+        "why": "promessa cumprida na Câmara da Coroa: o herdeiro tirou a casa da suserania dos Eurus e deu a ela feudo e assento, além do plano de Edric"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Na Câmara, o juiz perguntou ao meu herdeiro, e ele pediu o que eu nunca ousei pedir: a casa fora dos Eurus, feudo da Coroa, com assento na Câmara. O Falcão de Prata não é mais vassalo de ninguém",
+        "about": [
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "pedido"
+    },
+    {
+      "holder": "npc_castelao_eurus",
+      "item": {
+        "belief": "Na primeira hora, a Coroa tirou os Silverhawk da minha casa pelo pedido do herdeiro: Vila Alva, o Bosque Cinzento e a Estrada do Sul não são mais nossos",
+        "about": [
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "perda"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Vi o herdeiro Silverhawk pedir à Coroa a casa fora dos Eurus, e a Coroa deu",
+        "about": [
+          "fac_casa_silverhawk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "vi"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Desde o dia 39 da primavera de K450, a Casa Silverhawk é feudo imediato da Coroa de Asura, fora da suserania dos Eurus, com Vila Alva, o Bosque Cinzento e a Estrada do Sul, e tem assento com voto na Câmara da Coroa",
+      "about": [
+        "fac_casa_silverhawk",
+        "fac_casa_eurus",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "feudo",
+        "camara"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "faction",
+      "summary": "Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o que pede a Casa Silverhawk; Dante pede que a casa saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio; a Coroa concede: a Casa Silverhawk vira feudo imediato da Coroa, com assento na Câmara",
+      "witnesses": [
+        "npc_bastien",
+        "npc_castelao_eurus"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_ars",
+      "importance": 9,
+      "public_summary": "Em Ars, a Coroa tirou a Casa Silverhawk da suserania dos Eurus: Vila Alva, o Bosque Cinzento e a Estrada do Sul agora são feudo da Coroa, e o Falcão de Prata senta na Câmara",
+      "reward_of": "E000285",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "A",
+        "item": "Casa Silverhawk feudo imediato da Coroa (fora da suserania dos Eurus), com Vila Alva, o Bosque Cinzento e a Estrada do Sul, e assento com voto na Câmara da Coroa",
+        "uso_hoje": "a casa não deve mais nada aos Eurus nem pede licença a Wishiru: cobra a própria portagem na Estrada do Sul, julga no próprio feudo e vota na Câmara quando a Coroa julgar casas"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 830,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_bastien"
+    ],
+    "situation": "Manhã do dia 39, degraus do Palácio de Prata em Ars: a Casa Silverhawk acaba de virar feudo da Coroa com assento na Câmara; Edric radiante ao lado do herdeiro; Bastien atrás; Ars inteira lá embaixo; marcos de treino de vento e barreira pendentes"
+  },
+  "menu": {
+    "options": [
+      "Descer com Edric aos bulevares e comemorar na maior taverna de Ars, onde as casas nobres vão saber quem senta agora na Câmara",
+      "Escrever com Edric as cartas ao Solar e aos Goldhart: Greta, Hugo e Clara sabem pela casa, não pelo boato",
+      "Ir ao coliseu de Ars ver os duelos da manhã e medir os melhores espadachins da capital",
+      "Pedir um pátio do Palácio e treinar, firmando os marcos de vento e barreira que vieram da estrada",
+      "🚪 Voltar para Vila Alva, tomar posse do feudo novo e cobrar a primeira portagem da Estrada do Sul em nome da Coroa"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars · 🕰️ Dia 39 da primavera de K450, manhã\n\nA Câmara da Coroa de manhã era outra sala. Sem as casas nobres nos degraus, a pedra cinza voltava a ser só pedra, e a luz entrava pelas janelas altas em faixas largas onde boiava a poeira dos papéis.\n\nFicaram meia dúzia de escrivães, dois guardas na porta e o juiz de toga cinza, já sentado, com a pena molhada. Do lado dos Eurus, Lorde Oswin estava sozinho, sem os três advogados. Tinha vindo ver o que lhe tiravam.\n\nEdric entrou de capa azul com o falcão de prata no ombro e parou no lugar das casas que pedem. Tinha passado a noite acordado: Dante ouviu os passos dele no quarto da hospedaria até o sino da madrugada. Trazia na manga um papel dobrado em três, com o pedido que um visconde faria. Era a prata da estrada com juros, talvez a portagem da ponte, uma carta de favor da Coroa para o casamento com os Goldhart.\n\nO juiz não olhou para Edric.\n\n— A Coroa perguntou ontem o que pede a Casa Silverhawk. — Levantou os olhos para Dante. — Quem trouxe a mão a esta sala foi o herdeiro. Que o herdeiro diga.\n\nEdric abriu a boca e fechou de novo. Deixou o papel na manga.\n\n---\n\nDante deu um passo à frente. Não precisou de mais nenhum.\n\n— A Casa Silverhawk pede para não dever mais nada a quem roubou dela. — A voz era baixa, e mesmo assim os escrivães pararam de escrever. — Que a casa saia da suserania dos Eurus e responda só à Coroa. Vila Alva, o Bosque Cinzento e a Estrada do Sul, como feudo próprio. A estrada que a Coroa recebeu de volta fica com quem a devolveu.\n\nNinguém falou. Um escrivão deixou a pena cair na mesa, e o barulho pareceu grande.\n\nEdric não se mexeu. Dante sentia o pai ao lado como se sente fogo numa lareira apagada: primeiro o susto, depois as contas que um senhor faz em meio segundo. Feudo da Coroa é feudo com assento. Assento na Câmara é voto quando a Coroa julga casas. Em nenhuma geração de que a casa se lembrava, o Falcão de Prata tinha sentado ali.\n\nLorde Oswin foi o primeiro a se mexer. Fechou a mão sobre o joelho, devagar, como quem guarda uma moeda.\n\n— Excelência — disse, na voz baixa e lenta de sempre. — A Casa Eurus perde um vassalo por causa de uma ordem de intendente?\n\nO juiz molhou a pena.\n\n— A Casa Eurus perde um vassalo que ela roubou, Lorde Oswin. A Coroa não devolve ovelha ao lobo que a mordeu.\n\n---\n\nO juiz escreveu. Ditava em voz alta enquanto escrevia, como manda o costume, para que a sala fosse testemunha.\n\n— A Coroa de Asura tira a Casa Silverhawk, viscondado de Vila Alva, da suserania da Casa Eurus Greyrat. Vila Alva com as quatro aldeias, o Bosque Cinzento e a Estrada do Sul com a ponte e a portagem passam a feudo imediato da Coroa. O visconde Silverhawk e quem o suceder têm assento com voto nesta Câmara. — Pôs areia na tinta e soprou. — Selado na primeira hora do dia trinta e nove da primavera.\n\nO escrivão mais velho derreteu a cera e o juiz baixou o selo. Era cera branca, a da Coroa.\n\n`⚙️ A Casa Silverhawk agora é feudo imediato da Coroa, fora da suserania dos Eurus, com Vila Alva, o Bosque Cinzento e a Estrada do Sul, e tem assento com voto na Câmara da Coroa. É a recompensa de rank A pelo feito do lacre verde, e pode ser usada hoje.`\n\nLorde Oswin se levantou. Olhou primeiro para Dante, rápido, e depois para Edric, demorado. Atravessou a sala e parou diante do visconde. Fez a reverência que um senhor faz a outro do mesmo banco, nem um dedo mais funda.\n\n— Visconde Silverhawk. — Pela primeira vez, não disse o título inteiro. — Nos vemos nesta sala.\n\nSaiu pela porta lateral, sem esperar o fim.\n\n---\n\nFoi quando a porta bateu que Edric riu.\n\nNinguém naquela casa tinha ouvido aquele riso: nem Hugo, nem Greta, nem o próprio Dante. Era o riso de um homem de cinquenta e três anos que tinha passado a vida inteira se curvando aos Eurus em todas as festas de Wishiru, contando lã, contando prata, contando quantos homens podia perder. Encheu a Câmara inteira, como a voz dele enchia o salão do Solar, e os guardas da porta se entreolharam.\n\nEle se virou e pôs as duas mãos nos ombros de Dante. Pesavam como no dia do pulmão, mas agora não tremiam.\n\n— Eu vim pedir prata. — Tirou o papel da manga, mostrou e rasgou em quatro, ali mesmo. — Prata e uma carta de favor. Era o pedido de um vassalo bem-comportado.\n\nPuxou o filho num abraço, diante dos escrivães, do juiz e da cera branca. Foi um abraço de soldado, que bate nas costas duas vezes e não solta.\n\n— Gerações, filho. — A voz dele falhou e voltou mais alta. — Gerações de joelho na festa dos outros, e você levanta a casa inteira numa frase.\n\nAfastou-se só o bastante para olhar o rosto dele. Os olhos estavam molhados, e ele não fez nada para esconder.\n\n— Eu te chamei de meu terceiro a vida toda. — Balançou a cabeça. — Meu herdeiro. Meu filho. O Falcão voa à frente, e eu vou atrás, para ver.\n\nBastien estava encostado no fundo da sala, de capa no braço, e foi o único que se lembrou de fazer reverência. Fez uma reverência funda, das de corte de Wishiru, e dessa vez ninguém tinha pedido.\n\n`🤝 Edric: o vínculo com Dante sobe de 3 para 4, e a atitude passa de amigável a devotado. Dante cumpriu a promessa de cobrar dos Eurus e deu à casa mais do que o pai ousou pedir.`\n\nNo alto da galeria vazia, Aden continuava sentado no último degrau, onde tinha ficado desde ontem. Quando o selo branco desceu, inclinou a cabeça um pouco para o lado, de olhos fechados, do jeito de quem ouve uma porta se abrir longe.\n\n---\n\nOs dois desceram juntos os degraus do Palácio de Prata, com Bastien atrás.\n\nLá embaixo estava Ars inteira, a maior cidade do mundo, numa manhã clara de primavera. Os bulevares desciam a colina em leque, o coliseu parecia uma tigela de pedra, as torres dos templos de Milis brilhavam, os aquedutos cortavam o céu, e o cheiro de pão e de cavalo subia com o vento. As notícias da Câmara correm mais rápido que carroça. No portão do Palácio, dois pajens de librés diferentes já perguntavam aos guardas onde estava hospedada a Casa Silverhawk.\n\nEdric parou no último degrau e respirou como quem não respirava fundo havia trinta anos.\n\n— Greta precisa saber por carta minha, antes de saber por boato. — Olhou a cidade, depois o filho. — E hoje, filho, Ars é sua. O que quer ver primeiro?\n\n1. Descer com Edric aos bulevares e comemorar na maior taverna de Ars, onde as casas nobres vão saber quem senta agora na Câmara\n2. Escrever com Edric as cartas ao Solar e aos Goldhart: Greta, Hugo e Clara sabem pela casa, não pelo boato\n3. Ir ao coliseu de Ars ver os duelos da manhã e medir os melhores espadachins da capital\n4. Pedir um pátio do Palácio e treinar, firmando os marcos de vento e barreira que vieram da estrada\n5. 🚪 Voltar para Vila Alva, tomar posse do feudo novo e cobrar a primeira portagem da Estrada do Sul em nome da Coroa\n6. Outra ação (descreva)\n",
+  "world_tick": {
+    "from_day": 162037,
+    "to_day": 162038,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: avança o próprio plano: Saber quem é o terceiro filho por trás do rosto bonito (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Hugo Silverhawk (npc_hugo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Paz na casa (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 9",
+      "Recuperação em 13h de descanso: pc_dante mana 3802/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": []
+  },
+  "revision_after": 208,
+  "clock_after": {
+    "absolute_day": 162038,
+    "minute": 420,
+    "label": "K450 Primavera 39, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000287"
+    ],
+    "knowledge": [
+      "K1619",
+      "K1620",
+      "K1621",
+      "K1622",
+      "K1623",
+      "K1624",
+      "K1625"
+    ],
+    "facts": [
+      "F0104"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T16:52:42+00:00",
+  "seal": "534ecfc5f99bc5180ca58c0e4b320bc8790f8e9eba96c2b3f83f4168418d79cd"
+}

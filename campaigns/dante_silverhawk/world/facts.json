@@ -1827,6 +1827,27 @@
         "day": 162037,
         "by": "event"
       }
+    },
+    {
+      "id": "F0104",
+      "statement": "Desde o dia 39 da primavera de K450, a Casa Silverhawk é feudo imediato da Coroa de Asura, fora da suserania dos Eurus, com Vila Alva, o Bosque Cinzento e a Estrada do Sul, e tem assento com voto na Câmara da Coroa",
+      "about": [
+        "fac_casa_silverhawk",
+        "fac_casa_eurus",
+        "pc_dante"
+      ],
+      "tags": [
+        "politica",
+        "feudo",
+        "camara"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000212",
+        "day": 162038,
+        "by": "event"
+      }
     }
   ]
 }

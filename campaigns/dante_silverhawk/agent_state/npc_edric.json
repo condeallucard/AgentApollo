@@ -57,11 +57,10 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Leva a casa a Ars; ouve Ansgar sem prometer e lhe solta a mão para comer; põe os três papéis na mesa da Câmara",
+    "turn": "T000212",
+    "decision": "Ouve o pedido do herdeiro em pé, sem saber que viria; quando o juiz concede, ri alto na Câmara pela primeira vez na vida, abraça Dante diante das casas e o chama de filho e de herdeiro, não de terceiro",
     "uses_knowledge": [
-      "K1612",
-      "K1408"
+      "K1623"
     ]
   },
   "reflections": [
@@ -93,7 +92,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000211",
+  "last_appearance_turn": "T000212",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

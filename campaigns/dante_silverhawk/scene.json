@@ -1,33 +1,31 @@
 {
   "location": "loc_ars",
-  "time_label": "entardecer do dia 38",
+  "time_label": "manhã do dia 39",
   "present": [
     "pc_dante",
     "npc_edric",
-    "npc_bastien",
-    "npc_ansgar_rhein",
-    "npc_castelao_eurus"
+    "npc_bastien"
   ],
-  "situation": "Entardecer do dia 38, Câmara da Coroa em Ars: veredito dado (Oswin destituído do assento de Wishiru; Eurus pagam prata aos Silverhawk e lã aos Goldhart; Ansgar à prisão do Palácio); a Coroa espera o pedido da Casa Silverhawk na primeira hora de amanhã; Edric e Bastien com Dante; casas nobres descendo os degraus",
+  "situation": "Manhã do dia 39, degraus do Palácio de Prata em Ars: a Casa Silverhawk acaba de virar feudo da Coroa com assento na Câmara; Edric radiante ao lado do herdeiro; Bastien atrás; Ars inteira lá embaixo; marcos de treino de vento e barreira pendentes",
   "recent": [
-    "Dante ouve sem responder e pergunta o que Ansgar quer com o escrivão; com o CAR (feito casual, sem dado) faz o criado contar o medo de Ansgar: queimou na noite do dia 24 todas as folhas com a cera dele, sem chamar o castelão, e teme o que Bastien levou; disse 'se estiver vivo, que esteja com alguém que não seja o castelão'. A carta no embrulho é de Ansgar para Bastien, só para a mão dele; o criado não sabe o que diz",
     "Dante manda Otto, pela Fala do Rei, vigiar a porta de Bastien enquanto o criado estiver na casa; leva o criado à cozinha, onde Mila lhe dá pão, e lá pede a carta dizendo que a casa a guarda até saber se o homem existe. CAR 24 casual em escala: o criado entrega a carta lacrada (meio sol na cera), diz o nome, Teo, servo de Ansgar há onze anos, e se oferece para negar aos homens do castelão e vir avisar a casa se perguntarem",
     "Dante sobe ao gabinete e põe a carta lacrada de Ansgar na mesa de Edric; diz o nome do criado, Teo. Edric abre a carta: Ansgar manda Bastien não voltar, diz que a guia que Bastien levou é a única folha com a cera dele que existe, que o castelão perguntou se a estrada anda cheia, e que a lã da estrada sai pela Porta do Sul na carroça de um mercador que compra do castelo e é vendida pela metade (R3). Edric junta guia, Bastien e carta: 'não é guerra, é conta' e pergunta ao herdeiro o que fazer",
     "Dante decide ir a Wishiru resolver de vez: parte com Edric, Otto e Bastien levando a guia, a carta de Ansgar e o pacto da estrada velha; chegam ao fim da tarde e o castelão Oswin os recebe no gabinete, com Ansgar ao ouvido; Edric põe os três papéis na mesa e cobra a promessa do dia 19 (quem roubou a estrada vai responder)",
-    "Dante recusa a cabeça de Ansgar ('a conta acaba com quem mandou assinar') e leva a casa à Coroa: 12 dias de estrada Wishiru→Ars com Edric, Bastien e Ansgar preso; Dante treina toda manhã; Ansgar pede para testemunhar como homem que recebeu ordem; na Câmara da Coroa, Oswin diz que se julga a mão, não a casa; Dante: 'pergunte a ela de quem é o braço'; Ansgar diz que a ordem veio do castelão; Bastien confirma a guia; a Câmara destitui Oswin do assento de Wishiru, manda os Eurus pagarem a prata aos Silverhawk e a lã aos Goldhart, Ansgar à prisão do Palácio; a Coroa pede que a Casa Silverhawk diga amanhã o que pede"
+    "Dante recusa a cabeça de Ansgar ('a conta acaba com quem mandou assinar') e leva a casa à Coroa: 12 dias de estrada Wishiru→Ars com Edric, Bastien e Ansgar preso; Dante treina toda manhã; Ansgar pede para testemunhar como homem que recebeu ordem; na Câmara da Coroa, Oswin diz que se julga a mão, não a casa; Dante: 'pergunte a ela de quem é o braço'; Ansgar diz que a ordem veio do castelão; Bastien confirma a guia; a Câmara destitui Oswin do assento de Wishiru, manda os Eurus pagarem a prata aos Silverhawk e a lã aos Goldhart, Ansgar à prisão do Palácio; a Coroa pede que a Casa Silverhawk diga amanhã o que pede",
+    "Na primeira hora do dia 39, na Câmara da Coroa, Dante pede como herdeiro que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio; a Coroa concede e a casa ganha assento na Câmara; Edric recebe a glória do filho"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Pedir que a Casa Silverhawk saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio",
-      "Pedir a Porta do Sul de Wishiru: a portagem e a justiça do portão dos mercadores do Sul passam à Casa Silverhawk",
-      "Pedir voto na Câmara da Coroa: Edric feito conde, com assento entre as casas que julgam casas",
-      "Pedir ao Tesouro do Palácio de Prata um artefato à escolha do Dante",
-      "Deixar o pedido para a primeira hora e descer hoje com Edric aos bulevares de Ars: taverna, coliseu e a noite da maior cidade do mundo"
+      "Descer com Edric aos bulevares e comemorar na maior taverna de Ars, onde as casas nobres vão saber quem senta agora na Câmara",
+      "Escrever com Edric as cartas ao Solar e aos Goldhart: Greta, Hugo e Clara sabem pela casa, não pelo boato",
+      "Ir ao coliseu de Ars ver os duelos da manhã e medir os melhores espadachins da capital",
+      "Pedir um pátio do Palácio e treinar, firmando os marcos de vento e barreira que vieram da estrada",
+      "🚪 Voltar para Vila Alva, tomar posse do feudo novo e cobrar a primeira portagem da Estrada do Sul em nome da Coroa"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000211"
+    "served_turn": "T000212"
   },
   "pending_question": null,
-  "updated_turn": "T000211"
+  "updated_turn": "T000212"
 }

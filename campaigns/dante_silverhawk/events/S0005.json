@@ -5285,6 +5285,38 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o que pede a Casa Silverhawk; Dante pede que a casa saia da suserania dos Eurus e responda só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul como feudo próprio; a Coroa concede: a Casa Silverhawk vira feudo imediato da Coroa, com assento na Câmara",
+      "witnesses": [
+        "npc_bastien",
+        "npc_castelao_eurus"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_ars",
+      "importance": 9,
+      "public_summary": "Em Ars, a Coroa tirou a Casa Silverhawk da suserania dos Eurus: Vila Alva, o Bosque Cinzento e a Estrada do Sul agora são feudo da Coroa, e o Falcão de Prata senta na Câmara",
+      "reward_of": "E000285",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "A",
+        "item": "Casa Silverhawk feudo imediato da Coroa (fora da suserania dos Eurus), com Vila Alva, o Bosque Cinzento e a Estrada do Sul, e assento com voto na Câmara da Coroa",
+        "uso_hoje": "a casa não deve mais nada aos Eurus nem pede licença a Wishiru: cobra a própria portagem na Estrada do Sul, julga no próprio feudo e vota na Câmara quando a Coroa julgar casas"
+      },
+      "id": "E000287",
+      "turn": "T000212",
+      "day": 162038,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
