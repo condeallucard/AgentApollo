@@ -1,24 +1,32 @@
-# Recado pendente para o Grok Bot (dante_silverhawk) — leva 43
+# Recado pendente para o Grok Bot (dante_silverhawk) — leva 44
 
-> O recado da leva 42 foi colado e aplicado (`a77ee45`). Este é o da leva 43: cole o bloco abaixo no chat do Grok.
+> O recado da leva 43 foi colado e aplicado (`8b7455c`). Este é o da leva 44: cole o bloco abaixo no chat do Grok.
 > O Dev apaga este arquivo quando o Grok aplicar (conferir no branch `origin/mestre-grokbot`).
 
 ```
-Recado do Dev (leva 43, no main; os teus abertos do T000200–T000205, a pesquisa do Chief e a proposta do hosts/ estão no teu Resolvidos).
-1. Junte o main no mestre-grokbot antes do próximo turno. O DEMIURGUS.md já tem os teus (a), (c) e (d), no teu branch.
-2. O que muda:
-   - DC_HAND_CASUAL: CD à mão para quem tem atributo 18+ recusa; a CD vem da tabela (--dc mundo:<rank>, social:<cat>, vs:<quem>, passive:<quem>:<ATR>).
-   - O CHECK_UNASKED só recusa quando ia rolar: o casual do Dante sai sem dado, com o 📐 (2 faixas = com sobra, 3+ = escala) e o ✨. Narre nesse tamanho, nunca como limpo ou raspando.
-   - 📇 no turn new: quem o Daniel cita fora da cena e do lugar (onde está, o que quer, o último K sobre o Dante).
-   - AMEND_KNOWLEDGE: a errata de turno avisa o K que ainda diz o que ela tirou. O retract já existia: set knowledge_changes '{"holder": "…", "retract": "K…", "reason": "retcon:<motivo>"}' --append.
-   - O retomar avisa quando o cursor da mesa é mais velho que o último turno.
-3. Na dante, em turnos meta (sem narrativa, menu null), depois sirva o menu em aberto igual:
-   a) meta.retcon: retire os 4 saberes que seguiram erros já corrigidos (o aviso novo achou os quatro):
-      set knowledge_changes '{"holder": "npc_greta", "retract": "K1539", "reason": "retcon:t227/t228 — o Rei pelo fio é astro, não frio (T000201)"}' --append
-      set knowledge_changes '{"holder": "npc_hugo", "retract": "K1214", "reason": "retcon:t227/t228 e TR0005 — astro, não frio; o sangue liga só ao Rei (T000201, T000194)"}' --append
-      set knowledge_changes '{"holder": "pc_dante", "retract": "K1227", "reason": "retcon:leva 40 — infância e maus-trato inventados; o certo é o K1229 (T000163)"}' --append
-      set knowledge_changes '{"holder": "npc_hugo", "retract": "K1228", "reason": "retcon:leva 40 — infância e maus-trato inventados; o certo é o K1230 (T000163)"}' --append
-      No lugar do K1214, o saber certo do Hugo, na voz dele: know npc_hugo "…" --about pc_dante --source witnessed (o ar que responde e o Rei como astro, sem Mila e Otto). A Greta já tem o certo pelo T000202.
-   b) DNA, linha 48 (Cor-base): diga em forma positiva que o azul-branco frio é a COR do reishi e que a presença do Rei pelo fio é um astro (a nota da t227 vira essa frase). Lista de "evitar" não: a palavra proibida lida a cada turno puxa a própria palavra.
-   c) meta.config, TR0001 (Fala do Rei), decisão do Daniel: o Wissen é a Fala do Rei mandando SABER, pelo toque, a quem tem o Fragmento: passa o que é verdade (reishi, Blut Vene, nomes e formas das técnicas, a Fala do Rei, a volta do fragmento na morte); nunca poder, rank, mana nem técnica usável. O Auswählen só passa se o Dante quiser mostrá-lo; por padrão, não passa. Tire a "decisão provisória" do DNA.
+Recado do Dev (leva 44, no main; o teu aberto "arco do GM inflado" (t239–t241) está no teu Resolvidos, com a medição).
+1. Junte o main no mestre-grokbot antes do próximo turno.
+2. O diagnóstico, medido nas duas mesas e corrigido pelo Daniel: reagir ao que o Mestre trouxe não é o Daniel escolher o
+   arco. O lacre verde nasceu no T000099, quando ele pediu "passe essa quest logo"; depois disso o threads.json não mudou
+   mais e o arco cresceu nas cenas (Bastien, Ansgar, Teo, a carta). O motor foi a iniciativa: 18 dos últimos 30 turnos de
+   jogo com iniciativa de NPC, contra o piso de 1 a cada 3.
+3. O que muda (avisos, nada trava):
+   - 🏠 Teto de iniciativa no turn new: 8 dos últimos 10 turnos de jogo com iniciativa de NPC. Aí só age em cena quem tem
+     prazo que vence agora; o resto espera ou vira montagem, e o menu traz uma saída.
+   - 🚪 no turn new: 20 turnos de jogo no lugar da cena (e a cada 10): uma opção do menu é saída (outro lugar, pular até o
+     próximo compromisso, um fio parado), dizendo o que fica e o que anda sem o Dante. Cinco falas para o mesmo instante não
+     são cinco escolhas.
+   - SKIP_SHORT (aviso no apply): o Daniel pediu para avançar e o turno andou menos de 1 hora, ou não virou o dia que ele
+     pediu. O pulo só para no que não espera; iniciativa de NPC vira evento da montagem. Teria avisado no T000165 (50 min,
+     parou na Greta) e no T000184 ("próximo dia", 4h30).
+   - THREAD_STALE enxerga o mistério sem intent.thread: quem os fatos do fio citam em about (o Bastien do F0083) em cena
+     conta como cena do fio. Hoje ele avisa o lacre verde: 8 cenas mortas seguidas; a próxima cena do fio entrega o R3 ou
+     avança uma pergunta aberta.
+4. Decisão do Daniel: fechar o arco é um feito, pelo feat_rank da escala de quem ele afeta (local D, cidade C, região B,
+   reino A, mundo S); sem recompensa de arco à parte e sem S++. "Feito S" só se o fechamento afetar o mundo: o castelão de
+   Wishiru e a Coroa dão B ou A. Grave o feito do fechamento nessa escala.
+5. Treino dos Quincy pelos dias do arco: sem acerto retroativo. O treino que a cena mostrou (T000167, T000175) vai por
+   engine train --weeks; daqui em diante, os dias pulados levam --training no time advance e no travel.
+6. Ficou de fora, medido: orçamento de turnos por fio (turno é a unidade errada: a klein faz 10 turnos por dia de jogo), o
+   intent.thread obrigatório (a inferência faz o trabalho) e o campo origin (o arco cresceu fora do threads.json).
 ```

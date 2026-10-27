@@ -4,14 +4,19 @@
   "plan": null,
   "intentions": [
     "Não voltar à capela",
-    "Ficar na guarda"
+    "Ficar na guarda",
+    "Ajudar o conde na revista"
   ],
-  "mood": "aliviado e assustado",
-  "next_initiative": null,
+  "mood": "assustado, mas menos sozinho",
+  "next_initiative": {
+    "day": 162020
+  },
   "last_decision": {
-    "turn": "T000216",
-    "decision": "Volta com o conde ao corpo da guarda, no posto, sem voltar à capela",
-    "uses_knowledge": []
+    "turn": "T000223",
+    "decision": "Procura Ulrich à noite e entrega os nomes dos devotos da guarda e o de Karl, que falou a sós com o templário, para que a revista de amanhã não pegue só a ele",
+    "uses_knowledge": [
+      "K1363"
+    ]
   },
   "reflections": [],
   "static_decisions": 0,

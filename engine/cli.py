@@ -102,6 +102,23 @@ def cmd_turn_new(args) -> int:
     if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)
         text += (f"\n🎲 {streak} turnos de jogo seguidos sem dado, oráculo nem ⚖️: cena com resistência ou incerteza pede check "
                  f"(--vs quem resiste); o que a ficha passa sem dado mostra a ⚖️ do scale (rules/checks.json#roll_streak)")
+    # reagir não é escolher (decisão do autor, 2026-10-27; achado do Grok Bot, dante T000001–T000208: arco do GM inflado)
+    ceil = c.universe.rules("social").get("initiative_ceiling") or {}
+    window, every_n = int(ceil.get("window") or 0), int((c.meta.get("config") or {}).get("npc_initiative_every_turns", 3) or 0)
+    top = int(ceil.get("factor") or 0) * -(-window // every_n) if window and every_n else 0
+    loads = turns.initiative_load(c, window) if top else []
+    over = next((i for i, k in enumerate(loads) if k < top), len(loads))  # janelas seguidas no teto, até o último turno
+    if over and (over - 1) % window == 0:
+        text += (f"\n🏠 Teto de iniciativa: {loads[0]} dos últimos {window} turnos de jogo com iniciativa de NPC (o piso é 1 a cada "
+                 f"{every_n}): a casa empurra mais que o mundo. Iniciativa nova em cena só de quem tem prazo que vence agora; o resto "
+                 f"espera ou vira montagem, e o menu traz uma saída. Responder ao que um NPC trouxe não é escolher o arco "
+                 f"(gm_conduct.md §3; rules/social.json#initiative_ceiling)")
+    stay = c.universe.rules("narration").get("long_stay") or {}
+    stayed, here = turns.stay_streak(c) if stay.get("turns") else (0, "")
+    if stay.get("turns") and stayed >= int(stay["turns"]) and (stayed - int(stay["turns"])) % int(stay.get("every") or 1) == 0:
+        text += (f"\n🚪 {stayed} turnos de jogo seguidos em {(c.location(here) or {}).get('name') or here}: o menu traz uma saída "
+                 f"(outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele; "
+                 f"ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
     from .memory import cited_lines, fixed_lines, npc_lines, place_lines
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
@@ -118,7 +135,8 @@ def cmd_turn_new(args) -> int:
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
-                             "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "roll_streak": streak}, text)
+                             "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "roll_streak": streak,
+                             "initiative_load": loads[0] if loads else 0, "stay": stayed}, text)
 
 
 def cmd_turn_add(args) -> int:

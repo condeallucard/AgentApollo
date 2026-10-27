@@ -564,6 +564,10 @@ revelação achada grava `found` (fato ou turno). O oráculo registra `thread` (
 mistério, `serves` (R<n>/Q<n>); pergunta que toca o quadro sem `--thread` é recusada (`ORACLE_FISHING`;
 `fishing` só em turno antigo). O turno que investiga o mistério grava
 `intent.thread` com o id do fio: cena do fio sem mudança no quadro é cena morta (`#mystery.dead_scenes`).
+Sem `intent.thread`, o fio é inferido: o turno de jogo que põe em cena (presente, decide, age, é alvo, lugar)
+alguém só do fio conta como cena dele. As âncoras são o `related` e as pessoas do `about` dos fatos do fio (a
+verdade, as revelações achadas e o fato com o id do fio em `about` ou `tags`), menos o PC e o `related` de outro
+fio ativo; lugar só pelo `related` (`engine/validate.py#thread_anchors`).
 Mistério retirado pelo jogador fica `dormant`, com a verdade guardada. Avisos: `MYSTERY_NO_TRUTH`,
 `MYSTERY_BOARD`, `REVELATION_PATHS`, `THREAD_STALE`; recusas do oráculo: `ORACLE_THREAD`,
 `ORACLE_SERVES`.

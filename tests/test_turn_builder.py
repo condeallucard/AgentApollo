@@ -919,3 +919,55 @@ class GrokT200T202Test(SandboxCase):
         with contextlib.redirect_stdout(buf):
             cli.main(["turn", "new", str(c.root), "--input", "Mando um recado a Davi"])
         self.assertIn("📇 Citados pelo jogador, fora da cena", buf.getvalue())
+
+
+class GrokArcoDoMestreTest(SandboxCase):
+    """Achado do Grok Bot (dante_silverhawk T000001–T000208, 'arco do GM inflado': o Mestre criou o Bastien e seguiu
+    trazendo NPC; o jogador só reagia e não tinha como sair). Decisões do autor (2026-10-27, pop-up): reagir não é
+    escolher; 🏠 teto de iniciativa, 🚪 saída no menu, pedido de avanço honrado; registro em
+    docs/research/grokbot_dante_arco.md."""
+
+    def turn_new(self) -> str:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.reopen().root), "--input", "ação de teste"])  # o play seguinte reusa o proposto
+        return buf.getvalue()
+
+    def warns(self, res, code):
+        return [w["message"] for w in res["warnings"] if w["code"] == code]
+
+    def test_house_that_pushes_shows_the_initiative_ceiling_once(self):
+        """dante T000116–T000205: 8 de 10 turnos com iniciativa de NPC (o piso é 1 a cada 3). O 🏠 sai ao cruzar o teto
+        (2 × teto(10 ÷ 3) = 8) e não se repete no turno seguinte (social.json#initiative_ceiling)."""
+        push = [{"npc": "npc_bruno", "decision": "traz um problema novo ao PC", "uses_knowledge": [], "perceived": [],
+                 "initiative": True}]
+        for _ in range(3):
+            self.play()
+        for _ in range(7):
+            self.play(npc_decisions=push)
+        self.assertNotIn("🏠 Teto de iniciativa", self.turn_new())  # 7 de 10
+        self.play(npc_decisions=push)
+        self.assertIn("🏠 Teto de iniciativa: 8 dos últimos 10", self.turn_new())
+        self.play(npc_decisions=push)
+        self.assertNotIn("🏠 Teto de iniciativa", self.turn_new())  # segue no teto: só de novo a cada janela
+
+    def test_long_stay_in_one_place_asks_for_an_exit_in_the_menu(self):
+        """dante T000162–T000208: 35 turnos no solar, cinco falas por menu e nenhuma saída (narration.json#long_stay)."""
+        for _ in range(19):
+            self.play()
+        self.assertEqual(turns.stay_streak(self.reopen()), (19, "loc_vila"))
+        self.assertNotIn("🚪", self.turn_new())
+        self.play()
+        self.assertIn("🚪 20 turnos de jogo seguidos em Vila de Teste", self.turn_new())
+
+    def test_player_asking_to_advance_is_honored(self):
+        """dante T000165 ('pode avançar até algo que me pare', 50 min) e T000184 ('ir pro próximo dia', 4h30): o pulo
+        cortado por iniciativa de NPC. Pedido + turno curto avisa SKIP_SHORT; quem pediu o próximo dia vira o dia."""
+        ask = "Ir até a arcada. Pode avançar até algo que me pare."
+        self.assertEqual(len(self.warns(self.play(player_input=ask, time={"advance_minutes": 50}), "SKIP_SHORT")), 1)
+        self.assertEqual(self.warns(self.play(player_input=ask, time={"advance_minutes": 240}), "SKIP_SHORT"), [])
+        self.assertEqual(self.warns(self.play(player_input="Olho a praça.", time={"advance_minutes": 10}), "SKIP_SHORT"), [])
+        nxt = "Durmo e vamos pro próximo dia."
+        msg = self.warns(self.play(player_input=nxt, time={"advance_minutes": 240}), "SKIP_SHORT")
+        self.assertIn("sem virar o dia", msg[0])
+        self.assertEqual(self.warns(self.play(player_input=nxt, time={"advance_minutes": 1440}), "SKIP_SHORT"), [])

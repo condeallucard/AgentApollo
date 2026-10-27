@@ -3313,6 +3313,125 @@
         "day": 162016,
         "by": "event"
       }
+    },
+    {
+      "id": "F0210",
+      "statement": "Há na Rua das Lanternas uma taverna de verdade (comida, bebida, música) que também aluga quartos em cima e onde as moças do salão bebem com os fregueses e sobem com quem quiserem, por preço? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000223",
+        "day": 162016,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000224",
+        "reason": "retcon:o oráculo foi usado onde não cabia e o GM alargou o NÃO; aprovado pelo jogador"
+      }
+    },
+    {
+      "id": "F0211",
+      "statement": "Há no cais do rio de Ars, fora da Rua das Lanternas, uma taverna de barqueiros e marinheiros (comida, bebida, música) que aluga quartos em cima e onde as moças do salão bebem com os fregueses e sobem com quem quiserem, por preço? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000223",
+        "day": 162016,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000224",
+        "reason": "retcon:idem"
+      }
+    },
+    {
+      "id": "F0212",
+      "statement": "É rotina de outros guardas das portas do Palácio de Prata, além de Emil, frequentar o culto da capela de Milis da cidade alta, e Emil sabe quem são? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000223",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0213",
+      "statement": "Em Ars, taverna e casa de prazer não se misturam: nem na Rua das Lanternas nem no cais do rio há taverna com moças e quartos em cima; as tavernas de barqueiro do cais são só cerveja e dados, a Lanterna Velha é só taverna e as casas de lanterna vermelha são casas",
+      "about": [
+        "loc_rua_das_lanternas"
+      ],
+      "tags": [
+        "cidade_baixa",
+        "costume"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000223",
+        "day": 162016,
+        "by": "event"
+      },
+      "retracted": {
+        "turn": "T000224",
+        "reason": "retcon:idem"
+      }
+    },
+    {
+      "id": "F0214",
+      "statement": "Outros três guardas das portas do Palácio de Prata vão ao culto da capela de Milis da cidade alta, e Emil sabe quem são; no culto do dia 15, viu um deles, Karl, da porta norte, falar a sós com o templário de capa branca depois da reza",
+      "about": [
+        "npc_emil"
+      ],
+      "tags": [
+        "milis",
+        "guarda"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000223",
+        "day": 162016,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0215",
+      "statement": "A Casa do Sino, na Rua das Lanternas, é taverna embaixo e casa em cima: salão de vinho e cerveja com o alaúde, onde as moças bebem com os fregueses e sobem com quem quiserem, por preço",
+      "about": [
+        "loc_casa_do_sino",
+        "loc_rua_das_lanternas"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000224",
+        "day": 162016,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0216",
+      "statement": "O passo de vazio que Apeiron deu a Klein na noite do dia 17 venceu ao amanhecer do dia 18 sem ser usado",
+      "about": [
+        "pc_klein",
+        "npc_apeiron"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000226",
+        "day": 162017,
+        "by": "event"
+      }
     }
   ]
 }

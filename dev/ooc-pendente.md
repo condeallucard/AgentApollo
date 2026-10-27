@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40, 41, 42 e 43
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 44
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em quatro levas (40, 41, 42 e 43). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em cinco levas (40 a 44). Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - ROLLS_UNSHOWN: turno de jogo com rolagem ou oráculo cuja linha 🎲/🔮 com o total não está na narração não sela. O
@@ -55,8 +55,17 @@ O QUE ENTROU (leva 43):
 - AMEND_KNOWLEDGE: a errata de um turno avisa o K que ainda diz o que ela tirou; retire com
   set knowledge_changes '{"holder": "…", "retract": "K…", "reason": "retcon:<motivo>"}' --append.
 - /salvar agora grava o cursor (python3 -m engine retomar --mode jogo --campaign klein_caelwyn --next "…"), e o retomar
-  avisa quando o cursor é mais velho que o último turno. O desta mesa é de 22/10 e diz "abrir a S0009": a S0009 já está
-  aberta; grave o cursor no próximo /salvar.
+  avisa quando o cursor é mais velho que o último turno.
+
+O QUE ENTROU (leva 44; só avisos, nada trava; achado do Grok: o Mestre trazia NPC atrás de NPC e o jogador só reagia):
+- Reagir ao que um NPC trouxe não é o jogador escolher o arco. 🏠 Teto de iniciativa no turn new: 8 dos últimos 10 turnos
+  de jogo com iniciativa de NPC; aí só age em cena quem tem prazo que vence agora, o resto espera ou vira montagem.
+- 🚪 no turn new: 20 turnos de jogo no mesmo lugar (e a cada 10): uma opção do menu é saída (outro lugar, pular até o
+  próximo compromisso, um fio parado), dizendo o que fica e o que anda sem o Klein.
+- SKIP_SHORT: o jogador pediu para avançar ("pula", "até algo que me exija", "próximo dia", "skip") e o turno andou menos
+  de 1 hora, ou não virou o dia pedido. O pulo só para no que não espera; iniciativa de NPC vira evento da montagem.
+- THREAD_STALE enxerga o mistério sem intent.thread: quem os fatos do fio citam (about) em cena conta como cena do fio.
+- Fechar um arco é um feito pela escala de quem ele afeta (feat_rank), sem nada acima de S.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

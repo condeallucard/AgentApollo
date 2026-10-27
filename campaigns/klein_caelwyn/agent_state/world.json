@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162016,
-    "minute": 830
+    "day": 162017,
+    "minute": 360
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -255,7 +255,7 @@
       "id": "SCH0017",
       "day": 162017,
       "description": "Por ordem da rainha, Ulrich troca a guarda de todas as portas do Palácio de Prata e procura, em silêncio, outros presentes da capela de Milis",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -281,12 +281,29 @@
         "importance": 3
       },
       "at": "manhã"
+    },
+    {
+      "id": "SCH0019",
+      "day": 162017,
+      "description": "Revista da porta norte do Palácio de Prata com o Guardião, antes da troca da guarda, na primeira hora: Ulrich quer o olho dele em Karl e nos devotos de Milis",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_ulrich",
+          "pc_klein"
+        ],
+        "importance": 6
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 4,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 4,
-    "violence": 4,
-    "tragedy": 4
+    "slavery": 6,
+    "violence": 6,
+    "tragedy": 6
   }
 }

@@ -53,11 +53,10 @@ pode reagir ao que não viu acontecer.
   atravessar o clímax (M12): o engine recusa com `BEAT_SKIPPED` o turno
   `intimidade`/`sexual` que avança mais que
   `rules/narration.json#scene_altitude.beat_max_minutes`.
-  - **Sem teto** (`content.md` §1.1): o ato roda em beats. Cortar é
-    escolha: o beat no limiar para com o menu (`"at_threshold": true`) e o
-    seguinte começa no **depois** (`"act_cut": true`), o único que salta o
-    tempo, uma vez por cena. Corte sem o limiar logo antes é recusado
-    (`ACT_CUT_EARLY`); segundo corte na mesma cena também (`ACT_CUT_TWICE`).
+  - **Sem teto** (`content.md` §1.1): o ato roda em beats; o corte, se
+    escolhido, para no limiar (`at_threshold`) e o turno seguinte
+    (`act_cut`), o único que salta o tempo, uma vez por cena, começa no
+    **depois** (sem o limiar: `ACT_CUT_EARLY`; dois: `ACT_CUT_TWICE`).
   - **Exceção, só a pedido:** se o jogador pedir a cena resolvida ("pula
     para a manhã", "faz direto"), grave as palavras dele em
     `skip_requested` e entregue a cena inteira.
@@ -177,7 +176,8 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38);
    turno que emenda no seguinte vai sem (`menu: null`). As
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
-   capacidade viva do PC, o que vem, o que o lugar oferece). Em cena social
+   capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
+   turn new, uma saída, com o que fica e o que anda). Em cena social
    ou de corte, incluir leitura de facções. Título que serve a dois na
    cena ("Pai": pai e patrono) vai pelo nome.
    **Opção é ação ou fala do PC sobre o que já está gravado, nunca

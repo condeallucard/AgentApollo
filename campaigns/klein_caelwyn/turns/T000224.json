@@ -1,0 +1,118 @@
+{
+  "turn": "T000224",
+  "session": "S0009",
+  "base_revision": 218,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1050
+  },
+  "player_input": "Retcon só dos fatos (T000223): o oráculo da taverna sai; a Casa do Sino é taverna embaixo e casa em cima",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lene",
+      "retract": "K1355",
+      "reason": "retcon:idem"
+    },
+    {
+      "holder": "npc_suri",
+      "retract": "K1356",
+      "reason": "retcon:idem"
+    },
+    {
+      "holder": "npc_nadia",
+      "retract": "K1357",
+      "reason": "retcon:idem"
+    },
+    {
+      "holder": "pc_klein",
+      "retract": "K1358",
+      "reason": "retcon:idem"
+    }
+  ],
+  "facts": [
+    {
+      "retract": "F0210",
+      "reason": "retcon:o oráculo foi usado onde não cabia e o GM alargou o NÃO; aprovado pelo jogador"
+    },
+    {
+      "retract": "F0211",
+      "reason": "retcon:idem"
+    },
+    {
+      "retract": "F0213",
+      "reason": "retcon:idem"
+    },
+    {
+      "statement": "A Casa do Sino, na Rua das Lanternas, é taverna embaixo e casa em cima: salão de vinho e cerveja com o alaúde, onde as moças bebem com os fregueses e sobem com quem quiserem, por preço",
+      "about": [
+        "loc_casa_do_sino",
+        "loc_rua_das_lanternas"
+      ],
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon do T000223: a Casa do Sino é taverna embaixo e casa em cima; o NÃO do oráculo e a regra da cidade inteira saem",
+      "witnesses": [],
+      "actors": [
+        "pc_klein"
+      ],
+      "importance": 1,
+      "location": "loc_rua_das_lanternas"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 219,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1050,
+    "label": "K450 Primavera 17, 17:30"
+  },
+  "assigned": {
+    "events": [
+      "E000342"
+    ],
+    "knowledge": [
+      "K1365"
+    ],
+    "facts": [
+      "F0215"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-23T00:11:03+00:00",
+  "seal": "34de3f71be0558222ec8958e4a74702f5cab1fe267b1e72fb3c941592212aa40"
+}

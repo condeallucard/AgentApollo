@@ -172,6 +172,25 @@ class MysteryTest(SandboxCase):
         self.assertNotIn("próxima revelação", stale)
         self.assertIn("pergunta aberta", stale)
 
+    def test_scene_of_the_thread_is_inferred_from_who_is_in_it(self):
+        """Decisão do autor (2026-10-27; achado do Grok Bot, dante: 182 de 208 turnos sem intent.thread e o THREAD_STALE
+        cego): sem intent.thread, o turno que põe em cena alguém só do fio (pessoa do 'about' de um fato do fio) é cena
+        do fio. Quem está no related de outro fio ativo (o pai em toda cena) e o PC não ancoram."""
+        facts = self.load("world/facts.json", {"facts": []})
+        facts["facts"].append({"id": "F0900", "statement": "Bruno comprou a raiz-de-lobo", "about": ["npc_bruno"], "tags": [TID]})
+        self.c.write_now("world/facts.json", facts)
+        bruno = [{"npc": "npc_bruno", "decision": "desconversa sobre o poço", "uses_knowledge": [], "perceived": []}]
+        carla = [{"npc": "npc_carla", "decision": "fala da feira", "uses_knowledge": [], "perceived": []}]
+        self.play(npc_decisions=bruno)
+        self.play(npc_decisions=carla)
+        self.assertNotIn("THREAD_STALE", self.codes(), "Carla não é do fio")
+        self.play(npc_decisions=bruno)
+        self.assertIn("THREAD_STALE", self.codes())
+        threads = self.load("threads.json")
+        next(t for t in threads["threads"] if t["id"] == "th_lobos")["related"] = ["npc_bruno"]
+        self.c.write_now("threads.json", threads)
+        self.assertNotIn("THREAD_STALE", self.codes(), "Bruno também é de outro fio ativo: não ancora este")
+
     def test_recap_shows_the_board(self):
         """P3: o recap mostra a pergunta, as perguntas abertas com a ligação, o que falta achar e a verdade marcada só GM."""
         text = recap_text(recap(self.reopen()))

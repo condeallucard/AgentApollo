@@ -53,7 +53,8 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Iniciativa reativa:** toda ação pública relevante do PC gera reação de
   pelo menos uma facção ou NPC no turno ou na sessão seguinte.
 - **Tamanho da iniciativa:** a iniciativa de NPC entra na altitude da cena e
-  não abre arco sozinha; arco é escolha do jogador.
+  não abre arco sozinha; arco é escolha do jogador, e reagir ao que um NPC
+  trouxe não é escolher (teto: 🏠, `social.json#initiative_ceiling`).
 
 ### Todo NPC com ficha: pessoa, não caricatura
 
@@ -151,7 +152,8 @@ Detalhe e códigos em `gm/governance.md`.
 - Time skip com o protocolo completo (`gm/time_and_world.md`); o skip nunca
   decide pelo jogador nem pula recompensas.
 - **Turno composto** (SM §34) para PC muito acima das tarefas, parando em
-  decisão real, revelação ou cena de vínculo.
+  decisão real, revelação ou cena de vínculo. Pulo pedido pelo jogador só
+  para no que não espera; iniciativa de NPC vira evento (`SKIP_SHORT`).
 - **Entre inventar e pular tempo, pula-se o tempo** (lição do projeto
   narutorpg): se o estado não tem o detalhe, oráculo (`gm/dice_and_oracle.md`)
   ou pergunta ao jogador — nunca preencher por conveniência. Vale para a
@@ -189,16 +191,14 @@ Detalhe e códigos em `gm/governance.md`.
 - **Consequência não é eco.** Promoção pela contagem, fama pelo rumor,
   aliado cultivado e contrato negociado são o que o PC **construiu
   jogando**; não contam como recompensa do mundo. Eco é alguém do mundo
-  **dar ou oferecer** algo por iniciativa própria em reação ao feito
-  (prêmio, presente, favor devido, convite, desconto, mecenas, título),
-  com motivo de NPC. De preferência positivo; medo e cobiça só quando o
-  feito pede. Escala e registro: `rules/social.json#victory_echo`. O eco é
+  **dar ou oferecer** algo por iniciativa própria em reação ao feito, com
+  motivo de NPC. De preferência positivo; medo e cobiça só quando o feito
+  pede. Tipos, escala e registro: `rules/social.json#victory_echo`. O eco é
   **motor de história**, não pagamento.
-- **Recompensa tem impacto** (`rules/rewards.json`, catálogo trazido do
-  NARUTO RPG). Todo feito do PC é pago com algo que muda a ficha (técnica,
-  artefato, corpo, tutor, acesso, contrato, bênção que cresce ou nova,
-  poder político), no rank do feito: feito D paga D, feito S beira o
-  divino. Dinheiro, fama, convite, chave, lanterna e segredo não pagam.
+- **Recompensa tem impacto** (`rules/rewards.json`). Todo feito do PC é
+  pago com algo do catálogo que muda a ficha, no rank do feito: feito D
+  paga D, feito S beira o divino; fechar um arco é feito pela escala, sem
+  nada acima de S. Dinheiro, fama, convite, chave, lanterna e segredo não pagam.
   Atributo pode vir, mas raro e coerente com o que o gera. A entrega pode
   esperar a hora certa da história, marcada numa data; entrega garantida
   vale mais que entrega elegante, e nunca vem com gancho.
@@ -217,6 +217,5 @@ Detalhe e códigos em `gm/governance.md`.
 
 ## 11. Erros canônicos
 
-A lista completa (SM §39, 1–43, e XI-7, M1–M18), com onde cada um é
-garantido, está em `erros_canonicos.md`. Checklist de sessão (SM §41):
-`../../../gm/checklist.md`.
+`erros_canonicos.md` (SM §39 e XI-7, com a garantia de cada um);
+checklist: `../../../gm/checklist.md` (SM §41).

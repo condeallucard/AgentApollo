@@ -10,7 +10,8 @@
   ],
   "plan": null,
   "intentions": [
-    "Trocar a guarda de todas as portas amanhã cedo e procurar outros presentes da capela, em silêncio",
+    "Revistar a porta norte com o Guardião antes da troca, começando por Karl",
+    "Trocar a guarda das outras portas em silêncio",
     "Manter Emil longe da capela"
   ],
   "mood": "grave",
@@ -18,10 +19,12 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000216",
-    "decision": "Recebe a ordem de trocar a guarda das portas e procurar presentes da capela amanhã cedo, em silêncio; no pé da escada, faz ao Guardião uma reverência curta que não tinha feito antes e leva Emil ao corpo da guarda",
+    "turn": "T000226",
+    "decision": "Antes da troca da guarda, manda um pajem ao solar pedir que o Guardião venha à porta norte na primeira hora, em silêncio e sem escolta: quer o olho dele em Karl e nos outros devotos, porque foi o olho do Guardião que viu o disco",
     "uses_knowledge": [
-      "K1323"
+      "K1364",
+      "K1296",
+      "K1315"
     ]
   },
   "reflections": [

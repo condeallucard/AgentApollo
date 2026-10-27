@@ -1,0 +1,67 @@
+{
+  "holder": "npc_lene",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O Wyn desce à cidade baixa ao anoitecer e não acha taverna com moças: no cais e na Rua das Lanternas, taverna é taverna e casa é casa; para diante da Casa do Sino, onde Lene cobra onze cobres de um barqueiro segurando o boné dele",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000340",
+      "confidence": "high",
+      "id": "K1355",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000223"
+      },
+      "retracted": {
+        "turn": "T000224",
+        "reason": "retcon:idem"
+      }
+    },
+    {
+      "belief": "Da janela da Casa do Sino, Suri reconhece o Wyn da Três Barris pelo cabelo branco e pela faixa e pede que ele desempate a aposta dela com o menino das lanternas: a Lene recebe ou não?",
+      "about": [
+        "npc_suri"
+      ],
+      "source": "witnessed",
+      "event": "E000341",
+      "confidence": "high",
+      "id": "K1360",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000223"
+      }
+    },
+    {
+      "belief": "Klein sai da Rua das Lanternas sem desempatar a aposta de Suri, volta ao solar, não entra na ceia e dorme no quarto",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000344",
+      "confidence": "high",
+      "id": "K1368",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000226"
+      }
+    }
+  ]
+}

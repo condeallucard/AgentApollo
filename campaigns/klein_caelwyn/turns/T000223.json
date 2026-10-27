@@ -1,0 +1,546 @@
+{
+  "turn": "T000223",
+  "session": "S0009",
+  "base_revision": 217,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1020
+  },
+  "player_input": "Ele vai como Wyn, ver em alguma taverna pessoas que estejam lá, taverna quase bordel.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Klein desce como Wyn à cidade baixa procurando uma taverna meio bordel para ver quem está lá"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há na Rua das Lanternas uma taverna de verdade (comida, bebida, música) que também aluga quartos em cima e onde as moças do salão bebem com os fregueses e sobem com quem quiserem, por preço?",
+      "likelihood": "certo",
+      "chance": 90,
+      "why": "A Rua das Lanternas já é a rua das casas de prazer baratas da cidade baixa, perto do cais; uma taverna meio bordel é o tipo de casa mais comum numa rua assim",
+      "roll": 96,
+      "answer": "NÃO",
+      "log_id": "D000163"
+    },
+    {
+      "question": "Há no cais do rio de Ars, fora da Rua das Lanternas, uma taverna de barqueiros e marinheiros (comida, bebida, música) que aluga quartos em cima e onde as moças do salão bebem com os fregueses e sobem com quem quiserem, por preço?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Klein quer 'alguma taverna' assim e a Rua das Lanternas não tem; o cais de uma capital de rio vive de barqueiros de passagem, e a taverna com quartos é o que eles procuram; menos certo que na rua das casas de prazer porque o cais é zona de carga e da guarda",
+      "roll": 89,
+      "answer": "NÃO",
+      "log_id": "D000164"
+    },
+    {
+      "question": "É rotina de outros guardas das portas do Palácio de Prata, além de Emil, frequentar o culto da capela de Milis da cidade alta, e Emil sabe quem são?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Milis tem fiéis em Asura e a capela da cidade alta fica perto do palácio; a guarda das portas é grande e Emil não era o único devoto, mas o templário escolheu a ele; F0208 só fala do disco de Emil",
+      "roll": 11,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000165"
+    }
+  ],
+  "resolution": "Dois oráculos dizem que em Ars não existe taverna com moças e quartos, nem na Rua das Lanternas nem no cais; o Wyn acha a rua das casas viva: Lene cobra um barqueiro no degrau da Casa do Sino, Suri o reconhece da janela e pede desempate, Nadia acena do banco da Lanterna Velha",
+  "npc_decisions": [
+    {
+      "npc": "npc_emil",
+      "decision": "Procura Ulrich à noite e entrega os nomes dos devotos da guarda e o de Karl, que falou a sós com o templário, para que a revista de amanhã não pegue só a ele",
+      "uses_knowledge": [
+        "K1363"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_ulrich"
+      ],
+      "agent_state": {
+        "mood": "assustado, mas menos sozinho",
+        "intentions": [
+          "Não voltar à capela",
+          "Ficar na guarda",
+          "Ajudar o conde na revista"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ulrich",
+      "decision": "Anota os quatro nomes e decide começar a revista de amanhã pela porta norte, por Karl, sem avisar ninguém antes",
+      "uses_knowledge": [
+        "K1364"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Trocar a guarda de todas as portas amanhã cedo, começando pela porta norte, por Karl",
+          "Manter Emil longe da capela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_suri",
+      "decision": "Reconhece o Wyn pelo boato do cabelo branco e da cobra e o chama da janela para desempatar a aposta",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "divertida",
+        "intentions": [
+          "Ver o que o Wyn da cobra faz numa rua dessas"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_lene",
+      "decision": "Não solta o boné do barqueiro e, quando o Wyn aparece, mede o tamanho dele de baixo para cima, sem esconder que mede",
+      "uses_knowledge": [],
+      "agent_state": {
+        "mood": "de conta exata",
+        "intentions": [
+          "Receber os onze cobres do barqueiro"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_nadia",
+      "decision": "Reconhece o Wyn, o de cabelo branco da mesa da mulher-cão, acena uma vez e volta a oleiar a espada",
+      "uses_knowledge": [
+        "K1155"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_apeiron",
+      "decision": "Sentado na viga do sino, balança o pé no ritmo do pé de Suri e avisa Klein para não gastar o passo de vazio com cobrança de boné",
+      "uses_knowledge": [
+        "K1287"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_klein.json",
+      "path": "location",
+      "value": "loc_rua_das_lanternas",
+      "reason": "desce como Wyn à Rua das Lanternas"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_casa_do_sino.json",
+      "value": {
+        "id": "loc_casa_do_sino",
+        "canon_ref": null,
+        "name": "Casa do Sino",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Casa de prazer de dois andares na Rua das Lanternas, de reboco descascado, com um sino de latão sobre a porta e a lanterna de papel vermelho mais gorda da rua; o degrau da porta é o balcão, e as moças cobram oito cobres a subida; fiado não entra",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lene.json",
+      "value": {
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_rua_das_lanternas",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [],
+        "id": "npc_lene",
+        "profile": {
+          "name": "Lene",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 423,
+            "season": "verao",
+            "day": 9
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Humana de uns vinte e sete anos, 1,55 m, baixa e toda em curvas: quadris largos, coxas grossas, seios grandes e fartos num corpete vermelho desamarrado no alto; sardas do pescoço ao colo; cabelo castanho cacheado preso com um lápis de carvão; senta no degrau de pernas abertas para firmar o corpo",
+          "personality": "Desbocada, prática, de riso fácil e conta exata; não perdoa calote",
+          "voice": "Voz de cais, alta e rápida, xinga rindo",
+          "background": "Moça da Casa do Sino, na Rua das Lanternas; nascida na cidade baixa, filha de barqueiro",
+          "earth_background": null,
+          "wants": "Juntar o bastante para ter o próprio degrau",
+          "wound": "",
+          "unique": "Guarda o boné, o cinto ou a faca de quem lhe deve, até pagar",
+          "topics": [
+            "os calotes do cais e quem deve a quem na rua",
+            "o preço das coisas na cidade baixa, que só sobe",
+            "o dia em que vai ter o próprio degrau"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 11,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 9,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "money": {
+          "copper": 340
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_suri.json",
+      "value": {
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": null,
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_rua_das_lanternas",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [],
+        "id": "npc_suri",
+        "profile": {
+          "name": "Suri",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 425,
+            "season": "outono",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "social_category": "comum",
+          "appearance": "Mulher do povo-gato (Dedoldia) da Grande Floresta, uns vinte e cinco anos, 1,72 m, alta e comprida, cintura fina e quadril cheio sob uma camisola de linho verde que escorrega de um ombro; orelhas de gato cinza-prateadas com um tufo escuro na ponta e cauda da mesma cor, que ela penteia com um pente de osso; olhos amarelos de pupila fina",
+          "personality": "Preguiçosa, curiosa, apostadora; provoca de longe e só chega perto quando quer",
+          "voice": "Arrastada e risonha, chama todo mundo de menino",
+          "background": "Moça da Casa do Sino; saiu da Grande Floresta aos dezesseis atrás de uma caravana e ficou em Ars",
+          "earth_background": null,
+          "wants": "Que a rua lhe traga alguma coisa que não seja igual à noite de ontem",
+          "wound": "",
+          "unique": "Vê no escuro e acha qualquer um na rua antes de todo mundo",
+          "topics": [
+            "apostas sobre qualquer coisa que passe na rua",
+            "a Grande Floresta, de que fala com desdém e saudade",
+            "quem é quem na Rua das Lanternas, que ela vê toda da janela"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 14,
+            "VIT": 11,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "money": {
+          "copper": 210
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ulrich.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_emil",
+        "bond": 1,
+        "attitude": "friendly",
+        "wants": "Que Emil fique na guarda, longe da capela, e o ajude a achar os outros"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nadia.json",
+      "path": "profile.topics",
+      "value": [
+        "contratos de escolta e as cláusulas que ninguém lê",
+        "estradas do Norte Central e quem as guarda",
+        "mesas onde ninguém pergunta de quem ela é filha"
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_emil",
+      "item": {
+        "belief": "Três outros guardas das portas vão ao culto da capela de Milis; um deles, Karl, da porta norte, falou a sós com o templário de capa branca depois do culto do dia 15",
+        "about": [
+          "npc_emil"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_ulrich",
+      "item": {
+        "belief": "Emil diz que três outros guardas das portas vão ao culto da capela de Milis e que Karl, da porta norte, falou a sós com o templário de capa branca no dia 15",
+        "about": [
+          "npc_emil"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_emil"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há na Rua das Lanternas uma taverna de verdade (comida, bebida, música) que também aluga quartos em cima e onde as moças do salão bebem com os fregueses e sobem com quem quiserem, por preço? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há no cais do rio de Ars, fora da Rua das Lanternas, uma taverna de barqueiros e marinheiros (comida, bebida, música) que aluga quartos em cima e onde as moças do salão bebem com os fregueses e sobem com quem quiserem, por preço? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "É rotina de outros guardas das portas do Palácio de Prata, além de Emil, frequentar o culto da capela de Milis da cidade alta, e Emil sabe quem são? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Em Ars, taverna e casa de prazer não se misturam: nem na Rua das Lanternas nem no cais do rio há taverna com moças e quartos em cima; as tavernas de barqueiro do cais são só cerveja e dados, a Lanterna Velha é só taverna e as casas de lanterna vermelha são casas",
+      "about": [
+        "loc_rua_das_lanternas"
+      ],
+      "tags": [
+        "cidade_baixa",
+        "costume"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Outros três guardas das portas do Palácio de Prata vão ao culto da capela de Milis da cidade alta, e Emil sabe quem são; no culto do dia 15, viu um deles, Karl, da porta norte, falar a sós com o templário de capa branca depois da reza",
+      "about": [
+        "npc_emil"
+      ],
+      "tags": [
+        "milis",
+        "guarda"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Fora de cena, à noite, Emil procura o conde Ulrich no corpo da guarda e, com medo, conta os nomes dos três guardas das portas que vão ao culto de Milis e que Karl, da porta norte, falou a sós com o templário no dia 15",
+      "witnesses": [
+        "npc_ulrich"
+      ],
+      "actors": [
+        "npc_emil"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "offscreen": true
+    },
+    {
+      "type": "travel",
+      "summary": "O Wyn desce à cidade baixa ao anoitecer e não acha taverna com moças: no cais e na Rua das Lanternas, taverna é taverna e casa é casa; para diante da Casa do Sino, onde Lene cobra onze cobres de um barqueiro segurando o boné dele",
+      "witnesses": [
+        "npc_lene",
+        "npc_suri",
+        "npc_nadia"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_klein"
+      ],
+      "location": "loc_rua_das_lanternas"
+    },
+    {
+      "type": "social",
+      "summary": "Da janela da Casa do Sino, Suri reconhece o Wyn da Três Barris pelo cabelo branco e pela faixa e pede que ele desempate a aposta dela com o menino das lanternas: a Lene recebe ou não?",
+      "witnesses": [
+        "pc_klein",
+        "npc_lene",
+        "npc_nadia"
+      ],
+      "actors": [
+        "npc_suri"
+      ],
+      "importance": 3,
+      "location": "loc_rua_das_lanternas"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_rua_das_lanternas",
+    "present": [
+      "pc_klein",
+      "npc_apeiron",
+      "npc_lene",
+      "npc_suri",
+      "npc_nadia"
+    ],
+    "situation": "Entardecer do dia 17 na Rua das Lanternas, diante da Casa do Sino; Lene segura o boné de um barqueiro que deve onze cobres, Suri chama o Wyn da janela para desempatar a aposta, Nadia oleia a espada no banco da Lanterna Velha; o passo de vazio de Apeiron ainda vale esta noite",
+    "last_image": "O menino da vara acendendo as lanternas vermelhas de trás para frente, e um homem de porrete numa porta fechada"
+  },
+  "menu": {
+    "options": [
+      "Responder a Suri da rua, sem tirar as mãos dos bolsos: \"Recebe. Olha a mão dela no boné: aquilo ali é contrato assinado.\"",
+      "Ir até o degrau da Casa do Sino: \"Boa noite. Tem lugar nesse degrau pra mais um, ou o degrau também cobra?\"",
+      "Atravessar a rua até o banco de Nadia: \"Contrato assinado e ainda na cidade? Vai sair quando?\"",
+      "Ler a rua com os Seis Olhos por trás da faixa, porta a porta, da Casa do Sino até a casa de porta fechada.",
+      "Entrar na Lanterna Velha e ver quem está lá dentro hoje."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_kira",
+    "npc_gerda"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Rua das Lanternas, cidade baixa de Ars · 🕰️ Dia 17 da primavera de K450, entardecer · 📅 Dia 18 de manhã: revista da guarda das portas · até o dia 21: caravana de sal · dia 22: treino solitário de Mirabel\n\n🔮 Oráculo (certo, 90%): há na Rua das Lanternas uma taverna que também aluga quartos e moças? → d100 = 96 → NÃO\n🔮 Oráculo (provável, 70%): e no cais do rio? → d100 = 89 → NÃO\n\nAntes de qualquer outra coisa, a cidade baixa cheira a rio: lodo, corda molhada, o alcatrão dos barcos amarrados de dois em dois no cais. Ao anoitecer, os armazéns já baixaram as portas grandes, e as tavernas de barqueiro da beira d'água são salas de teto baixo com bancos compridos, cerveja e dados. Nenhuma tem escada que suba. Uma ronda da guarda passa com tochas, contando barris e não olhando para mais nada.\n\nDuas ruas para dentro, a Rua das Lanternas acorda. Um menino descalço anda com uma vara comprida acendendo, uma por uma, as lanternas de papel vermelho penduradas nas portas, e a rua vai ganhando cor de brasa de trás para frente. Ali também é assim: a Lanterna Velha, no meio, com o vidro colorido e uma gargalhada rouca vazando pela porta, é taverna e só taverna. As casas de lanterna vermelha são casas, cada uma com a sua porta, o seu alaúde desafinado e o seu preço. Quem quer beber entra numa e quem quer subir entra na outra.\n\nKlein desce a rua de mãos nos bolsos, de faixa preta, com a túnica sem brasão aberta no pescoço, e a rua o sente antes de vê-lo direito. Não é só a altura. É o jeito de quase dois metros de gente andando como se tivessem posto a calçada ali para ele, com o cabelo branco solto até o meio das costas pegando o vermelho das lanternas. Uma conversa de porta para no meio da frase. Um barqueiro recua meio passo sem saber por quê.\n\nA Casa do Sino tem dois andares de reboco descascado, um sino de latão sobre a porta e a lanterna mais gorda da rua, e o degrau dela tem dona. Lene está sentada nele de pernas abertas para firmar o corpo: uma humana baixa, de uns vinte e sete anos, feita toda de curvas. Tem quadris largos, coxas grossas debaixo da saia de lã arregaçada até o joelho e os seios grandes e fartos quase saltando do corpete vermelho, desamarrado no alto, com as sardas descendo do pescoço pelo colo. O cabelo castanho cacheado está preso com um lápis de carvão. Na mão, ela segura o boné de feltro de um barqueiro.\n\n— Fiado é na casa da tua mãe — diz ao dono do boné, um homem magro que cheira a vinho ralo. — São três cobres de ontem e oito de hoje. Trouxe onze, sobe. Não trouxe, o boné dorme comigo e você não.\n\nDa janela de cima alguém ri. É Suri, sentada no parapeito com uma perna para fora, balançando o pé descalço sobre a rua. É do povo-gato da Grande Floresta, tem uns vinte e cinco anos e é alta e comprida, de cintura fina e quadril cheio, numa camisola de linho verde que escorrega de um ombro. As orelhas de gato são cinza-prateadas, com um tufo escuro na ponta, e a cauda da mesma cor ela penteia devagar com um pente de osso. Os olhos são amarelos, de pupila fina, e é com eles que acha Klein na rua antes de todo mundo.\n\n— Ei, menino da vara! — chama ela ao acendedor. — A aposta dobra. — E aponta Klein com o pente. — Cabelo branco, pano nos olhos. Aquele ali é o Wyn da Três Barris, o da cobra. Ei, Wyn! Desempata pra gente: a Lene recebe ou não recebe?\n\nO barqueiro se vira, vê quem é, e o boné na mão de Lene deixa de ser assunto dele. Lene ergue o queixo para Klein e o mede de baixo para cima, devagar, sem a menor pressa de esconder que está medindo.\n\nDo outro lado da rua, no banco encostado à parede da Lanterna Velha, Nadia passa óleo na lâmina da espada longa debaixo do vidro verde de uma lanterna. A ponta fina de uma orelha aparece entre o cabelo loiro-prateado. Ela levanta os olhos e reconhece o de cabelo branco que andou de mão dada com a mulher-cão na mesa do meio. Faz um único aceno de cabeça e volta à lâmina.\n\nNa viga do sino, em cima da porta, Apeiron está sentado de pernas cruzadas e balança um pé no mesmo ritmo do pé de Suri, sem que ela saiba.\n\n— Rua cheia de gente querendo coisa — comenta, olhando para baixo. — Só não gasta o meu passo à toa, hein. Ele é pra hoje, não pra fugir de cobrança de boné.\n\nDuas portas abaixo, numa casa de porta fechada, um homem de porrete no cinto acende a lanterna dele sem olhar para ninguém.\n\n1. Responder a Suri da rua, sem tirar as mãos dos bolsos: \"Recebe. Olha a mão dela no boné: aquilo ali é contrato assinado.\"\n2. Ir até o degrau da Casa do Sino: \"Boa noite. Tem lugar nesse degrau pra mais um, ou o degrau também cobra?\"\n3. Atravessar a rua até o banco de Nadia: \"Contrato assinado e ainda na cidade? Vai sair quando?\"\n4. Ler a rua com os Seis Olhos por trás da faixa, porta a porta, da Casa do Sino até a casa de porta fechada.\n5. Entrar na Lanterna Velha e ver quem está lá dentro hoje.\n6. Outra ação (descreva)",
+  "revision_after": 218,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1050,
+    "label": "K450 Primavera 17, 17:30"
+  },
+  "assigned": {
+    "events": [
+      "E000339",
+      "E000340",
+      "E000341"
+    ],
+    "knowledge": [
+      "K1353",
+      "K1354",
+      "K1355",
+      "K1356",
+      "K1357",
+      "K1358",
+      "K1359",
+      "K1360",
+      "K1361",
+      "K1362",
+      "K1363",
+      "K1364"
+    ],
+    "facts": [
+      "F0210",
+      "F0211",
+      "F0212",
+      "F0213",
+      "F0214"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-22T22:50:04+00:00",
+  "seal": "9d20b98ee780b9123f111180741cc38707566922cc1a893df5d0b952cf961cb3"
+}

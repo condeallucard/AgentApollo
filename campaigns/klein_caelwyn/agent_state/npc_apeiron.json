@@ -18,8 +18,8 @@
     "day": 162019
   },
   "last_decision": {
-    "turn": "T000221",
-    "decision": "Diz que Klein ensina bem demais para quem não quer ser professor e dá de graça o passo de vazio só por esta noite",
+    "turn": "T000226",
+    "decision": "Fica a noite no parapeito contando estrelas errado; de manhã comenta que o termômetro não voltou e eles foram procurar o resto",
     "uses_knowledge": [
       "K1287"
     ]
@@ -28,5 +28,5 @@
   "last_appearance_turn": "T000221",
   "trajectory": "Do espectador divertido para o professor que começa a se importar: agora deita no mesmo telhado e admite que temia ver o aluno sozinho",
   "last_blessing_turn": "T000221",
-  "static_decisions": 0
+  "static_decisions": 2
 }

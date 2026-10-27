@@ -709,6 +709,25 @@
         "day": 162016,
         "turn": "T000213"
       }
+    },
+    {
+      "belief": "Perto da segunda hora da noite, Seraphine leva ao quarto do filho, que dorme, os quatro doces de mel que pediu para a ceia; deixa o prato coberto na mesa de cabeceira, ajeita a coberta, toca de leve o cabelo dele e sai deixando a porta encostada",
+      "about": [
+        "npc_seraphine"
+      ],
+      "source": "witnessed",
+      "event": "E000345",
+      "confidence": "high",
+      "id": "K1371",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000226"
+      }
     }
   ]
 }

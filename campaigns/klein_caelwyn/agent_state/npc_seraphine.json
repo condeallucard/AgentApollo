@@ -10,17 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar do lado do filho no conselho",
-    "Deixar o filho dormir; segurar Margit até o almoço"
+    "Que o filho coma os doces de manhã",
+    "Deixar o filho dormir"
   ],
-  "mood": "decidida",
+  "mood": "terna",
   "next_initiative": {
     "day": 162019
   },
   "last_decision": {
-    "turn": "T000213",
-    "decision": "Pede à cozinha do solar os doces de mel de que o filho gosta para a ceia, sem perguntar onde ele vai estar",
-    "uses_knowledge": []
+    "turn": "T000226",
+    "decision": "Leva os doces de mel ao quarto do filho, que não veio à ceia, e o deixa dormir; porta encostada, como desde o berço",
+    "uses_knowledge": [
+      "K1306",
+      "K0857"
+    ]
   },
   "reflections": [
     {
@@ -34,5 +37,5 @@
   ],
   "last_appearance_turn": "T000213",
   "trajectory": "Mãe do lado do filho: quer que ele escolha a própria vida e o empurra para o mundo com comida, capa e riso",
-  "static_decisions": 1
+  "static_decisions": 0
 }

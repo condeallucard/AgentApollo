@@ -140,6 +140,48 @@
         "day": 162013,
         "turn": "T000185"
       }
+    },
+    {
+      "belief": "O Wyn desce à cidade baixa ao anoitecer e não acha taverna com moças: no cais e na Rua das Lanternas, taverna é taverna e casa é casa; para diante da Casa do Sino, onde Lene cobra onze cobres de um barqueiro segurando o boné dele",
+      "about": [
+        "pc_klein"
+      ],
+      "source": "witnessed",
+      "event": "E000340",
+      "confidence": "high",
+      "id": "K1357",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000223"
+      },
+      "retracted": {
+        "turn": "T000224",
+        "reason": "retcon:idem"
+      }
+    },
+    {
+      "belief": "Da janela da Casa do Sino, Suri reconhece o Wyn da Três Barris pelo cabelo branco e pela faixa e pede que ele desempate a aposta dela com o menino das lanternas: a Lene recebe ou não?",
+      "about": [
+        "npc_suri"
+      ],
+      "source": "witnessed",
+      "event": "E000341",
+      "confidence": "high",
+      "id": "K1361",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000223"
+      }
     }
   ]
 }
