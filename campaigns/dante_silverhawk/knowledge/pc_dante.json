@@ -6905,6 +6905,45 @@
         "day": 162025,
         "turn": "T000204"
       }
+    },
+    {
+      "belief": "No pátio do Solar, o criado de Ansgar, diante do silêncio e da presença de Dante, conta o medo do patrão: as folhas com a cera queimadas na noite do dia 24, sem o castelão, o medo do que Bastien levou, e mostra que traz uma carta de Ansgar só para a mão de Bastien",
+      "about": [
+        "pc_dante",
+        "npc_ansgar_rhein"
+      ],
+      "source": "witnessed",
+      "event": "E000280",
+      "confidence": "high",
+      "id": "K1573",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "Na alvorada do dia 26, no pátio, o criado de Ansgar me contou sem querer: Ansgar não dorme há quatro noites; na noite do dia 24 queimou sozinho todas as folhas com a cera dele, sem chamar o castelão; antes da primeira hora do dia 25 mandou o criado procurar Bastien; o medo é do que Bastien levou; Ansgar disse 'se ele estiver vivo, que pelo menos esteja com alguém que não seja o castelão'; a carta no embrulho é de Ansgar para Bastien, só para a mão dele, e o criado não sabe o conteúdo",
+      "about": [
+        "npc_ansgar_rhein",
+        "npc_bastien"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ansgar_rhein",
+      "id": "K1575",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162025,
+        "turn": "T000205"
+      }
     }
   ]
 }

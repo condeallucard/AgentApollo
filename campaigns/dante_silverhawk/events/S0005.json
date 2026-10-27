@@ -5118,6 +5118,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, o criado de Ansgar, diante do silêncio e da presença de Dante, conta o medo do patrão: as folhas com a cera queimadas na noite do dia 24, sem o castelão, o medo do que Bastien levou, e mostra que traz uma carta de Ansgar só para a mão de Bastien",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000280",
+      "turn": "T000205",
+      "day": 162025,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

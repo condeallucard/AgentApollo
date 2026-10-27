@@ -1,0 +1,210 @@
+{
+  "turn": "T000205",
+  "session": "S0005",
+  "base_revision": 200,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162025,
+    "minute": 380
+  },
+  "player_input": "Ouvir sem responder e perguntar o que mestre Ansgar quer com esse escrivão. Usar o CAR para fazê-lo contar por que Ansgar tem medo",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante ouve sem responder e pergunta o que Ansgar quer com o escrivão; com o CAR (feito casual, sem dado) faz o criado contar o medo de Ansgar: queimou na noite do dia 24 todas as folhas com a cera dele, sem chamar o castelão, e teme o que Bastien levou; disse 'se estiver vivo, que esteja com alguém que não seja o castelão'. A carta no embrulho é de Ansgar para Bastien, só para a mão dele; o criado não sabe o que diz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O criado sabe o que Ansgar teme (as folhas com a cera dele, a guia de contas que Bastien levou)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "é o criado da casa, viu Ansgar queimar papel de noite e foi mandado às escuras",
+      "roll": 21,
+      "answer": "SIM",
+      "log_id": "D000062"
+    }
+  ],
+  "resolution": "CAR 24 vs criado comum: feito casual, sem dado (CHECK_UNASKED do motor: sem oposição real, narrar no piso). Oráculo provável d100=21 SIM: o criado sabe o que Ansgar teme",
+  "npc_decisions": [
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "Pelo criado: quer Bastien vivo e longe do castelão, e manda carta só para a mão dele",
+      "uses_knowledge": [
+        "K1369",
+        "K1385"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "o criado não sabe o que diz a carta",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Da janela, inclina-se para ver a carta; não desce nem interrompe",
+      "uses_knowledge": [
+        "K1576",
+        "K1403"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "fica no gabinete",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Na alvorada do dia 26, no pátio, o criado de Ansgar me contou sem querer: Ansgar não dorme há quatro noites; na noite do dia 24 queimou sozinho todas as folhas com a cera dele, sem chamar o castelão; antes da primeira hora do dia 25 mandou o criado procurar Bastien; o medo é do que Bastien levou; Ansgar disse 'se ele estiver vivo, que pelo menos esteja com alguém que não seja o castelão'; a carta no embrulho é de Ansgar para Bastien, só para a mão dele, e o criado não sabe o conteúdo",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ansgar_rhein"
+      },
+      "label": "dante_criado_conta"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Na alvorada do dia 26, da janela do gabinete, vi Dante receber o criado de Ansgar no pátio sem dizer o nome de Bastien; o criado falou muito e tocou numa carta no embrulho da sela",
+        "about": [
+          "pc_dante",
+          "npc_ansgar_rhein"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "edric_janela"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Na alvorada do dia 26 o criado de Ansgar contou a Dante no pátio que Ansgar queimou as folhas com a cera dele, teme o que Bastien levou e prefere Bastien com qualquer um menos o castelão; tem uma carta de Ansgar para Bastien, só para a mão dele",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "otto_criado"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na alvorada do dia 26 o criado de Ansgar contou a Dante no pátio que Ansgar queimou as folhas com a cera dele, teme o que Bastien levou e prefere Bastien com qualquer um menos o castelão; tem uma carta de Ansgar para Bastien, só para a mão dele",
+        "about": [
+          "npc_ansgar_rhein",
+          "npc_bastien"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "mila_criado"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O criado sabe o que Ansgar teme (as folhas com a cera dele, a guia de contas que Bastien levou)? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, o criado de Ansgar, diante do silêncio e da presença de Dante, conta o medo do patrão: as folhas com a cera queimadas na noite do dia 24, sem o castelão, o medo do que Bastien levou, e mostra que traz uma carta de Ansgar só para a mão de Bastien",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_ansgar_rhein"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Alvorada do dia 26, pátio do Solar: o criado de Ansgar contou o medo do patrão (folhas com a cera queimadas, medo do que Bastien levou, 'que esteja com alguém que não seja o castelão') e mostrou a carta de Ansgar só para a mão de Bastien; Edric olha da janela; regra de Edric: não dizer, não negar, não confirmar Bastien"
+  },
+  "menu": {
+    "options": [
+      "Pedir a carta, dizendo que a casa a guarda até saber se esse homem existe",
+      "Mandar dar pão ao criado na cozinha e subir ao gabinete para decidir com Edric",
+      "Pela Fala do Rei, mandar Otto vigiar a porta de Bastien enquanto o criado estiver na casa",
+      "Perguntar ao criado o que Bastien levou, se ele sabe",
+      "Dizer que o recado chegou, e mandá-lo esperar a resposta na estalagem da ponte"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não respondeu.\n\nDeixou o nome ficar no ar do pátio, entre os dois. Otto não se mexeu. Mila também não. Lá em cima, na janela do gabinete, uma sombra também não se mexeu.\n\nO criado aguentou o silêncio por três respirações. Na quarta, mudou o chapéu de mão.\n\n— Um escrivão, senhor — repetiu, mais baixo. — Bastien. Saiu da Casa de Contas e não voltou. Mestre Ansgar está… preocupado com ele.\n\n— O que mestre Ansgar quer com esse escrivão?\n\n---\n\n⚙️ CAR 24 de Dante contra a vontade de um criado comum: é feito casual, sem dado, narrado no piso da escala. O motor recusou a rolagem porque não há quem resista de verdade.\n\nNão precisou de mais nada.\n\nDante só olhou para ele. Não fez ameaça nem chegou mais perto. Foi a mesma coisa que acontece no salão quando ele entra, a conversa abaixa meio tom e ninguém sabe dizer por quê. O homem sentiu o chão do pátio ficar mais firme debaixo dos pés de Dante do que debaixo dos dele.\n\n🔮 Oráculo (provável, 70%): o criado sabe o que Ansgar teme? d100 = 21. **Sim.**\n\nA boca do criado abriu antes que a cabeça autorizasse.\n\n— Ele não dorme, senhor.\n\nPiscou, surpreso com a própria voz, mas não parou.\n\n— Faz quatro noites. Na noite do dia vinte e quatro, ele se trancou sozinho no quarto em cima da Casa de Contas e queimou papel. Folha por folha, senhor. Tudo o que tinha a cera dele. Eu sei porque fui eu que levei a lenha, e de manhã fui eu que limpei a cinza.\n\nEngoliu.\n\n— Não chamou o castelão. Não chamou ninguém. E antes da primeira hora do dia seguinte, me tirou da cama e me mandou descer a estrada perguntando por Bastien em cada estalagem.\n\n— …\n\n— O medo dele não é do Bastien, senhor. É do que o Bastien levou. — O criado olhou de novo para as janelas, e dessa vez não olhou para o muro, olhou para a de cima. — Ele disse uma coisa só, quando eu estava saindo. Disse: *se ele estiver vivo, que pelo menos esteja com alguém que não seja o castelão.*\n\n---\n\nA mão dele foi sozinha até o embrulho da sela e tocou o canto da carta, como quem confere se ainda está lá.\n\n— E isso — disse, quase pedindo desculpa — é para o Bastien. Da mão do mestre. Não sei o que diz, senhor, juro pela minha mãe. Ele mandou entregar só na mão dele, e em mais nenhuma.\n\nEm cima, na janela do gabinete, a sombra de Edric se inclinou um pouco para a frente.\n\n1. Pedir a carta, dizendo que a casa a guarda até saber se esse homem existe\n2. Mandar dar pão ao criado na cozinha e subir ao gabinete para decidir com Edric\n3. Pela Fala do Rei, mandar Otto vigiar a porta de Bastien enquanto o criado estiver na casa\n4. Perguntar ao criado o que Bastien levou, se ele sabe\n5. Dizer que o recado chegou, e mandá-lo esperar a resposta na estalagem da ponte\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162025,
+    "to_day": 162025,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 20 cenas narradas — quem a carrega: Otto (npc_otto) «… senhor' que às vezes soa a piada entre os dois · Órfão de Vila Alva, entrou no solar aos 6 ano…». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 201,
+  "clock_after": {
+    "absolute_day": 162025,
+    "minute": 390,
+    "label": "K450 Primavera 26, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000280"
+    ],
+    "knowledge": [
+      "K1570",
+      "K1571",
+      "K1572",
+      "K1573",
+      "K1574",
+      "K1575",
+      "K1576",
+      "K1577",
+      "K1578"
+    ],
+    "facts": [
+      "F0100"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T04:09:35+00:00",
+  "seal": "8ba8a0bd3a39d0d85dd4a6eaa3826f24bfa8baad4d78bc53bc8d2eff6ce43e56"
+}

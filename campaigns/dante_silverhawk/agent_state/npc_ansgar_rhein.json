@@ -11,14 +11,14 @@
     "day": 162028
   },
   "last_decision": {
-    "turn": "T000204",
-    "decision": "Seu criado, enviado por estalagens da estrada de Vila Alva, chega ao Solar e pergunta por Bastien no pátio",
+    "turn": "T000205",
+    "decision": "Pelo criado: quer Bastien vivo e longe do castelão, e manda carta só para a mão dele",
     "uses_knowledge": [
-      "K1385",
-      "K1369"
+      "K1369",
+      "K1385"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000204"
+  "last_appearance_turn": "T000205"
 }

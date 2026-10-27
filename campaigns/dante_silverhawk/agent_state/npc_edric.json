@@ -57,12 +57,11 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000204",
-    "decision": "Ordena: abrir, só até o pátio, água ao cavalo, Dante recebe como herdeiro, ele observa da janela, ninguém diz Bastien nem nega nem confirma, Bastien fechado; não quer guerra com o castelão nem entregar quem pediu abrigo",
+    "turn": "T000205",
+    "decision": "Da janela, inclina-se para ver a carta; não desce nem interrompe",
     "uses_knowledge": [
-      "K1567",
-      "K1403",
-      "K1371"
+      "K1576",
+      "K1403"
     ]
   },
   "reflections": [
@@ -94,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000204",
+  "last_appearance_turn": "T000205",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

@@ -1749,6 +1749,19 @@
         "day": 162023,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0100",
+      "statement": "O criado sabe o que Ansgar teme (as folhas com a cera dele, a guia de contas que Bastien levou)? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000205",
+        "day": 162025,
+        "by": "oracle"
+      }
     }
   ]
 }
