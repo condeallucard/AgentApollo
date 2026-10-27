@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from support import REPO, SandboxCase
 
@@ -163,6 +164,15 @@ class ContractFilesTest(unittest.TestCase):
         text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
         for name in set(re.findall(r"\brpg-[a-z-]+[a-z]\b", text)):
             self.assertTrue((REPO / ".agents" / "skills" / name / "SKILL.md").exists(), name)
+
+    def test_every_test_file_is_in_the_readme(self):
+        """tests/README.md diz o que cada arquivo protege; sem esta checagem a tabela cobria 14 de 31 (2026-10-27)."""
+        def missing(readme: str, files) -> list[str]:
+            return [p.name for p in files if f"`{p.name}`" not in readme]
+        files = sorted((REPO / "tests").glob("test_*.py"))
+        self.assertEqual(missing("| Combate | `test_combat.py` | … |", [Path("test_combat.py"), Path("test_war.py")]),
+                         ["test_war.py"])
+        self.assertEqual(missing((REPO / "tests" / "README.md").read_text(encoding="utf-8"), files), [])
 
     def test_documents_referenced_by_the_goal_exist(self):
         for rel in ("docs/system_audit.md", "docs/research/rpg_architecture_research.md", "docs/architecture.md",
