@@ -145,9 +145,17 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   cinco adjetivos; cor, forma, tamanho e textura em palavra que se
   enxerga; perto do PC, o corpo de quem está diante dele em close (rosto,
   gesto, pele, respiração). Antes do menu, um painel de reação: o quadro
-  de quem está diante do PC, que faz virar a página.
+  de quem está diante do PC (gente da cena, não o patrono), que faz virar
+  a página.
 - **Gente, não caricatura:** assunto próprio, marca só no gatilho, raça como
   pano de fundo (`gm_conduct.md`, "Marca, não bordão").
+- **Reação com estímulo** (Swain, *Techniques of the Selling Writer*):
+  toda reação de NPC nasce de algo que ele percebeu na cena e diz algo
+  dele (o que quer, sabe ou teme; a voz da ficha, no 🫂), na ordem sentir
+  → gesto → fala. Gesto sem estímulo nem porquê ("parou a colher", "recua
+  sem saber por quê") se corta. A reação ao PC (CAR, fama) entra no que a
+  pessoa já fazia e no cálculo dela; o mundo não para. Nem todo mundo é
+  espirituoso: gente comum hesita, erra e fala do próprio assunto.
 - **Presença pública** (SM §30-C): em domínio próprio, a rua sempre reage ao
   governante; beleza ou CAR acima de 20 é notada em qualquer lugar.
 - **Elenco real** (SM §43): bestiais, anões, halflings, elfos e mestiços

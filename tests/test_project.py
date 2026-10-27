@@ -39,7 +39,7 @@ def cli(*args, root=None):
 RULE_BUDGET = {
     "AGENTS.md": 15500, "gm/canon_and_sources.md": 3000, "gm/character_creation.md": 8700, "gm/checklist.md": 2700,
     "gm/combat.md": 8800, "gm/dice_and_oracle.md": 14500, "gm/governance.md": 10400, "gm/knowledge.md": 2400,
-    "gm/memory.md": 2700, "gm/narration_review.md": 4100, "gm/patron.md": 5400, "gm/README.md": 1600,
+    "gm/memory.md": 2700, "gm/narration_review.md": 4200, "gm/patron.md": 5400, "gm/README.md": 1600,
     "gm/save_and_resume.md": 5200, "gm/state_changes.md": 4900, "gm/time_and_world.md": 5500, "gm/turn.md": 5700,
     "agents/_template.md": 500, "agents/gm_orchestrator.md": 2100, "agents/narrator.md": 2400, "agents/npc.md": 2800,
     "agents/README.md": 1600, "agents/rules.md": 3300, "agents/world.md": 2300,
@@ -51,9 +51,11 @@ RULE_BUDGET = {
     ".agents/skills/rpg-world-tick/SKILL.md": 2300, "universes/mushoku_tensei/policies/content.md": 8000,
     "universes/mushoku_tensei/policies/erros_canonicos.md": 8700,
     "universes/mushoku_tensei/policies/gm_conduct.md": 13100,
-    "universes/mushoku_tensei/policies/narration.md": 14400,
+    "universes/mushoku_tensei/policies/narration.md": 15000,
 }
-RULE_TOTAL = 179_000
+# leva 45 (2026-10-27): reação com estímulo, patrono por gatilho e ponytail fora do jogo; o autor aceita subir o teto
+# quando cortar arrisca perder regra viva (narration.md já estava a 86 bytes do dele)
+RULE_TOTAL = 179_900
 
 
 def rule_sizes():
