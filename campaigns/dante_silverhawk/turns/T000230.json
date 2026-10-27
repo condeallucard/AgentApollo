@@ -1,0 +1,145 @@
+{
+  "turn": "T000230",
+  "session": "S0005",
+  "base_revision": 225,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162041,
+    "minute": 805
+  },
+  "player_input": "Ficar no pátio para ver o que treinaram e ver se alguém aparece depois.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Treino dos três pela rotina gravada (3 h/dia por arte), sem horas extras nesta cena. Aden dá a bênção pequena sem pedido (PATRON_STINGY): percepção muda do defeito de Mila na espada. Quem aparece sai do motivo: Clara (i1, saber quem é o terceiro filho).",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Vem sozinha ao pátio de treino, enquanto a casa se ocupa da notícia, e pergunta a Dante como uma frase dele na Câmara devolveu a lã do pai dela",
+      "uses_knowledge": [
+        "K0223",
+        "K1523"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio de treino do Solar, Otto mostra o vento sob controle, Mila a sequência de espada com a barreira no recuo e Hugo a guarda no poste",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Aden, no muro do poço, visto só por Dante, faz Dante ver o defeito da espada de Mila",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "blessing": {
+        "size": "pequena",
+        "what": "Dante vê o defeito exato da espada de Mila: o pé de trás gira para fora no recuo e tira o peso da linha; vale para o próximo treino de espada dela com Dante de professor"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Clara Goldhart vem sozinha ao pátio de treino e pergunta a Dante como foi a frase dele na Câmara que devolveu a lã do pai dela",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "situation": "Começo da tarde do dia 42, pátio de treino do Solar: Otto, Mila e Hugo mostraram a Dante o treino feito enquanto ele estava fora; Aden deu de bênção a visão do defeito da espada de Mila (pé de trás gira para fora no recuo). Clara Goldhart veio sozinha (Ivo ficou na porta do salão) e pergunta a Dante como foi a frase dele na Câmara, que devolveu a lã do pai dela; olha só para ele."
+  },
+  "menu": {
+    "options": [
+      "Contar a Clara como foi na Câmara, do primeiro dia ao selo branco",
+      "Perguntar o que ela quer saber de verdade, já que veio sozinha",
+      "Corrigir o pé de trás de Mila ali mesmo, diante de Clara, e deixar que ela veja",
+      "Mandar Otto, Mila e Hugo continuarem e levar Clara para o banco do jardim, longe do pátio",
+      "Dizer a Clara que quem conta ao pai dela é ela mesma, e que ele responde o que ela perguntar"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, pátio de treino · dia 42 da primavera de K450 · começo da tarde*\n\nO salão demora a esvaziar. Quando a casa volta para a cozinha e para os estábulos, Dante desce ao pátio de treino, e os três já estão lá antes dele. Ninguém chamou. Otto, Mila e Hugo saem do salão e vão direto para a terra batida, como quem tem uma coisa para mostrar.\n\nAden se senta no muro baixo do poço, de olhos fechados, com o sol da tarde no rosto.\n\n---\n\nOtto vai primeiro. Para no meio do pátio, abre as mãos e chama o vento.\n\nDuas semanas antes, ele chamava e recuava junto, com medo do que vinha. Agora não recua. O ar gira em volta dele numa coluna baixa, levanta a poeira do chão até a altura do peito e para quando ele fecha a mão. Não foi muito, mas não fugiu do controle.\n\nEle olha para Dante, rápido, e baixa os olhos para o chão.\n\nMila vem depois, com a espada de treino. Faz a sequência que Dante deixou para ela antes de Ars: entrada, corte alto, recuo, corte baixo, recuo. Faz limpo, três vezes seguidas. Na quarta, levanta a barreira com a mão livre no meio do recuo, e a película de mana fica de pé na frente dela meio segundo antes de se desfazer.\n\nDante vê o que trava a espada dela. Não é a mão nem o corte. É o pé de trás, que gira para fora no recuo e joga o peso meio palmo para longe da linha. Ele não procurava aquilo. O olho dele parou ali sozinho, do jeito que o olho para numa moeda no chão.\n\n`✨ Aden, de olhos fechados no muro do poço: bênção pequena, sem pedido. Dante vê o defeito exato da espada de Mila, o pé de trás que gira para fora no recuo. Isso vale para o próximo treino de espada dela com Dante de professor.`\n\nHugo vai por último. Tira o gibão, fica de camisa e faz a guarda que Dante ensinou no bosque. Ataca o poste de treino até a madeira soltar lasca.\n\nHugo para e respira. Olha o irmão de frente, suado, esperando.\n\n`⚙️ Treino dos três no Solar enquanto Dante estava fora: 3 h por dia pela rotina gravada. Otto treina vento, Mila barreira e espada, Hugo espada e barreira. O relógio de cada um está na ficha.`\n\n---\n\nA sombra do muro já cresceu um palmo quando alguém aparece na arcada do pátio.\n\nÉ Clara Goldhart, sozinha. Mestre Ivo ficou para trás, na porta do salão, e não vem. Ela atravessa o pátio sem pressa, com a barra do vestido levantada dois dedos para não pegar a poeira, e para ao lado do poste lascado, olhando a madeira, depois Hugo, depois Dante.\n\n`⚙️ Clara decide pelo que quer desde que chegou ao Solar: saber quem é o terceiro filho por trás do rosto bonito. Vem sozinha, enquanto a casa está ocupada com a notícia.`\n\n— A lã do meu pai volta por causa de uma frase sua na Câmara — diz. A voz é baixa e clara, de quem foi criada para falar em sala de visitas. — Meu pai vai querer saber como foi. Eu também.\n\nHugo pega o gibão do chão. Mila baixa a espada. Otto dá um passo para o lado do poço, sem perceber que fez.\n\nClara não olha para eles. Olha só para Dante.\n\n1. Contar a Clara como foi na Câmara, do primeiro dia ao selo branco\n2. Perguntar o que ela quer saber de verdade, já que veio sozinha\n3. Corrigir o pé de trás de Mila ali mesmo, diante de Clara, e deixar que ela veja\n4. Mandar Otto, Mila e Hugo continuarem e levar Clara para o banco do jardim, longe do pátio\n5. Dizer a Clara que quem conta ao pai dela é ela mesma, e que ele responde o que ela perguntar\n6. Outra ação (descreva)\n",
+  "revision_after": 226,
+  "clock_after": {
+    "absolute_day": 162041,
+    "minute": 895,
+    "label": "K450 Primavera 42, 14:55"
+  },
+  "assigned": {
+    "events": [
+      "E000297",
+      "E000298",
+      "E000299"
+    ],
+    "knowledge": [
+      "K1675",
+      "K1676",
+      "K1677",
+      "K1678",
+      "K1679",
+      "K1680",
+      "K1681",
+      "K1682",
+      "K1683",
+      "K1684",
+      "K1685"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T20:25:30+00:00",
+  "seal": "1a9c1d0db5488172334878fca860c09ec26b7d211e14386ad90df5ba77b1947f"
+}

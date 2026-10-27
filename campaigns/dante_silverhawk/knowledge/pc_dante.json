@@ -7354,6 +7354,68 @@
         "day": 162041,
         "turn": "T000228"
       }
+    },
+    {
+      "belief": "No pátio de treino do Solar, Otto mostra o vento sob controle, Mila a sequência de espada com a barreira no recuo e Hugo a guarda no poste",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1675",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "Aden, no muro do poço, visto só por Dante, faz Dante ver o defeito da espada de Mila",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1679",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "Clara Goldhart vem sozinha ao pátio de treino e pergunta a Dante como foi a frase dele na Câmara que devolveu a lã do pai dela",
+      "about": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000299",
+      "confidence": "high",
+      "id": "K1685",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000230"
+      }
     }
   ]
 }

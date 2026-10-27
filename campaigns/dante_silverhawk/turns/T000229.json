@@ -1,0 +1,115 @@
+{
+  "turn": "T000229",
+  "session": "S0005",
+  "base_revision": 224,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162041,
+    "minute": 805
+  },
+  "player_input": "retcon (Daniel t272): a sucessão já foi resolvida em Wishiru no dia 19 (Dante herdeiro diante do castelão); Greta e Hugo não disputam mais a herança; corrigir T000228 e os objetivos velhos",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Errata: Dante é herdeiro desde o dia 19 em Wishiru; Greta e Hugo não disputam mais. Corrigida a reação de Greta, Leon e Isolde no T000228; objetivos velhos (Greta G1, Hugo G1, Edric G2) e o fio da sucessão fechados.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "goals[id=G1].status",
+      "value": "done",
+      "reason": "retcon t272: sucessão resolvida em Wishiru (dia 19); Greta aceita Dante herdeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hugo.json",
+      "path": "goals[id=G1].status",
+      "value": "done",
+      "reason": "retcon t272: Dante foi nomeado herdeiro em Wishiru (dia 19); Hugo serve ao Rei"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "goals[id=G2].status",
+      "value": "done",
+      "reason": "retcon t272: nomeação feita em Wishiru no dia 19"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].status",
+      "value": "resolved",
+      "reason": "retcon t272: Edric disse Dante herdeiro diante do castelão em Wishiru no dia 19"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000228",
+      "field": "narrative",
+      "old": "A palavra cai no salão diante de Hugo e de Greta.\n\nGreta para de rir. Não muda o rosto, que ela sabe guardar. Só vira a cabeça, devagar, para o filho mais velho. Hugo não olha para ela. Continua de punho no peito, olhando Dante.\n\n`⚙️ Greta: o que ela mais quer é que Hugo herde sem disputa (G1). Ouve \"meu herdeiro\" diante da casa e olha para Hugo.`\n\nNo último degrau da escada, Isolde também não olha o estrado. Olha Greta.",
+      "new": "A casa já sabe disso desde Wishiru, e por isso o salão inteiro bate o pé no chão de uma vez. Greta enxuga o canto do olho com o dedo e ri de novo. Hugo bate o punho no peito mais uma vez, mais forte, olhando Dante.\n\nNo último degrau da escada, Isolde sorri pela primeira vez no dia e só então sobe.",
+      "reason": "retcon Daniel t272: sucessão resolvida em Wishiru no dia 19; Greta não disputa"
+    },
+    {
+      "turn": "T000228",
+      "field": "narrative",
+      "old": "Leon descruza os braços e bate palmas com a parede, mas os olhos dele não estão no estrado. Estão na mãe.",
+      "new": "Leon descruza os braços e bate palmas com a parede, olhando o irmão no estrado.",
+      "reason": "retcon Daniel t272"
+    },
+    {
+      "turn": "T000228",
+      "field": "npc_decisions[1].decision",
+      "old": "mas para ao ouvir 'meu herdeiro' e olha para Hugo",
+      "new": "e ri de novo quando Edric diz 'meu herdeiro', como a casa já sabia desde Wishiru",
+      "reason": "retcon Daniel t272"
+    }
+  ],
+  "revision_after": 225,
+  "clock_after": {
+    "absolute_day": 162041,
+    "minute": 805,
+    "label": "K450 Primavera 42, 13:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T20:24:19+00:00",
+  "seal": "8662072f8560662b2650a907f0b5f027d3296d34e929933a4f50bd09b389db92"
+}

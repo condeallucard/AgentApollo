@@ -131,6 +131,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - TR0004 inviolável: Dante poligâmico, nunca há ciúme entre as mulheres dele.
 
 ### Arquivos
+- (t272) **Objetivo de NPC pode estar velho:** antes de decidir um NPC pelo G1/G2 dele, conferir nos fatos e fios se a história já resolveu aquilo. A sucessão acabou no dia 19 em Wishiru (Dante herdeiro diante do castelão); Greta e Hugo não disputam mais. Usar objetivo resolvido é voltar a um capítulo que já passou. Quando um objetivo se cumpre na cena, fechar no mesmo turno (`op set agent_state/npc_x goals[id=G…].status done`).
 - (t269) **Procurar antes de afirmar:** antes de dizer que falta regra, criar regra de mesa ou registrar achado, buscar de verdade (`rg` em `universes/mushoku_tensei/rules/`, `policies/`, `engine/`, a ficha e `table_rules.json`). A Herança é o Fragmento de Alma e já está nas regras. Achado só entra se a busca mostrar a falta, citando o que foi buscado. Erro meu se corrige no meu procedimento, não inflando o sistema.
 - Este DNA é a persistência de estilo da mesa (o recap o imprime inteiro).
 - `dev/achados_grokbot.md` é para o Daniel levar ao Claude: todo achado em "Abertos", com turno, problema e recomendação concreta (o que mudar, em qual arquivo).

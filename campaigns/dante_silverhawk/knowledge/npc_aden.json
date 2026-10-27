@@ -1602,6 +1602,26 @@
         "day": 162025,
         "turn": "T000209"
       }
+    },
+    {
+      "belief": "Aden, no muro do poço, visto só por Dante, faz Dante ver o defeito da espada de Mila",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1680",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000230"
+      }
     }
   ]
 }

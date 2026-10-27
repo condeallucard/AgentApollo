@@ -1,6 +1,6 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "meio-dia do dia 42",
+  "time_label": "tarde do dia 42",
   "present": [
     "pc_dante",
     "npc_edric",
@@ -15,26 +15,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Tarde do dia 42 no salão do Solar: Edric anunciou à casa inteira o julgamento da Câmara e o feudo da Coroa com assento, deu o feito a Dante e o chamou de herdeiro diante de Hugo e Greta; marcou jantar da casa toda à noite e Bastien abre o livro do feudo amanhã. Greta parou de rir ao ouvir \"meu herdeiro\" e olhou Hugo; Isolde olha Greta da escada; Leon olha a mãe. Dante está no estrado à direita de Edric.",
+  "situation": "Começo da tarde do dia 42, pátio de treino do Solar: Otto, Mila e Hugo mostraram a Dante o treino feito enquanto ele estava fora; Aden deu de bênção a visão do defeito da espada de Mila (pé de trás gira para fora no recuo). Clara Goldhart veio sozinha (Ivo ficou na porta do salão) e pergunta a Dante como foi a frase dele na Câmara, que devolveu a lã do pai dela; olha só para ele.",
   "recent": [
-    "Dante desce, para diante da mureta e espera para ver quem vem falar com ele",
     "Regra de mesa TR0007: rank das habilidades de fora (melhor processamento de magia) e dos arcos elementais (rank do elemento)",
     "Retcon: as técnicas Quincy do Dante saem das disciplinas elementais e vão para a herança, que usa o maior rank da ficha (TR0007)",
     "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk",
-    "Dante deixa Edric decidir como anunciar a notícia de Ars à casa"
+    "Dante deixa Edric decidir como anunciar a notícia de Ars à casa",
+    "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Ficar ao lado do pai no estrado e deixar a casa vir até ele",
-      "Descer do estrado e ir até Greta, no banco, antes do jantar",
-      "Ir até Clara Goldhart na lareira: a lã dos Goldhart voltou, e é ela quem conta ao pai dela",
-      "Chamar Otto, Mila e Hugo ao pátio depois do salão e ver o que treinaram enquanto ele estava fora",
-      "Chamar Hugo à parte, depois do salão: o pai disse herdeiro diante dele"
+      "Contar a Clara como foi na Câmara, do primeiro dia ao selo branco",
+      "Perguntar o que ela quer saber de verdade, já que veio sozinha",
+      "Corrigir o pé de trás de Mila ali mesmo, diante de Clara, e deixar que ela veja",
+      "Mandar Otto, Mila e Hugo continuarem e levar Clara para o banco do jardim, longe do pátio",
+      "Dizer a Clara que quem conta ao pai dela é ela mesma, e que ele responde o que ela perguntar"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000228"
+    "served_turn": "T000230"
   },
   "pending_question": null,
-  "updated_turn": "T000228"
+  "updated_turn": "T000230"
 }

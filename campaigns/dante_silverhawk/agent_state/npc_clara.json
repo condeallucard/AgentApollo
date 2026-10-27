@@ -24,10 +24,11 @@
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000199",
-    "decision": "Dá boa-noite e avisa baixo que amanhã pergunta de novo",
+    "turn": "T000230",
+    "decision": "Vem sozinha ao pátio de treino, enquanto a casa se ocupa da notícia, e pergunta a Dante como uma frase dele na Câmara devolveu a lã do pai dela",
     "uses_knowledge": [
-      "K1381"
+      "K0223",
+      "K1523"
     ]
   },
   "reflections": [
@@ -57,6 +58,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000228",
-  "static_decisions": 1
+  "last_appearance_turn": "T000230",
+  "static_decisions": 2
 }

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Tarde do dia 42, salão do Solar: Edric anunciou o feudo da Coroa e chamou Dante de herdeiro diante de Hugo e Greta; Greta parou de rir e olhou Hugo. Menu T000228: 1 ficar no estrado; 2 ir até Greta antes do jantar; 3 ir até Clara (lã dos Goldhart); 4 ver o treino de Otto, Mila e Hugo; 5 chamar Hugo à parte; 6 outra. Fios: jantar da casa à noite; Bastien abre o livro do feudo amanhã; primeira portagem da Estrada do Sul; cartas SCH0023 no dia 45; Teo está no Solar; Aden deve bênção pequena na próxima cena dele (PATRON_STINGY); Casa precisa de ficha de domínio (rpg-domain) antes de mesada; rotina de treino 3 h/dia na ficha.
-- **Escrito em:** 2026-10-27 20:11 UTC
+- **Próximo passo:** Começo da tarde do dia 42, pátio de treino do Solar: Clara Goldhart veio sozinha e pergunta como a frase de Dante na Câmara devolveu a lã do pai dela. Menu T000230: 1 contar a Câmara; 2 perguntar o que ela quer de verdade; 3 corrigir o pé de Mila diante de Clara; 4 levar Clara ao banco do jardim; 5 ela mesma conta ao pai; 6 outra. Fios: bênção de Aden (defeito da espada de Mila) vale no próximo treino com Dante; jantar da casa à noite; Bastien abre o livro do feudo amanhã; primeira portagem; cartas SCH0023 dia 45; muitas intenções de NPC velhas (Greta, Bastien, Edric, Isolde) a revisar antes de usar; Casa precisa de ficha de domínio antes de mesada.
+- **Escrito em:** 2026-10-27 20:25 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

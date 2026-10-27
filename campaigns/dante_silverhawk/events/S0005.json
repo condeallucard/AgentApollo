@@ -5526,6 +5526,79 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio de treino do Solar, Otto mostra o vento sob controle, Mila a sequência de espada com a barreira no recuo e Hugo a guarda no poste",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000297",
+      "turn": "T000230",
+      "day": 162041,
+      "minute": 895,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, no muro do poço, visto só por Dante, faz Dante ver o defeito da espada de Mila",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "blessing": {
+        "size": "pequena",
+        "what": "Dante vê o defeito exato da espada de Mila: o pé de trás gira para fora no recuo e tira o peso da linha; vale para o próximo treino de espada dela com Dante de professor"
+      },
+      "id": "E000298",
+      "turn": "T000230",
+      "day": 162041,
+      "minute": 895,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Clara Goldhart vem sozinha ao pátio de treino e pergunta a Dante como foi a frase dele na Câmara que devolveu a lã do pai dela",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "npc_clara",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000299",
+      "turn": "T000230",
+      "day": 162041,
+      "minute": 895,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
