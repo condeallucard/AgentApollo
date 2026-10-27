@@ -41,9 +41,9 @@
       "id": "clk_sucessao",
       "name": "Edric nomeia herdeiro diante do suserano",
       "segments": 6,
-      "filled": 2,
+      "filled": 3,
       "cadence_days": 20,
-      "next_tick_day": 162040,
+      "next_tick_day": 162060,
       "on_complete": "Edric leva um filho a Wishiru e o nomeia herdeiro diante dos Eurus"
     }
   ]

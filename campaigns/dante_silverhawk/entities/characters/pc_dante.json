@@ -566,7 +566,7 @@
   },
   "training": {
     "espada": {
-      "hours": 104.75,
+      "hours": 113.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -577,18 +577,18 @@
       }
     },
     "terra": {
-      "hours": 96.75,
+      "hours": 105.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
-        "progress": 32,
+        "progress": 66,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 80
+        "hours_at": 100
       }
     },
     "vento": {
-      "hours": 85.0,
+      "hours": 94.0,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
@@ -599,7 +599,7 @@
       }
     },
     "barreira": {
-      "hours": 85.0,
+      "hours": 94.0,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -660,7 +660,7 @@
   "money": {
     "copper": 5062
   },
-  "location": "loc_ars",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -131,6 +131,7 @@ Técnicas Quincy têm forma fixa e ficam na ficha. Magia comum (Cura, Desintoxic
 - TR0004 inviolável: Dante poligâmico, nunca há ciúme entre as mulheres dele.
 
 ### Arquivos
+- (t269) **Procurar antes de afirmar:** antes de dizer que falta regra, criar regra de mesa ou registrar achado, buscar de verdade (`rg` em `universes/mushoku_tensei/rules/`, `policies/`, `engine/`, a ficha e `table_rules.json`). A Herança é o Fragmento de Alma e já está nas regras. Achado só entra se a busca mostrar a falta, citando o que foi buscado. Erro meu se corrige no meu procedimento, não inflando o sistema.
 - Este DNA é a persistência de estilo da mesa (o recap o imprime inteiro).
 - `dev/achados_grokbot.md` é para o Daniel levar ao Claude: todo achado em "Abertos", com turno, problema e recomendação concreta (o que mudar, em qual arquivo).
 - Git: só `mestre-grokbot`; merge de origin/main no começo e de origin/mestre-grokbot antes do push; nunca main, nunca force-push. Não mexer em klein_caelwyn nem demo_roa.

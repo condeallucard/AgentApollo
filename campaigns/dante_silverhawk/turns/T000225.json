@@ -1,0 +1,259 @@
+{
+  "turn": "T000225",
+  "session": "S0005",
+  "base_revision": 220,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162038,
+    "minute": 765
+  },
+  "player_input": "Dizer a verdade: o grande era o melhor espadachim dos dois, e quem decidiu a luta foi a areia molhada. Encerrar a conversa e partir com Edric e Bastien de volta ao Solar Silverhawk.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. O desafiante ouve a verdade e não insiste. Viagem de Ars ao Solar pela rota gravada: 3 dias, chegada ao meio-dia do dia 42. Treino fora de cena de 3 h por dia por arte para Dante (na estrada) e para Otto, Mila e Hugo (no Solar, sem tutor). As cartas (SCH0023) chegam no dia 45, depois deles.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 9,
+      "reason": "treino:espada fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 9,
+      "reason": "treino:terra fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 9,
+      "reason": "treino:vento fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 9,
+      "reason": "treino:barreira fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 9,
+      "reason": "treino:vento fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 9,
+      "reason": "treino:barreira fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 9,
+      "reason": "treino:espada fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 9,
+      "reason": "treino:espada fora de cena (3 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 9,
+      "reason": "treino:barreira fora de cena (3 dia(s) × 3 h)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na mureta do coliseu de Ars, Dante diz ao desafiante pequeno que o grande era o melhor espadachim e que a areia molhada decidiu a luta, e vai embora com Edric e Bastien; ninguém mais vem falar com ele",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Dante, Edric e Bastien chegam ao Solar Silverhawk ao meio-dia do dia 42, antes das cartas da Coroa; a casa inteira os recebe na porta e espera a notícia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_greta",
+        "npc_hugo",
+        "npc_mila",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4320
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_bastien",
+      "npc_greta",
+      "npc_hugo",
+      "npc_mila",
+      "npc_leon",
+      "npc_clara",
+      "npc_ivo",
+      "npc_otto",
+      "npc_isolde",
+      "npc_aden"
+    ],
+    "situation": "Meio-dia do dia 42, pátio do Solar Silverhawk: Dante, Edric e Bastien voltaram de Ars (3 dias de estrada). As cartas da Coroa só chegam no dia 45, então ninguém no Solar sabe que a casa virou feudo da Coroa. A casa inteira está na porta (Greta, Hugo, Mila, Leon, Clara com Ivo, Otto na guarita, Isolde na janela); Greta viu Edric rindo, e Edric espera Dante falar."
+  },
+  "menu": {
+    "options": [
+      "Contar ele mesmo, ali no pátio, diante da casa toda: a Casa Silverhawk agora é feudo da Coroa, com assento na Câmara",
+      "Deixar Edric contar, como chefe da casa, e ficar ao lado dele enquanto ele conta",
+      "Levar só Greta e Hugo ao gabinete e contar primeiro a eles, antes de a casa saber",
+      "Dizer que a notícia fica para o jantar, com todos à mesa, e ir primeiro ver o que os Quincy treinaram sem ele",
+      "Ir até Clara Goldhart na escada: a lã dos Goldhart também voltou, e ela é quem deve contar ao pai dela"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Coliseu de Ars · dia 39 da primavera de K450 · fim da manhã*\n\nDante olha o rapaz de cima. Não demora a responder.\n\n— O grande era o melhor espadachim dos dois. Quem decidiu a luta foi a areia molhada.\n\nO pequeno abre a boca e não diz nada. Vira a cabeça para o portão sul, para a mancha escura que a limpeza da manhã deixou junto à parede, onde o calcanhar do grande deslizou. Fica olhando para ela um tempo.\n\n— Então eu ganhei da areia — diz, baixo, mais para si do que para alguém.\n\nDante já se virou. Edric vai atrás dele sem perguntar nada, e Bastien atrás de Edric, com o saco de pratas contra o peito. O rapaz fica parado na frente da mureta, de braços caídos, olhando o casaco branco subir a escada do sul.\n\nNinguém mais vem. O homem da banca continua contando ossos marcados e não levanta os olhos. O rapaz que ele mandou pela escada do norte não volta.\n\n---\n\n*Estrada de Ars ao sul · dias 40 a 42 da primavera*\n\nSão três dias de estrada. Edric fala da Câmara na primeira tarde inteira, e na segunda só de vez em quando, como quem confere se o selo ainda está no bolso. Bastien escreve à noite, perto do fogo, o primeiro livro do feudo novo: as quatro aldeias, a ponte, a portagem, cada coisa com a letra miúda de escrivão de Wishiru.\n\nDante treina toda manhã, antes de a carroça sair. A espada de mana nasce na mão e some, nasce e some, enquanto o orvalho ainda está na grama da beira da estrada. Depois vem o resto: a terra que sobe e desce sob o pé, o vento que ele dobra sem gesto, a barreira que ele fecha e abre em volta do acampamento.\n\n`⚙️ Treino na estrada: 3 dias × 3 h por arte. Dante +9 h em espada, terra, vento e barreira. No Solar, sem o professor, Otto +9 h em vento, Mila +9 h em barreira e espada, Hugo +9 h em espada e barreira.`\n\nAden viaja sentado na traseira da carroça, de pernas cruzadas e olhos fechados. Nas três manhãs, está no mesmo lugar quando o treino acaba.\n\n---\n\n*Solar Silverhawk · dia 42 da primavera de K450 · meio-dia*\n\nAs cartas de Edric ainda estão na estrada atrás deles. O correio da Coroa só chega em três dias. No Solar, ninguém sabe de nada.\n\nQuem vê primeiro é Otto, da guarita do portão. Grita o nome do visconde para dentro, e o grito corre o pátio antes da carroça. Quando as rodas param nas pedras, a casa inteira está na porta: Greta de avental, com as mãos ainda brancas de farinha; Hugo meio passo à frente dela; Mila atrás do irmão; Leon encostado no batente; Clara Goldhart na escada, com Mestre Ivo um degrau atrás. Isolde fica no alto, na janela do corredor, sem descer.\n\nGreta procura o rosto do marido antes de qualquer outra coisa. Acha nele o que não esperava achar.\n\n— Edric. — Ela limpa as mãos no avental devagar. — Você está rindo.\n\nO visconde desce da carroça. Não responde. Olha para o filho, que desceu do outro lado, e espera.\n\nToda a porta do Solar olha para Dante.\n\n1. Contar ele mesmo, ali no pátio, diante da casa toda: a Casa Silverhawk agora é feudo da Coroa, com assento na Câmara\n2. Deixar Edric contar, como chefe da casa, e ficar ao lado dele enquanto ele conta\n3. Levar só Greta e Hugo ao gabinete e contar primeiro a eles, antes de a casa saber\n4. Dizer que a notícia fica para o jantar, com todos à mesa, e ir primeiro ver o que os Quincy treinaram sem ele\n5. Ir até Clara Goldhart na escada: a lã dos Goldhart também voltou, e ela é quem deve contar ao pai dela\n6. Outra ação (descreva)\n",
+  "world_tick": {
+    "from_day": 162038,
+    "to_day": 162041,
+    "report": [
+      "⏰ Casa Silverhawk: 'Edric nomeia herdeiro diante do suserano' 3/6",
+      "🧵 fio 'Dois herdeiros e um terceiro filho' 4/6",
+      "🧵 fio 'A estrela azul na estrada' 6/6"
+    ],
+    "pending": [
+      "Fio thread_segredo completou: consequência natural, nunca punição (SM §38)",
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: descobre o que não viu: E000288 «Na hospedaria em Ars, Edric dita e escreve as cartas da casa: a Greta e a Hugo no Solar, e aos Goldh…» (motivo: E000288); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)",
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_bastien (T000214): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": [
+      "E000295"
+    ]
+  },
+  "revision_after": 221,
+  "clock_after": {
+    "absolute_day": 162041,
+    "minute": 765,
+    "label": "K450 Primavera 42, 12:45"
+  },
+  "assigned": {
+    "events": [
+      "E000293",
+      "E000294",
+      "E000295"
+    ],
+    "knowledge": [
+      "K1645",
+      "K1646",
+      "K1647",
+      "K1648",
+      "K1649",
+      "K1650",
+      "K1651",
+      "K1652",
+      "K1653",
+      "K1654",
+      "K1655",
+      "K1656",
+      "K1657",
+      "K1658"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-27T19:40:32+00:00",
+  "seal": "39945efeee1cba8f1493f1311a2111c09de346c11a27727d90e5685e9aed9318"
+}

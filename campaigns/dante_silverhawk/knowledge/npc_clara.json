@@ -2301,6 +2301,35 @@
         "day": 162024,
         "turn": "T000199"
       }
+    },
+    {
+      "belief": "Dante, Edric e Bastien chegam ao Solar Silverhawk ao meio-dia do dia 42, antes das cartas da Coroa; a casa inteira os recebe na porta e espera a notícia",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_greta",
+        "npc_hugo",
+        "npc_mila",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1655",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000225"
+      }
     }
   ]
 }

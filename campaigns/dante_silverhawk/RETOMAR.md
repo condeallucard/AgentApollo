@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000224: técnicas Quincy do Dante passaram para a herança (TR0007, maior rank = Rei; cast --discipline heranca). NARRAR NO PRESENTE. Cena aberta no T000222: diante da mureta do coliseu de Ars, o desafiante pequeno pergunta por que Dante achou que o grande era melhor; o rapaz da banca subiu pela escada do norte. Menu: 1 a verdade (a areia decidiu); 2 de onde vem e quem o ensinou; 3 servir à casa; 4 responder curto e olhar a banca; 5 🚪 partir para o Solar; 6 outra. Pendentes: iniciativas fora de cena (anciao_velho, clara, leon); cartas no dia 45.
-- **Escrito em:** 2026-10-27 19:37 UTC
+- **Próximo passo:** Meio-dia do dia 42, pátio do Solar: a casa inteira na porta, Greta viu Edric rindo, Edric espera Dante falar. Menu T000225: 1 contar ele mesmo no pátio (feudo da Coroa, assento na Câmara); 2 deixar Edric contar; 3 contar só a Greta e Hugo no gabinete; 4 notícia para o jantar e ver o treino dos Quincy; 5 ir até Clara (lã dos Goldhart voltou); 6 outra. Fios: cartas SCH0023 chegam dia 45; Teo (criado de Ansgar) está no Solar e Edric quer o nome dele; iniciativas fora de cena (anciao_velho, clara, leon); recado do Dev vindo de Daniel.
+- **Escrito em:** 2026-10-27 19:40 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

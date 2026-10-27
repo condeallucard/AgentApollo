@@ -5426,6 +5426,76 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na mureta do coliseu de Ars, Dante diz ao desafiante pequeno que o grande era o melhor espadachim e que a areia molhada decidiu a luta, e vai embora com Edric e Bastien; ninguém mais vem falar com ele",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_ars",
+      "importance": 2,
+      "id": "E000293",
+      "turn": "T000225",
+      "day": 162041,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante, Edric e Bastien chegam ao Solar Silverhawk ao meio-dia do dia 42, antes das cartas da Coroa; a casa inteira os recebe na porta e espera a notícia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_greta",
+        "npc_hugo",
+        "npc_mila",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_isolde"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000294",
+      "turn": "T000225",
+      "day": 162041,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "clock",
+      "summary": "Fio amadureceu sem o PC — A estrela azul na estrada: A resposta de Ivo chega aos Eurus, e a corte de Wishiru chama o terceiro filho Silverhawk para ser visto",
+      "actors": [],
+      "witnesses": [],
+      "location": null,
+      "importance": 6,
+      "offscreen": true,
+      "id": "E000295",
+      "turn": "T000225",
+      "day": 162041,
+      "minute": 765,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

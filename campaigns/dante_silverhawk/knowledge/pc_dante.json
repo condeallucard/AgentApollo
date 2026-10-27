@@ -7275,6 +7275,56 @@
         "day": 162038,
         "turn": "T000222"
       }
+    },
+    {
+      "belief": "Na mureta do coliseu de Ars, Dante diz ao desafiante pequeno que o grande era o melhor espadachim e que a areia molhada decidiu a luta, e vai embora com Edric e Bastien; ninguém mais vem falar com ele",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000293",
+      "confidence": "high",
+      "id": "K1645",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000225"
+      }
+    },
+    {
+      "belief": "Dante, Edric e Bastien chegam ao Solar Silverhawk ao meio-dia do dia 42, antes das cartas da Coroa; a casa inteira os recebe na porta e espera a notícia",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_greta",
+        "npc_hugo",
+        "npc_mila",
+        "npc_leon",
+        "npc_clara",
+        "npc_ivo",
+        "npc_otto",
+        "npc_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1648",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162041,
+        "turn": "T000225"
+      }
     }
   ]
 }

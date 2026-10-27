@@ -81,7 +81,7 @@
   },
   "training": {
     "barreira": {
-      "hours": 89,
+      "hours": 98,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
@@ -92,7 +92,7 @@
       }
     },
     "espada": {
-      "hours": 84,
+      "hours": 93,
       "target_rank": "santo",
       "tutor": "pc_dante",
       "clock": {

@@ -1,31 +1,40 @@
 {
-  "location": "loc_ars",
-  "time_label": "manhã do dia 39",
+  "location": "loc_solar_silverhawk",
+  "time_label": "meio-dia do dia 42",
   "present": [
     "pc_dante",
     "npc_edric",
-    "npc_bastien"
+    "npc_bastien",
+    "npc_greta",
+    "npc_hugo",
+    "npc_mila",
+    "npc_leon",
+    "npc_clara",
+    "npc_ivo",
+    "npc_otto",
+    "npc_isolde",
+    "npc_aden"
   ],
-  "situation": "Fim da manhã do dia 39, diante da mureta do coliseu de Ars: Dante desceu e ficou à frente; o homem da banca não veio, mas mandou um rapaz subir pela escada do norte depois de ver o saco de pratas; o desafiante pequeno do primeiro duelo veio e perguntou por que Dante achou que o grande era melhor do que ele.",
+  "situation": "Meio-dia do dia 42, pátio do Solar Silverhawk: Dante, Edric e Bastien voltaram de Ars (3 dias de estrada). As cartas da Coroa só chegam no dia 45, então ninguém no Solar sabe que a casa virou feudo da Coroa. A casa inteira está na porta (Greta, Hugo, Mila, Leon, Clara com Ivo, Otto na guarita, Isolde na janela); Greta viu Edric rindo, e Edric espera Dante falar.",
   "recent": [
-    "Dante segue apostando tudo no que a leitura disser, até perder tudo ou passar das 35 pratas com que entrou",
     "Retcon: os três marcos do T000218 viram +1 INT cada (o Daniel pediu atributos; as técnicas escolhidas já eram inatas do Dante como Yhwach)",
     "Dante desce, para diante da mureta e espera para ver quem vem falar com ele",
     "Regra de mesa TR0007: rank das habilidades de fora (melhor processamento de magia) e dos arcos elementais (rank do elemento)",
-    "Retcon: as técnicas Quincy do Dante saem das disciplinas elementais e vão para a herança, que usa o maior rank da ficha (TR0007)"
+    "Retcon: as técnicas Quincy do Dante saem das disciplinas elementais e vão para a herança, que usa o maior rank da ficha (TR0007)",
+    "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Dizer a verdade: o grande era o melhor espadachim dos dois, e quem decidiu a luta foi a areia molhada",
-      "Perguntar de onde ele vem e quem o ensinou a entrar por baixo daquele jeito",
-      "Perguntar se ele quer servir à casa Silverhawk, que tem um feudo novo para guardar",
-      "Responder curto e olhar para o homem da banca, que mandou um rapaz subir pela escada do norte",
-      "🚪 Encerrar a conversa e partir com Edric e Bastien de volta ao Solar Silverhawk"
+      "Contar ele mesmo, ali no pátio, diante da casa toda: a Casa Silverhawk agora é feudo da Coroa, com assento na Câmara",
+      "Deixar Edric contar, como chefe da casa, e ficar ao lado dele enquanto ele conta",
+      "Levar só Greta e Hugo ao gabinete e contar primeiro a eles, antes de a casa saber",
+      "Dizer que a notícia fica para o jantar, com todos à mesa, e ir primeiro ver o que os Quincy treinaram sem ele",
+      "Ir até Clara Goldhart na escada: a lã dos Goldhart também voltou, e ela é quem deve contar ao pai dela"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000222"
+    "served_turn": "T000225"
   },
   "pending_question": null,
-  "updated_turn": "T000224"
+  "updated_turn": "T000226"
 }
