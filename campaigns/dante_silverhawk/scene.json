@@ -15,26 +15,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Meio da manhã do dia 43, ponte da Estrada do Sul: o cobrador dos Goldhart largou a cabine e mandou o filho (uns 10 anos) entregar a chave e o livro velho da portagem, dizendo que a ponte é do visconde 'até o Barão dizer outra coisa'; a primeira portagem em nome da Coroa rendeu 4 cobres (2 carroças a 2 cobres), escrita por Bastien no livro velho; o menino espera no degrau. Antes, Bastien escreveu à Guilda em Wishiru pedindo balcão em Vila Alva (correio do meio-dia, 4 dias); na vila, a rua chama Dante de 'o da estrela azul', sabe do selo da Coroa pela cozinha do Solar e pergunta se a Coroa vai cobrar mais que os Eurus.",
+  "situation": "Perto do meio-dia do dia 43, gabinete do visconde: Bastien ficou com o filho do cobrador dos Goldhart como ajudante na ponte (diária de 10 cobres paga por Dante, do tesouro do feudo); Dante contou a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte. Edric vai ao Monte Goldhart amanhã cedo falar com o Barão em pessoa sobre a ponte, antes que a carta de Clara chegue sozinha, e pergunta se Dante vai com ele ou fica com a casa.",
   "recent": [
-    "Dante deixa Edric decidir como anunciar a notícia de Ars à casa",
     "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece",
     "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
-    "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa"
+    "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
+    "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Pagar ao menino um dia de trabalho e mandar o pai voltar à cabine, cobrando em nome da casa",
-      "Deixar o menino na ponte como ajudante de Bastien na portagem",
-      "Voltar ao Solar e contar a Edric que o cobrador dos Goldhart largou a ponte",
-      "Procurar Clara com o livro velho da ponte antes de a carta dela sair",
-      "Voltar à vila e responder ao homem das maçãs se a Coroa cobra mais que os Eurus"
+      "Ir com Edric ao Monte Goldhart amanhã cedo",
+      "Ficar no Solar com a casa enquanto Edric vai ao Monte",
+      "Ir com Edric e levar Clara, para ela contar a Câmara ao pai pela própria boca",
+      "Voltar ao treino da tarde com Otto, Mila e Hugo e responder ao pai no jantar",
+      "Ficar no Solar e seguir treino e feudo até Edric voltar do Monte"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000234"
+    "served_turn": "T000235"
   },
   "pending_question": null,
-  "updated_turn": "T000234"
+  "updated_turn": "T000235"
 }

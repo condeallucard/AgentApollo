@@ -1,0 +1,169 @@
+{
+  "turn": "T000235",
+  "session": "S0005",
+  "base_revision": 230,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162042,
+    "minute": 660
+  },
+  "player_input": "Se Bastien achar necessário, o menino fica como ajudante; pagar o dia de trabalho do ajudante. Dar a notícia ao pai de Dante.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Bastien decide pelo G1 (o livro sem furo); diária simples = 10 cobres (economy.json, cobre_grande); Edric decide pelo G1 (fechar o casamento) com K1622 e K1659.",
+  "npc_decisions": [
+    {
+      "npc": "npc_bastien",
+      "decision": "Fica com o filho do cobrador como ajudante da portagem: não pode estar no Solar com o livro e na ponte ao mesmo tempo",
+      "uses_knowledge": [
+        "K1669"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Vai ao Monte Goldhart no dia 44 cedo falar com o Barão sobre a ponte antes que a carta de Clara chegue sozinha; pergunta a Dante se vai junto",
+      "uses_knowledge": [
+        "K1622",
+        "K1659"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vila_alva.json",
+      "path": "tesouro_copper",
+      "value": -10,
+      "reason": "causa: diária do ajudante da portagem, 10 cobres (T000235)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "intentions",
+      "value": [
+        "Ir ao Monte Goldhart no dia 44 cedo falar com o Barão sobre a ponte",
+        "Saber se Dante vai junto"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "mood",
+      "value": "decidido"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "O cobrador dos Goldhart largou a ponte e mandou o filho entregar chave e livro; a primeira portagem rendeu 4 cobres; o menino fica de ajudante de Bastien",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na ponte, Bastien decide ficar com o filho do cobrador dos Goldhart como ajudante da portagem; Dante paga a diária de 10 cobres do tesouro do feudo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 2,
+      "domain": "dom_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante conta a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte; Edric decide ir ao Monte Goldhart no dia 44 cedo falar com o Barão em pessoa e pergunta se Dante vai com ele ou fica com a casa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "domain": "dom_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "situation": "Perto do meio-dia do dia 43, gabinete do visconde: Bastien ficou com o filho do cobrador dos Goldhart como ajudante na ponte (diária de 10 cobres paga por Dante, do tesouro do feudo); Dante contou a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte. Edric vai ao Monte Goldhart amanhã cedo falar com o Barão em pessoa sobre a ponte, antes que a carta de Clara chegue sozinha, e pergunta se Dante vai com ele ou fica com a casa."
+  },
+  "menu": {
+    "options": [
+      "Ir com Edric ao Monte Goldhart amanhã cedo",
+      "Ficar no Solar com a casa enquanto Edric vai ao Monte",
+      "Ir com Edric e levar Clara, para ela contar a Câmara ao pai pela própria boca",
+      "Voltar ao treino da tarde com Otto, Mila e Hugo e responder ao pai no jantar",
+      "Ficar no Solar e seguir treino e feudo até Edric voltar do Monte"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Ponte da Estrada do Sul · primavera de K450, dia 43 · meio da manhã*\n\nBastien fecha o livro velho com o dedo marcando a folha nova e olha o menino no degrau, depois a estrada vazia, depois a cabine.\n\n— Senhor herdeiro, eu não consigo estar no Solar com o livro do feudo e aqui com a portagem. — Fala rápido, como sempre que pede alguma coisa. — Ele conhece a tábua, a chave e quem passa. Se o senhor deixar, fica comigo. Eu ensino as contas.\n\nO menino levanta a cabeça.\n\n— O senhor quer? — pergunta Dante, só para ele.\n\n— Quero, senhor.\n\n`⚙️ Diária do ajudante: 10 cobres (diária simples), do tesouro do feudo`\n\nDante põe a moeda grande na mão dele. O menino olha a moeda, depois Bastien, e guarda no fundo do bolso com a mão fechada por cima.\n\n— Amanhã, com o sol — diz Bastien. — E traga o recado do seu pai, se ele mandar algum.\n\n---\n\n*Solar Silverhawk, gabinete do visconde · perto do meio-dia*\n\nEdric está de pé junto à janela, lendo uma carta que deixa de lado quando Dante entra.\n\n— Então? A primeira portagem.\n\n— Duas carroças. Quatro cobres. — Dante põe o livro velho na mesa, aberto na folha de Bastien. — O cobrador dos Goldhart não estava. Mandou o filho com a chave e este livro. Disse que a ponte é do visconde até o Barão dizer outra coisa, e voltou para o Monte.\n\nEdric não pega o livro de imediato. Lê a linha de Bastien de pé, com as mãos nas costas.\n\n— Ele não quis cobrar em nome de outra casa com o cervo na porta.\n\n— Foi o que o menino disse.\n\n— Homem honesto. — Edric vira a folha para trás, para a letra dos Goldhart, e passa o dedo pelas somas. — E o Barão vai saber disso por ele antes de saber por mim.\n\nFecha o livro devagar.\n\n— O menino?\n\n— Fica com Bastien na ponte. Paguei o dia.\n\nEdric assente uma vez, como quem marca uma coisa feita.\n\n— Bom. — Vai até a mesa, puxa uma folha limpa e não escreve nada nela. — A ponte vem no selo da Coroa e vem no contrato do casamento. Uma das duas coisas eu não posso desfazer. A outra eu não quero.\n\n`⚙️ Edric decide pelo que quer: fechar o casamento com os Goldhart`\n\nEle olha para o filho.\n\n— Vou ao Monte amanhã cedo, falar com o Barão de visconde para barão, como eu disse. Antes da carta da Clara chegar lá sozinha. — Pausa curta. — Você pediu esse feudo à Coroa. Vem comigo ou fica com a casa?\n\nJunto à janela, Aden inclina a cabeça na direção da voz de Edric, de olhos fechados, e não diz nada.\n\n1. Ir com Edric ao Monte Goldhart amanhã cedo\n2. Ficar no Solar com a casa enquanto Edric vai ao Monte\n3. Ir com Edric e levar Clara, para ela contar a Câmara ao pai pela própria boca\n4. Voltar ao treino da tarde com Otto, Mila e Hugo e responder ao pai no jantar\n5. Ficar no Solar e seguir treino e feudo até Edric voltar do Monte\n6. Outra ação (descreva)\n\n📍 Solar Silverhawk, gabinete · dia 43, perto do meio-dia · Edric vai ao Monte Goldhart amanhã cedo\n",
+  "revision_after": 231,
+  "clock_after": {
+    "absolute_day": 162042,
+    "minute": 750,
+    "label": "K450 Primavera 43, 12:30"
+  },
+  "assigned": {
+    "events": [
+      "E000308",
+      "E000309"
+    ],
+    "knowledge": [
+      "K1722",
+      "K1723",
+      "K1724",
+      "K1725",
+      "K1726"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T18:23:09+00:00",
+  "seal": "a575275bf3521110ae0192cc88a7aa7e77e6fa179eac0b53ccdd0d9e3fbf5e3c"
+}

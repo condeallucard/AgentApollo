@@ -7644,6 +7644,46 @@
         "day": 162042,
         "turn": "T000234"
       }
+    },
+    {
+      "belief": "Na ponte, Bastien decide ficar com o filho do cobrador dos Goldhart como ajudante da portagem; Dante paga a diária de 10 cobres do tesouro do feudo",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000308",
+      "confidence": "high",
+      "id": "K1722",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000235"
+      }
+    },
+    {
+      "belief": "No gabinete, Dante conta a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte; Edric decide ir ao Monte Goldhart no dia 44 cedo falar com o Barão em pessoa e pergunta se Dante vai com ele ou fica com a casa",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1724",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000235"
+      }
     }
   ]
 }

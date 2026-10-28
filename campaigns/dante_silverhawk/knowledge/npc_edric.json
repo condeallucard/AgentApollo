@@ -3676,6 +3676,42 @@
         "day": 162042,
         "turn": "T000233"
       }
+    },
+    {
+      "belief": "No gabinete, Dante conta a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte; Edric decide ir ao Monte Goldhart no dia 44 cedo falar com o Barão em pessoa e pergunta se Dante vai com ele ou fica com a casa",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1725",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000235"
+      }
+    },
+    {
+      "belief": "O cobrador dos Goldhart largou a ponte e mandou o filho entregar chave e livro; a primeira portagem rendeu 4 cobres; o menino fica de ajudante de Bastien",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1726",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000235"
+      }
     }
   ]
 }

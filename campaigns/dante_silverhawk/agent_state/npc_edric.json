@@ -49,18 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Falar com o Barão Goldhart em pessoa sobre a ponte",
-    "Ver o herdeiro cobrar a primeira portagem"
+    "Ir ao Monte Goldhart no dia 44 cedo falar com o Barão sobre a ponte",
+    "Saber se Dante vai junto"
   ],
-  "mood": "satisfeito",
+  "mood": "decidido",
   "next_initiative": {
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000233",
-    "decision": "Fixa o imposto em 15%, escreve a portagem como da Coroa com 'contrato Goldhart' na margem para tratar com o Barão em pessoa, dá mesada de 10 ouros ao herdeiro e 5 a Hugo por estação e manda Dante cobrar a primeira portagem sem cobrar Vila Alva",
+    "turn": "T000235",
+    "decision": "Vai ao Monte Goldhart no dia 44 cedo falar com o Barão sobre a ponte antes que a carta de Clara chegue sozinha; pergunta a Dante se vai junto",
     "uses_knowledge": [
-      "K1607",
+      "K1622",
       "K1659"
     ]
   },
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000233",
+  "last_appearance_turn": "T000235",
   "last_blessing_turn": "T000102",
   "static_decisions": 0
 }

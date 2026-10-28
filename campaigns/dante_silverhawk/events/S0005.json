@@ -5784,6 +5784,48 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ponte, Bastien decide ficar com o filho do cobrador dos Goldhart como ajudante da portagem; Dante paga a diária de 10 cobres do tesouro do feudo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 2,
+      "domain": "dom_vila_alva",
+      "id": "E000308",
+      "turn": "T000235",
+      "day": 162042,
+      "minute": 750,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Dante conta a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte; Edric decide ir ao Monte Goldhart no dia 44 cedo falar com o Barão em pessoa e pergunta se Dante vai com ele ou fica com a casa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "domain": "dom_vila_alva",
+      "id": "E000309",
+      "turn": "T000235",
+      "day": 162042,
+      "minute": 750,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
     }
   ]
 }

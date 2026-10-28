@@ -18,14 +18,13 @@
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000234",
-    "decision": "Escreve a carta à Guilda e registra a primeira portagem no livro velho dos Goldhart, em nome da Coroa e da Casa Silverhawk",
+    "turn": "T000235",
+    "decision": "Fica com o filho do cobrador como ajudante da portagem: não pode estar no Solar com o livro e na ponte ao mesmo tempo",
     "uses_knowledge": [
-      "K1703",
-      "K1707"
+      "K1669"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000234",
-  "static_decisions": 0
+  "last_appearance_turn": "T000235",
+  "static_decisions": 1
 }
