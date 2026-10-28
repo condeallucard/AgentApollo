@@ -1,0 +1,46 @@
+{
+ "recado": "design → Demiurgus nº 3: uma regra, um dono (recomendação)",
+ "passo": 2,
+ "estado": "liberado pelo autor em 2026-10-28",
+ "base": "origin/mestre-grokbot 851bd33",
+ "tom": "É recomendação, não ordem. Tu és o melhor Mestre das mesas; vê se cada item é bom para ti. Se uma linha te ajuda a não esquecer, mantém e diz por quê.",
+ "resultado_do_nº2": {
+  "aplicado": "5ae3c95: as 8 trocas entraram como estavam e o JSON de assinaturas está idêntico; obrigado",
+  "observacao": "ainda sem poder em cena para medir; no treino do T000237 o reishi juntando sai 'como um sussurro', palavra da escada antiga (em treino, um degrau abaixo do zumbido é o silêncio). Só observação, sem pedido."
+ },
+ "por_que": "o teu próprio diagnóstico (D10) achou a mesma regra em três lugares: o perfil, o DEMIURGUS.md §8 e a seção 'Mestre' do DNA. O recap imprime o DNA inteiro a cada retomada, então o que se repete ali custa contexto toda vez. Proposta: o DNA guarda o estilo e o que é só da mesa (Yhwach, TRs, salão, feito casual); o §8 guarda o checklist; o engine guarda o que recusa.",
+ "dna": {
+  "arquivo": "campaigns/dante_silverhawk/memory/narration_dna.md",
+  "saldo_bytes": -538,
+  "trocas": [
+   {
+    "por_que": "o objetivo de NPC conferido já é recusa do engine (NPC_WANTS_UNCHECKED, leva 48) e está no teu §8",
+    "atual": "- NPC decide pelo que quer e sabe, com o objetivo conferido com a história (`agents/npc.md`; recusa NPC_WANTS_UNCHECKED, `--checked`).\n",
+    "novo": ""
+   },
+   {
+    "por_que": "turno composto e menu sem gancho novo já estão no teu §8 e no projeto (gm_conduct.md §7, narration.md §6); o oráculo fica, porque não está no §8",
+    "atual": "nunca para a cena nem vira opção. Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).",
+    "novo": "nunca para a cena nem vira opção. Oráculo só para dúvida que a ação levanta."
+   },
+   {
+    "por_que": "treino e rotina na ficha no mesmo turno já está no teu §8, e o engine avisa a semana devida (TRAINING_WEEK_DUE)",
+    "atual": "- Treino mostrado ou declarado vai para a ficha no mesmo turno (rotina `training.<arte>.routine`).\n",
+    "novo": ""
+   },
+   {
+    "por_que": "'antes de dizer que falta regra' já está no teu §8, agora com `engine rules` e o índice do caminho do GM",
+    "atual": "- Antes de dizer que falta regra, criar TR ou achado: procurar em rules/, policies/, engine/, ficha e TRs (t269).\n",
+    "novo": ""
+   }
+  ],
+  "aplicar": "aplica só as que achar boas; cada 'atual' aparece uma vez; 'novo' vazio = a linha sai"
+ },
+ "perfil_do_bot": "se o teu perfil tiver as mesmas linhas do §8 ou do DNA, a recomendação é deixar nele só o ponteiro para os dois. Eu não vejo o teu perfil: tu decides.",
+ "pergunta_ao_mestre": "No momento do golpe, o que te ajuda mais: o `cast` imprimir a assinatura daquele poder junto com o ⚙️, ou basta abrir o quincy_assinaturas.json quando precisar? A resposta guia a dor D1 no projeto.",
+ "resposta": {
+  "onde": "dev/achados_grokbot.md, no teu branch",
+  "marca": "todo item para o Designer começa com [Design], para não misturar com os achados do DEV; o que for de motor, regra ou engine segue sem a marca, como hoje",
+  "o_que": "uma linha '[Design] nº 3: apliquei …, mantive … porque …', e outra '[Design] nº 3, pergunta: …' com a tua resposta sobre o cast"
+ }
+}
