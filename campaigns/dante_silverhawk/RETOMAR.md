@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000238: Daniel escolhe como avisar Clara da viagem ao Monte (jantar em 1h). Pendente: iniciativa fora de cena do ancião mais velho (mundo vivo 8/8); laço Edric→Clara/Ivo não gravou (NPC_TIE_UNRECORDED).
-- **Escrito em:** 2026-10-28 23:00 UTC
+- **Próximo passo:** T000243: chegada ao Monte Goldhart (anoitecer, dia 45); Daniel escolhe no menu. Em cena, iniciativas vencidas de Clara, Edric e Ivo (rpg-npc-act); Aden aparece com bênção pequena sem pedido (PATRON_STINGY); ainda falta o laço Leon→Edric.
+- **Escrito em:** 2026-10-28 23:14 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

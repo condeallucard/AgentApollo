@@ -1,0 +1,264 @@
+{
+  "turn": "T000240",
+  "session": "S0005",
+  "base_revision": 234,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1130
+  },
+  "player_input": "Tick: iniciativas vencidas fora de cena (Aden, Greta, Hugo, Isolde, Leon), trajetória de Edric, mana de Dante",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "segue o filho até o Monte, calado, sem mexer em nada",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Acompanhar o filho",
+          "Dizer ao filho quando o criado de Ansgar estiver perto"
+        ],
+        "mood": "atento"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "lê a carta duas vezes e a guarda na arca do quarto, para Edric achá-la onde deixou",
+      "uses_knowledge": [
+        "K1754"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Não perder Hugo",
+          "Ter a casa em ordem quando Edric voltar do Monte"
+        ],
+        "mood": "orgulhosa, calada"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "começa a lista de nomes para o Rei com quem ele já viu na casa e na guarda",
+      "uses_knowledge": [
+        "K1755"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ficar ao lado do Rei",
+          "Levar a lista de nomes ao Rei quando ele voltar"
+        ],
+        "mood": "aliviado"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "fica de olho em Greta e Hugo enquanto Dante está fora e guarda para ele o que ouvir da carta",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Contar a Dante, quando voltar, o que a casa disse da carta",
+          "Guardar o segredo dos brancos"
+        ],
+        "mood": "atenta"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "anota as carroças da ponte dos dias 44 e 45 no livro da portagem, para Edric ler na volta",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ter as contas da ponte prontas quando Edric voltar"
+        ],
+        "mood": "curioso"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_monte_goldhart",
+      "reason": "acompanha o filho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "trajectory",
+      "value": "respeito frio que começa a pesar a favor: Dante discordou do contrato, perdeu e não insistiu, e foi com ele ao Monte; pode virar confiança se servir à casa, ou rivalidade se a ofuscar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Pela carta de Edric: em Ars a Coroa tirou a Casa Silverhawk da suserania dos Eurus e lhe deu feudo; Dante respondeu ao juiz na Câmara",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      },
+      "label": "gr"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Pela carta de Edric: em Ars a Coroa tirou a Casa Silverhawk da suserania dos Eurus e lhe deu feudo; Dante respondeu ao juiz na Câmara",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      },
+      "label": "hu"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No Solar, Greta lê em voz alta a Hugo a carta de Edric que chegou pelo correio da Coroa: a Câmara, o feudo, o herdeiro",
+      "witnesses": [
+        "npc_hugo",
+        "npc_isolde"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "offscreen": true
+    },
+    {
+      "type": "training",
+      "summary": "No Solar, Hugo escreve numa folha os nomes de quem da casa e da guarda já mostrou mais que o ofício, para levar ao Rei quando ele voltar",
+      "witnesses": [
+        "npc_isolde"
+      ],
+      "actors": [
+        "npc_hugo"
+      ],
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Leon conta as carroças que passam na ponte de Vila Alva nos dias 44 e 45 e anota no livro da portagem",
+      "witnesses": [
+        "npc_bastien"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162044,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: descobre o que não viu: E000296 «No salão do Solar, Edric anuncia à casa inteira que a Câmara condenou os Eurus e que a Casa Silverha…» (motivo: E000296); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age fora de cena — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 2"
+    ],
+    "events": []
+  },
+  "revision_after": 235,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1130,
+    "label": "K450 Primavera 45, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000317",
+      "E000318",
+      "E000319"
+    ],
+    "knowledge": [
+      "K1747",
+      "K1748",
+      "K1749",
+      "K1750",
+      "K1751",
+      "K1752",
+      "K1753",
+      "K1754",
+      "K1755"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T23:14:10+00:00",
+  "seal": "4525a42da44a1aa6fb4cbaf55ca12db716f3d6f934468357b9735be23667b7ea"
+}

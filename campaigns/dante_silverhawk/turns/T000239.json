@@ -1,0 +1,589 @@
+{
+  "turn": "T000239",
+  "session": "S0005",
+  "base_revision": 233,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162042,
+    "minute": 1130
+  },
+  "player_input": "Pular até o Monte Goldhart, a não ser que algo me pare; lembrar dos treinos.",
+  "intent": {
+    "type": "travel.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "pc_dante",
+      "log_id": "D000109",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 15,
+        "from_day": 162042
+      },
+      "id": "r1"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 0,
+      "total": 7,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "pc_dante",
+      "log_id": "D000110",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 11,
+        "from_day": 162042
+      },
+      "id": "r2"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 0,
+      "total": 17,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "pc_dante",
+      "log_id": "D000111",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 13,
+        "from_day": 162042
+      },
+      "id": "r3"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 0,
+      "total": 20,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "npc_hugo",
+      "log_id": "D000112",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 4,
+        "from_day": 162042
+      },
+      "id": "r4"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "npc_mila",
+      "log_id": "D000113",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 7,
+        "from_day": 162042
+      },
+      "id": "r5"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "vai ao Monte com o visconde e o herdeiro, leva a carta ao pai na mão e, no posto, manda avisar a casa que o Barão os recebe hoje",
+      "uses_knowledge": [
+        "K1745"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Contar ao pai a Câmara com a própria boca",
+          "Saber o que Dante faz como herdeiro de feudo"
+        ],
+        "mood": "decidida"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "dá por cumprido que a casa sobrevivesse a Wishiru e diz a Bastien que conte ao herdeiro, quando voltar, que o velho dormiu em paz",
+      "uses_knowledge": [
+        "K1746"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Que a casa guarde o que ganhou em Wishiru"
+        ],
+        "mood": "aliviado"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_monte_goldhart"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_monte_goldhart"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "location",
+      "value": "loc_monte_goldhart"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_ivo.json",
+      "path": "location",
+      "value": "loc_monte_goldhart"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_solar_silverhawk.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ars",
+          "days": 12,
+          "mode": "a cavalo, com escolta"
+        },
+        {
+          "to": "loc_monte_goldhart",
+          "days": 2,
+          "mode": "a cavalo"
+        }
+      ]
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 128,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 116
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 44,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 97
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 58,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 97
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 35,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 96
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 41,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 96
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 6,
+      "reason": "treino:espada rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162043,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 6,
+      "reason": "treino:barreira rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162043,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 6,
+      "reason": "treino:barreira rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162043,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 6,
+      "reason": "treino:espada rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162043,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 6,
+      "reason": "treino:vento rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162043,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 6,
+      "reason": "treino:espada rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162043,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 6,
+      "reason": "treino:terra rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162043,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 6,
+      "reason": "treino:vento rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162043,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 6,
+      "reason": "treino:barreira rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162043,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Parte com Edric e Dante ao Monte Goldhart no dia 44 com o sol",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_edric"
+      },
+      "label": "viagem"
+    },
+    {
+      "holder": "npc_anciao_velho",
+      "item": {
+        "belief": "Em Ars, a Coroa tirou a Casa Silverhawk da suserania dos Eurus e deu-lhe feudo; a casa saiu de Wishiru inteira",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_bastien"
+      },
+      "label": "camara"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar, Edric diz a Clara que ela parte com ele e Dante ao Monte no dia 44; Clara aceita e leva a carta ao pai na mão; Ivo já tem as malas",
+      "witnesses": [
+        "npc_clara",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_clara"
+      ],
+      "fulfills": "SCH0024",
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "travel",
+      "summary": "Dois dias pela estrada do Sul; Dante treina nas paradas; no anoitecer do dia 45 chegam ao posto de pedágio do Monte Goldhart e Clara manda avisar a casa-forte",
+      "witnesses": [
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "No Solar, Bastien conta ao ancião mais velho o que a Coroa decidiu em Ars; o ancião dá por cumprido o que pedia, que a casa sobrevivesse a Wishiru",
+      "witnesses": [
+        "npc_bastien"
+      ],
+      "actors": [
+        "npc_anciao_velho",
+        "npc_bastien"
+      ],
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2880,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_monte_goldhart",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_clara",
+      "npc_ivo"
+    ],
+    "situation": {
+      "situation": "Anoitecer do dia 45, no posto de pedágio do Monte Goldhart: Dante, Edric, Clara e Ivo chegaram do Solar; Clara mandou avisar a casa-forte que o Barão recebe o visconde e o herdeiro hoje. Edric mantém o contrato; Dante não quer Clara nem Ivo no Solar. O Barão ainda não sabe da ponte nem da Câmara."
+    }
+  },
+  "menu": {
+    "options": [
+      "Ir com Edric à casa-forte agora, como Clara mandou avisar",
+      "Deixar Clara subir primeiro para falar com o pai a sós, como ela queria",
+      "Pousar na vila e ver o Barão pela manhã",
+      "Falar a sós com Clara antes de ela ver o pai",
+      "Pedir a Edric que Dante fale primeiro ao Barão sobre o contrato"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, salão · dia 43, noite*\n\nEdric espera os pratos chegarem e não espera mais nada.\n\n— Senhorita Goldhart. Partimos amanhã com o sol para o Monte. Eu, meu terceiro e a senhorita.\n\nClara pousa a colher.\n\n— Para o meu pai.\n\n— Para o seu pai. A ponte mudou de dono por selo da Coroa, e o Barão vai ouvir isso de mim. A Câmara, ele ouve da senhorita, como disse que queria.\n\n— A carta ainda está no meu quarto. — Ela olha para Dante do outro lado da mesa, só um instante, e volta a Edric. — Então eu levo na mão. Ivo, as malas.\n\n— Já estão contadas, senhorita — diz Ivo, do canto. — Duas, e a caixa dos livros.\n\nDante come em silêncio. Na ponta do banco, onde ninguém mais vê, Aden passa o dedo devagar pela borda de uma taça vazia e não diz nada.\n\n---\n\n*Estrada do Sul · dias 44 e 45*\n\nSaem com o sol, quatro cavalos e uma mula de carga. Edric na frente, Ivo atrás da mula, Clara entre os dois, de capa cinzenta e as costas retas de quem não quer parecer cansada.\n\n`⚙️ Viagem Solar → Monte Goldhart: 2 dias no passo do grupo (vila vizinha, rules/travel.json#scale_days 2–6; rota nova gravada no Solar)`\n\nNas paradas, Dante treina sozinho a uns passos da estrada: a espada que nasce da mão, a terra que sobe e assenta, o vento, a barreira. Três horas de cada, como no pátio.\n\n`⚙️ Rotina na ficha: espada, terra, vento e barreira, 3 h/dia cada (rules/progression.json#training_clock.routine)`\n`🎲 Semana de treino: espada 1d20+15 = [5] → 20 · vento 1d20+11 = [7] → 18 · barreira 1d20+13 = [17] → 30, todas vs CD 10, sem marco novo · no Solar: Hugo espada [20] → 24, Mila espada [1] → 8`\n\nNa segunda tarde a estrada sobe entre pedreiras, e o ar fica com cheiro de pedra molhada e fumaça de forja. O Monte aparece de uma vez: a vila mineira agarrada ao pé do morro de prata, os telhados escuros, e lá em cima a casa-forte dos Goldhart com a torre virada para o Sul. Embaixo, na boca da estrada, o posto de pedágio, com uma corrente esticada e dois guardas.\n\nUm dos guardas vê Clara e baixa a corrente antes de qualquer pergunta.\n\n— Senhorita.\n\n— Avise a casa — diz Clara. — Meu pai recebe o visconde Silverhawk e o herdeiro. Hoje.\n\nO guarda sai correndo morro acima. Edric não desmonta. Olha a torre como quem mede uma parede antes do cerco.\n\n— Bom — diz, para ninguém. — Agora ele sabe que chegamos.\n\nO sol desce atrás do monte e acende a prata nos veios da rocha.\n\n1. Ir com Edric à casa-forte agora, como Clara mandou avisar\n2. Deixar Clara subir primeiro para falar com o pai a sós, como ela queria\n3. Pousar na vila e ver o Barão pela manhã\n4. Falar a sós com Clara antes de ela ver o pai\n5. Pedir a Edric que Dante fale primeiro ao Barão sobre o contrato\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162042,
+    "to_day": 162044,
+    "report": [
+      "📅 agendado: As cartas de Edric chegam pelo correio da Coroa: ao Solar Silverhawk (Greta e Hugo) e aos Goldhart (Clara): a Casa Silverhawk é feudo da Coroa, com assento na Câmara"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ver o fim desta vida do filho sem saber qual será (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age fora de cena — lance: avança o próprio plano: Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena — lance: avança o próprio plano: Proteger Dante da corte da casa (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Paz na casa (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 5",
+      "Recuperação em 2 dia(s): pc_dante mana 3975/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": [
+      "E000316"
+    ]
+  },
+  "revision_after": 234,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1130,
+    "label": "K450 Primavera 45, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000313",
+      "E000314",
+      "E000315",
+      "E000316"
+    ],
+    "knowledge": [
+      "K1736",
+      "K1737",
+      "K1738",
+      "K1739",
+      "K1740",
+      "K1741",
+      "K1742",
+      "K1743",
+      "K1744",
+      "K1745",
+      "K1746"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T23:13:06+00:00",
+  "seal": "2f7588e95981c3e2bac8d0b097d026e21a569c952894615c62052d680e508c84"
+}

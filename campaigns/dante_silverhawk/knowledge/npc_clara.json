@@ -2471,6 +2471,61 @@
         "day": 162042,
         "turn": "T000233"
       }
+    },
+    {
+      "belief": "No jantar, Edric diz a Clara que ela parte com ele e Dante ao Monte no dia 44; Clara aceita e leva a carta ao pai na mão; Ivo já tem as malas",
+      "about": [
+        "npc_edric",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000313",
+      "confidence": "high",
+      "id": "K1736",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "Dois dias pela estrada do Sul; Dante treina nas paradas; no anoitecer do dia 45 chegam ao posto de pedágio do Monte Goldhart e Clara manda avisar a casa-forte",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000314",
+      "confidence": "high",
+      "id": "K1740",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "Parte com Edric e Dante ao Monte Goldhart no dia 44 com o sol",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1745",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
     }
   ]
 }

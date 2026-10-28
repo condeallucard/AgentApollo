@@ -2308,6 +2308,26 @@
         "day": 162042,
         "turn": "T000237"
       }
+    },
+    {
+      "belief": "No portão do Solar, Otto e Mila combinam que ninguém de fora entra enquanto o Rei estiver no Monte",
+      "about": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1760",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000242"
+      }
     }
   ]
 }

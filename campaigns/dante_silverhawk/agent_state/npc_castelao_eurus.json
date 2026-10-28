@@ -4,21 +4,19 @@
   "plan": null,
   "intentions": [
     "Medir o herdeiro Silverhawk",
-    "Manter as casas menores divididas",
-    "Saber o que Ansgar sabe da estrada"
+    "Manter as casas menores divididas"
   ],
   "mood": "cortês, desconfiado",
   "next_initiative": {
-    "day": 32
+    "day": 162047
   },
   "last_decision": {
-    "turn": "T000212",
-    "decision": "Ouve a concessão sem mudar o rosto, faz a Edric a reverência que um senhor faz a um igual e sai pela porta lateral sem esperar o fim",
-    "uses_knowledge": [
-      "K1624"
-    ]
+    "turn": "T000241",
+    "decision": "fica em Ars sem o assento de Wishiru e guarda para si o que pensa do herdeiro",
+    "uses_knowledge": []
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000212"
+  "last_appearance_turn": "T000212",
+  "wants_checked": 162044
 }

@@ -1940,6 +1940,45 @@
         "day": 162041,
         "turn": "T000228"
       }
+    },
+    {
+      "belief": "Leon conta as carroças que passam na ponte de Vila Alva nos dias 44 e 45 e anota no livro da portagem",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000319",
+      "confidence": "high",
+      "id": "K1753",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000240"
+      }
+    },
+    {
+      "belief": "Na ponte de Vila Alva, Bastien e Leon fecham no livro da portagem as carroças dos dias 44 e 45",
+      "about": [
+        "npc_bastien",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000322",
+      "confidence": "high",
+      "id": "K1761",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000242"
+      }
     }
   ]
 }

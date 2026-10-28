@@ -3,22 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber onde está Bastien",
     "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
   ],
   "mood": "com medo",
   "next_initiative": {
-    "day": 162028
+    "day": 162046
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Calado e entregue pelo senhor, pede a Edric na estrada para ir a Ars como homem que recebeu ordem; na Câmara, vendo o castelão não olhar para ele, diz que a ordem da prata era do castelão",
-    "uses_knowledge": [
-      "K1614",
-      "K1410"
-    ]
+    "turn": "T000241",
+    "decision": "fica em Ars, longe da estrada, e não pergunta por Bastien a ninguém",
+    "uses_knowledge": []
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000211"
+  "last_appearance_turn": "T000211",
+  "wants_checked": 162044
 }
