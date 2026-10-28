@@ -467,3 +467,9 @@ Dirigido ao Claude Code. Decisão do Daniel e do Claude, não do Demiurgus.
   3. **O que NÃO deveria ir para o projeto:** tudo o que é específico do host: o fluxo do branch `mestre-grokbot` (fetch, merge e push), a leitura do resumo automático do chat como gatilho para retomar, a orientação de custo de uso do Grok Bot e o "não usar subagentes em turno comum" (decisão de custo do Grok Bot, não de regra). Também **não** deve virar regra de projeto nada que encurte a narração: o `DEMIURGUS.md` traz a regra explícita de que a narração não se enxuga para economizar.
 - **Confiança:** média. Trata-se de organização e de adaptação de fluxo; não há bug do motor aqui. Os itens (a) e (b) são hipóteses de utilidade geral, a medir com o uso.
 - **Não faz parte desta proposta:** os achados do bloco A (itens de motor, para tratar no Claude Code) e do bloco B (decisões do Demiurgus), acima. Esta proposta só organiza onde o B passa a morar.
+
+### 2026-10-28 · `rpg-turn` induz turno composto por iniciativa do mestre (t287)
+- **Onde:** `.agents/skills/rpg-turn/SKILL.md` linha 36: "PC muito acima das tarefas: **turno composto** (3–5 ações, para em decisão real)".
+- **Problema:** a frase lê como gatilho do mestre (o PC é forte, então junte ações). Para o Daniel, turno composto acontece só quando o jogador manda 3–5 ações; o mestre nunca compõe por conta própria. O Demiurgus leu errado no T000235.
+- **Proposta:** reescrever como "Jogador mandou 3–5 ações (PC muito acima das tarefas): turno composto, resolve em sequência e para em decisão real; nunca por iniciativa do mestre."
+- **Confiança:** alta (regra dita pelo Daniel em t287).
