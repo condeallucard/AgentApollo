@@ -10,7 +10,7 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
 1. **Interpretar**: ator, alvo, método, objetivo; relevante? Comando de
    mesa ou fala fora do personagem não geram turno de ficção.
 2. **Consultar**: `python3 -m engine status <c>`, fichas envolvidas,
-   `knows <c> <npc>`, regras do assunto, `canon get <id>` se o cânone importa.
+   `knows <c> <npc>`, `find <c> <nome>`, `rules <assunto>`, `canon get <id>` se o cânone importa.
 3. **Registro**: `python3 -m engine turn new <c> --input "<texto>" --type <categoria.sub>`.
 4. **Resolver**:
    - teste: `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`

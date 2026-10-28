@@ -23,8 +23,7 @@ define arcos · 9–10 muda a campanha. Ao cumprir ou quebrar: `resolve_persiste
 
 ```bash
 python3 -m engine recap <c>                  # a imediata + pendências
-grep -rn "npc_lilia" campaigns/<c>/events campaigns/<c>/memory
-grep -n "loc_moinho_velho" campaigns/<c>/memory/episodic/*.md
+python3 -m engine find <c> Lilia            # por nome ou id: eventos, fatos, quem sabe, memória
 ```
 
 Referência do jogador a algo que você não encontra ("como combinamos"):

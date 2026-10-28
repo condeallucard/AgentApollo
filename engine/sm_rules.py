@@ -102,7 +102,7 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                       and len(str(r.get("marco")).split(":", 1)) == 2 and str(r["marco"]).split(":", 1)[1].strip())
                 if not ok:
                     rep.error("PATRON_REVEAL", f"patron.revealed_to: {r!r} = {{id, marco: '<{'|'.join(tiers)}>:<o que aconteceu>'}}: "
-                                               f"mostrar o patrono é marco a pedido do jogador (rules/origins.json#patron.visibility)", where)
+                                               f"mostrar o patrono é marco a pedido do jogador (rules/origins.json#patron.dials.visibility)", where)
     elif patron:
         rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
     if cfg.get("heritage") == "on":

@@ -763,6 +763,9 @@ turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra emba
 - `chronicle.md`: `## K450 — Primavera` → `- dia 12: … (E000005)`.
 - `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios
   abertos**, **Onde parou**, **Próximos ganchos**.
+- `narration_dna.md`: o estilo e as correções da mesa, em prosa (o recap o mostra inteiro;
+  `gm/save_and_resume.md`). Os ponteiros dele para regra (arquivo e seção, arquivo e chave) são conferidos pelo
+  `validate` (`POINTER_BROKEN`), como os de `campaigns/<c>/gm/*.md`.
 
 ## `dice/`
 

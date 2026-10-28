@@ -31,10 +31,9 @@ python3 -m engine status <c>                 # onde, quando, quem
 cat campaigns/<c>/entities/characters/<id>.json   # fichas envolvidas
 python3 -m engine knows <c> <npc>            # o que o NPC sabe
 python3 -m engine canon get <id>             # fato do mundo + notas 'obra ≠ este mundo'
+python3 -m engine rules <assunto|CÓDIGO>     # a regra do assunto
+python3 -m engine find <c> <nome|id>         # a memória pelo nome
 ```
-
-Regras: `universes/<u>/rules/*.json` do assunto. Memória: `grep` em
-`memory/` e `events/` pelo id da entidade ou do local.
 
 ## 3. RESOLVER
 
@@ -82,11 +81,9 @@ Cada lote passa pelo `apply` sem gravar: com erro, nada é gravado e a
 mensagem dá a linha e a correção. A `narrative` é o texto inteiro mostrado
 ao jogador, escrita **a partir** da resolução, com 🎲/⚙️ e o menu.
 
-- Recusado → nada foi gravado. Leia os erros (os não óbvios: tabela de
-  `gm/save_and_resume.md`), corrija e aplique de novo, ou `turn discard
+- Recusado → nada foi gravado. Leia os erros (o 📚 diz onde está a
+  regra), corrija e aplique de novo, ou `turn discard
   <c> T…`. **Não narre um resultado recusado.**
-- **Cargo, investigação ou delegação criados em cena** gravam o escopo no
-  fato (`gm/governance.md`, "Cargos e mandatos").
 - **Sem Python:** aplique cada operação editando os JSON, siga a
   checklist de `gm/state_changes.md`, marque `"status": "applied",
   "applied": "manual"` e incremente `revision` e `counters` em

@@ -15,6 +15,7 @@ from . import calendar as cal_mod
 from . import canon as canon_mod
 from . import checks
 from . import dice as dice_mod
+from . import lookup
 from . import memory
 from . import rules as R
 from . import sm_rules
@@ -31,6 +32,13 @@ from .validate import validate_campaign
 def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) -> int:
     errors = errors or []
     warnings = warnings or []
+    for e in errors:  # 📚 o doc que explica a recusa, se a mensagem não aponta (docs/research/caminho_do_gm.md §2.4)
+        try:
+            see = lookup.see_for(e)
+        except Exception:  # a ajuda nunca derruba a mensagem de erro
+            see = ""
+        if see:
+            e["see"] = see
     if getattr(args, "json", False):
         print(json.dumps({"ok": ok, "errors": errors, "warnings": warnings, "data": data}, ensure_ascii=False, indent=2))
     else:
@@ -39,7 +47,8 @@ def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) 
         for w in warnings:
             print(f"⚠️  [{w.get('code')}] {w.get('message')}" + (f" ({w['where']})" if w.get("where") else ""))
         for e in errors:
-            print(f"❌ [{e.get('code')}] {e.get('message')}" + (f" ({e['where']})" if e.get("where") else ""), file=sys.stderr)
+            print(f"❌ [{e.get('code')}] {e.get('message')}" + (f" ({e['where']})" if e.get("where") else "")
+                  + (f"\n   📚 {e['see']} (engine rules {e['code']})" if e.get("see") else ""), file=sys.stderr)
     return 0 if ok else 1
 
 
@@ -387,6 +396,17 @@ def cmd_who_knows(args) -> int:
     return _out(args, True, {"ref": args.ref, "holders": found}, text)
 
 
+def cmd_rules(args) -> int:
+    uid = Campaign.open(args.campaign).meta.get("universe") if args.campaign else args.universe
+    data, text = lookup.show(" ".join(args.target), uid)
+    return _out(args, True, data, text)
+
+
+def cmd_find(args) -> int:
+    res = lookup.find(Campaign.open(args.campaign), " ".join(args.term), limit=args.limit)
+    return _out(args, True, res, lookup.find_text(res))
+
+
 def cmd_session(args) -> int:
     c = Campaign.open(args.campaign)
     if args.action == "review":
@@ -674,6 +694,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("who-knows", cmd_who_knows, "quem sabe de um fato/entidade")
     sp.add_argument("campaign")
     sp.add_argument("ref")
+    sp = add("find", cmd_find, "estado por nome, id ou palavra: eventos, fatos, quem sabe, memória (nunca a narração)")
+    sp.add_argument("campaign")
+    sp.add_argument("term", nargs="+")
+    sp.add_argument("--limit", type=int, default=8, help="linhas por grupo")
+    sp = add("rules", cmd_rules, "achar a regra: arquivo#chave | arquivo.md §N | CÓDIGO | assunto em palavras")
+    sp.add_argument("target", nargs="*", help="sem alvo: o índice de situações inteiro")
+    sp.add_argument("--universe", default="mushoku_tensei")
+    sp.add_argument("--campaign", help="usa o universo da campanha")
 
     sp = add("session", cmd_session, "sessão: open | review | close")
     sp.add_argument("action", choices=["open", "review", "close"])

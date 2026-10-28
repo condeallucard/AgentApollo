@@ -76,7 +76,20 @@ def validate_campaign(c: Campaign) -> Report:
     _validate_facts_rumors(c, rep)
     _validate_turns(c, rep)
     validate_sm(c, rep, chars)
+    _validate_pointers(c, rep)
     return rep
+
+
+def _validate_pointers(c: Campaign, rep: Report) -> None:
+    """Ponteiro de regra no DNA e no material do Mestre da mesa resolve (docs/research/caminho_do_gm.md §2.3: o DNA da
+    dante apontava a seção 8 do narration_review, que não existe, e nenhum teste lê arquivo de mesa)."""
+    from .lookup import broken_pointers
+
+    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").glob("*.md"))]:
+        if p.is_file():
+            for line, ptr, why in broken_pointers(p):
+                rep.warn("POINTER_BROKEN", f"{ptr} → {why} (engine rules <assunto> acha onde está)",
+                         f"{p.relative_to(c.root).as_posix()}:{line}")
 
 
 # ---------------------------------------------------------------- pieces
