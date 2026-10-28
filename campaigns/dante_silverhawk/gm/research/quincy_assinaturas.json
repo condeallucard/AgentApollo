@@ -1,0 +1,58 @@
+{
+  "_regra": "referência visual e sonora dos clipes; o que a campanha já mudou (mecânica, custo, saber dos NPCs) vale sobre o anime, e o clipe nunca desfaz o que já foi jogado",
+  "Sankt Bogen": {
+    "antecipacao": "uma flecha sobe; acima das nuvens nasce um arco do tamanho de uma cidade",
+    "impacto": "flechas do tamanho de torres descem rasgando o céu; clarão azul-branco no alvo",
+    "som": "zumbido agudo; estrondo grave quando o arco do céu surge; rugido de queda",
+    "cor": "azul-ciano e branco; flecha de cristal serrilhado, com estrelas e estalos",
+    "gesto": "grita o nome; cai calmo ao lado da flecha",
+    "fonte": "clipe 1"
+  },
+  "Kirchenlied: Sankt Zwinger": {
+    "antecipacao": "mão estendida; círculo geométrico azul no chão, de 15 a 30 m",
+    "impacto": "pilares sobem da borda e viram muralha curva de cruzes, alta como parede de catedral",
+    "residuo": "a muralha fica de pé e muda o terreno da cena",
+    "som": "tilintar vítreo ao nascer o círculo; zumbido elétrico contínuo enquanto as cruzes sobem",
+    "cor": "azul elétrico sobre o fogo",
+    "gesto": "diz 'Kirchenlied…' e depois o nome; braços abertos, como regente",
+    "fonte": "clipe 2"
+  },
+  "Sankt Altar": {
+    "antecipacao": "cinco chamas azuis em círculo sobre a palma; um brasão de cinco pontas se abre no alto",
+    "impacto": "uma sombra cai na vertical e engole o alvo; não há para onde desviar",
+    "residuo": "o braço fica em fogo azul com a cor do poder tomado; o alvo preso num pilar de luz",
+    "som": "zumbido agudo; cristal se partindo; whoosh grave quando a sombra cai",
+    "cor": "azul, com a cor do dono do poder tomado (preto, no clipe)",
+    "gesto": "uma mão só; fecha os dedos como quem agarra o que tomou",
+    "fonte": "clipe 3"
+  },
+  "Heilig Pfeil": {
+    "antecipacao": "o dedo aponta; sem arco",
+    "impacto": "rastro de luz sólida; o impacto estoura em azul",
+    "residuo": "marca ou poça de luz no chão",
+    "som": "assobio e estalo",
+    "cor": "azul-branco",
+    "gesto": "um dedo",
+    "fonte": "clipe 4 (Licht Regen do Uryu, só a física da flecha) e o Daniel (o Yhwach dispara do dedo)"
+  },
+  "Auswählen": {
+    "antecipacao": "esfera azul de núcleo preto na mão; cinza sobe ao redor; encantamento longo",
+    "impacto": "anel azul do tamanho de uma cidade, com cinco discos; pilares de luz descem em quem ele escolhe, um a um, à distância",
+    "residuo": "o poder é puxado para cima",
+    "som": "zumbido contínuo, como cachoeira",
+    "cor": "azul-espaço e ciano",
+    "gesto": "diz só o nome",
+    "percepcao": "Quincy da campanha sabem o que é; só quem não é Quincy da campanha não entende a luz",
+    "so_visual": "mecânica, custo e saber dos NPCs seguem os arquivos da campanha (o Auswählen da campanha é outro)",
+    "fonte": "clipe 5"
+  },
+  "Blut Vene Anhaben": {
+    "antecipacao": "braços pouco erguidos, firme",
+    "impacto": "cúpula azul de 3 a 4 m, com padrão de veias, brota do chão e anula o golpe",
+    "residuo": "a cúpula estala como vidro grosso; no mesmo instante ele avança e agarra",
+    "som": "chime cristalino; vidro quebrando; whoosh do avanço",
+    "cor": "azul sobre a cor do golpe",
+    "gesto": "não recua um passo; defesa e contra-ataque na mesma batida",
+    "fonte": "clipe 6 (no anime, dito 'Aufheben')"
+  }
+}

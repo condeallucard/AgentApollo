@@ -53,3 +53,5 @@ Conferido no wiki:
 ## Auswählen × Sankt Altar × Usurpação (checagem do T000007, trazida de `dev/achados_grokbot.md`)
 
 Fontes: https://bleach.fandom.com/wiki/Ausw%C3%A4hlen e https://bleach.fandom.com/wiki/Yhwach (Soul Distribution Power, Sankt Altar "Altar da Usurpação", Medallion, Consumption). O Sankt Altar é o roubo de poder de inimigos (Ichibē; o Bankai de Yamamoto pelo medalhão). O Auswählen retoma o poder dos próprios Quincy que carregam o sangue ou um fragmento dele, com ou sem Schrift (Masaki, Kanae, depois os Sternritter), e mata os fracos. Nuance: no cânone o Auswählen também pegou quem não recebeu nada dele (Gerard, Mimihagi), e a absorção do Rei das Almas é "Consumption", não Sankt Altar. Na ficha: `Auswählen.effect` = retomar dos seus; `Sankt Altar.effect` com nota de cânone; o traço `usurpacao` vale só contra inimigos, nunca sobre quem carrega a Letra ou um fragmento dele. A ferida M0003 é do Auswählen; o ciclo dar, receber de volta (por consentimento ou morte do portador) e tomar só de inimigos está no fato F0013.
+
+Clipes vistos em 28/10: assinatura por poder em quincy_assinaturas.json; o padrão comum (escala, calma, geometria, som) no DNA.

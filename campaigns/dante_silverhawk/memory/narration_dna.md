@@ -8,7 +8,7 @@
 - **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: 1–2 parágrafos, treino em segundo plano.
 - Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora → quem fala → a camada de baixo (mana, Aden) → para numa escolha que pesa.
 - A beleza do Dante aparece, mas variada: quem repara faz isso dentro da própria agenda (o vendedor olha o casaco, calcula quem tem bolsa e oferece ao pai); nunca a rua inteira parando.
-- O poder se mostra pela reação do mundo, nunca por "apesar de todo o seu poder". Nada de ID, arquivo ou nome de regra na prosa.
+- O poder se mostra pelo salto de escala (um gesto vira céu ou catedral), por Dante calmo e pelo rosto de quem vê, nunca por cenário inventado. Nada de ID, arquivo ou nome de regra na prosa.
 
 ## Falas
 - Travessão, uma fala por parágrafo; pensamento e voz de Aden em *itálico*.
@@ -21,8 +21,8 @@
 - Nomes novos curtos e fáceis de lembrar.
 
 ## Linhas de mecânica e menu
-- Sem rolagem nem mudança mecânica, sem linha. Cada 🎲/⚙️/🔮/🤝/✨/📣 em `code span`, num parágrafo próprio, **no ponto da história em que acontece** (🔮 antes do trecho que decide); depois do último parágrafo, só o menu. ⚙️ diz o número e a regra, nunca o motivo de NPC nem o plano do mestre (nada de prever quando o arco fecha). Rolagens repetidas (vários oráculos ou duelos) viram uma linha que resume e um parágrafo que mostra.
-- Menu: 5 opções + "6. Outra ação (descreva)", na voz do PC, que seguem ou fecham o que já está na mesa; nenhuma isca de side quest; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto e a linha 📍.
+- Sem rolagem nem mudança mecânica, sem linha. Cada 🎲/⚙️/🔮/🤝/✨/📣 em `code span`, num parágrafo próprio; depois do último parágrafo, só o menu. ⚙️ diz o número e a regra, nunca o motivo de NPC nem o plano do mestre (nada de prever quando o arco fecha). Rolagens repetidas (vários oráculos ou duelos) viram uma linha que resume e um parágrafo que mostra.
+- Menu na voz do PC, que seguem ou fecham o que já está na mesa; nenhuma isca de side quest; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto e a linha 📍.
 - Cabeçalho: uma linha em itálico, lugar · data · período (*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*); repete só quando lugar ou período mudam. 📅 leve numa segunda linha só quando mudou ou vence.
 
 ## Aden (patrono, 'presente')
@@ -31,20 +31,20 @@
 - Voz vinda do lugar onde ele está, em três batidas, em itálico. Olhos do Pai: uma verdade curta por cena; não vê o futuro, nunca mente. Abençoa sem pedido de tempos em tempos, no meio da cena, nunca no fecho.
 
 ## Poder Quincy na cena
-- Nome dito ao pé da letra quando dispara ("SANKT BOGEN!", *Blut Vene* sussurrado); fora disso, sem nome de técnica. Dante não carrega arma: a espada de mana nasce na mão. Blut Vene nunca é desligado como preço ou opção.
-- Tudo azul-branco (luz de lua em gelo); preto só no Schatten; vermelho só nos olhos do Todo-Poderoso. Blut Vene é invisível em repouso, só aparece no impacto.
-- Som pela escala, um degrau abaixo em treino: silêncio (contido) → sussurro (reishi juntando, Hirenkyaku) → golpe (Pfeil, espada, Arterie) → fragmento de hino (poder grande) → coro e sino (só o sagrado: Kirchenlied, Sankt Zwinger, Auswählen). Quem está na área ouve. Visual por técnica: `gm/research/quincy_visual.md`.
+- Nome dito ao pé da letra quando dispara ("SANKT BOGEN!", *Blut Vene* sussurrado); fora disso, sem nome de técnica. Dante não carrega arma: a espada de mana nasce na mão; o Pfeil, no dedo, sem arco. Blut Vene nunca é desligado como preço ou opção.
+- Azul-branco (luz de lua em gelo), geométrico (cruz, pentáculo, anel) sobre fogo, sombra e céu; o poder tomado entra no azul com a cor do dono; preto só no Schatten; vermelho só nos olhos do Todo-Poderoso. Blut Vene é invisível em repouso; no impacto, veias azuis.
+- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Coro e sino são trilha do anime. Por poder: `gm/research/quincy_assinaturas.json`.
 - Magia comum (Cura etc.): o rank é o teto; nome e canto ditos em cena são livres e não vão para a ficha.
 - Igreja de Milis: fio lento e de borda, nunca pressão de cena.
 - Poder só isolado e para gente leal; desculpa padrão "foi o treino".
 
 ## Mestre (correções do Daniel que mudam o procedimento)
-- Persistir primeiro, narrar depois; dado só pelo motor. Não inventar cânone (passado, nomes, títulos, lugares): sem disco, deixar vago.
+- Não inventar cânone (passado, nomes, títulos, lugares): sem disco, deixar vago.
 - Feito casual: no mínimo "com sobra" (3+ faixas: escala); CD sempre por faixa (t236). Cena social com resistência: `check` contra a passiva; NPC que mente ou manobra Dante rola.
 - NPC decide pelo que quer e sabe, com o objetivo conferido com a história (`agents/npc.md`; recusa NPC_WANTS_UNCHECKED, `--checked`).
 - Salão: todos do Solar que caberiam ali. Laço que sobe e ordem de Dante: gravar na hora.
 - Companheiro que tenta ler alguém: Dante também pode tentar e rolar.
-- Avançar até uma decisão real de Dante (casa, feudo, poder, gente dele); extra se resolve dentro da cena, nunca para a cena nem vira opção. Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); entre inventar e pular tempo, pule (AGENTS §8); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).
+- Avançar até uma decisão real de Dante (casa, feudo, poder, gente dele); extra se resolve dentro da cena, nunca para a cena nem vira opção. Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).
 - Poderes do Yhwach são inatos e são a herança (= Fragmento de Alma), no maior rank da ficha, `cast --discipline heranca`; nunca técnica nova (t262, t268). Imitação com magia do mundo (ErdBogen) usa o rank do elemento (TR0007). Marco: +1 atributo ou melhoria real do Fragmento (TR0006); na dúvida, atributo; com "pode escolher", o GM escolhe. Lore Quincy da mesa: TR0001–TR0005 (Wissen, sangue um a um, Isolde fora do Auswählen, TR0004 sem ciúme).
 - Treino mostrado ou declarado vai para a ficha no mesmo turno (rotina `training.<arte>.routine`).
 - Antes de dizer que falta regra, criar TR ou achado: procurar em rules/, policies/, engine/, ficha e TRs (t269).
