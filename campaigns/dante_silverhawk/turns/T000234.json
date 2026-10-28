@@ -1,0 +1,343 @@
+{
+  "turn": "T000234",
+  "session": "S0005",
+  "base_revision": 229,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162042,
+    "minute": 480
+  },
+  "player_input": "Mandar Bastien escrever à Guilda em Wishiru pedindo um balcão em Vila Alva. Andar por Vila Alva com Otto e Mila e ouvir o que a vila diz da Casa Silverhawk e de nós. Ir até a ponte cobrar a primeira portagem em nome da Coroa, com Bastien.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "portagem por carroça de fora (cobres), tarifa velha; ancorada em carroca_dia 5–15",
+      "log_id": "D000104",
+      "id": "r1"
+    },
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "carroças de fora de Vila Alva na ponte até o meio da manhã do dia 43 (estrada limpa há pouco)",
+      "log_id": "D000105",
+      "id": "r2"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_mila",
+      "log_id": "D000106",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162042
+      },
+      "id": "r3"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "npc_otto",
+      "log_id": "D000107",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 1,
+        "from_day": 162042
+      },
+      "id": "r4"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O cobrador que os Goldhart mantinham na ponte ainda está na cabine da portagem nesta manhã?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "F0014: a ponte e o pedágio eram dos Goldhart; a notícia do selo chegou pela casa, não por ordem ao cobrador",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000103"
+    }
+  ],
+  "resolution": "Sem teste: carta, passeio e cobrança sem resistência. Oráculo provável d100=72 'NÃO, mas': o cobrador dos Goldhart saiu e deixou o filho com a chave e o livro. Tarifa 1d3=2 cobres; carroças de fora 1d6=2; 4 cobres ao tesouro. Treino semanal: Mila barreira 1 vs CD 10, Otto vento 4 vs CD 10.",
+  "npc_decisions": [
+    {
+      "npc": "npc_bastien",
+      "decision": "Escreve a carta à Guilda e registra a primeira portagem no livro velho dos Goldhart, em nome da Coroa e da Casa Silverhawk",
+      "uses_knowledge": [
+        "K1703",
+        "K1707"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Confirma ao homem das maçãs que o mago foi enforcado e deixa a pergunta do imposto para o Rei",
+      "uses_knowledge": [
+        "K1699",
+        "K1708"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Conta os armados da rua para Dante: dois da guarda na porta, um de faca na banca de couro, nenhum arco",
+      "uses_knowledge": [
+        "K1700",
+        "K1704"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 5,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 100
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 9,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 100
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vila_alva.json",
+      "path": "tesouro_copper",
+      "value": 4,
+      "reason": "causa: primeira portagem da ponte, 2 carroças a 2 cobres (T000234)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bastien.json",
+      "path": "intentions",
+      "value": [
+        "Fechar o livro da portagem sem furo",
+        "Uma tranca por dentro"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_otto.json",
+      "path": "mood",
+      "value": "atento"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "mood",
+      "value": "atenta"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O cobrador dos Goldhart largou a cabine da ponte e voltou ao Monte; mandou o filho entregar chave e livro, dizendo que a ponte é do visconde até o Barão dizer outra coisa",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A tarifa velha da ponte é 2 cobres por carroça de fora",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "O cobrador dos Goldhart largou a ponte e entregou o livro velho da portagem pelo filho",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O cobrador que os Goldhart mantinham na ponte ainda está na cabine da portagem nesta manhã? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Bastien escreve à Guilda de Aventureiros, filial de Wishiru, pedindo um balcão em Vila Alva na Estrada do Sul; a carta sai pelo correio do meio-dia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "domain": "dom_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Em Vila Alva, a rua chama Dante de 'o da estrela azul'; as mulheres da fonte sabem pela cozinha do Solar que a casa é feudo da Coroa; um homem das maçãs pergunta a Otto se a Coroa vai cobrar mais que os Eurus; Dante só escuta",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 2,
+      "domain": "dom_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Na ponte da Estrada do Sul, o cobrador dos Goldhart largou a cabine e voltou ao Monte, mandando o filho entregar a chave e o livro velho da portagem: 'a ponte é do visconde, até o Barão dizer outra coisa'; a primeira portagem em nome da Coroa rende 4 cobres (2 carroças de fora a 2 cobres), escrita por Bastien",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 4,
+      "domain": "dom_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "situation": "Meio da manhã do dia 43, ponte da Estrada do Sul: o cobrador dos Goldhart largou a cabine e mandou o filho (uns 10 anos) entregar a chave e o livro velho da portagem, dizendo que a ponte é do visconde 'até o Barão dizer outra coisa'; a primeira portagem em nome da Coroa rendeu 4 cobres (2 carroças a 2 cobres), escrita por Bastien no livro velho; o menino espera no degrau. Antes, Bastien escreveu à Guilda em Wishiru pedindo balcão em Vila Alva (correio do meio-dia, 4 dias); na vila, a rua chama Dante de 'o da estrela azul', sabe do selo da Coroa pela cozinha do Solar e pergunta se a Coroa vai cobrar mais que os Eurus."
+  },
+  "menu": {
+    "options": [
+      "Pagar ao menino um dia de trabalho e mandar o pai voltar à cabine, cobrando em nome da casa",
+      "Deixar o menino na ponte como ajudante de Bastien na portagem",
+      "Voltar ao Solar e contar a Edric que o cobrador dos Goldhart largou a ponte",
+      "Procurar Clara com o livro velho da ponte antes de a carta dela sair",
+      "Voltar à vila e responder ao homem das maçãs se a Coroa cobra mais que os Eurus"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Vila Alva · primavera de K450, dia 43 · manhã*\n\nA pena de Bastien arranha o papel antes de o sol passar do muro do Solar.\n\n— \"À Guilda de Aventureiros, filial de Wishiru\" — lê ele em voz alta, sem levantar os olhos. — \"A Casa Silverhawk, feudo da Coroa, pede um balcão em Vila Alva, na Estrada do Sul. A estrada está limpa. Os mercadores vão precisar de escolta.\" — Sopra a tinta. — Está bom, senhor herdeiro?\n\nDante assente. Bastien dobra a carta em três e pinga a cera. O cavalariço sai com ela para o correio do meio-dia.\n\nNo pátio, Mila e Otto fecham a semana de treino antes de sair. O recuo dela ainda escapa no pé de trás, e o vento dele já não levanta poeira fora do círculo.\n\n`🎲 Treino da semana: Mila, barreira 1d20 = 1 vs CD 10 (não avança) · Otto, vento 1d20 = 3 +1 = 4 vs CD 10 (o relógio sobe)`\n\n---\n\nNa rua da capela, o cheiro é de pão e de esterco molhado. Dante desce a pé, com Otto à esquerda e Mila meio passo atrás.\n\nA primeira a reparar é a padeira, de braços brancos de farinha até o cotovelo. Olha o casaco branco, os botões de prata, e grita para dentro da porta, sem baixar a voz:\n\n— Menina! O da estrela azul! Tira o pão bom da frente!\n\nDuas crianças largam o aro de barril e vêm atrás, a três passos, rindo. Uma delas aponta a mão de Dante e cochicha para a outra:\n\n— É dessa que sai a espada.\n\n— Não sai nada, ele não está bravo.\n\nMila conta sem virar o rosto.\n\n— Dois da guarda na porta da vila. Um homem de faca no cinto na banca de couro. Nenhum arco.\n\nNa fonte da praça, três mulheres enchem os baldes devagar demais. A mais velha fala para as outras, mas alto o bastante para a rua:\n\n— A cozinheira do Solar contou ontem. A casa não é mais dos Eurus. É da Coroa, com assento lá em Ars.\n\n— E o que muda para a gente?\n\n— Muda que agora o cobrador vem de mais longe.\n\nUm homem com uma carroça de maçãs puxa a mula para o lado para dar passagem e tira o chapéu para Dante. Depois olha para Otto, que é quem está mais perto e tem cara de quem responde.\n\n— Moço. É verdade que o mago da lama foi enforcado na ponte?\n\n— É — diz Otto, baixo e rápido.\n\n— Então a estrada está limpa mesmo. — O homem gira o chapéu na mão. — Minha irmã mora no Vau. Ela pergunta se a Coroa vai cobrar mais que os Eurus cobravam.\n\nOtto não responde. Olha para Dante.\n\n`⚙️ Sentimento de Vila Alva: aprovação 57, devoção 52; a rua conhece a casa pelo enforcamento e pela estrada limpa, e o selo novo pelas histórias da cozinha`\n\nDante só escuta. O homem espera um momento, recoloca o chapéu e puxa a mula de volta para o meio da rua.\n\n---\n\n*Ponte da Estrada do Sul · meio da manhã*\n\n`🔮 O cobrador dos Goldhart está na cabine? (provável) d100 = 72 → NÃO, mas…`\n\nA cabine da portagem está fechada. No batente da porta, o cervo dourado dos Goldhart, pintado em tinta já descascada. Ao lado, uma tábua com a tarifa a carvão: *carroça de fora, 2 cobres*.\n\nSentado no degrau, um menino de uns dez anos segura uma chave grande demais para a mão dele e um livro amarrado com barbante.\n\nLevanta quando vê o casaco branco. Engole em seco.\n\n— O senhor é o do Solar? — Estende a chave e o livro com as duas mãos. — Meu pai mandou entregar. Disse que agora a ponte é do visconde, até o Barão dizer outra coisa.\n\nBastien pega o livro antes de Dante, por reflexo de escrivão, e já está desamarrando o barbante.\n\n— E o seu pai? — pergunta.\n\n— Foi para casa, no Monte. — O menino olha para os próprios pés. — Ele disse que não ia cobrar com o cervo na porta em nome de outra casa.\n\n`🎲 Tarifa 1d3 = 2 cobres por carroça de fora · carroças de fora até o meio da manhã 1d6 = 2`\n\nA primeira carroça chega do Sul com o sol já alto: lã crua sob oleado e um mercador de chapéu de feltro que conta as moedas antes de parar. Paga sem discutir. A segunda é de uma família com galinhas em gaiolas, e o pai paga com a cara de quem achou barato.\n\nQuatro cobres. Bastien escreve no livro velho, na primeira folha limpa depois da letra dos Goldhart: *dia 43, primavera de K450, em nome da Coroa, Casa Silverhawk. Duas carroças, quatro cobres.*\n\n`⚙️ Primeira portagem: 4 cobres ao tesouro do feudo`\n\nEle vira o livro para Dante, como virou para Edric de manhã.\n\nO menino continua no degrau, com a chave de volta no colo, porque ninguém disse que ele podia ir embora.\n\n1. Pagar ao menino um dia de trabalho e mandar o pai voltar à cabine, cobrando em nome da casa\n2. Deixar o menino na ponte como ajudante de Bastien na portagem\n3. Voltar ao Solar e contar a Edric que o cobrador dos Goldhart largou a ponte\n4. Procurar Clara com o livro velho da ponte antes de a carta dela sair\n5. Voltar à vila e responder ao homem das maçãs se a Coroa cobra mais que os Eurus\n6. Outra ação (descreva)\n\nOOC: a carta à Guilda sai pelo correio do meio-dia e leva 4 dias até Wishiru.\n\n📍 Ponte da Estrada do Sul · dia 43, meio da manhã · carta à Guilda a caminho de Wishiru\n",
+  "revision_after": 230,
+  "clock_after": {
+    "absolute_day": 162042,
+    "minute": 660,
+    "label": "K450 Primavera 43, 11:00"
+  },
+  "assigned": {
+    "events": [
+      "E000305",
+      "E000306",
+      "E000307"
+    ],
+    "knowledge": [
+      "K1712",
+      "K1713",
+      "K1714",
+      "K1715",
+      "K1716",
+      "K1717",
+      "K1718",
+      "K1719",
+      "K1720",
+      "K1721"
+    ],
+    "facts": [
+      "F0111"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T02:06:03+00:00",
+  "seal": "e7acd8a92c7ccb57c66d3e1191e878e15cd7d31d0565d2337642e7d115fb7fc9"
+}

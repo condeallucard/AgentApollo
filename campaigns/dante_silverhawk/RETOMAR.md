@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Menu do T000233 (dia 43, gabinete): portagem, Clara e a linha da ponte, balcão da Guilda, Bosque, vila. Pendente: engine train semanal de Mila (barreira) e Otto (vento); iniciativas do ancião e do castelão
-- **Escrito em:** 2026-10-28 01:35 UTC
+- **Próximo passo:** Menu do T000234 (ponte, dia 43 meio da manhã): menino do cobrador Goldhart, Edric, Clara e o livro velho, resposta ao homem das maçãs. Carta à Guilda chega a Wishiru no dia 47
+- **Escrito em:** 2026-10-28 02:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

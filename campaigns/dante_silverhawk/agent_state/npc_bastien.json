@@ -10,7 +10,7 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber de que casa é a portagem da ponte",
+    "Fechar o livro da portagem sem furo",
     "Uma tranca por dentro"
   ],
   "mood": "cansado, exato",
@@ -18,14 +18,14 @@
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000233",
-    "decision": "Abre o livro do feudo e aponta que a portagem da ponte bate com o que a vila diz ser dos Goldhart, e que não há balcão da Guilda",
+    "turn": "T000234",
+    "decision": "Escreve a carta à Guilda e registra a primeira portagem no livro velho dos Goldhart, em nome da Coroa e da Casa Silverhawk",
     "uses_knowledge": [
-      "K1619",
-      "K1669"
+      "K1703",
+      "K1707"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000233",
+  "last_appearance_turn": "T000234",
   "static_decisions": 0
 }

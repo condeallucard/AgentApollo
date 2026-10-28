@@ -1931,6 +1931,19 @@
         "day": 162042,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0111",
+      "statement": "O cobrador que os Goldhart mantinham na ponte ainda está na cabine da portagem nesta manhã? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000234",
+        "day": 162042,
+        "by": "oracle"
+      }
     }
   ]
 }

@@ -7551,6 +7551,99 @@
         "day": 162042,
         "turn": "T000233"
       }
+    },
+    {
+      "belief": "Bastien escreve à Guilda de Aventureiros, filial de Wishiru, pedindo um balcão em Vila Alva na Estrada do Sul; a carta sai pelo correio do meio-dia",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1712",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
+    },
+    {
+      "belief": "Em Vila Alva, a rua chama Dante de 'o da estrela azul'; as mulheres da fonte sabem pela cozinha do Solar que a casa é feudo da Coroa; um homem das maçãs pergunta a Otto se a Coroa vai cobrar mais que os Eurus; Dante só escuta",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000306",
+      "confidence": "high",
+      "id": "K1714",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
+    },
+    {
+      "belief": "Na ponte da Estrada do Sul, o cobrador dos Goldhart largou a cabine e voltou ao Monte, mandando o filho entregar a chave e o livro velho da portagem: 'a ponte é do visconde, até o Barão dizer outra coisa'; a primeira portagem em nome da Coroa rende 4 cobres (2 carroças de fora a 2 cobres), escrita por Bastien",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000307",
+      "confidence": "high",
+      "id": "K1717",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
+    },
+    {
+      "belief": "O cobrador dos Goldhart largou a cabine da ponte e voltou ao Monte; mandou o filho entregar chave e livro, dizendo que a ponte é do visconde até o Barão dizer outra coisa",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1719",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
+    },
+    {
+      "belief": "A tarifa velha da ponte é 2 cobres por carroça de fora",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1720",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
     }
   ]
 }

@@ -653,6 +653,62 @@
         "day": 162042,
         "turn": "T000233"
       }
+    },
+    {
+      "belief": "Bastien escreve à Guilda de Aventureiros, filial de Wishiru, pedindo um balcão em Vila Alva na Estrada do Sul; a carta sai pelo correio do meio-dia",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1713",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
+    },
+    {
+      "belief": "Na ponte da Estrada do Sul, o cobrador dos Goldhart largou a cabine e voltou ao Monte, mandando o filho entregar a chave e o livro velho da portagem: 'a ponte é do visconde, até o Barão dizer outra coisa'; a primeira portagem em nome da Coroa rende 4 cobres (2 carroças de fora a 2 cobres), escrita por Bastien",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000307",
+      "confidence": "high",
+      "id": "K1718",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
+    },
+    {
+      "belief": "O cobrador dos Goldhart largou a ponte e entregou o livro velho da portagem pelo filho",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1721",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000234"
+      }
     }
   ]
 }

@@ -5720,6 +5720,70 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "Bastien escreve à Guilda de Aventureiros, filial de Wishiru, pedindo um balcão em Vila Alva na Estrada do Sul; a carta sai pelo correio do meio-dia",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "domain": "dom_vila_alva",
+      "id": "E000305",
+      "turn": "T000234",
+      "day": 162042,
+      "minute": 660,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "Em Vila Alva, a rua chama Dante de 'o da estrela azul'; as mulheres da fonte sabem pela cozinha do Solar que a casa é feudo da Coroa; um homem das maçãs pergunta a Otto se a Coroa vai cobrar mais que os Eurus; Dante só escuta",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 2,
+      "domain": "dom_vila_alva",
+      "id": "E000306",
+      "turn": "T000234",
+      "day": 162042,
+      "minute": 660,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ponte da Estrada do Sul, o cobrador dos Goldhart largou a cabine e voltou ao Monte, mandando o filho entregar a chave e o livro velho da portagem: 'a ponte é do visconde, até o Barão dizer outra coisa'; a primeira portagem em nome da Coroa rende 4 cobres (2 carroças de fora a 2 cobres), escrita por Bastien",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 4,
+      "domain": "dom_vila_alva",
+      "id": "E000307",
+      "turn": "T000234",
+      "day": 162042,
+      "minute": 660,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
     }
   ]
 }
