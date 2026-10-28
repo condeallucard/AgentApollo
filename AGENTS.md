@@ -114,6 +114,7 @@ python3 -m engine roll     2d8+3          # dado do sistema
 python3 -m engine oracle   <c> --likelihood provavel --question "há…?" --why "…"
 python3 -m engine time advance <c> --days 3   # tick determinístico do mundo
 python3 -m engine knows    <c> <holder>   # o que alguém sabe
+python3 -m engine rules    [<assunto>]    # onde está a regra (ou CÓDIGO, arq#chave); sem nada: o índice
 python3 -m engine domain   <c> <domínio> [--season --turn <T>]  # PIB e alertas; --season fecha a estação (SM §30)
 python3 -m engine fame     <c>            # fama por região (SM §28)
 python3 -m engine validate <c>            # auditoria completa

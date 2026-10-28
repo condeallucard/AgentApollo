@@ -36,6 +36,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `narration.py` | `narration`: auditoria não bloqueante da narrativa (menu, rolagens, ids, agência, registro, recapitulação, Terra, consequência, 1ª aparição) — rubrica humana em `gm/narration_review.md`; `--depth`: a régua das duas mesas a cada leva de Dev (NPC que cita K e muda o que quer, oráculo por turno, eventos sem o PC e o maior intervalo sem eles, sequência parada; `docs/research/profundidade_gm_llm/relatorio.md`) |
 | `memory.py` | recap, sessões, cursores de retomada (um `RETOMAR.md` por mesa; o `retomar` avisa ⚠️ quando o último turno da mesa foi aplicado depois do cursor) |
 | `canon.py` | índice e lint do cânone (fonte e confiança obrigatórias) |
+| `lookup.py` | o caminho do GM (`docs/research/caminho_do_gm.md`): `rules` mostra o bloco por `arquivo#chave` ou `arquivo §N`, diz onde um CÓDIGO é explicado e busca por assunto (índice `rules/index.json` primeiro; sem alvo, o índice inteiro); `find` acha no estado, pelo nome ou id, eventos, fatos, quem sabe e a memória; todo ❌ da CLI ganha `📚 <doc>` quando um doc explica o código e a mensagem não aponta regra; `POINTER_BROKEN` no `validate` (DNA e `gm/*.md` da mesa) e o teste de ponteiros usam o mesmo resolvedor |
 | `newcamp.py` | campanha nova a partir de `campaigns/_template` + preset |
 | `rules.py` | regras genéricas lidas das tabelas (modificador, graus, escala, preço, fauna, conteúdo) |
 | `calendar.py` | calendário de estações fixas e dia absoluto |
@@ -126,6 +127,7 @@ Um universo novo precisa fornecer, em `universes/<u>/`:
 
 - `universe.json`: `attributes`, `attribute_aliases`, `ranks`,
   `guild_ranks`, `max_reincarnated_per_campaign`, `presets`; opcional `turn_size_cap.{default, creation}`.
+- opcional `rules/index.json`: `situations[].{when, see}` (palavras do GM → ponteiros; só o `engine rules` lê).
 - `rules/attributes.json`: `modifier.base`, `modifier.divisor`,
   `derived.carry_capacity_kg.kg_per_point`, `derived.hp_max.rank_floor`,
   `scale_bands`, `task_bands.{casual_if_gap_at_least, social, threat}`,

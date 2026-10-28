@@ -22,6 +22,7 @@ essa pasta, nunca o `%TEMP%` inteiro.
 |---|---|---|
 | Persistência, save/load, reinício | `test_persistence.py` | estado sobrevive a fechar/reabrir; recap vem do disco; JSON canônico; sessão abre/fecha só com resumo; um `RETOMAR.md` por mesa |
 | Atomicidade | `test_persistence.py` | turno recusado não grava nada; idempotência; `STALE_REVISION`; `TURN_ID`; descarte |
+| Caminho do GM | `test_lookup.py` | todo ponteiro que o GM lê resolve (regras, mensagens do engine, `hosts/`), o quebrado reprova; `engine rules` por bloco, seção, código e assunto (os casos sem rota da auditoria); ❌ com o 📚 do doc que explica, sem 📚 quando a mensagem já aponta ou nenhum doc explica; `engine find` pelo nome; `POINTER_BROKEN` no DNA da mesa |
 | Montador de turno | `test_turn_builder.py` | `turn add`: lote bom passa no `apply`; lote com erro não grava nada e diz a linha; cada recusa medida na klein_caelwyn sai no pedaço; `perceived`, ator, local e PV de ficha nova preenchidos; a ordem das linhas não muda o turno; JSON à mão vira pendente, não bloqueio; CLI por argumento e por entrada |
 | Consequências após reiniciar | `test_persistence.py`, `test_world_tick.py` | promessas, fatos, crônica, relógios e iniciativa continuam após reabrir |
 | Regras × JSON | `test_rules.py` | modificador, bônus/custo por rank, CDs, graus, escala, rank de quest, preço sem o PC, romance, procedência do `check`, oráculo vira fato |
