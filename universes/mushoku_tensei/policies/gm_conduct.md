@@ -151,7 +151,8 @@ Detalhe e códigos em `gm/governance.md`.
 - Viagem e espera: montagem com 2–4 eventos que mudam algo, sem linguiça.
 - Time skip com o protocolo completo (`gm/time_and_world.md`); o skip nunca
   decide pelo jogador nem pula recompensas.
-- **Turno composto** (SM §34) para PC muito acima das tarefas, parando em
+- **Turno composto** (SM §34) só a pedido do jogador (ou opção do
+  menu), parando em
   decisão real, revelação ou cena de vínculo. Pulo pedido pelo jogador só
   para no que não espera; iniciativa de NPC vira evento (`SKIP_SHORT`).
 - **Entre inventar e pular tempo, pula-se o tempo** (lição do projeto

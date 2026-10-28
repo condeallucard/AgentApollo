@@ -32,8 +32,8 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      o silêncio (canto pleno, 1 rodada); `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
      grava a mana e diz na 📐 o tamanho a narrar
    - dano/outros dados: `engine roll <expr> … --turn T…`
-   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); PC muito acima das
-     tarefas: **turno composto** (3–5 ações, para em decisão real)
+   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); o jogador pediu 3–5
+     ações: **turno composto** (`gm_conduct.md` §7)
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`);
      mistério = fio com verdade e quadro, oráculo com `--thread --serves R<n>|Q<n>`, `intent.thread` na cena;

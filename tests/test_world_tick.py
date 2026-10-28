@@ -381,6 +381,20 @@ class TickTest(SandboxCase):
         self.assertNotIn("nada", kinds(away=True))
         self.assertEqual(initiative_move(self.reopen(), "npc_davi"), initiative_move(self.reopen(), "npc_davi"))  # fixo
 
+    def test_plan_of_a_closed_goal_moves_nobody(self):
+        """Achado do Grok Bot (dante T000228, correção do autor no t272): a história cumpriu o G2 do Edric e o plano dele
+        seguia com passos pendentes; objetivo fechado leva o plano junto (agents/npc.md). E o passo atual do formato
+        (pending + current_step, docs/state_format.md) é o passo do 🫂 e do lance: o engine só lia 'active'."""
+        from engine.world import has_own_reason, npc_wants
+
+        steps = [{"text": "Ir a Wishiru", "status": "done"}, {"text": "Nomear o herdeiro", "status": "pending"}]
+        live = {"goals": [{"id": "G2", "text": "Herdeiro", "status": "active"}], "plan": {"goal": "G2", "steps": steps}}
+        self.assertEqual(npc_wants(live), (["Herdeiro"], "Nomear o herdeiro"))
+        closed = {"goals": [{"id": "G2", "text": "Herdeiro", "status": "done"}],
+                  "plan": {"goal": "G2", "steps": [{"text": "Nomear o herdeiro", "status": "active"}]}}
+        self.assertEqual(npc_wants(closed), ([], None))
+        self.assertFalse(has_own_reason(closed))
+
     def test_offstage_initiative_needs_a_motive_and_warns_without_a_vector(self):
         """Decisões do autor (2026-10-22): iniciativa fora de cena sem motivo do estado do NPC é recusada (NPC_NO_MOTIVE;
         histórico: 50 de 61 na klein, 0 de 21 no Grok); sem caminho para a notícia chegar ao PC, aviso (NPC_NO_VECTOR; 23 de

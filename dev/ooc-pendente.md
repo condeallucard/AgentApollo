@@ -1,12 +1,19 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 47
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 48
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em oito levas (40 a 47). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em nove levas (40 a 48). Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
+- NPC_WANTS_UNCHECKED (leva 48, a que mais vai aparecer): NPC com objetivo ou intenção só decide se o que ele quer foi
+  conferido com a história nos últimos 3 dias de jogo (rules/social.json#npc_in_scene.review_days). Ninguém da klein foi
+  conferido ainda, então a primeira decisão de cada um pede a conferência. O 🫂 do turn new marca 🔎 quem precisa, com
+  cada objetivo e há quantos dias ele moveu uma decisão. Para cada um que vai decidir: leia o knows dele, feche no mesmo
+  turno o que a história já cumpriu ou tornou impossível (op set agent_state/<npc> goals[id=G…].status done; intenção
+  nova em --agent-state) e ponha --checked na decisão (npc <id> "…" --checked). Exemplos medidos na klein: Thomas e Aurel
+  ainda têm "o conselho do dia 9" como intenção no dia 18. Quem só está na cena e não decide não custa nada.
 - ROLLS_UNSHOWN: turno de jogo com rolagem ou oráculo cuja linha 🎲/🔮 com o total não está na narração não sela. O
   turn add recusa o lote da narração e diz qual rolagem falta; ponha a linha no ponto da história.
 - event_amend vazio recusa (set event_amend '' não passa mais).
@@ -107,6 +114,13 @@ O QUE ENTROU (leva 47; achados do Grok):
   rank de cada um é fato; escala antes; d20 + bônus do rank com roll --turn).
 - Marco nunca dá como técnica nova o que a obra de origem já faz (o que o Gojo faz no cânone é da herança e sobe por
   estágio): progression.json#milestones.origin_work.
+
+O QUE ENTROU (leva 48; achados do Grok):
+- Turno composto só a pedido: o jogador manda 3–5 ações ou escolhe uma opção do menu que as junta (você pode oferecer
+  uma assim). Nunca componha por conta própria só porque o Klein está acima das tarefas.
+- Objetivo de NPC que a história cumpriu ou tornou impossível fecha no mesmo turno (status done) e leva o plano junto;
+  o 🫂 e o lance de iniciativa param de citá-lo. O passo pending do plano agora aparece no 🫂 (o do Gerhardt, por
+  exemplo: "Apresentá-lo ao camareiro-mor nesta estação"); confira se ainda vale.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

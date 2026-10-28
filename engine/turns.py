@@ -128,7 +128,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
-  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH…
+  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
@@ -175,6 +175,7 @@ def piece_parser() -> argparse.ArgumentParser:
         n.add_argument(flag)
     n.add_argument("--initiative", action="store_true")
     n.add_argument("--consent", action="store_true")
+    n.add_argument("--checked", action="store_true")
     k = sub.add_parser("know", add_help=False)
     k.add_argument("holder")
     k.add_argument("belief")
@@ -363,6 +364,8 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
         d["keeps"] = a.keeps
     if a.consent:
         d["consent"] = True
+    if a.checked:
+        d["checked"] = True
     if a.fulfills:
         d["fulfills"] = a.fulfills
     if a.agent_state:
