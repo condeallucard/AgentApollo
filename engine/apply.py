@@ -29,7 +29,8 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
 from .world import (bond_with_pc, compute_tick, contest_issue, deliver_rumor, forgotten_offstage, initiative_move, motive_refs,
-                    next_initiative_day, recovery_due, rested, rumor_reach, scheduled_tick, theme_carriers, unrecorded_ties)
+                    next_initiative_day, recovery_due, rested, review_line, rumor_reach, scheduled_tick, theme_carriers,
+                    unrecorded_ties, wants_review)
 
 DEFAULT_SCENE = {"location": None, "time_label": None, "present": [], "situation": "", "recent": [],
                  "last_image": None, "pending_menu": None, "pending_question": None, "updated_turn": None}
@@ -1348,6 +1349,15 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         rel = f"agent_state/{npc}.json"
         state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
                                    "next_initiative": None, "last_decision": None, "reflections": []})
+        review = wants_review(c, npc, state, end_abs)
+        if review and not d.get("checked"):
+            rep.error("NPC_WANTS_UNCHECKED", f"{where}: o que {npc} quer não foi conferido com a história ({review_line(review, end_abs)}). "
+                                             f"Antes de usar, confira com o que ele viveu (knows {npc}): feche o que a história "
+                                             f"cumpriu ou tornou impossível (op set "
+                                             f"agent_state/{npc} goals[id=G…].status done; intenção nova em --agent-state) e marque "
+                                             f"--checked na decisão (rules/social.json#npc_in_scene.review_days)")
+        if d.get("checked"):
+            state["wants_checked"] = end_abs
         if isinstance(d.get("agent_state"), dict):
             upd = dict(d["agent_state"])
             if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta (achado do Grok Bot, dante T000016)

@@ -10,8 +10,6 @@ e — sobretudo — **só o conhecimento** dele.
 4. o que ele **percebe** agora: eventos deste turno em que é testemunha,
    quem está presente, o que é visível.
 
-Com subagentes, entregue exatamente isso ao subagente (`gm/knowledge.md`).
-
 ## Faz
 - Reage ao que percebeu, coerente com quem é (voz, desejo, ferida).
 - Puxa os próprios assuntos (`profile.topics`), o ofício e a intenção que tem
@@ -21,6 +19,7 @@ Com subagentes, entregue exatamente isso ao subagente (`gm/knowledge.md`).
   mente (registre a mentira como `told` com `accurate: false` para quem a
   ouviu), toma iniciativa. Ordem do PC que ele aceita vira objetivo
   (`goals`; o prazo, `schedule`), não intenção, que a próxima decisão troca.
+  Objetivo que a história cumpriu ou matou fecha no turno (`status` `done`).
 - Fora de cena (iniciativa vencida): escolhe o próximo passo do plano; o
   GM resolve (oráculo/regras) e registra eventos com testemunhas reais.
 - Romance com vontade própria: interesse conquistado, nunca automático;

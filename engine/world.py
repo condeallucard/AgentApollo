@@ -124,17 +124,60 @@ def bond_npcs(c: Campaign) -> set[str]:
     return {n for n in who if n and n != pc and (bond_with_pc(c, n) or 0) >= least}
 
 
+def live_plan(state: dict) -> dict:
+    """O plano do NPC enquanto o objetivo dele está ativo: objetivo fechado leva o plano junto (achado do Grok Bot, dante
+    T000228: o G2 cumprido do Edric seguia com passos pendentes)."""
+    plan = state.get("plan") or {}
+    closed = any(isinstance(g, dict) and g.get("id") == plan.get("goal") and g.get("status", "active") != "active"
+                 for g in state.get("goals") or [])
+    return {} if closed else plan
+
+
 def has_own_reason(state: dict) -> bool:
     """O NPC tem motivo ativo para agir: intenção, objetivo ativo ou plano (agent_state)."""
     goals = any(isinstance(g, dict) and g.get("status", "active") == "active" for g in state.get("goals") or [])
-    return bool(state.get("intentions") or goals or state.get("plan"))
+    return bool(state.get("intentions") or goals or live_plan(state))
 
 
 def npc_wants(state: dict) -> tuple[list[str], str | None]:
-    """O que o NPC quer (intenções; sem elas, o objetivo ativo) e o passo ativo do plano."""
+    """O que o NPC quer (intenções; sem elas, o objetivo ativo) e o passo atual do plano: o 'active' ou o 1º 'pending'
+    (docs/state_format.md)."""
     wants = list(state.get("intentions") or [])[:2] or [g.get("text") for g in state.get("goals") or [] if g.get("status") == "active"][:1]
-    step = next((s.get("text") for s in (state.get("plan") or {}).get("steps") or [] if s.get("status") == "active"), None)
+    steps = live_plan(state).get("steps") or []
+    step = next((s.get("text") for k in ("active", "pending") for s in steps if s.get("status") == k), None)
     return wants, step
+
+
+def wants_review(c: Campaign, npc: str, state: dict, today: int) -> dict | None:
+    """O que o NPC quer (objetivos ativos e intenções) sem conferência com a história há review_days dias ou nunca: cada
+    objetivo com o dia em que moveu uma decisão por último (rules/social.json#npc_in_scene; decisão do autor, 2026-10-28;
+    achado do Grok Bot, dante T000228: o Edric agiu pelo G2 que a história cumprira 20 dias antes)."""
+    days = int((c.universe.rules("social").get("npc_in_scene") or {}).get("review_days") or 0)
+    since = state.get("wants_checked")
+    goals = [g for g in state.get("goals") or [] if isinstance(g, dict) and g.get("status", "active") == "active"]
+    if not days or not (goals or state.get("intentions")) or (since is not None and today - int(since) < days):
+        return None
+    # a idade de cada objetivo é a última decisão dele que o citou em motive: a ordem velha aparece velha
+    moved: dict[str, int] = {}
+    for t in (c.load(rel) for rel in c.listdir("turns")):
+        day = (t.get("clock_after") or {}).get("absolute_day")
+        if t.get("status") == "applied" and day is not None:
+            for d in t.get("npc_decisions") or []:
+                if d.get("npc") == npc:
+                    moved.update({str(m): int(day) for m in d.get("motive") or []})
+                    moved["_last"] = int(day)
+    return {"since": since, "goals": [(g.get("id"), g.get("text") or "", moved.get(str(g.get("id")))) for g in goals],
+            "intentions": len(state.get("intentions") or []), "last": moved.get("_last")}
+
+
+def review_line(review: dict, today: int) -> str:
+    """A conferência pendente numa linha, com a idade de cada coisa que ele quer (o 🫂 e o NPC_WANTS_UNCHECKED)."""
+    ago = lambda day: ("nunca" if day is None else "hoje" if today - day <= 0  # noqa: E731
+                       else f"há {today - day} dia{'s' if today - day > 1 else ''}")
+    parts = [f"{gid} {text[:70]}{'…' if len(text) > 70 else ''} (moveu decisão: {ago(day)})" for gid, text, day in review["goals"]]
+    if review["intentions"]:
+        parts.append(f"intenções da última decisão ({ago(review['last'])})")
+    return f"conferido {ago(review['since'])}: " + "; ".join(parts)
 
 
 def forgotten_offstage(c: Campaign) -> str | None:
@@ -200,7 +243,7 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     evento do ledger (E…), facção dele, NPC ligado e o PC se há vínculo; o K vai em --uses (rules/social.json#npc_initiative)."""
     st = c.load(f"agent_state/{npc}.json", {})
     refs = {g.get("id") for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id")}
-    refs |= {f"i{k}" for k in range(1, len(st.get("intentions") or []) + 1)} | ({"plano"} if st.get("plan") else set())
+    refs |= {f"i{k}" for k in range(1, len(st.get("intentions") or []) + 1)} | ({"plano"} if live_plan(st) else set())
     linked = linked_npcs(c, npc)
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
@@ -281,7 +324,7 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     goal = min(goals, key=lambda g: (cited.get(g["id"], ""), -int(g.get("priority") or 0)), default=None)
     ref = want = None
     if step:
-        ref, want = (st.get("plan") or {}).get("goal") or "plano", step
+        ref, want = live_plan(st).get("goal") or "plano", step
     elif goal:
         ref, want = goal["id"], goal.get("text")
     elif st.get("intentions"):
@@ -365,7 +408,7 @@ def initiative_pick(c: Campaign, pairs: list[tuple[str, bool]], since: int | Non
 
     def rank(npc: str) -> tuple:
         st = c.load(f"agent_state/{npc}.json", {})
-        return (not (npc in deadline or st.get("plan")), (st.get("last_decision") or {}).get("turn") or "", npc)
+        return (not (npc in deadline or live_plan(st)), (st.get("last_decision") or {}).get("turn") or "", npc)
     queue = sorted((n for n, here in pairs if not here and n not in overdue), key=rank)
     keep = set(queue[:cap] if cap else queue)
     return [p for p in pairs if p[1] or p[0] in overdue or p[0] in keep], len(queue) - len(keep)

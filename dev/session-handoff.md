@@ -505,6 +505,14 @@
    `rpg-npc-act`, `ROLLS_AT_END`, `set location` recusado. Recado em `dev/recado-grok-pendente.md` (o da 46 foi aplicado
    em `d7b6066`); OOC das levas 40–47 em `dev/ooc-pendente.md` (klein no T000226). Limite visto e deixado: domínio criado
    no meio da estação fecha primeiro a estação corrente.
+48. **2026-10-28 (feito, no `main`): leva 48, o t287 do Grok e o t272 do autor** (`origin/mestre-grokbot` até `149d267`;
+   registro em `dev/achados_feitos.md`; simulação `dev/playtest/leva48_sim.py`). Turno composto só a pedido (o GM pode
+   oferecer no menu, decisão do autor). Objetivo cumprido fecha e leva o plano (`live_plan`; passo `pending` vale). O autor
+   pediu garantia de que o GM confere a história antes de usar o que o NPC quer: `NPC_WANTS_UNCHECKED` a cada 3 dias de jogo
+   (`review_days`), `--checked`, 🔎 no 🫂 com a idade de cada objetivo. **Recusa nova**: no OOC (topo) e no recado.
+   Recado em `dev/recado-grok-pendente.md` (o da 47 foi aplicado em `7e84869`); OOC das levas 40–48 em
+   `dev/ooc-pendente.md`. Em paralelo, a sessão "Caminho do GM até regras e arquivos" (worktree `caminho-do-gm`, pedido do
+   autor): auditoria de onde os GMs se perdem; junta no `main` só com o OK dele.
 
 ## 1. Estado
 

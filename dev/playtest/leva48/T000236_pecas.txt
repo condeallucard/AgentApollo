@@ -1,0 +1,13 @@
+set intent.type social
+set intent.summary "Dante fica no Solar com a casa enquanto Edric vai ao Monte Goldhart"
+set resolution "Sem dado: ninguém resiste. Edric aceita, deixa a casa a cargo do herdeiro até voltar e chama a casa inteira ao jantar da véspera"
+event social "No gabinete, Dante diz a Edric que fica no Solar; Edric deixa a casa a cargo do herdeiro até voltar do Monte Goldhart, escreve a ordem a Bastien e chama a casa inteira ao jantar da véspera" --actors pc_dante,npc_edric --witnesses npc_aden --location loc_solar_silverhawk --importance 4
+op set agent_state/npc_edric plan null --by world --reason "o plano era do G2, que a história cumpriu no dia 19 (conferência do T000236)"
+npc npc_edric "Aceita que Dante fique, deixa a casa a cargo dele até voltar, escreve a ordem a Bastien e chama a casa inteira ao jantar da véspera" --uses K1725,K1726 --perceived @0 --motive G1 --checked --agent-state '{"mood": "satisfeito", "intentions": ["Partir ao Monte Goldhart na alvorada do dia 44 e falar com o Barão sobre a ponte e o casamento", "A casa inteira à mesa no jantar da véspera"]}'
+set time.advance_minutes 20
+set scene.time_label "meio-dia do dia 43, gabinete do visconde"
+set scene.situation "Meio-dia do dia 43: Dante fica no Solar; Edric parte ao Monte Goldhart na alvorada do dia 44, deixa a casa a cargo do herdeiro e quer a casa inteira à mesa no jantar da véspera. No pátio, Otto, Mila e Hugo voltam ao treino da tarde"
+set memory.episodic "Dia 43, meio-dia: Dante fica no Solar enquanto Edric vai ao Monte Goldhart; Edric deixa a casa a cargo do herdeiro até voltar e chama a casa ao jantar da véspera."
+set mentions '["pc_dante", "npc_edric", "npc_aden", "npc_bastien", "npc_otto", "npc_mila", "npc_hugo", "loc_solar_silverhawk", "loc_monte_goldhart"]'
+menu "Passar a tarde de uma vez: ver o treino de Otto, Mila e Hugo no pátio, sentar com Bastien no livro do feudo e descer para o jantar da casa" "Descer ao pátio e entrar no treino ao lado de Hugo, com a espada de Reishi na mão" "Procurar Clara e contar que Edric parte amanhã cedo para o Monte Goldhart" "Ficar no gabinete e perguntar a Edric o que ele vai dizer ao Barão sobre a ponte" "Subir ao quarto e treinar sozinho até o jantar"
+set narrative --from "{DIR}/T000236_narrativa.md"

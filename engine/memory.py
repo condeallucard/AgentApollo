@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import anomaly_reaction_due, initiative_due, initiative_move, initiative_pick, npc_wants
+from .world import anomaly_reaction_due, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, wants_review
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -103,6 +103,9 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
                 f"{st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
                 + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
+        review = wants_review(c, cid, st, c.today())
+        if review:  # a decisão dele recusa sem --checked (NPC_WANTS_UNCHECKED): a conferência vem antes de usar
+            line += f"\n      🔎 confira com a história (knows) antes de decidir, e --checked: {review_line(review, c.today())}"
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
             line += f"\n      voz: {ch['profile']['voice']}"
         own = [i for i in mem if i.get("event") not in together]

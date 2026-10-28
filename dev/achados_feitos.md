@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-28 · Grok Bot, o aberto do t287 e a correção do autor no t272, que estava só no DNA da dante (`origin/mestre-grokbot`
+  até `149d267`) · **leva 48** (simulação `dev/playtest/leva48_sim.py`). Decisões do autor pelo pop-up.
+  - **Turno composto só a pedido** (`combat.json#composite_turn.asked_by`, `gm_conduct.md` §7, `rpg-turn`): o jogador manda
+    3–5 ações ou escolhe a opção de menu que as junta; o GM pode oferecê-la, nunca compõe sozinho. A frase do `rpg-turn` lia
+    como gatilho do mestre.
+  - **Objetivo cumprido fecha e leva o plano** (`agents/npc.md`; `engine/world.py#live_plan`): o plano do G2 cumprido do Edric
+    seguia contando como motivo; de carona, o passo `pending` do formato agora é passo (o engine só lia `active`; klein: o
+    Gerhardt ganha o dele no 🫂).
+  - **Conferência do que o NPC quer** (`social.json#npc_in_scene.review_days` = 3, `NPC_WANTS_UNCHECKED`, `npc … --checked`,
+    🔎 no 🫂): o autor achou a etiqueta de idade pouca e pediu garantia de que o GM confere a história antes de usar. Medido:
+    dante 6 de 14 NPCs com intenção de 17–19 dias; custo de 0,4–0,5 conferência por turno no histórico (3 dias). A simulação
+    trocou a lista de eventos da primeira versão pela idade de cada objetivo.
+
 - 2026-10-27 · Grok Bot, os sete Abertos da dante T000210–T000223 (`origin/mestre-grokbot` até `b44d6c9`) · **leva 47**
   (registro `docs/research/grokbot_dante_t210_t223.md`; simulação `dev/playtest/leva47_sim.py`). Decisões do autor pelo
   pop-up, todas as recomendadas; três detectores do Grok medidos e trocados.

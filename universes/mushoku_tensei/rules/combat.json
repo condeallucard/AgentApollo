@@ -124,6 +124,7 @@
   "flight": "Avançado sustentado curto; Santo+ contínuo; quem voa dita o alcance; voo é feitiço — interrompeu, caiu",
   "composite_turn": {
     "source": "SM §34 — turno composto",
+    "asked_by": "o jogador: manda 3–5 ações ou escolhe a opção de menu que as junta (o GM pode oferecê-la); o GM nunca compõe por conta própria (decisão do autor, 2026-10-28; achado do Grok Bot, dante T000235: o GM compôs sem pedido e o autor achou que a regra ficou ruim)",
     "allowed_when": "todas as sub-ações são de baixo risco relativo ao PC e nenhuma contém decisão em aberto",
     "stops_when": ["uma sub-ação revela informação que muda as outras", "surge decisão moral/estratégica real ou cena de vínculo", "a CD se aproxima do patamar real do PC"]
   },

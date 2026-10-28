@@ -177,14 +177,17 @@ class SandboxCase(unittest.TestCase):
     with_campaign = True
     copy_demo = False
     strict_rolls = False  # o fixture narra "Ação de teste." antes de rolar: só o teste do ROLLS_UNSHOWN liga a recusa
+    review_wants = False  # os NPCs do fixture decidem sem --checked: só o teste do NPC_WANTS_UNCHECKED liga a recusa
 
     def setUp(self) -> None:
         SANDBOXES.mkdir(exist_ok=True)
         self._tmp = tempfile.mkdtemp(prefix="rpg-test-", dir=SANDBOXES)
         self.root = Path(self._tmp)
         self._old_root = os.environ.get("RPG_ROOT")
-        if not self.strict_rolls:
-            patcher = mock.patch("engine.apply.unseen_rolls", return_value=[])
+        patches = ([] if self.strict_rolls else [("engine.apply.unseen_rolls", [])]) + \
+            ([] if self.review_wants else [("engine.apply.wants_review", None), ("engine.memory.wants_review", None)])
+        for target, value in patches:
+            patcher = mock.patch(target, return_value=value)
             patcher.start()
             self.addCleanup(patcher.stop)
         shutil.copytree(self._golden(), self.root, dirs_exist_ok=True)

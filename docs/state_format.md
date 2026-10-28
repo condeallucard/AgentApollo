@@ -488,6 +488,10 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
 ```
 
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
+O passo atual é o `active` ou o primeiro `pending`; objetivo que a história cumpriu fecha no turno
+(`goals[id=G…].status` `done`) e leva o plano junto (o 🫂 e o lance deixam de citá-lo).
+`wants_checked` é do engine: o dia em que o GM conferiu o que o NPC quer com a história (`npc … --checked`); sem ele ou
+com `rules/social.json#npc_in_scene.review_days` dias, a decisão do NPC recusa (`NPC_WANTS_UNCHECKED`) e o 🫂 o marca 🔎.
 O lance `avanco` da iniciativa cita o objetivo ativo parado há mais tempo (o último turno em que uma decisão do NPC o
 citou em `motive`; desempate: `priority`). Ordem do PC que o NPC aceita é objetivo,
 não intenção: a intenção é do momento e a próxima decisão a troca.

@@ -465,5 +465,34 @@ class NpcDecisionStateTest(SandboxCase):
         self.assertIn("REF", ctx.exception.report.codes())
 
 
+class WantsReviewTest(SandboxCase):
+    review_wants = True
+
+    def test_npc_decides_only_after_checking_what_it_wants_against_the_story(self):
+        """Decisão do autor (2026-10-28, pop-up: 'garantir que o GM confere a história antes de usar'; achado do Grok Bot,
+        dante T000228: o Edric agiu pelo G2 que a história cumprira 20 dias antes). O que o NPC quer sem conferência há
+        rules/social.json#npc_in_scene.review_days dias, ou nunca, recusa a decisão até o --checked; o 🫂 marca quem precisa,
+        com cada objetivo e há quanto tempo ele moveu uma decisão."""
+        from engine.memory import npc_lines
+
+        wed = {"type": "social", "summary": "Bruno casa a filha com o moleiro", "actors": ["npc_bruno"], "location": "loc_vila",
+               "witnesses": [], "importance": 6}
+        self.play(events=[wed], state_changes=[op("world", "append", "agent_state/npc_bruno.json", "goals",
+                                                  {"id": "G2", "text": "Casar a filha", "priority": 4, "status": "active"})])
+        lines = "\n".join(npc_lines(self.reopen()))
+        for part in ("🔎", "conferido nunca", "G2 Casar a filha (moveu decisão: nunca)"):
+            self.assertIn(part, lines)
+        dec = {"npc": "npc_bruno", "decision": "cobra o dote do moleiro", "uses_knowledge": [], "perceived": []}
+        self.assert_refused("NPC_WANTS_UNCHECKED", npc_decisions=[dec])
+        self.play(npc_decisions=[{"npc": "npc_carla", "decision": "varre a praça", "uses_knowledge": [], "perceived": []}])
+        self.play(npc_decisions=[dict(dec, checked=True)],  # o casamento cumpriu o G2: fecha no turno da conferência
+                  state_changes=[op("world", "set", "agent_state/npc_bruno.json", "goals[id=G2].status", "done")])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["wants_checked"], self.reopen().today())
+        self.assertNotIn("🔎", "\n".join(npc_lines(self.reopen())))
+        self.play(npc_decisions=[dec])  # conferido hoje: decide sem marcar de novo
+        self.play(time={"advance_minutes": 3 * 1440})
+        self.assert_refused("NPC_WANTS_UNCHECKED", npc_decisions=[dec])  # G1 ainda ativo, 3 dias depois
+
+
 if __name__ == "__main__":
     unittest.main()
