@@ -1,0 +1,144 @@
+{
+  "turn": "T000236",
+  "session": "S0005",
+  "base_revision": 231,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162042,
+    "minute": 750
+  },
+  "player_input": "Dizer a Edric que vou com ele e que seria bom levar Clara; isso nos tira da mira dos Goldhart, é ordem da Coroa, e retira a necessidade do casamento. Por mim tudo bem, só quero que deixem o Mestre Ivo lá, e que Clara fique se quiser; se não quiser, ela fica lá.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Edric decide pelo G1, conferido com a história (contrato selado no dia 19, F0092; prata dos Eurus, F0103).",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Mantém o contrato selado e não propõe desfazê-lo; leva Clara ao Monte; Ivo fica se Clara deixar",
+      "uses_knowledge": [
+        "K1622",
+        "K1659"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ir ao Monte Goldhart no dia 44 com o sol, com Dante e Clara",
+          "Não propor desfazer o contrato"
+        ],
+        "mood": "firme"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0024",
+        "day": 162043,
+        "description": "Edric, Dante e Clara partem do Solar para o Monte Goldhart",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "actors": [
+            "npc_edric",
+            "pc_dante"
+          ]
+        },
+        "at": "amanhecer",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante diz que Mestre Ivo escreve ao castelão dos Eurus e quer que ele fique no Monte Goldhart",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Edric que vai ao Monte Goldhart e que Clara deve ir; Edric mantém o contrato, leva Clara e deixa Ivo à decisão dela; partem no dia 44",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Perto do meio-dia do dia 43, no gabinete: Dante vai com Edric ao Monte Goldhart e quer levar Clara; diz que o casamento já não é preciso e que Mestre Ivo fique no Monte. Edric mantém o contrato selado em Wishiru e não propõe desfazê-lo; leva Clara; Ivo fica se Clara deixar; Dante fala com ela antes do jantar. Partem no dia 44 com o sol."
+  },
+  "menu": {
+    "options": [
+      "Ir agora à sala dos hóspedes falar com Clara: o Monte, o pai e o Mestre Ivo ficar lá",
+      "Pedir a Edric para estar junto quando Dante falar com Clara",
+      "Insistir com Edric que o casamento já não serve à casa",
+      "Voltar ao treino da tarde com Otto, Mila e Hugo e falar com Clara no jantar",
+      "Pular até a partida ao Monte Goldhart, no dia 44 com o sol"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, gabinete do visconde · dia 43, perto do meio-dia*\n\n— Vou com o senhor — diz Dante. — E acho bom levar a Clara.\n\nEdric ergue os olhos da folha em branco.\n\n— A Clara.\n\n— Ela disse que quem conta ao pai é ela mesma. Melhor pela boca dela, na frente dele, que por uma carta que chega depois de nós. — Dante apoia a mão no espaldar da cadeira, sem sentar. — E isso também tira a casa da mira dos Goldhart. A ponte não fomos nós que tomamos. Foi a Coroa que pôs no selo. Ninguém no Monte vai ficar contra uma ordem de Ars.\n\n— Ninguém vai dizer que fica.\n\n— Então é o mesmo. — Dante encolhe um ombro. — E, se a ponte é do feudo e a prata dos Eurus paga as dívidas, o casamento deixa de ser preciso. Por mim tudo bem, de um jeito ou de outro. Só quero que o Mestre Ivo fique lá. E que ela fique aqui se quiser. Se não quiser, fica com o pai.\n\nEdric pousa a pena.\n\n— O Ivo.\n\n— Ele escreve ao castelão dos Eurus. O que vê nesta casa vai por carta para Wishiru. — Dante não baixa a voz. — Já tenho gente que não é minha morando debaixo deste teto. Não preciso de mais um.\n\nPor um momento Edric não diz nada. Depois puxa a gaveta, tira o contrato dobrado com a cera verde do castelo dos Eurus e o põe na mesa entre os dois, sem abrir.\n\n— Isto foi lido em Wishiru diante do castelão. Selado. O Ivo assinou de testemunha. — Bate um dedo na cera. — O homem que pôs o selo perdeu o assento. O selo não perdeu nada.\n\n— Eu sei.\n\n— Então ouça o resto. — Edric fala curto, como quem decreta à mesa. — A prata dos Eurus paga as dívidas, é verdade. A prata nunca foi o que os Goldhart queriam. A moça disse, à nossa mesa: o nome velho. Hoje o nome velho senta na Câmara da Coroa. — Ele empurra o contrato um palmo de volta para a gaveta. — Eles não vão querer menos, meu terceiro. Vão querer mais.\n\n— E nós?\n\n— Nós não rasgamos o que lemos em voz alta. — Edric sustenta o olhar dele. — Se o Barão quiser desfazer por causa da ponte, ele que diga, e nós saímos de cabeça erguida. Eu não vou propor. Um Silverhawk que desfaz o próprio contrato no primeiro mês de feudo é um Silverhawk que ninguém em Ars vai querer de sócio.\n\nDante não responde de imediato.\n\n— A Clara vai — continua Edric, já mais baixo. — Isso você pensou certo. Ela conta ao pai a Câmara do jeito dela, e o Barão ouve da filha antes de ouvir de mim que a ponte mudou de dono.\n\n— E o Ivo?\n\nEdric guarda o contrato e fecha a gaveta.\n\n— O Ivo é homem da moça, não da casa. Não fui eu que o trouxe e não sou eu que o mando embora. — Pausa. — Mas uma carta ao castelão já não chega a castelão nenhum. Se a Clara deixar o mestre com o pai, eu não reclamo. Peça a ela. Você, não eu.\n\n— E se ela quiser ficar lá?\n\n— Fica. — Edric pega a pena de novo. — Ela não é refém desta casa. O contrato é das duas casas, não é uma corrente no pé dela.\n\nEle molha a pena e começa, enfim, a escrever na folha: *Ao Barão Goldhart, do Visconde Silverhawk, feudo da Coroa.*\n\n— Saímos com o sol — diz, sem levantar os olhos. — Avise a moça antes do jantar. Ela precisa de tempo para as malas e para pensar no que vai dizer ao pai.\n\n1. Ir agora à sala dos hóspedes falar com Clara: o Monte, o pai e o Mestre Ivo ficar lá\n2. Pedir a Edric para estar junto quando Dante falar com Clara\n3. Insistir com Edric que o casamento já não serve à casa\n4. Voltar ao treino da tarde com Otto, Mila e Hugo e falar com Clara no jantar\n5. Pular até a partida ao Monte Goldhart, no dia 44 com o sol\n6. Outra ação (descreva)\n\n📍 Solar Silverhawk, gabinete · dia 43, perto do meio-dia · Edric e Dante vão ao Monte Goldhart amanhã com o sol; falta falar com Clara\n",
+  "revision_after": 232,
+  "clock_after": {
+    "absolute_day": 162042,
+    "minute": 770,
+    "label": "K450 Primavera 43, 12:50"
+  },
+  "assigned": {
+    "events": [
+      "E000310"
+    ],
+    "knowledge": [
+      "K1727",
+      "K1728",
+      "K1729"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T22:51:35+00:00",
+  "seal": "be911607fca70de7a11828799c95bc9f7c586ed57828073a2a296c4dc76b0e26"
+}

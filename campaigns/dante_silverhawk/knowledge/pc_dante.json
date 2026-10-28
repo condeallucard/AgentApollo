@@ -7684,6 +7684,26 @@
         "day": 162042,
         "turn": "T000235"
       }
+    },
+    {
+      "belief": "Dante diz a Edric que vai ao Monte Goldhart e que Clara deve ir; Edric mantém o contrato, leva Clara e deixa Ivo à decisão dela; partem no dia 44",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000310",
+      "confidence": "high",
+      "id": "K1727",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000236"
+      }
     }
   ]
 }

@@ -3712,6 +3712,42 @@
         "day": 162042,
         "turn": "T000235"
       }
+    },
+    {
+      "belief": "Dante diz a Edric que vai ao Monte Goldhart e que Clara deve ir; Edric mantém o contrato, leva Clara e deixa Ivo à decisão dela; partem no dia 44",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000310",
+      "confidence": "high",
+      "id": "K1728",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000236"
+      }
+    },
+    {
+      "belief": "Dante diz que Mestre Ivo escreve ao castelão dos Eurus e quer que ele fique no Monte Goldhart",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1729",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000236"
+      }
     }
   ]
 }

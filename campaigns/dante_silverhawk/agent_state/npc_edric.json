@@ -49,16 +49,16 @@
     "current_step": 4
   },
   "intentions": [
-    "Ir ao Monte Goldhart no dia 44 cedo falar com o Barão sobre a ponte",
-    "Saber se Dante vai junto"
+    "Ir ao Monte Goldhart no dia 44 com o sol, com Dante e Clara",
+    "Não propor desfazer o contrato"
   ],
-  "mood": "decidido",
+  "mood": "firme",
   "next_initiative": {
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000235",
-    "decision": "Vai ao Monte Goldhart no dia 44 cedo falar com o Barão sobre a ponte antes que a carta de Clara chegue sozinha; pergunta a Dante se vai junto",
+    "turn": "T000236",
+    "decision": "Mantém o contrato selado e não propõe desfazê-lo; leva Clara ao Monte; Ivo fica se Clara deixar",
     "uses_knowledge": [
       "K1622",
       "K1659"
@@ -93,7 +93,8 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000235",
+  "last_appearance_turn": "T000236",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 0,
+  "wants_checked": 162042
 }

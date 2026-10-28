@@ -5826,6 +5826,27 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Edric que vai ao Monte Goldhart e que Clara deve ir; Edric mantém o contrato, leva Clara e deixa Ivo à decisão dela; partem no dia 44",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6,
+      "id": "E000310",
+      "turn": "T000236",
+      "day": 162042,
+      "minute": 770,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

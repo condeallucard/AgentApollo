@@ -15,26 +15,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Perto do meio-dia do dia 43, gabinete do visconde: Bastien ficou com o filho do cobrador dos Goldhart como ajudante na ponte (diária de 10 cobres paga por Dante, do tesouro do feudo); Dante contou a Edric a primeira portagem (4 cobres) e que o cobrador dos Goldhart largou a ponte. Edric vai ao Monte Goldhart amanhã cedo falar com o Barão em pessoa sobre a ponte, antes que a carta de Clara chegue sozinha, e pergunta se Dante vai com ele ou fica com a casa.",
+  "situation": "Perto do meio-dia do dia 43, no gabinete: Dante vai com Edric ao Monte Goldhart e quer levar Clara; diz que o casamento já não é preciso e que Mestre Ivo fique no Monte. Edric mantém o contrato selado em Wishiru e não propõe desfazê-lo; leva Clara; Ivo fica se Clara deixar; Dante fala com ela antes do jantar. Partem no dia 44 com o sol.",
   "recent": [
-    "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece",
     "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
-    "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart"
+    "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart",
+    "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Ir com Edric ao Monte Goldhart amanhã cedo",
-      "Ficar no Solar com a casa enquanto Edric vai ao Monte",
-      "Ir com Edric e levar Clara, para ela contar a Câmara ao pai pela própria boca",
-      "Voltar ao treino da tarde com Otto, Mila e Hugo e responder ao pai no jantar",
-      "Ficar no Solar e seguir treino e feudo até Edric voltar do Monte"
+      "Ir agora à sala dos hóspedes falar com Clara: o Monte, o pai e o Mestre Ivo ficar lá",
+      "Pedir a Edric para estar junto quando Dante falar com Clara",
+      "Insistir com Edric que o casamento já não serve à casa",
+      "Voltar ao treino da tarde com Otto, Mila e Hugo e falar com Clara no jantar",
+      "Pular até a partida ao Monte Goldhart, no dia 44 com o sol"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000235"
+    "served_turn": "T000236"
   },
   "pending_question": null,
-  "updated_turn": "T000235"
+  "updated_turn": "T000236"
 }

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** T000236: resposta do Daniel ao menu (Edric vai ao Monte Goldhart dia 44 cedo; Dante vai junto ou fica). Turno composto, menu do estado.
-- **Escrito em:** 2026-10-28 18:23 UTC
+- **Próximo passo:** T000237: resposta do Daniel ao menu (falar com Clara sobre o Monte e Ivo; partida dia 44 ao amanhecer)
+- **Escrito em:** 2026-10-28 22:51 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

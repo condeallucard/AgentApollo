@@ -67,14 +67,15 @@ python3 -m engine who-knows <c> <ref>         # quem sabe de um fato ou entidade
 python3 -m engine recap <c>                   # estado e pendências (de novo, só se perdeu o fio)
 python3 -m engine canon search <palavra>      # cânone do universo
 python3 -m engine canon get <id>
-grep -rn "<id>" campaigns/<c>/events campaigns/<c>/memory    # onde aparece (gm/memory.md)
+python3 -m engine find <c> <nome|id>         # eventos, fatos, quem sabe (o K do --uses) e memória
+python3 -m engine rules <assunto|CÓDIGO|arquivo#chave>   # a regra; sem nada, o índice de situações
 ```
 
-Referência a algo que você não acha ("como combinamos"): **busque** nos arquivos; não achou, diga e pergunte. Nunca invente. Um NPC só sabe o que `knows` mostra (AGENTS.md §13, item 4).
+Referência a algo que você não acha ("como combinamos"): `engine find`; não achou, diga e pergunte. Nunca invente. Um NPC só sabe o que `knows` mostra (AGENTS.md §13, item 4).
 
 ## 7. Economia de uso, sem perder qualidade
 
-- Leia regras e skills **só quando a ação pede** (seção 4). Ação comum de cena: `rpg-turn` basta.
+- Leia regras e skills **só quando a ação pede** (seção 4). Ação comum de cena: `rpg-turn` basta. Recusa com 📚: leia o doc do 📚 antes do código.
 - **Não imprima JSON inteiro.** Use a saída de texto do motor, sem `--json`, a menos que precise de um campo. Não despeje `campaign.json`, fichas inteiras nem turnos selados.
 - **Junte comandos** num só bloco de Shell quando um não depende do resultado do outro (`turn new` → `turn add` por pedaços → `apply` em sequência no mesmo bloco, quando o lote já está decidido).
 - **Não rode a suíte de testes (`unittest discover -s tests`) por turno.** O Demiurgus joga, não desenvolve. `validate` roda no retomar e no checkpoint, não a cada turno.
@@ -83,4 +84,4 @@ Referência a algo que você não acha ("como combinamos"): **busque** nos arqui
 
 ## 8. Checklist de uma linha por turno
 
-Estado e regra consultados · dado do motor, nunca seu · `turn new`/`add`/`apply` antes de narrar · narração pelo DNA (presente, conversa de ida e volta nas vozes, mecânica no ponto, sem enxugar) · objetivo de NPC conferido contra a história · treino e rotina na ficha no mesmo turno · menu 5 + 1 igual ao registrado, sem gancho novo e sem parar em extra · 📍 estado agora no fim. Correção do Daniel substitui a linha do DNA que ela corrige; não acumula.
+Estado e regra consultados (`engine rules <assunto>`; antes de dizer que falta regra, `engine rules` e o índice) · dado do motor, nunca seu · `turn new`/`add`/`apply` antes de narrar · narração pelo DNA (presente, conversa de ida e volta nas vozes, mecânica no ponto, sem enxugar) · objetivo de NPC conferido contra a história · treino e rotina na ficha no mesmo turno · menu 5 + 1 igual ao registrado, sem gancho novo e sem parar em extra · 📍 estado agora no fim. Correção do Daniel substitui a linha do DNA que ela corrige; não acumula.
