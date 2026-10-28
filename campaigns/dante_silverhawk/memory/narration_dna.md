@@ -5,7 +5,7 @@
 ## Voz e forma
 - Terceira pessoa próxima de Dante, **presente do indicativo**. Português do Brasil (nada de "vós", "pois não", "a + infinitivo", "húmido"; o "tu" da Isolde pode).
 - Romance com ritmo de anime/mangá: frase de livro, imagem concreta de corte asurana; contraste de volume (o sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha). Cortes de cena com `---`, blocos curtos entre falas, sem parágrafo longo de clima.
-- **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: 1–2 parágrafos, treino em segundo plano.
+- **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: montagem de 2–4 eventos que mudam algo, com todos os fluxos de `gm/time_and_world.md` §skip; depois da prosa, uma linha com o boletim do treino do Dante (relógio antes → depois, quanto falta para o marco e para o rank) (t298–t300).
 - Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora → quem fala → a camada de baixo (mana, Aden) → para numa escolha que pesa.
 - A beleza do Dante aparece, mas variada: quem repara faz isso dentro da própria agenda (o vendedor olha o casaco, calcula quem tem bolsa e oferece ao pai); nunca a rua inteira parando.
 - O poder se mostra pelo salto de escala (um gesto vira céu ou catedral), por Dante calmo e pelo rosto de quem vê, nunca por cenário inventado. Nada de ID, arquivo ou nome de regra na prosa.
