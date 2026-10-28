@@ -729,6 +729,65 @@
         "day": 162042,
         "turn": "T000235"
       }
+    },
+    {
+      "belief": "No Solar, Bastien conta ao ancião mais velho o que a Coroa decidiu em Ars; o ancião dá por cumprido o que pedia, que a casa sobrevivesse a Wishiru",
+      "about": [
+        "npc_anciao_velho",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000318",
+      "confidence": "high",
+      "id": "K1751",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "Leon conta as carroças que passam na ponte de Vila Alva nos dias 44 e 45 e anota no livro da portagem",
+      "about": [
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1758",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "Na ponte de Vila Alva, Bastien e Leon fecham no livro da portagem as carroças dos dias 44 e 45",
+      "about": [
+        "npc_bastien",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000324",
+      "confidence": "high",
+      "id": "K1768",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000240"
+      }
     }
   ]
 }

@@ -1334,6 +1334,45 @@
         "day": 162041,
         "turn": "T000228"
       }
+    },
+    {
+      "belief": "No Solar, Greta lê em voz alta a Hugo a carta de Edric que chegou pelo correio da Coroa: o que o juiz perguntou e o que Dante respondeu",
+      "about": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000319",
+      "confidence": "high",
+      "id": "K1754",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "No Solar, Hugo escreve numa folha os nomes de quem da casa e da guarda já mostrou mais que o ofício, para levar ao Rei quando ele voltar",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000320",
+      "confidence": "high",
+      "id": "K1756",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
     }
   ]
 }

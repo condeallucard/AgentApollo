@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "partir ao Monte Goldhart no dia 44 com Dante, Clara e Ivo",
+    "Falar ao Barão da ponte com a própria boca",
     "não propor desfazer o contrato; aceitar se o Barão desfizer"
   ],
-  "mood": "firme",
+  "mood": "frio, decidido",
   "next_initiative": {
-    "day": 162042
+    "day": 162048
   },
   "last_decision": {
-    "turn": "T000237",
-    "decision": "mantém o contrato; Clara volta ao pai no Monte e Ivo a segue, ficando com ela se ela ficar",
+    "turn": "T000238",
+    "decision": "avisa a Dante na estrada que na mesa do Barão a casa fala com uma voz só: ele fala da ponte, e do contrato só se o Barão falar",
     "uses_knowledge": [
-      "K1622",
-      "K1659"
+      "K1730",
+      "K1607"
     ]
   },
   "reflections": [
@@ -92,9 +92,9 @@
       ]
     }
   ],
-  "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000237",
+  "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
+  "last_appearance_turn": "T000238",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
-  "wants_checked": 162042
+  "wants_checked": 162044
 }

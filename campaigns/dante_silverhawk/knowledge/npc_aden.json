@@ -1622,6 +1622,26 @@
         "day": 162041,
         "turn": "T000230"
       }
+    },
+    {
+      "belief": "Na estalagem, Aden diz a Dante numa fala curta que Ivo escreve da mão dele: que Dante volta do mato sem suar",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000316",
+      "confidence": "high",
+      "id": "K1746",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
     }
   ]
 }

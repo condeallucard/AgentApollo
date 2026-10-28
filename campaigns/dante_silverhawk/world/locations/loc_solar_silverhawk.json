@@ -12,6 +12,11 @@
       "to": "loc_ars",
       "days": 12,
       "mode": "a cavalo, com escolta"
+    },
+    {
+      "to": "loc_monte_goldhart",
+      "days": 2,
+      "mode": "a cavalo"
     }
   ]
 }

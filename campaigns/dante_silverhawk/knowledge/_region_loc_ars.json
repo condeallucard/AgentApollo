@@ -1,0 +1,22 @@
+{
+  "holder": "_region_loc_ars",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Em Ars, um rapaz Silverhawk de dez e poucos anos respondeu ao juiz da Câmara e a Coroa tirou a casa dele dos Eurus",
+      "about": [],
+      "source": "rumor",
+      "via": "R0008",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1750",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
+    }
+  ]
+}

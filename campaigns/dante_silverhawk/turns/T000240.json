@@ -1,0 +1,273 @@
+{
+  "turn": "T000240",
+  "session": "S0005",
+  "base_revision": 235,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1130
+  },
+  "player_input": "Tick do skip: iniciativas restantes",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "segue o filho até o Monte, calado, sem mexer em nada",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Acompanhar o filho",
+          "Dizer ao filho quando o criado de Ansgar estiver perto"
+        ],
+        "mood": "atento"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "fica em Ars, longe da estrada, e não pergunta por Bastien a ninguém",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i2"
+      ],
+      "keeps": "com medo, o plano dele é não aparecer",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Que a conta da estrada de Vila Alva nunca chegue ao nome dele"
+        ],
+        "mood": "com medo"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "fica em Ars sem o assento de Wishiru e guarda para si o que pensa do herdeiro",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "sem assento, mede de longe e não age",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Medir o herdeiro Silverhawk",
+          "Manter as casas menores divididas"
+        ],
+        "mood": "cortês, desconfiado"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "guarda o portão do Solar e espera o Rei voltar do Monte para perguntar o que ele quer dela agora",
+      "uses_knowledge": [
+        "K1769"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Guardar o Rei",
+          "Perguntar ao Rei, quando voltar, o que ele quer dela no feudo"
+        ],
+        "mood": "atenta",
+        "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "treina vento no pátio com Mila de guarda e combina com ela que ninguém de fora passa o portão enquanto o Rei estiver no Monte",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Servir Dante e guardar a casa dele enquanto ele está fora",
+          "Contar ao Rei, na volta, quem veio ao portão"
+        ],
+        "mood": "firme",
+        "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "fecha no livro da portagem as carroças dos dias 44 e 45 com Leon e confere o cofre sem furo",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Fechar o livro da portagem sem furo",
+          "Uma tranca por dentro"
+        ],
+        "mood": "cansado, exato"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_monte_goldhart",
+      "reason": "o patrono acompanha o filho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "goals[id=G3].status",
+      "value": "done"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_otto.json",
+      "path": "goals[id=G3].status",
+      "value": "done"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Pela carta de Edric: em Ars a Coroa tirou a Casa Silverhawk da suserania dos Eurus, e a resposta do Rei ao juiz decidiu",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      },
+      "label": "mi"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, Hugo conta a Mila o que a carta de Edric diz da Câmara",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "No portão do Solar, Otto e Mila combinam que ninguém de fora entra enquanto o Rei estiver no Monte",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Na ponte de Vila Alva, Bastien e Leon fecham no livro da portagem as carroças dos dias 44 e 45",
+      "witnesses": [
+        "npc_leon"
+      ],
+      "actors": [
+        "npc_bastien",
+        "npc_leon"
+      ],
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162044,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 236,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1130,
+    "label": "K450 Primavera 45, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000322",
+      "E000323",
+      "E000324"
+    ],
+    "knowledge": [
+      "K1763",
+      "K1764",
+      "K1765",
+      "K1766",
+      "K1767",
+      "K1768",
+      "K1769"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T23:26:49+00:00",
+  "seal": "91221caab8a0bc349d84a879df7572808313a85bad38862701ac6cf9bf5b4fc3"
+}

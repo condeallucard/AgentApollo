@@ -1,0 +1,81 @@
+{
+  "turn": "T000243",
+  "session": "S0005",
+  "base_revision": 238,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1130
+  },
+  "player_input": "Tick do skip: fama em Ars pelo rumor da Câmara",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars",
+      "value": {
+        "renome": 8,
+        "reputacao": 55,
+        "epithets": []
+      },
+      "reason": "R0008 entregue em Ars: a Câmara é a corte, público de centenas (social.json#fame.gain.by_audience centenas 8–12, ponta baixa); reputação um pouco acima de neutra"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162044,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 239,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1130,
+    "label": "K450 Primavera 45, 18:50"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T23:27:12+00:00",
+  "seal": "2aca1f74988d50ba2533d1b868b2eac4cc245b5b10ac9ab379ff98d7e1c18e26"
+}

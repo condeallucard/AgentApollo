@@ -5893,6 +5893,288 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar, Edric diz a Clara que ela parte com ele e Dante ao Monte no dia 44; Clara aceita e leva a carta ao pai na mão; Ivo já tem as malas",
+      "witnesses": [
+        "npc_clara",
+        "npc_ivo",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_clara"
+      ],
+      "fulfills": "SCH0024",
+      "location": "loc_monte_goldhart",
+      "id": "E000313",
+      "turn": "T000238",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na estrada do Sul, Edric diz a Dante que no Monte fala ele da ponte, e do contrato só se o Barão falar; se o Barão perguntar a Dante, a verdade curta",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "actors": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000314",
+      "turn": "T000238",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na estalagem da estrada, noite do dia 44, Ivo escreve uma carta ao castelão sobre o que viu de Dante na estrada e a guarda no gibão",
+      "witnesses": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000315",
+      "turn": "T000238",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na estalagem, Aden diz a Dante numa fala curta que Ivo escreve da mão dele: que Dante volta do mato sem suar",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "blessing": {
+        "size": "pequena",
+        "what": "informação sem pedido: o que a carta de Ivo diz de Dante"
+      },
+      "location": "loc_monte_goldhart",
+      "id": "E000316",
+      "turn": "T000238",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_solar_silverhawk",
+      "actors": [
+        "npc_greta",
+        "npc_hugo",
+        "npc_clara"
+      ],
+      "importance": 6,
+      "summary": "As cartas de Edric chegam pelo correio da Coroa: ao Solar Silverhawk (Greta e Hugo) e aos Goldhart (Clara): a Casa Silverhawk é feudo da Coroa, com assento na Câmara",
+      "offscreen": true,
+      "day": 162044,
+      "id": "E000317",
+      "turn": "T000238",
+      "minute": 1130,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Solar, Bastien conta ao ancião mais velho o que a Coroa decidiu em Ars; o ancião dá por cumprido o que pedia, que a casa sobrevivesse a Wishiru",
+      "witnesses": [
+        "npc_bastien"
+      ],
+      "actors": [
+        "npc_anciao_velho",
+        "npc_bastien"
+      ],
+      "offscreen": true,
+      "id": "E000318",
+      "turn": "T000239",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Solar, Greta lê em voz alta a Hugo a carta de Edric que chegou pelo correio da Coroa: o que o juiz perguntou e o que Dante respondeu",
+      "witnesses": [
+        "npc_hugo",
+        "npc_isolde"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "offscreen": true,
+      "id": "E000319",
+      "turn": "T000239",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "No Solar, Hugo escreve numa folha os nomes de quem da casa e da guarda já mostrou mais que o ofício, para levar ao Rei quando ele voltar",
+      "witnesses": [
+        "npc_isolde"
+      ],
+      "actors": [
+        "npc_hugo"
+      ],
+      "offscreen": true,
+      "id": "E000320",
+      "turn": "T000239",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Leon conta as carroças que passam na ponte de Vila Alva nos dias 44 e 45 e anota no livro da portagem",
+      "witnesses": [
+        "npc_bastien"
+      ],
+      "actors": [
+        "npc_leon"
+      ],
+      "offscreen": true,
+      "id": "E000321",
+      "turn": "T000239",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, Hugo conta a Mila o que a carta de Edric diz da Câmara",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "offscreen": true,
+      "id": "E000322",
+      "turn": "T000240",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No portão do Solar, Otto e Mila combinam que ninguém de fora entra enquanto o Rei estiver no Monte",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "offscreen": true,
+      "id": "E000323",
+      "turn": "T000240",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ponte de Vila Alva, Bastien e Leon fecham no livro da portagem as carroças dos dias 44 e 45",
+      "witnesses": [
+        "npc_leon"
+      ],
+      "actors": [
+        "npc_bastien",
+        "npc_leon"
+      ],
+      "offscreen": true,
+      "id": "E000324",
+      "turn": "T000240",
+      "day": 162044,
+      "minute": 1130,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
     }
   ]
 }

@@ -2194,6 +2194,61 @@
         "day": 162041,
         "turn": "T000228"
       }
+    },
+    {
+      "belief": "No jantar, Edric diz a Clara que ela parte com ele e Dante ao Monte no dia 44; Clara aceita e leva a carta ao pai na mão; Ivo já tem as malas",
+      "about": [
+        "npc_edric",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000313",
+      "confidence": "high",
+      "id": "K1737",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
+    },
+    {
+      "belief": "Na estalagem da estrada, noite do dia 44, Ivo escreve uma carta ao castelão sobre o que viu de Dante na estrada e a guarda no gibão",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1744",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
+    },
+    {
+      "belief": "Nas paradas da estrada o herdeiro treina longe da vista e volta sem suor",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1748",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
     }
   ]
 }

@@ -10,20 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Que Dante fale com Greta antes do jantar",
+    "Contar a Dante, quando voltar, o que a casa disse da carta",
     "Guardar o segredo dos brancos"
   ],
-  "mood": "comovida",
+  "mood": "atenta",
   "next_initiative": {
-    "day": 162026
+    "day": 162047
   },
   "last_decision": {
-    "turn": "T000203",
-    "decision": "Deixa o pano com Greta, sai com Dante, diz que ele perguntou em vez de mandar e que a casa vai lembrar disso; nota onde Aden está",
-    "uses_knowledge": [
-      "K1557",
-      "K1541"
-    ]
+    "turn": "T000239",
+    "decision": "fica de olho em Greta e Hugo enquanto Dante está fora e guarda para ele o que ouviu da carta",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -35,7 +32,8 @@
       ]
     }
   ],
-  "trajectory": "mãe que confia; recebeu a verdade que cabe e espera o resto sem cobrar",
+  "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
   "last_appearance_turn": "T000228",
-  "static_decisions": 0
+  "static_decisions": 0,
+  "wants_checked": 162044
 }

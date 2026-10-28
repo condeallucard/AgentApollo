@@ -11,6 +11,11 @@
       "renome": 5,
       "reputacao": 50,
       "epithets": []
+    },
+    "loc_ars": {
+      "renome": 8,
+      "reputacao": 55,
+      "epithets": []
     }
   }
 }

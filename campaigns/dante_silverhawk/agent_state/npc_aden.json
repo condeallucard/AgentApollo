@@ -15,14 +15,12 @@
   ],
   "mood": "atento",
   "next_initiative": {
-    "day": 162026
+    "day": 162047
   },
   "last_decision": {
-    "turn": "T000209",
-    "decision": "De pé, encostado na estante dos livros de contas, comenta que o medo do intendente já está escrito e só falta ser lido em voz alta no lugar certo",
-    "uses_knowledge": [
-      "K1595"
-    ]
+    "turn": "T000240",
+    "decision": "segue o filho até o Monte, calado, sem mexer em nada",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -42,7 +40,8 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000235",
-  "last_blessing_turn": "T000230",
-  "static_decisions": 0
+  "last_appearance_turn": "T000238",
+  "last_blessing_turn": "T000238",
+  "static_decisions": 0,
+  "wants_checked": 162044
 }

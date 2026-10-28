@@ -2471,6 +2471,62 @@
         "day": 162042,
         "turn": "T000233"
       }
+    },
+    {
+      "belief": "No jantar, Edric diz a Clara que ela parte com ele e Dante ao Monte no dia 44; Clara aceita e leva a carta ao pai na mão; Ivo já tem as malas",
+      "about": [
+        "npc_edric",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000313",
+      "confidence": "high",
+      "id": "K1736",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
+    },
+    {
+      "belief": "Na estrada do Sul, Edric diz a Dante que no Monte fala ele da ponte, e do contrato só se o Barão falar; se o Barão perguntar a Dante, a verdade curta",
+      "about": [
+        "npc_edric",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000314",
+      "confidence": "high",
+      "id": "K1740",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
+    },
+    {
+      "belief": "Parte com Edric e Dante ao Monte Goldhart no dia 44 com o sol",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_edric",
+      "id": "K1747",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000238"
+      }
     }
   ]
 }

@@ -15,16 +15,15 @@
   ],
   "mood": "cansado, exato",
   "next_initiative": {
-    "day": 162042
+    "day": 162048
   },
   "last_decision": {
-    "turn": "T000235",
-    "decision": "Fica com o filho do cobrador como ajudante da portagem: não pode estar no Solar com o livro e na ponte ao mesmo tempo",
-    "uses_knowledge": [
-      "K1669"
-    ]
+    "turn": "T000240",
+    "decision": "fecha no livro da portagem as carroças dos dias 44 e 45 com Leon e confere o cofre sem furo",
+    "uses_knowledge": []
   },
   "reflections": [],
   "last_appearance_turn": "T000235",
-  "static_decisions": 1
+  "static_decisions": 0,
+  "wants_checked": 162044
 }

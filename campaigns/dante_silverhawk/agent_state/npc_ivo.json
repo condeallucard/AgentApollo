@@ -11,18 +11,19 @@
   "plan": null,
   "intentions": [
     "Servir a Clara",
-    "Contar a Clara o que ouviu na cozinha se ela perguntar",
+    "Mandar do Monte a carta ao castelão",
     "Escrever ao castelão só o que viu"
   ],
-  "mood": "atento",
+  "mood": "discreto",
   "next_initiative": {
-    "day": 162027
+    "day": 162048
   },
   "last_decision": {
-    "turn": "T000199",
-    "decision": "Sente o olhar de Dante, baixa a cabeça cortês; guarda tudo para a carta ao castelão; segue Clara ao sair",
+    "turn": "T000238",
+    "decision": "escreve ao castelão, na estalagem, só o que viu: o herdeiro treina longe da vista e volta sem suor; guarda a carta no gibão para mandar do Monte",
     "uses_knowledge": [
-      "K1125"
+      "K1748",
+      "K1666"
     ]
   },
   "reflections": [
@@ -42,6 +43,8 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000228",
-  "static_decisions": 1
+  "last_appearance_turn": "T000238",
+  "static_decisions": 0,
+  "wants_checked": 162044,
+  "trajectory": "criado que serve Clara e mede o herdeiro para outro senhor; com Dante, cortesia sem lealdade"
 }

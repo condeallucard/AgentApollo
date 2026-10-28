@@ -4686,6 +4686,81 @@
         "day": 162042,
         "turn": "T000237"
       }
+    },
+    {
+      "belief": "No Solar, Greta lê em voz alta a Hugo a carta de Edric que chegou pelo correio da Coroa: o que o juiz perguntou e o que Dante respondeu",
+      "about": [
+        "npc_greta",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000319",
+      "confidence": "high",
+      "id": "K1753",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "No Solar, Hugo escreve numa folha os nomes de quem da casa e da guarda já mostrou mais que o ofício, para levar ao Rei quando ele voltar",
+      "about": [
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000320",
+      "confidence": "high",
+      "id": "K1757",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "Pela carta de Edric: na Câmara o juiz perguntou ao herdeiro o que a casa pedia, e a resposta de Dante tirou a casa dos Eurus",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_greta",
+      "id": "K1762",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000239"
+      }
+    },
+    {
+      "belief": "No pátio do Solar, Hugo conta a Mila o que a carta de Edric diz da Câmara",
+      "about": [
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000322",
+      "confidence": "high",
+      "id": "K1764",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000240"
+      }
     }
   ]
 }

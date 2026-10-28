@@ -230,6 +230,36 @@
         "loc_vila_alva",
         "loc_wishiru"
       ]
+    },
+    {
+      "id": "R0008",
+      "about_event": "E000287",
+      "about": [],
+      "statement": "Em Ars, um rapaz Silverhawk de dez e poucos anos respondeu ao juiz da Câmara e a Coroa tirou a casa dele dos Eurus",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162038,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162039
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162068
+        },
+        {
+          "to": "loc_asura",
+          "day": 162128
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162403
+        }
+      ],
+      "delivered": [
+        "loc_ars"
+      ]
     }
   ]
 }

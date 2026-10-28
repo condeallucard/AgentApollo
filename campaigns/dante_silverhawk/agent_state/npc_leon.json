@@ -10,18 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar as carroças da ponte e o pedágio dos Eurus até o fim da semana"
+    "Ter as contas da ponte prontas quando Edric voltar"
   ],
   "mood": "curioso",
   "next_initiative": {
-    "day": 162026
+    "day": 162047
   },
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Acompanha Clara para dentro sem perguntar",
-    "uses_knowledge": [
-      "K1352"
-    ]
+    "turn": "T000239",
+    "decision": "anota as carroças da ponte dos dias 44 e 45 no livro da portagem, para Edric ler na volta",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -44,5 +42,6 @@
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
   "last_appearance_turn": "T000228",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0
+  "static_decisions": 0,
+  "wants_checked": 162044
 }
