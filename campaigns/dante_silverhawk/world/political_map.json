@@ -30,6 +30,16 @@
       "prosperity": "prospero",
       "relation_to_pc": "watching",
       "agenda": "Entrar na nobreza velha pela prata, sem perder as minas"
+    },
+    {
+      "id": "fac_coroa_asura",
+      "name": "Coroa de Asura",
+      "scale": "reino",
+      "capital": "loc_ars",
+      "population": 10000000,
+      "prosperity": "potencia",
+      "relation_to_pc": "neutral",
+      "agenda": "Que as casas do reino respondam à lei da Câmara de Ars"
     }
   ]
 }

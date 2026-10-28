@@ -1,6 +1,6 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "tarde do dia 42",
+  "time_label": "manhã do dia 43",
   "present": [
     "pc_dante",
     "npc_edric",
@@ -15,26 +15,26 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Meio da tarde do dia 42, pátio de treino do Solar: Otto, Mila e Hugo voltaram ao treino por ordem de Dante. Dante contou a Clara Goldhart a Câmara, da carta de Ansgar ao selo branco, e disse a frase dele; disse também que quem conta ao Barão é ela mesma. Clara aceitou levar a notícia ao pai pela própria boca e admitiu que o 'rapaz bonito da mesa' falava assim, só não com ela; espera a resposta dele.",
+  "situation": "Primeira hora do dia 43, gabinete do visconde no Solar: Bastien abriu o livro do feudo (3307 almas, 15% de imposto, ~235 ouros por estação); a portagem da ponte entrou como da Coroa com 'contrato Goldhart' na margem, Edric fala com o Barão em pessoa; não há balcão da Guilda em Vila Alva (Wishiru, 4 dias) e Otto lembrou que placa de Guilda mostra o rank; Edric fixou a mesada (Dante 10 ouros, Hugo 5 por estação) e mandou Dante cobrar a primeira portagem ao nascer do sol, sem cobrar das carroças de Vila Alva. Clara escreveu ao pai à noite; a carta ainda não saiu.",
   "recent": [
-    "Retcon: as técnicas Quincy do Dante saem das disciplinas elementais e vão para a herança, que usa o maior rank da ficha (TR0007)",
     "Dante diz ao desafiante a verdade do primeiro duelo, encerra a conversa e volta com Edric e Bastien ao Solar Silverhawk",
     "Dante deixa Edric decidir como anunciar a notícia de Ars à casa",
     "Dante fica no pátio de treino vendo o que Otto, Mila e Hugo treinaram e espera para ver se alguém aparece",
-    "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma"
+    "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
+    "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo"
   ],
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "— Não falava com você porque você não perguntava.",
-      "Perguntar se ela vai escrever ao pai hoje ou ir a Wishiru dizer em pessoa",
-      "Deixar a frase dela no ar e chamar Mila para corrigir o pé de trás diante de Clara",
-      "Convidar Clara para o jantar da casa hoje à noite, ao lado dele",
-      "Despedir-se de Clara e voltar ao treino com Otto, Mila e Hugo"
+      "Ir à ponte cobrar a primeira portagem em nome da Coroa, com Bastien",
+      "Procurar Clara antes de a carta sair e mostrar a ela a linha da ponte no livro",
+      "Mandar Bastien escrever à Guilda em Wishiru pedindo um balcão em Vila Alva",
+      "Descer com Hugo ao Bosque Cinzento para ver os cinco presos refazendo a estrada",
+      "Andar por Vila Alva com Otto e Mila e ouvir o que a vila diz do selo branco"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000232"
+    "served_turn": "T000233"
   },
   "pending_question": null,
-  "updated_turn": "T000232"
+  "updated_turn": "T000233"
 }

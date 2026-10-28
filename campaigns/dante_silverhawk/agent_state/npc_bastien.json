@@ -1,23 +1,31 @@
 {
   "npc": "npc_bastien",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Fazer o livro do feudo de Vila Alva fechar sem furo",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [
-    "Sair de Wishiru vivo",
+    "Saber de que casa é a portagem da ponte",
     "Uma tranca por dentro"
   ],
-  "mood": "apavorado, obediente",
+  "mood": "cansado, exato",
   "next_initiative": {
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000214",
-    "decision": "Faz a conta do que resta sem que peçam e avisa que a banca vai pagar menos no desafiante agora",
+    "turn": "T000233",
+    "decision": "Abre o livro do feudo e aponta que a portagem da ponte bate com o que a vila diz ser dos Goldhart, e que não há balcão da Guilda",
     "uses_knowledge": [
-      "K1638"
+      "K1619",
+      "K1669"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000228",
+  "last_appearance_turn": "T000233",
   "static_decisions": 0
 }

@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Saber o nome do criado de Ansgar quando ele chegar",
-    "Usar o pacto da estrada velha em Wishiru"
+    "Falar com o Barão Goldhart em pessoa sobre a ponte",
+    "Ver o herdeiro cobrar a primeira portagem"
   ],
   "mood": "satisfeito",
   "next_initiative": {
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000228",
-    "decision": "Reúne a casa inteira no salão e anuncia ele mesmo o julgamento e o feudo da Coroa, dá o feito ao herdeiro, chama Dante de herdeiro diante de todos e marca jantar da casa toda",
+    "turn": "T000233",
+    "decision": "Fixa o imposto em 15%, escreve a portagem como da Coroa com 'contrato Goldhart' na margem para tratar com o Barão em pessoa, dá mesada de 10 ouros ao herdeiro e 5 a Hugo por estação e manda Dante cobrar a primeira portagem sem cobrar Vila Alva",
     "uses_knowledge": [
-      "K1643",
-      "K1607"
+      "K1607",
+      "K1659"
     ]
   },
   "reflections": [
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000228",
+  "last_appearance_turn": "T000233",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1
+  "static_decisions": 0
 }

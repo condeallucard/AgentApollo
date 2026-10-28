@@ -22,7 +22,7 @@
   ],
   "plan": null,
   "intentions": [
-    "Soltar o vento sem medo",
+    "Achar onde se pergunta por gente de rank alto",
     "Guardar a chave da arca do Rei"
   ],
   "mood": "tranquilo",
@@ -30,14 +30,15 @@
     "day": 162026
   },
   "last_decision": {
-    "turn": "T000208",
-    "decision": "Pela Fala do Rei, encosta-se na parede em frente à porta de Bastien e guarda: ninguém passa, ele não sai",
+    "turn": "T000233",
+    "decision": "Diz a Dante, diante de Edric, que balcão de Guilda traz aventureiro com rank na placa: é onde procurar quem o Rei quer",
     "uses_knowledge": [
-      "K1586"
+      "K0233",
+      "K1686"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; mandado comer antes de servir, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000232",
+  "last_appearance_turn": "T000233",
   "static_decisions": 0
 }

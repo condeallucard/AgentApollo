@@ -1,0 +1,57 @@
+{
+  "id": "dom_vila_alva",
+  "nome": "Feudo de Vila Alva",
+  "escala": "viscondado",
+  "escala_populacao": "vila_grande",
+  "populacao": 3307,
+  "capital": "loc_vila_alva",
+  "prosperidade": "mediano",
+  "imposto": 0.15,
+  "renda_estacao": 471247,
+  "fontes": [
+    "agricultura",
+    "lã",
+    "rota (Estrada do Sul)",
+    "portagem da ponte"
+  ],
+  "casa": "fac_casa_silverhawk",
+  "suserano": "loc_asura",
+  "regente": "npc_edric",
+  "faccoes_internas": [
+    "as quatro aldeias",
+    "o mercado de Vila Alva"
+  ],
+  "vizinhos": {
+    "fac_casa_eurus": "hostil",
+    "fac_casa_goldhart": "aliado por contrato"
+  },
+  "problemas_abertos": [
+    "A ponte e a portagem da Estrada do Sul: o selo da Coroa as dá ao feudo, o acordo de casamento as tinha como dos Goldhart (F0104 × fato da ponte); Edric leva ao Barão",
+    "Vila Alva não tem balcão da Guilda de Aventureiros; contratos de escolta e caça vão a Wishiru, a 4 dias",
+    "Os cinco do bando refazem a estrada do Bosque Cinzento acorrentados, um ano, sob a guarda de Hugo (F0070)",
+    "Tributo à Coroa ainda não fixado",
+    "Tesouro baixo (60 ouros) até chegar a prata dos Eurus; despesa da estação 52% da renda (1d30+50, T000233)",
+    "Bastien é escrivão do feudo (T000213), ainda sem pasta nem verba"
+  ],
+  "sentimento": {
+    "loc_vila_alva": {
+      "aprovacao": 57,
+      "devocao": 52
+    }
+  },
+  "nota_populacao": "Vila Alva 1800 + aldeias 426, 460, 444, 177 (1d451+49 cada, T000233); renda: 3307 × 1,9 ouro/ano (mediano, 1d13=12) × 2000 cobres ÷ 4 estações × 15%",
+  "mesadas": [
+    {
+      "para": "pc_dante",
+      "copper": 20000,
+      "decidido": "Edric, T000233: 10 ouros por estação ao herdeiro, pagos no fechamento da estação"
+    },
+    {
+      "para": "npc_hugo",
+      "copper": 10000,
+      "decidido": "Edric, T000233: 5 ouros por estação ao filho mais velho"
+    }
+  ],
+  "tesouro_copper": 120000,
+  "despesa_estacao": 245048
+}

@@ -16,19 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar ela mesma ao pai que a lã voltou e como foi a Câmara",
-    "Saber se Dante responde à frase dela ou a deixa no ar"
+    "Mandar ao pai a carta escrita com a própria letra",
+    "Saber o que Dante faz como herdeiro de feudo"
   ],
   "mood": "decidida, tocada",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000232",
-    "decision": "Aceita contar ela mesma ao pai que a lã voltou e como, e admite a Dante que ele sempre falou assim, só não com ela",
+    "turn": "T000233",
+    "decision": "Escreve ao pai na noite do dia 42, com a própria letra, contando a Câmara; a carta ainda não saiu",
     "uses_knowledge": [
-      "K0223",
-      "K1523"
+      "K1692"
     ]
   },
   "reflections": [
@@ -58,6 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000232",
+  "last_appearance_turn": "T000233",
   "static_decisions": 0
 }

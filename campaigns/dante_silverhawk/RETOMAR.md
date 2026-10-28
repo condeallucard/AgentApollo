@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Aguardar escolha do Daniel no menu do T000232 (Clara no pátio, espera resposta à frase dela)
-- **Escrito em:** 2026-10-27 20:47 UTC
+- **Próximo passo:** Menu do T000233 (dia 43, gabinete): portagem, Clara e a linha da ponte, balcão da Guilda, Bosque, vila. Pendente: engine train semanal de Mila (barreira) e Otto (vento); iniciativas do ancião e do castelão
+- **Escrito em:** 2026-10-28 01:35 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

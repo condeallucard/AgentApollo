@@ -5645,6 +5645,81 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Clara que não falava com ela porque ela não perguntava; Clara diz que agora perguntou e que escreve ao pai à noite, com a letra dela",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000302",
+      "turn": "T000233",
+      "day": 162042,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Bastien abre o livro do feudo de Vila Alva: 3307 almas (Vila Alva 1800; aldeias 426, 460, 444 e 177); Edric fixa o imposto em 15%; Bastien pergunta de que casa é a portagem da ponte, que a vila diz ser dos Goldhart; Edric a escreve como da Coroa, anota 'contrato Goldhart' na margem e diz que fala com o Barão em pessoa",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "domain": "dom_vila_alva",
+      "id": "E000303",
+      "turn": "T000233",
+      "day": 162042,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
+    },
+    {
+      "type": "social",
+      "summary": "Bastien informa que Vila Alva não tem balcão da Guilda de Aventureiros (escolta e caça se contratam em Wishiru); Otto lembra a Dante que placa de Guilda mostra o rank; Edric fixa a mesada (Dante 10 ouros, Hugo 5 por estação) e manda Dante cobrar a primeira portagem ao nascer do sol, sem cobrar das carroças de Vila Alva",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "domain": "dom_vila_alva",
+      "id": "E000304",
+      "turn": "T000233",
+      "day": 162042,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null
     }
   ]
 }

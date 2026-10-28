@@ -1,0 +1,674 @@
+{
+  "turn": "T000233",
+  "session": "S0005",
+  "base_revision": 228,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162041,
+    "minute": 925
+  },
+  "player_input": "— Não falava com você porque você não perguntava. (Daniel: avançar até o próximo ponto relevante; o Solar virou feudo: população, governo da vila, Guilda; recrutamento pelos companheiros)",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d451+49",
+      "mode": "normal",
+      "dice": [
+        377
+      ],
+      "kept": 377,
+      "modifier": 49,
+      "total": 426,
+      "source": "engine",
+      "purpose": "população da aldeia 1 do feudo (piso aldeia 50–500)",
+      "log_id": "D000093",
+      "id": "r1"
+    },
+    {
+      "formula": "1d451+49",
+      "mode": "normal",
+      "dice": [
+        411
+      ],
+      "kept": 411,
+      "modifier": 49,
+      "total": 460,
+      "source": "engine",
+      "purpose": "população da aldeia 2 do feudo (piso aldeia 50–500)",
+      "log_id": "D000094",
+      "id": "r2"
+    },
+    {
+      "formula": "1d451+49",
+      "mode": "normal",
+      "dice": [
+        395
+      ],
+      "kept": 395,
+      "modifier": 49,
+      "total": 444,
+      "source": "engine",
+      "purpose": "população da aldeia 3 do feudo (piso aldeia 50–500)",
+      "log_id": "D000095",
+      "id": "r3"
+    },
+    {
+      "formula": "1d451+49",
+      "mode": "normal",
+      "dice": [
+        128
+      ],
+      "kept": 128,
+      "modifier": 49,
+      "total": 177,
+      "source": "engine",
+      "purpose": "população da aldeia 4 do feudo (piso aldeia 50–500)",
+      "log_id": "D000096",
+      "id": "r4"
+    },
+    {
+      "formula": "1d13",
+      "mode": "normal",
+      "dice": [
+        12
+      ],
+      "kept": 12,
+      "modifier": 0,
+      "total": 12,
+      "source": "engine",
+      "purpose": "renda per capita de Vila Alva na faixa mediano 0,8–2 ouros/ano: 0,7 + 0,1×d",
+      "log_id": "D000097",
+      "id": "r5"
+    },
+    {
+      "formula": "1d41+39",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 39,
+      "total": 57,
+      "source": "engine",
+      "purpose": "sentimento de Vila Alva no dia 43 (aprovacao), depois da notícia da Câmara: 40–80",
+      "log_id": "D000099",
+      "id": "r6"
+    },
+    {
+      "formula": "1d41+39",
+      "mode": "normal",
+      "dice": [
+        13
+      ],
+      "kept": 13,
+      "modifier": 39,
+      "total": 52,
+      "source": "engine",
+      "purpose": "sentimento de Vila Alva no dia 43 (devocao), depois da notícia da Câmara: 40–80",
+      "log_id": "D000100",
+      "id": "r7"
+    },
+    {
+      "formula": "1d6-1",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": -1,
+      "total": 3,
+      "source": "engine",
+      "purpose": "tesouro da Casa Silverhawk no dia 43, antes da prata dos Eurus: (d−1)×20 ouros (casa que chegou endividada)",
+      "log_id": "D000101",
+      "id": "r8"
+    },
+    {
+      "formula": "1d30+50",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 50,
+      "total": 52,
+      "source": "engine",
+      "purpose": "despesa da estação em % da renda (guarda, criados, estrada, solar): 51–80%",
+      "log_id": "D000102",
+      "id": "r9"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Vila Alva, vila grande de 1800 almas na Estrada do Sul, tem balcão próprio da Guilda de Aventureiros?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a Guilda tem filial em quase toda cidade relevante; Vila Alva é vila na rota",
+      "roll": 81,
+      "answer": "NÃO",
+      "log_id": "D000098"
+    }
+  ],
+  "resolution": "Sem teste: conversa e governo sem resistência. População das aldeias 1d451+49 ×4 (426, 460, 444, 177), renda per capita 1d13=12 → 1,9 ouro/ano (mediano), oráculo incerto d100=81: Vila Alva sem balcão da Guilda; sentimento 1d41+39: aprovação 57, devoção 52; tesouro (1d6−1)×20 = 60 ouros; despesa 1d30+50 = 52% da renda. Imposto e mesada são decisão de Edric (G1, regra de casa).",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Escreve ao pai na noite do dia 42, com a própria letra, contando a Câmara; a carta ainda não saiu",
+      "uses_knowledge": [
+        "K1692"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Fixa o imposto em 15%, escreve a portagem como da Coroa com 'contrato Goldhart' na margem para tratar com o Barão em pessoa, dá mesada de 10 ouros ao herdeiro e 5 a Hugo por estação e manda Dante cobrar a primeira portagem sem cobrar Vila Alva",
+      "uses_knowledge": [
+        "K1607",
+        "K1659"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Diz a Dante, diante de Edric, que balcão de Guilda traz aventureiro com rank na placa: é onde procurar quem o Rei quer",
+      "uses_knowledge": [
+        "K0233",
+        "K1686"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Abre o livro do feudo e aponta que a portagem da ponte bate com o que a vila diz ser dos Goldhart, e que não há balcão da Guilda",
+      "uses_knowledge": [
+        "K1619",
+        "K1669"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/domains/dom_vila_alva.json",
+      "value": {
+        "id": "dom_vila_alva",
+        "nome": "Feudo de Vila Alva",
+        "escala": "viscondado",
+        "escala_populacao": "vila_grande",
+        "populacao": 3307,
+        "capital": "loc_vila_alva",
+        "prosperidade": "mediano",
+        "imposto": 0.15,
+        "renda_estacao": 471247,
+        "fontes": [
+          "agricultura",
+          "lã",
+          "rota (Estrada do Sul)",
+          "portagem da ponte"
+        ],
+        "casa": "fac_casa_silverhawk",
+        "suserano": "loc_asura",
+        "regente": "npc_edric",
+        "faccoes_internas": [
+          "as quatro aldeias",
+          "o mercado de Vila Alva"
+        ],
+        "vizinhos": {
+          "fac_casa_eurus": "hostil",
+          "fac_casa_goldhart": "aliado por contrato"
+        },
+        "problemas_abertos": [
+          "A ponte e a portagem da Estrada do Sul: o selo da Coroa as dá ao feudo, o acordo de casamento as tinha como dos Goldhart (F0104 × fato da ponte); Edric leva ao Barão",
+          "Vila Alva não tem balcão da Guilda de Aventureiros; contratos de escolta e caça vão a Wishiru, a 4 dias",
+          "Os cinco do bando refazem a estrada do Bosque Cinzento acorrentados, um ano, sob a guarda de Hugo (F0070)",
+          "Tributo à Coroa ainda não fixado",
+          "Tesouro baixo (60 ouros) até chegar a prata dos Eurus; despesa da estação 52% da renda (1d30+50, T000233)",
+          "Bastien é escrivão do feudo (T000213), ainda sem pasta nem verba"
+        ],
+        "sentimento": {
+          "loc_vila_alva": {
+            "aprovacao": 57,
+            "devocao": 52
+          }
+        },
+        "nota_populacao": "Vila Alva 1800 + aldeias 426, 460, 444, 177 (1d451+49 cada, T000233); renda: 3307 × 1,9 ouro/ano (mediano, 1d13=12) × 2000 cobres ÷ 4 estações × 15%",
+        "mesadas": [
+          {
+            "para": "pc_dante",
+            "copper": 20000,
+            "decidido": "Edric, T000233: 10 ouros por estação ao herdeiro, pagos no fechamento da estação"
+          },
+          {
+            "para": "npc_hugo",
+            "copper": 10000,
+            "decidido": "Edric, T000233: 5 ouros por estação ao filho mais velho"
+          }
+        ],
+        "tesouro_copper": 120000,
+        "despesa_estacao": 245048
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": {
+        "id": "fac_coroa_asura",
+        "name": "Coroa de Asura",
+        "scale": "reino",
+        "capital": "loc_ars",
+        "population": 10000000,
+        "prosperity": "potencia",
+        "relation_to_pc": "neutral",
+        "agenda": "Que as casas do reino respondam à lei da Câmara de Ars"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bastien.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Fazer o livro do feudo de Vila Alva fechar sem furo",
+          "priority": 5,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bastien.json",
+      "path": "intentions",
+      "value": [
+        "Saber de que casa é a portagem da ponte",
+        "Uma tranca por dentro"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bastien.json",
+      "path": "mood",
+      "value": "cansado, exato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "intentions",
+      "value": [
+        "Falar com o Barão Goldhart em pessoa sobre a ponte",
+        "Ver o herdeiro cobrar a primeira portagem"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "intentions",
+      "value": [
+        "Mandar ao pai a carta escrita com a própria letra",
+        "Saber o que Dante faz como herdeiro de feudo"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_otto.json",
+      "path": "intentions",
+      "value": [
+        "Achar onde se pergunta por gente de rank alto",
+        "Guardar a chave da arca do Rei"
+      ]
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162041,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162041,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162041,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162041,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162041,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162041,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162041,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162041,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162041,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O feudo tem 3307 almas; imposto de 15% dá cerca de 235 ouros por estação; mesada de Dante 10 ouros por estação",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Vila Alva não tem balcão da Guilda de Aventureiros; o mais perto é em Wishiru, a 4 dias",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_bastien"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Vila Alva, vila grande de 1800 almas na Estrada do Sul, tem balcão próprio da Guilda de Aventureiros? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Clara que não falava com ela porque ela não perguntava; Clara diz que agora perguntou e que escreve ao pai à noite, com a letra dela",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, Bastien abre o livro do feudo de Vila Alva: 3307 almas (Vila Alva 1800; aldeias 426, 460, 444 e 177); Edric fixa o imposto em 15%; Bastien pergunta de que casa é a portagem da ponte, que a vila diz ser dos Goldhart; Edric a escreve como da Coroa, anota 'contrato Goldhart' na margem e diz que fala com o Barão em pessoa",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "domain": "dom_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Bastien informa que Vila Alva não tem balcão da Guilda de Aventureiros (escolta e caça se contratam em Wishiru); Otto lembra a Dante que placa de Guilda mostra o rank; Edric fixa a mesada (Dante 10 ouros, Hugo 5 por estação) e manda Dante cobrar a primeira portagem ao nascer do sol, sem cobrar das carroças de Vila Alva",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "domain": "dom_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 995
+  },
+  "scene": {
+    "situation": "Primeira hora do dia 43, gabinete do visconde no Solar: Bastien abriu o livro do feudo (3307 almas, 15% de imposto, ~235 ouros por estação); a portagem da ponte entrou como da Coroa com 'contrato Goldhart' na margem, Edric fala com o Barão em pessoa; não há balcão da Guilda em Vila Alva (Wishiru, 4 dias) e Otto lembrou que placa de Guilda mostra o rank; Edric fixou a mesada (Dante 10 ouros, Hugo 5 por estação) e mandou Dante cobrar a primeira portagem ao nascer do sol, sem cobrar das carroças de Vila Alva. Clara escreveu ao pai à noite; a carta ainda não saiu."
+  },
+  "menu": {
+    "options": [
+      "Ir à ponte cobrar a primeira portagem em nome da Coroa, com Bastien",
+      "Procurar Clara antes de a carta sair e mostrar a ela a linha da ponte no livro",
+      "Mandar Bastien escrever à Guilda em Wishiru pedindo um balcão em Vila Alva",
+      "Descer com Hugo ao Bosque Cinzento para ver os cinco presos refazendo a estrada",
+      "Andar por Vila Alva com Otto e Mila e ouvir o que a vila diz do selo branco"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, Vila Alva · primavera de K450, dia 42 · meio da tarde → dia 43 · primeira hora*\n\n— Não falava com você porque você não perguntava.\n\nClara fica parada. A mão direita, cruzada sobre a esquerda, aperta um pouco mais.\n\n— Eu perguntava ao Ivo — diz. — Perguntava ao meu pai. Perguntava ao livro de contas da ponte. — Solta o ar. — A você, não.\n\n— Agora perguntou.\n\n— Agora perguntei. — Ela olha o poste lascado, depois volta a olhar para ele. — Escrevo ao meu pai hoje à noite. Com a minha letra, não com a do Ivo.\n\nFaz a reverência curta dos Goldhart e sai pelo arco do pátio sem apressar o passo. Hugo espera ela sumir para assobiar baixo. Mila acerta o recuo com o pé de trás no lugar, pela primeira vez na tarde.\n\n---\n\nO jantar da casa é longo e barulhento, com a cozinha e o salão na mesma mesa, como Edric mandou. Clara come ao lado de Ivo e não diz quase nada. Sobe cedo, e a luz do quarto dela fica acesa até tarde.\n\n---\n\n*Gabinete do visconde · dia 43, primeira hora*\n\nO livro do feudo está aberto na mesa grande, entre a lamparina e o selo branco. Bastien já está de pé quando Dante entra, com tinta no dedo médio e olheira de quem escreveu até a vela acabar.\n\n— Senhor visconde. Senhor herdeiro. — Ele vira a primeira folha com a ponta da pena. — Vila Alva, mil e oitocentas almas. As quatro aldeias: quatrocentas e vinte e seis, quatrocentas e sessenta, quatrocentas e quarenta e quatro, cento e setenta e sete.\n\n`🎲 Feudo: aldeias 1d451+49 = 426, 460, 444, 177 · renda por cabeça 1d13 = 12 → 1,9 ouro/ano (faixa mediano) · sentimento da vila 1d41+39 = aprovação 57, devoção 52 · tesouro 1d6-1 = 3 → 60 ouros · despesa 1d30+50 = 52% da renda`\n\n— Três mil e trezentas — diz Edric.\n\n— Três mil trezentas e sete, senhor. — Bastien não levanta os olhos. — O trigo, a lã e as maçãs, um ano bom com um ano ruim, dão perto de um ouro e nove décimos por cabeça. Se a casa cobrar quinze por cento, fica com uns duzentos e trinta ouros por estação.\n\nEdric bate dois dedos na mesa.\n\n— Quinze. A vila não pode sentir que a Coroa pesa mais que os Eurus.\n\nBastien escreve. A pena para no meio da linha seguinte.\n\n— Senhor. — Agora ele levanta os olhos. — A portagem da ponte.\n\n— O que tem?\n\n— O selo da Coroa diz \"a Estrada do Sul com a ponte e a portagem\". — Ele vira o livro para o visconde. — Mas na vila todo mundo diz que a ponte e o pedágio são dos Goldhart, e que pelo casamento Vila Alva passa sem pagar. O que ela render, eu escrevo para que casa?\n\nO gabinete fica em silêncio. Lá fora, no pátio, a corda do poço range.\n\nEdric olha a linha um tempo, sem tocar nela.\n\n— Escreva a portagem como a Coroa escreveu. — Pega a pena da mão de Bastien e acrescenta, ele mesmo, na margem: *contrato Goldhart*. — Isso eu falo com o Barão. De visconde para barão, não por carta.\n\nJunto à janela, Aden vira o rosto de olhos fechados na direção da ala dos hóspedes, onde fica o quarto de Clara.\n\n---\n\n`🔮 Balcão da Guilda em Vila Alva? (incerto) d100 = 81 → NÃO`\n\n— Mais uma coisa, senhor. — Bastien vira duas folhas. — Escolta e caça na estrada. Não existe balcão da Guilda em Vila Alva. Os mercadores que querem guarda contratam em Wishiru, quatro dias daqui, e pagam lá. Com a estrada limpa, vai passar gente. Gente de passagem pede escolta.\n\nOtto, encostado no batente da porta desde que Dante entrou, se endireita.\n\n— Balcão de Guilda traz aventureiro, meu senhor — diz, baixo e rápido. — Aventureiro tem placa, e na placa tem o rank. — Olha para Dante, não para Edric. — Quem procura gente de rank alto sabe onde perguntar.\n\nMila, ao lado dele, só balança a cabeça uma vez.\n\nEdric não pergunta do que Otto está falando. Fecha o livro pela metade, com o dedo marcando a página.\n\n— E a mesada. — Olha para o filho. — Quem é da casa come da casa, mas a bolsa é outra coisa. O herdeiro recebe dez ouros por estação, e o Hugo cinco. Saem no fechamento da primavera, da renda do feudo. Bastien, escreva.\n\n`⚙️ Mesada: Dante 20.000 cobres por estação, Hugo 10.000, pagos no fechamento da estação (decisão do chefe da casa, regra de casa do domínio)`\n\nBastien escreve. Edric se levanta e põe a mão no ombro de Dante, como fez no salão.\n\n— A primeira portagem é sua, como eu disse. A ponte abre com o sol. — Aperta o ombro. — Carroça de Vila Alva passa sem pagar. O resto, cobre em nome da Coroa.\n\n1. Ir à ponte cobrar a primeira portagem em nome da Coroa, com Bastien\n2. Procurar Clara antes de a carta sair e mostrar a ela a linha da ponte no livro\n3. Mandar Bastien escrever à Guilda em Wishiru pedindo um balcão em Vila Alva\n4. Descer com Hugo ao Bosque Cinzento para ver os cinco presos refazendo a estrada\n5. Andar por Vila Alva com Otto e Mila e ouvir o que a vila diz do selo branco\n6. Outra ação (descreva)\n\nOOC: abri a ficha de domínio do feudo e pus a Coroa de Asura no mapa político. Os números vêm dos dados, e a mesada é decisão do Edric.\n\n📍 Solar Silverhawk, gabinete · dia 43, primeira hora · a ponte abre com o sol\n",
+  "world_tick": {
+    "from_day": 162041,
+    "to_day": 162042,
+    "report": [
+      "🗣️ rumor R0007 chegou a loc_wishiru"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: descobre o que não viu: E000296 «No salão do Solar, Edric anuncia à casa inteira que a Câmara condenou os Eurus e que a Casa Silverha…» (motivo: E000296); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hugo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 229,
+  "clock_after": {
+    "absolute_day": 162042,
+    "minute": 480,
+    "label": "K450 Primavera 43, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000302",
+      "E000303",
+      "E000304"
+    ],
+    "knowledge": [
+      "K1694",
+      "K1695",
+      "K1696",
+      "K1697",
+      "K1698",
+      "K1699",
+      "K1700",
+      "K1701",
+      "K1702",
+      "K1703",
+      "K1704",
+      "K1705",
+      "K1706",
+      "K1707",
+      "K1708",
+      "K1709",
+      "K1710",
+      "K1711"
+    ],
+    "facts": [
+      "F0110"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T01:35:53+00:00",
+  "seal": "1097bfc62dc0f91888a8d4fe7d44c742284662b07a499fe59a74c1f4ab19388f"
+}

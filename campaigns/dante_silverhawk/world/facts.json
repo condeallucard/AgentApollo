@@ -1918,6 +1918,19 @@
         "day": 162038,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0110",
+      "statement": "Vila Alva, vila grande de 1800 almas na Estrada do Sul, tem balcão próprio da Guilda de Aventureiros? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000233",
+        "day": 162042,
+        "by": "oracle"
+      }
     }
   ]
 }

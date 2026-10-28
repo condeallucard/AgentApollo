@@ -3633,6 +3633,49 @@
         "day": 162041,
         "turn": "T000228"
       }
+    },
+    {
+      "belief": "No gabinete, Bastien abre o livro do feudo de Vila Alva: 3307 almas (Vila Alva 1800; aldeias 426, 460, 444 e 177); Edric fixa o imposto em 15%; Bastien pergunta de que casa é a portagem da ponte, que a vila diz ser dos Goldhart; Edric a escreve como da Coroa, anota 'contrato Goldhart' na margem e diz que fala com o Barão em pessoa",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1702",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000233"
+      }
+    },
+    {
+      "belief": "Bastien informa que Vila Alva não tem balcão da Guilda de Aventureiros (escolta e caça se contratam em Wishiru); Otto lembra a Dante que placa de Guilda mostra o rank; Edric fixa a mesada (Dante 10 ouros, Hugo 5 por estação) e manda Dante cobrar a primeira portagem ao nascer do sol, sem cobrar das carroças de Vila Alva",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_bastien",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000304",
+      "confidence": "high",
+      "id": "K1706",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162042,
+        "turn": "T000233"
+      }
     }
   ]
 }

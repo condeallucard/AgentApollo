@@ -81,7 +81,7 @@
   },
   "training": {
     "barreira": {
-      "hours": 98,
+      "hours": 101,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
@@ -90,10 +90,11 @@
         "pendentes": 0,
         "hours_at": 80
       },
-      "routine": 3
+      "routine": 3,
+      "routine_day": 162041
     },
     "espada": {
-      "hours": 93,
+      "hours": 96,
       "target_rank": "santo",
       "tutor": "pc_dante",
       "clock": {
@@ -102,7 +103,8 @@
         "pendentes": 0,
         "hours_at": 80
       },
-      "routine": 3
+      "routine": 3,
+      "routine_day": 162041
     }
   },
   "inventory": {
