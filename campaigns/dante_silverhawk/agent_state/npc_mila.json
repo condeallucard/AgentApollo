@@ -17,28 +17,28 @@
       "id": "G3",
       "text": "Ordem do Rei (dia 25): na manhã do dia 26 chega o criado de Ansgar; ninguém abre o portão do Solar a ele sem o Rei",
       "priority": 5,
-      "status": "done"
+      "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Perguntar ao Rei, quando voltar, o que ele quer dela no feudo"
+    "Ver o vestido de Isolde pronto"
   ],
   "mood": "atenta",
   "next_initiative": {
-    "day": 162048
+    "day": 162027
   },
   "last_decision": {
-    "turn": "T000241",
-    "decision": "guarda o portão do Solar e espera o Rei voltar do Monte para perguntar o que ele quer dela agora",
+    "turn": "T000234",
+    "decision": "Conta os armados da rua para Dante: dois da guarda na porta, um de faca na banca de couro, nenhum arco",
     "uses_knowledge": [
-      "K1758"
+      "K1700",
+      "K1704"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; vigia o treino do senhor e o vê mais rei do que homem; não romântica por ora",
   "last_appearance_turn": "T000237",
-  "static_decisions": 0,
-  "wants_checked": 162044
+  "static_decisions": 0
 }

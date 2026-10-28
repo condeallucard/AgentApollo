@@ -3026,62 +3026,6 @@
         "day": 162042,
         "turn": "T000237"
       }
-    },
-    {
-      "belief": "No pátio do Solar, Hugo conta a Mila o que a carta de Edric diz da Câmara",
-      "about": [
-        "npc_hugo",
-        "npc_mila"
-      ],
-      "source": "witnessed",
-      "event": "E000320",
-      "confidence": "high",
-      "id": "K1756",
-      "fact": null,
-      "accurate": true,
-      "via": null,
-      "secret": false,
-      "domain": "world",
-      "learned": {
-        "day": 162044,
-        "turn": "T000241"
-      }
-    },
-    {
-      "belief": "Em Ars a Coroa tirou a Casa Silverhawk da suserania dos Eurus e lhe deu feudo; o Rei respondeu ao juiz na Câmara",
-      "about": [],
-      "source": "told",
-      "confidence": "high",
-      "via": "npc_hugo",
-      "id": "K1758",
-      "fact": null,
-      "accurate": true,
-      "secret": false,
-      "domain": "world",
-      "learned": {
-        "day": 162044,
-        "turn": "T000241"
-      }
-    },
-    {
-      "belief": "No portão do Solar, Otto e Mila combinam que ninguém de fora entra enquanto o Rei estiver no Monte",
-      "about": [
-        "npc_otto",
-        "npc_mila"
-      ],
-      "source": "witnessed",
-      "event": "E000321",
-      "confidence": "high",
-      "id": "K1759",
-      "fact": null,
-      "accurate": true,
-      "via": null,
-      "secret": false,
-      "domain": "world",
-      "learned": {
-        "day": 162044,
-        "turn": "T000242"
-      }
     }
   ]
 }

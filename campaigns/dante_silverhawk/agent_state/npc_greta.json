@@ -10,18 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Não perder Hugo",
-    "Ter a casa em ordem quando Edric voltar do Monte"
+    "Receber o sangue de Dante hoje à noite, depois do jantar",
+    "Olhar Edric à mesa guardando um segredo dele",
+    "Não perder Hugo"
   ],
-  "mood": "orgulhosa, calada",
+  "mood": "comovida, decidida",
   "next_initiative": {
-    "day": 162048
+    "day": 162027
   },
   "last_decision": {
-    "turn": "T000240",
-    "decision": "lê a carta duas vezes e a guarda na arca do quarto, para Edric achá-la onde deixou",
+    "turn": "T000228",
+    "decision": "Ri do feudo com Edric, mas para ao ouvir 'meu herdeiro' e olha para Hugo",
     "uses_knowledge": [
-      "K1754"
+      "K0222",
+      "K1548"
     ]
   },
   "reflections": [
@@ -36,6 +38,5 @@
   ],
   "last_appearance_turn": "T000228",
   "trajectory": "madrasta que mede o terceiro; o filho reconhecido por obra dele a desarma um pouco; aliada se ele seguir protegendo Hugo",
-  "static_decisions": 0,
-  "wants_checked": 162044
+  "static_decisions": 1
 }

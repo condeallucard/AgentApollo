@@ -3,21 +3,20 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Que a casa guarde o que ganhou em Wishiru"
+    "Que a casa sobreviva a Wishiru"
   ],
-  "mood": "aliviado",
+  "mood": "preocupado",
   "next_initiative": {
-    "day": 162047
+    "day": 32
   },
   "last_decision": {
-    "turn": "T000239",
-    "decision": "dá por cumprido que a casa sobrevivesse a Wishiru e diz a Bastien que conte ao herdeiro, quando voltar, que o velho dormiu em paz",
+    "turn": "T000184",
+    "decision": "Manda o neto levar a Edric o pacto antigo da estrada velha, só para o visconde, se servir em Wishiru",
     "uses_knowledge": [
-      "K1746"
+      "K0956"
     ]
   },
   "reflections": [],
   "last_appearance_turn": "T000184",
-  "static_decisions": 0,
-  "wants_checked": 162044
+  "static_decisions": 0
 }

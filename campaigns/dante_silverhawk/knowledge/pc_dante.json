@@ -7742,25 +7742,6 @@
         "day": 162042,
         "turn": "T000237"
       }
-    },
-    {
-      "belief": "Dois dias pela estrada do Sul; Dante treina nas paradas; no anoitecer do dia 45 chegam ao posto de pedágio do Monte Goldhart e Clara manda avisar a casa-forte",
-      "about": [
-        "pc_dante"
-      ],
-      "source": "witnessed",
-      "event": "E000314",
-      "confidence": "high",
-      "id": "K1742",
-      "fact": null,
-      "accurate": true,
-      "via": null,
-      "secret": false,
-      "domain": "world",
-      "learned": {
-        "day": 162044,
-        "turn": "T000239"
-      }
     }
   ]
 }

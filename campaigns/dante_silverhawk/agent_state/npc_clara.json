@@ -16,18 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar ao pai a Câmara com a própria boca",
+    "Mandar ao pai a carta escrita com a própria letra",
     "Saber o que Dante faz como herdeiro de feudo"
   ],
-  "mood": "decidida",
+  "mood": "decidida, tocada",
   "next_initiative": {
     "day": 162027
   },
   "last_decision": {
-    "turn": "T000239",
-    "decision": "vai ao Monte com o visconde e o herdeiro, leva a carta ao pai na mão e, no posto, manda avisar a casa que o Barão os recebe hoje",
+    "turn": "T000233",
+    "decision": "Escreve ao pai na noite do dia 42, com a própria letra, contando a Câmara; a carta ainda não saiu",
     "uses_knowledge": [
-      "K1745"
+      "K1692"
     ]
   },
   "reflections": [
@@ -57,7 +57,6 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade: cobra como sócia, e o elogio sem posse pesa a favor dele",
-  "last_appearance_turn": "T000239",
-  "static_decisions": 0,
-  "wants_checked": 162044
+  "last_appearance_turn": "T000233",
+  "static_decisions": 0
 }

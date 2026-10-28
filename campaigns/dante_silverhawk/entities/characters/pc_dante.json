@@ -566,20 +566,20 @@
   },
   "training": {
     "espada": {
-      "hours": 122.75,
+      "hours": 116.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
-        "progress": 128,
+        "progress": 108,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 116
+        "hours_at": 100
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162041
     },
     "terra": {
-      "hours": 114.75,
+      "hours": 108.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -589,33 +589,33 @@
         "hours_at": 100
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162041
     },
     "vento": {
-      "hours": 103.0,
+      "hours": 97.0,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
-        "progress": 44,
+        "progress": 28,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 97
+        "hours_at": 80
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162041
     },
     "barreira": {
-      "hours": 103.0,
+      "hours": 97.0,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
-        "progress": 58,
+        "progress": 18,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 97
+        "hours_at": 80
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162041
     }
   },
   "inventory": {
@@ -668,7 +668,7 @@
   "money": {
     "copper": 5062
   },
-  "location": "loc_monte_goldhart",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],
