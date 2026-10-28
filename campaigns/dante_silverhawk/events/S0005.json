@@ -5847,6 +5847,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante insiste com Edric que o casamento Goldhart já não serve à casa e diz que não quer Clara nem Ivo no Solar; Persuasão falha (14 vs 16); Edric mantém o contrato selado em Wishiru",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000311",
+      "turn": "T000237",
+      "day": 162042,
+      "minute": 1130,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Treino da tarde no pátio: Dante, Otto, Mila e Hugo, três horas de espada e três de disciplina (rotina)",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000312",
+      "turn": "T000237",
+      "day": 162042,
+      "minute": 1130,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

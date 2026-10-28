@@ -1,0 +1,166 @@
+{
+  "turn": "T000237",
+  "session": "S0005",
+  "base_revision": 232,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162042,
+    "minute": 770
+  },
+  "player_input": "Insistir com Edric que o casamento já não serve à casa (Dante não quer Clara nem Ivo no Solar); depois treinar com o pessoal e continuar o dia.",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "convencer Edric de que o casamento com os Goldhart já não serve à casa",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "vs": "npc_edric",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 11,
+      "total": 14,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000108",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_edric Carisma 16 (CAR 14, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs avancado → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "mantém o contrato; Clara volta ao pai no Monte e Ivo a segue, ficando com ela se ela ficar",
+      "uses_knowledge": [
+        "K1622",
+        "K1659"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "partir ao Monte Goldhart no dia 44 com Dante, Clara e Ivo",
+          "não propor desfazer o contrato; aceitar se o Barão desfizer"
+        ],
+        "mood": "firme"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante insiste com Edric que o casamento Goldhart já não serve à casa e diz que não quer Clara nem Ivo no Solar; Persuasão falha (14 vs 16); Edric mantém o contrato selado em Wishiru",
+      "witnesses": [
+        "npc_edric"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "training",
+      "summary": "Treino da tarde no pátio: Dante, Otto, Mila e Hugo, três horas de espada e três de disciplina (rotina)",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_hugo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 360
+  },
+  "scene": {
+    "situation": {
+      "situation": "Entardecer do dia 43, no pátio do Solar, depois do treino. Edric manteve o contrato selado em Wishiru (Persuasão de Dante falhou); Clara volta ao pai no Monte Goldhart e o Ivo a segue; se ela ficar lá, ele fica. Dante não quer nenhum dos dois no Solar. Partem no dia 44 com o sol. O criado do visconde pergunta se Clara foi avisada; o jantar sai em uma hora."
+    }
+  },
+  "menu": {
+    "options": [
+      "Ir à sala dos hóspedes avisar Clara pessoalmente da viagem ao Monte",
+      "Mandar dizer ao visconde que ele mesmo avise Clara no jantar",
+      "Avisar Clara no jantar, diante da casa toda",
+      "Ficar mais no pátio com Otto, Mila e Hugo até o jantar",
+      "Pular até a partida ao Monte Goldhart, no dia 44 com o sol"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, gabinete do visconde · dia 43, meio-dia*\n\nDante não sai. Fica junto à mesa até Edric levantar os olhos da carta.\n\n— Pai, eu disse mal. Não quero a Clara aqui nem o Ivo. Que ela vá ao pai com a gente e fique por lá, e o mestre com ela.\n\nEdric pousa a pena.\n\n— Continue.\n\n— O contrato foi feito para uma casa que devia prata aos Goldhart e pagava pedágio na ponte deles. Essa casa acabou em Ars. — Dante conta nos dedos, sem pressa. — A prata dos Eurus paga as dívidas. A ponte é do feudo pelo selo da Coroa. E o feudo é nosso sem precisar do nome deles. O casamento não dá nada à casa que a casa já não tenha. E me amarra a uma família que vai querer mais de nós justo agora que eu tenho um feudo inteiro para conhecer, do Bosque à estrada.\n\n`🎲 Persuasão 1d20+11 = [3]+11 = 14 vs CD 16 (Edric, CAR 14 + ofício de elite) → falha por 2`\n\nEdric ouve até o fim. Depois apoia os dois punhos na mesa.\n\n— Tudo isso é verdade. E nada disso muda o que está na gaveta.\n\n— Muda a razão.\n\n— Muda a sua. — Edric abre a gaveta outra vez, mas não tira o contrato. — Você está contando o que a casa ganha. Eu estou contando o que a casa vale. Um feudo novo da Coroa que rasga a primeira palavra selada que deu é um feudo com quem ninguém assina mais nada.\n\n— Os Goldhart não são a Coroa.\n\n— Não. São os vizinhos que ficam do outro lado da sua ponte pelos próximos cinquenta anos. — Edric fecha a gaveta. — Não vou propor desfazer. Se o Barão quiser, saímos de cabeça erguida. Se não quiser, você casa como herdeiro, como foi lido e selado em Wishiru.\n\nDante sustenta o olhar dele um instante e não insiste.\n\n— E a Clara?\n\n— Vai ao pai, como você queria. O que ela decidir lá, ficar ou voltar, é dela e do Barão. — Edric pega a pena. — O Ivo segue a moça. Se ela ficar no Monte, ele fica com ela.\n\n---\n\n*Solar Silverhawk, pátio de treino · tarde*\n\nO sol já passou do muro quando Dante chega ao pátio. Otto e Mila estão no meio do círculo de terra batida, espada contra espada; Hugo, encostado no poço, conta os golpes em voz alta.\n\n— Dezoito. Dezenove. Mila, você está deixando o lado esquerdo aberto de novo.\n\n— Estou deixando para ele entrar — diz Mila, sem tirar os olhos de Otto.\n\n— Ele entrou três vezes — diz Hugo.\n\n— E levou três vezes — responde ela.\n\nOtto baixa a espada e enxuga a testa com o antebraço.\n\n— Meu senhor. O visconde?\n\n— Vamos ao Monte amanhã com o sol. Eu e o pai. A Clara volta para o pai dela. — Dante tira o casaco e o joga no muro. — Três horas de espada, três de disciplina, como sempre. Hugo, você entra no lugar do Otto.\n\nHugo se desencosta do poço com um meio sorriso e gira a espada de treino na mão.\n\n— Finalmente alguém que bate de verdade.\n\nA tarde vai nisso. A espada primeiro, Hugo e Mila revezando contra ele, Otto contando os toques, até as mãos de todos arderem. Depois a disciplina, em silêncio, sentados no chão do pátio, o reishi juntando-se devagar no ar frio como um sussurro, Mila de olhos abertos contando quem passa no muro.\n\nQuando o sol bate no telhado da capela, um criado do gabinete aparece na escada.\n\n— Senhor herdeiro, o visconde manda perguntar se a senhorita Goldhart já foi avisada da viagem. O jantar sai em uma hora.\n\n1. Ir à sala dos hóspedes avisar Clara pessoalmente da viagem ao Monte\n2. Mandar dizer ao visconde que ele mesmo avise Clara no jantar\n3. Avisar Clara no jantar, diante da casa toda\n4. Ficar mais no pátio com Otto, Mila e Hugo até o jantar\n5. Pular até a partida ao Monte Goldhart, no dia 44 com o sol\n6. Outra ação (descreva)\n\n📍 Solar Silverhawk, pátio · dia 43, entardecer · Edric mantém o contrato; Clara e Ivo vão ao Monte amanhã; falta avisá-la antes do jantar",
+  "world_tick": {
+    "from_day": 162042,
+    "to_day": 162042,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — O ancião mais velho (npc_anciao_velho), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: avança o próprio plano: Que a casa sobreviva a Wishiru (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 233,
+  "clock_after": {
+    "absolute_day": 162042,
+    "minute": 1130,
+    "label": "K450 Primavera 43, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000311",
+      "E000312"
+    ],
+    "knowledge": [
+      "K1730",
+      "K1731",
+      "K1732",
+      "K1733",
+      "K1734",
+      "K1735"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T23:00:30+00:00",
+  "seal": "8115a1d0a0c1f76322704a3396352a63caa2d1bda576006337419baacd3c49d0"
+}

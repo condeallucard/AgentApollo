@@ -49,16 +49,16 @@
     "current_step": 4
   },
   "intentions": [
-    "Ir ao Monte Goldhart no dia 44 com o sol, com Dante e Clara",
-    "Não propor desfazer o contrato"
+    "partir ao Monte Goldhart no dia 44 com Dante, Clara e Ivo",
+    "não propor desfazer o contrato; aceitar se o Barão desfizer"
   ],
   "mood": "firme",
   "next_initiative": {
     "day": 162042
   },
   "last_decision": {
-    "turn": "T000236",
-    "decision": "Mantém o contrato selado e não propõe desfazê-lo; leva Clara ao Monte; Ivo fica se Clara deixar",
+    "turn": "T000237",
+    "decision": "mantém o contrato; Clara volta ao pai no Monte e Ivo a segue, ficando com ela se ela ficar",
     "uses_knowledge": [
       "K1622",
       "K1659"
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pode virar confiança se Dante servir à casa, ou rivalidade se a ofuscar",
-  "last_appearance_turn": "T000236",
+  "last_appearance_turn": "T000237",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
   "wants_checked": 162042

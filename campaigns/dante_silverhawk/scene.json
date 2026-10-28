@@ -1,6 +1,6 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "manhã do dia 43",
+  "time_label": "anoitecer do dia 43",
   "present": [
     "pc_dante",
     "npc_edric",
@@ -15,7 +15,9 @@
     "npc_isolde",
     "npc_aden"
   ],
-  "situation": "Perto do meio-dia do dia 43, no gabinete: Dante vai com Edric ao Monte Goldhart e quer levar Clara; diz que o casamento já não é preciso e que Mestre Ivo fique no Monte. Edric mantém o contrato selado em Wishiru e não propõe desfazê-lo; leva Clara; Ivo fica se Clara deixar; Dante fala com ela antes do jantar. Partem no dia 44 com o sol.",
+  "situation": {
+    "situation": "Entardecer do dia 43, no pátio do Solar, depois do treino. Edric manteve o contrato selado em Wishiru (Persuasão de Dante falhou); Clara volta ao pai no Monte Goldhart e o Ivo a segue; se ela ficar lá, ele fica. Dante não quer nenhum dos dois no Solar. Partem no dia 44 com o sol. O criado do visconde pergunta se Clara foi avisada; o jantar sai em uma hora."
+  },
   "recent": [
     "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
@@ -26,15 +28,15 @@
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Ir agora à sala dos hóspedes falar com Clara: o Monte, o pai e o Mestre Ivo ficar lá",
-      "Pedir a Edric para estar junto quando Dante falar com Clara",
-      "Insistir com Edric que o casamento já não serve à casa",
-      "Voltar ao treino da tarde com Otto, Mila e Hugo e falar com Clara no jantar",
+      "Ir à sala dos hóspedes avisar Clara pessoalmente da viagem ao Monte",
+      "Mandar dizer ao visconde que ele mesmo avise Clara no jantar",
+      "Avisar Clara no jantar, diante da casa toda",
+      "Ficar mais no pátio com Otto, Mila e Hugo até o jantar",
       "Pular até a partida ao Monte Goldhart, no dia 44 com o sol"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000236"
+    "served_turn": "T000237"
   },
   "pending_question": null,
-  "updated_turn": "T000236"
+  "updated_turn": "T000237"
 }
