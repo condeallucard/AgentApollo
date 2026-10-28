@@ -83,4 +83,4 @@ Referência a algo que você não acha ("como combinamos"): **busque** nos arqui
 
 ## 8. Checklist de uma linha por turno
 
-Estado e regra consultados · dado do motor, nunca seu · `turn new`/`add`/`apply` antes de narrar · narração pelo DNA (presente, conversa de ida e volta nas vozes, mecânica no ponto, sem enxugar) · objetivo de NPC conferido contra a história · treino e rotina na ficha no mesmo turno · menu 5 + 1 igual ao registrado · 📍 estado agora no fim. Correção do Daniel substitui a linha do DNA que ela corrige; não acumula.
+Estado e regra consultados · dado do motor, nunca seu · `turn new`/`add`/`apply` antes de narrar · narração pelo DNA (presente, conversa de ida e volta nas vozes, mecânica no ponto, sem enxugar) · objetivo de NPC conferido contra a história · treino e rotina na ficha no mesmo turno · menu 5 + 1 igual ao registrado, sem gancho novo e sem parar em extra · 📍 estado agora no fim. Correção do Daniel substitui a linha do DNA que ela corrige; não acumula.

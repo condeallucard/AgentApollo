@@ -6,7 +6,7 @@
 - Terceira pessoa próxima de Dante, **presente do indicativo**. Português do Brasil (nada de "vós", "pois não", "a + infinitivo", "húmido"; o "tu" da Isolde pode).
 - Romance com ritmo de anime/mangá: frase de livro, imagem concreta de corte asurana; contraste de volume (o sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha). Cortes de cena com `---`, blocos curtos entre falas, sem parágrafo longo de clima.
 - **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: 1–2 parágrafos, treino em segundo plano.
-- Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora → quem fala → a camada de baixo (mana, Aden) → para no instante antes da escolha.
+- Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora → quem fala → a camada de baixo (mana, Aden) → para numa escolha que pesa; escolha miúda o NPC ou o óbvio resolve e a cena segue.
 - A beleza do Dante aparece, mas variada: quem repara faz isso dentro da própria agenda (o vendedor olha o casaco, calcula quem tem bolsa e oferece ao pai); nunca a rua inteira parando.
 - O poder se mostra pela reação do mundo, nunca por "apesar de todo o seu poder". Nada de ID, arquivo ou nome de regra na prosa.
 
@@ -22,7 +22,7 @@
 
 ## Linhas de mecânica e menu
 - Sem rolagem nem mudança mecânica, sem linha. Cada 🎲/⚙️/🔮/🤝/✨/📣 em `code span`, num parágrafo próprio, **no ponto da história em que acontece** (🔮 antes do trecho que decide); depois do último parágrafo, só o menu. ⚙️ diz o número e a regra, nunca o motivo de NPC nem o plano do mestre (nada de prever quando o arco fecha). Rolagens repetidas (vários oráculos ou duelos) viram uma linha que resume e um parágrafo que mostra.
-- Menu: 5 opções + "6. Outra ação (descreva)", na voz do PC; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto e a linha 📍.
+- Menu: 5 opções + "6. Outra ação (descreva)", na voz do PC, que seguem ou fecham o que já está na mesa; nenhuma isca de side quest; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto e a linha 📍.
 - Cabeçalho: uma linha em itálico, lugar · data · período (*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*); repete só quando lugar ou período mudam. 📅 leve numa segunda linha só quando mudou ou vence.
 
 ## Aden (patrono, 'presente')
@@ -44,7 +44,7 @@
 - NPC decide pelo que quer e sabe, e **antes conferir se a história já resolveu aquele objetivo** (t272: a sucessão acabou no dia 19 em Wishiru; Dante é herdeiro). Objetivo cumprido fecha no mesmo turno.
 - Salão ou refeição: todos do Solar que caberiam ali. Laço que sobe e ordem de Dante a NPC: gravar na hora.
 - Companheiro que tenta ler alguém: Dante também pode tentar e rolar.
-- O mestre nunca corta cena por conta própria; avançar até algo parar Dante.
+- Avançar até algo que pesa para Dante (casa, feudo, poder, gente dele); extra (ajudante, cobrador, passante) se resolve dentro da cena e nunca para a cena nem vira opção. Oráculo só para dúvida que a ação do Daniel levanta, nunca para fabricar drama. Sem gancho novo para esticar arco (t284): seguir os fios da mesa.
 - Poderes do Yhwach são inatos e são a herança (= Fragmento de Alma), no maior rank da ficha, `cast --discipline heranca`; nunca técnica nova (t262, t268). Imitação com magia do mundo (ErdBogen) usa o rank do elemento (TR0007). Marco: +1 atributo ou melhoria real do Fragmento (TR0006); na dúvida, atributo; com "pode escolher", o GM escolhe. Lore Quincy da mesa: TR0001–TR0005 (Wissen, sangue um a um, Isolde fora do Auswählen, TR0004 sem ciúme).
 - Treino mostrado ou declarado vai para a ficha no mesmo turno (rotina `training.<arte>.routine`).
 - Antes de dizer que falta regra, criar TR ou achado: procurar em rules/, policies/, engine/, ficha e TRs (t269).
