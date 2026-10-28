@@ -945,7 +945,7 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
 
 
 def _check_patron_hidden(c: Campaign, turn: dict, rep: Report) -> None:
-    """Só o PC vê o patrono (rules/origins.json#patron.visibility): evento em que ele age não tem outra testemunha,
+    """Só o PC vê o patrono (rules/origins.json#patron.dials.visibility): evento em que ele age não tem outra testemunha,
     a não ser quem o jogador já escolheu mostrar (config.patron.revealed_to, um marco)."""
     meta = c.load("campaign.json")
     patron = (meta.get("config") or {}).get("patron")
@@ -957,7 +957,7 @@ def _check_patron_hidden(c: Campaign, turn: dict, rep: Report) -> None:
             others = (set(e.get("witnesses") or []) | set(e.get("actors") or [])) - {patron["id"], meta.get("player_character")} - shown
             if others:
                 rep.error("PATRON_HIDDEN", f"events[{i}]: {', '.join(sorted(others))} veria(m) {patron['id']}, que só o PC vê; mostrá-lo é "
-                                           f"marco a pedido do jogador (config.patron.revealed_to; rules/origins.json#patron.visibility)")
+                                           f"marco a pedido do jogador (config.patron.revealed_to; rules/origins.json#patron.dials.visibility)")
 
 
 def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

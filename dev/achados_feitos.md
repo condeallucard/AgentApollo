@@ -16,6 +16,10 @@
     🔎 no 🫂): o autor achou a etiqueta de idade pouca e pediu garantia de que o GM confere a história antes de usar. Medido:
     dante 6 de 14 NPCs com intenção de 17–19 dias; custo de 0,4–0,5 conferência por turno no histórico (3 dias). A simulação
     trocou a lista de eventos da primeira versão pela idade de cada objetivo.
+  - **Caminho do GM até a regra** (pedido do autor; sessão paralela, branch `claude/caminho-do-gm-0f2286`, juntado no
+    `main`; auditoria `docs/research/caminho_do_gm.md`): 14 de 17 casos de "a regra existia" eram de caminho. Entraram
+    `engine rules` com o índice `rules/index.json`, 📚 nas recusas, `engine find`, teste de ponteiros e `POINTER_BROKEN`.
+    Na junção, a linha do índice para a conferência do que o NPC quer. Suíte da junção: 630 testes.
 
 - 2026-10-27 · Grok Bot, os sete Abertos da dante T000210–T000223 (`origin/mestre-grokbot` até `b44d6c9`) · **leva 47**
   (registro `docs/research/grokbot_dante_t210_t223.md`; simulação `dev/playtest/leva47_sim.py`). Decisões do autor pelo

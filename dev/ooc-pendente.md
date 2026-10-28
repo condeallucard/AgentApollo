@@ -122,6 +122,13 @@ O QUE ENTROU (leva 48; achados do Grok):
   o 🫂 e o lance de iniciativa param de citá-lo. O passo pending do plano agora aparece no 🫂 (o do Gerhardt, por
   exemplo: "Apresentá-lo ao camareiro-mor nesta estação"); confira se ainda vale.
 
+CAMINHO ATÉ A REGRA (leva 48, auditoria docs/research/caminho_do_gm.md; nada muda na prosa nem no estado):
+- Regra: python3 -m engine rules <assunto | CÓDIGO | arquivo#chave | arquivo.md §N>, no lugar de python3 -c json.load,
+  grep nas regras e leitura de engine/*.py. Sem nada, ele lista o índice de situações; rode uma vez agora.
+- Recusa: todo ❌ que um doc explica vem com 📚 <doc>. Leia o 📚 antes de abrir código.
+- Memória: python3 -m engine find klein_caelwyn <nome ou id> no lugar de grep em turns/ e events/.
+- O validate avisa POINTER_BROKEN se o DNA da mesa aponta regra que não existe.
+
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.
 

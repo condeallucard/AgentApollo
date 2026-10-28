@@ -9,7 +9,6 @@
 ```bash
 python3 -m engine canon search badigadi       # acha o id por palavra (sem acento nem caixa)
 python3 -m engine canon get char_badigadi      # registro + notas "obra ≠ este mundo"
-grep -rn '"id": "loc_roa"' universes/mushoku_tensei/canon
 ```
 
 Cada registro traz `source` e a **camada** (`confidence`): `project`

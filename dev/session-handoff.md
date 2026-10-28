@@ -511,8 +511,9 @@
    pediu garantia de que o GM confere a história antes de usar o que o NPC quer: `NPC_WANTS_UNCHECKED` a cada 3 dias de jogo
    (`review_days`), `--checked`, 🔎 no 🫂 com a idade de cada objetivo. **Recusa nova**: no OOC (topo) e no recado.
    Recado em `dev/recado-grok-pendente.md` (o da 47 foi aplicado em `7e84869`); OOC das levas 40–48 em
-   `dev/ooc-pendente.md`. Em paralelo, a sessão "Caminho do GM até regras e arquivos" (worktree `caminho-do-gm`, pedido do
-   autor): auditoria de onde os GMs se perdem; junta no `main` só com o OK dele.
+   `dev/ooc-pendente.md`. Em paralelo, a sessão "Caminho do GM até regras e arquivos" (pedido do autor): `engine rules`,
+   índice `rules/index.json`, 📚 nas recusas, `engine find`, `POINTER_BROKEN`; juntada no `main` com o "feche o worktree"
+   do autor (suíte da junção 630 OK), branch local apagada. O recado e o OOC já trazem as duas partes.
 
 ## 1. Estado
 

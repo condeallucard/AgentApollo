@@ -1,0 +1,161 @@
+"""O caminho do GM até a regra e até o estado (docs/research/caminho_do_gm.md, decisão do autor de 2026-10-28).
+
+Auditoria: 14 de 17 casos de "a regra existia" eram de caminho; o GM leu regra por `python3 -c json.load` 156 vezes e
+o código-fonte do engine 88 vezes em 186 turnos; 4 de 619 ponteiros estavam quebrados (3 em mensagens do engine, 1 no
+DNA de uma mesa que nenhum teste lia). Cada checagem tem o caso que reprova e o que passa.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from support import REPO, SandboxCase
+from test_project import cli
+
+from engine import lookup
+
+
+def gm_scope() -> list[Path]:
+    """O que o GM lê ou recebe: as regras (docs e JSON), as mensagens do engine, o formato do estado e os perfis de host.
+    O lookup.py fica de fora: os exemplos da gramática do ponteiro são ponteiros de mentira."""
+    return [REPO / "AGENTS.md", *REPO.glob("gm/*.md"), *REPO.glob("agents/*.md"), *REPO.glob(".agents/skills/*/SKILL.md"),
+            *REPO.glob("universes/*/policies/*.md"), *REPO.glob("universes/*/rules/*.json"),
+            *[p for p in REPO.glob("engine/*.py") if p.name != "lookup.py"], REPO / "engine/README.md",
+            REPO / "docs/state_format.md", REPO / "docs/player_guide.md", *REPO.glob("hosts/*/*.md")]
+
+
+class PointerTest(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.dict(os.environ, {"RPG_ROOT": str(REPO)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def broken(self, text: str) -> list:
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "doc.md"
+            p.write_text(text, encoding="utf-8")
+            return lookup.broken_pointers(p)
+
+    def test_every_pointer_the_gm_reads_resolves(self):
+        """`rules/origins.json#patron.visibility` (a chave é `patron.dials.visibility`) estava em 3 mensagens do engine."""
+        bad = {p.relative_to(REPO).as_posix(): b for p in gm_scope() if (b := lookup.broken_pointers(p))}
+        self.assertEqual(bad, {})
+
+    def test_broken_pointer_is_caught(self):
+        bad = self.broken("Ver `gm/turn.md` §99, `rules/origins.json#patron.visibility` e `gm/estilo_mesa.md`.\n"
+                          "Menu (`gm/narration_review.md` §8).")
+        self.assertEqual([b[2] for b in bad], ["seção §99 não existe", "chave #patron.visibility não existe",
+                                               "arquivo não existe", "seção §8 não existe"], bad)
+
+    def test_good_pointer_passes(self):
+        self.assertEqual(self.broken(
+            "`gm/turn.md` §4 · `origins.json#patron.dials.visibility` · `policies/narration.md` §6 · "
+            "`policies/gm_conduct.md`, \"Marca, não bordão\" · `engine/apply.py#apply_turn` · `gm/patron.md`\n"
+            "fonte de fora: `dm/TEMPO.md` 49-1 e `88334ff:dev/plano.md` §4 · prosa: SKILL.md"), [])
+
+    def test_index_points_only_at_real_rules(self):
+        """O índice de situações só aponta; ponteiro dele que apodrece reprova como qualquer outro."""
+        entries = lookup.index_entries("mushoku_tensei")
+        self.assertGreaterEqual(len(entries), 30)
+        self.assertTrue(all(e.get("when") and e.get("see") for e in entries))
+
+
+class RulesCommandTest(unittest.TestCase):
+    def rules(self, *args):
+        out = cli("rules", *args, "--json", root=REPO)
+        return json.loads(out.stdout)
+
+    def test_block_by_pointer(self):
+        """156 `python3 -c json.load` à mão: o bloco sai pelo ponteiro, curto ou inteiro."""
+        data = self.rules("checks#forms.social_vs_sheet")["data"]
+        self.assertTrue(data["pointer"].endswith("rules/checks.json#forms.social_vs_sheet"))
+        self.assertIn("Enganação contra a Intuição", data["block"])
+        self.assertTrue(self.rules("origins.json#heritage.anchor")["data"]["pointer"].endswith("#origins.heritage.anchor"))
+        env = self.rules("checks#nao_existe")
+        self.assertFalse(env["ok"])
+        self.assertEqual(env["errors"][0]["code"], "RULE_NOT_FOUND")
+
+    def test_section_by_pointer(self):
+        data = self.rules("policies/narration.md", "§6")["data"]
+        self.assertTrue(data["pointer"].endswith("policies/narration.md §6"))
+
+    def test_code_says_where_it_is_explained(self):
+        """88 leituras do código-fonte em jogo, 30 logo depois de uma recusa: o código diz o doc que o explica."""
+        data = self.rules("ORACLE_HAS_FACTS")["data"]
+        self.assertTrue(data["explained_at"][0]["pointer"].startswith("gm/dice_and_oracle.md"))
+        self.assertEqual(self.rules("CODIGO_QUE_NAO_EXISTE")["data"]["explained_at"], [])
+
+    def test_subject_finds_the_rule_without_a_route(self):
+        """Dante T000210 e T000224: a regra existia só no JSON, sem rota de nenhum arquivo de entrada."""
+        for words, want in (("NPC engana o PC", "rules/checks.json#forms.social_vs_sheet"),
+                            ("poder herdado de outra obra", "rules/origins.json#origins.heritage.anchor"),
+                            ("duelo entre figurantes sem ficha", "rules/checks.json#contests.extras")):
+            data = self.rules(*words.split())["data"]
+            self.assertIn(want, data["index"][0]["see"], words)
+        self.assertEqual(self.rules("zzzz", "wwww")["data"]["index"], [])
+        self.assertGreaterEqual(len(self.rules()["data"]["index"]), 30)  # sem assunto: o índice inteiro
+
+
+class RefusalPointsToTheRuleTest(SandboxCase):
+    with_campaign = False
+    copy_demo = True
+
+    def test_refusal_carries_the_doc_that_explains_it(self):
+        """26 de 34 códigos de recusa do SESSÃO já eram explicados num doc que a mensagem não dizia."""
+        out = cli("check", "demo_roa", "--actor", "npc_hanna", "--skill", "persuasao", "--domain", "nobreza",
+                  "--dc", "vs:comum", root=self.root)
+        self.assertIn("[ANTECEDENT_DOMAIN]", out.stderr)
+        self.assertIn("📚 gm/dice_and_oracle.md", out.stderr)
+
+    def test_no_pointer_when_the_message_already_has_one_or_no_doc_exists(self):
+        out = cli("check", "demo_roa", "--actor", "pc_rudi", "--skill", "persuasao", "--dc", "15", root=self.root)
+        self.assertIn("[DC_WRONG_FORM]", out.stderr)  # a mensagem já diz rules/checks.json#forms
+        self.assertNotIn("📚", out.stderr)
+        out = cli("canon", "get", "nao_existe", root=self.root)
+        self.assertIn("[CANON_NOT_FOUND]", out.stderr)
+        self.assertNotIn("📚", out.stderr)
+
+
+class FindTest(SandboxCase):
+    with_campaign = False
+    copy_demo = True
+
+    def test_name_resolves_to_id_and_state(self):
+        """320 `grep` por palavra contra 49 por id, e 265 releituras de turns/: o estado pelo nome, nunca a narração."""
+        data = json.loads(cli("find", "demo_roa", "Gorm", "--json", root=self.root).stdout)["data"]
+        self.assertIn("npc_gorm", data["ids"])
+        self.assertEqual([f["id"] for f in data["facts"]], ["F0001"])
+        self.assertIn("K0005", [k["id"] for k in data["knows"]["npc_gorm"]])
+
+    def test_unknown_term_finds_nothing(self):
+        data = json.loads(cli("find", "demo_roa", "zzzz", "--json", root=self.root).stdout)["data"]
+        self.assertEqual((data["ids"], data["events"], data["facts"], data["knows"], data["memory"]), ({}, [], [], {}, []))
+
+
+class TablePointerTest(SandboxCase):
+    with_campaign = False
+    copy_demo = True
+
+    def warnings(self) -> list:
+        out = json.loads(cli("validate", "demo_roa", "--json", root=self.root).stdout)
+        return [w for w in out["warnings"] if w["code"] == "POINTER_BROKEN"]
+
+    def test_broken_pointer_in_the_table_dna_warns(self):
+        """O DNA da dante apontava `gm/narration_review.md` §8, que não existe; nenhum teste lia arquivo de mesa."""
+        self.assertEqual(self.warnings(), [])
+        dna = self.root / "campaigns/demo_roa/memory/narration_dna.md"
+        dna.write_text(dna.read_text(encoding="utf-8") + "\n- Menu sai do estado (`gm/narration_review.md` §8).\n"
+                       "- Rolagem no ponto (`policies/narration.md` §6).\n", encoding="utf-8")
+        bad = self.warnings()
+        self.assertEqual(len(bad), 1, bad)
+        self.assertIn("gm/narration_review.md §8", bad[0]["message"])
+        self.assertTrue(bad[0]["where"].startswith("memory/narration_dna.md:"))
+
+
+if __name__ == "__main__":
+    unittest.main()

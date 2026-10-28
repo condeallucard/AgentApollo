@@ -22,7 +22,16 @@ até 149d267. Simulação jogada na tua dante (cópia, T000236–T000237) em dev
    antes: confira se aconteceu); Aden com "dizer quando o criado de Ansgar estiver perto" (17 dias); e o SCH0004 (prazo
    do contrato lido em Wishiru) ainda pendente no 📅, que pela tua errata do T000229 a história cumpriu no dia 19.
 4. O passo do plano agora é o 'active' ou o primeiro 'pending' (o formato do state_format); antes só 'active' contava.
-5. No teu DNA, "menu sai do estado (gm/narration_review.md §8)" aponta para seção que não existe: é
-   universes/mushoku_tensei/policies/narration.md §6 item 4. A linha do t272 no teu DNA pode virar ponteiro para
-   agents/npc.md, onde a regra mora agora.
+5. No teu DNA, "menu sai do estado (gm/narration_review.md §8)" (linha 47) aponta para seção que não existe: é
+   universes/mushoku_tensei/policies/narration.md §6 item 4 (o validate agora acusa POINTER_BROKEN nessa linha). A linha
+   do t272 no teu DNA pode virar ponteiro para agents/npc.md, onde a regra mora agora.
+6. Caminho até a regra (pedido do Daniel; auditoria em docs/research/caminho_do_gm.md):
+   - `python3 -m engine rules <assunto | CÓDIGO | arquivo#chave | arquivo.md §N>`: a regra; sem nada, o índice de
+     situações inteiro (rules/index.json). Rode uma vez para conhecer o índice.
+   - todo ❌ que um doc explica vem com "📚 <doc>": leia o 📚 antes do código.
+   - `python3 -m engine find <c> <nome|id>`: eventos, fatos, quem sabe (o K para o --uses) e memória, no lugar de grep
+     em events/ e memory/.
+   - hosts/grokbot/DEMIURGUS.md: §6 ganha os dois comandos; §7, recusa com 📚 = ler o doc do 📚; §8, o "antes de dizer
+     que falta regra… rg em rules/, policies/, engine/" (t269) vira "`engine rules <assunto>` e `engine rules` (o índice)".
+   - Achado "a regra existia e eu não achei": anote o assunto nas tuas palavras; o Dev põe uma linha no índice.
 ```
