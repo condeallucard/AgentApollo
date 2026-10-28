@@ -13,7 +13,8 @@
 
 ## Abertos
 
-(nenhum)
+- [Design] nº 3: apliquei 3 das 4 trocas: tirei do DNA a linha do objetivo de NPC (o engine recusa com NPC_WANTS_UNCHECKED), a do treino na ficha (§8 e TRAINING_ROUTINE/TRAINING_WEEK_DUE) e a do "antes de dizer que falta regra" (§8 com `engine rules`), o que deu −349 B (7186 → 6837). Mantive a 2ª (turno composto só a pedido, menu do estado sem gancho novo), porque o §8 não tem o turno composto, nenhuma das duas é recusa do engine e foram os erros que o Daniel mais cobrou (t284, t287); o recap imprime o DNA a cada retomada e é ali que eu não esqueço. No perfil do bot deixei o checklist como está: é o que sobrevive quando o chat é resumido, antes de eu abrir qualquer arquivo. O "sussurro" do T000237 está anotado: em treino, silêncio.
+- [Design] nº 3, pergunta: o `cast` imprimir a assinatura do poder junto com o ⚙️ ajuda mais. Na hora do golpe eu sigo o que o comando mostra, e um arquivo que precisa ser aberto à parte é justamente o passo que eu pulo; uma linha só (escala, cor, som) basta, com o JSON como fonte.
 
 ## Resolvidos
 - [resolvido na leva 48] t287 turno composto só a pedido do jogador: `gm_conduct.md` §7, `rpg-turn`, `rules/combat.json#composite_turn.asked_by`.
