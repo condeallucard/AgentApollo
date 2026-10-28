@@ -6175,6 +6175,78 @@
       "creature_rank": null,
       "location": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No posto de pedágio do Monte, Dante diz a Clara que suba primeiro e conte ao pai a sós a Câmara; Clara aceita e sobe com Ivo; Edric dá meia hora antes de subir chamado ou não",
+      "witnesses": [
+        "npc_clara",
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000325",
+      "turn": "T000244",
+      "day": 162044,
+      "minute": 1190,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala grande da casa-forte, Clara conta ao pai a sós a Câmara, a frase de Dante e a lã; o Barão manda o criado chamar o visconde e o herdeiro à mesa",
+      "witnesses": [
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_clara",
+        "npc_barao_goldhart"
+      ],
+      "offscreen": true,
+      "id": "E000326",
+      "turn": "T000244",
+      "day": 162044,
+      "minute": 1190,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um criado dos Goldhart desce ao posto e diz que o Barão Gerold recebe o visconde e o herdeiro agora, à mesa da sala grande, com a senhorita presente",
+      "witnesses": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_barao_goldhart"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000327",
+      "turn": "T000244",
+      "day": 162044,
+      "minute": 1190,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

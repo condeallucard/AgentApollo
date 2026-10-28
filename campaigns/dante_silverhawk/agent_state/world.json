@@ -395,10 +395,10 @@
       "fulfilled_by": "E000313"
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 16,
-    "violence": 4,
-    "tragedy": 39
+    "slavery": 17,
+    "violence": 5,
+    "tragedy": 40
   }
 }

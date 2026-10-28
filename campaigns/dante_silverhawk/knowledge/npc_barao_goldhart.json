@@ -1,0 +1,77 @@
+{
+  "holder": "npc_barao_goldhart",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na sala grande da casa-forte, Clara conta ao pai a sós a Câmara, a frase de Dante e a lã; o Barão manda o criado chamar o visconde e o herdeiro à mesa",
+      "about": [
+        "npc_clara",
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1776",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "Um criado dos Goldhart desce ao posto e diz que o Barão Gerold recebe o visconde e o herdeiro agora, à mesa da sala grande, com a senhorita presente",
+      "about": [
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000327",
+      "confidence": "high",
+      "id": "K1779",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "Ele e Edric Silverhawk propuseram o casamento de um filho Silverhawk com Clara: passagem sem pedágio na ponte em troca de prata, pelo sobrenome velho",
+      "about": [],
+      "source": "canon",
+      "confidence": "high",
+      "id": "K1780",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "Pela boca de Clara: na Câmara de Ars a frase do herdeiro Silverhawk fez Ansgar falar; a Coroa mandou a Casa Eurus pagar a lã aos Goldhart e fez a Casa Silverhawk feudo da Coroa; da ponte, quem fala é o visconde",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_clara",
+      "id": "K1781",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000244"
+      }
+    }
+  ]
+}

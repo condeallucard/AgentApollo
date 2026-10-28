@@ -1,0 +1,89 @@
+{
+  "id": "npc_barao_goldhart",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Gerold Goldhart",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 402,
+      "season": "inverno",
+      "day": 20
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "48 anos, largo e baixo, barba grisalha aparada rente, mãos grossas de quem já desceu à mina; gibão de lã escura com botões de prata e o cervo dourado bordado no peito",
+    "personality": "Prático, desconfiado de palavras bonitas, orgulhoso da prata que tirou da pedra; mede tudo em carroças e anos de nome",
+    "voice": "Voz grave e curta, conta em números; ri seco quando acha que o querem enganar",
+    "background": "Barão Goldhart, senhor das minas de prata do Monte e, até a primavera de K450, do pedágio da ponte da estrada do Sul; pai de Clara; propôs com Edric o casamento de um filho Silverhawk com Clara pelo sobrenome velho (F0001, F0011, F0018)",
+    "earth_background": null,
+    "wants": "Que a Casa Goldhart entre na nobreza velha de Wishiru pelo sobrenome Silverhawk sem perder a prata",
+    "wound": "Ter comprado o título com prata e ouvir que é nobre de mina",
+    "unique": "Bate o nó do dedo na mesa duas vezes antes de dizer um número",
+    "topics": [
+      "a prata do Monte e o preço dela em Wishiru",
+      "o pedágio da ponte da estrada do Sul",
+      "quem manda nas casas menores de Wishiru"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 9,
+      "VIT": 12,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 20000
+  },
+  "location": "loc_monte_goldhart",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "barao"
+  ],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_goldhart"
+  ]
+}

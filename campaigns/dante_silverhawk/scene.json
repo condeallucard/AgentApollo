@@ -8,7 +8,7 @@
     "npc_ivo"
   ],
   "situation": {
-    "situation": "Anoitecer do dia 45, no posto de pedágio do Monte Goldhart: Dante, Edric, Clara e Ivo chegaram do Solar; Clara mandou avisar a casa-forte que o Barão recebe o visconde e o herdeiro hoje. Edric fala da ponte e só fala do contrato se o Barão falar; Dante não quer Clara nem Ivo no Solar. Ivo escreveu na estalagem uma carta sobre a mão de Dante e a guarda no gibão. O Barão ainda não sabe da ponte nem da Câmara."
+    "situation": "Noite do dia 45, posto de pedágio do Monte Goldhart: Clara subiu com Ivo e contou ao Barão Gerold, a sós, a Câmara, a lã e que a ponte é da Coroa para os Silverhawk; o Barão mandou o criado chamar o visconde e o herdeiro à mesa da sala grande, agora. Edric fala da ponte; do contrato, só se o Barão falar. Dante não quer Clara nem Ivo no Solar."
   },
   "recent": [
     "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
@@ -20,15 +20,15 @@
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Ir com Edric à casa-forte agora, como Clara mandou avisar",
-      "Deixar Clara subir primeiro para falar com o pai a sós, como ela queria",
-      "Pousar na vila e ver o Barão pela manhã",
-      "Falar a sós com Clara antes de ela ver o pai",
-      "Pedir a Edric que Dante fale primeiro ao Barão sobre o contrato"
+      "Subir com Edric à sala grande, como o Barão chamou",
+      "Perguntar a Edric, na ladeira, o que ele vai dizer da ponte",
+      "Na mesa, deixar Edric falar e só responder ao que o Barão perguntar",
+      "Na mesa, dizer ao Barão que a Câmara foi de Clara contar, e que Dante quer ouvir dele o que pensa do contrato",
+      "Pedir a Aden, a sós na ladeira, o que ele vê no Barão"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000238"
+    "served_turn": "T000244"
   },
   "pending_question": null,
-  "updated_turn": "T000243"
+  "updated_turn": "T000244"
 }

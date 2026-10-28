@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Monte Goldhart, anoitecer do dia 45: Daniel escolhe no menu. Em cena, iniciativa vencida de Clara (rpg-npc-act). Ivo tem no gibão a carta ao castelão (em Ars) sobre a mão de Dante; Dante sabe (K carta_ivo). Edric fala da ponte; do contrato, só se o Barão falar. Bênção de Aden já dada (estalagem). Falta o laço Leon→Edric.
-- **Escrito em:** 2026-10-28 23:27 UTC
+- **Próximo passo:** Dia 45 noite, posto do Monte Goldhart: o Barão Gerold chamou visconde e herdeiro à mesa da sala grande (Clara presente, já contou a Câmara e a lã). Próximo turno: tragédia pendente (Otto, fora de cena no Solar): set theme_skip.tragedy com o motivo ou entra pela vontade dele.
+- **Escrito em:** 2026-10-28 23:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

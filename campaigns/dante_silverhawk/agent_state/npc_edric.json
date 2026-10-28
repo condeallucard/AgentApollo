@@ -57,11 +57,11 @@
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000238",
-    "decision": "avisa a Dante na estrada que na mesa do Barão a casa fala com uma voz só: ele fala da ponte, e do contrato só se o Barão falar",
+    "turn": "T000244",
+    "decision": "aceita a espera, mas dá meia hora: se o Barão não chamar, sobe chamado ou não; lembra a Dante que a casa fala com uma voz só",
     "uses_knowledge": [
-      "K1730",
-      "K1607"
+      "K1741",
+      "K1730"
     ]
   },
   "reflections": [
@@ -93,8 +93,8 @@
     }
   ],
   "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
-  "last_appearance_turn": "T000238",
+  "last_appearance_turn": "T000244",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162044
 }

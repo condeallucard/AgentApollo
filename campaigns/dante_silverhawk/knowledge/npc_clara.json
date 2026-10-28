@@ -2527,6 +2527,47 @@
         "day": 162044,
         "turn": "T000238"
       }
+    },
+    {
+      "belief": "No posto de pedágio do Monte, Dante diz a Clara que suba primeiro e conte ao pai a sós a Câmara; Clara aceita e sobe com Ivo; Edric dá meia hora antes de subir chamado ou não",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000325",
+      "confidence": "high",
+      "id": "K1770",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "Na sala grande da casa-forte, Clara conta ao pai a sós a Câmara, a frase de Dante e a lã; o Barão manda o criado chamar o visconde e o herdeiro à mesa",
+      "about": [
+        "npc_clara",
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1775",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000244"
+      }
     }
   ]
 }

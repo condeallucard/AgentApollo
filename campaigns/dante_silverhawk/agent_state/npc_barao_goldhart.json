@@ -1,0 +1,38 @@
+{
+  "npc": "npc_barao_goldhart",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que a Casa Goldhart entre na nobreza velha de Wishiru pelo casamento de Clara com um Silverhawk",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Guardar a prata do Monte e o que a casa tira da estrada do Sul",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Ouvir do visconde o que houve com a ponte",
+    "Medir o herdeiro que fez a Câmara falar"
+  ],
+  "mood": "desconfiado, atento",
+  "reflections": [],
+  "wants_checked": 162044,
+  "next_initiative": {
+    "day": 162046
+  },
+  "last_decision": {
+    "turn": "T000244",
+    "decision": "ouve a filha a sós e manda o criado descer: recebe o visconde e o herdeiro agora, à mesa da sala grande, com Clara presente",
+    "uses_knowledge": [
+      "K1781",
+      "K1780"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000244"
+}

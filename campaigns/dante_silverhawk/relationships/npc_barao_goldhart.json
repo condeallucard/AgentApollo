@@ -1,0 +1,17 @@
+{
+  "from": "npc_barao_goldhart",
+  "edges": [
+    {
+      "to": "npc_clara",
+      "bond": 5,
+      "attitude": "devoted",
+      "wants": "Que case com o sobrenome velho sem entregar as minas"
+    },
+    {
+      "to": "npc_edric",
+      "bond": 2,
+      "attitude": "cold",
+      "wants": "Que o contrato pague o que prometeu"
+    }
+  ]
+}

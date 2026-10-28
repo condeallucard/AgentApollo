@@ -1,0 +1,372 @@
+{
+  "turn": "T000244",
+  "session": "S0005",
+  "base_revision": 239,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1130
+  },
+  "player_input": "Deixar Clara subir primeiro para falar com o pai a sós, como ela queria",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "sobe à casa-forte com Ivo para contar ao pai, a sós e do começo, a Câmara, a frase de Dante e a lã; da ponte, diz que quem fala é o visconde",
+      "uses_knowledge": [
+        "K1693"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Contar ao pai a Câmara com a própria boca",
+          "Saber o que Dante faz como herdeiro de feudo"
+        ],
+        "mood": "decidida"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "aceita a espera, mas dá meia hora: se o Barão não chamar, sobe chamado ou não; lembra a Dante que a casa fala com uma voz só",
+      "uses_knowledge": [
+        "K1741",
+        "K1730"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_barao_goldhart",
+      "decision": "ouve a filha a sós e manda o criado descer: recebe o visconde e o herdeiro agora, à mesa da sala grande, com Clara presente",
+      "uses_knowledge": [
+        "K1781",
+        "K1780"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ouvir do visconde o que houve com a ponte",
+          "Medir o herdeiro que fez a Câmara falar"
+        ],
+        "mood": "desconfiado, atento"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_barao_goldhart.json",
+      "value": {
+        "id": "npc_barao_goldhart",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Gerold Goldhart",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 402,
+            "season": "inverno",
+            "day": 20
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "48 anos, largo e baixo, barba grisalha aparada rente, mãos grossas de quem já desceu à mina; gibão de lã escura com botões de prata e o cervo dourado bordado no peito",
+          "personality": "Prático, desconfiado de palavras bonitas, orgulhoso da prata que tirou da pedra; mede tudo em carroças e anos de nome",
+          "voice": "Voz grave e curta, conta em números; ri seco quando acha que o querem enganar",
+          "background": "Barão Goldhart, senhor das minas de prata do Monte e, até a primavera de K450, do pedágio da ponte da estrada do Sul; pai de Clara; propôs com Edric o casamento de um filho Silverhawk com Clara pelo sobrenome velho (F0001, F0011, F0018)",
+          "earth_background": null,
+          "wants": "Que a Casa Goldhart entre na nobreza velha de Wishiru pelo sobrenome Silverhawk sem perder a prata",
+          "wound": "Ter comprado o título com prata e ouvir que é nobre de mina",
+          "unique": "Bate o nó do dedo na mesa duas vezes antes de dizer um número",
+          "topics": [
+            "a prata do Monte e o preço dela em Wishiru",
+            "o pedágio da ponte da estrada do Sul",
+            "quem manda nas casas menores de Wishiru"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 9,
+            "VIT": 12,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 20000
+        },
+        "location": "loc_monte_goldhart",
+        "conditions": [],
+        "injuries": [],
+        "titles": [
+          "barao"
+        ],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_goldhart"
+        ]
+      },
+      "reason": "o Barão Goldhart entra em cena (F0001, F0011, F0014, F0018); nome dado pela mesa"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_barao_goldhart.json",
+      "value": {
+        "npc": "npc_barao_goldhart",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que a Casa Goldhart entre na nobreza velha de Wishiru pelo casamento de Clara com um Silverhawk",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Guardar a prata do Monte e o que a casa tira da estrada do Sul",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Ouvir de Clara o que houve em Ars antes de ver os Silverhawk"
+        ],
+        "mood": "desconfiado",
+        "reflections": []
+      },
+      "reason": "objetivos do Barão pelos fatos F0001 e F0011"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_barao_goldhart.json",
+      "value": {
+        "from": "npc_barao_goldhart",
+        "edges": [
+          {
+            "to": "npc_clara",
+            "bond": 5,
+            "attitude": "devoted",
+            "wants": "Que case com o sobrenome velho sem entregar as minas"
+          },
+          {
+            "to": "npc_edric",
+            "bond": 2,
+            "attitude": "cold",
+            "wants": "Que o contrato pague o que prometeu"
+          }
+        ]
+      },
+      "reason": "laços do Barão com a filha e o sócio do contrato (F0001)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_barao_goldhart",
+      "item": {
+        "belief": "Ele e Edric Silverhawk propuseram o casamento de um filho Silverhawk com Clara: passagem sem pedágio na ponte em troca de prata, pelo sobrenome velho",
+        "about": [],
+        "source": "canon",
+        "confidence": "high"
+      },
+      "label": "contrato"
+    },
+    {
+      "holder": "npc_barao_goldhart",
+      "item": {
+        "belief": "Pela boca de Clara: na Câmara de Ars a frase do herdeiro Silverhawk fez Ansgar falar; a Coroa mandou a Casa Eurus pagar a lã aos Goldhart e fez a Casa Silverhawk feudo da Coroa; da ponte, quem fala é o visconde",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_clara"
+      },
+      "label": "bar"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No posto de pedágio do Monte, Dante diz a Clara que suba primeiro e conte ao pai a sós a Câmara; Clara aceita e sobe com Ivo; Edric dá meia hora antes de subir chamado ou não",
+      "witnesses": [
+        "npc_clara",
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "Na sala grande da casa-forte, Clara conta ao pai a sós a Câmara, a frase de Dante e a lã; o Barão manda o criado chamar o visconde e o herdeiro à mesa",
+      "witnesses": [
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_clara",
+        "npc_barao_goldhart"
+      ],
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Um criado dos Goldhart desce ao posto e diz que o Barão Gerold recebe o visconde e o herdeiro agora, à mesa da sala grande, com a senhorita presente",
+      "witnesses": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_barao_goldhart"
+      ],
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "situation": {
+      "situation": "Noite do dia 45, posto de pedágio do Monte Goldhart: Clara subiu com Ivo e contou ao Barão Gerold, a sós, a Câmara, a lã e que a ponte é da Coroa para os Silverhawk; o Barão mandou o criado chamar o visconde e o herdeiro à mesa da sala grande, agora. Edric fala da ponte; do contrato, só se o Barão falar. Dante não quer Clara nem Ivo no Solar."
+    }
+  },
+  "menu": {
+    "options": [
+      "Subir com Edric à sala grande, como o Barão chamou",
+      "Perguntar a Edric, na ladeira, o que ele vai dizer da ponte",
+      "Na mesa, deixar Edric falar e só responder ao que o Barão perguntar",
+      "Na mesa, dizer ao Barão que a Câmara foi de Clara contar, e que Dante quer ouvir dele o que pensa do contrato",
+      "Pedir a Aden, a sós na ladeira, o que ele vê no Barão"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante puxa as rédeas antes que Edric mande alguém subir.\n\n— Clara. Sobe primeiro. Fala com seu pai a sós, como você queria.\n\nEla vira o rosto devagar, como quem procura o preço escondido na frase.\n\n— Agora? Antes do visconde?\n\n— A Câmara é sua de contar. Se a gente sobe junto, ele ouve a ponte primeiro e o resto vira barulho.\n\nClara olha a torre, depois Edric. Edric não diz nada, e o silêncio dele já é resposta.\n\n— Então eu conto do começo. — Ela ajeita a capa no ombro. — A carta de Ansgar, o selo branco, a frase. E a lã.\n\n— E a ponte — diz Edric, seco. — Se ele perguntar.\n\n— Se ele perguntar, senhor visconde, eu digo que quem fala da ponte é o senhor.\n\nEla esporeia o cavalo morro acima. Ivo passa atrás com a mula, e o gibão fica fechado sobre a carta. Não olha para trás.\n\nEdric desmonta enfim e entrega as rédeas ao guarda que ficou.\n\n— Meia hora — diz, sem olhar para Dante. — Se ele não mandar chamar em meia hora, eu subo chamado ou não. Visconde não espera na corrente de baronete.\n\n— Ela vai contar direito.\n\n— Ela vai contar do jeito dela. — Edric cruza os braços diante do fogo do posto. — É a filha dele. Foi por isso que você mandou ela primeiro, não foi?\n\nA lenha estala. Lá em cima, uma janela da torre se acende, e logo outra, na sala grande.\n\n`⚙️ Espera no posto: cerca de 1 hora (a cena corre o tempo da conversa lá em cima)`\n\nA lua já passou da pedreira quando uma lanterna desce a ladeira, balançando no passo de um criado de libré verde com o cervo dourado no peito. Ele para a três passos de Edric e faz a reverência inteira.\n\n— O Barão Gerold Goldhart recebe o visconde Silverhawk e o herdeiro. Agora, à mesa da sala grande. A senhorita está com ele.\n\nEdric olha para Dante uma vez, curto, e arruma o gibão.\n\n— Uma voz só — diz. — Lembra.\n\n1. Subir com Edric à sala grande, como o Barão chamou\n2. Perguntar a Edric, na ladeira, o que ele vai dizer da ponte\n3. Na mesa, deixar Edric falar e só responder ao que o Barão perguntar\n4. Na mesa, dizer ao Barão que a Câmara foi de Clara contar, e que Dante quer ouvir dele o que pensa do contrato\n5. Pedir a Aden, a sós na ladeira, o que ele vê no Barão\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162044,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 40 cenas narradas — quem a carrega: Otto (npc_otto) «… senhor' que às vezes soa a piada entre os dois · Órfão de Vila Alva, entrou no solar aos 6 ano…». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 240,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1190,
+    "label": "K450 Primavera 45, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000325",
+      "E000326",
+      "E000327"
+    ],
+    "knowledge": [
+      "K1770",
+      "K1771",
+      "K1772",
+      "K1773",
+      "K1774",
+      "K1775",
+      "K1776",
+      "K1777",
+      "K1778",
+      "K1779",
+      "K1780",
+      "K1781"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-28T23:42:42+00:00",
+  "seal": "1fb1f5ec7a73204f39e3c1cff777b8408e8a761c7d7e2090e4982f6d31563f76"
+}
