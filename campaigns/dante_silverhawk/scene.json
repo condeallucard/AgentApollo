@@ -1,34 +1,22 @@
 {
-  "location": "loc_monte_goldhart",
-  "time_label": "manhã do dia 46",
+  "location": "loc_solar_silverhawk",
+  "time_label": "manhã do dia 48",
   "present": [
     "pc_dante",
-    "npc_edric",
-    "npc_clara",
-    "npc_ivo"
+    "npc_edric"
   ],
   "situation": {
-    "situation": "Manhã do dia 46, sala grande da casa-forte Goldhart: o Barão Gerold assinou a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara fica no Monte com Ivo; o Barão chama Edric para pôr a ponte no papel. Dante ainda não decidiu o que faz."
+    "situation": "Manhã do dia 48, pátio do Solar Silverhawk: Edric e Dante voltaram do Monte; Edric disse à casa que o Barão desfez o contrato e que a ponte está no papel; Greta perguntou se a casa perdeu algo; Hugo estende a Dante a folha com os nomes. Dante ainda não decidiu."
   },
   "recent": [
-    "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
     "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart",
-    "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide"
+    "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide",
+    "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção"
   ],
-  "last_image": "A folha assinada dobrada na mão de Edric e a folha em branco da ponte diante do Barão",
-  "pending_menu": {
-    "options": [
-      "Ficar ao lado de Edric enquanto ele e o Barão põem a ponte no papel",
-      "Deixar a ponte com Edric e se despedir de Clara antes de descer",
-      "Perguntar ao Barão se a carta de rompimento vai a Wishiru ou a Ars",
-      "Descer ao posto e preparar a volta ao Solar",
-      "[Aden] Perguntar a Aden, por dentro, se a ponta ficou de orgulho e não de corda"
-    ],
-    "free": "Outra ação (descreva)",
-    "served_turn": "T000250"
-  },
+  "last_image": "Hugo diante de Dante no pátio, estendendo a folha dobrada em quatro",
+  "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000251"
+  "updated_turn": "T000257"
 }

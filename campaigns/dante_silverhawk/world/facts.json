@@ -1962,6 +1962,22 @@
         "day": 162045,
         "by": "event"
       }
+    },
+    {
+      "id": "F0113",
+      "statement": "A ponte de Vila Alva está no papel entre a Casa Silverhawk e a Casa Goldhart desde a manhã do dia 46 da primavera de K450, com as assinaturas de Edric e do Barão Gerold e uma cópia para cada casa",
+      "about": [
+        "npc_edric",
+        "npc_barao_goldhart"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000253",
+        "day": 162047,
+        "by": "event"
+      }
     }
   ]
 }

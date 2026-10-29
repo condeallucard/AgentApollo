@@ -1,0 +1,72 @@
+{
+  "turn": "T000252",
+  "session": "S0005",
+  "base_revision": 247,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162045,
+    "minute": 420
+  },
+  "player_input": "Errata t313: no treino da manhã do dia 46 Dante não mostrou a espada de luz a ninguém",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Errata da manhã do dia 46: o treino de Dante antes do sol foi longe da vista, num canto da encosta fora do pátio da casa-forte; ninguém viu a espada de luz, e nenhum mineiro parou para olhar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Errata: o treino da manhã do dia 46 foi longe da vista; ninguém viu a espada de luz.",
+  "revision_after": 248,
+  "clock_after": {
+    "absolute_day": 162045,
+    "minute": 420,
+    "label": "K450 Primavera 46, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000344"
+    ],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T17:14:41+00:00",
+  "seal": "af0f0aa7322c3ad0f02a0c33e5cf0c42e9517e4ec61802a2a8e12e0f3dcca1ff"
+}

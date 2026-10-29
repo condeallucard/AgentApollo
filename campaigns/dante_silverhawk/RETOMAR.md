@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Manhã do dia 46, sala grande Goldhart: Barão assinou o rompimento; aguardar escolha do menu do T000250
-- **Escrito em:** 2026-10-29 04:44 UTC
+- **Próximo passo:** Daniel escolhe no pátio do Solar (dia 48, manhã): folha de Hugo, Greta, Isolde a sós ou contas da ponte; Aden presente, com bênção pequena sem pedido vencida (PATRON_STINGY) para a próxima cena
+- **Escrito em:** 2026-10-29 17:18 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

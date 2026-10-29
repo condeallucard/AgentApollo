@@ -1,0 +1,538 @@
+{
+  "turn": "T000253",
+  "session": "S0005",
+  "base_revision": 248,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162045,
+    "minute": 420
+  },
+  "player_input": "Descer ao posto e preparar a volta ao Solar. Voltar pra casa com Edric (t313; skip de viagem)",
+  "intent": {
+    "type": "travel.journey",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "treino:terra",
+      "actor": "pc_dante",
+      "log_id": "D000117",
+      "training": {
+        "art": "terra",
+        "dc": 10,
+        "weekly_mod": 13,
+        "from_day": 162045
+      },
+      "id": "r1"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_hugo",
+      "log_id": "D000118",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162045
+      },
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "fica à mesa com o Barão e põe a ponte de Vila Alva no papel, as duas assinaturas e uma cópia para cada casa; depois desce ao posto e dá a ordem de partir; na estrada diz ao herdeiro, curto, que a casa saiu do Monte de pé",
+      "uses_knowledge": [
+        "K1835"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito, de conta fechada",
+        "intentions": [
+          "Chegar ao Solar e dizer à casa que o contrato acabou",
+          "Pôr Leon nas contas da ponte nova"
+        ],
+        "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros"
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_barao_goldhart",
+      "decision": "assina com Edric a ponte no papel e desce até a porta da casa-forte para ver os Silverhawk partirem; diz ao herdeiro que agora são vizinhos",
+      "uses_knowledge": [
+        "K1838"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado, cordial",
+        "intentions": [
+          "Mandar as carroças de prata pela ponte de Vila Alva com o papel novo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "manda pelo primeiro mensageiro do Monte, ao meio-dia, a carta lacrada ao castelão",
+      "uses_knowledge": [
+        "K1837"
+      ],
+      "initiative": true,
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "discreto",
+        "intentions": [
+          "Servir a Clara no Monte",
+          "Esperar a resposta do castelão"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "no pátio do Solar, quando o Rei desmonta, vem com a folha dobrada dos nomes que escreveu e a estende a ele",
+      "uses_knowledge": [
+        "K1757"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado, ansioso",
+        "intentions": [
+          "Saber o que o Rei acha da lista"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "ouve Edric dizer no pátio que o contrato acabou e pergunta só se a casa perdeu alguma coisa com isso",
+      "uses_knowledge": [],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa, atenta",
+        "intentions": [
+          "Não perder Hugo",
+          "Saber o que a casa ganhou no Monte"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vila_alva.json",
+      "path": "tesouro_copper",
+      "value": -80,
+      "reason": "estrada Monte→Solar: 2 quartos com jantar a 30 + rações de 2 dias a 5 para 2 (economy.json estalagem_com_jantar, racao_viagem_dia); Edric paga pela casa"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_edric.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.clock",
+      "value": {
+        "progress": 76,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 117
+      },
+      "reason": "relogio_treino:terra"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 117
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 6,
+      "reason": "treino:espada rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162046,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 6,
+      "reason": "treino:barreira rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162046,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 6,
+      "reason": "treino:barreira rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162046,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 6,
+      "reason": "treino:espada rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162046,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 6,
+      "reason": "treino:vento rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162046,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 6,
+      "reason": "treino:espada rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162046,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 6,
+      "reason": "treino:terra rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162046,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 6,
+      "reason": "treino:vento rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162046,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 6,
+      "reason": "treino:barreira rotina (2 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162046,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A ponte de Vila Alva está no papel entre a Casa Silverhawk e a Casa Goldhart desde a manhã do dia 46 da primavera de K450, com as assinaturas de Edric e do Barão Gerold e uma cópia para cada casa",
+      "about": [
+        "npc_edric",
+        "npc_barao_goldhart"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "No Monte, o Barão Goldhart desfez o casamento da filha com o herdeiro Silverhawk; dizem que foi ele que soltou, e que as duas casas ficaram vizinhas",
+      "origin": "loc_monte_goldhart",
+      "about": [],
+      "accurate": true,
+      "about_event": "E000340"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 46, na sala grande da casa-forte, Edric e o Barão Gerold põem no papel a ponte de Vila Alva, com as duas assinaturas e uma cópia para cada casa; Dante já desceu ao posto de pedágio para preparar a volta",
+      "witnesses": [
+        "npc_clara"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_barao_goldhart"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia do dia 46, Mestre Ivo entrega ao mensageiro do Monte a carta lacrada com mana ao castelão",
+      "witnesses": [],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 48, no pátio do Solar Silverhawk, Edric diz à casa que o Barão Goldhart desfez o contrato de casamento e que a ponte está no papel; Greta pergunta se a casa perdeu alguma coisa; Hugo estende a Dante a folha dobrada com os nomes",
+      "witnesses": [
+        "npc_isolde",
+        "npc_mila",
+        "npc_otto",
+        "npc_leon"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_greta",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da casa-forte Goldhart, o Barão Gerold diz a Dante que agora são vizinhos; Edric e Dante partem para o Solar",
+      "witnesses": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3060
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "present": [
+      "pc_dante",
+      "npc_edric"
+    ],
+    "situation": {
+      "situation": "Manhã do dia 48, pátio do Solar Silverhawk: Edric e Dante voltaram do Monte; Edric disse à casa que o Barão desfez o contrato e que a ponte está no papel; Greta perguntou se a casa perdeu algo; Hugo estende a Dante a folha com os nomes. Dante ainda não decidiu."
+    },
+    "last_image": "Hugo diante de Dante no pátio, estendendo a folha dobrada em quatro"
+  },
+  "menu": {
+    "options": [
+      "Pegar a folha de Hugo e ler os nomes ali mesmo, no pátio",
+      "Pegar a folha e dizer a Hugo que lê com ele à noite, a sós",
+      "Responder a Greta: \"— Nada, senhora. A casa trouxe a ponte e voltou sem dívida.\"",
+      "Pedir a Isolde um momento a sós",
+      "Ir com Edric e Leon ver as contas da ponte à tarde"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Monte Goldhart, casa-forte · primavera de K450, dia 46 · manhã*\n\nEnquanto Edric e o Barão puxam a folha em branco para o meio da mesa, Dante desce a ladeira até o posto de pedágio. A corrente está baixada. Os dois guardas da véspera selam os cavalos dos Silverhawk sem que ninguém mande, um de olho no outro para ver quem acerta a cilha primeiro.\n\nDuas horas depois, Edric desce com uma folha dobrada no gibão e o Barão um passo atrás dele. Clara vem por último e fica na soleira da casa-forte, com os braços cruzados por causa do frio da pedra.\n\nO Barão para diante de Dante e olha para ele de baixo para cima, como na primeira noite.\n\n— Vizinhos, rapaz. — Bate duas vezes com o nó do dedo no arreio do cavalo dele. — A ponte agora é papel, e papel eu respeito mais que genro.\n\nClara inclina a cabeça da soleira, como na noite anterior, e não desce.\n\nEdric monta.\n\n— Vamos.\n\n`⚙️ Viagem Monte Goldhart → Solar Silverhawk: 2 dias, a rota gravada, no passo dos cavalos (rules/travel.json#scale_days)`\n\n---\n\n*Estrada do Sul · dias 46 e 47*\n\nA estrada desce entre as pedreiras, e o cheiro de forja fica para trás com a prata dos veios. Edric vai na frente e não fala até a primeira parada. Só ali, com o cavalo bebendo no córrego, ele fala sem virar o rosto.\n\n— A casa saiu do Monte de pé, meu terceiro.\n\nMais nada. Monta de novo.\n\nNas paradas, Dante se afasta da estrada até as pedras e os pinheiros fecharem a vista, como fez na ida. Ninguém o segue. Volta sem suor e retoma o lugar ao lado do pai.\n\n`⚙️ Rotina da ficha: espada, terra, vento e barreira, 3 h/dia cada, somadas no fechamento de cada dia (rules/progression.json#training_clock.routine); no Solar, Hugo, Mila e Otto também treinaram`\n\n`🎲 Semana do relógio (CD 10): Dante terra 1d20+13 = [2] → 15 (sobra ×2, crescimento acelerado) · no Solar: Hugo barreira 1d20+0 = [1] → 1`\n\nNa estalagem de pedra baixa, a mesma lareira e o mesmo cheiro de cebola. Edric paga dois quartos sem olhar a conta. Aden está sentado no banco junto ao fogo, de olhos fechados, com as mangas vazias caídas no colo. Não diz nada a noite inteira.\n\n`⚙️ Despesa da estrada: 2 quartos com jantar (30 cobres cada) + rações de 2 dias para 2 (5 cobres cada) = 80 cobres do tesouro de Vila Alva (rules/economy.json)`\n\n---\n\n*Solar Silverhawk, pátio · dia 48 · manhã*\n\nOtto abre o portão antes que os cavalos parem. Mila está na escada do salão, contando com os olhos quem entra, e só relaxa os ombros quando a conta dá dois. Isolde está atrás dela. Greta está no alto da escada, com Leon de livro debaixo do braço.\n\nEdric desmonta e não espera ninguém descer.\n\n— O Barão Goldhart desfez o contrato. Foi ele que soltou. A ponte está no papel.\n\nGreta não se mexe do degrau.\n\n— E a casa perdeu alguma coisa com isso?\n\n— Nada que estivesse no papel. — Edric entrega a rédea ao cavalariço. — Leon, à tarde, as contas da ponte.\n\nLeon empurra os óculos e faz que sim.\n\nIsolde olha para o filho, não para o marido, e leva dois dedos ao próprio pulso, devagar.\n\nHugo desce os degraus de dois em dois. Para diante de Dante e tira do gibão uma folha dobrada em quatro, já mole de tanto ser aberta.\n\n— Eu disse que levava. — Estende a folha. — Os nomes, Rei. Quem da casa e da guarda mostrou mais do que o ofício.\n\n1. Pegar a folha de Hugo e ler os nomes ali mesmo, no pátio\n2. Pegar a folha e dizer a Hugo que lê com ele à noite, a sós\n3. Responder a Greta: \"— Nada, senhora. A casa trouxe a ponte e voltou sem dívida.\"\n4. Pedir a Isolde um momento a sós\n5. Ir com Edric e Leon ver as contas da ponte à tarde\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162045,
+    "to_day": 162047,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_isolde age fora de cena — lance: avança o próprio plano: Proteger Dante da corte da casa (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: avança o próprio plano: Paz na casa (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 5"
+    ],
+    "events": []
+  },
+  "revision_after": 249,
+  "clock_after": {
+    "absolute_day": 162047,
+    "minute": 600,
+    "label": "K450 Primavera 48, 10:00"
+  },
+  "assigned": {
+    "events": [
+      "E000345",
+      "E000346",
+      "E000347",
+      "E000348"
+    ],
+    "knowledge": [
+      "K1841",
+      "K1842",
+      "K1843",
+      "K1844",
+      "K1845",
+      "K1846",
+      "K1847",
+      "K1848",
+      "K1849",
+      "K1850",
+      "K1851",
+      "K1852",
+      "K1853",
+      "K1854",
+      "K1855",
+      "K1856",
+      "K1857"
+    ],
+    "facts": [
+      "F0113"
+    ],
+    "rumors": [
+      "R0009"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T17:17:26+00:00",
+  "seal": "ba3f97da8d5e01ed82ddf7406bd76e1b92cab2c012b56c7faabbf2dfb750c90c"
+}

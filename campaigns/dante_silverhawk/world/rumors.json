@@ -260,6 +260,34 @@
       "delivered": [
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0009",
+      "about_event": "E000340",
+      "about": [],
+      "statement": "No Monte, o Barão Goldhart desfez o casamento da filha com o herdeiro Silverhawk; dizem que foi ele que soltou, e que as duas casas ficaram vizinhas",
+      "accurate": true,
+      "origin": "loc_monte_goldhart",
+      "started_day": 162047,
+      "reach": [
+        {
+          "to": "loc_monte_goldhart",
+          "day": 162048
+        },
+        {
+          "to": "loc_wishiru",
+          "day": 162077
+        },
+        {
+          "to": "loc_asura",
+          "day": 162137
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162412
+        }
+      ],
+      "delivered": []
     }
   ]
 }

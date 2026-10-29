@@ -3,21 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Que a casa guarde o que ganhou em Wishiru"
+    "Que a casa guarde o que ganhou em Wishiru e em Ars"
   ],
   "mood": "aliviado",
   "next_initiative": {
-    "day": 162047
+    "day": 162050
   },
   "last_decision": {
-    "turn": "T000239",
-    "decision": "dá por cumprido que a casa sobrevivesse a Wishiru e diz a Bastien que conte ao herdeiro, quando voltar, que o velho dormiu em paz",
+    "turn": "T000254",
+    "decision": "na manhã do dia 48 ouve na cozinha do Solar o que a carta de Edric contou da Câmara e fica no banco da porta para ver o herdeiro chegar",
     "uses_knowledge": [
-      "K1760"
+      "K1859"
     ]
   },
   "reflections": [],
   "last_appearance_turn": "T000184",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

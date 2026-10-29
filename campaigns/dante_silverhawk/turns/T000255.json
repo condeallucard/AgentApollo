@@ -1,0 +1,117 @@
+{
+  "turn": "T000255",
+  "session": "S0005",
+  "base_revision": 250,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162047,
+    "minute": 600
+  },
+  "player_input": "Iniciativas vencidas fora de cena (dia 48)",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_castelao_eurus",
+      "decision": "sem o assento de Wishiru, espera a carta de Ivo para medir o herdeiro; nada que chegue ao PC agora",
+      "uses_knowledge": [
+        "K1624"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "a carta de Ivo saiu do Monte no dia 46 e ainda está na estrada",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_ansgar_rhein",
+      "decision": "na prisão do Palácio, não diz a ninguém mais nada sobre a estrada de Vila Alva; nada que chegue ao PC",
+      "uses_knowledge": [
+        "K1614"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "preso e calado, o plano dele é não falar",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "guarda para dizer ao Rei a sós o nome que ele mesmo achou, sem pôr na folha de Hugo",
+      "uses_knowledge": [
+        "K1847"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "firme",
+        "intentions": [
+          "Dizer ao Rei a sós o nome que achou"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Mundo: o castelão espera a carta de Ivo; Ansgar segue calado na prisão do Palácio; Otto guarda um nome para dizer ao Rei a sós.",
+  "world_tick": {
+    "from_day": 162047,
+    "to_day": 162047,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_dante) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_barao_goldhart age fora de cena — lance: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) — se contraria o que ele quer, o próximo: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 251,
+  "clock_after": {
+    "absolute_day": 162047,
+    "minute": 600,
+    "label": "K450 Primavera 48, 10:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T17:17:53+00:00",
+  "seal": "ce4e0452ef1613f8f6da4752204e5ba36702edd1dedc471150bb18ff679ac5ae"
+}

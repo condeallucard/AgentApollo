@@ -16,22 +16,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Pôr a ponte no papel com o visconde",
-    "Ter os Silverhawk como vizinhos de favor, não como genros"
+    "Mandar as carroças de prata pela ponte de Vila Alva com o papel novo"
   ],
-  "mood": "aliviado, de conta fechada",
+  "mood": "aliviado, cordial",
   "reflections": [],
-  "wants_checked": 162045,
+  "wants_checked": 162047,
   "next_initiative": {
-    "day": 162046
+    "day": 162049
   },
   "last_decision": {
-    "turn": "T000250",
-    "decision": "recebe a gentileza do herdeiro como de igual para igual e manda arrumar o quarto de hóspedes para os Silverhawk; cumpre o que disse: de manhã cedo, à mesa da sala grande, diante do visconde e do herdeiro, assina a carta que desfaz da parte dos Goldhart o contrato de casamento e chama o visconde para pôr a ponte no papel",
+    "turn": "T000257",
+    "decision": "manda a primeira carroça de prata do Monte para a ponte de Vila Alva com a cópia do papel novo; chega nos dias seguintes",
     "uses_knowledge": [
-      "K1824"
+      "K1843"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000250"
+  "last_appearance_turn": "T000253"
 }

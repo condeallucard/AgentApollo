@@ -22,21 +22,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Servir Dante e guardar a casa dele enquanto ele está fora",
-    "Contar ao Rei, na volta, quem veio ao portão"
+    "Dizer ao Rei a sós o nome que achou"
   ],
   "mood": "firme",
   "next_initiative": {
-    "day": 162047
+    "day": 162050
   },
   "last_decision": {
-    "turn": "T000240",
-    "decision": "treina vento no pátio com Mila de guarda e combina com ela que ninguém de fora passa o portão enquanto o Rei estiver no Monte",
-    "uses_knowledge": []
+    "turn": "T000255",
+    "decision": "guarda para dizer ao Rei a sós o nome que ele mesmo achou, sem pôr na folha de Hugo",
+    "uses_knowledge": [
+      "K1847"
+    ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000237",
+  "last_appearance_turn": "T000253",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

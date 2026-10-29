@@ -1979,6 +1979,28 @@
         "day": 162044,
         "turn": "T000240"
       }
+    },
+    {
+      "belief": "Na manhã do dia 48, no pátio do Solar Silverhawk, Edric diz à casa que o Barão Goldhart desfez o contrato de casamento e que a ponte está no papel; Greta pergunta se a casa perdeu alguma coisa; Hugo estende a Dante a folha dobrada com os nomes",
+      "about": [
+        "npc_edric",
+        "npc_greta",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000347",
+      "confidence": "high",
+      "id": "K1848",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
     }
   ]
 }

@@ -16,18 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar ao lado do Rei",
-    "Levar a lista de nomes ao Rei quando ele voltar"
+    "Saber o que o Rei acha da lista"
   ],
-  "mood": "aliviado",
+  "mood": "aliviado, ansioso",
   "next_initiative": {
-    "day": 162046
+    "day": 162049
   },
   "last_decision": {
-    "turn": "T000239",
-    "decision": "começa a lista de nomes para o Rei com quem ele já viu na casa e na guarda",
+    "turn": "T000253",
+    "decision": "no pátio do Solar, quando o Rei desmonta, vem com a folha dobrada dos nomes que escreveu e a estende a ele",
     "uses_knowledge": [
-      "K1762"
+      "K1757"
     ]
   },
   "reflections": [
@@ -49,9 +48,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000237",
+  "last_appearance_turn": "T000253",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

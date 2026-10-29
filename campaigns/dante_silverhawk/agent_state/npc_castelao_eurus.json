@@ -8,15 +8,17 @@
   ],
   "mood": "cortês, desconfiado",
   "next_initiative": {
-    "day": 162047
+    "day": 162050
   },
   "last_decision": {
-    "turn": "T000240",
-    "decision": "fica em Ars sem o assento de Wishiru e guarda para si o que pensa do herdeiro",
-    "uses_knowledge": []
+    "turn": "T000255",
+    "decision": "sem o assento de Wishiru, espera a carta de Ivo para medir o herdeiro; nada que chegue ao PC agora",
+    "uses_knowledge": [
+      "K1624"
+    ]
   },
   "reflections": [],
   "static_decisions": 0,
   "last_appearance_turn": "T000212",
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

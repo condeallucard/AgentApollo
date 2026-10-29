@@ -92,3 +92,5 @@
 - K450 Primavera 46 [fora de cena]: Relógio cheio — Casa Goldhart: Termos do casamento Silverhawk–Goldhart. Os dois conselhos assinam o contrato e marcam a data (E000341)
 - K450 Primavera 46 [fora de cena]: Fio amadureceu sem o PC — A noiva da prata: Os dois conselhos assinam o contrato de casamento, com ou sem o coração dos noivos (E000342)
 - K450 Primavera 46 [fora de cena]: Com a carta do Barão assinada na manhã do dia 46, os termos do casamento Silverhawk–Goldhart acabam: a Casa Goldhart fica vizinha da Casa Silverhawk sem laço de sangue, e o Barão passa a tratar a ponte só como negócio com o visconde (E000343)
+- K450 Primavera 48: Na manhã do dia 46, na sala grande da casa-forte, Edric e o Barão Gerold põem no papel a ponte de Vila Alva, com as duas assinaturas e uma cópia para cada casa; Dante já desceu ao posto de pedágio para preparar a volta (E000345)
+- K450 Primavera 48: Na manhã do dia 48, no pátio do Solar Silverhawk, Edric diz à casa que o Barão Goldhart desfez o contrato de casamento e que a ponte está no papel; Greta pergunta se a casa perdeu alguma coisa; Hugo estende a Dante a folha dobrada com os nomes (E000347)

@@ -1,0 +1,163 @@
+{
+  "turn": "T000254",
+  "session": "S0005",
+  "base_revision": 249,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162047,
+    "minute": 600
+  },
+  "player_input": "Iniciativas vencidas na chegada ao Solar (dia 48)",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "na manhã do dia 48 ouve na cozinha do Solar o que a carta de Edric contou da Câmara e fica no banco da porta para ver o herdeiro chegar",
+      "uses_knowledge": [
+        "K1859"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado",
+        "intentions": [
+          "Que a casa guarde o que ganhou em Wishiru e em Ars"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "decide pedir ao filho, ainda hoje, um momento a sós para contar o que a casa disse da carta, antes que Edric o leve para as contas",
+      "uses_knowledge": [
+        "K1845"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Falar a sós com Dante hoje",
+          "Guardar o segredo dos brancos"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "separa no livro da portagem as contas da ponte para a tarde, como Edric mandou",
+      "uses_knowledge": [
+        "K1848"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso",
+        "intentions": [
+          "Ter as contas da ponte prontas à tarde"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_anciao_velho",
+      "item": {
+        "belief": "Pela carta de Edric lida no Solar: na Câmara da Coroa em Ars o juiz perguntou ao herdeiro o que a casa pedia, e a resposta de Dante tirou a casa dos Eurus",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_greta"
+      },
+      "label": "camara"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 48, o ancião ouve na cozinha do Solar o que a carta de Edric contou da Câmara de Ars e senta no banco da porta para ver o herdeiro chegar",
+      "witnesses": [],
+      "actors": [
+        "npc_anciao_velho"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Mundo: o ancião sabe da Câmara pela cozinha; Isolde quer o filho a sós hoje; Leon prepara as contas da ponte.",
+  "world_tick": {
+    "from_day": 162047,
+    "to_day": 162047,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: avança o próprio plano: Que a conta da estrada de Vila Alva nunca chegue ao nome dele (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Bastien (npc_bastien), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_bastien) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Mestre Ansgar Rhein (npc_ansgar_rhein), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_ansgar_rhein) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: avança o próprio plano: Achar e levar ao Rei o nome de gente com habilidade única, de preferência Avançado ou mais, que valha a pena e queira entrar; a decisão é dele (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 2"
+    ],
+    "events": []
+  },
+  "revision_after": 250,
+  "clock_after": {
+    "absolute_day": 162047,
+    "minute": 600,
+    "label": "K450 Primavera 48, 10:00"
+  },
+  "assigned": {
+    "events": [
+      "E000349"
+    ],
+    "knowledge": [
+      "K1858",
+      "K1859"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T17:17:39+00:00",
+  "seal": "ef4a9e29d609160e6abcfb33a3911a0398bb78b10d645ff73cb1b5ac208638a3"
+}

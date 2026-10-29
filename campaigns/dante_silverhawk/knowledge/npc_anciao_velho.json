@@ -136,6 +136,43 @@
         "day": 162044,
         "turn": "T000239"
       }
+    },
+    {
+      "belief": "Na manhã do dia 48, o ancião ouve na cozinha do Solar o que a carta de Edric contou da Câmara de Ars e senta no banco da porta para ver o herdeiro chegar",
+      "about": [
+        "npc_anciao_velho"
+      ],
+      "source": "witnessed",
+      "event": "E000349",
+      "confidence": "high",
+      "id": "K1858",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "Pela carta de Edric lida no Solar: na Câmara da Coroa em Ars o juiz perguntou ao herdeiro o que a casa pedia, e a resposta de Dante tirou a casa dos Eurus",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_greta",
+      "id": "K1859",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000254"
+      }
     }
   ]
 }

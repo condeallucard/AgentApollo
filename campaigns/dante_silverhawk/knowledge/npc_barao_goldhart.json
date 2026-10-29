@@ -301,6 +301,47 @@
         "day": 162045,
         "turn": "T000251"
       }
+    },
+    {
+      "belief": "Na manhã do dia 46, na sala grande da casa-forte, Edric e o Barão Gerold põem no papel a ponte de Vila Alva, com as duas assinaturas e uma cópia para cada casa; Dante já desceu ao posto de pedágio para preparar a volta",
+      "about": [
+        "npc_edric",
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000345",
+      "confidence": "high",
+      "id": "K1843",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Na porta da casa-forte Goldhart, o Barão Gerold diz a Dante que agora são vizinhos; Edric e Dante partem para o Solar",
+      "about": [
+        "npc_barao_goldhart",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000348",
+      "confidence": "high",
+      "id": "K1855",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
     }
   ]
 }

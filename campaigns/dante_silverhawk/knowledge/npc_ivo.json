@@ -2487,6 +2487,46 @@
         "day": 162045,
         "turn": "T000250"
       }
+    },
+    {
+      "belief": "Ao meio-dia do dia 46, Mestre Ivo entrega ao mensageiro do Monte a carta lacrada com mana ao castelão",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000346",
+      "confidence": "high",
+      "id": "K1844",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Na porta da casa-forte Goldhart, o Barão Gerold diz a Dante que agora são vizinhos; Edric e Dante partem para o Solar",
+      "about": [
+        "npc_barao_goldhart",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000348",
+      "confidence": "high",
+      "id": "K1854",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
     }
   ]
 }

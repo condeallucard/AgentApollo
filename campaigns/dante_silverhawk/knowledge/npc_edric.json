@@ -4063,6 +4063,69 @@
         "day": 162045,
         "turn": "T000251"
       }
+    },
+    {
+      "belief": "Na manhã do dia 46, na sala grande da casa-forte, Edric e o Barão Gerold põem no papel a ponte de Vila Alva, com as duas assinaturas e uma cópia para cada casa; Dante já desceu ao posto de pedágio para preparar a volta",
+      "about": [
+        "npc_edric",
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000345",
+      "confidence": "high",
+      "id": "K1842",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 48, no pátio do Solar Silverhawk, Edric diz à casa que o Barão Goldhart desfez o contrato de casamento e que a ponte está no papel; Greta pergunta se a casa perdeu alguma coisa; Hugo estende a Dante a folha dobrada com os nomes",
+      "about": [
+        "npc_edric",
+        "npc_greta",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000347",
+      "confidence": "high",
+      "id": "K1849",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Na porta da casa-forte Goldhart, o Barão Gerold diz a Dante que agora são vizinhos; Edric e Dante partem para o Solar",
+      "about": [
+        "npc_barao_goldhart",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000348",
+      "confidence": "high",
+      "id": "K1857",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000253"
+      }
     }
   ]
 }

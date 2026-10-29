@@ -5,7 +5,7 @@
 ## Voz e forma
 - Terceira pessoa próxima de Dante, **presente do indicativo**. Português do Brasil (nada de "vós", "pois não", "a + infinitivo", "húmido"; o "tu" da Isolde pode).
 - Romance com ritmo de anime/mangá: frase de livro, imagem concreta de corte asurana; contraste de volume (o sussurro corta mais que o grito; o silêncio antes do golpe é uma linha sozinha). Cortes de cena com `---`, blocos curtos entre falas, sem parágrafo longo de clima.
-- **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: montagem de 2–4 eventos que mudam algo, com todos os fluxos de `gm/time_and_world.md` §skip; depois da prosa, uma linha com o boletim do treino do Dante (relógio antes → depois, quanto falta para o marco e para o rank) (t298–t300).
+- **Cena com gente é conversa de ida e volta**, cada NPC na voz dele e reagindo entre as falas; nunca prosa resumida nem NPC mudo (t216, t273). Social: 600–900 palavras. Combate: um golpe por parágrafo. Viagem/salto: o OOC diz se foi skip ou turno composto e lista cada fluxo de `gm/time_and_world.md` §skip rodado (treino, finanças, vínculos, família, mundo, fama, iniciativas; t313); montagem de 2–4 eventos que mudam algo; depois da prosa, uma linha com o boletim do treino do Dante (relógio antes → depois, quanto falta para o marco e para o rank) (t298–t300).
 - Abre pelo lugar e pela hora com um som ou luz do mundo; corte de salão: plano geral → Dante visto de fora → quem fala → a camada de baixo (mana, Aden) → para numa escolha que pesa.
 - A beleza do Dante aparece, mas variada: quem repara faz isso dentro da própria agenda (o vendedor olha o casaco, calcula quem tem bolsa e oferece ao pai); nunca a rua inteira parando.
 - O poder se mostra pelo salto de escala (um gesto vira céu ou catedral), por Dante calmo e pelo rosto de quem vê, nunca por cenário inventado. Nada de ID, arquivo ou nome de regra na prosa.
@@ -33,10 +33,10 @@
 ## Poder Quincy na cena
 - Nome dito ao pé da letra quando dispara ("SANKT BOGEN!", *Blut Vene* sussurrado); fora disso, sem nome de técnica. Dante não carrega arma: a espada de mana nasce na mão; o Pfeil, no dedo, sem arco. Blut Vene nunca é desligado como preço ou opção.
 - Azul-branco (luz de lua em gelo), geométrico (cruz, pentáculo, anel) sobre fogo, sombra e céu; o poder tomado entra no azul com a cor do dono; preto só no Schatten; vermelho só nos olhos do Todo-Poderoso. Blut Vene é invisível em repouso; no impacto, veias azuis.
-- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Coro e sino são trilha do anime. Por poder: `gm/research/quincy_assinaturas.json`.
+- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Por poder: `gm/research/quincy_assinaturas.json`.
 - Magia comum (Cura etc.): o rank é o teto; nome e canto ditos em cena são livres e não vão para a ficha.
 - Igreja de Milis: fio lento e de borda, nunca pressão de cena.
-- Poder só isolado e para gente leal; desculpa padrão "foi o treino".
+- Poder, treino incluído, só isolado e para gente leal: a rotina é longe da vista, atrás de árvore ou pedra (modelo T000238); ninguém de fora vê a espada (t313). Desculpa padrão "foi o treino".
 
 ## Mestre (correções do Daniel que mudam o procedimento)
 - Não inventar cânone (passado, nomes, títulos, lugares): sem disco, deixar vago.
@@ -50,4 +50,3 @@
 - (T000001) "Quando ele ergue os olhos, a conversa da mesa abaixa meio tom, e ninguém sabe dizer por quê."
 - (T000001) "A voz chega a Dante de lá, do parapeito, baixa e sem pressa, em três batidas: *Feliz aniversário, filho. O mago mede você. A pergunta não é dele.*"
 - (T000004) "— Obrigado, irmão. / É só isso. E é pior do que qualquer resposta."
-- (T000231) "— Dois cavalariços no estábulo. Ninguém armado no pátio. — Pausa. — Pode olhar."

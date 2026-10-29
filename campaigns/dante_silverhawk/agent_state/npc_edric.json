@@ -49,18 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Pôr a ponte no papel com o Barão",
-    "Voltar ao Solar com a casa livre do contrato"
+    "Chegar ao Solar e dizer à casa que o contrato acabou",
+    "Pôr Leon nas contas da ponte nova"
   ],
-  "mood": "contido, satisfeito por dentro",
+  "mood": "satisfeito, de conta fechada",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000250",
-    "decision": "no corredor do quarto de hóspedes, antes de dormir, diz ao herdeiro só um decreto curto: amanhã quem fala ao Barão é a casa, e o herdeiro já falou; de manhã fica ao lado do Barão para a ponte",
+    "turn": "T000253",
+    "decision": "fica à mesa com o Barão e põe a ponte de Vila Alva no papel, as duas assinaturas e uma cópia para cada casa; depois desce ao posto e dá a ordem de partir; na estrada diz ao herdeiro, curto, que a casa saiu do Monte de pé",
     "uses_knowledge": [
-      "K1823"
+      "K1835"
     ]
   },
   "reflections": [
@@ -91,9 +91,9 @@
       ]
     }
   ],
-  "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
-  "last_appearance_turn": "T000250",
+  "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
+  "last_appearance_turn": "T000253",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
-  "wants_checked": 162045
+  "wants_checked": 162047
 }

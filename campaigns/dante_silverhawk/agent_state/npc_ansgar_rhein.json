@@ -7,15 +7,17 @@
   ],
   "mood": "com medo",
   "next_initiative": {
-    "day": 162046
+    "day": 162049
   },
   "last_decision": {
-    "turn": "T000240",
-    "decision": "fica em Ars, longe da estrada, e não pergunta por Bastien a ninguém",
-    "uses_knowledge": []
+    "turn": "T000255",
+    "decision": "na prisão do Palácio, não diz a ninguém mais nada sobre a estrada de Vila Alva; nada que chegue ao PC",
+    "uses_knowledge": [
+      "K1614"
+    ]
   },
   "reflections": [],
   "static_decisions": 0,
   "last_appearance_turn": "T000211",
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

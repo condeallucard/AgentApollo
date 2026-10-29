@@ -6627,6 +6627,142 @@
       "creature_rank": null,
       "location": null,
       "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Errata da manhã do dia 46: o treino de Dante antes do sol foi longe da vista, num canto da encosta fora do pátio da casa-forte; ninguém viu a espada de luz, e nenhum mineiro parou para olhar",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 2,
+      "id": "E000344",
+      "turn": "T000252",
+      "day": 162045,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 46, na sala grande da casa-forte, Edric e o Barão Gerold põem no papel a ponte de Vila Alva, com as duas assinaturas e uma cópia para cada casa; Dante já desceu ao posto de pedágio para preparar a volta",
+      "witnesses": [
+        "npc_clara"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_barao_goldhart"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 6,
+      "id": "E000345",
+      "turn": "T000253",
+      "day": 162047,
+      "minute": 600,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia do dia 46, Mestre Ivo entrega ao mensageiro do Monte a carta lacrada com mana ao castelão",
+      "witnesses": [],
+      "actors": [
+        "npc_ivo"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000346",
+      "turn": "T000253",
+      "day": 162047,
+      "minute": 600,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 48, no pátio do Solar Silverhawk, Edric diz à casa que o Barão Goldhart desfez o contrato de casamento e que a ponte está no papel; Greta pergunta se a casa perdeu alguma coisa; Hugo estende a Dante a folha dobrada com os nomes",
+      "witnesses": [
+        "npc_isolde",
+        "npc_mila",
+        "npc_otto",
+        "npc_leon"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_greta",
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 7,
+      "id": "E000347",
+      "turn": "T000253",
+      "day": 162047,
+      "minute": 600,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da casa-forte Goldhart, o Barão Gerold diz a Dante que agora são vizinhos; Edric e Dante partem para o Solar",
+      "witnesses": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 4,
+      "id": "E000348",
+      "turn": "T000253",
+      "day": 162047,
+      "minute": 600,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 48, o ancião ouve na cozinha do Solar o que a carta de Edric contou da Câmara de Ars e senta no banco da porta para ver o herdeiro chegar",
+      "witnesses": [],
+      "actors": [
+        "npc_anciao_velho"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "offscreen": true,
+      "id": "E000349",
+      "turn": "T000254",
+      "day": 162047,
+      "minute": 600,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -11,17 +11,17 @@
   "plan": null,
   "intentions": [
     "Servir a Clara no Monte",
-    "Mandar a carta ao castelão pelo primeiro mensageiro"
+    "Esperar a resposta do castelão"
   ],
-  "mood": "discreto, contrariado",
+  "mood": "discreto",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000250",
-    "decision": "de noite, no quarto dele na casa-forte, escreve e lacra com mana uma carta ao castelão contando que o contrato vai ser rompido pelo Barão",
+    "turn": "T000253",
+    "decision": "manda pelo primeiro mensageiro do Monte, ao meio-dia, a carta lacrada ao castelão",
     "uses_knowledge": [
-      "K1820"
+      "K1837"
     ]
   },
   "reflections": [
@@ -41,8 +41,8 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000250",
+  "last_appearance_turn": "T000253",
   "static_decisions": 0,
-  "wants_checked": 162045,
+  "wants_checked": 162047,
   "trajectory": "criado que serve Clara e mede o herdeiro para outro senhor; com Dante, cortesia sem lealdade"
 }
