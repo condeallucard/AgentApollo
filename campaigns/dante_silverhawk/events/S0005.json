@@ -6247,6 +6247,57 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante sobe com Edric a ladeira da casa-forte atrás do criado e para com ele na porta da sala grande, onde estão o Barão, Clara e Ivo",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000328",
+      "turn": "T000245",
+      "day": 162044,
+      "minute": 1200,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ladeira, Aden diz a Dante: que deixe o Barão contar primeiro, que hoje a voz da casa é Edric, e que o Barão não quer saber da ponte, quer medir Dante",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "blessing": {
+        "size": "pequena",
+        "what": "informação a pedido: o Barão quer medir Dante, não saber da ponte"
+      },
+      "location": "loc_monte_goldhart",
+      "id": "E000329",
+      "turn": "T000245",
+      "day": 162044,
+      "minute": 1200,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

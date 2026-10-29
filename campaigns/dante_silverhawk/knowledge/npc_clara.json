@@ -2568,6 +2568,26 @@
         "day": 162044,
         "turn": "T000244"
       }
+    },
+    {
+      "belief": "Dante sobe com Edric a ladeira da casa-forte atrás do criado e para com ele na porta da sala grande, onde estão o Barão, Clara e Ivo",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1783",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000245"
+      }
     }
   ]
 }

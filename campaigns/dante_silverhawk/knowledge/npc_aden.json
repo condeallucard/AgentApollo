@@ -1642,6 +1642,41 @@
         "day": 162044,
         "turn": "T000238"
       }
+    },
+    {
+      "belief": "Na ladeira, Aden diz a Dante: que deixe o Barão contar primeiro, que hoje a voz da casa é Edric, e que o Barão não quer saber da ponte, quer medir Dante",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1788",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000245"
+      }
+    },
+    {
+      "belief": "Aden lê na superfície do Barão Gerold que ele não quer saber da ponte e quer medir o herdeiro",
+      "about": [],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K1789",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000245"
+      }
     }
   ]
 }

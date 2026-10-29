@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 45 noite, posto do Monte Goldhart: o Barão Gerold chamou visconde e herdeiro à mesa da sala grande (Clara presente, já contou a Câmara e a lã). Próximo turno: tragédia pendente (Otto, fora de cena no Solar): set theme_skip.tragedy com o motivo ou entra pela vontade dele.
-- **Escrito em:** 2026-10-28 23:42 UTC
+- **Próximo passo:** Dia 45 noite, porta da sala grande da casa-forte Goldhart: Barão Gerold na cabeceira, Clara à direita, Ivo na parede. Edric fala; Dante só quando Edric deixar. Aden deu a verdade da cena: o Barão quer medir Dante.
+- **Escrito em:** 2026-10-29 00:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

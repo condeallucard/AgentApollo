@@ -1,0 +1,155 @@
+{
+  "turn": "T000245",
+  "session": "S0005",
+  "base_revision": 240,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1190
+  },
+  "player_input": "Subir com Edric à sala grande, como o Barão chamou. Aden pode me dizer como conduzir da melhor forma. (Dante só fala o que Edric deixar.)",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "a pedido do filho, aconselha deixar o Barão contar primeiro e Edric falar, e lhe dá de graça uma verdade da cena: o Barão quer medir Dante",
+      "uses_knowledge": [
+        "K1789",
+        "K1746"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "sobe calado e na porta diz a Dante que fique atrás dele e fale quando ele deixar",
+      "uses_knowledge": [
+        "K1741",
+        "K1730"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Aden lê na superfície do Barão Gerold que ele não quer saber da ponte e quer medir o herdeiro",
+        "about": [],
+        "source": "magic",
+        "confidence": "high"
+      },
+      "label": "olho"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante sobe com Edric a ladeira da casa-forte atrás do criado e para com ele na porta da sala grande, onde estão o Barão, Clara e Ivo",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "Na ladeira, Aden diz a Dante: que deixe o Barão contar primeiro, que hoje a voz da casa é Edric, e que o Barão não quer saber da ponte, quer medir Dante",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "blessing": {
+        "size": "pequena",
+        "what": "informação a pedido: o Barão quer medir Dante, não saber da ponte"
+      },
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Entrar atrás de Edric, fazer a reverência de herdeiro ao Barão e calar até Edric dar a palavra",
+      "Entrar, sentar onde o criado indicar e observar o Barão, como Aden disse",
+      "Cumprimentar Clara com um aceno de cabeça diante do pai, sem palavra",
+      "[Aden] Pedir a Aden que diga quando o Barão chegar ao contrato",
+      "Na soleira, perguntar baixo a Edric: \"Se ele me perguntar direto, o senhor me dá a vez?\""
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Monte Goldhart, ladeira da casa-forte · primavera de K450, dia 45 · noite*\n\nA corrente do posto desce com um tinido de ferro, e a lanterna do criado vai na frente, abrindo um círculo amarelo nas pedras da ladeira.\n\nEdric sobe calado, o passo de quem conta os degraus. Dante vai meio corpo atrás, do lado esquerdo, como herdeiro anda atrás do pai na casa dos outros.\n\nNa curva da pedreira, sentado num marco de pedra com as mangas brancas caídas no colo, está Aden. Olhos fechados, o rosto virado para as janelas acesas lá em cima, como quem escuta música de longe.\n\nDante não diminui o passo. Pergunta por dentro:\n\n*Como eu conduzo isso, pai?*\n\nA cabeça de Aden se inclina um dedo para o lado da torre. A voz vem do marco, baixa, sem pressa.\n\n*Deixa o pai dela contar primeiro. Ele mede em prata, você mede em gente. Hoje a voz da casa é a de Edric.*\n\nDante passa pelo marco. A voz vem de trás, mais uma vez.\n\n*Uma coisa eu vi, filho. Ele não quer saber da ponte. Quer medir você.*\n\n`⚙️ Bênção pequena de Aden, de graça (Olhos do Pai): uma verdade curta da cena; vale só esta cena`\n\nLá no alto, a porta de carvalho da casa-forte já está aberta. O criado ergue a lanterna, faz a reverência e para no limiar da sala grande.\n\nLá dentro, o fogo da lareira bate numa mesa comprida. Na cabeceira há um homem largo e baixo, de barba grisalha rente, com o cervo dourado bordado no peito do gibão escuro. Clara está à direita dele, de costas retas. Ivo fica de pé junto à parede, com as mãos cruzadas sobre o gibão fechado.\n\nEdric para um passo antes da soleira e ajeita o gibão. Sem virar o rosto, diz só para Dante ouvir:\n\n— Atrás de mim. Fala quando eu deixar.\n\n1. Entrar atrás de Edric, fazer a reverência de herdeiro ao Barão e calar até Edric dar a palavra\n2. Entrar, sentar onde o criado indicar e observar o Barão, como Aden disse\n3. Cumprimentar Clara com um aceno de cabeça diante do pai, sem palavra\n4. [Aden] Pedir a Aden que diga quando o Barão chegar ao contrato\n5. Na soleira, perguntar baixo a Edric: \"Se ele me perguntar direto, o senhor me dá a vez?\"\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "tragedy": "Otto, quem a carrega, está no Solar a dois dias de viagem; a cena é a mesa dos Goldhart"
+  },
+  "revision_after": 241,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1200,
+    "label": "K450 Primavera 45, 20:00"
+  },
+  "assigned": {
+    "events": [
+      "E000328",
+      "E000329"
+    ],
+    "knowledge": [
+      "K1782",
+      "K1783",
+      "K1784",
+      "K1785",
+      "K1786",
+      "K1787",
+      "K1788",
+      "K1789"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T00:06:48+00:00",
+  "seal": "daba730d9b7889b7febe3f1587d009ed0a5dd958539c32d554bd9b322333420c"
+}

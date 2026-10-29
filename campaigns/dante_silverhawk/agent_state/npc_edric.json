@@ -57,8 +57,8 @@
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000244",
-    "decision": "aceita a espera, mas dá meia hora: se o Barão não chamar, sobe chamado ou não; lembra a Dante que a casa fala com uma voz só",
+    "turn": "T000245",
+    "decision": "sobe calado e na porta diz a Dante que fique atrás dele e fale quando ele deixar",
     "uses_knowledge": [
       "K1741",
       "K1730"
@@ -93,8 +93,8 @@
     }
   ],
   "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
-  "last_appearance_turn": "T000244",
+  "last_appearance_turn": "T000245",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1,
+  "static_decisions": 2,
   "wants_checked": 162044
 }

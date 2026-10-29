@@ -7857,6 +7857,45 @@
         "day": 162044,
         "turn": "T000244"
       }
+    },
+    {
+      "belief": "Dante sobe com Edric a ladeira da casa-forte atrás do criado e para com ele na porta da sala grande, onde estão o Barão, Clara e Ivo",
+      "about": [
+        "pc_dante",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1785",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000245"
+      }
+    },
+    {
+      "belief": "Na ladeira, Aden diz a Dante: que deixe o Barão contar primeiro, que hoje a voz da casa é Edric, e que o Barão não quer saber da ponte, quer medir Dante",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1787",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000245"
+      }
     }
   ]
 }
