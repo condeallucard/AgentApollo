@@ -2369,6 +2369,84 @@
         "day": 162047,
         "turn": "T000258"
       }
+    },
+    {
+      "belief": "No pátio do Solar, ao meio-dia do dia 48, Dante devolve a folha a Hugo e diz que a lista serve; diz que as contas da ponte não são dele (Leon conta, Bastien escreve); manda Hugo, Mila e Otto irem aos quatro, explicarem o que é servir ao Rei e perguntarem se querem; quem quiser vai aos aposentos dele no meio da tarde, os quatro juntos; o resto ele mesmo diz. Mila fica com Ilse, Otto com Wilm e Bastien, Hugo com Bram",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000353",
+      "confidence": "high",
+      "id": "K1876",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Na casinha de contas, Otto pergunta a Bastien se fica sob o teto da casa de vez, a serviço do Rei; Bastien, com o ferrolho passado em pleno dia, aceita",
+      "about": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000356",
+      "confidence": "high",
+      "id": "K1882",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Na estrebaria do Solar, Otto pede a Wilm que sirva ao Rei; Wilm não diz não, mas fica com os cavalos: ninguém repara em quem fica com os cavalos",
+      "about": [
+        "npc_otto",
+        "npc_wilm"
+      ],
+      "source": "witnessed",
+      "event": "E000357",
+      "confidence": "high",
+      "id": "K1884",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "No meio da tarde do dia 48, nos aposentos de Dante, Bram, Ilse e Bastien se apresentam diante dele, com Hugo, Mila e Otto na porta; Otto conta que Wilm ficou com os cavalos; Ilse pergunta a que disseram sim",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000358",
+      "confidence": "high",
+      "id": "K1888",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
     }
   ]
 }

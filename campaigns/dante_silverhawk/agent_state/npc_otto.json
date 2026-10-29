@@ -29,15 +29,15 @@
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000258",
-    "decision": "Fica no portão, guardando para a hora a sós o nome que achou",
+    "turn": "T000259",
+    "decision": "Assume Wilm e o escrivão; volta com o sim de Bastien e o não-dito de Wilm",
     "uses_knowledge": [
-      "K1766"
+      "K1866"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000258",
+  "last_appearance_turn": "T000259",
   "static_decisions": 0,
   "wants_checked": 162047
 }

@@ -70,6 +70,12 @@
           "why": "Laço de filho que faltava; Edric viu Hugo receber o sangue e o sustenta diante de Greta"
         }
       ]
+    },
+    {
+      "to": "npc_bram",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "Que o Bram veja nele o irmão do Rei, não só o capitão"
     }
   ]
 }

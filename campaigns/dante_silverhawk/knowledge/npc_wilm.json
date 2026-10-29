@@ -1,0 +1,44 @@
+{
+  "holder": "npc_wilm",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na estrebaria do Solar, Otto pede a Wilm que sirva ao Rei; Wilm não diz não, mas fica com os cavalos: ninguém repara em quem fica com os cavalos",
+      "about": [
+        "npc_otto",
+        "npc_wilm"
+      ],
+      "source": "witnessed",
+      "event": "E000357",
+      "confidence": "high",
+      "id": "K1885",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Otto diz que o Rei quer Wilm a serviço dele",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_otto",
+      "id": "K1896",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    }
+  ]
+}

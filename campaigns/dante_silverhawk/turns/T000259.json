@@ -1,0 +1,441 @@
+{
+  "turn": "T000259",
+  "session": "S0005",
+  "base_revision": 254,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162047,
+    "minute": 660
+  },
+  "player_input": "Opção 1, sem as contas da ponte (tem quem faça): os outros Quincy vão aos quatro da lista, explicam e perguntam se querem; quem quiser, Dante entrevista os quatro juntos no gabinete. Dante quer trazer a Guilda, aventuras, combate, fama e renome para o feudo.",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_otto",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 10,
+      "dc_basis": "CD 10 = passiva de quem resiste: npc_wilm Carisma 10 (CAR 10) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+1",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 1,
+      "total": 8,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000119",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_otto) · CD 10 = passiva de quem resiste: npc_wilm Carisma 10 (CAR 10) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_hugo",
+      "decision": "Pega a lista de volta, assume Bram e vai pedir como irmão do Rei, coisa que nunca fez",
+      "uses_knowledge": [
+        "K1869"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desajeitado, orgulhoso",
+        "intentions": [
+          "Levar Bram ao Rei no meio da tarde"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Faz que sim quando o Rei guarda o resto para ele; assume Ilse e diz a Hugo que peça como irmão",
+      "uses_knowledge": [
+        "K1865"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita",
+        "intentions": [
+          "Guardar o Rei",
+          "Ver se os novos merecem saber mais"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Assume Wilm e o escrivão; volta com o sim de Bastien e o não-dito de Wilm",
+      "uses_knowledge": [
+        "K1866"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "firme",
+        "intentions": [
+          "Dizer ao Rei a sós o nome que achou"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3",
+        "@4",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Aceita servir ao Rei; vai aos aposentos com o arco",
+      "uses_knowledge": [
+        "K1893"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desconfiado, querendo",
+        "intentions": [
+          "Atirar em vez de ficar parado no portão"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_ilse",
+      "decision": "Aceita e vai aos aposentos; pergunta a que disseram sim",
+      "uses_knowledge": [
+        "K1894"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curiosa, nervosa",
+        "intentions": [
+          "Saber a que disse sim"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Aceita ficar sob o teto da casa de vez, pela tranca por dentro; vai aos aposentos com o livro da portagem",
+      "uses_knowledge": [
+        "K1895"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado, ainda com medo",
+        "intentions": [
+          "Fechar o livro da portagem sem furo",
+          "Ficar sob o teto da casa de vez"
+        ]
+      },
+      "perceived": [
+        "@3",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_wilm",
+      "decision": "Não vem: fica com os cavalos, onde ninguém repara nele",
+      "uses_knowledge": [
+        "K1896"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "assustado, quieto",
+        "intentions": [
+          "Ficar com os cavalos e não ser notado"
+        ]
+      },
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "No parapeito da janela, conta calado os cavalos que entram e saem da estrebaria",
+      "uses_knowledge": [
+        "K1872"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "acompanha o filho",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hugo.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_bram",
+        "bond": 1,
+        "attitude": "friendly",
+        "wants": "Que o Bram veja nele o irmão do Rei, não só o capitão"
+      },
+      "reason": "pediu a Bram como irmão do Rei (T000259)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bram",
+      "item": {
+        "belief": "Hugo diz que o Rei quer gente dele e pede, como irmão do Rei, que Bram sirva",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hugo"
+      },
+      "label": "kbram"
+    },
+    {
+      "holder": "npc_ilse",
+      "item": {
+        "belief": "Mila diz que o Rei quer gente que faz mais do que pediram",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila"
+      },
+      "label": "kilse"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Otto diz que o Rei o quer sob o teto da casa de vez, a serviço dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      },
+      "label": "kbast"
+    },
+    {
+      "holder": "npc_wilm",
+      "item": {
+        "belief": "Otto diz que o Rei quer Wilm a serviço dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_otto"
+      },
+      "label": "kwilm"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, ao meio-dia do dia 48, Dante devolve a folha a Hugo e diz que a lista serve; diz que as contas da ponte não são dele (Leon conta, Bastien escreve); manda Hugo, Mila e Otto irem aos quatro, explicarem o que é servir ao Rei e perguntarem se querem; quem quiser vai aos aposentos dele no meio da tarde, os quatro juntos; o resto ele mesmo diz. Mila fica com Ilse, Otto com Wilm e Bastien, Hugo com Bram",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No portão do Solar, Hugo pede a Bram como irmão do Rei, não como capitão, que sirva ao Rei; Bram aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "npc_bram"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na lavanderia do Solar, Mila chama Ilse e explica que o Rei quer gente que faz mais do que pediram; Ilse aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_ilse"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na casinha de contas, Otto pergunta a Bastien se fica sob o teto da casa de vez, a serviço do Rei; Bastien, com o ferrolho passado em pleno dia, aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na estrebaria do Solar, Otto pede a Wilm que sirva ao Rei; Wilm não diz não, mas fica com os cavalos: ninguém repara em quem fica com os cavalos",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_wilm"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No meio da tarde do dia 48, nos aposentos de Dante, Bram, Ilse e Bastien se apresentam diante dele, com Hugo, Mila e Otto na porta; Otto conta que Wilm ficou com os cavalos; Ilse pergunta a que disseram sim",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto",
+      "npc_aden",
+      "npc_bram",
+      "npc_ilse",
+      "npc_bastien"
+    ],
+    "situation": "Meio da tarde do dia 48, aposentos de Dante: Bram, Ilse e Bastien disseram sim e esperam que o Rei diga a que; Wilm ficou com os cavalos (falha de Otto); Hugo, Mila e Otto na porta; mesa grande à noite",
+    "last_image": "Três de pé diante de Dante; um quarto lugar vazio na luz do chão"
+  },
+  "menu": {
+    "options": [
+      "Dizer aos três o que o Rei quer deles, sem falar ainda do sangue",
+      "Perguntar a cada um, diante dos outros, por que disse sim",
+      "Depois da conversa, descer à estrebaria e falar com Wilm ele mesmo",
+      "Dizer a Edric, na mesa grande desta noite, que vai a Wishiru buscar o balcão da Guilda para Vila Alva",
+      "Puxar Otto de lado depois e ouvir o nome que ele guarda"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, pátio · primavera de K450, dia 48 · meio-dia*\n\nO sol já está a pino sobre o poço, e a sombra da torre encolhe até os pés de Dante. Ele estende a folha de volta para Hugo.\n\n— Serve.\n\nHugo pega o papel como se pesasse mais do que antes.\n\n— As contas da ponte não são minhas. Leon conta e Bastien escreve. Tem quem faça.\n\n— O pai vai perguntar por você à tarde.\n\n— Diga a ele que o herdeiro está escolhendo gente.\n\nDante ergue a mão para o portão, sem pressa. Mila vem primeiro, como sempre, e Otto um passo atrás, de olho no pátio vazio.\n\n— Vocês três vão até eles. — A voz de Dante não sobe. — Expliquem o que é servir ao Rei e perguntem se querem. Quem quiser, vem aos meus aposentos no meio da tarde. Os quatro juntos.\n\nMila cruza os braços.\n\n— E o resto?\n\n— O resto eu digo. Não vocês.\n\nMila faz que sim uma vez. Era o que ela queria ouvir.\n\n— A lavadeira é minha. — Conta nos dedos, como relatório. — Mulher fala com mulher.\n\nOtto inclina a cabeça.\n\n— Wilm e o escrivão ficam comigo, meu senhor. Os dois têm medo de capitão.\n\nHugo dobra a folha e a guarda no gibão.\n\n— Então o Bram é meu. — Para. — Se eu for, ele diz sim por medo. Eu mando nos guardas.\n\n— Pede como irmão do Rei, não como capitão — diz Mila, sem olhar para ele.\n\nHugo abre a boca, fecha. Gira o pulso, sem taça.\n\n— Isso eu nunca fiz.\n\n---\n\nNo portão, Hugo encosta no muro ao lado de Bram, que não tira o arco do ombro. Fala baixo, sem plateia, e Bram fica tanto tempo calado que Hugo começa a girar o pulso de novo.\n\n— Sim, senhor — diz Bram por fim, e dessa vez quer dizer sim.\n\nNa lavanderia, entre lençóis molhados e o cheiro de lixívia, Mila para na porta, conta as três mulheres lá dentro e chama uma só. Ilse enxuga as mãos vermelhas no avental, ouve o relatório curto de Mila e faz duas perguntas para cada frase.\n\n— Ele quer gente que lê, não é?\n\n— Ele quer gente que faz mais do que pediram.\n\nIlse dobra o canto do avental, como dobraria a página de um livro.\n\n— Então eu vou.\n\nNa casinha de contas, Otto nem termina. Bastien larga a pena, olha para a porta e depois para o ferrolho, que já está passado por dentro, em pleno dia.\n\n— Debaixo deste teto, senhor? — A voz sai mais baixa do que ele queria. — De vez?\n\n— De vez.\n\nBastien solta o ar devagar.\n\n— Então sim.\n\nNa estrebaria, o baio está quieto. Wilm escova o pescoço dele com os olhos no chão, e Otto encosta na porta da baia.\n\n`🎲 Otto convence Wilm (Persuasão · CAR): 1d20+1 = [7] → 8 contra CD 10 (passiva de Wilm) · falha por 2`\n\n`⚙️ Persuasão usa Carisma (rules/checks.json#skills); quem resiste é Wilm, pela passiva de Carisma 10`\n\nWilm ouve tudo. Não diz não. Assobia baixo para o cavalo, sem perceber, e só depois responde.\n\n— Eu fico com os cavalos, Otto. Ninguém repara em quem fica com os cavalos.\n\n---\n\n*Solar Silverhawk, aposentos de Dante · meio da tarde*\n\nA luz entra enviesada pela janela estreita e corta o chão de pedra em duas metades. Do salão de baixo sobe o barulho da criadagem arrastando a mesa grande, e da cozinha, o cheiro de carneiro no espeto.\n\nTrês pessoas estão de pé diante de Dante.\n\nBram, com o arco encostado na parede, porque ninguém disse que podia trazê-lo e ninguém disse que não podia. Ilse, com o lenço da cabeça amarrado de novo, mais apertado, e as mãos escondidas atrás das costas. Bastien, de gibão abotoado até o pescoço, com o livro da portagem debaixo do braço, como se fosse escudo.\n\nHugo, Mila e Otto ficam junto à porta.\n\nHá um quarto lugar no chão, onde a luz bate. Ninguém pisa nele.\n\nOtto fala baixo e rápido, sem o \"meu senhor\" de piada.\n\n— Wilm fica com os cavalos. Não disse não. Disse que ninguém repara em quem fica com os cavalos.\n\nAden está sentado no parapeito da janela, com o manto branco tocando a pedra, de rosto virado para o pátio da estrebaria lá embaixo. Não diz nada. Conta, com um leve movimento de cabeça, os cavalos que entram e saem.\n\nIlse é a primeira a não aguentar o silêncio.\n\n— A gente está aqui porque disse sim, não é? — Olha de Bram para Bastien. — Mas ninguém disse a quê.\n\nBram não responde. Mede o ar do quarto com a ponta do dedo, como mede o vento antes de atirar.\n\nBastien aperta o livro contra o peito e olha para Dante, esperando.\n\n1. Dizer aos três o que o Rei quer deles, sem falar ainda do sangue\n2. Perguntar a cada um, diante dos outros, por que disse sim\n3. Depois da conversa, descer à estrebaria e falar com Wilm ele mesmo\n4. Dizer a Edric, na mesa grande desta noite, que vai a Wishiru buscar o balcão da Guilda para Vila Alva\n5. Puxar Otto de lado depois e ouvir o nome que ele guarda\n6. Outra ação (descreva)",
+  "revision_after": 255,
+  "clock_after": {
+    "absolute_day": 162047,
+    "minute": 840,
+    "label": "K450 Primavera 48, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000353",
+      "E000354",
+      "E000355",
+      "E000356",
+      "E000357",
+      "E000358"
+    ],
+    "knowledge": [
+      "K1874",
+      "K1875",
+      "K1876",
+      "K1877",
+      "K1878",
+      "K1879",
+      "K1880",
+      "K1881",
+      "K1882",
+      "K1883",
+      "K1884",
+      "K1885",
+      "K1886",
+      "K1887",
+      "K1888",
+      "K1889",
+      "K1890",
+      "K1891",
+      "K1892",
+      "K1893",
+      "K1894",
+      "K1895",
+      "K1896"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T19:30:18+00:00",
+  "seal": "9b7383ac3e127a353b0708b37181e9e37b49694d25c12b4089e54add228faeb7"
+}

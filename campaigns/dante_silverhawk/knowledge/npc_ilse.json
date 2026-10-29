@@ -1,0 +1,63 @@
+{
+  "holder": "npc_ilse",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na lavanderia do Solar, Mila chama Ilse e explica que o Rei quer gente que faz mais do que pediram; Ilse aceita",
+      "about": [
+        "npc_mila",
+        "npc_ilse"
+      ],
+      "source": "witnessed",
+      "event": "E000355",
+      "confidence": "high",
+      "id": "K1881",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "No meio da tarde do dia 48, nos aposentos de Dante, Bram, Ilse e Bastien se apresentam diante dele, com Hugo, Mila e Otto na porta; Otto conta que Wilm ficou com os cavalos; Ilse pergunta a que disseram sim",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000358",
+      "confidence": "high",
+      "id": "K1890",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Mila diz que o Rei quer gente que faz mais do que pediram",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mila",
+      "id": "K1894",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000259"
+      }
+    }
+  ]
+}

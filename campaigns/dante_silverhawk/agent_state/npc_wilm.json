@@ -1,0 +1,21 @@
+{
+  "npc": "npc_wilm",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Ficar com os cavalos e não ser notado"
+  ],
+  "mood": "assustado, quieto",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000259",
+    "decision": "Não vem: fica com os cavalos, onde ninguém repara nele",
+    "uses_knowledge": [
+      "K1896"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162047,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000259"
+}

@@ -1,0 +1,21 @@
+{
+  "npc": "npc_ilse",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Saber a que disse sim"
+  ],
+  "mood": "curiosa, nervosa",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000259",
+    "decision": "Aceita e vai aos aposentos; pergunta a que disseram sim",
+    "uses_knowledge": [
+      "K1894"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162047,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000259"
+}

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Daniel escolhe no menu do T000258: Hugo pergunta se a lista (Bram, Wilm, Ilse, Bastien) serve; mesa grande à noite (SCH0025); Isolde depois do vinho; Otto guarda um nome a sós
-- **Escrito em:** 2026-10-29 19:11 UTC
+- **Próximo passo:** Menu do T000259: Bram, Ilse e Bastien nos aposentos esperam o Rei dizer a que disseram sim; Wilm ficou com os cavalos; mesa grande à noite (SCH0025); Daniel quer Guilda, aventura, combate e fama no feudo
+- **Escrito em:** 2026-10-29 19:30 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

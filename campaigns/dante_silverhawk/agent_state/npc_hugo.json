@@ -16,17 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que o Rei acha da lista"
+    "Levar Bram ao Rei no meio da tarde"
   ],
-  "mood": "aliviado, ansioso",
+  "mood": "desajeitado, orgulhoso",
   "next_initiative": {
     "day": 162049
   },
   "last_decision": {
-    "turn": "T000258",
-    "decision": "Explica cada nome da lista, quase risca Bastien mas o mantém pela regra do Rei, e pergunta se serve",
+    "turn": "T000259",
+    "decision": "Pega a lista de volta, assume Bram e vai pedir como irmão do Rei, coisa que nunca fez",
     "uses_knowledge": [
-      "K1757"
+      "K1869"
     ]
   },
   "reflections": [
@@ -48,9 +48,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000258",
+  "last_appearance_turn": "T000259",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1,
+  "static_decisions": 0,
   "wants_checked": 162047
 }

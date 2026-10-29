@@ -6839,6 +6839,141 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, ao meio-dia do dia 48, Dante devolve a folha a Hugo e diz que a lista serve; diz que as contas da ponte não são dele (Leon conta, Bastien escreve); manda Hugo, Mila e Otto irem aos quatro, explicarem o que é servir ao Rei e perguntarem se querem; quem quiser vai aos aposentos dele no meio da tarde, os quatro juntos; o resto ele mesmo diz. Mila fica com Ilse, Otto com Wilm e Bastien, Hugo com Bram",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000353",
+      "turn": "T000259",
+      "day": 162047,
+      "minute": 840,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No portão do Solar, Hugo pede a Bram como irmão do Rei, não como capitão, que sirva ao Rei; Bram aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_hugo",
+        "npc_bram"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000354",
+      "turn": "T000259",
+      "day": 162047,
+      "minute": 840,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na lavanderia do Solar, Mila chama Ilse e explica que o Rei quer gente que faz mais do que pediram; Ilse aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_ilse"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000355",
+      "turn": "T000259",
+      "day": 162047,
+      "minute": 840,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na casinha de contas, Otto pergunta a Bastien se fica sob o teto da casa de vez, a serviço do Rei; Bastien, com o ferrolho passado em pleno dia, aceita",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000356",
+      "turn": "T000259",
+      "day": 162047,
+      "minute": 840,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na estrebaria do Solar, Otto pede a Wilm que sirva ao Rei; Wilm não diz não, mas fica com os cavalos: ninguém repara em quem fica com os cavalos",
+      "witnesses": [],
+      "actors": [
+        "npc_otto",
+        "npc_wilm"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000357",
+      "turn": "T000259",
+      "day": 162047,
+      "minute": 840,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No meio da tarde do dia 48, nos aposentos de Dante, Bram, Ilse e Bastien se apresentam diante dele, com Hugo, Mila e Otto na porta; Otto conta que Wilm ficou com os cavalos; Ilse pergunta a que disseram sim",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000358",
+      "turn": "T000259",
+      "day": 162047,
+      "minute": 840,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

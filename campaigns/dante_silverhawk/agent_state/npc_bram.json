@@ -1,0 +1,21 @@
+{
+  "npc": "npc_bram",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Atirar em vez de ficar parado no portão"
+  ],
+  "mood": "desconfiado, querendo",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000259",
+    "decision": "Aceita servir ao Rei; vai aos aposentos com o arco",
+    "uses_knowledge": [
+      "K1893"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162047,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000259"
+}

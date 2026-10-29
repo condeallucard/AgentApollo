@@ -23,22 +23,22 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Perguntar ao Rei, quando voltar, o que ele quer dela no feudo"
+    "Ver se os novos merecem saber mais"
   ],
-  "mood": "atenta",
+  "mood": "satisfeita",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000258",
-    "decision": "Volta ao portão ao lado de Otto e conta com os olhos os homens da guarda na troca do turno",
+    "turn": "T000259",
+    "decision": "Faz que sim quando o Rei guarda o resto para ele; assume Ilse e diz a Hugo que peça como irmão",
     "uses_knowledge": [
-      "K1765"
+      "K1865"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000258",
+  "last_appearance_turn": "T000259",
   "static_decisions": 0,
   "wants_checked": 162047
 }

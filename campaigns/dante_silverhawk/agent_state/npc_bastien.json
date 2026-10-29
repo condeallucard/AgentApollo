@@ -11,19 +11,21 @@
   "plan": null,
   "intentions": [
     "Fechar o livro da portagem sem furo",
-    "Uma tranca por dentro"
+    "Ficar sob o teto da casa de vez"
   ],
-  "mood": "cansado, exato",
+  "mood": "aliviado, ainda com medo",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000240",
-    "decision": "fecha no livro da portagem as carroças dos dias 44 e 45 com Leon e confere o cofre sem furo",
-    "uses_knowledge": []
+    "turn": "T000259",
+    "decision": "Aceita ficar sob o teto da casa de vez, pela tranca por dentro; vai aos aposentos com o livro da portagem",
+    "uses_knowledge": [
+      "K1895"
+    ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000235",
+  "last_appearance_turn": "T000259",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162047
 }
