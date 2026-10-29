@@ -16,18 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar ao pai a Câmara com a própria boca",
+    "Ver o que o pai decide do contrato",
     "Saber o que Dante faz como herdeiro de feudo"
   ],
-  "mood": "decidida",
+  "mood": "atenta",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000244",
-    "decision": "sobe à casa-forte com Ivo para contar ao pai, a sós e do começo, a Câmara, a frase de Dante e a lã; da ponte, diz que quem fala é o visconde",
+    "turn": "T000247",
+    "decision": "fica calada e olha o pai, para ver o que ele decide",
     "uses_knowledge": [
-      "K1693"
+      "K0076"
     ]
   },
   "reflections": [
@@ -57,7 +57,7 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade; a viagem calada ao lado de Edric a deixa mais Goldhart que noiva: volta para a casa do pai medindo se ainda quer o Solar",
-  "last_appearance_turn": "T000246",
+  "last_appearance_turn": "T000247",
   "static_decisions": 0,
   "wants_checked": 162044
 }

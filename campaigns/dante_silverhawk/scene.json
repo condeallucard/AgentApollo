@@ -20,15 +20,15 @@
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Dizer a frase exata da Câmara, curta, e calar",
-      "Responder que a frase foi uma só e a verdade fez o resto: \"A frase não vale a carroça, Barão. A verdade vale.\"",
-      "Olhar para Edric antes de responder, para que ele dê a palavra diante do Barão",
-      "Devolver a pergunta ao Barão: \"Minha frase valeu a lã da sua casa. O que o senhor quer saber dela de verdade?\"",
-      "[Aden] Perguntar a Aden se o Barão quer ouvir a frase ou ver quem a diz"
+      "Oferecer a passagem da ponte sem pedágio para as carroças Goldhart, como o contrato prometia, mas sem casamento",
+      "Oferecer a voz da Casa Silverhawk na Câmara da Coroa a favor dos Goldhart",
+      "Devolver a pergunta a Edric: \"Meu pai sabe o que a casa pode dar. Eu só sei o que não posso ser.\"",
+      "Dizer que a Casa Silverhawk dá o que deu na Câmara: a lã paga e os Eurus condenados, e que isso o Barão já recebeu",
+      "[Aden] Perguntar a Aden o que o Barão espera ouvir"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000246"
+    "served_turn": "T000247"
   },
   "pending_question": null,
-  "updated_turn": "T000246"
+  "updated_turn": "T000247"
 }

@@ -6372,6 +6372,56 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde ao Barão, amigável, que apenas falou a verdade e que frase não vale a carroça nem a lã; depois, baixo, diz que é herdeiro de feudo da Coroa e manda onde põe a mão, lembra que Clara disse saber quanto rendem as minas e não ter pedido o casamento, e pede ao Barão que pese se um homem assim deixa as minas na mão dela",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 7,
+      "location": "loc_monte_goldhart",
+      "id": "E000333",
+      "turn": "T000247",
+      "day": 162044,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Barão diz a Dante que é o primeiro Silverhawk que fala de prata sem pedir prata e o primeiro noivo que manda desconfiar do noivo, e pergunta o que a Casa Silverhawk dá que valha o nome, se não for ele; Edric dá a palavra a Dante com o olhar",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_monte_goldhart",
+      "id": "E000334",
+      "turn": "T000247",
+      "day": 162044,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

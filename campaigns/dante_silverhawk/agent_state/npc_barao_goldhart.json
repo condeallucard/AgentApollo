@@ -16,23 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Ouvir do visconde o que houve com a ponte",
-    "Medir o herdeiro que fez a Câmara falar"
+    "Saber o que a Casa Silverhawk dá que valha o nome, sem o herdeiro como marido",
+    "Ouvir do visconde o que houve com a ponte"
   ],
-  "mood": "desconfiado, atento",
+  "mood": "pensativo, contando",
   "reflections": [],
   "wants_checked": 162044,
   "next_initiative": {
     "day": 162046
   },
   "last_decision": {
-    "turn": "T000246",
-    "decision": "serve o vinho de Edric, diz que da ponte fala com o visconde e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara",
+    "turn": "T000247",
+    "decision": "convencido de que Dante não é marido que deixa as minas com Clara, não rompe o contrato ainda, mas abre a porta: pergunta a Dante o que a Casa Silverhawk dá que valha o nome, se não for ele",
     "uses_knowledge": [
-      "K1776",
-      "K1782"
+      "K1813",
+      "K1776"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000246"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000247"
 }

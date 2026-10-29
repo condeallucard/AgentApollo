@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 45 noite, mesa da sala grande Goldhart: o Barão Gerold perguntou direto a Dante qual foi a frase que fez Ansgar falar; Edric não cortou e espera. Dante leu o Barão (K1797: orgulho em Clara, ferida 'nobre de mina', medo de marido que tome as minas). Meta de Dante: Casa Silverhawk soberana, sem Goldhart; guilda e criação própria.
-- **Escrito em:** 2026-10-29 00:10 UTC
+- **Próximo passo:** Dia 45 noite, mesa Goldhart: Persuasão de Dante 27 vs 15 com sobra; o Barão não rompe ainda, mas pergunta o que a Casa Silverhawk dá que valha o nome se não for Dante como marido. Edric deu a palavra a Dante.
+- **Escrito em:** 2026-10-29 00:55 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -1,0 +1,232 @@
+{
+  "turn": "T000247",
+  "session": "S0005",
+  "base_revision": 242,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1210
+  },
+  "player_input": "Apenas falei a verdade, Barão. Frase não vale a carroça, nem vale a lã. (amigável) + (a pedido do jogador, t308/t309: usar a leitura do Barão numa fala para o objetivo de Dante ficar solteiro; o GM encaixa)",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "fazer o Barão duvidar de que Dante, herdeiro de feudo da Coroa, seja o marido que deixa as minas com Clara",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_barao_goldhart Carisma 15 (CAR 12, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "vs": "npc_barao_goldhart",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 11,
+      "total": 27,
+      "margin": 12,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000115",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_barao_goldhart Carisma 15 (CAR 12, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_goldhart",
+      "decision": "convencido de que Dante não é marido que deixa as minas com Clara, não rompe o contrato ainda, mas abre a porta: pergunta a Dante o que a Casa Silverhawk dá que valha o nome, se não for ele",
+      "uses_knowledge": [
+        "K1813",
+        "K1776"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pensativo, contando",
+        "intentions": [
+          "Saber o que a Casa Silverhawk dá que valha o nome, sem o herdeiro como marido",
+          "Ouvir do visconde o que houve com a ponte"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "não corta o herdeiro, que não propôs desfazer o contrato; trava o maxilar e, quando o Barão pergunta, dá a palavra a Dante com o olhar",
+      "uses_knowledge": [
+        "K1730",
+        "K1741"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "tenso, atento",
+        "intentions": [
+          "Falar ao Barão da ponte com a própria boca",
+          "Deixar o Barão romper o contrato, se ele quiser, sem que a casa proponha"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "fica calada e olha o pai, para ver o que ele decide",
+      "uses_knowledge": [
+        "K0076"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Ver o que o pai decide do contrato",
+          "Saber o que Dante faz como herdeiro de feudo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_barao_goldhart",
+      "item": {
+        "belief": "O herdeiro Silverhawk me disse na cara que manda onde põe a mão e que eu pese se um marido como ele deixa as minas na mão de Clara; não pediu prata",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "fala"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde ao Barão, amigável, que apenas falou a verdade e que frase não vale a carroça nem a lã; depois, baixo, diz que é herdeiro de feudo da Coroa e manda onde põe a mão, lembra que Clara disse saber quanto rendem as minas e não ter pedido o casamento, e pede ao Barão que pese se um homem assim deixa as minas na mão dela",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 7,
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "O Barão diz a Dante que é o primeiro Silverhawk que fala de prata sem pedir prata e o primeiro noivo que manda desconfiar do noivo, e pergunta o que a Casa Silverhawk dá que valha o nome, se não for ele; Edric dá a palavra a Dante com o olhar",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "importance": 7,
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Oferecer a passagem da ponte sem pedágio para as carroças Goldhart, como o contrato prometia, mas sem casamento",
+      "Oferecer a voz da Casa Silverhawk na Câmara da Coroa a favor dos Goldhart",
+      "Devolver a pergunta a Edric: \"Meu pai sabe o que a casa pode dar. Eu só sei o que não posso ser.\"",
+      "Dizer que a Casa Silverhawk dá o que deu na Câmara: a lã paga e os Eurus condenados, e que isso o Barão já recebeu",
+      "[Aden] Perguntar a Aden o que o Barão espera ouvir"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Casa-forte Goldhart, sala grande · primavera de K450, dia 45 · noite*\n\nO fogo estala, e por um instante só ele fala na sala.\n\nDante deixa um sorriso pequeno subir ao rosto, sem pressa, o sorriso de quem recebe uma pergunta boa.\n\n— Apenas falei a verdade, Barão. Frase não vale a carroça, nem vale a lã.\n\nO Barão estreita os olhos, como quem pesa uma moeda que veio leve demais.\n\nDante apoia o antebraço na mesa e baixa a voz um tom. Não é segredo; é cortesia de quem não quer que o salão inteiro escute.\n\n— Mas o senhor não me chamou para ouvir frase. Chamou para medir o homem que vai sentar ao lado da sua filha. Então eu poupo o seu tempo. Sou herdeiro de um feudo da Coroa. Onde eu ponho a mão, eu mando: a estrada, a ponte, a pedra. — Ele deixa a frase assentar. — A senhorita me disse na cara, no primeiro jantar, que sabe quanto rendem as minas do Monte e que não pediu este casamento. O senhor quer o nome velho sem entregar a prata. Pergunte a si mesmo, com a calma de quem conta carroças, se um homem como eu é o marido que deixa as minas na mão dela.\n\n`🎲 Persuasão de Dante (CAR) contra o Barão: 1d20+11 = [16]+11 = 27 vs CD 15 (Carisma passivo dele) → sucesso com sobra`\n`⚙️ Persuasão usa CAR (mod +7) mais o ofício elite_mortal (+4); a CD é o CAR passivo do Barão com o ofício dele (15); a leitura da Intuição deu o assunto da fala, não bônus no dado; com sobra ele entrega o que não foi pedido`\n\nEdric pousa a taça devagar. O maxilar dele trava, mas a boca fica fechada. O herdeiro não propôs nada: só disse o que é.\n\nClara não se mexe. Os olhos dela vão de Dante para o pai, e ficam no pai.\n\nO Barão não responde logo. Bate o nó do dedo na mesa duas vezes, como antes de um número, e desta vez o número não vem. Olha a filha. Olha a jarra. Depois olha Dante como olhou quando ele cruzou a soleira, só que agora sem pressa nenhuma.\n\n— Você é o primeiro Silverhawk que me fala de prata sem pedir prata. — A voz sai mais baixa. — E o primeiro noivo que me diz para desconfiar do noivo.\n\nEle se recosta. A cadeira range.\n\n— Muito bem, rapaz. Eu comprei um título com prata e sei o que se compra e o que não se compra. Se não for você, o que a Casa Silverhawk me dá que valha o nome?\n\nEdric vira o rosto para Dante. Não diz nada, mas o olhar diz: *agora é tua.*\n\n1. Oferecer a passagem da ponte sem pedágio para as carroças Goldhart, como o contrato prometia, mas sem casamento\n2. Oferecer a voz da Casa Silverhawk na Câmara da Coroa a favor dos Goldhart\n3. Devolver a pergunta a Edric: \"Meu pai sabe o que a casa pode dar. Eu só sei o que não posso ser.\"\n4. Dizer que a Casa Silverhawk dá o que deu na Câmara: a lã paga e os Eurus condenados, e que isso o Barão já recebeu\n5. [Aden] Perguntar a Aden o que o Barão espera ouvir\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162044,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone cult_escravidao «Norte do Central: legal e banal, selo mágico de obediência, escravidão por dívida. Milis: ilegal na doutrina, mas o mercado funciona dentro de Millishion. Tráfico de crianças bestiais: Grande Floresta → portos → salões n». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 243,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1220,
+    "label": "K450 Primavera 45, 20:20"
+  },
+  "assigned": {
+    "events": [
+      "E000333",
+      "E000334"
+    ],
+    "knowledge": [
+      "K1803",
+      "K1804",
+      "K1805",
+      "K1806",
+      "K1807",
+      "K1808",
+      "K1809",
+      "K1810",
+      "K1811",
+      "K1812",
+      "K1813"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T00:55:32+00:00",
+  "seal": "31c72add6f91f6dcb23e925882b6a043ca24dd8f41306a096a003993611e8618"
+}
