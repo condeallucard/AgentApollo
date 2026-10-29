@@ -111,3 +111,4 @@
 {"id": "D000111", "expr": "1d20", "mode": "normal", "dice": [20], "kept": 20, "modifier": 0, "total": 20, "source": "engine", "purpose": "treino:barreira", "turn": "T000238", "actor": "pc_dante", "at": "2026-10-28T23:26:04+00:00"}
 {"id": "D000112", "expr": "1d20", "mode": "normal", "dice": [19], "kept": 19, "modifier": 0, "total": 19, "source": "engine", "purpose": "treino:espada", "turn": "T000238", "actor": "npc_hugo", "at": "2026-10-28T23:26:04+00:00"}
 {"id": "D000113", "expr": "1d20", "mode": "normal", "dice": [2], "kept": 2, "modifier": 0, "total": 2, "source": "engine", "purpose": "treino:espada", "turn": "T000238", "actor": "npc_mila", "at": "2026-10-28T23:26:04+00:00"}
+{"id": "D000114", "expr": "1d20+11", "mode": "normal", "dice": [18], "kept": 18, "modifier": 11, "total": 29, "source": "engine", "purpose": "ler o que o Barão Gerold quer ao receber os Silverhawk", "turn": "T000246", "actor": "pc_dante", "at": "2026-10-29T00:09:22+00:00"}

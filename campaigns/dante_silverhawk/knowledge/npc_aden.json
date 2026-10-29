@@ -1677,6 +1677,26 @@
         "day": 162044,
         "turn": "T000245"
       }
+    },
+    {
+      "belief": "Por dentro, Dante diz a Aden que quer a Casa Silverhawk soberana, sem Goldhart, para escrever a própria história, andar com a guilda e criar suas coisas, e que precisa sair dessas amarras; Aden responde que não vê o fim e por isso fica, e que amarra cortada com pressa deixa a ponta na mão de quem puxa",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000331",
+      "confidence": "high",
+      "id": "K1796",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
     }
   ]
 }

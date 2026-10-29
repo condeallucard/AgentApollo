@@ -50,18 +50,18 @@
   },
   "intentions": [
     "Falar ao Barão da ponte com a própria boca",
-    "não propor desfazer o contrato; aceitar se o Barão desfizer"
+    "Ver como o herdeiro responde ao Barão"
   ],
-  "mood": "frio, decidido",
+  "mood": "atento, medindo o Barão",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000245",
-    "decision": "sobe calado e na porta diz a Dante que fique atrás dele e fale quando ele deixar",
+    "turn": "T000246",
+    "decision": "não corta a pergunta do Barão ao herdeiro: bebe e espera Dante responder",
     "uses_knowledge": [
-      "K1741",
-      "K1730"
+      "K1786",
+      "K1741"
     ]
   },
   "reflections": [
@@ -93,8 +93,8 @@
     }
   ],
   "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
-  "last_appearance_turn": "T000245",
+  "last_appearance_turn": "T000246",
   "last_blessing_turn": "T000102",
-  "static_decisions": 2,
+  "static_decisions": 0,
   "wants_checked": 162044
 }

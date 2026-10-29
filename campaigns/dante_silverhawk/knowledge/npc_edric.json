@@ -3886,6 +3886,45 @@
         "day": 162044,
         "turn": "T000245"
       }
+    },
+    {
+      "belief": "Dante entra na sala grande dos Goldhart e senta onde o criado indica, à esquerda da cabeceira, ao lado de Edric e de frente para Clara",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000330",
+      "confidence": "high",
+      "id": "K1791",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "O Barão Gerold diz a Edric que da ponte fala com ele e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara; Edric não corta e espera",
+      "about": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000332",
+      "confidence": "high",
+      "id": "K1801",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
     }
   ]
 }

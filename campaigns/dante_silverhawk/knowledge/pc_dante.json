@@ -7896,6 +7896,83 @@
         "day": 162044,
         "turn": "T000245"
       }
+    },
+    {
+      "belief": "Dante entra na sala grande dos Goldhart e senta onde o criado indica, à esquerda da cabeceira, ao lado de Edric e de frente para Clara",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000330",
+      "confidence": "high",
+      "id": "K1794",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Por dentro, Dante diz a Aden que quer a Casa Silverhawk soberana, sem Goldhart, para escrever a própria história, andar com a guilda e criar suas coisas, e que precisa sair dessas amarras; Aden responde que não vê o fim e por isso fica, e que amarra cortada com pressa deixa a ponta na mão de quem puxa",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000331",
+      "confidence": "high",
+      "id": "K1795",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "O Barão Gerold diz a Edric que da ponte fala com ele e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara; Edric não corta e espera",
+      "about": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000332",
+      "confidence": "high",
+      "id": "K1797",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Lendo o Barão Gerold: o orgulho dele é Clara; quer o sobrenome velho Silverhawk mais do que diz; comprou o título com prata e a fala \"nobre de mina\" o fere; a filha casada com nome antigo apaga isso, um marido que tome as minas não",
+      "about": [
+        "npc_barao_goldhart"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K1802",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000246"
+      }
     }
   ]
 }

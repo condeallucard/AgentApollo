@@ -20,15 +20,15 @@
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Entrar atrás de Edric, fazer a reverência de herdeiro ao Barão e calar até Edric dar a palavra",
-      "Entrar, sentar onde o criado indicar e observar o Barão, como Aden disse",
-      "Cumprimentar Clara com um aceno de cabeça diante do pai, sem palavra",
-      "[Aden] Pedir a Aden que diga quando o Barão chegar ao contrato",
-      "Na soleira, perguntar baixo a Edric: \"Se ele me perguntar direto, o senhor me dá a vez?\""
+      "Dizer a frase exata da Câmara, curta, e calar",
+      "Responder que a frase foi uma só e a verdade fez o resto: \"A frase não vale a carroça, Barão. A verdade vale.\"",
+      "Olhar para Edric antes de responder, para que ele dê a palavra diante do Barão",
+      "Devolver a pergunta ao Barão: \"Minha frase valeu a lã da sua casa. O que o senhor quer saber dela de verdade?\"",
+      "[Aden] Perguntar a Aden se o Barão quer ouvir a frase ou ver quem a diz"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000245"
+    "served_turn": "T000246"
   },
   "pending_question": null,
-  "updated_turn": "T000245"
+  "updated_turn": "T000246"
 }

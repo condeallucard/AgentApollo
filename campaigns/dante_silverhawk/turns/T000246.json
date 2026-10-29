@@ -1,0 +1,224 @@
+{
+  "turn": "T000246",
+  "session": "S0005",
+  "base_revision": 241,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1200
+  },
+  "player_input": "Entrar, sentar onde o criado indicar e observar o Barão, como Aden disse. Por dentro, a Aden: minha vontade é sair daqui com a Casa Silverhawk soberana, sem Goldhart, para escrever minha história; me misturar com a guilda e criar minhas coisas; preciso sair dessas amarras.",
+  "intent": {
+    "type": "social.read",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "ler o que o Barão Gerold quer ao receber os Silverhawk",
+      "attribute": "CON",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_barao_goldhart Enganação 15 (CAR 12, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intuicao",
+      "vs": "npc_barao_goldhart",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 11,
+      "total": 29,
+      "margin": 14,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000114",
+      "provenance": "Intuição → CON (rules/checks.json#skills) · CON 20 +4 todo_poderoso → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_barao_goldhart Enganação 15 (CAR 12, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "ouve a vontade do filho e não a aprova nem a nega: diz que não vê o fim, que por isso fica, e que amarra cortada com pressa deixa a ponta na mão de quem puxa",
+      "uses_knowledge": [
+        "K1788"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_barao_goldhart",
+      "decision": "serve o vinho de Edric, diz que da ponte fala com o visconde e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara",
+      "uses_knowledge": [
+        "K1776",
+        "K1782"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "não corta a pergunta do Barão ao herdeiro: bebe e espera Dante responder",
+      "uses_knowledge": [
+        "K1786",
+        "K1741"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, medindo o Barão",
+        "intentions": [
+          "Falar ao Barão da ponte com a própria boca",
+          "Ver como o herdeiro responde ao Barão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Lendo o Barão Gerold: o orgulho dele é Clara; quer o sobrenome velho Silverhawk mais do que diz; comprou o título com prata e a fala \"nobre de mina\" o fere; a filha casada com nome antigo apaga isso, um marido que tome as minas não",
+        "about": [
+          "npc_barao_goldhart"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      },
+      "label": "leitura"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante entra na sala grande dos Goldhart e senta onde o criado indica, à esquerda da cabeceira, ao lado de Edric e de frente para Clara",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, Dante diz a Aden que quer a Casa Silverhawk soberana, sem Goldhart, para escrever a própria história, andar com a guilda e criar suas coisas, e que precisa sair dessas amarras; Aden responde que não vê o fim e por isso fica, e que amarra cortada com pressa deixa a ponta na mão de quem puxa",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "O Barão Gerold diz a Edric que da ponte fala com ele e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara; Edric não corta e espera",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Dizer a frase exata da Câmara, curta, e calar",
+      "Responder que a frase foi uma só e a verdade fez o resto: \"A frase não vale a carroça, Barão. A verdade vale.\"",
+      "Olhar para Edric antes de responder, para que ele dê a palavra diante do Barão",
+      "Devolver a pergunta ao Barão: \"Minha frase valeu a lã da sua casa. O que o senhor quer saber dela de verdade?\"",
+      "[Aden] Perguntar a Aden se o Barão quer ouvir a frase ou ver quem a diz"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Casa-forte Goldhart, sala grande · primavera de K450, dia 45 · noite*\n\nA lenha estala na lareira, e o cheiro de carneiro assado e cera de abelha enche a sala de pedra.\n\nO criado puxa duas cadeiras à esquerda da cabeceira: a primeira para Edric, a segunda para Dante, de frente para Clara. Dante senta onde a mão do criado indica, sem pressa, e deixa o fogo e os olhos fazerem o trabalho.\n\nAden já está ali, de pé junto à lareira, as mangas vazias quietas, o rosto fechado voltado para a mesa.\n\nDante fala por dentro, sem mover a boca:\n\n*Pai, eu quero sair daqui com a Casa Silverhawk soberana, sem Goldhart. Quero escrever a minha história, andar com a guilda, criar as minhas coisas. Para isso preciso sair dessas amarras.*\n\nA cabeça de Aden não se move. A voz vem da lareira, baixa.\n\n*Eu não vejo o fim disso. É por isso que eu fico. Mas amarra cortada com pressa deixa a ponta na mão de quem puxa.*\n\n`🎲 Intuição de Dante (CON) para ler o Barão: 1d20+11 = [18]+11 = 29 vs CD 15 (Enganação passiva dele) → sucesso com sobra: lê mais fundo`\n`⚙️ Intuição usa CON (mod +7) mais o ofício elite_mortal (+4); a CD é a Enganação passiva do Barão (15); com sobra dá uma coisa a mais, aqui mais fundo`\n\nO Barão não se levanta. Enche a taça de Edric com a própria jarra, e o gesto é de anfitrião, não de criado. Os olhos dele, porém, não estão em Edric. Estão em Dante desde que ele cruzou a soleira.\n\nDante vê o resto no jeito dele. O orgulho vai inteiro para a filha: ele olha Clara como olha uma veia de prata limpa. Ele quer o nome velho dos Silverhawk, e quer mais do que diz. E por baixo, mais fundo, há uma coisa que ele não mostra a ninguém: ele comprou o título com prata, ouve \"nobre de mina\" nas costas e se encolhe por dentro a cada vez. A filha casada com um sobrenome antigo apaga isso. Um marido que tome as minas, não.\n\n— Visconde. — A voz do Barão é grave e curta. — A estrada foi longa.\n\n— Dois dias — diz Edric. — A Coroa não espera.\n\nO Barão bate o nó do dedo na mesa duas vezes, como quem vai dizer um número, e não diz.\n\n— Aquela ponte foi da minha casa. — Ele deixa a frase pesar e vira o rosto para Dante. — Mas isso eu falo com o seu pai. Com você eu quero outra coisa, rapaz. Minha filha diz que uma frase sua fez o tal Ansgar abrir a boca na Câmara. Eu vendo prata a vida inteira e nunca vi frase que valesse uma carroça. Qual foi?\n\nClara não desvia os olhos de Dante. Ivo, junto à parede, também não.\n\nEdric não corta. Pega a taça, bebe um gole e fica olhando Dante por cima da borda, esperando.\n\n1. Dizer a frase exata da Câmara, curta, e calar\n2. Responder que a frase foi uma só e a verdade fez o resto: \"A frase não vale a carroça, Barão. A verdade vale.\"\n3. Olhar para Edric antes de responder, para que ele dê a palavra diante do Barão\n4. Devolver a pergunta ao Barão: \"Minha frase valeu a lã da sua casa. O que o senhor quer saber dela de verdade?\"\n5. [Aden] Perguntar a Aden se o Barão quer ouvir a frase ou ver quem a diz\n6. Outra ação (descreva)",
+  "revision_after": 242,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1210,
+    "label": "K450 Primavera 45, 20:10"
+  },
+  "assigned": {
+    "events": [
+      "E000330",
+      "E000331",
+      "E000332"
+    ],
+    "knowledge": [
+      "K1790",
+      "K1791",
+      "K1792",
+      "K1793",
+      "K1794",
+      "K1795",
+      "K1796",
+      "K1797",
+      "K1798",
+      "K1799",
+      "K1800",
+      "K1801",
+      "K1802"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T00:10:28+00:00",
+  "seal": "d37a3bf85322271d9ca18d99db4f6a6a4ff189cfb16796ce98de94ed6552eed8"
+}

@@ -26,13 +26,13 @@
     "day": 162046
   },
   "last_decision": {
-    "turn": "T000244",
-    "decision": "ouve a filha a sós e manda o criado descer: recebe o visconde e o herdeiro agora, à mesa da sala grande, com Clara presente",
+    "turn": "T000246",
+    "decision": "serve o vinho de Edric, diz que da ponte fala com o visconde e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara",
     "uses_knowledge": [
-      "K1781",
-      "K1780"
+      "K1776",
+      "K1782"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000245"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000246"
 }

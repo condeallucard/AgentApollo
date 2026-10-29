@@ -6298,6 +6298,80 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante entra na sala grande dos Goldhart e senta onde o criado indica, à esquerda da cabeceira, ao lado de Edric e de frente para Clara",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000330",
+      "turn": "T000246",
+      "day": 162044,
+      "minute": 1210,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, Dante diz a Aden que quer a Casa Silverhawk soberana, sem Goldhart, para escrever a própria história, andar com a guilda e criar suas coisas, e que precisa sair dessas amarras; Aden responde que não vê o fim e por isso fica, e que amarra cortada com pressa deixa a ponta na mão de quem puxa",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000331",
+      "turn": "T000246",
+      "day": 162044,
+      "minute": 1210,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Barão Gerold diz a Edric que da ponte fala com ele e pergunta direto a Dante qual foi a frase que fez Ansgar falar na Câmara; Edric não corta e espera",
+      "witnesses": [
+        "pc_dante",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "location": "loc_monte_goldhart",
+      "id": "E000332",
+      "turn": "T000246",
+      "day": 162044,
+      "minute": 1210,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
