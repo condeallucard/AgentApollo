@@ -1,0 +1,714 @@
+{
+  "turn": "T000258",
+  "session": "S0005",
+  "base_revision": 253,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162047,
+    "minute": 600
+  },
+  "player_input": "Dante diz a Greta: a casa nunca foi tão independente; livres dos Eurus e dos Goldhart, devemos comemorar; agora é crescer o feudo e fazer a terra prosperar. Pega a folha de Hugo, lê e analisa os nomes e pede, por dentro, a opinião de Aden.",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve o terceiro dizer que a casa é livre de tudo e desce dois degraus; diz que viu vinte e sete anos de suserano e prata dos outros e que ele trouxe as duas pontas da corda numa estação; manda a cozinha fazer a mesa que a casa merece; pela ligação do sangue devolve a ele lealdade firme",
+      "uses_knowledge": [
+        "K1850"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa, do lado de cá",
+        "intentions": [
+          "Fazer a mesa grande desta noite",
+          "Não perder Hugo"
+        ],
+        "trajectory": "madrasta que aceitou o Rei pelo sangue (T000200); leal, fria só por costume; vê Hugo a serviço do irmão e a casa maior do que sonhou"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Ri curto e rouco, bate nas costas do herdeiro e decreta a mesa grande à noite com o vinho que guardava para o casamento; mantém Leon nas contas da ponte à tarde",
+      "uses_knowledge": [
+        "K1849"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "feliz, solto",
+        "intentions": [
+          "A mesa grande desta noite",
+          "Pôr Leon nas contas da ponte nova"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Passa por Dante a caminho do salão, roça dois dedos no pulso dele e marca a conversa para depois do vinho",
+      "uses_knowledge": [
+        "K1845"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Explica cada nome da lista, quase risca Bastien mas o mantém pela regra do Rei, e pergunta se serve",
+      "uses_knowledge": [
+        "K1757"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Do poço, conta gotas; quando o filho pergunta, diz que nomes são tinta e que veja cada um sozinho; sem pedido, erra a conta de propósito e dá a verdade curta sobre o escrivão",
+      "uses_knowledge": [
+        "K1826"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, quieto",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver o filho escolher a própria gente"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Volta ao portão ao lado de Otto e conta com os olhos os homens da guarda na troca do turno",
+      "uses_knowledge": [
+        "K1765"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "guarda o Rei no portão, como combinado com Otto",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Fica no portão, guardando para a hora a sós o nome que achou",
+      "uses_knowledge": [
+        "K1766"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "diz o nome só ao Rei, a sós",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_bram.json",
+      "value": {
+        "id": "npc_bram",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bram",
+          "race": "race_humano",
+          "sex": "m",
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Uns vinte e dois anos, ruivo, sardento, ombros de quem puxa corda; gibão da guarda e arco de caça no ombro",
+          "personality": "Calado, paciente, desconfiado de elogio",
+          "voice": "Responde com uma palavra; ’sim, senhor’ quando quer dizer não",
+          "background": "Guarda da estrada da Casa Silverhawk, filho de caçador de Vila Alva; acerta lebre a cem passos com o arco de caça sem ninguém ter ensinado",
+          "wants": "Que o deixem atirar em vez de ficar parado no portão",
+          "wound": "O pai nunca o levou para caçar com os irmãos",
+          "unique": "Mede o vento com a ponta do dedo molhada antes de qualquer coisa",
+          "topics": [
+            "caça",
+            "o Bosque Cinzento",
+            "arcos"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 428,
+            "season": "outono",
+            "day": 9
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 14,
+            "VIT": 12,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 9
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_arco_caca_bram",
+              "name": "Arco de caça",
+              "qty": 1,
+              "weight_kg": 1.0,
+              "value_copper": 150,
+              "tags": [
+                "arma",
+                "arco"
+              ]
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 40
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      },
+      "reason": "nome da lista de Hugo (T000258)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_wilm.json",
+      "value": {
+        "id": "npc_wilm",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Wilm",
+          "race": "race_humano",
+          "sex": "m",
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Uns dezoito anos, magro, cabelo preto escorrido, mãos com calo de rédea, cheiro de feno",
+          "personality": "Tímido, gentil com bicho, sem jeito com gente",
+          "voice": "Fala baixo e olhando o chão, como se pedisse desculpa",
+          "background": "Cavalariço do Solar Silverhawk; o baio que morde todos, até Edric, fica quieto quando ele entra na baia, e ele não sabe dizer por quê",
+          "wants": "Ficar com os cavalos e não ser notado",
+          "wound": "Os outros cavalariços o chamam de bruxo de estrebaria",
+          "unique": "Assobia baixo, sem perceber, quando chega perto de um animal",
+          "topics": [
+            "cavalos",
+            "a estrebaria",
+            "o baio"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 432,
+            "season": "outono",
+            "day": 9
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 11,
+            "CON": 13,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 40
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      },
+      "reason": "nome da lista de Hugo (T000258)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ilse.json",
+      "value": {
+        "id": "npc_ilse",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Ilse",
+          "race": "race_humano",
+          "sex": "f",
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Uns vinte anos, baixa, cabelo castanho preso num lenço, mãos vermelhas de lixívia, olhos rápidos",
+          "personality": "Curiosa, orgulhosa por dentro, cuidadosa por fora",
+          "voice": "Pergunta mais do que responde; termina frase com ’não é?’",
+          "background": "Lavadeira do Solar Silverhawk; aprendeu a ler sozinha nos livros que Leon joga fora",
+          "wants": "Ler um livro inteiro que ninguém jogou fora",
+          "wound": "Ouvir a vida toda que lavadeira não precisa de letra",
+          "unique": "Dobra o canto da página no lugar onde parou, e passa o dedo na dobra quando pensa",
+          "topics": [
+            "livros",
+            "a lavanderia",
+            "o que se diz na casa"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 430,
+            "season": "outono",
+            "day": 9
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 14,
+            "CON": 12,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 40
+        },
+        "location": "loc_solar_silverhawk",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_silverhawk"
+        ]
+      },
+      "reason": "nome da lista de Hugo (T000258)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0025",
+        "day": 162047,
+        "description": "Mesa grande no salão do Solar: a casa comemora o feudo livre dos Eurus e dos Goldhart, com o vinho da adega do pai de Edric",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_edric",
+            "pc_dante",
+            "npc_greta",
+            "npc_hugo",
+            "npc_isolde",
+            "npc_leon"
+          ]
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "acompanha o filho de volta ao Solar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "cena: o terceiro pôs a casa livre diante dela e a chamou para comemorar; ela aceitou o Rei pelo sangue no T000200 (social.json#bond_rules)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_dante].attitude",
+      "value": "friendly",
+      "reason": "errata do T000200: aceitou ser leal depois do sangue e a atitude ficou fria por engano; hoje desce a escada para ele"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_dante].wants",
+      "value": "Que o Rei faça a casa maior e não esqueça Hugo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000258"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000258",
+        "change": 1,
+        "attitude": "cold → friendly",
+        "why": "leal pelo sangue desde o T000200 (a atitude fria era resto do T000025); na volta do Monte, desce a escada e manda a cozinha fazer a mesa que a casa merece"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edric.json",
+      "path": "goals[id=G1].status",
+      "value": "abandoned",
+      "reason": "o Barão desfez o contrato no dia 46 (E000343)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_edric.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Fazer crescer o feudo da Coroa sem a prata dos Goldhart",
+        "priority": 5,
+        "status": "active"
+      },
+      "reason": "a casa voltou do Monte livre"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_wilm.json",
+      "value": {
+        "from": "npc_wilm",
+        "edges": [
+          {
+            "to": "npc_edric",
+            "bond": 0,
+            "attitude": "neutral",
+            "wants": "Que o visconde não venda o baio"
+          }
+        ]
+      },
+      "reason": "laço da ficha nova"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ilse.json",
+      "value": {
+        "from": "npc_ilse",
+        "edges": [
+          {
+            "to": "npc_leon",
+            "bond": 0,
+            "attitude": "neutral",
+            "wants": "Que ele continue jogando livros fora sem perguntar para onde vão"
+          }
+        ]
+      },
+      "reason": "laço da ficha nova"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Aden: Bastien já escolheu a casa, mas ainda dorme de tranca por um medo que não é de Dante",
+        "about": [
+          "npc_bastien"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_aden"
+      },
+      "label": "tranca"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Lista de Hugo (dia 48 da primavera de K450): Bram, guarda da estrada, arco de caça; Wilm, cavalariço, acalma o baio que morde todos; Ilse, da lavanderia, aprendeu a ler sozinha; Bastien, o escrivão. Nenhum é Avançado; a decisão é do Rei",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, na manhã do dia 48, Dante responde a Greta diante da casa que a casa nunca foi tão independente, livre dos Eurus e dos Goldhart, que devem comemorar e agora crescer o feudo e fazer a terra prosperar; Greta diz que a cozinha faz a mesa que a casa merece; Edric ri e decreta a mesa grande à noite com o vinho da adega do pai, o que guardava para o casamento; Isolde marca com Dante para depois do vinho",
+      "witnesses": [
+        "npc_edric",
+        "npc_greta",
+        "npc_hugo",
+        "npc_isolde",
+        "npc_leon",
+        "npc_mila",
+        "npc_otto",
+        "npc_anciao_velho"
+      ],
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "No pátio do Solar, Dante pega e lê a folha de Hugo: quatro nomes de quem mostrou mais que o ofício: Bram, guarda da estrada (acerta lebre a cem passos com arco de caça, sem ninguém ensinar); Wilm, cavalariço (o baio que morde todos fica quieto com ele); Ilse, da lavanderia (aprendeu a ler sozinha nos livros que Leon joga fora); Bastien, o escrivão (não é da casa, conta melhor que Leon). Hugo explica cada um",
+      "witnesses": [
+        "npc_hugo"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, no pátio, Dante pede a opinião de Aden sobre a lista; Aden, sentado na borda do poço contando gotas, diz que nomes são tinta e gente se pesa de perto, que veja cada um sozinho; sem pedido, aponta a casinha de contas e diz que o escrivão já escolheu, mas ainda dorme de tranca, e não é por Dante",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "verdade sobre Bastien: já escolheu a casa, mas ainda dorme de tranca por medo que não é de Dante"
+      },
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_aden",
+      "npc_mila",
+      "npc_otto"
+    ],
+    "situation": "Manhã do dia 48, pátio do Solar: Dante disse à casa que ela está livre e devem comemorar; Edric marcou a mesa grande à noite; Isolde quer falar depois do vinho; Dante leu a lista de Hugo (Bram, Wilm, Ilse, Bastien) e ouviu Aden; Hugo pergunta se serve; Bram troca o turno no portão",
+    "last_image": "Hugo perguntando se a lista serve; atrás, no portão, Bram com o arco de caça no ombro"
+  },
+  "menu": {
+    "options": [
+      "Chamar os quatro da lista ao gabinete, um por um, à tarde, antes das contas da ponte",
+      "Dizer a Hugo: \"— Serve. Traga Bram primeiro.\" e ir com ele ao portão agora",
+      "Puxar Otto de lado e ouvir o nome que ele guarda",
+      "Ir à casinha de contas e perguntar a Bastien se ele fica na casa de vez",
+      "Ir com Edric e Leon ver as contas da ponte à tarde"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, pátio · primavera de K450, dia 48 · manhã*\n\nO sino da capela bate a hora, e o eco ainda corre pelas pedras quando Dante sobe o primeiro degrau. Ele não pega a folha. Deixa Hugo com o braço estendido mais um instante e ergue os olhos para o alto da escada, onde Greta espera de mãos cruzadas sobre o veludo azul.\n\nA casa inteira está no pátio: Edric com a poeira da estrada no gibão, Isolde junto à coluna, Leon com o livro debaixo do braço, Mila na escada, Otto no portão e o ancião no banco da porta, de bengala entre os joelhos.\n\n— Nada, senhora. — A voz de Dante sai baixa, e mesmo assim chega ao portão. — A casa nunca foi tão independente.\n\nGreta ergue um pouco o queixo.\n\n— Independente de tudo. — Dante olha de um rosto a outro. — Livres dos Eurus. Livres dos Goldhart. Nós devemos comemorar.\n\nNinguém se mexe. O cavalariço para com a rédea na mão.\n\n— Agora é só crescer o feudo e fazer esta terra prosperar.\n\nPor um momento, só se ouve o cavalo de Edric bufando.\n\nGreta desce um degrau. Depois outro. Para no meio da escada, de onde ainda olha o enteado de cima, e os lábios finos se mexem antes da voz.\n\n— Naturalmente.\n\nEla pousa a mão no ombro de Hugo, que ainda segura a folha no ar.\n\n— Vinte e sete anos eu vi esta casa pagar suserano e esperar a prata dos outros. — A voz dela não treme, mas desce meio tom. — Você trouxe as duas pontas da corda de volta numa estação.\n\nEla respira fundo.\n\n— A cozinha faz a mesa que a casa merece. Não a que a casa pode pagar.\n\nDentro do peito de Dante, pela ligação do sangue, chega dela uma coisa pequena e firme, sem palavras. É a sensação de uma porta que se tranca por dentro, com ela do lado de cá.\n\nEdric ri.\n\nNão é o riso da Câmara, alto e para as casas ouvirem. É curto, rouco, de quem não esperava rir hoje. Ele bate com a mão aberta nas costas do filho, duas vezes, como faz com cavalo bom.\n\n— Ouviram o herdeiro. — A voz enche o pátio. — Hoje à noite, a mesa grande. O vinho da adega do meu pai, o que eu guardava para o casamento.\n\nOlha para Greta, e há uma coisa nova no jeito como olha.\n\n— Serve melhor assim.\n\n— Naturalmente — diz Greta, e já está virando para a porta da cozinha.\n\nLeon empurra os óculos.\n\n— As contas da ponte à tarde continuam, pai?\n\n— Continuam. Comemorar não paga ponte.\n\nNo banco da porta, o ancião bate a bengala uma vez na pedra e fecha os olhos, como quem já viu o que queria ver.\n\nIsolde não diz nada. Passa por Dante a caminho do salão e, sem parar, roça dois dedos no pulso dele.\n\n— À noite, Dan. Depois do vinho.\n\n---\n\nO pátio esvazia aos poucos: criados para a adega, Leon para o gabinete, Mila para o portão, ao lado de Otto. Só Hugo fica, ainda com a folha.\n\nDante a pega. O papel está mole de tanto ser aberto, e a letra de Hugo é grande e inclinada, de quem escreve pouco e aperta a pena. São quatro nomes, cada um com uma linha embaixo.\n\n> **Bram** — guarda da estrada. Acerta lebre a cem passos com o arco de caça. Ninguém ensinou.\n> **Wilm** — cavalariço. O baio que ninguém monta para quando ele entra na baia. Não sabe dizer por quê.\n> **Ilse** — da lavanderia. Lê. Aprendeu sozinha nos livros que Leon joga fora.\n> **Bastien** — o escrivão. Não é da casa. Conta melhor que Leon.\n\nHugo cruza os braços e olha para o portão, não para o irmão.\n\n— O último eu quase risquei. — Gira o pulso, como se tivesse uma taça na mão. — Mas o senhor disse \"quem mostrou mais que o ofício\". Ele mostrou.\n\n— Bram atira com o arco de caça.\n\n— Atira como se a flecha soubesse onde ir. — Hugo dá de ombros. — Mila viu também. Pergunte a ela.\n\n— E Wilm?\n\n— Esse é estranho. — Hugo baixa a voz pela primeira vez. — O baio morde todo mundo. Até o pai. Com Wilm, fica quieto. Igual a…\n\nEle para. Olha a mão de Dante e não termina.\n\nDante dobra a folha uma vez e fica com ela entre os dedos. Quatro nomes. Nenhum Avançado, nenhum espadachim de escola. São gente que faz bem uma coisa que ninguém pediu.\n\nPensa, sem voz, para o canto do pátio.\n\n*Pai. O que o senhor vê aqui?*\n\nAden está sentado na borda do poço, com o manto branco caído sobre a pedra úmida. Conta as gotas que pingam do balde, com um leve movimento de cabeça a cada uma. Não para de contar quando responde.\n\n*Nomes são tinta. Gente se pesa de perto. Veja cada um sozinho.*\n\nConta mais uma gota. Depois mais uma, e erra a conta de propósito: a cabeça desce duas vezes para uma gota só. Dante repara.\n\nA manga vazia se ergue um pouco na direção do portão, para além de Mila e de Otto, para a casinha de contas junto ao muro, onde Bastien fecha o livro da portagem.\n\n*O escrivão já escolheu. Ainda dorme de tranca. Não é por você.*\n\nE volta às gotas, como se não tivesse dito nada.\n\nHugo descruza os braços.\n\n— E então, Rei? Serve?\n\nAtrás dele, no portão, Mila conta com os olhos os homens da guarda que trocam o turno. Bram está entre eles, com o arco de caça no ombro.\n\n1. Chamar os quatro da lista ao gabinete, um por um, à tarde, antes das contas da ponte\n2. Dizer a Hugo: \"— Serve. Traga Bram primeiro.\" e ir com ele ao portão agora\n3. Puxar Otto de lado e ouvir o nome que ele guarda\n4. Ir à casinha de contas e perguntar a Bastien se ele fica na casa de vez\n5. Ir com Edric e Leon ver as contas da ponte à tarde\n6. Outra ação (descreva)",
+  "revision_after": 254,
+  "clock_after": {
+    "absolute_day": 162047,
+    "minute": 660,
+    "label": "K450 Primavera 48, 11:00"
+  },
+  "assigned": {
+    "events": [
+      "E000350",
+      "E000351",
+      "E000352"
+    ],
+    "knowledge": [
+      "K1860",
+      "K1861",
+      "K1862",
+      "K1863",
+      "K1864",
+      "K1865",
+      "K1866",
+      "K1867",
+      "K1868",
+      "K1869",
+      "K1870",
+      "K1871",
+      "K1872",
+      "K1873"
+    ],
+    "facts": [
+      "F0114"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T19:11:22+00:00",
+  "seal": "763a08964af5489cb81d40929f45bd7d7a24ea9518e1d522fa4e78adb7d915b6"
+}

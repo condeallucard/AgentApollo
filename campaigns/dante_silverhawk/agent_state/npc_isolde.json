@@ -18,8 +18,8 @@
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000254",
-    "decision": "decide pedir ao filho, ainda hoje, um momento a sós para contar o que a casa disse da carta, antes que Edric o leve para as contas",
+    "turn": "T000258",
+    "decision": "Passa por Dante a caminho do salão, roça dois dedos no pulso dele e marca a conversa para depois do vinho",
     "uses_knowledge": [
       "K1845"
     ]
@@ -35,7 +35,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000253",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000258",
+  "static_decisions": 1,
   "wants_checked": 162047
 }

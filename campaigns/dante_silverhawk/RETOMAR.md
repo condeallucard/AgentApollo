@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Daniel escolhe no pátio do Solar (dia 48, manhã): folha de Hugo, Greta, Isolde a sós ou contas da ponte; Aden presente, com bênção pequena sem pedido vencida (PATRON_STINGY) para a próxima cena
-- **Escrito em:** 2026-10-29 17:18 UTC
+- **Próximo passo:** Daniel escolhe no menu do T000258: Hugo pergunta se a lista (Bram, Wilm, Ilse, Bastien) serve; mesa grande à noite (SCH0025); Isolde depois do vinho; Otto guarda um nome a sós
+- **Escrito em:** 2026-10-29 19:11 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

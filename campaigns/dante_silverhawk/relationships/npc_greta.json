@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 0,
-      "attitude": "cold",
+      "bond": 1,
+      "attitude": "friendly",
       "romance": false,
-      "wants": "Que ele não toque em Hugo",
+      "wants": "Que o Rei faça a casa maior e não esqueça Hugo",
       "wound": "O filho da consorte a mandou pensar nas próprias ações, e ela não teve resposta",
-      "last_scene": "T000025",
+      "last_scene": "T000258",
       "history": [
         [
           {
@@ -26,6 +26,12 @@
           "turn": "T000200",
           "change": 0,
           "why": "Entrou pelo compromisso: aceitou que depois do sangue não há como não ser leal ('pelo menos você pergunta')."
+        },
+        {
+          "turn": "T000258",
+          "change": 1,
+          "attitude": "cold → friendly",
+          "why": "leal pelo sangue desde o T000200 (a atitude fria era resto do T000025); na volta do Monte, desce a escada e manda a cozinha fazer a mesa que a casa merece"
         }
       ]
     },

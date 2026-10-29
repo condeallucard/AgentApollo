@@ -1,0 +1,86 @@
+{
+  "id": "npc_ilse",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Ilse",
+    "race": "race_humano",
+    "sex": "f",
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Uns vinte anos, baixa, cabelo castanho preso num lenço, mãos vermelhas de lixívia, olhos rápidos",
+    "personality": "Curiosa, orgulhosa por dentro, cuidadosa por fora",
+    "voice": "Pergunta mais do que responde; termina frase com ’não é?’",
+    "background": "Lavadeira do Solar Silverhawk; aprendeu a ler sozinha nos livros que Leon joga fora",
+    "wants": "Ler um livro inteiro que ninguém jogou fora",
+    "wound": "Ouvir a vida toda que lavadeira não precisa de letra",
+    "unique": "Dobra o canto da página no lugar onde parou, e passa o dedo na dobra quando pensa",
+    "topics": [
+      "livros",
+      "a lavanderia",
+      "o que se diz na casa"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 430,
+      "season": "outono",
+      "day": 9
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 14,
+      "CON": 12,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 40
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

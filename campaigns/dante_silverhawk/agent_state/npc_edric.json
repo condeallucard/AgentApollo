@@ -5,13 +5,19 @@
       "id": "G1",
       "text": "Fechar o casamento com os Goldhart",
       "priority": 5,
-      "status": "active"
+      "status": "abandoned"
     },
     {
       "id": "G2",
       "text": "Nomear Dante herdeiro em Wishiru, como pactuado no gabinete (a doença, curada, já não apressa: a palavra dada, sim)",
       "priority": 5,
       "status": "done"
+    },
+    {
+      "id": "G3",
+      "text": "Fazer crescer o feudo da Coroa sem a prata dos Goldhart",
+      "priority": 5,
+      "status": "active"
     }
   ],
   "plan": {
@@ -49,18 +55,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Chegar ao Solar e dizer à casa que o contrato acabou",
+    "A mesa grande desta noite",
     "Pôr Leon nas contas da ponte nova"
   ],
-  "mood": "satisfeito, de conta fechada",
+  "mood": "feliz, solto",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000253",
-    "decision": "fica à mesa com o Barão e põe a ponte de Vila Alva no papel, as duas assinaturas e uma cópia para cada casa; depois desce ao posto e dá a ordem de partir; na estrada diz ao herdeiro, curto, que a casa saiu do Monte de pé",
+    "turn": "T000258",
+    "decision": "Ri curto e rouco, bate nas costas do herdeiro e decreta a mesa grande à noite com o vinho que guardava para o casamento; mantém Leon nas contas da ponte à tarde",
     "uses_knowledge": [
-      "K1835"
+      "K1849"
     ]
   },
   "reflections": [
@@ -92,7 +98,7 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000253",
+  "last_appearance_turn": "T000258",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
   "wants_checked": 162047

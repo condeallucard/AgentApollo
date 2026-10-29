@@ -1978,6 +1978,22 @@
         "day": 162047,
         "by": "event"
       }
+    },
+    {
+      "id": "F0114",
+      "statement": "Lista de Hugo (dia 48 da primavera de K450): Bram, guarda da estrada, arco de caça; Wilm, cavalariço, acalma o baio que morde todos; Ilse, da lavanderia, aprendeu a ler sozinha; Bastien, o escrivão. Nenhum é Avançado; a decisão é do Rei",
+      "about": [
+        "npc_hugo",
+        "pc_dante"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000258",
+        "day": 162047,
+        "by": "event"
+      }
     }
   ]
 }

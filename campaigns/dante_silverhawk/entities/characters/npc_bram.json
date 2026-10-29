@@ -1,0 +1,98 @@
+{
+  "id": "npc_bram",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bram",
+    "race": "race_humano",
+    "sex": "m",
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Uns vinte e dois anos, ruivo, sardento, ombros de quem puxa corda; gibão da guarda e arco de caça no ombro",
+    "personality": "Calado, paciente, desconfiado de elogio",
+    "voice": "Responde com uma palavra; ’sim, senhor’ quando quer dizer não",
+    "background": "Guarda da estrada da Casa Silverhawk, filho de caçador de Vila Alva; acerta lebre a cem passos com o arco de caça sem ninguém ter ensinado",
+    "wants": "Que o deixem atirar em vez de ficar parado no portão",
+    "wound": "O pai nunca o levou para caçar com os irmãos",
+    "unique": "Mede o vento com a ponta do dedo molhada antes de qualquer coisa",
+    "topics": [
+      "caça",
+      "o Bosque Cinzento",
+      "arcos"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 428,
+      "season": "outono",
+      "day": 9
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 14,
+      "VIT": 12,
+      "INT": 10,
+      "CON": 12,
+      "CAR": 9
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_arco_caca_bram",
+        "name": "Arco de caça",
+        "qty": 1,
+        "weight_kg": 1.0,
+        "value_copper": 150,
+        "tags": [
+          "arma",
+          "arco"
+        ]
+      }
+    ],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 40
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

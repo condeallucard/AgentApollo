@@ -11,18 +11,17 @@
   "plan": null,
   "intentions": [
     "Acompanhar o filho",
-    "Ver o Barão cortar a amarra amanhã"
+    "Ver o filho escolher a própria gente"
   ],
   "mood": "atento, quieto",
   "next_initiative": {
     "day": 162047
   },
   "last_decision": {
-    "turn": "T000249",
-    "decision": "responde ao filho sem ver o futuro: a amarra ainda não foi cortada; quem corta amanhã é o Barão, por orgulho, e o que ele solta ele não puxa; aconselha sair gentil com o Barão e com a moça",
+    "turn": "T000258",
+    "decision": "Do poço, conta gotas; quando o filho pergunta, diz que nomes são tinta e que veja cada um sozinho; sem pedido, erra a conta de propósito e dá a verdade curta sobre o escrivão",
     "uses_knowledge": [
-      "K1796",
-      "K1827"
+      "K1826"
     ]
   },
   "reflections": [
@@ -43,8 +42,8 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000253",
-  "last_blessing_turn": "T000245",
+  "last_appearance_turn": "T000258",
+  "last_blessing_turn": "T000258",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

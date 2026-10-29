@@ -1,0 +1,86 @@
+{
+  "id": "npc_wilm",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Wilm",
+    "race": "race_humano",
+    "sex": "m",
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Uns dezoito anos, magro, cabelo preto escorrido, mãos com calo de rédea, cheiro de feno",
+    "personality": "Tímido, gentil com bicho, sem jeito com gente",
+    "voice": "Fala baixo e olhando o chão, como se pedisse desculpa",
+    "background": "Cavalariço do Solar Silverhawk; o baio que morde todos, até Edric, fica quieto quando ele entra na baia, e ele não sabe dizer por quê",
+    "wants": "Ficar com os cavalos e não ser notado",
+    "wound": "Os outros cavalariços o chamam de bruxo de estrebaria",
+    "unique": "Assobia baixo, sem perceber, quando chega perto de um animal",
+    "topics": [
+      "cavalos",
+      "a estrebaria",
+      "o baio"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 432,
+      "season": "outono",
+      "day": 9
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 11,
+      "CON": 13,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 40
+  },
+  "location": "loc_solar_silverhawk",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_silverhawk"
+  ]
+}

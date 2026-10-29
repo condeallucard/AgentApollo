@@ -1,0 +1,11 @@
+{
+  "from": "npc_wilm",
+  "edges": [
+    {
+      "to": "npc_edric",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Que o visconde não venda o baio"
+    }
+  ]
+}

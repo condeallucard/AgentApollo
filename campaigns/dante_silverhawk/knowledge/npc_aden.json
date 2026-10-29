@@ -1732,6 +1732,26 @@
         "day": 162044,
         "turn": "T000249"
       }
+    },
+    {
+      "belief": "Por dentro, no pátio, Dante pede a opinião de Aden sobre a lista; Aden, sentado na borda do poço contando gotas, diz que nomes são tinta e gente se pesa de perto, que veja cada um sozinho; sem pedido, aponta a casinha de contas e diz que o escrivão já escolheu, mas ainda dorme de tranca, e não é por Dante",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000352",
+      "confidence": "high",
+      "id": "K1872",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000258"
+      }
     }
   ]
 }

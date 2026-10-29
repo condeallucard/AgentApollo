@@ -17,7 +17,7 @@
 
 ## Vozes
 - Dante: grave, baixo, frases curtas de duplo sentido; nunca levanta a voz; fala do futuro como coisa vista.
-- Edric: decretos curtos, "meu terceiro". Isolde: ironia leve, "Dan" a sós, dois dedos no pulso. Hugo: provoca alto, gira o vinho. Leon: fala depressa, empurra os óculos antes de discordar. Clara: firme, ensaiada sem parecer, contas de cabeça quando nervosa. Ivo: macio, termos de academia, nunca "não sei". Otto: baixo e rápido, "meu senhor" quase piada. Mila: relatório curto, conta os armados da sala.
+- Edric: decretos curtos, "meu terceiro". Isolde: ironia leve, "Dan" a sós, dois dedos no pulso. Hugo: provoca alto, gira o vinho. Leon: fala depressa, empurra os óculos antes de discordar. Clara: firme, ensaiada sem parecer, contas de cabeça quando nervosa. Ivo: macio, termos de academia, nunca "não sei". Otto: baixo e rápido, "meu senhor" quase piada. Mila: relatório curto, conta os armados da sala. Greta: "naturalmente", leal pelo sangue desde T000200, fria só por costume (t314).
 - Nomes novos curtos e fáceis de lembrar.
 
 ## Linhas de mecânica e menu

@@ -3,11 +3,12 @@
   "time_label": "manhã do dia 48",
   "present": [
     "pc_dante",
-    "npc_edric"
+    "npc_hugo",
+    "npc_aden",
+    "npc_mila",
+    "npc_otto"
   ],
-  "situation": {
-    "situation": "Manhã do dia 48, pátio do Solar Silverhawk: Edric e Dante voltaram do Monte; Edric disse à casa que o Barão desfez o contrato e que a ponte está no papel; Greta perguntou se a casa perdeu algo; Hugo estende a Dante a folha com os nomes. Dante ainda não decidiu."
-  },
+  "situation": "Manhã do dia 48, pátio do Solar: Dante disse à casa que ela está livre e devem comemorar; Edric marcou a mesa grande à noite; Isolde quer falar depois do vinho; Dante leu a lista de Hugo (Bram, Wilm, Ilse, Bastien) e ouviu Aden; Hugo pergunta se serve; Bram troca o turno no portão",
   "recent": [
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
@@ -15,8 +16,18 @@
     "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide",
     "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção"
   ],
-  "last_image": "Hugo diante de Dante no pátio, estendendo a folha dobrada em quatro",
-  "pending_menu": null,
+  "last_image": "Hugo perguntando se a lista serve; atrás, no portão, Bram com o arco de caça no ombro",
+  "pending_menu": {
+    "options": [
+      "Chamar os quatro da lista ao gabinete, um por um, à tarde, antes das contas da ponte",
+      "Dizer a Hugo: \"— Serve. Traga Bram primeiro.\" e ir com ele ao portão agora",
+      "Puxar Otto de lado e ouvir o nome que ele guarda",
+      "Ir à casinha de contas e perguntar a Bastien se ele fica na casa de vez",
+      "Ir com Edric e Leon ver as contas da ponte à tarde"
+    ],
+    "free": "Outra ação (descreva)",
+    "served_turn": "T000258"
+  },
   "pending_question": null,
-  "updated_turn": "T000257"
+  "updated_turn": "T000258"
 }

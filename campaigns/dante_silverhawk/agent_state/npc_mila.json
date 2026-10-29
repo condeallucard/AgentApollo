@@ -30,15 +30,15 @@
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000240",
-    "decision": "guarda o portão do Solar e espera o Rei voltar do Monte para perguntar o que ele quer dela agora",
+    "turn": "T000258",
+    "decision": "Volta ao portão ao lado de Otto e conta com os olhos os homens da guarda na troca do turno",
     "uses_knowledge": [
-      "K1769"
+      "K1765"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000253",
+  "last_appearance_turn": "T000258",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162047
 }

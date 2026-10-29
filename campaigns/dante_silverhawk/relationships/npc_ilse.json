@@ -1,0 +1,11 @@
+{
+  "from": "npc_ilse",
+  "edges": [
+    {
+      "to": "npc_leon",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Que ele continue jogando livros fora sem perguntar para onde vão"
+    }
+  ]
+}

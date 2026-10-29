@@ -2001,6 +2001,25 @@
         "day": 162047,
         "turn": "T000253"
       }
+    },
+    {
+      "belief": "No pátio do Solar, na manhã do dia 48, Dante responde a Greta diante da casa que a casa nunca foi tão independente, livre dos Eurus e dos Goldhart, que devem comemorar e agora crescer o feudo e fazer a terra prosperar; Greta diz que a cozinha faz a mesa que a casa merece; Edric ri e decreta a mesa grande à noite com o vinho da adega do pai, o que guardava para o casamento; Isolde marca com Dante para depois do vinho",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000350",
+      "confidence": "high",
+      "id": "K1864",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000258"
+      }
     }
   ]
 }
