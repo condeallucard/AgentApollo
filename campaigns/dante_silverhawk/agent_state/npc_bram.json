@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Atirar em vez de ficar parado no portão"
+    "Atirar ao lado do Rei"
   ],
-  "mood": "contente",
+  "mood": "firme",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Pergunta se vai atirar; com o sim, aceita a lealdade",
+    "turn": "T000261",
+    "decision": "Estende o braço sem dizer nada; depois do sangue diz que sente o senhor",
     "uses_knowledge": [
-      "K1925"
+      "K1945"
     ]
   },
   "reflections": [],
-  "wants_checked": 162047,
+  "wants_checked": 162048,
   "static_decisions": 0,
-  "last_appearance_turn": "T000260"
+  "last_appearance_turn": "T000261"
 }

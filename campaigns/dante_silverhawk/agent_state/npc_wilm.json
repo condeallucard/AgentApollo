@@ -8,14 +8,14 @@
   "mood": "assustado, quieto",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Não vem: fica com os cavalos, onde ninguém repara nele",
+    "turn": "T000261",
+    "decision": "Sela os quatro cavalos que Otto pediu de noite e segura o baio quieto, sem falar",
     "uses_knowledge": [
-      "K1896"
+      "K1885"
     ]
   },
   "reflections": [],
-  "wants_checked": 162047,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000259"
+  "wants_checked": 162048,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000261"
 }

@@ -133,6 +133,46 @@
         "day": 162047,
         "turn": "T000260"
       }
+    },
+    {
+      "belief": "Depois da mesa grande, na noite do dia 48, nos aposentos de Dante, de porta fechada, Dante diz que parte amanhã cedo e pergunta a Bram, Ilse e Bastien se aceitam a lealdade como compromisso, pois depois do sangue não há como não ser leal; os três aceitam e recebem o Fragmento do Rei por uma gota de sangue (pulso de cada um e o de Dante, em silêncio); viram Quincy Echt, acordados",
+      "about": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000362",
+      "confidence": "high",
+      "id": "K1934",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162048,
+        "turn": "T000261"
+      }
+    },
+    {
+      "belief": "Dante diz que lealdade é o compromisso, porque depois do sangue não há como não ser leal, e pergunta se aceita",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1945",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162048,
+        "turn": "T000261"
+      }
     }
   ]
 }

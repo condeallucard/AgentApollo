@@ -2504,6 +2504,47 @@
         "day": 162047,
         "turn": "T000260"
       }
+    },
+    {
+      "belief": "Depois da mesa grande, na noite do dia 48, nos aposentos de Dante, de porta fechada, Dante diz que parte amanhã cedo e pergunta a Bram, Ilse e Bastien se aceitam a lealdade como compromisso, pois depois do sangue não há como não ser leal; os três aceitam e recebem o Fragmento do Rei por uma gota de sangue (pulso de cada um e o de Dante, em silêncio); viram Quincy Echt, acordados",
+      "about": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000362",
+      "confidence": "high",
+      "id": "K1931",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162048,
+        "turn": "T000261"
+      }
+    },
+    {
+      "belief": "Antes do sol do dia 49, no pátio do Solar, Bastien diz que a ponte fica com Leon, que conta, e que escreveu tudo até ontem; Dante diz a Hugo que fica e ajuda todos, os três novos, o pai e a ponte; Hugo aceita: o irmão do Rei guarda a casa do Rei. Wilm selou os quatro cavalos que Otto pediu de noite; Isolde olha da janela com uma vela; Dante parte pela estrada do Sul rumo a Wishiru com Mila, Otto e Bastien",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000363",
+      "confidence": "high",
+      "id": "K1939",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162048,
+        "turn": "T000261"
+      }
     }
   ]
 }

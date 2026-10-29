@@ -36,7 +36,8 @@
 - Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Por poder: `gm/research/quincy_assinaturas.json`.
 - Magia comum (Cura etc.): o rank é o teto; nome e canto ditos em cena são livres e não vão para a ficha.
 - Igreja de Milis: fio lento e de borda, nunca pressão de cena.
-- Poder, treino incluído, só isolado e para gente leal: a rotina é longe da vista, atrás de árvore ou pedra (modelo T000238); ninguém de fora vê a espada (t313). Desculpa padrão "foi o treino".
+- Quem aceita servir ao Rei recebe o sangue na mesma cena: pergunta da lealdade, corte, gota, linha de reserva (modelo T000200); nunca cortar no sim (t317).
+- Poder, treino incluído, só isolado e para gente leal: a rotina é longe da vista, atrás de árvore ou pedra (modelo T000238); ninguém de fora vê a espada (t313).
 
 ## Mestre (correções do Daniel que mudam o procedimento)
 - Não inventar cânone (passado, nomes, títulos, lugares): sem disco, deixar vago.

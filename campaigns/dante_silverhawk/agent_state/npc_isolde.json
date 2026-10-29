@@ -10,18 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Falar a sós com Dante hoje",
-    "Guardar o segredo dos brancos"
+    "Esperar a volta do filho para a conversa que ficou"
   ],
-  "mood": "atenta",
+  "mood": "inquieta, contida",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Cruza o olhar com Dante por cima da taça e não desvia; espera o depois do vinho",
+    "turn": "T000261",
+    "decision": "Vê da janela, com uma vela, o filho partir pela estrada do Sul e não desce",
     "uses_knowledge": [
-      "K1863"
+      "K1914"
     ]
   },
   "reflections": [
@@ -35,7 +34,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000260",
-  "static_decisions": 2,
-  "wants_checked": 162047
+  "last_appearance_turn": "T000261",
+  "static_decisions": 0,
+  "wants_checked": 162048
 }

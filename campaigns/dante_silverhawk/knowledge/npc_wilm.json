@@ -39,6 +39,25 @@
         "day": 162047,
         "turn": "T000259"
       }
+    },
+    {
+      "belief": "Antes do sol do dia 49, no pátio do Solar, Bastien diz que a ponte fica com Leon, que conta, e que escreveu tudo até ontem; Dante diz a Hugo que fica e ajuda todos, os três novos, o pai e a ponte; Hugo aceita: o irmão do Rei guarda a casa do Rei. Wilm selou os quatro cavalos que Otto pediu de noite; Isolde olha da janela com uma vela; Dante parte pela estrada do Sul rumo a Wishiru com Mila, Otto e Bastien",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000363",
+      "confidence": "high",
+      "id": "K1942",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162048,
+        "turn": "T000261"
+      }
     }
   ]
 }

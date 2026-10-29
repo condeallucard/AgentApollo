@@ -5,17 +5,17 @@
   "intentions": [
     "Aprender o que o Rei sabe"
   ],
-  "mood": "decidida",
+  "mood": "assombrada, curiosa",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Pergunta se a lealdade é ao Rei ou à casa; com a resposta, aceita",
+    "turn": "T000261",
+    "decision": "Aceita primeiro, puxando a manga; depois do sangue diz que o ar ficou grosso",
     "uses_knowledge": [
-      "K1926"
+      "K1946"
     ]
   },
   "reflections": [],
-  "wants_checked": 162047,
+  "wants_checked": 162048,
   "static_decisions": 0,
-  "last_appearance_turn": "T000260"
+  "last_appearance_turn": "T000261"
 }

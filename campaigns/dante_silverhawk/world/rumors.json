@@ -287,7 +287,9 @@
           "day": 162412
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_monte_goldhart"
+      ]
     }
   ]
 }

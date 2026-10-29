@@ -7062,6 +7062,62 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois da mesa grande, na noite do dia 48, nos aposentos de Dante, de porta fechada, Dante diz que parte amanhã cedo e pergunta a Bram, Ilse e Bastien se aceitam a lealdade como compromisso, pois depois do sangue não há como não ser leal; os três aceitam e recebem o Fragmento do Rei por uma gota de sangue (pulso de cada um e o de Dante, em silêncio); viram Quincy Echt, acordados",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000362",
+      "turn": "T000261",
+      "day": 162048,
+      "minute": 120,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes do sol do dia 49, no pátio do Solar, Bastien diz que a ponte fica com Leon, que conta, e que escreveu tudo até ontem; Dante diz a Hugo que fica e ajuda todos, os três novos, o pai e a ponte; Hugo aceita: o irmão do Rei guarda a casa do Rei. Wilm selou os quatro cavalos que Otto pediu de noite; Isolde olha da janela com uma vela; Dante parte pela estrada do Sul rumo a Wishiru com Mila, Otto e Bastien",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bastien",
+        "npc_wilm",
+        "npc_isolde"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000363",
+      "turn": "T000261",
+      "day": 162048,
+      "minute": 120,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

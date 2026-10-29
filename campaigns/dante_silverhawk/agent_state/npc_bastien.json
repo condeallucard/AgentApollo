@@ -12,19 +12,19 @@
   "intentions": [
     "Ficar sob o teto da casa de vez"
   ],
-  "mood": "aliviado",
+  "mood": "abalado, aliviado",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Pergunta quem o protege dos Eurus; com a palavra de Hugo, fica ao lado do Rei",
+    "turn": "T000261",
+    "decision": "Desce com o livro e a bolsa; diz que a ponte fica com Leon, que conta, e que deixou tudo escrito",
     "uses_knowledge": [
-      "K1927"
+      "K1911"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000260",
-  "static_decisions": 0,
-  "wants_checked": 162047
+  "last_appearance_turn": "T000261",
+  "static_decisions": 1,
+  "wants_checked": 162048
 }

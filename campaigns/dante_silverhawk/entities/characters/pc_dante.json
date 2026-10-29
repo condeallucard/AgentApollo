@@ -44,7 +44,7 @@
       "max": 300
     },
     "mana": {
-      "current": 3975,
+      "current": 3960,
       "max": 4000,
       "category": "calamidade",
       "reserved": [
@@ -70,6 +70,21 @@
         },
         {
           "to": "npc_greta",
+          "trait": "linhagem_quincy",
+          "amount": 5
+        },
+        {
+          "to": "npc_bram",
+          "trait": "linhagem_quincy",
+          "amount": 5
+        },
+        {
+          "to": "npc_ilse",
+          "trait": "linhagem_quincy",
+          "amount": 5
+        },
+        {
+          "to": "npc_bastien",
           "trait": "linhagem_quincy",
           "amount": 5
         }
@@ -566,7 +581,7 @@
   },
   "training": {
     "espada": {
-      "hours": 131.75,
+      "hours": 134.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -576,10 +591,10 @@
         "hours_at": 116
       },
       "routine": 3,
-      "routine_day": 162046
+      "routine_day": 162047
     },
     "terra": {
-      "hours": 123.75,
+      "hours": 126.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -589,10 +604,10 @@
         "hours_at": 117
       },
       "routine": 3,
-      "routine_day": 162046
+      "routine_day": 162047
     },
     "vento": {
-      "hours": 112.0,
+      "hours": 115.0,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
@@ -602,10 +617,10 @@
         "hours_at": 97
       },
       "routine": 3,
-      "routine_day": 162046
+      "routine_day": 162047
     },
     "barreira": {
-      "hours": 112.0,
+      "hours": 115.0,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -615,7 +630,7 @@
         "hours_at": 97
       },
       "routine": 3,
-      "routine_day": 162046
+      "routine_day": 162047
     }
   },
   "inventory": {
