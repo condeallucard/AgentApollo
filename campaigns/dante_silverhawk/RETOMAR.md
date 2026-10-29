@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Menu do T000259: Bram, Ilse e Bastien nos aposentos esperam o Rei dizer a que disseram sim; Wilm ficou com os cavalos; mesa grande à noite (SCH0025); Daniel quer Guilda, aventura, combate e fama no feudo
-- **Escrito em:** 2026-10-29 19:30 UTC
+- **Próximo passo:** Daniel escolhe quando partir a Wishiru pela Guilda (Edric perguntou: quando?); Isolde espera depois do vinho; Otto guarda um nome
+- **Escrito em:** 2026-10-29 21:26 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

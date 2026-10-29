@@ -3,7 +3,7 @@
     "day": 162047,
     "minute": 600
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 3,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -398,7 +398,7 @@
       "id": "SCH0025",
       "day": 162047,
       "description": "Mesa grande no salão do Solar: a casa comemora o feudo livre dos Eurus e dos Goldhart, com o vinho da adega do pai de Edric",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_solar_silverhawk",
@@ -412,13 +412,14 @@
         ]
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "npc_edric"
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 8,
-    "violence": 0,
-    "tragedy": 11
+    "slavery": 9,
+    "violence": 1,
+    "tragedy": 12
   }
 }

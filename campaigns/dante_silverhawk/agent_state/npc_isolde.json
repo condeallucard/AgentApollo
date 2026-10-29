@@ -18,10 +18,10 @@
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000258",
-    "decision": "Passa por Dante a caminho do salão, roça dois dedos no pulso dele e marca a conversa para depois do vinho",
+    "turn": "T000260",
+    "decision": "Cruza o olhar com Dante por cima da taça e não desvia; espera o depois do vinho",
     "uses_knowledge": [
-      "K1845"
+      "K1863"
     ]
   },
   "reflections": [
@@ -35,7 +35,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000258",
-  "static_decisions": 1,
+  "last_appearance_turn": "T000260",
+  "static_decisions": 2,
   "wants_checked": 162047
 }

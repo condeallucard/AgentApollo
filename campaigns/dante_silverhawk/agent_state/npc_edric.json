@@ -55,18 +55,18 @@
     "current_step": 4
   },
   "intentions": [
-    "A mesa grande desta noite",
-    "Pôr Leon nas contas da ponte nova"
+    "Fazer crescer o feudo da Coroa sem a prata dos Goldhart",
+    "Saber quando o filho parte"
   ],
-  "mood": "feliz, solto",
+  "mood": "orgulhoso, em paz",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000258",
-    "decision": "Ri curto e rouco, bate nas costas do herdeiro e decreta a mesa grande à noite com o vinho que guardava para o casamento; mantém Leon nas contas da ponte à tarde",
+    "turn": "T000260",
+    "decision": "Brinda à casa na mesa grande; aprova a ida de Dante a Wishiru pela Guilda, porque balcão na estrada faz o feudo crescer sem a prata dos outros; manda levar quem quiser e pergunta quando",
     "uses_knowledge": [
-      "K1849"
+      "K1928"
     ]
   },
   "reflections": [
@@ -98,7 +98,7 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000258",
+  "last_appearance_turn": "T000260",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
   "wants_checked": 162047

@@ -58,6 +58,81 @@
         "day": 162047,
         "turn": "T000259"
       }
+    },
+    {
+      "belief": "Nos aposentos de Dante, no meio da tarde do dia 48, Dante diz a Bram, Ilse e Bastien que o Rei quer gente ao lado dele que faz mais do que pediram; o preço é lealdade, ao lado do Rei, sempre; em troca lugar na casa, treino e o que ele sabe; quem fica aprende e um dia ensina os que vierem; a verdade inteira vem depois, para quem ficar. Sem falar do sangue. Ilse pergunta se é lealdade ao Rei ou à casa; Dante responde que a casa está dentro do Reino e é a família dele",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000359",
+      "confidence": "high",
+      "id": "K1901",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Nos aposentos de Dante, Bram pergunta se vai atirar e Dante diz que vai; Bram aceita. Ilse aceita. Bastien pergunta quem fica atrás dele contra os Eurus; Hugo diz que atrás dele vem a guarda inteira, e Hugo na frente; Bastien fica, ao lado do Rei",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000360",
+      "confidence": "high",
+      "id": "K1909",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Na noite do dia 48, no salão do Solar, a mesa grande: Edric ergue o vinho do pai e brinda à casa; Bram, Ilse e Bastien comem com a criadagem na ponta de baixo; Isolde cruza o olhar com Dante por cima da taça. Dante diz a Edric que vai a Wishiru buscar o balcão da Guilda para Vila Alva; Edric diz que Guilda não abre balcão por carta, abre para quem aparece com nome e título; que balcão na estrada traz caçador e escolta pela ponte, e feudo cresce assim sem a prata dos outros; manda Dante ir e levar quem quiser, e pergunta quando",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000361",
+      "confidence": "high",
+      "id": "K1921",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Dante diz que o Rei quer gente ao lado dele, que o preço é lealdade e em troca há lugar, treino e saber; a verdade inteira vem depois",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1925",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162047,
+        "turn": "T000260"
+      }
     }
   ]
 }

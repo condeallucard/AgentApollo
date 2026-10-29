@@ -3,6 +3,10 @@
   "time_label": "tarde do dia 48",
   "present": [
     "pc_dante",
+    "npc_edric",
+    "npc_isolde",
+    "npc_greta",
+    "npc_leon",
     "npc_hugo",
     "npc_mila",
     "npc_otto",
@@ -11,7 +15,7 @@
     "npc_ilse",
     "npc_bastien"
   ],
-  "situation": "Meio da tarde do dia 48, aposentos de Dante: Bram, Ilse e Bastien disseram sim e esperam que o Rei diga a que; Wilm ficou com os cavalos (falha de Otto); Hugo, Mila e Otto na porta; mesa grande à noite",
+  "situation": "Noite do dia 48, mesa grande no salão: Bram, Ilse e Bastien juraram lealdade ao Rei (sem o sangue); Edric aprovou a ida a Wishiru pela Guilda e pergunta quando; Isolde espera depois do vinho; Otto guarda um nome; Wilm ficou com os cavalos",
   "recent": [
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
@@ -19,18 +23,18 @@
     "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide",
     "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção"
   ],
-  "last_image": "Três de pé diante de Dante; um quarto lugar vazio na luz do chão",
+  "last_image": "Edric pousa a taça de vinho cor de ferrugem e pergunta: Quando?",
   "pending_menu": {
     "options": [
-      "Dizer aos três o que o Rei quer deles, sem falar ainda do sangue",
-      "Perguntar a cada um, diante dos outros, por que disse sim",
-      "Depois da conversa, descer à estrebaria e falar com Wilm ele mesmo",
-      "Dizer a Edric, na mesa grande desta noite, que vai a Wishiru buscar o balcão da Guilda para Vila Alva",
-      "Puxar Otto de lado depois e ouvir o nome que ele guarda"
+      "Partir amanhã cedo, com Mila e Otto",
+      "Partir amanhã cedo, com Mila, Otto e Bastien, que escreveu a carta à Guilda",
+      "Ficar alguns dias para começar o treino dos três novos, longe da vista, antes de partir",
+      "Depois do vinho, ir falar com Isolde a sós",
+      "Puxar Otto de lado depois da mesa e ouvir o nome que ele guarda"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000259"
+    "served_turn": "T000260"
   },
   "pending_question": null,
-  "updated_turn": "T000259"
+  "updated_turn": "T000260"
 }

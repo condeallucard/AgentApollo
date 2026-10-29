@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber a que disse sim"
+    "Aprender o que o Rei sabe"
   ],
-  "mood": "curiosa, nervosa",
+  "mood": "decidida",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Aceita e vai aos aposentos; pergunta a que disseram sim",
+    "turn": "T000260",
+    "decision": "Pergunta se a lealdade é ao Rei ou à casa; com a resposta, aceita",
     "uses_knowledge": [
-      "K1894"
+      "K1926"
     ]
   },
   "reflections": [],
   "wants_checked": 162047,
   "static_decisions": 0,
-  "last_appearance_turn": "T000259"
+  "last_appearance_turn": "T000260"
 }

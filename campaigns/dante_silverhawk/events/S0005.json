@@ -6974,6 +6974,94 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos de Dante, no meio da tarde do dia 48, Dante diz a Bram, Ilse e Bastien que o Rei quer gente ao lado dele que faz mais do que pediram; o preço é lealdade, ao lado do Rei, sempre; em troca lugar na casa, treino e o que ele sabe; quem fica aprende e um dia ensina os que vierem; a verdade inteira vem depois, para quem ficar. Sem falar do sangue. Ilse pergunta se é lealdade ao Rei ou à casa; Dante responde que a casa está dentro do Reino e é a família dele",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000359",
+      "turn": "T000260",
+      "day": 162047,
+      "minute": 1080,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos de Dante, Bram pergunta se vai atirar e Dante diz que vai; Bram aceita. Ilse aceita. Bastien pergunta quem fica atrás dele contra os Eurus; Hugo diz que atrás dele vem a guarda inteira, e Hugo na frente; Bastien fica, ao lado do Rei",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000360",
+      "turn": "T000260",
+      "day": 162047,
+      "minute": 1080,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 48, no salão do Solar, a mesa grande: Edric ergue o vinho do pai e brinda à casa; Bram, Ilse e Bastien comem com a criadagem na ponta de baixo; Isolde cruza o olhar com Dante por cima da taça. Dante diz a Edric que vai a Wishiru buscar o balcão da Guilda para Vila Alva; Edric diz que Guilda não abre balcão por carta, abre para quem aparece com nome e título; que balcão na estrada traz caçador e escolta pela ponte, e feudo cresce assim sem a prata dos outros; manda Dante ir e levar quem quiser, e pergunta quando",
+      "witnesses": [
+        "npc_edric",
+        "npc_isolde",
+        "npc_greta",
+        "npc_leon",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000361",
+      "turn": "T000260",
+      "day": 162047,
+      "minute": 1080,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

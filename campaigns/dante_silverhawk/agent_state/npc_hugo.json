@@ -23,10 +23,10 @@
     "day": 162049
   },
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Pega a lista de volta, assume Bram e vai pedir como irmão do Rei, coisa que nunca fez",
+    "turn": "T000260",
+    "decision": "Responde a Bastien que a guarda inteira vem atrás dele, e ele na frente",
     "uses_knowledge": [
-      "K1869"
+      "K1886"
     ]
   },
   "reflections": [
@@ -48,9 +48,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000259",
+  "last_appearance_turn": "T000260",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162047
 }

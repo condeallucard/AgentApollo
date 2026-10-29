@@ -10,22 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Fechar o livro da portagem sem furo",
     "Ficar sob o teto da casa de vez"
   ],
-  "mood": "aliviado, ainda com medo",
+  "mood": "aliviado",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Aceita ficar sob o teto da casa de vez, pela tranca por dentro; vai aos aposentos com o livro da portagem",
+    "turn": "T000260",
+    "decision": "Pergunta quem o protege dos Eurus; com a palavra de Hugo, fica ao lado do Rei",
     "uses_knowledge": [
-      "K1895"
+      "K1927"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000259",
+  "last_appearance_turn": "T000260",
   "static_decisions": 0,
   "wants_checked": 162047
 }

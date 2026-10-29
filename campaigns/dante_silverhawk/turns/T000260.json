@@ -1,0 +1,362 @@
+{
+  "turn": "T000260",
+  "session": "S0005",
+  "base_revision": 255,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162047,
+    "minute": 840
+  },
+  "player_input": "Dizer aos três o que o Rei quer deles, sem falar ainda do sangue; depois, na mesa grande, dizer a Edric que vai a Wishiru buscar a Guilda para Vila Alva",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_ilse",
+      "decision": "Pergunta se a lealdade é ao Rei ou à casa; com a resposta, aceita",
+      "uses_knowledge": [
+        "K1926"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "decidida",
+        "intentions": [
+          "Aprender o que o Rei sabe"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Pergunta se vai atirar; com o sim, aceita a lealdade",
+      "uses_knowledge": [
+        "K1925"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente",
+        "intentions": [
+          "Atirar em vez de ficar parado no portão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Pergunta quem o protege dos Eurus; com a palavra de Hugo, fica ao lado do Rei",
+      "uses_knowledge": [
+        "K1927"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado",
+        "intentions": [
+          "Ficar sob o teto da casa de vez"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Responde a Bastien que a guarda inteira vem atrás dele, e ele na frente",
+      "uses_knowledge": [
+        "K1886"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vira o rosto de olhos fechados para os três, um de cada vez, e volta a contar cavalos",
+      "uses_knowledge": [
+        "K1872"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "acompanha o filho",
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Brinda à casa na mesa grande; aprova a ida de Dante a Wishiru pela Guilda, porque balcão na estrada faz o feudo crescer sem a prata dos outros; manda levar quem quiser e pergunta quando",
+      "uses_knowledge": [
+        "K1928"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "fulfills": "SCH0025",
+      "agent_state": {
+        "mood": "orgulhoso, em paz",
+        "intentions": [
+          "Fazer crescer o feudo da Coroa sem a prata dos Goldhart",
+          "Saber quando o filho parte"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Cruza o olhar com Dante por cima da taça e não desvia; espera o depois do vinho",
+      "uses_knowledge": [
+        "K1863"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bram",
+      "item": {
+        "belief": "Dante diz que o Rei quer gente ao lado dele, que o preço é lealdade e em troca há lugar, treino e saber; a verdade inteira vem depois",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "kb2"
+    },
+    {
+      "holder": "npc_ilse",
+      "item": {
+        "belief": "Dante diz que o Rei quer gente ao lado dele, que o preço é lealdade e em troca há lugar, treino e saber; a casa está dentro do Reino",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ki2"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Dante diz que o Rei quer gente ao lado dele, que o preço é lealdade e em troca há lugar, treino e saber; Hugo promete a guarda atrás dele",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "kba2"
+    },
+    {
+      "holder": "npc_edric",
+      "item": {
+        "belief": "Dante diz que vai a Wishiru buscar o balcão da Guilda de Aventureiros para Vila Alva",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ked"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos aposentos de Dante, no meio da tarde do dia 48, Dante diz a Bram, Ilse e Bastien que o Rei quer gente ao lado dele que faz mais do que pediram; o preço é lealdade, ao lado do Rei, sempre; em troca lugar na casa, treino e o que ele sabe; quem fica aprende e um dia ensina os que vierem; a verdade inteira vem depois, para quem ficar. Sem falar do sangue. Ilse pergunta se é lealdade ao Rei ou à casa; Dante responde que a casa está dentro do Reino e é a família dele",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos de Dante, Bram pergunta se vai atirar e Dante diz que vai; Bram aceita. Ilse aceita. Bastien pergunta quem fica atrás dele contra os Eurus; Hugo diz que atrás dele vem a guarda inteira, e Hugo na frente; Bastien fica, ao lado do Rei",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 48, no salão do Solar, a mesa grande: Edric ergue o vinho do pai e brinda à casa; Bram, Ilse e Bastien comem com a criadagem na ponta de baixo; Isolde cruza o olhar com Dante por cima da taça. Dante diz a Edric que vai a Wishiru buscar o balcão da Guilda para Vila Alva; Edric diz que Guilda não abre balcão por carta, abre para quem aparece com nome e título; que balcão na estrada traz caçador e escolta pela ponte, e feudo cresce assim sem a prata dos outros; manda Dante ir e levar quem quiser, e pergunta quando",
+      "witnesses": [
+        "npc_edric",
+        "npc_isolde",
+        "npc_greta",
+        "npc_leon",
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 240
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_isolde",
+      "npc_greta",
+      "npc_leon",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto",
+      "npc_aden",
+      "npc_bram",
+      "npc_ilse",
+      "npc_bastien"
+    ],
+    "situation": "Noite do dia 48, mesa grande no salão: Bram, Ilse e Bastien juraram lealdade ao Rei (sem o sangue); Edric aprovou a ida a Wishiru pela Guilda e pergunta quando; Isolde espera depois do vinho; Otto guarda um nome; Wilm ficou com os cavalos",
+    "last_image": "Edric pousa a taça de vinho cor de ferrugem e pergunta: Quando?"
+  },
+  "menu": {
+    "options": [
+      "Partir amanhã cedo, com Mila e Otto",
+      "Partir amanhã cedo, com Mila, Otto e Bastien, que escreveu a carta à Guilda",
+      "Ficar alguns dias para começar o treino dos três novos, longe da vista, antes de partir",
+      "Depois do vinho, ir falar com Isolde a sós",
+      "Puxar Otto de lado depois da mesa e ouvir o nome que ele guarda"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, aposentos de Dante · primavera de K450, dia 48 · meio da tarde*\n\nLá embaixo, alguém deixa cair uma bandeja no salão, e o estrondo de estanho sobe pela escada e morre na porta. Ninguém no quarto se mexe.\n\nDante deixa o silêncio de Ilse ficar mais um instante. Depois fala, e a voz é baixa como sempre, mas enche o quarto do mesmo jeito.\n\n— O Rei quer gente ao lado dele.\n\nBram para de medir o ar.\n\n— Não criados. Não guardas. Gente que faz mais do que pediram, como vocês já fizeram sem ninguém mandar.\n\nIlse solta as mãos de trás das costas.\n\n— O preço é lealdade. Ao lado do Rei, sempre. — Dante olha um por um. — Em troca, um lugar nesta casa, treino e o que eu sei. Quem fica aprende, e um dia ensina os que vierem depois.\n\nBastien aperta o livro.\n\n— O resto, a verdade inteira, vem depois. Para quem ficar.\n\nIlse é a primeira, como antes.\n\n— Lealdade a quê, não é? — A voz dela falha na última palavra, e ela endireita o queixo para compensar. — Ao Rei ou à casa?\n\n— A casa está dentro do Reino. É a minha família.\n\nIlse pensa nisso com o dedo dobrando o canto do avental. Depois faz que sim, devagar, como quem marca a página.\n\nBram tira o arco da parede e segura na frente do peito.\n\n— Vou atirar?\n\n— Vai.\n\nÉ a primeira vez que Bram sorri desde que entrou. Dura pouco.\n\n— Então sim, senhor.\n\nBastien não olha para Dante. Olha para a porta, onde Hugo está encostado.\n\n— E quem vier atrás de mim, senhor? Os Eurus não esquecem escrivão que fala.\n\nHugo descruza os braços.\n\n— Atrás de você vem a guarda inteira. — E eu na frente dela.\n\nMila não diz nada, mas conta os três com os olhos de novo, como se agora a conta fosse outra.\n\nBastien solta o ar que estava segurando desde o meio-dia.\n\n— Então eu fico. Ao lado do Rei.\n\nNo parapeito, Aden para de contar os cavalos. Não fala. Só vira o rosto de olhos fechados para os três, um de cada vez, e depois volta para a estrebaria.\n\n---\n\n*Solar Silverhawk, salão · noite*\n\nA mesa grande ocupa o salão de ponta a ponta. Há velas novas nos castiçais de ferro, carneiro no espeto e pão escuro em pilhas. O vinho do pai de Edric tem cor de ferrugem e cheiro de madeira velha. A criadagem come na ponta de baixo, e Bram, Ilse e Bastien estão sentados entre eles pela primeira vez, sem saber onde pôr as mãos.\n\nEdric ergue a taça e não faz discurso.\n\n— À casa.\n\nO salão inteiro responde. Greta bebe sem tirar os olhos de Hugo. Leon bebe rápido demais.\n\nIsolde, do outro lado da mesa, cruza o olhar com o de Dante por cima da taça e não desvia.\n\nQuando o barulho volta, Dante se inclina para o pai.\n\n— Vou a Wishiru. Buscar o balcão da Guilda para Vila Alva.\n\nEdric baixa a taça.\n\n— Guilda não abre balcão por carta. — Edric gira o vinho, pensando. — Abre para quem aparece na porta com nome e título.\n\n\n\nEle olha o salão cheio, as velas novas, a criadagem rindo na ponta de baixo.\n\n— Balcão na estrada traz caçador, escolta e quem paga para ser escoltado. Tudo isso passa pela ponte. — Bate o nó do dedo na mesa, duas vezes. — Feudo que cresce sem a prata dos outros cresce assim.\n\nVolta a olhar para o filho, e há orgulho no rosto que ele não esconde mais.\n\n— Vai, meu terceiro. Leva quem quiser.\n\nBebe, e pousa a taça.\n\n— Quando?\n\n1. Partir amanhã cedo, com Mila e Otto\n2. Partir amanhã cedo, com Mila, Otto e Bastien, que escreveu a carta à Guilda\n3. Ficar alguns dias para começar o treino dos três novos, longe da vista, antes de partir\n4. Depois do vinho, ir falar com Isolde a sós\n5. Puxar Otto de lado depois da mesa e ouvir o nome que ele guarda\n6. Outra ação (descreva)",
+  "revision_after": 256,
+  "clock_after": {
+    "absolute_day": 162047,
+    "minute": 1080,
+    "label": "K450 Primavera 48, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000359",
+      "E000360",
+      "E000361"
+    ],
+    "knowledge": [
+      "K1897",
+      "K1898",
+      "K1899",
+      "K1900",
+      "K1901",
+      "K1902",
+      "K1903",
+      "K1904",
+      "K1905",
+      "K1906",
+      "K1907",
+      "K1908",
+      "K1909",
+      "K1910",
+      "K1911",
+      "K1912",
+      "K1913",
+      "K1914",
+      "K1915",
+      "K1916",
+      "K1917",
+      "K1918",
+      "K1919",
+      "K1920",
+      "K1921",
+      "K1922",
+      "K1923",
+      "K1924",
+      "K1925",
+      "K1926",
+      "K1927",
+      "K1928"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T21:26:20+00:00",
+  "seal": "7f0b9aebf7f2e823965917be963756110388bf56ded100d30821de40ff00eae8"
+}
