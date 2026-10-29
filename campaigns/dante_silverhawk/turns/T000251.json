@@ -1,0 +1,85 @@
+{
+  "turn": "T000251",
+  "session": "S0005",
+  "base_revision": 246,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162045,
+    "minute": 420
+  },
+  "player_input": "Pendências do salto: relógio clk_contrato cheio e fio thread_pretendente completo; mana de Dante já no teto (3975 = 4000 − 25 reservados pela linhagem)",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Com a carta do Barão assinada na manhã do dia 46, os termos do casamento Silverhawk–Goldhart acabam: a Casa Goldhart fica vizinha da Casa Silverhawk sem laço de sangue, e o Barão passa a tratar a ponte só como negócio com o visconde",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_barao_goldhart"
+      ],
+      "importance": 6,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162045,
+    "to_day": 162045,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 247,
+  "clock_after": {
+    "absolute_day": 162045,
+    "minute": 420,
+    "label": "K450 Primavera 46, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000343"
+    ],
+    "knowledge": [
+      "K1839",
+      "K1840"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T04:44:26+00:00",
+  "seal": "31d3a94695b743cfe39f5a35dfbf411f0b47d3169c3e3a31eb5487621e15d74e"
+}

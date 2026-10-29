@@ -1697,6 +1697,41 @@
         "day": 162044,
         "turn": "T000246"
       }
+    },
+    {
+      "belief": "Por dentro, à mesa dos Goldhart, Dante pergunta a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa; Aden, de pé junto à lareira, responde que ainda não foi cortada, que amanhã quem corta é o Barão e a ponta que fica na mão dele é de orgulho e não de corda, e que sair gentil com os dois não deixa ninguém querendo puxar",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000337",
+      "confidence": "high",
+      "id": "K1826",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000249"
+      }
+    },
+    {
+      "belief": "À mesa, o Barão Gerold disse que rompe ele mesmo o contrato amanhã cedo, para os Goldhart não ficarem como quem foi largado, com a ponte no papel; Clara disse que nunca pediu o casamento e fica no Monte",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_barao_goldhart",
+      "id": "K1827",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000249"
+      }
     }
   ]
 }

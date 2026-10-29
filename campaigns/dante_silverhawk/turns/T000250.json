@@ -1,0 +1,402 @@
+{
+  "turn": "T000250",
+  "session": "S0005",
+  "base_revision": 245,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1235
+  },
+  "player_input": "Deixar passar o tempo até amanhã cedo; Dante é gentil com o Barão e com Clara, mesmo com o noivado acabado (t311)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_goldhart",
+      "decision": "recebe a gentileza do herdeiro como de igual para igual e manda arrumar o quarto de hóspedes para os Silverhawk; cumpre o que disse: de manhã cedo, à mesa da sala grande, diante do visconde e do herdeiro, assina a carta que desfaz da parte dos Goldhart o contrato de casamento e chama o visconde para pôr a ponte no papel",
+      "uses_knowledge": [
+        "K1824"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado, de conta fechada",
+        "intentions": [
+          "Pôr a ponte no papel com o visconde",
+          "Ter os Silverhawk como vizinhos de favor, não como genros"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "aceita a gentileza de Dante com um aceno de cabeça, sem mágoa; de manhã assiste em silêncio o pai assinar a carta",
+      "uses_knowledge": [
+        "K1822"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "leve, firme",
+        "intentions": [
+          "Ficar no Monte com as minas do pai",
+          "Saber de Ivo o que ele escreve ao castelão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "no corredor do quarto de hóspedes, antes de dormir, diz ao herdeiro só um decreto curto: amanhã quem fala ao Barão é a casa, e o herdeiro já falou; de manhã fica ao lado do Barão para a ponte",
+      "uses_knowledge": [
+        "K1823"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contido, satisfeito por dentro",
+        "intentions": [
+          "Pôr a ponte no papel com o Barão",
+          "Voltar ao Solar com a casa livre do contrato"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "de noite, no quarto dele na casa-forte, escreve e lacra com mana uma carta ao castelão contando que o contrato vai ser rompido pelo Barão",
+      "uses_knowledge": [
+        "K1820"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "discreto, contrariado",
+        "intentions": [
+          "Servir a Clara no Monte",
+          "Mandar a carta ao castelão pelo primeiro mensageiro"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162044,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162044,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162044,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162044,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162044,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162044,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162044,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162044,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162044,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na manhã do dia 46 da primavera de K450, na casa-forte do Monte Goldhart, o Barão Gerold Goldhart assinou diante de Edric e Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara fica no Monte",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Antes de levantar da mesa, Dante agradece ao Barão a mesa e a franqueza e diz a Clara que as minas do Monte não podiam estar em mão melhor; o Barão manda arrumar o quarto de hóspedes da casa-forte para o visconde e o herdeiro; Clara inclina a cabeça a Dante, sem mágoa",
+      "witnesses": [
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_goldhart",
+        "npc_clara"
+      ],
+      "importance": 5,
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 45, em seu quarto na casa-forte Goldhart, Mestre Ivo escreve e lacra com mana uma carta ao castelão contando que o Barão vai romper o contrato",
+      "witnesses": [
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "importance": 4,
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 46, à mesa da sala grande da casa-forte, o Barão Gerold assina diante de Edric e de Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara assiste em silêncio; o Barão chama o visconde para pôr a ponte no papel",
+      "witnesses": [
+        "pc_dante",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart"
+      ],
+      "importance": 9,
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 625,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "situation": {
+      "situation": "Manhã do dia 46, sala grande da casa-forte Goldhart: o Barão Gerold assinou a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara fica no Monte com Ivo; o Barão chama Edric para pôr a ponte no papel. Dante ainda não decidiu o que faz."
+    },
+    "last_image": "A folha assinada dobrada na mão de Edric e a folha em branco da ponte diante do Barão"
+  },
+  "menu": {
+    "options": [
+      "Ficar ao lado de Edric enquanto ele e o Barão põem a ponte no papel",
+      "Deixar a ponte com Edric e se despedir de Clara antes de descer",
+      "Perguntar ao Barão se a carta de rompimento vai a Wishiru ou a Ars",
+      "Descer ao posto e preparar a volta ao Solar",
+      "[Aden] Perguntar a Aden, por dentro, se a ponta ficou de orgulho e não de corda"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Casa-forte Goldhart · primavera de K450, da noite do dia 45 à manhã do dia 46*\n\nQuando o Barão empurra a cadeira para trás, Dante se levanta junto, sem pressa.\n\n— Obrigado pela mesa, Barão. E pela franqueza, que vale mais que o vinho.\n\nO Barão para com a mão no espaldar e olha o herdeiro de cima a baixo, como quem confere uma carroça que chegou inteira.\n\n— Franqueza eu tenho de sobra, rapaz. Vinho é que acaba. — Vira-se para o criado. — Arruma o quarto de hóspedes. O visconde e o herdeiro dormem aqui.\n\nDante se volta para Clara.\n\n— As minas do Monte não podiam estar em mão melhor, senhorita.\n\nClara o olha um instante, e pela primeira vez desde a estrada não há nada ensaiado no rosto dela. Inclina a cabeça, só isso, sem mágoa.\n\nNo corredor do quarto de hóspedes, com a vela do criado indo embora, Edric para diante da porta.\n\n— Amanhã quem fala ao Barão é a casa, meu terceiro. Você já falou.\n\nE entra.\n\nA noite passa em pedra fria e silêncio de mina. Num quarto do outro lado da casa-forte, uma vela fica acesa até tarde.\n\nAntes do sol, no pátio de pedra da casa-forte, Dante faz o treino de toda manhã: a espada de luz nasce e some na mão, a terra e o vento respondem baixo, a barreira fica ligada. Dois mineiros do turno da madrugada param para olhar e não dizem nada.\n\nDe manhã, a sala grande cheira a pão e a cera. O Barão já está à cabeceira, com uma folha escrita diante dele e o tinteiro aberto. Clara está no mesmo lugar da noite. Mestre Ivo, na ponta da mesa, de olheiras.\n\nO Barão não espera ninguém sentar direito. Bate o nó do dedo na mesa duas vezes, molha a pena e assina.\n\n— Da parte dos Goldhart, está desfeito. — Empurra a folha para Edric. — Ninguém largou ninguém. Fui eu que soltei.\n\nEdric lê a folha inteira antes de dizer qualquer coisa. Depois a dobra uma vez.\n\n— A casa recebe, Barão.\n\nClara olha a assinatura do pai e não diz nada. O Barão puxa uma folha em branco para perto e vira para Edric.\n\n— Agora a ponte, visconde. No papel.\n\nJunto à janela, Aden está de pé, de olhos fechados, com a luz da manhã nas mangas vazias.\n\n1. Ficar ao lado de Edric enquanto ele e o Barão põem a ponte no papel\n2. Deixar a ponte com Edric e se despedir de Clara antes de descer\n3. Perguntar ao Barão se a carta de rompimento vai a Wishiru ou a Ars\n4. Descer ao posto e preparar a volta ao Solar\n5. [Aden] Perguntar a Aden, por dentro, se a ponta ficou de orgulho e não de corda\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162045,
+    "report": [
+      "⏰ Casa Goldhart: 'Termos do casamento Silverhawk–Goldhart' 4/4",
+      "🧵 fio 'A noiva da prata' 4/4"
+    ],
+    "pending": [
+      "Relógio cheio (fac_casa_goldhart/clk_contrato): decidir o que isso muda na ficção (papel World)",
+      "Fio thread_pretendente completou: consequência natural, nunca punição (SM §38)",
+      "Recuperação em 10h de descanso: pc_dante mana 3975/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": [
+      "E000341",
+      "E000342"
+    ]
+  },
+  "revision_after": 246,
+  "clock_after": {
+    "absolute_day": 162045,
+    "minute": 420,
+    "label": "K450 Primavera 46, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000338",
+      "E000339",
+      "E000340",
+      "E000341",
+      "E000342"
+    ],
+    "knowledge": [
+      "K1828",
+      "K1829",
+      "K1830",
+      "K1831",
+      "K1832",
+      "K1833",
+      "K1834",
+      "K1835",
+      "K1836",
+      "K1837",
+      "K1838"
+    ],
+    "facts": [
+      "F0112"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T04:44:07+00:00",
+  "seal": "efebe33ce0d7b0fd0cc111a41296ba1f1fdb9516909d56e4d9bb990f8c2be7ea"
+}

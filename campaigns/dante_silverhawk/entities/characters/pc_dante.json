@@ -566,7 +566,7 @@
   },
   "training": {
     "espada": {
-      "hours": 122.75,
+      "hours": 125.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -576,10 +576,10 @@
         "hours_at": 116
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162044
     },
     "terra": {
-      "hours": 114.75,
+      "hours": 117.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -589,10 +589,10 @@
         "hours_at": 100
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162044
     },
     "vento": {
-      "hours": 103.0,
+      "hours": 106.0,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
@@ -602,10 +602,10 @@
         "hours_at": 97
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162044
     },
     "barreira": {
-      "hours": 103.0,
+      "hours": 106.0,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -615,7 +615,7 @@
         "hours_at": 97
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162044
     }
   },
   "inventory": {

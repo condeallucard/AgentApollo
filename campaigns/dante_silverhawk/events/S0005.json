@@ -6472,6 +6472,161 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, à mesa dos Goldhart, Dante pergunta a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa; Aden, de pé junto à lareira, responde que ainda não foi cortada, que amanhã quem corta é o Barão e a ponta que fica na mão dele é de orgulho e não de corda, e que sair gentil com os dois não deixa ninguém querendo puxar",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_monte_goldhart",
+      "id": "E000337",
+      "turn": "T000249",
+      "day": 162044,
+      "minute": 1235,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes de levantar da mesa, Dante agradece ao Barão a mesa e a franqueza e diz a Clara que as minas do Monte não podiam estar em mão melhor; o Barão manda arrumar o quarto de hóspedes da casa-forte para o visconde e o herdeiro; Clara inclina a cabeça a Dante, sem mágoa",
+      "witnesses": [
+        "npc_edric",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_goldhart",
+        "npc_clara"
+      ],
+      "importance": 5,
+      "location": "loc_monte_goldhart",
+      "id": "E000338",
+      "turn": "T000250",
+      "day": 162045,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 45, em seu quarto na casa-forte Goldhart, Mestre Ivo escreve e lacra com mana uma carta ao castelão contando que o Barão vai romper o contrato",
+      "witnesses": [
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_ivo"
+      ],
+      "importance": 4,
+      "offscreen": true,
+      "id": "E000339",
+      "turn": "T000250",
+      "day": 162045,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 46, à mesa da sala grande da casa-forte, o Barão Gerold assina diante de Edric e de Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara assiste em silêncio; o Barão chama o visconde para pôr a ponte no papel",
+      "witnesses": [
+        "pc_dante",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart"
+      ],
+      "importance": 9,
+      "location": "loc_monte_goldhart",
+      "id": "E000340",
+      "turn": "T000250",
+      "day": 162045,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "clock",
+      "summary": "Relógio cheio — Casa Goldhart: Termos do casamento Silverhawk–Goldhart. Os dois conselhos assinam o contrato e marcam a data",
+      "actors": [
+        "fac_casa_goldhart"
+      ],
+      "witnesses": [],
+      "location": "loc_monte_goldhart",
+      "importance": 6,
+      "offscreen": true,
+      "faction": "fac_casa_goldhart",
+      "id": "E000341",
+      "turn": "T000250",
+      "day": 162045,
+      "minute": 420,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "clock",
+      "summary": "Fio amadureceu sem o PC — A noiva da prata: Os dois conselhos assinam o contrato de casamento, com ou sem o coração dos noivos",
+      "actors": [],
+      "witnesses": [],
+      "location": null,
+      "importance": 6,
+      "offscreen": true,
+      "id": "E000342",
+      "turn": "T000250",
+      "day": 162045,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Com a carta do Barão assinada na manhã do dia 46, os termos do casamento Silverhawk–Goldhart acabam: a Casa Goldhart fica vizinha da Casa Silverhawk sem laço de sangue, e o Barão passa a tratar a ponte só como negócio com o visconde",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "actors": [
+        "npc_barao_goldhart"
+      ],
+      "importance": 6,
+      "offscreen": true,
+      "id": "E000343",
+      "turn": "T000251",
+      "day": 162045,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
     }
   ]
 }

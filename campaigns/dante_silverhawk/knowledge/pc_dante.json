@@ -8052,6 +8052,65 @@
         "day": 162044,
         "turn": "T000248"
       }
+    },
+    {
+      "belief": "Por dentro, à mesa dos Goldhart, Dante pergunta a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa; Aden, de pé junto à lareira, responde que ainda não foi cortada, que amanhã quem corta é o Barão e a ponta que fica na mão dele é de orgulho e não de corda, e que sair gentil com os dois não deixa ninguém querendo puxar",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000337",
+      "confidence": "high",
+      "id": "K1825",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000249"
+      }
+    },
+    {
+      "belief": "Antes de levantar da mesa, Dante agradece ao Barão a mesa e a franqueza e diz a Clara que as minas do Monte não podiam estar em mão melhor; o Barão manda arrumar o quarto de hóspedes da casa-forte para o visconde e o herdeiro; Clara inclina a cabeça a Dante, sem mágoa",
+      "about": [
+        "pc_dante",
+        "npc_barao_goldhart",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000338",
+      "confidence": "high",
+      "id": "K1830",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 46, à mesa da sala grande da casa-forte, o Barão Gerold assina diante de Edric e de Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara assiste em silêncio; o Barão chama o visconde para pôr a ponte no papel",
+      "about": [
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000340",
+      "confidence": "high",
+      "id": "K1834",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
     }
   ]
 }

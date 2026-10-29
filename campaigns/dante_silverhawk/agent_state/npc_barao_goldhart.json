@@ -16,24 +16,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Romper ele mesmo o contrato amanhã, diante do visconde, com a ponte no papel",
-    "Ter a Casa Silverhawk, feudo da Coroa, como vizinha devedora de favor e não como genro"
+    "Pôr a ponte no papel com o visconde",
+    "Ter os Silverhawk como vizinhos de favor, não como genros"
   ],
-  "mood": "decidido, contando de novo",
+  "mood": "aliviado, de conta fechada",
   "reflections": [],
-  "wants_checked": 162044,
+  "wants_checked": 162045,
   "next_initiative": {
     "day": 162046
   },
   "last_decision": {
-    "turn": "T000248",
-    "decision": "pesa o nome contra a prata e vê que a dívida mudou de lado: a lã já veio da casa Silverhawk e o castelão que selou caiu; diz que rompe o contrato ele mesmo, para os Goldhart não ficarem como quem foi largado, mas amanhã com o visconde e a ponte no papel, não à mesa de noite; antes pergunta a Clara se ela quer",
+    "turn": "T000250",
+    "decision": "recebe a gentileza do herdeiro como de igual para igual e manda arrumar o quarto de hóspedes para os Silverhawk; cumpre o que disse: de manhã cedo, à mesa da sala grande, diante do visconde e do herdeiro, assina a carta que desfaz da parte dos Goldhart o contrato de casamento e chama o visconde para pôr a ponte no papel",
     "uses_knowledge": [
-      "K1824",
-      "K1776",
-      "K1813"
+      "K1824"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000248"
+  "last_appearance_turn": "T000250"
 }

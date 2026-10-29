@@ -25,20 +25,21 @@
       "id": "thread_pretendente",
       "title": "A noiva da prata",
       "nature": "pessoal",
-      "status": "active",
+      "status": "resolved",
       "hook": "Clara desceu sozinha a pedir por sua casa, recebeu o elogio de Dante e deu R3 pela carta do pai; o preço: saber pelo próprio Dante, no mesmo dia, o que Hugo achar no bosque. Dante contou a fonte só ao pai e a Hugo, pedindo discrição; Edric guarda o nome dela",
       "clock": {
         "segments": 4,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 15,
-        "next_tick_day": 162045
+        "next_tick_day": 162060
       },
       "on_complete": "Os dois conselhos assinam o contrato de casamento, com ou sem o coração dos noivos",
       "related": [
         "npc_clara",
         "npc_edric",
         "fac_casa_goldhart"
-      ]
+      ],
+      "resolved_by": "clock"
     },
     {
       "id": "thread_segredo",

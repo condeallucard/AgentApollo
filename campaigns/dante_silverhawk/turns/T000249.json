@@ -1,0 +1,122 @@
+{
+  "turn": "T000249",
+  "session": "S0005",
+  "base_revision": 244,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1230
+  },
+  "player_input": "[Aden] Perguntar a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa (t311)",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "responde ao filho sem ver o futuro: a amarra ainda não foi cortada; quem corta amanhã é o Barão, por orgulho, e o que ele solta ele não puxa; aconselha sair gentil com o Barão e com a moça",
+      "uses_knowledge": [
+        "K1796",
+        "K1827"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, quieto",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver o Barão cortar a amarra amanhã"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "À mesa, o Barão Gerold disse que rompe ele mesmo o contrato amanhã cedo, para os Goldhart não ficarem como quem foi largado, com a ponte no papel; Clara disse que nunca pediu o casamento e fica no Monte",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_barao_goldhart"
+      },
+      "label": "ouviu"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Por dentro, à mesa dos Goldhart, Dante pergunta a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa; Aden, de pé junto à lareira, responde que ainda não foi cortada, que amanhã quem corta é o Barão e a ponta que fica na mão dele é de orgulho e não de corda, e que sair gentil com os dois não deixa ninguém querendo puxar",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Casa-forte Goldhart, sala grande · primavera de K450, dia 45 · noite*\n\nDante não vira a cabeça. Pergunta por dentro, para o canto da lareira.\n\n*A amarra foi cortada sem deixar a ponta na mão de quem puxa?*\n\nAden não se mexe do lugar. As mangas vazias continuam paradas, os olhos fechados voltados para a mesa.\n\n*Ainda não foi cortada. Amanhã cedo quem corta é o Barão, e ele mesmo disse por quê: para não ficar como quem foi largado.*\n\n*A ponta fica na mão dele, sim. Mas é ponta de orgulho, não de corda. O que ele solta por vontade própria, ele não puxa de volta.*\n\n*Sai gentil, com ele e com a moça. Quem sai sem ferida não deixa ninguém querendo puxar.*",
+  "world_tick": {
+    "from_day": 162044,
+    "to_day": 162044,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_edric (T000248): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 245,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1235,
+    "label": "K450 Primavera 45, 20:35"
+  },
+  "assigned": {
+    "events": [
+      "E000337"
+    ],
+    "knowledge": [
+      "K1825",
+      "K1826",
+      "K1827"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T04:43:10+00:00",
+  "seal": "4bca03c9066494d46fcab6be5dbc3652cca8fc99fa6778abb8375b74b9ccef99"
+}

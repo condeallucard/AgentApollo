@@ -2428,6 +2428,65 @@
         "day": 162044,
         "turn": "T000248"
       }
+    },
+    {
+      "belief": "Antes de levantar da mesa, Dante agradece ao Barão a mesa e a franqueza e diz a Clara que as minas do Monte não podiam estar em mão melhor; o Barão manda arrumar o quarto de hóspedes da casa-forte para o visconde e o herdeiro; Clara inclina a cabeça a Dante, sem mágoa",
+      "about": [
+        "pc_dante",
+        "npc_barao_goldhart",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000338",
+      "confidence": "high",
+      "id": "K1829",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Na noite do dia 45, em seu quarto na casa-forte Goldhart, Mestre Ivo escreve e lacra com mana uma carta ao castelão contando que o Barão vai romper o contrato",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000339",
+      "confidence": "high",
+      "id": "K1833",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 46, à mesa da sala grande da casa-forte, o Barão Gerold assina diante de Edric e de Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara assiste em silêncio; o Barão chama o visconde para pôr a ponte no papel",
+      "about": [
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000340",
+      "confidence": "high",
+      "id": "K1837",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
     }
   ]
 }

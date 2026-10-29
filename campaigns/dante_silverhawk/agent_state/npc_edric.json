@@ -49,19 +49,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Pôr a ponte no papel com o Barão amanhã cedo",
-    "Falar com o herdeiro a sós sobre o que ele disse à mesa"
+    "Pôr a ponte no papel com o Barão",
+    "Voltar ao Solar com a casa livre do contrato"
   ],
-  "mood": "contido, aliviado no fundo",
+  "mood": "contido, satisfeito por dentro",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000248",
-    "decision": "não corta: o Barão rompe por vontade própria e a casa sai de cabeça erguida; diz que amanhã cedo senta com o Barão para pôr a ponte no papel",
+    "turn": "T000250",
+    "decision": "no corredor do quarto de hóspedes, antes de dormir, diz ao herdeiro só um decreto curto: amanhã quem fala ao Barão é a casa, e o herdeiro já falou; de manhã fica ao lado do Barão para a ponte",
     "uses_knowledge": [
-      "K1741",
-      "K1730"
+      "K1823"
     ]
   },
   "reflections": [
@@ -93,8 +92,8 @@
     }
   ],
   "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
-  "last_appearance_turn": "T000248",
+  "last_appearance_turn": "T000250",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162045
 }

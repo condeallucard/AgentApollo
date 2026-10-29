@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Cena na sala grande Goldhart, noite do dia 45: o Barão rompe ele mesmo o contrato amanhã cedo com Edric e a ponte no papel; Clara fica no Monte; aguardar escolha do menu do T000248
-- **Escrito em:** 2026-10-29 04:31 UTC
+- **Próximo passo:** Manhã do dia 46, sala grande Goldhart: Barão assinou o rompimento; aguardar escolha do menu do T000250
+- **Escrito em:** 2026-10-29 04:44 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

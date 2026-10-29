@@ -1944,6 +1944,24 @@
         "day": 162042,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0112",
+      "statement": "Na manhã do dia 46 da primavera de K450, na casa-forte do Monte Goldhart, o Barão Gerold Goldhart assinou diante de Edric e Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara fica no Monte",
+      "about": [
+        "pc_dante",
+        "npc_clara",
+        "npc_barao_goldhart",
+        "npc_edric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000250",
+        "day": 162045,
+        "by": "event"
+      }
     }
   ]
 }

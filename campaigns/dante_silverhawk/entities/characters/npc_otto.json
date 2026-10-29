@@ -81,7 +81,7 @@
   },
   "training": {
     "vento": {
-      "hours": 107,
+      "hours": 110,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
@@ -91,7 +91,7 @@
         "hours_at": 100
       },
       "routine": 3,
-      "routine_day": 162043
+      "routine_day": 162044
     }
   },
   "inventory": {

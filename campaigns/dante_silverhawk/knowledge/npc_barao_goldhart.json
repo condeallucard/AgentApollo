@@ -242,6 +242,65 @@
         "day": 162044,
         "turn": "T000248"
       }
+    },
+    {
+      "belief": "Antes de levantar da mesa, Dante agradece ao Barão a mesa e a franqueza e diz a Clara que as minas do Monte não podiam estar em mão melhor; o Barão manda arrumar o quarto de hóspedes da casa-forte para o visconde e o herdeiro; Clara inclina a cabeça a Dante, sem mágoa",
+      "about": [
+        "pc_dante",
+        "npc_barao_goldhart",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000338",
+      "confidence": "high",
+      "id": "K1831",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 46, à mesa da sala grande da casa-forte, o Barão Gerold assina diante de Edric e de Dante a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara assiste em silêncio; o Barão chama o visconde para pôr a ponte no papel",
+      "about": [
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000340",
+      "confidence": "high",
+      "id": "K1838",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Com a carta do Barão assinada na manhã do dia 46, os termos do casamento Silverhawk–Goldhart acabam: a Casa Goldhart fica vizinha da Casa Silverhawk sem laço de sangue, e o Barão passa a tratar a ponte só como negócio com o visconde",
+      "about": [
+        "npc_barao_goldhart"
+      ],
+      "source": "witnessed",
+      "event": "E000343",
+      "confidence": "high",
+      "id": "K1839",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162045,
+        "turn": "T000251"
+      }
     }
   ]
 }

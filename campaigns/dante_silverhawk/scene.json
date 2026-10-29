@@ -1,6 +1,6 @@
 {
   "location": "loc_monte_goldhart",
-  "time_label": "anoitecer do dia 45",
+  "time_label": "manhã do dia 46",
   "present": [
     "pc_dante",
     "npc_edric",
@@ -8,7 +8,7 @@
     "npc_ivo"
   ],
   "situation": {
-    "situation": "Noite do dia 45, posto de pedágio do Monte Goldhart: Clara subiu com Ivo e contou ao Barão Gerold, a sós, a Câmara, a lã e que a ponte é da Coroa para os Silverhawk; o Barão mandou o criado chamar o visconde e o herdeiro à mesa da sala grande, agora. Edric fala da ponte; do contrato, só se o Barão falar. Dante não quer Clara nem Ivo no Solar."
+    "situation": "Manhã do dia 46, sala grande da casa-forte Goldhart: o Barão Gerold assinou a carta que desfaz da parte dos Goldhart o contrato de casamento de Dante com Clara; Clara fica no Monte com Ivo; o Barão chama Edric para pôr a ponte no papel. Dante ainda não decidiu o que faz."
   },
   "recent": [
     "Dante manda Otto, Mila e Hugo continuarem, conta a Clara como foi a Câmara e diz que quem fala ao pai dela é ela mesma",
@@ -17,18 +17,18 @@
     "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart",
     "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide"
   ],
-  "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
+  "last_image": "A folha assinada dobrada na mão de Edric e a folha em branco da ponte diante do Barão",
   "pending_menu": {
     "options": [
-      "Aceitar o Barão e deixar o rompimento para amanhã com Edric e a ponte no papel",
-      "Agradecer a Clara pela verdade dela diante do pai",
-      "Pedir ao Barão que Mestre Ivo fique no Monte com Clara",
-      "Perguntar a Edric, ao sair da mesa, o que ele achou do que foi dito",
-      "[Aden] Perguntar a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa"
+      "Ficar ao lado de Edric enquanto ele e o Barão põem a ponte no papel",
+      "Deixar a ponte com Edric e se despedir de Clara antes de descer",
+      "Perguntar ao Barão se a carta de rompimento vai a Wishiru ou a Ars",
+      "Descer ao posto e preparar a volta ao Solar",
+      "[Aden] Perguntar a Aden, por dentro, se a ponta ficou de orgulho e não de corda"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000248"
+    "served_turn": "T000250"
   },
   "pending_question": null,
-  "updated_turn": "T000248"
+  "updated_turn": "T000251"
 }

@@ -17,17 +17,17 @@
   "plan": null,
   "intentions": [
     "Ficar no Monte com as minas do pai",
-    "Ver o contrato rompido pelo pai e não por ela"
+    "Saber de Ivo o que ele escreve ao castelão"
   ],
-  "mood": "aliviada, firme",
+  "mood": "leve, firme",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000248",
-    "decision": "quando o pai pergunta se ela quer o casamento, diz que nunca pediu e que fica no Monte com as minas",
+    "turn": "T000250",
+    "decision": "aceita a gentileza de Dante com um aceno de cabeça, sem mágoa; de manhã assiste em silêncio o pai assinar a carta",
     "uses_knowledge": [
-      "K0076"
+      "K1822"
     ]
   },
   "reflections": [
@@ -57,7 +57,7 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade; a viagem calada ao lado de Edric a deixa mais Goldhart que noiva: volta para a casa do pai medindo se ainda quer o Solar",
-  "last_appearance_turn": "T000248",
+  "last_appearance_turn": "T000250",
   "static_decisions": 0,
-  "wants_checked": 162044
+  "wants_checked": 162045
 }
