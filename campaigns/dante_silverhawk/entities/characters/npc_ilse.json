@@ -78,7 +78,15 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "barreira": {
+      "hours": 0,
+      "target_rank": "iniciante",
+      "tutor": "npc_hugo",
+      "routine": 3,
+      "routine_day": 162048
+    }
+  },
   "inventory": {
     "carried": [],
     "equipped": {}

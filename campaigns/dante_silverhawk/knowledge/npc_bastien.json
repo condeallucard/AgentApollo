@@ -979,6 +979,44 @@
         "day": 162048,
         "turn": "T000261"
       }
+    },
+    {
+      "belief": "Na estrada do Sul, na manhã do dia 49, Dante pergunta a Bastien o que dizia a carta à Guilda; Bastien a recita de cor: à Guilda de Aventureiros, filial de Wishiru, a Casa Silverhawk, feudo da Coroa, pede um balcão em Vila Alva na Estrada do Sul; a estrada está limpa; os mercadores vão precisar de escolta; diz que nenhuma resposta chegou",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000364",
+      "confidence": "high",
+      "id": "K1954",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000262"
+      }
+    },
+    {
+      "belief": "Dante pergunta o que dizia a carta à Guilda de Wishiru",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1958",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000262"
+      }
     }
   ]
 }

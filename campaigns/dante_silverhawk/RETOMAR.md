@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Daniel escolhe quando partir a Wishiru pela Guilda (Edric perguntou: quando?); Isolde espera depois do vinho; Otto guarda um nome
-- **Escrito em:** 2026-10-29 21:26 UTC
+- **Próximo passo:** Chegada a Wishiru no dia 50; esperar o menu; abrir o proximo turno com os testes semanais de treino vencidos e as iniciativas vencidas de Clara, Edric, Ivo, Aden, Bastien e Mila
+- **Escrito em:** 2026-10-29 23:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -17,6 +17,11 @@
       "to": "loc_monte_goldhart",
       "days": 2,
       "mode": "a cavalo"
+    },
+    {
+      "to": "loc_wishiru_cidade",
+      "days": 3,
+      "mode": "a cavalo, quatro cavaleiros"
     }
   ]
 }

@@ -17,14 +17,15 @@
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Desce com o livro e a bolsa; diz que a ponte fica com Leon, que conta, e que deixou tudo escrito",
+    "turn": "T000262",
+    "decision": "Recita de cor a carta que escreveu à Guilda e diz que nenhuma resposta chegou",
     "uses_knowledge": [
-      "K1911"
+      "K1958",
+      "K1713"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000261",
-  "static_decisions": 1,
-  "wants_checked": 162048
+  "last_appearance_turn": "T000262",
+  "static_decisions": 2,
+  "wants_checked": 162049
 }

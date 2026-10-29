@@ -1,0 +1,472 @@
+{
+  "turn": "T000262",
+  "session": "S0005",
+  "base_revision": 257,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162048,
+    "minute": 120
+  },
+  "player_input": "Perguntar a Bastien, na estrada, o que dizia a carta à Guilda; pedir o nome que Otto guarda; o treino roda com Dante e todos os Quincy; seguir até Wishiru e parar no que precisar",
+  "intent": {
+    "type": "travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "verdade: quem é o nome que Otto guarda (lista declarada: 1 Leon, 2 Anselm, 3 Teo; candidatos que Otto conhece, gm/dice_and_oracle.md 3-A)",
+      "log_id": "D000120",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_bastien",
+      "decision": "Recita de cor a carta que escreveu à Guilda e diz que nenhuma resposta chegou",
+      "uses_knowledge": [
+        "K1958",
+        "K1713"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Afasta o cavalo dos outros e diz o nome: Leon, e por que o guardou a sós",
+      "uses_knowledge": [
+        "K1959",
+        "K1335",
+        "K0226"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado",
+        "intentions": [
+          "Servir o Rei na estrada de Wishiru"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira",
+      "value": {
+        "hours": 0,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante",
+        "routine": 3,
+        "routine_day": 162048
+      },
+      "reason": "Rotina de Quincy na estrada com o Rei (Daniel t318): barreira, onde mora o Blut Vene, 3 h/dia"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra",
+      "value": {
+        "hours": 0,
+        "target_rank": "iniciante",
+        "routine": 3,
+        "routine_day": 162048
+      },
+      "reason": "Rotina de Quincy no Solar (Daniel t318): terra, onde mora o arco de reishi, 3 h/dia, com Hugo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira",
+      "value": {
+        "hours": 0,
+        "target_rank": "iniciante",
+        "tutor": "npc_hugo",
+        "routine": 3,
+        "routine_day": 162048
+      },
+      "reason": "Rotina de Quincy no Solar (Daniel t318): barreira, onde mora o Blut Vene, 3 h/dia, com Hugo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_wishiru_cidade"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_solar_silverhawk.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ars",
+          "days": 12,
+          "mode": "a cavalo, com escolta"
+        },
+        {
+          "to": "loc_monte_goldhart",
+          "days": 2,
+          "mode": "a cavalo"
+        },
+        {
+          "to": "loc_wishiru_cidade",
+          "days": 3,
+          "mode": "a cavalo, quatro cavaleiros"
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vila_alva.json",
+      "path": "tesouro_copper",
+      "value": -40,
+      "reason": "estrada Solar→Wishiru: rações de 2 dias para 4 a 5 cobres (economy.json racao_viagem_dia); a casa paga"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162048,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162048,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162048,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162048,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162048,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162048,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162048,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162048,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162048,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Dante pergunta o que dizia a carta à Guilda de Wishiru",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "kba5"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dante pede o nome que Otto guarda para dizer a sós",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ko5"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O nome que Otto guardava para dizer ao Rei a sós é Leon Silverhawk: mago de água Intermediário que estudou em Wishiru, viu o treino da galeria e não pergunta (tirado por 1d3 sobre Leon, Anselm e Teo, candidatos que Otto conhece; gm/dice_and_oracle.md 3-A)",
+      "about": [
+        "npc_otto",
+        "npc_leon"
+      ],
+      "tags": [
+        "recrutamento"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na estrada do Sul, na manhã do dia 49, Dante pergunta a Bastien o que dizia a carta à Guilda; Bastien a recita de cor: à Guilda de Aventureiros, filial de Wishiru, a Casa Silverhawk, feudo da Coroa, pede um balcão em Vila Alva na Estrada do Sul; a estrada está limpa; os mercadores vão precisar de escolta; diz que nenhuma resposta chegou",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na estrada do Sul, Dante pede a Otto o nome que ele guarda; Otto, longe dos outros, diz Leon: mago de água que estudou em Wishiru, viu o treino da galeria e não pergunta, quer ser útil; guardou para dizer a sós porque é irmão do Rei e filho do visconde",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1800
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_otto",
+      "npc_bastien",
+      "npc_aden"
+    ],
+    "location": "loc_wishiru_cidade",
+    "situation": "Dia 50, fim da manhã: Dante, Mila, Otto, Bastien (encapuzado) e Aden chegam à porta dos mercadores do Sul de Wishiru para buscar um balcão da Guilda para Vila Alva; a carta de Bastien (dia 43) nunca teve resposta; Otto disse a sós o nome de Leon"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Estrada do Sul · primavera de K450, dia 49 · manhã*\n\nO Solar some atrás da curva antes de o sol passar das árvores. São quatro cavalos e nenhuma carroça. Mila vai na frente, Otto fecha a fila, e Bastien, no meio, segura as rédeas como quem segura um livro que pode cair.\n\nDante emparelha com ele.\n\n— A carta que você mandou à Guilda. O que dizia?\n\nBastien nem precisa pensar. Recita de cor, com a voz de quem lê em voz alta:\n\n— \"À Guilda de Aventureiros, filial de Wishiru. A Casa Silverhawk, feudo da Coroa, pede um balcão em Vila Alva, na Estrada do Sul. A estrada está limpa. Os mercadores vão precisar de escolta.\" — Ajeita-se na sela, que range. — Saiu pelo correio do meio-dia, no dia 43. Nada voltou, senhor. Nem um não.\n\n---\n\nNa parada do meio-dia, Otto leva o cavalo para beber longe dos outros. Dante vai atrás.\n\n— O nome, Otto.\n\nOtto olha primeiro para Mila, que está de costas vigiando a estrada. Depois para Bastien, sentado numa pedra, esfregando as coxas.\n\n`🎲 1d3 = [1] → Leon (o nome que Otto guarda, entre Leon, Anselm e Teo; gm/dice_and_oracle.md §3-A)`\n\n— Leon, meu senhor.\n\nNão sorri. Fala baixo e rápido, como sempre.\n\n— Água, Intermediário. Estudou em Wishiru. Viu o treino da galeria e não perguntou nada. Ele nunca pergunta. Só quer ser útil. — O cavalo levanta a cabeça da água e Otto segura o cabresto. — Não disse na frente de ninguém porque é seu irmão. E filho do visconde. Isso é o senhor quem decide.\n\n---\n\n*Estrada do Sul · dia 49, tarde e noite*\n\nNas paradas, o treino corre longe da vista, atrás de uma pedra grande ou num bosque de bétulas, nunca na beira da estrada. Mila e Otto fazem o que fazem todo dia. Bastien aprende a primeira coisa: ficar de pé enquanto o Blut Vene corre por baixo da pele, sem prender o ar. Cai duas vezes. Na terceira, fica.\n\n`⚙️ Rotina da ficha (rules/progression.json#training_clock.routine), 3 h por arte: Dante em espada, terra, vento e barreira; Mila em barreira e espada; Otto em vento; Bastien em barreira (nova). No Solar, com Hugo: Bram em terra (nova) e Ilse em barreira (nova)`\n\nAcampam onde a estrada cruza um riacho raso. Bastien dorme com a bolsa debaixo da cabeça.\n\n`⚙️ Rações de 2 dias para 4 (5 cobres cada) = 40 cobres do tesouro de Vila Alva (rules/economy.json racao_viagem_dia)`\n\n---\n\n*Wishiru, porta dos mercadores do Sul · dia 50 · fim da manhã*\n\n`⚙️ Solar → Wishiru: 3 dias e meio no ritmo do mundo, feitos no passo de Dante (rules/travel.json pc_travel_dial); a rota fica gravada`\n\nOs muros de pedra clara aparecem de uma vez no alto do campo de cevada. A porta dos mercadores do Sul está cheia como sempre: carroças, cobradores, gritaria.\n\nBastien puxa o capuz até os olhos sem que ninguém mande.\n\nMila fala sem virar o rosto.\n\n— Seis cobradores na porta. Dois com lança. Ninguém olhando para cá.\n\nLá dentro está a cidade dos Eurus, sem o castelão, e em algum lugar dela fica a Guilda que nunca respondeu.\n\n1. Ir direto à Guilda de Aventureiros com Bastien e a carta\n2. Alojar-se primeiro na Estalagem da Porta do Sul, como da outra vez\n3. Mandar Mila ver a Guilda por fora antes de entrar\n4. Dizer a Otto o que fazer com o nome de Leon\n5. Mandar pela Fala do Rei uma palavra a Hugo\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162048,
+    "to_day": 162049,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: avança o próprio plano: Saber quem é o terceiro filho por trás do rosto bonito (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Hugo Silverhawk (npc_hugo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age fora de cena — lance: mexe com Otto (npc_otto), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_otto) — se contraria o que ele quer, o próximo: descobre o que não viu: E000265 «Na sala de costura Dante explica que Edric prefere não saber e que só pede lealdade inabalável; Hugo…» (motivo: E000265); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age fora de cena — lance: avança o próprio plano: Medir a mana de Dante e levar a resposta a quem pediu (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Clara Goldhart (npc_clara), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_clara) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 7"
+    ],
+    "events": []
+  },
+  "revision_after": 258,
+  "clock_after": {
+    "absolute_day": 162049,
+    "minute": 480,
+    "label": "K450 Primavera 50, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000364",
+      "E000365"
+    ],
+    "knowledge": [
+      "K1950",
+      "K1951",
+      "K1952",
+      "K1953",
+      "K1954",
+      "K1955",
+      "K1956",
+      "K1957",
+      "K1958",
+      "K1959"
+    ],
+    "facts": [
+      "F0115"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T23:38:06+00:00",
+  "seal": "a3a89666c856a74422bd11d6ce70809c2b2c84deeee9b59c9a67653b4f948abe"
+}

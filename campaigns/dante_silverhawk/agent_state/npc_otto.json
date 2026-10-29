@@ -22,22 +22,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Dizer ao Rei a sós o nome que achou"
+    "Servir o Rei na estrada de Wishiru"
   ],
-  "mood": "firme",
+  "mood": "aliviado",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Ajusta a cilha do cavalo de Bastien",
+    "turn": "T000262",
+    "decision": "Afasta o cavalo dos outros e diz o nome: Leon, e por que o guardou a sós",
     "uses_knowledge": [
-      "K1907"
+      "K1959",
+      "K1335",
+      "K0226"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000261",
-  "static_decisions": 1,
-  "wants_checked": 162048
+  "last_appearance_turn": "T000262",
+  "static_decisions": 0,
+  "wants_checked": 162049
 }

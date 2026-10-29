@@ -1850,6 +1850,46 @@
         "day": 162048,
         "turn": "T000261"
       }
+    },
+    {
+      "belief": "Na estrada do Sul, na manhã do dia 49, Dante pergunta a Bastien o que dizia a carta à Guilda; Bastien a recita de cor: à Guilda de Aventureiros, filial de Wishiru, a Casa Silverhawk, feudo da Coroa, pede um balcão em Vila Alva na Estrada do Sul; a estrada está limpa; os mercadores vão precisar de escolta; diz que nenhuma resposta chegou",
+      "about": [
+        "pc_dante",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000364",
+      "confidence": "high",
+      "id": "K1952",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000262"
+      }
+    },
+    {
+      "belief": "Na estrada do Sul, Dante pede a Otto o nome que ele guarda; Otto, longe dos outros, diz Leon: mago de água que estudou em Wishiru, viu o treino da galeria e não pergunta, quer ser útil; guardou para dizer a sós porque é irmão do Rei e filho do visconde",
+      "about": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000365",
+      "confidence": "high",
+      "id": "K1955",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000262"
+      }
     }
   ]
 }

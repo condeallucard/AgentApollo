@@ -78,7 +78,14 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "terra": {
+      "hours": 0,
+      "target_rank": "iniciante",
+      "routine": 3,
+      "routine_day": 162048
+    }
+  },
   "inventory": {
     "carried": [
       {

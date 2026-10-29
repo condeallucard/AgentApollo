@@ -1994,6 +1994,24 @@
         "day": 162047,
         "by": "event"
       }
+    },
+    {
+      "id": "F0115",
+      "statement": "O nome que Otto guardava para dizer ao Rei a sós é Leon Silverhawk: mago de água Intermediário que estudou em Wishiru, viu o treino da galeria e não pergunta (tirado por 1d3 sobre Leon, Anselm e Teo, candidatos que Otto conhece; gm/dice_and_oracle.md 3-A)",
+      "about": [
+        "npc_otto",
+        "npc_leon"
+      ],
+      "tags": [
+        "recrutamento"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000262",
+        "day": 162049,
+        "by": "event"
+      }
     }
   ]
 }

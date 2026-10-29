@@ -1,17 +1,14 @@
 {
-  "location": "loc_solar_silverhawk",
-  "time_label": "madrugada do dia 49",
+  "location": "loc_wishiru_cidade",
+  "time_label": "manhã do dia 50",
   "present": [
     "pc_dante",
-    "npc_hugo",
     "npc_mila",
     "npc_otto",
-    "npc_aden",
     "npc_bastien",
-    "npc_wilm",
-    "npc_isolde"
+    "npc_aden"
   ],
-  "situation": "Madrugada do dia 49: Dante parte do Solar pela estrada do Sul a Wishiru (cerca de quatro dias, como na viagem do dia 14 ao 17) com Mila, Otto e Bastien; Hugo guarda a casa; Bram, Ilse e Bastien viraram Quincy Echt na noite do dia 48; Otto ainda guarda um nome",
+  "situation": "Dia 50, fim da manhã: Dante, Mila, Otto, Bastien (encapuzado) e Aden chegam à porta dos mercadores do Sul de Wishiru para buscar um balcão da Guilda para Vila Alva; a carta de Bastien (dia 43) nunca teve resposta; Otto disse a sós o nome de Leon",
   "recent": [
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
@@ -20,17 +17,7 @@
     "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção"
   ],
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
-  "pending_menu": {
-    "options": [
-      "Seguir viagem até Wishiru em montagem, parando só no que pedir decisão",
-      "Usar as paradas da estrada para treinar Bastien longe da vista, como Otto e Mila na primeira viagem",
-      "Perguntar a Bastien, já na estrada, o que dizia a carta que ele mandou à Guilda",
-      "Pedir a Otto, na estrada, o nome que ele guarda",
-      "Mandar pela Fala do Rei uma palavra a Hugo antes de sair das terras de Vila Alva"
-    ],
-    "free": "Outra ação (descreva)",
-    "served_turn": "T000261"
-  },
+  "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000261"
+  "updated_turn": "T000262"
 }

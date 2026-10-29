@@ -81,7 +81,7 @@
   },
   "training": {
     "vento": {
-      "hours": 119,
+      "hours": 122,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
@@ -91,7 +91,7 @@
         "hours_at": 100
       },
       "routine": 3,
-      "routine_day": 162047
+      "routine_day": 162048
     }
   },
   "inventory": {
@@ -114,7 +114,7 @@
   "money": {
     "copper": 300
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_wishiru_cidade",
   "conditions": [],
   "injuries": [],
   "titles": [],
