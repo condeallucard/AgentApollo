@@ -1,0 +1,633 @@
+{
+  "turn": "T000261",
+  "session": "S0005",
+  "base_revision": 256,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162047,
+    "minute": 1080
+  },
+  "player_input": "Faltou transformar Bram, Ilse e Bastien em Quincy (transformar sem cenar de novo). Cena: levo Bastien, Otto e Mila a Wishiru; Hugo fica e ajuda a todos; Bastien tem quem faça as contas",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_ilse",
+      "decision": "Aceita primeiro, puxando a manga; depois do sangue diz que o ar ficou grosso",
+      "uses_knowledge": [
+        "K1946"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "assombrada, curiosa",
+        "intentions": [
+          "Aprender o que o Rei sabe"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Estende o braço sem dizer nada; depois do sangue diz que sente o senhor",
+      "uses_knowledge": [
+        "K1945"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "firme",
+        "intentions": [
+          "Atirar ao lado do Rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Pergunta se dói; com a resposta de uma gota, aceita; depois solta a mesa devagar, calado",
+      "uses_knowledge": [
+        "K1947"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "abalado, aliviado",
+        "intentions": [
+          "Ficar sob o teto da casa de vez"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Da parede, diz a Ilse que amanhã fica mais alto e depois acostuma",
+      "uses_knowledge": [
+        "K1906"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Diz só a Dante que os três entraram de pé e que a tranca do escrivão agora é a de Dante",
+      "uses_knowledge": [
+        "K1908"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "acompanha o filho",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Hesita ao ver os cavalos, depois aceita ficar: o irmão do Rei guarda a casa do Rei",
+      "uses_knowledge": [
+        "K1948"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Desce com o livro e a bolsa; diz que a ponte fica com Leon, que conta, e que deixou tudo escrito",
+      "uses_knowledge": [
+        "K1911"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_wilm",
+      "decision": "Sela os quatro cavalos que Otto pediu de noite e segura o baio quieto, sem falar",
+      "uses_knowledge": [
+        "K1885"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Vê da janela, com uma vela, o filho partir pela estrada do Sul e não desce",
+      "uses_knowledge": [
+        "K1914"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "inquieta, contida",
+        "intentions": [
+          "Esperar a volta do filho para a conversa que ficou"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Ajusta a cilha do cavalo de Bastien",
+      "uses_knowledge": [
+        "K1907"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 3960,
+      "reason": "reserva do Fragmento a Bram, Ilse e Bastien (lent_power: maximo 4000 menos 40 reservados)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_bram.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue na noite do dia 48, nos aposentos de Dante, com Hugo, Mila, Otto e Aden presentes: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000261",
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)",
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      },
+      "reason": "dom emprestado: Fragmento a npc_bram (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_bram",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_bram (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue na noite do dia 48, nos aposentos de Dante, com Hugo, Mila, Otto e Aden presentes: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000261",
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)",
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      },
+      "reason": "dom emprestado: Fragmento a npc_ilse (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_ilse",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_ilse (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Fragmento do Rei)",
+        "source": "dom:pc_dante",
+        "sangue": "Echt",
+        "effect": "Fragmento da alma de Dante recebido pelo sangue na noite do dia 48, nos aposentos de Dante, com Hugo, Mila, Otto e Aden presentes: Quincy Echt (TR0001). Coleta de reishi (mana_absorb); técnicas Quincy de base pela disciplina que as hospeda (arco e flecha de reishi e Blut Arterie em Terra, Blut Vene em Barreira, Hirenkyaku e Ransōtengai em Vento), usadas com o rank do portador nela e subindo por treino; teto sem Letra = Avançado; Echt nasce com Blut Vene; percepção espiritual (sente uso de mana e criaturas por perto); Dante o vê pelo Olhar do Rei; usa os nomes alemães de Dante (TR0001 nomes_herdados). Não dá Touki, tanque de mana, atributos nem Vollständig. Na morte, o fragmento volta a Dante com o que aprendeu.",
+        "mechanics": {
+          "mana_absorb": true
+        },
+        "granted_turn": "T000261",
+        "blut_vene": "desperto pelo Fragmento (Echt): Blut Vene usável no nível Iniciante, só esta técnica, sem dar a disciplina Barreira; sobe com treino (decisão de mesa, Daniel t139u)",
+        "fala_do_rei": "Dante fala na mente do portador pela ligação do Fragmento, sem voz, e as palavras chegam claras, com a intenção junto; o portador não responde em palavras, só devolve o que sente (oráculo T000121, incerto, d100=1)"
+      },
+      "reason": "dom emprestado: Fragmento a npc_bastien (TR0001, reserva 5)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.reserved",
+      "value": {
+        "to": "npc_bastien",
+        "trait": "linhagem_quincy",
+        "amount": 5
+      },
+      "reason": "dom emprestado: Fragmento a npc_bastien (TR0001, reserva 5)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162047,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162047,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162047,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162047,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162047,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162047,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162047,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162047,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162047,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bram",
+      "item": {
+        "belief": "Dante diz que lealdade é o compromisso, porque depois do sangue não há como não ser leal, e pergunta se aceita",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "kb3"
+    },
+    {
+      "holder": "npc_ilse",
+      "item": {
+        "belief": "Dante diz que lealdade é o compromisso, porque depois do sangue não há como não ser leal, e pergunta se aceita",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ki3"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Dante diz que lealdade é o compromisso, porque depois do sangue não há como não ser leal, e pergunta se aceita; diz que é uma gota",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "kba3"
+    },
+    {
+      "holder": "npc_hugo",
+      "item": {
+        "belief": "Dante manda Hugo ficar no Solar e ajudar todos, os três novos, o pai e a ponte, enquanto vai a Wishiru com Mila, Otto e Bastien",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "kh4"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Depois da mesa grande, na noite do dia 48, nos aposentos de Dante, de porta fechada, Dante diz que parte amanhã cedo e pergunta a Bram, Ilse e Bastien se aceitam a lealdade como compromisso, pois depois do sangue não há como não ser leal; os três aceitam e recebem o Fragmento do Rei por uma gota de sangue (pulso de cada um e o de Dante, em silêncio); viram Quincy Echt, acordados",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Antes do sol do dia 49, no pátio do Solar, Bastien diz que a ponte fica com Leon, que conta, e que escreveu tudo até ontem; Dante diz a Hugo que fica e ajuda todos, os três novos, o pai e a ponte; Hugo aceita: o irmão do Rei guarda a casa do Rei. Wilm selou os quatro cavalos que Otto pediu de noite; Isolde olha da janela com uma vela; Dante parte pela estrada do Sul rumo a Wishiru com Mila, Otto e Bastien",
+      "witnesses": [
+        "npc_hugo",
+        "npc_mila",
+        "npc_otto",
+        "npc_aden",
+        "npc_bastien",
+        "npc_wilm",
+        "npc_isolde"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 480
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_hugo",
+      "npc_mila",
+      "npc_otto",
+      "npc_aden",
+      "npc_bastien",
+      "npc_wilm",
+      "npc_isolde"
+    ],
+    "situation": "Madrugada do dia 49: Dante parte do Solar pela estrada do Sul a Wishiru (cerca de quatro dias, como na viagem do dia 14 ao 17) com Mila, Otto e Bastien; Hugo guarda a casa; Bram, Ilse e Bastien viraram Quincy Echt na noite do dia 48; Otto ainda guarda um nome",
+    "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde"
+  },
+  "menu": {
+    "options": [
+      "Seguir viagem até Wishiru em montagem, parando só no que pedir decisão",
+      "Usar as paradas da estrada para treinar Bastien longe da vista, como Otto e Mila na primeira viagem",
+      "Perguntar a Bastien, já na estrada, o que dizia a carta que ele mandou à Guilda",
+      "Pedir a Otto, na estrada, o nome que ele guarda",
+      "Mandar pela Fala do Rei uma palavra a Hugo antes de sair das terras de Vila Alva"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, aposentos de Dante · primavera de K450, dia 48 · depois da mesa*\n\nO vinho ainda está na boca de todos quando Dante fecha a porta. Hugo encosta nela por dentro. Mila e Otto ficam um de cada lado. Aden já está no parapeito, como se nunca tivesse saído.\n\nBram, Ilse e Bastien estão de pé no mesmo lugar da tarde. Agora a luz é de vela.\n\n— Edric pergunta quando eu parto. — Dante diz. — Amanhã cedo. Antes, o que eu prometi para depois.\n\nEle tira a faca da cintura e põe em cima da mesa do jarro.\n\n— Lealdade é o compromisso. Porque depois que acontecer, não terá como não ser leal. Vocês aceitam?\n\nIlse olha para a faca, depois para Mila na parede. Mila não faz sinal nenhum.\n\n— Foi a isso que a gente disse sim, então. — Ilse puxa a manga até o cotovelo. — Aceito.\n\nBram estende o braço sem dizer nada, a palma para cima, como quem mostra que não carrega arma.\n\nBastien é o último. Olha para o pulso, magro, de escrivão.\n\n— Dói, senhor?\n\n— Uma gota.\n\n— Então eu aceito. Já dei mais que isso por menos.\n\n---\n\nA faca é rápida. O pulso de cada um, depois o de Dante. Uma gota de cada vez, em silêncio.\n\nNão há luz. Bram endurece como quem entra no rio de inverno. Ilse prende o ar e não solta. Bastien fecha os olhos e agarra a borda da mesa.\n\nPor um batimento, debaixo da pele dos três, um desenho fino de luz azul corre nas veias e some.\n\n`⚙️ O Fragmento do Rei foi dado a Bram, Ilse e Bastien por uma gota de sangue, cada um de livre vontade. Os três agora são Quincy Echt (TR0001) e nascem com Blut Vene no nível Iniciante. Mais 15 de mana do Dante ficam reservados (5 por portador), e as reservas somam 40. A mana atual do Dante desce ao novo teto: 3960 de 4000.`\n\nAtrás das costelas de Dante, três fios novos acendem ao lado dos outros. O de Bram é tenso como corda de arco. O de Ilse corre rápido, curioso, já procurando a próxima página. O de Bastien é fino e trancado por dentro, mas está ali.\n\nIlse é a primeira a falar, como sempre.\n\n— O ar… — Ela toca o próprio pescoço. — Ficou grosso.\n\n— Fica mais alto amanhã — Mila diz, da parede. — Depois acostuma.\n\nBram olha para a mão, abre e fecha os dedos.\n\n— Senhor. Eu sinto o senhor.\n\nBastien não diz nada. Solta a mesa devagar, como quem confere se o chão continua.\n\nNo parapeito, Aden ergue a cabeça. A voz chega a Dante, só a ele:\n\n*Três de pé. O escrivão ainda dorme de tranca. Mas agora a tranca é a sua.*\n\n---\n\n*Solar Silverhawk, pátio · dia 49 · antes do sol*\n\nO pátio está cinzento e frio. Wilm já selou os quatro cavalos que Otto pediu ainda de noite, e segura o baio que morde pela rédea curta. O baio está quieto.\n\nBastien desce da casinha de contas com o livro debaixo do braço e uma bolsa de couro no ombro.\n\n— A ponte fica com Leon, senhor. Ele conta, eu escrevi tudo até ontem. Não falta uma moeda.\n\nHugo vem atrás, já de cota, a mão no punho da espada. Para quando vê os quatro cavalos.\n\nDante vira para ele.\n\n— Você fica. Ajuda todo mundo. Os três novos, o pai, a ponte.\n\nHugo abre a boca. Fecha. Olha para os cavalos de novo, depois para o irmão.\n\n— Fico. — Encosta o punho no peito, sem pressa. — O irmão do Rei guarda a casa do Rei.\n\nMila já está montada. Otto ajusta a cilha de Bastien, que nunca subiu num cavalo de guerra e não esconde.\n\nNa janela do segundo andar, uma vela acesa. Isolde não desce. Só fica ali, olhando.\n\nA porta do Solar se abre para a estrada do Sul. Até Wishiru são quatro dias pelo caminho que a coluna fez da outra vez.\n\n1. Seguir viagem até Wishiru em montagem, parando só no que pedir decisão\n2. Usar as paradas da estrada para treinar Bastien longe da vista, como Otto e Mila na primeira viagem\n3. Perguntar a Bastien, já na estrada, o que dizia a carta que ele mandou à Guilda\n4. Pedir a Otto, na estrada, o nome que ele guarda\n5. Mandar pela Fala do Rei uma palavra a Hugo antes de sair das terras de Vila Alva\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162047,
+    "to_day": 162048,
+    "report": [
+      "🗣️ rumor R0009 espalhou-se em loc_monte_goldhart, a origem"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_bastien age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: avança o próprio plano: Saber quem é o terceiro filho por trás do rosto bonito (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Hugo Silverhawk (npc_hugo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hugo) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age fora de cena — lance: mexe com Otto (npc_otto), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_otto) — se contraria o que ele quer, o próximo: descobre o que não viu: E000265 «Na sala de costura Dante explica que Edric prefere não saber e que só pede lealdade inabalável; Hugo…» (motivo: E000265); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ivo age fora de cena — lance: avança o próprio plano: Medir a mana de Dante e levar a resposta a quem pediu (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Clara Goldhart (npc_clara), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_clara) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_wilm age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 3"
+    ],
+    "events": []
+  },
+  "revision_after": 257,
+  "clock_after": {
+    "absolute_day": 162048,
+    "minute": 120,
+    "label": "K450 Primavera 49, 02:00"
+  },
+  "assigned": {
+    "events": [
+      "E000362",
+      "E000363"
+    ],
+    "knowledge": [
+      "K1929",
+      "K1930",
+      "K1931",
+      "K1932",
+      "K1933",
+      "K1934",
+      "K1935",
+      "K1936",
+      "K1937",
+      "K1938",
+      "K1939",
+      "K1940",
+      "K1941",
+      "K1942",
+      "K1943",
+      "K1944",
+      "K1945",
+      "K1946",
+      "K1947",
+      "K1948",
+      "K1949"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T23:27:24+00:00",
+  "seal": "042234d152f466ff01feb78059f5834d3efcd8973be38c0b010b6a08aa7b9380"
+}
