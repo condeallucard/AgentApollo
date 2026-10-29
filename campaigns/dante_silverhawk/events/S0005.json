@@ -6422,6 +6422,56 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante vira a pergunta ao Barão: a Casa Silverhawk já deu o que tinha a dar, a lã paga pela Câmara e o castelão dos Eurus, que selou o contrato e roubava a lã, destituído; o nome velho não se compra com casamento, e agora é o Barão quem diz o que os Goldhart têm para a casa",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 8,
+      "location": "loc_monte_goldhart",
+      "id": "E000335",
+      "turn": "T000248",
+      "day": 162044,
+      "minute": 1230,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Barão Gerold diz que rompe ele mesmo o contrato com a Casa Silverhawk, amanhã cedo com o visconde e a ponte no papel; Clara diz ao pai que nunca pediu o casamento e fica no Monte; Edric aceita",
+      "witnesses": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "importance": 8,
+      "location": "loc_monte_goldhart",
+      "id": "E000336",
+      "turn": "T000248",
+      "day": 162044,
+      "minute": 1230,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

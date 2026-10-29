@@ -16,23 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o que a Casa Silverhawk dá que valha o nome, sem o herdeiro como marido",
-    "Ouvir do visconde o que houve com a ponte"
+    "Romper ele mesmo o contrato amanhã, diante do visconde, com a ponte no papel",
+    "Ter a Casa Silverhawk, feudo da Coroa, como vizinha devedora de favor e não como genro"
   ],
-  "mood": "pensativo, contando",
+  "mood": "decidido, contando de novo",
   "reflections": [],
   "wants_checked": 162044,
   "next_initiative": {
     "day": 162046
   },
   "last_decision": {
-    "turn": "T000247",
-    "decision": "convencido de que Dante não é marido que deixa as minas com Clara, não rompe o contrato ainda, mas abre a porta: pergunta a Dante o que a Casa Silverhawk dá que valha o nome, se não for ele",
+    "turn": "T000248",
+    "decision": "pesa o nome contra a prata e vê que a dívida mudou de lado: a lã já veio da casa Silverhawk e o castelão que selou caiu; diz que rompe o contrato ele mesmo, para os Goldhart não ficarem como quem foi largado, mas amanhã com o visconde e a ponte no papel, não à mesa de noite; antes pergunta a Clara se ela quer",
     "uses_knowledge": [
-      "K1813",
-      "K1776"
+      "K1824",
+      "K1776",
+      "K1813"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000247"
+  "last_appearance_turn": "T000248"
 }

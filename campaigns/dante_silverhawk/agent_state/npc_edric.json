@@ -49,19 +49,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Falar ao Barão da ponte com a própria boca",
-    "Deixar o Barão romper o contrato, se ele quiser, sem que a casa proponha"
+    "Pôr a ponte no papel com o Barão amanhã cedo",
+    "Falar com o herdeiro a sós sobre o que ele disse à mesa"
   ],
-  "mood": "tenso, atento",
+  "mood": "contido, aliviado no fundo",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000247",
-    "decision": "não corta o herdeiro, que não propôs desfazer o contrato; trava o maxilar e, quando o Barão pergunta, dá a palavra a Dante com o olhar",
+    "turn": "T000248",
+    "decision": "não corta: o Barão rompe por vontade própria e a casa sai de cabeça erguida; diz que amanhã cedo senta com o Barão para pôr a ponte no papel",
     "uses_knowledge": [
-      "K1730",
-      "K1741"
+      "K1741",
+      "K1730"
     ]
   },
   "reflections": [
@@ -93,7 +93,7 @@
     }
   ],
   "trajectory": "respeito frio que pesa a favor: Dante discordou, perdeu e não insistiu; agora o mede como herdeiro na casa dos outros: confiança se a voz for uma só, rivalidade se Dante falar por cima dele",
-  "last_appearance_turn": "T000247",
+  "last_appearance_turn": "T000248",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
   "wants_checked": 162044

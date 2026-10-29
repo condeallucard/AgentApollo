@@ -1,0 +1,227 @@
+{
+  "turn": "T000248",
+  "session": "S0005",
+  "base_revision": 243,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162044,
+    "minute": 1220
+  },
+  "player_input": "Dizer que a Casa Silverhawk dá o que deu na Câmara: a lã paga e os Eurus condenados, e que isso o Barão já recebeu; inverter a pergunta (o que os Goldhart têm para nós), lembrando que o castelão que selou o contrato caiu (t310)",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "virar a pergunta: a Casa Silverhawk já deu a lã paga e o castelão que selou o contrato caído; o que os Goldhart têm para dar, e o nome não se compra com o casamento",
+      "attribute": "CAR",
+      "dc": 15,
+      "dc_basis": "CD 15 = passiva de quem resiste: npc_barao_goldhart Carisma 15 (CAR 12, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "vs": "npc_barao_goldhart",
+      "formula": "1d20+11",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 11,
+      "total": 26,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000116",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 20 +4 distribuicao_da_alma → mod +7 (ficha pc_dante) · ofício elite_mortal +4 (ficha pc_dante; rules/checks.json#forms.social_vs_sheet) · CD 15 = passiva de quem resiste: npc_barao_goldhart Carisma 15 (CAR 12, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_goldhart",
+      "decision": "pesa o nome contra a prata e vê que a dívida mudou de lado: a lã já veio da casa Silverhawk e o castelão que selou caiu; diz que rompe o contrato ele mesmo, para os Goldhart não ficarem como quem foi largado, mas amanhã com o visconde e a ponte no papel, não à mesa de noite; antes pergunta a Clara se ela quer",
+      "uses_knowledge": [
+        "K1824",
+        "K1776",
+        "K1813"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "decidido, contando de novo",
+        "intentions": [
+          "Romper ele mesmo o contrato amanhã, diante do visconde, com a ponte no papel",
+          "Ter a Casa Silverhawk, feudo da Coroa, como vizinha devedora de favor e não como genro"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "quando o pai pergunta se ela quer o casamento, diz que nunca pediu e que fica no Monte com as minas",
+      "uses_knowledge": [
+        "K0076"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada, firme",
+        "intentions": [
+          "Ficar no Monte com as minas do pai",
+          "Ver o contrato rompido pelo pai e não por ela"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "não corta: o Barão rompe por vontade própria e a casa sai de cabeça erguida; diz que amanhã cedo senta com o Barão para pôr a ponte no papel",
+      "uses_knowledge": [
+        "K1741",
+        "K1730"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contido, aliviado no fundo",
+        "intentions": [
+          "Pôr a ponte no papel com o Barão amanhã cedo",
+          "Falar com o herdeiro a sós sobre o que ele disse à mesa"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_barao_goldhart",
+      "item": {
+        "belief": "O herdeiro Silverhawk me lembrou que a lã que os Eurus roubavam me foi paga pela Câmara a pedido da casa dele, que o castelão que selou o contrato caiu, e me perguntou o que os Goldhart têm para dar",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "virada"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante vira a pergunta ao Barão: a Casa Silverhawk já deu o que tinha a dar, a lã paga pela Câmara e o castelão dos Eurus, que selou o contrato e roubava a lã, destituído; o nome velho não se compra com casamento, e agora é o Barão quem diz o que os Goldhart têm para a casa",
+      "witnesses": [
+        "npc_barao_goldhart",
+        "npc_edric",
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 8,
+      "location": "loc_monte_goldhart"
+    },
+    {
+      "type": "social",
+      "summary": "O Barão Gerold diz que rompe ele mesmo o contrato com a Casa Silverhawk, amanhã cedo com o visconde e a ponte no papel; Clara diz ao pai que nunca pediu o casamento e fica no Monte; Edric aceita",
+      "witnesses": [
+        "pc_dante",
+        "npc_ivo"
+      ],
+      "actors": [
+        "npc_barao_goldhart",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "importance": 8,
+      "location": "loc_monte_goldhart"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Aceitar o Barão e deixar o rompimento para amanhã com Edric e a ponte no papel",
+      "Agradecer a Clara pela verdade dela diante do pai",
+      "Pedir ao Barão que Mestre Ivo fique no Monte com Clara",
+      "Perguntar a Edric, ao sair da mesa, o que ele achou do que foi dito",
+      "[Aden] Perguntar a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Casa-forte Goldhart, sala grande · primavera de K450, dia 45 · noite*\n\nDante não responde logo. Deixa a pergunta ficar na mesa um instante, como o Barão deixou o número que não veio.\n\n— Com todo o respeito, Barão, a pergunta está do lado errado da mesa.\n\nEdric não se mexe. Clara ergue os olhos.\n\n— A Casa Silverhawk já deu. — Dante fala devagar, sem levantar a voz. — A lã que os Eurus roubavam da sua estrada e revendiam pela metade, a Câmara da Coroa mandou pagar. Foi a minha casa que levou o intendente e o escrivão até Ars. E o castelão que selou este contrato em Wishiru não tem mais assento. — Ele apoia as mãos abertas na madeira. — Isso o senhor já recebeu, sem casamento nenhum. Então eu pergunto com a mesma calma do senhor: o que os Goldhart têm para nós?\n\n`🎲 Persuasão de Dante contra o Barão: 1d20+11 = [15]+11 = 26 vs CD 15 → sucesso com sobra`\n`⚙️ Persuasão usa CAR (mod +7) mais o ofício elite_mortal (+4); a CD é o CAR passivo do Barão com o ofício dele (15); com sobra, quem reage entrega o que não foi pedido`\n\nO silêncio agora é outro. O Barão olha a mão do herdeiro na mesa, depois a do próprio pai de Dante, depois a jarra. Bate o nó do dedo na madeira uma vez. Para.\n\n— A lã. — Ri seco, curto. — Eu contei aquela lã por um inverno inteiro, rapaz. Contei e não achei. E quem achou foi o noivo que eu nem escolhi.\n\nEle se vira na cadeira, para a filha.\n\n— Clara. Diz tu. Queres este casamento?\n\nClara não olha para Dante. Olha só para o pai.\n\n— Nunca pedi, pai. O senhor sabe. Eu fico no Monte. Sei quanto rende cada galeria, e ninguém aqui precisa de marido para me ensinar.\n\nO Barão fica um tempo olhando a filha, e o que passa no rosto dele não é raiva. Depois volta para Edric, e a voz desce ao tom de quem fecha conta.\n\n— Visconde. Eu comprei um nome uma vez e me chamam de nobre de mina até hoje. Não compro outro. Quem rompe o contrato sou eu, que os Goldhart não ficam como quem foi largado na porta. — Duas batidas do nó do dedo. — Mas amanhã cedo, à luz, com a ponte posta no papel. Não à mesa, de noite, com vinho.\n\nEdric respira uma vez, fundo, e só quem está ao lado dele percebe.\n\n— A casa ouve o senhor amanhã cedo, Barão. E põe a ponte no papel com o senhor.\n\nMestre Ivo, na ponta da mesa, não disse nada a noite inteira. Continua sem dizer.\n\nNo canto da sala, junto à lareira, Aden está de pé, de olhos fechados, com as mangas vazias paradas. Não fala. Não precisa.\n\n1. Aceitar o Barão e deixar o rompimento para amanhã com Edric e a ponte no papel\n2. Agradecer a Clara pela verdade dela diante do pai\n3. Pedir ao Barão que Mestre Ivo fique no Monte com Clara\n4. Perguntar a Edric, ao sair da mesa, o que ele achou do que foi dito\n5. [Aden] Perguntar a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa\n6. Outra ação (descreva)\n\nOOC: os Eurus Greyrat são canon (a casa Greyrat de Wishiru); o castelão Oswin foi criado pela mesa. Na campanha, quem propôs o casamento foram o Barão e Edric, e o castelão só selou o contrato; por isso Dante fala do castelão que selou e caiu. Rolei porque inverter a pergunta é pedir algo ao Barão. Turno T000248.\n\n📍 Monte Goldhart · 🕰️ Dia 45 da primavera de K450, noite · 📅 Prazo do decreto: contrato Silverhawk–Goldhart, até o dia 90 da primavera",
+  "theme_skip": {
+    "slavery": "Cena na mesa dos Goldhart, negociação do contrato de casamento; ninguém em cena carrega o tema e forçá-lo seria gancho novo fora do estado"
+  },
+  "revision_after": 244,
+  "clock_after": {
+    "absolute_day": 162044,
+    "minute": 1230,
+    "label": "K450 Primavera 45, 20:30"
+  },
+  "assigned": {
+    "events": [
+      "E000335",
+      "E000336"
+    ],
+    "knowledge": [
+      "K1814",
+      "K1815",
+      "K1816",
+      "K1817",
+      "K1818",
+      "K1819",
+      "K1820",
+      "K1821",
+      "K1822",
+      "K1823",
+      "K1824"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-29T04:31:46+00:00",
+  "seal": "73b7509697b60c67d65d9aabc1d2645ce34ab623d17b03ebde10fbdb0bb26a7e"
+}

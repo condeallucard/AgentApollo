@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Dia 45 noite, mesa Goldhart: Persuasão de Dante 27 vs 15 com sobra; o Barão não rompe ainda, mas pergunta o que a Casa Silverhawk dá que valha o nome se não for Dante como marido. Edric deu a palavra a Dante.
-- **Escrito em:** 2026-10-29 00:55 UTC
+- **Próximo passo:** Cena na sala grande Goldhart, noite do dia 45: o Barão rompe ele mesmo o contrato amanhã cedo com Edric e a ponte no papel; Clara fica no Monte; aguardar escolha do menu do T000248
+- **Escrito em:** 2026-10-29 04:31 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

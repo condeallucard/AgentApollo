@@ -16,16 +16,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o que o pai decide do contrato",
-    "Saber o que Dante faz como herdeiro de feudo"
+    "Ficar no Monte com as minas do pai",
+    "Ver o contrato rompido pelo pai e não por ela"
   ],
-  "mood": "atenta",
+  "mood": "aliviada, firme",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000247",
-    "decision": "fica calada e olha o pai, para ver o que ele decide",
+    "turn": "T000248",
+    "decision": "quando o pai pergunta se ela quer o casamento, diz que nunca pediu e que fica no Monte com as minas",
     "uses_knowledge": [
       "K0076"
     ]
@@ -57,7 +57,7 @@
     }
   ],
   "trajectory": "interesse a contragosto que vira sociedade; a viagem calada ao lado de Edric a deixa mais Goldhart que noiva: volta para a casa do pai medindo se ainda quer o Solar",
-  "last_appearance_turn": "T000247",
+  "last_appearance_turn": "T000248",
   "static_decisions": 0,
   "wants_checked": 162044
 }

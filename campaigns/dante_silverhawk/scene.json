@@ -20,15 +20,15 @@
   "last_image": "A fita azul ao lado do prato de Clara; a mesa esperando a resposta de Dante",
   "pending_menu": {
     "options": [
-      "Oferecer a passagem da ponte sem pedágio para as carroças Goldhart, como o contrato prometia, mas sem casamento",
-      "Oferecer a voz da Casa Silverhawk na Câmara da Coroa a favor dos Goldhart",
-      "Devolver a pergunta a Edric: \"Meu pai sabe o que a casa pode dar. Eu só sei o que não posso ser.\"",
-      "Dizer que a Casa Silverhawk dá o que deu na Câmara: a lã paga e os Eurus condenados, e que isso o Barão já recebeu",
-      "[Aden] Perguntar a Aden o que o Barão espera ouvir"
+      "Aceitar o Barão e deixar o rompimento para amanhã com Edric e a ponte no papel",
+      "Agradecer a Clara pela verdade dela diante do pai",
+      "Pedir ao Barão que Mestre Ivo fique no Monte com Clara",
+      "Perguntar a Edric, ao sair da mesa, o que ele achou do que foi dito",
+      "[Aden] Perguntar a Aden se a amarra foi cortada sem deixar a ponta na mão de quem puxa"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000247"
+    "served_turn": "T000248"
   },
   "pending_question": null,
-  "updated_turn": "T000247"
+  "updated_turn": "T000248"
 }

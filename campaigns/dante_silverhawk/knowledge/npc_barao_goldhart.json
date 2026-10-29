@@ -186,6 +186,62 @@
         "day": 162044,
         "turn": "T000247"
       }
+    },
+    {
+      "belief": "Dante vira a pergunta ao Barão: a Casa Silverhawk já deu o que tinha a dar, a lã paga pela Câmara e o castelão dos Eurus, que selou o contrato e roubava a lã, destituído; o nome velho não se compra com casamento, e agora é o Barão quem diz o que os Goldhart têm para a casa",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000335",
+      "confidence": "high",
+      "id": "K1814",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000248"
+      }
+    },
+    {
+      "belief": "O Barão Gerold diz que rompe ele mesmo o contrato com a Casa Silverhawk, amanhã cedo com o visconde e a ponte no papel; Clara diz ao pai que nunca pediu o casamento e fica no Monte; Edric aceita",
+      "about": [
+        "npc_barao_goldhart",
+        "npc_clara",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000336",
+      "confidence": "high",
+      "id": "K1821",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000248"
+      }
+    },
+    {
+      "belief": "O herdeiro Silverhawk me lembrou que a lã que os Eurus roubavam me foi paga pela Câmara a pedido da casa dele, que o castelão que selou o contrato caiu, e me perguntou o que os Goldhart têm para dar",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1824",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162044,
+        "turn": "T000248"
+      }
     }
   ]
 }
