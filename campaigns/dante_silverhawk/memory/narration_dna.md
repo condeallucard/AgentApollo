@@ -33,7 +33,7 @@
 ## Poder Quincy na cena
 - Nome dito ao pé da letra quando dispara ("SANKT BOGEN!", *Blut Vene* sussurrado); fora disso, sem nome de técnica. Dante não carrega arma: a espada de mana nasce na mão; o Pfeil, no dedo, sem arco. Blut Vene nunca é desligado como preço ou opção.
 - Azul-branco (luz de lua em gelo), geométrico (cruz, pentáculo, anel) sobre fogo, sombra e céu; o poder tomado entra no azul com a cor do dono; preto só no Schatten; vermelho só nos olhos do Todo-Poderoso. Blut Vene é invisível em repouso; no impacto, veias azuis.
-- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Por poder: `gm/research/quincy_assinaturas.json`.
+- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Depois do disparo, o corte mudo e o sino ou eco que fica no ar (SM "Som no texto"; t346). Por poder: `gm/research/quincy_assinaturas.json`.
 - Magia comum (Cura etc.): o rank é o teto; nome e canto ditos em cena são livres e não vão para a ficha.
 - Igreja de Milis: fio lento e de borda, nunca pressão de cena.
 - Quem aceita servir ao Rei recebe o sangue na mesma cena: pergunta da lealdade, corte, gota, linha de reserva (modelo T000200); nunca cortar no sim (t317).
@@ -45,7 +45,7 @@
 - Feito casual: no mínimo "com sobra" (3+ faixas: escala); CD sempre por faixa (t236). Cena social com resistência: `check` contra a passiva; NPC que mente ou manobra Dante rola.
 - Salão: todos do Solar que caberiam ali. Laço que sobe e ordem de Dante: gravar na hora.
 - Companheiro que tenta ler alguém: Dante também pode tentar e rolar.
-- Avançar até uma decisão real de Dante (casa, feudo, poder, gente dele); extra se resolve dentro da cena, nunca para a cena nem vira opção. Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).
+- Avançar até uma decisão real de Dante (casa, feudo, poder, gente dele); extra se resolve dentro da cena, nunca para a cena nem vira opção. Uma cena por turno: o turno para no fim da cena com menu, sem emendar a próxima (banho da noite não vira a manhã seguinte; t348). Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).
 - Poderes do Yhwach são inatos e são a herança (= Fragmento de Alma), no maior rank da ficha, `cast --discipline heranca`; nunca técnica nova (t262, t268). Imitação com magia do mundo (ErdBogen) usa o rank do elemento (TR0007). Marco: +1 atributo ou melhoria real do Fragmento (TR0006); na dúvida, atributo; com "pode escolher", o GM escolhe. Marco de NPC: o GM escolhe por ele, atributo, sem perguntar (t324). Lore Quincy da mesa: TR0001–TR0005 (Wissen, sangue um a um, Isolde fora do Auswählen, TR0004 sem ciúme).
 
 - Reação ruim de companheiro ou NPC importante a ordem ou proposta de Dante (Mila contrariada, Halvar contra aluguel): perguntar ao Daniel antes, no OOC; não atropelar; se o NPC quer ficar, fica (t327).
