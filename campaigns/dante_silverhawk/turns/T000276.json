@@ -1,0 +1,284 @@
+{
+  "turn": "T000276",
+  "session": "S0005",
+  "base_revision": 271,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162054,
+    "minute": 975
+  },
+  "player_input": "Reduzido. Ver o que Bram quer mostrar ao Rei, como hugo disse. Pedir que Otto e Bastien preparem a viagem. E agradecer a Greta pelo visto ela me ajudou? Se eu entendi corretamente. E ir pro Jantar.",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_bram",
+      "decision": "Mostra ao Rei o tiro a cem passos e a flecha de reishi que ainda não se forma; diz que vem",
+      "uses_knowledge": [
+        "K2104"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "calado, teimoso",
+        "intentions": [
+          "Formar a flecha de reishi",
+          "Atirar ao lado do Rei no Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Leva Bram ao Rei e mostra o tiro como quem mostra coisa achada que vale ouro",
+      "uses_knowledge": [
+        "K1757"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Conta o que a viagem pede: cavalos para cinco, mantas, ração",
+      "uses_knowledge": [
+        "K2101"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "divertido, responsável",
+        "intentions": [
+          "Preparar a viagem ao Norte",
+          "Pôr o telhado na Guilda de Vila Alva"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Separa as despesas da viagem da bolsa de Dante, fora do livro do feudo",
+      "uses_knowledge": [
+        "K2102"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado, com uma lista",
+        "intentions": [
+          "Separar as contas da viagem da bolsa do senhor",
+          "Saber o salário do mestre de obras até amanhã"
+        ]
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve o agradecimento sem cortar a frase; diz que guardou a carta porque se guarda e pede que Dante traga Hugo de volta",
+      "uses_knowledge": [
+        "K1755"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa, do lado de cá",
+        "intentions": [
+          "Não perder Hugo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Na mesa grande, ergue o vinho na direção do filho, sem discurso",
+      "uses_knowledge": [
+        "K2111"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Ergue a taça na direção do ombro esquerdo do filho, onde Aden está",
+      "uses_knowledge": [
+        "K2106"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vira a cabeça para Bram quando o reishi sobe pela haste; fica atrás da cadeira do filho no jantar",
+      "uses_knowledge": [
+        "K2108"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No começo da noite do dia 55, no pátio do Solar, Bram mostra a Dante, com Hugo, um tiro de arco de caça a cem passos no círculo de carvão; depois tenta a flecha de reishi: o brilho azul sobe até a metade da haste e some; ele diz que ainda não, mas que vem, toda noite um pouco mais",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_bram",
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede a Otto e Bastien que preparem a viagem ao Norte; Otto conta cavalos para cinco, mantas de lã e ração seca; Bastien diz que sai da bolsa de Dante, não do livro do feudo, e separa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No salão, Dante agradece a Greta; ela diz que a carta era do marido sobre a casa, que agora é da Coroa, e que guardou porque se guarda; pede, do jeito dela, que ele traga Hugo de volta. Na mesa grande da noite, Edric ergue o vinho na direção do filho sem discurso",
+      "witnesses": [
+        "npc_isolde",
+        "npc_hugo",
+        "npc_bram",
+        "npc_ilse",
+        "npc_mila",
+        "npc_leon",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "situation": "Noite do dia 55, mesa grande do Solar: Bram mostrou o tiro e a flecha de reishi que ainda não se forma; Otto e Bastien preparam a viagem com a bolsa de Dante; Greta pediu que Hugo volte"
+  },
+  "menu": {
+    "options": [
+      "Descansar uns dias no Solar treinando com Mila, Bram, Ilse e Hugo enquanto Otto e Bastien preparam a viagem",
+      "Ajudar Bram com a flecha de reishi",
+      "Contar à mesa o caminho até Rosenburg, com Mila explicando",
+      "Falar a sós com Edric depois do jantar",
+      "Partir para o Norte assim que Otto disser que está pronto"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Pátio do Solar · dia 55 · começo da noite*\n\nA lanterna do pátio já está acesa quando Dante desce. Hugo espera com Bram junto do muro do fundo, onde um saco de palha velho foi pendurado na viga do galpão, com um círculo de carvão no meio.\n\nBram não diz nada. Tira o arco de caça do ombro, conta os passos para trás em voz baixa e para no fim do pátio, a cem passos do saco. Encaixa a flecha. Puxa até a orelha, sem pressa, e solta.\n\nA flecha entra no carvão e fica tremendo.\n\nHugo olha para Dante como quem mostra uma coisa que achou no chão e sabe que vale ouro.\n\n— Ninguém ensinou — diz Hugo. — Filho de caçador. Lebre a cem passos.\n\nMas Bram ainda não acabou. Encaixa outra flecha e, desta vez, fecha os olhos antes de puxar. A corda estala de leve, e na ponta dos dedos dele aparece um brilho azul, pálido, que vem e vai como brasa soprada. O brilho sobe pela haste até a metade. Não chega à ponta. Some.\n\nBram abre os olhos e solta assim mesmo. A flecha bate no saco um palmo fora do círculo.\n\n— Ainda não — diz, uma palavra só, como sempre. Depois, porque o Rei está olhando: — Mas vem. Toda noite, um pouco mais.\n\n`⚙️ Bram: arco de caça, lebre a cem passos sem ninguém ter ensinado (ficha) · Linhagem Quincy desde a noite do dia 48: o arco de reishi é técnica de base em Terra (TR0001) · treino de Terra em 15 h, abaixo de Iniciante: o reishi junta, a flecha ainda não se forma`\n\nAden está encostado na viga do galpão, ao lado do saco de palha, de olhos fechados. Quando o brilho sobe pela haste, ele vira a cabeça na direção de Bram, devagar. Não diz nada.\n\n---\n\nNa porta da cozinha, Dante pede a Otto e a Bastien que preparem a viagem.\n\nOtto assobia baixo, contando nos dedos.\n\n— Cavalos para cinco. Mantas de lã, que lá não é frio de primavera. Ração seca para a estrada. — Olha para Bastien. — E alguém que escreva o que gastou.\n\nBastien já está escrevendo.\n\n— Da bolsa do senhor, meu senhor — diz, sem levantar os olhos. — Não do livro do feudo. Eu separo.\n\n`⚙️ Despesas da viagem saem da bolsa de Dante (memória da mesa); Otto e Bastien compram nos próximos dias e o gasto entra quando for pago`\n\n---\n\nGreta está no salão, conferindo a mesa com a criada, quando Dante entra. Ela se endireita: alta, o colar de safiras da viscondessa no pescoço, o rosto de lábios finos que não mostra nada.\n\nDante agradece a ela.\n\nGreta escuta até o fim. Por um instante parece que vai cortar a frase dele com o \"naturalmente\" de sempre, e não corta.\n\n— A carta era do meu marido sobre a casa — diz, por fim. — Uma casa que agora é da Coroa e não dos Eurus. — Ajeita um prato que não precisava ser ajeitado. — Eu guardei porque se guarda.\n\nEla olha para a porta do pátio, por onde Hugo vai entrar.\n\n— Traga ele de volta.\n\nNão é pedido. É o jeito dela de pedir.\n\n`⚙️ Greta: guardou a carta na arca para Edric (E000319, T000239) · humor \"orgulhosa, do lado de cá\"; quer não perder Hugo`\n\n---\n\n*Salão do Solar · dia 55 · noite*\n\nA mesa da noite é a mesa grande outra vez. Edric na cabeceira, Greta à direita, Isolde à esquerda. Hugo senta ao lado de Bram, mais perto da ponta de baixo do que costuma, e ninguém comenta. Ilse come com o livro fechado embaixo da mão. Mila senta onde vê a porta. Leon conta, sem querer, os pratos.\n\nEdric não faz discurso. Ergue o vinho na direção do filho, só isso, e bebe.\n\nNo meio do jantar, Otto se inclina para Bastien e cochicha um número. Bastien escreve. Na ponta de baixo, Bram olha os próprios dedos debaixo da mesa, onde não brilha nada, e fecha a mão.\n\nAden está de pé atrás da cadeira de Dante, de olhos fechados. Isolde, do outro lado da mesa, ergue a taça um pouco mais alto do que o necessário, na direção do ombro esquerdo do filho.\n\n1. Descansar uns dias no Solar treinando com Mila, Bram, Ilse e Hugo enquanto Otto e Bastien preparam a viagem\n2. Ajudar Bram com a flecha de reishi\n3. Contar à mesa o caminho até Rosenburg, com Mila explicando\n4. Falar a sós com Edric depois do jantar\n5. Partir para o Norte assim que Otto disser que está pronto\n6. Outra ação (descreva)",
+  "revision_after": 272,
+  "clock_after": {
+    "absolute_day": 162054,
+    "minute": 1125,
+    "label": "K450 Primavera 55, 18:45"
+  },
+  "assigned": {
+    "events": [
+      "E000401",
+      "E000402",
+      "E000403"
+    ],
+    "knowledge": [
+      "K2142",
+      "K2143",
+      "K2144",
+      "K2145",
+      "K2146",
+      "K2147",
+      "K2148",
+      "K2149",
+      "K2150",
+      "K2151",
+      "K2152",
+      "K2153",
+      "K2154",
+      "K2155",
+      "K2156",
+      "K2157",
+      "K2158",
+      "K2159",
+      "K2160"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T17:09:51+00:00",
+  "seal": "63ef02c56d953e79d535cce259761f1e0a8c6655facef4b55751aec64b9641c8"
+}

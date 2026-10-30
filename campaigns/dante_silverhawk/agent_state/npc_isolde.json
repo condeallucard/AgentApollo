@@ -18,10 +18,9 @@
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000275",
-    "decision": "Ouve que Aden vai junto e cumprimenta o lugar onde ele está; conta ao filho a carta do juiz, o silêncio de Greta e a folha de Hugo",
+    "turn": "T000276",
+    "decision": "Ergue a taça na direção do ombro esquerdo do filho, onde Aden está",
     "uses_knowledge": [
-      "K1754",
       "K2106"
     ]
   },
@@ -36,7 +35,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000275",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000276",
+  "static_decisions": 1,
   "wants_checked": 162054
 }

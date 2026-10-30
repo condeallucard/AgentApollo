@@ -22,23 +22,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Pôr o telhado na Guilda de Vila Alva",
-    "Servir o Rei"
+    "Preparar a viagem ao Norte",
+    "Pôr o telhado na Guilda de Vila Alva"
   ],
-  "mood": "de mangas arregaçadas",
+  "mood": "divertido, responsável",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000272",
-    "decision": "Toca a obra da Guilda com o mestre de obras e mostra o terreno a Dante",
+    "turn": "T000276",
+    "decision": "Conta o que a viagem pede: cavalos para cinco, mantas, ração",
     "uses_knowledge": [
-      "K2096"
+      "K2101"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000272",
+  "last_appearance_turn": "T000276",
   "static_decisions": 0,
   "wants_checked": 162054
 }

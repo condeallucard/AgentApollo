@@ -3,21 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
+    "Formar a flecha de reishi",
     "Atirar ao lado do Rei no Norte"
   ],
-  "mood": "decidido, com a voz falhando",
+  "mood": "calado, teimoso",
   "next_initiative": {
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000275",
-    "decision": "Fecha os punhos quando o Rei diz que ele vai",
+    "turn": "T000276",
+    "decision": "Mostra ao Rei o tiro a cem passos e a flecha de reishi que ainda não se forma; diz que vem",
     "uses_knowledge": [
       "K2104"
     ]
   },
   "reflections": [],
   "wants_checked": 162054,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000275"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000276"
 }

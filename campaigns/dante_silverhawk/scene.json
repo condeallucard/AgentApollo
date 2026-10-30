@@ -5,7 +5,7 @@
     "pc_dante",
     "npc_mila"
   ],
-  "situation": "Primeira hora da noite do dia 55, sala de Isolde: vão ao Norte Dante, Mila, Bram, Ilse e Hugo; Isolde contou a carta do juiz e que Greta é do lado de cá; a mesa da noite está sendo feita",
+  "situation": "Noite do dia 55, mesa grande do Solar: Bram mostrou o tiro e a flecha de reishi que ainda não se forma; Otto e Bastien preparam a viagem com a bolsa de Dante; Greta pediu que Hugo volte",
   "recent": [
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
@@ -16,15 +16,15 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Descansar uns dias no Solar antes de partir, treinando com Mila, Bram, Ilse e Hugo",
-      "Falar com Greta antes do jantar, sobre Hugo ir ao Norte",
-      "Contar a Edric na mesa quem vai ao Norte e quem fica com a casa",
-      "Pedir a Otto e Bastien que preparem a viagem até Rosenburg",
-      "Ver o que Bram quer mostrar ao Rei, como Hugo disse"
+      "Descansar uns dias no Solar treinando com Mila, Bram, Ilse e Hugo enquanto Otto e Bastien preparam a viagem",
+      "Ajudar Bram com a flecha de reishi",
+      "Contar à mesa o caminho até Rosenburg, com Mila explicando",
+      "Falar a sós com Edric depois do jantar",
+      "Partir para o Norte assim que Otto disser que está pronto"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000275"
+    "served_turn": "T000276"
   },
   "pending_question": null,
-  "updated_turn": "T000275"
+  "updated_turn": "T000276"
 }

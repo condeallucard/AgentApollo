@@ -1563,6 +1563,27 @@
         "day": 162054,
         "turn": "T000275"
       }
+    },
+    {
+      "belief": "No salão, Dante agradece a Greta; ela diz que a carta era do marido sobre a casa, que agora é da Coroa, e que guardou porque se guarda; pede, do jeito dela, que ele traga Hugo de volta. Na mesa grande da noite, Edric ergue o vinho na direção do filho sem discurso",
+      "about": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000403",
+      "confidence": "high",
+      "id": "K2149",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000276"
+      }
     }
   ]
 }

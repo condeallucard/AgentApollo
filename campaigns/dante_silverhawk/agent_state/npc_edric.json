@@ -63,8 +63,8 @@
     "day": 162057
   },
   "last_decision": {
-    "turn": "T000274",
-    "decision": "Ouve que o filho vai descansar antes de partir e diz que descanse, que a casa é dele para isso também; volta às contas com Bastien",
+    "turn": "T000276",
+    "decision": "Na mesa grande, ergue o vinho na direção do filho, sem discurso",
     "uses_knowledge": [
       "K2111"
     ]
@@ -98,8 +98,8 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000274",
+  "last_appearance_turn": "T000276",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162054
 }

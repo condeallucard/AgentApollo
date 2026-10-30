@@ -8019,6 +8019,84 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No começo da noite do dia 55, no pátio do Solar, Bram mostra a Dante, com Hugo, um tiro de arco de caça a cem passos no círculo de carvão; depois tenta a flecha de reishi: o brilho azul sobe até a metade da haste e some; ele diz que ainda não, mas que vem, toda noite um pouco mais",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_bram",
+        "pc_dante",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000401",
+      "turn": "T000276",
+      "day": 162054,
+      "minute": 1125,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede a Otto e Bastien que preparem a viagem ao Norte; Otto conta cavalos para cinco, mantas de lã e ração seca; Bastien diz que sai da bolsa de Dante, não do livro do feudo, e separa",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000402",
+      "turn": "T000276",
+      "day": 162054,
+      "minute": 1125,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No salão, Dante agradece a Greta; ela diz que a carta era do marido sobre a casa, que agora é da Coroa, e que guardou porque se guarda; pede, do jeito dela, que ele traga Hugo de volta. Na mesa grande da noite, Edric ergue o vinho na direção do filho sem discurso",
+      "witnesses": [
+        "npc_isolde",
+        "npc_hugo",
+        "npc_bram",
+        "npc_ilse",
+        "npc_mila",
+        "npc_leon",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_greta",
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000403",
+      "turn": "T000276",
+      "day": 162054,
+      "minute": 1125,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

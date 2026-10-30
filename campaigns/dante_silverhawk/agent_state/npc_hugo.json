@@ -23,11 +23,10 @@
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000275",
-    "decision": "Perguntado, diz que já achou os nomes que havia na casa e quer estar no Norte quando o Rei achar mais; vai",
+    "turn": "T000276",
+    "decision": "Leva Bram ao Rei e mostra o tiro como quem mostra coisa achada que vale ouro",
     "uses_knowledge": [
-      "K1757",
-      "K1948"
+      "K1757"
     ]
   },
   "reflections": [
@@ -49,9 +48,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000275",
+  "last_appearance_turn": "T000276",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162054
 }

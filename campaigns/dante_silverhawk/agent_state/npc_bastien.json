@@ -10,22 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber o salário do mestre de obras até amanhã",
-    "Ficar sob o teto da casa de vez"
+    "Separar as contas da viagem da bolsa do senhor",
+    "Saber o salário do mestre de obras até amanhã"
   ],
   "mood": "aliviado, com uma lista",
   "next_initiative": {
     "day": 162057
   },
   "last_decision": {
-    "turn": "T000272",
-    "decision": "Mostra a Edric e Dante o tesouro do feudo e diz o que a obra custa, sem ainda saber o salário do mestre",
+    "turn": "T000276",
+    "decision": "Separa as despesas da viagem da bolsa de Dante, fora do livro do feudo",
     "uses_knowledge": [
-      "K2098"
+      "K2102"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000274",
+  "last_appearance_turn": "T000276",
   "static_decisions": 0,
   "wants_checked": 162054
 }

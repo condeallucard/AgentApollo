@@ -18,8 +18,8 @@
     "day": 162053
   },
   "last_decision": {
-    "turn": "T000275",
-    "decision": "Devolve com a cabeça o cumprimento de Isolde; fica junto da porta na sala dela",
+    "turn": "T000276",
+    "decision": "Vira a cabeça para Bram quando o reishi sobe pela haste; fica atrás da cadeira do filho no jantar",
     "uses_knowledge": [
       "K2108"
     ]
@@ -42,8 +42,8 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000275",
+  "last_appearance_turn": "T000276",
   "last_blessing_turn": "T000267",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162054
 }
