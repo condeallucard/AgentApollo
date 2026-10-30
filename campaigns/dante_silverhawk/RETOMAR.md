@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Noite do dia 55, mesa grande (menu do T000276)
-- **Escrito em:** 2026-10-30 17:09 UTC
+- **Próximo passo:** Madrugada do dia 56; menu de T000277 (treinar uns dias, Edric, rota, Otto, partir); fechar atrasado
+- **Escrito em:** 2026-10-30 17:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
