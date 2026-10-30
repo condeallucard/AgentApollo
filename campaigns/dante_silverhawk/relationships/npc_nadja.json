@@ -1,0 +1,11 @@
+{
+  "from": "npc_nadja",
+  "edges": [
+    {
+      "to": "npc_brokk",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "Que ele ria mais e conte menos moeda"
+    }
+  ]
+}

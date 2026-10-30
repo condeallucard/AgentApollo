@@ -1,0 +1,28 @@
+{
+  "npc": "npc_brokk",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que Nadja pare de abraçar desconhecido em cidade de humano",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Guardar o dinheiro da dupla"
+  ],
+  "mood": "resignado",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000263",
+    "decision": "Resmunga que avisou e fica no banco contando moedas",
+    "uses_knowledge": [
+      "K1979"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162049,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000263"
+}

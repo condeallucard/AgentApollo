@@ -3,7 +3,7 @@
     "day": 162049,
     "minute": 480
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -414,12 +414,26 @@
       "at": "noite",
       "agenda": true,
       "fulfilled_by": "npc_edric"
+    },
+    {
+      "id": "SCH0026",
+      "day": 162051,
+      "description": "Chega à Estalagem da Porta do Sul, em Wishiru, a carta de Edric para Otto: a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão da Guilda",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_estalagem_porta_sul",
+        "actors": [
+          "npc_otto"
+        ]
+      },
+      "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 11,
-    "violence": 1,
-    "tragedy": 14
+    "slavery": 12,
+    "violence": 2,
+    "tragedy": 15
   }
 }

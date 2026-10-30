@@ -1,0 +1,28 @@
+{
+  "npc": "npc_liesl",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que a fila ande e que ninguém pegue pedido acima do cartão",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Atender a fila"
+  ],
+  "mood": "ocupada",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000263",
+    "decision": "Do balcão, chama o próximo da fila sem levantar os olhos do cartão",
+    "uses_knowledge": [
+      "K1980"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162049,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000263"
+}

@@ -27,18 +27,18 @@
   ],
   "mood": "satisfeita",
   "next_initiative": {
-    "day": 162048
+    "day": 162051
   },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Da parede, diz a Ilse que amanhã fica mais alto e depois acostuma",
+    "turn": "T000263",
+    "decision": "Segura no ar o pulso da mulher-cão antes que toque Dante",
     "uses_knowledge": [
-      "K1906"
+      "K1978"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000262",
-  "static_decisions": 1,
-  "wants_checked": 162048
+  "last_appearance_turn": "T000263",
+  "static_decisions": 2,
+  "wants_checked": 162049
 }

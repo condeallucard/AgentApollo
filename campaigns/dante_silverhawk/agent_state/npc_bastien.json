@@ -12,20 +12,20 @@
   "intentions": [
     "Ficar sob o teto da casa de vez"
   ],
-  "mood": "abalado, aliviado",
+  "mood": "nervoso, encapuzado",
   "next_initiative": {
-    "day": 162048
+    "day": 162051
   },
   "last_decision": {
-    "turn": "T000262",
-    "decision": "Recita de cor a carta que escreveu à Guilda e diz que nenhuma resposta chegou",
+    "turn": "T000263",
+    "decision": "Fica um passo atrás de Dante, de capuz, e diz baixo que nunca entrou ali, só mandou a carta",
     "uses_knowledge": [
-      "K1958",
+      "K1981",
       "K1713"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000262",
-  "static_decisions": 2,
+  "last_appearance_turn": "T000263",
+  "static_decisions": 0,
   "wants_checked": 162049
 }

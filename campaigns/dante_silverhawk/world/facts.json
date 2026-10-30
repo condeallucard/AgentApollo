@@ -2012,6 +2012,19 @@
         "day": 162049,
         "by": "event"
       }
+    },
+    {
+      "id": "F0116",
+      "statement": "Há no salão da Guilda de Wishiru, agora, aventureiros de outra raça que não humana? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000263",
+        "day": 162049,
+        "by": "oracle"
+      }
     }
   ]
 }

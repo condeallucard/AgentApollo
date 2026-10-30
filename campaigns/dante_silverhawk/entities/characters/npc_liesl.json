@@ -1,0 +1,84 @@
+{
+  "id": "npc_liesl",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Liesl",
+    "race": "race_humano",
+    "sex": "f",
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Uns trinta anos, cabelo castanho preso com uma pena de escrever atravessada, mangas arregaçadas, dedos de tinta",
+    "personality": "Prática, rápida, cansada de aventureiro que não lê o quadro",
+    "voice": "Fala depressa, em perguntas curtas; ’próximo’ é vírgula para ela",
+    "background": "Atendente do balcão da Guilda de Wishiru há oito anos; separa os pedidos por rank e cobra as taxas",
+    "wants": "Que a fila ande e que ninguém pegue pedido acima do cartão",
+    "wound": "Viu um grupo de rank E morrer num pedido que ela mesma carimbou",
+    "unique": "Lê o rank no cartão antes de olhar a cara",
+    "topics": [
+      "ranks",
+      "taxas",
+      "o quadro de pedidos"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 420,
+      "season": "verao",
+      "day": 3
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 11,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 120
+  },
+  "location": "loc_guilda_wishiru",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

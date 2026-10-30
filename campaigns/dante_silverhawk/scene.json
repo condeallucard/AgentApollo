@@ -1,14 +1,17 @@
 {
-  "location": "loc_wishiru_cidade",
+  "location": "loc_guilda_wishiru",
   "time_label": "manhã do dia 50",
   "present": [
     "pc_dante",
     "npc_mila",
     "npc_otto",
     "npc_bastien",
-    "npc_aden"
+    "npc_aden",
+    "npc_liesl",
+    "npc_nadja",
+    "npc_brokk"
   ],
-  "situation": "Dia 50, fim da manhã: Dante, Mila, Otto, Bastien (encapuzado) e Aden chegam à porta dos mercadores do Sul de Wishiru para buscar um balcão da Guilda para Vila Alva; a carta de Bastien (dia 43) nunca teve resposta; Otto disse a sós o nome de Leon",
+  "situation": "Dia 50, início da tarde: no salão da Guilda de Aventureiros de Wishiru, Mila acaba de segurar o pulso de Nadja (mulher-cão rank C) que quis tocar o braço de Dante como cumprimento da Floresta; Brokk, o anão parceiro dela, resmunga no banco; Liesl chama o próximo no balcão; Bastien encapuzado atrás de Dante; quartos pagos na Estalagem da Porta do Sul",
   "recent": [
     "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
@@ -19,5 +22,5 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000262"
+  "updated_turn": "T000263"
 }

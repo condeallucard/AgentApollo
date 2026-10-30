@@ -16,18 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar no Monte com as minas do pai",
-    "Saber de Ivo o que ele escreve ao castelão"
+    "Saber de Ivo o que ele escreve ao castelão",
+    "Ficar no Monte com as minas do pai"
   ],
-  "mood": "leve, firme",
+  "mood": "desconfiada",
   "next_initiative": {
-    "day": 162048
+    "day": 162051
   },
   "last_decision": {
-    "turn": "T000250",
-    "decision": "aceita a gentileza de Dante com um aceno de cabeça, sem mágoa; de manhã assiste em silêncio o pai assinar a carta",
+    "turn": "T000263",
+    "decision": "Pergunta a Ivo, no Monte, o que ele escreve ao castelão; não arranca nada e passa a desconfiar do antigo tutor",
     "uses_knowledge": [
-      "K1822"
+      "K1783"
     ]
   },
   "reflections": [
@@ -59,5 +59,5 @@
   "trajectory": "interesse a contragosto que vira sociedade; a viagem calada ao lado de Edric a deixa mais Goldhart que noiva: volta para a casa do pai medindo se ainda quer o Solar",
   "last_appearance_turn": "T000253",
   "static_decisions": 0,
-  "wants_checked": 162045
+  "wants_checked": 162049
 }

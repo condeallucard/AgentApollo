@@ -1,0 +1,45 @@
+{
+  "holder": "npc_liesl",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No salão da Guilda de Wishiru, Nadja, mulher-cão rank C, fareja Dante, vem sorrindo e estende a mão para o braço dele como cumprimento da Floresta; Mila segura o pulso dela no ar; Nadja ri sem se ofender e explica que na Floresta se toca para dizer bom-dia; Brokk resmunga que avisou; na fila do balcão a atendente Liesl chama o próximo",
+      "about": [
+        "npc_nadja",
+        "npc_mila",
+        "npc_brokk"
+      ],
+      "source": "witnessed",
+      "event": "E000369",
+      "confidence": "high",
+      "id": "K1972",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000263"
+      }
+    },
+    {
+      "belief": "Um grupo novo entra e fica no meio do salão sem ir ao quadro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1980",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000263"
+      }
+    }
+  ]
+}

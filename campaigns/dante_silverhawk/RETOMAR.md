@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Chegada a Wishiru no dia 50; esperar o menu; abrir o proximo turno com os testes semanais de treino vencidos e as iniciativas vencidas de Clara, Edric, Ivo, Aden, Bastien e Mila
-- **Escrito em:** 2026-10-29 23:38 UTC
+- **Próximo passo:** Salao da Guilda de Wishiru, dia 50 tarde; esperar o menu; marco pendente de Mila em espada espera a escolha de Daniel; carta de Edric a Otto chega em 2 dias
+- **Escrito em:** 2026-10-30 00:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

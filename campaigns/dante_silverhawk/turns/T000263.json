@@ -1,0 +1,1140 @@
+{
+  "turn": "T000263",
+  "session": "S0005",
+  "base_revision": 258,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162049,
+    "minute": 480
+  },
+  "player_input": "Alojar-se primeiro na mesma Estalagem como da outra vez e entrar na Guilda e ver como é dentro deve ter mais pessoas. Talvez gente de outras raças. Lembrando que tem raças que veem sexo como algo normal e tem tudo isso no projeto já.",
+  "intent": {
+    "type": "explore.visit",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 0,
+      "total": 7,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "npc_hugo",
+      "log_id": "D000121",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 4,
+        "from_day": 162049
+      },
+      "id": "r1"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 0,
+      "total": 7,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_mila",
+      "log_id": "D000122",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162049
+      },
+      "id": "r2"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 0,
+      "total": 17,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "npc_mila",
+      "log_id": "D000123",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 7,
+        "from_day": 162049
+      },
+      "id": "r3"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        9
+      ],
+      "kept": 9,
+      "modifier": 0,
+      "total": 9,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "npc_otto",
+      "log_id": "D000124",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 1,
+        "from_day": 162049
+      },
+      "id": "r4"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 0,
+      "total": 16,
+      "source": "engine",
+      "purpose": "treino:espada",
+      "actor": "pc_dante",
+      "log_id": "D000125",
+      "training": {
+        "art": "espada",
+        "dc": 10,
+        "weekly_mod": 15,
+        "from_day": 162049
+      },
+      "id": "r5"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "pc_dante",
+      "log_id": "D000126",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 11,
+        "from_day": 162049
+      },
+      "id": "r6"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 0,
+      "total": 17,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "pc_dante",
+      "log_id": "D000127",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 13,
+        "from_day": 162049
+      },
+      "id": "r7"
+    },
+    {
+      "actor": "npc_clara",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_ivo Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 7,
+      "total": 11,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000128",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 16 → mod +3 (ficha npc_clara) · ofício elite_mortal +4 (ficha npc_clara; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_ivo Carisma 13 (CAR 12, treino profissional +2) (rules/checks.json#forms)",
+      "id": "r8"
+    },
+    {
+      "formula": "2d6",
+      "mode": "normal",
+      "dice": [
+        4,
+        2
+      ],
+      "kept": 6,
+      "modifier": 0,
+      "total": 6,
+      "source": "engine",
+      "purpose": "raças no salão da Guilda (um dado por grupo): 1 elfo, 2 anão, 3 halfling, 4 bestial, 5 migurd, 6 mestiço demoníaco; raças comuns de rules/races.json que andam em Asura",
+      "log_id": "D000130",
+      "id": "r9"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há no salão da Guilda de Wishiru, agora, aventureiros de outra raça que não humana?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Guilda é rede de todos os continentes e aventureiro viaja; Wishiru é cidade humana de Asura, então provável e não garantido",
+      "roll": 56,
+      "answer": "SIM",
+      "log_id": "D000129"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Pergunta a Ivo, no Monte, o que ele escreve ao castelão; não arranca nada e passa a desconfiar do antigo tutor",
+      "uses_knowledge": [
+        "K1783"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desconfiada",
+        "intentions": [
+          "Saber de Ivo o que ele escreve ao castelão",
+          "Ficar no Monte com as minas do pai"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Desconversa diante de Clara com a cortesia de sempre e não diz nada do que escreve ao castelão",
+      "uses_knowledge": [
+        "K1976",
+        "K1833"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cauteloso",
+        "intentions": [
+          "Esperar a resposta do castelão",
+          "Não dizer a Clara o que escreve ao castelão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Escreve a Otto que a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão da Guilda; a carta segue pelo correio",
+      "uses_knowledge": [
+        "K1928",
+        "K1706"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_nadja",
+      "decision": "Fareja Dante, vem sorrindo e estende a mão para o braço dele; segurada por Mila, ri e explica o costume da Floresta sem se ofender",
+      "uses_knowledge": [
+        "K1977"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curiosa, divertida",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Juntar o bastante para voltar à Floresta com nome",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Saber quem é o rapaz que não cheira a medo"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Segura no ar o pulso da mulher-cão antes que toque Dante",
+      "uses_knowledge": [
+        "K1978"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_brokk",
+      "decision": "Resmunga que avisou e fica no banco contando moedas",
+      "uses_knowledge": [
+        "K1979"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "resignado",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que Nadja pare de abraçar desconhecido em cidade de humano",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Guardar o dinheiro da dupla"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_liesl",
+      "decision": "Do balcão, chama o próximo da fila sem levantar os olhos do cartão",
+      "uses_knowledge": [
+        "K1980"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupada",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que a fila ande e que ninguém pegue pedido acima do cartão",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Atender a fila"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Fica um passo atrás de Dante, de capuz, e diz baixo que nunca entrou ali, só mandou a carta",
+      "uses_knowledge": [
+        "K1981",
+        "K1713"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Senta-se no banco da parede, de olhos fechados, as mangas vazias no colo; não diz nada",
+      "uses_knowledge": [
+        "K1940"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 35,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 116
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 2,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 120
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 0,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 116
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 9,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 120
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.clock",
+      "value": {
+        "progress": 162,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 136
+      },
+      "reason": "relogio_treino:espada"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 56,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 117
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 104,
+        "marcos": 1,
+        "pendentes": 0,
+        "hours_at": 117
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_guilda_wishiru.json",
+      "value": {
+        "id": "loc_guilda_wishiru",
+        "canon_ref": null,
+        "name": "Guilda de Aventureiros de Wishiru",
+        "kind": "edificio",
+        "parent": "loc_wishiru_cidade",
+        "fauna_band": null,
+        "state": "Casa larga de pedra e viga na rua dos mercados, perto da porta do Sul: salão de mesas com cheiro de cerveja e couro, quadro de pedidos na parede do fundo, balcão comprido com três atendentes",
+        "changes": []
+      },
+      "reason": "Daniel entra na Guilda de Wishiru (t319); a filial existe desde a carta de Bastien (K1713)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_liesl.json",
+      "value": {
+        "id": "npc_liesl",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Liesl",
+          "race": "race_humano",
+          "sex": "f",
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Uns trinta anos, cabelo castanho preso com uma pena de escrever atravessada, mangas arregaçadas, dedos de tinta",
+          "personality": "Prática, rápida, cansada de aventureiro que não lê o quadro",
+          "voice": "Fala depressa, em perguntas curtas; ’próximo’ é vírgula para ela",
+          "background": "Atendente do balcão da Guilda de Wishiru há oito anos; separa os pedidos por rank e cobra as taxas",
+          "wants": "Que a fila ande e que ninguém pegue pedido acima do cartão",
+          "wound": "Viu um grupo de rank E morrer num pedido que ela mesma carimbou",
+          "unique": "Lê o rank no cartão antes de olhar a cara",
+          "topics": [
+            "ranks",
+            "taxas",
+            "o quadro de pedidos"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 420,
+            "season": "verao",
+            "day": 3
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 11,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 120
+        },
+        "location": "loc_guilda_wishiru",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "gente do salão da Guilda de Wishiru; raças pelo 2d6 do T000263 (4 bestial, 2 anão)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_nadja.json",
+      "value": {
+        "id": "npc_nadja",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Nadja",
+          "race": "race_bestial",
+          "sex": "f",
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Uns vinte e seis anos, mulher-cão alta, orelhas cinzentas em pé, cauda grossa, braços fortes e marcados; gibão de couro aberto no pescoço, espada curta na cintura",
+          "personality": "Calorosa, direta, curiosa; toca quem acha simpático no braço e no ombro como quem diz bom-dia",
+          "voice": "Ri alto e fala perto; chama todo mundo de ’você’, sem título",
+          "background": "Aventureira rank C da Grande Floresta, anda pelo Reino de Asura atrás de escolta bem paga; dupla de Brokk",
+          "wants": "Juntar o bastante para voltar à Floresta com nome",
+          "wound": "Na primeira cidade humana, levou um tapa de uma dama por pegar no braço dela",
+          "unique": "Fareja o ar antes de falar com alguém novo",
+          "topics": [
+            "a Grande Floresta",
+            "escoltas",
+            "comida"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 424,
+            "season": "inverno",
+            "day": 14
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 15,
+            "AGI": 15,
+            "VIT": 14,
+            "INT": 10,
+            "CON": 11,
+            "CAR": 13
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 14,
+            "current": 14
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_espada_curta_nadja",
+              "name": "Espada curta",
+              "qty": 1,
+              "weight_kg": 1.0,
+              "value_copper": 200,
+              "tags": [
+                "arma",
+                "espada"
+              ]
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 600
+        },
+        "location": "loc_guilda_wishiru",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "C",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "gente do salão da Guilda de Wishiru; raças pelo 2d6 do T000263 (4 bestial, 2 anão)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_brokk.json",
+      "value": {
+        "id": "npc_brokk",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Brokk",
+          "race": "race_anao",
+          "sex": "m",
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Anão de barba ruiva trançada até o cinto, braços grossos, machado de duas mãos encostado no banco, cota de malha remendada",
+          "personality": "Resmungão, leal, avarento com palavras e com cobre",
+          "voice": "Resmunga em frases de três palavras; diz ’hm’ quando concorda",
+          "background": "Aventureiro rank C das montanhas do Norte, dupla de Nadja há quatro anos; cuida do dinheiro dos dois",
+          "wants": "Que Nadja pare de abraçar desconhecido em cidade de humano",
+          "wound": "Perdeu a forja do pai para dívida",
+          "unique": "Conta as moedas duas vezes, sempre de costas para a porta",
+          "topics": [
+            "dinheiro",
+            "forja",
+            "as montanhas"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 400,
+            "season": "outono",
+            "day": 21
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 16,
+            "AGI": 10,
+            "VIT": 16,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 8
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 16,
+            "current": 16
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_machado_brokk",
+              "name": "Machado de duas mãos",
+              "qty": 1,
+              "weight_kg": 3.0,
+              "value_copper": 300,
+              "tags": [
+                "arma",
+                "machado"
+              ]
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 900
+        },
+        "location": "loc_guilda_wishiru",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "C",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "gente do salão da Guilda de Wishiru; raças pelo 2d6 do T000263 (4 bestial, 2 anão)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0026",
+        "day": 162051,
+        "description": "Chega à Estalagem da Porta do Sul, em Wishiru, a carta de Edric para Otto: a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão da Guilda",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_estalagem_porta_sul",
+          "actors": [
+            "npc_otto"
+          ]
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vila_alva.json",
+      "path": "tesouro_copper",
+      "value": -120,
+      "reason": "Estalagem da Porta do Sul: 4 quartos com jantar a 30 (economy.json estalagem_com_jantar); a casa paga"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "da estalagem à Guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "com Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "com Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "com Dante, encapuzado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "com o filho"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_nadja.json",
+      "value": {
+        "from": "npc_nadja",
+        "edges": [
+          {
+            "to": "npc_brokk",
+            "bond": 3,
+            "attitude": "friendly",
+            "wants": "Que ele ria mais e conte menos moeda"
+          }
+        ]
+      },
+      "reason": "dupla de aventureiros rank C"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_brokk.json",
+      "value": {
+        "from": "npc_brokk",
+        "edges": [
+          {
+            "to": "npc_nadja",
+            "bond": 3,
+            "attitude": "friendly",
+            "wants": "Que ela pare de abraçar desconhecido em cidade de humano"
+          }
+        ]
+      },
+      "reason": "dupla de aventureiros rank C"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bastien.json",
+      "path": "mood",
+      "value": "nervoso, encapuzado",
+      "reason": "dentro de Wishiru, a cidade do castelão de quem fugiu"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ivo",
+      "item": {
+        "belief": "Clara pergunta o que ele escreve ao castelão dos Eurus",
+        "about": [
+          "npc_clara"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_clara"
+      },
+      "label": "kiv"
+    },
+    {
+      "holder": "npc_nadja",
+      "item": {
+        "belief": "Um rapaz bonito entra na Guilda com uma mulher de olhar de guarda, um rapaz magro e um homem encapuzado; não cheira a medo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "kn"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Uma mulher-cão estende a mão para o braço de Dante sem pedir",
+        "about": [
+          "npc_nadja"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "km"
+    },
+    {
+      "holder": "npc_brokk",
+      "item": {
+        "belief": "Nadja vai tocar mais um desconhecido em cidade de humano",
+        "about": [
+          "npc_nadja"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "kb"
+    },
+    {
+      "holder": "npc_liesl",
+      "item": {
+        "belief": "Um grupo novo entra e fica no meio do salão sem ir ao quadro",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "kl"
+    },
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "O salão da Guilda de Wishiru, onde a carta dele foi parar",
+        "about": [
+          "loc_guilda_wishiru"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "kbs"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há no salão da Guilda de Wishiru, agora, aventureiros de outra raça que não humana? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "No Monte Goldhart, no dia 50, Clara pergunta a Mestre Ivo o que ele escreve ao castelão dos Eurus; Ivo desconversa com a cortesia de sempre e não diz nada; Clara sai da sala sabendo que ele esconde alguma coisa dela",
+      "witnesses": [],
+      "actors": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_monte_goldhart",
+      "offscreen": true
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Solar, no dia 50, Edric escreve a Otto, pelo correio de Wishiru, para a Estalagem da Porta do Sul: se a Guilda pedir onde pôr o balcão, a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    },
+    {
+      "type": "social",
+      "summary": "Na Estalagem da Porta do Sul, ao meio-dia do dia 50, Otto paga quatro quartos com jantar pela casa; Bastien sobe sem tirar o capuz",
+      "witnesses": [
+        "pc_dante",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_estalagem_porta_sul"
+    },
+    {
+      "type": "social",
+      "summary": "No salão da Guilda de Wishiru, Nadja, mulher-cão rank C, fareja Dante, vem sorrindo e estende a mão para o braço dele como cumprimento da Floresta; Mila segura o pulso dela no ar; Nadja ri sem se ofender e explica que na Floresta se toca para dizer bom-dia; Brokk resmunga que avisou; na fila do balcão a atendente Liesl chama o próximo",
+      "witnesses": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden",
+        "npc_liesl"
+      ],
+      "actors": [
+        "npc_nadja",
+        "npc_mila",
+        "npc_brokk"
+      ],
+      "location": "loc_guilda_wishiru"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 120
+  },
+  "scene": {
+    "location": "loc_guilda_wishiru",
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_otto",
+      "npc_bastien",
+      "npc_aden",
+      "npc_liesl",
+      "npc_nadja",
+      "npc_brokk"
+    ],
+    "situation": "Dia 50, início da tarde: no salão da Guilda de Aventureiros de Wishiru, Mila acaba de segurar o pulso de Nadja (mulher-cão rank C) que quis tocar o braço de Dante como cumprimento da Floresta; Brokk, o anão parceiro dela, resmunga no banco; Liesl chama o próximo no balcão; Bastien encapuzado atrás de Dante; quartos pagos na Estalagem da Porta do Sul"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Wishiru, Estalagem da Porta do Sul · primavera de K450, dia 50 · meio-dia*\n\nO salão da estalagem é o mesmo da outra vez: mesas compridas, mercadores, cobradores, cheiro de cebola e cerveja. Otto vai direto ao balcão, conta as moedas e volta com quatro chaves de ferro.\n\n— Quatro quartos, com jantar. A casa paga, meu senhor.\n\n`⚙️ 4 quartos com jantar a 30 cobres = 120 cobres do tesouro de Vila Alva (rules/economy.json estalagem_com_jantar)`\n\nBastien sobe a escada sem tirar o capuz.\n\n---\n\n*Wishiru, Guilda de Aventureiros · dia 50 · começo da tarde*\n\nA Guilda fica a duas ruas da porta do Sul: uma casa larga de pedra e viga, com a porta aberta e o barulho saindo antes de qualquer um entrar. Dentro tem mesas cheias, cheiro de couro molhado e cerveja velha, e um quadro de pedidos na parede do fundo, coberto de papéis pregados uns sobre os outros. No balcão comprido, três atendentes. A do meio, de cabelo castanho preso com uma pena atravessada, nem levanta os olhos do cartão que segura.\n\n— Próximo!\n\n`🔮 Há gente de outra raça no salão? provável (70%), d100 = 56 → SIM · 🎲 2d6 = [4, 2] → raça bestial e anão (lista declarada de raças comuns de rules/races.json)`\n\nNum banco perto do quadro há uma dupla que não parece de Asura. Ele é um anão de barba ruiva trançada até o cinto, com um machado de duas mãos encostado no joelho, contando moedas de costas para a parede. Ela é uma mulher-cão alta, de orelhas cinzentas em pé, cauda grossa e gibão aberto no pescoço, com uma espada curta na cintura.\n\nAs orelhas dela viram para a porta antes do rosto. Ela fareja o ar uma vez, demorada, e se levanta sorrindo.\n\nBastien para um passo atrás de Dante, com o capuz até os olhos, e fala quase sem mexer a boca:\n\n— É aqui, senhor. Eu nunca entrei. Só mandei a carta.\n\nA mulher-cão já está na frente deles. Sorri com o rosto inteiro e estende a mão aberta para o braço de Dante, como quem cumprimenta um primo.\n\nA mão para no ar. Mila segurou o pulso dela antes que alguém visse Mila se mexer.\n\n— Não.\n\nA mulher-cão olha para o pulso preso, depois para Mila, e ri alto, sem nenhuma raiva.\n\n— Tá bom, tá bom! Cidade de humano. — Não puxa o braço; espera Mila soltar. — Na Floresta a gente toca para dizer bom-dia. Quem não toca está com raiva de você. Nadja. — Inclina a cabeça para Dante e fareja de novo, mais perto. — Você não cheira a medo. Quase todo mundo que entra aqui cheira.\n\nDo banco, o anão nem levanta os olhos das moedas.\n\n— Eu avisei.\n\n— Ele avisou — Nadja concorda, rindo. — Brokk. Avisa todo dia.\n\n— Hm.\n\nNo banco da parede, Aden se senta entre dois aventureiros que não o veem, de olhos fechados, com as mangas vazias no colo. Não diz nada.\n\nNo balcão, a atendente da pena bate o carimbo num cartão e grita de novo, sem olhar:\n\n— Próximo!\n\n---\n\n`⚙️ Treino da semana, rotina da ficha (rules/progression.json#training_clock): Hugo espada 🎲 7+4 = 11 vs CD 10 (progresso 35) · Mila barreira 🎲 7+0 = 7 (falha) · Mila espada 🎲 17+7 = 24 → marco fechado, pendente · Otto vento 🎲 9+1 = 10 (progresso 9) · Dante espada 🎲 16+15 = 31 (progresso 162) · Dante vento 🎲 1+11 = 12 (progresso 56) · Dante barreira 🎲 17+13 = 30 (progresso 104)`\n\n`⚙️ Fora de cena, no Monte Goldhart: Clara tenta tirar de Ivo o que ele escreve ao castelão, Persuasão 🎲 4+7 = 11 vs CD 13 (passiva de Ivo) → FALHA; Ivo desconversa`\n\n1. Ir ao balcão da atendente da pena e pedir o balcão para Vila Alva, lembrando a carta do dia 43\n2. Responder a Nadja: aceitar o cumprimento da Floresta ou mandar Mila soltar sem mais\n3. Ler o quadro de pedidos antes de ir ao balcão\n4. Mandar Otto e Bastien perguntarem no balcão pela carta enquanto Dante observa o salão\n5. Perguntar a Nadja e Brokk como a Guilda trata pedido de vila pequena\n6. Outra ação (descreva)",
+  "revision_after": 259,
+  "clock_after": {
+    "absolute_day": 162049,
+    "minute": 600,
+    "label": "K450 Primavera 50, 10:00"
+  },
+  "assigned": {
+    "events": [
+      "E000366",
+      "E000367",
+      "E000368",
+      "E000369"
+    ],
+    "knowledge": [
+      "K1960",
+      "K1961",
+      "K1962",
+      "K1963",
+      "K1964",
+      "K1965",
+      "K1966",
+      "K1967",
+      "K1968",
+      "K1969",
+      "K1970",
+      "K1971",
+      "K1972",
+      "K1973",
+      "K1974",
+      "K1975",
+      "K1976",
+      "K1977",
+      "K1978",
+      "K1979",
+      "K1980",
+      "K1981"
+    ],
+    "facts": [
+      "F0116"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T00:17:54+00:00",
+  "seal": "4a411043a5c7bb980aed638a53d08c4af2eace8f7b9415136ac4d7f259af8563"
+}

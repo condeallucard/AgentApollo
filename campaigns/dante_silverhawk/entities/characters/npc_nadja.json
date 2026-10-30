@@ -1,0 +1,96 @@
+{
+  "id": "npc_nadja",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Nadja",
+    "race": "race_bestial",
+    "sex": "f",
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Uns vinte e seis anos, mulher-cão alta, orelhas cinzentas em pé, cauda grossa, braços fortes e marcados; gibão de couro aberto no pescoço, espada curta na cintura",
+    "personality": "Calorosa, direta, curiosa; toca quem acha simpático no braço e no ombro como quem diz bom-dia",
+    "voice": "Ri alto e fala perto; chama todo mundo de ’você’, sem título",
+    "background": "Aventureira rank C da Grande Floresta, anda pelo Reino de Asura atrás de escolta bem paga; dupla de Brokk",
+    "wants": "Juntar o bastante para voltar à Floresta com nome",
+    "wound": "Na primeira cidade humana, levou um tapa de uma dama por pegar no braço dela",
+    "unique": "Fareja o ar antes de falar com alguém novo",
+    "topics": [
+      "a Grande Floresta",
+      "escoltas",
+      "comida"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 424,
+      "season": "inverno",
+      "day": 14
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 15,
+      "VIT": 14,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 13
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 14,
+      "current": 14
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_espada_curta_nadja",
+        "name": "Espada curta",
+        "qty": 1,
+        "weight_kg": 1.0,
+        "value_copper": 200,
+        "tags": [
+          "arma",
+          "espada"
+        ]
+      }
+    ],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 600
+  },
+  "location": "loc_guilda_wishiru",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "C",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

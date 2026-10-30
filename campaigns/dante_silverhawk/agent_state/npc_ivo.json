@@ -10,18 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Servir a Clara no Monte",
-    "Esperar a resposta do castelão"
+    "Esperar a resposta do castelão",
+    "Não dizer a Clara o que escreve ao castelão"
   ],
-  "mood": "discreto",
+  "mood": "cauteloso",
   "next_initiative": {
-    "day": 162048
+    "day": 162051
   },
   "last_decision": {
-    "turn": "T000253",
-    "decision": "manda pelo primeiro mensageiro do Monte, ao meio-dia, a carta lacrada ao castelão",
+    "turn": "T000263",
+    "decision": "Desconversa diante de Clara com a cortesia de sempre e não diz nada do que escreve ao castelão",
     "uses_knowledge": [
-      "K1837"
+      "K1976",
+      "K1833"
     ]
   },
   "reflections": [
@@ -43,6 +44,6 @@
   ],
   "last_appearance_turn": "T000253",
   "static_decisions": 0,
-  "wants_checked": 162047,
+  "wants_checked": 162049,
   "trajectory": "criado que serve Clara e mede o herdeiro para outro senhor; com Dante, cortesia sem lealdade"
 }

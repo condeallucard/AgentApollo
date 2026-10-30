@@ -2603,6 +2603,47 @@
         "day": 162049,
         "turn": "T000262"
       }
+    },
+    {
+      "belief": "Na Estalagem da Porta do Sul, ao meio-dia do dia 50, Otto paga quatro quartos com jantar pela casa; Bastien sobe sem tirar o capuz",
+      "about": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000368",
+      "confidence": "high",
+      "id": "K1966",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000263"
+      }
+    },
+    {
+      "belief": "No salão da Guilda de Wishiru, Nadja, mulher-cão rank C, fareja Dante, vem sorrindo e estende a mão para o braço dele como cumprimento da Floresta; Mila segura o pulso dela no ar; Nadja ri sem se ofender e explica que na Floresta se toca para dizer bom-dia; Brokk resmunga que avisou; na fila do balcão a atendente Liesl chama o próximo",
+      "about": [
+        "npc_nadja",
+        "npc_mila",
+        "npc_brokk"
+      ],
+      "source": "witnessed",
+      "event": "E000369",
+      "confidence": "high",
+      "id": "K1969",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000263"
+      }
     }
   ]
 }

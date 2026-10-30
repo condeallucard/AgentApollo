@@ -85,10 +85,10 @@
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
-        "progress": 5,
+        "progress": 2,
         "marcos": 0,
         "pendentes": 0,
-        "hours_at": 100
+        "hours_at": 120
       },
       "routine": 3,
       "routine_day": 162048
@@ -98,10 +98,10 @@
       "target_rank": "santo",
       "tutor": "pc_dante",
       "clock": {
-        "progress": 42,
-        "marcos": 0,
-        "pendentes": 0,
-        "hours_at": 96
+        "progress": 0,
+        "marcos": 1,
+        "pendentes": 1,
+        "hours_at": 116
       },
       "routine": 3,
       "routine_day": 162048
@@ -152,7 +152,7 @@
   "money": {
     "copper": 600
   },
-  "location": "loc_wishiru_cidade",
+  "location": "loc_guilda_wishiru",
   "conditions": [],
   "injuries": [],
   "titles": [],

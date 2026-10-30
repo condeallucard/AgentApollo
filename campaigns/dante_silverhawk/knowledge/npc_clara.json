@@ -2787,6 +2787,26 @@
         "day": 162047,
         "turn": "T000253"
       }
+    },
+    {
+      "belief": "No Monte Goldhart, no dia 50, Clara pergunta a Mestre Ivo o que ele escreve ao castelão dos Eurus; Ivo desconversa com a cortesia de sempre e não diz nada; Clara sai da sala sabendo que ele esconde alguma coisa dela",
+      "about": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000366",
+      "confidence": "high",
+      "id": "K1960",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000263"
+      }
     }
   ]
 }

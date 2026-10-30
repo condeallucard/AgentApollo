@@ -1,0 +1,11 @@
+{
+  "from": "npc_brokk",
+  "edges": [
+    {
+      "to": "npc_nadja",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "Que ela pare de abraçar desconhecido em cidade de humano"
+    }
+  ]
+}

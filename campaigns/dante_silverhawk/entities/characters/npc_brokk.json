@@ -1,0 +1,96 @@
+{
+  "id": "npc_brokk",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Brokk",
+    "race": "race_anao",
+    "sex": "m",
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Anão de barba ruiva trançada até o cinto, braços grossos, machado de duas mãos encostado no banco, cota de malha remendada",
+    "personality": "Resmungão, leal, avarento com palavras e com cobre",
+    "voice": "Resmunga em frases de três palavras; diz ’hm’ quando concorda",
+    "background": "Aventureiro rank C das montanhas do Norte, dupla de Nadja há quatro anos; cuida do dinheiro dos dois",
+    "wants": "Que Nadja pare de abraçar desconhecido em cidade de humano",
+    "wound": "Perdeu a forja do pai para dívida",
+    "unique": "Conta as moedas duas vezes, sempre de costas para a porta",
+    "topics": [
+      "dinheiro",
+      "forja",
+      "as montanhas"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 400,
+      "season": "outono",
+      "day": 21
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 16,
+      "AGI": 10,
+      "VIT": 16,
+      "INT": 10,
+      "CON": 12,
+      "CAR": 8
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 16,
+      "current": 16
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_machado_brokk",
+        "name": "Machado de duas mãos",
+        "qty": 1,
+        "weight_kg": 3.0,
+        "value_copper": 300,
+        "tags": [
+          "arma",
+          "machado"
+        ]
+      }
+    ],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 900
+  },
+  "location": "loc_guilda_wishiru",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "C",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

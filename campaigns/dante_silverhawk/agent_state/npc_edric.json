@@ -60,13 +60,14 @@
   ],
   "mood": "orgulhoso, em paz",
   "next_initiative": {
-    "day": 162048
+    "day": 162051
   },
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Brinda à casa na mesa grande; aprova a ida de Dante a Wishiru pela Guilda, porque balcão na estrada faz o feudo crescer sem a prata dos outros; manda levar quem quiser e pergunta quando",
+    "turn": "T000263",
+    "decision": "Escreve a Otto que a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão da Guilda; a carta segue pelo correio",
     "uses_knowledge": [
-      "K1928"
+      "K1928",
+      "K1706"
     ]
   },
   "reflections": [
@@ -100,6 +101,6 @@
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
   "last_appearance_turn": "T000260",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0,
-  "wants_checked": 162047
+  "static_decisions": 1,
+  "wants_checked": 162049
 }

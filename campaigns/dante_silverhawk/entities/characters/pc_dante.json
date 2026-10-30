@@ -585,10 +585,10 @@
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
-        "progress": 120,
+        "progress": 162,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 116
+        "hours_at": 136
       },
       "routine": 3,
       "routine_day": 162048
@@ -611,10 +611,10 @@
       "target_rank": "rei",
       "tutor": null,
       "clock": {
-        "progress": 52,
+        "progress": 56,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 97
+        "hours_at": 117
       },
       "routine": 3,
       "routine_day": 162048
@@ -624,10 +624,10 @@
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
-        "progress": 64,
+        "progress": 104,
         "marcos": 1,
         "pendentes": 0,
-        "hours_at": 97
+        "hours_at": 117
       },
       "routine": 3,
       "routine_day": 162048
@@ -683,7 +683,7 @@
   "money": {
     "copper": 5062
   },
-  "location": "loc_wishiru_cidade",
+  "location": "loc_guilda_wishiru",
   "conditions": [],
   "injuries": [],
   "titles": [],
