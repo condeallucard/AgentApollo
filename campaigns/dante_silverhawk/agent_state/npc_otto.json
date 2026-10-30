@@ -22,24 +22,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Entregar a ordem ao visconde até a noite do quarto dia",
+    "Pôr o telhado na Guilda de Vila Alva",
     "Servir o Rei"
   ],
-  "mood": "divertido, responsável",
+  "mood": "de mangas arregaçadas",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000266",
-    "decision": "Lê a carta de Edric, passa a Bastien, guia a volta ao Solar",
+    "turn": "T000272",
+    "decision": "Toca a obra da Guilda com o mestre de obras e mostra o terreno a Dante",
     "uses_knowledge": [
-      "K2053",
-      "K2051"
+      "K2096"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000266",
+  "last_appearance_turn": "T000272",
   "static_decisions": 0,
-  "wants_checked": 162049
+  "wants_checked": 162054
 }

@@ -55,18 +55,19 @@
     "current_step": 4
   },
   "intentions": [
-    "Fazer crescer o feudo da Coroa sem a prata dos Goldhart",
-    "Saber quando o filho parte"
+    "Saber quando o filho parte",
+    "Ver o telhado da Guilda antes do fim da estação"
   ],
-  "mood": "orgulhoso, em paz",
+  "mood": "orgulhoso, medindo",
   "next_initiative": {
     "day": 162057
   },
   "last_decision": {
-    "turn": "T000271",
-    "decision": "Fora de cena, cuida da ponte e do feudo e não procura saber do filho mais do que Dante lhe contou",
+    "turn": "T000272",
+    "decision": "Aceita os termos de Halvar e põe a obra da Guilda em pé no dia seguinte; ouve que o filho vai ao Norte atrás do B e pergunta quando",
     "uses_knowledge": [
-      "K1226"
+      "K1226",
+      "K2097"
     ]
   },
   "reflections": [
@@ -98,8 +99,8 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000260",
+  "last_appearance_turn": "T000272",
   "last_blessing_turn": "T000102",
-  "static_decisions": 2,
-  "wants_checked": 162053
+  "static_decisions": 0,
+  "wants_checked": 162054
 }

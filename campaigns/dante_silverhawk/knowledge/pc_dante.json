@@ -8837,7 +8837,7 @@
       }
     },
     {
-      "belief": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente numa estrada vigiada pelos lanceiros dos Eurus",
+      "belief": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente",
       "about": [
         "pc_dante",
         "npc_mila"
@@ -8897,6 +8897,30 @@
       "learned": {
         "day": 162053,
         "turn": "T000271"
+      }
+    },
+    {
+      "belief": "Na tarde do dia 55, Dante e Mila chegam de Wishiru como C: na ponte, Leon conta o pedágio com o filho do antigo cobrador; Otto mostra a Dante o terreno da Guilda marcado; no pátio do Solar, Edric vê as placas C, Bastien mostra o tesouro (119554 cobres, a prata dos Eurus ainda não chegou) e Dante diz ao pai que vai para o Norte, depois, atrás do rank B; Edric pergunta quando",
+      "about": [
+        "pc_dante",
+        "npc_mila",
+        "npc_edric",
+        "npc_bastien",
+        "npc_otto",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000395",
+      "confidence": "high",
+      "id": "K2109",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000272"
       }
     }
   ]

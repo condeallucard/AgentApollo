@@ -290,6 +290,32 @@
       "delivered": [
         "loc_monte_goldhart"
       ]
+    },
+    {
+      "id": "R0010",
+      "about_event": "E000390",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "O herdeiro Silverhawk, o do casaco, e a guarda dele subiram de F a C na Guilda de Wishiru em quatro dias",
+      "accurate": true,
+      "origin": "loc_wishiru",
+      "started_day": 162054,
+      "reach": [
+        {
+          "to": "loc_wishiru",
+          "day": 162084
+        },
+        {
+          "to": "loc_asura",
+          "day": 162144
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162419
+        }
+      ],
+      "delivered": []
     }
   ]
 }

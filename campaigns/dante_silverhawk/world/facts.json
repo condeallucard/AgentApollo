@@ -2137,6 +2137,19 @@
         "day": 162050,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0124",
+      "statement": "Três dias depois da ordem de Dante chegar, já há obra começada no terreno do prédio da Guilda em Vila Alva? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000272",
+        "day": 162054,
+        "by": "oracle"
+      }
     }
   ]
 }

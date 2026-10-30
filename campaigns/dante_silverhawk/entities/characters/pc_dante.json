@@ -581,7 +581,7 @@
   },
   "training": {
     "espada": {
-      "hours": 149.75,
+      "hours": 152.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -591,10 +591,10 @@
         "hours_at": 136
       },
       "routine": 3,
-      "routine_day": 162052
+      "routine_day": 162053
     },
     "terra": {
-      "hours": 141.75,
+      "hours": 144.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -604,10 +604,10 @@
         "hours_at": 135
       },
       "routine": 3,
-      "routine_day": 162052
+      "routine_day": 162053
     },
     "vento": {
-      "hours": 130.0,
+      "hours": 133.0,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
@@ -617,10 +617,10 @@
         "hours_at": 117
       },
       "routine": 3,
-      "routine_day": 162052
+      "routine_day": 162053
     },
     "barreira": {
-      "hours": 130.0,
+      "hours": 133.0,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -630,7 +630,7 @@
         "hours_at": 117
       },
       "routine": 3,
-      "routine_day": 162052
+      "routine_day": 162053
     }
   },
   "inventory": {
@@ -683,7 +683,7 @@
   "money": {
     "copper": 4908
   },
-  "location": "loc_guilda_wishiru",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],

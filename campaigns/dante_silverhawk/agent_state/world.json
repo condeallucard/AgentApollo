@@ -1,7 +1,7 @@
 {
   "last_tick": {
-    "day": 162053,
-    "minute": 480
+    "day": 162054,
+    "minute": 840
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -434,7 +434,7 @@
       "id": "SCH0027",
       "day": 162053,
       "description": "Otto e Bastien chegam ao Solar com os termos da Guilda da Vila Alva e a ordem de Dante para Edric",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_solar_silverhawk",
@@ -445,13 +445,14 @@
         "importance": 3
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000394"
     }
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 20,
-    "violence": 2,
-    "tragedy": 3
+    "slavery": 21,
+    "violence": 3,
+    "tragedy": 4
   }
 }

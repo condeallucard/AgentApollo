@@ -422,7 +422,7 @@
     },
     {
       "type": "quest",
-      "summary": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente numa estrada vigiada pelos lanceiros dos Eurus",
+      "summary": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente",
       "witnesses": [],
       "actors": [
         "pc_dante",
@@ -450,7 +450,7 @@
   "menu": null,
   "mentions": [],
   "content_flags": [],
-  "narrative": "---\n\n*Guilda de Aventureiros de Wishiru · dia 53 · primeira hora*\n\nLiesl recebe o papel do templo assinado e o saco de rabos de rato do taverneiro, que veio junto, de má vontade, para confirmar. Conta os rabos. Não comenta o número.\n\n— Placas.\n\nDesta vez ela não grava nada na hora. Olha para o quadro de D, olha para o papel da escolta de lã, que ainda está lá, e de novo para os dois.\n\n— O mercador do Sul quer sair antes do sol esquentar. Escolta de D não aceita E. — Pega o estilete. — Então vocês não são mais E.\n\n`⚙️ Promoção acelerada E → D de Dante e Mila, decisão de Liesl pelos 2 pedidos de E concluídos sem falha (rules/guild.json#promotion.fast_track)`\n\n---\n\n*Estrada das aldeias de tecelões · dia 53*\n\nA carroça de lã range a cada buraco. O mercador vai na boleia, de chapéu de abas largas, e passa a primeira légua olhando para trás, para os dois que andam ao lado das rodas, como quem conta quanto pagou.\n\nNa segunda légua para de olhar.\n\nA estrada é larga e vigiada. Passa uma patrulha de lanceiros com o brasão dos Eurus no peito, que cumprimenta o mercador pelo nome. Passam pastores. Nada sai do mato. Mila anda do lado do sol, com a mão no punho da espada durante a primeira hora e, depois, só com o polegar nele.\n\nNas aldeias, as tecelãs descarregam a lã em menos tempo do que a carroça levou para parar. Na volta, a carroça vazia anda mais depressa e o mercador assobia.\n\nNa porta da Guilda, ele paga Liesl, e Liesl paga Dante.\n\n`⚙️ Pedido D concluído: escolta da carroça de lã (17 cobres, já rolados no T000268; sem resistência: o 🔮 do dia 53 deu NÃO a salteadores e bichos) · Dante 4951 → 4968 cobres · Estalagem com jantar, noite do dia 53: 2 quartos = 60 cobres da bolsa de Dante → 4908`\n\n`🎲 Semana do relógio (CD 10): Dante terra 1d20+13 = [5] → 18 · no Solar: Hugo barreira 1d20+0 = [17] → 17 (rules/progression.json#training_clock)`",
+  "narrative": "---\n\n*Guilda de Aventureiros de Wishiru · dia 53 · primeira hora*\n\nLiesl recebe o papel do templo assinado e o saco de rabos de rato do taverneiro, que veio junto, de má vontade, para confirmar. Conta os rabos. Não comenta o número.\n\n— Placas.\n\nDesta vez ela não grava nada na hora. Olha para o quadro de D, olha para o papel da escolta de lã, que ainda está lá, e de novo para os dois.\n\n— O mercador do Sul quer sair antes do sol esquentar. Escolta de D não aceita E. — Pega o estilete. — Então vocês não são mais E.\n\n`⚙️ Promoção acelerada E → D de Dante e Mila, decisão de Liesl pelos 2 pedidos de E concluídos sem falha (rules/guild.json#promotion.fast_track)`\n\n---\n\n*Estrada das aldeias de tecelões · dia 53*\n\nA carroça de lã range a cada buraco. O mercador vai na boleia, de chapéu de abas largas, e passa a primeira légua olhando para trás, para os dois que andam ao lado das rodas, como quem conta quanto pagou.\n\nNa segunda légua para de olhar.\n\nA estrada é larga, de carroça e de pastor. Passam pastores. Nada sai do mato. Mila anda do lado do sol, com a mão no punho da espada durante a primeira hora e, depois, só com o polegar nele.\n\nNas aldeias, as tecelãs descarregam a lã em menos tempo do que a carroça levou para parar. Na volta, a carroça vazia anda mais depressa e o mercador assobia.\n\nNa porta da Guilda, ele paga Liesl, e Liesl paga Dante.\n\n`⚙️ Pedido D concluído: escolta da carroça de lã (17 cobres, já rolados no T000268; sem resistência: o 🔮 do dia 53 deu NÃO a salteadores e bichos) · Dante 4951 → 4968 cobres · Estalagem com jantar, noite do dia 53: 2 quartos = 60 cobres da bolsa de Dante → 4908`\n\n`🎲 Semana do relógio (CD 10): Dante terra 1d20+13 = [5] → 18 · no Solar: Hugo barreira 1d20+0 = [17] → 17 (rules/progression.json#training_clock)`",
   "world_tick": {
     "from_day": 162051,
     "to_day": 162052,
@@ -490,5 +490,12 @@
     "memory": []
   },
   "applied_at": "2026-10-30T16:13:21+00:00",
-  "seal": "018e600787f661605ede6bba5996a7c5c6bd8883a70efd921dd24a8950ce580a"
+  "seal": "e5c946a871bef058432191a2f434f9442454cdafcc452582b4851f38063e4483",
+  "resealed": [
+    {
+      "at": "2026-10-30T16:41:16+00:00",
+      "reason": "retcon aprovado (t336): tira os lanceiros dos Eurus da estrada da escolta; o feudo é da Coroa",
+      "seal_was": "018e600787f661605ede6bba5996a7c5c6bd8883a70efd921dd24a8950ce580a"
+    }
+  ]
 }

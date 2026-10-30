@@ -14,13 +14,13 @@
   ],
   "mood": "inquieta, contida",
   "next_initiative": {
-    "day": 162050
+    "day": 162056
   },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Vê da janela, com uma vela, o filho partir pela estrada do Sul e não desce",
+    "turn": "T000272",
+    "decision": "Para no degrau e olha primeiro para onde Aden está, depois para o filho",
     "uses_knowledge": [
-      "K1914"
+      "K1943"
     ]
   },
   "reflections": [
@@ -34,7 +34,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000261",
+  "last_appearance_turn": "T000272",
   "static_decisions": 0,
-  "wants_checked": 162048
+  "wants_checked": 162054
 }

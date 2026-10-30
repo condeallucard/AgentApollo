@@ -10,17 +10,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ter as contas da ponte prontas à tarde"
+    "Fechar as contas da ponte de cada dia"
   ],
-  "mood": "curioso",
+  "mood": "curioso, aliviado",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000254",
-    "decision": "separa no livro da portagem as contas da ponte para a tarde, como Edric mandou",
+    "turn": "T000272",
+    "decision": "Conta o pedágio da ponte com o menino do livro e mostra a Dante que está tudo escrito até ontem",
     "uses_knowledge": [
-      "K1848"
+      "K1916"
     ]
   },
   "reflections": [
@@ -42,8 +42,8 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000260",
+  "last_appearance_turn": "T000272",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
-  "wants_checked": 162047
+  "wants_checked": 162054
 }

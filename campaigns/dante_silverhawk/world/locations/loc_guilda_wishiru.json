@@ -6,5 +6,11 @@
   "parent": "loc_wishiru_cidade",
   "fauna_band": null,
   "state": "Casa larga de pedra e viga na rua dos mercados, perto da porta do Sul: salão de mesas com cheiro de cerveja e couro, quadro de pedidos na parede do fundo, balcão comprido com três atendentes",
-  "changes": []
+  "changes": [],
+  "routes": [
+    {
+      "to": "loc_solar_silverhawk",
+      "days": 3
+    }
+  ]
 }

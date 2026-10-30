@@ -7728,7 +7728,7 @@
     },
     {
       "type": "quest",
-      "summary": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente numa estrada vigiada pelos lanceiros dos Eurus",
+      "summary": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente",
       "witnesses": [],
       "actors": [
         "pc_dante",
@@ -7836,6 +7836,61 @@
       "cause": null,
       "creature_rank": null,
       "location": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Na noite do dia 54, no Solar, Edric lê a ordem de Dante e os termos de Halvar trazidos por Otto e Bastien, diz que o rapaz foi mais longe que ele e manda buscar o mestre de obras; no dia 55 o terreno da Guilda em Vila Alva está marcado em estacas e corda e a pedra começa a chegar",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 3,
+      "offscreen": true,
+      "fulfills": "SCH0027",
+      "id": "E000394",
+      "turn": "T000272",
+      "day": 162054,
+      "minute": 840,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na tarde do dia 55, Dante e Mila chegam de Wishiru como C: na ponte, Leon conta o pedágio com o filho do antigo cobrador; Otto mostra a Dante o terreno da Guilda marcado; no pátio do Solar, Edric vê as placas C, Bastien mostra o tesouro (119554 cobres, a prata dos Eurus ainda não chegou) e Dante diz ao pai que vai para o Norte, depois, atrás do rank B; Edric pergunta quando",
+      "witnesses": [
+        "npc_hugo",
+        "npc_bram",
+        "npc_ilse",
+        "npc_isolde",
+        "npc_wilm",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila",
+        "npc_edric",
+        "npc_bastien",
+        "npc_otto",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000395",
+      "turn": "T000272",
+      "day": 162054,
+      "minute": 840,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
       "domain": null
     }
   ]

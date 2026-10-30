@@ -11,17 +11,18 @@
   "plan": null,
   "intentions": [
     "Acompanhar o filho",
-    "Ver o filho escolher a própria gente"
+    "Ver o filho escolher a própria gente",
+    "Ver o que o filho responde ao pai"
   ],
-  "mood": "atento, quieto",
+  "mood": "quieto, olhando a casa",
   "next_initiative": {
     "day": 162053
   },
   "last_decision": {
-    "turn": "T000266",
-    "decision": "Fica com o filho em Wishiru",
+    "turn": "T000272",
+    "decision": "Senta na borda do poço no acampamento e fica no pátio do Solar, calado",
     "uses_knowledge": [
-      "K0016"
+      "K2065"
     ]
   },
   "reflections": [
@@ -42,8 +43,8 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000269",
+  "last_appearance_turn": "T000272",
   "last_blessing_turn": "T000267",
-  "static_decisions": 2,
-  "wants_checked": 162049
+  "static_decisions": 0,
+  "wants_checked": 162054
 }

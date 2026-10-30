@@ -16,15 +16,15 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar Bram ao Rei no meio da tarde"
+    "Levar Bram ao Rei quando ele puder"
   ],
   "mood": "desajeitado, orgulhoso",
   "next_initiative": {
-    "day": 162049
+    "day": 162058
   },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Hesita ao ver os cavalos, depois aceita ficar: o irmão do Rei guarda a casa do Rei",
+    "turn": "T000272",
+    "decision": "Traz Bram para perto e avisa que o rapaz tem uma coisa para mostrar ao Rei quando ele puder",
     "uses_knowledge": [
       "K1948"
     ]
@@ -48,9 +48,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000261",
+  "last_appearance_turn": "T000272",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 2,
-  "wants_checked": 162048
+  "static_decisions": 0,
+  "wants_checked": 162054
 }

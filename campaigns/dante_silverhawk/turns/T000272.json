@@ -1,0 +1,556 @@
+{
+  "turn": "T000272",
+  "session": "S0005",
+  "base_revision": 267,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162053,
+    "minute": 480
+  },
+  "player_input": "Voltar pro Solar, ver como a vila Alva melhorou e também dizer que vou para o Norte depois atrás do Rank B. E como está o andamento da Guilda e de tudo.",
+  "intent": {
+    "type": "travel.journey",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Três dias depois da ordem de Dante chegar, já há obra começada no terreno do prédio da Guilda em Vila Alva?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Edric quer crescer o feudo (G3) e já tinha oferecido um cômodo, mas o tesouro está baixo (60 ouros) e a ordem chegou só na noite do dia 54",
+      "roll": 25,
+      "answer": "SIM",
+      "log_id": "D000137"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Aceita os termos de Halvar e põe a obra da Guilda em pé no dia seguinte; ouve que o filho vai ao Norte atrás do B e pergunta quando",
+      "uses_knowledge": [
+        "K1226",
+        "K2097"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, medindo",
+        "intentions": [
+          "Saber quando o filho parte",
+          "Ver o telhado da Guilda antes do fim da estação"
+        ]
+      }
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Toca a obra da Guilda com o mestre de obras e mostra o terreno a Dante",
+      "uses_knowledge": [
+        "K2096"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de mangas arregaçadas",
+        "intentions": [
+          "Pôr o telhado na Guilda de Vila Alva",
+          "Servir o Rei"
+        ]
+      }
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Conta o pedágio da ponte com o menino do livro e mostra a Dante que está tudo escrito até ontem",
+      "uses_knowledge": [
+        "K1916"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso, aliviado",
+        "intentions": [
+          "Fechar as contas da ponte de cada dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Mostra a Edric e Dante o tesouro do feudo e diz o que a obra custa, sem ainda saber o salário do mestre",
+      "uses_knowledge": [
+        "K2098"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado, com uma lista",
+        "intentions": [
+          "Saber o salário do mestre de obras até amanhã",
+          "Ficar sob o teto da casa de vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Traz Bram para perto e avisa que o rapaz tem uma coisa para mostrar ao Rei quando ele puder",
+      "uses_knowledge": [
+        "K1948"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desajeitado, orgulhoso",
+        "intentions": [
+          "Levar Bram ao Rei quando ele puder"
+        ]
+      }
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Para no degrau e olha primeiro para onde Aden está, depois para o filho",
+      "uses_knowledge": [
+        "K1943"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "inquieta, contida",
+        "intentions": [
+          "Esperar a volta do filho para a conversa que ficou"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Viaja meio corpo atrás de Dante, treina perto dele no acampamento, acha o terreno da Guilda pequeno",
+      "uses_knowledge": [
+        "K2085"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Senta na borda do poço no acampamento e fica no pátio do Solar, calado",
+      "uses_knowledge": [
+        "K2065"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quieto, olhando a casa",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver o filho escolher a própria gente",
+          "Ver o que o filho responde ao pai"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_guilda_wishiru.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_solar_silverhawk",
+          "days": 3
+        }
+      ]
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.routine_day",
+      "value": 162053,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.routine_day",
+      "value": 162053,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162053,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162053,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.routine_day",
+      "value": 162053,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162053,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162053,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162053,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162053,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162053,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162053,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162053,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Três dias depois da ordem de Dante chegar, já há obra começada no terreno do prédio da Guilda em Vila Alva? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O herdeiro Silverhawk, o do casaco, e a guarda dele subiram de F a C na Guilda de Wishiru em quatro dias",
+      "origin": "loc_wishiru",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "E000390"
+    }
+  ],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Na noite do dia 54, no Solar, Edric lê a ordem de Dante e os termos de Halvar trazidos por Otto e Bastien, diz que o rapaz foi mais longe que ele e manda buscar o mestre de obras; no dia 55 o terreno da Guilda em Vila Alva está marcado em estacas e corda e a pedra começa a chegar",
+      "witnesses": [],
+      "actors": [
+        "npc_edric",
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 3,
+      "offscreen": true,
+      "fulfills": "SCH0027"
+    },
+    {
+      "type": "social",
+      "summary": "Na tarde do dia 55, Dante e Mila chegam de Wishiru como C: na ponte, Leon conta o pedágio com o filho do antigo cobrador; Otto mostra a Dante o terreno da Guilda marcado; no pátio do Solar, Edric vê as placas C, Bastien mostra o tesouro (119554 cobres, a prata dos Eurus ainda não chegou) e Dante diz ao pai que vai para o Norte, depois, atrás do rank B; Edric pergunta quando",
+      "witnesses": [
+        "npc_hugo",
+        "npc_bram",
+        "npc_ilse",
+        "npc_isolde",
+        "npc_wilm",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila",
+        "npc_edric",
+        "npc_bastien",
+        "npc_otto",
+        "npc_leon"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1800
+  },
+  "scene": {
+    "location": "loc_solar_silverhawk",
+    "present": [
+      "pc_dante",
+      "npc_mila"
+    ],
+    "situation": "Tarde do dia 55, pátio do Solar: Dante e Mila voltaram C; a obra da Guilda começou; Bastien mostrou o tesouro; Dante disse a Edric que vai ao Norte atrás do B e Edric perguntou quando; Hugo quer mostrar Bram; Isolde espera"
+  },
+  "menu": {
+    "options": [
+      "Responder a Edric que parte quando o prédio da Guilda tiver telhado",
+      "Responder que parte logo, levando Mila, e deixa Otto cuidando da obra e do balcão",
+      "Perguntar a Edric o que a casa precisa dele antes de partir",
+      "Ir ver a obra da Guilda com Otto antes do jantar",
+      "Ir até Isolde, que ficou olhando para onde Aden está"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Estrada do Sul · dias 54 e 55 da primavera*\n\nSaem de Wishiru pela porta do Sul com o sol ainda baixo, dois cavalos e nenhuma carroça. Sem a coluna, a estrada encurta. Mila vai meio corpo atrás, à direita, e na primeira hora não diz nada; na segunda, comenta o trote do cavalo dela, que puxa para a esquerda, e xinga o animal em dialeto do Norte quando ele tenta morder o de Dante.\n\nÀ noite, acampam junto de um poço de pedra à beira dos campos de cevada. Dante treina longe do fogo: a espada que nasce da mão, a terra que sobe e assenta, o vento, a barreira. Mila treina perto, a espada curta cortando o escuro em linhas que voltam sempre ao mesmo lugar.\n\nAden está sentado na borda do poço, de olhos fechados, com as mangas vazias caídas no colo. Não diz nada a noite inteira.\n\n`⚙️ Wishiru → Solar no passo do PC, com Mila: 30 h de estrada (rules/travel.json; config.travel da campanha) · Rotina da ficha, 3 h por arte (rules/progression.json#training_clock.routine)`\n\n---\n\n*Vila Alva · dia 55 · começo da tarde*\n\nA estrada do Bosque Cinzento chega a Vila Alva pela ponte, e a primeira coisa que muda é o barulho.\n\nAntes de ver a ponte, Dante ouve martelo em pedra. Na beira da estrada velha, cinco homens de corrente no tornozelo assentam laje sobre a lama de inverno, um ao lado do outro, sem pressa e sem parar. Um soldado da casa vigia de cima de uma pedra, com a lança atravessada nos joelhos. Quando vê o casaco, levanta.\n\n— Senhor.\n\nOs cinco não levantam a cabeça. Um deles, o mais velho, bate a laje com o cabo do martelo para ver se assentou, e só então olha. Olha o casaco, olha Mila, e volta à pedra.\n\n`⚙️ Os cinco do bando refazem a estrada do Bosque Cinzento acorrentados, um ano, sob a guarda de Hugo (F0070)`\n\nNa ponte, a cabine da portagem tem tábua nova na janela. O filho do antigo cobrador dos Goldhart está lá dentro, de pé num banco, com um livro aberto e uma pena atrás da orelha, cobrando de um carroceiro de nabo. Ao lado dele, sentado num caixote, Leon conta moedas numa tábua riscada a carvão, em pilhas de dez.\n\nLeon vê Dante e levanta tão depressa que derruba uma pilha.\n\n— Herdeiro. — Se abaixa para catar as moedas. — Mais cedo do que Otto disse. Otto disse quatro dias.\n\nDante não responde, e Leon endireita as costas.\n\n— O menino escreve, eu conto. — Bate de leve no livro. — Está tudo aqui, dia por dia. Até ontem.\n\nO menino, de cima do banco, faz uma reverência torta sem largar a pena.\n\n---\n\nVila Alva, depois da ponte, está do jeito de sempre e não está. A rua do mercado tem as mesmas bancas, mas há duas carroças de fora parando na fonte, e uma delas é de lã. Uma mulher que enche o balde vê o casaco e cutuca a do lado.\n\n— O da estrela azul.\n\n— Voltou sozinho?\n\n— Com a moça da espada.\n\nUm homem das maçãs ergue uma do cesto e não a oferece: mostra. Mais adiante, um menino corre na frente do cavalo de Dante até a esquina, gritando para dentro de uma porta que o herdeiro chegou.\n\nE no fim da rua, num terreno baldio, há estacas de madeira cravadas em retângulo e uma corda esticada entre elas. Dois pedreiros da vila descarregam pedra de um carro de bois. Otto está no meio do retângulo, de mangas arregaçadas, discutindo com o mestre de obras onde fica a porta.\n\n`🔮 Três dias depois da ordem de Dante chegar, já há obra começada no terreno do prédio da Guilda em Vila Alva? (incerto, 50%: Edric quer crescer o feudo e já tinha oferecido um cômodo, mas o tesouro está baixo e a ordem chegou só na noite do dia 54) → d100 = 25 → SIM: o terreno foi marcado e a pedra começou a chegar`\n\nOtto vê o cavalo e larga o mestre de obras falando sozinho.\n\n— Meu senhor. — Vem andando pela corda como quem mede. — O visconde leu a ordem ontem à noite, leu os termos do Halvar e leu a carta dele mesmo, que já não valia. Disse \"o rapaz foi mais longe que eu\" e mandou buscar o mestre de obras antes de dormir. — Aponta as estacas. — Porta aqui, de frente para a rua. O resto o mestre de obras ainda está brigando comigo.\n\nMila olha o retângulo de corda com a cabeça inclinada.\n\n— Pequeno.\n\n— Para começar — diz Otto. — O Halvar falou em telhado. Telhado a gente faz.\n\n`⚙️ Guilda de Vila Alva: termos de Halvar entregues a Edric na noite do dia 54 (Otto e Bastien, agenda do mundo) · prédio da Guilda, de porta e chave da Guilda, sem aluguel (T000266) · obra começada no dia 55`\n\n---\n\n*Solar Silverhawk · dia 55 · tarde*\n\nNo pátio do Solar, Hugo está de pé ao lado de Bram, as mãos no ombro do rapaz, e larga o ombro quando os cavalos entram. Os dois vêm para perto, mas Hugo só diz \"depois, Rei, quando o senhor puder: o Bram tem uma coisa para mostrar\", e fica ali. Ilse, no banco de pedra, fecha o livro no dedo. Wilm corre para pegar as rédeas e não olha ninguém nos olhos.\n\nEdric desce a escada do salão devagar, como quem não quer parecer que veio depressa. Bastien vem atrás, com a bolsa dos papéis apertada contra a barriga, e uma folha nova na mão.\n\n— Voltou C — diz Edric. Não é pergunta. — O Otto me contou que você saiu F.\n\nEle olha a placa no cinto de Mila, depois a do filho.\n\n— Quatro dias.\n\nNa porta do salão, atrás de todos, Isolde para no último degrau. Não olha para Dante. Olha um pouco à esquerda dele, onde Aden está de pé, de olhos fechados e mangas soltas, e onde não há mais ninguém. Fica olhando para lá um tempo, quieta, e só então desce os olhos para o filho.\n\nBastien pigarreia.\n\n— Meu senhor, o livro. — Estende a folha. — Tesouro do feudo: cento e dezenove mil quinhentos e cinquenta e quatro cobres. Uns sessenta ouros. A prata dos Eurus ainda não chegou. A obra da Guilda come salário de dois pedreiros e um mestre. — Engole. — Eu ainda não sei quanto é o salário do mestre. Vou saber até amanhã.\n\n`⚙️ Tesouro de Vila Alva 119554 cobres, ≈ 60 ouros; a prata dos Eurus ainda não chegou (world/domains/dom_vila_alva.json) · fechamento da estação no dia 90 (engine domain: saldo previsto +226199 cobres)`\n\nDante diz ao pai que vai para o Norte, depois, atrás do rank B.\n\nEdric não responde de imediato. Olha para os cinco presos lá longe, que daqui não se veem, e para as estacas da obra, que daqui também não se veem, como se visse as duas coisas.\n\n— Quando?\n\n1. Responder a Edric que parte quando o prédio da Guilda tiver telhado\n2. Responder que parte logo, levando Mila, e deixa Otto cuidando da obra e do balcão\n3. Perguntar a Edric o que a casa precisa dele antes de partir\n4. Ir ver a obra da Guilda com Otto antes do jantar\n5. Ir até Isolde, que ficou olhando para onde Aden está\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162053,
+    "to_day": 162054,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa guarde o que ganhou em Wishiru e em Ars (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: avança o próprio plano: Que a conta da estrada de Vila Alva nunca chegue ao nome dele (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Bastien (npc_bastien), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_bastien) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Mestre Ansgar Rhein (npc_ansgar_rhein), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_ansgar_rhein) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13"
+    ],
+    "events": []
+  },
+  "revision_after": 268,
+  "clock_after": {
+    "absolute_day": 162054,
+    "minute": 840,
+    "label": "K450 Primavera 55, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000394",
+      "E000395"
+    ],
+    "knowledge": [
+      "K2100",
+      "K2101",
+      "K2102",
+      "K2103",
+      "K2104",
+      "K2105",
+      "K2106",
+      "K2107",
+      "K2108",
+      "K2109",
+      "K2110",
+      "K2111",
+      "K2112",
+      "K2113",
+      "K2114"
+    ],
+    "facts": [
+      "F0124"
+    ],
+    "rumors": [
+      "R0010"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T16:45:11+00:00",
+  "seal": "eb4aab98935ec64df083e92d74e933f32a2c5378c82911a3b09b8df51c5214ab"
+}

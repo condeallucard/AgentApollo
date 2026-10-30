@@ -1,15 +1,11 @@
 {
-  "location": "loc_guilda_wishiru",
-  "time_label": "manhã do dia 54",
+  "location": "loc_solar_silverhawk",
+  "time_label": "tarde do dia 55",
   "present": [
     "pc_dante",
-    "npc_mila",
-    "npc_aden",
-    "npc_liesl",
-    "npc_nadja",
-    "npc_brokk"
+    "npc_mila"
   ],
-  "situation": "Manhã do dia 54: Dante e Mila são C; Halvar disse que o B pede pedidos de C e avaliação; Otto e Bastien chegam ao Solar à noite",
+  "situation": "Tarde do dia 55, pátio do Solar: Dante e Mila voltaram C; a obra da Guilda começou; Bastien mostrou o tesouro; Dante disse a Edric que vai ao Norte atrás do B e Edric perguntou quando; Hugo quer mostrar Bram; Isolde espera",
   "recent": [
     "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda",
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
@@ -20,15 +16,15 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Ficar em Wishiru e olhar o quadro de C, rumo à avaliação de B",
-      "Voltar ao Solar, como Dante disse que voltaria daqui a uns dias",
-      "Perguntar a Halvar como é a avaliação de B e se ele a pede",
-      "Chamar Halvar para ver o terreno do prédio em Vila Alva agora",
-      "Falar com Nadja e Brokk sobre pedidos fora de Asura"
+      "Responder a Edric que parte quando o prédio da Guilda tiver telhado",
+      "Responder que parte logo, levando Mila, e deixa Otto cuidando da obra e do balcão",
+      "Perguntar a Edric o que a casa precisa dele antes de partir",
+      "Ir ver a obra da Guilda com Otto antes do jantar",
+      "Ir até Isolde, que ficou olhando para onde Aden está"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000271"
+    "served_turn": "T000272"
   },
   "pending_question": null,
-  "updated_turn": "T000271"
+  "updated_turn": "T000272"
 }
