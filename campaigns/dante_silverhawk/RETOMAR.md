@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** 
-- **Escrito em:** 2026-10-30 19:31 UTC
+- **Próximo passo:** Esperar a ação do Daniel no menu do T000279 (rua da capela, Mila com o galho de flor). fechar atrasado: fazer na próxima pausa.
+- **Escrito em:** 2026-10-30 19:34 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
