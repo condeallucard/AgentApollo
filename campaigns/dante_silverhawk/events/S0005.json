@@ -7522,6 +7522,101 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante paga da própria bolsa 2 quartos com jantar para a noite do dia 51",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "importance": 1,
+      "id": "E000380",
+      "turn": "T000267",
+      "day": 162050,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Guilda, Dante pergunta a Nadja e Brokk se com eles pega pedido mais alto; Nadja manda perguntar a Liesl; Liesl diz que a placa é de cada um, F pega até E com quem for, e recusa o que for de morrer; Nadja diz que vão os dois e a dupla os vê de volta",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_liesl",
+        "npc_brokk"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2,
+      "id": "E000381",
+      "turn": "T000267",
+      "day": 162050,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Liesl oferece a Dante e Mila três pedidos de F (farinha do moinho à padaria, 1 cobre; depósito da Guilda, nada; gato da mulher do curtidor, 1 cobre) e dois de E (carta lacrada ao templo, 3 cobres; ratos no porão da taverna da praça, 4 cobres, rabo como prova)",
+      "witnesses": [],
+      "actors": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2,
+      "id": "E000382",
+      "turn": "T000267",
+      "day": 162050,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Bênção pequena de Aden, sem pedido: Dante percebe que o papel dos ratos no porão da taverna é o mais velho da pilha, pregado e despregado três vezes, e ninguém o levou",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 1,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção: o pedido dos ratos é o mais velho da pilha e ninguém o quis"
+      },
+      "id": "E000383",
+      "turn": "T000267",
+      "day": 162050,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -1,0 +1,279 @@
+{
+  "turn": "T000267",
+  "session": "S0005",
+  "base_revision": 262,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162050,
+    "minute": 420
+  },
+  "player_input": "A partir de agora é com o dinheiro de DANTE, porque ele ficou com Mila, para fazer coisas da Guilda. Ou seja, são dois aventureiros. Buscar a Dupla a gente fica se a gente puder pegar missões mais elevadas com eles, para aumentar o nivel do cartão mais rápido. Se não puder, Mila e eu pegamos missões juntos.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "accept_rule: cada aventureiro pega até 1 rank acima do próprio; o grupo não sobe o limite (rules/guild.json). Sem resistência, sem teste. Liesl oferece pedidos de F e E (faixas de economy.json#quest_rewards).",
+  "npc_decisions": [
+    {
+      "npc": "npc_liesl",
+      "decision": "Responde a regra do cartão e empurra os pedidos de F e E da pilha para andar a fila",
+      "uses_knowledge": [
+        "K2067"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "ocupada",
+        "intentions": [
+          "Atender a fila",
+          "Ver o que os dois F trazem de volta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nadja",
+      "decision": "Manda perguntar a Liesl e, com a resposta, deixa os dois irem sozinhos, sem azedume",
+      "uses_knowledge": [
+        "K2068"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Lê o quadro, separa F e E e lembra a Dante qual conta e qual a Guilda lê",
+      "uses_knowledge": [
+        "K2069"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "i1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -60,
+      "reason": "Estalagem da Porta do Sul: 2 quartos com jantar, noite do dia 51, a 30 (economy.json estalagem_com_jantar); daqui em diante, bolsa de Dante (Daniel t328)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "vai da estalagem à Guilda na manhã do dia 51"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_guilda_wishiru",
+      "reason": "vai com Dante à Guilda"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_liesl",
+      "item": {
+        "belief": "Dante perguntou se andando com Nadja e Brokk pegaria pedido acima do cartão; ela disse que não",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "lies"
+    },
+    {
+      "holder": "npc_nadja",
+      "item": {
+        "belief": "Dante e Mila vão pegar pedidos os dois juntos; o cartão de cada um manda",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "nad"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "F pega até E com quem for; pedido de F conta para subir, o de E a Guilda lê",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_liesl"
+      },
+      "label": "mil"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O pedido E dos ratos no porão da taverna da praça é o mais velho da pilha de Liesl: pregado e despregado três vezes, ninguém levou",
+        "about": [],
+        "source": "magic",
+        "confidence": "high",
+        "via": "npc_aden"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Dante paga as despesas dele e de Mila em Wishiru da própria bolsa desde o dia 51 (Daniel t328)",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "dinheiro"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante paga da própria bolsa 2 quartos com jantar para a noite do dia 51",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "importance": 1
+    },
+    {
+      "type": "social",
+      "summary": "Na Guilda, Dante pergunta a Nadja e Brokk se com eles pega pedido mais alto; Nadja manda perguntar a Liesl; Liesl diz que a placa é de cada um, F pega até E com quem for, e recusa o que for de morrer; Nadja diz que vão os dois e a dupla os vê de volta",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_liesl",
+        "npc_brokk"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Liesl oferece a Dante e Mila três pedidos de F (farinha do moinho à padaria, 1 cobre; depósito da Guilda, nada; gato da mulher do curtidor, 1 cobre) e dois de E (carta lacrada ao templo, 3 cobres; ratos no porão da taverna da praça, 4 cobres, rabo como prova)",
+      "witnesses": [],
+      "actors": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2
+    },
+    {
+      "type": "discovery",
+      "summary": "Bênção pequena de Aden, sem pedido: Dante percebe que o papel dos ratos no porão da taverna é o mais velho da pilha, pregado e despregado três vezes, e ninguém o levou",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 1,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção: o pedido dos ratos é o mais velho da pilha e ninguém o quis"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "location": "loc_guilda_wishiru",
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden",
+      "npc_liesl",
+      "npc_nadja",
+      "npc_brokk"
+    ],
+    "situation": "Dia 51 de manhã, Guilda de Wishiru, diante do balcão. Liesl ofereceu 3 pedidos de F (farinha ao padeiro 1c, depósito da Guilda 0c, gato da mulher do curtidor 1c) e 2 de E (carta ao templo 3c, ratos no porão da taverna da praça 4c, rabos como prova). Dante e Mila (F) escolhem; Nadja e Brokk no banco."
+  },
+  "menu": {
+    "options": [
+      "Pegar os três de F juntos e fazer todos no dia, Dante e Mila",
+      "Pegar o de E dos ratos, os dois juntos, para a Guilda ler o relatório",
+      "Pegar um de F e o de E da carta: um para a conta, outro para a Guilda ler",
+      "Perguntar a Liesl quantos pedidos dá para pegar de uma vez com a mesma placa",
+      "\"Nadja. Quantos pedidos vocês levaram para sair do F?\" (antes de escolher)"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Wishiru, Estalagem da Porta do Sul · primavera de K450, dia 51 · manhã*\n\nAntes de sair, Dante para no balcão do estalajadeiro e abre a própria bolsa. É a primeira moeda dele que paga alguma coisa desde o Solar.\n\n`⚙️ 2 quartos com jantar para a noite do dia 51, a 30 cobres = 60 cobres da bolsa de Dante (rules/economy.json estalagem_com_jantar): 5062 → 5002`\n\nO estalajadeiro conta, morde uma, e acena sem tirar os olhos do casaco.\n\n---\n\n*Wishiru, Guilda de Aventureiros · dia 51 · manhã*\n\nDe manhã a Guilda é outra casa. Menos cerveja, mais barulho de bota: gente de pé diante do quadro, gente na fila do balcão com o cartão na mão, um rapaz cochilando sentado com a lança no colo. O cheiro de couro molhado continua.\n\nNo banco perto do quadro, no mesmo lugar de ontem, como se não tivessem ido embora, estão os dois. Brokk conta moedas. Nadja vê Dante antes de ele passar da porta: as orelhas viram primeiro, depois o rosto inteiro, que já vem sorrindo.\n\n— O F de casaco! — Ela se levanta. Olha para Mila, olha para a mão de Mila, e desta vez não estende a sua; só levanta as duas, aberta, como quem mostra que não tem nada. — E a F de espada. Bom dia, cidade de humano.\n\nBrokk não levanta os olhos.\n\n— Hm. Voltaram.\n\nDante vai direto ao que veio buscar. Pergunta aos dois se, andando junto com eles, dá para pegar pedido mais alto do que o cartão dele deixa, e subir mais rápido.\n\nNadja inclina a cabeça, as orelhas tortas.\n\n— Pergunta pra ela. — Aponta o queixo para o balcão. — Quem diz o que pode é a Liesl. A gente só faz.\n\nNo balcão, Liesl está no terceiro cartão da manhã. Ouve a pergunta inteira sem levantar os olhos, carimba, e só então responde.\n\n— Placa é de cada um. — Bate a ponta da pena na placa F que Dante deixou no balcão. — F pega até E. Abaixo, o que quiser. Pode vir com um rank S do lado, segurando sua mão: você assina por E, no máximo. — Molha a pena. — E se for coisa de morrer, eu recuso, com S ou sem S. Próximo.\n\n`⚙️ Aceite de pedido: cada aventureiro pega até 1 rank acima do próprio; abaixo, sempre; a recepcionista pode recusar o que for suicida (rules/guild.json#accept_rule) · nenhuma regra deixa o grupo subir o limite do cartão`\n\nNadja dá de ombros, sem nenhum azedume.\n\n— Viu? Com a gente ou sem a gente, é E. — Sorri de novo. — Então vão vocês dois. A gente vê vocês aqui de volta, contando.\n\n— Hm — diz Brokk. — De volta.\n\nMila já está diante do quadro. Lê com o dedo, devagar, papel por papel, e vai separando com a outra mão os de F e de E dos de cima, como separa o que presta numa banca de feira.\n\n`⚙️ Promoção F→E: 10 pedidos de F concluídos; pedido de E não entra nessa conta, mas é relatório que a Guilda lê, e ela pode promover antes por decisão própria, depois de pelo menos 1 pedido de F concluído (rules/guild.json#promotion, #fast_track) · Pagamento: F de pedra a 1 cobre, E de 1 a 5 cobres (rules/economy.json#quest_rewards)`\n\nLiesl, entre um \"próximo\" e outro, empurra para Dante três papéis de F e dois de E que já estavam na pilha dela, sem ele pedir. Lê os títulos depressa, em perguntas curtas, como faz com tudo:\n\n— F: saco de farinha do moinho até a padaria do lado de dentro do muro, um cobre. F: depósito dos fundos da Guilda, varrer e empilhar caixa, nada, só a conta. F: gato da mulher do curtidor, sumiu faz dois dias, um cobre. — Vira o quarto papel. — E: carta lacrada de um mercador para o templo, mão na mão, três cobres. E: ratos grandes no porão da taverna da praça, quatro cobres, e o taverneiro quer o rabo de cada um como prova. — Olha para Dante, depois para Mila. — Escolhe. Tem fila.\n\nNo banco da parede, Aden não abre os olhos. Mas, quando Liesl vira o papel dos ratos, Dante vê o que ela não disse: a borda está amarela, furada por três pregos diferentes, um em cima do outro. É o papel mais velho da pilha. Foi pregado, despregado e pregado de novo, e ninguém levou.\n\nMila encosta o ombro no dele e fala baixo, só para ele:\n\n— O de F conta. O de E a Guilda lê.\n\n1. Pegar os três de F juntos e fazer todos no dia, Dante e Mila\n2. Pegar o de E dos ratos, os dois juntos, para a Guilda ler o relatório\n3. Pegar um de F e o de E da carta: um para a conta, outro para a Guilda ler\n4. Perguntar a Liesl quantos pedidos dá para pegar de uma vez com a mesma placa\n5. \"Nadja. Quantos pedidos vocês levaram para sair do F?\" (antes de escolher)\n6. Outra ação (descreva)",
+  "revision_after": 263,
+  "clock_after": {
+    "absolute_day": 162050,
+    "minute": 480,
+    "label": "K450 Primavera 51, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000380",
+      "E000381",
+      "E000382",
+      "E000383"
+    ],
+    "knowledge": [
+      "K2054",
+      "K2055",
+      "K2056",
+      "K2057",
+      "K2058",
+      "K2059",
+      "K2060",
+      "K2061",
+      "K2062",
+      "K2063",
+      "K2064",
+      "K2065",
+      "K2066",
+      "K2067",
+      "K2068",
+      "K2069",
+      "K2070"
+    ],
+    "facts": [
+      "F0122"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T15:44:43+00:00",
+  "seal": "31a6bdf0027a9452e868bc7fae80b8ba55d2ba0ae67fa4846f34293335d96e16"
+}

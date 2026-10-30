@@ -141,6 +141,65 @@
         "day": 162049,
         "turn": "T000265"
       }
+    },
+    {
+      "belief": "Na Guilda, Dante pergunta a Nadja e Brokk se com eles pega pedido mais alto; Nadja manda perguntar a Liesl; Liesl diz que a placa é de cada um, F pega até E com quem for, e recusa o que for de morrer; Nadja diz que vão os dois e a dupla os vê de volta",
+      "about": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_liesl",
+        "npc_brokk"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K2060",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
+    },
+    {
+      "belief": "Liesl oferece a Dante e Mila três pedidos de F (farinha do moinho à padaria, 1 cobre; depósito da Guilda, nada; gato da mulher do curtidor, 1 cobre) e dois de E (carta lacrada ao templo, 3 cobres; ratos no porão da taverna da praça, 4 cobres, rabo como prova)",
+      "about": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K2062",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
+    },
+    {
+      "belief": "Dante perguntou se andando com Nadja e Brokk pegaria pedido acima do cartão; ela disse que não",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K2067",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
     }
   ]
 }

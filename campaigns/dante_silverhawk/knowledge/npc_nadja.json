@@ -122,6 +122,44 @@
         "day": 162050,
         "turn": "T000266"
       }
+    },
+    {
+      "belief": "Na Guilda, Dante pergunta a Nadja e Brokk se com eles pega pedido mais alto; Nadja manda perguntar a Liesl; Liesl diz que a placa é de cada um, F pega até E com quem for, e recusa o que for de morrer; Nadja diz que vão os dois e a dupla os vê de volta",
+      "about": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_liesl",
+        "npc_brokk"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K2059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
+    },
+    {
+      "belief": "Dante e Mila vão pegar pedidos os dois juntos; o cartão de cada um manda",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K2068",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
     }
   ]
 }

@@ -2118,6 +2118,48 @@
         "day": 162050,
         "turn": "T000266"
       }
+    },
+    {
+      "belief": "Na Guilda, Dante pergunta a Nadja e Brokk se com eles pega pedido mais alto; Nadja manda perguntar a Liesl; Liesl diz que a placa é de cada um, F pega até E com quem for, e recusa o que for de morrer; Nadja diz que vão os dois e a dupla os vê de volta",
+      "about": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_liesl",
+        "npc_brokk"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K2057",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
+    },
+    {
+      "belief": "Bênção pequena de Aden, sem pedido: Dante percebe que o papel dos ratos no porão da taverna é o mais velho da pilha, pregado e despregado três vezes, e ninguém o levou",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000383",
+      "confidence": "high",
+      "id": "K2065",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000267"
+      }
     }
   ]
 }

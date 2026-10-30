@@ -1,31 +1,34 @@
 {
-  "location": "loc_estalagem_porta_sul",
+  "location": "loc_guilda_wishiru",
   "time_label": "manhã do dia 51",
   "present": [
     "pc_dante",
     "npc_mila",
-    "npc_aden"
+    "npc_aden",
+    "npc_liesl",
+    "npc_nadja",
+    "npc_brokk"
   ],
-  "situation": "Dia 51 de manhã, pátio da Estalagem da Porta do Sul. Otto e Bastien acabam de partir para o Solar com os termos da Guilda da Vila Alva (prédio de porta e chave da Guilda, sem aluguel, instrutores; chegam dia 54 à noite). Dante fica em Wishiru com Mila e Aden, os dois rank F, para subir de rank.",
+  "situation": "Dia 51 de manhã, Guilda de Wishiru, diante do balcão. Liesl ofereceu 3 pedidos de F (farinha ao padeiro 1c, depósito da Guilda 0c, gato da mulher do curtidor 1c) e 2 de E (carta ao templo 3c, ratos no porão da taverna da praça 4c, rabos como prova). Dante e Mila (F) escolhem; Nadja e Brokk no banco.",
   "recent": [
-    "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide",
     "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção",
     "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda",
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
-    "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar"
+    "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
+    "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro"
   ],
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Ir à Guilda com Mila e pegar no quadro tudo de F que caiba no dia, um atrás do outro",
-      "\"Nadja. Brokk. Vocês são de que rank?\" (procurar a dupla no banco da Guilda)",
-      "Perguntar a Liesl qual pedido de F a Guilda mais demora para ver feito",
-      "Pagar os quartos por mais dias e conhecer Wishiru a pé com Mila antes de ir à Guilda",
-      "Mandar Mila ler o quadro enquanto Dante sobe para falar com Halvar sobre o prédio"
+      "Pegar os três de F juntos e fazer todos no dia, Dante e Mila",
+      "Pegar o de E dos ratos, os dois juntos, para a Guilda ler o relatório",
+      "Pegar um de F e o de E da carta: um para a conta, outro para a Guilda ler",
+      "Perguntar a Liesl quantos pedidos dá para pegar de uma vez com a mesma placa",
+      "\"Nadja. Quantos pedidos vocês levaram para sair do F?\" (antes de escolher)"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000266"
+    "served_turn": "T000267"
   },
   "pending_question": null,
-  "updated_turn": "T000266"
+  "updated_turn": "T000267"
 }

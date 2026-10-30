@@ -31,15 +31,15 @@
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000266",
-    "decision": "Também é F; escolhe ficar à direita dele em Wishiru",
+    "turn": "T000267",
+    "decision": "Lê o quadro, separa F e E e lembra a Dante qual conta e qual a Guilda lê",
     "uses_knowledge": [
-      "K2052"
+      "K2069"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000266",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000267",
+  "static_decisions": 1,
   "wants_checked": 162049
 }
