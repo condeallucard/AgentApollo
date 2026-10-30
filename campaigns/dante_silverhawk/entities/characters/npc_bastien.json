@@ -81,11 +81,11 @@
   },
   "training": {
     "barreira": {
-      "hours": 0,
+      "hours": 3,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "routine": 3,
-      "routine_day": 162048
+      "routine_day": 162049
     }
   },
   "inventory": {
@@ -95,7 +95,7 @@
   "money": {
     "copper": 0
   },
-  "location": "loc_guilda_wishiru",
+  "location": "loc_solar_silverhawk",
   "conditions": [
     "amarrado e encapuzado, preso na casa da guarda"
   ],

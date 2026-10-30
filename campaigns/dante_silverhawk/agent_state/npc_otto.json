@@ -22,22 +22,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Servir o Rei na estrada de Wishiru"
+    "Entregar a ordem ao visconde até a noite do quarto dia",
+    "Servir o Rei"
   ],
-  "mood": "aliviado",
+  "mood": "divertido, responsável",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000264",
-    "decision": "Fala pela casa no balcão e pergunta pelo mestre",
+    "turn": "T000266",
+    "decision": "Lê a carta de Edric, passa a Bastien, guia a volta ao Solar",
     "uses_knowledge": [
-      "K1969"
+      "K2053",
+      "K2051"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000265",
-  "static_decisions": 1,
+  "last_appearance_turn": "T000266",
+  "static_decisions": 0,
   "wants_checked": 162049
 }

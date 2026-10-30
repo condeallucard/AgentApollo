@@ -81,7 +81,7 @@
   },
   "training": {
     "barreira": {
-      "hours": 122,
+      "hours": 125,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
@@ -91,10 +91,10 @@
         "hours_at": 120
       },
       "routine": 3,
-      "routine_day": 162048
+      "routine_day": 162049
     },
     "espada": {
-      "hours": 117,
+      "hours": 120,
       "target_rank": "santo",
       "tutor": "pc_dante",
       "clock": {
@@ -104,7 +104,7 @@
         "hours_at": 116
       },
       "routine": 3,
-      "routine_day": 162048
+      "routine_day": 162049
     }
   },
   "inventory": {
@@ -152,7 +152,7 @@
   "money": {
     "copper": 600
   },
-  "location": "loc_guilda_wishiru",
+  "location": "loc_estalagem_porta_sul",
   "conditions": [],
   "injuries": [],
   "titles": [],

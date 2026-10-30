@@ -10,21 +10,23 @@
   ],
   "plan": null,
   "intentions": [
+    "Entregar os termos ao visconde",
     "Ficar sob o teto da casa de vez"
   ],
-  "mood": "nervoso, encapuzado",
+  "mood": "aliviado, com uma lista",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000264",
-    "decision": "Dá de dentro do capuz a data e o lacre da carta que escreveu",
+    "turn": "T000266",
+    "decision": "Escreve os termos sem aluguel e volta com Otto",
     "uses_knowledge": [
-      "K1954"
+      "K2050",
+      "K1619"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000265",
-  "static_decisions": 1,
+  "last_appearance_turn": "T000266",
+  "static_decisions": 0,
   "wants_checked": 162049
 }

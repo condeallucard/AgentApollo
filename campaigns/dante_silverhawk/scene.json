@@ -1,37 +1,31 @@
 {
-  "location": "loc_guilda_wishiru",
-  "time_label": "tarde do dia 50",
+  "location": "loc_estalagem_porta_sul",
+  "time_label": "manhã do dia 51",
   "present": [
     "pc_dante",
     "npc_mila",
-    "npc_otto",
-    "npc_bastien",
-    "npc_aden",
-    "npc_liesl",
-    "npc_nadja",
-    "npc_brokk",
-    "npc_halvar"
+    "npc_aden"
   ],
-  "situation": "Dia 50, começo da tarde: no salão da Guilda de Wishiru, ao pé da escada, Mestre Halvar, mestre da filial, pôs os termos do balcão em Vila Alva (escrevente pago pela Guilda, teto e mesa da casa, uma estação de prova) e espera Dante dizer de quem é a Estrada do Sul hoje; Nadja e Brokk de volta ao banco; Liesl atende a fila",
+  "situation": "Dia 51 de manhã, pátio da Estalagem da Porta do Sul. Otto e Bastien acabam de partir para o Solar com os termos da Guilda da Vila Alva (prédio de porta e chave da Guilda, sem aluguel, instrutores; chegam dia 54 à noite). Dante fica em Wishiru com Mila e Aden, os dois rank F, para subir de rank.",
   "recent": [
-    "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart",
     "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide",
     "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção",
     "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda",
-    "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro"
+    "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
+    "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar"
   ],
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Ir ao quadro de pedidos com Mila e ler o que tem de F e de E",
-      "\"Otto. Escreva ao meu pai hoje: a casa ergue em Vila Alva o prédio da Guilda.\"",
-      "Mandar Otto e Bastien acertarem com Liesl o tamanho do prédio e o que o escrevente precisa, enquanto Dante olha o salão",
-      "\"Nadja. Quanto tempo vocês levaram para sair do F?\"",
-      "Voltar à Estalagem da Porta do Sul com o grupo e encerrar o dia"
+      "Ir à Guilda com Mila e pegar no quadro tudo de F que caiba no dia, um atrás do outro",
+      "\"Nadja. Brokk. Vocês são de que rank?\" (procurar a dupla no banco da Guilda)",
+      "Perguntar a Liesl qual pedido de F a Guilda mais demora para ver feito",
+      "Pagar os quartos por mais dias e conhecer Wishiru a pé com Mila antes de ir à Guilda",
+      "Mandar Mila ler o quadro enquanto Dante sobe para falar com Halvar sobre o prédio"
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000265"
+    "served_turn": "T000266"
   },
   "pending_question": null,
-  "updated_turn": "T000265"
+  "updated_turn": "T000266"
 }

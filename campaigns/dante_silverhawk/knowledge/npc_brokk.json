@@ -84,6 +84,28 @@
         "day": 162049,
         "turn": "T000265"
       }
+    },
+    {
+      "belief": "Na Guilda, Dante manda Bastien voltar com Otto e Mila ao Solar e fica em Wishiru para ter um rank decente (o pai riria de um F); Mila diz que também é F e fica; Dante manda levar o contrato: prédio da Guilda e autonomia, o dinheiro da Guilda é do sustento dela; quer a maior e melhor Guilda do Reino, a que mais ajuda os novos, com instrutores: Guilda da Vila Alva; emitam a ordem; volta em uns dias",
+      "about": [
+        "pc_dante",
+        "npc_bastien",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000376",
+      "confidence": "high",
+      "id": "K2033",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
     }
   ]
 }

@@ -492,3 +492,9 @@ Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado for
 ### 2026-10-30 · dante_silverhawk T000263–T000264
 - [Design] T000263 rolou oráculo e 2d6 para saber se havia outra raça no salão da Guilda. Daniel (t324): não existe no projeto rolar para isso; a geografia e o projeto já cobrem os povos, que devem aparecer de forma natural. Recomendação: deixar explícito em `gm/dice_and_oracle.md` (ou `rules/races.json`) que presença de povos comuns na região não vai ao oráculo. Gravado no DNA da mesa.
 - [Dev] O relógio do T000263 fechou em 10:00 do dia 50, mas a narração e a cena diziam "começo da tarde"; o T000264 avançou 180 min para alinhar. Sugestão: `turn add` avisar quando `scene.situation`/cabeçalho da narrativa cita período diferente do relógio.
+
+### 2026-10-30 · dante_silverhawk T000266 (desfeito)
+- [Dev] Daniel pediu para voltar à cena anterior ao T000266 (t327). O /retcon do projeto é evento compensatório, mas o relógio não volta (`TIME_BACKWARDS`), então o retcon não consegue devolver a cena ao dia 50 à tarde. Desfiz o turno com `git revert` do commit cbe9fa4 (último turno, nada depois dele) e refiz o T000266. Sugiro um `engine turn undo <c>` para o último turno aplicado, só com /retcon aprovado.
+- [Design] Daniel (t327): reação ruim de companheiro ou de NPC importante a uma ordem do PC (Mila contrariada, Halvar contra o aluguel) se pergunta antes, no menu ou no OOC; não se decide pelo jogador.
+- [Dev] NPC em viagem fora de cena não tem estado "a caminho"; a ficha só aceita um loc_. Sugiro `location_transit {from,to,arrive_sch}` ou `travel --offscreen` para grupo de NPC.
+- [Dev] `set memory.persistent "<texto>"` quebra o lote com AttributeError ('str' object has no attribute 'get'); o help não diz o formato esperado.
