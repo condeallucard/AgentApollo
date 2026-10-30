@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Daniel escolhe no menu do T000271 (C em Wishiru: ficar rumo ao B ou voltar ao Solar); gravar rumor de fama da subida F→C; tratar iniciativas vencidas
-- **Escrito em:** 2026-10-30 16:16 UTC
+- **Próximo passo:** Responder a Edric quando parte para o Norte (menu do T000272)
+- **Escrito em:** 2026-10-30 16:45 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
