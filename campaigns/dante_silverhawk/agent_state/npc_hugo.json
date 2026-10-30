@@ -23,8 +23,8 @@
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000276",
-    "decision": "Leva Bram ao Rei e mostra o tiro como quem mostra coisa achada que vale ouro",
+    "turn": "T000277",
+    "decision": "Vem com Mila; consegue quase nada e passa a corrigir a postura de Bram",
     "uses_knowledge": [
       "K1757"
     ]
@@ -48,9 +48,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000276",
+  "last_appearance_turn": "T000277",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1,
+  "static_decisions": 2,
   "wants_checked": 162054
 }

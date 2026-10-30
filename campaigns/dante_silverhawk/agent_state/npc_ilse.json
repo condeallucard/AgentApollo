@@ -10,14 +10,14 @@
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000275",
-    "decision": "Escreve uma linha curta no livro quando o Rei diz que ela vai",
+    "turn": "T000277",
+    "decision": "Vem ver e tenta sem pedir licença; faz um ponto azul na ponta do dedo",
     "uses_knowledge": [
-      "K2105"
+      "K2152"
     ]
   },
   "reflections": [],
   "wants_checked": 162054,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000276"
+  "static_decisions": 2,
+  "last_appearance_turn": "T000277"
 }

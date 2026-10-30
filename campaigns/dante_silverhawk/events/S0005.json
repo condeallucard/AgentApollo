@@ -8097,6 +8097,58 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Na noite do dia 55, depois que a casa dorme, no fundo do pátio do Solar longe das janelas, Dante mostra em segredo a Bram, Ilse, Hugo e Mila o Heilig Pfeil formado no indicador sem arco, a flecha crescendo até virar a Espada Larga de Reishi, e o Heilig Bogen, arco de reishi do tamanho de um arco de caça; Bram tenta e na terceira vez o reishi quase forma a haste e apaga; Ilse faz um ponto azul no dedo, Mila um fio, Hugo quase nada; Aden olha Bram",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "id": "E000404",
+      "turn": "T000277",
+      "day": 162054,
+      "minute": 1275,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Na terceira tentativa de Bram, Aden inclina a cabeça para ele e o reishi sobe mais do que devia, quase formando a haste; Dante sente a graça passar",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "blessing": {
+        "size": "pequena",
+        "what": "sorte muda na terceira tentativa de Bram com a flecha de reishi: o brilho sobe quase até a ponta"
+      },
+      "id": "E000405",
+      "turn": "T000277",
+      "day": 162054,
+      "minute": 1275,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

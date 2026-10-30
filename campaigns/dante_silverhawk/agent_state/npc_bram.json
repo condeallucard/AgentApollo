@@ -4,15 +4,15 @@
   "plan": null,
   "intentions": [
     "Formar a flecha de reishi",
-    "Atirar ao lado do Rei no Norte"
+    "Atirar com o Heilig Bogen"
   ],
-  "mood": "calado, teimoso",
+  "mood": "teimoso, perto",
   "next_initiative": {
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000276",
-    "decision": "Mostra ao Rei o tiro a cem passos e a flecha de reishi que ainda não se forma; diz que vem",
+    "turn": "T000277",
+    "decision": "Larga o arco de caça e tenta a flecha de reishi até quase formar a haste",
     "uses_knowledge": [
       "K2104"
     ]
@@ -20,5 +20,5 @@
   "reflections": [],
   "wants_checked": 162054,
   "static_decisions": 0,
-  "last_appearance_turn": "T000276"
+  "last_appearance_turn": "T000277"
 }

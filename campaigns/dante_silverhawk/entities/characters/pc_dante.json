@@ -594,7 +594,7 @@
       "routine_day": 162053
     },
     "terra": {
-      "hours": 144.75,
+      "hours": 146.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -604,7 +604,7 @@
         "hours_at": 135
       },
       "routine": 3,
-      "routine_day": 162053
+      "routine_day": 162054
     },
     "vento": {
       "hours": 133.0,

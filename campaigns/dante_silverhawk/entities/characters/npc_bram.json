@@ -80,10 +80,10 @@
   },
   "training": {
     "terra": {
-      "hours": 15,
+      "hours": 17,
       "target_rank": "iniciante",
       "routine": 3,
-      "routine_day": 162053
+      "routine_day": 162054
     }
   },
   "inventory": {

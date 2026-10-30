@@ -9072,6 +9072,48 @@
         "day": 162054,
         "turn": "T000276"
       }
+    },
+    {
+      "belief": "Na noite do dia 55, depois que a casa dorme, no fundo do pátio do Solar longe das janelas, Dante mostra em segredo a Bram, Ilse, Hugo e Mila o Heilig Pfeil formado no indicador sem arco, a flecha crescendo até virar a Espada Larga de Reishi, e o Heilig Bogen, arco de reishi do tamanho de um arco de caça; Bram tenta e na terceira vez o reishi quase forma a haste e apaga; Ilse faz um ponto azul no dedo, Mila um fio, Hugo quase nada; Aden olha Bram",
+      "about": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000404",
+      "confidence": "high",
+      "id": "K2162",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000277"
+      }
+    },
+    {
+      "belief": "Na terceira tentativa de Bram, Aden inclina a cabeça para ele e o reishi sobe mais do que devia, quase formando a haste; Dante sente a graça passar",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000405",
+      "confidence": "high",
+      "id": "K2167",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000277"
+      }
     }
   ]
 }

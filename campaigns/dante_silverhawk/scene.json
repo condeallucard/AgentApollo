@@ -1,11 +1,15 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "tarde do dia 55",
+  "time_label": "noite do dia 55",
   "present": [
     "pc_dante",
-    "npc_mila"
+    "npc_bram",
+    "npc_ilse",
+    "npc_hugo",
+    "npc_mila",
+    "npc_aden"
   ],
-  "situation": "Noite do dia 55, mesa grande do Solar: Bram mostrou o tiro e a flecha de reishi que ainda não se forma; Otto e Bastien preparam a viagem com a bolsa de Dante; Greta pediu que Hugo volte",
+  "situation": "Madrugada do dia 56, fundo do pátio do Solar: Dante mostrou em segredo Heilig Pfeil, a espada de reishi e o Heilig Bogen; Bram quase formou a haste; Ilse, Mila e Hugo começaram a Terra Quincy",
   "recent": [
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
@@ -16,15 +20,15 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Descansar uns dias no Solar treinando com Mila, Bram, Ilse e Hugo enquanto Otto e Bastien preparam a viagem",
-      "Ajudar Bram com a flecha de reishi",
-      "Contar à mesa o caminho até Rosenburg, com Mila explicando",
-      "Falar a sós com Edric depois do jantar",
-      "Partir para o Norte assim que Otto disser que está pronto"
+      "Descansar uns dias no Solar e repetir essas noites de treino com os Quincy enquanto Otto e Bastien preparam a viagem",
+      "Falar a sós com Edric",
+      "Contar à mesa, de manhã, o caminho até Rosenburg, com Mila explicando",
+      "Ver como Otto e Bastien estão com a viagem e treinar o Hirenkyaku com Otto",
+      "Partir para o Norte quando Otto disser que está pronto"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000276"
+    "served_turn": "T000277"
   },
   "pending_question": null,
-  "updated_turn": "T000276"
+  "updated_turn": "T000277"
 }

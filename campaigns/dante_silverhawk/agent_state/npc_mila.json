@@ -30,15 +30,15 @@
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000274",
-    "decision": "Aceita guiar Dante ao Norte e diz o caminho: Rosenburg, dois meses de carroça da fronteira, pelos Bigodes do Dragão",
+    "turn": "T000277",
+    "decision": "Vem com Hugo; tenta duas vezes, consegue um fio, diz que o lugar dela é a espada e continua tentando",
     "uses_knowledge": [
-      "K2110"
+      "K2153"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000276",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000277",
+  "static_decisions": 1,
   "wants_checked": 162054
 }

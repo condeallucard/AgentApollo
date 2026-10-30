@@ -1,0 +1,268 @@
+{
+  "turn": "T000277",
+  "session": "S0005",
+  "base_revision": 272,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162054,
+    "minute": 1125
+  },
+  "player_input": "Ajudar Bram com a flecha de Reishi. Mostrar para ele a flecha se formando, porque Dante consegue usar só as flechas, sem o arco, e a flecha gigante vira a espada dele (Yhwach), e também no arco, como ele vai gostar de usar, que é o Heilig Bogen, não o Sankt Bogen. Fazer isso com quem quiser dos Quincy, sem ninguém ver.",
+  "intent": {
+    "type": "training.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_bram",
+      "decision": "Larga o arco de caça e tenta a flecha de reishi até quase formar a haste",
+      "uses_knowledge": [
+        "K2104"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "teimoso, perto",
+        "intentions": [
+          "Formar a flecha de reishi",
+          "Atirar com o Heilig Bogen"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ilse",
+      "decision": "Vem ver e tenta sem pedir licença; faz um ponto azul na ponta do dedo",
+      "uses_knowledge": [
+        "K2152"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Vem com Hugo; tenta duas vezes, consegue um fio, diz que o lugar dela é a espada e continua tentando",
+      "uses_knowledge": [
+        "K2153"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Vem com Mila; consegue quase nada e passa a corrigir a postura de Bram",
+      "uses_knowledge": [
+        "K1757"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Fica à esquerda do filho e olha Bram a noite toda",
+      "uses_knowledge": [
+        "K2108"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.hours",
+      "value": 2,
+      "reason": "treino em cena: Heilig Pfeil/Bogen com Dante, 2 h (TR0001: base Quincy em Terra)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.terra",
+      "value": {
+        "hours": 2,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em cena: Heilig Pfeil com Dante, 2 h (TR0001)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.terra",
+      "value": {
+        "hours": 2,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em cena: Heilig Pfeil com Dante, 2 h (TR0001)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.terra",
+      "value": {
+        "hours": 2,
+        "target_rank": "iniciante",
+        "tutor": "pc_dante"
+      },
+      "reason": "treino em cena: Heilig Pfeil com Dante, 2 h (TR0001)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 2,
+      "reason": "ensino:npc_bram,npc_ilse,npc_mila,npc_hugo — faz a forma ao lado, 2 h × 1 (progression.json#tutor.teaching_hours)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.routine_day",
+      "value": 162054,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162054,
+      "reason": "treino:terra rotina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Na noite do dia 55, depois que a casa dorme, no fundo do pátio do Solar longe das janelas, Dante mostra em segredo a Bram, Ilse, Hugo e Mila o Heilig Pfeil formado no indicador sem arco, a flecha crescendo até virar a Espada Larga de Reishi, e o Heilig Bogen, arco de reishi do tamanho de um arco de caça; Bram tenta e na terceira vez o reishi quase forma a haste e apaga; Ilse faz um ponto azul no dedo, Mila um fio, Hugo quase nada; Aden olha Bram",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "training",
+      "summary": "Na terceira tentativa de Bram, Aden inclina a cabeça para ele e o reishi sobe mais do que devia, quase formando a haste; Dante sente a graça passar",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_solar_silverhawk",
+      "blessing": {
+        "size": "pequena",
+        "what": "sorte muda na terceira tentativa de Bram com a flecha de reishi: o brilho sobe quase até a ponta"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_bram",
+      "npc_ilse",
+      "npc_hugo",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Madrugada do dia 56, fundo do pátio do Solar: Dante mostrou em segredo Heilig Pfeil, a espada de reishi e o Heilig Bogen; Bram quase formou a haste; Ilse, Mila e Hugo começaram a Terra Quincy"
+  },
+  "menu": {
+    "options": [
+      "Descansar uns dias no Solar e repetir essas noites de treino com os Quincy enquanto Otto e Bastien preparam a viagem",
+      "Falar a sós com Edric",
+      "Contar à mesa, de manhã, o caminho até Rosenburg, com Mila explicando",
+      "Ver como Otto e Bastien estão com a viagem e treinar o Hirenkyaku com Otto",
+      "Partir para o Norte quando Otto disser que está pronto"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "A casa demora a dormir depois de um jantar daqueles. Primeiro some o barulho da cozinha, depois a voz de Edric no salão, depois a última porta. Só então Dante desce ao fundo do pátio, além de onde a luz das janelas alcança, e os que quiseram vir já estão lá esperando no escuro.\n\nBram veio primeiro, claro, com o arco de caça na mão por puro hábito. Ilse veio logo atrás, de xale, com a cara de quem não ia perder aquilo nem que a mandassem dormir. Hugo e Mila chegaram juntos e pararam meio passo atrás, como guarda que também quer ver. Aden fica onde sempre fica, à esquerda do filho. Otto e Bastien não vieram: ainda contam mantas e cavalos para a viagem, e é melhor assim, porque o que vai acontecer aqui não é para olho de fora da linhagem.\n\nDante não começa pelo arco. Ergue a mão direita, o indicador estendido, e deixa a coisa acontecer devagar, de propósito, para que Bram veja cada parte. O reishi junta na ponta do dedo como poeira azul atraída por um ímã; a poeira vira fio, o fio estica, e de repente há uma flecha ali, inteira, sem arco nenhum, presa ao dedo dele como se o dedo fosse a corda. Um zumbido agudo e baixo enche o canto do pátio. Dante diz o nome em voz baixa, *Heilig Pfeil*, e solta. A flecha corta o escuro e morre no muro do fundo com um estalo abafado, deixando um risco azul que leva um segundo para apagar.\n\nBram não respira.\n\nEntão Dante faz de novo, e desta vez não solta. Deixa a flecha crescer. Ela engrossa, alonga, passa do tamanho de um braço, do tamanho de um homem, e o zumbido desce de tom até virar um ronco surdo que Ilse sente no peito. Quando a flecha já é grande demais para ser flecha, Dante fecha a mão em volta dela, e a coisa obedece: a ponta vira gume, a haste vira lâmina, e o que está na mão dele agora é a espada larga de reishi, a mesma que nasce ali toda vez que ele precisa, a flecha gigante virando espada. Hugo solta um assobio baixo, o mais baixo que já assobiou na vida, e olha em volta para ver se alguém ouviu. Mila só cruza os braços, satisfeita, como quem confirma uma aposta.\n\nDante deixa a espada se desfazer em poeira azul e se volta para Bram. O dedo é o jeito dele. Para Bram, o jeito é outro, e ele mostra isso também: abre a mão esquerda, e o reishi desenha um arco no ar, do tamanho de um arco de verdade, de caçador, com a curva limpa e a corda tensa feita de luz. Não é o arco gigante que dispara sozinho em tudo que está à vista; é o arco de quem mira, de quem sente a corda no rosto. *Heilig Bogen.* Dante puxa a corda, e a flecha se forma sozinha onde os dedos dele estão, e ele segura assim, parado, para Bram olhar quanto quiser.\n\nBram olha. Depois larga o arco de caça na grama sem nem perceber.\n\nA primeira tentativa dele é igual à de antes do jantar: o brilho sobe pela mão, chega à metade do caminho, e morre. A segunda, também. Na terceira, Dante corrige onde Bram segura o fôlego, e Aden, à esquerda dele, inclina a cabeça na direção do rapaz. Dante sente a coisa passar, quieta como uma mão nas costas de alguém: o azul sobe mais do que devia, passa da metade, chega quase à ponta, e por um instante tem forma de haste, fina, tremida, viva. E apaga. Bram fica olhando a própria mão vazia com uma raiva calma, a raiva teimosa de quem agora sabe que está perto.\n\n— Então o arco é do tamanho que a gente quiser, não é? — pergunta Ilse, e não espera resposta: tenta também, sem que ninguém tenha dito que ela podia. Na ponta do dedo dela aparece só um ponto azul, do tamanho de uma brasa de cachimbo, que some quando ela pisca. Ela ri baixinho, de surpresa, e tenta de novo. Mila tenta duas vezes, consegue um fio que não chega a ser flecha, e diz que o lugar dela é com a espada mesmo, mas continua tentando enquanto fala. Hugo consegue menos que todos e não se importa; fica corrigindo a postura de Bram com a mão no ombro dele, do jeito que fazia com a espada.\n\nPassam as horas assim, no frio da primavera, até que o único brilho no fundo do pátio é o das estrelas. Bram é o último a sair. Apanha o arco de caça da grama, olha para ele como quem olha uma ferramenta velha, e leva assim mesmo.\n\n**O que Dante faz?**\n1. Descansar uns dias no Solar e repetir essas noites de treino com os Quincy enquanto Otto e Bastien preparam a viagem\n2. Falar a sós com Edric\n3. Contar à mesa, de manhã, o caminho até Rosenburg, com Mila explicando\n4. Ver como Otto e Bastien estão com a viagem e treinar o Hirenkyaku com Otto\n5. Partir para o Norte quando Otto disser que está pronto\n6. Outra ação",
+  "revision_after": 273,
+  "clock_after": {
+    "absolute_day": 162054,
+    "minute": 1275,
+    "label": "K450 Primavera 55, 21:15"
+  },
+  "assigned": {
+    "events": [
+      "E000404",
+      "E000405"
+    ],
+    "knowledge": [
+      "K2161",
+      "K2162",
+      "K2163",
+      "K2164",
+      "K2165",
+      "K2166",
+      "K2167",
+      "K2168"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T17:16:58+00:00",
+  "seal": "5298911a4f7af5b9a65cc5e155a0877f3b97ef268a77d191647ea41dc5078c6c"
+}
