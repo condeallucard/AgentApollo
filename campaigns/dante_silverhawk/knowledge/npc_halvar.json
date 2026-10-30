@@ -1,0 +1,41 @@
+{
+  "holder": "npc_halvar",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Mestre Halvar, da filial da Guilda de Wishiru, desce com a carta de Bastien aberta: leu e não respondeu porque casa nobre que pede balcão quer cobrar pedágio ou vem em pessoa; cita a estrada limpa, a ponte e o conto da estrela azul sem perguntar; termos: a Guilda manda e paga um escrevente com quadro e carimbo, a casa dá teto e mesa, uma estação de prova; antes, quer saber de quem é a Estrada do Sul hoje e se alguém dentro da muralha do castelão vai achar que a Guilda escolheu lado",
+      "about": [
+        "npc_halvar"
+      ],
+      "source": "witnessed",
+      "event": "E000372",
+      "confidence": "high",
+      "id": "K2002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "A carta da Casa Silverhawk, do dia 43, pede um balcão da Guilda em Vila Alva na Estrada do Sul: a estrada está limpa e os mercadores vão precisar de escolta",
+      "about": [],
+      "source": "document",
+      "confidence": "high",
+      "id": "K2003",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000264"
+      }
+    }
+  ]
+}

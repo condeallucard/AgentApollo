@@ -1,0 +1,86 @@
+{
+  "id": "npc_halvar",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Halvar",
+    "race": "race_humano",
+    "sex": "m",
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Uns cinquenta anos, ombros de quem carregou mochila, uma perna que não dobra inteira; cabelo grisalho curto, colete de couro bom, a corrente de uma placa por dentro da camisa",
+    "personality": "Lê gente como lê um quadro de pedidos; sem pressa, sem desculpa, calculista com a neutralidade da casa",
+    "voice": "Frases curtas de balcão; não pergunta, deixa a frase no ar e espera",
+    "background": "Ex-aventureiro que parou por causa da perna; mestre da filial da Guilda de Aventureiros em Wishiru (cadeia recepcionista → mestre de filial, org_guilda_aventureiros)",
+    "wants": "Abrir balcão onde a estrada renda pedido sem que a Guilda pareça escolher lado entre senhores",
+    "wound": "A perna que não dobra: o pedido que aceitou acima do próprio rank",
+    "unique": "Deixa por último quem mais importa num grupo, e fica nele",
+    "topics": [
+      "pedidos e escoltas",
+      "a neutralidade da Guilda",
+      "estradas"
+    ],
+    "social_category": "comum",
+    "birth": {
+      "year": 400,
+      "season": "outono",
+      "day": 12
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 14,
+      "CON": 13,
+      "CAR": 13
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_guilda_wishiru",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "mestre da filial da Guilda de Wishiru"
+  ],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

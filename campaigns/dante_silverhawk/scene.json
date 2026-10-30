@@ -9,18 +9,29 @@
     "npc_aden",
     "npc_liesl",
     "npc_nadja",
-    "npc_brokk"
+    "npc_brokk",
+    "npc_halvar"
   ],
-  "situation": "Dia 50, início da tarde: no salão da Guilda de Aventureiros de Wishiru, Mila acaba de segurar o pulso de Nadja (mulher-cão rank C) que quis tocar o braço de Dante como cumprimento da Floresta; Brokk, o anão parceiro dela, resmunga no banco; Liesl chama o próximo no balcão; Bastien encapuzado atrás de Dante; quartos pagos na Estalagem da Porta do Sul",
+  "situation": "Dia 50, começo da tarde: no salão da Guilda de Wishiru, ao pé da escada, Mestre Halvar, mestre da filial, pôs os termos do balcão em Vila Alva (escrevente pago pela Guilda, teto e mesa da casa, uma estação de prova) e espera Dante dizer de quem é a Estrada do Sul hoje; Nadja e Brokk de volta ao banco; Liesl atende a fila",
   "recent": [
-    "Dante responde a Clara que não falava com ela porque ela não perguntava; avanço ao dia 43: Bastien abre o livro do feudo",
     "Dante manda Bastien escrever à Guilda em Wishiru pedindo balcão em Vila Alva, anda pela vila com Otto e Mila ouvindo o que dizem da casa e cobra com Bastien a primeira portagem da ponte em nome da Coroa",
     "Bastien decide ficar com o menino como ajudante na ponte; Dante paga a diária e leva a Edric a notícia da primeira portagem e do cobrador dos Goldhart",
     "Dante diz a Edric que vai ao Monte e que Clara deve ir; Edric decide",
-    "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção"
+    "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção",
+    "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda"
   ],
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
-  "pending_menu": null,
+  "pending_menu": {
+    "options": [
+      "\"A estrada é da Coroa. Desde Ars, Vila Alva e a Estrada do Sul são feudo da Coroa; a Guilda não escolhe nada ao subir nela.\" (responder a Halvar de quem é a estrada)",
+      "\"A casa dá o teto e a mesa. Mande o seu homem conosco quando voltarmos.\" (aceitar os termos de Halvar e levar o escrevente)",
+      "\"Não quero placa para cobrar pedágio. Quero escolta para quem passa.\" (dizer a Halvar o que a casa quer do balcão)",
+      "Mandar Otto e Bastien acertarem com Halvar onde fica o balcão e o que o escrevente precisa, enquanto Dante ouve",
+      "\"E o que a Guilda pede de quem quer andar com ela, Mestre Halvar?\" (perguntar como se entra na Guilda)"
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000264"
+  },
   "pending_question": null,
-  "updated_turn": "T000263"
+  "updated_turn": "T000264"
 }

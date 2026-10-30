@@ -430,10 +430,10 @@
       "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 12,
-    "violence": 2,
-    "tragedy": 15
+    "slavery": 13,
+    "violence": 3,
+    "tragedy": 16
   }
 }

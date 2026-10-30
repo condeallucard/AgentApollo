@@ -6,6 +6,12 @@
       "bond": 3,
       "attitude": "friendly",
       "wants": "Que ele ria mais e conte menos moeda"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "Saber mais do nobre que dá a mão"
     }
   ]
 }

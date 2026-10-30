@@ -1,0 +1,23 @@
+{
+  "npc": "npc_halvar",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Saber de quem é a Estrada do Sul antes de mandar um escrevente",
+    "Não deixar a Guilda parecer escolher lado em Wishiru"
+  ],
+  "mood": "interessado, cauteloso",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000264",
+    "decision": "Desce em pessoa, põe os termos do balcão e pede antes de tudo de quem é a Estrada do Sul hoje, pela neutralidade da Guilda",
+    "uses_knowledge": [
+      "K2003",
+      "K1711",
+      "K1616"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000264"
+}

@@ -29,17 +29,15 @@
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000262",
-    "decision": "Afasta o cavalo dos outros e diz o nome: Leon, e por que o guardou a sós",
+    "turn": "T000264",
+    "decision": "Fala pela casa no balcão e pergunta pelo mestre",
     "uses_knowledge": [
-      "K1959",
-      "K1335",
-      "K0226"
+      "K1969"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000263",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000264",
+  "static_decisions": 1,
   "wants_checked": 162049
 }

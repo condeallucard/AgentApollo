@@ -41,11 +41,12 @@
 
 ## Mestre (correções do Daniel que mudam o procedimento)
 - Não inventar cânone (passado, nomes, títulos, lugares): sem disco, deixar vago.
+- Gente de outras raças aparece de forma natural, pela geografia e pelo que o projeto já cobre; sem oráculo nem dado para saber se há outra raça na cena (t324).
 - Feito casual: no mínimo "com sobra" (3+ faixas: escala); CD sempre por faixa (t236). Cena social com resistência: `check` contra a passiva; NPC que mente ou manobra Dante rola.
 - Salão: todos do Solar que caberiam ali. Laço que sobe e ordem de Dante: gravar na hora.
 - Companheiro que tenta ler alguém: Dante também pode tentar e rolar.
 - Avançar até uma decisão real de Dante (casa, feudo, poder, gente dele); extra se resolve dentro da cena, nunca para a cena nem vira opção. Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).
-- Poderes do Yhwach são inatos e são a herança (= Fragmento de Alma), no maior rank da ficha, `cast --discipline heranca`; nunca técnica nova (t262, t268). Imitação com magia do mundo (ErdBogen) usa o rank do elemento (TR0007). Marco: +1 atributo ou melhoria real do Fragmento (TR0006); na dúvida, atributo; com "pode escolher", o GM escolhe. Lore Quincy da mesa: TR0001–TR0005 (Wissen, sangue um a um, Isolde fora do Auswählen, TR0004 sem ciúme).
+- Poderes do Yhwach são inatos e são a herança (= Fragmento de Alma), no maior rank da ficha, `cast --discipline heranca`; nunca técnica nova (t262, t268). Imitação com magia do mundo (ErdBogen) usa o rank do elemento (TR0007). Marco: +1 atributo ou melhoria real do Fragmento (TR0006); na dúvida, atributo; com "pode escolher", o GM escolhe. Marco de NPC: o GM escolhe por ele, atributo, sem perguntar (t324). Lore Quincy da mesa: TR0001–TR0005 (Wissen, sangue um a um, Isolde fora do Auswählen, TR0004 sem ciúme).
 
 ## Trechos-exemplo reais
 - (T000001) "Quando ele ergue os olhos, a conversa da mesa abaixa meio tom, e ninguém sabe dizer por quê."

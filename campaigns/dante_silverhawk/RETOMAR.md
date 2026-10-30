@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Salao da Guilda de Wishiru, dia 50 tarde; esperar o menu; marco pendente de Mila em espada espera a escolha de Daniel; carta de Edric a Otto chega em 2 dias
-- **Escrito em:** 2026-10-30 00:17 UTC
+- **Próximo passo:** Guilda de Wishiru, dia 50 tarde; Halvar espera Dante dizer de quem é a Estrada do Sul; menu do T000264 em aberto; carta de Edric a Otto chega no dia 51 de manhã
+- **Escrito em:** 2026-10-30 15:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -23,22 +23,22 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Ver se os novos merecem saber mais"
+    "Ficar mais rápida na espada"
   ],
-  "mood": "satisfeita",
+  "mood": "atenta, satisfeita com a própria mão",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000263",
-    "decision": "Segura no ar o pulso da mulher-cão antes que toque Dante",
+    "turn": "T000264",
+    "decision": "Solta o pulso de Nadja quando Dante estende a mão e volta para a direita dele; repara que foi mais rápida que no pátio",
     "uses_knowledge": [
-      "K1978"
+      "K1974"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000263",
-  "static_decisions": 2,
+  "last_appearance_turn": "T000264",
+  "static_decisions": 0,
   "wants_checked": 162049
 }

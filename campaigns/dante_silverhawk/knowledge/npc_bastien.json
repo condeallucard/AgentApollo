@@ -1076,6 +1076,69 @@
         "day": 162049,
         "turn": "T000263"
       }
+    },
+    {
+      "belief": "No salão da Guilda de Wishiru, Dante diz a Nadja que agradece, mas é nobre, e estende a mão; Mila solta o pulso dela; Nadja aperta a mão de Dante com força e ri alto para Brokk: nobre que dá a mão; Brokk diz que viu; Nadja recua e dá caminho",
+      "about": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_mila",
+        "npc_brokk"
+      ],
+      "source": "witnessed",
+      "event": "E000370",
+      "confidence": "high",
+      "id": "K1983",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "No balcão da Guilda de Wishiru, Dante manda falarem da carta; Otto diz a Liesl que a Casa Silverhawk mandou carta pedindo balcão na Estrada do Sul e pergunta por um mestre; Bastien dá a data, dia 43, e o lacre do falcão; Liesl diz que carta de casa sobe e manda chamar Mestre Halvar",
+      "about": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_liesl"
+      ],
+      "source": "witnessed",
+      "event": "E000371",
+      "confidence": "high",
+      "id": "K1994",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "Mestre Halvar, da filial da Guilda de Wishiru, desce com a carta de Bastien aberta: leu e não respondeu porque casa nobre que pede balcão quer cobrar pedágio ou vem em pessoa; cita a estrada limpa, a ponte e o conto da estrela azul sem perguntar; termos: a Guilda manda e paga um escrevente com quadro e carimbo, a casa dá teto e mesa, uma estação de prova; antes, quer saber de quem é a Estrada do Sul hoje e se alguém dentro da muralha do castelão vai achar que a Guilda escolheu lado",
+      "about": [
+        "npc_halvar"
+      ],
+      "source": "witnessed",
+      "event": "E000372",
+      "confidence": "high",
+      "id": "K1999",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000264"
+      }
     }
   ]
 }

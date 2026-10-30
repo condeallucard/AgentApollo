@@ -17,15 +17,14 @@
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000263",
-    "decision": "Fica um passo atrás de Dante, de capuz, e diz baixo que nunca entrou ali, só mandou a carta",
+    "turn": "T000264",
+    "decision": "Dá de dentro do capuz a data e o lacre da carta que escreveu",
     "uses_knowledge": [
-      "K1981",
-      "K1713"
+      "K1954"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000263",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000264",
+  "static_decisions": 1,
   "wants_checked": 162049
 }

@@ -2025,6 +2025,35 @@
         "day": 162049,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0117",
+      "statement": "O mestre da filial da Guilda de Wishiru está na casa agora, no começo da tarde do dia 50? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000264",
+        "day": 162049,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0118",
+      "statement": "Halvar é o mestre da filial da Guilda de Aventureiros de Wishiru; recebeu e leu a carta de Bastien do dia 43 e não a respondeu",
+      "about": [
+        "npc_halvar",
+        "loc_guilda_wishiru"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000264",
+        "day": 162049,
+        "by": "event"
+      }
     }
   ]
 }

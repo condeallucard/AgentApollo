@@ -1,0 +1,422 @@
+{
+  "turn": "T000264",
+  "session": "S0005",
+  "base_revision": 259,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162049,
+    "minute": 600
+  },
+  "player_input": "Responder a Nadja dizer que agradece, mas sou nobre, então aperto a mão dela de forma amigável. E chego perto do Balcão com Mila, Otto e Bastien e peço para falarem da carta e se tem um guild master para resolver isso.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O mestre da filial da Guilda de Wishiru está na casa agora, no começo da tarde do dia 50?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Dia de trabalho, começo da tarde; a cadeia da Guilda tem mestre de filial (org_guilda_aventureiros) e ele despacha na própria casa, mas pode estar fora a serviço",
+      "roll": 19,
+      "answer": "SIM",
+      "log_id": "D000131"
+    }
+  ],
+  "resolution": "Nadja aceita o aperto de mão; Liesl chama o mestre; oráculo: Halvar está na casa; Halvar põe termos e pede de quem é a estrada",
+  "npc_decisions": [
+    {
+      "npc": "npc_nadja",
+      "decision": "Aperta a mão de Dante com força, ri para Brokk e dá caminho, sem reverência",
+      "uses_knowledge": [
+        "K1977"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "contente",
+        "intentions": [
+          "Saber mais do nobre que dá a mão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_brokk",
+      "decision": "Responde a Nadja que viu e volta às moedas",
+      "uses_knowledge": [
+        "K1975"
+      ],
+      "initiative": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Solta o pulso de Nadja quando Dante estende a mão e volta para a direita dele; repara que foi mais rápida que no pátio",
+      "uses_knowledge": [
+        "K1974"
+      ],
+      "agent_state": {
+        "mood": "atenta, satisfeita com a própria mão",
+        "intentions": [
+          "Guardar o Rei",
+          "Ficar mais rápida na espada"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_liesl",
+      "decision": "Reconhece pelo lacre que a carta subiu ao mestre e manda o menino chamar Mestre Halvar, sem deixar a fila parar",
+      "uses_knowledge": [
+        "K1972"
+      ],
+      "initiative": true,
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Fala pela casa no balcão e pergunta pelo mestre",
+      "uses_knowledge": [
+        "K1969"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Dá de dentro do capuz a data e o lacre da carta que escreveu",
+      "uses_knowledge": [
+        "K1954"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_halvar",
+      "decision": "Desce em pessoa, põe os termos do balcão e pede antes de tudo de quem é a Estrada do Sul hoje, pela neutralidade da Guilda",
+      "uses_knowledge": [
+        "K2003",
+        "K1711",
+        "K1616"
+      ],
+      "agent_state": {
+        "mood": "interessado, cauteloso",
+        "intentions": [
+          "Saber de quem é a Estrada do Sul antes de mandar um escrevente",
+          "Não deixar a Guilda parecer escolher lado em Wishiru"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_halvar.json",
+      "value": {
+        "id": "npc_halvar",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Halvar",
+          "race": "race_humano",
+          "sex": "m",
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Uns cinquenta anos, ombros de quem carregou mochila, uma perna que não dobra inteira; cabelo grisalho curto, colete de couro bom, a corrente de uma placa por dentro da camisa",
+          "personality": "Lê gente como lê um quadro de pedidos; sem pressa, sem desculpa, calculista com a neutralidade da casa",
+          "voice": "Frases curtas de balcão; não pergunta, deixa a frase no ar e espera",
+          "background": "Ex-aventureiro que parou por causa da perna; mestre da filial da Guilda de Aventureiros em Wishiru (cadeia recepcionista → mestre de filial, org_guilda_aventureiros)",
+          "wants": "Abrir balcão onde a estrada renda pedido sem que a Guilda pareça escolher lado entre senhores",
+          "wound": "A perna que não dobra: o pedido que aceitou acima do próprio rank",
+          "unique": "Deixa por último quem mais importa num grupo, e fica nele",
+          "topics": [
+            "pedidos e escoltas",
+            "a neutralidade da Guilda",
+            "estradas"
+          ],
+          "social_category": "comum",
+          "birth": {
+            "year": 400,
+            "season": "outono",
+            "day": 12
+          }
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 14,
+            "CON": 13,
+            "CAR": 13
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_guilda_wishiru",
+        "conditions": [],
+        "injuries": [],
+        "titles": [
+          "mestre da filial da Guilda de Wishiru"
+        ],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "Daniel pede o mestre da Guilda (t324); a cadeia da Guilda tem mestre de filial (org_guilda_aventureiros); oráculo: está na casa"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "stats.attributes.AGI",
+      "value": 1,
+      "reason": "treino:espada"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.clock.pendentes",
+      "value": -1,
+      "reason": "marco de espada gasto: o mestre escolhe pelo NPC, atributo (Daniel t324; TR0006)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nadja.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "wants": "Saber mais do nobre que dá a mão"
+      },
+      "reason": "Dante aperta a mão dela como igual"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_halvar",
+      "item": {
+        "belief": "A carta da Casa Silverhawk, do dia 43, pede um balcão da Guilda em Vila Alva na Estrada do Sul: a estrada está limpa e os mercadores vão precisar de escolta",
+        "about": [],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "carta"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O mestre da filial da Guilda de Wishiru está na casa agora, no começo da tarde do dia 50? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Halvar é o mestre da filial da Guilda de Aventureiros de Wishiru; recebeu e leu a carta de Bastien do dia 43 e não a respondeu",
+      "about": [
+        "npc_halvar",
+        "loc_guilda_wishiru"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No salão da Guilda de Wishiru, Dante diz a Nadja que agradece, mas é nobre, e estende a mão; Mila solta o pulso dela; Nadja aperta a mão de Dante com força e ri alto para Brokk: nobre que dá a mão; Brokk diz que viu; Nadja recua e dá caminho",
+      "witnesses": [
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden",
+        "npc_liesl"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_nadja",
+        "npc_mila",
+        "npc_brokk"
+      ],
+      "location": "loc_guilda_wishiru"
+    },
+    {
+      "type": "social",
+      "summary": "No balcão da Guilda de Wishiru, Dante manda falarem da carta; Otto diz a Liesl que a Casa Silverhawk mandou carta pedindo balcão na Estrada do Sul e pergunta por um mestre; Bastien dá a data, dia 43, e o lacre do falcão; Liesl diz que carta de casa sobe e manda chamar Mestre Halvar",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_otto",
+        "npc_bastien",
+        "npc_liesl"
+      ],
+      "location": "loc_guilda_wishiru"
+    },
+    {
+      "type": "social",
+      "summary": "Mestre Halvar, da filial da Guilda de Wishiru, desce com a carta de Bastien aberta: leu e não respondeu porque casa nobre que pede balcão quer cobrar pedágio ou vem em pessoa; cita a estrada limpa, a ponte e o conto da estrela azul sem perguntar; termos: a Guilda manda e paga um escrevente com quadro e carimbo, a casa dá teto e mesa, uma estação de prova; antes, quer saber de quem é a Estrada do Sul hoje e se alguém dentro da muralha do castelão vai achar que a Guilda escolheu lado",
+      "witnesses": [
+        "pc_dante",
+        "npc_mila",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden",
+        "npc_liesl"
+      ],
+      "actors": [
+        "npc_halvar"
+      ],
+      "location": "loc_guilda_wishiru"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_otto",
+      "npc_bastien",
+      "npc_aden",
+      "npc_liesl",
+      "npc_nadja",
+      "npc_brokk",
+      "npc_halvar"
+    ],
+    "situation": "Dia 50, começo da tarde: no salão da Guilda de Wishiru, ao pé da escada, Mestre Halvar, mestre da filial, pôs os termos do balcão em Vila Alva (escrevente pago pela Guilda, teto e mesa da casa, uma estação de prova) e espera Dante dizer de quem é a Estrada do Sul hoje; Nadja e Brokk de volta ao banco; Liesl atende a fila"
+  },
+  "menu": {
+    "options": [
+      "\"A estrada é da Coroa. Desde Ars, Vila Alva e a Estrada do Sul são feudo da Coroa; a Guilda não escolhe nada ao subir nela.\" (responder a Halvar de quem é a estrada)",
+      "\"A casa dá o teto e a mesa. Mande o seu homem conosco quando voltarmos.\" (aceitar os termos de Halvar e levar o escrevente)",
+      "\"Não quero placa para cobrar pedágio. Quero escolta para quem passa.\" (dizer a Halvar o que a casa quer do balcão)",
+      "Mandar Otto e Bastien acertarem com Halvar onde fica o balcão e o que o escrevente precisa, enquanto Dante ouve",
+      "\"E o que a Guilda pede de quem quer andar com ela, Mestre Halvar?\" (perguntar como se entra na Guilda)"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Wishiru, Guilda de Aventureiros · dia 50 · começo da tarde*\n\nO salão não para por causa deles. Uma caneca bate na mesa do canto, alguém ri de uma conta errada, o carimbo da atendente desce outra vez no balcão. Só a mulher-cão continua parada no meio do caminho, com o pulso preso no ar pela mão de Mila e o sorriso inteiro no rosto, esperando.\n\nDante olha para ela. Não tem pressa nenhuma.\n\n— Agradeço.\n\nAs orelhas cinzentas sobem um dedo.\n\n— Mas sou nobre.\n\nE estende a mão. Aberta, na altura certa, do jeito que se cumprimenta um igual numa estrada.\n\nMila entende antes que ele termine o gesto e solta o pulso. Nadja olha para a mão estendida, depois para o rosto dele, e por um instante a risada some da cara dela: fica só uma mulher da Floresta que já levou um tapa por menos que isso numa cidade de humano. Então ela aperta. Forte, de quem empunha espada, e balança duas vezes, como se a mão dele fosse uma coisa nova que ela quer guardar o jeito.\n\n— Nobre que dá a mão. — Ela ri de novo, alto, perto demais. — Brokk! Nobre que dá a mão!\n\n— Eu vi.\n\n— Você nunca vê nada, você conta moeda.\n\n— Hm. Vi.\n\nNadja solta, mas fica com a cabeça inclinada para ele, farejando uma última vez, e recua um passo para dar caminho. Não faz reverência. Não sabe fazer, e não finge.\n\n`⚙️ Marco de Mila em espada, fechado na semana passada: o mestre escolhe pelo NPC, atributo (TR0006; rules/progression.json#milestones) → AGI 16 → 17`\n\nMila volta para o lado direito dele sem um som. O pulso de Nadja ainda tem a marca branca dos dedos dela. Foi mais rápido do que no pátio, e Mila sabe disso: olha a própria mão um instante, fecha, e não diz nada.\n\n---\n\nO balcão é comprido e está gasto no meio, onde os cotovelos apoiam há anos. Dante para diante da atendente da pena, com Mila à direita, Otto à esquerda e Bastien meio passo atrás, de capuz.\n\n— Falem da carta.\n\nOtto se adianta. Baixo e rápido, como fala quando a coisa é séria:\n\n— Casa Silverhawk, de Vila Alva. Mandamos uma carta a esta filial pedindo um balcão na Estrada do Sul. E queremos saber se há um mestre aqui que resolva isso, senhora.\n\nA atendente não levanta os olhos. Pega o cartão do próximo da fila, olha, devolve.\n\n— Rank?\n\n— Não temos.\n\n— Então não é pedido. — Agora levanta os olhos. Vê o casaco, vê Mila, demora meio segundo no rosto de Dante e volta para Otto, que é quem fala. — Carta de quando?\n\nBastien responde de dentro do capuz, polido, depressa:\n\n— Do dia 43, senhora. Pelo correio do meio-dia. Lacre com o falcão.\n\nA pena atravessada no cabelo dela se mexe quando ela franze a testa.\n\n— O falcão. — Bate dois dedos de tinta no balcão. — Essa não ficou comigo. Carta de casa com lacre sobe. Subiu.\n\n`🔮 O mestre da filial está na casa agora, no começo da tarde? provável (70%), d100 = 19 → SIM`\n\nEla se vira e grita para a escada do fundo, sem sair do lugar:\n\n— Pim! Sobe e diz a Mestre Halvar que a casa do falcão veio em pessoa!\n\nUm menino de recados some escada acima. A atendente já está olhando para o próximo.\n\n— Esperem ali. Próximo!\n\n---\n\nNão demora. O homem que desce a escada tem uns cinquenta anos, ombros que já carregaram mochila e uma perna que não dobra inteira. Cabelo grisalho curto, colete de couro bom, uma placa de metal pendurada no pescoço por dentro da camisa, só a corrente aparecendo. Traz uma carta na mão. O lacre azul está quebrado.\n\nEle para no último degrau e olha o grupo como quem lê um quadro de pedidos: a guarda, o rapaz magro, o encapuzado. O rapaz de casaco ele deixa por último, e fica nele.\n\n— Halvar. Mestre desta casa. — Ergue a carta meio palmo. — Li. Estrada limpa, mercador vai precisar de escolta, balcão em Vila Alva. Uma página bem escrita.\n\nBastien abaixa a cabeça um nada dentro do capuz.\n\n— Não respondi — Halvar continua, sem pedir desculpa. — Carta de casa nobre pedindo balcão eu recebo uma por estação. Metade quer a placa na porta para cobrar pedágio de quem passa com ela. — Os olhos voltam para Dante. — A outra metade vem em pessoa.\n\nOtto não se mexe. Mila conta, sem querer, os armados do salão outra vez.\n\n— A estrada de Vila Alva — Halvar diz, mais devagar. — Ouvi dizer que está limpa. Ouvi dizer que tem gente pendurada numa ponte por lá. E ouvi uma história mais velha, de uma estrela azul em cima de uma caravana. — Não pergunta nada. Só deixa a frase no ar entre eles. — Conto de taverna. A Guilda não paga por conto.\n\nEle dobra a carta em dois.\n\n— Balcão é pouca coisa. A Guilda manda um escrevente, um quadro e o carimbo, e paga o homem. A casa dá o teto e a mesa. Se em uma estação a estrada render pedido, fica. Se não render, o escrevente volta e ninguém fica devendo nada a ninguém.\n\nEntão abaixa a voz. Não é ameaça. É conta.\n\n— Mas esta casa fica dentro da muralha do castelão. A Guilda não escolhe lado entre senhor e senhor; é por isso que entra em toda cidade. Antes de mandar um homem meu para a Estrada do Sul, eu preciso saber de quem é aquela estrada hoje, e se alguém aqui em cima vai achar que a Guilda escolheu.\n\nNo banco da parede, Aden está sentado entre dois aventureiros que não o veem, com as mangas vazias no colo e o rosto voltado para Halvar. Não diz nada. Inclina a cabeça um pouco, como quem escuta alguém dizer uma verdade inteira e gosta.\n\nHalvar espera. Atrás dele, Liesl bate o carimbo.\n\n— Próximo!\n\n1. \"A estrada é da Coroa. Desde Ars, Vila Alva e a Estrada do Sul são feudo da Coroa; a Guilda não escolhe nada ao subir nela.\" (responder a Halvar de quem é a estrada)\n2. \"A casa dá o teto e a mesa. Mande o seu homem conosco quando voltarmos.\" (aceitar os termos de Halvar e levar o escrevente)\n3. \"Não quero placa para cobrar pedágio. Quero escolta para quem passa.\" (dizer a Halvar o que a casa quer do balcão)\n4. Mandar Otto e Bastien acertarem com Halvar onde fica o balcão e o que o escrevente precisa, enquanto Dante ouve\n5. \"E o que a Guilda pede de quem quer andar com ela, Mestre Halvar?\" (perguntar como se entra na Guilda)\n6. Outra ação (descreva)",
+  "revision_after": 260,
+  "clock_after": {
+    "absolute_day": 162049,
+    "minute": 780,
+    "label": "K450 Primavera 50, 13:00"
+  },
+  "assigned": {
+    "events": [
+      "E000370",
+      "E000371",
+      "E000372"
+    ],
+    "knowledge": [
+      "K1982",
+      "K1983",
+      "K1984",
+      "K1985",
+      "K1986",
+      "K1987",
+      "K1988",
+      "K1989",
+      "K1990",
+      "K1991",
+      "K1992",
+      "K1993",
+      "K1994",
+      "K1995",
+      "K1996",
+      "K1997",
+      "K1998",
+      "K1999",
+      "K2000",
+      "K2001",
+      "K2002",
+      "K2003"
+    ],
+    "facts": [
+      "F0117",
+      "F0118"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T15:03:31+00:00",
+  "seal": "08f0e7fd405a6c5050f66eb091a6bfd4b2a403efd2369ce61a8b2eb895fbe717"
+}

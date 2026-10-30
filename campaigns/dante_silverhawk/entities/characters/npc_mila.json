@@ -32,7 +32,7 @@
   "stats": {
     "attributes": {
       "FOR": 14,
-      "AGI": 16,
+      "AGI": 17,
       "VIT": 14,
       "INT": 11,
       "CON": 14,
@@ -100,7 +100,7 @@
       "clock": {
         "progress": 0,
         "marcos": 1,
-        "pendentes": 1,
+        "pendentes": 0,
         "hours_at": 116
       },
       "routine": 3,

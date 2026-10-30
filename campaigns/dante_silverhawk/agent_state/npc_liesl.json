@@ -13,16 +13,18 @@
     "Atender a fila"
   ],
   "mood": "ocupada",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162051
+  },
   "last_decision": {
-    "turn": "T000263",
-    "decision": "Do balcão, chama o próximo da fila sem levantar os olhos do cartão",
+    "turn": "T000264",
+    "decision": "Reconhece pelo lacre que a carta subiu ao mestre e manda o menino chamar Mestre Halvar, sem deixar a fila parar",
     "uses_knowledge": [
-      "K1980"
+      "K1972"
     ]
   },
   "reflections": [],
   "wants_checked": 162049,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000263"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000264"
 }

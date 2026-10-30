@@ -10,13 +10,15 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quem é o rapaz que não cheira a medo"
+    "Saber mais do nobre que dá a mão"
   ],
-  "mood": "curiosa, divertida",
-  "next_initiative": null,
+  "mood": "contente",
+  "next_initiative": {
+    "day": 162051
+  },
   "last_decision": {
-    "turn": "T000263",
-    "decision": "Fareja Dante, vem sorrindo e estende a mão para o braço dele; segurada por Mila, ri e explica o costume da Floresta sem se ofender",
+    "turn": "T000264",
+    "decision": "Aperta a mão de Dante com força, ri para Brokk e dá caminho, sem reverência",
     "uses_knowledge": [
       "K1977"
     ]
@@ -24,5 +26,5 @@
   "reflections": [],
   "wants_checked": 162049,
   "static_decisions": 0,
-  "last_appearance_turn": "T000263"
+  "last_appearance_turn": "T000264"
 }
