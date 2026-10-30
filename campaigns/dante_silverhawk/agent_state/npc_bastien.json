@@ -10,23 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Entregar os termos ao visconde",
     "Ficar sob o teto da casa de vez"
   ],
-  "mood": "aliviado, com uma lista",
+  "mood": "nervoso, encapuzado",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000266",
-    "decision": "Escreve os termos e anota que Halvar ouviu 'nada' e agora há aluguel",
+    "turn": "T000264",
+    "decision": "Dá de dentro do capuz a data e o lacre da carta que escreveu",
     "uses_knowledge": [
-      "K2054",
-      "K1619"
+      "K1954"
     ]
   },
   "reflections": [],
-  "last_appearance_turn": "T000266",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000265",
+  "static_decisions": 1,
   "wants_checked": 162049
 }

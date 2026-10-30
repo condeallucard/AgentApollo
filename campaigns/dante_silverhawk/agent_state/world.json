@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162050,
-    "minute": 420
+    "day": 162049,
+    "minute": 480
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -419,7 +419,7 @@
       "id": "SCH0026",
       "day": 162051,
       "description": "Chega à Estalagem da Porta do Sul, em Wishiru, a carta de Edric para Otto: a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão da Guilda",
-      "status": "done",
+      "status": "pending",
       "event": {
         "type": "world",
         "location": "loc_estalagem_porta_sul",
@@ -427,32 +427,13 @@
           "npc_otto"
         ]
       },
-      "at": "manhã",
-      "fulfilled_by": "E000379"
-    },
-    {
-      "id": "SCH0027",
-      "day": 162053,
-      "description": "Otto, Bastien e Mila chegam ao Solar com os termos da Guilda da Vila Alva e a ordem de Dante para Edric",
-      "status": "pending",
-      "event": {
-        "type": "world",
-        "location": "loc_solar_silverhawk",
-        "actors": [
-          "npc_otto",
-          "npc_bastien",
-          "npc_mila"
-        ],
-        "importance": 3
-      },
-      "at": "noite",
-      "agenda": true
+      "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 15,
-    "violence": 5,
-    "tragedy": 18
+    "slavery": 14,
+    "violence": 4,
+    "tragedy": 17
   }
 }

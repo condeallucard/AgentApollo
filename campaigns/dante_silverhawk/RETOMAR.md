@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Wishiru, Estalagem da Porta do Sul, dia 51 manhã; Dante (F) ficou com Aden para subir de rank; Otto, Bastien e Mila chegam ao Solar dia 54 noite (SCH0027) com os termos da Guilda da Vila Alva; Halvar ainda não sabe do aluguel; menu do T000266 em aberto
-- **Escrito em:** 2026-10-30 15:30 UTC
+- **Próximo passo:** Guilda de Wishiru, dia 50 tarde; Dante e Mila registrados F; Halvar manda o escrevente quando o prédio da Guilda em Vila Alva tiver telhado; menu do T000265 em aberto; carta de Edric a Otto chega no dia 51 de manhã
+- **Escrito em:** 2026-10-30 15:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

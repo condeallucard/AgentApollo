@@ -2089,24 +2089,6 @@
         "day": 162049,
         "by": "event"
       }
-    },
-    {
-      "id": "F0121",
-      "statement": "Dante quer a Guilda da Vila Alva: prédio de porta e chave da Guilda, autonomia, a casa cobra só o aluguel do chão, com instrutores para os novos; Halvar ouviu 'sem cobrar nada'",
-      "about": [
-        "pc_dante"
-      ],
-      "tags": [
-        "guilda",
-        "vila_alva"
-      ],
-      "domain": "world",
-      "secret": false,
-      "established": {
-        "turn": "T000266",
-        "day": 162050,
-        "by": "event"
-      }
     }
   ]
 }

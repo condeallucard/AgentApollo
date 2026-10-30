@@ -23,23 +23,22 @@
   "plan": null,
   "intentions": [
     "Guardar o Rei",
-    "Ficar mais rápida na espada",
-    "Voltar a Wishiru se ele demorar"
+    "Ficar mais rápida na espada"
   ],
-  "mood": "contrariada, quieta",
+  "mood": "atenta, com placa nova",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000266",
-    "decision": "Objeta, vê que Aden fica, aceita e volta treinando para voltar mais rápida",
+    "turn": "T000265",
+    "decision": "Registra-se F junto com Dante, como espada dele",
     "uses_knowledge": [
-      "K2056"
+      "K2030"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000266",
+  "last_appearance_turn": "T000265",
   "static_decisions": 0,
   "wants_checked": 162049
 }
