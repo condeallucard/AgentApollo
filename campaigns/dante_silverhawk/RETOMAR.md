@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Noite do dia 55 no Solar, depois da conversa com Isolde (menu do T000275)
-- **Escrito em:** 2026-10-30 17:03 UTC
+- **Próximo passo:** Noite do dia 55, mesa grande (menu do T000276)
+- **Escrito em:** 2026-10-30 17:09 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
