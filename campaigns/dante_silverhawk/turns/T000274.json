@@ -1,0 +1,272 @@
+{
+  "turn": "T000274",
+  "session": "S0005",
+  "base_revision": 269,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162054,
+    "minute": 840
+  },
+  "player_input": "Vou me dar um tempo para descansar. Pedir a Mila para ver quanto tempo é até o norte e como ela é de lá, ela vai para me guiar. Quem quiser ir junto, pode vim. Ir falar com Isolde que ficou olhando para Aden.",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve que o filho vai descansar antes de partir e diz que descanse, que a casa é dele para isso também; volta às contas com Bastien",
+      "uses_knowledge": [
+        "K2111"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, em paz",
+        "intentions": [
+          "Ver o telhado da Guilda antes do fim da estação",
+          "Aproveitar o filho em casa antes do Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Aceita guiar Dante ao Norte e diz o caminho: Rosenburg, dois meses de carroça da fronteira, pelos Bigodes do Dragão",
+      "uses_knowledge": [
+        "K2110"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "assentada, de volta ao rumo de casa",
+        "intentions": [
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Dá um passo à frente e diz que vai ao Norte ao lado do Rei",
+      "uses_knowledge": [
+        "K2104"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "decidido, com a voz falhando",
+        "intentions": [
+          "Atirar ao lado do Rei no Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ilse",
+      "decision": "Fecha o livro e diz que vai também, que onde há monstro há o que aprender",
+      "uses_knowledge": [
+        "K2105"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curiosa, decidida",
+        "intentions": [
+          "Aprender o que o Rei sabe, no Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Diz a Dante que foi mandado guardar a casa e que, se Dante mandar outra coisa, vai; olha Greta antes de falar",
+      "uses_knowledge": [
+        "K1948"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "dividido, leal",
+        "intentions": [
+          "Guardar a casa até o Rei mandar outra coisa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Diz a Dante onde Aden está, que não o ouve, lembra a conversa da carta que ficou e pergunta se Aden vai junto ao Norte",
+      "uses_knowledge": [
+        "K1754",
+        "K1426"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "inquieta, falando enfim",
+        "intentions": [
+          "Contar ao filho o que a casa disse da carta",
+          "Saber se Aden vai com ele ao Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Inclina a cabeça para Isolde, que olha exatamente para onde ele está",
+      "uses_knowledge": [
+        "K2108"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, quieto",
+        "intentions": [
+          "Acompanhar o filho",
+          "Ver o filho escolher a própria gente"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 55, no pátio do Solar, Dante diz a Edric que vai se dar um tempo para descansar antes do Norte; Edric diz que descanse, que a casa é dele para isso também. Dante pede a Mila que veja quanto tempo é até o Norte e que vá na frente para guiá-lo; Mila diz que Rosenburg é a porta, dois meses de carroça da fronteira, passando pelos Bigodes do Dragão, e que no passo de Dante encurta; Dante diz que quem quiser ir junto pode vir; Bram e Ilse dizem que vão; Hugo diz que foi mandado guardar a casa e que, se Dante mandar outra coisa, vai",
+      "witnesses": [
+        "npc_bastien",
+        "npc_wilm",
+        "npc_isolde",
+        "npc_greta",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_mila",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na escada do salão, Isolde diz a Dante, baixo, que Aden está à esquerda dele, que ela não o ouve e só sabe onde ele está; lembra a conversa que ficou sobre a carta de Edric lida por Greta à casa e pergunta se ele vai junto para o Norte",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "situation": "Fim da tarde do dia 55, Solar: Dante vai descansar antes do Norte; Mila guia (Rosenburg, Bigodes do Dragão); Bram e Ilse querem ir; Hugo espera ordem; Isolde, na escada, pergunta se Aden vai junto e lembra a conversa da carta"
+  },
+  "menu": {
+    "options": [
+      "Ouvir agora o que a casa disse da carta do juiz",
+      "Responder a Isolde sobre Aden ir junto para o Norte",
+      "Dizer a Hugo se ele fica guardando a casa ou vai ao Norte",
+      "Aceitar Bram e Ilse na viagem e pôr os dois no treino com Mila",
+      "Pedir a Mila que monte o caminho até Rosenburg com Otto e Bastien"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk · dia 55 · fim da tarde*\n\nDante responde ao pai que vai se dar um tempo para descansar.\n\nEdric assente devagar, como quem guarda a resposta num bolso que não vai abrir agora.\n\n— Então descanse. — E, depois de um instante, mais baixo: — A casa é sua para isso também.\n\nEle toca o ombro de Bastien e leva o rapaz e a folha para dentro, para as contas que não terminam.\n\n---\n\nDante se vira para Mila e pede que ela veja quanto tempo é até o Norte. Ela é de lá. Vai na frente, para guiá-lo.\n\nMila não sorri, mas alguma coisa no rosto dela assenta, como a laje que o preso bateu com o cabo do martelo.\n\n— Rosenburg é a porta — diz, curto, como relatório. — Dois meses de carroça da fronteira de Asura. Antes passa pelos Bigodes do Dragão: floresta, monstro e bandido que fugiu do reino. — Uma pausa. — Meu pai dizia que quem sai vivo dos Bigodes já é do Norte. — Olha o cavalo dela, que Wilm está desselando. — No passo do senhor, de Wishiru até aqui, foi um dia e meio. Carroça faz em quatro. O Norte também encurta.\n\n`⚙️ Rosenburg, \"o Portão dos Territórios do Norte\", a dois meses de viagem da fronteira asurana; entre o Norte e Asura, a floresta dos Bigodes do Dragão, com monstros e bandidos foragidos (L-GEO §1.3; rules/travel.json) · no Norte, aventureiro é profissão; os monstros são fortes e numerosos (SM §2)`\n\nEla endireita a placa C no cinto.\n\n— Eu levo o senhor. Conheço a neve.\n\nDante diz, então, que quem quiser ir junto pode vir.\n\nO pátio fica quieto do jeito que fica quando todo mundo ouviu.\n\nBram é o primeiro. Dá um passo à frente antes de pensar, e depois de pensar não volta.\n\n— Eu vou, Rei. — A voz falha no meio e ele a endireita. — Ao seu lado.\n\nIlse fecha o livro de vez, sem marcar a página.\n\n— Eu também. — Olha para Mila, depois para Dante. — Se lá tem tanto monstro assim, lá tem muito para aprender.\n\nHugo coça a nuca. Olha para a porta da cozinha, onde Greta está de braços cruzados e não diz nada, e volta a olhar o irmão.\n\n— O senhor me mandou guardar a casa. — Fala sem mágoa, como quem confere uma ordem. — Se o senhor mandar outra coisa, eu vou.\n\nWilm, com a sela no braço, faz força para não ser visto e consegue.\n\n---\n\nDante atravessa o pátio até a escada do salão.\n\nIsolde não se mexeu do último degrau. Quando o filho chega, ela desce um, para ficar da altura dele, e o olhar dela escorrega outra vez para a esquerda de Dante, para o lugar onde Aden ficou de pé, de olhos fechados, com as mangas paradas.\n\nAden inclina a cabeça para ela, um pouco. Ela não vê. Mas fica olhando exatamente para ali.\n\n— Ele está aí — diz Isolde, baixo, para que só o filho ouça. — Do seu lado esquerdo. Eu não ouço o que ele diz. Nunca ouvi. Só sei onde ele está, como se sabe onde fica a janela num quarto escuro.\n\n`⚙️ Isolde percebe onde Aden está sem vê-lo nem ouvi-lo; dom de nascença, não bênção (TR0005)`\n\nEla pega a mão do filho, sem pressa, e roça dois dedos no pulso dele, do jeito que fez no dia 48, a caminho do salão.\n\n— Ficou uma conversa, Dan. A da carta do seu pai, quando a Greta leu para a casa. Você foi para Wishiru antes do vinho acabar. — Ela não solta a mão. — E agora vai para o Norte.\n\nOlha de novo para a esquerda dele.\n\n— Ele vai junto, não vai?\n\n1. Ouvir agora o que a casa disse da carta do juiz\n2. Responder a Isolde sobre Aden ir junto para o Norte\n3. Dizer a Hugo se ele fica guardando a casa ou vai ao Norte\n4. Aceitar Bram e Ilse na viagem e pôr os dois no treino com Mila\n5. Pedir a Mila que monte o caminho até Rosenburg com Otto e Bastien\n6. Outra ação (descreva)",
+  "revision_after": 270,
+  "clock_after": {
+    "absolute_day": 162054,
+    "minute": 900,
+    "label": "K450 Primavera 55, 15:00"
+  },
+  "assigned": {
+    "events": [
+      "E000397",
+      "E000398"
+    ],
+    "knowledge": [
+      "K2116",
+      "K2117",
+      "K2118",
+      "K2119",
+      "K2120",
+      "K2121",
+      "K2122",
+      "K2123",
+      "K2124",
+      "K2125",
+      "K2126",
+      "K2127",
+      "K2128",
+      "K2129"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T16:53:09+00:00",
+  "seal": "110c928dfe898ae128abb740aecd3280db8363847bd65543dbe2fb7aa74e13bf"
+}

@@ -55,19 +55,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Saber quando o filho parte",
-    "Ver o telhado da Guilda antes do fim da estação"
+    "Ver o telhado da Guilda antes do fim da estação",
+    "Aproveitar o filho em casa antes do Norte"
   ],
-  "mood": "orgulhoso, medindo",
+  "mood": "orgulhoso, em paz",
   "next_initiative": {
     "day": 162057
   },
   "last_decision": {
-    "turn": "T000272",
-    "decision": "Aceita os termos de Halvar e põe a obra da Guilda em pé no dia seguinte; ouve que o filho vai ao Norte atrás do B e pergunta quando",
+    "turn": "T000274",
+    "decision": "Ouve que o filho vai descansar antes de partir e diz que descanse, que a casa é dele para isso também; volta às contas com Bastien",
     "uses_knowledge": [
-      "K1226",
-      "K2097"
+      "K2111"
     ]
   },
   "reflections": [
@@ -99,7 +98,7 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000272",
+  "last_appearance_turn": "T000274",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
   "wants_checked": 162054

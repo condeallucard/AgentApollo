@@ -10,17 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Esperar a volta do filho para a conversa que ficou"
+    "Contar ao filho o que a casa disse da carta",
+    "Saber se Aden vai com ele ao Norte"
   ],
-  "mood": "inquieta, contida",
+  "mood": "inquieta, falando enfim",
   "next_initiative": {
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000272",
-    "decision": "Para no degrau e olha primeiro para onde Aden está, depois para o filho",
+    "turn": "T000274",
+    "decision": "Diz a Dante onde Aden está, que não o ouve, lembra a conversa da carta que ficou e pergunta se Aden vai junto ao Norte",
     "uses_knowledge": [
-      "K1943"
+      "K1754",
+      "K1426"
     ]
   },
   "reflections": [
@@ -34,7 +36,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000272",
+  "last_appearance_turn": "T000274",
   "static_decisions": 0,
   "wants_checked": 162054
 }

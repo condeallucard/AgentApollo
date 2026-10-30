@@ -16,15 +16,15 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar Bram ao Rei quando ele puder"
+    "Guardar a casa até o Rei mandar outra coisa"
   ],
-  "mood": "desajeitado, orgulhoso",
+  "mood": "dividido, leal",
   "next_initiative": {
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000272",
-    "decision": "Traz Bram para perto e avisa que o rapaz tem uma coisa para mostrar ao Rei quando ele puder",
+    "turn": "T000274",
+    "decision": "Diz a Dante que foi mandado guardar a casa e que, se Dante mandar outra coisa, vai; olha Greta antes de falar",
     "uses_knowledge": [
       "K1948"
     ]
@@ -48,7 +48,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000272",
+  "last_appearance_turn": "T000274",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,

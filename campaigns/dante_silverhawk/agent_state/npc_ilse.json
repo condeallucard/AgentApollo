@@ -3,19 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Aprender o que o Rei sabe"
+    "Aprender o que o Rei sabe, no Norte"
   ],
-  "mood": "assombrada, curiosa",
-  "next_initiative": null,
+  "mood": "curiosa, decidida",
+  "next_initiative": {
+    "day": 162058
+  },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Aceita primeiro, puxando a manga; depois do sangue diz que o ar ficou grosso",
+    "turn": "T000274",
+    "decision": "Fecha o livro e diz que vai também, que onde há monstro há o que aprender",
     "uses_knowledge": [
-      "K1946"
+      "K2105"
     ]
   },
   "reflections": [],
-  "wants_checked": 162048,
+  "wants_checked": 162054,
   "static_decisions": 0,
-  "last_appearance_turn": "T000272"
+  "last_appearance_turn": "T000274"
 }

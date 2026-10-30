@@ -2184,6 +2184,50 @@
         "day": 162054,
         "turn": "T000272"
       }
+    },
+    {
+      "belief": "No fim da tarde do dia 55, no pátio do Solar, Dante diz a Edric que vai se dar um tempo para descansar antes do Norte; Edric diz que descanse, que a casa é dele para isso também. Dante pede a Mila que veja quanto tempo é até o Norte e que vá na frente para guiá-lo; Mila diz que Rosenburg é a porta, dois meses de carroça da fronteira, passando pelos Bigodes do Dragão, e que no passo de Dante encurta; Dante diz que quem quiser ir junto pode vir; Bram e Ilse dizem que vão; Hugo diz que foi mandado guardar a casa e que, se Dante mandar outra coisa, vai",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_mila",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000397",
+      "confidence": "high",
+      "id": "K2120",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000274"
+      }
+    },
+    {
+      "belief": "Na escada do salão, Isolde diz a Dante, baixo, que Aden está à esquerda dele, que ela não o ouve e só sabe onde ele está; lembra a conversa que ficou sobre a carta de Edric lida por Greta à casa e pergunta se ele vai junto para o Norte",
+      "about": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000398",
+      "confidence": "high",
+      "id": "K2127",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000274"
+      }
     }
   ]
 }

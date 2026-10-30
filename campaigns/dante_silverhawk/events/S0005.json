@@ -7913,6 +7913,60 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 55, no pátio do Solar, Dante diz a Edric que vai se dar um tempo para descansar antes do Norte; Edric diz que descanse, que a casa é dele para isso também. Dante pede a Mila que veja quanto tempo é até o Norte e que vá na frente para guiá-lo; Mila diz que Rosenburg é a porta, dois meses de carroça da fronteira, passando pelos Bigodes do Dragão, e que no passo de Dante encurta; Dante diz que quem quiser ir junto pode vir; Bram e Ilse dizem que vão; Hugo diz que foi mandado guardar a casa e que, se Dante mandar outra coisa, vai",
+      "witnesses": [
+        "npc_bastien",
+        "npc_wilm",
+        "npc_isolde",
+        "npc_greta",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_mila",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000397",
+      "turn": "T000274",
+      "day": 162054,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na escada do salão, Isolde diz a Dante, baixo, que Aden está à esquerda dele, que ela não o ouve e só sabe onde ele está; lembra a conversa que ficou sobre a carta de Edric lida por Greta à casa e pergunta se ele vai junto para o Norte",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000398",
+      "turn": "T000274",
+      "day": 162054,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

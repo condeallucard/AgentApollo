@@ -3,19 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Atirar ao lado do Rei"
+    "Atirar ao lado do Rei no Norte"
   ],
-  "mood": "firme",
-  "next_initiative": null,
+  "mood": "decidido, com a voz falhando",
+  "next_initiative": {
+    "day": 162056
+  },
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Estende o braço sem dizer nada; depois do sangue diz que sente o senhor",
+    "turn": "T000274",
+    "decision": "Dá um passo à frente e diz que vai ao Norte ao lado do Rei",
     "uses_knowledge": [
-      "K1945"
+      "K2104"
     ]
   },
   "reflections": [],
-  "wants_checked": 162048,
+  "wants_checked": 162054,
   "static_decisions": 0,
-  "last_appearance_turn": "T000272"
+  "last_appearance_turn": "T000274"
 }
