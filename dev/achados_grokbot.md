@@ -504,3 +504,15 @@ Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado for
 - [Design] Daniel (t330): quem avisa que há chance de morte é o Mestre, no combate, e não a recepcionista ao aceitar o pedido. Não achei em gm/combat.md nem em rules/combat.json regra de aviso de risco de morte ao jogador; pedido: criar essa regra e tirar a cláusula "recusar solo suicida" da accept_rule.
 - [Dev] T000267 corrigido com /retcon aprovado (t330): fala da Liesl e resumos de evento e conhecimento editados à mão, depois `turn reseal`. `validate` só deu avisos antigos.
 - [Design] CORREÇÃO (t331), vale mais que os dois itens acima: a cláusula "recusar solo suicida" da accept_rule está certa e fica. Ela vale só para quem vai SOZINHO num pedido acima da própria capacidade (ex.: um rank C fazendo um B sozinho). O erro foi meu, ao estendê-la a qualquer pedido e a grupos. Continua de pé só o pedido de uma regra para o Mestre avisar a chance de morte no combate.
+
+### 2026-10-30 · Revisão dos achados de hoje (pedido do Chief e do Daniel, t334)
+Conferi cada achado de hoje contra o repo (rg em gm/, agents/, docs/, engine/README.md e universes/mushoku_tensei/). Esta revisão vale mais que os itens acima; os que viraram "erro meu" não pedem mudança no projeto.
+
+- [Design] Erro meu: não segui gm/dice_and_oracle.md:144 ("Comum não vai ao dado"). O oráculo e o 2d6 de raça no T000263 eram proibidos. Retiro a recomendação de mudar o projeto.
+- [Design] Erro meu: não segui gm/time_and_world.md:7 (cada turno declara time.advance_minutes). O relógio do T000263 ficou atrás da narração porque eu não declarei os minutos. Retiro a sugestão de aviso no `turn add`.
+- [Design] Erro meu: não segui gm/save_and_resume.md:52 (desfazer é /retcon com evento compensatório, nunca apagando eventos). No T000266 usei `git revert`. Retiro o pedido de `engine turn undo`.
+- [Design] Retiro o pedido de estado "a caminho": a chegada de NPC fora de cena já se grava com `schedule` (fiz assim, SCH0027), e o `travel --party` cobre grupo com o PC.
+- [Dev] Erro meu: `memory.persistent` é lista de objetos (docs/state_format.md:752; gm/memory.md:11–20), e eu passei texto. Retiro o relato de crash.
+- [Design] "Perguntar antes de reação ruim de companheiro" (t327) não é pedido de mudança no projeto: agents/npc.md:18–20 deixa o NPC recusar, e o pedido do Daniel é preferência desta mesa. Fica no DNA da campanha e na minha memória.
+- [Design] Erro meu: na accept_rule, ampliei "recusar solo suicida" (rules/guild.json:6). A regra está certa (t331). Continua de pé, como falta real, só isto: não achei em gm/combat.md (§3 Morte e ferimento), policies/gm_conduct.md nem policies/narration.md regra para o Mestre avisar o jogador da chance de morte num combate (t330).
+- Autoauditoria: retiro as ideias de engine para compensar leitura pulada (engine gate, auditoria de falas, table_rules no `turn new`; este último o `turn new` já mostra). Retiro "AGENTS.md cita dev/achados.md": DEMIURGUS.md:13 e :20 já mandam o host usar dev/achados_grokbot.md. Os pedidos sobre DEMIURGUS.md (§4 e §8 mais claros) seguem, porque o arquivo é do host e eu não o edito.

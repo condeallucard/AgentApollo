@@ -48,6 +48,8 @@
 - Avançar até uma decisão real de Dante (casa, feudo, poder, gente dele); extra se resolve dentro da cena, nunca para a cena nem vira opção. Turno composto só a pedido de Daniel (3–5 ações ou opção de menu que as junta; `gm_conduct.md` §7); oráculo só para dúvida que a ação levanta; menu sai do estado (`policies/narration.md` §6 item 4), sem gancho novo (t284).
 - Poderes do Yhwach são inatos e são a herança (= Fragmento de Alma), no maior rank da ficha, `cast --discipline heranca`; nunca técnica nova (t262, t268). Imitação com magia do mundo (ErdBogen) usa o rank do elemento (TR0007). Marco: +1 atributo ou melhoria real do Fragmento (TR0006); na dúvida, atributo; com "pode escolher", o GM escolhe. Marco de NPC: o GM escolhe por ele, atributo, sem perguntar (t324). Lore Quincy da mesa: TR0001–TR0005 (Wissen, sangue um a um, Isolde fora do Auswählen, TR0004 sem ciúme).
 
+- Reação ruim de companheiro ou NPC importante a ordem ou proposta de Dante (Mila contrariada, Halvar contra aluguel): perguntar ao Daniel antes, no OOC; não atropelar; se o NPC quer ficar, fica (t327).
+
 ## Trechos-exemplo reais
 - (T000001) "Quando ele ergue os olhos, a conversa da mesa abaixa meio tom, e ninguém sabe dizer por quê."
 - (T000001) "A voz chega a Dante de lá, do parapeito, baixa e sem pressa, em três batidas: *Feliz aniversário, filho. O mago mede você. A pergunta não é dele.*"
