@@ -498,3 +498,6 @@ Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado for
 - [Design] Daniel (t327): reação ruim de companheiro ou de NPC importante a uma ordem do PC (Mila contrariada, Halvar contra o aluguel) se pergunta antes, no menu ou no OOC; não se decide pelo jogador.
 - [Dev] NPC em viagem fora de cena não tem estado "a caminho"; a ficha só aceita um loc_. Sugiro `location_transit {from,to,arrive_sch}` ou `travel --offscreen` para grupo de NPC.
 - [Dev] `set memory.persistent "<texto>"` quebra o lote com AttributeError ('str' object has no attribute 'get'); o help não diz o formato esperado.
+
+### 2026-10-30 · dante_silverhawk T000267
+- [Design] `rules/guild.json#accept_rule` diz "a recepcionista pode recusar solo suicida" (fonte: MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md:1344). O Daniel (t329) questiona: ninguém sabe de antemão se um pedido é suicida, e se a recepcionista barrasse isso ninguém morreria em missão. Eu ainda ampliei a regra na fala da Liesl ("se for coisa de morrer, eu recuso, com S ou sem S"), quando ela só fala de quem vai sozinho. Pedido: rever ou tirar essa cláusula.
