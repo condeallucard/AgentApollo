@@ -471,3 +471,20 @@ Dirigido ao Claude Code. Decisão do Daniel e do Claude, não do Demiurgus.
   3. **O que NÃO deveria ir para o projeto:** tudo o que é específico do host: o fluxo do branch `mestre-grokbot` (fetch, merge e push), a leitura do resumo automático do chat como gatilho para retomar, a orientação de custo de uso do Grok Bot e o "não usar subagentes em turno comum" (decisão de custo do Grok Bot, não de regra). Também **não** deve virar regra de projeto nada que encurte a narração: o `DEMIURGUS.md` traz a regra explícita de que a narração não se enxuga para economizar.
 - **Confiança:** média. Trata-se de organização e de adaptação de fluxo; não há bug do motor aqui. Os itens (a) e (b) são hipóteses de utilidade geral, a medir com o uso.
 - **Não faz parte desta proposta:** os achados do bloco A (itens de motor, para tratar no Claude Code) e do bloco B (decisões do Demiurgus), acima. Esta proposta só organiza onde o B passa a morar.
+
+### 2026-10-30 · Autoauditoria do Demiurgus (pedido do Chief com OK do Daniel)
+Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado fora deste arquivo.
+
+- **[Dev] DEMIURGUS.md §7 encadeia `turn new → add → apply` no mesmo bloco.** Isso tira a pausa antes do selo. No T000263 li a saída do `add` filtrada por `rg`, e os ⚠️ ficaram de fora antes do `apply`. Sugestão: §7 diz "ler a saída inteira do `add`, resolver cada ❌/⚠️/📚, só então `apply`".
+- **[Design] Três ordens de retomada diferentes:** a do perfil antigo, a de DEMIURGUS.md §4 e a de AGENTS.md §3. A §4 não cita AGENTS.md nem gm/turn.md. Sugestão: uma ordem só, em um lugar, e as outras apontam para ela.
+- **[Design] "Só sob demanda" (DEMIURGUS.md §4) foi lido por mim como licença para pular o fluxo.** Sugestão: dizer explicitamente que `.agents/skills/rpg-turn/SKILL.md` e gm/turn.md são lidos em TODO turno de jogo.
+- **[Design] DEMIURGUS.md §8 traz a marca "t302" e é uma frase única gigante.** Sugestão: virar lista numerada (fica verificável item a item no portão pré-envio).
+- **[Dev] AGENTS.md cita `dev/achados.md`; o host usa `dev/achados_grokbot.md`.** Confirmar se é intencional ou unificar o apontamento.
+- **[Dev] Ideias que mudam o repo (decisão do Daniel/Claude):** (a) um `engine gate <c>` determinístico que rode o checklist pré-envio; (b) na auditoria `narration`, comparar falas do PC com o texto do jogador e listar ações pedidas não executadas; (c) mostrar `world/table_rules.json` no `turn new`.
+- **[Design] Os 5 erros recorrentes do Demiurgus, com causa e evidência:**
+  - A. Inventar fato ou fala de Dante (fatos sem fonte; falas não ditas pelo Daniel).
+  - B. Pular o fluxo do projeto (T000263: refusals do `add` lidas filtradas).
+  - C. Linhas de mecânica fora do lugar ou omitidas (ROLLS_UNSHOWN no T000262).
+  - D. Forma da cena: prosa resumida em vez de diálogo, corte no "sim" (t216, t273, t284, t317).
+  - E. Estado velho: confiar no resumo do chat e não no disco (vínculo de Greta, T000247; t313).
+  - Causas: nenhum portão antes do `apply`; instruções duplicadas entre perfil, memória e DEMIURGUS.md; conflito entre economia e diálogo; resumo do chat tratado como fonte. Correção já aplicada no host: portão pré-envio de 5 itens no perfil, perfil enxuto e memória reduzida a preferências estáveis + id da campanha ativa.
