@@ -492,3 +492,7 @@ Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado for
 ### 2026-10-30 · dante_silverhawk T000263–T000264
 - [Design] T000263 rolou oráculo e 2d6 para saber se havia outra raça no salão da Guilda. Daniel (t324): não existe no projeto rolar para isso; a geografia e o projeto já cobrem os povos, que devem aparecer de forma natural. Recomendação: deixar explícito em `gm/dice_and_oracle.md` (ou `rules/races.json`) que presença de povos comuns na região não vai ao oráculo. Gravado no DNA da mesa.
 - [Dev] O relógio do T000263 fechou em 10:00 do dia 50, mas a narração e a cena diziam "começo da tarde"; o T000264 avançou 180 min para alinhar. Sugestão: `turn add` avisar quando `scene.situation`/cabeçalho da narrativa cita período diferente do relógio.
+
+### 2026-10-30 · dante_silverhawk T000266
+- [Dev] NPC em viagem fora de cena não tem estado "a caminho": Otto, Bastien e Mila saem de Wishiru no dia 51 e chegam ao Solar no dia 54 (SCH0027), mas a ficha só aceita um loc_. Gravei loc_solar_silverhawk com reason "a caminho". Sugiro um campo `location_transit {from,to,arrive_sch}` ou um `travel --offscreen` para grupo de NPC.
+- [Dev] `set memory.persistent "<texto>"` quebra o lote com AttributeError ('str' object has no attribute 'get'); o help não diz o formato esperado.

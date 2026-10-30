@@ -1,0 +1,582 @@
+{
+  "turn": "T000266",
+  "session": "S0005",
+  "base_revision": 261,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162049,
+    "minute": 810
+  },
+  "player_input": "Bastien, volte com Otto e Mila para o Solar. Eu vou ficar aqui. Porque um herdeiro precisa ter um Rank decente, se eu voltar para casa com um rank F, tenho certeza que meu pai vai rir de mim. Leve o contrato, Prédio da Guilda e autonomia, cobramos apenas o aluguel, dinheiro da Guilda é de sustento dela, vamos fazer a maior e melhor Guilda do Reino e que mais presta ajuda a seus aventureiros novos e com direito a instrutores. Guilda da Vila Alva. Emitam a ordem. Eu volto daqui uns dias. Nada demais.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Bastien, Otto e Mila de volta ao Solar com os termos da Guilda de Vila Alva e fica em Wishiru para subir de rank"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ordem do PC aos companheiros; Mila objeta pelo que quer (ficar à direita dele) e obedece porque Aden fica; sem resistência que peça teste. Carta de Edric (SCH0026) chega de manhã. Volta no ritmo do mundo, 3 dias e meio (rota de T000262).",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Objeta, vê que Aden fica, aceita e volta treinando para voltar mais rápida",
+      "uses_knowledge": [
+        "K2056"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "obedece ao Rei; Aden o guarda",
+      "agent_state": {
+        "mood": "contrariada, quieta",
+        "intentions": [
+          "Guardar o Rei",
+          "Ficar mais rápida na espada",
+          "Voltar a Wishiru se ele demorar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Escreve os termos e anota que Halvar ouviu 'nada' e agora há aluguel",
+      "uses_knowledge": [
+        "K2054",
+        "K1619"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "aliviado, com uma lista",
+        "intentions": [
+          "Entregar os termos ao visconde",
+          "Ficar sob o teto da casa de vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Lê a carta de Edric, passa a Bastien, guia a volta ao Solar",
+      "uses_knowledge": [
+        "K2057",
+        "K2055"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "agent_state": {
+        "mood": "divertido, responsável",
+        "intentions": [
+          "Entregar a ordem ao visconde até a noite do quarto dia",
+          "Servir o Rei"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Fica com o filho em Wishiru",
+      "uses_knowledge": [
+        "K0016"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "a caminho do Solar desde o dia 51 de manhã; chega no dia 54 à noite (schedule deste turno)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "a caminho do Solar desde o dia 51 de manhã; chega no dia 54 à noite (schedule deste turno)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "location",
+      "value": "loc_solar_silverhawk",
+      "reason": "a caminho do Solar desde o dia 51 de manhã; chega no dia 54 à noite (schedule deste turno)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vila_alva.json",
+      "path": "tesouro_copper",
+      "value": -60,
+      "reason": "Wishiru→Solar: rações de 4 dias para 3 a 5 cobres (economy.json racao_viagem_dia); a casa paga"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0027",
+        "day": 162053,
+        "description": "Otto, Bastien e Mila chegam ao Solar com os termos da Guilda da Vila Alva e a ordem de Dante para Edric",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "npc_otto",
+            "npc_bastien",
+            "npc_mila"
+          ],
+          "importance": 3
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_estalagem_porta_sul",
+      "reason": "volta da Guilda à estalagem na noite do dia 50"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.routine_day",
+      "value": 162049,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.routine_day",
+      "value": 162049,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162049,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162049,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.routine_day",
+      "value": 162049,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162049,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162049,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162049,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162049,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162049,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162049,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162049,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bastien",
+      "item": {
+        "belief": "Dante manda levar ao Solar o contrato da Guilda da Vila Alva: prédio da Guilda e autonomia, só o aluguel, dinheiro da Guilda para o sustento dela, instrutores para os novos; emitir a ordem",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ordem"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Dante fica em Wishiru para subir de rank; Otto volta ao Solar com Bastien e Mila levando a ordem da Guilda da Vila Alva",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ordemotto"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Dante fica em Wishiru com Aden para não voltar F; ela volta ao Solar com Otto e Bastien",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "ordemmila"
+    },
+    {
+      "holder": "npc_otto",
+      "item": {
+        "belief": "Edric escreve: a casa dá um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão da Guilda",
+        "about": [],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "carta"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Dante quer a Guilda da Vila Alva: prédio de porta e chave da Guilda, autonomia, a casa cobra só o aluguel do chão, com instrutores para os novos; Halvar ouviu 'sem cobrar nada'",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "guilda",
+        "vila_alva"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Guilda, Dante manda Bastien voltar com Otto e Mila ao Solar e fica em Wishiru para ter um rank decente (o pai riria de um F); manda levar o contrato: prédio da Guilda e autonomia, a casa cobra só o aluguel, o dinheiro da Guilda é do sustento dela; quer a maior e melhor Guilda do Reino, a que mais ajuda os novos, com instrutores: Guilda da Vila Alva; emitam a ordem; volta em uns dias",
+      "witnesses": [
+        "npc_aden",
+        "npc_nadja",
+        "npc_brokk"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bastien",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Mila objeta que ele fica sozinho na cidade dos Eurus, vê que Aden fica e aceita: volta F e mais rápida",
+      "witnesses": [
+        "npc_aden",
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "À noite, na estalagem, Bastien escreve os termos da Guilda de Vila Alva (prédio de porta e chave da Guilda, só o aluguel do chão) e anota: dizer ao mestre Halvar, que ouviu 'nada'",
+      "witnesses": [],
+      "actors": [
+        "npc_bastien"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "importance": 2
+    },
+    {
+      "type": "world",
+      "summary": "A carta de Edric chega a Otto na Estalagem da Porta do Sul: um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão; Bastien a junta aos termos",
+      "witnesses": [
+        "pc_dante",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "importance": 2,
+      "fulfills": "SCH0026"
+    },
+    {
+      "type": "travel",
+      "summary": "Otto, Bastien e Mila partem de Wishiru para o Solar com os termos; Dante fica com Aden",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_otto",
+        "npc_bastien",
+        "npc_mila"
+      ],
+      "location": "loc_estalagem_porta_sul",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1050
+  },
+  "scene": {
+    "location": "loc_estalagem_porta_sul",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Dia 51 de manhã, pátio da Estalagem da Porta do Sul. Otto, Bastien e Mila acabam de partir para o Solar com os termos da Guilda da Vila Alva (chegam dia 54 à noite). Dante fica em Wishiru com Aden, rank F, para subir de rank; Halvar ainda acha que a casa não cobra nada (agora há aluguel do chão)."
+  },
+  "menu": {
+    "options": [
+      "Ir à Guilda e pegar no quadro tudo de F que caiba no dia, um atrás do outro",
+      "Ir à Guilda e dizer a Halvar, antes que outro diga, que a casa cobra o aluguel do chão e nada mais",
+      "\"Nadja. Brokk. Vocês são de que rank?\" (procurar a dupla no banco da Guilda)",
+      "Perguntar a Liesl qual pedido de F a Guilda mais demora para ver feito",
+      "Pagar o quarto por mais dias e conhecer Wishiru a pé antes de ir à Guilda"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Wishiru, Guilda de Aventureiros · primavera de K450, dia 50 · tarde*\n\nHalvar já sumiu no alto da escada. O salão volta ao barulho de antes: moeda, carimbo, \"próximo\". Dante fica com a placa fria na palma e se vira para os três que vieram com ele.\n\n— Bastien, volte com Otto e Mila para o Solar. Eu vou ficar aqui.\n\nBastien abre a boca dentro do capuz e não sai nada. Otto não se mexe. Mila, sim: dá meio passo e fica à direita dele, onde sempre fica, como se a frase não tivesse sido dita.\n\n— Sozinho. — Não é pergunta. — Em Wishiru. Na cidade dos Eurus.\n\n— Porque um herdeiro precisa ter um rank decente. Se eu voltar para casa com um rank F, tenho certeza que meu pai vai rir de mim.\n\nOtto baixa a cabeça para esconder a boca. Não consegue de todo.\n\nMila olha a placa na mão de Dante. Depois a dela, presa no cinto, o mesmo F fundo no metal. Os olhos dela vão ao banco da parede, onde Aden está sentado de olhos fechados e mangas vazias, e voltam.\n\n— Ele fica.\n\nNão pergunta isso também. Aden não abre os olhos, mas inclina a cabeça uma vez, para ela.\n\nDante já fala com Bastien.\n\n— Leve o contrato. Prédio da Guilda e autonomia. Cobramos apenas o aluguel; dinheiro da Guilda é de sustento dela.\n\nBastien endireita as costas. É a primeira vez no dia que ele parece estar no lugar certo: alguém lhe deu uma lista.\n\n— Sim, senhor. Contrato. — Repete baixinho, contando nos dedos. — Prédio. Autonomia. Aluguel. Sustento.\n\n— Vamos fazer a maior e melhor Guilda do Reino, a que mais presta ajuda a seus aventureiros novos, com direito a instrutores. Guilda da Vila Alva. Emitam a ordem.\n\nDo banco perto do quadro, Nadja para de mastigar o que estava mastigando. Brokk levanta os olhos das moedas pela primeira vez no dia.\n\n— Instrutor — o anão resmunga. — Para F. Hm.\n\n— Eu volto daqui uns dias. Nada demais.\n\nMila fica um tempo calada. Depois solta o ar pelo nariz, curto, como quem perde uma discussão que não chegou a ter.\n\n— Então eu volto F também. — Bate dois dedos na placa do cinto. — E volto mais rápida.\n\n---\n\n*Wishiru, Estalagem da Porta do Sul · dia 50 · noite*\n\nBastien escreve à mesa do salão até a vela baixar dois dedos. Escreve devagar, com a língua presa entre os dentes, e de vez em quando lê em voz baixa o que escreveu, para ninguém.\n\n— \"A Casa Silverhawk, feudo da Coroa, ergue em Vila Alva o prédio da Guilda de Aventureiros, de porta e chave da Guilda…\" — Molha a pena. — \"…e cobra só o aluguel do chão. O dinheiro da Guilda é da Guilda.\"\n\nPara. Olha a frase. Olha a escada por onde Dante subiu.\n\n— O mestre ouviu \"nada\", lá. — Diz isso para a vela. — Aqui está \"aluguel\". — E escreve embaixo, em letra menor: *dizer ao mestre Halvar.*\n\nMila não aparece no salão. A porta do quarto dela fica fechada a noite inteira, e debaixo dela, até tarde, passa o barulho de uma lâmina cortando o ar, sempre no mesmo ritmo.\n\n`⚙️ Rotina da ficha, 3 h por arte (rules/progression.json#training_clock.routine): Dante em espada, terra, vento e barreira; Mila em barreira e espada; Otto em vento; Bastien em barreira; no Solar, Hugo, Bram e Ilse`\n\n---\n\n*Wishiru, Estalagem da Porta do Sul · dia 51 · manhã*\n\nO menino do estalajadeiro sobe a escada antes do pão, com uma carta lacrada na mão e o nome escrito por fora.\n\n— Otto? Carta pro Otto. Do Sul.\n\nOtto quebra o lacre ali mesmo, no corredor, e lê com o dedo descendo as linhas. Lá pela metade, ri, um riso curto e baixo, sem dente.\n\n— Do seu pai, meu senhor. — Vira o papel para Dante ver o selo da casa. — Para mim, por causa do balcão. \"A casa dá um cômodo em Vila Alva, sem aluguel no primeiro ano.\" — Dobra a carta. — Ele já tinha pensado no aluguel. Só que no segundo ano.\n\nBastien estende a mão, e Otto lhe passa a carta sem perguntar. Bastien a dobra junto com a folha da noite. Agora são dois papéis.\n\n`⚙️ Carta de Edric a Otto chega à Estalagem da Porta do Sul (agenda do mundo, dia 51 de manhã)`\n\nNo pátio, os três cavalos já estão selados. O quarto fica na baia.\n\n`⚙️ Rações de 4 dias para 3 (5 cobres cada) = 60 cobres do tesouro de Vila Alva (rules/economy.json racao_viagem_dia) · Wishiru → Solar: 3 dias e meio no ritmo do mundo (rota gravada, T000262); sem Dante, a coluna anda no passo dela`\n\nOtto monta primeiro e se inclina na sela.\n\n— Três dias e meio, meu senhor. Ordem entregue ao visconde até a noite do quarto dia. — Uma pausa. — Não volte F.\n\nBastien monta como monta tudo: com cuidado, segurando a bolsa dos papéis junto da barriga.\n\nMila é a última. Põe o pé no estribo, para, e olha para Dante por cima da sela. Não diz nada. Sobe, puxa a rédea, e sai à direita da coluna, no lugar de quem guarda o flanco.\n\nNa esquina da porta do Sul ela se vira uma vez. Só uma.\n\nDepois a rua fica com o barulho de sempre: carroça, galinha, um vendedor de pão gritando preço. Dante fica no pátio, com a placa F no bolso do casaco e o dia inteiro pela frente.\n\nDo batente da estalagem, a voz de Aden chega baixa, em três batidas:\n\n*Uns dias. Nada demais. Ela vai contar cada um.*\n\n1. Ir à Guilda e pegar no quadro tudo de F que caiba no dia, um atrás do outro\n2. Ir à Guilda e dizer a Halvar, antes que outro diga, que a casa cobra o aluguel do chão e nada mais\n3. \"Nadja. Brokk. Vocês são de que rank?\" (procurar a dupla no banco da Guilda)\n4. Perguntar a Liesl qual pedido de F a Guilda mais demora para ver feito\n5. Pagar o quarto por mais dias e conhecer Wishiru a pé antes de ir à Guilda\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162049,
+    "to_day": 162050,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa guarde o que ganhou em Wishiru e em Ars (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: mexe com Otto (npc_otto), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_otto) — se contraria o que ele quer, o próximo: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 10"
+    ],
+    "events": []
+  },
+  "revision_after": 262,
+  "clock_after": {
+    "absolute_day": 162050,
+    "minute": 420,
+    "label": "K450 Primavera 51, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000376",
+      "E000377",
+      "E000378",
+      "E000379",
+      "E000380"
+    ],
+    "knowledge": [
+      "K2031",
+      "K2032",
+      "K2033",
+      "K2034",
+      "K2035",
+      "K2036",
+      "K2037",
+      "K2038",
+      "K2039",
+      "K2040",
+      "K2041",
+      "K2042",
+      "K2043",
+      "K2044",
+      "K2045",
+      "K2046",
+      "K2047",
+      "K2048",
+      "K2049",
+      "K2050",
+      "K2051",
+      "K2052",
+      "K2053",
+      "K2054",
+      "K2055",
+      "K2056",
+      "K2057"
+    ],
+    "facts": [
+      "F0121"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T15:30:40+00:00",
+  "seal": "d9c3b643a10599f5f90377ff3c5c659b3fbebff24d94ede902b85f34ef21272a"
+}

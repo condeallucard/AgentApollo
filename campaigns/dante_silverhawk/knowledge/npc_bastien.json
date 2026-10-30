@@ -1201,6 +1201,124 @@
         "day": 162049,
         "turn": "T000265"
       }
+    },
+    {
+      "belief": "Na Guilda, Dante manda Bastien voltar com Otto e Mila ao Solar e fica em Wishiru para ter um rank decente (o pai riria de um F); manda levar o contrato: prédio da Guilda e autonomia, a casa cobra só o aluguel, o dinheiro da Guilda é do sustento dela; quer a maior e melhor Guilda do Reino, a que mais ajuda os novos, com instrutores: Guilda da Vila Alva; emitam a ordem; volta em uns dias",
+      "about": [
+        "pc_dante",
+        "npc_bastien",
+        "npc_otto",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000376",
+      "confidence": "high",
+      "id": "K2035",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Mila objeta que ele fica sozinho na cidade dos Eurus, vê que Aden fica e aceita: volta F e mais rápida",
+      "about": [
+        "npc_mila",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000377",
+      "confidence": "high",
+      "id": "K2040",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "À noite, na estalagem, Bastien escreve os termos da Guilda de Vila Alva (prédio de porta e chave da Guilda, só o aluguel do chão) e anota: dizer ao mestre Halvar, que ouviu 'nada'",
+      "about": [
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000378",
+      "confidence": "high",
+      "id": "K2043",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "A carta de Edric chega a Otto na Estalagem da Porta do Sul: um cômodo em Vila Alva sem aluguel no primeiro ano para o balcão; Bastien a junta aos termos",
+      "about": [
+        "npc_otto",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000379",
+      "confidence": "high",
+      "id": "K2048",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Otto, Bastien e Mila partem de Wishiru para o Solar com os termos; Dante fica com Aden",
+      "about": [
+        "npc_otto",
+        "npc_bastien",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000380",
+      "confidence": "high",
+      "id": "K2052",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Dante manda levar ao Solar o contrato da Guilda da Vila Alva: prédio da Guilda e autonomia, só o aluguel, dinheiro da Guilda para o sustento dela, instrutores para os novos; emitir a ordem",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K2054",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000266"
+      }
     }
   ]
 }
