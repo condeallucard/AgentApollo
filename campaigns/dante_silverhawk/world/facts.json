@@ -2054,6 +2054,41 @@
         "day": 162049,
         "by": "event"
       }
+    },
+    {
+      "id": "F0119",
+      "statement": "Dante Silverhawk e Mila são aventureiros rank F da Guilda, registrados na filial de Wishiru no dia 50",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "guilda"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000265",
+        "day": 162049,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0120",
+      "statement": "A Casa Silverhawk prometeu construir em Vila Alva o prédio da Guilda (porta e chave da Guilda); Halvar manda o escrevente quando o prédio tiver telhado",
+      "about": [
+        "npc_halvar"
+      ],
+      "tags": [
+        "guilda",
+        "vila_alva"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000265",
+        "day": 162049,
+        "by": "event"
+      }
     }
   ]
 }

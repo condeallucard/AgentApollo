@@ -1,0 +1,324 @@
+{
+  "turn": "T000265",
+  "session": "S0005",
+  "base_revision": 260,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162049,
+    "minute": 780
+  },
+  "player_input": "A estrada, Vila Alva, desde Ars viramos feudo da coroa. A casa dá teto e a mesa, aliás, construimos dentro do próprio prédio da Guilda para ele poder ficar a vontade e independente. Não preciso cobrar nada de ninguém, mas quero mostrar que apoio a Guilda. E eu quero virar um aventureiro também. Para mostrar que o Herdeiro apoia a neutralidade, independência e autonomia, da Guilda.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a oferta cumpre o que Halvar quer (estrada da Coroa = Guilda sem lado; prédio da Guilda = escrevente sem favor). Registro: todo cartão começa F (rules/guild.json).",
+  "npc_decisions": [
+    {
+      "npc": "npc_halvar",
+      "decision": "Aceita o prédio da Guilda e manda o escrevente quando houver telhado; recebe Dante como F, sem título",
+      "uses_knowledge": [
+        "K2025",
+        "K2026",
+        "K2027"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito, ainda de olho",
+        "intentions": [
+          "Abrir o balcão de Vila Alva quando o prédio tiver telhado",
+          "Ver o que o F Silverhawk faz no quadro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_liesl",
+      "decision": "Para a fila e faz os dois cartões porque o mestre mandou",
+      "uses_knowledge": [
+        "K2028"
+      ],
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Registra-se F junto com Dante, como espada dele",
+      "uses_knowledge": [
+        "K2030"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "atenta, com placa nova",
+        "intentions": [
+          "Guardar o Rei",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nadja",
+      "decision": "Ri do banco e grita a Brokk que o nobre virou F",
+      "uses_knowledge": [
+        "K2029"
+      ],
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "F",
+      "reason": "registro na Guilda de Wishiru: todo cartão novo começa F (rules/guild.json#meaning)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.rank",
+      "value": "F",
+      "reason": "registro na Guilda de Wishiru junto com Dante (rules/guild.json#meaning)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_halvar",
+      "item": {
+        "belief": "Desde Ars, Vila Alva e a Estrada do Sul são feudo da Coroa, não dos Eurus",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "coroa"
+    },
+    {
+      "holder": "npc_halvar",
+      "item": {
+        "belief": "A Casa Silverhawk promete construir em Vila Alva o próprio prédio da Guilda, de porta e chave da Guilda, sem cobrar nada",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "predio"
+    },
+    {
+      "holder": "npc_halvar",
+      "item": {
+        "belief": "O herdeiro Silverhawk se registrou aventureiro F para mostrar que apoia a neutralidade da Guilda",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "regdante"
+    },
+    {
+      "holder": "npc_liesl",
+      "item": {
+        "belief": "Dante Silverhawk e Mila, a espada dele, se registraram F; ele é mago",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "regliesl"
+    },
+    {
+      "holder": "npc_nadja",
+      "item": {
+        "belief": "O nobre que dá a mão virou aventureiro F",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "regnadja"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Mila se registrou F na Guilda junto com Dante",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "regmila"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Dante Silverhawk e Mila são aventureiros rank F da Guilda, registrados na filial de Wishiru no dia 50",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "guilda"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A Casa Silverhawk prometeu construir em Vila Alva o prédio da Guilda (porta e chave da Guilda); Halvar manda o escrevente quando o prédio tiver telhado",
+      "about": [
+        "npc_halvar"
+      ],
+      "tags": [
+        "guilda",
+        "vila_alva"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Halvar que Vila Alva e a Estrada do Sul são feudo da Coroa desde Ars; a casa dá teto e mesa e constrói em Vila Alva o próprio prédio da Guilda, para o escrevente ficar à vontade e independente; não cobra nada, quer mostrar que apoia a Guilda",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_halvar"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Halvar aceita: o escrevente sai quando o prédio da Guilda em Vila Alva tiver telhado; aperta a mão de Dante",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_halvar",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede para virar aventureiro, para mostrar que o herdeiro apoia a neutralidade, a independência e a autonomia da Guilda; Liesl registra Dante e Mila no rank F",
+      "witnesses": [
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden",
+        "npc_nadja",
+        "npc_brokk"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl",
+        "npc_halvar"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3,
+      "public_summary": "Um nobre de casaco se registrou F no balcão da Guilda de Wishiru, com a espada dele"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_guilda_wishiru"
+  },
+  "menu": {
+    "options": [
+      "Ir ao quadro de pedidos com Mila e ler o que tem de F e de E",
+      "\"Otto. Escreva ao meu pai hoje: a casa ergue em Vila Alva o prédio da Guilda.\"",
+      "Mandar Otto e Bastien acertarem com Liesl o tamanho do prédio e o que o escrevente precisa, enquanto Dante olha o salão",
+      "\"Nadja. Quanto tempo vocês levaram para sair do F?\"",
+      "Voltar à Estalagem da Porta do Sul com o grupo e encerrar o dia"
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Wishiru, Guilda de Aventureiros · primavera de K450, dia 50 · tarde*\n\nO carimbo desce, a fila anda, e ao pé da escada ninguém se mexe. Halvar continua com a carta dobrada entre dois dedos, esperando, do jeito que espera quem já fez a pergunta e não vai fazer de novo.\n\nDante responde sem baixar a voz e sem subir.\n\n— A estrada. Vila Alva. Desde Ars, viramos feudo da Coroa.\n\nHalvar não pisca. Mas a carta para de girar nos dedos dele.\n\n— Da Coroa — repete, devagar, como quem confere um número no livro. — Não dos Eurus.\n\n— Da Coroa.\n\nAtrás de Dante, Bastien solta o ar dentro do capuz. É a primeira vez desde a porta do Sul que ele respira inteiro.\n\nHalvar olha por cima do ombro de Dante, para a porta da rua, para a muralha que não se vê dali, e volta.\n\n— Então a Guilda sobe numa estrada do rei. — Bate a carta na palma da outra mão, uma vez. — Ninguém aqui em cima pode dizer que escolhemos. Isso muda a conta.\n\n— A casa dá o teto e a mesa.\n\n— Já ouvi isso.\n\n— Aliás. — Dante não muda o tom. — Construímos o próprio prédio da Guilda. Para ele poder ficar à vontade e independente.\n\nAgora Halvar pisca. Uma vez, devagar.\n\nOtto, ao lado, não diz nada, mas o canto da boca dele se mexe de leve: é o rosto de quem faz conta de pedra e telha e já sabe quem vai erguer a parede.\n\n— Um prédio — Halvar diz. — Da Guilda. Não um cômodo na casa do senhor.\n\n— Não preciso cobrar nada de ninguém. Mas quero mostrar que apoio a Guilda.\n\nO mestre fica calado o tempo de alguém atrás deles terminar de contar moedas no balcão. Então desce o último degrau, o da perna ruim, e fica no mesmo chão que Dante.\n\n— Anos de balcão. — Fala baixo. — Já me ofereceram cômodo. Já me ofereceram mesa. Prédio com a porta da Guilda e a chave da Guilda, ninguém. — Guarda a carta no colete. — Prédio que é nosso, o escrevente não deve favor à casa que mora em cima dele. É assim que um balcão dura.\n\nEle estende a mão. Não a mão de quem fecha negócio com senhor: a de quem fecha com outro do ofício.\n\nDante aperta.\n\n— E eu quero virar um aventureiro também.\n\nA mão de Halvar para no meio do aperto.\n\nDo banco perto do quadro, alguém ouviu. As orelhas cinzentas de Nadja viram para eles antes da cabeça.\n\nDante termina, para Halvar:\n\n— Para mostrar que o herdeiro apoia a neutralidade, a independência e a autonomia da Guilda.\n\nHalvar solta a mão devagar. Olha o casaco, o rosto, o jeito de ficar parado de quem não precisa de espada à cintura para estar armado. Pela primeira vez a cara dele faz alguma coisa parecida com sorriso.\n\n— Aqui dentro não tem herdeiro, senhor. — Diz isso como regra, não como ofensa. — Tem cartão. Quem entra hoje entra no F. Entrega, limpeza, gato no telhado. Espadachim santo que se registra amanhã também é F. A placa não mede o que o senhor é. Mede o que a Guilda já viu o senhor fazer.\n\n`⚙️ Registro na Guilda: todo cartão novo começa em F; rank mede histórico, não poder (rules/guild.json#meaning) · promoção F→E com 10 pedidos de F, ou antes, por decisão da Guilda depois de ver o primeiro (rules/guild.json#promotion)`\n\nEle vira a cabeça para o balcão, sem levantar a voz:\n\n— Liesl. Cartão.\n\n— Agora? — Liesl nem olha. — Tem fila.\n\n— Agora.\n\nEla suspira, empurra o cartão do próximo para o lado e puxa uma placa de metal fosco e uma folha do livro grosso.\n\n— Nome?\n\n— Dante Silverhawk.\n\nA pena para meio segundo sobre o papel. Liesl lê o nome que acabou de escrever, depois olha o rosto, faz uma conta que não diz a ninguém e volta a escrever.\n\n— Arma?\n\nDante não responde de pronto. Liesl levanta os olhos, vê a cintura vazia, e escreve sozinha.\n\n— Mago. Próximo… — Para. — Não. Você ainda. Assina aqui.\n\nDante assina. Liesl bate o carimbo na folha, crava a marca na placa com um furador e a desliza pelo balcão gasto: um F fundo no metal, o nome riscado embaixo.\n\nAo lado dele, Mila põe a mão espalmada no balcão.\n\n— Eu também.\n\nLiesl olha para ela, depois para Dante.\n\n— Ela é sua?\n\n— Sou dele — Mila responde antes. — Espada. Mila.\n\nLiesl escreve sem perguntar mais nada. Segunda placa, segundo F.\n\nDo banco, a risada de Nadja chega alta por cima do barulho do salão:\n\n— Brokk! O nobre que dá a mão virou F!\n\n— Hm. Todo mundo foi.\n\n`⚙️ Dante Silverhawk e Mila registrados na Guilda de Aventureiros de Wishiru, rank F (rules/guild.json)`\n\nHalvar fica olhando a placa na mão de Dante por um momento a mais do que precisava. Depois volta a ser o homem do balcão.\n\n— O escrevente sai quando o prédio tiver telhado. Mande dizer quando subir a última viga. — Faz um gesto curto para a parede do fundo. — E o quadro está ali, para quem tem placa.\n\nNo banco da parede, Aden levanta a cabeça na direção da placa de metal. As mangas vazias se mexem no colo, como se ele quisesse tocá-la e lembrasse que não pode. A voz chega a Dante de lá, baixa, em três batidas:\n\n*Um rei de joelhos no F. Eles nunca vão entender. É por isso que vão te seguir.*\n\nHalvar sobe dois degraus da escada, para, e fala sem se virar:\n\n— Bem-vindo à Guilda, F.\n\n1. Ir ao quadro de pedidos com Mila e ler o que tem de F e de E\n2. \"Otto. Escreva ao meu pai hoje: a casa ergue em Vila Alva o prédio da Guilda.\" (mandar notícia do acordo ao Solar)\n3. Mandar Otto e Bastien acertarem com Liesl o tamanho do prédio e o que o escrevente precisa, enquanto Dante olha o salão\n4. \"Nadja. Quanto tempo vocês levaram para sair do F?\" (puxar conversa com Nadja e Brokk no banco)\n5. Voltar à Estalagem da Porta do Sul com o grupo e encerrar o dia\n6. Outra ação (descreva)",
+  "revision_after": 261,
+  "clock_after": {
+    "absolute_day": 162049,
+    "minute": 810,
+    "label": "K450 Primavera 50, 13:30"
+  },
+  "assigned": {
+    "events": [
+      "E000373",
+      "E000374",
+      "E000375"
+    ],
+    "knowledge": [
+      "K2004",
+      "K2005",
+      "K2006",
+      "K2007",
+      "K2008",
+      "K2009",
+      "K2010",
+      "K2011",
+      "K2012",
+      "K2013",
+      "K2014",
+      "K2015",
+      "K2016",
+      "K2017",
+      "K2018",
+      "K2019",
+      "K2020",
+      "K2021",
+      "K2022",
+      "K2023",
+      "K2024",
+      "K2025",
+      "K2026",
+      "K2027",
+      "K2028",
+      "K2029",
+      "K2030"
+    ],
+    "facts": [
+      "F0119",
+      "F0120"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T15:17:53+00:00",
+  "seal": "43292d5eeef66bd9a983be466d4498c913567d7f05f1c897c3c90356b0bfd01b"
+}

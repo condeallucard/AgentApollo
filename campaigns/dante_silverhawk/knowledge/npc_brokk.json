@@ -62,6 +62,28 @@
         "day": 162049,
         "turn": "T000264"
       }
+    },
+    {
+      "belief": "Um nobre de casaco se registrou F no balcão da Guilda de Wishiru, com a espada dele",
+      "about": [
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl",
+        "npc_halvar"
+      ],
+      "source": "witnessed",
+      "event": "E000375",
+      "confidence": "high",
+      "id": "K2020",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000265"
+      }
     }
   ]
 }

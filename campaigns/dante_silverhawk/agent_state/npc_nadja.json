@@ -17,14 +17,14 @@
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000264",
-    "decision": "Aperta a mão de Dante com força, ri para Brokk e dá caminho, sem reverência",
+    "turn": "T000265",
+    "decision": "Ri do banco e grita a Brokk que o nobre virou F",
     "uses_knowledge": [
-      "K1977"
+      "K2029"
     ]
   },
   "reflections": [],
   "wants_checked": 162049,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000264"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000265"
 }

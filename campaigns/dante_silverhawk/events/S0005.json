@@ -7341,6 +7341,88 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Halvar que Vila Alva e a Estrada do Sul são feudo da Coroa desde Ars; a casa dá teto e mesa e constrói em Vila Alva o próprio prédio da Guilda, para o escrevente ficar à vontade e independente; não cobra nada, quer mostrar que apoia a Guilda",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_halvar"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3,
+      "id": "E000373",
+      "turn": "T000265",
+      "day": 162049,
+      "minute": 810,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Halvar aceita: o escrevente sai quando o prédio da Guilda em Vila Alva tiver telhado; aperta a mão de Dante",
+      "witnesses": [
+        "npc_mila",
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_halvar",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3,
+      "id": "E000374",
+      "turn": "T000265",
+      "day": 162049,
+      "minute": 810,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede para virar aventureiro, para mostrar que o herdeiro apoia a neutralidade, a independência e a autonomia da Guilda; Liesl registra Dante e Mila no rank F",
+      "witnesses": [
+        "npc_otto",
+        "npc_bastien",
+        "npc_aden",
+        "npc_nadja",
+        "npc_brokk"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl",
+        "npc_halvar"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3,
+      "public_summary": "Um nobre de casaco se registrou F no balcão da Guilda de Wishiru, com a espada dele",
+      "id": "E000375",
+      "turn": "T000265",
+      "day": 162049,
+      "minute": 810,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

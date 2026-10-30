@@ -1139,6 +1139,68 @@
         "day": 162049,
         "turn": "T000264"
       }
+    },
+    {
+      "belief": "Dante diz a Halvar que Vila Alva e a Estrada do Sul são feudo da Coroa desde Ars; a casa dá teto e mesa e constrói em Vila Alva o próprio prédio da Guilda, para o escrevente ficar à vontade e independente; não cobra nada, quer mostrar que apoia a Guilda",
+      "about": [
+        "pc_dante",
+        "npc_halvar"
+      ],
+      "source": "witnessed",
+      "event": "E000373",
+      "confidence": "high",
+      "id": "K2006",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Halvar aceita: o escrevente sai quando o prédio da Guilda em Vila Alva tiver telhado; aperta a mão de Dante",
+      "about": [
+        "npc_halvar",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000374",
+      "confidence": "high",
+      "id": "K2012",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Um nobre de casaco se registrou F no balcão da Guilda de Wishiru, com a espada dele",
+      "about": [
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl",
+        "npc_halvar"
+      ],
+      "source": "witnessed",
+      "event": "E000375",
+      "confidence": "high",
+      "id": "K2017",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162049,
+        "turn": "T000265"
+      }
     }
   ]
 }

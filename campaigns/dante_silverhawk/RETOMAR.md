@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Guilda de Wishiru, dia 50 tarde; Halvar espera Dante dizer de quem é a Estrada do Sul; menu do T000264 em aberto; carta de Edric a Otto chega no dia 51 de manhã
-- **Escrito em:** 2026-10-30 15:03 UTC
+- **Próximo passo:** Guilda de Wishiru, dia 50 tarde; Dante e Mila registrados F; Halvar manda o escrevente quando o prédio da Guilda em Vila Alva tiver telhado; menu do T000265 em aberto; carta de Edric a Otto chega no dia 51 de manhã
+- **Escrito em:** 2026-10-30 15:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -3,21 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber de quem é a Estrada do Sul antes de mandar um escrevente",
-    "Não deixar a Guilda parecer escolher lado em Wishiru"
+    "Abrir o balcão de Vila Alva quando o prédio tiver telhado",
+    "Ver o que o F Silverhawk faz no quadro"
   ],
-  "mood": "interessado, cauteloso",
+  "mood": "satisfeito, ainda de olho",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000264",
-    "decision": "Desce em pessoa, põe os termos do balcão e pede antes de tudo de quem é a Estrada do Sul hoje, pela neutralidade da Guilda",
+    "turn": "T000265",
+    "decision": "Aceita o prédio da Guilda e manda o escrevente quando houver telhado; recebe Dante como F, sem título",
     "uses_knowledge": [
-      "K2003",
-      "K1711",
-      "K1616"
+      "K2025",
+      "K2026",
+      "K2027"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000264"
+  "last_appearance_turn": "T000265",
+  "wants_checked": 162049
 }
