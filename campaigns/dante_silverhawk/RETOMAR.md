@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Manhã do dia 56 na ponte de Vila Alva; menu de T000278; fechar atrasado
-- **Escrito em:** 2026-10-30 17:32 UTC
+- **Próximo passo:** 
+- **Escrito em:** 2026-10-30 19:31 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

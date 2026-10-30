@@ -17,10 +17,10 @@
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000278",
-    "decision": "Fecha o livro da ponte com o dedo na página, brinca com a roupa do irmão, conta o boato do ferreiro e oferece mostrar as contas",
+    "turn": "T000279",
+    "decision": "Acena com o livro da ponte e diz que mostra as contas depois",
     "uses_knowledge": [
-      "K2154"
+      "K2175"
     ]
   },
   "reflections": [
@@ -42,8 +42,8 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000278",
+  "last_appearance_turn": "T000279",
   "last_blessing_turn": "T000102",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162055
 }

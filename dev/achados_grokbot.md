@@ -527,3 +527,6 @@ Conferi cada achado de hoje contra o repo (rg em gm/, agents/, docs/, engine/REA
 
 ## 2026-10-30 · dante_silverhawk · narração do T000277 (t346)
 - [Design] erro meu: não segui `campaigns/dante_silverhawk/memory/narration_dna.md:8` (cena com gente é conversa de ida e volta, nunca prosa resumida), `:34` (nome da técnica dito ao pé da letra por Dante quando dispara; eu pus em discurso indireto) e `universes/mushoku_tensei/source/MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md:2949` (som no texto: zumbido, estalo, corte mudo e o sino/eco depois; faltou o sino). A aula do T000277 saiu como resumo, com trechos no passado. Narração pode ser refeita por /retcon se o Daniel quiser.
+
+## 2026-10-30 · dante_silverhawk · ritmo do T000278 (t348)
+- [Design] erro meu: não segui `campaigns/dante_silverhawk/memory/narration_dna.md` ("Avançar até uma decisão real de Dante… Turno composto só a pedido de Daniel"). No T000278 juntei o banho da noite e a manhã inteira em Vila Alva (Mila, mestre de obras, Leon) num turno só, e o Daniel não teve como fazer cena com a Mila. O certo seria parar o turno no banho, com menu. No T000279 corrigi: uma cena só, parando na reação da Mila.

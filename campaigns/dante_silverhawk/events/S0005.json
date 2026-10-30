@@ -8196,6 +8196,79 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, Dante deixa a ponte de Vila Alva com Mila; Leon acena com o livro e diz que mostra as contas depois",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000408",
+      "turn": "T000279",
+      "day": 162055,
+      "minute": 625,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, Dante deixa Leon na ponte e sobe a rua da capela de Vila Alva com Mila; perto do adro, diz a ela que gostou do banho e que ela está bonita; Mila erra o passo, diz que a água estava quente demais e que faz de novo quando ele quiser; ao elogio fica vermelha, diz que está de couraça e com a libré de ontem, que bonita é a fita e ele, e que ninguém lhe ensinou o que se responde a isso; agradece olhando para ele",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000409",
+      "turn": "T000279",
+      "day": 162055,
+      "minute": 625,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Aden, à sombra da macieira do adro, faz cair sem pedido um galho inteiro de flor de macieira diante das botas de Mila no momento do elogio de Dante; ela o pega e fica com ele",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_vila_alva",
+      "blessing": {
+        "size": "pequena",
+        "what": "galho de macieira em flor cai diante de Mila no elogio de Dante"
+      },
+      "id": "E000410",
+      "turn": "T000279",
+      "day": 162055,
+      "minute": 625,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

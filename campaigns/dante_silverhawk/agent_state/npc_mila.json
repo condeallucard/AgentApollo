@@ -25,20 +25,20 @@
     "Guiar o Rei ao Norte",
     "Ficar mais rápida na espada"
   ],
-  "mood": "vermelha até a orelha, de guarda",
+  "mood": "vermelha, sem saber onde pôr o elogio, feliz",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000278",
-    "decision": "Responde pela mulher dos ovos e conta os homens da obra para Dante",
+    "turn": "T000279",
+    "decision": "Recebe o elogio de Dante vermelha, sem desviar os olhos; diz que não sabe o que se responde e agradece; guarda o galho de flor",
     "uses_knowledge": [
-      "K2166"
+      "K2171"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000278",
-  "static_decisions": 1,
+  "last_appearance_turn": "T000279",
+  "static_decisions": 0,
   "wants_checked": 162055
 }

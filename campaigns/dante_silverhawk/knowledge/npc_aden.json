@@ -2396,6 +2396,65 @@
         "day": 162055,
         "turn": "T000278"
       }
+    },
+    {
+      "belief": "Na manhã do dia 56, Dante deixa a ponte de Vila Alva com Mila; Leon acena com o livro e diz que mostra as contas depois",
+      "about": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000408",
+      "confidence": "high",
+      "id": "K2177",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000279"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 56, Dante deixa Leon na ponte e sobe a rua da capela de Vila Alva com Mila; perto do adro, diz a ela que gostou do banho e que ela está bonita; Mila erra o passo, diz que a água estava quente demais e que faz de novo quando ele quiser; ao elogio fica vermelha, diz que está de couraça e com a libré de ontem, que bonita é a fita e ele, e que ninguém lhe ensinou o que se responde a isso; agradece olhando para ele",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000409",
+      "confidence": "high",
+      "id": "K2180",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000279"
+      }
+    },
+    {
+      "belief": "Aden, à sombra da macieira do adro, faz cair sem pedido um galho inteiro de flor de macieira diante das botas de Mila no momento do elogio de Dante; ela o pega e fica com ele",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000410",
+      "confidence": "high",
+      "id": "K2184",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000279"
+      }
     }
   ]
 }

@@ -1,0 +1,175 @@
+{
+  "turn": "T000279",
+  "session": "S0005",
+  "base_revision": 274,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 585
+  },
+  "player_input": "Opção 4 e quero uma descrição como as regras pede de Mila. E dizer que gostei do banho e que ela está bonita.",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe o elogio de Dante vermelha, sem desviar os olhos; diz que não sabe o que se responde e agradece; guarda o galho de flor",
+      "uses_knowledge": [
+        "K2171"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vermelha, sem saber onde pôr o elogio, feliz",
+        "intentions": [
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Acena com o livro da ponte e diz que mostra as contas depois",
+      "uses_knowledge": [
+        "K2175"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.appearance",
+      "value": "24 anos, 1,72 m, corpo atlético de espadachim, cabelo ruivo-escuro cor de cobre velho, curto, trançado na nuca; olhos cinza de pedra molhada; maçãs altas, boca reta, queixo firme; cicatriz clara atravessando a sobrancelha esquerda, que repuxa quando ela franze a testa; couraça de couro escuro sobre a libré azul e espada curta de Deus-Espada",
+      "reason": "T000279: descrição de perto na rua da capela"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, Dante deixa a ponte de Vila Alva com Mila; Leon acena com o livro e diz que mostra as contas depois",
+      "witnesses": [
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_leon"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, Dante deixa Leon na ponte e sobe a rua da capela de Vila Alva com Mila; perto do adro, diz a ela que gostou do banho e que ela está bonita; Mila erra o passo, diz que a água estava quente demais e que faz de novo quando ele quiser; ao elogio fica vermelha, diz que está de couraça e com a libré de ontem, que bonita é a fita e ele, e que ninguém lhe ensinou o que se responde a isso; agradece olhando para ele",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "training",
+      "summary": "Aden, à sombra da macieira do adro, faz cair sem pedido um galho inteiro de flor de macieira diante das botas de Mila no momento do elogio de Dante; ela o pega e fica com ele",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_vila_alva",
+      "blessing": {
+        "size": "pequena",
+        "what": "galho de macieira em flor cai diante de Mila no elogio de Dante"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Manhã do dia 56, rua da capela de Vila Alva, junto ao adro: Dante disse a Mila que gostou do banho e que ela está bonita; ela, vermelha, agradeceu e segura um galho de macieira em flor"
+  },
+  "menu": {
+    "options": [
+      "Seguir com Mila pela estrada dos campos até as macieiras do rio",
+      "Subir ao adro e entrar na capela de pedra branca com ela",
+      "Perguntar a Mila do Norte e da família dela, de onde ela é",
+      "Voltar à ponte e abrir o livro das contas com Leon",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Vila Alva · primavera de K450, dia 56 · manhã*\n\nO rio bate nos pilares da ponte, e o som fica para trás quando Dante desce para a rua da capela.\n\nLeon levanta o livro como quem acena com ele.\n\n— Depois eu te mostro! Estão bonitas mesmo! — E já volta a contar com o menino.\n\nA rua sobe devagar entre casas baixas. Uma mulher bate um tapete na janela e para com a vara no ar, olhando a capa preto-bordô passar, e quando ela vê Mila atrás volta a bater, mais forte, como se o tapete tivesse culpa. Dois meninos param de correr atrás de um cachorro. O cachorro não para.\n\nMila vem meio passo atrás e à direita, como sempre. Dante diminui o passo, e ela, sem perceber, diminui o dela também, até que os dois estão quase lado a lado.\n\nO sol da manhã pega o cabelo dela de lado. É ruivo-escuro, cor de cobre velho, curto, puxado para trás e preso numa trança apertada na nuca, e uns fios curtos escapam da trança por cima da orelha. Ela é alta, um metro e setenta e dois, e anda como espadachim, o peso na frente do pé, os ombros soltos, o quadril firme. A couraça de couro escuro aperta sobre a libré azul, gasta nas bordas onde o braço da espada roda. A espada curta, de punho simples, vai na esquerda, e a mão dela descansa no pomo sem segurar.\n\nO rosto é de quem dorme pouco e não reclama. Maçãs altas, boca reta, o queixo firme demais para ser delicado. Os olhos são cinza, cinza de pedra molhada, e não param: telhado, janela, esquina, porta. A cicatriz atravessa a sobrancelha esquerda e a divide em duas, uma linha mais clara na pele, e quando ela franze a testa contra o sol a cicatriz repuxa um pouco.\n\nA capela aparece no alto da rua, pedra branca, pequena, o sino quieto na torre depois de bater a hora.\n\nAden já está ali, à sombra de uma macieira junto do muro do adro, o manto branco quase da cor das flores, as mangas vazias caindo quietas. O rosto de olhos fechados está voltado para Mila.\n\nDante fala baixo, sem virar a cabeça.\n\n— Gostei do banho, Mila.\n\nO passo dela erra. Só um, e ela corrige no seguinte.\n\n— A água estava quente demais — diz, depressa. — Eu vi o senhor apertar a boca.\n\n— Estava boa.\n\nEla olha a esquina seguinte, como se ali tivesse alguém armado. Não tem.\n\n— Então está bom. — Uma pausa. — Faço de novo. Quando o senhor quiser.\n\nDante para no meio da rua. Ela para também, por reflexo, meio passo atrás, e só então entende que ele parou para olhar para ela.\n\n— E você está bonita.\n\nUm vento desce do muro do adro. A macieira sobre Aden se mexe, e um galho inteiro de flor branca se solta, sem estalo, e cai na terra da rua, bem diante das botas de Mila.\n\nA voz chega a Dante de lá, da sombra da árvore, baixa e sem pressa: *Ela ouviu. Não sabe onde pôr. Deixe com ela.*\n\nMila não olha para o galho. Olha para Dante. Primeiro vem a cor: sobe do pescoço, passa pela maçã do rosto e chega às orelhas, e a cicatriz fica mais branca no meio do vermelho. Depois a mão aperta o pomo da espada, de verdade agora. Ela abre a boca, fecha.\n\n— Eu… — Respira. — Eu estou de couraça, meu senhor.\n\n— Está.\n\n— E com a libré de ontem. — Ela olha para a manga, onde a água dos baldes deixou uma marca mais escura no azul, e esfrega a marca com o polegar, como se fosse sair. — A fita é que está bonita. A fita e o senhor. Eu só fiz.\n\nOs dois meninos do cachorro estão parados na esquina, olhando. Mila vira a cabeça para eles, e eles somem.\n\nEla se abaixa. Pega o galho de flor da rua, devagar, como quem pega uma coisa que pode quebrar. Fica com ele na mão esquerda, a direita livre para a espada, sem saber onde pôr.\n\n— Não sei o que se responde a isso — diz, baixo, olhando as flores e não ele. — Ninguém me ensinou essa parte.\n\nEla levanta os olhos cinza. Ainda está vermelha. Não desvia.\n\n— Obrigada, meu senhor.\n\nO sino da capela não bate. Lá embaixo, do lado do rio, as macieiras estão brancas até onde a vista alcança, e a estrada dos campos sai da última casa e some no trigo verde. Mila espera, o galho numa mão, a outra no pomo, a meio passo dele.\n\n**O que Dante faz?**\n1. Seguir com Mila pela estrada dos campos até as macieiras do rio\n2. Subir ao adro e entrar na capela de pedra branca com ela\n3. Perguntar a Mila do Norte e da família dela, de onde ela é\n4. Voltar à ponte e abrir o livro das contas com Leon\n5. Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem\n6. Outra ação",
+  "revision_after": 275,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 625,
+    "label": "K450 Primavera 56, 10:25"
+  },
+  "assigned": {
+    "events": [
+      "E000408",
+      "E000409",
+      "E000410"
+    ],
+    "knowledge": [
+      "K2176",
+      "K2177",
+      "K2178",
+      "K2179",
+      "K2180",
+      "K2181",
+      "K2182",
+      "K2183",
+      "K2184"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T19:33:57+00:00",
+  "seal": "a652720f6f4a8f584d422476277c91203b9eadaec0ef9a4ae0e59b567875a5c2"
+}
