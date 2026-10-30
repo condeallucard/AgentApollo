@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Isolde pergunta se Aden vai junto ao Norte (menu do T000274)
-- **Escrito em:** 2026-10-30 16:53 UTC
+- **Próximo passo:** Noite do dia 55 no Solar, depois da conversa com Isolde (menu do T000275)
+- **Escrito em:** 2026-10-30 17:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
