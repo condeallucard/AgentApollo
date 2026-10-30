@@ -4,21 +4,20 @@
   "plan": null,
   "intentions": [
     "Abrir o balcão de Vila Alva quando o prédio tiver telhado",
-    "Ver o que o F Silverhawk faz no quadro"
+    "Ver o que o C Silverhawk faz com o quadro de C"
   ],
-  "mood": "satisfeito, ainda de olho",
+  "mood": "satisfeito",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000265",
-    "decision": "Aceita o prédio da Guilda e manda o escrevente quando houver telhado; recebe Dante como F, sem título",
+    "turn": "T000271",
+    "decision": "Promove Dante e Mila a C pela escolta de D e pelos relatórios; diz que o B pede pedidos de C e avaliação da Guilda",
     "uses_knowledge": [
-      "K2025",
       "K2026",
       "K2027"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000265",
-  "wants_checked": 162049
+  "last_appearance_turn": "T000271",
+  "wants_checked": 162053
 }

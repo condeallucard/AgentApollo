@@ -15,18 +15,15 @@
   ],
   "mood": "aliviado, com uma lista",
   "next_initiative": {
-    "day": 162051
+    "day": 162057
   },
   "last_decision": {
-    "turn": "T000266",
-    "decision": "Escreve os termos sem aluguel e volta com Otto",
-    "uses_knowledge": [
-      "K2050",
-      "K1619"
-    ]
+    "turn": "T000271",
+    "decision": "Fora de cena, na estrada, refaz as contas dos termos da Guilda para o livro de Vila Alva",
+    "uses_knowledge": []
   },
   "reflections": [],
   "last_appearance_turn": "T000266",
-  "static_decisions": 0,
-  "wants_checked": 162049
+  "static_decisions": 1,
+  "wants_checked": 162053
 }

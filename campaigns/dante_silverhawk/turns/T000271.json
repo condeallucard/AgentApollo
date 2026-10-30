@@ -1,0 +1,561 @@
+{
+  "turn": "T000271",
+  "session": "S0005",
+  "base_revision": 266,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162052,
+    "minute": 1080
+  },
+  "player_input": "(skip t332/t333: segue até a decisão)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_ivo",
+      "purpose": "Ivo esconde de Clara o que escreve ao castelão (iniciativa fora de cena de Clara, G1/intenção)",
+      "attribute": "CAR",
+      "dc": 16,
+      "dc_basis": "CD 16 = passiva de quem resiste: npc_clara Intuição 16 (CON 14, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "enganacao",
+      "vs": "npc_clara",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 3,
+      "total": 10,
+      "margin": -6,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000136",
+      "provenance": "Enganação → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_ivo) · ofício profissional +2 (ficha npc_ivo; rules/checks.json#forms.social_vs_sheet) · CD 16 = passiva de quem resiste: npc_clara Intuição 16 (CON 14, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_halvar",
+      "decision": "Promove Dante e Mila a C pela escolta de D e pelos relatórios; diz que o B pede pedidos de C e avaliação da Guilda",
+      "uses_knowledge": [
+        "K2026",
+        "K2027"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Abrir o balcão de Vila Alva quando o prédio tiver telhado",
+          "Ver o que o C Silverhawk faz com o quadro de C"
+        ]
+      }
+    },
+    {
+      "npc": "npc_liesl",
+      "decision": "Leva Dante e Mila à sala de Halvar com o livro de pedidos",
+      "uses_knowledge": [
+        "K2081"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_nadja",
+      "decision": "Brinca com a dupla pelas placas C, fiel ao que disse que via os dois de volta",
+      "uses_knowledge": [
+        "K2059"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente",
+        "intentions": [
+          "Saber mais do nobre que dá a mão"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Guarda a placa C e diz a Dante que fica onde ele ficar",
+      "uses_knowledge": [
+        "K2085"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta, de placa C",
+        "intentions": [
+          "Guardar o Rei",
+          "Ficar mais rápida na espada",
+          "Subir de rank com ele"
+        ]
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Fora de cena, pergunta a Ivo o que ele escreve ao castelão e descobre a carta sobre o rompimento",
+      "uses_knowledge": [
+        "K0254"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desconfiada, com razão",
+        "intentions": [
+          "Ficar no Monte com as minas do pai",
+          "Não deixar Ivo escrever por ela"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ivo",
+      "decision": "Tenta esconder de Clara a carta do dia 45 e falha; conta que escreveu ao castelão que o Barão ia romper o contrato",
+      "uses_knowledge": [
+        "K1833"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cauteloso, apanhado",
+        "intentions": [
+          "Esperar a resposta do castelão"
+        ]
+      }
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Fora de cena, cuida da ponte e do feudo e não procura saber do filho mais do que Dante lhe contou",
+      "uses_knowledge": [
+        "K1226"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_bastien",
+      "decision": "Fora de cena, na estrada, refaz as contas dos termos da Guilda para o livro de Vila Alva",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "C",
+      "reason": "guilda:npc_halvar; escolta de D concluída e relatórios de Liesl"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.rank",
+      "value": "C",
+      "reason": "guilda:npc_halvar; escolta de D concluída e relatórios de Liesl"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.routine_day",
+      "value": 162052,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.routine_day",
+      "value": 162052,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162052,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162052,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.routine_day",
+      "value": 162052,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162052,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162052,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162052,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162052,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162052,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162052,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162052,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "Mestre Ivo escreveu ao castelão, do Monte, que o Barão ia romper o contrato",
+        "about": [
+          "npc_ivo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_ivo"
+      },
+      "label": "cartaivo"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 54, na sala dos fundos, Halvar lê o livro de Liesl e promove Dante e Mila a C; diz que assina porque é verdade e não pelo prédio de Vila Alva; que B não é carimbo dele: pede muitos pedidos de C e a avaliação da Guilda; que pedido de C em Asura é pouco e quem quer B depressa vai para o Norte",
+      "witnesses": [],
+      "actors": [
+        "npc_halvar",
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No salão, Nadja vê as placas C e brinca que a dupla disse que os via de volta, não passando na frente; Mila guarda a placa e diz baixo a Dante que fica onde ele ficar",
+      "witnesses": [
+        "npc_brokk"
+      ],
+      "actors": [
+        "npc_nadja",
+        "npc_mila",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 53, na casa-forte do Monte Goldhart, Clara pergunta a Mestre Ivo o que ele escreveu ao castelão desde que chegaram; Ivo erra a mentira e conta que escreveu que o Barão ia romper o contrato; Clara diz que ele gastou o lacre com um homem que a Câmara tirou da cadeira",
+      "witnesses": [],
+      "actors": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 3,
+      "offscreen": true
+    },
+    {
+      "type": "world",
+      "summary": "Edric passa o dia 53 na ponte com o livro do pedágio; na estrada, Bastien refaz as contas dos termos da Guilda para o livro de Vila Alva",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "importance": 1,
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 840,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_guilda_wishiru",
+    "situation": "Manhã do dia 54: Dante e Mila são C; Halvar disse que o B pede pedidos de C e avaliação; Otto e Bastien chegam ao Solar à noite"
+  },
+  "menu": {
+    "options": [
+      "Ficar em Wishiru e olhar o quadro de C, rumo à avaliação de B",
+      "Voltar ao Solar, como Dante disse que voltaria daqui a uns dias",
+      "Perguntar a Halvar como é a avaliação de B e se ele a pede",
+      "Chamar Halvar para ver o terreno do prédio em Vila Alva agora",
+      "Falar com Nadja e Brokk sobre pedidos fora de Asura"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "---\n\n*Guilda de Aventureiros de Wishiru · dia 54 · manhã*\n\nLiesl não chama ninguém da fila. Quando Dante e Mila entram, ela já está de pé, com o livro de pedidos debaixo do braço, e aponta a porta dos fundos com o queixo.\n\n— Ele quer ver.\n\nA sala de Halvar tem uma mesa, um mapa das estradas preso na parede com quatro facas e uma janela que dá para o pátio dos cavalos. Halvar lê o livro que Liesl pôs na frente dele. Não lê depressa.\n\n— Três de F no primeiro dia. Dois de E no segundo. Uma escolta de D no terceiro, e o mercador voltou assobiando. — Fecha o livro. — Liesl me disse que vocês dois no quadro de baixo tiram o cobre de quem precisa. No de D também.\n\nAbre a gaveta e tira duas placas de ferro escuro.\n\n— C. Até aqui eu assino, e assino porque é verdade, não porque o herdeiro vai construir um prédio para mim em Vila Alva. — Empurra as placas sobre a mesa. — Se a Guilda subisse gente por telhado, não valeria o ferro.\n\nMila pega a dela e passa o polegar pela letra gravada, uma vez.\n\n— E o B? — pergunta ela.\n\n— O B não é carimbo meu. — Halvar se recosta. — Tem que ter pedido de C feito, muito, e depois a Guilda avalia. Pedido de C em Asura é pouco. Bicho de C aqui é notícia que corre a região, e quando aparece, aparece longe da estrada. Quem quer B depressa vai para o Norte.\n\nEle olha para Dante, demorado, como olhou para o F que se registrou no balcão dele.\n\n— O quadro de C está aí fora. Hoje tem pouco. O que você faz com ele é com você.\n\n`⚙️ Promoção acelerada D → C de Dante e Mila, decisão de Halvar, mestre da filial, pela escolta de D concluída (rules/guild.json#promotion.fast_track: um rank por decisão, com pedido do rank concluído) · C → B pede dezenas de pedidos de C mais a avaliação da Guilda (rules/guild.json#promotion; é evento) · bicho de rank C em Asura é notícia regional (rules/fauna.json, loc_asura) · Norte Central: bicho C a B (rules/fauna.json#loc_norte_central)`\n\n---\n\nNo salão, Nadja está na mesa de sempre, com Brokk e uma tigela de sopa. Vê as placas escuras na mão dos dois e levanta a colher como quem levanta um copo.\n\n— A dupla disse que via vocês de volta. — Olha para a placa de Mila, depois para a de Dante. — Não disse que via vocês passando na frente.\n\nMila guarda a placa no cinto, do lado do punho da espada.\n\n— Rei — diz baixo, só para ele. — Fico onde o senhor ficar.\n\n---\n\n*Monte Goldhart · dia 53, noite*\n\nLonge dali, na casa-forte, Clara bate à porta do quarto de Mestre Ivo depois que a casa jantou. Não espera ser chamada para entrar. Pergunta uma vez o que ele escreveu ao castelão desde que chegaram ao Monte, e Ivo, que tinha a resposta pronta, erra a primeira palavra. Ela não precisa da segunda. Ele conta: escreveu que o Barão ia romper o contrato.\n\nClara fica um tempo olhando a pena na mão dele.\n\n— A um homem que a Câmara já tirou da cadeira — diz. — Gastou o lacre à toa, Mestre Ivo.\n\n`🎲 Clara pergunta a Ivo o que ele escreve ao castelão: Ivo esconde com Enganação, CAR 1d20+3 = [7]+3 = 10 vs Intuição passiva de Clara 16 → FALHA: ela fica sabendo da carta do dia 45 (rules/checks.json#forms)`\n\n*Solar Silverhawk · dia 53*\n\nEdric passa o dia na ponte com o livro do pedágio e não procura saber do filho mais do que o filho quis lhe contar. Na estrada, Bastien refaz as contas dos termos da Guilda pela terceira vez, a cada parada, e Otto finge que não vê.\n\n`⚙️ Mundo fora de cena (iniciativas vencidas, rpg-npc-act): Clara apura a carta de Ivo (G1 e intenção) · Edric cuida do feudo e fica no que Dante lhe contou (G3; K1226) · Bastien fecha os termos para o livro de Vila Alva (G1), nada que chegue a Dante agora`\n\n1. Ficar em Wishiru e olhar o quadro de C, rumo à avaliação de B\n2. Voltar ao Solar, como Dante disse que voltaria daqui a uns dias\n3. Perguntar a Halvar como é a avaliação de B e se ele a pede\n4. Chamar Halvar para ver o terreno do prédio em Vila Alva agora\n5. Falar com Nadja e Brokk sobre pedidos fora de Asura\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162052,
+    "to_day": 162053,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa guarde o que ganhou em Wishiru e em Ars (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: avança o próprio plano: Que a conta da estrada de Vila Alva nunca chegue ao nome dele (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Bastien (npc_bastien), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_bastien) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_brokk age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age fora de cena — lance: mexe com Edric Silverhawk (npc_edric), ligado pela fac_casa_silverhawk: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) — se contraria o que ele quer, o próximo: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_liesl age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nadja age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 10",
+      "Recuperação em 14h de descanso: pc_dante mana 3960/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)",
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone cult_escravidao «Norte do Central: legal e banal, selo mágico de obediência, escravidão por dívida. Milis: ilegal na doutrina, mas o mercado funciona dentro de Millishion. Tráfico de crianças bestiais: Grande Floresta → portos → salões n». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 267,
+  "clock_after": {
+    "absolute_day": 162053,
+    "minute": 480,
+    "label": "K450 Primavera 54, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000390",
+      "E000391",
+      "E000392",
+      "E000393"
+    ],
+    "knowledge": [
+      "K2086",
+      "K2087",
+      "K2088",
+      "K2089",
+      "K2090",
+      "K2091",
+      "K2092",
+      "K2093",
+      "K2094",
+      "K2095",
+      "K2096",
+      "K2097",
+      "K2098",
+      "K2099"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T16:15:52+00:00",
+  "seal": "2d6eced3551c4a34912cdb40bcae6eae2b5afca2eb4122d3613418b06668c45c"
+}

@@ -581,7 +581,7 @@
   },
   "training": {
     "espada": {
-      "hours": 146.75,
+      "hours": 149.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -591,10 +591,10 @@
         "hours_at": 136
       },
       "routine": 3,
-      "routine_day": 162051
+      "routine_day": 162052
     },
     "terra": {
-      "hours": 138.75,
+      "hours": 141.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -604,10 +604,10 @@
         "hours_at": 135
       },
       "routine": 3,
-      "routine_day": 162051
+      "routine_day": 162052
     },
     "vento": {
-      "hours": 127.0,
+      "hours": 130.0,
       "target_rank": "rei",
       "tutor": null,
       "clock": {
@@ -617,10 +617,10 @@
         "hours_at": 117
       },
       "routine": 3,
-      "routine_day": 162051
+      "routine_day": 162052
     },
     "barreira": {
-      "hours": 127.0,
+      "hours": 130.0,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -630,7 +630,7 @@
         "hours_at": 117
       },
       "routine": 3,
-      "routine_day": 162051
+      "routine_day": 162052
     }
   },
   "inventory": {
@@ -688,7 +688,7 @@
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": "D",
+    "rank": "C",
     "completed": {
       "F": 3,
       "E": 2,

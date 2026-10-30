@@ -17,14 +17,14 @@
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000267",
-    "decision": "Manda perguntar a Liesl e, com a resposta, deixa os dois irem sozinhos, sem azedume",
+    "turn": "T000271",
+    "decision": "Brinca com a dupla pelas placas C, fiel ao que disse que via os dois de volta",
     "uses_knowledge": [
-      "K2068"
+      "K2059"
     ]
   },
   "reflections": [],
-  "wants_checked": 162049,
-  "static_decisions": 2,
-  "last_appearance_turn": "T000267"
+  "wants_checked": 162053,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000271"
 }

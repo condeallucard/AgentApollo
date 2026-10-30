@@ -1299,6 +1299,26 @@
         "day": 162050,
         "turn": "T000266"
       }
+    },
+    {
+      "belief": "Edric passa o dia 53 na ponte com o livro do pedágio; na estrada, Bastien refaz as contas dos termos da Guilda para o livro de Vila Alva",
+      "about": [
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "source": "witnessed",
+      "event": "E000393",
+      "confidence": "high",
+      "id": "K2098",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162053,
+        "turn": "T000271"
+      }
     }
   ]
 }

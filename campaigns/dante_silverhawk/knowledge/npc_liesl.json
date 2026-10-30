@@ -263,6 +263,28 @@
         "day": 162052,
         "turn": "T000270"
       }
+    },
+    {
+      "belief": "Na manhã do dia 54, na sala dos fundos, Halvar lê o livro de Liesl e promove Dante e Mila a C; diz que assina porque é verdade e não pelo prédio de Vila Alva; que B não é carimbo dele: pede muitos pedidos de C e a avaliação da Guilda; que pedido de C em Asura é pouco e quem quer B depressa vai para o Norte",
+      "about": [
+        "npc_halvar",
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl"
+      ],
+      "source": "witnessed",
+      "event": "E000390",
+      "confidence": "high",
+      "id": "K2089",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162053,
+        "turn": "T000271"
+      }
     }
   ]
 }

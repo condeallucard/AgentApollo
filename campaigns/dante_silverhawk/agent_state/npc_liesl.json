@@ -18,14 +18,14 @@
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000270",
-    "decision": "Promove Dante e Mila a D para a escolta de lã e depois paga a recompensa",
+    "turn": "T000271",
+    "decision": "Leva Dante e Mila à sala de Halvar com o livro de pedidos",
     "uses_knowledge": [
-      "K2023"
+      "K2081"
     ]
   },
   "reflections": [],
-  "wants_checked": 162052,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000270"
+  "wants_checked": 162053,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000271"
 }

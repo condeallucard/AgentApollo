@@ -2807,6 +2807,44 @@
         "day": 162049,
         "turn": "T000263"
       }
+    },
+    {
+      "belief": "Na noite do dia 53, na casa-forte do Monte Goldhart, Clara pergunta a Mestre Ivo o que ele escreveu ao castelão desde que chegaram; Ivo erra a mentira e conta que escreveu que o Barão ia romper o contrato; Clara diz que ele gastou o lacre com um homem que a Câmara tirou da cadeira",
+      "about": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "source": "witnessed",
+      "event": "E000392",
+      "confidence": "high",
+      "id": "K2094",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162053,
+        "turn": "T000271"
+      }
+    },
+    {
+      "belief": "Mestre Ivo escreveu ao castelão, do Monte, que o Barão ia romper o contrato",
+      "about": [
+        "npc_ivo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_ivo",
+      "id": "K2099",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162053,
+        "turn": "T000271"
+      }
     }
   ]
 }

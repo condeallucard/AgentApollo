@@ -80,11 +80,11 @@
   },
   "training": {
     "barreira": {
-      "hours": 9,
+      "hours": 12,
       "target_rank": "iniciante",
       "tutor": "npc_hugo",
       "routine": 3,
-      "routine_day": 162051
+      "routine_day": 162052
     }
   },
   "inventory": {

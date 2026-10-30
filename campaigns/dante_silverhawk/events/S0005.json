@@ -7746,6 +7746,97 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 54, na sala dos fundos, Halvar lê o livro de Liesl e promove Dante e Mila a C; diz que assina porque é verdade e não pelo prédio de Vila Alva; que B não é carimbo dele: pede muitos pedidos de C e a avaliação da Guilda; que pedido de C em Asura é pouco e quem quer B depressa vai para o Norte",
+      "witnesses": [],
+      "actors": [
+        "npc_halvar",
+        "pc_dante",
+        "npc_mila",
+        "npc_liesl"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 4,
+      "id": "E000390",
+      "turn": "T000271",
+      "day": 162053,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No salão, Nadja vê as placas C e brinca que a dupla disse que os via de volta, não passando na frente; Mila guarda a placa e diz baixo a Dante que fica onde ele ficar",
+      "witnesses": [
+        "npc_brokk"
+      ],
+      "actors": [
+        "npc_nadja",
+        "npc_mila",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2,
+      "id": "E000391",
+      "turn": "T000271",
+      "day": 162053,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 53, na casa-forte do Monte Goldhart, Clara pergunta a Mestre Ivo o que ele escreveu ao castelão desde que chegaram; Ivo erra a mentira e conta que escreveu que o Barão ia romper o contrato; Clara diz que ele gastou o lacre com um homem que a Câmara tirou da cadeira",
+      "witnesses": [],
+      "actors": [
+        "npc_clara",
+        "npc_ivo"
+      ],
+      "location": "loc_monte_goldhart",
+      "importance": 3,
+      "offscreen": true,
+      "id": "E000392",
+      "turn": "T000271",
+      "day": 162053,
+      "minute": 480,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Edric passa o dia 53 na ponte com o livro do pedágio; na estrada, Bastien refaz as contas dos termos da Guilda para o livro de Vila Alva",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_edric",
+        "npc_bastien"
+      ],
+      "importance": 1,
+      "offscreen": true,
+      "id": "E000393",
+      "turn": "T000271",
+      "day": 162053,
+      "minute": 480,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
     }
   ]
 }

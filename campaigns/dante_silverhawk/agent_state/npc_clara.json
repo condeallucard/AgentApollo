@@ -16,18 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber de Ivo o que ele escreve ao castelão",
-    "Ficar no Monte com as minas do pai"
+    "Ficar no Monte com as minas do pai",
+    "Não deixar Ivo escrever por ela"
   ],
-  "mood": "desconfiada",
+  "mood": "desconfiada, com razão",
   "next_initiative": {
-    "day": 162051
+    "day": 162057
   },
   "last_decision": {
-    "turn": "T000263",
-    "decision": "Pergunta a Ivo, no Monte, o que ele escreve ao castelão; não arranca nada e passa a desconfiar do antigo tutor",
+    "turn": "T000271",
+    "decision": "Fora de cena, pergunta a Ivo o que ele escreve ao castelão e descobre a carta sobre o rompimento",
     "uses_knowledge": [
-      "K1783"
+      "K0254"
     ]
   },
   "reflections": [
@@ -59,5 +59,5 @@
   "trajectory": "interesse a contragosto que vira sociedade; a viagem calada ao lado de Edric a deixa mais Goldhart que noiva: volta para a casa do pai medindo se ainda quer o Solar",
   "last_appearance_turn": "T000253",
   "static_decisions": 0,
-  "wants_checked": 162049
+  "wants_checked": 162053
 }

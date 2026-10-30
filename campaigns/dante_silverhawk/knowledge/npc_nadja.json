@@ -160,6 +160,27 @@
         "day": 162050,
         "turn": "T000267"
       }
+    },
+    {
+      "belief": "No salão, Nadja vê as placas C e brinca que a dupla disse que os via de volta, não passando na frente; Mila guarda a placa e diz baixo a Dante que fica onde ele ficar",
+      "about": [
+        "npc_nadja",
+        "npc_mila",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000391",
+      "confidence": "high",
+      "id": "K2091",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162053,
+        "turn": "T000271"
+      }
     }
   ]
 }
