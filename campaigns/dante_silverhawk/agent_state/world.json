@@ -47,7 +47,7 @@
       "id": "SCH0004",
       "day": 162089,
       "description": "Prazo do decreto: o contrato Silverhawk–Goldhart lido em Wishiru diante do castelão dos Eurus, até o fim da primavera",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_wishiru",
@@ -58,7 +58,8 @@
         ],
         "importance": 7
       },
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000396"
     },
     {
       "id": "SCH0005",

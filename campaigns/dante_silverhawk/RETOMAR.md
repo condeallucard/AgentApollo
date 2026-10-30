@@ -5,7 +5,7 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Responder a Edric quando parte para o Norte (menu do T000272)
+- **Próximo passo:** 
 - **Escrito em:** 2026-10-30 16:45 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).

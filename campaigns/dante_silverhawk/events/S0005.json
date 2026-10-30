@@ -7892,6 +7892,27 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "O prazo do decreto de Edric (F0015) se encerra sem leitura: o Barão Goldhart desfez o contrato de casamento com a Casa Silverhawk (E000336), Edric anunciou à casa no dia 48 (E000347) e o feudo é da Coroa (F0104); não há contrato a ler diante do castelão",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "offscreen": true,
+      "fulfills": "SCH0004",
+      "id": "E000396",
+      "turn": "T000273",
+      "day": 162054,
+      "minute": 840,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

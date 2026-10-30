@@ -1,0 +1,76 @@
+{
+  "turn": "T000273",
+  "session": "S0005",
+  "base_revision": 268,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162054,
+    "minute": 840
+  },
+  "player_input": "O contrato já foi resolvido. Nós fomos lá. Resolva por favor.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "O prazo do decreto de Edric (F0015) se encerra sem leitura: o Barão Goldhart desfez o contrato de casamento com a Casa Silverhawk (E000336), Edric anunciou à casa no dia 48 (E000347) e o feudo é da Coroa (F0104); não há contrato a ler diante do castelão",
+      "witnesses": [],
+      "actors": [
+        "npc_edric"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 1,
+      "offscreen": true,
+      "fulfills": "SCH0004"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 269,
+  "clock_after": {
+    "absolute_day": 162054,
+    "minute": 840,
+    "label": "K450 Primavera 55, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000396"
+    ],
+    "knowledge": [
+      "K2115"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T16:47:11+00:00",
+  "seal": "2bf9634700faea441021729058c65ebc8acf2ea42ed6c5ad2dd16ac17c1312ce"
+}

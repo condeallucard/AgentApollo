@@ -7,11 +7,11 @@
   ],
   "situation": "Tarde do dia 55, pátio do Solar: Dante e Mila voltaram C; a obra da Guilda começou; Bastien mostrou o tesouro; Dante disse a Edric que vai ao Norte atrás do B e Edric perguntou quando; Hugo quer mostrar Bram; Isolde espera",
   "recent": [
-    "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda",
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
     "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro",
-    "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele"
+    "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele",
+    "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46"
   ],
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
@@ -26,5 +26,5 @@
     "served_turn": "T000272"
   },
   "pending_question": null,
-  "updated_turn": "T000272"
+  "updated_turn": "T000273"
 }

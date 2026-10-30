@@ -4266,6 +4266,25 @@
         "day": 162054,
         "turn": "T000272"
       }
+    },
+    {
+      "belief": "O prazo do decreto de Edric (F0015) se encerra sem leitura: o Barão Goldhart desfez o contrato de casamento com a Casa Silverhawk (E000336), Edric anunciou à casa no dia 48 (E000347) e o feudo é da Coroa (F0104); não há contrato a ler diante do castelão",
+      "about": [
+        "npc_edric"
+      ],
+      "source": "witnessed",
+      "event": "E000396",
+      "confidence": "high",
+      "id": "K2115",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000273"
+      }
     }
   ]
 }
