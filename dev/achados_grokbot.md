@@ -524,3 +524,6 @@ Conferi cada achado de hoje contra o repo (rg em gm/, agents/, docs/, engine/REA
 
 ### 2026-10-30 · dante_silverhawk · economia dos pedidos (t336–t339)
 - [Design] Daniel (t338): com `rules/economy.json#quest_rewards` (linhas 348–360, SM §24: F de 0 a 1 cobre, E de 1 a 5, D de 10 a 50), quem faz pedido de F ou E e dorme em estalagem com jantar (30 cobres por quarto, `economy.json#estalagem_com_jantar`) perde dinheiro; "não faz nem sentido". Daniel vai mudar a faixa. Depois da mudança, os pedidos T000268–T000270 (quest_f_*, quest_e_*, quest_d_escolta_la) se refazem por /retcon pela faixa nova.
+
+## 2026-10-30 · dante_silverhawk · narração do T000277 (t346)
+- [Design] erro meu: não segui `campaigns/dante_silverhawk/memory/narration_dna.md:8` (cena com gente é conversa de ida e volta, nunca prosa resumida), `:34` (nome da técnica dito ao pé da letra por Dante quando dispara; eu pus em discurso indireto) e `universes/mushoku_tensei/source/MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md:2949` (som no texto: zumbido, estalo, corte mudo e o sino/eco depois; faltou o sino). A aula do T000277 saiu como resumo, com trechos no passado. Narração pode ser refeita por /retcon se o Daniel quiser.
