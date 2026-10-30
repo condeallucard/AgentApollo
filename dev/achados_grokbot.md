@@ -488,3 +488,7 @@ Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado for
   - D. Forma da cena: prosa resumida em vez de diálogo, corte no "sim" (t216, t273, t284, t317).
   - E. Estado velho: confiar no resumo do chat e não no disco (vínculo de Greta, T000247; t313).
   - Causas: nenhum portão antes do `apply`; instruções duplicadas entre perfil, memória e DEMIURGUS.md; conflito entre economia e diálogo; resumo do chat tratado como fonte. Correção já aplicada no host: portão pré-envio de 5 itens no perfil, perfil enxuto e memória reduzida a preferências estáveis + id da campanha ativa.
+
+### 2026-10-30 · dante_silverhawk T000263–T000264
+- [Design] T000263 rolou oráculo e 2d6 para saber se havia outra raça no salão da Guilda. Daniel (t324): não existe no projeto rolar para isso; a geografia e o projeto já cobrem os povos, que devem aparecer de forma natural. Recomendação: deixar explícito em `gm/dice_and_oracle.md` (ou `rules/races.json`) que presença de povos comuns na região não vai ao oráculo. Gravado no DNA da mesa.
+- [Dev] O relógio do T000263 fechou em 10:00 do dia 50, mas a narração e a cena diziam "começo da tarde"; o T000264 avançou 180 min para alinhar. Sugestão: `turn add` avisar quando `scene.situation`/cabeçalho da narrativa cita período diferente do relógio.
