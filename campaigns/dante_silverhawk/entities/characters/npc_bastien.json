@@ -81,11 +81,11 @@
   },
   "training": {
     "barreira": {
-      "hours": 6,
+      "hours": 9,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "routine": 3,
-      "routine_day": 162050
+      "routine_day": 162051
     }
   },
   "inventory": {

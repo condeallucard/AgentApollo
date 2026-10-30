@@ -7703,6 +7703,49 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na primeira hora do dia 53, Liesl confere os dois pedidos de E e promove Dante e Mila a D para que possam pegar a escolta de lã",
+      "witnesses": [],
+      "actors": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3,
+      "id": "E000388",
+      "turn": "T000270",
+      "day": 162052,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente numa estrada vigiada pelos lanceiros dos Eurus",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade",
+      "importance": 2,
+      "id": "E000389",
+      "turn": "T000270",
+      "day": 162052,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

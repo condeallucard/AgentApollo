@@ -81,7 +81,7 @@
   },
   "training": {
     "barreira": {
-      "hours": 128,
+      "hours": 131,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
@@ -91,10 +91,10 @@
         "hours_at": 120
       },
       "routine": 3,
-      "routine_day": 162050
+      "routine_day": 162051
     },
     "espada": {
-      "hours": 123,
+      "hours": 126,
       "target_rank": "santo",
       "tutor": "pc_dante",
       "clock": {
@@ -104,7 +104,7 @@
         "hours_at": 116
       },
       "routine": 3,
-      "routine_day": 162050
+      "routine_day": 162051
     }
   },
   "inventory": {
@@ -157,12 +157,13 @@
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": "E",
+    "rank": "D",
     "completed": {
       "F": 3,
-      "E": 2
+      "E": 2,
+      "D": 1
     },
-    "consecutive": 5
+    "consecutive": 6
   },
   "faction_ids": [
     "fac_casa_silverhawk"

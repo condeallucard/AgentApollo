@@ -11,21 +11,21 @@
   "plan": null,
   "intentions": [
     "Atender a fila",
-    "Ver o que os dois E trazem de volta"
+    "Mandar o caso dos dois ao mestre da filial se continuarem assim"
   ],
-  "mood": "satisfeita",
+  "mood": "prática",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000269",
-    "decision": "Promove Dante e Mila a E pelos relatórios e devolve a eles os dois pedidos de E da pilha dela",
+    "turn": "T000270",
+    "decision": "Promove Dante e Mila a D para a escolta de lã e depois paga a recompensa",
     "uses_knowledge": [
       "K2023"
     ]
   },
   "reflections": [],
-  "wants_checked": 162049,
+  "wants_checked": 162052,
   "static_decisions": 0,
-  "last_appearance_turn": "T000269"
+  "last_appearance_turn": "T000270"
 }

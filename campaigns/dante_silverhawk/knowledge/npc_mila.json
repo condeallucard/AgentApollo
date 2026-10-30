@@ -3757,6 +3757,47 @@
         "day": 162051,
         "turn": "T000269"
       }
+    },
+    {
+      "belief": "Na primeira hora do dia 53, Liesl confere os dois pedidos de E e promove Dante e Mila a D para que possam pegar a escolta de lã",
+      "about": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000388",
+      "confidence": "high",
+      "id": "K2083",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162052,
+        "turn": "T000270"
+      }
+    },
+    {
+      "belief": "Dante e Mila escoltam a carroça de lã do mercador do Sul até as aldeias de tecelões e de volta, sem incidente numa estrada vigiada pelos lanceiros dos Eurus",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000389",
+      "confidence": "high",
+      "id": "K2085",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162052,
+        "turn": "T000270"
+      }
     }
   ]
 }

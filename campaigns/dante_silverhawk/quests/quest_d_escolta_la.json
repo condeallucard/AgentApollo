@@ -1,0 +1,29 @@
+{
+  "id": "quest_d_escolta_la",
+  "title": "Escolta de uma carroça de lã do mercador do Sul até as aldeias de tecelões, ida e volta",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_liesl",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "party": [
+    "npc_mila"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Levar a carroça às aldeias de tecelões e trazê-la de volta",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "reward": {
+    "copper": 17,
+    "pending": false
+  },
+  "resolved_by": "sem_resistencia",
+  "reward_reason": "1d41+9 = 17 (T000268); oráculo do dia 53 NÃO a salteadores e bichos"
+}

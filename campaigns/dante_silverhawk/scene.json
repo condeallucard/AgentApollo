@@ -1,6 +1,6 @@
 {
   "location": "loc_guilda_wishiru",
-  "time_label": "anoitecer do dia 52",
+  "time_label": "anoitecer do dia 53",
   "present": [
     "pc_dante",
     "npc_mila",
@@ -9,7 +9,7 @@
     "npc_nadja",
     "npc_brokk"
   ],
-  "situation": "Fim da tarde do dia 52: Dante e Mila, agora E, fizeram a carta do templo e os ratos da taverna",
+  "situation": "Fim da tarde do dia 53: Dante e Mila, agora D, voltaram da escolta de lã",
   "recent": [
     "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda",
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
@@ -20,5 +20,5 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000269"
+  "updated_turn": "T000270"
 }
