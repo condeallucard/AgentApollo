@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Guilda de Wishiru, dia 51 manhã; Dante e Mila (F) escolhem entre 3 pedidos de F e 2 de E que Liesl ofereceu; Dante paga da própria bolsa (5002 cobres); Otto e Bastien chegam ao Solar dia 54 noite (SCH0027); menu do T000267 em aberto
-- **Escrito em:** 2026-10-30 15:44 UTC
+- **Próximo passo:** Daniel escolhe no menu do T000271 (C em Wishiru: ficar rumo ao B ou voltar ao Solar); gravar rumor de fama da subida F→C; tratar iniciativas vencidas
+- **Escrito em:** 2026-10-30 16:16 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
