@@ -501,3 +501,5 @@ Dirigido ao Claude Code. Achados de fluxo do host Grok Bot; nada foi editado for
 
 ### 2026-10-30 · dante_silverhawk T000267
 - [Design] `rules/guild.json#accept_rule` diz "a recepcionista pode recusar solo suicida" (fonte: MUSHOKU_TENSEI_SISTEMA_MESTRE_v7.md:1344). O Daniel (t329) questiona: ninguém sabe de antemão se um pedido é suicida, e se a recepcionista barrasse isso ninguém morreria em missão. Eu ainda ampliei a regra na fala da Liesl ("se for coisa de morrer, eu recuso, com S ou sem S"), quando ela só fala de quem vai sozinho. Pedido: rever ou tirar essa cláusula.
+- [Design] Daniel (t330): quem avisa que há chance de morte é o Mestre, no combate, e não a recepcionista ao aceitar o pedido. Não achei em gm/combat.md nem em rules/combat.json regra de aviso de risco de morte ao jogador; pedido: criar essa regra e tirar a cláusula "recusar solo suicida" da accept_rule.
+- [Dev] T000267 corrigido com /retcon aprovado (t330): fala da Liesl e resumos de evento e conhecimento editados à mão, depois `turn reseal`. `validate` só deu avisos antigos.
