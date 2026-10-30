@@ -1,6 +1,6 @@
 {
   "location": "loc_guilda_wishiru",
-  "time_label": "manhã do dia 51",
+  "time_label": "anoitecer do dia 52",
   "present": [
     "pc_dante",
     "npc_mila",
@@ -9,26 +9,16 @@
     "npc_nadja",
     "npc_brokk"
   ],
-  "situation": "Dia 51 de manhã, Guilda de Wishiru, diante do balcão. Liesl ofereceu 3 pedidos de F (farinha ao padeiro 1c, depósito da Guilda 0c, gato da mulher do curtidor 1c) e 2 de E (carta ao templo 3c, ratos no porão da taverna da praça 4c, rabos como prova). Dante e Mila (F) escolhem; Nadja e Brokk no banco.",
+  "situation": "Fim da tarde do dia 52: Dante e Mila, agora E, fizeram a carta do templo e os ratos da taverna",
   "recent": [
-    "Retcon pedido por Daniel (t313): a narração do T000250 mostrou a espada de luz a mineiros; nenhum estado gravou testemunha, a errata fica só na ficção",
     "Dante responde a Nadja com um aperto de mão e leva o grupo ao balcão para falar da carta e chamar o mestre da Guilda",
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
-    "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro"
+    "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro",
+    "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele"
   ],
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
-  "pending_menu": {
-    "options": [
-      "Pegar os três de F juntos e fazer todos no dia, Dante e Mila",
-      "Pegar o de E dos ratos, os dois juntos, para a Guilda ler o relatório",
-      "Pegar um de F e o de E da carta: um para a conta, outro para a Guilda ler",
-      "Perguntar a Liesl quantos pedidos dá para pegar de uma vez com a mesma placa",
-      "\"Nadja. Quantos pedidos vocês levaram para sair do F?\" (antes de escolher)"
-    ],
-    "free": "Outra ação (descreva)",
-    "served_turn": "T000267"
-  },
+  "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000267"
+  "updated_turn": "T000269"
 }

@@ -1,0 +1,29 @@
+{
+  "id": "quest_e_ratos_taverna",
+  "title": "Ratos grandes no porão da taverna da praça",
+  "type": "guild",
+  "rank": "E",
+  "giver": "npc_liesl",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "party": [
+    "npc_mila"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Limpar o porão e trazer o rabo de cada um como prova",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "reward": {
+    "copper": 4,
+    "pending": false
+  },
+  "resolved_by": "espada",
+  "reward_reason": "faixa E, valor do papel (T000267)"
+}

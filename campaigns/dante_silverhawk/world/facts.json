@@ -2124,6 +2124,19 @@
         "day": 162050,
         "by": "event"
       }
+    },
+    {
+      "id": "F0123",
+      "statement": "Há salteadores ou bicho tentando a carroça de lã na escolta curta D fora dos muros de Wishiru (meio dia de estrada, ida e volta no dia 53)? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000268",
+        "day": 162050,
+        "by": "oracle"
+      }
     }
   ]
 }

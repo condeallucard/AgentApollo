@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162050,
-    "minute": 420
+    "day": 162051,
+    "minute": 1080
   },
-  "turns_since_npc_initiative": 3,
+  "turns_since_npc_initiative": 5,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -448,10 +448,10 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 3,
   "turns_since_theme": {
-    "slavery": 16,
-    "violence": 6,
-    "tragedy": 19
+    "slavery": 18,
+    "violence": 0,
+    "tragedy": 1
   }
 }

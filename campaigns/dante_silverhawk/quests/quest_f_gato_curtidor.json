@@ -1,0 +1,29 @@
+{
+  "id": "quest_f_gato_curtidor",
+  "title": "O gato da mulher do curtidor, sumido há dois dias",
+  "type": "guild",
+  "rank": "F",
+  "giver": "npc_liesl",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "party": [
+    "npc_mila"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Achar o gato e devolver à dona",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "reward": {
+    "copper": 1,
+    "pending": false
+  },
+  "resolved_by": "sem_resistencia",
+  "reward_reason": "faixa F, valor do papel (T000267)"
+}

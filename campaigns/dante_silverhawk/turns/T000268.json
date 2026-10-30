@@ -1,0 +1,288 @@
+{
+  "turn": "T000268",
+  "session": "S0005",
+  "base_revision": 263,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162050,
+    "minute": 480
+  },
+  "player_input": "Aqui eu vou dar skip. Tou muito acima de Rank F,E,D,C. Pode fazer skip comigo e com Mila. Lembre que Mila pode despertar habilidades e etc. E não erre nada! Leia as regras tem tudo no projeto. / Todos os fluxos, olhe o outro skip que deu certo. Só pare se algo precisar de mim. Se não é SKIP.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d41+9",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 9,
+      "total": 17,
+      "source": "engine",
+      "purpose": "recompensa da escolta D, faixa 10–50 cobres (economy.json#quest_rewards D)",
+      "log_id": "D000133",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há salteadores ou bicho tentando a carroça de lã na escolta curta D fora dos muros de Wishiru (meio dia de estrada, ida e volta no dia 53)?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Asura: monstros fracos e raros (loc_asura); estrada de mercadores perto da capital regional; a escolta D existe porque o risco não é zero",
+      "roll": 92,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000132"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_liesl",
+      "decision": "Confere os três papéis assinados e os separa da pilha dos outros para ler de novo",
+      "uses_knowledge": [
+        "K2023"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "atenta",
+        "intentions": [
+          "Atender a fila",
+          "Ler de novo os papéis dos dois F"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_f_farinha_padaria.json",
+      "value": {
+        "id": "quest_f_farinha_padaria",
+        "title": "Saco de farinha do moinho até a padaria do muro de dentro",
+        "type": "guild",
+        "rank": "F",
+        "giver": "npc_liesl",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "party": [
+          "npc_mila"
+        ],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Levar o saco de farinha do moinho à padaria",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 1,
+          "pending": false
+        },
+        "resolved_by": "sem_resistencia",
+        "reward_reason": "faixa F (economy.json#quest_rewards F = 0–1), valor do papel que Liesl leu no T000267"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_f_deposito_guilda.json",
+      "value": {
+        "id": "quest_f_deposito_guilda",
+        "title": "Varrer e empilhar o depósito dos fundos da Guilda",
+        "type": "guild",
+        "rank": "F",
+        "giver": "npc_liesl",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "party": [
+          "npc_mila"
+        ],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Varrer e empilhar as caixas do depósito",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 0,
+          "pending": false
+        },
+        "resolved_by": "sem_resistencia",
+        "reward_reason": "faixa F; o papel dizia: nada, só a conta (T000267)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_f_gato_curtidor.json",
+      "value": {
+        "id": "quest_f_gato_curtidor",
+        "title": "O gato da mulher do curtidor, sumido há dois dias",
+        "type": "guild",
+        "rank": "F",
+        "giver": "npc_liesl",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "party": [
+          "npc_mila"
+        ],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Achar o gato e devolver à dona",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 1,
+          "pending": false
+        },
+        "resolved_by": "sem_resistencia",
+        "reward_reason": "faixa F, valor do papel (T000267)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 2,
+      "reason": "pedidos F concluídos: farinha (1) e gato (1); o depósito não paga (economy.json#quest_rewards F)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.F",
+      "value": 3,
+      "reason": "3 pedidos de F concluídos no dia 51"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "3 pedidos sem falha"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.completed.F",
+      "value": 3,
+      "reason": "3 pedidos de F concluídos no dia 51, com Dante"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "3 pedidos sem falha"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há salteadores ou bicho tentando a carroça de lã na escolta curta D fora dos muros de Wishiru (meio dia de estrada, ida e volta no dia 53)? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Dante e Mila fazem os três pedidos de F do dia 51: levam a farinha do moinho à padaria, empilham o depósito da Guilda e acham o gato da mulher do curtidor preso no forro do telhado; Mila desce com ele pela calha",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde, Liesl confere as três assinaturas de Dante e Mila e põe os papéis numa pilha separada",
+      "witnesses": [],
+      "actors": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 600
+  },
+  "scene": {
+    "situation": "Fim da tarde do dia 51: Dante e Mila voltaram à Guilda com os três pedidos de F feitos; Liesl separou os papéis"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Wishiru · primavera de K450, dia 51 · manhã até o fim da tarde*\n\nDante pega os três papéis de F de uma vez. Liesl carimba os três sem levantar os olhos, e a placa volta para o pescoço dele com a tinta ainda molhada.\n\n— Três de F. Volta com os três, ou volta com a placa. Próximo.\n\n---\n\nO moinho fica do lado de fora da porta dos mercadores, onde a água do fosso empurra a roda. O moleiro olha o casaco, olha a placa de ferro, e aponta o saco com o queixo, desconfiado de que o nobre vá chamar um criado.\n\nDante põe o saco no ombro como quem põe a capa. Mila vai na frente abrindo caminho pela fila das carroças.\n\n— Padaria do muro de dentro — diz ela. — Rua do forno. A segunda.\n\nA padeira assina o papel com farinha até o cotovelo e fica olhando o ombro do casaco, branco de pó, como se a mancha fosse dela.\n\n---\n\nO depósito dos fundos da Guilda tem cheiro de corda podre e caixa de quem morreu sem buscar. Mila empilha por tamanho, sem perguntar. Dante empilha por peso, sem esforço, três caixas de cada vez, e para quando ela levanta a mão.\n\n— Essa pilha cai. Põe a grande embaixo.\n\nEle põe.\n\n---\n\nO gato da mulher do curtidor não está em lugar nenhum onde um gato deveria estar. Mila revira os barris da rua do curtume e xinga em dialeto do Norte quando um deles vem cheio de urina de curtir.\n\nDante fica parado no meio da rua, de olhos meio fechados. Entre o cheiro de couro e de cal, a coisa viva e pequena está em cima, não embaixo: no forro do telhado da própria casa do curtidor, presa entre duas telhas soltas, magra de dois dias.\n\n— Lá em cima.\n\nMila sobe pela calha. Desce com o gato no braço, arranhada até o pulso, e o entrega à mulher sem dizer nada. A mulher chora mais pelo gato do que choraria por um filho, e paga o cobre com as duas mãos.\n\n`⚙️ Pedidos F concluídos: farinha do moinho à padaria (1 cobre), depósito da Guilda (sem pagamento), gato da mulher do curtidor (1 cobre). Sem resistência; ninguém rola (gm/dice_and_oracle.md, \"Quando NÃO rolar\") · Dante 5002 → 5004 cobres · conta da Guilda: Dante e Mila, 3 pedidos de F cada (rules/guild.json#promotion)`\n\nNo fim da tarde, o balcão está mais vazio. Liesl recebe os três papéis assinados, confere cada assinatura contra a luz da janela, e põe os três numa pilha separada da dos outros.\n\nNo quadro atrás dela, entre os papéis de cima, há um que Mila lê duas vezes: escolta de D, uma carroça de lã de um mercador do Sul até as aldeias de tecelões a meio dia dos muros, ida e volta, saindo no dia 53. Dezessete cobres.\n\n`🎲 Recompensa do pedido D da escolta: 1d41+9 = [8]+9 = 17 cobres (rules/economy.json#quest_rewards D = 10–50)`\n`🔮 Há salteadores ou bicho na estrada da escolta de lã no dia 53? (improvável, 30%: Asura tem monstro fraco e raro, e a estrada dos mercadores é vigiada) → d100 = 92 → NÃO`\n\n— Esse é de D — diz Mila, baixo. — A placa ainda não deixa.",
+  "revision_after": 264,
+  "clock_after": {
+    "absolute_day": 162050,
+    "minute": 1080,
+    "label": "K450 Primavera 51, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000384",
+      "E000385"
+    ],
+    "knowledge": [
+      "K2071",
+      "K2072",
+      "K2073",
+      "K2074",
+      "K2075"
+    ],
+    "facts": [
+      "F0123"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T16:09:51+00:00",
+  "seal": "37a0f935f39a6f8d6acc97617be8636c95376082343527fe3ea076ca16cede21"
+}

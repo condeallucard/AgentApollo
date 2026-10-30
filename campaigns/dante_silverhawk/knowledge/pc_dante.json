@@ -8732,6 +8732,88 @@
         "day": 162050,
         "turn": "T000267"
       }
+    },
+    {
+      "belief": "Dante e Mila fazem os três pedidos de F do dia 51: levam a farinha do moinho à padaria, empilham o depósito da Guilda e acham o gato da mulher do curtidor preso no forro do telhado; Mila desce com ele pela calha",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000384",
+      "confidence": "high",
+      "id": "K2071",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000268"
+      }
+    },
+    {
+      "belief": "No fim da tarde, Liesl confere as três assinaturas de Dante e Mila e põe os papéis numa pilha separada",
+      "about": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000385",
+      "confidence": "high",
+      "id": "K2074",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162050,
+        "turn": "T000268"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 52, Liesl promove Dante e Mila de F a E pelos relatórios dos três pedidos de F, porque no quadro de F eles tiram o cobre de quem precisa, e devolve a eles os dois pedidos de E",
+      "about": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000386",
+      "confidence": "high",
+      "id": "K2077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162051,
+        "turn": "T000269"
+      }
+    },
+    {
+      "belief": "Dante e Mila entregam a carta lacrada do mercador no templo e limpam o porão da taverna da praça dos ratos grandes; Mila corta os rabos como prova para o taverneiro",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000387",
+      "confidence": "high",
+      "id": "K2079",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162051,
+        "turn": "T000269"
+      }
     }
   ]
 }

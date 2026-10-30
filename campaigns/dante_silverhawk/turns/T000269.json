@@ -1,0 +1,456 @@
+{
+  "turn": "T000269",
+  "session": "S0005",
+  "base_revision": 264,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162050,
+    "minute": 1080
+  },
+  "player_input": "(continuação do skip pedido no t332/t333: dia 52)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_liesl",
+      "decision": "Promove Dante e Mila a E pelos relatórios e devolve a eles os dois pedidos de E da pilha dela",
+      "uses_knowledge": [
+        "K2023"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "satisfeita",
+        "intentions": [
+          "Atender a fila",
+          "Ver o que os dois E trazem de volta"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "E",
+      "reason": "guilda:npc_liesl; relatórios de 3 pedidos F do dia 51 sem reclamação"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.rank",
+      "value": "E",
+      "reason": "guilda:npc_liesl; relatórios de 3 pedidos F do dia 51 sem reclamação"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_e_carta_templo.json",
+      "value": {
+        "id": "quest_e_carta_templo",
+        "title": "Carta lacrada de um mercador para o templo, mão na mão",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_liesl",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "party": [
+          "npc_mila"
+        ],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Entregar a carta lacrada no templo, mão na mão",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 3,
+          "pending": false
+        },
+        "resolved_by": "sem_resistencia",
+        "reward_reason": "faixa E (economy.json#quest_rewards E = 1–5), valor do papel (T000267)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_e_ratos_taverna.json",
+      "value": {
+        "id": "quest_e_ratos_taverna",
+        "title": "Ratos grandes no porão da taverna da praça",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_liesl",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "party": [
+          "npc_mila"
+        ],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Limpar o porão e trazer o rabo de cada um como prova",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 4,
+          "pending": false
+        },
+        "resolved_by": "espada",
+        "reward_reason": "faixa E, valor do papel (T000267)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 7,
+      "reason": "pedidos E concluídos: carta ao templo (3) e ratos da taverna (4)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -60,
+      "reason": "estalagem com jantar, noite do dia 52: 2 quartos a 30 (economy.json estalagem_com_jantar); da bolsa de Dante desde o dia 51"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.E",
+      "value": 2,
+      "reason": "2 pedidos de E concluídos no dia 52"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 2,
+      "reason": "2 pedidos sem falha"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.completed.E",
+      "value": 2,
+      "reason": "2 pedidos de E concluídos no dia 52, com Dante"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "guild.consecutive",
+      "value": 2,
+      "reason": "2 pedidos sem falha"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.routine_day",
+      "value": 162050,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.routine_day",
+      "value": 162050,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162050,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162050,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.routine_day",
+      "value": 162050,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162050,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162050,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162050,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162050,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 3,
+      "reason": "treino:terra rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.routine_day",
+      "value": 162050,
+      "reason": "treino:terra rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162050,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162050,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 52, Liesl promove Dante e Mila de F a E pelos relatórios dos três pedidos de F, porque no quadro de F eles tiram o cobre de quem precisa, e devolve a eles os dois pedidos de E",
+      "witnesses": [],
+      "actors": [
+        "npc_liesl",
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_guilda_wishiru",
+      "importance": 3
+    },
+    {
+      "type": "quest",
+      "summary": "Dante e Mila entregam a carta lacrada do mercador no templo e limpam o porão da taverna da praça dos ratos grandes; Mila corta os rabos como prova para o taverneiro",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_wishiru_cidade",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1440,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_guilda_wishiru",
+    "situation": "Fim da tarde do dia 52: Dante e Mila, agora E, fizeram a carta do templo e os ratos da taverna"
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "---\n\n*Guilda de Aventureiros de Wishiru · dia 52 · manhã*\n\nDe manhã, a pilha separada ainda está no canto do balcão. Liesl atende dois na fila antes de chegar neles, e então estende a mão sem olhar.\n\n— Placas.\n\nDante põe a dele no balcão. Mila põe a dela ao lado.\n\nLiesl tira de baixo do balcão duas placas novas, ainda sem nome, e grava os dois nomes com o estilete, depressa, uma letra torta em cada.\n\n— Três de F num dia, sem reclamação de ninguém. A padeira veio aqui perguntar quem era o moço do casaco. — Sopra o pó do ferro. — E. Não é favor. É que vocês dois no quadro de F tiram pão da boca de quem precisa do cobre. Próximo… não. Ainda vocês.\n\nEla empurra de volta os dois papéis de E que ontem tinham ficado na pilha dela: a carta lacrada para o templo e os ratos da taverna.\n\n`⚙️ Promoção acelerada F → E de Dante e Mila, decisão de Liesl pelos relatórios de 3 pedidos de F concluídos (rules/guild.json#promotion.fast_track: decisão da Guilda, um rank por vez, com ao menos 1 pedido do rank concluído)`\n\n---\n\nO mercador entrega a carta a Dante na porta da Guilda com dois dedos, como quem entrega uma coisa que pode morder, e repete três vezes que é mão na mão. No templo, o sacerdote que a recebe confere o lacre contra a luz, assina, e só então olha para quem trouxe.\n\n---\n\nO porão da taverna da praça cheira a cerveja azeda e a coisa morta atrás da parede. O taverneiro desce dois degraus e não desce o terceiro.\n\n— Ninguém quis esse papel — diz, segurando a lanterna alto. — Vem gente, olha, sobe. São grandes.\n\nSão. Do tamanho de um gato magro, com o pelo grudado de gordura, e saem da parede de pedra em fila quando a lanterna chega.\n\nMila não espera. A espada curta sai da bainha e volta, sai e volta, um golpe por bicho, curto, sem sobra de movimento. Dante fica no meio do porão. Nada que corre pelo chão chega até a bota dele: a espada que nasce da mão acompanha a fila, e cada um cai antes do segundo passo.\n\nDepois, no silêncio, só a lanterna balançando. Mila se agacha com a faca e começa a cortar os rabos, um por um, para o saco do taverneiro.\n\n— Ele quer prova — diz ela, sem levantar a cabeça. — Prova ele leva.\n\nNo canto de cima da escada, onde o taverneiro não olha, Aden está sentado num barril, de olhos fechados.\n\n`⚙️ Pedidos E concluídos: carta ao templo (3 cobres; sem resistência) e ratos do porão da taverna (4 cobres; espada de Dante no rank Rei, 2+ ranks acima do pedido E, sem dado: rules/ranks.json#scale_resolution) · Dante 5004 → 5011 cobres · Estalagem com jantar, noite do dia 52: 2 quartos a 30 = 60 cobres da bolsa de Dante (rules/economy.json) → 4951`",
+  "world_tick": {
+    "from_day": 162050,
+    "to_day": 162051,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_bastien age fora de cena — lance: avança o próprio plano: Fazer o livro do feudo de Vila Alva fechar sem furo (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: avança o próprio plano: Um casamento que seja sociedade e não compra (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Mestre Ivo (npc_ivo), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_ivo) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_edric age fora de cena — lance: descobre o que não viu: E000265 «Na sala de costura Dante explica que Edric prefere não saber e que só pede lealdade inabalável; Hugo…» (motivo: E000265); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_liesl age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nadja age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13",
+      "Recuperação em 1 dia(s): pc_dante mana 3960/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": []
+  },
+  "revision_after": 265,
+  "clock_after": {
+    "absolute_day": 162051,
+    "minute": 1080,
+    "label": "K450 Primavera 52, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000386",
+      "E000387"
+    ],
+    "knowledge": [
+      "K2076",
+      "K2077",
+      "K2078",
+      "K2079",
+      "K2080"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T16:12:05+00:00",
+  "seal": "1f9202bce85b6e9f532ba5a9a8e58cf3384dd0ab4cc6d4a7e3e4fe5e93c5d920"
+}
