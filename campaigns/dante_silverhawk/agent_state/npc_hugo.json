@@ -16,16 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar a casa até o Rei mandar outra coisa"
+    "Ir ao Norte com o Rei e achar mais nomes"
   ],
-  "mood": "dividido, leal",
+  "mood": "desajeitado, orgulhoso",
   "next_initiative": {
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000274",
-    "decision": "Diz a Dante que foi mandado guardar a casa e que, se Dante mandar outra coisa, vai; olha Greta antes de falar",
+    "turn": "T000275",
+    "decision": "Perguntado, diz que já achou os nomes que havia na casa e quer estar no Norte quando o Rei achar mais; vai",
     "uses_knowledge": [
+      "K1757",
       "K1948"
     ]
   },
@@ -48,7 +49,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000274",
+  "last_appearance_turn": "T000275",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,

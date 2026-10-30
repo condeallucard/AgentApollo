@@ -10,14 +10,14 @@
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000274",
-    "decision": "Dá um passo à frente e diz que vai ao Norte ao lado do Rei",
+    "turn": "T000275",
+    "decision": "Fecha os punhos quando o Rei diz que ele vai",
     "uses_knowledge": [
       "K2104"
     ]
   },
   "reflections": [],
   "wants_checked": 162054,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000274"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000275"
 }

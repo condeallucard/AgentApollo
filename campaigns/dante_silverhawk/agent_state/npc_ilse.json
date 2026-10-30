@@ -10,14 +10,14 @@
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000274",
-    "decision": "Fecha o livro e diz que vai também, que onde há monstro há o que aprender",
+    "turn": "T000275",
+    "decision": "Escreve uma linha curta no livro quando o Rei diz que ela vai",
     "uses_knowledge": [
       "K2105"
     ]
   },
   "reflections": [],
   "wants_checked": 162054,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000274"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000275"
 }

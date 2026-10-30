@@ -7967,6 +7967,58 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 55, na escada do salão, Dante diz a Isolde que sim, Aden vai com ele ao Norte; Isolde cumprimenta com a cabeça o lugar onde Aden está. No pátio, Dante diz a Bram e Ilse que vão; pergunta a Hugo o que ele quer; Hugo diz que já achou os nomes que tinha para achar na casa e quer estar no Norte quando o Rei achar mais; Greta entra na cozinha sem dizer nada; Dante aceita",
+      "witnesses": [
+        "npc_aden",
+        "npc_greta",
+        "npc_mila",
+        "npc_wilm"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3,
+      "id": "E000399",
+      "turn": "T000275",
+      "day": 162054,
+      "minute": 975,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na primeira hora da noite do dia 55, na sala de Isolde, ela conta a Dante a carta lida por Greta a Hugo no dia 45: o que o juiz perguntou e o que ele respondeu; diz que Greta leu duas vezes, guardou e não disse nada, que o silêncio não era de raiva, que Greta é do lado de cá; e que na mesma noite Hugo começou a folha dos nomes",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2,
+      "id": "E000400",
+      "turn": "T000275",
+      "day": 162054,
+      "minute": 975,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -5,7 +5,7 @@
     "pc_dante",
     "npc_mila"
   ],
-  "situation": "Fim da tarde do dia 55, Solar: Dante vai descansar antes do Norte; Mila guia (Rosenburg, Bigodes do Dragão); Bram e Ilse querem ir; Hugo espera ordem; Isolde, na escada, pergunta se Aden vai junto e lembra a conversa da carta",
+  "situation": "Primeira hora da noite do dia 55, sala de Isolde: vão ao Norte Dante, Mila, Bram, Ilse e Hugo; Isolde contou a carta do juiz e que Greta é do lado de cá; a mesa da noite está sendo feita",
   "recent": [
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
@@ -16,15 +16,15 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Ouvir agora o que a casa disse da carta do juiz",
-      "Responder a Isolde sobre Aden ir junto para o Norte",
-      "Dizer a Hugo se ele fica guardando a casa ou vai ao Norte",
-      "Aceitar Bram e Ilse na viagem e pôr os dois no treino com Mila",
-      "Pedir a Mila que monte o caminho até Rosenburg com Otto e Bastien"
+      "Descansar uns dias no Solar antes de partir, treinando com Mila, Bram, Ilse e Hugo",
+      "Falar com Greta antes do jantar, sobre Hugo ir ao Norte",
+      "Contar a Edric na mesa quem vai ao Norte e quem fica com a casa",
+      "Pedir a Otto e Bastien que preparem a viagem até Rosenburg",
+      "Ver o que Bram quer mostrar ao Rei, como Hugo disse"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000274"
+    "served_turn": "T000275"
   },
   "pending_question": null,
-  "updated_turn": "T000274"
+  "updated_turn": "T000275"
 }

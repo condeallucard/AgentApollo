@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar ao filho o que a casa disse da carta",
-    "Saber se Aden vai com ele ao Norte"
+    "Dormir enquanto o filho estiver no Norte, sabendo que Aden vai junto",
+    "Proteger Dante da corte da casa"
   ],
-  "mood": "inquieta, falando enfim",
+  "mood": "aliviada, quase em paz",
   "next_initiative": {
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000274",
-    "decision": "Diz a Dante onde Aden está, que não o ouve, lembra a conversa da carta que ficou e pergunta se Aden vai junto ao Norte",
+    "turn": "T000275",
+    "decision": "Ouve que Aden vai junto e cumprimenta o lugar onde ele está; conta ao filho a carta do juiz, o silêncio de Greta e a folha de Hugo",
     "uses_knowledge": [
       "K1754",
-      "K1426"
+      "K2106"
     ]
   },
   "reflections": [
@@ -36,7 +36,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000274",
+  "last_appearance_turn": "T000275",
   "static_decisions": 0,
   "wants_checked": 162054
 }

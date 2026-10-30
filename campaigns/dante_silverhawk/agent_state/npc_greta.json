@@ -18,10 +18,10 @@
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000258",
-    "decision": "Ouve o terceiro dizer que a casa é livre de tudo e desce dois degraus; diz que viu vinte e sete anos de suserano e prata dos outros e que ele trouxe as duas pontas da corda numa estação; manda a cozinha fazer a mesa que a casa merece; pela ligação do sangue devolve a ele lealdade firme",
+    "turn": "T000275",
+    "decision": "Vê Hugo escolher o Norte, descruza os braços e entra na cozinha sem dizer nada",
     "uses_knowledge": [
-      "K1850"
+      "K1755"
     ]
   },
   "reflections": [
@@ -34,8 +34,8 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000274",
+  "last_appearance_turn": "T000275",
   "trajectory": "madrasta que aceitou o Rei pelo sangue (T000200); leal, fria só por costume; vê Hugo a serviço do irmão e a casa maior do que sonhou",
-  "static_decisions": 0,
-  "wants_checked": 162047
+  "static_decisions": 1,
+  "wants_checked": 162054
 }

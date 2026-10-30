@@ -106,6 +106,29 @@
         "day": 162054,
         "turn": "T000274"
       }
+    },
+    {
+      "belief": "No fim da tarde do dia 55, na escada do salão, Dante diz a Isolde que sim, Aden vai com ele ao Norte; Isolde cumprimenta com a cabeça o lugar onde Aden está. No pátio, Dante diz a Bram e Ilse que vão; pergunta a Hugo o que ele quer; Hugo diz que já achou os nomes que tinha para achar na casa e quer estar no Norte quando o Rei achar mais; Greta entra na cozinha sem dizer nada; Dante aceita",
+      "about": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo"
+      ],
+      "source": "witnessed",
+      "event": "E000399",
+      "confidence": "high",
+      "id": "K2133",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162054,
+        "turn": "T000275"
+      }
     }
   ]
 }

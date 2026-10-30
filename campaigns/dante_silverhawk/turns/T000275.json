@@ -1,0 +1,226 @@
+{
+  "turn": "T000275",
+  "session": "S0005",
+  "base_revision": 270,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162054,
+    "minute": 900
+  },
+  "player_input": "Responder Isolde dizendo que sim. Aceitar quem quer ir, perguntar a Hugo o que ele quer e aceitar e ouvir essa carta do Juiz.",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_isolde",
+      "decision": "Ouve que Aden vai junto e cumprimenta o lugar onde ele está; conta ao filho a carta do juiz, o silêncio de Greta e a folha de Hugo",
+      "uses_knowledge": [
+        "K1754",
+        "K2106"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada, quase em paz",
+        "intentions": [
+          "Dormir enquanto o filho estiver no Norte, sabendo que Aden vai junto",
+          "Proteger Dante da corte da casa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Perguntado, diz que já achou os nomes que havia na casa e quer estar no Norte quando o Rei achar mais; vai",
+      "uses_knowledge": [
+        "K1757",
+        "K1948"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desajeitado, orgulhoso",
+        "intentions": [
+          "Ir ao Norte com o Rei e achar mais nomes"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Fecha os punhos quando o Rei diz que ele vai",
+      "uses_knowledge": [
+        "K2104"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_ilse",
+      "decision": "Escreve uma linha curta no livro quando o Rei diz que ela vai",
+      "uses_knowledge": [
+        "K2105"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Vê Hugo escolher o Norte, descruza os braços e entra na cozinha sem dizer nada",
+      "uses_knowledge": [
+        "K1755"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Devolve com a cabeça o cumprimento de Isolde; fica junto da porta na sala dela",
+      "uses_knowledge": [
+        "K2108"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, quieto",
+        "intentions": [
+          "Acompanhar o filho ao Norte",
+          "Ver o filho escolher a própria gente"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 55, na escada do salão, Dante diz a Isolde que sim, Aden vai com ele ao Norte; Isolde cumprimenta com a cabeça o lugar onde Aden está. No pátio, Dante diz a Bram e Ilse que vão; pergunta a Hugo o que ele quer; Hugo diz que já achou os nomes que tinha para achar na casa e quer estar no Norte quando o Rei achar mais; Greta entra na cozinha sem dizer nada; Dante aceita",
+      "witnesses": [
+        "npc_aden",
+        "npc_greta",
+        "npc_mila",
+        "npc_wilm"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_isolde",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na primeira hora da noite do dia 55, na sala de Isolde, ela conta a Dante a carta lida por Greta a Hugo no dia 45: o que o juiz perguntou e o que ele respondeu; diz que Greta leu duas vezes, guardou e não disse nada, que o silêncio não era de raiva, que Greta é do lado de cá; e que na mesma noite Hugo começou a folha dos nomes",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_isolde",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 75
+  },
+  "scene": {
+    "situation": "Primeira hora da noite do dia 55, sala de Isolde: vão ao Norte Dante, Mila, Bram, Ilse e Hugo; Isolde contou a carta do juiz e que Greta é do lado de cá; a mesa da noite está sendo feita"
+  },
+  "menu": {
+    "options": [
+      "Descansar uns dias no Solar antes de partir, treinando com Mila, Bram, Ilse e Hugo",
+      "Falar com Greta antes do jantar, sobre Hugo ir ao Norte",
+      "Contar a Edric na mesa quem vai ao Norte e quem fica com a casa",
+      "Pedir a Otto e Bastien que preparem a viagem até Rosenburg",
+      "Ver o que Bram quer mostrar ao Rei, como Hugo disse"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Escada do salão · dia 55 · fim da tarde*\n\nDante diz à mãe que sim.\n\nIsolde solta o ar devagar, como se tivesse prendido desde o dia 48. Não olha para o filho; olha para a esquerda dele, para o lugar exato, e faz ali uma coisa pequena, quase nada: inclina a cabeça, do jeito que se cumprimenta alguém numa sala cheia.\n\nAden, de olhos fechados, devolve o cumprimento com a cabeça. As mangas vazias não se movem.\n\n— Então eu durmo — diz Isolde. — Não tudo. Mas durmo.\n\n---\n\nDo pátio, Dante diz a Bram e a Ilse que vão.\n\nBram não sabe o que fazer com as mãos e acaba fechando os punhos, como quem segura uma corda. Ilse abre o livro de novo, numa página em branco, e escreve alguma coisa curta, sem mostrar.\n\nDante pergunta a Hugo o que ele quer.\n\nHugo demora. Olha para Bram, depois para Ilse.\n\n— A folha, Rei. — Toca o peito, onde a guarda dobrada. — O senhor me pediu nomes de gente que vale. Aqui eu já achei os que tinha para achar. — Respira. — No Norte o senhor vai achar mais. Eu quero estar lá quando achar.\n\nAtrás dele, na porta da cozinha, Greta descruza os braços e entra sem dizer nada.\n\nDante aceita.\n\nHugo endireita o corpo, todo de uma vez, desajeitado e orgulhoso, e não acha mais o que dizer.\n\n`⚙️ Hugo decide pelo que quer: G2, achar e levar ao Rei gente de habilidade única; o Norte é destino de guerreiros em treino (SM §2)`\n\n---\n\n*Sala de Isolde · dia 55 · primeira hora da noite*\n\nA carta não está com ela. Isolde diz isso logo, sentada na beira da cama, com o filho na cadeira baixa da janela: está na arca do quarto de Greta, onde Greta guardou para Edric achar onde deixou.\n\n— Mas eu estava lá quando ela leu.\n\nFoi no dia 45, conta. O correio da Coroa chegou com a lama ainda na bota do cavalo. Greta abriu a carta de Edric ali mesmo e leu em voz alta para Hugo: o que o juiz da Câmara perguntou ao herdeiro, em Ars, na primeira hora do dia 39, e o que o herdeiro respondeu.\n\n— O juiz perguntou o que pede a Casa Silverhawk. — Isolde diz devagar, como quem repete uma coisa decorada de tanto ouvir. — E você pediu que a casa saísse dos Eurus. Que respondesse só à Coroa. Vila Alva, o Bosque Cinzento e a Estrada do Sul, nossos. — Ela sorri, pela primeira vez no dia. — E a Coroa deu.\n\n`⚙️ Na Câmara da Coroa em Ars, dia 39: Dante pediu que a casa saísse da suserania dos Eurus e respondesse só à Coroa, com Vila Alva, o Bosque Cinzento e a Estrada do Sul; a Coroa concedeu, com assento na Câmara (E000287) · a carta lida por Greta a Hugo no dia 45 (E000319)`\n\n— A Greta leu duas vezes. A segunda mais devagar. Depois dobrou e guardou, e não disse nada. — Isolde olha as próprias mãos. — Eu fiquei de olho nela e no Hugo enquanto você estava fora. Era isso que eu queria contar e não deu tempo. O silêncio da Greta não era de raiva. Ela é da casa, Dan. Do lado de cá.\n\nEla pensa um pouco.\n\n— E naquela mesma noite o Hugo começou a folha dos nomes. Por causa da carta, eu acho. Ninguém manda um irmão procurar gente que vale se não acha que a casa vai precisar.\n\nLá fora, alguém acende a lanterna do pátio. Pela janela entra o cheiro da cozinha, que já está fazendo a mesa da noite.\n\nAden está de pé ao lado da porta, de olhos fechados. Isolde, sem se virar, sabe exatamente onde.\n\n1. Descansar uns dias no Solar antes de partir, treinando com Mila, Bram, Ilse e Hugo\n2. Falar com Greta antes do jantar, sobre Hugo ir ao Norte\n3. Contar a Edric na mesa quem vai ao Norte e quem fica com a casa\n4. Pedir a Otto e Bastien que preparem a viagem até Rosenburg\n5. Ver o que Bram quer mostrar ao Rei, como Hugo disse\n6. Outra ação (descreva)",
+  "revision_after": 271,
+  "clock_after": {
+    "absolute_day": 162054,
+    "minute": 975,
+    "label": "K450 Primavera 55, 16:15"
+  },
+  "assigned": {
+    "events": [
+      "E000399",
+      "E000400"
+    ],
+    "knowledge": [
+      "K2130",
+      "K2131",
+      "K2132",
+      "K2133",
+      "K2134",
+      "K2135",
+      "K2136",
+      "K2137",
+      "K2138",
+      "K2139",
+      "K2140",
+      "K2141"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T17:03:33+00:00",
+  "seal": "2e1189fca2e7783e80656fe46e0987cb257ea5a2674b3309569c7e0aa36e80db"
+}
