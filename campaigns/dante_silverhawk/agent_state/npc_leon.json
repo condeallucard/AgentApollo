@@ -12,15 +12,15 @@
   "intentions": [
     "Fechar as contas da ponte de cada dia"
   ],
-  "mood": "curioso, aliviado",
+  "mood": "curioso, de bom humor",
   "next_initiative": {
     "day": 162050
   },
   "last_decision": {
-    "turn": "T000272",
-    "decision": "Conta o pedágio da ponte com o menino do livro e mostra a Dante que está tudo escrito até ontem",
+    "turn": "T000278",
+    "decision": "Fecha o livro da ponte com o dedo na página, brinca com a roupa do irmão, conta o boato do ferreiro e oferece mostrar as contas",
     "uses_knowledge": [
-      "K1916"
+      "K2154"
     ]
   },
   "reflections": [
@@ -42,8 +42,8 @@
     }
   ],
   "trajectory": "irmão curioso que virou aliado discreto; quer ser útil sem perguntar",
-  "last_appearance_turn": "T000276",
+  "last_appearance_turn": "T000278",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
-  "wants_checked": 162054
+  "wants_checked": 162055
 }

@@ -1,0 +1,456 @@
+{
+  "turn": "T000278",
+  "session": "S0005",
+  "base_revision": 273,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162054,
+    "minute": 1275
+  },
+  "player_input": "Ir para o quarto e pedir para Mila deixar Dante bem bonito e dar banho nele. Dante vai explorar Vila Alva.",
+  "intent": {
+    "type": "social.conversation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        10
+      ],
+      "kept": 10,
+      "modifier": 0,
+      "total": 10,
+      "source": "engine",
+      "purpose": "treino:barreira",
+      "actor": "npc_mila",
+      "log_id": "D000138",
+      "training": {
+        "art": "barreira",
+        "dc": 10,
+        "weekly_mod": 0,
+        "from_day": 162054
+      },
+      "id": "r1"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 0,
+      "total": 6,
+      "source": "engine",
+      "purpose": "treino:vento",
+      "actor": "npc_otto",
+      "log_id": "D000139",
+      "training": {
+        "art": "vento",
+        "dc": 10,
+        "weekly_mod": 1,
+        "from_day": 162054
+      },
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Aceita a ordem do banho sem chamar criado, sobe a água ela mesma e lava o cabelo de Dante de frente para a porta",
+      "uses_knowledge": [
+        "K2166"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vermelha até a orelha, de guarda",
+        "intentions": [
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_leon",
+      "decision": "Fecha o livro da ponte com o dedo na página, brinca com a roupa do irmão, conta o boato do ferreiro e oferece mostrar as contas",
+      "uses_knowledge": [
+        "K2154"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso, de bom humor",
+        "intentions": [
+          "Fechar as contas da ponte de cada dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Responde pela mulher dos ovos e conta os homens da obra para Dante",
+      "uses_knowledge": [
+        "K2166"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_vila_alva"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_vila_alva"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_solar_silverhawk.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ars",
+          "days": 12,
+          "mode": "a cavalo, com escolta"
+        },
+        {
+          "to": "loc_monte_goldhart",
+          "days": 2,
+          "mode": "a cavalo"
+        },
+        {
+          "to": "loc_wishiru_cidade",
+          "days": 3,
+          "mode": "a cavalo, quatro cavaleiros"
+        },
+        {
+          "to": "loc_vila_alva",
+          "days": 0
+        }
+      ]
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.clock",
+      "value": {
+        "progress": 2,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 137
+      },
+      "reason": "relogio_treino:barreira"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.clock",
+      "value": {
+        "progress": 6,
+        "marcos": 0,
+        "pendentes": 0,
+        "hours_at": 137
+      },
+      "reason": "relogio_treino:vento"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_bastien.json",
+      "path": "training.barreira.routine_day",
+      "value": 162054,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.espada.routine_day",
+      "value": 162054,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hugo.json",
+      "path": "training.barreira.routine_day",
+      "value": 162054,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "training.barreira.routine_day",
+      "value": 162054,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.barreira.routine_day",
+      "value": 162054,
+      "reason": "treino:barreira rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "training.espada.routine_day",
+      "value": 162054,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "training.vento.routine_day",
+      "value": 162054,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.hours",
+      "value": 3,
+      "reason": "treino:espada rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.espada.routine_day",
+      "value": 162054,
+      "reason": "treino:espada rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.hours",
+      "value": 3,
+      "reason": "treino:vento rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.vento.routine_day",
+      "value": 162054,
+      "reason": "treino:vento rotina"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.hours",
+      "value": 3,
+      "reason": "treino:barreira rotina (1 dia(s) × 3 h)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.barreira.routine_day",
+      "value": 162054,
+      "reason": "treino:barreira rotina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 55, no quarto de Dante no Solar, Dante pede a Mila que o deixe bem bonito para o dia seguinte e lhe dê banho; Mila sobe sozinha a água quente em baldes, lava o cabelo dele na tina de cobre sem largar a guarda da porta, xinga em dialeto do Norte num nó e pede desculpa, diz que Vila Alva é dele e vão olhar, e promete prender o cabelo com a fita de manhã",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk"
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, depois do sino da capela, Dante desce bem arrumado a Vila Alva com Mila; uma mulher dos ovos oferece a Dante e Mila diz que o senhor não carrega ovo; carroças de pedra chegam ao terreno da Guilda marcado em estacas e corda; o mestre de obras diz que Edric o chamou e que começam pelos alicerces se Dante não mandar outra coisa; Mila conta três homens na pedra e dois nas carroças, nenhum armado; na ponte, Leon conta o pedágio com o filho do antigo cobrador, diz que o ferreiro já conta a história do mago de lama enforcado com Dante cada vez maior e oferece mostrar as contas da ponte",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila",
+        "npc_leon"
+      ],
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 750
+  },
+  "scene": {
+    "location": "loc_vila_alva",
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_leon",
+      "npc_aden"
+    ],
+    "situation": "Manhã do dia 56, ponte de Vila Alva: Dante, arrumado por Mila, viu a pedra chegar ao terreno da Guilda e encontrou Leon nas contas do pedágio; o ferreiro conta o mago de lama enforcado"
+  },
+  "menu": {
+    "options": [
+      "Abrir o livro da ponte com Leon e ver as contas",
+      "Voltar ao terreno da Guilda e andar a corda com o mestre de obras",
+      "Subir à capela de pedra branca",
+      "Andar pelo resto da vila com Mila, pela rua da capela e pelos campos",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Solar Silverhawk, quarto de Dante · primavera de K450, dia 55 · noite*\n\nA vela do corredor ainda queima quando Dante entra no quarto, e o cheiro de fumaça e de grama molhada do pátio vem com ele, preso no casaco.\n\nMila entra atrás, como entra sempre, e para junto da porta. Olha a janela, olha o canto escuro atrás do armário, conta o quarto do jeito dela antes de soltar o peso da espada.\n\nDante tira a capa e pede a ela que o deixe bem bonito para amanhã e que lhe dê banho.\n\nMila não responde logo. A cicatriz da sobrancelha sobe um dedo.\n\n— Banho — repete, como quem confirma uma ordem de marcha. — Agora.\n\n— Agora.\n\n— Sim, meu senhor.\n\nEla não chama criado nenhum. Desce sozinha, e o quarto fica quieto o bastante para se ouvir a casa assentar nas vigas. Aden está junto da janela, de costas para a noite, o manto branco caindo das mangas vazias, o rosto de olhos fechados voltado para a porta por onde ela saiu.\n\nMila volta com o primeiro balde, depois com o segundo, depois com o terceiro. Na quarta subida vem bufando, a libré azul molhada até o cotovelo, e a tina de cobre do canto começa a soltar vapor.\n\n— Está quente — diz ela. — Quente mesmo. Se queimar, o senhor me diz.\n\nDante entra na água. Mila se ajoelha atrás da tina, de costas para o resto do quarto, de frente para a porta. Mesmo com as mãos no cabelo dele, ela continua de guarda.\n\nO cabelo é o problema. Loiro-claro, liso, comprido até a cintura, e agora pesado de água, espalhado pela borda do cobre como uma coisa viva. Mila pega um punhado, ensaboa, solta, pega outro. Na terceira vez um nó resiste entre os dedos dela, e ela solta, baixinho, uma palavra do Norte que não existe em asurano decente.\n\nEla para. Fica vermelha até a orelha.\n\n— Desculpe, meu senhor.\n\n— De novo — diz Dante.\n\nMila demora um segundo para entender que ele não está falando do palavrão. Depois desfaz o nó com paciência, fio por fio, e enxágua com a água da jarra, que escorre pelas costas dele até a tina.\n\n— Vila Alva não é grande — diz ela, sem parar as mãos. Pega mais sabão. — Mas é sua. Vão olhar.\n\nEla termina, enrola o cabelo dele num pano, e só então se levanta e vira de costas por inteiro, olhando a porta, enquanto ele sai da água.\n\n— Amanhã eu prendo com a fita — diz, por cima do ombro, e a orelha ainda está vermelha.\n\n---\n\n*Vila Alva · primavera de K450, dia 56 · manhã*\n\nO sino da capela bate a hora e o eco corre pela rua de terra batida até morrer nos muros baixos.\n\nDante desce o caminho do Solar com Mila meio passo atrás e à direita. Ela cumpriu o que disse: o cabelo vem preso baixo na nuca, com a fita vermelha, liso como água parada. Casaco branco trespassado, os botões de prata limpos, a capa preto-bordô caindo até a bota, o broche de cinco pontas no peito. A placa C da Guilda vai no cinto, e é a primeira coisa que o menino da carroça de esterco vê.\n\nO menino aponta. A mãe dele, que vinha com um cesto de ovos, olha primeiro a capa e depois o broche, faz uma conta rápida na cabeça, e já está a dois passos de Dante oferecendo os ovos antes que o menino feche a boca.\n\n— Frescos, senhor. Da manhã.\n\nMila fala antes:\n\n— O senhor não carrega ovo.\n\nA mulher olha para Mila, depois para a espada curta de Mila, e oferece os ovos a ela.\n\nA rua abre para os campos. O trigo ainda é verde e baixo, e as macieiras do lado do rio estão brancas de flor. Na estrada do Sul, uma carroça de pedra passa devagar, as rodas rangendo, e outra vem atrás.\n\n— Pedra da Guilda — diz Mila. — Desde ontem.\n\nO terreno fica onde Otto mostrou ontem: estacas na terra, corda esticada entre elas, um retângulo grande demais para um celeiro e pequeno demais para uma igreja. Três homens descarregam a pedra no canto, e um quarto, mais velho, de avental de couro e régua de madeira na mão, anda pelo lado de dentro da corda contando passos em voz alta.\n\nQuando ele vê Dante, para no meio da conta. Tira o gorro.\n\n— Senhor Dante. — Gira o gorro nas mãos. — O senhor seu pai mandou me chamar. A pedra chega ainda hoje. Começamos pelos alicerces, se o senhor não mandar outra coisa.\n\nMila corre os olhos pelos três homens da pedra, pela estrada, pelos campos. Volta para Dante.\n\n— Três aqui. Dois nas carroças. Nenhum armado.\n\nO mestre de obras olha para ela, depois para Dante, e decide que não entendeu e que é melhor assim.\n\nDa ponte vem o barulho da água batendo nos pilares, e a voz de Leon, depressa, contando alto. Ele está sentado num banco junto ao parapeito com um livro aberto no joelho, o filho do antigo cobrador ao lado segurando a caixa das moedas. Aden já está no meio da ponte, de frente para o rio, o manto branco quieto no vento da água, o rosto de olhos fechados voltado para o Norte.\n\nQuando vê o irmão, empurra os óculos pelo nariz com o dedo manchado de tinta.\n\n— Dante! Você acordou cedo. Ou dormiu bonito. — Olha a fita, o casaco, a capa, e franze a testa. — Vai a Wishiru de novo?\n\n— A vila.\n\n— A vila. — Leon fecha o livro com o dedo marcando a página. — A vila te viu chegar ontem com a placa nova. Hoje de manhã o ferreiro já contou duas vezes a história do mago de lama enforcado aqui nesta ponte, e na segunda vez você tinha dez metros de altura. — Ele sorri, rápido. — Quer ver as contas da ponte? Não precisa. Mas estão bonitas.\n\nO menino da caixa de moedas não tira os olhos da placa C.\n\n`🎲 Treino da semana (rotina): Mila, Barreira, 10 contra CD 10, relógio em 2 · Otto, Vento, 7 contra CD 10, relógio em 6`\n\n**O que Dante faz?**\n1. Abrir o livro da ponte com Leon e ver as contas\n2. Voltar ao terreno da Guilda e andar a corda com o mestre de obras\n3. Subir à capela de pedra branca\n4. Andar pelo resto da vila com Mila, pela rua da capela e pelos campos\n5. Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem\n6. Outra ação",
+  "world_tick": {
+    "from_day": 162054,
+    "to_day": 162055,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_anciao_velho age fora de cena — lance: avança o próprio plano: Que a casa guarde o que ganhou em Wishiru e em Ars (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Edric Silverhawk (npc_edric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_edric) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ansgar_rhein age fora de cena — lance: avança o próprio plano: Que a conta da estrada de Vila Alva nunca chegue ao nome dele (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Bastien (npc_bastien), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_bastien) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_castelao_eurus age fora de cena — lance: avança o próprio plano: Medir o herdeiro Silverhawk (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Mestre Ansgar Rhein (npc_ansgar_rhein), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_ansgar_rhein) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_leon age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 9"
+    ],
+    "events": []
+  },
+  "revision_after": 274,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 585,
+    "label": "K450 Primavera 56, 09:45"
+  },
+  "assigned": {
+    "events": [
+      "E000406",
+      "E000407"
+    ],
+    "knowledge": [
+      "K2169",
+      "K2170",
+      "K2171",
+      "K2172",
+      "K2173",
+      "K2174",
+      "K2175"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-30T17:32:36+00:00",
+  "seal": "a6411b54b9a46348fdc553748aa4df56fba784708161a13a87c61d17c78684fd"
+}

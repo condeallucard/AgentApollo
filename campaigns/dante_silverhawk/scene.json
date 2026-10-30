@@ -1,15 +1,13 @@
 {
-  "location": "loc_solar_silverhawk",
-  "time_label": "noite do dia 55",
+  "location": "loc_vila_alva",
+  "time_label": "manhã do dia 56",
   "present": [
     "pc_dante",
-    "npc_bram",
-    "npc_ilse",
-    "npc_hugo",
     "npc_mila",
+    "npc_leon",
     "npc_aden"
   ],
-  "situation": "Madrugada do dia 56, fundo do pátio do Solar: Dante mostrou em segredo Heilig Pfeil, a espada de reishi e o Heilig Bogen; Bram quase formou a haste; Ilse, Mila e Hugo começaram a Terra Quincy",
+  "situation": "Manhã do dia 56, ponte de Vila Alva: Dante, arrumado por Mila, viu a pedra chegar ao terreno da Guilda e encontrou Leon nas contas do pedágio; o ferreiro conta o mago de lama enforcado",
   "recent": [
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
@@ -20,15 +18,15 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Descansar uns dias no Solar e repetir essas noites de treino com os Quincy enquanto Otto e Bastien preparam a viagem",
-      "Falar a sós com Edric",
-      "Contar à mesa, de manhã, o caminho até Rosenburg, com Mila explicando",
-      "Ver como Otto e Bastien estão com a viagem e treinar o Hirenkyaku com Otto",
-      "Partir para o Norte quando Otto disser que está pronto"
+      "Abrir o livro da ponte com Leon e ver as contas",
+      "Voltar ao terreno da Guilda e andar a corda com o mestre de obras",
+      "Subir à capela de pedra branca",
+      "Andar pelo resto da vila com Mila, pela rua da capela e pelos campos",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000277"
+    "served_turn": "T000278"
   },
   "pending_question": null,
-  "updated_turn": "T000277"
+  "updated_turn": "T000278"
 }

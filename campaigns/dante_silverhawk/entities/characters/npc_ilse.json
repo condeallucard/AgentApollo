@@ -80,11 +80,11 @@
   },
   "training": {
     "barreira": {
-      "hours": 15,
+      "hours": 18,
       "target_rank": "iniciante",
       "tutor": "npc_hugo",
       "routine": 3,
-      "routine_day": 162053
+      "routine_day": 162054
     },
     "terra": {
       "hours": 2,

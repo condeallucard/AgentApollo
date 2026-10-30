@@ -81,20 +81,20 @@
   },
   "training": {
     "barreira": {
-      "hours": 137,
+      "hours": 140,
       "target_rank": "iniciante",
       "tutor": "pc_dante",
       "clock": {
         "progress": 2,
         "marcos": 0,
         "pendentes": 0,
-        "hours_at": 120
+        "hours_at": 137
       },
       "routine": 3,
-      "routine_day": 162053
+      "routine_day": 162054
     },
     "espada": {
-      "hours": 132,
+      "hours": 135,
       "target_rank": "santo",
       "tutor": "pc_dante",
       "clock": {
@@ -104,7 +104,7 @@
         "hours_at": 116
       },
       "routine": 3,
-      "routine_day": 162053
+      "routine_day": 162054
     },
     "terra": {
       "hours": 2,
@@ -157,7 +157,7 @@
   "money": {
     "copper": 600
   },
-  "location": "loc_solar_silverhawk",
+  "location": "loc_vila_alva",
   "conditions": [],
   "injuries": [],
   "titles": [],

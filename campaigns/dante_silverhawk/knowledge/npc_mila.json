@@ -3956,6 +3956,47 @@
         "day": 162054,
         "turn": "T000277"
       }
+    },
+    {
+      "belief": "Na noite do dia 55, no quarto de Dante no Solar, Dante pede a Mila que o deixe bem bonito para o dia seguinte e lhe dê banho; Mila sobe sozinha a água quente em baldes, lava o cabelo dele na tina de cobre sem largar a guarda da porta, xinga em dialeto do Norte num nó e pede desculpa, diz que Vila Alva é dele e vão olhar, e promete prender o cabelo com a fita de manhã",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000406",
+      "confidence": "high",
+      "id": "K2171",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000278"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 56, depois do sino da capela, Dante desce bem arrumado a Vila Alva com Mila; uma mulher dos ovos oferece a Dante e Mila diz que o senhor não carrega ovo; carroças de pedra chegam ao terreno da Guilda marcado em estacas e corda; o mestre de obras diz que Edric o chamou e que começam pelos alicerces se Dante não mandar outra coisa; Mila conta três homens na pedra e dois nas carroças, nenhum armado; na ponte, Leon conta o pedágio com o filho do antigo cobrador, diz que o ferreiro já conta a história do mago de lama enforcado com Dante cada vez maior e oferece mostrar as contas da ponte",
+      "about": [
+        "pc_dante",
+        "npc_mila",
+        "npc_leon"
+      ],
+      "source": "witnessed",
+      "event": "E000407",
+      "confidence": "high",
+      "id": "K2174",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000278"
+      }
     }
   ]
 }

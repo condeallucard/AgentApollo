@@ -22,6 +22,10 @@
       "to": "loc_wishiru_cidade",
       "days": 3,
       "mode": "a cavalo, quatro cavaleiros"
+    },
+    {
+      "to": "loc_vila_alva",
+      "days": 0
     }
   ]
 }
