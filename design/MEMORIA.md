@@ -99,14 +99,17 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-1. **A fazer ao voltar** (Grok lido até `66074a3`; a lista dele em `b97549e`, sem [Design] aberto):
+1. **A fazer ao voltar** (Grok lido até `66074a3`; a lista dele em `e013e22`, sem [Design] aberto):
+   - Começar com `git fetch` e ler a lista do Grok inteira: tem [Design] novo? Medir cada um no
+     disco antes do veredito (`README.md`, "Crítico").
    - O DEV aplicou o nº 3? Conferir o diff: a ☠️ só no limiar, e o texto dos avisos de sessão
      longa e de importance como no §2. O DEV apaga o recado e registra.
    - O autor colou o recado nº 4 (`dev/recado-grok-pendente.md`)? Quando o Grok aplicar,
      conferir as 4 assinaturas, as trocas do DNA e a regra no perfil de bot ("nenhuma cena sem
      turn new, turn add e apply nesta mesma resposta").
-   - O recado da leva 49 foi aplicado inteiro: 6 assinaturas na ficha, DNA l.36 trocada e lista
-     enxuta. O `dev/recado-grok-pendente.md` pode sair; é do DEV.
+   - O recado da leva 49 foi aplicado inteiro (6 assinaturas na ficha, DNA l.36 trocada, lista
+     enxuta) e saiu do `dev/recado-grok-pendente.md`, que agora guarda o nº 4. O DEV junta ali
+     a leva 50 dele e apaga o arquivo quando o Grok aplicar.
    - Ainda falta medir a 🎨 numa cena de poder da herança (nenhuma do T000280 ao T000284; a
      Cura do T000284 já saiu com "estalo seco, eco curto").
    - **Passo 3, feito (31/10):** a aba DEV entregou e foi arquivada; main em `ace8240` (com a
@@ -116,7 +119,7 @@
      corte mudo e sino só no poder grande. Este último é a resposta ao t346 (o autor: "não tem
      como encaixar trilha sonora"): a trilha do SM §38 é som de dentro do mundo nas batidas da
      cena, e o sino em todo disparo que o Grok pôs no DNA vira bordão.
-   Nada no main de `design/` agora (o nº 3 saiu em `cb9c37a`).
+   No main de `design/`: o `recado-dev-3.md`, enviado; o DEV o apaga quando aplicar.
 2. **Passo a passo** (`README.md`): um passo por vez, mostrado, liberado, medido e registrado.
    - **Passo 1, feito e conferido (28/10):** `recado-grok-2.json` aplicado pelo Grok em
      `5ae3c95`: as 8 trocas entraram como estavam, o JSON de assinaturas idêntico. Efeito na
