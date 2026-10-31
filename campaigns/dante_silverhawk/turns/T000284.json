@@ -1,0 +1,184 @@
+{
+  "turn": "T000284",
+  "session": "S0005",
+  "base_revision": 279,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 720
+  },
+  "player_input": "Opção 1: Passar o dedo na cicatriz da sobrancelha dela e oferecer apagá-la com a luz, se ela quiser",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Consente que Dante apague a cicatriz: guarda a noite no peito, deixa a marca ir; agradece",
+      "uses_knowledge": [
+        "K2209",
+        "K0003"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "leve, sem a marca, vermelha",
+        "intentions": [
+          "Arrumar-se como o Rei pediu: costureira, cabelo, bainha nova",
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -100,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.appearance",
+      "value": "24 anos, 1,72 m, corpo atlético de espadachim, cabelo ruivo-escuro cor de cobre velho, curto, trançado na nuca; olhos cinza de pedra molhada; maçãs altas, boca reta, queixo firme; as duas sobrancelhas inteiras (a cicatriz da fera, Dante apagou com a cura no dia 56 da primavera de K450); couraça de couro escuro sobre a libré azul e espada curta de Deus-Espada",
+      "reason": "cura santo de Dante (T000284; magic.json#healing_table[santo])"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.wound",
+      "value": "O medo que sentiu na noite da fera; a cicatriz, Dante apagou no dia 56, e ela guarda a noite no peito",
+      "reason": "a marca saiu; a noite fica (T000284)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Debaixo das macieiras do rio, Dante passa o dedo na cicatriz da sobrancelha esquerda de Mila e oferece apagá-la com a luz, se ela quiser; Mila reconhece a luz da Noite das Flechas, diz que achava que a noite iria junto com a marca, que guarda a noite no peito e não precisa dela na cara, e pede que ele tire",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Dante canta a cura em voz baixa e corre uma luz azul-branca na ponta do dedo pela cicatriz de Mila: a pele se refaz lisa e a sobrancelha esquerda volta inteira; a marca da fera some; Mila confere, diz que não repuxa mais, ri que agora não tem desculpa para não se arrumar e agradece",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Meio-dia do dia 56, debaixo das macieiras do rio em Vila Alva: Dante apagou com a cura a cicatriz da sobrancelha de Mila; ela agradeceu e encostou a testa no ombro dele, a espada no colo"
+  },
+  "menu": {
+    "options": [
+      "Dizer: \"— Você é bonita, Mila. Agora ninguém mais vai dizer que não.\"",
+      "Ficar mais um tempo assim com ela, debaixo das macieiras, sem dizer nada",
+      "Perguntar da mãe dela e do acampamento do Norte",
+      "Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante tira a mão do ombro dela e levanta dois dedos até o rosto de Mila, devagar, do jeito que se chega perto de um cavalo arisco.\n\nEla não recua. Os olhos cinza seguem a mão até o fim.\n\nA ponta do dedo dele pousa no começo da cicatriz, em cima, onde a pele clara corta a sobrancelha esquerda e a deixa partida em duas. Desce pela linha. É mais funda do que parece de longe: um sulco liso e duro, de pele que fechou sem pedir licença.\n\nMila fica imóvel debaixo do dedo. Só a garganta se mexe.\n\n— Essa eu posso tirar — diz Dante, baixo. — Com a luz. Se você quiser.\n\nEla não responde logo. Olha para ele por baixo do dedo, sem piscar, e Dante vê passar pelo rosto dela a noite inteira: a caravana, a fera, o peso em cima do peito, a luz azul caindo do céu.\n\n— A luz da Noite das Flechas — diz ela.\n\n— A mesma.\n\nMila respira fundo. A mão dela sobe do joelho, hesita no ar, e pousa em cima da dele, no próprio rosto, segurando o dedo dele contra a marca.\n\n— Quatro anos — diz. — Olho no balde, de manhã, e ela está lá. É a primeira coisa que eu vejo de mim. — A voz sai reta, de relatório, mas o polegar dela aperta o dorso da mão dele. — Eu achava que, se ela fosse embora, a noite ia junto. E eu não quero perder a noite. Foi a noite em que o senhor me tirou de baixo dela.\n\nDebaixo da macieira mais velha, Aden abaixa a cabeça para o próprio colo e fica quieto, de olhos fechados, como quem não quer pesar na balança.\n\nMila solta a mão dele.\n\n— Mas a noite eu guardo aqui — diz, e encosta dois dedos no peito, em cima do bolso onde está o ouro. — Não precisa estar na cara. — Fecha os olhos. — Pode tirar, meu senhor. Eu quero.\n\nDante não tira o dedo da sobrancelha dela. Começa a cantar, baixo, a voz grave quase sumindo no barulho do rio, as palavras antigas da cura, uma depois da outra, sem pressa, como quem reza sozinho numa capela vazia. Mila não abre os olhos. Ele vê o arrepio subir pelo pescoço dela na terceira frase.\n\nNa ponta do dedo nasce a luz.\n\nFina. Azul-branca, da cor de lua batendo em gelo, do tamanho de uma unha. Um zumbido agudo, baixinho, sobe dela e para o resto do mundo: a abelha, o rio, a carroça lá longe. Dante corre o dedo pela marca, devagar, de cima para baixo, e a luz vai junto, entrando na pele.\n\nOnde ela passa, o sulco enche. A pele dura e clara amolece, pega a cor da bochecha, fecha por dentro como água fechando sobre pedra. Os pelos da sobrancelha nascem no lugar onde nunca mais tinham nascido, ruivo-escuros, finos, e acompanham a curva do outro lado.\n\nNo fim da linha, a luz apaga com um estalo pequeno, seco, e um eco curto que morre no meio das flores.\n\n`⚙️ Cura · rank Santo, canto pleno · 100 de mana (3960 → 3860)`\n\nSilêncio. A abelha volta.\n\nMila abre os olhos. Leva a mão ao rosto, devagar, sem acreditar, e passa o polegar onde passou mil vezes. Não acha nada. Passa de novo. Pele. A sobrancelha inteira, de ponta a ponta.\n\nEla não chora. Fica com o polegar parado ali, e o queixo firme treme uma vez, só uma.\n\n— Não repuxa — diz, baixinho, e franze a testa de propósito para conferir. — Não repuxa mais.\n\nEla olha em volta como se procurasse um balde d'água, não acha, e então olha para Dante, perto, com o rosto inteiro, a sobrancelha esquerda pela primeira vez igual à direita. Sem a marca, os olhos dela parecem maiores. Mais novos. O vermelho volta ao rosto, e desta vez não tem nada para esconder.\n\n— Agora eu vou ter que me arrumar de verdade — diz, e ri baixo, rouca. — Não tem mais desculpa.\n\nEncosta a testa no ombro dele, um instante só, a espada ainda deitada no colo.\n\n— Obrigada, meu senhor.\n\nO rio continua passando. Lá em cima, o sol começa a descer do pino, e a sombra das macieiras se estica um palmo na direção da água.\n\n1. Dizer: \"— Você é bonita, Mila. Agora ninguém mais vai dizer que não.\"\n2. Ficar mais um tempo assim com ela, debaixo das macieiras, sem dizer nada\n3. Perguntar da mãe dela e do acampamento do Norte\n4. Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon\n5. Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "santo",
+      "caster_rank": "santo",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 100,
+      "mana_before": 3960,
+      "mana_after": 3860,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "luz azul fina na ponta do dedo correndo pela cicatriz velha da sobrancelha esquerda de Mila, refazendo a pele lisa",
+      "velocidade": "devagar, um dedo de cada vez",
+      "healing": "maioria das lesões; restaura membros perdidos SE os ossos do membro estiverem disponíveis",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 280,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 735,
+    "label": "K450 Primavera 56, 12:15"
+  },
+  "assigned": {
+    "events": [
+      "E000421",
+      "E000422"
+    ],
+    "knowledge": [
+      "K2212",
+      "K2213",
+      "K2214",
+      "K2215",
+      "K2216",
+      "K2217"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-31T18:24:35+00:00",
+  "seal": "addb889411e931195c8a8e9f698e14ecadf725ae322ef3104797453a021b1382"
+}

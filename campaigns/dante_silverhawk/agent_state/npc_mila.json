@@ -26,21 +26,21 @@
     "Guiar o Rei ao Norte",
     "Ficar mais rápida na espada"
   ],
-  "mood": "aquecida, firme, vermelha e sem pressa",
+  "mood": "leve, sem a marca, vermelha",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000283",
-    "decision": "Aceita o abraço e o beijo; aceita o ouro e promete andar arrumada (costureira, cabelo, bainha nova); guarda a cicatriz; responde ao casamento que quando ele pedir de verdade ela responde, que o 'não ser de uma só' não a assusta, e fica à direita",
+    "turn": "T000284",
+    "decision": "Consente que Dante apague a cicatriz: guarda a noite no peito, deixa a marca ir; agradece",
     "uses_knowledge": [
-      "K2193",
-      "K1413"
+      "K2209",
+      "K0003"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000283",
+  "last_appearance_turn": "T000284",
   "static_decisions": 0,
   "wants_checked": 162055
 }

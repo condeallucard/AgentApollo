@@ -2631,6 +2631,46 @@
         "day": 162055,
         "turn": "T000283"
       }
+    },
+    {
+      "belief": "Debaixo das macieiras do rio, Dante passa o dedo na cicatriz da sobrancelha esquerda de Mila e oferece apagá-la com a luz, se ela quiser; Mila reconhece a luz da Noite das Flechas, diz que achava que a noite iria junto com a marca, que guarda a noite no peito e não precisa dela na cara, e pede que ele tire",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000421",
+      "confidence": "high",
+      "id": "K2212",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "Dante canta a cura em voz baixa e corre uma luz azul-branca na ponta do dedo pela cicatriz de Mila: a pele se refaz lisa e a sobrancelha esquerda volta inteira; a marca da fera some; Mila confere, diz que não repuxa mais, ri que agora não tem desculpa para não se arrumar e agradece",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000422",
+      "confidence": "high",
+      "id": "K2215",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000284"
+      }
     }
   ]
 }

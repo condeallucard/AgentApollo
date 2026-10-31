@@ -8496,6 +8496,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Debaixo das macieiras do rio, Dante passa o dedo na cicatriz da sobrancelha esquerda de Mila e oferece apagá-la com a luz, se ela quiser; Mila reconhece a luz da Noite das Flechas, diz que achava que a noite iria junto com a marca, que guarda a noite no peito e não precisa dela na cara, e pede que ele tire",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000421",
+      "turn": "T000284",
+      "day": 162055,
+      "minute": 735,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante canta a cura em voz baixa e corre uma luz azul-branca na ponta do dedo pela cicatriz de Mila: a pele se refaz lisa e a sobrancelha esquerda volta inteira; a marca da fera some; Mila confere, diz que não repuxa mais, ri que agora não tem desculpa para não se arrumar e agradece",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000422",
+      "turn": "T000284",
+      "day": 162055,
+      "minute": 735,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
