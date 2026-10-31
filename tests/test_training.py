@@ -12,7 +12,7 @@ import itertools
 import json
 import unittest
 
-from support import CID, PC, SandboxCase, op
+from support import CID, PC, SandboxCase, character, create, op
 
 from engine import checks
 from engine.apply import ValidationFailed, apply_turn
@@ -116,11 +116,13 @@ class TrainingYieldTest(SandboxCase):
         self.sheet(445, traits=["crescimento_acelerado"])
         self.assertEqual(self.train(4, 10)["clock"], {"progress": 0, "marcos": 1, "pendentes": 1, "hours_at": 0})  # 16 por semana, 64 ≥ 50
 
-    def test_native_child_and_grown_reincarnated_train_plain(self):
+    def test_native_child_trains_plain_and_grown_reincarnated_yields_one_and_a_half(self):
+        """Decisão do autor (2026-10-31; achado do Grok Bot, t298): o reencarnado segue mais rápido que o nativo depois da
+        infância (multipliers.reencarnado_alma, ×1,5 a partir dos 10 anos; a fração cai)."""
         self.sheet(445, origin="native")
         self.assertEqual(self.train(4, 10)["clock"]["progress"], 16)
         self.sheet(440)  # 10 anos: a infância acabou
-        self.assertEqual(self.train(4, 10)["clock"]["progress"], 32)  # 16 de antes + 16
+        self.assertEqual(self.train(4, 10)["clock"]["progress"], 16 + 4 * 6)  # folga 4 × 1,5
 
     def test_failure_is_not_multiplied(self):
         self.sheet(445)
@@ -150,6 +152,28 @@ class TrainingYieldTest(SandboxCase):
         rates = prog["tutor"]["teaching_hours"]
         self.assertEqual((rates["rate_practice"], rates["rate_correcting"]), (1, 0.5))
         self.assertIn("#tutor.teaching_hours", prog["training_clock"]["hours_rule"])
+
+    def test_tutor_doubles_and_self_taught_counts_as_tutor(self):
+        """Achado do Grok Bot (dante_silverhawk t298, decisão do autor 2026-10-31): a Mila (+7) levava 27 semanas ao 2º marco e
+        o tutor não contava no relógio. Tutor de rank maior na arte dobra a folga (multipliers.tutor); o autodidata
+        (mechanics.self_taught) rende assim sozinho, e os dois não somam. O apply refaz a conta pelo tutor do registro."""
+        self.sheet(430, origin="native")
+        for cid, rank in (("npc_roxy", "avancado"), ("npc_par", "intermediario")):
+            self.play(intent={"type": "creation.npc"},
+                      state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, disciplines={"agua": rank}))])
+        tid = self.propose(intent={"type": "training.art"})
+        with self.assertRaises(EngineError) as ctx:  # o par do mesmo rank não é tutor
+            checks.run_train(self.reopen(), PC, "agua", 4, turn=tid, tutor="npc_par", rng=scripted(10))
+        self.assertEqual(ctx.exception.code, "TUTOR_RANK")
+        res = checks.run_train(self.reopen(), PC, "agua", 4, turn=tid, tutor="npc_roxy", rng=scripted(10))
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(res["clock"]["progress"], 32)  # folga 4 × 2
+        self.assertIn("tutor", res["line"])
+        self.sheet(430, origin="native", traits=["mestre_de_todas_as_artes"])  # self_taught pelo catálogo
+        self.assertEqual(self.train(1, 10)["clock"]["progress"], 32 + 8)
+        tid = self.propose(intent={"type": "training.art"})
+        res = checks.run_train(self.reopen(), PC, "agua", 1, turn=tid, tutor="npc_roxy", rng=scripted(10))
+        self.assertEqual(res["clock"]["progress"], 40 + 8)  # autodidata com tutor: ×2, não ×4
 
     def test_tenth_birthday_mid_training_ends_the_double(self):
         self.sheet(440, season="verao")  # faz 10 anos no dia 90 do ano: semanas 0–12 dobram, 13–19 não

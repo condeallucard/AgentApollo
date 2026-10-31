@@ -42,7 +42,7 @@
     "feat_required": "sempre: reason 'marco:<feito de demonstração>' (engine PROMOTION_FEAT), com ou sem tutor",
     "without_tutor_days_factor": 1.5,
     "self_taught": "traço com mechanics.self_taught (catálogo ou ficha) anula o fator: o autodidata pesquisa, experimenta e demonstra no tempo normal",
-    "tutor_bonus": ["tempo normal de treino (sem o fator)", "vantagem no teste do feito de demonstração", "técnicas nomeadas da escola (são transmitidas)"],
+    "tutor_bonus": ["tempo normal de treino (sem o fator)", "vantagem no teste do feito de demonstração", "técnicas nomeadas da escola (são transmitidas)", "folga ×2 no relógio de treino (#multipliers.tutor)"],
     "tutor_rank": "tutor citado ('tutor:<id>') precisa ter a disciplina acima do rank alvo (engine TUTOR_RANK)",
     "teaching_hours": {
       "source": "rpg_adaptation, decisão do autor (2026-10-19, achado do Grok Bot, dante_silverhawk T000069/T000074): o SM §36 só diz o que o aluno ganha; no Ars Magica o mestre que ensina ganha 'exposição', cerca de metade da prática, e explicar uma técnica é recuperá-la (aprender ensinando)",
@@ -92,7 +92,7 @@
     "origin_work": "rpg_adaptation (decisão do autor, 2026-10-27; achado do Grok Bot, dante_silverhawk T000218–T000221: o GM deu como marco salva de flechas, Hirenkyaku sem rastro e Blut Vene pelo toque, que o Yhwach já faz no cânone): o que a obra de origem da alma já faz não é técnica nova de marco nem compra de treino; é da herança (abilities.heritage, com canon), e o que ainda falta na ficha entra lá pelo cânone e sobe pelos estágios (origins.json#heritage.release_enforcement). Variação do que a herança já tem é uso dela"
   },
   "multipliers": {
-    "clock_rule": "no relógio de treino (#training_clock), a folga POSITIVA da semana é multiplicada pelo produto dos clock_factor que valem para a ficha naquela semana (origin = profile.origin; phase = idade em #life_phases na data da semana; trait = id em abilities.traits); a falha desconta sem fator. Reencarnado criança com Crescimento Acelerado: ×4 (decisão do autor, 2026-10-12). 'Rende em dobro' = o mesmo marco em metade do tempo; como o limiar cresce, os marcos de uma janela fixa não dobram",
+    "clock_rule": "no relógio de treino (#training_clock), a folga POSITIVA da semana é multiplicada pelo produto dos clock_factor que valem para a ficha naquela semana (origin = profile.origin; phase = idade em #life_phases na data da semana, uma fase ou a lista delas; trait = id em abilities.traits; tutor = semana com tutor ou ficha autodidata); a falha desconta sem fator. Reencarnado criança com Crescimento Acelerado: ×4 (decisão do autor, 2026-10-12). 'Rende em dobro' = o mesmo marco em metade do tempo; como o limiar cresce, os marcos de uma janela fixa não dobram",
     "reencarnado_infancia": {
       "factor": 2,
       "note": "todo treino da infância rende em dobro (SM §5-A)",
@@ -106,6 +106,17 @@
       "note": "bênção maior: tempos de rank pela metade (SM XI-4); no relógio, a folga em dobro",
       "clock_factor": 2,
       "trait": "crescimento_acelerado"
+    },
+    "reencarnado_alma": {
+      "note": "rpg_adaptation (decisão do autor, 2026-10-31; achado do Grok Bot, t298): a alma já sabe aprender, e o reencarnado segue mais rápido que o nativo depois da infância (que rende ×2, #reencarnado_infancia)",
+      "clock_factor": 1.5,
+      "origin": "reincarnated",
+      "phase": ["adolescencia", "adulta"]
+    },
+    "tutor": {
+      "note": "rpg_adaptation (decisão do autor, 2026-10-31; achado do Grok Bot, t298: a Mila, +7, levava 27 semanas ao 2º marco): treinar com tutor de rank maior na arte rende o dobro (no GURPS, estudar sozinho rende metade do estudo com professor). engine train --tutor <id>; o autodidata (traço com mechanics.self_taught, #tutor.self_taught) rende assim sem tutor, e os dois não somam",
+      "clock_factor": 2,
+      "tutor": true
     }
   },
   "life_phases": {

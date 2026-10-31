@@ -444,6 +444,18 @@ class AnchorAbsorbLendTest(SandboxCase):
         res = self.play(state_changes=[op("rules", "set", NPCF, "status", "dead")])
         self.assertIn("LENT_POWER_BACK", [w["code"] for w in res["warnings"]])
 
+    def test_rest_does_not_list_the_lent_mana_as_recovery(self):
+        """Achado do Grok Bot (dante_silverhawk T000269–T000271): com 30 emprestados o teto é max − 30, e a pendência
+        'Recuperação … mana 70/100' voltava a cada turno (origins.json#origins.heritage.lent_power)."""
+        npc = character("npc_varek", name="Varek", traits=[GIFT])
+        reserve = op("rules", "set", PCF, "stats.mana.reserved", [{"to": "npc_varek", "trait": "letra_a", "amount": 30}])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, npc), reserve,
+                                                                   op("rules", "set", PCF, "stats.mana.current", 70)])
+        rec = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Recuperação")]
+        self.assertFalse(rec(turns_mod.advance_time(self.reopen(), 1440)))
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 60)])
+        self.assertIn("mana 60/70", rec(turns_mod.advance_time(self.reopen(), 1440))[0])
+
     def test_table_rule_opens_the_heritage_names_to_who_carries_the_gift(self):
         """Achado do Grok Bot (dante_silverhawk T000110): a regra de mesa TR0001 manda o PC dar os nomes da obra aos seus
         portadores, e o HERITAGE_NOT_PC recusava. A exceção é dado da campanha (world/table_rules.json, 'nomes_herdados': as
