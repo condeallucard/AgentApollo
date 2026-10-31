@@ -1,0 +1,133 @@
+{
+  "turn": "T000281",
+  "session": "S0005",
+  "base_revision": 276,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 625
+  },
+  "player_input": "Seguir com Mila pela estrada dos campos até as macieiras do rio e perguntar, o quanto ela é carinhosa por dentro?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Responde com franqueza, dentro da couraça: é muito por dentro, guarda para quando é seguro; dá um passo mais perto que o de guarda, põe o galho no peito dele e se oferece a responder mais onde ninguém vê",
+      "uses_knowledge": [
+        "K1413",
+        "K2182"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vermelha, aberta, firme",
+        "intentions": [
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, Dante segue com Mila pela estrada dos campos de Vila Alva até as macieiras do rio; Mila confere a fileira e a margem e diz que não há ninguém até a curva; Dante pergunta o quanto ela é carinhosa por dentro",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Debaixo das macieiras do rio, Mila responde a Dante que no Norte ninguém mede isso; lembra a noite de um mês atrás em que ficou e fez carinho nele, que nunca tinha feito aquilo em ninguém, e a palavra do Norte que não traduziu: aquilo é o quanto; por fora é couraça, para olhar a sala e não ele; guarda para quando é seguro, e ali dá para ver até a curva; põe o galho de macieira no peito dele entre os botões do casaco, diz que é muito, mais do que sabe dizer, e que se ele quiser saber mais pergunte onde ninguém vê, que ela responde",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Manhã do dia 56, debaixo das macieiras do rio em Vila Alva, sem ninguém até a curva: Mila disse a Dante que por dentro é muito, por fora couraça, e pôs o galho de macieira no peito dele; espera, mais perto que o passo de guarda"
+  },
+  "menu": {
+    "options": [
+      "Perguntar a ela, ali, qual era a palavra do Norte daquela noite",
+      "Sentar com Mila debaixo das macieiras e ficar um tempo, sem pressa, antes do Norte",
+      "Perguntar a Mila do Norte e da família dela, de onde ela é",
+      "Voltar à ponte e abrir o livro das contas com Leon",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "A estrada dos campos sai da última casa de Vila Alva sem cerimônia: duas valas de roda na terra batida, capim no meio, e o trigo verde dos dois lados, baixo ainda, mexendo inteiro quando o vento desce do rio. Mila anda meio passo atrás e à direita, onde sempre anda, o galho de macieira numa mão e a outra perto do pomo. De vez em quando os olhos cinza dela correm a linha do trigo, o caminho atrás, a curva da frente, e voltam.\n\nNinguém na estrada. Um homem curvado numa leira longe, que endireita as costas para ver quem passa, reconhece o casaco branco e o cabelo claro do filho do visconde e tira o chapéu sem largar a enxada. Um cachorro magro acompanha os dois por um trecho, desiste, deita na vala.\n\nO cheiro chega antes das árvores. Doce, um pouco de mel, um pouco de água parada. Depois a estrada desce, o trigo acaba, e as macieiras do rio se abrem numa fileira torta ao longo da margem, velhas, de tronco grosso e galho baixo, brancas de flor até a ponta. O chão debaixo delas é pétala. O rio passa atrás, largo e lento, fazendo barulho só onde bate nas pedras.\n\nMila para na beira da sombra. Olha a fileira inteira, da primeira árvore à última. Olha o rio. Olha a margem do outro lado.\n\n— Ninguém — diz. — Dá para ver até a curva.\n\nSó então o ombro dela desce um dedo.\n\nAden já está ali. Sentado numa raiz alta da macieira mais velha, de costas para o tronco, as mangas vazias no colo e uma pétala parada na dobra de uma delas, sem que ele faça nada para tirá-la. Os olhos fechados viram para o rio, como quem escuta a água.\n\nDante entra na sombra. A luz passa pelas flores e cai nele em pedaços, branca no ombro do casaco, no rosto, na fita vermelha que ela prendeu de manhã. Mila olha uma vez e desvia para o galho que tem na mão, como se tivesse esquecido que carregava aquilo.\n\n— Mila — diz Dante. — O quanto você é carinhosa por dentro?\n\nEla não responde logo.\n\nPrimeiro o polegar dela para no pomo da espada. Depois a cicatriz da sobrancelha repuxa, do jeito que repuxa quando ela franze a testa para um golpe que não entendeu. Ela olha para ele, olha para o rio, olha para ele de novo.\n\n— Por dentro — repete.\n\n— Por dentro.\n\nMila solta o ar pelo nariz, devagar, como antes de entrar numa sala que ela ainda não contou.\n\n— Não sei responder isso como o senhor pergunta. — A voz sai curta, de relatório. — Ninguém mede isso lá onde eu cresci. Mede quantos homens tem no acampamento, quantos dias de comida, quanto falta para o pagamento. Isso não.\n\nGira o galho entre os dedos. Uma pétala se solta e cai na bota dela.\n\n— Mas o senhor sabe uma parte. — Não olha para ele quando diz. — Aquela noite, faz um mês. O senhor pediu carinho e que eu ficasse, só isso. Eu fiquei. — Uma pausa. — Eu nunca tinha feito aquilo em ninguém. Não sabia onde começava. A mão foi sozinha, no fim.\n\nO rosto dela começa a esquentar de novo, de baixo para cima, do queixo firme até as maçãs altas. Ela não esconde. Mila não sabe esconder nada que não seja uma faca.\n\n— Eu falei uma palavra naquela noite. Do Norte. O senhor não perguntou o que era, e eu não disse. — Agora olha para ele, os olhos cinza de pedra molhada, firmes. — Aquilo é o quanto. Por dentro é aquilo. Por fora é couraça.\n\nO rio bate nas pedras, atrás.\n\n— Por fora tem que ser couraça, meu senhor. — Ela toca o couro escuro do peito com dois dedos, uma vez, como quem bate numa porta para mostrar que está fechada. — Se eu deixar sair tudo, eu olho para o senhor em vez de olhar para a sala. E aí entra alguém com faca e eu estou olhando para o senhor.\n\nEla engole. A boca reta fica reta, mas o canto treme.\n\n— Então eu guardo. Guardo para quando é seguro. Igual àquela noite, com a porta fechada e a espada na cabeceira. Igual ao banho. — A voz baixa um tom, perde o relatório. — Aqui também dá. Dá para ver até a curva.\n\nPor um momento ela não diz mais nada, e Dante vê a coisa que viu no quarto, naquela noite de um mês atrás: o muro baixo que ela é o dia inteiro parando para pensar se continua de pé.\n\nMila dá um passo para dentro da sombra. Só um. Fica mais perto do que a meio passo, mais perto do que guarda fica. Põe o galho de macieira, devagar, no peito dele, entre dois botões de prata do casaco branco, e ajeita as flores com cuidado de quem arruma uma coisa que não é dela.\n\n— É muito — diz, olhando para o galho e não para ele. — Mais do que eu sei dizer. Eu não sou boa nisso, senhor. Sou boa de espada.\n\nDepois levanta os olhos.\n\n— Se o senhor quiser saber mais, vai ter que me perguntar onde ninguém vê. Eu respondo.\n\nDebaixo da macieira mais velha, Aden não se mexe. A pétala continua parada na manga vazia. O rosto de olhos fechados está virado para os dois agora, não para o rio, e fica assim, quieto, como quem ouviu a resposta inteira e não precisa dizer nada sobre ela.\n\nMila espera. Não recua o passo que deu.\n\n**O que Dante faz?**\n1. Perguntar a ela, ali, qual era a palavra do Norte daquela noite\n2. Sentar com Mila debaixo das macieiras e ficar um tempo, sem pressa, antes do Norte\n3. Perguntar a Mila do Norte e da família dela, de onde ela é\n4. Voltar à ponte e abrir o livro das contas com Leon\n5. Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem\n6. Outra ação (descreva)",
+  "revision_after": 277,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 655,
+    "label": "K450 Primavera 56, 10:55"
+  },
+  "assigned": {
+    "events": [
+      "E000411",
+      "E000412"
+    ],
+    "knowledge": [
+      "K2185",
+      "K2186",
+      "K2187",
+      "K2188",
+      "K2189",
+      "K2190"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-31T04:27:43+00:00",
+  "seal": "810851816f10ab3edd95d3f15c71a0f1c224f2b35dd79a12780d880ef826fcc2"
+}

@@ -8269,6 +8269,52 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, Dante segue com Mila pela estrada dos campos de Vila Alva até as macieiras do rio; Mila confere a fileira e a margem e diz que não há ninguém até a curva; Dante pergunta o quanto ela é carinhosa por dentro",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000411",
+      "turn": "T000281",
+      "day": 162055,
+      "minute": 655,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Debaixo das macieiras do rio, Mila responde a Dante que no Norte ninguém mede isso; lembra a noite de um mês atrás em que ficou e fez carinho nele, que nunca tinha feito aquilo em ninguém, e a palavra do Norte que não traduziu: aquilo é o quanto; por fora é couraça, para olhar a sala e não ele; guarda para quando é seguro, e ali dá para ver até a curva; põe o galho de macieira no peito dele entre os botões do casaco, diz que é muito, mais do que sabe dizer, e que se ele quiser saber mais pergunte onde ninguém vê, que ela responde",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000412",
+      "turn": "T000281",
+      "day": 162055,
+      "minute": 655,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

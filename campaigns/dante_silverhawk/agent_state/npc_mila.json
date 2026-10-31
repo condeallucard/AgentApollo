@@ -25,20 +25,21 @@
     "Guiar o Rei ao Norte",
     "Ficar mais rápida na espada"
   ],
-  "mood": "vermelha, sem saber onde pôr o elogio, feliz",
+  "mood": "vermelha, aberta, firme",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000279",
-    "decision": "Recebe o elogio de Dante vermelha, sem desviar os olhos; diz que não sabe o que se responde e agradece; guarda o galho de flor",
+    "turn": "T000281",
+    "decision": "Responde com franqueza, dentro da couraça: é muito por dentro, guarda para quando é seguro; dá um passo mais perto que o de guarda, põe o galho no peito dele e se oferece a responder mais onde ninguém vê",
     "uses_knowledge": [
-      "K2171"
+      "K1413",
+      "K2182"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000279",
+  "last_appearance_turn": "T000281",
   "static_decisions": 0,
   "wants_checked": 162055
 }
