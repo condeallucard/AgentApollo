@@ -35,13 +35,16 @@ O resumo automático do Grok Bot perde detalhe e estilo. O que não está em arq
 
 ## 4. Retomar enxuto
 
-Leia **nesta ordem**, e só isto no início:
+A ordem de leitura é uma só: a do `AGENTS.md` §3 (este arquivo → cursor da mesa → `rpg-resume` → `gm/turn.md`). No Grok Bot ela se cumpre assim:
 
-1. o cursor: `python3 -m engine retomar` (lista as mesas; um só, siga-o; vários, pergunte);
-2. `python3 -m engine recap <c>`: cena, hora, PC, **quem está em cena**, menu em aberto, pendências, fios e o DNA;
-3. `python3 -m engine validate <c>` (vermelho: corrija antes de narrar); `python3 -m engine session open <c>` só se o jogador abriu sessão nova. Chat novo ≠ sessão nova.
+1. git (seção 1) → `AGENTS.md` → este arquivo;
+2. o cursor: `python3 -m engine retomar` (lista as mesas; um só, siga-o; vários, pergunte);
+3. `python3 -m engine recap <c>`: cena, hora, PC, **quem está em cena**, menu em aberto, pendências, fios e o DNA;
+4. `python3 -m engine validate <c>` (vermelho: corrija antes de narrar); `python3 -m engine session open <c>` só se o jogador abriu sessão nova. Chat novo ≠ sessão nova.
 
-**Só sob demanda:** regras (`universes/*/rules/*.json`, `gm/*.md`), skills além de `rpg-resume` e `rpg-turn`, cânone, a crônica (`memory/chronicle.md`), fichas e K de NPC fora da cena, `docs/`, `dev/`. Leia quando a ação pedir, não por precaução.
+**Em TODO turno de jogo** leia `.agents/skills/rpg-turn/SKILL.md` e `gm/turn.md` e siga passo a passo; isso nunca é "sob demanda".
+
+**Só sob demanda (além disso):** regras (`universes/*/rules/*.json`, demais `gm/*.md`), outras skills, cânone, a crônica (`memory/chronicle.md`), fichas e K de NPC fora da cena, `docs/`, `dev/`. Leia quando a ação pedir, não por precaução.
 
 O recap **não se corta** para reduzir contexto: vale como está. Rodar o recap inteiro de novo no meio da sessão não precisa: depois do retomar, use o que o `turn new` traz a cada turno (📌 fixos, 🫂 NPCs em cena, 🏠 quem vive no lugar, 🎬 aviso do estilo).
 
@@ -77,11 +80,21 @@ Referência a algo que você não acha ("como combinamos"): `engine find`; não 
 
 - Leia regras e skills **só quando a ação pede** (seção 4). Ação comum de cena: `rpg-turn` basta. Recusa com 📚: leia o doc do 📚 antes do código.
 - **Não imprima JSON inteiro.** Use a saída de texto do motor, sem `--json`, a menos que precise de um campo. Não despeje `campaign.json`, fichas inteiras nem turnos selados.
-- **Junte comandos** num só bloco de Shell quando um não depende do resultado do outro (`turn new` → `turn add` por pedaços → `apply` em sequência no mesmo bloco, quando o lote já está decidido).
+- **Junte comandos** num só bloco de Shell quando um não depende do resultado do outro. Exceção: o `apply` nunca vai no mesmo bloco do `turn add`. Leia a saída **inteira** do `turn add` (sem `rg`, `head` nem `tail`), resolva cada ❌/⚠️/📚 (ou diga-o em uma frase no OOC) e confira cada 🎨; só então `apply`.
 - **Não rode a suíte de testes (`unittest discover -s tests`) por turno.** O Demiurgus joga, não desenvolve. `validate` roda no retomar e no checkpoint, não a cada turno.
 - **Não use subagentes em turno comum.** Só quando o turno pede de verdade (NPC com segredo ou diálogo longo e decisivo, combate estruturado), seguindo as skills do projeto (`rpg-npc-act`, `rpg-combat`).
 - O que economiza é **ler, comandar e delegar menos**. O que **não** economiza: o tamanho e a riqueza da narração, o menu 5 + 1, as rolagens visíveis, o DNA, a checagem de estado antes de narrar.
 
-## 8. Checklist de uma linha por turno
+## 8. Checklist por turno
 
-Tipo do turno primeiro (cena, viagem, skip, combate, domínio): `engine rules <tipo>` e a seção dele no `gm/checklist.md` e no doc que o índice aponta, item por item, antes do `turn add` (skip = todos os fluxos de `gm/time_and_world.md`; t302) · estado e regra consultados (`engine rules <assunto>`; antes de dizer que falta regra, `engine rules` e o índice) · dado do motor, nunca seu · `turn new`/`add`/`apply` antes de narrar · narração pelo DNA (presente, conversa de ida e volta nas vozes, mecânica no ponto, sem enxugar) · objetivo de NPC conferido contra a história · treino e rotina na ficha no mesmo turno, com boletim do Dante (relógio antes → depois, quanto falta) · menu 5 + 1 igual ao registrado, sem gancho novo e sem parar em extra · 📍 estado agora no fim. Correção do Daniel substitui a linha do DNA que ela corrige; não acumula.
+1. Tipo do turno primeiro (cena, viagem, skip, combate, domínio): `engine rules <tipo>` e a seção dele no `gm/checklist.md` e no doc que o índice aponta, item por item, antes do `turn add` (skip = todos os fluxos de `gm/time_and_world.md`).
+2. Estado e regra consultados (`engine rules <assunto>`; antes de dizer que falta regra, `engine rules` e o índice).
+3. Dado do motor, nunca seu.
+4. `turn new` → `turn add` → saída inteira lida e cada ❌/⚠️/📚/🎨 resolvido → `apply`, antes de narrar como fato.
+5. Narração pelo DNA: presente, conversa de ida e volta nas vozes, mecânica no ponto, sem enxugar; poder pela 🎨 (som na ordem da cena).
+6. Objetivo de NPC conferido contra a história.
+7. Treino e rotina na ficha no mesmo turno (`engine train`, com `--tutor` na semana em que alguém de rank maior ensina), com boletim do Dante (relógio antes → depois, quanto falta).
+8. Menu 5 + 1 igual ao registrado, sem gancho novo e sem parar em extra.
+9. 📍 estado agora no fim.
+
+Correção do Daniel substitui a linha do DNA que ela corrige; não acumula.
