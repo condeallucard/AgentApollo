@@ -8,6 +8,16 @@
 - **F0, F2 e F3 feitas:** `PLANO.md`, `DIAGNOSTICO.md` e `BIBLIA.md` (caps. 1–5).
 - **Recado ao DEV nº 2 aplicado** (31/10, main `ace8240`, pela aba DEV): a assinatura do poder.
   O rascunho saiu de `design/`; o porquê e a medida estão em "Próximo passo".
+- **Os [Design] do Grok de `66074a3` respondidos** (31/10, decisões do autor pelo pop-up):
+  - os 14 medidos no disco das duas mesas;
+  - `recado-dev-3.md` enviado ao DEV: aviso ☠️ de morte, e o texto dos avisos de sessão longa
+    e de importance;
+  - `recado-grok-4.json` pronto para o autor colar: 4 assinaturas, DNA −15 B, recomendações e
+    recusas;
+  - saíram da lista dele em `b97549e`; o registro está no `dev/achados_feitos.md` (`d01e2f9`).
+  - **Lição do autor:** "achei você aceitando muito fácil tudo". Medir derrubou 6 pedidos e
+    corrigiu duas causas: a crônica parada vem da importance, não do "fechar"; o T000278 foi
+    entrada dupla do jogador, e o §7 já mandava parar ali (`README.md`, "Crítico").
 - **Recados ao DEV nº 0 e nº 1: rascunhos, não enviados.** O autor acha cedo, e o Designer se
   estrutura antes.
   - `recado-dev-0.md`: a estrutura do Designer no projeto (modo, cursor, skills).
@@ -89,10 +99,15 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-1. **A fazer ao voltar:** conferir no `origin/mestre-grokbot` se o Grok aplicou o recado da
-   leva 49 + item 7 (o autor cola; `dev/recado-grok-pendente.md`), e medir a primeira cena com
-   poder depois disso: a 🎨 apareceu no `turn add`? o som veio em batidas, com sino só no grande?
-   O DNA trocou a linha 36? Turnos do Grok lidos até `6b72e3d`.
+1. **A fazer ao voltar** (Grok lido até `66074a3`; a lista dele em `b97549e`, sem [Design] aberto):
+   - O DEV aplicou o nº 3? Conferir o diff: a ☠️ só no limiar, e o texto dos avisos de sessão
+     longa e de importance como no §2. O DEV apaga o recado e registra.
+   - O autor colou o `recado-grok-4.json`? Quando o Grok aplicar, o arquivo sai de `design/`.
+     Conferir as 4 assinaturas, as trocas do DNA e a linha no perfil de bot.
+   - O recado da leva 49 foi aplicado inteiro: 6 assinaturas na ficha, DNA l.36 trocada e lista
+     enxuta. O `dev/recado-grok-pendente.md` pode sair; é do DEV.
+   - Ainda falta medir a 🎨 numa cena de poder da herança (nenhuma do T000280 ao T000284; a
+     Cura do T000284 já saiu com "estalo seco, eco curto").
    - **Passo 3, feito (31/10):** a aba DEV entregou e foi arquivada; main em `ace8240` (com a
      leva 49), 634 testes OK, push feito. Entrou: `abilities.heritage[].assinatura` = {escala,
      cor, som}; a linha 🎨 no `turn add` (nome exato na `narrative`, dono em `scene.present`) e
@@ -121,8 +136,9 @@
      com o canal principal no `turn add` (nome exato do poder na `narrative` → linha 🎨) e o
      `cast` como segundo. Serve às duas mesas (Dante 22 poderes herdados, Klein 7). Espera o OK
      do autor para abrir a aba DEV.
-   - **Candidato a passo 4:** o aviso do t348 (turno não composto com mais de uma cena), o erro
-     mais cobrado; medir antes como o `turn add` reconheceria a troca de cena sem falso positivo.
+   - **O antigo candidato a passo 4, o aviso do t348, foi medido e recusado** (31/10): cena que
+     pula 6 h ou mais aconteceu 22 vezes nas duas mesas, quase todas a pedido, e o aviso acertaria
+     1. O `gm_conduct.md` §7 já para o composto em "cena de vínculo".
    - **Fila:** a de `pesquisa/dores-demiurgus.md` ("Ordem proposta"), que substitui a anterior:
      texto do Mestre por troca (parada, montagem, extras, postura, correções do Grok) → recap
      menor e `retcon.kind` → assinatura de poder → objetivos que fecham com o arco → menu até 5

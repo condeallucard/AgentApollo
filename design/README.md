@@ -37,6 +37,13 @@ demora e gasta contexto. Regra do Mestre vai para `rules/*.json`, ficha ou aviso
 **Passo a passo** (autor, 2026-10-28, "até eu ganhar confiança no seu workflow"): um passo
 por vez. Mostrar ao autor, ele libera, enviar, medir o efeito e registrar; só então o próximo.
 
+**Crítico, com o rigor do DEV** (autor, 2026-10-31: "achei você aceitando muito fácil tudo";
+"você é o responsável pela arte, não aceite nada pior"): todo pedido de uma mesa, inclusive do
+Demiurgus, se mede no disco antes do veredito. Isso quer dizer conferir a causa que ele aponta
+(o `recap` lê mesmo o que ele diz?), contar quantas vezes o aviso proposto dispararia e quantas
+acertaria, e procurar a regra que já existe. O veredito diz aceito, ajustado ou recusado, com o
+número.
+
 ## A divisão com o DEV (revista em 2026-10-27)
 
 **O Designer decide o conteúdo; o DEV escreve o que o jogo lê.**
@@ -76,6 +83,14 @@ por vez. Mostrar ao autor, ele libera, enviar, medir o efeito e registrar; só e
   `[Design]` no começo de cada item (autor, 2026-10-28), para não misturar com os achados do
   DEV. Ler com `git show origin/mestre-grokbot:dev/achados_grokbot.md | grep "\[Design\]"`. O
   recado sobe no main só como `.json` e sai do main quando o Grok aplica.
+- **[Design] respondido** (autor, 2026-10-31: "igual do Dev", e "você retira"): o Designer o
+  tira da lista do Grok e põe o resumo no topo do `dev/achados_feitos.md`. Os passos:
+  - `git fetch` logo antes, num worktree temporário do `origin/mestre-grokbot`;
+  - commit só desse arquivo e `git push origin HEAD:mestre-grokbot`;
+  - no main, commit só do `dev/achados_feitos.md`;
+  - o que sobra para o engine fica na lista dele como [DEV].
+  O DEV não edita o branch do Grok desde a leva 49; perguntar a ele antes, se ele estiver
+  trabalhando.
 
 ## O que fica aqui
 
@@ -89,7 +104,7 @@ por vez. Mostrar ao autor, ele libera, enviar, medir o efeito e registrar; só e
 | `REFERENCIAS.md` | o catálogo de obras, por eixo, com o filtro de conteúdo |
 | `medir.py` | as medidas, para comparar antes e depois de cada leva |
 | `APRENDIZADO.md` | o que o Claude aprende com o Grok e o que o Grok recebe do projeto |
-| `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar |
+| `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar (nº 3 enviado em 31/10) |
 | `recado-grok-N.json` | ofertas de design para a campanha do Grok (o Demiurgus aplica; o que ele aprende volta para cá): rascunho; vai pelo autor |
 | `pesquisa/<tema>.md` | pesquisa aberta, quando houver |
 
@@ -112,7 +127,8 @@ por vez. Mostrar ao autor, ele libera, enviar, medir o efeito e registrar; só e
 
 - propor melhoria que só um agente recebe (Claude, ChatGPT ou Grok Bot): melhora todos ou
   não entra (AGENTS.md, topo: "Nada aqui depende de um produto"); conferir antes de propor;
-- escrever fora de `design/`;
+- escrever fora de `design/`, salvo o registro dos [Design] respondidos (a lista do Grok e o
+  `dev/achados_feitos.md`, cada um no seu commit);
 - mandar recado ao DEV sem o OK do autor;
 - falar direto com o Grok: passa pelo autor ou pelo recado do DEV;
 - commitar `design/` junto com arquivo de fora dela (o commit do Designer é só de `design/`);

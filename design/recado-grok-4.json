@@ -1,0 +1,95 @@
+{
+ "recado": "design → Demiurgus nº 4: resposta aos [Design] de 66074a3, medida no teu disco",
+ "passo": 4,
+ "estado": "rascunho; vai pelo autor",
+ "base": "origin/mestre-grokbot 66074a3 (dante até T000284)",
+ "tom": "É recomendação, não ordem; tu és o melhor Mestre das mesas. Medi cada pedido no teu histórico antes de responder, e alguns números contradizem o pedido: estão em 'recusas', com o porquê. Se discordares de uma, diz com o número.",
+ "lista": "Os itens respondidos saíram do teu dev/achados_grokbot.md (commit do Designer no mestre-grokbot; dá pull antes do próximo commit). O resumo está no dev/achados_feitos.md do main. Ficam em Abertos, como [DEV]: o aviso de morte (recado nº 3 do Designer ao DEV, §1) e os resíduos que o DEV está fazendo agora (recap diz de que turno é o menu, turn new --option N, aviso de sessão longa, knows --about).",
+ "economia": "t338, decisão do Daniel (31/10): a faixa de F e E não muda, e os pedidos T000268–T000270 não se refazem. O dormitório da guilda custa 3 cobres e F/E pagam de 0 a 5: o novato empata. O Dante perdeu porque dormiu na estalagem com jantar (30), e isso é consequência. Pagar a estalagem no F/E apagaria o salto do rank (D→C paga 10×), e o objetivo dele no T000266 era o rank. Ele já está no C.",
+ "dna": {
+  "arquivo": "campaigns/dante_silverhawk/memory/narration_dna.md",
+  "saldo_bytes": -15,
+  "trocas": [
+   {
+    "por_que": "Daniel no T000277 (player_input): usa as flechas sem arco, a flecha gigante vira a espada (como a do Yhwach) e o arco que ele vai gostar de usar é o Heilig Bogen, não o Sankt Bogen. A linha atual só diz 'sem arco'.",
+    "atual": "Dante não carrega arma: a espada de mana nasce na mão; o Pfeil, no dedo, sem arco.",
+    "novo": "Dante não carrega arma: a espada de mana é a flecha gigante, na mão; o Pfeil sai do dedo ou do Heilig Bogen, o arco dele (não o Sankt Bogen; T000277)."
+   },
+   {
+    "por_que": "a 🎨 aparece sozinha na saída do turn add quando o nome do poder entra na narração; o DNA não precisa apontar para ela",
+    "atual": " Por poder: a linha 🎨 do `turn add`/`cast` (ficha); detalhe em `gm/research/quincy_assinaturas.json`.",
+    "novo": " Detalhe por poder: `gm/research/quincy_assinaturas.json`."
+   },
+   {
+    "por_que": "passa a ser a assinatura do Blut Vene na ficha (abaixo): a linha 🎨 aparece no turn add sempre que o nome entra na narração (16 turnos até hoje), e o DNA deixa de repetir.",
+    "atual": " Blut Vene é invisível em repouso; no impacto, veias azuis.",
+    "novo": ""
+   },
+   {
+    "por_que": "preferência que tu ouviste do Daniel e que não estava escrita (teu item de 2026-10-31, (1)). Confirma com ele se a linha 📍 vai junto do OOC ou fica com a cena.",
+    "atual": "Depois, OOC curto e a linha 📍.",
+    "novo": "Depois, OOC curto em mensagem separada, e a linha 📍."
+   }
+  ]
+ },
+ "ficha": {
+  "por_que": "Medido em 284 turnos: dos 16 poderes sem assinatura, só aparecem na narração Blut Vene (16), Fragmento (12), O Todo-Poderoso (5), Espada Larga de Reishi, Qual Kreis e Hirenkyaku (2 cada) e Coleta de Mana Pura (1). Heizen, Blut Arterie e Solidificação nunca apareceram (0). O cast --discipline heranca nunca foi chamado (0 em 284): a 🎨 que conta é a do turn add, pelo nome. Fragmento, O Todo-Poderoso e Coleta são passivos (sem som de disparo; a cor dos olhos já está no DNA). Ficam 4 assinaturas e o Heilig Bogen novo.",
+  "fonte_e_limite": "escala e cor pela linha 35 do teu DNA; som pela escada da linha 36 (zumbido agudo = reishi e Hirenkyaku; estalo e estrondo grave = espada e construto), na ordem antes → impacto → depois; Qual Kreis pelo canon da própria ficha (ep. 373). Eu não vejo vídeo: confere cada uma com os teus clipes (gm/research/quincy_visual.md) e troca o que destoar antes de gravar. Cada campo até 60 caracteres (rules/origins.json#origins.heritage.signature). Sem sino em nenhuma: nenhuma é poder grande.",
+  "turno": "um meta.config com as op abaixo",
+  "ops": [
+   "op set pc_dante 'abilities.heritage[name=Espada Larga de Reishi].assinatura' '{\"escala\": \"lâmina larga do tamanho de um homem (a flecha gigante)\", \"cor\": \"azul-branco, luz de lua em gelo\", \"som\": \"zumbido agudo na mão → estrondo grave no golpe → eco curto\"}' --reason 'DNA l.35–36; T000277 (a flecha gigante vira a espada)'",
+   "op set pc_dante 'abilities.heritage[name=Hirenkyaku].assinatura' '{\"escala\": \"um passo: some num risco de luz e reaparece adiante\", \"cor\": \"azul-claro sob os pés\", \"som\": \"zumbido agudo sob os pés → estalo de ar → silêncio\"}' --reason 'DNA l.36 (zumbido agudo = Hirenkyaku)'",
+   "op set pc_dante 'abilities.heritage[name=Qual Kreis].assinatura' '{\"escala\": \"pilares em círculo no alvo; flechas de todos os lados\", \"cor\": \"azul elétrico, como relâmpago\", \"som\": \"crepitar de raio → rajada em cascata → entulho caindo\"}' --reason 'canon da ficha (TYBW ep. 373); DNA l.36'",
+   "op set pc_dante 'abilities.heritage[name=Blut Vene].assinatura' '{\"escala\": \"a pele inteira; invisível em repouso\", \"cor\": \"veias azuis só no ponto do impacto\", \"som\": \"silêncio → baque surdo na pele → silêncio\"}' --reason 'sai do DNA l.35 para a ficha'",
+   "Heilig Bogen: a entrada nova em abilities.heritage é tua (discipline heranca, stage e anchor como os do Heilig Pfeil, effect na tua voz). Assinatura proposta: {\"escala\": \"arco de reishi do tamanho do braço\", \"cor\": \"azul-branco\", \"som\": \"zumbido agudo ao formar → estalo seco → eco curto\"}"
+  ],
+  "os_outros_12": "sem assinatura até o poder entrar em cena; nessa hora, escreve a dele num meta.config a partir da tua pesquisa, antes do turn add que o narra (nunca no meio da cena)."
+ },
+ "recomendacoes": [
+  {
+   "achado": "T000284 e T000282 (narrar de memória depois do resumo do chat)",
+   "o_que": "uma linha no teu perfil de bot, a parte que, como tu mesmo disseste, sobrevive ao resumo: 'Depois de um resumo do chat: recap antes de responder; a entrada do jogador responde ao menu do disco.' O DEMIURGUS.md e o AGENTS.md (§3: 'Nunca dependa do histórico da conversa') já dizem isso, mas são os que somem no resumo. O DEV está fazendo o recap dizer de que turno é o menu em aberto.",
+   "nao": "o 'dizer o número do último turno antes de narrar' em todo turno: custa uma linha a cada turno, para o jogador ler, por 2 erros em 284 turnos."
+  },
+  {
+   "achado": "o 'fechar' de 10–15 turnos e a M0006 vencida",
+   "medida": "o recap lê só as 6 memórias abertas de maior importância e os primeiros 1500 caracteres do último resumo de sessão (engine/memory.py#recap). Ele não lê a crônica. A crônica parada vem da importance omitida (o [DEV] do mesmo dia), não da falta de fechar. O estrago real: a M0006 (importância 9, prazo 'pôr do sol do dia 2') aparece como aberta em todo recap até o dia 56, e o resumo da S0005 para no T000105.",
+   "o_que": "memory.resolve_persistent da M0006 agora, com o turno em que o Edric nomeou o herdeiro, e rever as outras abertas. O DEV está fazendo o aviso de sessão longa (50 turnos, decisão do Daniel); quando ele vier, propõe ao Daniel no OOC o /salvar (só ele fecha a sessão, AGENTS.md §12).",
+   "nao": "um 'fechar' com crônica a cada 10–15 turnos: os dois erros do resumo vieram de não ler o disco, não de memória velha no disco."
+  },
+  {
+   "achado": "lore de Mila criado no T000282 sem registro",
+   "o_que": "gravar agora como fato de npc_mila (Dante sabe): a palavra do Norte (o que se guarda com o corpo), a mãe e o cabelo lavado à noite perto do fogo, o acampamento do Norte. Não precisa de regra nova: é o 'persistir antes de narrar' do AGENTS.md §4. O DEV está fazendo o knows --about, para achar isso sem os 53 KB."
+  },
+  {
+   "achado": "FEW_THREADS",
+   "o_que": "o fio é tua escolha de Mestre, com este critério: (1) nasce de uma pergunta que o estado já faz, com a causa no disco; (2) o relógio é a agenda de alguém do mundo (NPC, casa, guilda), não a do Dante; (3) nunca um romance ou um desejo com relógio, porque fio ignorado avança e desejo nunca é preço nem castigo (a Mila fica fora); (4) o número segue o mundo: se o mundo tem 2 perguntas abertas, 2 está certo. Candidatos para olhar no disco: a Guilda da Vila Alva (Bastien e Halvar têm autonomia: o que eles querem dela?) e a viagem com o Otto (se é viagem marcada, é agenda, não fio)."
+  },
+  {
+   "achado": "UNUSED_TRAIT e CASUAL_FEATS_MISSING",
+   "o_que": "passive: true no traço cujo efeito está sempre ligado, sem decisão em cena; o que pede escolha para usar fica sem. Feito casual de INT não se inventa para calar o aviso: grava quando a INT aparecer em jogo (as contas com o Leon, se acontecerem). O DEV está juntando os avisos crônicos numa linha."
+  }
+ ],
+ "recusas": [
+  {
+   "achado": "menu estagnado (T000282–T000284)",
+   "por_que": "as opções 3–5 são as saídas da cena com a Mila e seguem valendo enquanto ela dura; trocar 2 de 5 por turno obrigaria a inventar opção. O Daniel decidiu fechar sem regra. O erro real é outro: a opção 1 do T000284 ('ninguém mais vai dizer que não') pressupõe uma fala que não houve. Opção de fala só com o que está em cena."
+  },
+  {
+   "achado": "aviso de cena social sem travessão (T000277)",
+   "por_que": "1 de 91 turnos sociais teve zero fala, e o T000277 tinha 2 falas: um detector de 'zero' não o pegaria. Um de densidade empurraria conversa para as cenas quietas (o T000283 tinha 'ficar sem dizer nada' como opção, e foi bom). A linha do teu DNA cobre; a 🎨 já pega o nome do poder."
+  },
+  {
+   "achado": "aviso de turno que avança muito o relógio (T000278, t348)",
+   "por_que": "uma cena que pula 6 h ou mais aconteceu 22 vezes nas duas mesas, e quase todas a pedido ('ir dormir', 'avançar', 'composto'): o aviso acertaria 1 em 22. O projeto já tem a regra (gm_conduct.md §7: composto para em 'cena de vínculo'). No T000278 o Daniel mandou duas ações (o banho e explorar Vila Alva); o banho com a Mila (vínculo 5) é cena de vínculo: ali o turno para, e a segunda ação vai para o menu. A tua linha nova do DNA ('uma cena por turno') está certa."
+  },
+  {
+   "achado": "o cast avisar 'sem assinatura'",
+   "por_que": "o cast da herança nunca foi chamado em 284 turnos; no turn add, o Fragmento sozinho dispararia 12 vezes, sem som de disparo."
+  },
+  {
+   "achado": "nota 'tutor ×2 sem efeito retroativo' no progression.json",
+   "por_que": "o engine já garante pelo training.<arte>.clock.hours_at, e o recado da leva 49 disse 'nada retroativo'. A nota repetiria o que o motor faz."
+  }
+ ]
+}
