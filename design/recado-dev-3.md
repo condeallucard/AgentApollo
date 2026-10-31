@@ -4,7 +4,7 @@
 > `origin/mestre-grokbot` `66074a3`, medidos no disco (dante até T000284, klein até T000226).
 > As linhas citadas (l.NN) são do `dev/achados_grokbot.md` nesse commit. Quando aplicar, o DEV
 > registra em `dev/achados_feitos.md` e apaga este arquivo. A resposta à mesa do Dante vai em
-> `design/recado-grok-4.json`.
+> `dev/recado-grok-pendente.md` (recado nº 4 do Designer, junto com o seu).
 
 ## 1. ☠️ Risco de morte no combate (l.24, t330)
 
@@ -47,7 +47,8 @@
 
 Copia para o `player_input` o texto exato da opção N de `scene.pending_menu` e recusa N fora do
 menu. Não cura a causa: quem narra de memória não chama o engine, e a cura vai no perfil do bot
-do Grok (`recado-grok-4.json`). Mas tira a digitação à mão (todo "Opção N" da dante) e põe o
+do Grok ("nenhuma cena sem turn new, turn add e apply nesta mesma resposta"; recado nº 4, 3a).
+Mas tira a digitação à mão (todo "Opção N" da dante) e põe o
 menu do disco na frente do Mestre. Prioridade baixa.
 
 ## 4. Não fazer (medido)

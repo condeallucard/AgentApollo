@@ -30,8 +30,9 @@ Pesquisa cara (vídeo, web) se faz uma vez, fora do jogo, e vira poucas linhas.
 **Máquina lê melhor** (autor, 2026-10-28, regra do DEV e do Designer): no que o **Mestre lê**,
 índice, caminho, campo e JSON no lugar de `.md` sempre que der. O Grok roda na nuvem; `.md`
 demora e gasta contexto. Regra do Mestre vai para `rules/*.json`, ficha ou aviso do engine;
-`.md` só onde a prosa é o próprio conteúdo (o estilo da narração). O recado que o Mestre aplica
-é `.json` (trocas com `arquivo`, `atual` e `novo`). O que só o autor, o Designer e o DEV leem
+`.md` só onde a prosa é o próprio conteúdo (o estilo da narração). O recado ao Grok vai junto
+com o do DEV, no `dev/recado-grok-pendente.md` (`.md`, um bloco para colar), com cada troca no
+formato `atual`/`novo` (autor, 2026-10-31). O que só o autor, o Designer e o DEV leem
 (bíblia, diagnóstico, recado ao DEV) pode seguir em `.md`.
 
 **Passo a passo** (autor, 2026-10-28, "até eu ganhar confiança no seu workflow"): um passo
@@ -82,7 +83,8 @@ número.
 - **A resposta do Demiurgus** vem em `dev/achados_grokbot.md`, no branch dele, com a marca
   `[Design]` no começo de cada item (autor, 2026-10-28), para não misturar com os achados do
   DEV. Ler com `git show origin/mestre-grokbot:dev/achados_grokbot.md | grep "\[Design\]"`. O
-  recado sobe no main só como `.json` e sai do main quando o Grok aplica.
+  recado vai no `dev/recado-grok-pendente.md`, junto com o do DEV, e o DEV é avisado. O DEV
+  apaga o arquivo quando o Grok aplica.
 - **[Design] respondido** (autor, 2026-10-31: "igual do Dev", e "você retira"): o Designer o
   tira da lista do Grok e põe o resumo no topo do `dev/achados_feitos.md`. Os passos:
   - `git fetch` logo antes, num worktree temporário do `origin/mestre-grokbot`;
@@ -105,7 +107,7 @@ número.
 | `medir.py` | as medidas, para comparar antes e depois de cada leva |
 | `APRENDIZADO.md` | o que o Claude aprende com o Grok e o que o Grok recebe do projeto |
 | `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar (nº 3 enviado em 31/10) |
-| `recado-grok-N.json` | ofertas de design para a campanha do Grok (o Demiurgus aplica; o que ele aprende volta para cá): rascunho; vai pelo autor |
+| (recado ao Grok) | não mora aqui: vai em `dev/recado-grok-pendente.md`, junto com o do DEV (nº 4 em 31/10) |
 | `pesquisa/<tema>.md` | pesquisa aberta, quando houver |
 
 ## Fluxo de trabalho

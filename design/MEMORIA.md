@@ -12,8 +12,8 @@
   - os 14 medidos no disco das duas mesas;
   - `recado-dev-3.md` enviado ao DEV: aviso ☠️ de morte, e o texto dos avisos de sessão longa
     e de importance;
-  - `recado-grok-4.json` pronto para o autor colar: 4 assinaturas, DNA −15 B, recomendações e
-    recusas;
+  - recado nº 4 ao Grok no `dev/recado-grok-pendente.md`, junto com o do DEV (o autor pediu
+    `.md`, como o DEV usa): 4 assinaturas, DNA −15 B, recomendações e recusas;
   - saíram da lista dele em `b97549e`; o registro está no `dev/achados_feitos.md` (`d01e2f9`).
   - **Lição do autor:** "achei você aceitando muito fácil tudo". Medir derrubou 6 pedidos e
     corrigiu duas causas: a crônica parada vem da importance, não do "fechar"; o T000278 foi
@@ -102,8 +102,9 @@
 1. **A fazer ao voltar** (Grok lido até `66074a3`; a lista dele em `b97549e`, sem [Design] aberto):
    - O DEV aplicou o nº 3? Conferir o diff: a ☠️ só no limiar, e o texto dos avisos de sessão
      longa e de importance como no §2. O DEV apaga o recado e registra.
-   - O autor colou o `recado-grok-4.json`? Quando o Grok aplicar, o arquivo sai de `design/`.
-     Conferir as 4 assinaturas, as trocas do DNA e a linha no perfil de bot.
+   - O autor colou o recado nº 4 (`dev/recado-grok-pendente.md`)? Quando o Grok aplicar,
+     conferir as 4 assinaturas, as trocas do DNA e a regra no perfil de bot ("nenhuma cena sem
+     turn new, turn add e apply nesta mesma resposta").
    - O recado da leva 49 foi aplicado inteiro: 6 assinaturas na ficha, DNA l.36 trocada e lista
      enxuta. O `dev/recado-grok-pendente.md` pode sair; é do DEV.
    - Ainda falta medir a 🎨 numa cena de poder da herança (nenhuma do T000280 ao T000284; a
