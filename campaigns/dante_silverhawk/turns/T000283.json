@@ -1,0 +1,280 @@
+{
+  "turn": "T000283",
+  "session": "S0005",
+  "base_revision": 278,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 700
+  },
+  "player_input": "Venha aqui. Pegar ela para mais perto e dar um beijo na bochecha. E dizer obrigado, Mila. E dar um dinheiro para ela, quero que ela se arrume para ser a Quincy mais bela de todas e que ande arrumada sempre. Dante diz que um dia espera casar com uma pessoa que pensa assim dele, como ela pensa, que pode incluir ela, uma pessoa que consegue amar tanto assim é muito bem vinda, e Dante é poligâmico, não fica com uma mulher só.",
+  "intent": {
+    "type": "social.vinculo",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Aceita o abraço e o beijo; aceita o ouro e promete andar arrumada (costureira, cabelo, bainha nova); guarda a cicatriz; responde ao casamento que quando ele pedir de verdade ela responde, que o 'não ser de uma só' não a assusta, e fica à direita",
+      "uses_knowledge": [
+        "K2193",
+        "K1413"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aquecida, firme, vermelha e sem pressa",
+        "intentions": [
+          "Arrumar-se como o Rei pediu: costureira, cabelo, bainha nova",
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Abençoa sem pedido, no meio da cena: uma brisa morna sobre os dois e três batidas só para Dante",
+      "uses_knowledge": [
+        "K2161"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente, quieto",
+        "intentions": [
+          "Acompanhar o filho ao Norte",
+          "Ver o filho escolher a própria gente"
+        ]
+      }
+    },
+    {
+      "npc": "npc_anciao_velho",
+      "decision": "Copia no livro do conselho a linha da Câmara de Ars e manda por Otto uma cópia lacrada para a bagagem do herdeiro",
+      "uses_knowledge": [
+        "K1859"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito, de mãos cruzadas",
+        "intentions": [
+          "Que a casa guarde o que ganhou em Wishiru e em Ars",
+          "Que a estrada se encha de novo"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -2000,
+      "reason": "presente a Mila para se arrumar (economy.json#coins.ouro_asura)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mila.json",
+      "path": "money.copper",
+      "value": 2000,
+      "reason": "presente de Dante para se arrumar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 5,
+      "reason": "cena: vulnerabilidade (a palavra do Norte) respondida com gratidão, beijo e a casa aberta a ela (social.json#bond_rules)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000283",
+        "change": 1,
+        "why": "ele a puxou para perto, beijou, agradeceu e disse que ela cabe na casa dele; ela respondeu que fica à direita e que, quando ele pedir de verdade, responde"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0028",
+        "day": 162056,
+        "description": "Mila encomenda às costureiras do Solar casaco de lã fina e corta o cabelo na vila, com o ouro de Dante; couro novo na bainha da espada",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_vila_alva",
+          "actors": [
+            "npc_mila"
+          ]
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao meio-dia do dia 56, debaixo das macieiras do rio de Vila Alva, Dante diz a Mila 'Venha aqui', puxa-a para perto, beija-lhe a bochecha e diz 'Obrigado, Mila'; ela diz que ele não agradece a guarda; ele diz que agradece a ela; ela não se afasta",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Dante dá a Mila uma moeda de ouro de Asura (2000 cobres) para que ela se arrume, seja a Quincy mais bela de todas e ande arrumada sempre; Mila resiste rindo (guarda não se enfeita), aceita, diz que vai às costureiras do Solar por casaco de lã fina, cortar o cabelo na vila, e põe couro novo na bainha da espada; toca a cicatriz da sobrancelha e diz que essa o dinheiro não tira",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Aden ergue a cabeça e uma brisa morna sacode as macieiras sobre Dante e Mila; diz só a Dante: abençoo o que você nomeou, ainda pequeno, vai crescer",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Mila que um dia espera casar com quem pense dele como ela pensa, que pode incluí-la, que quem ama tanto é bem-vinda, e que ele não fica com uma mulher só; Mila responde que sabe contar, que não a assusta, que quem guarda pergunta só se está dentro; diz que 'um dia' é palavra de cá, que quando ele pedir de verdade ela responde, e que até lá fica à direita; deita a espada no colo e encosta o ombro no dele",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "No Solar Silverhawk, o ancião mais velho copia de próprio punho no livro do conselho a linha da carta de Edric sobre a Câmara da Coroa em Ars (a casa livre dos Eurus) e entrega a Otto uma segunda cópia lacrada para ir na bagagem do herdeiro rumo ao Norte: a casa guarda o que ganhou, mesmo longe",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_anciao_velho"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Meio-dia do dia 56, debaixo das macieiras do rio em Vila Alva: Dante beijou a bochecha de Mila, agradeceu, deu-lhe um ouro para se arrumar e disse que ela cabe na casa dele; ela respondeu que, quando ele pedir de verdade, responde; está encostada no ombro dele, a espada no colo"
+  },
+  "menu": {
+    "options": [
+      "Passar o dedo na cicatriz da sobrancelha dela e oferecer apagá-la com a luz, se ela quiser",
+      "Ficar mais um tempo assim com ela, debaixo das macieiras, sem dizer nada",
+      "Perguntar da mãe dela e do acampamento do Norte",
+      "Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "O rio continua passando como se nada tivesse sido dito. A abelha volta à mesma flor. A pétala segue no joelho de Mila, e ela segue sem tirar.\n\nDante não diz a palavra de volta. Abre o braço.\n\n— Venha aqui.\n\nMila olha o braço aberto, depois o rosto dele, como quem confere a ordem antes de obedecer. Não é ordem, e ela vê que não é. O meio palmo de casca velha some. Ele a puxa pelo ombro até o corpo dela encostar no dele, a couraça escura contra o casaco branco, o cabelo de cobre velho debaixo do queixo dele. Ela fica dura um instante, de guarda, e depois não fica mais.\n\nDante abaixa o rosto e beija a bochecha dela, perto da maçã alta, onde o vermelho já estava.\n\nMila para de respirar. Não se mexe. A mão que estava no joelho fecha devagar no tecido da calça.\n\n— Obrigado, Mila.\n\nEla solta o ar pelo nariz, comprido, trêmulo no fim.\n\n— O senhor não agradece a guarda — diz, baixo, sem levantar a cabeça do ombro dele. — Guarda é o que faz.\n\n— Agradeço a você.\n\nEla não responde a isso. Mas também não se afasta.\n\nDante enfia a mão por dentro do casaco, tira a bolsa e conta, sem pressa, uma moeda de ouro de Asura para a palma dela. O ouro pesa mais que o tamanho. Mila olha a moeda como olharia uma faca que não é dela.\n\n— Isto é meses de soldo, meu senhor.\n\n— É para você. Quero que você se arrume. Quero que seja a Quincy mais bela de todas, e que ande arrumada sempre.\n\nMila ri. É curto, quase um engasgo, a primeira risada dela no dia.\n\n— Guarda não se enfeita. No Norte a gente diz que a mulher bonita na tenda é a primeira que o inimigo procura.\n\n— Aqui você não está na tenda.\n\nEla pesa a moeda na palma. Fecha os dedos em volta. Olha o branco do casaco dele, o botão de prata com o galho de macieira preso, a capa bordô aberta na raiz.\n\n— As costureiras do Solar fazem casaco de lã fina — diz, devagar, como relatório. — E na vila tem quem corte cabelo das moças antes de casamento. — Engole. — Arrumada sempre. A espada também, então. Couro novo na bainha.\n\n— A espada também.\n\nEla guarda a moeda no bolso de dentro da couraça, do lado do coração, e passa o polegar pela cicatriz clara que atravessa a sobrancelha esquerda, um gesto que Dante já viu mil vezes e que ela não sabe que faz.\n\n— Isto aqui o dinheiro não tira — diz, sem amargura. — A fera deixou. Fica.\n\nDebaixo da macieira mais velha, Aden ergue a cabeça. Não diz nada a ela, que não o ouve. Uma brisa morna que não vem do rio passa pela fileira, sacode as flores, e um punhado de pétalas cai sobre os dois, no cabelo trançado de Mila, na capa de Dante. O cheiro da maçã por nascer fica um tempo no ar.\n\n*Abençoo o que você nomeou. Ainda pequeno. Vai crescer.*\n\nMila tira uma pétala da franja e não comenta a brisa.\n\nDante olha para o rio.\n\n— Um dia eu espero casar com uma pessoa que pensa de mim assim, como você pensa. — Faz uma pausa. — Pode incluir você. Uma pessoa que consegue amar tanto assim é muito bem-vinda.\n\nMila fica imóvel contra o ombro dele.\n\n— E eu não fico com uma mulher só — continua Dante, no mesmo tom baixo. — Você precisa saber disso.\n\nO silêncio dura o tempo de a abelha sair de uma flor e entrar em outra. Mila levanta a cabeça do ombro dele e o olha de perto, os olhos cinza de pedra molhada firmes, a cicatriz repuxando um pouco porque ela franze a testa.\n\n— Eu sei contar, meu senhor — diz. — Conto os armados de toda sala. Contei a mesa do visconde, as esposas dele, as cadeiras. Ia contar a sua também. — Um canto da boca sobe. — Não me assusta. Quem guarda não pergunta quantos tem dentro da tenda. Pergunta se está dentro.\n\nEla se ajeita, as costas retas, sem sair de perto.\n\n— E no Norte não é assim que se pede. \"Um dia\" é palavra de cá. — O vermelho sobe outra vez, devagar, mas a voz não treme. — Quando o senhor pedir, de verdade, eu respondo. Até lá, fico à direita. Como sempre.\n\nPega a espada encostada no tronco, não para afivelar: deita no colo, as duas mãos sobre a bainha velha que vai ganhar couro novo, e encosta de novo o ombro no dele.\n\nO sol está a pino. Na estrada dos campos, uma carroça de feno desce para Vila Alva, e o carroceiro, lá de cima, não vê nada além de duas manchas, uma branca e uma escura, debaixo das macieiras em flor.\n\n1. Passar o dedo na cicatriz da sobrancelha dela e oferecer apagá-la com a luz, se ela quiser\n2. Ficar mais um tempo assim com ela, debaixo das macieiras, sem dizer nada\n3. Perguntar da mãe dela e do acampamento do Norte\n4. Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon\n5. Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem\n6. Outra ação (descreva)",
+  "revision_after": 279,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 720,
+    "label": "K450 Primavera 56, 12:00"
+  },
+  "assigned": {
+    "events": [
+      "E000416",
+      "E000417",
+      "E000418",
+      "E000419",
+      "E000420"
+    ],
+    "knowledge": [
+      "K2199",
+      "K2200",
+      "K2201",
+      "K2202",
+      "K2203",
+      "K2204",
+      "K2205",
+      "K2206",
+      "K2207",
+      "K2208",
+      "K2209",
+      "K2210",
+      "K2211"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-31T18:16:13+00:00",
+  "seal": "1e2a4810878b1fae35c1c47fa102b74f27a1958d7d64818564170426decb5796"
+}

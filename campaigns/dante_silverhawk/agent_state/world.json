@@ -3,7 +3,7 @@
     "day": 162055,
     "minute": 585
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -448,12 +448,27 @@
       "at": "noite",
       "agenda": true,
       "fulfilled_by": "E000394"
+    },
+    {
+      "id": "SCH0028",
+      "day": 162056,
+      "description": "Mila encomenda às costureiras do Solar casaco de lã fina e corta o cabelo na vila, com o ouro de Dante; couro novo na bainha da espada",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_vila_alva",
+        "actors": [
+          "npc_mila"
+        ]
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 8,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 29,
-    "violence": 3,
-    "tragedy": 12
+    "slavery": 30,
+    "violence": 4,
+    "tragedy": 13
   }
 }

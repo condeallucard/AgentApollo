@@ -2970,6 +2970,25 @@
         "day": 162054,
         "turn": "T000276"
       }
+    },
+    {
+      "belief": "No Solar Silverhawk, o ancião mais velho copia de próprio punho no livro do conselho a linha da carta de Edric sobre a Câmara da Coroa em Ars (a casa livre dos Eurus) e entrega a Otto uma segunda cópia lacrada para ir na bagagem do herdeiro rumo ao Norte: a casa guarda o que ganhou, mesmo longe",
+      "about": [
+        "npc_anciao_velho"
+      ],
+      "source": "witnessed",
+      "event": "E000420",
+      "confidence": "high",
+      "id": "K2210",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000283"
+      }
     }
   ]
 }

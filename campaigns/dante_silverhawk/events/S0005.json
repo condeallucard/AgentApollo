@@ -8383,6 +8383,119 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia do dia 56, debaixo das macieiras do rio de Vila Alva, Dante diz a Mila 'Venha aqui', puxa-a para perto, beija-lhe a bochecha e diz 'Obrigado, Mila'; ela diz que ele não agradece a guarda; ele diz que agradece a ela; ela não se afasta",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000416",
+      "turn": "T000283",
+      "day": 162055,
+      "minute": 720,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante dá a Mila uma moeda de ouro de Asura (2000 cobres) para que ela se arrume, seja a Quincy mais bela de todas e ande arrumada sempre; Mila resiste rindo (guarda não se enfeita), aceita, diz que vai às costureiras do Solar por casaco de lã fina, cortar o cabelo na vila, e põe couro novo na bainha da espada; toca a cicatriz da sobrancelha e diz que essa o dinheiro não tira",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000417",
+      "turn": "T000283",
+      "day": 162055,
+      "minute": 720,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden ergue a cabeça e uma brisa morna sacode as macieiras sobre Dante e Mila; diz só a Dante: abençoo o que você nomeou, ainda pequeno, vai crescer",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000418",
+      "turn": "T000283",
+      "day": 162055,
+      "minute": 720,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Mila que um dia espera casar com quem pense dele como ela pensa, que pode incluí-la, que quem ama tanto é bem-vinda, e que ele não fica com uma mulher só; Mila responde que sabe contar, que não a assusta, que quem guarda pergunta só se está dentro; diz que 'um dia' é palavra de cá, que quando ele pedir de verdade ela responde, e que até lá fica à direita; deita a espada no colo e encosta o ombro no dele",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "id": "E000419",
+      "turn": "T000283",
+      "day": 162055,
+      "minute": 720,
+      "importance": 3,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Solar Silverhawk, o ancião mais velho copia de próprio punho no livro do conselho a linha da carta de Edric sobre a Câmara da Coroa em Ars (a casa livre dos Eurus) e entrega a Otto uma segunda cópia lacrada para ir na bagagem do herdeiro rumo ao Norte: a casa guarda o que ganhou, mesmo longe",
+      "witnesses": [
+        "npc_otto"
+      ],
+      "actors": [
+        "npc_anciao_velho"
+      ],
+      "location": "loc_solar_silverhawk",
+      "offscreen": true,
+      "id": "E000420",
+      "turn": "T000283",
+      "day": 162055,
+      "minute": 720,
+      "importance": 3,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

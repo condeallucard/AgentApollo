@@ -4115,6 +4115,66 @@
         "day": 162055,
         "turn": "T000282"
       }
+    },
+    {
+      "belief": "Ao meio-dia do dia 56, debaixo das macieiras do rio de Vila Alva, Dante diz a Mila 'Venha aqui', puxa-a para perto, beija-lhe a bochecha e diz 'Obrigado, Mila'; ela diz que ele não agradece a guarda; ele diz que agradece a ela; ela não se afasta",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000416",
+      "confidence": "high",
+      "id": "K2201",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000283"
+      }
+    },
+    {
+      "belief": "Dante dá a Mila uma moeda de ouro de Asura (2000 cobres) para que ela se arrume, seja a Quincy mais bela de todas e ande arrumada sempre; Mila resiste rindo (guarda não se enfeita), aceita, diz que vai às costureiras do Solar por casaco de lã fina, cortar o cabelo na vila, e põe couro novo na bainha da espada; toca a cicatriz da sobrancelha e diz que essa o dinheiro não tira",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000417",
+      "confidence": "high",
+      "id": "K2204",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000283"
+      }
+    },
+    {
+      "belief": "Dante diz a Mila que um dia espera casar com quem pense dele como ela pensa, que pode incluí-la, que quem ama tanto é bem-vinda, e que ele não fica com uma mulher só; Mila responde que sabe contar, que não a assusta, que quem guarda pergunta só se está dentro; diz que 'um dia' é palavra de cá, que quando ele pedir de verdade ela responde, e que até lá fica à direita; deita a espada no colo e encosta o ombro no dele",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000419",
+      "confidence": "high",
+      "id": "K2209",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000283"
+      }
     }
   ]
 }

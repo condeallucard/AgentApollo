@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 4,
+      "bond": 5,
       "attitude": "devoted",
       "romance": true,
       "wants": "Ficar à direita dele",
@@ -14,6 +14,11 @@
           "turn": "T000184",
           "change": 1,
           "why": "ele pediu que ela ficasse, fizesse carinho e dormisse com ele, só isso; ela ficou e dormiu também; ela o escolheu"
+        },
+        {
+          "turn": "T000283",
+          "change": 1,
+          "why": "ele a puxou para perto, beijou, agradeceu e disse que ela cabe na casa dele; ela respondeu que fica à direita e que, quando ele pedir de verdade, responde"
         }
       ]
     },

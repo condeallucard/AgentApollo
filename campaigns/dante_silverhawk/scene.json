@@ -6,7 +6,7 @@
     "npc_mila",
     "npc_aden"
   ],
-  "situation": "Meio-dia do dia 56, sentados numa raiz debaixo das macieiras do rio em Vila Alva: Mila disse a Dante a palavra do Norte (o que se guarda com o corpo) e o sentido dela; a espada dela está encostada no tronco; espera a meio palmo dele",
+  "situation": "Meio-dia do dia 56, debaixo das macieiras do rio em Vila Alva: Dante beijou a bochecha de Mila, agradeceu, deu-lhe um ouro para se arrumar e disse que ela cabe na casa dele; ela respondeu que, quando ele pedir de verdade, responde; está encostada no ombro dele, a espada no colo",
   "recent": [
     "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
@@ -17,15 +17,15 @@
   "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
   "pending_menu": {
     "options": [
-      "Dizer a palavra de volta para ela, do jeito que ouviu",
-      "Pegar a mão dela, parada no joelho, e ficar mais um tempo assim",
+      "Passar o dedo na cicatriz da sobrancelha dela e oferecer apagá-la com a luz, se ela quiser",
+      "Ficar mais um tempo assim com ela, debaixo das macieiras, sem dizer nada",
       "Perguntar da mãe dela e do acampamento do Norte",
       "Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon",
       "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000282"
+    "served_turn": "T000283"
   },
   "pending_question": null,
-  "updated_turn": "T000282"
+  "updated_turn": "T000283"
 }

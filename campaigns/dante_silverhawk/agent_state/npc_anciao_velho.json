@@ -3,15 +3,16 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Que a casa guarde o que ganhou em Wishiru e em Ars"
+    "Que a casa guarde o que ganhou em Wishiru e em Ars",
+    "Que a estrada se encha de novo"
   ],
-  "mood": "aliviado",
+  "mood": "satisfeito, de mãos cruzadas",
   "next_initiative": {
-    "day": 162050
+    "day": 162059
   },
   "last_decision": {
-    "turn": "T000254",
-    "decision": "na manhã do dia 48 ouve na cozinha do Solar o que a carta de Edric contou da Câmara e fica no banco da porta para ver o herdeiro chegar",
+    "turn": "T000283",
+    "decision": "Copia no livro do conselho a linha da Câmara de Ars e manda por Otto uma cópia lacrada para a bagagem do herdeiro",
     "uses_knowledge": [
       "K1859"
     ]
@@ -19,5 +20,5 @@
   "reflections": [],
   "last_appearance_turn": "T000258",
   "static_decisions": 0,
-  "wants_checked": 162047
+  "wants_checked": 162055
 }
