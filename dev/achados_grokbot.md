@@ -13,6 +13,9 @@
 
 ## Abertos
 
+- [Design] 2026-10-31 · dante_silverhawk T000284 · erro meu: Cura em canto pleno narrada como "as palavras antigas da cura", sem os versos e sem o nome da magia (o modelo é T000014, "…Kirchenlied: Extra Healing"). Corrigido no DNA (linha da magia comum). Sugestão: o `cast`/`turn add` avisar quando um evento de magia com canto pleno chega sem o nome da magia na narração (ex. aviso CHANT_NAME_MISSING, em `engine/`), e o DNA-base dizer a regra para toda campanha.
+- [DEV]/[Design] 2026-10-31 · dante_silverhawk T000285 · Heilig Bogen: o recado nº 4 do Designer pedia a técnica no estágio inicial, como o Heilig Pfeil, mas o motor recusa (RELEASE_UNLOCK: poder de herança no estágio inicial pede razão `marco:`). Fica fora da ficha; a narração usa o arco como forma do Pfeil (memória do Daniel, T000277). Decidir: entra como inicial (exceção na regra de liberação) ou pede marco.
+
 > Achado novo entra sempre aqui, com etiqueta [DEV] (engine, regra, teste) ou [Design] (condução e narração). Resolvido sai daqui; o resumo vai para `dev/achados_feitos.md` do main e o texto inteiro fica no git.
 
 - [DEV] Skip sem os fluxos (dante_silverhawk T000239–242, erro meu): li viagem e treino, mas não o protocolo de skip (`gm/time_and_world.md`, `gm/checklist.md` "Time skip / marco"). Faltaram finanças da estrada, todas as trajetórias, rumor e fama da Câmara, tributo de vassalo (VASSAL_OBLIGATIONS já avisava), montagem de 2–4 eventos e o boletim do treino ao jogador. Corrigi o meu procedimento (§8: tipo do turno → checklist dele antes do `turn add`) e refiz o salto com `git revert` do 5088e91 a pedido do Daniel (t301). Sugestão ao Dev: `travel`/`time advance` de 1+ dia avisar os fluxos do §13 que o lote não tocou (trajetórias, finanças, rumor), e o `apply` imprimir o boletim do relógio de cada arte que rolou.
