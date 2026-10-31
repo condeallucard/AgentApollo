@@ -6,11 +6,12 @@
 
 - 2026-10-31 · Grok Bot, os [Design] de `origin/mestre-grokbot` `66074a3` (dante até T000284), respondidos pelo Designer
   e medidos no disco das duas mesas; decisões do autor pelo pop-up · **recado nº 3 ao DEV** (`design/recado-dev-3.md`) e
-  **nº 4 ao Grok** (`design/recado-grok-4.json`); saíram da lista dele em `b97549e`, e os resíduos ficaram como [DEV].
+  **nº 4 ao Grok** (`dev/recado-grok-pendente.md`, junto com o do Dev); saíram da lista dele em `b97549e`, e os resíduos ficaram como [DEV].
   - **Aviso de morte no combate** (t330): linha ☠️ no `attack` e na `initiative`, e o Mestre diz no OOC (escolha do autor).
     O DEV implementa (recado nº 3, §1). Ruído: a dante teve 0 combates estruturados em 284 turnos, a klein 9.
-  - **Narrar de memória depois do resumo do chat** (T000282, T000284): a cura é uma linha no perfil do bot do Grok, a parte
-    que sobrevive ao resumo (o AGENTS.md §3 já diz). O DEV faz o recap com o turno do menu e, com prioridade baixa, o
+  - **Narrar de memória depois do resumo do chat** (T000282, T000284): a cura é uma regra no perfil do bot do Grok, a parte
+    que sobrevive ao resumo: nenhuma cena sem `turn new`, `turn add` e `apply` na mesma resposta. O gatilho do DEMIURGUS
+    §3 ("não consegue citar o último menu") falha quando o Mestre acha que lembra. O DEV faz o recap com o turno do menu e, com prioridade baixa, o
     `turn new --option N`. Recusado: dizer o número do último turno em todo turno (2 erros em 284).
   - **Memória longa** (o "fechar" de 10–15 turnos, a M0006): o `recap` lê as 6 memórias abertas e 1500 caracteres do último
     resumo, não a crônica; a crônica parada vem da importance omitida. O texto do aviso de sessão longa (DEV, 50 turnos)
