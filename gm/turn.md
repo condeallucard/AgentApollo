@@ -67,7 +67,7 @@ Monte o registro com `turn add`, um pedaço por linha (gramática em
 ```bash
 python3 -m engine turn add <c> <<'FIM'
 op inc pc_x money.copper -50 --reason compra
-event social "Ana pede ajuda a Bruno" --witnesses npc_bruno
+event social "Ana pede ajuda a Bruno" --witnesses npc_bruno --importance 3
 npc npc_bruno "aceita" --uses K0012
 menu "…" "…" "…" "…" "…"
 set scene.situation "…"

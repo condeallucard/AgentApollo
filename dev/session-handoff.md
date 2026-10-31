@@ -525,6 +525,16 @@
    1+ dia avisar os fluxos do skip que o lote não tocou (trajetórias, finanças, rumor; `gm/time_and_world.md`), medindo
    antes no histórico da dante. Os `[Design]` do Grok são do Designer (`design/recado-dev-2.md`, a assinatura no `cast`,
    espera o OK do autor).
+50. **2026-10-31 (feito, no `main`): leva 50, os 10 [DEV] do Grok e o recado nº 3 do Designer** (`origin/mestre-grokbot`
+   até `66074a3`, com os resíduos de `e013e22`; registro em `dev/achados_feitos.md`; simulação
+   `dev/playtest/leva50/transcript.md`; testes `tests/test_retomada.py`). Pelo pop-up, as recomendadas: `SKIP_FLOWS` é
+   aviso; importância obrigatória na peça `event` (`EVENT_IMPORTANCE`, recusa nova); `⏳` de sessão longa a partir de 50
+   turnos de jogo (`config.session_long_turns`). O autor também liberou o §1 (☠️ no `attack` e na `initiative`) e o §3
+   (`turn new --option N`) do recado nº 3. Sem pop-up: `last_image`/`recent`/rótulo de hora pelo engine quando o GM não
+   grava, hora na abertura da `situation`, recap com o turno do menu, `knows --about/--last`, recusa de estado sem os
+   avisos de pé, `SCHEDULED_PAST`. O cálculo do dano da arma saiu para `checks._weapon_damage` (o `attack` e o
+   `max_blow` usam). Recado ao Grok no `dev/recado-grok-pendente.md`, no mesmo bloco do nº 4 do Designer; OOC das levas
+   40–50 em `dev/ooc-pendente.md` (klein no T000226). Orçamento de regra: 179 895 / 179 900.
 
 ## 1. Estado
 

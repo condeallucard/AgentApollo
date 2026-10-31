@@ -45,6 +45,17 @@ def blank_turn(c: Campaign, player_input: str = "", intent_type: str = "", actor
     }
 
 
+def option_input(c: Campaign, n: int, extra: str = "") -> str:
+    """turn new --option N: o texto exato da opção do menu em aberto (recado nº 3 do Designer; achado do Grok Bot, dante
+    T000284: o "Opção N" era digitado à mão, e o menu do disco não chegava ao Mestre)."""
+    menu = c.load("scene.json", {}).get("pending_menu") or {}
+    opts = menu.get("options") or []
+    if not 1 <= n <= len(opts):
+        raise EngineError("MENU_OPTION", f"--option {n}: o menu em aberto{' do ' + menu['served_turn'] if menu.get('served_turn') else ''} "
+                                         f"tem {len(opts)} opções; a outra ação vai só por --input")
+    return f"Opção {n}: {opts[n - 1]}" + (f" — {extra}" if extra else "")
+
+
 def actions_in(player_input: str) -> int:
     """Ações numeradas na fala do jogador ("(1) … (2) …", "1. … 2) …"): a rolagem fica presa ao turno, então dividir é
     antes de rolar (achado do Grok Bot, dante_silverhawk T000014: quatro ações, TURN_LARGE depois do oráculo e dos casts)."""
@@ -126,7 +137,7 @@ class _PieceParser(argparse.ArgumentParser):
 PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto):
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
-  event <tipo> <resumo>            --actors --witnesses --location --importance --public --offscreen --extra JSON --fulfills SCH…
+  event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
   npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
@@ -322,8 +333,9 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
         ev["actors"] = _ids(a.actors)
     if a.location:
         ev["location"] = a.location
-    if a.importance is not None:
-        ev["importance"] = a.importance
+    extra = _obj(a.extra, "--extra") if a.extra else {}
+    if not isinstance(extra, dict):
+        raise EngineError("BAD_PIECE", "--extra: objeto JSON (ex.: {\"feat\": true, \"feat_rank\": \"B\"})")
     if a.public:
         if a.public.strip().lower() in ("true", "false", "sim", "não", "nao"):  # achado do Grok Bot, dante_silverhawk T000107
             raise EngineError("BAD_PIECE", f"--public é o resumo público em texto (o que os de fora viram), não '{a.public}'")
@@ -332,11 +344,15 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
         ev["offscreen"] = True
     if a.fulfills:
         ev["fulfills"] = a.fulfills
-    if a.extra:
-        extra = _obj(a.extra, "--extra")
-        if not isinstance(extra, dict):
-            raise EngineError("BAD_PIECE", "--extra: objeto JSON (ex.: {\"feat\": true, \"feat_rank\": \"B\"})")
-        ev.update(extra)
+    in_extra = extra.pop("importance", None)
+    importance = a.importance if a.importance is not None else in_extra
+    if not isinstance(importance, int) or not 1 <= importance <= 10:
+        # sem ela tudo caía no 3 e a crônica (6+) parava (decisão do autor, 2026-10-31; achado do Grok Bot, dante T000277–T000284)
+        raise EngineError("EVENT_IMPORTANCE", f"event sem --importance 1–10 ({importance!r}): 1–3 cor local · 4–6 relevante "
+                                              f"para um fio · 7–8 define arcos · 9–10 muda a campanha; 6+ entra na crônica "
+                                              f"(gm/memory.md)")
+    ev["importance"] = importance
+    ev.update(extra)
     turn.setdefault("events", []).append(ev)
     return "events", len(turn["events"]) - 1, None
 

@@ -81,6 +81,16 @@ def period_of(cal: dict, clock: dict) -> str:
     return min(fits)[1] if fits else f"{int(h):02d}h"
 
 
+def outside_period(cal: dict, label: str, clock: dict) -> bool:
+    """O período citado no rótulo não contém a hora do relógio, sem folga."""
+    name = period_in(cal, label)
+    if not name:
+        return False
+    lo, hi = cal["day_periods"][name]
+    h = int(clock.get("minute", 0)) / 60
+    return not (lo <= h < hi or lo <= h + 24 < hi)
+
+
 def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     """O rótulo de hora da cena ("começo da noite do dia 3") contradiz o relógio? Períodos em ``day_periods``;
     "começo/início de" pega a primeira metade, "fim de" a segunda; folga de 1 h."""

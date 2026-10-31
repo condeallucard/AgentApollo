@@ -191,6 +191,25 @@ def cited_lines(c: Campaign, text: str, cap: int = 3) -> list[str]:
     return out
 
 
+def session_long_line(c: Campaign, every: int = 0) -> str | None:
+    """Sessão aberta há mais de config.session_long_turns turnos de jogo (decisão do autor, 2026-10-31; achado do Grok Bot,
+    dante S0005: 194 turnos, resumo parado no T105 e a revisão de vínculo, fama e ganchos nunca rodou; klein, no máximo 42).
+    Com every, só no 1º turno acima do teto e a cada every depois (o turn new; o recap mostra sempre)."""
+    session = c.meta["session"]
+    limit = int((c.meta.get("config") or {}).get("session_long_turns", 50))
+    if not session.get("open") or not limit:
+        return None
+    n = sum(1 for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("session") == session["current"]
+            and t.get("status") == "applied" and not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")))
+    if n <= limit or every and (n - limit - 1) % every:
+        return None
+    # o recap lê só 6 memórias abertas e o começo do último resumo, nunca a crônica (recado nº 3 do Designer; dante: a M0006,
+    # importância 9 com prazo no dia 2, aberta em todo recap até o dia 56)
+    return (f"⏳ sessão {session['current']} aberta há {n} turnos de jogo (teto {limit}, config.session_long_turns): session "
+            f"review, feche as memórias vencidas (memory.resolve_persistent) e proponha /salvar ao jogador no OOC; fechar "
+            f"é decisão dele")
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe
@@ -232,7 +251,8 @@ def recap(c: Campaign) -> dict:
     dna = c.load_text("memory/narration_dna.md", "")
     return {
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
-                     "revision": meta["revision"], "session": session},
+                     "revision": meta["revision"], "session": session, "last_turn": (meta.get("current") or {}).get("turn")},
+        "session_long": session_long_line(c),
         "date": cal_mod.label(cal, clock),
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "patron_ruler": R.patron_ruler(u, patron),
@@ -291,7 +311,10 @@ def recap_text(data: dict) -> str:
         lines.append(f"🎞️ Última imagem: {sc['last_image']}")
     menu = sc.get("pending_menu")
     if menu:
-        lines.append("⚠️ MENU EM ABERTO (servir igual, sem re-narrar):")
+        # o número no disco antes de narrar: depois do resumo do chat, o GM renarrou o turno aplicado (achado do Grok Bot,
+        # dante T000282 e T000284)
+        lines.append(f"⚠️ MENU EM ABERTO do {menu.get('served_turn') or '?'} · último turno aplicado {cp.get('last_turn') or '?'} "
+                     f"(servir igual, sem re-narrar; a escolha do jogador abre o turn new seguinte):")
         for i, opt in enumerate(menu.get("options", []), 1):
             lines.append(f"   {i}. {opt}")
         lines.append(f"   {menu.get('free', '6. Outra ação (descreva)')}")
@@ -331,6 +354,8 @@ def recap_text(data: dict) -> str:
         lines.append(f"🎬 Mundo vivo: {data['turns_since_npc_initiative']} turnos sem iniciativa de NPC (limite {data['npc_initiative_every_turns']})")
     if data["pending_turns"]:
         lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
+    if data.get("session_long"):
+        lines.append(data["session_long"])
     for line in data.get("anomaly_reaction") or []:
         lines.append(f"⛪ {line}")
     for d in data.get("echoes_due") or []:

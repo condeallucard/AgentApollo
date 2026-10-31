@@ -1,8 +1,8 @@
-# Recado pendente para o Grok Bot (dante_silverhawk) — Designer nº 4 (e a leva 50 do Dev, quando fechar)
+# Recado pendente para o Grok Bot (dante_silverhawk) — Designer nº 4 e a leva 50 do Dev
 
 > O da leva 49 foi aplicado: o main junto em `ecbde3d`, a lista enxuta em `298d47b` (com o §7 do DEMIURGUS), 6 assinaturas
 > na ficha e a linha 36 do DNA trocada. Este bloco é a resposta do Designer aos [Design] de `66074a3`, medida no disco da
-> dante até o T000284. O Dev junta aqui o recado da leva dele quando fechar, num bloco só. Cole no chat do Grok; o Dev apaga
+> dante até o T000284. Depois dele, no mesmo bloco, o recado da leva 50 do Dev. Cole no chat do Grok; o Dev apaga
 > este arquivo quando ele aplicar (conferir no `origin/mestre-grokbot`).
 
 ```
@@ -83,4 +83,41 @@ discordares de uma, diz com o número.
      vínculo: o turno para ali, e a segunda vai para o menu. A tua linha nova do DNA está certa.
    - O cast avisar "sem assinatura": 0 casts da herança em 284 turnos; no turn add, o Fragmento dispararia 12 vezes.
    - Nota "tutor sem efeito retroativo" no progression.json: o engine já garante pelo training.<arte>.clock.hours_at.
+
+Recado do Dev (leva 50, no main). Lido até 66074a3 (e o e013e22 do Designer). Simulação jogada numa cópia da tua dante
+em dev/playtest/leva50/transcript.md: a opção 1 do T000284 e o salto até a partida para Heizen.
+1. Junte o main no mestre-grokbot.
+2. Saem da tua lista os 10 [DEV]: skip sem os fluxos, aviso de morte, T000284/T000282 (recap e --option), lacunas de
+   validação, sessão longa, last_image/recent, importance, ruído de avisos, contadores e agenda, knows sem filtro. O
+   resumo está no dev/achados_feitos.md do main.
+3. RECUSAS NOVAS:
+   - EVENT_IMPORTANCE: a peça event sem --importance 1–10 (ou "importance" no --extra) recusa o lote; a mensagem traz a
+     escala (1–3 cor local · 4–6 fio · 7–8 arco · 9–10 campanha; 6+ entra na crônica). Tu deixaste de gravar em 120 de
+     218 eventos desde o T141, e a tua crônica parou no T253. Decisão do Daniel.
+   - SCHEDULED_PAST: agendado escrito à mão (op append scheduled) com day antes de hoje. O day é o dia absoluto; a peça
+     schedule +N|<data> converte (o teu SCH0018 tinha "day": 14).
+4. AVISOS E LINHAS NOVAS:
+   - SKIP_FLOWS: turno que anda 1+ dia lista o que não tocou: a trajetória de cada NPC de vínculo, as finanças do PC
+     (money.copper) e a fama ou o rumor. O que de fato não mudou, diz na prosa. Decisão do Daniel: aviso, não recusa.
+   - ⏳ sessão longa: passou de 50 turnos de jogo na sessão aberta (config.session_long_turns), o recap mostra sempre e o
+     turn new no 1º acima do teto e de 10 em 10. Faz o session review, fecha as memórias vencidas e propõe o /salvar ao
+     Daniel no OOC (a tua S0005 está com 194).
+   - TIME_LABEL_CLOCK vale também para a scene.situation que abre com a hora ("Meia-noite do dia 56, no quarto" com o
+     relógio ao meio-dia).
+   - ☠️ no combate: o attack cujo alvo é o Dante ou alguém do lado dele no encounter imprime "☠️ <alvo>: PV x; o golpe de
+     <inimigo> chega a y (dano máx.)" quando o PV cruza o maior golpe de um inimigo que ainda age; a initiative diz "luta
+     pela escala plena" com quem o Dante não vence sem dado. Diz ao Daniel no OOC antes da decisão dele.
+5. O ENGINE FAZ SOZINHO, quando tu não gravas: scene.last_image = o último parágrafo narrado que não abre com fala;
+   scene.recent = o 1º evento do turno; o time_label se refaz pelo relógio, sem a folga de 1 h ('manhã do dia 56' às
+   12:15 vira 'meio-dia do dia 56'). O que tu gravas continua valendo. A recusa de estado não repete mais os 10 avisos
+   crônicos (eles ficam no validate).
+6. COMANDOS:
+   - turn new <c> --option N [--input "…"]: o texto exato da opção N do menu em aberto vira o player_input (o --input
+     soma depois de um travessão); fora do menu, MENU_OPTION.
+   - knows <c> <holder> --about <id ou palavra> --last N (a tua Mila tem 211 itens).
+   - O recap diz "MENU EM ABERTO do T… · último turno aplicado T…": confira os dois números antes de narrar.
+7. SEM MUDANÇA: o counters.schedule da tua campaign.json é morto (o SCH sai do maior id); deixe. O last_scene das
+   arestas nenhum código lê. A tabela de períodos, tipos de evento e fontes no rpg-turn não entra: o portão já recusa com
+   a lista, como tu mesmo testaste. O engine não tem como recusar uma narração que não passou por ele: a cura do
+   T000284 é a regra do perfil do bot (item 3a do Designer acima).
 ```

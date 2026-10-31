@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 
 from . import __version__
@@ -82,6 +83,8 @@ def cmd_validate(args) -> int:
 
 def cmd_turn_new(args) -> int:
     c = Campaign.open(args.campaign)
+    if args.option is not None:
+        args.input = turns.option_input(c, args.option, args.input or "")
     tid, existed = turns.new_turn(c, args.input or "", args.type or "")
     path = c.path(f"turns/{tid}.json")
     if existed:
@@ -128,7 +131,10 @@ def cmd_turn_new(args) -> int:
         text += (f"\n🚪 {stayed} turnos de jogo seguidos em {(c.location(here) or {}).get('name') or here}: o menu traz uma saída "
                  f"(outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele; "
                  f"ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
-    from .memory import cited_lines, fixed_lines, npc_lines, place_lines
+    from .memory import cited_lines, fixed_lines, npc_lines, place_lines, session_long_line
+    long = session_long_line(c, every=10)
+    if long:
+        text += f"\n{long}"
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
     npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)
@@ -389,6 +395,11 @@ def cmd_time_advance(args) -> int:
 def cmd_knows(args) -> int:
     c = Campaign.open(args.campaign)
     items = knowledge_of(c, args.holder)
+    if args.about:  # o saber de um NPC antigo passa de 200 itens (achado do Grok Bot, dante: Mila, 211 itens, ~53 KB)
+        word = args.about.lower()
+        items = [i for i in items if word in [str(a).lower() for a in i.get("about") or []] or word in str(i.get("belief") or "").lower()]
+    if args.last:  # o K cresce com o tempo; o do grupo vem depois do próprio na lista
+        items = sorted(items, key=lambda i: int(re.sub(r"\D", "", str(i.get("id"))) or 0))[-args.last:]
     text = "\n".join(f"{i.get('id')} [{i.get('source')}{'·via ' + i['via'] if i.get('via') else ''} · {i['_holder']}] {i.get('belief')}"
                      + ("" if i.get("accurate", True) else "  (crença falsa)") for i in items) or "(nada)"
     return _out(args, True, {"holder": args.holder, "items": items}, text)
@@ -530,6 +541,7 @@ def build_parser() -> argparse.ArgumentParser:
     tn = tsub.add_parser("new", help="criar o próximo registro de turno")
     tn.add_argument("campaign")
     tn.add_argument("--input", help="texto do jogador")
+    tn.add_argument("--option", type=int, help="a opção N do menu em aberto: o texto exato vira o player_input (o --input soma)")
     tn.add_argument("--type", help="intent.type (ex.: social.persuade)")
     tn.add_argument("--json", action="store_true")
     tn.set_defaults(func=cmd_turn_new)
@@ -698,6 +710,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("knows", cmd_knows, "o que alguém sabe")
     sp.add_argument("campaign")
     sp.add_argument("holder")
+    sp.add_argument("--about", help="só o que é sobre este id ou cita esta palavra")
+    sp.add_argument("--last", type=int, help="só os N mais novos")
     sp = add("who-knows", cmd_who_knows, "quem sabe de um fato/entidade")
     sp.add_argument("campaign")
     sp.add_argument("ref")

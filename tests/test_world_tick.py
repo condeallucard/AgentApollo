@@ -591,7 +591,7 @@ class ScheduledHourTest(SandboxCase):
         self.assert_refused("REF", events=[{"type": "social", "summary": "x", "actors": [PC], "fulfills": "SCH0404"}],
                             resolution="x")
         tid, _ = turns_mod.new_turn(self.reopen(), "vou ao conselho", "social.talk")
-        turns_mod.add_pieces(self.c, ['event social "O conselho da vila se reúne com Ana" --fulfills SCH0009',
+        turns_mod.add_pieces(self.c, ['event social "O conselho da vila se reúne com Ana" --fulfills SCH0009 --importance 3',
                                       "set resolution 'o conselho'", "set narrative 'O conselho se reúne.'"])
         res = apply_turn(self.reopen(), tid)
         self.assertEqual((self.sched()["status"], self.sched()["fulfilled_by"]), ("done", res["assigned"]["events"][0]))

@@ -4,6 +4,38 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-10-31 · Grok Bot, os 10 [DEV] de `origin/mestre-grokbot` `66074a3` (com os resíduos que o Designer deixou em
+  `e013e22`) e o recado nº 3 do Designer ao DEV · **leva 50**; medidos nas duas mesas, decisões do autor pelo pop-up
+  (as recomendadas); simulação jogada `dev/playtest/leva50/transcript.md`; testes `tests/test_retomada.py`,
+  `test_combat.py#DeathRiskTest`, `test_turn_builder.py#test_event_needs_an_importance`.
+  - **Importância obrigatória** na peça `event` (recusa `EVENT_IMPORTANCE`, com a escala na mensagem): a dante deixou de
+    gravar em 120 de 218 eventos desde o T141 e a crônica (6+) parou no T253; a klein grava em 341 de 341.
+  - **Skip de 1+ dia** (T000239–T000242): aviso `SKIP_FLOWS` com as trajetórias de vínculo, as finanças do PC e a fama ou o
+    rumor que o turno não tocou (decisão do autor: aviso). Dante 14 turnos de 1+ dia, klein nenhum. O boletim do treino ao
+    jogador é narração ([Design]); o `train` e o `TRAINING_ROUTINE` já imprimem cada arte.
+  - **Sessão longa**: `⏳` no recap e no `turn new` (1º acima do teto e de 10 em 10) depois de `config.session_long_turns`
+    (50) turnos de jogo: session review, fechar as memórias vencidas, propor o /salvar (texto do recado nº 3 §2). Dante S0005
+    com 194; klein no máximo 42.
+  - **A cena sem o GM gravar**: `last_image` = último parágrafo narrado que não abre com fala (a dante gravou em 6 de 47
+    turnos; a simulação pegou a 1ª versão, que escolhia a fala); `recent` cai para o 1º evento; o rótulo de hora se refaz
+    sem a folga de 1 h quando o relógio anda (`calendar.outside_period`; 'manhã' às 12:15 → 'meio-dia').
+  - **Hora na `situation`**: `TIME_LABEL_CLOCK` olha também as 5 primeiras palavras (3 acertos, 0 falsos em 346 turnos;
+    no texto inteiro seriam 47, quase todos planos e véspera).
+  - **Recap** diz de que turno é o menu em aberto e o último aplicado (T000282, T000284); `turn new --option N` copia o
+    texto exato da opção (`MENU_OPTION` fora do menu); `knows --about X --last N` (Mila: 211 itens).
+  - **Ruído**: a recusa de estado (`POST_STATE_INVALID`) não repete os avisos de pé, como o apply que passa.
+  - **Agendado**: `SCHEDULED_PAST` recusa o escrito à mão com `day` antes de hoje (o SCH0018 da dante, `"day": 14`); o
+    contador `schedule` era morto (o SCH sai do maior id) e saiu do `_template` e da demo.
+  - **☠️ risco de morte** (t330; recado nº 3 §1, escolha do autor): o `attack` cujo alvo é o PC ou alguém do lado dele
+    imprime a linha quando o PV cruza o maior golpe de um inimigo que ainda age (`checks.max_blow`, sem dado; o cálculo
+    do dano da arma saiu para `_weapon_damage`, que o `attack` usa igual); a `initiative` diz "luta pela escala plena" com
+    os inimigos que o PC não vence sem dado.
+  - **Fechados sem código:** o `validate` conferir contador ≥ maior id (o contador não é lido); preencher `last_scene` da
+    aresta (nenhum código lê); a tabela de `day_periods`, `EVENT_TYPES` e fontes no `rpg-turn` (custaria em todo turno; o
+    portão já recusa com a lista, como o próprio Grok testou); recusar a narração que repete turno aplicado (o engine não
+    vê o que não passa por ele: a cura é a regra do perfil do bot, recado nº 4 do Designer); a entrada Heilig Bogen na ficha
+    (é estado da campanha: recado nº 4, item 2).
+
 - 2026-10-31 · Grok Bot, os [Design] de `origin/mestre-grokbot` `66074a3` (dante até T000284), respondidos pelo Designer
   e medidos no disco das duas mesas; decisões do autor pelo pop-up · **recado nº 3 ao DEV** (`design/recado-dev-3.md`) e
   **nº 4 ao Grok** (`dev/recado-grok-pendente.md`, junto com o do Dev); saíram da lista dele em `b97549e`, e os resíduos ficaram como [DEV].

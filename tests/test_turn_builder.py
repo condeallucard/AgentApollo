@@ -46,7 +46,7 @@ class TurnBuilderTest(SandboxCase):
         res = turns.add_pieces(self.c, [
             "# comentário não é pedaço",
             "op inc pc_ana money.copper -5 --reason 'rules/economy.json#coins (gorjeta)'",
-            'event social "Ana pergunta a Bruno pelos lobos" --witnesses npc_bruno,npc_carla',
+            'event social "Ana pergunta a Bruno pelos lobos" --witnesses npc_bruno,npc_carla --importance 3',
             f'npc npc_bruno "conta o que ouviu do moleiro" --uses {k}',
             'know npc_carla "Ana anda atrás dos lobos" --about pc_ana --source deduced --confidence medium',
             'fact "os lobos descem pelo vau ao anoitecer" --about loc_vila --tags lobos',
@@ -77,8 +77,8 @@ class TurnBuilderTest(SandboxCase):
         local velho da cena. Os padrões saem no fim do lote: local = o da cena do turno, perceived = os eventos dele."""
         tid, rel = self.new("vou para a mata com Bruno")
         turns.add_pieces(self.c, ['npc npc_bruno "segue Ana até a mata"',
-                                  'event travel "Ana e Bruno vão para a mata" --actors pc_ana,npc_bruno',
-                                  'event world "a feira enche a praça" --offscreen --location loc_vila',
+                                  'event travel "Ana e Bruno vão para a mata" --actors pc_ana,npc_bruno --importance 3',
+                                  'event world "a feira enche a praça" --offscreen --location loc_vila --importance 3',
                                   "set scene.location loc_mata"])
         turn = self.c.load(rel)
         self.assertEqual([e.get("location") for e in turn["events"]], ["loc_mata", "loc_vila"])
@@ -88,7 +88,7 @@ class TurnBuilderTest(SandboxCase):
         """NPC só usa o que sabe (AGENTS.md §13.4). Medido: 15 recusas NPC_UNKNOWN_KNOWLEDGE, o K era de outro ou
         ainda não existia (o id que o turno ia dar). A mensagem diz qual dos dois e a linha do pedaço."""
         secret = next(i["id"] for i in knowledge_of(self.c, "npc_davi") if i.get("secret"))
-        event = 'event social "Ana fala com Bruno" --witnesses npc_bruno'
+        event = 'event social "Ana fala com Bruno" --witnesses npc_bruno --importance 3'
         errs = self.refused([event, f'npc npc_bruno "age pelo segredo de Davi" --uses {secret}'])
         self.assertEqual([e["code"] for e in errs], ["NPC_UNKNOWN_KNOWLEDGE"])
         self.assertIn("linha 2", errs[0]["message"])
@@ -101,9 +101,9 @@ class TurnBuilderTest(SandboxCase):
         wrong_hp = character("npc_eva", location="loc_vila")
         wrong_hp["stats"]["hp"] = {"current": 30, "max": 30}
         cases = [
-            ("SCHEMA", ['event magic "Ana conjura uma bolha"'], "social"),  # tipo inventado; a mensagem lista os válidos
-            ("REF", ['event social "Ana fala" --witnesses npc_bruno', 'npc npc_bruno "olha" --perceived "cabelo branco"'], "@n"),
-            ("NPC_DID_NOT_PERCEIVE", ['event social "Ana cochicha com Bruno" --witnesses npc_bruno',
+            ("SCHEMA", ['event magic "Ana conjura uma bolha" --importance 3'], "social"),  # tipo inventado; a mensagem lista os válidos
+            ("REF", ['event social "Ana fala" --witnesses npc_bruno --importance 3', 'npc npc_bruno "olha" --perceived "cabelo branco"'], "@n"),
+            ("NPC_DID_NOT_PERCEIVE", ['event social "Ana cochicha com Bruno" --witnesses npc_bruno --importance 3',
                                       'npc npc_carla "reage ao cochicho" --perceived @0'], "linha 2"),
             ("REF", ['know npc_carla "Bruno contou do moleiro" --source told'], "via"),
             ("PERMISSION", ["op set world/facts.json facts []"], "facts"),
@@ -121,9 +121,9 @@ class TurnBuilderTest(SandboxCase):
         corrigido no JSON à mão. `set` aceita caminho com índice, `drop` tira o pedaço e renumera o @n dos seguintes, e a
         saída lista todos os eventos do turno com o @n."""
         tid, rel = self.new("conto à vila o que houve")
-        res = turns.add_pieces(self.c, ['event social "Ana fala com Bruno na praça" --witnesses npc_bruno',
-                                        'event world "a feira enche a praça" --offscreen --location loc_vila',
-                                        'event social "Carla escuta tudo da janela" --witnesses npc_carla',
+        res = turns.add_pieces(self.c, ['event social "Ana fala com Bruno na praça" --witnesses npc_bruno --importance 3',
+                                        'event world "a feira enche a praça" --offscreen --location loc_vila --importance 3',
+                                        'event social "Carla escuta tudo da janela" --witnesses npc_carla --importance 3',
                                         'rumor "Ana anda atrás dos lobos" --origin loc_vila --event @0'])
         self.assertEqual(res["refs"][2], "@2 social «Carla escuta tudo da janela»")
         turns.add_pieces(self.c, ["set rumors[0].about_event @2"])
@@ -138,7 +138,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertIn("cita @1", ctx.exception.message)
         with self.assertRaises(EngineError):
             turns.add_pieces(self.c, ["drop events[9]"])
-        turns.add_pieces(self.c, ['event social "um erro" --witnesses npc_bruno', "drop events[2]", "set narrative 'Carla conta.'"])
+        turns.add_pieces(self.c, ['event social "um erro" --witnesses npc_bruno --importance 3', "drop events[2]", "set narrative 'Carla conta.'"])
         self.assertEqual(len(self.c.load(rel)["events"]), 2)  # tirado no mesmo lote em que entrou
         apply_turn(self.reopen(), tid)
 
@@ -146,8 +146,20 @@ class TurnBuilderTest(SandboxCase):
         """Achado do Grok Bot (dante_silverhawk T000107): `--public true` gravava "true" como resumo público."""
         with self.assertRaises(EngineError) as ctx:
             self.new()
-            turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --public true'])
+            turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --public true --importance 3'])
         self.assertIn("resumo público", ctx.exception.message)
+
+    def test_event_needs_an_importance(self):
+        """Decisão do autor (2026-10-31): sem ela tudo caía no 3 e a crônica (6+) parava; a dante deixou de gravar em 120 de
+        218 eventos desde o T141, a klein grava em 341 de 341 (achado do Grok Bot, dante T000277–T000284)."""
+        tid, rel = self.new()
+        for line in ('event social "Ana fala com Bruno" --witnesses npc_bruno',
+                     'event social "Ana fala com Bruno" --witnesses npc_bruno --importance 11'):
+            with self.assertRaises(EngineError) as ctx:
+                turns.add_pieces(self.c, [line])
+            self.assertEqual(ctx.exception.code, "EVENT_IMPORTANCE")
+        turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --extra \'{"importance": 6}\''])
+        self.assertEqual(self.reopen().load(rel)["events"][0]["importance"], 6)
 
     def test_narration_audit_comes_before_the_seal_and_the_menu_is_appended(self):
         """Achado do Grok Bot (dante_silverhawk T000107): o MENU só acusava depois do apply, com o turno selado. Decisão do
@@ -237,7 +249,7 @@ class TurnBuilderTest(SandboxCase):
         tid, rel = self.new("conto na praça como os lobos fugiram")
         today = self.c.today()
         turns.add_pieces(self.c, [
-            'event social "Ana conta na praça como os lobos fugiram" --witnesses npc_bruno',
+            'event social "Ana conta na praça como os lobos fugiram" --witnesses npc_bruno --importance 3',
             'rumor "A moça da vila espantou os lobos sozinha" --origin loc_vila --about pc_ana --event @0',
             'schedule +3 "O moleiro paga a dívida" --at manhã --location loc_vila --actors npc_bruno --agenda',
             f'schedule {today + 400} "A feira de outono"',
@@ -380,7 +392,7 @@ class TurnBuilderTest(SandboxCase):
         root = str(self.c.root)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = cli.main(["turn", "add", root, "event", "social", "Ana acena para Bruno", "--witnesses", "npc_bruno", "--json"])
+            code = cli.main(["turn", "add", root, "event", "social", "Ana acena para Bruno", "--witnesses", "npc_bruno", "--importance", "2", "--json"])
         env = json.loads(out.getvalue())
         self.assertEqual((code, env["ok"], env["data"]["events"]), (0, True, ["@0"]))
         old, sys.stdin = sys.stdin, io.StringIO('npc npc_bruno "acena de volta"\n\nset narrative oi\n')
@@ -429,7 +441,7 @@ class GrokT27T38Test(SandboxCase):
 
     def test_uses_can_cite_the_know_of_the_same_batch(self):
         tid, _ = turns.new_turn(self.c, "Bruno repara em Ana", "social.talk")
-        turns.add_pieces(self.c, ['event social "Ana sorri para Bruno" --witnesses npc_bruno',
+        turns.add_pieces(self.c, ['event social "Ana sorri para Bruno" --witnesses npc_bruno --importance 3',
                                   'know npc_bruno "Ana está nervosa" --about pc_ana --source deduced --confidence medium',
                                   'npc npc_bruno "pergunta se ela está bem" --uses @k0',
                                   "set resolution 'Bruno repara'", "set narrative 'Bruno repara.'"])
@@ -656,15 +668,15 @@ class GrokT153T159Test(SandboxCase):
         tid, _ = turns.new_turn(self.c, "pergunto ao Bruno", "social.talk")
         with contextlib.redirect_stdout(io.StringIO()):
             cli.main(["roll", "1d20", "--campaign", str(self.c.root), "--turn", tid])
-        first = turns.add_pieces(self.reopen(), ['event social "Bruno responde" --actors pc_ana,npc_bruno --location loc_vila'])
-        again = turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila'])
+        first = turns.add_pieces(self.reopen(), ['event social "Bruno responde" --actors pc_ana,npc_bruno --location loc_vila --importance 3'])
+        again = turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila --importance 3'])
         self.assertEqual((first["summed"], again["summed"], len(self.c.load(f"turns/{tid}.json")["events"])), (False, True, 2))
         rolls = self.c.load(f"turns/{tid}.json")["rolls"]
         self.assertEqual(len(rolls), 1)
         self.assertEqual(turns.reset_turn(self.c, tid), tid)
         turn = self.c.load(f"turns/{tid}.json")
         self.assertEqual((turn["events"], turn["rolls"], turn["player_input"], turn["intent"]["type"]), ([], rolls, "pergunto ao Bruno", "social.talk"))
-        turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila', "set narrative 'Bruno dá de ombros.'"])
+        turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila --importance 3', "set narrative 'Bruno dá de ombros.'"])
         apply_turn(self.reopen(), tid)
         with self.assertRaises(EngineError):
             turns.reset_turn(self.reopen(), tid)

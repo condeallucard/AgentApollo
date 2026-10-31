@@ -775,6 +775,13 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
     if off:
         rep.warn("TIME_LABEL_CLOCK", f"a cena diz uma hora e o relógio outra ({off}): avance o relógio com 'time' no turno "
                                      f"que consumiu as horas (persistir antes de narrar); rótulo velho, o próximo apply o refaz pelo relógio", "scene.json")
+    # a situação que abre com a hora ("Meia-noite do dia 56, no quarto"); o resto do texto cita planos e véspera (achado do
+    # Grok Bot, dante T000283: nas 5 primeiras palavras, 3 acertos e 0 falsos em 346 turnos das duas mesas; no texto todo, 47)
+    situation = scene.get("situation") if isinstance(scene.get("situation"), str) else ""
+    off = cal_mod.label_mismatch(c.universe.calendar(), " ".join(situation.split()[:5]), c.clock)
+    if off:
+        rep.warn("TIME_LABEL_CLOCK", f"scene.situation abre com uma hora e o relógio diz outra ({off}): regrave com set "
+                                     f"scene.situation (o recap e a retomada partem dela)", "scene.json")
     menu = scene.get("pending_menu")
     if menu and len(menu.get("options", [])) != 5:
         rep.warn("MENU_SHAPE", "menu deveria ter 5 opções + a livre (SM §38)", "scene.json")

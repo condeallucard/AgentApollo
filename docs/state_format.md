@@ -61,13 +61,16 @@
   },
   "session": {"current": "S0001", "open": true},
   "current": {"turn": "T000003"},
-  "counters": {"turn": 4, "event": 5, "knowledge": 12, "fact": 4, "rumor": 2, "memory": 3, "schedule": 2},
+  "counters": {"turn": 4, "event": 5, "knowledge": 12, "fact": 4, "rumor": 2, "memory": 3},
   "last_checkpoint": {"revision": 3, "note": "fim da cena na guilda"}
 }
 ```
 
 `revision` sobe 1 a cada turno aplicado. `counters` guardam o próximo
-número livre de cada série.
+número livre de cada série. O agendado não tem contador: o `SCH` sai do maior
+id em `agent_state/world.json#scheduled` (o `schedule` que campanha antiga
+traz é morto). `config.session_long_turns` (padrão 50): passou disso em turnos
+de jogo na sessão aberta, o recap e o `turn new` lembram o `/salvar` e o `/sair`.
 
 ## `scene.json` — memória imediata
 
