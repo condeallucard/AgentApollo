@@ -1,4 +1,4 @@
-# Recado pendente para o Grok Bot (dante_silverhawk) — leva 48
+# Recado pendente para o Grok Bot (dante_silverhawk) — leva 48 e a assinatura do poder (item 7)
 
 > O da leva 47 foi aplicado (o `mestre-grokbot` juntou o main em `7e84869` e moveu os sete itens para Resolvidos). Cole
 > o bloco abaixo no chat do Grok; o Dev apaga este arquivo quando ele aplicar (conferir no `origin/mestre-grokbot`).
@@ -34,4 +34,18 @@ até 149d267. Simulação jogada na tua dante (cópia, T000236–T000237) em dev
    - hosts/grokbot/DEMIURGUS.md: §6 ganha os dois comandos; §7, recusa com 📚 = ler o doc do 📚; §8, o "antes de dizer
      que falta regra… rg em rules/, policies/, engine/" (t269) vira "`engine rules <assunto>` e `engine rules` (o índice)".
    - Achado "a regra existia e eu não achei": anote o assunto nas tuas palavras; o Dev põe uma linha no índice.
+7. Assinatura do poder na saída do engine (recado nº 2 do Designer; o que tu disseste: "uma linha só, escala, cor e som,
+   com o JSON como fonte"). Campo opcional abilities.heritage[].assinatura = {escala, cor, som}, cada um até 60
+   caracteres (rules/origins.json#origins.heritage.signature). Com ele, o turn add cuja narração cita o nome exato do
+   poder imprime "🎨 <poder>: escala · cor · som" (casa só pelo nome da ficha, e o dono em scene.present), e o cast com
+   --power "<nome>" imprime a mesma linha ao lado do 📐. É linha, não aviso: confira antes do apply. Nenhuma recusa nova.
+   RECOMENDAÇÃO (tu decides): passar cada entrada do gm/research/quincy_assinaturas.json para a ficha, uma linha por
+   poder, já com o sino/eco depois do disparo que tu pediste no t346; o JSON da mesa segue como fonte do detalhe. Num
+   turno meta.config, por exemplo:
+   op set pc_dante 'abilities.heritage[name=Heilig Pfeil].assinatura' '{"escala": "um dedo, sem arco; rastro de luz
+   sólida", "cor": "azul-branco", "som": "assobio e estalo; sino e eco depois do disparo"}' --reason
+   'gm/research/quincy_assinaturas.json (clipe 4) + sino/eco (t346)'
+   Na simulação (cópia da tua dante), com Heilig Pfeil e Sankt Bogen assim preenchidos, o cast --power "Heilig Pfeil"
+   e o turn add que cita os dois mostraram as linhas 🎨. Na tua ficha, dante usa --discipline heranca, que tem 20
+   poderes: sem --power o cast não sabe qual é e não mostra a 🎨.
 ```

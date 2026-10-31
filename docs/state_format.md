@@ -339,7 +339,13 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`HERITAGE_NAME_LEAK`). Poder sem disciplina natural usa
   `discipline: "heranca"` + `anchor: "<id de um traço da ficha>"`: o rank é o
   maior da ficha e o `cast --discipline heranca` cobra pela tabela
-  (`origins.json#origins.heritage.anchor`).
+  (`origins.json#origins.heritage.anchor`). `assinatura` opcional =
+  `{escala, cor, som}`, cada um até `max_chars` de
+  `origins.json#origins.heritage.signature` (`HERITAGE_SCHEMA`): o
+  `turn add` cuja narração cita o `name` exato de um poder de quem está em
+  `scene.present` e o `cast` do poder conhecido (`--power`, ou o único da
+  disciplina) imprimem `🎨 <poder>: escala · cor · som` (`signatures` /
+  `signature` no `--json`).
 - Absorção (`origins.json#origins.heritage.absorption`): traço com
   `mechanics.mana_absorb: true`; a mana volta por `inc stats.mana.current`
   com `reason: absorcao:<id do traço>`, e o dia não passa de um descanso

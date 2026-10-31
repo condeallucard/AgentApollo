@@ -75,6 +75,8 @@ Com `narrative` no turno, o lote sai com a auditoria da narração (`NARRATION`:
 
 `turn add --help` imprime esta tabela. Cada `turn new` e `turn add` imprime o **🧭 cabeçalho** do turno (📍 lugar ·
 🕰️ dia e período no fim do turno · 📅 até 4 agendados com `agenda`), que abre a narração (`policies/narration.md` §6).
+Narração que cita pelo nome exato um poder herdado com `assinatura` de quem está na cena ganha a 🎨 dele (escala · cor ·
+som, `origins.json#origins.heritage.signature`), também no `cast` do poder conhecido: o GM confere antes do apply.
 Com 2+ ações numeradas na fala do jogador, o `turn new` lembra (✂️) que a rolagem fica presa ao turno: dividir é
 antes de rolar. Depois das réguas do PC, o 🫂 dá cada NPC da cena: humor, o que quer, a voz da ficha e o que lembra de antes de hoje
 sobre quem está ali, com o K (`rules/social.json#npc_in_scene`). O 📌 do `turn new` e do recap leva também as regras de mesa

@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-31 · Designer, recado nº 2 (a cena de poder é a que o Grok Bot mais refaz: dante T000018…T000277; no T000277 o
+  `cast` não foi chamado e o som saiu "zumbido" contra o "assobio e estalo" de `gm/research/quincy_assinaturas.json`) ·
+  **assinatura do poder** (branch `claude/assinatura-poder-e1b693`; o autor decide o merge). Teste
+  `test_heritage.test_signature_shows_where_the_gm_looks`.
+  - **Campo `abilities.heritage[].assinatura`** = `{escala, cor, som}`, opcional; formato e teto (60 caracteres por campo)
+    em `origins.json#origins.heritage.signature`, conferidos no `HERITAGE_SCHEMA`. Nenhum aviso novo: preencher é da mesa.
+  - **Linha 🎨** no `turn add` (narração que cita o `name` exato de um poder de quem está em `scene.present`; `signatures`
+    no `--json`) e no `cast` do poder conhecido, `--power` ou o único da disciplina (`signature`). Ajuste: o nome mais
+    longo vence o que contém (a dante tem Blut Vene e Blut Vene Anhaben), senão a narração de um trazia a 🎨 do outro.
+    Aceito sem trava: o nome dito em fala ("E o Sankt Bogen?") também traz a linha; é lembrete, não aviso.
+  - Simulação numa cópia: dante (`origin/mestre-grokbot`, Heilig Pfeil e Sankt Bogen pelo JSON da mesa + o sino/eco do
+    t346) e klein (Aka com assinatura marcada [exemplo]); `cast` e `turn add` com a 🎨 nas duas. Recado ao Grok item 7
+    (recomendação: passar o JSON para a ficha) e OOC da klein.
+  - Fora deste passo: a duplicata `techniques[]` × `heritage[]` e a regra de som em dois lugares.
+
 - 2026-10-28 · Grok Bot, o aberto do t287 e a correção do autor no t272, que estava só no DNA da dante (`origin/mestre-grokbot`
   até `149d267`) · **leva 48** (simulação `dev/playtest/leva48_sim.py`). Decisões do autor pelo pop-up.
   - **Turno composto só a pedido** (`combat.json#composite_turn.asked_by`, `gm_conduct.md` §7, `rpg-turn`): o jogador manda

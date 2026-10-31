@@ -46,7 +46,8 @@ python3 -m engine find <c> <nome|id>         # a memória pelo nome
    (ou `--attr <ATR>` quando nenhuma perícia da tabela descreve a ação).
    Dano: `python3 -m engine roll <expr> --campaign <c> --turn T…`.
    **A escala sai do engine, não do narrador:** a linha 📐 diz quanto o
-   sucesso entrega, e o feito casual (sem dado) vem com as imagens ✨ da ficha.
+   sucesso entrega, e o feito casual (sem dado) vem com as imagens ✨ da ficha;
+   a 🎨 do `cast` e do `turn add` dá escala, cor e som do poder herdado.
 3. **NPC** (`agents/npc.md`): para cada NPC que **percebeu** o que
    aconteceu, decida a reação com o conhecimento dele (`knows`) e registre
    com o pedaço `npc` (`--uses`). Figurante sem ficha que decide com

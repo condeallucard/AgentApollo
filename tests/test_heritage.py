@@ -13,12 +13,15 @@ como baratear o custo herdado — rules/origins.json#heritage.cost_reduction.
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import io
+import json
 import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import checks, magic
+from engine import checks, cli, magic
 from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
@@ -158,6 +161,43 @@ class HeritageTest(SandboxCase):
         cast = magic.plan_cast(c, PC, "agua", "intermediario", release="inicial", power="Maré do Fim")["cast"]
         self.assertEqual(cast["heritage_power"], "Maré do Fim")
         self.assertTrue(self.applied(self.cast_turn("inicial", power="Maré do Fim"))["ok"])  # o apply recomputa com o mesmo poder
+
+    def cli(self, *argv: str) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli.main(list(argv)), 0)
+        return out.getvalue()
+
+    def test_signature_shows_where_the_gm_looks(self):
+        """Recado nº 2 do Designer (2026-10-31): a cena de poder é a que o Grok mais refaz (dante T018…T000277); o som saiu
+        'zumbido' contra o 'assobio e estalo' do JSON da mesa, que ninguém abre na hora do golpe. A assinatura
+        (abilities.heritage[].assinatura, rules/origins.json#origins.heritage.signature) sai numa linha 🎨 no turn add, só
+        pelo nome exato da ficha e de quem está em scene.present, e no cast do poder conhecido. Formato errado é schema."""
+        sig = {"escala": "onda que cobre a praça", "cor": "verde-escuro", "som": "rugido de maré; sino depois"}
+        line = "🎨 Maré do Fim: onda que cobre a praça · verde-escuro · rugido de maré; sino depois"
+        for bad in ({"escala": "x", "cor": "y"}, dict(sig, som="z" * 61), "rugido"):
+            self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(POWER, assinatura=bad)])])
+        calm = dict(POWER, name="Véu Calmo")
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(POWER, assinatura=sig)])])
+        root = str(self.c.root)
+        self.assertIn(line, self.cli("cast", root, "--caster", PC, "--discipline", "agua", "--forma", "a maré sobe", "--rank", "intermediario"))
+        turns_mod.new_turn(self.reopen(), "ergo a maré", "magic.cast")
+        said = "set narrative 'Ana ergue a mão; a Maré do Fim sobe.'"
+        self.assertEqual(turns_mod.add_pieces(self.reopen(), [said])["signatures"], [line])
+        self.assertIn(line, self.cli("turn", "add", root, said))
+        self.assertEqual(json.loads(self.cli("turn", "add", root, said, "--json"))["data"]["signatures"], [line])
+        self.assertEqual(turns_mod.add_pieces(self.reopen(), ["set narrative 'Ana ergue a mão; a maré sobe.'"])["signatures"], [])
+        self.assertEqual(turns_mod.add_pieces(self.reopen(), [said, "set scene.present npc_bruno"])["signatures"], [])  # dono fora
+        turns_mod.discard_turn(self.reopen(), turns_mod.next_turn_id(self.c))
+        # dois poderes na disciplina: o cast só mostra o do --power; sem assinatura, nada; o nome longo vence o que contém
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(POWER, assinatura=sig), calm,
+                                                                                 dict(POWER, name="Maré", assinatura=sig)])])
+        cast = ("cast", root, "--caster", PC, "--discipline", "agua", "--forma", "a maré sobe", "--rank", "intermediario")
+        self.assertNotIn("🎨", self.cli(*cast))
+        self.assertNotIn("🎨", self.cli(*cast, "--power", "Véu Calmo"))
+        self.assertIn(line, self.cli(*cast, "--power", "Maré do Fim"))
+        turns_mod.new_turn(self.reopen(), "ergo a maré", "magic.cast")
+        self.assertEqual(turns_mod.add_pieces(self.reopen(), ["set narrative 'o Véu Calmo cai; a Maré do Fim sobe.'"])["signatures"], [line])
 
     def test_trait_reduces_inherited_cost_only(self):
         eyes = {"id": "seis_olhos", "name": "Seis Olhos", "last_relevant_turn": None, "mechanics": {"heritage_cost_multiplier": 0.2}}

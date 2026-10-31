@@ -728,6 +728,10 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         probe = dict(turn, narrative=with_menu(turn) or turn["narrative"])
         warnings = warnings + [{"code": "NARRATION", "message": f"{ch['code']}: {ch['note']} (corrija com set narrative antes do apply)",
                                 "where": rel} for ch in audit_turn(c, probe)["checks"] if not ch["ok"]]
+    from .magic import named_signatures
+
+    present = (turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present", [])
+    signatures = named_signatures(c, turn.get("narrative") or "", present)  # o GM confere a 🎨 antes do apply (recado nº 2 do Designer)
     events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
     words = lambda s: " ".join(str(s or "").split()[:6])  # noqa: E731
     refs = [f"@{i} {e.get('type')} «{words(e.get('summary'))}»" for i, e in enumerate(turn.get("events") or [])]
@@ -738,7 +742,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value'])} «{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
-            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn)}
+            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures}
 
 
 def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:
