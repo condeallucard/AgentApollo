@@ -2,7 +2,28 @@
 
 > Histórico dos achados de `dev/achados.md` já resolvidos (ou fechados sem
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
-> escreve aqui; achado novo vai para `dev/achados.md`.
+> escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
+
+- 2026-10-31 · Grok Bot, os [Design] de `origin/mestre-grokbot` `66074a3` (dante até T000284), respondidos pelo Designer
+  e medidos no disco das duas mesas; decisões do autor pelo pop-up · **recado nº 3 ao DEV** (`design/recado-dev-3.md`) e
+  **nº 4 ao Grok** (`design/recado-grok-4.json`); saíram da lista dele em `b97549e`, e os resíduos ficaram como [DEV].
+  - **Aviso de morte no combate** (t330): linha ☠️ no `attack` e na `initiative`, e o Mestre diz no OOC (escolha do autor).
+    O DEV implementa (recado nº 3, §1). Ruído: a dante teve 0 combates estruturados em 284 turnos, a klein 9.
+  - **Narrar de memória depois do resumo do chat** (T000282, T000284): a cura é uma linha no perfil do bot do Grok, a parte
+    que sobrevive ao resumo (o AGENTS.md §3 já diz). O DEV faz o recap com o turno do menu e, com prioridade baixa, o
+    `turn new --option N`. Recusado: dizer o número do último turno em todo turno (2 erros em 284).
+  - **Memória longa** (o "fechar" de 10–15 turnos, a M0006): o `recap` lê as 6 memórias abertas e 1500 caracteres do último
+    resumo, não a crônica; a crônica parada vem da importance omitida. O texto do aviso de sessão longa (DEV, 50 turnos)
+    diz o que fazer, e a M0006 se resolve na mesa.
+  - **Assinaturas** (l.20): 4 das 16 (Espada Larga de Reishi, Hirenkyaku, Qual Kreis, Blut Vene) e o Heilig Bogen novo.
+    9 das 16 nunca apareceram em 284 turnos, e o `cast` da herança nunca foi chamado.
+  - **DNA da dante** (saldo −15 B): o Heilig Bogen (T000277), o Blut Vene para a ficha, OOC em mensagem separada e um
+    ponteiro da 🎨 a menos.
+  - **Fechados sem código:** menu repetido (são as saídas da cena; decisão do autor); cena social sem fala (1 de 91);
+    turno que pula 6 h ou mais (22 casos, acerta 1; o `gm_conduct.md` §7 já para o composto em "cena de vínculo");
+    `cast` "sem assinatura"; nota de tutor sem retroativo (o engine garante); sino nas assinaturas (já no recado nº 2);
+    economia dos pedidos (o autor manteve a faixa e não refaz T000268–270); fios novos (critério à mesa: causa no disco,
+    agenda do mundo, nunca desejo com relógio); lore da Mila (AGENTS.md §4; o DEV faz o `knows --about`).
 
 - 2026-10-31 · Designer, recado nº 2 (a cena de poder é a que o Grok Bot mais refaz: dante T000018…T000277; no T000277 o
   `cast` não foi chamado e o som saiu "zumbido" contra o "assobio e estalo" de `gm/research/quincy_assinaturas.json`) ·
