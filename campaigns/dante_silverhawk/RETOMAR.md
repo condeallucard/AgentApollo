@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** 
-- **Escrito em:** 2026-10-31 18:12 UTC
+- **Próximo passo:** Esperar a ação do Daniel no menu do T000283 (macieiras do rio com Mila); fechar está atrasado
+- **Escrito em:** 2026-10-31 18:16 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
