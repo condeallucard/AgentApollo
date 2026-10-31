@@ -1,12 +1,15 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 49 e a assinatura do poder
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 50 e a assinatura do poder
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em dez levas (40 a 49) e acrescentou a assinatura do poder. Leia antes do próximo turno:
+OOC: o Dev mudou o engine em onze levas (40 a 50) e acrescentou a assinatura do poder. Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
+- EVENT_IMPORTANCE (leva 50): a peça event sem --importance 1–10 recusa o lote. A klein sempre grava (341 de 341), então
+  nada muda no seu ritmo; a mensagem traz a escala se faltar.
+- SCHEDULED_PAST (leva 50): agendado escrito à mão com day antes de hoje recusa; use turn add schedule +N|<data>.
 - NPC_WANTS_UNCHECKED (leva 48, a que mais vai aparecer): NPC com objetivo ou intenção só decide se o que ele quer foi
   conferido com a história nos últimos 3 dias de jogo (rules/social.json#npc_in_scene.review_days). Ninguém da klein foi
   conferido ainda, então a primeira decisão de cada um pede a conferência. O 🫂 do turn new marca 🔎 quem precisa, com
@@ -143,6 +146,20 @@ O QUE ENTROU (assinatura do poder; nada muda na campanha até você querer):
   Preencha quando quiser, num turno meta.config: op set pc_klein 'abilities.heritage[name=<nome>].assinatura' '{…}'.
 - O som da assinatura vai na ordem da cena, antes → impacto → depois (ex.: "zumbido cresce → estalo seco → eco curto");
   corte mudo e sino só no poder grande, senão viram bordão (rules/origins.json#origins.heritage.signature.som).
+
+O QUE ENTROU (leva 50; achados do Grok e recado do Designer; só avisos e linhas, nada trava além das duas recusas):
+- ☠️ no combate: o attack cujo alvo é o Klein ou alguém do lado dele no encounter imprime a linha quando o PV cruza o
+  maior golpe de um inimigo que ainda age, e a initiative diz "luta pela escala plena" com quem o Klein não vence sem
+  dado. Diga ao jogador no OOC antes da decisão dele (pedido do autor: quem avisa a chance de morte é o Mestre).
+- SKIP_FLOWS: turno que anda 1+ dia lista o que não tocou (trajetória de cada NPC de vínculo, finanças do PC, fama ou
+  rumor); o que não mudou, diga na prosa.
+- ⏳ sessão longa: passou de 50 turnos de jogo na sessão aberta, o recap avisa (session review, memórias vencidas,
+  propor /salvar). A S0009 está no começo.
+- O recap diz "MENU EM ABERTO do T… · último turno aplicado T…". turn new --option N copia o texto exato da opção N
+  do menu (o --input soma). knows <c> <holder> --about <id ou palavra> --last N filtra o que alguém sabe.
+- Sem você gravar, o engine põe na cena a última imagem (o último parágrafo narrado sem fala), a lembrança (o 1º
+  evento) e o rótulo de hora pelo relógio, sem folga. O que você grava continua valendo. TIME_LABEL_CLOCK olha também
+  a scene.situation que abre com a hora.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

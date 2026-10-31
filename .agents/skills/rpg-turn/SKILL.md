@@ -11,7 +11,7 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    mesa ou fala fora do personagem não geram turno de ficção.
 2. **Consultar**: `python3 -m engine status <c>`, fichas envolvidas,
    `knows <c> <npc>`, `find <c> <nome>`, `rules <assunto>`, `canon get <id>` se o cânone importa.
-3. **Registro**: `python3 -m engine turn new <c> --input "<texto>" --type <categoria.sub>`.
+3. **Registro**: `python3 -m engine turn new <c> --input "<texto>"|--option N --type <cat.sub>`.
 4. **Resolver**:
    - teste: `python3 -m engine check <c> --actor <id> --skill <perícia> [--domain <antecedente>] [--rank-of <disc>] --dc <spec> [--vs <alvo>] --turn T…`
      (perícia de `rules/checks.json#skills` dá o atributo; antecedente só por `--domain`; técnica com Estilo

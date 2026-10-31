@@ -2,7 +2,61 @@
 
 > Histórico dos achados de `dev/achados.md` já resolvidos (ou fechados sem
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
-> escreve aqui; achado novo vai para `dev/achados.md`.
+> escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
+
+- 2026-10-31 · Grok Bot, os 10 [DEV] de `origin/mestre-grokbot` `66074a3` (com os resíduos que o Designer deixou em
+  `e013e22`) e o recado nº 3 do Designer ao DEV · **leva 50**; medidos nas duas mesas, decisões do autor pelo pop-up
+  (as recomendadas); simulação jogada `dev/playtest/leva50/transcript.md`; testes `tests/test_retomada.py`,
+  `test_combat.py#DeathRiskTest`, `test_turn_builder.py#test_event_needs_an_importance`.
+  - **Importância obrigatória** na peça `event` (recusa `EVENT_IMPORTANCE`, com a escala na mensagem): a dante deixou de
+    gravar em 120 de 218 eventos desde o T141 e a crônica (6+) parou no T253; a klein grava em 341 de 341.
+  - **Skip de 1+ dia** (T000239–T000242): aviso `SKIP_FLOWS` com as trajetórias de vínculo, as finanças do PC e a fama ou o
+    rumor que o turno não tocou (decisão do autor: aviso). Dante 14 turnos de 1+ dia, klein nenhum. O boletim do treino ao
+    jogador é narração ([Design]); o `train` e o `TRAINING_ROUTINE` já imprimem cada arte.
+  - **Sessão longa**: `⏳` no recap e no `turn new` (1º acima do teto e de 10 em 10) depois de `config.session_long_turns`
+    (50) turnos de jogo: session review, fechar as memórias vencidas, propor o /salvar (texto do recado nº 3 §2). Dante S0005
+    com 194; klein no máximo 42.
+  - **A cena sem o GM gravar**: `last_image` = último parágrafo narrado que não abre com fala (a dante gravou em 6 de 47
+    turnos; a simulação pegou a 1ª versão, que escolhia a fala); `recent` cai para o 1º evento; o rótulo de hora se refaz
+    sem a folga de 1 h quando o relógio anda (`calendar.outside_period`; 'manhã' às 12:15 → 'meio-dia').
+  - **Hora na `situation`**: `TIME_LABEL_CLOCK` olha também as 5 primeiras palavras (3 acertos, 0 falsos em 346 turnos;
+    no texto inteiro seriam 47, quase todos planos e véspera).
+  - **Recap** diz de que turno é o menu em aberto e o último aplicado (T000282, T000284); `turn new --option N` copia o
+    texto exato da opção (`MENU_OPTION` fora do menu); `knows --about X --last N` (Mila: 211 itens).
+  - **Ruído**: a recusa de estado (`POST_STATE_INVALID`) não repete os avisos de pé, como o apply que passa.
+  - **Agendado**: `SCHEDULED_PAST` recusa o escrito à mão com `day` antes de hoje (o SCH0018 da dante, `"day": 14`); o
+    contador `schedule` era morto (o SCH sai do maior id) e saiu do `_template` e da demo.
+  - **☠️ risco de morte** (t330; recado nº 3 §1, escolha do autor): o `attack` cujo alvo é o PC ou alguém do lado dele
+    imprime a linha quando o PV cruza o maior golpe de um inimigo que ainda age (`checks.max_blow`, sem dado; o cálculo
+    do dano da arma saiu para `_weapon_damage`, que o `attack` usa igual); a `initiative` diz "luta pela escala plena" com
+    os inimigos que o PC não vence sem dado.
+  - **Fechados sem código:** o `validate` conferir contador ≥ maior id (o contador não é lido); preencher `last_scene` da
+    aresta (nenhum código lê); a tabela de `day_periods`, `EVENT_TYPES` e fontes no `rpg-turn` (custaria em todo turno; o
+    portão já recusa com a lista, como o próprio Grok testou); recusar a narração que repete turno aplicado (o engine não
+    vê o que não passa por ele: a cura é a regra do perfil do bot, recado nº 4 do Designer); a entrada Heilig Bogen na ficha
+    (é estado da campanha: recado nº 4, item 2).
+
+- 2026-10-31 · Grok Bot, os [Design] de `origin/mestre-grokbot` `66074a3` (dante até T000284), respondidos pelo Designer
+  e medidos no disco das duas mesas; decisões do autor pelo pop-up · **recado nº 3 ao DEV** (`design/recado-dev-3.md`) e
+  **nº 4 ao Grok** (`dev/recado-grok-pendente.md`, junto com o do Dev); saíram da lista dele em `b97549e`, e os resíduos ficaram como [DEV].
+  - **Aviso de morte no combate** (t330): linha ☠️ no `attack` e na `initiative`, e o Mestre diz no OOC (escolha do autor).
+    O DEV implementa (recado nº 3, §1). Ruído: a dante teve 0 combates estruturados em 284 turnos, a klein 9.
+  - **Narrar de memória depois do resumo do chat** (T000282, T000284): a cura é uma regra no perfil do bot do Grok, a parte
+    que sobrevive ao resumo: nenhuma cena sem `turn new`, `turn add` e `apply` na mesma resposta. O gatilho do DEMIURGUS
+    §3 ("não consegue citar o último menu") falha quando o Mestre acha que lembra. O DEV faz o recap com o turno do menu e, com prioridade baixa, o
+    `turn new --option N`. Recusado: dizer o número do último turno em todo turno (2 erros em 284).
+  - **Memória longa** (o "fechar" de 10–15 turnos, a M0006): o `recap` lê as 6 memórias abertas e 1500 caracteres do último
+    resumo, não a crônica; a crônica parada vem da importance omitida. O texto do aviso de sessão longa (DEV, 50 turnos)
+    diz o que fazer, e a M0006 se resolve na mesa.
+  - **Assinaturas** (l.20): 4 das 16 (Espada Larga de Reishi, Hirenkyaku, Qual Kreis, Blut Vene) e o Heilig Bogen novo.
+    9 das 16 nunca apareceram em 284 turnos, e o `cast` da herança nunca foi chamado.
+  - **DNA da dante** (saldo −15 B): o Heilig Bogen (T000277), o Blut Vene para a ficha, OOC em mensagem separada e um
+    ponteiro da 🎨 a menos.
+  - **Fechados sem código:** menu repetido (são as saídas da cena; decisão do autor); cena social sem fala (1 de 91);
+    turno que pula 6 h ou mais (22 casos, acerta 1; o `gm_conduct.md` §7 já para o composto em "cena de vínculo");
+    `cast` "sem assinatura"; nota de tutor sem retroativo (o engine garante); sino nas assinaturas (já no recado nº 2);
+    economia dos pedidos (o autor manteve a faixa e não refaz T000268–270); fios novos (critério à mesa: causa no disco,
+    agenda do mundo, nunca desejo com relógio); lore da Mila (AGENTS.md §4; o DEV faz o `knows --about`).
 
 - 2026-10-31 · Designer, recado nº 2 (a cena de poder é a que o Grok Bot mais refaz: dante T000018…T000277; no T000277 o
   `cast` não foi chamado e o som saiu "zumbido" contra o "assobio e estalo" de `gm/research/quincy_assinaturas.json`) ·

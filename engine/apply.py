@@ -24,11 +24,11 @@ from .sm_rules import check_rewards
 from .magic import check_casts
 from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid, knowledge_ids, knowledge_of, who_knows
 from .memory import shown_memories
-from .narration import unseen_rolls
+from .narration import _prose, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
-from .world import (bond_with_pc, compute_tick, contest_issue, deliver_rumor, forgotten_offstage, initiative_move, motive_refs,
+from .world import (bond_npcs, bond_with_pc, compute_tick, contest_issue, deliver_rumor, forgotten_offstage, initiative_move, motive_refs,
                     next_initiative_day, recovery_due, rested, review_line, rumor_reach, scheduled_tick, theme_carriers,
                     unrecorded_ties, wants_review)
 
@@ -244,21 +244,22 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     for w in [w for w in post.warnings if w["code"] == "AC_UNSOURCED" and w.get("where") in born]:
         # ficha nova nasce no teto derivado: a copiada de molde trazia a CA dele (achado do Grok Bot, dante_silverhawk T000021)
         post.error("AC_DERIVED", f"ficha nova: {w['message']}", w["where"])
+    fresh = rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing]
     if not post.ok:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
         post.errors += rep.errors
+        post.warnings = fresh  # o aviso de pé não se repete em cada recusa (achado do Grok Bot, dante: 10 linhas por turn add recusado)
         raise _fail(post)
     if not rep.ok:  # só a narração faltava
         c.discard()
         raise _fail(rep)
     if dry_run:
         c.discard()
-        return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[],
-                           warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
+        return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[], warnings=fresh)
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
-                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing])
+                       assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=fresh)
 
 
 def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
@@ -794,6 +795,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 rep.error("SCHEDULED_DUP_ID", f"{rel}: {', '.join(new)} já existe em scheduled; o agendado novo leva o id do "
                                               f"engine (turn add schedule …), não um escrito à mão")
             old = {s.get("id") for s in (before or {}).get("scheduled") or [] if isinstance(s, dict)}
+            past = [f"{s.get('id')} (day {s.get('day')})" for s in (after or {}).get("scheduled") or [] if isinstance(s, dict)
+                    and s.get("id") not in old and isinstance(s.get("day"), int) and s["day"] < c.today()]
+            if past:  # o day é absoluto: o 14 escrito à mão venceu no tick seguinte (achado do Grok Bot, dante T000116, SCH0018)
+                rep.error("SCHEDULED_PAST", f"{rel}: {', '.join(past)} antes de hoje ({c.today()}): o day é o dia absoluto; "
+                                            f"turn add schedule +N|<data> converte")
             for s in (after or {}).get("scheduled") or []:
                 problem = contest_issue(c, s["contest"], (s.get("event") or {}).get("actors"))                     if isinstance(s, dict) and s.get("contest") and s.get("id") not in old else None
                 if problem:
@@ -1894,13 +1900,24 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
         if key in upd:
             scene[key] = upd[key]
     cal, relabeled = c.universe.calendar(), False
-    if "time_label" not in upd and cal_mod.label_mismatch(cal, scene.get("time_label") or "", c.clock):
+    label = scene.get("time_label") or ""
+    moved = int((turn.get("time") or {}).get("advance_minutes", 0) or 0) > 0
+    if "time_label" not in upd and (cal_mod.label_mismatch(cal, label, c.clock) or moved and cal_mod.outside_period(cal, label, c.clock)):
         # o rótulo velho mentia ao recap e acendia o TIME_LABEL_CLOCK (achado do Grok Bot, dante T000179/T000187: 'pôr do sol'
-        # do dia 24 às 11:29 do dia 25): o engine o refaz pelo relógio; o rótulo que o GM grava continua valendo
+        # do dia 24 às 11:29 do dia 25): o engine o refaz pelo relógio; o rótulo que o GM grava continua valendo. Com o relógio
+        # andando, sem a folga de 1 h (achado do Grok Bot, dante T000284: 'manhã do dia 56' às 12:15)
         scene["time_label"] = f"{cal_mod.period_of(cal, c.clock)} do dia {c.clock['day']}"
         relabeled = True
+    # sem o GM gravar, a retomada lia a cena de 23 turnos atrás (achado do Grok Bot, dante T000261–T000284): a imagem é o último
+    # parágrafo narrado (sem fala), e a lembrança, o primeiro evento
+    if "last_image" not in upd and relevant and turn.get("narrative"):
+        paras = _prose(turn["narrative"])
+        told = [p for p in paras if not p.lstrip().startswith(("—", "–", '"', "“"))] or paras
+        if told:
+            scene["last_image"] = told[-1] if len(told[-1]) <= 300 else told[-1][:299] + "…"
     if "recent" not in upd and relevant:  # turno de mesa (retcon, config) não vira lembrança de cena
-        line = (turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
+        line = ((turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
+                or next((e.get("summary") for e in turn.get("events") or [] if e.get("summary")), None))
         if line:
             scene["recent"] = (scene.get("recent") or [])[-4:] + [line]
     menu = turn.get("menu")
@@ -2144,6 +2161,26 @@ def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
                            "(policies/narration.md §1-A)")
 
 
+def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
+    """Turno que anda 1+ dia processa todos os fluxos (gm/time_and_world.md, Time skip; decisão do autor, 2026-10-31; achado
+    do Grok Bot, dante T000239–T000242: dos 14 turnos de 1+ dia, todos sem trajetória e 12 sem finanças; klein nenhum)."""
+    per_day = int(c.universe.calendar()["minutes_per_day"])
+    days = int((turn.get("time") or {}).get("advance_minutes", 0) or 0) // per_day
+    if not days or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    touched = {(o.get("file"), str(o.get("path") or "")) for o in turn.get("state_changes") or []}
+    still = [n for n in sorted(bond_npcs(c)) if (c.load(f"agent_state/{n}.json", {}) or {}).get("trajectory")
+             and not any(f == f"agent_state/{n}.json" and p.startswith("trajectory") for f, p in touched)]
+    missing = [f"trajetória de {', '.join(still)}"] if still else []
+    if (f"entities/characters/{c.meta.get('player_character')}.json", "money.copper") not in touched:
+        missing.append("finanças do PC (renda − custo de vida, money.copper)")
+    if not turn.get("rumors") and not any(f == "world/fame.json" for f, _ in touched):
+        missing.append("fama e rumor")
+    if missing:
+        rep.warn("SKIP_FLOWS", f"o turno andou {days} dia(s) e não tocou: {'; '.join(missing)} — o skip processa todos os "
+                               f"fluxos (gm/time_and_world.md, Time skip); o que de fato não mudou, diga na prosa")
+
+
 MENU_TAG = re.compile(r"\[([^\]]+)\]")
 
 
@@ -2232,6 +2269,7 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     _check_skip_asked(c, turn, rep)
+    _check_skip_flows(c, turn, rep)
     # quem age ou vê em cena apareceu, com ou sem `set mentions` (achado do Grok Bot, dante T000113: a bênção de Aden não contou)
     acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])
              if c.exists(f"agent_state/{w}.json")]

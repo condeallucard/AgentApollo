@@ -281,5 +281,36 @@ class DeathSaveTest(CombatCase):
                                  op("rules", "set", PCF, "status", "dead")])
 
 
+class DeathRiskTest(CombatCase):
+    """☠️ quem avisa que há chance de morte é o Mestre, no combate (t330 do Grok Bot; recado nº 3 do Designer, decisão do
+    autor, 2026-10-31: linha do engine + OOC, uma vez por cruzamento do limiar)."""
+
+    def test_line_when_the_pc_falls_within_one_blow_and_only_once(self):
+        tid = self.propose(intent={"type": "combat.round"})
+        first = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))  # 1d8+2 = 3: PV 12 → 9
+        self.assertIn("☠️ pc_ana: PV 9; o golpe de npc_lobo chega a 10 (dano máx., dano do monstro)", first["line"])
+        again = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))  # 9 → 6: já estava abaixo
+        self.assertNotIn("☠️", again["line"])
+
+    def test_no_line_while_the_pv_is_above_the_biggest_blow(self):
+        sheet = self.c.root / PCF
+        sheet.write_text(sheet.read_text(encoding="utf-8").replace('"current": 12', '"current": 30', 1), encoding="utf-8")
+        tid = self.propose(intent={"type": "combat.round"})
+        res = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))
+        self.assertEqual(res["hp_after"], 27)
+        self.assertNotIn("☠️", res["line"])
+
+    def test_opening_names_the_even_fight_and_not_the_ally(self):
+        enc = {"id": "enc_0001", "active": True, "round": 1, "order": [], "log": [],
+               "participants": [{"id": PC, "side": "pc"}, {"id": "npc_lilia", "side": "pc"}, {"id": "npc_lobo", "side": "lobos"}]}
+        tid = self.propose(intent={"type": "combat.start"}, state_changes=[create("world", "world/encounter.json", enc)])
+        line = checks.run_initiative(self.reopen(), [PC, "npc_lilia", "npc_lobo"], turn=tid, rng=scripted(10))["line"]
+        self.assertIn("☠️ luta pela escala plena: pc_ana", line)
+        self.assertIn("npc_lobo", line.split("☠️")[1])
+        self.assertNotIn("npc_lilia", line.split("☠️")[1])  # aliada, não inimiga
+        alone = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo"], rng=scripted(10))["line"]
+        self.assertNotIn("☠️", alone)  # sem o PC na luta: nada
+
+
 if __name__ == "__main__":
     unittest.main()

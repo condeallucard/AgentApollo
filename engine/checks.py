@@ -744,6 +744,17 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
     lines.append("➡️ ordem: " + " → ".join(order))
     for actor in order:  # o que cada um tem na mão, para o Estilo não sumir da luta (achado do Dev: 4 ataques do Klein, 0 com Estilo)
         lines.append(f"🎴 {actor}: {_kit(c.universe, _who(c, actor, turn))}")
+    pc, sides = c.meta.get("player_character"), encounter_sides(c, turn)
+    if pc in actors and sides.get(pc):  # a escala que não deixa o PC vencer sem dado (recado nº 3 do Designer; SM §34)
+        mine = target_rank(c, _who(c, pc, turn), None, None)
+        even = []
+        for foe in [a for a in actors if sides.get(a) and sides[a] != sides[pc]]:
+            theirs = target_rank(c, _who(c, foe, turn), None, None)
+            if R.attack_scale(u, mine, theirs) in ("normal", "disadvantage", "auto_failure"):
+                even.append(f"{foe} ({theirs or '—'})")
+        if even:
+            lines.append(f"☠️ luta pela escala plena: {pc} ({mine or '—'}) vs {', '.join(even)}; morte possível, diga ao jogador no "
+                         f"OOC antes da decisão")
     return {"line": "\n".join(lines), "order": order, "rolls": results}
 
 
@@ -809,6 +820,100 @@ def _heritage_cost(c: Campaign, ch: dict, discipline: str, rank: str) -> tuple[i
     mult, src = heritage_cost_multiplier(c, ch) if heritage_power(ch, discipline) else (1.0, None)
     cost = max(1, math.ceil(base * mult))
     return cost, f"mana {base} (rules/ranks.json#mana_cost[{rank}])" + (f" × {mult} ({src})" if mult < 1 else "") + f" = {cost}"
+
+
+def _weapon_damage(u, combat: dict, weapon: str, mod: int, sdmg: int, rank: str | None, art: str, school, mech: dict,
+                   improvised: bool, discipline: str | None) -> tuple[list, int, bool, list[str]]:
+    """O dano da arma: dados, fixo (desarmado), narrativo, e a procedência. O attack rola; o ☠️ lê o máximo sem dado."""
+    prov: list[str] = []
+    fixed, narrative = 0, False
+    die = combat["weapon_damage"][weapon]
+    flat = mod + sdmg
+    # escola corpo a corpo (Deus-Norte: qualquer arma) trata o corpo como arma: o desarmado ganha o extra do rank
+    body = "d" not in die and (bool(mech.get("unarmed_as_weapon")) or bool(discipline))
+    extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) and not improvised else None
+    if "d" in die:
+        dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
+    elif extra and extra not in ("0", "narrative"):
+        via = "Herança" if discipline else f"escola {school}"
+        dmg_parts, extra = [(f"{extra}{int(die) + flat:+d}" if int(die) + flat else extra, f"dano {weapon} + extra {art} {rank} ({via})")], None
+    else:
+        dmg_parts = []
+        fixed = max(0, int(die) + flat)  # dano fixo, sem dado (desarmado)
+    if extra == "narrative":
+        narrative = True
+        prov.append(f"{art}={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
+    elif extra and extra != "0":
+        dmg_parts.append((extra, f"extra {art} {rank}"))
+    prov.append(f"dano {die} + mod {mod:+d}" + (f" + escola {school} {sdmg:+d}" if sdmg else "")
+                + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "")
+                + (f" + extra {rank} (corpo como arma)" if body and dmg_parts else "") + " (rules/combat.json)")
+    frac = float(mech.get("damage_dice_fraction", 0) or 0)
+    groups = [(int(n), int(z)) for e, _ in dmg_parts for n, z in re.findall(r"(\d+)d(\d+)", e)]
+    if frac and groups and int(sum(n for n, _ in groups) * frac):  # +dano que escala com o rank (estilo_bench D3c+25%)
+        k = int(sum(n for n, _ in groups) * frac)
+        dmg_parts.append((f"{k}d{max(groups)[1]}", f"escola {school}: +{frac:g} dos dados"))
+        prov.append(f"escola {school}: +{k}d{max(groups)[1]} ({frac:g} dos dados do golpe; rules/swordsmanship.json#schools)")
+    return dmg_parts, fixed, narrative, prov
+
+
+def max_blow(c: Campaign, ch: dict) -> tuple[int, str] | None:
+    """O maior dano de um golpe comum de ``ch``, sem crítico: monstro pela tabela, os outros pela melhor arma que carregam ou
+    desarmados (rules/combat.json). None = dano narrativo, a escala decide.
+    shortcut: sem arma conjurada por traço nem golpe da Herança; se o ☠️ falhar com eles, somar aqui."""
+    u, combat = c.universe, c.universe.rules("combat")
+    top = lambda expr: dice_mod.roll(expr, rng=lambda sides: sides)["total"]  # noqa: E731 — cada dado no máximo, sem log
+    monster = ch.get("monster")
+    if monster:
+        return top(monster.get("damage", combat["monster_by_rank"][monster["guild_rank"]]["damage"])), "dano do monstro"
+    carried = {i.get("weapon") for i in (ch.get("inventory") or {}).get("carried", []) or [] if isinstance(i, dict)}
+    best = None
+    for weapon in sorted(carried & set(combat["weapon_damage"]) - set(WEAPON_META) | {"desarmado"}):
+        base, touki = _effective_attr(u, ch, u.attribute("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
+        school, mech = _school(u, ch)
+        parts, fixed, narrative, _ = _weapon_damage(u, combat, weapon, R.modifier(u, base + touki), int(mech.get("damage", 0)),
+                                                    actor_rank(ch, "espada"), "espada", school, mech,
+                                                    weapon == "improvisada" and not mech.get("improvised_keeps_rank"), None)
+        if narrative:
+            return None
+        total = fixed + sum(max(0, top(e)) for e, _ in parts)
+        best = max(best or (total, weapon), (total, weapon))
+    return best
+
+
+def encounter_sides(c: Campaign, turn: str | None = None) -> dict[str, str]:
+    """Lado de cada participante: o encounter.json, ou o que o turno proposto cria (o combat.start abre e rola junto)."""
+    enc = c.load("world/encounter.json", {}) or {}
+    if turn:
+        from .apply import turn_rel
+
+        for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
+            if o.get("file") == "world/encounter.json" and isinstance(o.get("value"), dict) and o["value"].get("participants"):
+                enc = o["value"]
+    return {p.get("id"): p.get("side") for p in enc.get("participants") or [] if isinstance(p, dict) and p.get("id")}
+
+
+def _death_line(c: Campaign, turn: str | None, attacker: str, target: str, before: int, after: int) -> str | None:
+    """☠️ quando o PV do PC ou de alguém do lado dele cruza o maior golpe de um inimigo que ainda age (recado nº 3 do Designer,
+    decisão do autor, 2026-10-31; t330 do Grok Bot: quem avisa que há chance de morte é o Mestre). Uma vez por cruzamento."""
+    pc = c.meta.get("player_character")
+    sides = encounter_sides(c, turn)
+    if not after or (target != pc and not (sides.get(target) and sides.get(target) == sides.get(pc))):
+        return None
+    foes = [w for w, s in sides.items() if s != sides.get(target)] if sides.get(target) else [attacker]
+    blows = []
+    for foe in foes:
+        ch = _who(c, foe, turn)
+        if ch and ch.get("status", "alive") == "alive" and int(((ch.get("stats") or {}).get("hp") or {}).get("current", 1)) > 0:
+            blow = max_blow(c, ch)
+            if blow:
+                blows.append((blow[0], foe, blow[1]))
+    if not blows:
+        return None
+    y, foe, how = max(blows)
+    if not after <= y < before:
+        return None
+    return f"☠️ {target}: PV {after}; o golpe de {foe} chega a {y} (dano máx., {how}); diga ao jogador no OOC antes da decisão"
 
 
 def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = None, attr: str | None = None,
@@ -917,33 +1022,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
         if rank:
             prov.append(f"{art}={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
-        die = combat["weapon_damage"][weapon]
-        flat = mod + sdmg
-        # escola corpo a corpo (Deus-Norte: qualquer arma) trata o corpo como arma: o desarmado ganha o extra do rank
-        body = "d" not in die and (bool(mech.get("unarmed_as_weapon")) or bool(discipline))
-        extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) and not improvised else None
-        if "d" in die:
-            dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
-        elif extra and extra not in ("0", "narrative"):
-            via = "Herança" if discipline else f"escola {school}"
-            dmg_parts, extra = [(f"{extra}{int(die) + flat:+d}" if int(die) + flat else extra, f"dano {weapon} + extra {art} {rank} ({via})")], None
-        else:
-            dmg_parts = []
-            fixed = max(0, int(die) + flat)  # dano fixo, sem dado (desarmado)
-        if extra == "narrative":
-            narrative = True
-            prov.append(f"{art}={rank}: dano narrativo (rules/combat.json#sword_rank_extra_damage)")
-        elif extra and extra != "0":
-            dmg_parts.append((extra, f"extra {art} {rank}"))
-        prov.append(f"dano {die} + mod {mod:+d}" + (f" + escola {school} {sdmg:+d}" if sdmg else "")
-                    + (f" + {extra} ({rank})" if extra and extra not in ("0", "narrative") else "")
-                    + (f" + extra {rank} (corpo como arma)" if body and dmg_parts else "") + " (rules/combat.json)")
-        frac = float(mech.get("damage_dice_fraction", 0) or 0)
-        groups = [(int(n), int(z)) for e, _ in dmg_parts for n, z in re.findall(r"(\d+)d(\d+)", e)]
-        if frac and groups and int(sum(n for n, _ in groups) * frac):  # +dano que escala com o rank (estilo_bench D3c+25%)
-            k = int(sum(n for n, _ in groups) * frac)
-            dmg_parts.append((f"{k}d{max(groups)[1]}", f"escola {school}: +{frac:g} dos dados"))
-            prov.append(f"escola {school}: +{k}d{max(groups)[1]} ({frac:g} dos dados do golpe; rules/swordsmanship.json#schools)")
+        dmg_parts, fixed, narrative, more = _weapon_damage(u, combat, weapon, mod, sdmg, rank, art, school, mech, improvised,
+                                                           discipline)
+        prov += more
         if nonlethal and weapon not in BLUNT_WEAPONS:
             mode = _with_dis(mode)
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")
@@ -1087,6 +1168,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             lines.append(f"💥 {target}: PV {hp_now} → {hp_now + value}"
                          + ((" — nocauteado (não letal): 'estabilizado', acorda com 1 PV em 1d4 horas (rules/combat.json#nonlethal)" if nonlethal
                              else " — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)") if down else ""))
+            death = _death_line(c, turn, attacker, target, hp_now, hp_now + value)
+            if death:
+                lines.append(death)
             out["line"] = "\n".join(lines)
     return out
 
