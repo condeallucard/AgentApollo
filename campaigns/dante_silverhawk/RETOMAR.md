@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Macieiras do rio, manhã do dia 56: Mila respondeu o quanto é carinhosa por dentro e pôs o galho no peito de Dante; menu T000281 em aberto
-- **Escrito em:** 2026-10-31 04:27 UTC
+- **Próximo passo:** Macieiras do rio, meio-dia do dia 56: Mila disse a Dante a palavra do Norte (o que se guarda com o corpo); menu T000282 em aberto
+- **Escrito em:** 2026-10-31 04:43 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
