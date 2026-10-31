@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Esperar a ação do Daniel no menu do T000284 (Mila sem a cicatriz, macieiras do rio); fechar está atrasado
-- **Escrito em:** 2026-10-31 18:24 UTC
+- **Próximo passo:** Daniel escolhe no menu do T000286 (lacre do ancião, dia da partida, Bram, jantar, Aden); SCH0028 amanhã de manhã
+- **Escrito em:** 2026-10-31 23:36 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
