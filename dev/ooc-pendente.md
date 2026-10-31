@@ -134,6 +134,8 @@ O QUE ENTROU (assinatura do poder; nada muda na campanha até você querer):
   (rules/origins.json#origins.heritage.signature). Com ele preenchido, a narração do turn add que cita o nome exato do
   poder (ex.: "Jutsushiki Hanten: Aka") ganha a linha 🎨 <poder>: escala · cor · som, e o cast do poder também (com
   --power quando a disciplina tem mais de um, como a barreira). É lembrete para conferir antes do apply, não aviso.
+- O som da assinatura vai na ordem da cena, antes → impacto → depois (ex.: "zumbido cresce → estalo seco → eco curto");
+  corte mudo e sino só no poder grande, senão viram bordão (rules/origins.json#origins.heritage.signature.som).
   Preencha quando quiser, num turno meta.config: op set pc_klein 'abilities.heritage[name=<nome>].assinatura' '{…}'.
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um

@@ -340,7 +340,7 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `discipline: "heranca"` + `anchor: "<id de um traço da ficha>"`: o rank é o
   maior da ficha e o `cast --discipline heranca` cobra pela tabela
   (`origins.json#origins.heritage.anchor`). `assinatura` opcional =
-  `{escala, cor, som}`, cada um até `max_chars` de
+  `{escala, cor, som}` (som na ordem da cena), cada um até `max_chars` de
   `origins.json#origins.heritage.signature` (`HERITAGE_SCHEMA`): o
   `turn add` cuja narração cita o `name` exato de um poder de quem está em
   `scene.present` e o `cast` do poder conhecido (`--power`, ou o único da

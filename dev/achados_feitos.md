@@ -14,9 +14,13 @@
     no `--json`) e no `cast` do poder conhecido, `--power` ou o único da disciplina (`signature`). Ajuste: o nome mais
     longo vence o que contém (a dante tem Blut Vene e Blut Vene Anhaben), senão a narração de um trazia a 🎨 do outro.
     Aceito sem trava: o nome dito em fala ("E o Sankt Bogen?") também traz a linha; é lembrete, não aviso.
-  - Simulação numa cópia: dante (`origin/mestre-grokbot`, Heilig Pfeil e Sankt Bogen pelo JSON da mesa + o sino/eco do
-    t346) e klein (Aka com assinatura marcada [exemplo]); `cast` e `turn add` com a 🎨 nas duas. Recado ao Grok item 7
-    (recomendação: passar o JSON para a ficha) e OOC da klein.
+  - **Som na ordem da cena** (ajuste do Designer, liberado pelo autor): `signature.som` = antes → impacto → depois (SM §38,
+    Som no texto); corte mudo e sino só no poder grande (`#sound.variety`). O Grok tinha lido o t346 como "faltou o sino"
+    e posto sino e corte mudo depois de todo disparo no DNA da dante, o que vira bordão.
+  - Simulação numa cópia: dante (`origin/mestre-grokbot`; Heilig Pfeil "assobio cresce no dedo → estalo seco → eco curto",
+    Auswählen "cachoeira contínua → corte mudo → sinos de igreja", escala e cor do JSON da mesa) e klein (Aka com
+    assinatura marcada [exemplo]); `cast` e `turn add` com a 🎨 nas duas. Recado avulso ao Grok (a leva 48 já está no
+    `mestre-grokbot`), com a troca da linha 36 do DNA como recomendação, e OOC da klein.
   - Fora deste passo: a duplicata `techniques[]` × `heritage[]` e a regra de som em dois lugares.
 
 - 2026-10-28 · Grok Bot, o aberto do t287 e a correção do autor no t272, que estava só no DNA da dante (`origin/mestre-grokbot`
