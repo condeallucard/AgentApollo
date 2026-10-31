@@ -13,15 +13,15 @@
     "Acompanhar o filho ao Norte",
     "Ver o filho escolher a própria gente"
   ],
-  "mood": "atento, quieto",
+  "mood": "atento, contente em silêncio",
   "next_initiative": {
     "day": 162053
   },
   "last_decision": {
-    "turn": "T000277",
-    "decision": "Fica à esquerda do filho e olha Bram a noite toda",
+    "turn": "T000282",
+    "decision": "Inclina a cabeça para Mila e diz a Dante que ela disse inteira, pela primeira vez, e que escute",
     "uses_knowledge": [
-      "K2108"
+      "K2189"
     ]
   },
   "reflections": [
@@ -42,8 +42,8 @@
     }
   ],
   "trajectory": "pai que observa; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "last_appearance_turn": "T000281",
+  "last_appearance_turn": "T000282",
   "last_blessing_turn": "T000279",
-  "static_decisions": 2,
-  "wants_checked": 162054
+  "static_decisions": 0,
+  "wants_checked": 162055
 }

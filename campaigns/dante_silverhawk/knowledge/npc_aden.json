@@ -2494,6 +2494,64 @@
         "day": 162055,
         "turn": "T000281"
       }
+    },
+    {
+      "belief": "Na manhã do dia 56, debaixo das macieiras do rio de Vila Alva, Dante senta numa raiz com Mila; ela tira a espada do cinto, encosta no tronco e senta a meio palmo; ficam um tempo em silêncio; Mila diz que faz tempo que não senta sem contar ninguém; Dante pergunta qual era a palavra do Norte",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000413",
+      "confidence": "high",
+      "id": "K2191",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000282"
+      }
+    },
+    {
+      "belief": "Mila lembra a Dante as três vezes em que disse a palavra do Norte (primeiro banho, porta do quarto, a noite do dia 24) e a diz em voz alta; explica que não tem igual na língua de cá: no Norte se distingue o que se carrega do que se guarda, e a palavra é o que se guarda com o corpo, pondo o corpo na frente antes de pensar, e que não é de ninguém; a mãe dela falava assim quando Mila lavava o cabelo dela perto do fogo; ela nunca disse a ninguém, disse a Dante no primeiro banho e fingiu que não; por isso cuidar é guardar",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000414",
+      "confidence": "high",
+      "id": "K2195",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000282"
+      }
+    },
+    {
+      "belief": "Aden, de olhos fechados, inclina a cabeça para Mila e diz só a Dante: ela disse inteira, pela primeira vez, escute",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000415",
+      "confidence": "high",
+      "id": "K2198",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000282"
+      }
     }
   ]
 }

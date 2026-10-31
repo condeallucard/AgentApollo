@@ -25,21 +25,22 @@
     "Guiar o Rei ao Norte",
     "Ficar mais rápida na espada"
   ],
-  "mood": "vermelha, aberta, firme",
+  "mood": "aberta, úmida nos olhos, em paz",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000281",
-    "decision": "Responde com franqueza, dentro da couraça: é muito por dentro, guarda para quando é seguro; dá um passo mais perto que o de guarda, põe o galho no peito dele e se oferece a responder mais onde ninguém vê",
+    "turn": "T000282",
+    "decision": "Diz a palavra do Norte e o sentido dela a Dante: o que se guarda com o corpo; tira a espada do cinto num lugar aberto pela primeira vez e espera, sentada a meio palmo",
     "uses_knowledge": [
-      "K1413",
-      "K2182"
+      "K1368",
+      "K1374",
+      "K1413"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000281",
+  "last_appearance_turn": "T000282",
   "static_decisions": 0,
   "wants_checked": 162055
 }

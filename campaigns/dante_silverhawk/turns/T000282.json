@@ -1,0 +1,178 @@
+{
+  "turn": "T000282",
+  "session": "S0005",
+  "base_revision": 277,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 655
+  },
+  "player_input": "Opção 2 mas perguntar qual era a palavra do Norte",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Diz a palavra do Norte e o sentido dela a Dante: o que se guarda com o corpo; tira a espada do cinto num lugar aberto pela primeira vez e espera, sentada a meio palmo",
+      "uses_knowledge": [
+        "K1368",
+        "K1374",
+        "K1413"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aberta, úmida nos olhos, em paz",
+        "intentions": [
+          "Guiar o Rei ao Norte",
+          "Ficar mais rápida na espada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Inclina a cabeça para Mila e diz a Dante que ela disse inteira, pela primeira vez, e que escute",
+      "uses_knowledge": [
+        "K2189"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, contente em silêncio",
+        "intentions": [
+          "Acompanhar o filho ao Norte",
+          "Ver o filho escolher a própria gente"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 56, debaixo das macieiras do rio de Vila Alva, Dante senta numa raiz com Mila; ela tira a espada do cinto, encosta no tronco e senta a meio palmo; ficam um tempo em silêncio; Mila diz que faz tempo que não senta sem contar ninguém; Dante pergunta qual era a palavra do Norte",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Mila lembra a Dante as três vezes em que disse a palavra do Norte (primeiro banho, porta do quarto, a noite do dia 24) e a diz em voz alta; explica que não tem igual na língua de cá: no Norte se distingue o que se carrega do que se guarda, e a palavra é o que se guarda com o corpo, pondo o corpo na frente antes de pensar, e que não é de ninguém; a mãe dela falava assim quando Mila lavava o cabelo dela perto do fogo; ela nunca disse a ninguém, disse a Dante no primeiro banho e fingiu que não; por isso cuidar é guardar",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, de olhos fechados, inclina a cabeça para Mila e diz só a Dante: ela disse inteira, pela primeira vez, escute",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_vila_alva"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Meio-dia do dia 56, sentados numa raiz debaixo das macieiras do rio em Vila Alva: Mila disse a Dante a palavra do Norte (o que se guarda com o corpo) e o sentido dela; a espada dela está encostada no tronco; espera a meio palmo dele"
+  },
+  "menu": {
+    "options": [
+      "Dizer a palavra de volta para ela, do jeito que ouviu",
+      "Pegar a mão dela, parada no joelho, e ficar mais um tempo assim",
+      "Perguntar da mãe dela e do acampamento do Norte",
+      "Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon",
+      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não responde ao passo que ela deu. Olha a macieira mais velha, a raiz alta onde Aden está sentado, o chão branco de pétala entre as raízes, e escolhe a raiz do lado, a que faz um banco baixo virado para o rio. Senta. O casaco branco abre na terra, o galho dela continua preso entre os dois botões de prata.\n\nMila fica de pé um momento. Olha a fileira, a curva do rio, o trigo lá em cima. Depois desafivela a espada curta do cinto, coisa que ela só faz de porta fechada, e a encosta no tronco, do lado dela, ao alcance da mão. Senta na mesma raiz. Não colada: um palmo de casca velha entre os dois. As botas na pétala, os cotovelos nos joelhos, as mãos soltas.\n\nFicam assim. O rio passa. Uma abelha entra numa flor bem em cima da cabeça dele, sai, entra na do lado. Lá na estrada, uma carroça de pedra range descendo para Vila Alva, longe, e o barulho chega pequeno, de outro lugar. O sol vai subindo e a sombra das macieiras encurta, e eles vão chegando para dentro dela sem falar, ela primeiro, ele depois, até o palmo de casca virar meio.\n\nMila solta o ar comprido. Os ombros descem mais um dedo. A mão direita, que passa o dia inteiro no pomo, fica parada no joelho sem procurar nada.\n\n— Faz tempo que eu não sento sem contar ninguém — diz ela, para o rio.\n\nDante deixa a frase ficar. Depois vira o rosto para ela.\n\n— Qual era a palavra do Norte?\n\nMila não se assusta. Ela já sabia que ele ia perguntar; dá para ver na boca, que não fecha de surpresa, só aperta. Olha as próprias mãos.\n\n— O senhor ouviu três vezes — diz. — No primeiro banho, quando o cabelo do senhor caiu pela borda da tina até o chão. Na porta do quarto, quando o senhor disse que eu gosto de cuidar e eu disse que cuidar é guardar. E naquela noite, no escuro.\n\n— Três.\n\n— Três. — Um canto da boca sobe e desce. — Eu contei também.\n\nFica quieta. Uma pétala cai no joelho dela e ela não tira.\n\nEntão diz a palavra.\n\nBaixo, de lado, sem olhar para ele. Duas sílabas do Norte, ásperas na boca no começo, como tudo que ela fala na língua dela, e macias no fim, num jeito que Dante nunca ouviu Mila usar para nada: nem para o cavalo, nem para a espada, nem para xingar. É a mesma. Ele a reconhece pelo fim, pelo jeito que a voz dela cai.\n\n— Não tem igual aqui — diz ela. — Já procurei. Aqui é \"querido\", e não é isso. É \"meu\", e não é isso também.\n\nEsfrega o polegar no outro, devagar, como fez com a marca da libré no adro.\n\n— Lá no Norte, no acampamento, a gente fala de duas coisas. Do que é seu, que você carrega, e do que você guarda. O que você carrega, se cair, você pega de novo ou compra outro. O que você guarda… — para, procura — …é o que você põe o corpo na frente. Sem pensar. Antes de pensar.\n\nOlha para ele, enfim. Os olhos cinza de pedra molhada estão firmes e úmidos na borda, as duas coisas juntas.\n\n— A palavra é isso, meu senhor. É o que a gente guarda com o corpo e que não é de ninguém, nem da gente. A minha mãe falava assim quando eu lavava o cabelo dela, à noite, perto do fogo. Eu não falava para ninguém. — Engole. — Falei para o senhor no primeiro banho e fingi que não. Depois não consegui mais fingir.\n\nO vermelho sobe outra vez, mas devagar agora, sem pressa, como água esquentando.\n\n— Por isso cuidar é guardar. É a mesma coisa, na minha língua.\n\nDebaixo da macieira mais velha, Aden inclina a cabeça um pouco, de olhos fechados, para o lado dela. A manga vazia escorrega do joelho, a pétala que estava parada na dobra cai, e ele deixa cair.\n\n*Ela disse inteira. Pela primeira vez. Escute.*\n\nMila não ouve nada disso. Só espera, sentada a meio palmo, a mão parada no joelho, a espada fora do cinto, encostada na árvore, num lugar sem porta nenhuma, pela primeira vez em todos os dias em que Dante a conhece.\n\nO sol bate quase a pino nas flores. Lá em cima, na estrada dos campos, ninguém. Até a curva, ninguém.\n\n**O que Dante faz?**\n1. Dizer a palavra de volta para ela, do jeito que ouviu\n2. Pegar a mão dela, parada no joelho, e ficar mais um tempo assim\n3. Perguntar da mãe dela e do acampamento do Norte\n4. Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon\n5. Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162055,
+    "to_day": 162055,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — O ancião mais velho (npc_anciao_velho), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: descobre o que não viu: E000287 «Na primeira hora do dia 39 da primavera, na Câmara da Coroa em Ars, o juiz pergunta ao herdeiro o qu…» (motivo: E000287); grave como ele soube — se contraria o que ele quer, o próximo: avança o próprio plano: Que a casa guarde o que ganhou em Wishiru e em Ars (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 278,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 700,
+    "label": "K450 Primavera 56, 11:40"
+  },
+  "assigned": {
+    "events": [
+      "E000413",
+      "E000414",
+      "E000415"
+    ],
+    "knowledge": [
+      "K2191",
+      "K2192",
+      "K2193",
+      "K2194",
+      "K2195",
+      "K2196",
+      "K2197",
+      "K2198"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-31T04:43:08+00:00",
+  "seal": "91664deaa63c84446d8d3134c80b41d128e9dd0a9b2a7c9e537f49cf2e92c7d0"
+}
