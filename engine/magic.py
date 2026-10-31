@@ -84,6 +84,28 @@ def heritage_power(ch: dict, discipline: str) -> dict | None:
     return None
 
 
+def signature_line(c: Campaign, p: dict) -> str | None:
+    """🎨 escala · cor · som do poder herdado com assinatura (rules/origins.json#origins.heritage.signature): o detalhe
+    num arquivo à parte é o passo que o GM pula na hora do golpe (recado nº 2 do Designer, 2026-10-31)."""
+    sig = p.get("assinatura")
+    if not isinstance(sig, dict):
+        return None
+    return f"🎨 {p.get('name')}: " + " · ".join(str(sig.get(k)) for k in c.universe.rules("origins")["origins"]["heritage"]["signature"]["fields"])
+
+
+def named_signatures(c: Campaign, text: str, present: list) -> list[str]:
+    """As 🎨 dos poderes de quem está em cena que o texto cita pelo nome exato da ficha, na ordem do texto; o nome mais
+    longo vence o que ele contém (a Blut Vene Anhaben não traz a da Blut Vene)."""
+    powers = [p for cid in present for p in ((c.character(cid) or {}).get("abilities") or {}).get("heritage") or []
+              if isinstance(p, dict) and p.get("name") and isinstance(p.get("assinatura"), dict)]
+    hits, rest = [], text or ""
+    for p in sorted(powers, key=lambda p: -len(p["name"])):
+        if p["name"] in rest:
+            hits.append((text.find(p["name"]), signature_line(c, p)))
+            rest = rest.replace(p["name"], "\0")
+    return [line for _, line in sorted(hits)]
+
+
 def _release_power(ch: dict, caster: str, discipline: str, name: str | None) -> dict:
     """Poder herdado que se libera: o estágio é do poder (SM XI-5). Com estágios diferentes na disciplina, --power diz
     qual (achado do Grok Bot, dante_silverhawk item 6: valia o estágio do primeiro)."""

@@ -4,7 +4,10 @@
 > Anotar aqui não é editar regra (isso só em modo de desenvolvimento): é
 > não deixar o achado morrer com a conversa (lição L-17 do narutorpg).
 > Formato: data · campanha/turno · o que aconteceu · o que se esperava ·
-> arquivo suspeito.
+> arquivo suspeito. Todo achado leva a etiqueta de quem o resolve (decisão do
+> autor, 2026-10-31): **[DEV]** (engine, regra, teste: o Dev) ou **[Design]**
+> (condução e narração do Mestre: o Designer responde). Vale também em
+> `dev/achados_grokbot.md`.
 >
 > **Aqui só ficam achados abertos.** Achado novo entra no **fim** da lista.
 > O Dev, ao resolver um, tira daqui e põe no topo de `dev/achados_feitos.md`

@@ -171,6 +171,7 @@ def cmd_turn_add(args) -> int:
     text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo (achado do Grok Bot, dante T000107)
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
+    text += res["signatures"]
     if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
         text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")
         text += res["npcs_entering"]
@@ -296,6 +297,10 @@ def cmd_cast(args) -> int:
                                          ("obra", None if heals else ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
                                          ("cura", heal.get(args.escala) if heals else None)) if d]
         lines.append(f"📐 efeito pedido {args.escala}: " + " · ".join(what) + " (narrar nesse tamanho)")
+    used = [p for p in ((c.character(args.caster) or {}).get("abilities") or {}).get("heritage") or []
+            if isinstance(p, dict) and p.get("discipline") == args.discipline and args.power in (None, p.get("name"))]
+    res["signature"] = magic.signature_line(c, used[0]) if len(used) == 1 else None  # só a do poder conhecido
+    lines += [res["signature"]] if res["signature"] else []
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
     return _out(args, True, res, "\n".join(lines), warnings=warns)
 
@@ -318,7 +323,7 @@ def cmd_attack(args) -> int:
 
 def cmd_train(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn)
+    res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn, tutor=args.tutor)
     return _out(args, True, res, res["line"])
 
 
@@ -604,7 +609,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
-    sp.add_argument("--power", help="qual poder herdado se libera, quando a disciplina tem poderes em estágios diferentes")
+    sp.add_argument("--power", help="qual poder herdado se usa: o que se libera, quando a disciplina tem poderes em estágios "
+                                    "diferentes, e o da 🎨 (assinatura)")
     sp.add_argument("--metodo", help="Física Aplicada do Reencarnado: o princípio físico declarado (+1 rank efetivo, 1×/cena; SM 5-A)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
 
@@ -646,6 +652,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--art", required=True, help="espada ou disciplina de rules/magic.json#disciplines")
     sp.add_argument("--weeks", type=int, required=True)
     sp.add_argument("--turn", required=True, help="turno proposto: anexa as rolagens e o set de training.<arte>.clock")
+    sp.add_argument("--tutor", help="quem ensina nessas semanas (rank maior na arte): folga ×2 (rules/progression.json#multipliers.tutor)")
 
     sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30); --season fecha a estação")
     sp.add_argument("campaign")

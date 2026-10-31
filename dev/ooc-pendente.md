@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 48
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 49 e a assinatura do poder
 
 > O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em nove levas (40 a 48). Leia antes do próximo turno:
+OOC: o Dev mudou o engine em dez levas (40 a 49) e acrescentou a assinatura do poder. Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - NPC_WANTS_UNCHECKED (leva 48, a que mais vai aparecer): NPC com objetivo ou intenção só decide se o que ele quer foi
@@ -128,6 +128,21 @@ CAMINHO ATÉ A REGRA (leva 48, auditoria docs/research/caminho_do_gm.md; nada mu
 - Recusa: todo ❌ que um doc explica vem com 📚 <doc>. Leia o 📚 antes de abrir código.
 - Memória: python3 -m engine find klein_caelwyn <nome ou id> no lugar de grep em turns/ e events/.
 - O validate avisa POINTER_BROKEN se o DNA da mesa aponta regra que não existe.
+
+TREINO (leva 49, decisão do autor): treinar com tutor de rank maior na arte dobra a folga do relógio: engine train
+klein_caelwyn --actor <id> --art <arte> --weeks N --turn T… --tutor <quem ensina> (sem rank acima, TUTOR_RANK). O
+autodidata rende assim sem tutor, e o reencarnado ganhou ×1,5 dos 10 anos em diante: o Klein treina ×3 sozinho, e o
+⚙️ do train mostra cada fator. Quando o Klein ensinar alguém, a semana do aluno vai com --tutor pc_klein. Turno world.*
+sem nenhum pedaço agora recusa (TURN_EMPTY); tick sem nada a gravar é time advance.
+
+O QUE ENTROU (assinatura do poder; nada muda na campanha até você querer):
+- Campo opcional abilities.heritage[].assinatura = {escala, cor, som}, cada um até 60 caracteres
+  (rules/origins.json#origins.heritage.signature). Com ele preenchido, a narração do turn add que cita o nome exato do
+  poder (ex.: "Jutsushiki Hanten: Aka") ganha a linha 🎨 <poder>: escala · cor · som, e o cast do poder também (com
+  --power quando a disciplina tem mais de um, como a barreira). É lembrete para conferir antes do apply, não aviso.
+  Preencha quando quiser, num turno meta.config: op set pc_klein 'abilities.heritage[name=<nome>].assinatura' '{…}'.
+- O som da assinatura vai na ordem da cena, antes → impacto → depois (ex.: "zumbido cresce → estalo seco → eco curto");
+  corte mudo e sino só no poder grande, senão viram bordão (rules/origins.json#origins.heritage.signature.som).
 
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.

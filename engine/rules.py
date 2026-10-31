@@ -306,28 +306,34 @@ def training_mod(u: Universe, ch: dict, art: str) -> tuple[int, str]:
     return modifier(u, value) + rb, f"{attr} {value} → {modifier(u, value):+d} · {art}={rank or '—'} → {rb:+d}"
 
 
-def training_yield(u: Universe, ch: dict, from_day: int, weeks: int) -> tuple[list[int], list[str]]:
+def training_yield(u: Universe, ch: dict, from_day: int, weeks: int, tutor: bool = False) -> tuple[list[float], list[str]]:
     """Fator da folga positiva em cada semana a partir de ``from_day`` (rules/progression.json#multipliers, clock_factor):
-    vale quando a origem, o traço e a fase da vida naquela semana batem com a ficha; fatores que valem se multiplicam."""
+    vale quando a origem, o traço, a fase da vida naquela semana e o tutor (ou a ficha autodidata) batem; fatores que valem
+    se multiplicam."""
     prog = u.rules("progression")
     prof = ch.get("profile") or {}
-    traits = {t.get("id") for t in (ch.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
-    factors, notes = [1] * weeks, []
+    own = [t for t in (ch.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)]
+    traits = {t.get("id") for t in own}
+    taught = tutor or any(trait_mechanics(u, t).get("self_taught") for t in own)
+    factors, notes = [1.0] * weeks, []
     for key, m in (prog.get("multipliers") or {}).items():
         if not isinstance(m, dict) or not m.get("clock_factor"):
             continue
-        if ("origin" in m and m["origin"] != prof.get("origin")) or ("trait" in m and m["trait"] not in traits):
+        if ("origin" in m and m["origin"] != prof.get("origin")) or ("trait" in m and m["trait"] not in traits) \
+                or (m.get("tutor") and not taught):
             continue
         hits = [True] * weeks
         if m.get("phase"):
             if not prof.get("birth"):
                 raise EngineError("TRAINING_AGE", f"{ch.get('id')}: {key} depende da idade, e a ficha não tem profile.birth")
-            lo, hi = prog["life_phases"][m["phase"]]["ages"]
-            hits = [lo <= age_years(u.calendar(), prof["birth"], from_day + 7 * w) < (hi if hi is not None else math.inf)
-                    for w in range(weeks)]
+            spans = [prog["life_phases"][p]["ages"] for p in (m["phase"] if isinstance(m["phase"], list) else [m["phase"]])]
+            ages = [age_years(u.calendar(), prof["birth"], from_day + 7 * w) for w in range(weeks)]
+            hits = [any(lo <= a < (hi if hi is not None else math.inf) for lo, hi in spans) for a in ages]
         if any(hits):
-            notes.append(f"folga ×{m['clock_factor']} ({key}{'' if all(hits) else f', {sum(hits)} de {weeks} semanas'})")
-        factors = [f * int(m["clock_factor"]) if h else f for f, h in zip(factors, hits)]
+            why = f"{key}{'' if not m.get('tutor') or tutor else ', autodidata'}"
+            notes.append(f"folga ×{m['clock_factor']:g} ({why}{'' if all(hits) else f', {sum(hits)} de {weeks} semanas'})"
+                         .replace(".", ","))
+        factors = [f * float(m["clock_factor"]) if h else f for f, h in zip(factors, hits)]
     return factors, notes
 
 
@@ -343,14 +349,14 @@ def training_weeks_due(u: Universe, ch: dict) -> list[tuple[str, int, int]]:
     return out
 
 
-def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[int] | None = None) -> dict:
+def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[float] | None = None) -> dict:
     """Relógio depois das semanas roladas: a folga soma (só a positiva leva o fator de #multipliers; falha desconta,
     piso 0) e o marco fecha no limiar."""
     tc = u.rules("progression")["training_clock"]
     prog, marcos, pend = (int((clock or {}).get(k, 0)) for k in ("progress", "marcos", "pendentes"))
     for i, d in enumerate(dice):
         gain = d + mod - int(tc["dc"])
-        prog = max(0, prog + (gain * factors[i] if factors and gain > 0 else gain))
+        prog = max(0, prog + (int(gain * factors[i]) if factors and gain > 0 else gain))  # fator ×1,5: a fração cai
         if prog >= int(tc["threshold_base"]) * (marcos + 1) ** int(tc["threshold_power"]):
             prog, marcos, pend = 0, marcos + 1, pend + 1
     return {"progress": prog, "marcos": marcos, "pendentes": pend}

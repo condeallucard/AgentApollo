@@ -460,10 +460,15 @@ def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict |
         for label, key in (("PV", "hp"), ("mana", "mana")):
             b, a = [(x.get("stats") or {}).get(key) or {} for x in (ch, after)]
             nums = [isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) for p in (b, a)]
-            if not all(nums) or a["current"] >= a["max"]:
+            if not all(nums):
                 continue
-            low.append(f"{label} {b['current']}/{b['max']}" if b["current"] < b["max"] else
-                       f"{label} {a['current']}/{a['max']} (gasto neste turno: recupera se foi antes do descanso)")
+            # o emprestado não volta no descanso (origins.json#origins.heritage.lent_power; achado do Grok, dante T000269)
+            cap_b, cap_a = [p["max"] - sum(r.get("amount") or 0 for r in p.get("reserved") or [] if isinstance(r, dict)
+                                           and isinstance(r.get("amount"), int)) for p in (b, a)]
+            if a["current"] >= cap_a:
+                continue
+            low.append(f"{label} {b['current']}/{cap_b}" if b["current"] < cap_b else
+                       f"{label} {a['current']}/{cap_a} (gasto neste turno: recupera se foi antes do descanso)")
         if low:
             out.append(f"Recuperação em {span}: {cid} {', '.join(low)} — aplicar pelo repouso do período "
                        f"(rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)")

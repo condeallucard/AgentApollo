@@ -1091,7 +1091,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     return out
 
 
-def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None = None,
+def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None = None, tutor: str | None = None,
               rng: Callable[[int], int] | None = None) -> dict:
     """Relógio de treino (rules/progression.json#training_clock): um d20 por semana, a folga enche o relógio.
 
@@ -1111,6 +1111,15 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
+    if tutor:  # tutor ensina o rank que já tem (rules/progression.json#multipliers.tutor, #tutor.tutor_rank)
+        t = _who(c, tutor, turn)
+        if t is None:
+            raise EngineError("REF", f"tutor inexistente: {tutor}")
+        rank_in = [((x.get("abilities") or {}).get("sword") or {}).get("rank") if art == "espada"
+                   else ((x.get("abilities") or {}).get("disciplines") or {}).get(art) for x in (t, ch)]
+        if u.rank_index(rank_in[0]) <= u.rank_index(rank_in[1]):
+            raise EngineError("TUTOR_RANK", f"{tutor} não tem {art} acima de {rank_in[1] or 'nenhum rank'} de {actor} — "
+                                            f"tutor ensina o rank que já tem")
     file, path = f"entities/characters/{actor}.json", f"training.{art}.clock"
     doc = ch
     for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
@@ -1125,12 +1134,14 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     # as semanas começam hoje, depois das já roladas nesta arte neste turno; o dia vai no registro e o apply refaz o fator
     done = sum(len(r.get("dice") or []) for r in c.load(turn_rel(c, turn), {}).get("rolls", []) or []
                if r.get("actor") == actor and (r.get("training") or {}).get("art") == art)
-    factors, ynotes = R.training_yield(u, ch, c.today() + 7 * done, int(weeks))
+    factors, ynotes = R.training_yield(u, ch, c.today() + 7 * done, int(weeks), tutor=bool(tutor))
     records, dice = [], []
     for left in range(int(weeks), 0, -100):  # dice.roll aceita até 100 dados por expressão
         rec = _engine_roll(c, f"{min(left, 100)}d20", f"treino:{art}", turn, actor, rng)
         rec.pop("_natural")
         rec["training"] = {"art": art, "dc": dc, "weekly_mod": mod, "from_day": c.today() + 7 * (done + len(dice))}
+        if tutor:
+            rec["training"]["tutor"] = tutor
         records.append(rec)
         dice += rec["dice"]
     new = R.training_advance(u, clock, dice, mod, factors)

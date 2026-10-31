@@ -410,6 +410,12 @@ class GrokT27T38Test(SandboxCase):
         self.assert_refused("TURN_EMPTY", resolution="", narrative="")
         self.play(resolution="Ana espera; nada muda")  # resolução sozinha vale (meta sem mudança de estado)
 
+    def test_world_turn_without_any_piece_is_refused(self):
+        """Achado do Grok Bot (dante_silverhawk T000241–T000242): turno world.tick com o lote recusado selou vazio; o
+        `world.*` ficava de fora do TURN_EMPTY. O tick sem nada a gravar é `time advance`, que sempre avança o relógio."""
+        self.assert_refused("TURN_EMPTY", intent={"type": "world.tick"}, resolution="", narrative="")
+        self.play(intent={"type": "world.tick"}, resolution="o rumor da Câmara chega a Ars")
+
     def test_config_merges_deep(self):
         """JSON Merge Patch (RFC 7396): objeto mescla, null apaga, lista troca. Antes o `set config '{"background":
         {"domain_skills": …}}'` trocava o background inteiro (BACKGROUND_REQUIRED)."""

@@ -22,7 +22,7 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - régua 📏 do `turn new`: a prosa narra no piso dela (casual pelo atributo efetivo, a sério pelo rank da arte)
    - 📐 do `check`/`attack`: o sucesso entrega a faixa da folga (raspando, limpo, com sobra, escala), nem mais nem
      menos; feito casual (sem dado) narra pelas imagens ✨ da ficha (`gm/dice_and_oracle.md`)
-   - treino de semanas: `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T…`;
+   - treino de semanas: `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T… [--tutor <id>]`;
      o marco pendente vira o que o jogador escolher (+1 atributo, `reason: treino:<arte>`, ou técnica com
      `source: "treino:<arte>"`) e `inc training.<arte>.clock.pendentes -1` no mesmo turno
    - feitiço (`rules/magic.json#speaking`): o jogador diz forma, potência e velocidade (SM §14); leia o tamanho do
