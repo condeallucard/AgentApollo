@@ -22,23 +22,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Preparar a viagem ao Norte",
-    "Pôr o telhado na Guilda de Vila Alva"
+    "Que a viagem ao Norte saia no dia que o senhor marcar"
   ],
-  "mood": "divertido, responsável",
+  "mood": "eficiente, contente com as contas fechadas",
   "next_initiative": {
-    "day": 162050
+    "day": 162059
   },
   "last_decision": {
-    "turn": "T000276",
-    "decision": "Conta o que a viagem pede: cavalos para cinco, mantas, ração",
+    "turn": "T000286",
+    "decision": "Interrompe o treino ao anoitecer para dizer que a viagem ao Norte está pronta à espera do dia e entregar a cópia lacrada do ancião",
     "uses_knowledge": [
-      "K2101"
+      "K2147",
+      "K2210"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000276",
+  "last_appearance_turn": "T000286",
   "static_decisions": 0,
-  "wants_checked": 162054
+  "wants_checked": 162055
 }

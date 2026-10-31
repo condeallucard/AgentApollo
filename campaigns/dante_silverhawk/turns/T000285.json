@@ -1,0 +1,131 @@
+{
+  "turn": "T000285",
+  "session": "S0005",
+  "base_revision": 280,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 735
+  },
+  "player_input": "Recado nº 4 do Designer: assinaturas, Heilig Bogen, M0006 e lore da Mila (meta)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Espada Larga de Reishi].assinatura",
+      "value": {
+        "escala": "lâmina larga do tamanho de um homem (a flecha gigante)",
+        "cor": "azul-branco, luz de lua em gelo",
+        "som": "zumbido agudo na mão → estrondo grave no golpe → eco curto"
+      },
+      "reason": "DNA l.35–36; T000277 (a flecha gigante vira a espada); recado nº 4 do Designer"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Hirenkyaku].assinatura",
+      "value": {
+        "escala": "um passo: some num risco de luz e reaparece adiante",
+        "cor": "azul-claro sob os pés",
+        "som": "zumbido agudo sob os pés → estalo de ar → silêncio"
+      },
+      "reason": "DNA l.36 (zumbido agudo = Hirenkyaku); recado nº 4 do Designer"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Qual Kreis].assinatura",
+      "value": {
+        "escala": "pilares em círculo no alvo; flechas de todos os lados",
+        "cor": "azul elétrico, como relâmpago",
+        "som": "crepitar de raio → rajada em cascata → entulho caindo"
+      },
+      "reason": "canon da ficha (TYBW ep. 373); DNA l.36; recado nº 4 do Designer"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Blut Vene].assinatura",
+      "value": {
+        "escala": "a pele inteira; invisível em repouso",
+        "cor": "veias azuis só no ponto do impacto",
+        "som": "silêncio → baque surdo na pele → silêncio"
+      },
+      "reason": "sai do DNA l.35 para a ficha; recado nº 4 do Designer"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Mila contou a Dante, debaixo das macieiras do rio no dia 56, a palavra do Norte: no Norte se distingue o que se carrega do que se guarda, e a palavra é o que se guarda com o corpo, pondo o corpo na frente antes de pensar; a mãe dela falava assim quando Mila lavava o cabelo dela à noite perto do fogo, no acampamento do Norte; Mila nunca a disse a ninguém antes de Dante",
+      "about": [
+        "npc_mila",
+        "pc_dante"
+      ],
+      "tags": [
+        "mila",
+        "norte",
+        "palavra"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0006"
+    ],
+    "amend": [
+      {
+        "id": "M0006",
+        "note": "Cumprida: Edric nomeou Dante herdeiro diante do castelão dos Eurus na manhã do dia 19 (F0092, T000142); fechada no recado nº 4 do Designer"
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 281,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 735,
+    "label": "K450 Primavera 56, 12:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0125"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-31T23:34:29+00:00",
+  "seal": "367d7fb2cd8891b4f5a8e610a0a7ee46e2d5661f74696a4d8d22fda94ea3cab9"
+}

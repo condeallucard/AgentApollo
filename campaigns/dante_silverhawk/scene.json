@@ -1,31 +1,35 @@
 {
-  "location": "loc_vila_alva",
-  "time_label": "manhã do dia 56",
+  "location": "loc_solar_silverhawk",
+  "time_label": "anoitecer do dia 56",
   "present": [
     "pc_dante",
+    "npc_bram",
+    "npc_ilse",
+    "npc_hugo",
     "npc_mila",
+    "npc_otto",
     "npc_aden"
   ],
-  "situation": "Meio-dia do dia 56, debaixo das macieiras do rio em Vila Alva: Dante apagou com a cura a cicatriz da sobrancelha de Mila; ela agradeceu e encostou a testa no ombro dele, a espada no colo",
+  "situation": "Anoitecer do dia 56, atrás das pedras grandes além do muro do fundo do Solar: o treino da Terra Quincy parou com Otto, que disse que a viagem ao Norte está pronta à espera do dia e entregou a Dante a cópia lacrada do ancião",
   "recent": [
-    "Dante diz a Halvar que a estrada é feudo da Coroa desde Ars, oferece teto, mesa e o próprio prédio da Guilda em Vila Alva, e se registra aventureiro",
     "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
     "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro",
     "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele",
-    "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46"
+    "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46",
+    "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar"
   ],
-  "last_image": "A porta do Solar aberta para a estrada do Sul, uma vela na janela de Isolde",
+  "last_image": "O lacre é frio na mão de Dante. Atrás dele, Bram já abriu a mão de novo e está tentando outra vez, no escuro, sem pedir licença.",
   "pending_menu": {
     "options": [
-      "Dizer: \"— Você é bonita, Mila. Agora ninguém mais vai dizer que não.\"",
-      "Ficar mais um tempo assim com ela, debaixo das macieiras, sem dizer nada",
-      "Perguntar da mãe dela e do acampamento do Norte",
-      "Voltar com ela a Vila Alva para o almoço e abrir o livro das contas com Leon",
-      "Voltar ao Solar e treinar com os Quincy enquanto Otto prepara a viagem"
+      "Quebrar o lacre e ler a cópia do ancião ali mesmo, à luz do lampião de Otto",
+      "Dizer a Otto: \"— Partimos depois que a Mila voltar da costureira, amanhã.\"",
+      "Mandar os outros jantar e ficar mais uma hora com Bram, até a haste dele não apagar",
+      "Subir ao Solar para o jantar com Edric e contar que a viagem está pronta",
+      "Dispensar todos e ficar sozinho com Aden atrás das pedras"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000284"
+    "served_turn": "T000286"
   },
   "pending_question": null,
-  "updated_turn": "T000284"
+  "updated_turn": "T000286"
 }

@@ -459,7 +459,12 @@
         "discipline": "heranca",
         "stage": "inicial",
         "effect": "barreira sempre ligada; para golpe até Rei sem custo, acima paga a mana do rank do golpe",
-        "anchor": "blut_vene"
+        "anchor": "blut_vene",
+        "assinatura": {
+          "escala": "a pele inteira; invisível em repouso",
+          "cor": "veias azuis só no ponto do impacto",
+          "som": "silêncio → baque surdo na pele → silêncio"
+        }
       },
       {
         "name": "Blut Arterie",
@@ -533,7 +538,12 @@
         "discipline": "heranca",
         "stage": "inicial",
         "effect": "espada conjurada da mana, sem arma física",
-        "anchor": "coleta_mana_pura"
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "lâmina larga do tamanho de um homem (a flecha gigante)",
+          "cor": "azul-branco, luz de lua em gelo",
+          "som": "zumbido agudo na mão → estrondo grave no golpe → eco curto"
+        }
       },
       {
         "name": "Qual Kreis",
@@ -542,7 +552,12 @@
         "effect": "ofensivo: constructos de mana pura estalam como relâmpago em volta do alvo, viram grandes arcos e disparam flechas grandes de todos os lados; flecha aparada ou que erra passa a força a pedra e entulho, que soterram o alvo. Não é muro nem barricada; sem canto no cânone (não é Kirchenlied)",
         "aliases": [],
         "canon": "Bleach TYBW anime ep. 373 (Qual Kreis, 'Círculo do Tormento', Yhwach): pilares de Reishi crepitando como relâmpago em volta do alvo viram Heilig Bogen grandes que disparam Heilig Pfeil grandes de todos os lados; as flechas podem ser interceptadas, ou batem em objetos e soterram o alvo em entulho",
-        "anchor": "coleta_mana_pura"
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "pilares em círculo no alvo; flechas de todos os lados",
+          "cor": "azul elétrico, como relâmpago",
+          "som": "crepitar de raio → rajada em cascata → entulho caindo"
+        }
       },
       {
         "name": "Solidificação",
@@ -580,7 +595,12 @@
         "mechanics": {
           "speed_band": 2
         },
-        "anchor": "coleta_mana_pura"
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "um passo: some num risco de luz e reaparece adiante",
+          "cor": "azul-claro sob os pés",
+          "som": "zumbido agudo sob os pés → estalo de ar → silêncio"
+        }
       },
       {
         "name": "Seele Schneider",
@@ -624,7 +644,7 @@
       "routine_day": 162054
     },
     "terra": {
-      "hours": 146.75,
+      "hours": 151.75,
       "target_rank": "imperial",
       "tutor": null,
       "clock": {
@@ -634,7 +654,7 @@
         "hours_at": 135
       },
       "routine": 3,
-      "routine_day": 162054
+      "routine_day": 162055
     },
     "vento": {
       "hours": 136.0,
@@ -713,7 +733,7 @@
   "money": {
     "copper": 2908
   },
-  "location": "loc_vila_alva",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],

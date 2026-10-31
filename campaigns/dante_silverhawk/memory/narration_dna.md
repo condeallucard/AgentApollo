@@ -22,7 +22,7 @@
 
 ## Linhas de mecânica e menu
 - Sem rolagem nem mudança mecânica, sem linha. Cada 🎲/⚙️/🔮/🤝/✨/📣 em `code span`, num parágrafo próprio; depois do último parágrafo, só o menu. ⚙️ diz o número e a regra, nunca o motivo de NPC nem o plano do mestre (nada de prever quando o arco fecha). Rolagens repetidas (vários oráculos ou duelos) viram uma linha que resume e um parágrafo que mostra.
-- Menu na voz do PC, que seguem ou fecham o que já está na mesa; nenhuma isca de side quest; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto e a linha 📍.
+- Menu na voz do PC, que seguem ou fecham o que já está na mesa; nenhuma isca de side quest; opção de fala leva a fala exata. No máximo 2 etiquetas ([Perícia · ATR] com resistência real, [Aden], [Antecedente: Yhwach]). Depois, OOC curto em mensagem separada, e a linha 📍.
 - Cabeçalho: uma linha em itálico, lugar · data · período (*Solar Silverhawk, Vila Alva · primavera de K450, dia 1 · anoitecer*); repete só quando lugar ou período mudam. 📅 leve numa segunda linha só quando mudou ou vence.
 
 ## Aden (patrono, 'presente')
@@ -31,10 +31,10 @@
 - Voz vinda do lugar onde ele está, em três batidas, em itálico. Olhos do Pai: uma verdade curta por cena; não vê o futuro, nunca mente. Abençoa sem pedido de tempos em tempos, no meio da cena, nunca no fecho.
 
 ## Poder Quincy na cena
-- Nome dito ao pé da letra quando dispara ("SANKT BOGEN!", *Blut Vene* sussurrado); fora disso, sem nome de técnica. Dante não carrega arma: a espada de mana nasce na mão; o Pfeil, no dedo, sem arco. Blut Vene nunca é desligado como preço ou opção.
-- Azul-branco (luz de lua em gelo), geométrico (cruz, pentáculo, anel) sobre fogo, sombra e céu; o poder tomado entra no azul com a cor do dono; preto só no Schatten; vermelho só nos olhos do Todo-Poderoso. Blut Vene é invisível em repouso; no impacto, veias azuis.
-- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Som na ordem da cena, antes → impacto → depois (SM "Som no texto"; t346). Corte mudo e sino só no poder grande; no comum, o eco curto (origins.json#origins.heritage.sound.variety). Por poder: a linha 🎨 do `turn add`/`cast` (ficha); detalhe em `gm/research/quincy_assinaturas.json`.
-- Magia comum (Cura etc.): o rank é o teto; nome e canto ditos em cena são livres e não vão para a ficha.
+- Nome dito ao pé da letra quando dispara ("SANKT BOGEN!", *Blut Vene* sussurrado); fora disso, sem nome de técnica. Dante não carrega arma: a espada de mana é a flecha gigante, na mão; o Pfeil sai do dedo ou do Heilig Bogen, o arco dele (não o Sankt Bogen; T000277). Blut Vene nunca é desligado como preço ou opção.
+- Azul-branco (luz de lua em gelo), geométrico (cruz, pentáculo, anel) sobre fogo, sombra e céu; o poder tomado entra no azul com a cor do dono; preto só no Schatten; vermelho só nos olhos do Todo-Poderoso.
+- Som que todos na área ouvem, um degrau abaixo em treino: silêncio (contido) → zumbido agudo (reishi, Hirenkyaku) → estalo e estrondo grave (Pfeil, espada, construto) → tilintar vítreo e zumbido contínuo (Kirchenlied, Sankt Zwinger, Auswählen). Som na ordem da cena, antes → impacto → depois (SM "Som no texto"; t346). Corte mudo e sino só no poder grande; no comum, o eco curto (origins.json#origins.heritage.sound.variety). Detalhe por poder: `gm/research/quincy_assinaturas.json`.
+- Magia comum (Cura etc.): o rank é o teto e não vai para a ficha. Canto pleno aparece em cena com os versos do canto e o nome da magia dito no fim (modelo T000014, "…Kirchenlied: Extra Healing"); nunca resumir como "as palavras antigas" (erro do T000284; t358).
 - Igreja de Milis: fio lento e de borda, nunca pressão de cena.
 - Quem aceita servir ao Rei recebe o sangue na mesma cena: pergunta da lealdade, corte, gota, linha de reserva (modelo T000200); nunca cortar no sim (t317).
 - Poder, treino incluído, só isolado e para gente leal: a rotina é longe da vista, atrás de árvore ou pedra (modelo T000238); ninguém de fora vê a espada (t313).

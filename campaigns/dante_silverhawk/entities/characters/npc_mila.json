@@ -107,7 +107,7 @@
       "routine_day": 162054
     },
     "terra": {
-      "hours": 2,
+      "hours": 7,
       "target_rank": "iniciante",
       "tutor": "pc_dante"
     }
@@ -157,7 +157,7 @@
   "money": {
     "copper": 2600
   },
-  "location": "loc_vila_alva",
+  "location": "loc_solar_silverhawk",
   "conditions": [],
   "injuries": [],
   "titles": [],

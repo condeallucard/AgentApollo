@@ -26,21 +26,20 @@
     "Guiar o Rei ao Norte",
     "Ficar mais rápida na espada"
   ],
-  "mood": "leve, sem a marca, vermelha",
+  "mood": "leve, vermelha, sem a marca",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000284",
-    "decision": "Consente que Dante apague a cicatriz: guarda a noite no peito, deixa a marca ir; agradece",
+    "turn": "T000286",
+    "decision": "Recebe o elogio vermelha, responde que pelas costas também acabou e vai com Dante treinar no Solar",
     "uses_knowledge": [
-      "K2209",
-      "K0003"
+      "K2217"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000284",
+  "last_appearance_turn": "T000286",
   "static_decisions": 0,
   "wants_checked": 162055
 }

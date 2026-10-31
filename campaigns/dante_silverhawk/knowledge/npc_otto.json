@@ -2989,6 +2989,26 @@
         "day": 162055,
         "turn": "T000283"
       }
+    },
+    {
+      "belief": "Ao anoitecer do dia 56, Otto chega com um lampião ao treino atrás das pedras e para Dante: cavalos para cinco, mantas de lã e ração seca estão prontos, saindo da bolsa de Dante, à espera do dia que ele marcar; entrega a cópia lacrada que o ancião mais velho fez da linha da carta de Edric sobre a Câmara da Coroa em Ars, para a bagagem do herdeiro",
+      "about": [
+        "npc_otto",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000425",
+      "confidence": "high",
+      "id": "K2232",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000286"
+      }
     }
   ]
 }

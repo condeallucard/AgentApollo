@@ -11,14 +11,14 @@
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000277",
-    "decision": "Larga o arco de caça e tenta a flecha de reishi até quase formar a haste",
+    "turn": "T000286",
+    "decision": "Treina a tarde inteira sem parar; chega a segurar a haste inteira por um instante",
     "uses_knowledge": [
-      "K2104"
+      "K2163"
     ]
   },
   "reflections": [],
-  "wants_checked": 162054,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000277"
+  "wants_checked": 162055,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000286"
 }

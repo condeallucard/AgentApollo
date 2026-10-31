@@ -8542,6 +8542,82 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_vila_alva",
+      "importance": 3,
+      "id": "E000423",
+      "turn": "T000286",
+      "day": 162055,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Na tarde do dia 56, atrás das pedras grandes além do muro do fundo do Solar, longe das janelas, Dante treina a Terra Quincy com Bram, Ilse, Hugo e Mila até o anoitecer, fazendo a forma ao lado deles: Heilig Pfeil do dedo, Heilig Bogen e a espada de reishi; Bram chega a segurar a haste inteira por um instante antes de apagar; Ilse, Hugo e Mila ainda só acendem o ponto na ponta do dedo",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4,
+      "id": "E000424",
+      "turn": "T000286",
+      "day": 162055,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao anoitecer do dia 56, Otto chega com um lampião ao treino atrás das pedras e para Dante: cavalos para cinco, mantas de lã e ração seca estão prontos, saindo da bolsa de Dante, à espera do dia que ele marcar; entrega a cópia lacrada que o ancião mais velho fez da linha da carta de Edric sobre a Câmara da Coroa em Ars, para a bagagem do herdeiro",
+      "witnesses": [
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_mila",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_otto",
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5,
+      "id": "E000425",
+      "turn": "T000286",
+      "day": 162055,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

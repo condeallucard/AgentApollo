@@ -288,6 +288,49 @@
         "day": 162054,
         "turn": "T000277"
       }
+    },
+    {
+      "belief": "Na tarde do dia 56, atrás das pedras grandes além do muro do fundo do Solar, longe das janelas, Dante treina a Terra Quincy com Bram, Ilse, Hugo e Mila até o anoitecer, fazendo a forma ao lado deles: Heilig Pfeil do dedo, Heilig Bogen e a espada de reishi; Bram chega a segurar a haste inteira por um instante antes de apagar; Ilse, Hugo e Mila ainda só acendem o ponto na ponta do dedo",
+      "about": [
+        "pc_dante",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000424",
+      "confidence": "high",
+      "id": "K2224",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000286"
+      }
+    },
+    {
+      "belief": "Ao anoitecer do dia 56, Otto chega com um lampião ao treino atrás das pedras e para Dante: cavalos para cinco, mantas de lã e ração seca estão prontos, saindo da bolsa de Dante, à espera do dia que ele marcar; entrega a cópia lacrada que o ancião mais velho fez da linha da carta de Edric sobre a Câmara da Coroa em Ars, para a bagagem do herdeiro",
+      "about": [
+        "npc_otto",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000425",
+      "confidence": "high",
+      "id": "K2228",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000286"
+      }
     }
   ]
 }

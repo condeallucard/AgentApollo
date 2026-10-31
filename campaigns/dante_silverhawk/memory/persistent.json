@@ -95,7 +95,7 @@
       "kind": "promise",
       "text": "Pacto do gabinete na mesa: Edric nomeia Dante herdeiro em Wishiru e conta a Greta antes do pôr do sol do dia 2, com os termos dele (reino só na sala, exército só pelo suserano, Hugo sem humilhação, mensageiro intocado); a mão estendida espera a resposta",
       "importance": 9,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "npc_edric",
         "pc_dante",
@@ -107,7 +107,13 @@
         "E000026"
       ],
       "created_turn": "T000013",
-      "resolved_turn": null
+      "resolved_turn": "T000285",
+      "notes": [
+        {
+          "turn": "T000285",
+          "note": "Cumprida: Edric nomeou Dante herdeiro diante do castelão dos Eurus na manhã do dia 19 (F0092, T000142); fechada no recado nº 4 do Designer"
+        }
+      ]
     },
     {
       "id": "M0007",

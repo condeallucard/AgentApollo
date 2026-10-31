@@ -2150,6 +2150,26 @@
         "day": 162054,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0125",
+      "statement": "Mila contou a Dante, debaixo das macieiras do rio no dia 56, a palavra do Norte: no Norte se distingue o que se carrega do que se guarda, e a palavra é o que se guarda com o corpo, pondo o corpo na frente antes de pensar; a mãe dela falava assim quando Mila lavava o cabelo dela à noite perto do fogo, no acampamento do Norte; Mila nunca a disse a ninguém antes de Dante",
+      "about": [
+        "npc_mila",
+        "pc_dante"
+      ],
+      "tags": [
+        "mila",
+        "norte",
+        "palavra"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000285",
+        "day": 162055,
+        "by": "event"
+      }
     }
   ]
 }
