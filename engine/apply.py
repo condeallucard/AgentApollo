@@ -112,7 +112,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if intent.get("actor") and not c.entity_exists(intent["actor"]):
         rep.error("REF", f"ator inexistente: {intent['actor']}")
     if relevant and not any(turn.get(k) for k in CONTENT) and not (turn.get("time") or {}).get("advance_minutes") \
-            and not any((turn.get("memory") or {}).values()) and not (intent.get("type") or "").startswith("world."):
+            and not any((turn.get("memory") or {}).values()):
         rep.error("TURN_EMPTY", "turno sem nenhum pedaço, resolução nem narração: quase sempre o lote do `turn add` foi recusado "
                                 "(confira a saída dele); monte de novo ou descarte (`turn discard`)")
     # a resposta ao jogador vive no turno: sem ela a auditoria (🎲, menu, agência) não roda, e o turno de lote recusado passava só
@@ -901,7 +901,8 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             if r["training"].get("weekly_mod") != mod:
                 rep.error("TRAINING_CLOCK", f"{rel}: rolagem de treino em {art} com modificador {r['training'].get('weekly_mod')} ≠ {mod} da ficha")
             dice = r.get("dice") or []
-            factors = R.training_yield(u, before, int(r["training"].get("from_day", c.today())), len(dice))[0]
+            factors = R.training_yield(u, before, int(r["training"].get("from_day", c.today())), len(dice),
+                                       tutor=bool(r["training"].get("tutor")))[0]
             clock = R.training_advance(u, clock, dice, mod, factors)
         expected = {"progress": int(clock.get("progress", 0)), "marcos": int(clock.get("marcos", 0)),
                     "pendentes": int(clock.get("pendentes", 0)) - spent.get(art, 0)}

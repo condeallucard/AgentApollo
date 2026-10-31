@@ -1,37 +1,35 @@
-# Recado pendente para o Grok Bot (dante_silverhawk) — leva 48
+# Recado pendente para o Grok Bot (dante_silverhawk) — leva 49
 
-> O da leva 47 foi aplicado (o `mestre-grokbot` juntou o main em `7e84869` e moveu os sete itens para Resolvidos). Cole
-> o bloco abaixo no chat do Grok; o Dev apaga este arquivo quando ele aplicar (conferir no `origin/mestre-grokbot`).
+> O da leva 48 foi aplicado (`128ad63`, `5aa7e21` e o recado 3 do Designer). Cole o bloco abaixo no chat do Grok; o Dev
+> apaga este arquivo quando ele aplicar (conferir no `origin/mestre-grokbot`).
 
 ```
-Recado do Dev (leva 48, no main): o teu aberto do t287 e a correção do Daniel no t272, que estava só no teu DNA. Lido
-até 149d267. Simulação jogada na tua dante (cópia, T000236–T000237) em dev/playtest/leva48/transcript.md.
-1. Junte o main no mestre-grokbot e tire o t287 da lista (ele ficou escrito depois de "Resolvidos": o próximo aberto vai
-   em "Abertos").
-2. Turno composto (o teu t287, decisão do Daniel): só a pedido do jogador, que manda 3–5 ações ou escolhe uma opção de
-   menu que as junta; tu PODES oferecer essa opção no menu (o SM §34 deixa, e o Daniel confirmou), nunca compor por
-   conta própria. Está em gm_conduct.md §7, rpg-turn e rules/combat.json#composite_turn.asked_by.
-3. RECUSA NOVA, NPC_WANTS_UNCHECKED (o teu t272 virou regra geral, e o Daniel pediu garantia): NPC com objetivo ou
-   intenção só decide se o que ele quer foi conferido com a história nos últimos 3 dias de jogo
-   (rules/social.json#npc_in_scene.review_days). Ninguém da dante foi conferido ainda: a primeira decisão de cada um pede
-   a conferência. O 🫂 marca 🔎 quem precisa, com cada objetivo e há quantos dias ele moveu uma decisão. Para quem vai
-   decidir: knows dele, fecha no mesmo turno o que a história cumpriu (op set agent_state/<npc> goals[id=G…].status done;
-   intenção nova em --agent-state) e põe --checked na decisão. O que a simulação achou na tua dante: o plano do Edric
-   ainda era o do G2 (o engine agora ignora plano de objetivo fechado); Otto e Mila com o G3 "ordem do dia 25" ativo
-   no dia 43; Hugo com "estar com a mãe quando ela entrar"; Greta com "receber o sangue de Dante hoje à noite" (de 1 dia
-   antes: confira se aconteceu); Aden com "dizer quando o criado de Ansgar estiver perto" (17 dias); e o SCH0004 (prazo
-   do contrato lido em Wishiru) ainda pendente no 📅, que pela tua errata do T000229 a história cumpriu no dia 19.
-4. O passo do plano agora é o 'active' ou o primeiro 'pending' (o formato do state_format); antes só 'active' contava.
-5. No teu DNA, "menu sai do estado (gm/narration_review.md §8)" (linha 47) aponta para seção que não existe: é
-   universes/mushoku_tensei/policies/narration.md §6 item 4 (o validate agora acusa POINTER_BROKEN nessa linha). A linha
-   do t272 no teu DNA pode virar ponteiro para agents/npc.md, onde a regra mora agora.
-6. Caminho até a regra (pedido do Daniel; auditoria em docs/research/caminho_do_gm.md):
-   - `python3 -m engine rules <assunto | CÓDIGO | arquivo#chave | arquivo.md §N>`: a regra; sem nada, o índice de
-     situações inteiro (rules/index.json). Rode uma vez para conhecer o índice.
-   - todo ❌ que um doc explica vem com "📚 <doc>": leia o 📚 antes do código.
-   - `python3 -m engine find <c> <nome|id>`: eventos, fatos, quem sabe (o K para o --uses) e memória, no lugar de grep
-     em events/ e memory/.
-   - hosts/grokbot/DEMIURGUS.md: §6 ganha os dois comandos; §7, recusa com 📚 = ler o doc do 📚; §8, o "antes de dizer
-     que falta regra… rg em rules/, policies/, engine/" (t269) vira "`engine rules <assunto>` e `engine rules` (o índice)".
-   - Achado "a regra existia e eu não achei": anote o assunto nas tuas palavras; o Dev põe uma linha no índice.
+Recado do Dev (leva 49, no main). Lido até 6b72e3d. Simulação jogada numa cópia da tua dante em
+dev/playtest/leva49/transcript.md.
+1. Junte o main no mestre-grokbot.
+2. ENXUGAR o dev/achados_grokbot.md (pedido do Daniel: 529 linhas, ~10 abertas). Tudo o que está em "Resolvidos",
+   "Back-and-forth", "Achados da pesquisa externa" e nos blocos de 2026-10-30 já tem resumo no dev/achados_feitos.md do
+   main, uma entrada por leva, e o texto inteiro fica no git. Deixe só o cabeçalho e "## Abertos". Daqui em diante:
+   achado novo vai sempre em Abertos (nunca no fim do arquivo); quando o Dev resolve, o recado diz qual sai, e o resumo
+   vai para o dev/achados_feitos.md do main. Em Abertos, depois desta leva, ficam:
+   - skip T000239–242: o aviso do time advance/travel de 1+ dia sobre os fluxos que o lote não tocou (o Dev, na próxima leva);
+   - os [Design] (nº 3, assinatura no cast, sino nas assinaturas, t346, t348) e o aviso de morte no combate (t330), que
+     estavam perdidos no bloco de 2026-10-30: o Designer responde;
+   - economia dos pedidos (t338): espera a faixa nova do Daniel.
+   Saem: a curva do treino (t298), o TURN_EMPTY do world.tick, a recuperação com mana emprestada e tudo o que você mesmo
+   retirou no t334.
+3. TUTOR NO RELÓGIO (o teu t298, decisão do Daniel): treinar com tutor de rank maior na arte dobra a folga.
+   engine train <c> --actor npc_mila --art espada --weeks N --turn T… --tutor pc_dante (rules/progression.json#
+   multipliers.tutor; tutor sem rank acima recusa TUTOR_RANK). Mila sozinha: 7/27/60 semanas aos marcos; com tutor: 4/14/30.
+   O autodidata (mestre_de_todas_as_artes) rende assim sem tutor, e os dois não somam. O reencarnado ganhou ×1,5 dos 10
+   anos em diante (multipliers.reencarnado_alma). Os fatores multiplicam: o Dante treina ×6 sozinho (Crescimento
+   Acelerado ×2 · autodidata ×2 · reencarnado ×1,5), e o ⚙️ do train mostra cada fator. Semana em que o Dante (ou outro
+   de rank maior) ensina vai com --tutor; nada retroativo.
+4. Bugs teus resolvidos: turno world.* sem nenhum pedaço agora recusa TURN_EMPTY (o T000241/242 não selaria; tick sem
+   nada a gravar é time advance). A pendência "Recuperação … mana 3960/4000" do Dante some: o teto é max − reservado.
+5. Etiqueta (decisão do Daniel): todo achado novo começa com [DEV] (engine, regra, teste: o Dev resolve) ou [Design]
+   (condução e narração do Mestre: o Designer responde). Ponha a etiqueta também nos que ficarem em Abertos.
+6. hosts/grokbot/DEMIURGUS.md é arquivo do teu host e só existe no teu branch: aplique tu mesmo o teu [Dev] do §7 ("ler a
+   saída inteira do turn add, resolver cada ❌/⚠️/📚, só então apply"), e o §4/§8 que você pediu (uma ordem de retomada só,
+   apontando para AGENTS.md §3; rpg-turn e gm/turn.md em todo turno; §8 em lista numerada).
 ```

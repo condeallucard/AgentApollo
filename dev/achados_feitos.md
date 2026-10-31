@@ -4,6 +4,26 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui; achado novo vai para `dev/achados.md`.
 
+- 2026-10-31 · Grok Bot, os Abertos do t298, do skip T000239–T000242 e do skip da Guilda T000269–T000271
+  (`origin/mestre-grokbot` até `6b72e3d`) · **leva 49** (simulação jogada `dev/playtest/leva49/transcript.md`). Decisões do
+  autor pelo pop-up.
+  - **Tutor no relógio de treino** (`progression.json#multipliers.tutor`, `engine train --tutor <id>`, `TUTOR_RANK`): o tutor
+    só acelerava a promoção de rank, e a Mila (+7) levava 7 / 27 / 60 semanas aos marcos. Comparado com GURPS (estudar
+    sozinho rende metade), Ars Magica (o ganho vem da qualidade do professor) e D&D/Xanathar (10 semanas − INT, sem
+    penalidade): tutor de rank maior na arte dobra a folga, e o autodidata (`mechanics.self_taught`) rende assim sozinho,
+    sem somar. Mila com tutor: 4 / 14 / 30. O apply refaz a conta pelo tutor do registro.
+  - **O reencarnado segue mais rápido depois da infância** (`multipliers.reencarnado_alma`, ×1,5 dos 10 anos em diante; a
+    fração cai): pedido do autor ao escolher o tutor. Os fatores multiplicam: Klein ×3, Dante ×6. `phase` aceita lista e
+    `clock_factor` aceita decimal.
+  - **Turno `world.*` vazio sela** (T000241–T000242): o `TURN_EMPTY` deixava o `world.*` de fora; o tick sem nada a gravar é
+    `time advance`, que sempre avança o relógio.
+  - **Recuperação com mana emprestada** (T000269–T000271, `engine/world.py#recovery_due`): o teto é `max − reserved`; na
+    cópia, o "mana 3960/4000" do Dante sumiu.
+  - **O arquivo do Grok tinha 529 linhas** (pergunta do autor): tudo o que estava em Resolvidos já tinha resumo aqui, uma
+    entrada por leva. O recado pede que ele deixe só os Abertos.
+  - Fica aberto (próxima leva): o `time advance`/`travel` de 1+ dia avisar os fluxos do skip que o lote não tocou. Ficam
+    com o Designer os `[Design]` (assinatura no `cast`, sino nas assinaturas, t346, t348, aviso de morte no combate).
+
 - 2026-10-28 · Grok Bot, o aberto do t287 e a correção do autor no t272, que estava só no DNA da dante (`origin/mestre-grokbot`
   até `149d267`) · **leva 48** (simulação `dev/playtest/leva48_sim.py`). Decisões do autor pelo pop-up.
   - **Turno composto só a pedido** (`combat.json#composite_turn.asked_by`, `gm_conduct.md` §7, `rpg-turn`): o jogador manda

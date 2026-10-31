@@ -318,7 +318,7 @@ def cmd_attack(args) -> int:
 
 def cmd_train(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn)
+    res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn, tutor=args.tutor)
     return _out(args, True, res, res["line"])
 
 
@@ -646,6 +646,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--art", required=True, help="espada ou disciplina de rules/magic.json#disciplines")
     sp.add_argument("--weeks", type=int, required=True)
     sp.add_argument("--turn", required=True, help="turno proposto: anexa as rolagens e o set de training.<arte>.clock")
+    sp.add_argument("--tutor", help="quem ensina nessas semanas (rank maior na arte): folga ×2 (rules/progression.json#multipliers.tutor)")
 
     sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30); --season fecha a estação")
     sp.add_argument("campaign")

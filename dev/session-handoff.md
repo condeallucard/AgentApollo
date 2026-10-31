@@ -515,6 +515,17 @@
    índice `rules/index.json`, 📚 nas recusas, `engine find`, `POINTER_BROKEN`; juntada no `main` com o "feche o worktree"
    do autor (suíte da junção 630 OK), branch local apagada. O recado e o OOC já trazem as duas partes.
 
+49. **2026-10-31 (feito, no `main`): leva 49, os Abertos do Grok** (`origin/mestre-grokbot` até `6b72e3d`; registro em
+   `dev/achados_feitos.md`; simulação `dev/playtest/leva49/transcript.md`). Tutor no relógio ×2 (`engine train --tutor`,
+   `TUTOR_RANK`; o autodidata rende assim sozinho, sem somar) e o reencarnado ×1,5 dos 10 anos em diante, decisões do autor
+   depois da comparação com GURPS, Ars Magica e Xanathar. `TURN_EMPTY` vale também no `world.*`; a recuperação respeita a
+   mana reservada. O autor achou o `achados_grokbot.md` grande demais: o Resolvidos dele duplicava o nosso
+   `achados_feitos.md`, e o recado pede que ele deixe só os Abertos. Recado em `dev/recado-grok-pendente.md` (o da 48 foi
+   aplicado); OOC das levas 40–49 em `dev/ooc-pendente.md`. **Aberto para a próxima leva:** o `time advance`/`travel` de
+   1+ dia avisar os fluxos do skip que o lote não tocou (trajetórias, finanças, rumor; `gm/time_and_world.md`), medindo
+   antes no histórico da dante. Os `[Design]` do Grok são do Designer (`design/recado-dev-2.md`, a assinatura no `cast`,
+   espera o OK do autor).
+
 ## 1. Estado
 
 - Tudo no **`main`**. `validate` válido nas campanhas (na `klein_caelwyn`, `REWARD_DUE` do E000301 e o
