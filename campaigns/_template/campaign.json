@@ -21,8 +21,7 @@
     "knowledge": 1,
     "fact": 1,
     "rumor": 1,
-    "memory": 1,
-    "schedule": 1
+    "memory": 1
   },
   "last_checkpoint": null
 }

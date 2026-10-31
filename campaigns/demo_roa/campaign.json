@@ -42,8 +42,7 @@
     "knowledge": 12,
     "fact": 2,
     "rumor": 1,
-    "memory": 3,
-    "schedule": 1
+    "memory": 3
   },
   "last_checkpoint": null
 }
