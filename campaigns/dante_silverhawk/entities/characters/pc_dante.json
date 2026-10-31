@@ -439,7 +439,12 @@
         "stage": "inicial",
         "effect": "retoma à força o que ele deu e o que corre do sangue dele: os alvos primários são os impuros, mestiços e descendentes (Gemischt e Linhagem herdada); depois pode escalar aos demais portadores (fragmento, Letra). A coluna de luz não precisa acertar (quem foge perde mesmo assim) e nenhuma barreira a detém. Régua entre os alvos: abaixo de Avançado morre (a luz arranca a carne ou a prata fica no coração); de Avançado para cima sobrevive esgotado (mana 0, esgotamento_severo) e perde a Linhagem e a Letra; jovem e Santo ou acima fica com parte (perde a Letra, mantém a Linhagem); velho morre sempre. O que toma, ele guarda ou repassa a quem escolhe (Schutzstaffel primeiro, um receptor por alvo tomado), que se ergue mais forte: a Letra do receptor sobe um estágio até o Dante começar a próxima redistribuição. Revive o portador cujo corpo ou restos estejam na área, sem prazo: o fragmento volta a ele e a reserva de mana volta ao Dante; corpo destruído ou perdido não volta. Fortalece o próprio Dante: restaura a mana e tira de si condição ou corte de poder posto por inimigo; libera as reservas dos tomados; as Letras tomadas viram dele (Grimório da Alma, no rank dele); cresce pela força de quem tomou: Avançado = marco menor, Santo = médio, Rei ou acima = maior (progression.json#milestones), vários de uma vez somam por degrau. Declara a natureza (colunas de luz, sinos): uso visto vira fama. Canto completo = canto pleno (sobrecarga ×3 sem a mana extra), com a janela de interrupção do canto; sem canto também funciona. Canto: «Ergam o brasão de prata, o prado cinzento, o caminho circular escondido na luz, o globo ocular de ágata, a língua dourada, a taça do crânio, o caixão dos inimigos de Aden. O que se ergue é o teu coração.» O juramento de não tomar dos seus sem consentimento é do personagem (profile.wound), não limite da regra",
         "anchor": "distribuicao_da_alma",
-        "canon": "Bleach cap. 537 p. 7–8 (toma dos impuros e faz o poder deles ser dele); cap. 603 p. 12–17 e cap. 604 p. 1–10 (redistribui, revive e fortalece o Schutzstaffel; barreira não detém); cap. 603 p. 17 e cap. 630 p. 14 (fugir da luz não salva); cap. 565 p. 15 e cap. 607 p. 2–3 (fortalece e restaura Yhwach); KO #689 (jovens e fortes ficam com parte); cap. 604 (velhos morrem); ep. 391 (canto, colunas e sinos); ep. 412 (sem canto); ep. 413 (toma o Schrift). Alvos, régua, ganho por degrau, reviver sem prazo com o corpo na área, subida até a próxima redistribuição e troca do canto (Adnyeus → inimigos de Aden): decisões do Daniel, rodadas 1–5 (gm/research/auswahlen_linhagem_quincy.md §0)"
+        "canon": "Bleach cap. 537 p. 7–8 (toma dos impuros e faz o poder deles ser dele); cap. 603 p. 12–17 e cap. 604 p. 1–10 (redistribui, revive e fortalece o Schutzstaffel; barreira não detém); cap. 603 p. 17 e cap. 630 p. 14 (fugir da luz não salva); cap. 565 p. 15 e cap. 607 p. 2–3 (fortalece e restaura Yhwach); KO #689 (jovens e fortes ficam com parte); cap. 604 (velhos morrem); ep. 391 (canto, colunas e sinos); ep. 412 (sem canto); ep. 413 (toma o Schrift). Alvos, régua, ganho por degrau, reviver sem prazo com o corpo na área, subida até a próxima redistribuição e troca do canto (Adnyeus → inimigos de Aden): decisões do Daniel, rodadas 1–5 (gm/research/auswahlen_linhagem_quincy.md §0)",
+        "assinatura": {
+          "escala": "anel do tamanho de uma cidade; pilar de luz em cada alvo",
+          "cor": "azul-espaço e ciano",
+          "som": "cachoeira contínua → corte mudo → sinos de igreja"
+        }
       },
       {
         "name": "Schatten",
@@ -468,35 +473,60 @@
         "discipline": "heranca",
         "stage": "contida",
         "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele",
-        "anchor": "blut_vene"
+        "anchor": "blut_vene",
+        "assinatura": {
+          "escala": "cúpula de 3 a 4 m com padrão de veias",
+          "cor": "azul sobre a cor do golpe",
+          "som": "chime cristalino → vidro quebrando → whoosh do avanço"
+        }
       },
       {
         "name": "Kirchenlied: Sankt Zwinger",
         "discipline": "heranca",
         "stage": "inicial",
         "effect": "cinco faixas de luz caem dos cinco dedos, desenham a estrela no chão e erguem colunas em círculo: santuário que protege quem ele escolhe; quem entra sem permissão é desfeito pela luz (dano de feitiço do rank). Canto completo = canto pleno (sobrecarga ×3 sem a mana extra), com a janela de interrupção do canto. Canto (suposição da mesa): 'Kirchenlied. Cinco dedos, cinco cordas, cinco luzes. Que o chão se lembre da estrela. Quem pisar no santuário sem ser chamado, que a luz de Deus o desfaça onde está. — Sankt Zwinger.'",
-        "anchor": "coleta_mana_pura"
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "círculo de 15 a 30 m; muralha curva de cruzes",
+          "cor": "azul elétrico sobre o fogo",
+          "som": "tilintar vítreo → zumbido elétrico contínuo → sino"
+        }
       },
       {
         "name": "Sankt Altar",
         "discipline": "heranca",
         "stage": "contida",
         "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, 'Altar da Usurpação': os feixes roubam o poder do alvo e o dão a ele). Contida, enquanto a Usurpação está travada: o feitiço ou a técnica até Rei morre no ar e a mana vai para ele; destravada, é o canal da Usurpação",
-        "anchor": "usurpacao"
+        "anchor": "usurpacao",
+        "assinatura": {
+          "escala": "cinco chamas na palma; sombra vertical engole o alvo",
+          "cor": "azul com a cor do dono do poder tomado",
+          "som": "zumbido agudo → cristal se partindo → whoosh grave"
+        }
       },
       {
         "name": "Heilig Pfeil",
         "discipline": "heranca",
         "stage": "inicial",
         "effect": "flechas e rajadas (Erobern) disparadas do indicador, sem arco",
-        "anchor": "coleta_mana_pura"
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "um dedo, sem arco; rastro de luz sólida",
+          "cor": "azul-branco",
+          "som": "assobio cresce no dedo → estalo seco → eco curto"
+        }
       },
       {
         "name": "Sankt Bogen",
         "discipline": "heranca",
         "stage": "inicial",
         "effect": "arco gigante que dispara sozinho em qualquer ponto à vista",
-        "anchor": "coleta_mana_pura"
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "arco do tamanho de uma cidade acima das nuvens",
+          "cor": "azul-ciano e branco; flecha de cristal serrilhado",
+          "som": "zumbido agudo → estrondo, rugido de queda → corte mudo, sino"
+        }
       },
       {
         "name": "Espada Larga de Reishi",

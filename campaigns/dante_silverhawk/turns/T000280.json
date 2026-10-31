@@ -1,0 +1,132 @@
+{
+  "turn": "T000280",
+  "session": "S0005",
+  "base_revision": 275,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 625
+  },
+  "player_input": "Leva 49: assinatura do poder na ficha (recomendação do Dev aceita)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Heilig Pfeil].assinatura",
+      "value": {
+        "escala": "um dedo, sem arco; rastro de luz sólida",
+        "cor": "azul-branco",
+        "som": "assobio cresce no dedo → estalo seco → eco curto"
+      },
+      "reason": "gm/research/quincy_assinaturas.json (clipe 4); som na ordem da cena (leva 49)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Bogen].assinatura",
+      "value": {
+        "escala": "arco do tamanho de uma cidade acima das nuvens",
+        "cor": "azul-ciano e branco; flecha de cristal serrilhado",
+        "som": "zumbido agudo → estrondo, rugido de queda → corte mudo, sino"
+      },
+      "reason": "gm/research/quincy_assinaturas.json (clipe 1 + sino do poder grande (origins.json#origins.heritage.sound.variety)); som na ordem da cena (leva 49)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Kirchenlied: Sankt Zwinger].assinatura",
+      "value": {
+        "escala": "círculo de 15 a 30 m; muralha curva de cruzes",
+        "cor": "azul elétrico sobre o fogo",
+        "som": "tilintar vítreo → zumbido elétrico contínuo → sino"
+      },
+      "reason": "gm/research/quincy_assinaturas.json (clipe 2 + sino do poder grande (origins.json#origins.heritage.sound.variety)); som na ordem da cena (leva 49)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Altar].assinatura",
+      "value": {
+        "escala": "cinco chamas na palma; sombra vertical engole o alvo",
+        "cor": "azul com a cor do dono do poder tomado",
+        "som": "zumbido agudo → cristal se partindo → whoosh grave"
+      },
+      "reason": "gm/research/quincy_assinaturas.json (clipe 3); som na ordem da cena (leva 49)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Auswählen].assinatura",
+      "value": {
+        "escala": "anel do tamanho de uma cidade; pilar de luz em cada alvo",
+        "cor": "azul-espaço e ciano",
+        "som": "cachoeira contínua → corte mudo → sinos de igreja"
+      },
+      "reason": "gm/research/quincy_assinaturas.json (clipe 5 + sinos (quincy_visual.md, ep. 391)); som na ordem da cena (leva 49)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Blut Vene Anhaben].assinatura",
+      "value": {
+        "escala": "cúpula de 3 a 4 m com padrão de veias",
+        "cor": "azul sobre a cor do golpe",
+        "som": "chime cristalino → vidro quebrando → whoosh do avanço"
+      },
+      "reason": "gm/research/quincy_assinaturas.json (clipe 6); som na ordem da cena (leva 49)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 276,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 625,
+    "label": "K450 Primavera 56, 10:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-10-31T04:25:55+00:00",
+  "seal": "3fc5999d63248882c2e0605ef7a38770ba4d8af056b0c2da3fbb63e8fe86fee4"
+}
