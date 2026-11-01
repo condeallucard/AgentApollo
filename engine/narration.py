@@ -270,6 +270,9 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     for rec in c.universe.canon().values():
         known |= _words(rec.get("name")) | _words(" ".join(rec.get("aliases") or []))
     known |= _words(" ".join(c.universe.rules("narration").get("honorifics", {}).get("terms", [])))
+    soul = ((c.meta.get("config") or {}).get("background") or {}).get("soul")
+    if isinstance(soul, dict):  # alma declarada do PC (origins.json#existing_character_paths.soul_echo)
+        known |= _words(soul.get("name"))
     lower: set[str] = set()
     for f in c.universe.root.rglob("*"):
         if f.suffix in (".json", ".md") and "source" not in f.parts:

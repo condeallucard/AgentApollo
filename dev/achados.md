@@ -35,6 +35,4 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
-- 2026-11-01 · Dev, leva 52 · **[DEV]** `engine rules <arq.md> §N` corta a seção em 4000 caracteres sem avisar
-  (`engine/lookup.py#show`, `found["body"][:limit]`): o §3 de `policies/gm_conduct.md` (≈4,6 KB, com as subseções de NPC)
-  sai pela metade e o GM lê regra incompleta. Esperado: seção de doc inteira (ou o aviso de quanto falta, como no JSON).
+- 2026-11-01 · dante_silbern T000008–T000010 · **[Designer]** O GM usou o oráculo para conhecimento cotidiano e horário de atendimento, marcou `incerto` sem indícios opostos e interrompeu a ida à guilda; houve retcon autorizado. **Recomendação:** revisar a orientação de condução do Mestre e reforçar a consulta às âncoras de `gm/oracle.md` §1 e `rules/checks.json#oracle.anchors` antes de rolar, sem criar barreiras arbitrárias a serviços comuns.

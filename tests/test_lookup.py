@@ -84,6 +84,14 @@ class RulesCommandTest(unittest.TestCase):
         data = self.rules("policies/narration.md", "§6")["data"]
         self.assertTrue(data["pointer"].endswith("policies/narration.md §6"))
 
+    def test_doc_section_comes_whole(self):
+        """Achado leva 52: o §3 de policies/gm_conduct.md (≈4,6 KB) saía cortado em 4000 caracteres, sem aviso, e o GM
+        lia a regra pela metade. Seção de doc sai inteira; o limite é só do bloco JSON (que diz quanto falta)."""
+        _, text = lookup.show("policies/narration.md §6", "mushoku_tensei", limit=50)
+        body = lookup.md_at((REPO / "universes/mushoku_tensei/policies/narration.md").read_text(encoding="utf-8"), "6")["body"]
+        self.assertGreater(len(body), 50)
+        self.assertTrue(text.endswith(body), text[-80:])
+
     def test_code_says_where_it_is_explained(self):
         """88 leituras do código-fonte em jogo, 30 logo depois de uma recusa: o código diz o doc que o explica."""
         data = self.rules("ORACLE_HAS_FACTS")["data"]

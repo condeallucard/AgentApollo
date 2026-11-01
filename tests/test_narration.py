@@ -380,6 +380,17 @@ class MenuTagTest(SandboxCase):
             cli.main(["turn", "new", str(self.c.root), "--input", "ação de teste"])
         self.assertIn("🎭 Alma de Son Goku (Dragon Ball)", buf.getvalue())
 
+    def test_soul_name_is_registered(self):
+        """Achado dante_silbern T000003: o NAME_UNREGISTERED acusava a alma declarada (Yhwach) e o GM a pôs em
+        profile.aliases, que não é apelido do PC. O nome da alma (config.background.soul.name, origins.json#soul_echo)
+        é vocabulário registrado do PC."""
+        text = "A alma de Zorvath Kael acorda inteira; atrás, o Morvane."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath", "Kael", "Morvane"])
+        bg = {"previous_life": "rei de outro mundo", "profile": "especialista", "domains": ["guerra"],
+              "soul": {"name": "Zorvath Kael", "work": "Obra Teste", "voice": "majestade calma"}}
+        self.play(intent={"type": "meta.config"}, config={"origin": "reincarnated_no_patron", "background": bg})
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Morvane"])
+
     def test_inspired_voice_keeps_own_soul_and_previous_life(self):
         """Pedido do jogador (klein_caelwyn T000101, opção B): alma própria com a personalidade tirada de um personagem
         (Klein: físico de Tóquio com o jeito do Gojo) também declara a voz, sem trocar a vida anterior; a régua diz que a

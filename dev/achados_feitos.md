@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · dante_silbern T000003 (Codex, criação) e Dev leva 52 · **leva 53**. Dois [DEV]:
+  - `NAME_UNREGISTERED` acusava a alma declarada (Yhwach) e o GM a pôs em `pc_dante.profile.aliases`: o nome de
+    `config.background.soul` agora é vocabulário registrado (`engine/narration.py#name_vocab`). Teste
+    `test_narration.test_soul_name_is_registered` (reprovava no código antigo). OOC ao Mestre: tirar o alias.
+  - `engine rules <arq.md> §N` cortava a seção em 4000 caracteres sem aviso (o §3 de `policies/gm_conduct.md` saía pela
+    metade): seção de doc sai inteira, o limite fica só no bloco JSON. Teste `test_lookup.test_doc_section_comes_whole`.
+
 - 2026-11-01 · Designer, recado nº 1 §1 (o mundo das duas mesas é a casa do PC: mapa só de feudos, nenhum poder de
   mundo; liberado pelo autor, confirmado no `/retomar`) · **leva 52**. Testes `test_world_state.WorldLayersTest` (os três
   reprovavam sem o engine novo); simulação nas duas mesas em `dev/playtest/leva52/transcript.md`.
