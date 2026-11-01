@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Sessão zero da campanha nova (Dante Silbern) com o autor, passo a passo, em design/sessao0-dante.md: passos 1, 2 e 3 fechados. Próximo: passo 4 (elenco: família, Gerard e Pernida, um Haschwalth, pessoas próximas), depois passo 5 (mundo em camadas). Toda pergunta com a recomendação do Designer; nada inventado. Recados ao DEV pendentes: §1 do nº 1 e nº 5; engine new só depois do aviso do DEV.
-- **Escrito em:** 2026-11-01 13:59 UTC
+- **Próximo passo:** Sessão zero da campanha nova (Dante Silbern) com o autor, passo a passo, em design/sessao0-dante.md: passos 1 a 4 fechados. Próximo: passo 5, o mundo em camadas (onde fica a taverna dos pais em Asura, os poderes de cada camada pelo cânone, os fios). Toda pergunta com a recomendação do Designer; nada inventado. Recados ao DEV pendentes: §1 do nº 1 e nº 5; engine new só depois do aviso do DEV.
+- **Escrito em:** 2026-11-01 14:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

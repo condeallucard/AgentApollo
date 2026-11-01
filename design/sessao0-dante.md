@@ -79,3 +79,20 @@ sombra e as mãos do Aden caídas pelo mundo. Motivo: inventado, inviável de jo
 
 **Passo 3 fechado.** Os números exatos (atributo por atributo, PV, CA) saem destas decisões na
 gravação, pelas fórmulas do `gm/character_creation.md`, e o engine confere.
+
+## Passo 4 · O elenco
+
+### Decidido
+- **Pais vivos, plebeus:** **Hans e Marta**, taverneiros, numa taverna de estrada em Asura.
+- **Aden:** o Rei das Almas, com a mão direita; só o Dante o vê e ouve.
+- **Gerard** (o coração do Aden): como no anime, um cavaleiro enorme, loiro, de capa, com a
+  personalidade do cânone; o Milagre.
+- **Pernida** (a mão esquerda): humanoide, "nervos de prata". Adulto andrógino, magro, cabelo
+  branco curto, luvas longas; quando quer, a pele da mão esquerda se abre em fios de nervo
+  prateado que viram a mão gigante do Rei das Almas. Fala pouco e pergunta muito. Poder do
+  cânone: os nervos e o Progresso (adapta-se ao que o fere).
+- **Haschwalth:** encontra em jogo, **só quando o autor pedir**; o GM nunca o põe em cena sozinho.
+- **Vínculos de amor, desejo e corte:** nascem em jogo; ninguém pronto na abertura.
+
+**Passo 4 fechado.** Próximo: passo 5, o mundo em camadas (onde fica a taverna, os poderes de
+cada camada, os fios).
