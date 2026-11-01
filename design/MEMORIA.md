@@ -9,8 +9,8 @@
   o autor, passo a passo, gravada num chat de jogo próprio (T000001–T000003, `f0f05a2`) e
   conferida pelo Designer contra o rascunho, que agora mora só em
   `campaigns/dante_silbern/gm/criacao/sessao0.md`. A abertura está narrada, com o menu em aberto.
-  O chat de jogo fica só para a sessão zero; o autor joga depois no chat SESSÃO ou no Codex CLI
-  como Mestre (pensando, 01/11). A klein fica de lado por enquanto.
+  O chat de jogo da sessão zero foi arquivado; o Mestre da mesa passa a ser o Codex CLI (autor,
+  01/11). A klein fica de lado por enquanto.
 - **A mesa da dante saiu do projeto** (autor, 2026-11-01). O corpus dela (T000001–T000290)
   fica na tag `arquivo/mestre-grokbot`, que o `medir.py` lê. A regra nova do autor: nenhuma
   correção mora em perfil de host, e nenhum texto cita host como origem; `design/` foi limpo
