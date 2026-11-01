@@ -5,41 +5,31 @@
 
 ## Estado (2026-11-01)
 
-- **Sessão zero da campanha nova em curso** (o autor deixou a klein de lado por enquanto): Dante
-  com sobrenome novo, tema da mesa antiga, conduzida aqui passo a passo. Rascunho e decisões em
-  `design/sessao0-dante.md`; o cursor de agora é o `design/RETOMAR.md` (recado nº 0, leva 51).
-  O §1 do recado nº 1 foi enviado sozinho para ela nascer com o mundo em camadas.
-
-- **O Grok Bot saiu do projeto** (autor, 2026-11-01: sem contexto lá, ele fica ruim em sessão
-  longa). No branch dele, o próprio Grok apagou `hosts/grokbot`, a lista de achados, o recado
-  pendente e `design/pesquisa/dores-demiurgus*.md` (`bf02612`); o DEV tira o resto na leva
-  dele. A mesa da dante sai junto. O corpus dela (T000001–T000290) fica numa tag, pedida ao DEV
-  (`arquivo/mestre-grokbot`); o `medir.py` lê a tag ou, sem ela, o branch. A única mesa ao vivo
-  é a klein (SESSÃO), parada no T000226 desde 27/10.
-- **Os últimos [Design] do Grok** (`bf02612`, `7d64041`) foram medidos no disco e respondidos,
-  com as decisões do autor pelo pop-up:
-  - canto pleno sem verso (falhou em 2 de 7 turnos, um em cada host): `cast --verso` e recusa
-    quando o verso não está na narração (recado nº 4, §1);
-  - "o GM decide sozinho" (t366–t368): metade contradiz o AGENTS.md (§4 retcon, §12 sessão).
-    Vai uma linha com a fronteira no `gm_conduct.md` §7, saldo −6 bytes (recado nº 4, §2);
-  - catalisador Quincy e Heilig Bogen: eram só da dante, que sai; sem regra nova. A lição está
-    na BIBLIA §4.3 ("Poder de outra obra traz o que exige").
-  - Os [DEV] que o Grok copiou para o `dev/achados.md` já eram da leva 50; o DEV foi avisado.
-- **Recados nº 0 e nº 4 enviados ao DEV** (01/11), junto da leva que tira o Grok. O nº 0 dá ao
-  Designer o cursor igual ao do DEV (`design/RETOMAR.md`, `/retomar design`, `/fechar` no modo
-  DESIGN). O nº 1 (mundo em camadas) segue rascunho.
-- **Aplicados:** o nº 3 na leva 50 (`cec4c92`: ☠️, ⏳ de sessão longa, `EVENT_IMPORTANCE` com a
-  escala na própria recusa) e o nº 2 em `ace8240` (a assinatura do poder, linha 🎨). O nº 4 ao
-  Grok (no `dev/recado-grok-pendente.md`) nunca foi aplicado e sai com ele.
-- **Fases:** F0, F2 e F3 feitas (`PLANO.md`, `DIAGNOSTICO.md`, `BIBLIA.md` caps. 1–5). Na F1, o
-  autor mandou o DEV apagar a pesquisa que der (01/11), porque o Designer já a viu; o DEV avisa
-  se houver algo que o Designer não viu.
-- **Lição do autor** (31/10): "achei você aceitando muito fácil tudo". Medir antes do veredito
-  (`README.md`, "Crítico").
-- **Aprendizado** (`APRENDIZADO.md`): por que o Grok narrava melhor. O host do Claude puxa para
-  engenharia; as correções de estilo do autor ficavam só no DNA do Dante; e o DNA dele era
-  denso, com correções por substituição. As lições valem para todo Mestre; o texto pronto da
-  postura (§2.1) espera a vez na fila.
+- **Campanha nova "O Império Invisível"** (`dante_silbern`): a sessão zero foi decidida aqui com
+  o autor, passo a passo (`design/sessao0-dante.md`), e está sendo gravada e aberta num chat de
+  jogo próprio. Quando ela existir em `campaigns/dante_silbern/`, conferir a ficha e o mundo
+  contra o rascunho e tirar o rascunho de `design/`. A klein fica de lado por enquanto.
+- **A mesa da dante saiu do projeto** (autor, 2026-11-01). O corpus dela (T000001–T000290)
+  fica na tag `arquivo/mestre-grokbot`, que o `medir.py` lê. A regra nova do autor: nenhuma
+  correção mora em perfil de host, e nenhum texto cita host como origem; `design/` foi limpo
+  disso (o APRENDIZADO agora fala de mesas).
+- **Aplicados pelo DEV:** nº 2 (`ace8240`, a assinatura do poder), nº 3 (leva 50: ☠️, ⏳ de
+  sessão longa, `EVENT_IMPORTANCE`), nº 0 (leva 51: o modo DESIGN e o cursor
+  `design/RETOMAR.md`), nº 4 (leva 51: `cast --verso` e a linha do que é do GM no
+  `gm_conduct.md` §7), §1 do nº 1 (leva 52: o mapa político por camada, `WORLD_LAYERS`) e nº 5
+  (leva 52: o patrono de graça livre não paga pelo milagre). Os §2–§5 do nº 1 seguem rascunho.
+- **Os últimos [Design] da mesa da dante** foram medidos e respondidos (canto sem verso, o que é
+  do GM, catalisador Quincy, Heilig Bogen); a lição do catalisador está na BIBLIA §4.3.
+- **Fases:** F0, F2 e F3 feitas (`PLANO.md`, `DIAGNOSTICO.md`, `BIBLIA.md` caps. 1–5). A F1
+  parte do git: o DEV tirou `docs/research/` da árvore na leva 51 (leitura: `git show
+  cec4c92:docs/research/<arquivo>`). Ainda não lido pelo Designer: `caminho_do_gm.md` (28/10,
+  leva 48: 14 de 17 casos de "a regra existia" eram de caminho; virou o `engine rules`).
+- **Lições do autor:** "achei você aceitando muito fácil tudo" (31/10: medir antes do
+  veredito); e na sessão zero (01/11): nada inventado, toda escolha nova vira pergunta, sempre
+  com a recomendação do Designer; a campanha é overpower ao máximo.
+- **Aprendizado** (`APRENDIZADO.md`): por que a mesa da dante narrava melhor (o host da klein
+  puxa para engenharia; as correções de estilo ficavam só no DNA da dante; o DNA dela era
+  denso, com correções por substituição). O texto pronto da postura (§2.1) espera na fila.
 
 ## Decisões do autor (2026-10-27, salvo indicação)
 
@@ -53,7 +43,7 @@
 - **Máquina lê melhor** (2026-10-28, regra do DEV e do Designer): no que o Mestre lê, JSON,
   campo, índice e caminho no lugar de `.md` sempre que der (`README.md`).
 - **Agnóstico ao agente** (já no AGENTS.md, topo e §1; o autor lembrou em 2026-10-28, ao
-  recusar o estilo de saída só do Claude): "tem que melhorar todos ou não implementamos". O
+  recusar um estilo de saída só de um host): "tem que melhorar todos ou não implementamos". O
   que é de host só aponta para o projeto.
 - Estúdio aprovado; referências "quanto mais, melhor" (Mushoku Tensei com o ecchi só
   adulto); desejo nunca é consequência (mundos poligâmicos).
@@ -84,31 +74,26 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-1. **Conferir a leva do DEV:**
-   - nº 0: o `engine retomar` lista o `design/RETOMAR.md` e o `/retomar design` cai aqui;
-   - nº 4: `CAST_NO_VERSE` e `VERSE_NOT_NARRATED`, com teste que reprova e passa, e a troca do
-     §7 como no recado;
-   - o DEV apaga os dois recados aplicados;
-   - a tag do corpus existe (`git rev-parse arquivo/mestre-grokbot`)? Se tiver outro nome,
-     trocar no `medir.py`;
-   - o DEV avisou de pesquisa apagada que o Designer não viu? Ler antes de seguir;
-   - `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
-2. **Fila**, um passo por vez e com o OK do autor. Vem da "Ordem proposta" do
-   `pesquisa/dores-demiurgus.md`, que saiu com o Grok; a triagem inteira está no git (`cec4c92`).
+1. **A campanha nova:** quando o chat de jogo terminar a gravação, conferir a ficha (Imperial
+   com Deus no total, atributos 26–30, Rei no resto, as bênçãos), o Aden, o Gerard e o Pernida e
+   o mapa (Walter, Konrad, Edmund) contra `design/sessao0-dante.md`; tirar o rascunho de
+   `design/` (já copiado para `campaigns/dante_silbern/gm/criacao/`). Medir depois de 20 turnos.
+2. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
+3. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):
       - o que para a cena (D6), em JSON no `rules/narration.json`, ao lado do
         `combat.json#composite_turn.stops_when`;
       - montagem e extras (D4, D9);
       - a postura do Mestre e as correções gerais (`APRENDIZADO.md` §2), por troca, saldo ≤ 0.
-   2. Economia e medida: recap menor e em ordem (D12; 22 KB na klein hoje) e `retcon.kind`
-      (D11).
+   2. Economia e medida: recap menor e em ordem (D12; 22 KB na klein) e `retcon.kind` (D11).
    3. Objetivos de NPC que fecham com o arco (D3).
    4. Menu "até 5" em vez de "5 sempre" (D5, decisão do autor).
-   5. Depois: o mundo em camadas (`recado-dev-1.md`), o motivo de NPC fora do ⚙️ (D7) e duas
-      falas reais por NPC na ficha (D4).
-   Já feito: D1 (assinatura, leva 49). Recusados: D2 e o `validate --recado`; D10 era do DNA do
-   Grok e saiu com ele.
-3. Depois: F4 (ficha visual), F5 (as policies por troca, com simulação) e F1 (o que sobrar da
-   pesquisa vai para `CONHECIMENTO.md`).
-4. Sempre: causa antes de drama (BIBLIA §0); o design é do sistema e de todo agente; o que
+   5. Depois: os §2–§5 do recado nº 1 (o sorteio fora de cena inclui os poderes, relógio de
+      camada alta por cena, aviso de órbita, porta declarada), o motivo de NPC fora do ⚙️ (D7)
+      e duas falas reais por NPC na ficha (D4).
+   Já feito: D1 (assinatura, leva 49) e o §1 do nº 1 (leva 52). Recusados: D2 e o
+   `validate --recado`; D10 era do DNA da dante e saiu com a mesa.
+4. Depois: F4 (ficha visual), F5 (as policies por troca, com simulação) e F1 (o que vale da
+   pesquisa, pelo git, vai para `CONHECIMENTO.md`; começar pelo `caminho_do_gm.md`).
+5. Sempre: causa antes de drama (BIBLIA §0); o design é do sistema e de todo agente; o que
    não melhora todos não entra; nada que aumente o uso por turno.

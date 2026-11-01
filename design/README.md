@@ -22,8 +22,8 @@ planejamento e refino.
 **Responsável pelo design do Mestre** (autor, 2026-10-28): como o GM conduz e o que move a
 condução (`gm/`, as skills `rpg-*`, `agents/`, as policies e os avisos do engine que guardam
 o design). Os Mestres "falham muito no design e têm tudo": o trabalho é achar onde, e o
-Designer trabalha perto de cada GM (hoje a SESSÃO, na klein). O Grok Bot (Demiurgus, mesa da
-dante) saiu do projeto em 2026-11-01; o corpus dele fica numa tag para medir (`medir.py`).
+Designer trabalha perto de cada GM (hoje a SESSÃO, na klein). A mesa da dante saiu do
+projeto em 2026-11-01; o corpus dela fica numa tag para medir (`medir.py`).
 
 **Economia de uso:** toda oferta ao GM é por substituição e não aumenta a leitura por turno.
 Pesquisa cara (vídeo, web) se faz uma vez, fora do jogo, e vira poucas linhas.
@@ -54,14 +54,14 @@ número.
   `engine/`, `tests/`, `docs/` e `dev/`. **Por quê:**
   - esses arquivos têm teto de tamanho e checagem de frase repetida nos testes;
   - citam códigos de aviso do engine;
-  - toda mudança neles segue para o Grok (recado) e para a mesa (OOC) pelo fluxo do DEV;
+  - toda mudança neles segue para a mesa (OOC) pelo fluxo do DEV;
   - dois escritores na mesma pasta, sem worktree, já se cruzaram: o DEV editava a
     `narration.md` quando o Designer começou.
 - **O Designer escreve só em `design/`.** Ao DEV ele entrega recados com:
   - a especificação: o quê e por quê, com os números;
   - para texto de regra, o **texto pronto por troca**: o trecho atual, o novo e o que sai,
     com saldo de bytes menor ou igual a zero (orçamento por troca, decisão do autor).
-- **O DEV aplica** na leva dele, com teste, simulação jogada e recado ao Grok. Pode ajustar
+- **O DEV aplica** na leva dele, com teste e simulação jogada. Pode ajustar
   o como, ou recusar, e diz o porquê no registro da leva.
 - **A aba do DEV** (autor, 2026-10-28): o que o Designer não resolve em `design/` (engine,
   regra, teste) é do DEV, e o Designer pode abrir ele mesmo uma sessão DEV numa segunda aba,
@@ -92,7 +92,7 @@ número.
 | `BIBLIA.md` | a F3: o porquê e o como do storytelling, caps. 1–5 |
 | `REFERENCIAS.md` | o catálogo de obras, por eixo, com o filtro de conteúdo |
 | `medir.py` | as medidas, para comparar antes e depois de cada leva |
-| `APRENDIZADO.md` | o que o Claude aprende com o Grok e o que o Grok recebe do projeto |
+| `APRENDIZADO.md` | o que cada mesa ensinou e vale para todo Mestre |
 | `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar (nº 0 e nº 4 enviados em 01/11) |
 | `pesquisa/<tema>.md` | pesquisa aberta, quando houver |
 

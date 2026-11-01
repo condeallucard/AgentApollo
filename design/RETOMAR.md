@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Sessão zero da campanha nova (Dante Silbern) DECIDIDA com o autor, passos 1 a 5, em design/sessao0-dante.md. Falta gravar (engine new + creation.setup/npc/world + abertura), já liberado pelo DEV (leva 52, 50ad2d7). Perguntar ao autor o título e onde gravar (chat de jogo novo ou aqui). Depois de gravada, o rascunho vai para campaigns/<id>/gm/criacao/ e sai de design/.
-- **Escrito em:** 2026-11-01 14:14 UTC
+- **Próximo passo:** A campanha nova 'O Império Invisível' (dante_silbern) está sendo gravada num chat de jogo próprio, a partir de design/sessao0-dante.md. Ao voltar: conferir a ficha e o mundo gravados contra o rascunho e tirar o rascunho de design/. Depois, design/MEMORIA.md, 'Próximo passo' (a fila).
+- **Escrito em:** 2026-11-01 14:19 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

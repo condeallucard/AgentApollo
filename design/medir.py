@@ -1,7 +1,7 @@
 """Medidas do Designer (F2): o mundo vivo no ledger e a forma da página.
 
 Rodar da raiz do projeto: python3 design/medir.py
-klein lê do disco; dante (mesa do Grok, saiu em 2026-11-01) lê da tag de arquivo ou do branch.
+klein lê do disco; dante (a mesa saiu em 2026-11-01) lê da tag de arquivo ou do branch.
 Medidas grosseiras por desenho: servem para comparar antes e depois, não como nota.
 """
 import collections

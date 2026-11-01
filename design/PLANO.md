@@ -7,7 +7,7 @@
 
 - **Tese:** a metáfora separa vontade (o que o mundo quer) de mecanismo (como se
   garante). O DEV como motor é literal: engine, números, guardas, testes.
-- **Antítese:** (a) "Demiurgus" já é o nome do GM do Grok, e o AGENTS.md §1 diz que
+- **Antítese:** (a) "Demiurgus" era o nome do GM da mesa da dante, e o AGENTS.md §1 diz que
   o demiurgo é o mestre **em jogo** ("o mestre é o mundo"). O Designer não joga: se ele
   decidisse o que o mundo faz numa cena, quebraria o estado e a agência (só o GM em
   jogo, pelo engine, decide). (b) O DEV não é só motor: os números de
@@ -18,8 +18,8 @@
   - **Designer:** roteirista-chefe e editor (o *tantō* que refina cada capítulo):
     bíblia do mundo, personagens, voz, estrutura de cena e de arco; dono dos textos.
   - **DEV:** o motor, literal.
-  - **Mesas (SESSÃO/Klein, Grok/Dante):** desenham a página ao vivo; o GM em jogo
-    continua sendo o Demiurgus, em qualquer host.
+  - **Mesas (hoje a klein; a dante saiu em 2026-11-01):** desenham a página ao vivo; o GM em
+    jogo é o agente da mesa, em qualquer host.
   - **Fronteira:** guarda de narração no engine nasce de uma especificação do
     Designer (o quê e por quê); o DEV decide o como e se cabe. O Designer pode pedir
     para tirar uma guarda que deixa a prosa mecânica.
@@ -29,15 +29,16 @@
 
 ## 2. Pesquisas: enxugar e virar workflow
 
-Inventário (`docs/research/`, 440 KB, nenhum arquivo lido em jogo):
+Inventário (`docs/research/`, 440 KB, nenhum arquivo lido em jogo). Em 2026-11-01 o DEV tirou
+`docs/research/` inteiro da árvore (leva 51); a leitura e a F1 partem do git (`cec4c92`):
 
 | Grupo | Tamanho | Estado | Destino proposto |
 |---|---|---|---|
-| 20 `grokbot_dante_*.md` | ~117 KB | registros de achados do Grok, todos resolvidos nas levas 31–44 | uma linha cada em `dev/achados_feitos.md`; sai da árvore (fica no git) |
+| 20 `grokbot_dante_*.md` | ~117 KB | registros de achados da mesa da dante, todos resolvidos nas levas 31–44 | uma linha cada em `dev/achados_feitos.md`; sai da árvore (fica no git) |
 | `profundidade_gm_llm/` (5 pesquisas brutas + `relatorio.md` + `leva33.md`) | ~200 KB | as brutas não são citadas por ninguém; o `relatorio.md` é citado 14× (engine, testes, rules) | o que ainda vale vira `design/CONHECIMENTO.md`; o bruto sai |
 | `npc_design.md`, `profundidade_npc.md` | ~11 KB | design de NPC, citados por `gm_conduct.md` e `social.json` | destilar em `design/CONHECIMENTO.md` |
 | `turn_builder.md`, `rpg_architecture_research.md`, `replay_poda_atritos.md`, `revisao_projeto.md` | ~44 KB | engenharia, não design | o DEV decide (para `dev/` ou fora) |
-| Pesquisa do Chief (Grok) | página externa + seção em `achados_grokbot.md` | resolvida na leva 43 | só o que vale entra no `CONHECIMENTO.md` |
+| Pesquisa externa da mesa da dante | página externa + seção na lista de achados dela | resolvida na leva 43 | só o que vale entra no `CONHECIMENTO.md` |
 | `campaigns/dante_silverhawk/gm/research/` | — | material de mesa | fica com a mesa (AGENTS.md §16) |
 
 - **Custo escondido:** testes, `rules/*.json`, `engine/` e `gm_conduct.md` citam esses
@@ -122,8 +123,7 @@ cinco capítulos da bíblia da F3.
 
 1. **Divisão:** estúdio aprovado.
 2. **Orçamento:** por troca; cada linha nova sai de uma velha, o teto não cresce.
-3. **Imagem:** o Grok Bot gera e salva, mas só quando o autor pede o retrato de um
-   personagem. Logo, a ficha visual (F4) precisa bastar sozinha para um retrato
+3. **Imagem:** só quando o autor pede o retrato de um personagem. Logo, a ficha visual (F4) precisa bastar sozinha para um retrato
    único sob pedido; nada de retrato automático.
 4. **O que está fraco:** **mundo vivo, "como realmente é, um universo"**, e também
    cenário, personagens e mecânica. O drama não foi marcado.

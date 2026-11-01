@@ -1,7 +1,7 @@
 # Diagnóstico F2 — a página e o mundo vivo (2026-10-27)
 
 > Dados: `klein_caelwyn` até T000226 (disco) e `dante_silverhawk` até T000223
-> (`origin/mestre-grokbot` `b44d6c9`). Números de `python3 design/medir.py`; leitura
+> (tag `arquivo/mestre-grokbot`, commit `b44d6c9`). Números de `python3 design/medir.py`; leitura
 > integral de 10 turnos de cada mesa e medida de 20. Medidas grosseiras: servem para
 > comparar antes e depois.
 >
@@ -148,8 +148,8 @@ pajens de casas diferentes já perguntam pela hospedaria.
   trechos-exemplo do DNA para o gesto padrão dar lugar a um gesto específico daquela pessoa.
 - **F-f · O tempo verbal.** A narração de que o autor mais gosta está no pretérito, contra o
   DNA do Dante, que manda presente. Hipótese: o pretérito lê como livro e o presente como
-  roteiro. **Decidido pelo autor (2026-10-27): presente nas duas mesas; o pretérito do Grok
-  é evasão, e o autor fala com ele.**
+  roteiro. **Decidido pelo autor (2026-10-27): presente nas duas mesas; o pretérito da mesa
+  da dante era evasão.**
 - **F-g · Aparência como inventário.** O Dante em público é sempre "casaco branco, alto,
   cabelo que pega a luz". O traço volta igual, como etiqueta, e não como motivo que conta
   história (o brinco do Tanjiro). Ver §3.

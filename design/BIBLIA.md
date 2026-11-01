@@ -1,7 +1,7 @@
 # Bíblia do Designer
 
 > F3, em construção. O "porquê" e o "como" do storytelling deste RPG, para o GM em jogo
-> (o Demiurgus, em qualquer host) e para o DEV. Não é regra ainda: na F5 o Designer entrega
+> (o GM de cada mesa, em qualquer host) e para o DEV. Não é regra ainda: na F5 o Designer entrega
 > o texto pronto por troca, e o DEV aplica nas `policies/`, com simulação jogada antes.
 > Base: `design/DIAGNOSTICO.md`.
 >
@@ -9,7 +9,7 @@
 > página-mangá** · **4. Personagem com assinatura** · **5. Lugar com tema**.
 >
 > **Decisão do autor (2026-10-27): as duas mesas narram no presente do indicativo.** O
-> pretérito do Grok é evasão, não estilo.
+> pretérito da mesa da dante era evasão, não estilo.
 
 ---
 
@@ -295,7 +295,7 @@ Cada turno é uma página, e cada página tem três tempos:
 - **abre** no quadro do lugar: o painel que estabelece onde e quando;
 - **corre** em closes, falas e cortes;
 - **fecha** na situação que pede decisão: o *hiki-goma*, o quadro que faz virar a página.
-  A situação já está na mesa: o *hiki* nunca é gancho novo (autor, t284 no Grok).
+  A situação já está na mesa: o *hiki* nunca é gancho novo (autor, t284 na mesa da dante).
 
 O arco é o volume. O jogador vira a página escolhendo.
 
@@ -428,7 +428,7 @@ do personagem. Na Câmara, Edric ri, abraça o filho e não tosse; a ausência d
 é história. O contrário é o "casaco branco, alto, cabelo que pega a luz", repetido a cada
 cena pública do Dante: etiqueta, não motivo.
 
-**Poder de outra obra traz o que exige** (Grok, dante T000286–T000288, 2026-11-01). O Heilig Pfeil
+**Poder de outra obra traz o que exige** (mesa da dante, T000286–T000288, 2026-11-01). O Heilig Pfeil
 foi narrado do dedo de quatro companheiros. Na obra de origem só três figuras disparam sem
 catalisador. Corrigindo, o Mestre errou duas vezes mais: aceitou um "arco de verdade" sem checar
 e trouxe a Cruz Quincy, um item de Bleach que não existe neste mundo. A causa estava na ficha:
@@ -438,7 +438,7 @@ Mestre lê a exigência na ficha e não a busca na memória da outra obra (AGENT
 
 ### 4.4 A ficha visual (para o retrato sob pedido)
 
-O retrato só sai quando o autor pede (o Grok gera e salva). Por isso a ficha precisa bastar
+O retrato só sai quando o autor pede. Por isso a ficha precisa bastar
 sozinha para um rosto único. Por enquanto é uma **convenção dentro de `appearance`**, sem
 mudar o esquema, nesta ordem:
 
@@ -458,7 +458,7 @@ Quem completa é a mesa, no jogo, nunca o Designer.
 
 Para manter a consistência entre imagens, a prática é: travar o rosto, depois a folha de
 modelo (frente, três-quartos, perfil, costas), e usar o retrato aprovado como referência nas
-imagens seguintes (`DIAGNOSTICO.md` §5). O retrato salvo pode voltar à narração: o Claude lê
+imagens seguintes (`DIAGNOSTICO.md` §5). O retrato salvo pode voltar à narração, no host que lê
 imagem.
 
 ### 4.5 O PC

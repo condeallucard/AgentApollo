@@ -5,7 +5,7 @@
 > até o autor liberar.
 >
 > Do chat DESIGNER para o chat DEV; os cinco pedidos foram aprovados pelo autor. Os números se reproduzem com
-> `PYTHONIOENCODING=utf-8 python3 design/medir.py` (klein no disco; a dante, mesa do Grok que
+> `PYTHONIOENCODING=utf-8 python3 design/medir.py` (klein no disco; a dante, mesa que
 > saiu em 2026-11-01, pela tag `arquivo/mestre-grokbot`). O porquê de cada pedido está em
 > `design/DIAGNOSTICO.md` §1 e `design/BIBLIA.md` cap. 1. Quando a leva estiver feita, o DEV
 > apaga este arquivo e registra o que fez em `dev/achados_feitos.md`.
@@ -39,7 +39,7 @@
     tick por turnos de cena da AGENTS.md §11);
   - quando um arco fecha (leva 44: fechar arco é feito), o apply sugere no menu um salto de
     tempo de capítulo como uma das saídas 🚪. A opção sai do estado (o arco fechado), não é
-    gancho novo (correção do autor no Grok, t284; AGENTS.md §8: entre inventar e pular
+    gancho novo (correção do autor na mesa da dante, t284; AGENTS.md §8: entre inventar e pular
     tempo, pule).
 - **Teste:** um relógio de camada `mundo` anda depois de N turnos de cena sem virar o dia.
 
@@ -72,4 +72,4 @@
 - Simulação jogada numa cópia antes de entregar, como de costume, **nas duas mesas** (uma
   cópia da klein e uma do dante); o Designer quer ver os transcripts e medir com
   `design/medir.py`, antes e depois. O que muda nas campanhas vai por OOC à mesa de cada
-  uma (SESSÃO e Demiurgus); o DEV não mexe em `campaigns/`.
+  uma (o GM de cada mesa); o DEV não mexe em `campaigns/`.
