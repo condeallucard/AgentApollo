@@ -18,10 +18,10 @@
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000276",
-    "decision": "Ergue a taça na direção do ombro esquerdo do filho, onde Aden está",
+    "turn": "T000288",
+    "decision": "Ironiza a pressa do filho, toca-lhe o pulso com dois dedos e diz que nesta viagem vai dormir",
     "uses_knowledge": [
-      "K2106"
+      "K2135"
     ]
   },
   "reflections": [
@@ -35,7 +35,7 @@
     }
   ],
   "trajectory": "mãe que confia; com o filho fora, vigia a casa por ele e espera o resto sem cobrar",
-  "last_appearance_turn": "T000276",
-  "static_decisions": 1,
-  "wants_checked": 162054
+  "last_appearance_turn": "T000288",
+  "static_decisions": 0,
+  "wants_checked": 162055
 }

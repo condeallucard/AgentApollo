@@ -3,22 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Formar a flecha de reishi",
+    "Segurar a haste sem apagar",
     "Atirar com o Heilig Bogen"
   ],
-  "mood": "teimoso, perto",
+  "mood": "teimoso, mais perto",
   "next_initiative": {
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000286",
-    "decision": "Treina a tarde inteira sem parar; chega a segurar a haste inteira por um instante",
+    "turn": "T000288",
+    "decision": "Treina a hora inteira sem pedir pausa; segura a haste mais tempo, contando as respirações; quando Dante encerra, responde 'Amanhã.'",
     "uses_knowledge": [
-      "K2163"
+      "K2235"
     ]
   },
   "reflections": [],
   "wants_checked": 162055,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000287"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000288"
 }

@@ -10,17 +10,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Não perder Hugo"
+    "Não perder Hugo",
+    "Mandar pão para cinco na bagagem"
   ],
-  "mood": "orgulhosa, do lado de cá",
+  "mood": "orgulhosa, apertada por dentro",
   "next_initiative": {
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000276",
-    "decision": "Ouve o agradecimento sem cortar a frase; diz que guardou a carta porque se guarda e pede que Dante traga Hugo de volta",
+    "turn": "T000288",
+    "decision": "Diz que a cozinha põe pão para cinco e pergunta só se Hugo come direito no caminho",
     "uses_knowledge": [
-      "K1755"
+      "K2131"
     ]
   },
   "reflections": [
@@ -33,8 +34,8 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000276",
+  "last_appearance_turn": "T000288",
   "trajectory": "madrasta que aceitou o Rei pelo sangue (T000200); leal, fria só por costume; vê Hugo a serviço do irmão e a casa maior do que sonhou",
   "static_decisions": 0,
-  "wants_checked": 162054
+  "wants_checked": 162055
 }

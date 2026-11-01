@@ -1,6 +1,6 @@
 {
   "location": "loc_solar_silverhawk",
-  "time_label": "anoitecer do dia 56",
+  "time_label": "noite do dia 56",
   "present": [
     "pc_dante",
     "npc_bram",
@@ -10,26 +10,26 @@
     "npc_otto",
     "npc_aden"
   ],
-  "situation": "Anoitecer do dia 56, atrás das pedras do Solar: Dante marcou a partida ao Norte para amanhã, depois da costureira de Mila, e leu a cópia do ancião; Ilse perguntou quem são os cinco dos cavalos",
+  "situation": "Noite do dia 56, jantar no salão do Solar: Dante contou a Edric e Isolde que parte ao Norte amanhã à tarde; Edric vai vê-lo sair do pátio, Isolde diz que vai dormir nesta viagem, Greta põe pão para cinco",
   "recent": [
-    "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro",
     "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele",
     "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46",
     "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar",
-    "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite"
+    "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite",
+    "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta"
   ],
-  "last_image": "O papel continua aberto na mão de Dante, a linha do velho brilhando de tinta à luz amarela, e a mariposa pousa bem em cima da palavra *herdeiro*.",
+  "last_image": "A garrafa fica no meio da mesa, com mais da metade, e o vinho do avô brilha escuro à luz das velas gastas.",
   "pending_menu": {
     "options": [
-      "Responder a Ilse: \"— Os quatro que treinaram aqui hoje. E eu.\"",
-      "Subir ao Solar e contar a Edric e Isolde, no jantar, que a partida é amanhã",
-      "Mandar os outros dormirem e ficar mais uma hora com Bram, até a haste não apagar",
-      "Guardar a cópia no peito, sem responder ainda, e descer com todos",
-      "Perguntar a Aden, em pensamento, o que ele vê na cópia do velho"
+      "Dizer à mesa quem vai: \"— Mila guia. Bram, Ilse e Hugo vão comigo.\"",
+      "Dizer a Greta: \"— Hugo volta comigo.\"",
+      "Depois do vinho, subir com Isolde à sala dela",
+      "Recolher-se cedo, para estar de pé quando Mila sair",
+      "Passar no quarto de Mila antes de dormir"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000287"
+    "served_turn": "T000288"
   },
   "pending_question": null,
-  "updated_turn": "T000287"
+  "updated_turn": "T000288"
 }

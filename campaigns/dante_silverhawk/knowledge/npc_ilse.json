@@ -370,6 +370,25 @@
         "day": 162055,
         "turn": "T000287"
       }
+    },
+    {
+      "belief": "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000428",
+      "confidence": "high",
+      "id": "K2249",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000288"
+      }
     }
   ]
 }

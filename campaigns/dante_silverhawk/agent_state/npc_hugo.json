@@ -17,17 +17,17 @@
   "plan": null,
   "intentions": [
     "Ir ao Norte com o Rei e achar mais nomes",
-    "Saber antes de dormir se é um dos cinco"
+    "Saber se é um dos cinco"
   ],
-  "mood": "quieto, ansioso pela lista",
+  "mood": "quieto, ainda sem a resposta dita",
   "next_initiative": {
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000287",
-    "decision": "Reconhece na cópia a carta que o pai mandou de Ars e fica quieto, sem piada; quer saber se vai no Norte",
+    "turn": "T000288",
+    "decision": "Vai dormir sem perguntar em voz alta se é um dos cinco; para na beira das pedras e olha para trás uma vez",
     "uses_knowledge": [
-      "K2229"
+      "K2237"
     ]
   },
   "reflections": [
@@ -49,7 +49,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000287",
+  "last_appearance_turn": "T000288",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,

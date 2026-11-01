@@ -2773,6 +2773,67 @@
         "day": 162055,
         "turn": "T000287"
       }
+    },
+    {
+      "belief": "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000428",
+      "confidence": "high",
+      "id": "K2252",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000288"
+      }
+    },
+    {
+      "belief": "No anoitecer do dia 56, atrás das pedras do Solar, Dante fica mais uma hora sozinho com Bram na Terra Quincy, fazendo o Heilig Pfeil do dedo ao lado dele; Bram segura a haste inteira mais tempo que à tarde, contando as respirações, mas ela ainda apaga; Dante encerra e Bram diz 'Amanhã.'",
+      "about": [
+        "pc_dante",
+        "npc_bram"
+      ],
+      "source": "witnessed",
+      "event": "E000429",
+      "confidence": "high",
+      "id": "K2254",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000288"
+      }
+    },
+    {
+      "belief": "No jantar da noite do dia 56, no salão do Solar, Dante diz a Edric e Isolde que parte para o Norte amanhã à tarde; Edric decide ver a partida no pátio e manda pôr à mesa o vinho do pai; Isolde ironiza a pressa e diz que nesta viagem vai dormir; Greta diz que a cozinha põe pão para cinco e pergunta só se Hugo come direito no caminho",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_isolde",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000430",
+      "confidence": "high",
+      "id": "K2257",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000288"
+      }
     }
   ]
 }

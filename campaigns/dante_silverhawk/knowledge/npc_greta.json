@@ -2461,6 +2461,28 @@
         "day": 162054,
         "turn": "T000276"
       }
+    },
+    {
+      "belief": "No jantar da noite do dia 56, no salão do Solar, Dante diz a Edric e Isolde que parte para o Norte amanhã à tarde; Edric decide ver a partida no pátio e manda pôr à mesa o vinho do pai; Isolde ironiza a pressa e diz que nesta viagem vai dormir; Greta diz que a cozinha põe pão para cinco e pergunta só se Hugo come direito no caminho",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_isolde",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000430",
+      "confidence": "high",
+      "id": "K2262",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000288"
+      }
     }
   ]
 }

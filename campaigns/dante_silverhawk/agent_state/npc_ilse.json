@@ -6,19 +6,19 @@
     "Ser uma dos cinco da viagem",
     "Aprender o que o Rei sabe, no Norte"
   ],
-  "mood": "acesa, curiosa",
+  "mood": "acesa, guardando a pergunta",
   "next_initiative": {
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000287",
-    "decision": "Pergunta quem são os cinco dos cavalos",
+    "turn": "T000288",
+    "decision": "Desce com Mila para dormir, puxando o xale, sem repetir a pergunta",
     "uses_knowledge": [
-      "K2228"
+      "K2236"
     ]
   },
   "reflections": [],
   "wants_checked": 162055,
   "static_decisions": 0,
-  "last_appearance_turn": "T000287"
+  "last_appearance_turn": "T000288"
 }

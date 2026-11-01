@@ -55,18 +55,18 @@
     "current_step": 4
   },
   "intentions": [
-    "Ver o telhado da Guilda antes do fim da estação",
-    "Aproveitar o filho em casa antes do Norte"
+    "Ver o filho partir do pátio amanhã à tarde",
+    "Ver o telhado da Guilda antes do fim da estação"
   ],
-  "mood": "orgulhoso, em paz",
+  "mood": "orgulhoso, com o peito apertado",
   "next_initiative": {
     "day": 162057
   },
   "last_decision": {
-    "turn": "T000276",
-    "decision": "Na mesa grande, ergue o vinho na direção do filho, sem discurso",
+    "turn": "T000288",
+    "decision": "Ouve que a partida é amanhã, decide estar no pátio para ver o filho sair e manda trazer o resto do vinho do pai",
     "uses_knowledge": [
-      "K2111"
+      "K2122"
     ]
   },
   "reflections": [
@@ -98,8 +98,8 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000276",
+  "last_appearance_turn": "T000288",
   "last_blessing_turn": "T000102",
-  "static_decisions": 1,
-  "wants_checked": 162054
+  "static_decisions": 0,
+  "wants_checked": 162055
 }

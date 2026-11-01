@@ -1,0 +1,280 @@
+{
+  "turn": "T000288",
+  "session": "S0005",
+  "base_revision": 283,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 1155
+  },
+  "player_input": "Opção 3: Mandar os outros dormirem e ficar mais uma hora com Bram, até a haste não apagar — e depois: Subir ao Solar e contar a Edric e Isolde, no jantar, que a partida é amanhã (opção 2)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_bram",
+      "decision": "Treina a hora inteira sem pedir pausa; segura a haste mais tempo, contando as respirações; quando Dante encerra, responde 'Amanhã.'",
+      "uses_knowledge": [
+        "K2235"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "teimoso, mais perto",
+        "intentions": [
+          "Segurar a haste sem apagar",
+          "Atirar com o Heilig Bogen"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Vai dormir sem perguntar em voz alta se é um dos cinco; para na beira das pedras e olha para trás uma vez",
+      "uses_knowledge": [
+        "K2237"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quieto, ainda sem a resposta dita",
+        "intentions": [
+          "Ir ao Norte com o Rei e achar mais nomes",
+          "Saber se é um dos cinco"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ilse",
+      "decision": "Desce com Mila para dormir, puxando o xale, sem repetir a pergunta",
+      "uses_knowledge": [
+        "K2236"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acesa, guardando a pergunta",
+        "intentions": [
+          "Ser uma dos cinco da viagem",
+          "Aprender o que o Rei sabe, no Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_edric",
+      "decision": "Ouve que a partida é amanhã, decide estar no pátio para ver o filho sair e manda trazer o resto do vinho do pai",
+      "uses_knowledge": [
+        "K2122"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, com o peito apertado",
+        "intentions": [
+          "Ver o filho partir do pátio amanhã à tarde",
+          "Ver o telhado da Guilda antes do fim da estação"
+        ]
+      }
+    },
+    {
+      "npc": "npc_isolde",
+      "decision": "Ironiza a pressa do filho, toca-lhe o pulso com dois dedos e diz que nesta viagem vai dormir",
+      "uses_knowledge": [
+        "K2135"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada, quase em paz",
+        "intentions": [
+          "Dormir enquanto o filho estiver no Norte, sabendo que Aden vai junto",
+          "Proteger Dante da corte da casa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Diz que a cozinha põe pão para cinco e pergunta só se Hugo come direito no caminho",
+      "uses_knowledge": [
+        "K2131"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa, apertada por dentro",
+        "intentions": [
+          "Não perder Hugo",
+          "Mandar pão para cinco na bagagem"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_bram.json",
+      "path": "training.terra.hours",
+      "value": 1,
+      "reason": "treino em cena: Terra Quincy com Dante, 1 h, depois que os outros foram dormir (TR0001)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "training.terra.hours",
+      "value": 1,
+      "reason": "ensino:npc_bram — faz a forma ao lado, 1 h × 1 (progression.json#tutor.teaching_hours)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta",
+      "witnesses": [
+        "npc_hugo",
+        "npc_ilse",
+        "npc_mila",
+        "npc_bram",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "training",
+      "summary": "No anoitecer do dia 56, atrás das pedras do Solar, Dante fica mais uma hora sozinho com Bram na Terra Quincy, fazendo o Heilig Pfeil do dedo ao lado dele; Bram segura a haste inteira mais tempo que à tarde, contando as respirações, mas ela ainda apaga; Dante encerra e Bram diz 'Amanhã.'",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bram"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No jantar da noite do dia 56, no salão do Solar, Dante diz a Edric e Isolde que parte para o Norte amanhã à tarde; Edric decide ver a partida no pátio e manda pôr à mesa o vinho do pai; Isolde ironiza a pressa e diz que nesta viagem vai dormir; Greta diz que a cozinha põe pão para cinco e pergunta só se Hugo come direito no caminho",
+      "witnesses": [
+        "npc_aden",
+        "npc_bram"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_isolde",
+        "npc_greta"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "situation": "Noite do dia 56, jantar no salão do Solar: Dante contou a Edric e Isolde que parte ao Norte amanhã à tarde; Edric vai vê-lo sair do pátio, Isolde diz que vai dormir nesta viagem, Greta põe pão para cinco"
+  },
+  "menu": {
+    "options": [
+      "Dizer à mesa quem vai: \"— Mila guia. Bram, Ilse e Hugo vão comigo.\"",
+      "Dizer a Greta: \"— Hugo volta comigo.\"",
+      "Depois do vinho, subir com Isolde à sala dela",
+      "Recolher-se cedo, para estar de pé quando Mila sair",
+      "Passar no quarto de Mila antes de dormir"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Solar Silverhawk · 🕰️ Dia 56 da primavera de K450, noite · 📅 Mila nas costureiras (amanhã, manhã) · partida ao Norte (amanhã, tarde)\n\nDante dobra a cópia em quatro, do jeito que veio, e a guarda no peito. A mariposa perde o papel e volta para o vidro do lampião.\n\nIlse ainda está com o dedo no ar. Hugo, de braços cruzados. Os dois esperando.\n\n— Durmam. Amanhã é cedo.\n\nMila é a primeira a se mexer. Prende a espada no cinto e já vai.\n\n— Primeira hora — diz, de passagem. — Costureira, cabelo, bainha. Volto antes de o sol passar do muro.\n\nIlse abaixa o dedo devagar, puxa o xale de volta para o ombro e não repete a pergunta. Mas, quando se levanta, olha uma vez para Dante, uma vez para Bram, e desce atrás de Mila, com o \"não é?\" preso na boca.\n\nHugo é o último. Descruza os braços e vai até a beira das pedras. Lá para, de costas, e por um instante parece que vai fazer piada para a noite ouvir. Não faz. Vira a cabeça, olha o irmão por cima do ombro, e some na escuridão do muro.\n\nOtto ergue o lampião.\n\n— Deixo a luz, meu senhor? — Já está deixando, em cima da pedra mais baixa. — O estábulo não precisa dela. Eu sei o caminho.\n\nE vai, rápido, para avisar quem tem que ser avisado.\n\nFicam três atrás das pedras. Dante, Bram e, na pedra mais alta, Aden, sentado com o manto branco recolhido sobre os joelhos e o rosto virado para o rapaz, de olhos fechados, como quem escuta um instrumento sendo afinado.\n\nBram não pergunta por que ficou. Abre e fecha a mão vazia mais uma vez e espera.\n\nDante ergue o indicador ao lado dele.\n\nPrimeiro, nada. O silêncio de antes. Depois, um zumbido fino que sobe da ponta do dedo, agudo e baixo ao mesmo tempo, e a luz azul-branca se junta ali, reta, uma haste do comprimento de um antebraço. Não estala. Não precisa. Fica.\n\n— De novo — diz Dante.\n\nBram levanta o dedo.\n\nO ponto acende. O zumbido dele é mais grosso, tremido, como corda mal esticada. A luz se estica, vira um risco, vira meia haste, e apaga com um estalinho seco de graveto.\n\nBram não xinga. Respira.\n\nLevanta o dedo de novo.\n\nNa quinta vez, a haste sai inteira. Bram começa a contar baixinho, só com os lábios. Um. Dois. Três. No quatro, a luz treme. No cinco, ela segura, e o zumbido dele fica fino, quase igual ao de Dante. No seis, apaga.\n\nÀ tarde, tinha sido um instante. Agora são seis respirações.\n\nDante não diz nada. Mantém a própria haste acesa ao lado da dele, parada, para Bram ter onde olhar.\n\nA hora passa assim. O lampião de Otto vai baixando o pavio. A mariposa desiste. Bram sua na nuca, mesmo com o frio que sobe do rio. Sete respirações. Cinco. Sete de novo. Uma vez, oito, e a luz, no fim, em vez de apagar com estalo, só se desfaz devagar, como brasa ao vento.\n\nMas apaga.\n\nDante deixa a própria haste se desfazer. O zumbido some, e o silêncio que vem depois é maior que o da noite.\n\n— Chega por hoje.\n\nBram fica olhando a ponta do dedo, onde já não há nada. Abre e fecha a mão. Abre.\n\n— Amanhã — diz.\n\nÉ uma palavra só. E não é \"sim, senhor\".\n\n`⚙️ Treino em cena: Bram 22 → 23 h de Terra Quincy (próxima semana do relógio às 40 h); Dante 151,75 → 152,75 h de ensino (faltam 2,25 h para a próxima semana do relógio)`\n\n---\n\n*Salão do Solar Silverhawk · noite*\n\nA mesa ainda está posta quando Dante entra. As velas do salão já gastaram um dedo, e o pão, partido, esfriou na tábua. Greta não deixou tirar. Bram passa por trás dele e vai sentar na ponta de baixo, com a criadagem, onde sempre senta, sem fazer barulho com o banco.\n\nEdric está na cabeceira, de colete aberto, com a taça na mão e o livro da ponte fechado ao lado do prato, a pena ainda em cima. Isolde, à direita dele. Greta, à esquerda, de costas retas, cortando o queijo em fatias iguais demais para quem está só esperando.\n\nAden fica de pé atrás da cadeira de Isolde, o manto quieto, as mangas vazias caídas ao longo do corpo.\n\nIsolde não se vira, mas inclina a cabeça um nada para aquele lado, e só então olha para o filho.\n\n— Atrasado — diz ela. — Logo tu, que tens horário para tudo.\n\nDante senta. Greta empurra o prato dele um palmo para a frente sem falar.\n\nEdric olha o filho por cima da taça. Espera.\n\n— Parto amanhã, à tarde. Para o Norte.\n\nPor um momento a mesa fica no mesmo lugar. A faca de Greta para na metade do queijo. Edric não pisca.\n\n— Amanhã — repete o pai, como quem assina.\n\nPõe a taça na mesa. Bate a mão aberta na madeira, uma vez.\n\n— Então amanhã eu não vou à ponte. — Olha para o criado na porta. — Uma garrafa da adega do meu pai.\n\nO criado sai.\n\n— Quero ver você sair do pátio, meu terceiro. Montado. — Uma pausa curta. — O feudo espera uma tarde. A Guilda não vai pôr telhado sem mim.\n\nIsolde estende a mão por cima da mesa e encosta dois dedos no pulso do filho. Leve. Fica ali.\n\n— Marcas viagem como quem marca jantar — diz, baixo, com o canto da boca. — Hoje, ao anoitecer, amanhã à tarde. Nem um dia para a tua mãe se acostumar.\n\nOs dois dedos não saem do pulso.\n\n— Mas desta vez eu durmo — completa. E não explica para a mesa por quê. Os olhos dela vão, por meio segundo, para o espaço vazio atrás da própria cadeira, e voltam.\n\nAtrás dela, Aden abaixa a cabeça um pouco, de olhos fechados, como se tivesse recebido um cumprimento.\n\nGreta termina de cortar o queijo. Põe a faca de lado, alinhada com o prato.\n\n— A cozinha põe pão para cinco — diz. — Naturalmente. Pão duro, que aguenta estrada. — Arruma uma fatia que não precisava ser arrumada. — E carne seca. Hugo não come direito quando está longe. Nunca comeu.\n\nNão pergunta nada além disso. Não olha para Dante quando diz o nome do filho. Olha para o queijo.\n\nO criado volta com a garrafa empoeirada. Edric serve ele mesmo: o filho primeiro, depois Isolde, depois Greta, depois a si. Não ergue a taça. Não faz brinde. Só bebe, devagar, olhando Dante como se estivesse decorando.\n\nNa ponta de baixo, Bram come de cabeça baixa, com o indicador direito esticado em cima da mesa, encostado na madeira, sem perceber.\n\nA garrafa fica no meio da mesa, com mais da metade, e o vinho do avô brilha escuro à luz das velas gastas.\n\n1. Dizer à mesa quem vai: \"— Mila guia. Bram, Ilse e Hugo vão comigo.\"\n2. Dizer a Greta: \"— Hugo volta comigo.\"\n3. Depois do vinho, subir com Isolde à sala dela\n4. Recolher-se cedo, para estar de pé quando Mila sair\n5. Passar no quarto de Mila antes de dormir\n6. Outra ação (descreva)",
+  "revision_after": 284,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 1245,
+    "label": "K450 Primavera 56, 20:45"
+  },
+  "assigned": {
+    "events": [
+      "E000428",
+      "E000429",
+      "E000430"
+    ],
+    "knowledge": [
+      "K2248",
+      "K2249",
+      "K2250",
+      "K2251",
+      "K2252",
+      "K2253",
+      "K2254",
+      "K2255",
+      "K2256",
+      "K2257",
+      "K2258",
+      "K2259",
+      "K2260",
+      "K2261",
+      "K2262"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T12:14:53+00:00",
+  "seal": "12318e72202ec8ac124f17c345288647b81b248ea7b1e4539f20d43a0ee2acce"
+}
