@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Daniel escolhe no menu do T000286 (lacre do ancião, dia da partida, Bram, jantar, Aden); SCH0028 amanhã de manhã
-- **Escrito em:** 2026-10-31 23:36 UTC
+- **Próximo passo:** Menu do T000287 em aberto (Ilse perguntou quem são os cinco); SCH0028 costureiras amanhã de manhã, SCH0029 partida ao Norte amanhã à tarde; fazer /salvar (rpg-end-session) da S0005 na próxima pausa
+- **Escrito em:** 2026-11-01 02:37 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
