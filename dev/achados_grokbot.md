@@ -13,6 +13,8 @@
 
 ## Abertos
 
+- 2026-11-01 · dante_silverhawk T000286–T000288 · [Design] Erro meu: narrei os companheiros (Bram, Ilse, Hugo, Mila) treinando o Heilig Pfeil do dedo, sem arma. No cânone, só Yhwach, Uryū no auge e Lille Barro (Vollständig) disparam sem catalisador; os demais precisam de arma espiritual (aqui, mundo medieval: arco que vira o Heilig Bogen). A TR0001 diz "Heilig Pfeil/Bogen em Terra" sem dizer o catalisador, o que deixou a brecha. Sugestão: a TR0001 (ou o traço linhagem_quincy) dizer que portador que não é o Dante precisa de arco como catalisador, e um aviso no `turn add` quando um NPC Quincy forma Pfeil sem item de arco na ficha. Correção já no DNA da campanha.
+
 - [Design] 2026-10-31 · dante_silverhawk T000284 · erro meu: Cura em canto pleno narrada como "as palavras antigas da cura", sem os versos e sem o nome da magia (o modelo é T000014, "…Kirchenlied: Extra Healing"). Corrigido no DNA (linha da magia comum). Sugestão: o `cast`/`turn add` avisar quando um evento de magia com canto pleno chega sem o nome da magia na narração (ex. aviso CHANT_NAME_MISSING, em `engine/`), e o DNA-base dizer a regra para toda campanha.
 - [DEV]/[Design] 2026-10-31 · dante_silverhawk T000285 · Heilig Bogen: o recado nº 4 do Designer pedia a técnica no estágio inicial, como o Heilig Pfeil, mas o motor recusa (RELEASE_UNLOCK: poder de herança no estágio inicial pede razão `marco:`). Fica fora da ficha; a narração usa o arco como forma do Pfeil (memória do Daniel, T000277). Decidir: entra como inicial (exceção na regra de liberação) ou pede marco.
 
