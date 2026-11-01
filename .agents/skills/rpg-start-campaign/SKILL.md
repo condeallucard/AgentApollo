@@ -35,7 +35,7 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
    `creation.setup` (PC, patrono, `config` com o bloco ⚙️ CONFIG completo,
    antecedente obrigatório para Reencarnado), `creation.npc` (elenco,
    conhecimento, agent states), `creation.world` (locais, facções **com
-   soberania**, 3–5 fios, mapa político, quests na faixa do rank, memória
+   soberania**, 3–5 fios, mapa político em camadas, quests na faixa do rank, memória
    persistente, `scene` e `menu`). Aplique cada um:
    ```bash
    python3 -m engine apply <id> <turno>   # o id que o `turn new` devolveu

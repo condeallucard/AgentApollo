@@ -24,14 +24,16 @@ bando, ordem — `of`). **Toda regra de mesa** registrada carrega escopo
 
 ## Mapa político e disciplina (SM §30)
 
-Quando a campanha vira política, registre em `world/political_map.json`
-4–8 potências: nome, escala, capital, população (régua do §24-A),
-`relation_to_pc`, agenda (o que cada uma quer) e, para governo, os 4 eixos
-da régua entre tronos (economia, militar, legitimidade, sentimento popular).
+O mapa (`world/political_map.json`) nasce em camadas no `creation.world`:
+os vizinhos do PC e, do cânone, um poder de `reino` e um de `mundo`
+(`rules/domain.json#political_discipline`); na política, 4–8. Cada poder:
+nome, `scale`, capital, população (§24-A), `relation_to_pc`, `agenda` (o
+que quer), `face` (rosto com nome), `wound` (por que quer), `clock` (ou o da
+facção; anda no tick; `on_complete`: se ninguém impedir) e, para governo,
+`throne_axes`.
 O mapa é FIXO: reino não muda de tamanho nem surge do nada. **Nenhuma
-retaliação de reino/facção fora do mapa** (o engine recusa evento hostil
-de facção ausente — `POLITICAL_DISCIPLINE`). Ameaça nova entra no mapa
-primeiro, nomeada e com motivo.
+retaliação de reino/facção fora do mapa** (`POLITICAL_DISCIPLINE`). Ameaça
+nova entra no mapa primeiro, nomeada e com motivo.
 
 ## A ficha de domínio (SM §30)
 

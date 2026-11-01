@@ -135,7 +135,7 @@ Três turnos `creation.*` (`intent.actor: null`), cada um montado pelo `turn add
    declarado (`rules/social.json#romance`).
 3. **`creation.world`**: locais (`fauna_band`; `size` + `population` acima do
    piso do SM §24-A), facções com **soberania** (SM §29), 3–5 fios de naturezas
-   diferentes (verdade do mistério: `truth.source: "@f<n>"`), mapa político,
+   diferentes (verdade do mistério: `truth.source: "@f<n>"`), mapa político em camadas,
    quests (recompensa na faixa, SM §24), memória persistente; `scene`, `menu`
    e `narrative` com a descrição concreta do PC.
 

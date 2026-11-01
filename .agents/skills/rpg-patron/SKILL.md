@@ -23,6 +23,6 @@ Protocolo: `gm/patron.md` (SM XI-3). Dados: `campaign.json#config.patron`.
    ignorância (`gm/patron.md`, "O que ele sabe").
 4. **Turno**: `intent.type: social.patron`; `npc_decisions` do patrono;
    `mentions` com o id dele (registra a aparição); bênção grande ou de
-   marco → `append abilities.traits` do PC com `last_relevant_turn`; milagre →
-   registre o custo no estado dele (silêncio, enfraquecimento).
+   marco → `append abilities.traits` do PC com `last_relevant_turn`; milagre do
+   investidor → registre o custo no estado dele.
 5. Aplique (`engine apply`) e só então narre.

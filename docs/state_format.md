@@ -113,7 +113,8 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 {"conditions": [{"id": "cond_chuvas", "kind": "clima", "scope": "loc_grande_floresta", "description": "Estação de chuvas", "since_day": 161990, "until_day": 162080, "price_modifiers": {}}]}
 
 // world/political_map.json  (SM §30)
-{"powers": [{"id": "fac_casa_boreas", "name": "Casa Boreas Greyrat", "scale": "regiao", "capital": "loc_roa", "population": 1500000, "prosperity": "prospero", "relation_to_pc": "neutral", "agenda": "…"}]}
+{"powers": [{"id": "fac_casa_boreas", "name": "Casa Boreas Greyrat", "scale": "regiao", "capital": "loc_roa", "population": 1500000, "prosperity": "prospero", "relation_to_pc": "neutral", "agenda": "…", "face": "Sauros", "wound": "…", "clock": {"name": "…", "segments": 6, "filled": 0, "cadence_days": 30, "next_tick_day": 162030, "on_complete": "se ninguém impedir: …"}}]}
+// scale ∈ rules/domain.json#political_discipline.scales; a criação exige um poder de reino e um de mundo (WORLD_LAYERS)
 
 // world/facts.json
 {"facts": [{"id": "F0001", "statement": "Gorm compra metal roubado", "about": ["npc_gorm"], "tags": ["crime"], "domain": "world", "secret": true, "established": {"turn": "T000002", "day": 162011, "by": "oracle"}}]}

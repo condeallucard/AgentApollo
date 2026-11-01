@@ -62,9 +62,9 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   resolver os problemas; o distante e fraco é um reflexo, um cheiro, uma
   moeda que cai do lado certo.
 - **Milagre de grande escala:** raríssimo — a morte verdadeira do PC ou o
-  clímax da campanha — e sempre COBRA do próprio patrono (silêncio de
-  meses, enfraquecimento, atenção indesejada). Registre o custo no estado
-  dele.
+  clímax da campanha. O investidor paga (silêncio de meses,
+  enfraquecimento, atenção indesejada, no estado dele); o de graça livre
+  não.
 - **Bênçãos pedidas** (oração, sonho, conversa) são **cena de vínculo**,
   nunca loja: pequenas (informação, sorte, objeto menor, apresentação) com
   naturalidade; grandes (poder novo, artefato, salvamento, segredo do
@@ -77,6 +77,6 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   escolheu, ou custo pago pelo próprio patrono — **nunca** side quest
   obrigatória, nunca prende o ritmo.
 - Bênção **Proteção do Patrono** (XI-4): 1x por arco anula um golpe que
-  mataria; o PC sente o custo (o patrono silencia por meses).
+  mataria; o investidor silencia por meses, o de graça livre não.
 
 Turno típico: skill `rpg-patron`, item 4.

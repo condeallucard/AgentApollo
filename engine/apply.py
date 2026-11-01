@@ -27,7 +27,7 @@ from .memory import shown_memories
 from .narration import _prose, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
-from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign
+from .validate import EVENT_TYPES, MEMORY_KINDS, seal_issue, technique_issues, turn_seal, validate_campaign, world_layer_gaps
 from .world import (bond_npcs, bond_with_pc, compute_tick, contest_issue, deliver_rumor, forgotten_offstage, initiative_move, motive_refs,
                     next_initiative_day, recovery_due, rested, review_line, rumor_reach, scheduled_tick, theme_carriers,
                     unrecorded_ties, wants_review)
@@ -148,6 +148,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)
+    _check_world_layers(c, turn, rep)
     _check_quest_scale(c, turn, rep, original_docs)
     _check_marriages(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
@@ -643,6 +644,14 @@ def _dying_saves(doc: dict | None) -> dict | None:
         if isinstance(cond, dict) and cond.get("id") == "morrendo":
             return {"successes": 0, "failures": 0, **(cond.get("saves") or {})}
     return None
+
+
+def _check_world_layers(c: Campaign, turn: dict, rep: Report) -> None:
+    """A criação entrega o mundo em camadas (rules/domain.json#political_discipline): o creation.world deixa um poder de
+    cada camada exigida, cada um com a ficha inteira. Fora dele, o validate avisa (WORLD_LAYERS)."""
+    if ((turn.get("intent") or {}).get("type") or "") == "creation.world":
+        for gap in world_layer_gaps(c):
+            rep.error("WORLD_LAYERS", f"criação: {gap} (gm/character_creation.md, creation.world; poderes do cânone)")
 
 
 def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

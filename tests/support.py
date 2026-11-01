@@ -88,6 +88,13 @@ def create(by: str, rel: str, value: dict) -> dict:
     return {"by": by, "op": "create", "file": rel, "value": value}
 
 
+def power(pid, name, scale, capital, population, relation, agenda, face, next_day) -> dict:
+    """Poder do mapa político com a ficha inteira (gm/governance.md): rosto, ferida e relógio na escala da camada."""
+    return {"id": pid, "name": name, "scale": scale, "capital": capital, "population": population, "relation_to_pc": relation,
+            "agenda": agenda, "face": face, "wound": "o que perdeu antes", "clock": {"name": agenda, "segments": 4, "filled": 0,
+            "cadence_days": next_day - START_DAY, "next_tick_day": next_day, "on_complete": f"se ninguém impedir: {agenda}"}}
+
+
 def setup_fields() -> dict:
     """Mundo mínimo: uma vila em Roa, o PC, três NPCs, uma facção, fios, quest, conhecimento."""
     today = START_DAY
@@ -114,8 +121,11 @@ def setup_fields() -> dict:
                 "clocks": [{"id": "clk_patrulha", "name": "Patrulha da estrada", "segments": 4, "filled": 0,
                             "cadence_days": 5, "next_tick_day": today + 5, "on_complete": "A estrada fica segura"}]}),
         {"by": "world", "op": "set", "file": "world/political_map.json", "path": "powers", "value": [
-            {"id": "fac_guarda", "name": "Guarda da Vila", "scale": "vila", "capital": "loc_vila", "population": 30,
-             "relation_to_pc": "neutral", "agenda": "manter a estrada segura"}]},
+            power("fac_guarda", "Guarda da Vila", "cidade", "loc_vila", 30, "neutral", "manter a estrada segura", "Carla", today + 30),
+            power("pot_asura", "Reino de Asura", "reino", "loc_asura", None, "unaware", "a coroa para o príncipe mais velho",
+                  "Darius", today + 60),
+            power("pot_milis", "Igreja de Milis", "mundo", "loc_continente_milis", None, "unaware", "fechar o Cisma antes do Papa morrer",
+                  "Harry", today + 90)]},
         {"by": "world", "op": "set", "file": "threads.json", "path": "threads", "value": [
             {"id": "th_lobos", "title": "Lobos na mata", "nature": "aventura", "status": "active", "hook": "uivos à noite",
              "clock": {"segments": 3, "filled": 0, "cadence_days": 3, "next_tick_day": today + 3}, "on_complete": "Os lobos atacam a vila",

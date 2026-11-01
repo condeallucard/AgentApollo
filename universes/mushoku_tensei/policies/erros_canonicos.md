@@ -27,7 +27,7 @@
 | 19 | Casa/facção sem soberania; regra sem escopo | soberania na 1ª aparição; escopo em toda regra | engine (`FACTION_SOVEREIGNTY`, `SCOPE_REQUIRED`) |
 | 20 | Mecânica de outro mundo (Voz do Mundo, painel de status, notificações) | gramática do Mundo de Seis Faces; progresso aparece na narrativa | `policies/narration.md`; camada `rpg_interpretation` adaptada |
 | 21 | NPC só existe quando mencionado | mundo vivo: iniciativa a cada 2–3 turnos | engine (contador + `recap`); rotação de elenco no `recap` |
-| 22 | Política com geografia vaga | mapa político registrado na 1ª cena política | `gm/governance.md`; engine (`POLITICAL_DISCIPLINE`) |
+| 22 | Política com geografia vaga | mapa político em camadas desde a criação | `gm/governance.md`; engine (`POLITICAL_DISCIPLINE`) |
 | 23 | Side quest maior que o arco / linguiça | hierarquia; montagem 2–4 eventos que mudam algo | `policies/gm_conduct.md` §7 |
 | 24 | NPC nativo citando conceito da Terra | só o PC reencarnado sabe | engine (`EARTH_KNOWLEDGE`) |
 | 25 | Narração evasiva | narração direta no máximo permitido | `policies/content.md` §2 |

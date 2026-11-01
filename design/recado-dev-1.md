@@ -1,8 +1,8 @@
 # Recado do Designer ao DEV — nº 1 (2026-10-27, revisto em 2026-11-01)
 
-> **Só o §1 liberado** (autor, 2026-11-01), sozinho e antes do resto: a campanha nova, cuja
-> sessão zero o Designer conduz com o autor, nasce com o mundo em camadas. O DEV apaga o §1
-> daqui quando aplicar. Os §2–§5 seguem rascunho até o autor liberar.
+> **O §1 (mapa político por camada) foi aplicado pelo DEV na leva 52** (`dev/achados_feitos.md`):
+> `scale` fixo, ficha de poder (`face`, `wound`, `clock`), `WORLD_LAYERS`. Os §2–§5 seguem rascunho
+> até o autor liberar.
 >
 > Do chat DESIGNER para o chat DEV; os cinco pedidos foram aprovados pelo autor. Os números se reproduzem com
 > `PYTHONIOENCODING=utf-8 python3 design/medir.py` (klein no disco; a dante, mesa do Grok que
@@ -15,40 +15,6 @@
 > campo `scale` que o mapa já tem (SM §30) em vez de um campo novo. Respeita a §9 (o World
 > não move poder fora do mapa), a §11 (tick por turnos de cena) e a §13.8 (antagonista
 > político só do mapa). O estúdio e a divisão estão em `design/README.md` (recado nº 0).
-
-## 1. Mapa político por camada
-
-- **Problema:** o mundo das duas mesas é a casa do PC. O mapa político tem 2 poderes na
-  klein, os dois `feudo` (Caelwyn e Valdric). No dante tinha 3 casas vizinhas; a Coroa de
-  Asura entrou como `reino` no T000233, pela ficha de domínio, quando o feudo veio da Coroa.
-  Nenhum poder de `mundo` nas duas. No ledger, 46% e 75% dos eventos aconteceram no solar do
-  PC; há 8 e 4 eventos de facção em toda a campanha.
-- **Causa, na regra:** `gm/governance.md:27` só pede as potências "quando a campanha vira
-  política"; `gm/character_creation.md:138` (`creation.world`) pede "mapa político" sem
-  dizer de quê. E o World não move poder fora do mapa (AGENTS.md §9; `POLITICAL_DISCIPLINE`).
-  Com o mapa vazio, o mundo fica parado. O dante mostra a regra funcionando quando a
-  campanha vira política: a Coroa entrou, e o mundo saiu um pouco do solar (a vila fala da
-  casa nova; o cobrador dos Goldhart larga a ponte por motivo próprio, T000234). O pedido é
-  não esperar a política para ter o mundo.
-- **O mundo pronto no cânone:** `org_sete_potencias` (MT-CAN-08), o Cisma de Milis
-  (MT-CAN-19), `org_guilda_aventureiros`, `org_guilda_mercenaria`, `org_guilda_magos`,
-  `org_universidade_magia`, `org_triunvirato`, `loc_asura`, `loc_reino_sagrado_milis`,
-  `loc_reino_rei_dragao` e os continentes.
-- **Pedido:**
-  - O `scale` de cada poder (já existe, SM §30, hoje texto livre) passa a ter valores
-    fixos, conferidos pelo `validate`: `feudo`, `cidade`, `regiao`, `reino` ou `mundo`
-    (as duas mesas já usam `feudo`, `regiao` e `reino`).
-  - E leva a ficha de poder, além da `agenda` que já tem (a vontade concreta): rosto (um
-    NPC com nome), ferida, relógio na escala da camada, e "se ninguém impedir". Os nomes
-    dos campos são do DEV.
-  - `creation.world` exige, além dos vizinhos do PC, pelo menos um poder de `reino` e um
-    de `mundo`.
-  - Nas campanhas antigas, um aviso (no `recap` ou no `validate`) para o GM semear as
-    camadas que faltam, num turno `world.*`, pelo cânone. O DEV não mexe em `campaigns/`:
-    se precisar, é um OOC para a mesa.
-- **Não quebra o "mapa FIXO":** os poderes do cânone sempre existiram; registrá-los não é
-  "surgir do nada".
-- **Teste:** reprova a criação só com feudos; passa com um de `reino` e um de `mundo`.
 
 ## 2. O sorteio do "Mundo fora de cena" inclui os poderes
 

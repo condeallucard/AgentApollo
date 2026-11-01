@@ -7,9 +7,8 @@ description: Conduz a camada política e de governo do RPG — ascensão social,
 
 Protocolo: `gm/governance.md` (SM §29–§30-C, §24-A, §38 arco-mestre).
 
-1. **Primeira cena política** → registre o mapa político (4–8 potências
-   com escala, capital, população pela régua 24-A, relação com o PC,
-   agenda). Ameaça nova entra no mapa ANTES de agir.
+1. **Primeira cena política** → complete o mapa político (4–8 poderes,
+   ficha em `gm/governance.md`). Ameaça nova entra no mapa ANTES de agir.
 2. **Casa/facção nova** → `sovereignty` na criação (vassala de quem,
    mercante sem título, soberana com justificativa, subordinada a quem).
    Regra de mesa → `world/table_rules.json` com escopo.

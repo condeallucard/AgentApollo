@@ -4,6 +4,26 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · Designer, recado nº 1 §1 (o mundo das duas mesas é a casa do PC: mapa só de feudos, nenhum poder de
+  mundo; liberado pelo autor, confirmado no `/retomar`) · **leva 52**. Testes `test_world_state.WorldLayersTest` (os três
+  reprovavam sem o engine novo); simulação nas duas mesas em `dev/playtest/leva52/transcript.md`.
+  - `scale` fixo (`feudo`, `cidade`, `regiao`, `reino`, `mundo`; `rules/domain.json#political_discipline`): fora dele é
+    `SCHEMA`. A demo e o mundo de teste tinham `vila`, que virou `cidade`.
+  - Ficha de poder: `face`, `wound` e `clock` (`on_complete` é o "se ninguém impedir"). O poder que é facção usa o relógio
+    da facção (as casas da klein e da dante já tinham), para não andar em dobro; o `clock` próprio no mapa o tick anda e,
+    cheio, vira evento fora de cena e pendência do World.
+  - `creation.world` recusa sem um poder de `reino` e um de `mundo`, ou com ficha incompleta (`WORLD_LAYERS`); campanha
+    antiga recebe o mesmo código como aviso no `validate` (klein: falta reino, mundo e rosto/ferida das casas; OOC em
+    `dev/ooc-pendente.md`). O mundo de teste ganhou os dois poderes (o `test_clean_campaign_validates` cobra mundo limpo).
+  - A simulação achou um defeito meu no meio: o relatório do tick repetia o valor final (6/6 ×4); agora cada passo, com
+    assert no teste. `gm/governance.md` e as skills `rpg-domain`/`rpg-start-campaign` por troca (total 179 875 de 179 900).
+  - Não feito (rascunho até o autor liberar): §2 sorteio dos poderes fora de cena, §3 relógio por cena, §4 `WORLD_ORBIT`,
+    §5 `via`. Sem faixa de cadência por camada: o número é do §3, depois de medir.
+
+- 2026-11-01 · Designer, recado nº 5 (o patrono de graça livre não paga pelo milagre; liberado pelo autor no pop-up da
+  sessão zero) · **leva 52**. Só texto: as cinco trocas em `origins.json` (`great_miracle`, Proteção do Patrono),
+  `gm/patron.md` e a skill `rpg-patron`, com saldo ≤ 0 em cada `.md`. Nenhum teste nem aviso cobrava o custo.
+
 - 2026-11-01 · Designer, recado nº 4 (os últimos [Design] do Grok: canto sem verso na dante T000284 e na klein T000142;
   t366–t368, o que é do GM; liberado pelo autor, confirmado no pop-up) · **leva 51**. Teste
   `test_magic_speech.test_full_chant_needs_its_verse_in_the_narrative`; simulação `dev/playtest/leva51/transcript.md`.

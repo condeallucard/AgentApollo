@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import unittest
 
-from support import PC, SandboxCase, character, create, op
+from support import PC, START_DAY, SandboxCase, character, create, op
+
+from engine import turns as turns_mod
 
 from engine.campaign import Campaign
 from engine.validate import validate_campaign
@@ -168,6 +170,51 @@ class PoliticsAndFaunaTest(SandboxCase):
         self.play(events=[dict(wolf, creature_rank="C", cause="fugiu de um circo ambulante")])
         self.play(events=[dict(wolf, creature_rank="C", location="loc_mata")])  # faixa local E–C
         self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="B", location="loc_mata")])
+
+
+def power(pid: str, scale: str, **extra) -> dict:
+    """Poder do mapa político com a ficha inteira (rosto, ferida, relógio com o 'se ninguém impedir')."""
+    return {"id": pid, "name": pid, "scale": scale, "capital": "loc_asura", "population": None, "relation_to_pc": "unaware",
+            "agenda": "a cadeira do conselho antes do inverno", "face": "Darius", "wound": "perdeu o pai para a corte",
+            "clock": {"name": "Votos comprados", "segments": 2, "filled": 0, "cadence_days": 7, "next_tick_day": START_DAY + 7,
+                      "on_complete": "o conselho muda de mãos"}, **extra}
+
+
+class WorldLayersTest(SandboxCase):
+    """Decisão do autor (2026-11-01, recado nº 1 do Designer §1): o mundo existe em camadas desde a criação. O mapa político
+    tem scale fixo, um poder de reino e um de mundo, e cada poder com rosto, ferida e relógio (rules/domain.json)."""
+
+    def world(self, powers: list) -> dict:
+        return {"intent": {"type": "creation.world"}, "player_input": "", "resolution": "mundo da campanha",
+                "state_changes": [op("world", "set", "world/political_map.json", "powers", powers)]}
+
+    def test_creation_with_only_houses_is_refused(self):
+        self.assert_refused("WORLD_LAYERS", **self.world([power("fac_casa", "feudo"), power("fac_vizinha", "feudo")]))
+        self.assert_refused("WORLD_LAYERS", **self.world([power("fac_casa", "feudo"), power("pot_asura", "reino"),
+                                                          power("pot_milis", "mundo", wound="")]))
+        self.play(**self.world([power("fac_casa", "feudo"), power("pot_asura", "reino"), power("pot_milis", "mundo")]))
+
+    def test_old_map_warns_and_scale_is_fixed(self):
+        self.assertNotIn("WORLD_LAYERS", validate_campaign(self.reopen()).warning_codes())  # o mundo de teste já é em camadas
+        self.c.write_now("world/political_map.json", {"powers": [
+            {"id": "fac_guarda", "name": "Guarda", "scale": "cidade", "relation_to_pc": "neutral", "agenda": "a estrada"},
+            {"id": "pot_asura", "name": "Asura", "scale": "reino", "relation_to_pc": "unaware", "agenda": "a coroa"}]})
+        warns = {w["code"]: w["message"] for w in validate_campaign(self.reopen()).warnings}
+        self.assertIn("nenhum poder de mundo", warns["WORLD_LAYERS"])
+        self.assertIn("fac_guarda sem face, wound;", warns["WORLD_LAYERS"])  # facção: o relógio é o dela (clk_patrulha)
+        self.assertIn("pot_asura sem face, wound, clock", warns["WORLD_LAYERS"])
+        self.assert_refused("SCHEMA", state_changes=[op("world", "set", "world/political_map.json", "powers",
+                                                        [power("fac_guarda", "vila")])])
+
+    def test_power_clock_moves_offstage(self):
+        self.play(**self.world([power("fac_casa", "feudo"), power("pot_asura", "reino"), power("pot_milis", "mundo")]))
+        res = turns_mod.advance_time(self.reopen(), 14 * 1440, kind="world.tick", note="duas semanas")
+        clk = {p["id"]: p["clock"] for p in self.load("world/political_map.json")["powers"]}["pot_asura"]
+        self.assertEqual((clk["filled"], clk["status"]), (2, "complete"))
+        self.assertTrue(any("pot_asura" in p for p in res["world_tick"]["pending"]))
+        self.assertEqual([r for r in res["world_tick"]["report"] if r.startswith("⏰ pot_asura")],
+                         ["⏰ pot_asura: 'Votos comprados' 1/2", "⏰ pot_asura: 'Votos comprados' 2/2"])  # cada passo, não o fim 2×
+        self.assertIn("o conselho muda de mãos", self.reopen().load_text("memory/chronicle.md"))
 
 
 class DerivedSheetTest(SandboxCase):

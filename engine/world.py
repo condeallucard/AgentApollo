@@ -596,6 +596,16 @@ def scheduled_tick(c: Campaign, end_abs: int, end_clock: dict, start_minute: int
             "pending": pending + initiative_lines(c, [p for p in initiative_due(c, end_abs, minute) if p not in before], end_abs - 1)}
 
 
+def _advance(clk: dict, end_abs: int) -> list[int]:
+    """Enche o relógio um segmento por cadência vencida até o dia end_abs; devolve cada valor novo de filled."""
+    steps = []
+    while int(clk["next_tick_day"]) <= end_abs and int(clk["filled"]) < int(clk["segments"]):
+        clk["filled"] = int(clk["filled"]) + 1
+        clk["next_tick_day"] = int(clk["next_tick_day"]) + int(clk["cadence_days"])
+        steps.append(clk["filled"])
+    return steps
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -610,11 +620,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         for clk in new.get("clocks", []):
             if clk.get("status") == "complete" or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
                 continue
-            while int(clk["next_tick_day"]) <= end_abs and int(clk["filled"]) < int(clk["segments"]):
-                clk["filled"] = int(clk["filled"]) + 1
-                clk["next_tick_day"] = int(clk["next_tick_day"]) + int(clk["cadence_days"])
+            for n in _advance(clk, end_abs):
                 changed = True
-                report.append(f"⏰ {fac.get('name', fid)}: '{clk.get('name')}' {clk['filled']}/{clk['segments']}")
+                report.append(f"⏰ {fac.get('name', fid)}: '{clk.get('name')}' {n}/{clk['segments']}")
             if int(clk["filled"]) >= int(clk["segments"]) and clk.get("status") != "complete":
                 clk["status"] = "complete"
                 changed = True
@@ -627,6 +635,28 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         if changed:
             c.stage(f"entities/factions/{fid}.json", new)
 
+    # relógios dos poderes do mapa político (a ficha de poder: o on_complete é o "se ninguém impedir")
+    pm = c.load_copy("world/political_map.json", {"powers": []})
+    pchanged = False
+    for p in pm.get("powers", []):
+        clk = p.get("clock") or {}
+        if clk.get("status") == "complete" or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
+            continue
+        for n in _advance(clk, end_abs):
+            pchanged = True
+            report.append(f"⏰ {p.get('name')}: '{clk.get('name')}' {n}/{clk['segments']}")
+        if int(clk["filled"]) >= int(clk["segments"]):
+            clk["status"] = "complete"
+            pchanged = True
+            events.append({
+                "type": "clock", "summary": f"Relógio cheio — {p.get('name')}: {clk.get('name')}. {clk.get('on_complete', '')}".strip(),
+                "actors": [], "witnesses": [], "location": p.get("capital") if c.location(p.get("capital") or "") else None,
+                "importance": 6, "offscreen": True, "faction": p.get("id"), "auto_knowledge": False,
+            })
+            pending.append(f"Relógio cheio ({p.get('id')}): o mundo muda sem o PC; decidir o que chega e por onde (papel World)")
+    if pchanged:
+        c.stage("world/political_map.json", pm)
+
     # relógios de fios
     threads = c.load_copy("threads.json", {"threads": []})
     tchanged = False
@@ -634,11 +664,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         clk = t.get("clock") or {}
         if t.get("status") != "active" or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
             continue
-        while int(clk["next_tick_day"]) <= end_abs and int(clk["filled"]) < int(clk["segments"]):
-            clk["filled"] = int(clk["filled"]) + 1
-            clk["next_tick_day"] = int(clk["next_tick_day"]) + int(clk["cadence_days"])
+        for n in _advance(clk, end_abs):
             tchanged = True
-            report.append(f"🧵 fio '{t.get('title')}' {clk['filled']}/{clk['segments']}")
+            report.append(f"🧵 fio '{t.get('title')}' {n}/{clk['segments']}")
         if int(clk["filled"]) >= int(clk["segments"]) and t.get("status") == "active":
             t["status"] = "resolved"
             t["resolved_by"] = "clock"

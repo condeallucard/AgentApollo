@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 51 e a assinatura do poder
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 52 e a assinatura do poder
 
 > A klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em doze levas (40 a 51) e acrescentou a assinatura do poder. Leia antes do próximo turno:
+OOC: o Dev mudou o engine em treze levas (40 a 52) e acrescentou a assinatura do poder. Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - EVENT_IMPORTANCE (leva 50): a peça event sem --importance 1–10 recusa o lote. A klein sempre grava (341 de 341), então
@@ -172,8 +172,25 @@ O QUE ENTROU (leva 51; recado nº 4 do Designer):
   gm/oracle.md (quem age, investigação, mistério, consulta). Turnos antigos que citam gm/dice_and_oracle.md ficam como
   estão.
 
-NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
-dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.
+O QUE ENTROU (leva 52; recado nº 1 do Designer, §1; e o nº 5):
+- Mundo em camadas: o mapa político tem scale fixo (feudo, cidade, regiao, reino, mundo) e cada poder a ficha de
+  poder: face (rosto com nome), wound (por que quer) e clock (o da facção, se o poder é facção; senão um clock próprio
+  no mapa, que o tick anda; on_complete é o "se ninguém impedir"). A criação de campanha nova exige um poder de reino e
+  um de mundo (WORLD_LAYERS recusa o creation.world). Na klein, o validate avisa WORLD_LAYERS: falta reino e mundo, e
+  face e wound das duas casas. Regra em gm/governance.md (mapa político).
+- Patrono de graça livre não paga pelo milagre nem pela Proteção do Patrono; o investidor segue pagando (gm/patron.md).
+  O milagre continua raríssimo e a Proteção 1x por arco.
+
+NA CAMPANHA:
+1. um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um dos cinco
+   leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem).
+2. um turno world.seed, sem narrativa e com menu null, que semeia as camadas pelo cânone e pelo que a klein já gravou
+   (nada inventado; o que faltar, oráculo): face e wound de fac_casa_caelwyn e fac_casa_valdric (o clock é o da
+   facção); um poder de reino (a Coroa de Asura, com a rainha Ariel, que a klein já tem) e um de mundo do cânone
+   (org_igreja_milis e o Cisma, MT-CAN-19, que a klein já tocou na audiência; ou org_sete_potencias), cada um com
+   relation_to_pc, agenda, face, wound e clock {name, segments, filled 0, cadence_days, next_tick_day, on_complete}
+   na escala da camada (reino em semanas, mundo em meses). Nenhum poder vem em direção ao Klein sem motivo gravado.
+   O validate fica sem WORLD_LAYERS. Nada mais muda.
 
 Depois, sirva o menu em aberto igual.
 ```

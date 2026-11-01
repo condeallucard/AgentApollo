@@ -354,7 +354,7 @@
         {
           "id": "protecao_do_patrono",
           "name": "Proteção do Patrono",
-          "effect": "1x/arco anula um golpe que mataria; o patrono silencia por meses",
+          "effect": "1x/arco anula um golpe que mataria; o investidor silencia por meses, o de graça livre não",
           "passive": true
         },
         {
@@ -476,7 +476,7 @@
           "pai_forte_proximo": "aparece no casamento, segura o ombro no luto — presença SEM resolver os problemas",
           "distante_fraco": "um reflexo, um cheiro, uma moeda que cai do lado certo"
         },
-        "great_miracle": "raríssimo: a morte verdadeira do PC ou o clímax da campanha — e sempre COBRA do próprio patrono (silêncio de meses, enfraquecimento, atenção indesejada)"
+        "great_miracle": "raríssimo: a morte verdadeira do PC ou o clímax da campanha; o investidor paga (silêncio de meses, enfraquecimento, atenção indesejada), o de graça livre não"
       }
     },
     "asked_blessings": {
