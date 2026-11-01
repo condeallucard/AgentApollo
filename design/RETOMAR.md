@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Sessão zero da campanha nova (Dante, sobrenome novo) em curso com o autor, passo a passo, rascunho em design/sessao0-dante.md: o passo 2 (alma, poderes, Schatten pelo mundo, Aden como Rei das Almas com as mãos no mundo) foi proposto e espera as 3 respostas (as mãos do Aden, a cidade do Schatten Bereich, o prazo fora da sombra). Depois: passo 3 (ficha e berço), 4 (elenco), 5 (mundo em camadas, com o §1 do recado nº 1). Gravar a campanha (engine new) só depois que o DEV commitar a leva com o §1; aí o rascunho vai para campaigns/<id>/gm/criacao/. O resto do trabalho do Designer: design/MEMORIA.md, 'Próximo passo'.
-- **Escrito em:** 2026-11-01 13:34 UTC
+- **Próximo passo:** Sessão zero da campanha nova (Dante, sobrenome novo) com o autor, passo a passo, rascunho em design/sessao0-dante.md. O passo 2 foi corrigido pelo autor: a sombra é simples (qualquer sombra do mundo, na hora, sem prazo nem reino dentro dela), Wandenreich vira Lichtreich. Em aberto, só sobre o Aden: as mãos (ficam com ele ou viram Quincy como no anime), o milagre sem custo para patrono de graça livre (só esta campanha ou regra do projeto) e quem o vê. O autor recusou a última pergunta em pop-up: esperar ele dizer como seguir. Regra: só o que o autor disse e o cânone direto; toda escolha nova é pergunta antes; overpower ao máximo. Gravar a campanha (engine new) só depois que o DEV aplicar o §1 do recado nº 1.
+- **Escrito em:** 2026-11-01 13:47 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
