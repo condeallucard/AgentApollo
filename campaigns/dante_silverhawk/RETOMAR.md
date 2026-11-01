@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Jantar no salão, noite do dia 56: Dante disse quem vai; menu do T000289 em aberto; /salvar S0005 antes da partida
-- **Escrito em:** 2026-11-01 12:32 UTC
+- **Próximo passo:** Quarto de Mila, noite do dia 56; menu do T000290 em aberto; arcos dos companheiros na partida; /salvar S0005 antes da partida
+- **Escrito em:** 2026-11-01 12:45 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
