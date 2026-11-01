@@ -35,3 +35,6 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
+- 2026-11-01 · Dev, leva 52 · **[DEV]** `engine rules <arq.md> §N` corta a seção em 4000 caracteres sem avisar
+  (`engine/lookup.py#show`, `found["body"][:limit]`): o §3 de `policies/gm_conduct.md` (≈4,6 KB, com as subseções de NPC)
+  sai pela metade e o GM lê regra incompleta. Esperado: seção de doc inteira (ou o aviso de quanto falta, como no JSON).
