@@ -1,0 +1,57 @@
+{
+  "powers": [
+    {
+      "id": "baronia_walter",
+      "name": "Baronia de Walter",
+      "scale": "feudo",
+      "capital": "loc_baronia_walter",
+      "relation_to_pc": "neutral",
+      "agenda": "Subir a visconde apostando numa facção da sucessão",
+      "face": "Barão Walter, vassalo da Coroa na estrada de Ars",
+      "wound": "A casa perdeu um título na sucessão passada",
+      "clock": {
+        "name": "Escolher o lado",
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": 5,
+        "next_tick_day": 162005,
+        "on_complete": "se ninguém impedir: o herdeiro dele vence, ele sobe e a estrada (com a taverna) paga mais tributo"
+      }
+    },
+    {
+      "id": "coroa_asura",
+      "name": "Coroa de Asura",
+      "scale": "reino",
+      "capital": "loc_ars",
+      "relation_to_pc": "neutral",
+      "agenda": "Escolher o herdeiro e segurar as facções antes de morrer",
+      "face": "Rei Konrad, velho e doente",
+      "wound": "Cada facção por herdeiro já age como se ele estivesse morto",
+      "clock": {
+        "name": "A Sucessão",
+        "segments": 6,
+        "filled": 0,
+        "cadence_days": 5,
+        "next_tick_day": 162005,
+        "on_complete": "se ninguém impedir: o rei morre e a facção mais forte coroa o seu herdeiro e cobra as dívidas"
+      }
+    },
+    {
+      "id": "org_igreja_milis",
+      "name": "Igreja de Milis",
+      "scale": "mundo",
+      "relation_to_pc": "neutral",
+      "agenda": "Pôr o Cardeal Edmund, candidato da Expulsão, no trono de Papa no próximo conclave",
+      "face": "Cardeal Edmund, candidato da Expulsão",
+      "wound": "Para a Expulsão, a Aceitação do Papa deixa a raça demônio dentro da Igreja",
+      "clock": {
+        "name": "O Conclave",
+        "segments": 6,
+        "filled": 0,
+        "cadence_days": 5,
+        "next_tick_day": 162005,
+        "on_complete": "se ninguém impedir: o Papa morre ou abdica, a Expulsão sobe e a Inquisição ganha mão livre contra toda anomalia"
+      }
+    }
+  ]
+}

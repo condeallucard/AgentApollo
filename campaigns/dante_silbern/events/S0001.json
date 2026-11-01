@@ -1,0 +1,99 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "encounter",
+      "summary": "Gerard e Pernida entram à noite na taverna cheia de Hans e Marta e vão direto até Dante; Gerard se ajoelha diante dele, rindo alto",
+      "witnesses": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "public_summary": "Um cavaleiro enorme de capa branca e uma pessoa magra de luvas longas entram na taverna; o cavaleiro se ajoelha diante do filho do taverneiro",
+      "importance": 6,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000001",
+      "turn": "T000003",
+      "day": 162000,
+      "minute": 1260,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Diante do coração e da mão esquerda do Aden, a alma do Yhwach desperta inteira em Dante: o total da Herança destrava (marco maior)",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 9,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000002",
+      "turn": "T000003",
+      "day": 162000,
+      "minute": 1260,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Do balcão, Hans e Marta veem os olhos do filho se partirem, azul com um anel vermelho, e o salão cheio calar",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000003",
+      "turn": "T000003",
+      "day": 162000,
+      "minute": 1260,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, o Rei das Almas, sentado no degrau da escada, fala ao filho quando a alma dele acorda; só Dante o vê e ouve",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 5,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000004",
+      "turn": "T000003",
+      "day": 162000,
+      "minute": 1260,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

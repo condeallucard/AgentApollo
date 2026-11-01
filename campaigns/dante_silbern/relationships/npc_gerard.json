@@ -1,0 +1,25 @@
+{
+  "from": "npc_gerard",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ser o milagre do rei",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_pernida",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a mão não roube a glória do coração",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

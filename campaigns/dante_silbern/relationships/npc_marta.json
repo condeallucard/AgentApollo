@@ -1,0 +1,25 @@
+{
+  "from": "npc_marta",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o filho fique bem",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_hans",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele não carregue o tributo sozinho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

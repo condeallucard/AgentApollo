@@ -1,0 +1,83 @@
+{
+  "holder": "npc_pernida",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Sou a mão esquerda do Rei das Almas, que virou Quincy; o Dante é a alma do Yhwach, o filho dele, e é com ele que eu fico",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "O Dante está na taverna dos pais, à beira da estrada de Ars",
+      "about": [
+        "pc_dante",
+        "loc_taverna_hans_marta"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0006",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "Um cavaleiro enorme de capa branca e uma pessoa magra de luvas longas entram na taverna; o cavaleiro se ajoelha diante do filho do taverneiro",
+      "about": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0011",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "Diante do coração e da mão esquerda do Aden, a alma do Yhwach desperta inteira em Dante: o total da Herança destrava (marco maior)",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0013",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    }
+  ]
+}

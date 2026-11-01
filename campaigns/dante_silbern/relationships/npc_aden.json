@@ -1,0 +1,35 @@
+{
+  "from": "npc_aden",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ver o que o filho faz desta vez",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_gerard",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o coração sirva ao filho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_pernida",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a mão aprenda o mundo ao lado do filho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

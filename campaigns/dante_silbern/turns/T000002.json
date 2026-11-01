@@ -1,0 +1,929 @@
+{
+  "turn": "T000002",
+  "session": "S0001",
+  "base_revision": 1,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "",
+  "intent": {
+    "type": "creation.npc",
+    "actor": null,
+    "targets": [],
+    "summary": "Elenco da abertura: Hans e Marta (pais, taverneiros), Gerard (o coração do Aden) e Pernida (a mão esquerda do Aden)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fichas, conhecimento e estados do elenco decididos com o autor (design/sessao0-dante.md passo 4); a taverna e a baronia entram aqui porque são a casa do elenco",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_baronia_walter.json",
+      "value": {
+        "id": "loc_baronia_walter",
+        "canon_ref": null,
+        "name": "Baronia de Walter",
+        "kind": "feudo",
+        "parent": "loc_regiao_do_rei",
+        "fauna_band": null,
+        "changes": [],
+        "state": "Terra do Barão Walter, vassalo da Coroa, ao longo da estrada de Ars na Região do Rei; aldeias, campos e o tributo que a estrada paga"
+      },
+      "reason": "criacao:sessao0 (passo 5: o feudo da taverna)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_taverna_hans_marta.json",
+      "value": {
+        "id": "loc_taverna_hans_marta",
+        "canon_ref": null,
+        "name": "Taverna de Hans e Marta",
+        "kind": "edificio",
+        "parent": "loc_baronia_walter",
+        "fauna_band": null,
+        "changes": [],
+        "state": "Taverna de estrada de dois andares à beira da estrada de Ars, pedra embaixo e madeira em cima; salão comprido com lareira no fundo e balcão de carvalho, quartos em cima para quem viaja, estrebaria no pátio"
+      },
+      "reason": "criacao:sessao0 (passo 5: a casa do elenco)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hans.json",
+      "value": {
+        "id": "npc_hans",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Hans",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 407,
+            "season": "outono",
+            "day": 12
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "43 anos, largo e de barriga, braços grossos de carregar barril, barba castanha curta com fios brancos, avental de couro manchado de cerveja; mãos grandes e calejadas",
+          "personality": "Trabalhador, de riso fácil com freguês conhecido e firme com bêbado; orgulhoso da casa que ergueu",
+          "voice": "Fala alto por cima do salão, curto e prático; chama o filho de \"rapaz\"",
+          "background": "Taverneiro na estrada de Ars, na Região do Rei; plebeu, dono da taverna com a mulher, Marta",
+          "earth_background": null,
+          "wants": "Que a taverna pague o tributo e sobre para o inverno",
+          "wound": "Nenhuma que diga em voz alta",
+          "unique": "Bate duas vezes no balcão quando uma conta fecha"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 10,
+            "VIT": 13,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_taverna_hans_marta",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "criacao:sessao0 (passo 4)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_marta.json",
+      "value": {
+        "id": "npc_marta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Marta",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 409,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "41 anos, magra e rápida, cabelo loiro-escuro preso num lenço, rugas de riso nos olhos, mangas arregaçadas e as mãos sempre ocupadas com caneca ou pano",
+          "personality": "Atenta e mandona com carinho; conta as canecas do salão de cabeça e sabe quem não pagou",
+          "voice": "Fala baixo e rápido, e o salão obedece; chama o filho pelo nome inteiro quando está brava",
+          "background": "Taverneira na estrada de Ars, na Região do Rei; plebeia, dona da taverna com o marido, Hans",
+          "earth_background": null,
+          "wants": "Que o filho fique bem",
+          "wound": "Nenhuma que diga em voz alta",
+          "unique": "Sabe de cabeça o que cada freguês antigo bebe e serve antes de ele pedir"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_taverna_hans_marta",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "criacao:sessao0 (passo 4)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_gerard.json",
+      "value": {
+        "id": "npc_gerard",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Gerard",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": null,
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Um cavaleiro enorme, mais alto que a porta da taverna, peito de barril; cabelo loiro longo e farto, barba e bigode loiros; capa branca longa sobre a armadura; espada e escudo largos, armas comuns deste mundo que o reishi dele transforma",
+          "personality": "Fanfarrão e teatral, orgulhoso até a arrogância; ri alto, fala de si como o herói da história e do que faz como milagre; despreza quem acha fraco; serve o rei com lealdade e gosto pela luta (a personalidade do cânone, pedido do autor)",
+          "voice": "Trovejante; frases de proclamação, com \"milagre\" na boca",
+          "background": "O coração do Rei das Almas, que virou Quincy, como no anime; no cânone, Gerard Valkyrie, Schrift \"M\". A Letra é só reconhecimento: o poder é dele, de nascença",
+          "earth_background": null,
+          "wants": "Estar ao lado do filho do Rei das Almas e ser o milagre dele",
+          "wound": "Nenhuma que admita",
+          "unique": "Quando apanha, ri mais alto"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 30,
+            "AGI": 20,
+            "VIT": 30,
+            "INT": 14,
+            "CON": 18,
+            "CAR": 22
+          },
+          "mana": {
+            "current": 1500,
+            "max": 1500,
+            "category": "descomunal"
+          },
+          "ac": 15,
+          "physical_milestones": 0,
+          "casual_feats": {
+            "FOR": [
+              "Ergue com uma mão a carroça carregada, com o boi atrelado, só para mostrar que pode",
+              "Encosta o ombro numa porta de carvalho e ela sai com batente e tudo"
+            ],
+            "VIT": [
+              "Leva uma marretada de ferreiro no peito e ri",
+              "Atravessa de armadura um rio de degelo e sai sem tremer"
+            ],
+            "CAR": [
+              "Quando ele proclama, o salão inteiro se vira para ouvir",
+              "Os brigões mais valentes da estrada abrem caminho sem ele pedir"
+            ]
+          },
+          "hp": {
+            "max": 300,
+            "current": 300
+          }
+        },
+        "abilities": {
+          "disciplines": {
+            "terra": "rei",
+            "barreira": "rei",
+            "vento": "rei"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": "rei"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [
+            {
+              "id": "o_milagre",
+              "kind": "dom",
+              "name": "O Milagre (M)",
+              "passive": true,
+              "effect": "no cânone, Schrift \"M\", The Miracle: quanto mais apanha, maior e mais forte fica; o dano que leva vira tamanho e força (Bleach, Guerra Sangrenta dos Mil Anos)"
+            },
+            {
+              "id": "luz_quincy",
+              "kind": "dom",
+              "name": "A luz Quincy",
+              "effect": "flechas e espada de luz, veias de prata que endurecem a pele e o passo de luz dos Quincy, pelo rank dele em Terra, Barreira e Vento"
+            },
+            {
+              "id": "a_sombra_do_rei",
+              "kind": "dom",
+              "name": "A sombra do Rei",
+              "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; traço próprio dos Quincy dele, sem custo para o Dante (decisão do autor, 2026-11-01)"
+            }
+          ],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_regiao_do_rei",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "criacao:sessao0 (passos 2 e 4)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_pernida.json",
+      "value": {
+        "id": "npc_pernida",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Pernida",
+          "race": "race_humano",
+          "sex": "andrógino",
+          "birth": null,
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Adulto andrógino, magro, cabelo branco curto, luvas longas até o cotovelo; quando quer, a pele da mão esquerda se abre em fios de nervo prateado que viram a mão gigante do Rei das Almas",
+          "personality": "Curioso, fala pouco e pergunta muito; quer entender o que vê; sem malícia e sem pena",
+          "voice": "Frases curtas, quase sempre perguntas",
+          "background": "A mão esquerda do Rei das Almas, que virou Quincy, como no anime; no cânone, Pernida Parnkgjas, Schrift \"C\". A Letra é só reconhecimento: o poder é dele, de nascença",
+          "earth_background": null,
+          "wants": "Estar com o Dante e entender este mundo",
+          "wound": "Nenhuma que diga",
+          "unique": "Inclina a cabeça para o lado quando não entende algo, e pergunta"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 18,
+            "AGI": 26,
+            "VIT": 22,
+            "INT": 22,
+            "CON": 30,
+            "CAR": 14
+          },
+          "mana": {
+            "current": 1500,
+            "max": 1500,
+            "category": "descomunal"
+          },
+          "ac": 18,
+          "physical_milestones": 0,
+          "casual_feats": {
+            "AGI": [
+              "Some da vista e está do outro lado do salão sem que ninguém o veja passar",
+              "Pega uma mosca no ar entre dois dedos enluvados"
+            ],
+            "VIT": [
+              "Leva uma facada no braço e olha a lâmina, curioso",
+              "Passa a noite na chuva fria sem tremer"
+            ],
+            "INT": [
+              "Aprende um ofício olhando uma vez",
+              "Repete de cor a conta do taverneiro e pergunta por que ela está errada"
+            ],
+            "CON": [
+              "Sente pelo fluxo de mana o batimento de cada pessoa do salão",
+              "Passa um fio de nervo pelo buraco de uma agulha a dez passos"
+            ]
+          },
+          "hp": {
+            "max": 300,
+            "current": 300
+          }
+        },
+        "abilities": {
+          "disciplines": {
+            "terra": "rei",
+            "barreira": "rei",
+            "vento": "rei"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [
+            {
+              "id": "os_nervos",
+              "kind": "dom",
+              "name": "Os nervos (C)",
+              "effect": "no cânone, Schrift \"C\", The Compulsory: fios de nervo prateado saem da pele da mão esquerda, entram no corpo do outro e o movem à força; quando quer, viram a mão gigante do Rei das Almas (Bleach, Guerra Sangrenta dos Mil Anos)"
+            },
+            {
+              "id": "o_progresso",
+              "kind": "dom",
+              "name": "O Progresso",
+              "passive": true,
+              "effect": "adapta-se ao que o fere: o que o feriu uma vez fere menos da próxima (no cânone, a evolução de Pernida)"
+            },
+            {
+              "id": "luz_quincy",
+              "kind": "dom",
+              "name": "A luz Quincy",
+              "effect": "flechas de luz, veias de prata que endurecem a pele e o passo de luz dos Quincy, pelo rank dele em Terra, Barreira e Vento"
+            },
+            {
+              "id": "a_sombra_do_rei",
+              "kind": "dom",
+              "name": "A sombra do Rei",
+              "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; traço próprio dos Quincy dele, sem custo para o Dante (decisão do autor, 2026-11-01)"
+            }
+          ],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_regiao_do_rei",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "criacao:sessao0 (passos 2 e 4)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_hans.json",
+      "value": {
+        "npc": "npc_hans",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que a taverna pague o tributo e sobre para o inverno",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Ver o filho bem",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Dar conta da casa cheia esta noite"
+        ],
+        "mood": "ocupado",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "pai; o afeto é dado e não muda com as escolhas, só a preocupação"
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_marta.json",
+      "value": {
+        "npc": "npc_marta",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o filho fique bem",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Manter a casa de pé",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Dar conta da casa cheia esta noite"
+        ],
+        "mood": "ocupada",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "mãe; o afeto é dado e não muda com as escolhas, só a preocupação"
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_gerard.json",
+      "value": {
+        "npc": "npc_gerard",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Estar ao lado do filho do Rei das Almas e ser o milagre dele",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Lutar com alguém que valha o milagre",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Chegar esta noite à taverna onde o Dante está"
+        ],
+        "mood": "exultante",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "não definida"
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_pernida.json",
+      "value": {
+        "npc": "npc_pernida",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Estar com o Dante",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Entender este mundo",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Chegar esta noite à taverna onde o Dante está"
+        ],
+        "mood": "curioso",
+        "next_initiative": {
+          "day": 162002
+        },
+        "last_decision": null,
+        "reflections": [],
+        "trajectory": "não definida"
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_hans.json",
+      "value": {
+        "from": "npc_hans",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o rapaz fique com a casa um dia",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_marta",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Envelhecer com ela atrás do balcão",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_marta.json",
+      "value": {
+        "from": "npc_marta",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o filho fique bem",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_hans",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que ele não carregue o tributo sozinho",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_gerard.json",
+      "value": {
+        "from": "npc_gerard",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ser o milagre do rei",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_pernida",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a mão não roube a glória do coração",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_pernida.json",
+      "value": {
+        "from": "npc_pernida",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Entender o que ele vai fazer",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_gerard",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Entender por que ele grita",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "criacao:sessao0"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/pc_dante.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_hans",
+        "bond": 5,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "criacao:sessao0 (pai)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/pc_dante.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_marta",
+        "bond": 5,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "criacao:sessao0 (mãe)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/pc_dante.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_gerard",
+        "bond": 4,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "criacao:sessao0 (o coração do Aden)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/pc_dante.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_pernida",
+        "bond": 4,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "criacao:sessao0 (a mão esquerda do Aden)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.parents",
+      "value": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "reason": "criacao:sessao0 (pais vivos, passo 4)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Dante é meu filho; cresceu servindo mesa no salão da taverna",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Dante é meu filho; cresceu servindo mesa no salão da taverna",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "Sou o coração do Rei das Almas, que virou Quincy; o Dante é a alma do Yhwach, o filho dele, e é a ele que eu sirvo",
+        "about": [
+          "pc_dante",
+          "npc_aden"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Sou a mão esquerda do Rei das Almas, que virou Quincy; o Dante é a alma do Yhwach, o filho dele, e é com ele que eu fico",
+        "about": [
+          "pc_dante",
+          "npc_aden"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "O Dante está na taverna dos pais, à beira da estrada de Ars",
+        "about": [
+          "pc_dante",
+          "loc_taverna_hans_marta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "O Dante está na taverna dos pais, à beira da estrada de Ars",
+        "about": [
+          "pc_dante",
+          "loc_taverna_hans_marta"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 2,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0001",
+      "K0002",
+      "K0003",
+      "K0004",
+      "K0005",
+      "K0006"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T18:10:32+00:00",
+  "seal": "c012403c9c0bd7a96b4d76d48c92c2a96b6dfb507c77c7f72535dec4dad3995c"
+}

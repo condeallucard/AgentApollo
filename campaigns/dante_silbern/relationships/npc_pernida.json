@@ -1,0 +1,25 @@
+{
+  "from": "npc_pernida",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Entender o que ele vai fazer",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_gerard",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Entender por que ele grita",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

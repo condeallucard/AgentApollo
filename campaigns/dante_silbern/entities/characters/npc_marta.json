@@ -1,0 +1,84 @@
+{
+  "id": "npc_marta",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Marta",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 409,
+      "season": "verao",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "41 anos, magra e rápida, cabelo loiro-escuro preso num lenço, rugas de riso nos olhos, mangas arregaçadas e as mãos sempre ocupadas com caneca ou pano",
+    "personality": "Atenta e mandona com carinho; conta as canecas do salão de cabeça e sabe quem não pagou",
+    "voice": "Fala baixo e rápido, e o salão obedece; chama o filho pelo nome inteiro quando está brava",
+    "background": "Taverneira na estrada de Ars, na Região do Rei; plebeia, dona da taverna com o marido, Hans",
+    "earth_background": null,
+    "wants": "Que o filho fique bem",
+    "wound": "Nenhuma que diga em voz alta",
+    "unique": "Sabe de cabeça o que cada freguês antigo bebe e serve antes de ele pedir",
+    "topics": [
+      "quem deve na casa e quanto",
+      "a comida e a cozinha",
+      "o filho"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_taverna_hans_marta",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

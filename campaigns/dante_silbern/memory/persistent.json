@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "wound",
+      "text": "A Noite das Colunas: na outra vida Dante tomou dos mestiços pelo Auswählen para vencer uma guerra; jurou nunca mais tomar de quem confia nele sem consentimento",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante"
+      ],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004"
+      ],
+      "created_turn": "T000003",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "goal",
+      "text": "Dante quer fundar o próprio império: o Wandenreich escondido, depois o Lichtreich real no mundo",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante"
+      ],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004"
+      ],
+      "created_turn": "T000003",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0003",
+      "kind": "secret",
+      "text": "Gerard e Pernida são o coração e a mão esquerda do Aden, o Rei das Almas, que viraram Quincy; só Dante vê e ouve o Aden",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden",
+        "pc_dante"
+      ],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004"
+      ],
+      "created_turn": "T000003",
+      "resolved_turn": null
+    }
+  ]
+}

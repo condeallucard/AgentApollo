@@ -1,0 +1,566 @@
+{
+  "id": "pc_dante",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Dante Silbern",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 432,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": null,
+    "origin": "reincarnated",
+    "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros (a íris se parte em duas, com um anel vermelho, quando o Vislumbre se firma); traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Camisa de linho clara de mangas arregaçadas, colete escuro, calça e botas de estrada de filho de taverneiro. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
+    "personality": "Calmo, majestoso, paciente; generoso por princípio (governa dando, não tomando); frases de duplo sentido; não se apressa; protege o que é dele; livre para divergir do Yhwach do cânone em qualquer escolha",
+    "voice": "Grave e baixa; frases curtas e solenes, de duplo sentido; nunca levanta a voz; trata a todos com cortesia de rei que não precisa provar nada",
+    "background": "Filho de Hans e Marta, taverneiros na estrada de Ars, na Região do Rei de Asura; plebeu, sem casa nem título. Cresceu servindo mesa no salão dos pais. A alma do Yhwach lembra o teto, mas até a noite do reencontro só parte dela estava acordada",
+    "earth_background": "Vida anterior (Bleach): Yhwach, o Rei Quincy que uniu os Quincy dando, não conquistando; quando o novo Auswählen foi exigido, recusou, repartiu a alma entre os seus e morreu vazio",
+    "wants": "Fundar o próprio império: escondido primeiro (o Wandenreich) e, quando sair da sombra, real no mundo (o Lichtreich), com gente que se reúne em torno dele porque ele dá",
+    "wound": "Na Noite das Colunas tomou dos mestiços pelo Auswählen para vencer uma guerra; nunca mais toma de quem confia nele sem consentimento",
+    "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está",
+    "aliases": [
+      "Dan",
+      "Yhwach"
+    ],
+    "social_category": "comum",
+    "fixed": [],
+    "parents": [
+      "npc_hans",
+      "npc_marta"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 24,
+      "AGI": 24,
+      "VIT": 24,
+      "INT": 30,
+      "CON": 26,
+      "CAR": 26
+    },
+    "mana": {
+      "current": 4000,
+      "max": 4000,
+      "category": "calamidade"
+    },
+    "ac": 25,
+    "physical_milestones": 4,
+    "casual_feats": {
+      "FOR": [
+        "Ergue pela lança uma carroça carregada, com o boi ainda atrelado, para tirar a roda do atoleiro",
+        "Parte com dois dedos um barril de carvalho cintado de ferro, sem gesto de esforço"
+      ],
+      "AGI": [
+        "Pega no ar todas as canecas que caíram da bandeja antes de a primeira tocar o chão",
+        "Atravessa o salão cheio e está do outro lado antes de o copo terminar de virar; o olho comum não acompanha"
+      ],
+      "VIT": [
+        "Cavalga três dias e três noites e desce do cavalo como quem desce da cama",
+        "Tira a brasa da lareira com a mão nua para acender o lampião, e a palma fica só morna"
+      ],
+      "INT": [
+        "Lê numa olhada o livro-caixa de um ano da taverna e acha o erro de três cobres",
+        "Repete palavra por palavra uma conversa de horas que ouviu de passagem, na mesa do canto"
+      ],
+      "CON": [
+        "Sabe pelo fluxo de mana quantas pessoas há atrás de uma porta fechada e em que ponto do cômodo",
+        "Sabe quem vai derrubar o copo antes de o cotovelo se mexer"
+      ],
+      "CAR": [
+        "Quando ele ergue os olhos, a conversa da taverna cheia abaixa meio tom e ninguém sabe dizer por quê",
+        "Uma palavra baixa dele acalma um cavalo em pânico ou separa uma briga de bêbados"
+      ]
+    },
+    "hp": {
+      "max": 300,
+      "current": 300
+    }
+  },
+  "abilities": {
+    "disciplines": {
+      "barreira": "imperial",
+      "terra": "imperial",
+      "fogo": "rei",
+      "vento": "rei",
+      "agua": "rei",
+      "cura": "rei",
+      "golpe_divino": "rei",
+      "invocacao": "rei",
+      "desintoxicacao": "rei"
+    },
+    "silent_casting": [
+      "barreira",
+      "terra",
+      "fogo",
+      "vento",
+      "agua",
+      "cura",
+      "golpe_divino",
+      "invocacao",
+      "desintoxicacao",
+      "heranca"
+    ],
+    "sword": {
+      "school": "estilo_do_rei",
+      "rank": "imperial"
+    },
+    "touki": "pleno",
+    "techniques": [
+      {
+        "name": "Leitura do Todo-Poderoso",
+        "rank": "imperial",
+        "effect": "lê o próximo movimento: o golpe vai onde a defesa não estará",
+        "source": "criada:estilo_do_rei",
+        "mechanics": {
+          "initiative": 2,
+          "advantage": {
+            "when": "alvo que já agiu diante dele nesta luta",
+            "counter": "ser de fora do dado, ou quem age pela primeira vez"
+          },
+          "ignores_parry_below": true
+        }
+      },
+      {
+        "name": "Palma de Blut Vene",
+        "rank": "imperial",
+        "effect": "apara com a palma nua em Blut Vene, inclusive feitiço-projétil",
+        "source": "criada:estilo_do_rei",
+        "mechanics": {
+          "advantage": {
+            "when": "aparar com a palma",
+            "counter": "magia em área, ou o que não se segura com a mão"
+          },
+          "parries_spells": true
+        }
+      },
+      {
+        "name": "Passo Hirenkyaku",
+        "rank": "imperial",
+        "effect": "passo de mana pura: some e reaparece às costas do alvo",
+        "source": "criada:estilo_do_rei",
+        "mechanics": {
+          "initiative": 2,
+          "speed_band": 2,
+          "advantage": {
+            "when": "golpe logo depois de reaparecer às costas do alvo",
+            "counter": "terreno fechado, ou quem lê a mana do passo"
+          }
+        }
+      },
+      {
+        "name": "Mão do Rei",
+        "rank": "imperial",
+        "effect": "agarra e prende logo depois de uma aparada",
+        "source": "criada:estilo_do_rei",
+        "mechanics": {
+          "advantage": {
+            "when": "agarrar ou prender logo depois de uma aparada bem-sucedida",
+            "counter": "inimigo que não troca golpe e fica à distância"
+          }
+        }
+      },
+      {
+        "name": "Flecha do Indicador",
+        "rank": "imperial",
+        "effect": "Heilig Pfeil do indicador, sem arco nem gesto",
+        "source": "criada:estilo_do_rei",
+        "mechanics": {
+          "advantage": {
+            "when": "disparo contra quem se mantém à distância",
+            "counter": "cobertura total, ou barreira de rank igual"
+          }
+        }
+      },
+      {
+        "name": "Corte do Adeus",
+        "rank": "imperial",
+        "effect": "o corte diagonal de cima para baixo com a espada larga, do ombro ao quadril, que passa pela guarda como se ela não estivesse lá (o corte com que Yhwach parte Yamamoto em dois)",
+        "source": "treino:espada",
+        "mechanics": {
+          "ignores_parry_below": true,
+          "ignores_school_ac": true,
+          "advantage": {
+            "when": "golpe de espada contra quem guarda ou apara diante dele",
+            "counter": "nenhum na obra (Bleach cap. 510; TYBW ep. 6)"
+          }
+        }
+      }
+    ],
+    "traits": [
+      {
+        "id": "todo_poderoso",
+        "kind": "supreme",
+        "name": "O Todo-Poderoso",
+        "effect": "conceitual (futuro). Contida (Vislumbre): segundos à frente, sempre aberto (CON +4, CA +5). Inicial (duas pupilas): vantagem em toda reação. Total (três pupilas): reescreve um resultado da última rodada",
+        "mechanics": {
+          "CON": 4,
+          "ac": 5
+        },
+        "aliases": [
+          "Vislumbre",
+          "The Almighty"
+        ],
+        "last_relevant_turn": null
+      },
+      {
+        "id": "distribuicao_da_alma",
+        "kind": "supreme",
+        "name": "Distribuição da Alma (Schrift e Auswählen)",
+        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4",
+        "mechanics": {
+          "CAR": 4
+        },
+        "last_relevant_turn": null
+      },
+      {
+        "id": "mestre_de_todas_as_artes",
+        "kind": "supreme",
+        "name": "Mestre de Todas as Artes",
+        "effect": "Avançado em tudo, conjuração silenciosa e autodidata: a 'adaptação' do Todo-Poderoso",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "corpo_de_lenda",
+        "kind": "major",
+        "name": "Corpo de Lenda",
+        "effect": "FOR/AGI/VIT 20 de base (marcos físicos por cima) e Touki nato",
+        "mechanics": {
+          "touki_nato": true
+        },
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      {
+        "id": "avaliacao",
+        "kind": "major",
+        "name": "Olhar do Rei",
+        "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "crescimento_acelerado",
+        "kind": "major",
+        "name": "Crescimento Acelerado",
+        "effect": "tempos de rank pela metade; no relógio de treino, a folga em dobro",
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      {
+        "id": "grimorio_da_alma",
+        "kind": "major",
+        "name": "Grimório da Alma",
+        "effect": "memoriza todo feitiço e técnica que vê; combina com o Todo-Poderoso",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "protecao_do_patrono",
+        "kind": "major",
+        "name": "Proteção do Patrono",
+        "source": "patrono:npc_aden",
+        "effect": "1x/arco anula um golpe que mataria; o Aden, de graça livre, não silencia por isso",
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      {
+        "id": "auge_eterno",
+        "kind": "major",
+        "name": "Auge Eterno",
+        "effect": "envelhece até o auge e o corpo para entre 25 e 28 anos; a idade segue no calendário; aos 18 ainda não começou",
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      {
+        "id": "bolso_do_viajante",
+        "kind": "minor",
+        "name": "Bolso do Viajante",
+        "effect": "inventário dimensional pessoal",
+        "mechanics": {
+          "dimensional_storage": true
+        },
+        "last_relevant_turn": null
+      },
+      {
+        "id": "linguas_desatadas",
+        "kind": "minor",
+        "name": "Línguas Desatadas",
+        "effect": "fala e lê todos os idiomas",
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      {
+        "id": "blut_vene",
+        "kind": "heritage",
+        "name": "Blut Vene",
+        "effect": "barreira sempre ligada na pele: para golpe até o rank de Barreira sem custo; acima, paga a mana do rank do golpe",
+        "mechanics": {
+          "always_on_barrier": "barreira"
+        },
+        "passive": true,
+        "last_relevant_turn": null
+      },
+      {
+        "id": "blut_arterie",
+        "kind": "heritage",
+        "name": "Blut Arterie",
+        "effect": "soco ou espada carregados pelo rank de Terra (ou de Golpe Divino contra incorpóreo e morto-vivo); no mesmo gesto do Blut Vene",
+        "mechanics": {
+          "heritage_strike": [
+            "terra",
+            "golpe_divino"
+          ]
+        },
+        "last_relevant_turn": null
+      },
+      {
+        "id": "coleta_mana_pura",
+        "kind": "heritage",
+        "name": "Coleta de Mana Pura",
+        "effect": "colhe mana pura do ar, da terra e dos restos de feitiço e a solidifica sem elemento: os feitiços da Herança custam metade; quando a barreira para um feitiço que mira só ele, recupera a mana do rank do feitiço; com uma hora de concentração puxa mana do ambiente; teto do dia = um descanso leve",
+        "mechanics": {
+          "mana_absorb": true,
+          "heritage_cost_multiplier": 0.5
+        },
+        "last_relevant_turn": null
+      }
+    ],
+    "heritage": [
+      {
+        "name": "O Todo-Poderoso",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "precognição: o Vislumbre, segundos à frente, sempre aberto",
+        "anchor": "todo_poderoso"
+      },
+      {
+        "name": "Coleta de Mana Pura",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "colhe e solidifica mana pura, sem elemento (custo ×0,5; absorção com teto de um descanso leve por dia)",
+        "anchor": "coleta_mana_pura"
+      },
+      {
+        "name": "Schrift",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "dá uma Letra (fragmento de alma entalhado com uma inicial = um poder único) a um adulto que consente, que bebe uma taça do sangue dele; a taça dá também a Linhagem Quincy (Echt). Até Avançado na contida; o estágio inicial da Letra (Santo) é o Vollständig do portador (pilar, asas e halo); Rei na total",
+        "anchor": "distribuicao_da_alma",
+        "canon": "Bleach cap. 543 p. 16 e cap. 565 p. 11–12 (a taça de sangue e a inicial); cap. 556 e 563 (o Vollständig)"
+      },
+      {
+        "name": "Fragmento",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "um adulto que consente recebe uma gota do sangue dele: o fragmento cura ao entrar uma ferida ou condição que a alma da pessoa não curava sozinha (Cura do rank-âncora) e faz o portador Quincy Echt (traço linhagem_quincy, source dom:pc_dante; reserva 5 de mana). Na morte do portador, volta com o que ele aprendeu (Grimório da Alma). Separado da Letra",
+        "anchor": "distribuicao_da_alma",
+        "canon": "Bleach cap. 565 p. 2–6"
+      },
+      {
+        "name": "Auswählen",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "retoma à força o que ele deu e o que corre do sangue dele: primeiro os impuros, mestiços e descendentes; depois pode escalar aos demais portadores (fragmento, Letra). A coluna de luz não precisa acertar e nenhuma barreira a detém. Abaixo de Avançado morre; de Avançado para cima sobrevive esgotado (mana 0, esgotamento_severo) e perde a Linhagem e a Letra; jovem e Santo ou acima fica com parte; velho morre sempre. O que toma, guarda ou repassa a quem escolhe (um receptor por alvo), que se ergue mais forte: a Letra do receptor sobe um estágio até a próxima redistribuição. Revive o portador cujo corpo esteja na área, sem prazo. Restaura a mana dele e tira de si condição ou corte de poder posto por inimigo; as Letras tomadas viram dele (Grimório da Alma); cresce pela força de quem tomou (Avançado = marco menor, Santo = médio, Rei+ = maior). Declara a natureza (colunas de luz, sinos): uso visto vira fama. Canto completo = canto pleno, com a janela de interrupção; sem canto também funciona. Canto: «Ergam o brasão de prata, o prado cinzento, o caminho circular escondido na luz, o globo ocular de ágata, a língua dourada, a taça do crânio, o caixão dos inimigos de Aden. O que se ergue é o teu coração.» O juramento de não tomar dos seus sem consentimento é do personagem (profile.wound), não limite da regra",
+        "anchor": "distribuicao_da_alma",
+        "canon": "Bleach cap. 537, 565, 603–604, 607, 630; ep. 391, 412, 413",
+        "assinatura": {
+          "escala": "anel do tamanho de uma cidade; pilar de luz em cada alvo",
+          "cor": "azul-espaço e ciano",
+          "som": "cachoeira contínua → corte mudo → sinos de igreja"
+        }
+      },
+      {
+        "name": "Schatten",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "usa a própria sombra como quiser: vai de qualquer sombra a qualquer sombra do mundo, na hora. Os Quincy dele também viajam pela sombra e ficam fora dela quanto quiserem. Sem prazo e sem reino dentro da sombra. Teleporte: uso visto vira fama de anomalia",
+        "anchor": "distribuicao_da_alma",
+        "canon": "Klub Outside #937 (a sombra é poder de Yhwach, que ele dá a outros)"
+      },
+      {
+        "name": "Blut Vene",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "barreira sempre ligada; para golpe até o rank de Barreira sem custo, acima paga a mana do rank do golpe",
+        "anchor": "blut_vene",
+        "assinatura": {
+          "escala": "a pele inteira; invisível em repouso",
+          "cor": "veias azuis só no ponto do impacto",
+          "som": "silêncio → baque surdo na pele → silêncio"
+        }
+      },
+      {
+        "name": "Blut Arterie",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "soco ou espada carregados pelo rank de Terra ou Golpe Divino",
+        "anchor": "blut_arterie"
+      },
+      {
+        "name": "Blut Vene Anhaben",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele",
+        "anchor": "blut_vene",
+        "assinatura": {
+          "escala": "cúpula de 3 a 4 m com padrão de veias",
+          "cor": "azul sobre a cor do golpe",
+          "som": "chime cristalino → vidro quebrando → whoosh do avanço"
+        }
+      },
+      {
+        "name": "Kirchenlied: Sankt Zwinger",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "cinco faixas de luz caem dos cinco dedos, desenham a estrela no chão e erguem colunas em círculo: santuário que protege quem ele escolhe; quem entra sem permissão é desfeito pela luz (dano de feitiço do rank). Canto completo = canto pleno, com a janela de interrupção. Canto (da mesa): 'Kirchenlied. Cinco dedos, cinco cordas, cinco luzes. Que o chão se lembre da estrela. Quem pisar no santuário sem ser chamado, que a luz de Deus o desfaça onde está. — Sankt Zwinger.'",
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "círculo de 15 a 30 m; muralha curva de cruzes",
+          "cor": "azul elétrico",
+          "som": "tilintar vítreo → zumbido elétrico contínuo → sino"
+        }
+      },
+      {
+        "name": "Sankt Altar",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, o Altar da Usurpação): o feitiço ou a técnica de rank igual ou menor que o dele morre no ar e a mana vai para ele",
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "cinco chamas na palma; sombra vertical engole o alvo",
+          "cor": "azul com a cor do dono do poder tomado",
+          "som": "zumbido agudo → cristal se partindo → whoosh grave"
+        }
+      },
+      {
+        "name": "Heilig Pfeil",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "flechas e rajadas (Erobern) disparadas do indicador, sem arco",
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "um dedo, sem arco; rastro de luz sólida",
+          "cor": "azul-branco",
+          "som": "assobio cresce no dedo → estalo seco → eco curto"
+        }
+      },
+      {
+        "name": "Sankt Bogen",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "arco gigante que dispara sozinho em qualquer ponto à vista",
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "arco do tamanho de uma cidade acima das nuvens",
+          "cor": "azul-ciano e branco; flecha de cristal serrilhado",
+          "som": "zumbido agudo → estrondo, rugido de queda → corte mudo, sino"
+        }
+      },
+      {
+        "name": "Espada Larga de Reishi",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "espada conjurada da mana, sem arma física",
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "lâmina larga do tamanho de um homem",
+          "cor": "azul-branco, luz de lua em gelo",
+          "som": "zumbido agudo na mão → estrondo grave no golpe → eco curto"
+        }
+      },
+      {
+        "name": "Qual Kreis",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "constructos de mana pura estalam como relâmpago em volta do alvo, viram grandes arcos e disparam flechas grandes de todos os lados; flecha aparada ou que erra passa a força a pedra e entulho, que soterram o alvo. Sem canto",
+        "anchor": "coleta_mana_pura",
+        "canon": "Bleach TYBW ep. 373",
+        "assinatura": {
+          "escala": "pilares em círculo no alvo; flechas de todos os lados",
+          "cor": "azul elétrico, como relâmpago",
+          "som": "crepitar de raio → rajada em cascata → entulho caindo"
+        }
+      },
+      {
+        "name": "Solidificação",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "trono, ponte, escadaria de mana sólida",
+        "anchor": "coleta_mana_pura"
+      },
+      {
+        "name": "Heizen",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "corta tudo no retângulo entre quatro tubos Gintō carregados com antecedência (círculo de uso único). Canto canônico: 'Renze Forumeru Vento i Gurāru!'",
+        "anchor": "coleta_mana_pura"
+      },
+      {
+        "name": "Chamas Azuis",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "queimam o que não queima",
+        "anchor": "coleta_mana_pura"
+      },
+      {
+        "name": "Onda Concussiva",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "pressão invisível",
+        "anchor": "coleta_mana_pura"
+      },
+      {
+        "name": "Hirenkyaku",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "passo de mana pura",
+        "mechanics": {
+          "speed_band": 2
+        },
+        "anchor": "coleta_mana_pura",
+        "assinatura": {
+          "escala": "um passo: some num risco de luz e reaparece adiante",
+          "cor": "azul-claro sob os pés",
+          "som": "zumbido agudo sob os pés → estalo de ar → silêncio"
+        }
+      },
+      {
+        "name": "Seele Schneider",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "serra de mana contra espírito e morto-vivo",
+        "anchor": "coleta_mana_pura"
+      },
+      {
+        "name": "Dou a mim mesmo",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "restaura o próprio corpo e os sentidos",
+        "anchor": "coleta_mana_pura"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_taverna_hans_marta",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

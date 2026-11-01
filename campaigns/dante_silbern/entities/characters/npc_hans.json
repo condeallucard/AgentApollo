@@ -1,0 +1,84 @@
+{
+  "id": "npc_hans",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Hans",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 407,
+      "season": "outono",
+      "day": 12
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "43 anos, largo e de barriga, braços grossos de carregar barril, barba castanha curta com fios brancos, avental de couro manchado de cerveja; mãos grandes e calejadas",
+    "personality": "Trabalhador, de riso fácil com freguês conhecido e firme com bêbado; orgulhoso da casa que ergueu",
+    "voice": "Fala alto por cima do salão, curto e prático; chama o filho de \"rapaz\"",
+    "background": "Taverneiro na estrada de Ars, na Região do Rei; plebeu, dono da taverna com a mulher, Marta",
+    "earth_background": null,
+    "wants": "Que a taverna pague o tributo e sobre para o inverno",
+    "wound": "Nenhuma que diga em voz alta",
+    "unique": "Bate duas vezes no balcão quando uma conta fecha",
+    "topics": [
+      "o tributo da estrada e o que sobra para o inverno",
+      "a cerveja e quem a faz bem ou mal",
+      "os viajantes da estrada de Ars e o que contam"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 10,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_taverna_hans_marta",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

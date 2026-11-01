@@ -1,0 +1,63 @@
+{
+  "holder": "npc_marta",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Dante é meu filho; cresceu servindo mesa no salão da taverna",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000002"
+      }
+    },
+    {
+      "belief": "Um cavaleiro enorme de capa branca e uma pessoa magra de luvas longas entram na taverna; o cavaleiro se ajoelha diante do filho do taverneiro",
+      "about": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0009",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "Do balcão, Hans e Marta veem os olhos do filho se partirem, azul com um anel vermelho, e o salão cheio calar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    }
+  ]
+}

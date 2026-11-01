@@ -1,0 +1,37 @@
+{
+  "npc": "npc_hans",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que a taverna pague o tributo e sobre para o inverno",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ver o filho bem",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Dar conta da casa cheia esta noite"
+  ],
+  "mood": "ocupado",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000003",
+    "decision": "Para a jarra no meio do caminho e fica atrás do balcão olhando o cavaleiro ajoelhado diante do filho",
+    "uses_knowledge": [
+      "K0001"
+    ]
+  },
+  "reflections": [],
+  "trajectory": "pai; o afeto é dado e não muda com as escolhas, só a preocupação",
+  "wants_checked": 162000,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000003"
+}

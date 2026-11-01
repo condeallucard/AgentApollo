@@ -1,0 +1,38 @@
+{
+  "npc": "npc_pernida",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Estar com o Dante",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Entender este mundo",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Chegar esta noite à taverna onde o Dante está"
+  ],
+  "mood": "curioso",
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000003",
+    "decision": "Entra atrás de Gerard, para de pé diante de Dante, inclina a cabeça e pergunta se ele já acordou",
+    "uses_knowledge": [
+      "K0004",
+      "K0006"
+    ]
+  },
+  "reflections": [],
+  "trajectory": "não definida",
+  "wants_checked": 162000,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000003"
+}

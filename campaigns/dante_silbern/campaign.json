@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "dante_silbern",
+  "title": "O Império Invisível",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "status": "active",
+  "revision": 3,
+  "player_character": "pc_dante",
+  "config": {
+    "origin": "reincarnated_with_patron",
+    "background": {
+      "previous_life": "Yhwach, o Rei Quincy de Bleach: uniu os Quincy dando, não conquistando; quando o novo Auswählen foi exigido, recusou, repartiu a alma entre os seus e morreu vazio. Ferida: a Noite das Colunas",
+      "profile": "especialista",
+      "domains": [
+        "governo e corte",
+        "guerra e comando",
+        "leitura de almas",
+        "liturgia e ritual"
+      ],
+      "domain_skills": {
+        "governo e corte": [
+          "persuasao",
+          "intuicao",
+          "conhecimento",
+          "intimidacao"
+        ],
+        "guerra e comando": [
+          "intimidacao",
+          "conhecimento"
+        ],
+        "leitura de almas": [
+          "intuicao",
+          "percepcao"
+        ],
+        "liturgia e ritual": [
+          "conhecimento",
+          "vontade"
+        ]
+      },
+      "soul": {
+        "name": "Yhwach",
+        "work": "Bleach",
+        "kind": "alma",
+        "voice": "majestade calma; voz grave e baixa; frases curtas, solenes e de duplo sentido; nunca se apressa nem levanta a voz; fala do futuro como de algo já visto; generoso como rei que dá. Livre para divergir do Yhwach do cânone: a voz é dele, as escolhas são do jogador"
+      }
+    },
+    "starting_power": "overpower",
+    "travel": "canonico",
+    "patron": {
+      "id": "npc_aden",
+      "name": "Aden, o Rei das Almas",
+      "domain": "o fluxo das almas entre vida e morte",
+      "personality": "sereno, lacônico, antigo; fala em três batidas; carinho seco de pai; nunca mente",
+      "why_this_soul": "o pai viu o filho dar, a única vez que o futuro o surpreendeu; aqui, cego para o futuro, quer ver o fim sem saber qual será",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "a regra de hoje, sem custo (graça livre): poder direto raríssimo, sem resolver o problema do Dante por ele; age no mundo pelo Gerard e pelo Pernida, que agem em toda cena, e pela conversa e pelas bênçãos",
+      "revealed_to": []
+    },
+    "supreme_gifts": [
+      "todo_poderoso",
+      "distribuicao_da_alma",
+      "mestre_de_todas_as_artes"
+    ],
+    "blessings": [
+      "corpo_de_lenda",
+      "avaliacao",
+      "crescimento_acelerado",
+      "protecao_do_patrono",
+      "bolso_do_viajante",
+      "grimorio_da_alma",
+      "linguas_desatadas",
+      "auge_eterno"
+    ],
+    "heritage": "on",
+    "pace": "acelerado_total",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000003"
+  },
+  "counters": {
+    "turn": 4,
+    "event": 5,
+    "knowledge": 20,
+    "fact": 1,
+    "rumor": 1,
+    "memory": 4
+  },
+  "last_checkpoint": null,
+  "sealed_from": "T000001"
+}

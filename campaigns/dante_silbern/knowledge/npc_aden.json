@@ -1,0 +1,25 @@
+{
+  "holder": "npc_aden",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Aden, o Rei das Almas, sentado no degrau da escada, fala ao filho quando a alma dele acorda; só Dante o vê e ouve",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000004",
+      "confidence": "high",
+      "id": "K0019",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000003"
+      }
+    }
+  ]
+}

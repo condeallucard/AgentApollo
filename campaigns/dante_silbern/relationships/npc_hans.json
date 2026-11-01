@@ -1,0 +1,25 @@
+{
+  "from": "npc_hans",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o rapaz fique com a casa um dia",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_marta",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Envelhecer com ela atrás do balcão",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

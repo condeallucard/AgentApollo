@@ -1,0 +1,48 @@
+{
+  "threads": [
+    {
+      "id": "thread_sucessao",
+      "title": "A Sucessão",
+      "nature": "politico",
+      "status": "active",
+      "hook": "O Rei Konrad, velho e doente, quer escolher o herdeiro e segurar as facções antes de morrer; cada facção por herdeiro já age como se ele estivesse morto",
+      "related": [
+        "loc_asura"
+      ]
+    },
+    {
+      "id": "thread_conclave",
+      "title": "O Conclave",
+      "nature": "politico",
+      "status": "active",
+      "hook": "O Cardeal Edmund, candidato da Expulsão, quer o trono de Papa no próximo conclave; se subir, a Inquisição ganha mão livre contra toda anomalia",
+      "related": [
+        "org_igreja_milis"
+      ]
+    },
+    {
+      "id": "thread_tributo",
+      "title": "O tributo do Barão",
+      "nature": "economico",
+      "status": "active",
+      "hook": "O Barão Walter aposta numa facção da sucessão para subir a visconde; se o herdeiro dele vencer, a estrada de Ars, com a taverna, paga mais tributo",
+      "related": [
+        "loc_baronia_walter",
+        "npc_hans",
+        "npc_marta"
+      ]
+    },
+    {
+      "id": "thread_wandenreich",
+      "title": "O Wandenreich",
+      "nature": "pessoal",
+      "status": "active",
+      "hook": "O império escondido começa aqui: a primeira Letra, os primeiros que aceitam",
+      "related": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ]
+    }
+  ]
+}
