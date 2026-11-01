@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · Designer, recado nº 4 (os últimos [Design] do Grok: canto sem verso na dante T000284 e na klein T000142;
+  t366–t368, o que é do GM; liberado pelo autor, confirmado no pop-up) · **leva 51**. Teste
+  `test_magic_speech.test_full_chant_needs_its_verse_in_the_narrative`; simulação `dev/playtest/leva51/transcript.md`.
+  - **`cast --verso`** obrigatório no canto pleno e no ritual (`CAST_NO_VERSE`, antes de rolar e no registro); o verso vai a
+    `casts[].verso` e, literal, à narração (`VERSE_NOT_NARRATED`, sem caixa nem pontuação de borda, como a 🎨). Curto e nome
+    declarado não pedem. Skill `rpg-turn` com o `[--verso "…"]`, menor que antes.
+  - **`gm_conduct.md` §7**: o GM faz o que é dele e diz no OOC; ao jogador só o que é do PC, a referência que ele não
+    reconhece e o que é do jogador (`/retcon`, sessão). Saldo −1 byte (o caminho do oráculo já tinha encurtado).
+  - Recusados pelo Designer: o aviso por nome de magia (`CHANT_NAME_MISSING`, falso positivo certo); nada no engine para o
+    catalisador Quincy e o Heilig Bogen (saem com a dante).
+
 - 2026-11-01 · Designer, recado nº 0 (o `/retomar design` não achava cursor; liberado pelo autor, confirmado no pop-up)
   · **leva 51**. Teste `test_persistence.test_cursor_is_per_table` (reprovava com `BAD_ARGS`).
   - **Modo DESIGN**: `retomar --mode design` escreve `design/RETOMAR.md`, e o `retomar` sem modo o lista com os outros.

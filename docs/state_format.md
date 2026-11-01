@@ -696,7 +696,8 @@ evento `E…`, facção dele, NPC ligado; com `uses_knowledge` vazio e sem ele, 
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e
 exige o `inc stats.mana.current` com `reason: cast:<id>`; cura e desintoxicação
 (`magic.json#healing_table.applies_to`) não têm dano, e o registro leva `healing`, a escala de cura; `forma` é obrigatória
-(`CAST_NO_FORM`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
+(`CAST_NO_FORM`), `verso` também no canto pleno e no ritual (`CAST_NO_VERSE`), literal na narração
+(`VERSE_NOT_NARRATED`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
 grau do teste de CON que o apply lê da rolagem `(cast:<id>)` do turno,
 `CAST_MIXED_CHECK`), `content_flags`
 (`romance` · `intimidade` · `sexual` · `nudez`; `nudez` exige `profile.body` de

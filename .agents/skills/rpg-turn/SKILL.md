@@ -27,9 +27,9 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      `source: "treino:<arte>"`) e `inc training.<arte>.clock.pendentes -1` no mesmo turno
    - feitiço (`rules/magic.json#speaking`): o jogador diz forma, potência e velocidade (SM §14); leia o tamanho do
      efeito na escada (`ranks.json#impact_scale`, `#work_scale`; cura: `magic.json#healing_table`) e passe-o:
-     `python3 -m engine cast <c> --caster <id> --discipline <d|a+b> --forma "…" --escala <rank> [--mana N] [--velocidade "…"] [--silent] [--chant …] --turn T…`
-     (`--rank` se o jogador nomeia o feitiço do rank). O padrão é encantado e anunciado, mesmo para quem domina
-     o silêncio (canto pleno, 1 rodada); `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
+     `python3 -m engine cast <c> --caster <id> --discipline <d|a+b> --forma "…" --escala <rank> [--mana N] [--velocidade "…"] [--silent] [--chant …] [--verso "…"] --turn T…`
+     (`--rank` se o jogador nomeia o feitiço do rank). O padrão é o canto pleno anunciado, mesmo para quem domina
+     o silêncio; `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
      grava a mana e diz na 📐 o tamanho a narrar
    - dano/outros dados: `engine roll <expr> … --turn T…`
    - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); o jogador pediu 3–5

@@ -155,11 +155,11 @@ Detalhe e códigos em `gm/governance.md`.
   menu), parando em
   decisão real, revelação ou cena de vínculo. Pulo pedido pelo jogador só
   para no que não espera; iniciativa de NPC vira evento (`SKIP_SHORT`).
-- **Entre inventar e pular tempo, pula-se o tempo** (lição do projeto
-  narutorpg): se o estado não tem o detalhe, oráculo (`gm/oracle.md`)
-  ou pergunta ao jogador — nunca preencher por conveniência. Vale para a
-  referência do jogador que o GM não reconhece (meme, cena de outra obra):
-  pergunta-se em uma linha, sem trocar por algo parecido.
+- **Entre inventar e pular tempo, pula-se o tempo.** O GM faz o que é dele
+  (mundo, NPC, regra, poder de fora adaptado, erro não aplicado) e diz no
+  OOC; fato que falta: oráculo. Ao jogador, numa linha: o que é do PC, a
+  referência que o GM não reconhece (meme, outra obra), sem trocar por algo
+  parecido, e o que é dele (`/retcon`, sessão).
 
 ## 8. Mundo Pleno (SM XI)
 

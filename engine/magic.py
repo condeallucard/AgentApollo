@@ -140,7 +140,7 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
-              afford: bool = True) -> dict:
+              afford: bool = True, verso: str | None = None) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``)."""
     u = c.universe
@@ -279,7 +279,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
            "effective_rank": effective_rank, "potency_multiplier": round(potency, 3), "damage": damage,
            "narrative_event": narrative, "mode": mode,
            "forma": (str(forma).strip() or None) if forma else None,
-           "velocidade": (str(velocidade).strip() or None) if velocidade else None}
+           "velocidade": (str(velocidade).strip() or None) if velocidade else None,
+           "verso": (str(verso).strip() or None) if verso else None}
     if mixed is not None:
         rec["mixed_check"] = mixed_degree
     if release is not None:
@@ -374,6 +375,8 @@ def cast_on_turn(c: Campaign, turn: str, caster: str, discipline: str, spell_ran
     from .checks import run_check
 
     plan = plan_cast(c, caster, discipline, spell_rank, **kw)  # recusa antes de rolar
+    if verse_missing(plan["cast"]):
+        raise EngineError("CAST_NO_VERSE", verse_missing(plan["cast"]))
     if "+" in discipline:
         n = len(c.load(turn_rel(c, turn)).get("casts", []) or []) + 1
         check = c.universe.rules("magic")["mixed_magic"]["check"]
@@ -403,6 +406,21 @@ def attach_cast(c: Campaign, turn: str, rec: dict) -> dict:
     return rec
 
 
+VERSE_EDGE = " \"'“”‘’«».,;:!?…—–-"
+
+
+def _flat(text: str) -> str:
+    return " ".join(str(text).casefold().split())
+
+
+def verse_missing(rec: dict) -> str | None:
+    """Canto pleno ou ritual sem o verso que se ouve (recado nº 4 do Designer: 2 de 7 turnos de canto pleno sem verso)."""
+    if rec.get("chant") in ("pleno", "ritual") and not rec.get("silent") and not str(rec.get("verso") or "").strip():
+        return (f"canto {rec['chant']} sem verso: passe --verso \"…\", o verso que se ouve; vai ao registro e, literal, à "
+                f"narração (policies/narration.md §4, 'O canto é cena')")
+    return None
+
+
 def check_casts(c: Campaign, turn: dict, rep) -> None:
     """Chamado pelo apply: recomputa cada conjuração e exige o gasto de mana correspondente."""
     methods = [i for i, rec in enumerate(turn.get("casts", []) or []) if rec.get("metodo")]
@@ -413,6 +431,13 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
         if not str(rec.get("forma") or "").strip():
             rep.error("CAST_NO_FORM", f"{where}: diga a forma do feitiço (--forma): a imagem do efeito vai ao registro "
                                       f"(SM §14; rules/magic.json#speaking)")
+        if verse_missing(rec):
+            rep.error("CAST_NO_VERSE", f"{where}: {verse_missing(rec)}")
+        elif rec.get("verso") and str(turn.get("narrative") or "").strip():
+            verse = _flat(rec["verso"]).strip(VERSE_EDGE)  # sem caixa e sem pontuação de borda: comparação exata, como a 🎨
+            if verse not in _flat(turn["narrative"]):
+                rep.error("VERSE_NOT_NARRATED", f"{where}: o verso do canto não está na narração: \"{rec['verso']}\" "
+                                                f"(o canto é cena: policies/narration.md §4)")
         degree, keys = None, ("cost", "effective_rank", "damage")
         if "+" in str(rec.get("discipline", "")):
             rolls = [r for r in turn.get("rolls", []) or [] if f"(cast:{rec.get('id')})" in str(r.get("purpose", ""))

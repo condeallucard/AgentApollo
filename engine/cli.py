@@ -288,7 +288,7 @@ def cmd_cast(args) -> int:
         rank, oc = args.rank, args.overcharge or 1
     else:
         raise EngineError("BAD_ARGS", "diga o efeito pedido (--escala) ou o rank do feitiço (--rank)")
-    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade)
+    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade, verso=args.verso)
     if args.turn:
         res = magic.cast_on_turn(c, args.turn, args.caster, args.discipline, rank, **kw)
     else:
@@ -619,6 +619,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--rank", help="rank do feitiço (≤ rank da disciplina na ficha), quando não se usa --escala")
     sp.add_argument("--overcharge", type=int, help="sobrecarga explícita: ×2 = +75%%, ×3 = +150%%, ×5 = +1 rank, cada ×10 = +1 (SM §18)")
     sp.add_argument("--chant", choices=["nome", "curto", "pleno", "ritual"], help="Canto de Amplificação (SM §17)")
+    sp.add_argument("--verso", help="o verso que se ouve: obrigatório no canto pleno e no ritual (CAST_NO_VERSE); vai ao "
+                                    "registro e, literal, à narração (VERSE_NOT_NARRATED)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
     sp.add_argument("--power", help="qual poder herdado se usa: o que se libera, quando a disciplina tem poderes em estágios "

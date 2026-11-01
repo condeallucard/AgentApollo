@@ -122,9 +122,10 @@ class SpeakMagicTest(SandboxCase):
                          "MIXED_RANK_TOO_LOW")
 
     def test_apply_reads_the_mixed_check_from_the_turn(self):
-        tid = self.propose()
+        tid = self.propose(narrative="— Vento e água, rasguem o céu! — e a tempestade estala.")
         c = self.reopen()
-        rec = magic.cast_on_turn(c, tid, MAGA, "agua+vento", "avancado", forma="tempestade elétrica", rng=lambda n: 1)["cast"]
+        rec = magic.cast_on_turn(c, tid, MAGA, "agua+vento", "avancado", forma="tempestade elétrica", rng=lambda n: 1,
+                                 verso="Vento e água, rasguem o céu")["cast"]
         self.assertEqual((rec["mixed_check"], rec["cost"]), ("critical_failure", 20))
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         self.assertEqual(self.char(MAGA)["stats"]["mana"]["current"], 1480)
@@ -135,6 +136,24 @@ class SpeakMagicTest(SandboxCase):
         with self.assertRaises(ValidationFailed) as ctx:  # sem o teste de CON no turno
             apply_turn(self.reopen(), tid)
         self.assertIn("CAST_MIXED_CHECK", ctx.exception.report.codes())
+
+    def test_full_chant_needs_its_verse_in_the_narrative(self):
+        """Recado nº 4 do Designer: 2 de 7 turnos de canto pleno saíram sem verso (policies/narration.md §4, 'O canto é
+        cena'). O pleno e o ritual pedem --verso, recusado antes de rolar (CAST_NO_VERSE), e o verso vai literal à
+        narração, sem caixa nem pontuação de borda (VERSE_NOT_NARRATED); o canto curto não pede."""
+        verse = "Água que dorme, levanta"
+        tid = self.propose(narrative="A maga ergue a mão. — Água que dorme, levanta! — e o rio sobe.")
+        self.assertEqual(self.code(magic.cast_on_turn, self.reopen(), tid, MAGA, "agua", "avancado", forma="o rio sobe"),
+                         "CAST_NO_VERSE")
+        magic.cast_on_turn(self.reopen(), tid, MAGA, "agua", "avancado", forma="a margem treme", chant="curto")
+        rec = magic.cast_on_turn(self.reopen(), tid, MAGA, "agua", "avancado", forma="o rio sobe", verso=verse)["cast"]
+        self.assertEqual(rec["verso"], verse)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        tid = self.propose(narrative="A maga ergue a mão, e o rio sobe.")
+        magic.cast_on_turn(self.reopen(), tid, MAGA, "agua", "avancado", forma="o rio sobe", verso=verse)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("VERSE_NOT_NARRATED", ctx.exception.report.codes())
 
     def test_healing_cast_shows_the_healing_scale_not_damage(self):
         """A cura saía com "dano 4d8 × 2.5". Cura e desintoxicação

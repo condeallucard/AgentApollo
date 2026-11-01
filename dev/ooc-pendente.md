@@ -161,6 +161,17 @@ O QUE ENTROU (leva 50; recado do Designer; só avisos e linhas, nada trava além
   evento) e o rótulo de hora pelo relógio, sem folga. O que você grava continua valendo. TIME_LABEL_CLOCK olha também
   a scene.situation que abre com a hora.
 
+O QUE ENTROU (leva 51; recado nº 4 do Designer):
+- Canto pleno e ritual pedem o verso: engine cast … --verso "…" (sem ele, CAST_NO_VERSE, antes de rolar). O verso vai
+  ao registro e tem de estar literal na narração (VERSE_NOT_NARRATED; caixa e pontuação em volta não contam). Quem
+  domina em silêncio encanta no pleno por padrão, então vale para quase todo feitiço do Klein sem --silent.
+- gm_conduct.md §7: você faz o que é seu (mundo, NPC, regra, poder de fora adaptado, erro ainda não aplicado) e diz no
+  OOC; fato que falta vai ao oráculo. Ao jogador, numa linha, só o que é do PC, a referência que você não reconhece e o
+  que é dele (/retcon, sessão).
+- O protocolo de dados e oráculo virou dois arquivos: gm/dice.md (fontes, teste, graus, quando não rolar) e
+  gm/oracle.md (quem age, investigação, mistério, consulta). Turnos antigos que citam gm/dice_and_oracle.md ficam como
+  estão.
+
 NA CAMPANHA: um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um
 dos cinco leva (item com "weapon"; espada, pelo que a ficha e o cânone dizem). Nada mais muda.
 

@@ -507,9 +507,10 @@ class MagicEngineTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "RANK_TOO_LOW")
 
     def test_apply_checks_the_cast(self):
-        tid = self.propose()
+        tid = self.propose(narrative="— Céu, desaba! — e o temporal cai.")  # canto pleno: o verso vai à narração
         c = self.reopen()
-        rec = magic.attach_cast(c, tid, magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2, forma="temporal")["cast"])
+        rec = magic.attach_cast(c, tid, magic.plan_cast(c, "npc_maga", "agua", "santo", overcharge=2, forma="temporal",
+                                                        verso="Céu, desaba")["cast"])
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         self.assertEqual(self.char("npc_maga")["stats"]["mana"]["current"], 1300)
         tid = self.propose()
