@@ -7,8 +7,10 @@
 
 - **Campanha nova "O Império Invisível"** (`dante_silbern`): a sessão zero foi decidida aqui com
   o autor, passo a passo (`design/sessao0-dante.md`), e está sendo gravada e aberta num chat de
-  jogo próprio. Quando ela existir em `campaigns/dante_silbern/`, conferir a ficha e o mundo
-  contra o rascunho e tirar o rascunho de `design/`. A klein fica de lado por enquanto.
+  jogo próprio (chat "Jogo: O Império Invisível"), que bateu no limite de uso no meio. Em
+  01/11 às 18h UTC: `engine new` feito, `campaigns/dante_silbern/` sem commit; o chat recebeu
+  "continue". O autor apaga esse chat depois da sessão zero e joga no chat SESSÃO (o chat novo
+  desligava o ponytail ou travava a interface). A klein fica de lado por enquanto.
 - **A mesa da dante saiu do projeto** (autor, 2026-11-01). O corpus dela (T000001–T000290)
   fica na tag `arquivo/mestre-grokbot`, que o `medir.py` lê. A regra nova do autor: nenhuma
   correção mora em perfil de host, e nenhum texto cita host como origem; `design/` foi limpo
