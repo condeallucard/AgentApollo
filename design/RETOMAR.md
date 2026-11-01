@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Sessão zero da campanha nova (Dante) com o autor, passo a passo, em design/sessao0-dante.md: passos 1 e 2 fechados (sombra simples; Wandenreich→Lichtreich; Aden Rei das Almas, graça livre, presente, só o Dante o vê; Gerard e Pernida, pedaços dele, Quincy ao lado do Dante desde o começo). Próximo: passo 3 (berço, sobrenome, ficha com os números ao máximo), passo 4 (elenco), passo 5 (mundo em camadas). Toda pergunta com a recomendação do Designer; nada inventado. Recado nº 5 (milagre sem custo para graça livre) enviado ao DEV junto do §1 do nº 1; engine new só depois do aviso do DEV.
-- **Escrito em:** 2026-11-01 13:54 UTC
+- **Próximo passo:** Sessão zero da campanha nova (Dante Silbern) com o autor, passo a passo, em design/sessao0-dante.md: passos 1, 2 e 3 fechados. Próximo: passo 4 (elenco: família, Gerard e Pernida, um Haschwalth, pessoas próximas), depois passo 5 (mundo em camadas). Toda pergunta com a recomendação do Designer; nada inventado. Recados ao DEV pendentes: §1 do nº 1 e nº 5; engine new só depois do aviso do DEV.
+- **Escrito em:** 2026-11-01 13:59 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

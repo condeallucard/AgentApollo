@@ -45,13 +45,37 @@
 - **Só o Dante vê e ouve o Aden.** Os Quincy dele podem nascer ou despertar com habilidades,
   como a Isolde da mesa antiga (sentia onde o Aden estava, sem vê-lo nem ouvi-lo) e o
   Haschwalth (poder parecido com o do Yhwach). Cabe na regra atual, como traço do NPC.
+- **Até onde o Aden vai** (`intervention`): a regra de hoje, sem custo. Poder direto
+  raríssimo, sem resolver o problema do Dante por ele; ele age no mundo pelo Gerard e pelo
+  Pernida, que agem em toda cena, e pela conversa e pelas bênçãos.
 
 ### Recusado pelo autor (não volta)
 O "Schatten Bereich" com a corte morando dentro da sombra, o prazo fora dela, a cidade-sede da
 sombra e as mãos do Aden caídas pelo mundo. Motivo: inventado, inviável de jogar.
 
-- **Até onde o Aden vai** (`intervention`): a regra de hoje, sem custo. Poder direto
-  raríssimo, sem resolver o problema do Dante por ele; ele age no mundo pelo Gerard e pelo
-  Pernida, que agem em toda cena, e pela conversa e pelas bênçãos.
+**Passo 2 fechado.**
 
-**Passo 2 fechado.** Próximo: passo 3, o berço, o sobrenome e a ficha (números ao máximo).
+## Passo 3 · Berço, nome e ficha
+
+### Decidido
+- **Nome:** Dante **Silbern** (Silbern, no cânone, é a cidade de prata do Wandenreich).
+- **Berço:** plebeu em Asura, sem casa nem título.
+- **Rank:** Imperial no topo (Barreira, Luz/Terra, Estilo do Rei); o total chega a Deus.
+- **Atributos efetivos:** faixa monstro vivo (26–30), o nível das Sete Potências.
+- **Mana:** Calamidade (4000), a maior categoria (`magic.json#mana_categories`).
+- **Estágio total:** destrancado desde o início. O marco é o reencontro na abertura: na
+  primeira cena, Gerard e Pernida chegam a ele e a alma do Yhwach desperta inteira.
+- **Outras disciplinas** (Fogo, Vento, Água, Cura, Golpe Divino, Invocação, Desintoxicação):
+  Rei em todas.
+- **Bênçãos, todas as coerentes:** Corpo de Lenda, Olhar do Rei, Crescimento Acelerado,
+  Proteção do Patrono, Bolso do Viajante, Grimório da Alma, Línguas Desatadas e a que para a
+  idade no auge (25–28). Saem as redundantes com o Vislumbre (Visão Parcial do Futuro, Olho da
+  Previsão). Sem maldição, salvo pedido do autor.
+- **Dádivas Supremas:** as três da mesa antiga (o Todo-Poderoso; Distribuição da Alma, com
+  Schrift e Auswählen; Mestre de Todas as Artes).
+- **Aparência e luta:** como o Dante antigo. Molde do Haschwalth: 1,95 m, cabelo loiro-claro
+  até a cintura, olhos azul-claros que se partem com anel vermelho. Sem arma: a Espada Larga
+  de Reishi nasce na mão, a palma apara em Blut Vene, o dedo dispara.
+
+**Passo 3 fechado.** Os números exatos (atributo por atributo, PV, CA) saem destas decisões na
+gravação, pelas fórmulas do `gm/character_creation.md`, e o engine confere.
