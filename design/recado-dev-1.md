@@ -1,11 +1,12 @@
-# Recado do Designer ao DEV — nº 1 (2026-10-27, revisto em 2026-10-28, RASCUNHO)
+# Recado do Designer ao DEV — nº 1 (2026-10-27, revisto em 2026-11-01)
 
-> **Rascunho, não enviado.** Só vai ao DEV quando o autor liberar, depois do nº 0 (a
-> estrutura do Designer).
+> **Só o §1 liberado** (autor, 2026-11-01), sozinho e antes do resto: a campanha nova, cuja
+> sessão zero o Designer conduz com o autor, nasce com o mundo em camadas. O DEV apaga o §1
+> daqui quando aplicar. Os §2–§5 seguem rascunho até o autor liberar.
 >
 > Do chat DESIGNER para o chat DEV; os cinco pedidos foram aprovados pelo autor. Os números se reproduzem com
-> `PYTHONIOENCODING=utf-8 python3 design/medir.py` (klein no disco; dante em
-> `origin/mestre-grokbot`, depois de um `git fetch`). O porquê de cada pedido está em
+> `PYTHONIOENCODING=utf-8 python3 design/medir.py` (klein no disco; a dante, mesa do Grok que
+> saiu em 2026-11-01, pela tag `arquivo/mestre-grokbot`). O porquê de cada pedido está em
 > `design/DIAGNOSTICO.md` §1 e `design/BIBLIA.md` cap. 1. Quando a leva estiver feita, o DEV
 > apaga este arquivo e registra o que fez em `dev/achados_feitos.md`.
 >

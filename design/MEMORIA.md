@@ -5,6 +5,11 @@
 
 ## Estado (2026-11-01)
 
+- **Sessão zero da campanha nova em curso** (o autor deixou a klein de lado por enquanto): Dante
+  com sobrenome novo, tema da mesa antiga, conduzida aqui passo a passo. Rascunho e decisões em
+  `design/sessao0-dante.md`; o cursor de agora é o `design/RETOMAR.md` (recado nº 0, leva 51).
+  O §1 do recado nº 1 foi enviado sozinho para ela nascer com o mundo em camadas.
+
 - **O Grok Bot saiu do projeto** (autor, 2026-11-01: sem contexto lá, ele fica ruim em sessão
   longa). No branch dele, o próprio Grok apagou `hosts/grokbot`, a lista de achados, o recado
   pendente e `design/pesquisa/dores-demiurgus*.md` (`bf02612`); o DEV tira o resto na leva
