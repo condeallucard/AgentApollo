@@ -3,7 +3,7 @@
 Regras: o `apply` é o único que grava estado e valida (AGENTS.md §4, §7); o montador só edita o turno
 proposto, e a validação do lote é o próprio `apply` sem gravar (b85dd9d:dev/plano_montador_turno.md §2). Decisões do
 autor (2026-10-18): lote com erro é recusado inteiro; o engine preenche `perceived`, local e ator do evento e o
-PV de ficha nova (SM §6). As recusas testadas são as medidas na klein_caelwyn (docs/research/turn_builder.md §1).
+PV de ficha nova (SM §6). As recusas testadas são as medidas na klein_caelwyn.
 """
 
 from __future__ import annotations
@@ -117,7 +117,7 @@ class TurnBuilderTest(SandboxCase):
                 self.assertIn(hint, " ".join(e["message"] for e in errs))
 
     def test_wrong_piece_is_fixed_without_hand_editing_the_json(self):
-        """Achado do Grok Bot (dante_silverhawk T000107): o `turn add` só acrescentava; o rumor com o @n errado foi
+        """O `turn add` só acrescentava; o rumor com o @n errado foi
         corrigido no JSON à mão. `set` aceita caminho com índice, `drop` tira o pedaço e renumera o @n dos seguintes, e a
         saída lista todos os eventos do turno com o @n."""
         tid, rel = self.new("conto à vila o que houve")
@@ -143,7 +143,7 @@ class TurnBuilderTest(SandboxCase):
         apply_turn(self.reopen(), tid)
 
     def test_public_takes_the_summary_text_not_a_flag(self):
-        """Achado do Grok Bot (dante_silverhawk T000107): `--public true` gravava "true" como resumo público."""
+        """`--public true` gravava "true" como resumo público."""
         with self.assertRaises(EngineError) as ctx:
             self.new()
             turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --public true --importance 3'])
@@ -151,7 +151,7 @@ class TurnBuilderTest(SandboxCase):
 
     def test_event_needs_an_importance(self):
         """Decisão do autor (2026-10-31): sem ela tudo caía no 3 e a crônica (6+) parava; a dante deixou de gravar em 120 de
-        218 eventos desde o T141, a klein grava em 341 de 341 (achado do Grok Bot, dante T000277–T000284)."""
+        218 eventos desde o T141, a klein grava em 341 de 341."""
         tid, rel = self.new()
         for line in ('event social "Ana fala com Bruno" --witnesses npc_bruno',
                      'event social "Ana fala com Bruno" --witnesses npc_bruno --importance 11'):
@@ -162,7 +162,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(self.reopen().load(rel)["events"][0]["importance"], 6)
 
     def test_narration_audit_comes_before_the_seal_and_the_menu_is_appended(self):
-        """Achado do Grok Bot (dante_silverhawk T000107): o MENU só acusava depois do apply, com o turno selado. Decisão do
+        """O MENU só acusava depois do apply, com o turno selado. Decisão do
         autor (2026-10-24): o turn add mostra a auditoria antes; o apply só acrescenta o menu no fim de uma narração sem
         linha numerada, e menu diferente do gravado é só aviso."""
         menu = 'menu "Ir ao vau" "Falar com Carla" "Pedir ajuda a Bruno" "Voltar à praça" "Esperar a noite"'
@@ -181,7 +181,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertTrue(self.reopen().load(rel)["narrative"].endswith("2. Falar com a Carla"))  # menu diferente: o texto fica
 
     def test_old_rumor_piece_takes_days_ago_or_a_day(self):
-        """Achado do Grok Bot (dante_silverhawk T000010): rumor antigo pelo montador, --since -N (dias atrás) ou o dia."""
+        """Rumor antigo pelo montador, --since -N (dias atrás) ou o dia."""
         tid, rel = self.new("o que se conta na vila")
         today = self.c.today()
         turns.add_pieces(self.c, ['rumor "Uma luz azul caiu na estrada" --origin loc_vila --since -40',
@@ -191,7 +191,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual([r["started_day"] for r in self.reopen().load("world/rumors.json")["rumors"][-2:]], [today - 40, today - 400])
 
     def test_time_spans_follow_the_calendar(self):
-        """Achado do Grok Bot (dante_silverhawk T000011): 4 anos contados como 1460 dias num ano de 360. O --since e o schedule
+        """4 anos contados como 1460 dias num ano de 360. O --since e o schedule
         aceitam semanas, estações e anos, e o engine converte pelo rules/calendar.json do universo."""
         cal = self.u.calendar()
         tid, rel = self.new("o que se conta na vila")
@@ -206,7 +206,7 @@ class TurnBuilderTest(SandboxCase):
                 turns.add_pieces(self.c, [line])
 
     def test_turn_new_warns_of_several_actions_before_rolling(self):
-        """Achado do Grok Bot (dante_silverhawk T000014): quatro ações numa fala, e o TURN_LARGE só veio com o oráculo e os
+        """Quatro ações numa fala, e o TURN_LARGE só veio com o oráculo e os
         casts já no turno. O turn new avisa antes de rolar (decisão do autor: avisar antes, não depois)."""
         self.assertEqual(turns.actions_in("(1) Peço para ver o peito. (2) Conjuro: — Kirchenlied. (3) Aceito. (4) Durmo."), 4)
         self.assertEqual(turns.actions_in("ataco o lobo com 2d8 e 3 flechas às 3. Depois volto"), 1)
@@ -218,7 +218,7 @@ class TurnBuilderTest(SandboxCase):
             turns.discard_turn(self.reopen(), turns.next_turn_id(self.reopen()))
 
     def test_memory_amend_appends_on_a_new_turn(self):
-        """Achado do Grok Bot (dante_silverhawk T000011): `set memory.amend --append '{…}'`, a forma do engine/README.md, dava
+        """`set memory.amend --append '{…}'`, a forma do engine/README.md, dava
         BAD_OP (o turno novo não tinha a lista)."""
         self.play(memory={"episodic": "jura", "persistent": [{"kind": "promise", "text": "Ana jura guardar a vila", "importance": 5}],
                           "resolve_persistent": [], "chronicle": None})
@@ -229,7 +229,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(self.c.load(rel)["memory"]["amend"], [{"id": mid, "note": "a vila é Vila de Teste"}])
 
     def test_remove_takes_an_object_key_out(self):
-        """Achado do Grok Bot (dante_silverhawk T000011): `op remove` num campo de objeto pedia lista e 'match'; sem match, tira
+        """`op remove` num campo de objeto pedia lista e 'match'; sem match, tira
         a chave (docs/state_format.md); campo que não existe é PATH_NOT_FOUND."""
         doc = {"traits": [{"id": "usurpacao", "locked": {"until": "marco:medio"}, "kind": "supreme"}]}
         new, before, after = apply_op(doc, {"op": "remove", "path": "traits[id=usurpacao].locked"})
@@ -243,7 +243,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "BAD_OP")
 
     def test_rumor_schedule_and_thread_pieces(self):
-        """Achados do Grok Bot (dante_silverhawk T000004–T000008): rumor, agendado e fio só entravam com JSON por set/op, e o id
+        """Rumor, agendado e fio só entravam com JSON por set/op, e o id
         do agendado o GM inventava. As peças montam o mesmo registro; o engine dá o id SCH, o dia (+N) e o próximo tique do fio,
         e o '@n' do rumor vira o evento deste turno."""
         tid, rel = self.new("conto na praça como os lobos fugiram")
@@ -280,7 +280,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertIn("schedule <dia|+N|", out.getvalue())
 
     def test_npc_contest_with_deadline_is_rolled_by_the_engine_without_the_pc(self):
-        """Disputa entre NPCs com prazo (Nemesis; docs/research/profundidade_gm_llm/relatorio.md #8), decisões do autor
+        """Disputa entre NPCs com prazo (Nemesis), decisões do autor
         (2026-10-22): o GM marca o que está em jogo (schedule --contest <caso> --actors a,b; caso da lista de
         rules/checks.json#contests); no prazo, sem o PC, o engine rola com a ficha dos dois, semente fixa pelo id (refazer o
         apply não rerrola e nada vai ao dice/log), põe o vencedor no evento e deixa a pendência ao GM."""
@@ -321,7 +321,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertTrue(any("Carla morreu antes do prazo" in p for p in res["world_tick"]["pending"]))
 
     def test_npc_contest_touching_the_pc_word_waits_for_the_pc(self):
-        """Decisão do autor (2026-10-23, com o Grok Bot; revisão do main pelo Grok, item 3): disputa que toca a palavra
+        """Decisão do autor (2026-10-23): disputa que toca a palavra
         empenhada do PC ou o que ele tem em jogo não se rola sem ele. O apply aponta a promessa aberta do PC com um dos lados
         (CONTEST_PC_WORD, pelo nome no texto: na klein metade das promessas tem related vazio); com --stake, o tick não rola e
         a disputa fica vencida até a cena que a joga (--fulfills), nem o dia virando a fecha."""
@@ -380,7 +380,7 @@ class TurnBuilderTest(SandboxCase):
         for line, hint in (("set rolls []", "check"), ("event social x --extra {quebrado", "linha 1"),
                            ("feitiço agua", "op"), ("op set pc_ana", "valor"), ("op set carroça x 1", "pc_"),
                            ('event social "sem fim', "linha 1"), ("set narrative --from nao_existe.md", "nao_existe.md"),
-                           ("set location loc_vila", "op set <id> location")):  # achado do Grok Bot, dante T000210
+                           ("set location loc_vila", "op set <id> location")):
             with self.subTest(line=line):
                 with self.assertRaises(EngineError) as ctx:
                     turns.add_pieces(self.c, [line])
@@ -405,25 +405,25 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual((turn["npc_decisions"][0]["perceived"], turn["narrative"]), (["@0"], "oi"))
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(cli.main(["turn", "add", root, "event", "magic", "x"]), 1)
-        # o pedaço inteiro entre aspas, um argumento só (achado do Grok Bot, dante_silverhawk T000021: "invalid choice")
+        # o pedaço inteiro entre aspas, um argumento só ("invalid choice")
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(cli.main(["turn", "add", root, 'npc npc_bruno "sorri"']), 0)
         self.assertEqual(self.reopen().load(f"turns/{turns.next_turn_id(self.c)}.json")["npc_decisions"][-1]["decision"], "sorri")
 
 
-class GrokT27T38Test(SandboxCase):
-    """Achados do Grok Bot (dante_silverhawk T000027–T000038, 2026-10-19): turno aplicado sem nenhum pedaço (o lote
+class BatchGapsTest(SandboxCase):
+    """Turno aplicado sem nenhum pedaço (o lote
     recusado e o `| grep` engolindo o código de saída), `set config` que trocava o objeto inteiro, `--uses` sem jeito de
     citar o `know` do próprio lote, e o K de outro dono sem a pista do certo."""
 
     def test_turn_without_any_piece_is_refused(self):
-        """Medido: no histórico, só os 2 vazios do Grok (T000027, T000038) e nenhum dos 203 do klein não têm pedaço,
+        """Medido: no histórico, só 2 vazios da dante e nenhum dos 203 da klein não têm pedaço,
         resolução nem narração."""
         self.assert_refused("TURN_EMPTY", resolution="", narrative="")
         self.play(resolution="Ana espera; nada muda")  # resolução sozinha vale (meta sem mudança de estado)
 
     def test_world_turn_without_any_piece_is_refused(self):
-        """Achado do Grok Bot (dante_silverhawk T000241–T000242): turno world.tick com o lote recusado selou vazio; o
+        """Turno world.tick com o lote recusado selou vazio; o
         `world.*` ficava de fora do TURN_EMPTY. O tick sem nada a gravar é `time advance`, que sempre avança o relógio."""
         self.assert_refused("TURN_EMPTY", intent={"type": "world.tick"}, resolution="", narrative="")
         self.play(intent={"type": "world.tick"}, resolution="o rumor da Câmara chega a Ars")
@@ -466,7 +466,7 @@ class GrokT27T38Test(SandboxCase):
         self.assertIn(f"o dele do mesmo evento é {his}", ctx.exception.report.errors[0]["message"])
 
     def test_fixed_traits_reach_every_turn(self):
-        """Achado do Grok Bot (dante_silverhawk T000029/T000033): o GM narrou o Rei Sem Mãos com gesto de mão e olhos
+        """O GM narrou o Rei Sem Mãos com gesto de mão e olhos
         abertos, com a aparência na ficha. Decisão do autor (2026-10-19): profile.fixed, o que a narração nunca contradiz,
         numa linha 📌 do turn new e do recap para quem está em cena e para o patrono."""
         from engine import memory
@@ -481,10 +481,10 @@ class GrokT27T38Test(SandboxCase):
         self.assertIn("📌", memory.recap_text(memory.recap(self.reopen())))
 
 
-class GrokT111T146Test(SandboxCase):
-    """Achados do Grok Bot (dante_silverhawk T000111–T000146; registro em docs/research/grokbot_dante_t111_t146.md).
+class NarrationRequiredTest(SandboxCase):
+    """
     Decisões do autor (2026-10-24, pop-up): turno de jogo sem narração recusa; viagem pela peça travel; poder novo de dom
-    por regra de mesa ou marco (gm/dice_and_oracle.md, tabela 'Quem age?')."""
+    por regra de mesa ou marco (gm/oracle.md, tabela 'Quem age?')."""
 
     def test_play_turn_needs_its_narrative(self):
         """T000115/T000132/T000145: o lote recusado deixava no turno só o oráculo, e o apply o selava (o TURN_EMPTY contava o
@@ -622,8 +622,8 @@ class GrokT111T146Test(SandboxCase):
         self.assertNotIn("👁️", run("npc_davi"))  # quem rola fora da cena (em Ars) não chama o PC
 
 
-class GrokT153T159Test(SandboxCase):
-    """Achados do Grok Bot (dante_silverhawk T000153–T000159; registro em docs/research/grokbot_dante_t153_t159.md).
+class SealedErrataTest(SandboxCase):
+    """
     Decisões do autor (2026-10-25, pop-up): errata do registro selado no meta.retcon (o menu fica de fora) e turn reset."""
 
     NARR = "Edric olha o filho. — Meu herdeiro, Hugo.\nGreta o verá daqui a uma estação.\n\n1. a\n2. b\n3. c\n4. d\n5. e\n6. Outra ação (descreva)"
@@ -682,8 +682,8 @@ class GrokT153T159Test(SandboxCase):
             turns.reset_turn(self.reopen(), tid)
 
 
-class GrokT162T188Test(SandboxCase):
-    """Achados do Grok Bot (dante_silverhawk T000162–T000188; registro em docs/research/grokbot_dante_t162_t188.md).
+class RollLineAndOffscreenTrainingTest(SandboxCase):
+    """
     Decisões do autor (2026-10-25, pop-up): rolagem sem a linha não sela; treino fora de cena pelo --training do travel e do
     time advance (teto rules/progression.json#training_clock.offscreen_hours_per_day)."""
 
@@ -793,10 +793,10 @@ class GrokT162T188Test(SandboxCase):
         self.assertEqual(warned(), [])
 
 
-class GrokT174T195Test(SandboxCase):
-    """Achados do Grok Bot (dante_silverhawk T000174–T000195; registro em docs/research/grokbot_dante_t174_t195.md).
+class NpcDriveAndDiceStreakTest(SandboxCase):
+    """
     Decisões do autor (2026-10-26, pop-up): objetivo antes da intenção no lance 'avanço', DNA no recap, lembrete a cada 6
-    turnos sem dado, a ficha do NPC acompanha a cena; o resto pela recomendação do Grok, medido nas duas mesas."""
+    turnos sem dado, a ficha do NPC acompanha a cena; o resto medido nas duas mesas."""
 
     def warns(self, res, code):
         return [w["message"] for w in res["warnings"] if w["code"] == code]
@@ -818,7 +818,7 @@ class GrokT174T195Test(SandboxCase):
         self.assertIn("(motivo: G2)", avanco())  # a ordem, parada há mais tempo: G1 acabou de andar
 
     def test_turns_without_dice_remind_every_six(self):
-        """T000174–T000192: 19 turnos sociais com resistência e nenhum teste do PC (o Grok só notou no 19º)."""
+        """T000174–T000192: 19 turnos sociais com resistência e nenhum teste do PC (o GM só notou no 19º)."""
         for _ in range(5):
             self.play()
         self.assertEqual(turns.rollless_streak(self.reopen()), 5)
@@ -890,9 +890,8 @@ class GrokT174T195Test(SandboxCase):
         self.assertEqual(led["amended"][0]["old"], [PC, "npc_bruno", "npc_carla"])
 
 
-class GrokT200T202Test(SandboxCase):
-    """Achados do Grok Bot (dante_silverhawk T000200–T000202 e a pesquisa externa do Chief; registro em
-    docs/research/grokbot_dante_t200_t205.md). Decisões do autor (2026-10-27, pop-up): pack estreito de quem o jogador
+class OffstageNamesTest(SandboxCase):
+    """Decisões do autor (2026-10-27, pop-up): pack estreito de quem o jogador
     cita fora da cena; o 'evitar' e o aviso de termo novo ficam de fora (mediram mal)."""
 
     def warns(self, res, code):
@@ -916,7 +915,7 @@ class GrokT200T202Test(SandboxCase):
         self.assertEqual(self.warns(self.play(**dict(retcon, event_amend=[fix2], knowledge_changes=out)), "AMEND_KNOWLEDGE"), [])
 
     def test_turn_new_brings_who_the_player_names_from_outside_the_scene(self):
-        """Pesquisa do Grok Bot (A1, World Info do SillyTavern): 'avisar Konrad', 'escrever a Lorenz' (klein T000197–T000198)
+        """World Info do SillyTavern: 'avisar Konrad', 'escrever a Lorenz' (klein T000197–T000198)
         citam quem não está na cena, e nada dele chegava ao GM até ele buscar à mão."""
         from engine.memory import cited_lines
 
@@ -940,11 +939,10 @@ class GrokT200T202Test(SandboxCase):
         self.assertIn("📇 Citados pelo jogador, fora da cena", buf.getvalue())
 
 
-class GrokArcoDoMestreTest(SandboxCase):
-    """Achado do Grok Bot (dante_silverhawk T000001–T000208, 'arco do GM inflado': o Mestre criou o Bastien e seguiu
+class GmArcTest(SandboxCase):
+    """Arco do GM inflado: o Mestre criou o Bastien e seguiu
     trazendo NPC; o jogador só reagia e não tinha como sair). Decisões do autor (2026-10-27, pop-up): reagir não é
-    escolher; 🏠 teto de iniciativa, 🚪 saída no menu, pedido de avanço honrado; registro em
-    docs/research/grokbot_dante_arco.md."""
+    escolher; 🏠 teto de iniciativa, 🚪 saída no menu, pedido de avanço honrado."""
 
     def turn_new(self) -> str:
         buf = io.StringIO()
@@ -956,7 +954,7 @@ class GrokArcoDoMestreTest(SandboxCase):
         return [w["message"] for w in res["warnings"] if w["code"] == code]
 
     def test_house_that_pushes_shows_the_initiative_ceiling_once(self):
-        """dante T000116–T000205: 8 de 10 turnos com iniciativa de NPC (o piso é 1 a cada 3). O 🏠 sai ao cruzar o teto
+        """8 de 10 turnos com iniciativa de NPC (o piso é 1 a cada 3). O 🏠 sai ao cruzar o teto
         (2 × teto(10 ÷ 3) = 8) e não se repete no turno seguinte (social.json#initiative_ceiling)."""
         push = [{"npc": "npc_bruno", "decision": "traz um problema novo ao PC", "uses_knowledge": [], "perceived": [],
                  "initiative": True}]
@@ -971,7 +969,7 @@ class GrokArcoDoMestreTest(SandboxCase):
         self.assertNotIn("🏠 Teto de iniciativa", self.turn_new())  # segue no teto: só de novo a cada janela
 
     def test_long_stay_in_one_place_asks_for_an_exit_in_the_menu(self):
-        """dante T000162–T000208: 35 turnos no solar, cinco falas por menu e nenhuma saída (narration.json#long_stay)."""
+        """35 turnos no solar, cinco falas por menu e nenhuma saída (narration.json#long_stay)."""
         for _ in range(19):
             self.play()
         self.assertEqual(turns.stay_streak(self.reopen()), (19, "loc_vila"))
@@ -980,7 +978,7 @@ class GrokArcoDoMestreTest(SandboxCase):
         self.assertIn("🚪 20 turnos de jogo seguidos em Vila de Teste", self.turn_new())
 
     def test_player_asking_to_advance_is_honored(self):
-        """dante T000165 ('pode avançar até algo que me pare', 50 min) e T000184 ('ir pro próximo dia', 4h30): o pulo
+        """'pode avançar até algo que me pare' (50 min) e 'ir pro próximo dia' (4h30): o pulo
         cortado por iniciativa de NPC. Pedido + turno curto avisa SKIP_SHORT; quem pediu o próximo dia vira o dia."""
         ask = "Ir até a arcada. Pode avançar até algo que me pare."
         self.assertEqual(len(self.warns(self.play(player_input=ask, time={"advance_minutes": 50}), "SKIP_SHORT")), 1)

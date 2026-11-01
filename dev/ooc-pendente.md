@@ -1,6 +1,6 @@
 # OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 50 e a assinatura do poder
 
-> O autor está jogando no Grok; a klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
+> A klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
@@ -70,7 +70,7 @@ O QUE ENTROU (leva 43):
 - /salvar agora grava o cursor (python3 -m engine retomar --mode jogo --campaign klein_caelwyn --next "…"), e o retomar
   avisa quando o cursor é mais velho que o último turno.
 
-O QUE ENTROU (leva 44; só avisos, nada trava; achado do Grok: o Mestre trazia NPC atrás de NPC e o jogador só reagia):
+O QUE ENTROU (leva 44; só avisos, nada trava; o Mestre trazia NPC atrás de NPC e o jogador só reagia):
 - Reagir ao que um NPC trouxe não é o jogador escolher o arco. 🏠 Teto de iniciativa no turn new: 8 dos últimos 10 turnos
   de jogo com iniciativa de NPC; aí só age em cena quem tem prazo que vence agora, o resto espera ou vira montagem.
 - 🚪 no turn new: 20 turnos de jogo no mesmo lugar (e a cada 10): uma opção do menu é saída (outro lugar, pular até o
@@ -100,7 +100,7 @@ O QUE ENTROU (leva 46): o 📐 do "com sobra" e da "escala" diz por onde sai a f
   o corpo no mundo físico; vento, chão e luz só por poder), e o PATRON_STINGY diz como a bênção pequena sem pedido entra:
   pelo ato, no meio da cena, nunca no fecho.
 
-O QUE ENTROU (leva 47; achados do Grok):
+O QUE ENTROU (leva 47):
 - RECUSA NOVA: set location no turn add (o turno não tem lugar e nada se movia). A ficha anda com
   op set <id> location <loc>; o Klein e o grupo que viajam, com travel.
 - Rotina de treino: quando o jogador declarar uma (quem, arte, h/dia, até 3), grave training.<arte>.routine na ficha;
@@ -118,14 +118,14 @@ O QUE ENTROU (leva 47; achados do Grok):
 - Marco nunca dá como técnica nova o que a obra de origem já faz (o que o Gojo faz no cânone é da herança e sobe por
   estágio): progression.json#milestones.origin_work.
 
-O QUE ENTROU (leva 48; achados do Grok):
+O QUE ENTROU (leva 48):
 - Turno composto só a pedido: o jogador manda 3–5 ações ou escolhe uma opção do menu que as junta (você pode oferecer
   uma assim). Nunca componha por conta própria só porque o Klein está acima das tarefas.
 - Objetivo de NPC que a história cumpriu ou tornou impossível fecha no mesmo turno (status done) e leva o plano junto;
   o 🫂 e o lance de iniciativa param de citá-lo. O passo pending do plano agora aparece no 🫂 (o do Gerhardt, por
   exemplo: "Apresentá-lo ao camareiro-mor nesta estação"); confira se ainda vale.
 
-CAMINHO ATÉ A REGRA (leva 48, auditoria docs/research/caminho_do_gm.md; nada muda na prosa nem no estado):
+CAMINHO ATÉ A REGRA (leva 48; nada muda na prosa nem no estado):
 - Regra: python3 -m engine rules <assunto | CÓDIGO | arquivo#chave | arquivo.md §N>, no lugar de python3 -c json.load,
   grep nas regras e leitura de engine/*.py. Sem nada, ele lista o índice de situações; rode uma vez agora.
 - Recusa: todo ❌ que um doc explica vem com 📚 <doc>. Leia o 📚 antes de abrir código.
@@ -147,7 +147,7 @@ O QUE ENTROU (assinatura do poder; nada muda na campanha até você querer):
 - O som da assinatura vai na ordem da cena, antes → impacto → depois (ex.: "zumbido cresce → estalo seco → eco curto");
   corte mudo e sino só no poder grande, senão viram bordão (rules/origins.json#origins.heritage.signature.som).
 
-O QUE ENTROU (leva 50; achados do Grok e recado do Designer; só avisos e linhas, nada trava além das duas recusas):
+O QUE ENTROU (leva 50; recado do Designer; só avisos e linhas, nada trava além das duas recusas):
 - ☠️ no combate: o attack cujo alvo é o Klein ou alguém do lado dele no encounter imprime a linha quando o PV cruza o
   maior golpe de um inimigo que ainda age, e a initiative diz "luta pela escala plena" com quem o Klein não vence sem
   dado. Diga ao jogador no OOC antes da decisão dele (pedido do autor: quem avisa a chance de morte é o Mestre).

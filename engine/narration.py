@@ -49,8 +49,8 @@ def register_of(turn: dict, rules: dict) -> str:
 
 def with_menu(turn: dict) -> str | None:
     """A narração com o menu no fim, quando ela não traz nenhuma linha numerada; None = nada a acrescentar. Só acrescenta,
-    nunca reescreve: menu diferente do gravado fica no aviso MENU (decisão do autor, 2026-10-24; achado do Grok Bot,
-    dante_silverhawk T000107: o MENU só acusava depois do apply, com o turno selado)."""
+    nunca reescreve: menu diferente do gravado fica no aviso MENU (decisão do autor, 2026-10-24: o MENU
+    só acusava depois do apply, com o turno selado)."""
     text = turn.get("narrative") or ""
     menu = turn.get("menu") or {}
     if not text.strip() or not menu.get("options") or re.search(r"^\s*\d\.\s", text, re.M):
@@ -62,7 +62,7 @@ def with_menu(turn: dict) -> str | None:
 
 def unseen_rolls(turn: dict) -> list:
     """Rolagens do turno cujo total não aparece numa linha 🎲/🔮 da narração; o d100 do oráculo também é rolagem visível
-    (achado do Grok Bot, dante_silverhawk T000020)."""
+."""
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
     rolls += [{"id": o.get("log_id"), "total": o["roll"]} for o in turn.get("oracle", []) or [] if o.get("roll") is not None]
     lines = [ln for ln in (turn.get("narrative") or "").splitlines() if "🎲" in ln or "🔮" in ln]
@@ -96,7 +96,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         missing = [f"{i}. {o}" for i, o in enumerate(menu["options"], 1) if not re.search(rf"^\s*{i}\.\s*{re.escape(o)}", text, re.M)]
         free = bool(re.search(r"^\s*6\.\s", text, re.M))
         first = re.search(r"^\s*1\.\s", text, re.M)
-        fenced = bool(first) and text[:first.start()].count("```") % 2 == 1  # achado do Grok Bot, dante_silverhawk T000020
+        fenced = bool(first) and text[:first.start()].count("```") % 2 == 1
         add("MENU", not missing and free and len(menu["options"]) == 5 and not fenced,
             "menu em bloco de código: linhas numeradas simples" if fenced else
             "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'} (turno que emendou no "
@@ -107,7 +107,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
         prov = all("⚙️" in text for r in rolls if r.get("dc") is not None)
         add("ROLLS", not unseen and prov, "" if not unseen and prov else f"rolagens sem a linha 🎲/🔮 com o total (o 🔮 leva o d100): {unseen}" + ("" if prov else "; falta a linha ⚙️"))
     # o dado no ponto da história (policies/narration.md §6 itens 2–3): 2+ linhas 🎲/🔮 todas depois da prosa são o bloco de
-    # contabilidade do fim (achado do Grok Bot, dante T000211; medido em 2026-10-27: 3 em 80 turnos com dado, todos assim)
+    # contabilidade do fim (medido em 2026-10-27: 3 em 80 turnos com dado, todos assim)
     body = [s for s in (ln.strip().lstrip("`") for ln in text.splitlines()) if s and not re.match(r"\d\.\s", s)]
     dice = [i for i, s in enumerate(body) if s.startswith(("🎲", "🔮"))]
     prose = [i for i, s in enumerate(body) if re.match(r"[\w—\"“*(]", s)]
@@ -121,14 +121,14 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^`?(🎲|⚙️|⚖️)", ln.strip()))  # procedência é mostrada de propósito (também em `code`)
     leaks = sorted(set(m.group(0) for m in IDS.finditer(prose_lines)))
     add("NO_IDS", not leaks, f"expõe: {', '.join(leaks[:5])}" if leaks else "")
-    # fala e opção do menu não são o narrador (achado do Grok Bot, dante_silverhawk T000057, T000067); linha a linha porque
+    # fala e opção do menu não são o narrador; linha a linha porque
     # duas falas no mesmo bloco inverteriam os trechos pares do _narration_only
     narrator = "\n".join(_narration_only(ln) for ln in text.splitlines() if not re.match(r"\s*\d\.\s", ln))
     agency = [m.group(0) for p in rules["agency_patterns"]["patterns"] for m in re.finditer(p, narrator, re.I)]
     add("AGENCY", not agency, f"decide/sente pelo PC: {', '.join(agency[:3])}" if agency else "")
     lang = (c.meta.get("config") or {}).get("language")
     register = (rules.get("language_register") or {}).get(lang) if lang else None
-    if register:  # a deriva de língua (achado do Grok Bot, dante T000176–T000179: pt-BR virando português de Portugal)
+    if register:  # a deriva de língua
         drift = [m.group(0) for p in register.get("drift") or [] for m in re.finditer(p, text, re.I)]
         add("LANGUAGE", not drift, f"fora do {lang}: {', '.join(drift[:4])} — {register.get('note')}" if drift else "")
     paras = _prose(text)
@@ -197,7 +197,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     if pname and patron.get("presence") in (closing.get("presences") or []):
         tail = int(closing.get("paragraphs", 2))
         closes = lambda t: any(re.search(rf"\b{re.escape(pname)}\b", p) for p in _prose(t.get("narrative") or "")[-tail:])  # noqa: E731
-        if closes(turn):  # presença calada não conta: só o fecho (leva 45; klein 25 de 28 turnos, Grok 7 de 29)
+        if closes(turn):  # presença calada não conta: só o fecho (leva 45; klein 25 de 28 turnos, dante 7 de 29)
             prev = _game_turns_before(c, turn.get("turn"), int(closing["window"]) - 1)
             n = 1 + sum(map(closes, prev))
             add("PATRON_CLOSING", n < int(closing["limit"]),
@@ -222,8 +222,8 @@ def _sheet_names(ch: dict) -> set[str]:
 
 def pc_speech(text: str, player_input: str, pc_names: set[str], others: set[str]) -> tuple[int, list[str]]:
     """Falas do PC (o parágrafo de travessão com as palavras do jogador) e as que vêm logo depois de um parágrafo cuja
-    última frase abre com outro personagem, sem o nome do PC: o leitor as dá a quem agiu antes (achado do Grok Bot,
-    dante_silverhawk T000048, T000052). Medido em 2026-10-19: 10 em 109 falas do PC nas duas campanhas, todas assim.
+    última frase abre com outro personagem, sem o nome do PC: o leitor as dá a quem agiu antes.
+    Medido em 2026-10-19: 10 em 109 falas do PC nas duas campanhas, todas assim.
     ponytail: sujeito com pronome ("Ele não sabe…") passa; o nome na abertura da frase é a régua barata."""
     said = {w.lower() for w in WORD.findall(player_input)}
     near = lambda txt, names: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731
@@ -387,8 +387,8 @@ def audit(c: Campaign, turn_ids: list[str] | None = None, last: int | None = Non
 
 
 def depth(c: Campaign, last: int | None = None) -> dict:
-    """Profundidade do mundo, a régua das duas mesas a cada leva (docs/research/profundidade_gm_llm/relatorio.md,
-    recomendação 1): decisão de NPC que cita o que ele sabe e que muda o que ele quer, oráculo por turno, eventos sem o PC
+    """Profundidade do mundo, a régua das duas mesas a cada leva:
+    decisão de NPC que cita o que ele sabe e que muda o que ele quer, oráculo por turno, eventos sem o PC
     e a maior sequência de decisões paradas por NPC. Só turnos de cena (fora meta./creation.)."""
     from .apply import npc_moved
     from .knowledge import knowledge_ids

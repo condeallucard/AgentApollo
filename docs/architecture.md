@@ -1,7 +1,7 @@
 # Arquitetura — RPG persistente jogado por um agente de terminal
 
 > Fase 4 (revisão 2). Base: auditoria (`docs/system_audit.md`) e pesquisa
-> (`docs/research/rpg_architecture_research.md`).
+de arquiteturas de RPG (D&D, PF2e, GURPS, Blades, Ironsworn, Mythic).
 >
 > **Modelo:** o RPG é jogado **diretamente por um agente de IA no
 > terminal** (Codex CLI, Claude Code ou equivalente). Esse agente é o Game

@@ -1,7 +1,7 @@
 """O caminho do GM: achar a regra (`engine rules`) e o estado (`engine find`) sem ler código nem narração antiga.
 
-Medição e decisão do autor: docs/research/caminho_do_gm.md (156 regras lidas por `python3 -c json.load`, 88 leituras
-do código-fonte em 186 turnos; 26 de 34 códigos de recusa já explicados num doc que a mensagem não dizia).
+Medição e decisão do autor (2026-10-28): 156 regras lidas por `python3 -c json.load`, 88 leituras
+do código-fonte em 186 turnos; 26 de 34 códigos de recusa já explicados num doc que a mensagem não dizia.
 Agnóstico: lê os docs de regra do projeto (gm/, agents/, skills, AGENTS.md) e os do universo (policies/, rules/*.json,
 o índice de situações rules/index.json); nada aqui cita um universo ou uma campanha.
 """

@@ -140,7 +140,7 @@ NPC). Investigação: o oráculo diz se a pista **existe**, o teste diz se
 alguém a **acha**; pista de que o fio precisa nunca morre num dado.
 Mistério nasce com a verdade e o quadro, antes das pistas (§3-A do
 protocolo). Entre inventar e pular tempo, pule; entre inventar e
-perguntar, pergunte. Protocolo: `gm/dice_and_oracle.md`.
+perguntar, pergunte. Protocolo: `gm/dice.md` e `gm/oracle.md`.
 
 ## 9. Papéis (sistema de agentes)
 
@@ -255,8 +255,7 @@ Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
 ## 16. Desenvolvimento
 
 - Estrutura: `docs/architecture.md`; estado: `docs/state_format.md`;
-  engine: `engine/README.md`; auditoria: `docs/system_audit.md`;
-  pesquisa: `docs/research/`.
+  engine: `engine/README.md`; auditoria: `docs/system_audit.md`.
 - **Regras:** `universes/<u>/rules/*.json` é a fonte única dos números;
   todo bloco tem `source` (seção do SM ou `rpg_adaptation` com `note`).
   Não duplique tabela em Python.

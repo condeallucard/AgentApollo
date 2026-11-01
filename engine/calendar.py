@@ -13,7 +13,7 @@ from .errors import EngineError
 
 def span_days(cal: dict, text: str) -> tuple[str, int] | None:
     """'-4 anos', '+2 estações', '3 semanas', '-10' → (sinal, dias) pelo calendário (semana = 7 dias, como o engine train); um
-    número sem sinal nem unidade é dia absoluto → None. Achado do Grok Bot (dante_silverhawk T000011): 4 anos contados 1460."""
+    número sem sinal nem unidade é dia absoluto → None. 4 anos contados 1460."""
     t = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().strip().lower()
     m = re.fullmatch(r"([+-]?)(\d+)\s*(dias?|semanas?|estac(?:ao|oes)|anos?)?", t)
     if not m:

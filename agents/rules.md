@@ -13,7 +13,7 @@ testes, CDs, dados, combate, custos, recursos, consequências mecânicas.
    automático.
 3. **Quem resiste?** A CD se deriva da forma: ninguém → `mundo:<rank>`;
    alguém → a passiva dele (`vs:<id|categoria>`); os dois fazendo o mesmo →
-   `--disputa` (`gm/dice_and_oracle.md`, "Quem resiste?"). Nunca um número
+   `--disputa` (`gm/dice.md`, "Quem resiste?"). Nunca um número
    solto, nunca a ameaça contra quem olha.
 4. Rola pelo engine (`check`, `roll`) com `--turn`; nunca de cabeça.
    Desfecho de tentativa (perceber, achar, convencer) é `check` com a ficha

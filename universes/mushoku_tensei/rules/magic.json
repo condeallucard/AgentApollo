@@ -51,13 +51,13 @@
     "announces": true
   },
   "sustain": {
-    "source": "rpg_adaptation, decisão do autor (2026-10-20, achado do Grok Bot, dante_silverhawk T000092/T000093): o SM não diz como se mantém um efeito contínuo; a régua é a interrupção do canto (#incantation) e a concentração do 5e. O 'continuous' de ranks.json#work_scale é o tempo de erguer a obra, não a manutenção",
+    "source": "rpg_adaptation, decisão do autor (2026-10-20): o SM não diz como se mantém um efeito contínuo; a régua é a interrupção do canto (#incantation) e a concentração do 5e. O 'continuous' de ranks.json#work_scale é o tempo de erguer a obra, não a manutenção",
     "rule": "manter um efeito contínuo (muro, barreira, chama, voo) é grátis enquanto ele dura. Lançar um segundo efeito com o primeiro de pé: CON contra second_effect_dc (falha: o primeiro cai). Dano em quem mantém: damage_check, como o canto (falha: o efeito cai, sem devolver mana). Poder passivo da ficha, sempre ligado (traço ou profile.combat_style), não é efeito mantido e fica de fora",
     "second_effect_dc": 10,
     "damage_check": {"attribute": "CON", "dc": "10 + dano sofrido"}
   },
   "trace": {
-    "source": "rpg_adaptation, decisão do autor (2026-10-21, achado do Grok Bot, dante_silverhawk T000098: Mestre Ivo leu um fogo santo dois dias depois, sem regra). Base: a aura que fica no Detect Magic do D&D 3.5/PF1 (quanto mais forte, mais dura) e o Greater Detect Magic do PF1 (o último feitiço lido na aura); SM §34, LEITURA (medir o rank exato exige rank igual ou superior); Ars Magica (o resto do feitiço identifica quem lançou). Registro: docs/research/grokbot_dante_t97_t104.md",
+    "source": "rpg_adaptation, decisão do autor (2026-10-21). Base: a aura que fica no Detect Magic do D&D 3.5/PF1 (quanto mais forte, mais dura) e o Greater Detect Magic do PF1 (o último feitiço lido na aura); SM §34, LEITURA (medir o rank exato exige rank igual ou superior); Ars Magica (o resto do feitiço identifica quem lançou)",
     "rule": "todo feitiço deixa no lugar um resto de mana pelo prazo do rank efetivo do lance (by_rank_days) e some no fim, sem dado; o efeito físico (queimado, gelo, cratera) é fato do mundo e fica. Sentir o resto: Percepção contra a CD do terço do prazo que já passou (sense_dc); quem sente sabe o elemento. O rank do lance se lê sem dado por quem tem rank de magia igual ou maior em qualquer disciplina; abaixo, só 'acima de mim'. Quem já sentiu a mana de quem lançou (conhecimento gravado) reconhece a assinatura sem dado",
     "by_rank_days": {"iniciante": 0.25, "intermediario": 1, "avancado": 3, "santo": 7, "rei": 30, "imperial": 90, "deus": 360},
     "sense_dc": ["mundo:E", "mundo:C", "mundo:A"],
@@ -66,7 +66,7 @@
       "liberacao_contida": "o resto de uma liberação contida (origins.json#heritage.release_stages.contida) se lê como magia comum da disciplina que a hospeda, no rank da ficha de quem lançou: prazo, elemento e rank são os dessa disciplina, e nada denuncia a herança",
       "patrono": "o poder do patrono (bênção, milagre; fora das escolas de magia) não deixa resto de mana; o efeito físico fica, como fato do mundo"
     },
-    "sources_note": "decisão do autor (2026-10-23, com o Grok Bot; revisão do main pelo Grok, item 8: sem isso, o azul de Dante deixaria rastro 'deus' por um ano no Bosque Cinzento). Base: a decisão de 2026-10-20, a contida passa por magia comum da disciplina hospedeira (origins.json)"
+    "sources_note": "decisão do autor (2026-10-23: sem isso, um poder de rank deus deixaria rastro por um ano). Base: a decisão de 2026-10-20, a contida passa por magia comum da disciplina hospedeira (origins.json)"
   },
   "silent_casting": {
     "source": "SM §17",
@@ -76,7 +76,7 @@
   },
   "amplification_chant": {
     "source": "SM §17 — silencioso que ESCOLHE encantar",
-    "inherited": "canto de outra obra (Herança) vale pelo tipo (nome declarado, curto, pleno, ritual): o texto é estética da narração, nunca condição (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))",
+    "inherited": "canto de outra obra (Herança) vale pelo tipo (nome declarado, curto, pleno, ritual): o texto é estética da narração, nunca condição (rpg_adaptation, decisão do autor 2026-10-17)",
     "nome_declarado": {"time": "nenhum", "effect": "+10% potência"},
     "canto_curto": {"time": "ação bônus", "effect": "+50% potência OU precisão/alcance dobrados"},
     "canto_pleno": {"time": "1 rodada, interrompível", "effect": "conta como sobrecarga x3 sem pagar a mana extra"},
@@ -87,11 +87,11 @@
     "default_note": "o padrão do mundo é encantar (SM §17) e o encantamento completo do rank é o canto pleno; quem domina em silêncio e encanta SEMPRE amplifica. Silencioso é pedido do jogador (decisão do autor de 2026-10-11)"
   },
   "mixed_magic": {"source": "SM §14", "requires": "avancado nos dois elementos", "min_rank": "avancado", "check": {"attribute": "CON", "dc": 15}, "failure_mana_fraction": 0.5, "on_failure": "o feitiço não sai e custa metade da mana, como a interrupção do encantamento (SM §17; decisão do autor de 2026-10-11)", "spell_rank": "até o menor rank dos dois elementos", "examples": ["vapor (água+fogo)", "tempestade elétrica (água+vento)", "lava (terra+fogo)", "nevasca cortante", "areia vítrea"]},
-  "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro", "charged_item": "item carregado (pergaminho, tubo de mana): preparar paga a mana do feitiço e leva o tempo do canto pleno; soltar é uma ação, sem canto, uma vez; rank mínimo avançado (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))"},
+  "circles": {"source": "SM §17", "min_rank": "avancado", "note": "pergaminhos de uso único, armadilhas, rituais, base dos itens mágicos; pergaminho Santo é tesouro", "charged_item": "item carregado (pergaminho, tubo de mana): preparar paga a mana do feitiço e leva o tempo do canto pleno; soltar é uma ação, sem canto, uma vez; rank mínimo avançado (rpg_adaptation, decisão do autor 2026-10-17)"},
   "healing_table": {
     "source": "SM §15 (tabela canônica corrigida e definitiva do projeto)",
     "applies_to": ["cura", "desintoxicacao"],
-    "applies_to_note": "disciplinas que medem o efeito por esta escada, sem dano (other_healing.desintoxicacao: 'mesma escada de gravidade'); o cast mostra a escala de cura no lugar do dano (achado do Grok Bot, dante_silverhawk T000014)",
+    "applies_to_note": "disciplinas que medem o efeito por esta escada, sem dano (other_healing.desintoxicacao: 'mesma escada de gravidade'); o cast mostra a escala de cura no lugar do dano",
     "iniciante": "cortes, contusões, ferimentos superficiais",
     "intermediario": "fraturas, ferimentos profundos, hemorragias",
     "avancado": "lesões graves, órgãos danificados, recuperação acelerada plena",

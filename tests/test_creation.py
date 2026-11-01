@@ -1,4 +1,4 @@
-"""Lacunas da criação de campanha achadas pelo Grok Bot (dante_silverhawk T000001, 2026-10-18).
+"""Lacunas da criação de campanha.
 
 Decisões do autor (pop-up de 2026-10-18): 'via' com rótulo para quem contou sem ficha (C1); verdade de mistério com
 '@' do turno (C3); data narrada do feito de antes (item 7); o feito de antes visto semeia fama (item 8); teto de turno
@@ -85,9 +85,9 @@ class CreationGapsTest(SandboxCase):
         warned = lambda res: "TURN_LARGE" in [w["code"] for w in res["warnings"]]
         self.assertTrue(warned(self.play(narrative=big)))
         self.assertFalse(warned(self.play(narrative="A chuva cai.")))
-        # a fala do jogador não é texto do GM (achado do Grok Bot, dante_silverhawk T000012: fala de 900 caracteres três vezes)
+        # a fala do jogador não é texto do GM
         self.assertFalse(warned(self.play(player_input=big, narrative="A chuva cai.")))
-        # com a rolagem já no turno, dividir seria rolar de novo: o aviso só pede para enxugar (Grok Bot, dante T000014)
+        # com a rolagem já no turno, dividir seria rolar de novo: o aviso só pede para enxugar
         def advice(**turn):
             rep = Report()
             _check_turn_size(self.c, {"intent": {"type": "explore.search"}, "narrative": big, **turn}, rep)
@@ -96,8 +96,7 @@ class CreationGapsTest(SandboxCase):
         self.assertIn("as rolagens já estão neste turno", advice(oracle=[{"question": "chove?"}]))
         self.assertFalse(warned(self.creation(narrative=big)))
         self.assertTrue(warned(self.creation(narrative=big * 2)))
-        # na cena o registro de estado não conta: a montagem honesta não se corta nem se divide (decisão do autor, 2026-10-21;
-        # Grok Bot, dante T000097: 8 eventos e 19 saberes, 31 KB, numa decisão só do jogador)
+        # na cena o registro de estado não conta: a montagem honesta não se corta nem se divide (decisão do autor, 2026-10-21)
         record = [{"type": "social", "summary": f"{n}: " + "a vila conversa sobre a chuva " * 30, "actors": [PC],
                    "location": "loc_vila", "importance": 2} for n in range(25)]
         self.assertFalse(warned(self.play(narrative="A chuva cai.", events=record)))

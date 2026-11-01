@@ -46,7 +46,7 @@ def blank_turn(c: Campaign, player_input: str = "", intent_type: str = "", actor
 
 
 def option_input(c: Campaign, n: int, extra: str = "") -> str:
-    """turn new --option N: o texto exato da opção do menu em aberto (recado nº 3 do Designer; achado do Grok Bot, dante
+    """turn new --option N: o texto exato da opção do menu em aberto (recado nº 3 do Designer
     T000284: o "Opção N" era digitado à mão, e o menu do disco não chegava ao Mestre)."""
     menu = c.load("scene.json", {}).get("pending_menu") or {}
     opts = menu.get("options") or []
@@ -58,13 +58,13 @@ def option_input(c: Campaign, n: int, extra: str = "") -> str:
 
 def actions_in(player_input: str) -> int:
     """Ações numeradas na fala do jogador ("(1) … (2) …", "1. … 2) …"): a rolagem fica presa ao turno, então dividir é
-    antes de rolar (achado do Grok Bot, dante_silverhawk T000014: quatro ações, TURN_LARGE depois do oráculo e dos casts)."""
+    antes de rolar."""
     return len(set(re.findall(r"(?:^|\s)\(?(\d{1,2})[).](?=\s)", player_input or "")))
 
 
 def rollless_streak(c: Campaign) -> int:
     """Turnos de jogo narrados seguidos, até o último, sem dado nem oráculo no registro e sem ⚖️/⚙️ na narração
-    (rules/checks.json#roll_streak; achado do Grok Bot, dante T000174–T000192: 19 turnos sociais sem testar o PC)."""
+    (rules/checks.json#roll_streak)."""
     n = 0
     for rel in reversed(c.listdir("turns")):
         t = c.load(rel)
@@ -85,14 +85,14 @@ def _scene_turns(c: Campaign) -> list[dict]:
 
 def initiative_load(c: Campaign, window: int) -> list[int]:
     """Por turno de jogo, do mais novo ao mais velho: quantos dos 'window' turnos até ele tiveram decisão de NPC com
-    initiative (rules/social.json#initiative_ceiling; achado do Grok Bot, dante T000116–T000205: 8 de 10)."""
+    initiative (rules/social.json#initiative_ceiling)."""
     flags = [any(d.get("initiative") for d in t.get("npc_decisions") or []) for t in _scene_turns(c)]
     return [sum(flags[i:i + window]) for i in range(max(0, len(flags) - window + 1))]
 
 
 def stay_streak(c: Campaign) -> tuple[int, str]:
     """Turnos de jogo seguidos no lugar da cena atual, até o último (o lugar do turno é scene.location ou o do evento
-    em cena; turno sem lugar fica no anterior). Achado do Grok Bot, dante T000162–T000208: 35 turnos no solar."""
+    em cena; turno sem lugar fica no anterior)."""
     here = c.load("scene.json", {}).get("location") or ""
     n = 0
     for t in _scene_turns(c):
@@ -337,7 +337,7 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
     if not isinstance(extra, dict):
         raise EngineError("BAD_PIECE", "--extra: objeto JSON (ex.: {\"feat\": true, \"feat_rank\": \"B\"})")
     if a.public:
-        if a.public.strip().lower() in ("true", "false", "sim", "não", "nao"):  # achado do Grok Bot, dante_silverhawk T000107
+        if a.public.strip().lower() in ("true", "false", "sim", "não", "nao"):
             raise EngineError("BAD_PIECE", f"--public é o resumo público em texto (o que os de fora viram), não '{a.public}'")
         ev["public_summary"] = a.public
     if a.offscreen:
@@ -347,7 +347,7 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
     in_extra = extra.pop("importance", None)
     importance = a.importance if a.importance is not None else in_extra
     if not isinstance(importance, int) or not 1 <= importance <= 10:
-        # sem ela tudo caía no 3 e a crônica (6+) parava (decisão do autor, 2026-10-31; achado do Grok Bot, dante T000277–T000284)
+        # sem ela tudo caía no 3 e a crônica (6+) parava (decisão do autor, 2026-10-31)
         raise EngineError("EVENT_IMPORTANCE", f"event sem --importance 1–10 ({importance!r}): 1–3 cor local · 4–6 relevante "
                                               f"para um fio · 7–8 define arcos · 9–10 muda a campanha; 6+ entra na crônica "
                                               f"(gm/memory.md)")
@@ -358,7 +358,7 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
 
 
 def _label_ref(turn: dict, ref: str) -> str:
-    """'@<rótulo>' do know --label vira '@k<n>' (achado do Grok Bot, dante T000176 e T000188: o @k<n> conta todos os know do
+    """'@<rótulo>' do know --label vira '@k<n>' (o @k<n> conta todos os know do
     turno, e o índice errado derrubava o lote)."""
     if not ref.startswith("@") or re.fullmatch(r"@[kf]?\d+", ref):
         return ref
@@ -416,7 +416,7 @@ def _fact(c: Campaign, turn: dict, a) -> tuple:
 def _rumor(c: Campaign, turn: dict, a) -> tuple:
     r = {"statement": a.statement, "origin": a.origin, "about": _ids(a.about), "accurate": a.accurate}
     r.update({k: v for k, v in (("about_event", a.event), ("as", getattr(a, "as"))) if v})
-    if a.since:  # rumor antigo: dia absoluto ou tempo atrás, -40 / -4 anos (achado do Grok Bot, dante_silverhawk T000010)
+    if a.since:  # rumor antigo: dia absoluto ou tempo atrás, -40 / -4 anos
         span = cal_mod.span_days(c.universe.calendar(), a.since)
         if span and span[0] == "+":
             raise EngineError("BAD_PIECE", f"rumor --since: o rumor já corria, então é tempo atrás (-4 anos), não '{a.since}'")
@@ -427,7 +427,7 @@ def _rumor(c: Campaign, turn: dict, a) -> tuple:
 
 def _plain_day(c: Campaign, text: str) -> int:
     """Número sem sinal: até o tamanho da estação é o dia da estação corrente (o '14' do GM); acima, dia absoluto. O GM
-    errava a conta do absoluto (achado do Grok Bot, dante T000116 e T000140: 162000 + dia, um dia de atraso)."""
+    errava a conta do absoluto."""
     cal, n = c.universe.calendar(), int(text)
     return cal_mod.absolute_day(cal, c.clock["year"], c.clock["season"], n) if 1 <= n <= int(cal["days_per_season"]) else n
 
@@ -447,7 +447,7 @@ def _world_op(turn: dict, rel: str, path: str, value: dict) -> tuple:
 
 
 def _schedule(c: Campaign, turn: dict, a) -> tuple:
-    """Agendado com id do engine (o GM inventava o SCH; achado do Grok Bot, dante_silverhawk T000008): dia absoluto ou tempo
+    """Agendado com id do engine (o GM inventava o SCH): dia absoluto ou tempo
     adiante (+3, +2 estações)."""
     span = cal_mod.span_days(c.universe.calendar(), a.day)
     if span and span[0] == "-":
@@ -459,7 +459,7 @@ def _schedule(c: Campaign, turn: dict, a) -> tuple:
     ev = {"type": a.type or "world"}
     ev.update({k: v for k, v in (("location", a.location), ("actors", _ids(a.actors)), ("importance", a.importance)) if v})
     day = c.today() + span[1] if span else _plain_day(c, a.day)
-    if day < c.today():  # no passado o agendado vencia no mesmo apply (achado do Grok Bot, dante T000116)
+    if day < c.today():  # no passado o agendado vencia no mesmo apply
         raise EngineError("BAD_PIECE", f"schedule {a.day}: {_when(c.universe.calendar(), c.today(), {'day': day})} já passou; "
                                        f"hoje é o dia {c.clock['day']} (+N = N dias adiante, '+1 estação')")
     s = {"id": f"SCH{max(map(int, taken), default=0) + 1:04d}", "day": day,
@@ -490,7 +490,7 @@ def _route(c: Campaign, a: str, b: str) -> dict | None:
 
 
 def training_ops(c: Campaign, spec: str, days: int, per_day: int | None = None) -> list[dict]:
-    """Treino fora de cena nos dias que passam (decisão do autor, 2026-10-25; achado do Grok Bot, dante T000167: Otto e Mila
+    """Treino fora de cena nos dias que passam (decisão do autor, 2026-10-25
     treinavam na estrada e o relógio só somava hora de cena): 'quem:arte,…' ganha horas/dia × dias inteiros em
     training.<arte>.hours, que viram semana do relógio (TRAINING_WEEK_DUE). Teto em progression.json#training_clock."""
     cap = int(c.universe.rules("progression")["training_clock"]["offscreen_hours_per_day"])
@@ -513,7 +513,7 @@ def training_ops(c: Campaign, spec: str, days: int, per_day: int | None = None) 
 
 
 def _travel(c: Campaign, turn: dict, a) -> tuple:
-    """O grupo do PC viaja (decisão do autor, 2026-10-24; achado do Grok Bot, dante T000123–T000129: 4 dias custaram 5 turnos,
+    """O grupo do PC viaja (decisão do autor, 2026-10-24
     7 fichas movidas à mão e um oráculo para a distância, que não ficava gravada). Move o grupo, avança o relógio pelos dias
     da rota no ritmo do PC (rules/travel.json#pc_travel_dial) e grava a rota nova; a cena é montagem (travel.json#conduct)."""
     pc = c.meta["player_character"]
@@ -568,7 +568,7 @@ def _menu(c: Campaign, turn: dict, a) -> tuple:
 
 def _set(c: Campaign, turn: dict, a) -> tuple:
     head = re.split(r"[.\[]", a.field, maxsplit=1)[0]
-    if head == "location":  # o turno não tem lugar: o campo ficava gravado sem mover ninguém (achado do Grok Bot, dante T000210)
+    if head == "location":  # o turno não tem lugar: o campo ficava gravado sem mover ninguém
         raise EngineError("BAD_PIECE", "o turno não tem lugar: a ficha anda com op set <id> location <loc> (o PC e o grupo que "
                                        "viajam: travel <loc>); o lugar da cena é set scene.location")
     if head in ENGINE_FIELDS:
@@ -589,8 +589,8 @@ REF_PREFIX = {"events": "", "facts": "f", "knowledge_changes": "k"}  # @n, @f<n>
 
 
 def _drop(c: Campaign, turn: dict, a) -> tuple:
-    """Tira o pedaço n de uma lista do turno; o montador só acrescentava e o GM corrigia o JSON à mão (achado do Grok Bot,
-    dante_silverhawk T000107). Quem cita o pedaço tirado recusa; quem cita um seguinte é renumerado."""
+    """Tira o pedaço n de uma lista do turno; o montador só acrescentava e o GM corrigia o JSON à mão.
+    Quem cita o pedaço tirado recusa; quem cita um seguinte é renumerado."""
     m = re.fullmatch(r"(\w+)\[(\d+)\]", a.item)
     field, i = (m.group(1), int(m.group(2))) if m else (None, 0)
     items = turn.get(field) if field and field not in ENGINE_FIELDS else None
@@ -738,7 +738,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             rep.warnings = warnings
             raise ValidationFailed(rep)
     c.write_now(rel, turn)
-    if turn.get("narrative"):  # a auditoria da narração antes do selo, que depois do apply não se corrige (achado do Grok Bot, dante T000107)
+    if turn.get("narrative"):  # a auditoria da narração antes do selo, que depois do apply não se corrige
         from .narration import audit_turn, with_menu
 
         probe = dict(turn, narrative=with_menu(turn) or turn["narrative"])
@@ -751,7 +751,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     events = [f"@{o['index']}" for o in origin if o["field"] == "events"]
     words = lambda s: " ".join(str(s or "").split()[:6])  # noqa: E731
     refs = [f"@{i} {e.get('type')} «{words(e.get('summary'))}»" for i, e in enumerate(turn.get("events") or [])]
-    # os @k e @f contam do 0 como o @n, e o agendado diz o dia por extenso (achados do Grok Bot, dante T000132 e T000140)
+    # os @k e @f contam do 0 como o @n, e o agendado diz o dia por extenso
     refs += [f"@k{i}{' @' + k['label'] if k.get('label') else ''} {k.get('holder')} «{words((k.get('item') or {}).get('belief')) or 'retira ' + str(k.get('retract'))}»"
              for i, k in enumerate(turn.get("knowledge_changes") or [])]
     refs += [f"@f{i} «{words(f.get('statement'))}»" for i, f in enumerate(turn.get("facts") or [])]
@@ -807,8 +807,7 @@ def discard_turn(c: Campaign, ref: str) -> str:
 
 def reset_turn(c: Campaign, ref: str) -> str:
     """Volta o turno proposto ao começo (mesmo id, relógio e revisão) para refazer o lote: o turn add soma, nunca troca
-    (achado do Grok Bot, dante T000159: o lote corrigido somou ao primeiro, que só tinha dado aviso, e o turno saiu com 2
-    eventos e 2 decisões do Hugo). O que o engine gravou (rolagens, feitiços, oráculo) fica: o dado não rola de novo."""
+    (o lote corrigido somava ao primeiro, e o turno saía em dobro). O que o engine gravou (rolagens, feitiços, oráculo) fica: o dado não rola de novo."""
     rel = turn_rel(c, ref)
     data = c.load_copy(rel)
     if data.get("status") != "proposed":

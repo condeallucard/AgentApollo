@@ -18,10 +18,10 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
      por `--tecnica`, quando a condição dela vale; ou `--attr` cru)
    - **quem resiste?** a CD se deriva, não se escolhe: ninguém → `--dc mundo:<rank>`; alguém → `--dc vs:<id|categoria>`
      (a passiva dele; extra = linha do SM §35; grupo = a maior); os dois fazendo o mesmo → `--disputa <caso> --vs <id>`.
-     A ameaça nunca mede quem olha (`DC_WRONG_FORM`; `gm/dice_and_oracle.md`, "Quem resiste?")
+     A ameaça nunca mede quem olha (`DC_WRONG_FORM`; `gm/dice.md`, "Quem resiste?")
    - régua 📏 do `turn new`: a prosa narra no piso dela (casual pelo atributo efetivo, a sério pelo rank da arte)
    - 📐 do `check`/`attack`: o sucesso entrega a faixa da folga (raspando, limpo, com sobra, escala), nem mais nem
-     menos; feito casual (sem dado) narra pelas imagens ✨ da ficha (`gm/dice_and_oracle.md`)
+     menos; feito casual (sem dado) narra pelas imagens ✨ da ficha (`gm/dice.md`)
    - treino de semanas: `python3 -m engine train <c> --actor <id> --art <espada|disciplina> --weeks N --turn T… [--tutor <id>]`;
      o marco pendente vira o que o jogador escolher (+1 atributo, `reason: treino:<arte>`, ou técnica com
      `source: "treino:<arte>"`) e `inc training.<arte>.clock.pendentes -1` no mesmo turno
@@ -35,7 +35,7 @@ Protocolo completo: `gm/turn.md`. Resumo operacional:
    - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); o jogador pediu 3–5
      ações: **turno composto** (`gm_conduct.md` §7)
    - lacuna factual (fato do mundo, nunca "fulano consegue?"): `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
-     investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/dice_and_oracle.md`);
+     investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/oracle.md`);
      mistério = fio com verdade e quadro, oráculo com `--thread --serves R<n>|Q<n>`, `intent.thread` na cena;
      2 cenas mortas → a próxima entrega a revelação por outro caminho, com custo (§3-A)
    - NPCs que perceberam: pedaço `npc` com `--uses` (skill `rpg-npc-act`)

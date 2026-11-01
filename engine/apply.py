@@ -72,7 +72,7 @@ def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         raise
 
 
-# achado do Grok Bot (dante T000027, T000038): o apply gravava turno vazio; no histórico, só esses 2 de 242 não têm nada disto
+
 CONTENT = ("rolls", "casts", "oracle", "npc_decisions", "state_changes", "knowledge_changes", "facts", "rumors", "events",
            "config", "scene", "menu", "resolution", "narrative", "event_amend")
 
@@ -116,14 +116,14 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         rep.error("TURN_EMPTY", "turno sem nenhum pedaço, resolução nem narração: quase sempre o lote do `turn add` foi recusado "
                                 "(confira a saída dele); monte de novo ou descarte (`turn discard`)")
     # a resposta ao jogador vive no turno: sem ela a auditoria (🎲, menu, agência) não roda, e o turno de lote recusado passava só
-    # com o oráculo (decisão do autor, 2026-10-24; achado do Grok Bot, dante T000115/T000132/T000145: 36 turnos sem narração);
+    # com o oráculo (decisão do autor, 2026-10-24);
     # vale também no turno em branco, para o `turn add` tratá-lo como pendente e não recusar o primeiro lote sem narração
     if relevant and str(turn.get("player_input") or "").strip() and not turn.get("narrative") \
             and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
         rep.error("NARRATIVE_MISSING", "turno de jogo sem a narração que o jogador lê: set narrative --from <arquivo> (o texto inteiro, "
                                        "com 🎲/⚙️ e o menu) antes do apply; se o lote do `turn add` foi recusado, monte de novo")
     # o dado nunca sai da imaginação e o jogador o vê no ponto da história: rolagem sem a linha não sela (decisão do autor,
-    # 2026-10-25; achado do Grok Bot, dante T000177: 3 oráculos sem 🔮; medido klein 11 de 179 turnos, dante 5 de 88)
+    # 2026-10-25; medido klein 11 de 179 turnos, dante 5 de 88)
     if relevant and turn.get("narrative") and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
         unseen = unseen_rolls(turn)
         if unseen:
@@ -167,7 +167,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
     _amend_events(c, turn, rep)
-    k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n> (achado do Grok Bot, dante T000029)
+    k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n>
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
     _check_ties(c, turn, rep, original_docs)
@@ -181,7 +181,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_arrivals(c, turn, rep)
     relabeled = _apply_scene(c, turn, relevant, rep)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
-    if end_abs > start_abs and relevant and stale:  # a retomada lê a cena (achado do Grok Bot, dante T000120: 'noite do dia 13' por dias)
+    if end_abs > start_abs and relevant and stale:  # a retomada lê a cena
         rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
                                 f"(o recap e a retomada partem dela)")
     tick = None
@@ -242,14 +242,14 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     post = validate_campaign(c)  # o aviso que já existia antes do turno não se repete aqui: fica no validate do início e do fim da sessão
     born = {rel for rel, before in original_docs.items() if before is None and rel.startswith("entities/characters/")}
     for w in [w for w in post.warnings if w["code"] == "AC_UNSOURCED" and w.get("where") in born]:
-        # ficha nova nasce no teto derivado: a copiada de molde trazia a CA dele (achado do Grok Bot, dante_silverhawk T000021)
+        # ficha nova nasce no teto derivado: a copiada de molde trazia a CA dele
         post.error("AC_DERIVED", f"ficha nova: {w['message']}", w["where"])
     fresh = rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing]
     if not post.ok:
         c.discard()
         post.errors.insert(0, {"code": "POST_STATE_INVALID", "message": "o estado resultante seria inválido; nada foi gravado", "where": rel})
         post.errors += rep.errors
-        post.warnings = fresh  # o aviso de pé não se repete em cada recusa (achado do Grok Bot, dante: 10 linhas por turn add recusado)
+        post.warnings = fresh  # o aviso de pé não se repete em cada recusa
         raise _fail(post)
     if not rep.ok:  # só a narração faltava
         c.discard()
@@ -264,19 +264,19 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
 def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
     """Teto do que o DM escreve num turno (universe.json#turn_size_cap): turno grande demais faz o DM se perder em sessão
-    longa (achado do Grok Bot, dante_silverhawk T000001 com 106 KB; decisão do autor, 2026-10-18)."""
+    longa (decisão do autor, 2026-10-18)."""
     cap = c.universe.manifest.get("turn_size_cap")
     if not cap:
         return
     creation = ((turn.get("intent") or {}).get("type") or "").startswith("creation.")
     limit = int(cap["creation" if creation else "default"])
-    # a fala do jogador não é texto do GM (achado do Grok Bot, dante_silverhawk T000012); na cena, o registro de estado também
-    # não conta: integridade antes de tamanho (decisão do autor, 2026-10-21; Grok Bot, dante T000097, montagem honesta de 31 KB)
+    # a fala do jogador não é texto do GM; na cena, o registro de estado também
+    # não conta: integridade antes de tamanho (decisão do autor, 2026-10-21)
     skip = {"player_input", *ENGINE_FIELDS, *(() if creation else TURN_RECORD)}
     size = len(json.dumps({k: v for k, v in turn.items() if k not in skip and not k.startswith("_")},
                           ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
     if size > limit:
-        rolled = any(turn.get(k) for k in ("rolls", "casts", "oracle"))  # dividir agora seria rolar de novo (Grok Bot, dante T000014)
+        rolled = any(turn.get(k) for k in ("rolls", "casts", "oracle"))  # dividir agora seria rolar de novo
         rep.warn("TURN_LARGE", f"turno com {size / 1000:.0f} KB (teto {limit / 1000:.0f} KB" + (
             " por etapa da criação): divida a criação em etapas (gm/character_creation.md §5)" if creation else
             (", sem o registro de estado): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
@@ -582,7 +582,7 @@ def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) ->
         task = R.guild_rank_as_rank(u, q["rank"])
         diff = {a: u.rank_index(r) - u.rank_index(task) for a, r in arts.items()}
         auto = [a for a, d in diff.items() if d >= gap]
-        how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice_and_oracle.md, "Quando NÃO rolar")
+        how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice.md, "Quando NÃO rolar")
         if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)) or _rolled_elsewhere(c, turn, pc, how):
             continue
         said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha "
@@ -595,7 +595,7 @@ def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) ->
 
 
 def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how) -> bool:
-    """A quest decidida com dado fora do turno que a fecha (achado do Grok Bot, dante_silverhawk T000099): 'aliados' = quem
+    """A quest decidida com dado fora do turno que a fecha: 'aliados' = quem
     fecha rolou neste turno; 'dado:T…' = turnos aplicados em que o PC rolou."""
     by = lambda t, who: any(r.get("actor") == who for r in t.get("rolls") or []) or any(r.get("caster") == who for r in t.get("casts") or [])  # noqa: E731
     if how == "aliados":
@@ -714,7 +714,7 @@ def _apply_config(c: Campaign, turn: dict, rep: Report) -> None:
 
 def _merge_patch(base, patch):
     """JSON Merge Patch (RFC 7396): objeto mescla, null apaga, o resto troca. Antes era raso, e o `set config` de um
-    campo do background trocava o background inteiro (achado do Grok Bot, dante_silverhawk T000028)."""
+    campo do background trocava o background inteiro."""
     if not isinstance(patch, dict):
         return copy.deepcopy(patch)
     out = dict(base) if isinstance(base, dict) else {}
@@ -797,7 +797,7 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             old = {s.get("id") for s in (before or {}).get("scheduled") or [] if isinstance(s, dict)}
             past = [f"{s.get('id')} (day {s.get('day')})" for s in (after or {}).get("scheduled") or [] if isinstance(s, dict)
                     and s.get("id") not in old and isinstance(s.get("day"), int) and s["day"] < c.today()]
-            if past:  # o day é absoluto: o 14 escrito à mão venceu no tick seguinte (achado do Grok Bot, dante T000116, SCH0018)
+            if past:  # o day é absoluto: o 14 escrito à mão venceu no tick seguinte
                 rep.error("SCHEDULED_PAST", f"{rel}: {', '.join(past)} antes de hoje ({c.today()}): o day é o dia absoluto; "
                                             f"turn add schedule +N|<data> converte")
             for s in (after or {}).get("scheduled") or []:
@@ -806,7 +806,7 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     rep.error("CONTEST_SCHEDULE", f"{rel}: {s.get('id')}: {problem}")
                 elif isinstance(s, dict) and s.get("contest") and not s.get("stake") and s.get("id") not in old:
                     word = _pc_promises_with(c, (s.get("event") or {}).get("actors"))
-                    if word:  # decisão do autor, 2026-10-23 (com o Grok Bot): o GM julga se a disputa toca a palavra do PC
+                    if word:  # decisão do autor, 2026-10-23: o GM julga se a disputa toca a palavra do PC
                         rep.warn("CONTEST_PC_WORD", f"{rel}: {s.get('id')}: o PC tem palavra empenhada com um dos lados "
                                                     f"({'; '.join(word)}): se a disputa a toca, ela não se rola sem ele "
                                                     f"(schedule … --stake \"<o que ele tem em jogo>\"; rules/social.json#npc_contest)")
@@ -849,7 +849,7 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                         rep.error("TITLE_UNGRANTED", f"{rel}: título '{label}' sem reason 'concedido:<quem concede>' ou "
                                                      f"'conquista:<domínio|local>' existente — título se recebe, não se proclama (SM §29)")
             # Herança: o estágio destravado só sobe por marco do nível pedido (SM XI-5); /retcon aprovado corrige sem marco
-            # (achado do Grok Bot, dante_silverhawk T000110: a reclassificação aprovada levou um marco que não houve)
+            #
             if before is not None and not intent_type.startswith("creation.") and not by_retcon:
                 _check_release_unlock(c, rep, rel, b, after, reasons)
             # relógio de treino só anda pelo dado, e o marco gasto sai dos pendentes (rules/progression.json#training_clock)
@@ -938,7 +938,7 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
             if not tiers & set(need):
                 rep.error("RELEASE_UNLOCK", f"{rel}: {p.get('name')} {prev} → {new} exige reason 'marco:<{'|'.join(need)}>:<feito>' "
                                             f"({stages[new].get('unlock')}; SM XI-5, §36)")
-    # traço travado até um marco (traits[].locked_until, achado do Grok Bot dante_silverhawk T000005): a trava sai pelo marco
+    # traço travado até um marco (traits[].locked_until): a trava sai pelo marco
     order = [k for k, v in c.universe.rules("progression")["milestones"].items() if isinstance(v, list)]
     now = {t.get("id"): t for t in (after.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
     for t in (before.get("abilities") or {}).get("traits", []) or []:
@@ -1031,7 +1031,7 @@ def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dic
             rep.error("HERITAGE_FAME", f"casts[{i}]: liberação {rec.get('release')} vista por testemunhas sem mudança em world/fame.json "
                                        f"— testemunhas = fama de anomalia (SM XI-5, §28)")
     # o feito de antes da campanha (evento com 'happened', na criação) que destravou o estágio também foi visto: semeia a
-    # fama como em jogo (decisão do autor, 2026-10-18; achado do Grok Bot, dante_silverhawk item 8)
+    # fama como em jogo (decisão do autor, 2026-10-18)
     pc = c.meta.get("player_character")
     rel = c.character_path(pc or "")
     seen = any(e.get("happened") and set(e.get("witnesses") or []) - {pc} for e in turn.get("events", []) or [])
@@ -1178,13 +1178,13 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
     data = c.load_copy(rel, {"session": turn["session"], "events": []})
     private = [(kc.get("holder"), _words(kc["item"].get("belief") or "")) for kc in turn.get("knowledge_changes") or []
                if isinstance(kc.get("item"), dict) and (kc["item"].get("source") == "deduced" or kc["item"].get("secret"))]
-    # nome diz quem, não o que se deduziu: fora da conta (achado do Grok Bot, dante_silverhawk T000019)
+    # nome diz quem, não o que se deduziu: fora da conta
     names = {w for ch in c.characters().values() for n in [(ch.get("profile") or {}).get("name") or "",
                                                            *((ch.get("profile") or {}).get("aliases") or [])]
              for w in _words(n)} if private else set()
     private = [(h, w - names) for h, w in private]
-    # vaza quem narra o pensamento ("Thomas deduz que…"), não quem repete o que se viu ou se disse (achado do Grok Bot,
-    # dante_silverhawk T000051–T000052); universo sem a lista fica só na sobreposição de palavras
+    # vaza quem narra o pensamento ("Thomas deduz que…"), não quem repete o que se viu ou se disse;
+    # universo sem a lista fica só na sobreposição de palavras
     verbs = c.universe.rules("narration").get("summary_mind_verbs", {}).get("verbs") if private else None
     mind = re.compile(r"\b(?:" + "|".join(map(re.escape, verbs)) + r")\b", re.I) if verbs else None
     for i, raw in enumerate(events):
@@ -1196,7 +1196,7 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
         patron = (c.meta.get("config") or {}).get("patron")
         if ev.get("blessing") and isinstance(patron, dict) and patron.get("id") not in (ev.get("actors") or []):
-            # testemunha não dá bênção e o PATRON_STINGY não a contaria (achado do Grok Bot, dante_silverhawk T000102)
+            # testemunha não dá bênção e o PATRON_STINGY não a contaria
             rep.error("BLESSING_ACTOR", f"evento {i}: bênção sem o patrono em actors: --actors {patron.get('id')} "
                                         f"(rules/origins.json#patron.unasked_offer)")
         if ev.get("happened") is not None and not (isinstance(ev["happened"], str) and ev["happened"].strip()
@@ -1221,7 +1221,7 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
             present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
             if ev.get("type") == "retcon":
                 # o summary do retcon é da mesa ("Retcon do T…"): vira saber só a linha do mundo, de quem o lote não regrava
-                # (achado do Grok Bot, dante T000105: K0928 duplicava o K0948; klein: 15 K vivos com "Retcon do…"/"Correção do…")
+                # (klein: 15 K vivos com "Retcon do…"/"Correção do…")
                 again = {k.get("holder") for k in turn.get("knowledge_changes") or [] if not k.get("retract")}
                 present = [w for w in present if w not in again]
                 if present and not ev.get("public_summary"):
@@ -1256,8 +1256,8 @@ def _apply_events(c: Campaign, turn: dict, rep: Report, end_abs: int, clock: dic
 
 
 def _fulfill_scheduled(c: Campaign, turn: dict, rep: Report, event_ids: list[str]) -> None:
-    """``fulfills: SCH…`` no evento ou na decisão de NPC fecha o agendado pendente ou vencido que a cena jogou (achado do
-    Grok Bot, dante_silverhawk T000033–T000034; decisão do autor, 2026-10-19)."""
+    """``fulfills: SCH…`` no evento ou na decisão de NPC fecha o agendado pendente ou vencido que a cena jogou (decisão do
+    autor, 2026-10-19)."""
     marks = [(f"evento {i}", e.get("fulfills"), event_ids[i] if i < len(event_ids) else None)
              for i, e in enumerate(turn.get("events") or [])]
     marks += [(f"npc_decisions[{i}]", d.get("fulfills"), d.get("npc")) for i, d in enumerate(turn.get("npc_decisions") or [])]
@@ -1326,7 +1326,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         known = knowledge_ids(c, npc)
         for kid in uses:
             if kid not in known:
-                # medido: o K era de outro ou era o id que o próprio turno ia dar (docs/research/turn_builder.md §1)
+                # medido: o K era de outro ou era o id que o próprio turno ia dar
                 held = [h for h in who_knows(c, kid) if h["item"].get("id") == kid]
                 ev = next((h["item"].get("event") for h in held if h["item"].get("event")), None)
                 own = next((k["id"] for k in knowledge_of(c, npc) if ev and k.get("event") == ev), None)
@@ -1343,7 +1343,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
         if d.get("initiative") and present and npc not in present:
             _check_offstage_initiative(c, turn, rep, where, d, event_ids)
-        # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; Grok 0 de 76); só de quem o 🫂 do turn new
+        # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; dante 0 de 76); só de quem o 🫂 do turn new
         # mostrou, a cena de antes do turno: quem entra agora o GM vê no turn add (achado da simulação, relacoes_sim.py)
         if npc in seen and not uses:
             if remembered_by is None:
@@ -1367,7 +1367,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             state["wants_checked"] = end_abs
         if isinstance(d.get("agent_state"), dict):
             upd = dict(d["agent_state"])
-            if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta (achado do Grok Bot, dante T000016)
+            if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta
                 old = list(state.get("reflections") or [])
                 upd["reflections"] = old + [r for r in upd["reflections"] if r not in old]
             state.update(upd)
@@ -1382,8 +1382,8 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             before = int(state.get("static_decisions") or 0)
             still = not npc_moved(turn, d)
             if still and not d.get("keeps") and before >= static_after:
-                # decisão do autor, 2026-10-23 (com o Grok Bot): aviso, não recusa; ficar parado é decisão do NPC, e a recusa
-                # convidava a inventar movimento para calar o apply (klein 75 de 79 paradas depois de 3; Grok 0)
+                # decisão do autor, 2026-10-23: aviso, não recusa; ficar parado é decisão do NPC, e a recusa
+                # convidava a inventar movimento para calar o apply (klein 75 de 79 paradas depois de 3; dante 0)
                 rep.warn("NPC_STATIC_UNEXPLAINED", f"{where}: {npc} já decidiu {before} vezes sem mudar humor, intenção nem "
                                                    f"plano: mude o que ele quer pelo que viu (--agent-state) ou diga por que ele "
                                                    f"não muda (--keeps \"<motivo>\"; o firme continua firme, sem troca cosmética)")
@@ -1576,12 +1576,12 @@ def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> tuple[li
 
 def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids: dict[int, str]) -> None:
     """truth.source '@f<n>' (facts[n] do turno) ou '@<n>' (events[n]) vira o id que o apply acabou de dar: o mistério
-    nasce no mesmo turno do fato que fixa a verdade (achado do Grok Bot, dante_silverhawk C3; checks.json#mystery)."""
+    nasce no mesmo turno do fato que fixa a verdade (checks.json#mystery)."""
     data = c.load_copy("threads.json", None)
     changed = False
     for t in (data or {}).get("threads", []) or []:
         mystery = t.get("mystery") if isinstance(t.get("mystery"), dict) else {}
-        # a revelação achada no turno também aponta o fato novo (achado do Grok Bot, dante_silverhawk T000099)
+        # a revelação achada no turno também aponta o fato novo
         slots = [(mystery.get("truth"), "source", "truth.source")] + \
                 [(r, "found", f"revelations[id={r.get('id')}].found") for r in mystery.get("revelations") or [] if isinstance(r, dict)]
         for doc, key, label in slots:
@@ -1629,7 +1629,7 @@ def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, tu
 
 def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids: list[str]) -> tuple[list[str], list[dict], list[str]]:
     """Grava os rumores do turno; devolve ids, o conhecimento regional e o relatório do que o rumor antigo (started_day no
-    passado) já alcançou (achado do Grok Bot, dante_silverhawk T000010: o rumor vago de anos atrás ficava sem registro)."""
+    passado) já alcançou."""
     ids, knowledge, report = [], [], []
     rumors = turn.get("rumors", []) or []
     if not rumors:
@@ -1712,7 +1712,7 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
                 continue
             target["status"] = "resolved"
             target["resolved_turn"] = turn["turn"]
-        for i, a in enumerate(amend):  # o texto nunca muda; a nota se acrescenta, como evento compensatório (achado do Grok Bot, M0003)
+        for i, a in enumerate(amend):  # o texto nunca muda; a nota se acrescenta, como evento compensatório
             target = next((x for x in data["items"] if isinstance(a, dict) and x.get("id") == a.get("id")), None)
             if target is None or not a.get("note"):
                 rep.error("REF", f"memory.amend[{i}]: id de memória persistente existente e note obrigatórios")
@@ -1741,9 +1741,9 @@ WORD4 = re.compile(r"[^\W\d_]{4,}")  # 4 letras: "frio"
 
 def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> None:
     """Errata no registro selado: troca um trecho que aparece uma vez, o antigo fica em ``amended`` e o turno é selado de
-    novo; o menu fica de fora (decisão do autor, 2026-10-19: a escolha vale pelo número). Achados do Grok Bot, dante T000153
-    e T000157 (a narração selada com o herdeiro e o prazo errados, que a retomada relê para o estilo) e T000159 (o lote
-    reenviado deixou uma decisão do Hugo com fato inventado)."""
+    novo; o menu fica de fora (decisão do autor, 2026-10-19: a escolha vale pelo número). Casos: a narração
+    selada com o herdeiro e o prazo errados, que a retomada relê para o estilo, e o lote reenviado que deixou uma decisão
+    com fato inventado."""
     m = TURN_AMEND.match(str(a.get("field") or ""))
     if not m or not a.get("old") or not isinstance(a.get("old"), str) or not isinstance(a.get("new"), str) or not a.get("reason"):
         rep.error("SCHEMA", f'{where}: {{"turn": "T…", "field": "narrative|npc_decisions[n].decision|events[n].summary", '
@@ -1772,8 +1772,8 @@ def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> No
         rep.error("AMEND_MENU", f"{where}: a errata não mexe no menu (decisão do autor, 2026-10-19: a escolha vale pelo número)")
         return
     holder[key] = text.replace(a["old"], a["new"], 1)
-    # o saber nascido no turno corrigido que ainda diz o que a errata tirou (achado do Grok Bot, dante T000201: o K1539 da Greta
-    # e o K1214 do Hugo seguiam "frio"). Medido na dante: 4 K velhos de verdade em 4 retcons com errata, 6 falsos num só.
+    # o saber nascido no turno corrigido que ainda diz o que a errata tirou.
+    # Medido na dante: 4 K velhos de verdade em 4 retcons com errata, 6 falsos num só.
     words = lambda s: {w.lower() for w in WORD4.findall(s or "")}  # noqa: E731
     gone = words(a["old"]) - words(holder[key])
     out = {kc.get("retract") for kc in turn.get("knowledge_changes") or []}  # o que o mesmo retcon já retira
@@ -1806,10 +1806,10 @@ def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> No
 
 def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
     """Evento aplicado só se corrige por /retcon aprovado (AGENTS.md §4): o campo recebe o valor novo e o antigo fica em
-    ``amended``, como a nota do memory.amend (achado do Grok Bot, dante T000112: o public_summary "true" do E000180 não
-    tinha caminho; o events/ é do engine). Com ``turn`` em vez de ``event``, é a errata do registro selado (_amend_turn)."""
+    ``amended``, como a nota do memory.amend (o events/ é do engine). Com ``turn`` em vez de ``event``, é a errata
+    do registro selado (_amend_turn)."""
     if "event_amend" in turn and not (isinstance(turn["event_amend"], list) and turn["event_amend"]):
-        # achado do Grok Bot, dante T000182: `set event_amend ''` selou o retcon sem a errata, que o lote anterior tinha perdido
+
         rep.error("SCHEMA", "event_amend vazio não corrige nada: uma lista de erratas (confira o lote que a montou)")
         return
     for i, a in enumerate(turn.get("event_amend") or []):
@@ -1824,7 +1824,7 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         if not isinstance(a, dict) or a.get("field") not in fields or "value" not in a or not a.get("reason"):
             rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"{'|'.join(fields)}\", \"value\": \"…\", \"reason\": \"…\"}}")
             continue
-        # quem esteve lá, pelo ledger (achado do Grok Bot, dante T000194: o E000264 seguia com Clara depois do retcon do K dela)
+        # quem esteve lá, pelo ledger
         if a["field"] in ("actors", "witnesses") and not (isinstance(a["value"], list) and all(
                 isinstance(w, str) and (w.startswith("_") or c.entity_exists(w)) for w in a["value"])):
             rep.error("SCHEMA", f"{where}: {a['field']} é a lista de ids que fica; o saber de quem sai se retira à parte (knowledge_changes com retract)")
@@ -1847,8 +1847,8 @@ def _patron_id(c: Campaign) -> str | None:
 
 def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
     """Ator e testemunha sabem o evento inteiro. No turno de um evento só, no lugar da cena e sem o PC viajar, quem não estava
-    na cena nem antes nem depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26; achado do Grok Bot, dante
-    T000190: Clara, no pátio, ganhou o segredo da sala de costura). Medido: klein 5 e dante 3 casos, quase todos reais; sem o
+    na cena nem antes nem depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26).
+    Medido: klein 5 e dante 3 casos, quase todos reais; sem o
     filtro, 63 e 31, quase todos montagem (vários eventos) ou recado de longe."""
     events, pc = turn.get("events") or [], c.meta.get("player_character")
     if len(events) != 1 or events[0].get("offscreen") or any(
@@ -1867,8 +1867,8 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 def _check_arrivals(c: Campaign, turn: dict, rep: Report) -> None:
-    """Chegada ou compromisso com prazo que vive só no saber nunca vem: o mundo traz o que tem schedule (achado do Grok Bot,
-    dante T000181: o criado de Ansgar 'chega em dias' ficou 12 turnos só em K). As palavras são da língua da campanha
+    """Chegada ou compromisso com prazo que vive só no saber nunca vem: o mundo traz o que tem schedule.
+    As palavras são da língua da campanha
     (rules/narration.json#language_register.<config.language>.arrival; medido: klein 2, dante 5, 5 certos). Sem aviso se o
     lote agenda ou se um agendado pendente divide 2+ palavras com o K (minúsculas de 5+ letras, fora as da chegada): o nome
     de lugar ou casa calava o aviso (simulação da leva 42: 'Wishiru' e 'Goldhart' no prazo do decreto)."""
@@ -1903,12 +1903,12 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
     label = scene.get("time_label") or ""
     moved = int((turn.get("time") or {}).get("advance_minutes", 0) or 0) > 0
     if "time_label" not in upd and (cal_mod.label_mismatch(cal, label, c.clock) or moved and cal_mod.outside_period(cal, label, c.clock)):
-        # o rótulo velho mentia ao recap e acendia o TIME_LABEL_CLOCK (achado do Grok Bot, dante T000179/T000187: 'pôr do sol'
+        # o rótulo velho mentia ao recap e acendia o TIME_LABEL_CLOCK ("pôr do sol"
         # do dia 24 às 11:29 do dia 25): o engine o refaz pelo relógio; o rótulo que o GM grava continua valendo. Com o relógio
-        # andando, sem a folga de 1 h (achado do Grok Bot, dante T000284: 'manhã do dia 56' às 12:15)
+        # andando, sem a folga de 1 h
         scene["time_label"] = f"{cal_mod.period_of(cal, c.clock)} do dia {c.clock['day']}"
         relabeled = True
-    # sem o GM gravar, a retomada lia a cena de 23 turnos atrás (achado do Grok Bot, dante T000261–T000284): a imagem é o último
+    # sem o GM gravar, a retomada lia a cena de 23 turnos atrás: a imagem é o último
     # parágrafo narrado (sem fala), e a lembrança, o primeiro evento
     if "last_image" not in upd and relevant and turn.get("narrative"):
         paras = _prose(turn["narrative"])
@@ -1928,7 +1928,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
     scene["updated_turn"] = turn["turn"]
     c.stage("scene.json", scene)
     # quem está na cena está no lugar dela: a ficha esquecida em outro lugar tirava o NPC do 🏠 do turn new (decisão do autor,
-    # 2026-10-26; achado do Grok Bot, dante T000192: Ivo no jantar do Solar com a ficha em Wishiru); o PC anda pelo travel
+    # 2026-10-26); o PC anda pelo travel
     patron = _patron_id(c)
     for who in scene.get("present") or []:
         ch = c.character(who) if scene.get("location") and who != patron else None
@@ -1943,7 +1943,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
 
 
 def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:
-    """Rotina de treino (decisão do autor, 2026-10-27; achado do Grok Bot, dante T000216: 28 dias do lacre verde sem treino
+    """Rotina de treino (decisão do autor, 2026-10-27
     porque ninguém lembrou de gravar): training.<arte>.routine = h/dia. Cada dia que fecha no turno soma as horas, salvo o
     dia que já teve treino gravado daquela arte (cena ou --training), marcado em training.<arte>.routine_day."""
     ops = turn.setdefault("state_changes", [])
@@ -1987,10 +1987,10 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list
       além do patrono decidiu nada e não é combate (cena cheia de NPCs reagindo já é mundo vivo).
     - Turnos de cena sem evento longe do PC (rules/social.json#npc_initiative.offstage_after_turns): esse não cala em cena
       cheia nem em combate. O primeiro calava em 50 de 60 turnos da klein, e lá houve 1 evento sem o PC em 40 turnos contra
-      7 do Grok (docs/research/profundidade_gm_llm/relatorio.md, recomendação 3)."""
+      7 na dante."""
     ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
     itype = (turn.get("intent") or {}).get("type", "") or ""
-    offstage = itype.startswith(("meta.", "creation."))  # ajuste de mesa não é cena (achado do Grok Bot, dante T000022)
+    offstage = itype.startswith(("meta.", "creation."))  # ajuste de mesa não é cena
     initiative = any(d.get("initiative") for d in turn.get("npc_decisions", []) or [])
     if initiative or itype.startswith("world."):
         ws["turns_since_npc_initiative"] = 0
@@ -2030,7 +2030,7 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict) -> list[s
     if not present or not scene or not turn.get("narrative"):
         return []
     limit, counts, out = int(cw.get("after_scenes") or 0), ws.setdefault("turns_since_theme", {}), []
-    skipped = turn.get("theme_skip") or {}  # o motivo de o tema não caber zera (decisão do autor, 2026-10-23, com o Grok Bot)
+    skipped = turn.get("theme_skip") or {}  # o motivo de o tema não caber zera (decisão do autor, 2026-10-23)
     for th in present:
         spec = cw["themes"][th]
         hit = re.search(spec["pattern"], turn["narrative"], re.I) or str(skipped.get(th) or "").strip()
@@ -2057,8 +2057,7 @@ def _offstage_line(c: Campaign, n: int, limit: int) -> str:
 
 
 def _last_unmarked_npc(c: Campaign, turn: dict, scenes: int, patron: str | None) -> tuple[str, str] | None:
-    """O NPC que decidiu sem 'initiative' nos últimos ``scenes`` turnos de cena (achado do Grok Bot, dante T000020–T000022:
-    Leon puxou o assunto e pediu, sem a marca)."""
+    """O NPC que decidiu sem 'initiative' nos últimos ``scenes`` turnos de cena."""
     num = int(turn["turn"][1:])
     for k in range(num - 1, 0, -1):
         rel = f"turns/T{k:06d}.json"
@@ -2126,7 +2125,7 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
             if not set(t.get("content_flags") or []) & beat_flags:
                 break
             scene_turns.append(t)
-        # o pulo pedido pelo jogador é escolha dele, não corte do GM (decisão do autor, 2026-10-23, com o Grok Bot)
+        # o pulo pedido pelo jogador é escolha dele, não corte do GM (decisão do autor, 2026-10-23)
         if (not earlier or not earlier[0].get("at_threshold")) and not turn.get("skip_requested"):
             rep.error("ACT_CUT_EARLY", "act_cut sem um beat parado no limiar do ato logo antes (at_threshold): cortar antes do "
                                        "limiar é evasão (content.md §1.1, M12); narre até o limiar e pare com o menu")
@@ -2141,7 +2140,7 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
-    """Pedido de avanço honrado (rules/narration.json#skip_request; achado do Grok Bot, dante T000165 e T000184: 'pode
+    """Pedido de avanço honrado (rules/narration.json#skip_request
     avançar até algo que me pare' andou 50 min, 'ir pro próximo dia' andou 4h30, cortados por iniciativa de NPC)."""
     rule = c.universe.rules("narration").get("skip_request") or {}
     if not rule or not turn.get("narrative") or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
@@ -2162,8 +2161,7 @@ def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
-    """Turno que anda 1+ dia processa todos os fluxos (gm/time_and_world.md, Time skip; decisão do autor, 2026-10-31; achado
-    do Grok Bot, dante T000239–T000242: dos 14 turnos de 1+ dia, todos sem trajetória e 12 sem finanças; klein nenhum)."""
+    """Turno que anda 1+ dia processa todos os fluxos (gm/time_and_world.md, Time skip; decisão do autor, 2026-10-31)."""
     per_day = int(c.universe.calendar()["minutes_per_day"])
     days = int((turn.get("time") or {}).get("advance_minutes", 0) or 0) // per_day
     if not days or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
@@ -2243,7 +2241,7 @@ def _said(c: Campaign, turn: dict, who: str) -> tuple[bool, bool]:
 
 def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) -> None:
     """Patrono de graça aparece sem bênção: passado o limiar (o PATRON_STINGY do validate), recusa; adiar vale uma vez e
-    não zera a contagem (decisão do autor de 2026-10-19, achado do Grok Bot, dante T000060; origins.json#patron.unasked_offer)."""
+    não zera a contagem (decisão do autor de 2026-10-19; origins.json#patron.unasked_offer)."""
     patron = (c.meta.get("config") or {}).get("patron")
     rules = c.universe.rules("origins").get("patron", {})
     if not isinstance(patron, dict) or patron.get("id") != who or \
@@ -2270,13 +2268,13 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     _check_skip_asked(c, turn, rep)
     _check_skip_flows(c, turn, rep)
-    # quem age ou vê em cena apareceu, com ou sem `set mentions` (achado do Grok Bot, dante T000113: a bênção de Aden não contou)
+    # quem age ou vê em cena apareceu, com ou sem `set mentions`
     acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])
              if c.exists(f"agent_state/{w}.json")]
-    # quem decide em cena também (achado do Grok Bot, dante T000179: Aden decidiu em 5 turnos e o PATRON_SILENT contava 9 sem ele)
+    # quem decide em cena também
     here = c.load("scene.json", {}).get("present") or []  # a cena do fim do turno (o _apply_scene já rodou)
     acted += [d.get("npc") for d in turn.get("npc_decisions") or [] if d.get("npc") in here and c.exists(f"agent_state/{d.get('npc')}.json")]
-    # o patrono calado também: o nome dele na prosa é aparição (achado do Grok Bot, leva 45: dante T000184–T000208, 4 sem
+    # o patrono calado também: o nome dele na prosa é aparição (leva 45: na dante, 4 turnos sem
     # mentions; a scene.present não pegaria nenhum, e a lista parada esconderia o patrono que some da prosa)
     patron = _patron_id(c)
     if patron and c.exists(f"agent_state/{patron}.json") and _said(c, turn, patron)[1]:

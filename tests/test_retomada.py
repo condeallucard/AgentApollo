@@ -1,5 +1,4 @@
-"""O que a retomada lê depois de um resumo do chat, e o skip que esquece fluxos (achados do Grok Bot, dante_silverhawk
-T000239–T000284, leva 50).
+"""O que a retomada lê depois de um resumo do chat, e o skip que esquece fluxos (leva 50).
 
 Regras: a cena e o recap são o que o GM lê ao voltar (gm/memory.md, camada imediata); o skip processa todos os fluxos
 (gm/time_and_world.md, Time skip); o aviso de pé não se repete a cada recusa; o agendado guarda o dia absoluto
@@ -30,7 +29,7 @@ def codes(res) -> list[str]:
 
 class SceneFallbackTest(SandboxCase):
     def test_last_image_falls_back_to_the_last_narrated_paragraph(self):
-        """Sem `set scene.last_image`, a imagem ficava a de 23 turnos atrás (dante T000261–T000284)."""
+        """Sem `set scene.last_image`, a imagem ficava a de 23 turnos atrás."""
         self.play(narrative="Bruno ri.\n\n— Lobos? — pergunta.\n\nO sol desce atrás do moinho.\n\n— Amanhã.\n\n"
                             "1. a\n2. b\n3. c\n4. d\n5. e\n6. Outra ação (descreva)",
                   menu={"options": ["a", "b", "c", "d", "e"]})
@@ -39,13 +38,13 @@ class SceneFallbackTest(SandboxCase):
         self.assertEqual(self.load("scene.json")["last_image"], "a imagem que o GM escolheu")
 
     def test_recent_falls_back_to_the_first_event(self):
-        """Sem memory.episodic nem intent.summary, a lembrança da cena parava (dante: 5 linhas de T000264–T000268)."""
+        """Sem memory.episodic nem intent.summary, a lembrança da cena parava."""
         self.play(intent={"summary": ""}, events=[{"type": "social", "summary": "Ana pergunta a Bruno pelos lobos",
                                                    "actors": [PC, "npc_bruno"], "witnesses": [], "importance": 3}])
         self.assertEqual(self.load("scene.json")["recent"][-1], "Ana pergunta a Bruno pelos lobos")
 
     def test_old_period_is_relabeled_without_slack_when_the_clock_moves(self):
-        """'manhã do dia 56' às 12:15 passava pela folga de 1 h (dante T000284)."""
+        """'manhã do dia 56' às 12:15 passava pela folga de 1 h."""
         clock = self.load("world/clock.json")
         to_noon = 12 * 60 + 15 - int(clock["minute"])
         self.play(scene={"time_label": f"manhã do dia {clock['day']}"})
@@ -57,7 +56,7 @@ class SceneFallbackTest(SandboxCase):
 
 class SituationHourTest(SandboxCase):
     def test_situation_that_opens_with_the_wrong_hour_warns(self):
-        """'Meia-noite do dia 56, no quarto' com o relógio ao meio-dia passava calado (dante T000283)."""
+        """'Meia-noite do dia 56, no quarto' com o relógio ao meio-dia passava calado."""
         day = self.load("world/clock.json")["day"]
         self.play(scene={"situation": f"Meia-noite do dia {day}, no quarto de Ana"})
         self.assertIn("scene.situation abre", " ".join(w["message"] for w in validate_campaign(self.reopen()).warnings
@@ -83,7 +82,7 @@ class SkipFlowsTest(SandboxCase):
         return self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * DAY}, **fields)
 
     def test_skip_of_days_lists_the_flows_it_did_not_touch(self):
-        """dante T000238–T000242: o salto de 2 dias sem trajetória, finanças, fama nem rumor."""
+        """O salto de 2 dias sem trajetória, finanças, fama nem rumor."""
         res = self.skip()
         msg = next(w["message"] for w in res["warnings"] if w["code"] == "SKIP_FLOWS")
         for part in ("2 dia(s)", "trajetória de npc_bruno", "finanças do PC", "fama e rumor"):
@@ -103,7 +102,7 @@ class SkipFlowsTest(SandboxCase):
 
 class ScheduledPastTest(SandboxCase):
     def test_hand_written_relative_day_is_refused(self):
-        """SCH0018 da dante: "day": 14 (relativo) venceu no tick seguinte."""
+        """Agendado escrito à mão com "day": 14 (relativo) venceu no tick seguinte."""
         self.assert_refused("SCHEDULED_PAST", state_changes=[
             op("world", "append", "agent_state/world.json", "scheduled",
                {"id": "SCH0002", "day": 14, "status": "pending", "description": "casacos prontos"})])
@@ -114,9 +113,9 @@ class ScheduledPastTest(SandboxCase):
 
 class StandingWarningsTest(SandboxCase):
     def test_refused_batch_does_not_repeat_the_standing_warnings(self):
-        """Cada `turn add` recusado repetia os 10 avisos crônicos da dante (UNUSED_TRAIT ×8, CASUAL_FEATS_MISSING, FEW_THREADS)."""
+        """Cada `turn add` recusado repetia os avisos crônicos da campanha (UNUSED_TRAIT ×8, CASUAL_FEATS_MISSING, FEW_THREADS)."""
         threads = json.loads((self.c.root / "threads.json").read_text(encoding="utf-8"))
-        threads["threads"][2]["status"] = "resolved"  # 2 fios ativos: FEW_THREADS fica de pé, como na dante
+        threads["threads"][2]["status"] = "resolved"  # 2 fios ativos: FEW_THREADS fica de pé
         (self.c.root / "threads.json").write_text(json.dumps(threads, ensure_ascii=False), encoding="utf-8")
         standing = {w["code"] for w in validate_campaign(self.reopen()).warnings}
         self.assertIn("FEW_THREADS", standing)
@@ -129,13 +128,13 @@ class StandingWarningsTest(SandboxCase):
 
 class RecapTest(SandboxCase):
     def test_open_menu_names_its_turn_and_the_last_applied(self):
-        """Depois do resumo do chat, o GM renarrou o T000284 sem gravar (dante T000282, T000284)."""
+        """Depois do resumo do chat, o GM renarrou o T000284 sem gravar."""
         res = self.play(menu={"options": ["a", "b", "c", "d", "e"]})
         text = memory.recap_text(memory.recap(self.reopen()))
         self.assertIn(f"MENU EM ABERTO do {res['turn']} · último turno aplicado {res['turn']}", text)
 
     def test_option_copies_the_exact_menu_text(self):
-        """O "Opção N" era digitado à mão (dante T000284; recado nº 3 do Designer)."""
+        """O "Opção N" era digitado à mão (recado nº 3 do Designer)."""
         self.play(menu={"options": ["a", "Dizer: — Você é bonita.", "c", "d", "e"]})
 
         def new(*extra):
@@ -168,7 +167,7 @@ class RecapTest(SandboxCase):
 
 class KnowsFilterTest(SandboxCase):
     def test_about_and_last_narrow_the_list(self):
-        """`knows` da Mila despejava 211 itens (~53 KB) sem filtro (dante T000282–T000284)."""
+        """`knows` da Mila despejava 211 itens (~53 KB) sem filtro."""
         def run(*extra) -> list[dict]:
             out = io.StringIO()
             with contextlib.redirect_stdout(out):

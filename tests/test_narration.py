@@ -40,7 +40,7 @@ class NarrationAuditTest(SandboxCase):
 
     def test_patron_closing_every_scene_is_flagged(self):
         """Leva 45 (2026-10-27, decisão do autor): o patrono 'presente' fechava a cena com tirada em 25 de 28 turnos da
-        klein (Grok, 7 de 29): presença virou fala por turno. Corpo sim, fala por gatilho; o fecho é do mundo ou do PC.
+        klein (dante, 7 de 29): presença virou fala por turno. Corpo sim, fala por gatilho; o fecho é do mundo ou do PC.
         Aviso quando ele está nos últimos parágrafos em 3 dos 5 turnos de jogo (rules/origins.json#patron.closing)."""
         meta = self.c.path("campaign.json")
         data = json.loads(meta.read_text(encoding="utf-8"))
@@ -66,13 +66,13 @@ class NarrationAuditTest(SandboxCase):
             self.assertFalse(checks["NO_EARTH"], slip)
 
     def test_mechanics_line_in_a_code_span_is_not_prose(self):
-        """Achado do Grok Bot (dante_silverhawk T000006): a mesa pôs 🎲/⚙️ entre crases e o NO_IDS acusou a procedência
+        """A mesa pôs 🎲/⚙️ entre crases e o NO_IDS acusou a procedência
         do engine (ficha, .json), que a linha mostra de propósito (policies/narration.md §6 item 2)."""
         mech = GOOD + "\n\n`🎲 d20 14 + 3 = 17`\n`⚙️ CD 15 = passiva de quem resiste: npc_bruno (rules/checks.json#forms)`"
         self.assertTrue(self.audit(narrative=mech, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["NO_IDS"])
         self.assertFalse(self.audit(narrative=GOOD + "\n\nBruno mostra `npc_bruno` no mapa.", player_input="sigo o rastro",
                                     mentions=[PC, "npc_bruno"])["NO_IDS"])
-        # a linha ⚖️ do engine scale também é procedência (achado do Grok Bot, dante_silverhawk T000088)
+        # a linha ⚖️ do engine scale também é procedência
         scale = GOOD + "\n\n⚖️ escala: npc_bruno (espada avancado, rank da ficha) vs oponente (iniciante) → narrativo (rules/ranks.json)"
         self.assertTrue(self.audit(narrative=scale, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["NO_IDS"])
 
@@ -86,7 +86,7 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(wrong["MENU"])
 
     def test_agency_reads_only_the_narrator(self):
-        """Achado do Grok Bot (dante_silverhawk T000057, T000067): «— Você pensa como um senhor» é o NPC falando, e a opção
+        """«— Você pensa como um senhor» é o NPC falando, e a opção
         do menu com a fala do PC («— O que você acha…») é escolha do jogador; sentir ou decidir pelo PC (SM §38-A) é a
         prosa do narrador, também no trecho entre falas da mesma linha."""
         said = {"player_input": "sigo o rastro até a cerca", "mentions": [PC, "npc_bruno"]}
@@ -109,7 +109,7 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(self.audit(narrative=recap, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])["NO_RECAP"])
 
     def test_pc_speech_after_another_beat_names_the_speaker(self):
-        """Achado do Grok Bot (dante_silverhawk T000048, T000052): a fala longa do PC em batidas (policies/narration.md §1)
+        """A fala longa do PC em batidas (policies/narration.md §1)
         voltava logo depois do gesto de outro, sem marca, e o leitor a dava ao NPC ("Ivo inclina a cabeça." / "— Tem
         pessoas…"). A parte que volta leva quem fala. Turno sem fala do PC não ganha a checagem."""
         said = "Primeiro, o rastro ainda está fresco na lama. Segundo, quero saber quem mancava ontem na feira."
@@ -135,14 +135,14 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(res["CONSEQUENCE"])
 
     def test_menu_is_plain_lines_not_a_code_block(self):
-        """Achado do Grok Bot (dante_silverhawk T000020–T000021): o menu saiu num bloco de código (o exemplo do
+        """O menu saiu num bloco de código (o exemplo do
         policies/narration.md §6 estava em bloco); menu é linha numerada simples."""
         self.assertTrue(self.audit(narrative=GOOD)["MENU"])
         fenced = GOOD.replace(MENU_TXT, "```\n" + MENU_TXT + "\n```")
         self.assertFalse(self.audit(narrative=fenced)["MENU"])
 
     def test_oracle_roll_must_show(self):
-        """Achado do Grok Bot (dante_silverhawk T000020): oráculo anexado, narração sem a linha 🔮, e a auditoria deu 100 %:
+        """Oráculo anexado, narração sem a linha 🔮, e a auditoria deu 100 %:
         ela só olhava `rolls`. O d100 é rolagem visível como as outras (policies/narration.md §6 item 2; no klein, 86 de 89
         oráculos aparecem)."""
         def rolls_ok(text: str, question: str) -> bool:
@@ -156,7 +156,7 @@ class NarrationAuditTest(SandboxCase):
         self.assertTrue(rolls_ok("🔮 Oráculo (provavel, 70%): Venta na vila? → d100 = 39 → SIM\n\n" + GOOD, "Venta na vila?"))
 
     def test_dice_lines_in_a_block_after_the_prose_are_flagged(self):
-        """Achado do Grok Bot (dante_silverhawk T000211): o 🎲 da persuasão e o do treino saíram juntos depois do último
+        """O 🎲 da persuasão e o do treino saíram juntos depois do último
         parágrafo (policies/narration.md §6 itens 2–3: no ponto da história). Medido: 3 em 80 turnos com dado, todos assim."""
         def at_end_ok(text):
             tid = self.propose(menu=MENU, narrative=text)
@@ -270,7 +270,7 @@ class NarrationAuditTest(SandboxCase):
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
     def test_titles_and_stage_names_are_registered(self):
-        """Achado do Grok Bot (dante_silverhawk T000001, C2): 'Viscondessa' (título de nobreza) e 'Vislumbre' (nome de
+        """'Viscondessa' (título de nobreza) e 'Vislumbre' (nome de
         estágio de um traço) caíam no NAME_UNREGISTERED. Título de nobreza é termo de tratamento
         (narration.json#honorifics); título da ficha e apelido do traço (aliases) são vocabulário da ficha."""
         self.play(intent={"type": "meta.config"}, state_changes=[
@@ -281,7 +281,7 @@ class NarrationAuditTest(SandboxCase):
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
     def test_nicknames_of_factions_people_and_court_address_are_registered(self):
-        """Achados do Grok Bot (dante_silverhawk T000004, T000006, T000008): 'Vossa Senhoria', o apelido de corte de uma casa
+        """'Vossa Senhoria', o apelido de corte de uma casa
         ('os Cervos') e o apelido de família ('Dan') caíam no NAME_UNREGISTERED. Facção e local têm 'aliases' como a ficha
         (profile.aliases) e o cânone; 'Vossa' é tratamento (narration.json#honorifics)."""
         text = "Ela sorri: sim, Vossa Senhoria. Os Cervos chegaram, Dan, com o Zorvath."
@@ -307,7 +307,7 @@ class NarrationAuditTest(SandboxCase):
 
 class DepthTest(SandboxCase):
     def test_depth_measures_what_the_two_tables_compare(self):
-        """Recomendação 1 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md): a régua das duas mesas. Citação
+        """Recomendação 1 da pesquisa: a régua das duas mesas. Citação
         válida é K do próprio NPC; mudar humor, intenção ou plano zera a sequência parada; o evento sem o PC conta, e a
         cadência sai no maior intervalo (klein T000213: seis eventos num turno só)."""
         kid = next(i["id"] for i in self.load("knowledge/npc_bruno.json")["items"] if "moleiro" in i["belief"])

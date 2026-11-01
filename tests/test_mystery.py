@@ -65,7 +65,7 @@ class MysteryTest(SandboxCase):
         self.assertIn("MYSTERY_NO_TRUTH", self.codes())
 
     def test_revelation_found_points_to_a_fact_of_the_same_turn(self):
-        """Achado do Grok Bot (dante_silverhawk T000099): '@f<n>' só virava id em truth.source; em revelations[].found ficou
+        """'@f<n>' só virava id em truth.source; em revelations[].found ficou
         gravado '@f1' literal, o validate não acusou, e o GM precisou de um meta.review para apontar o fato."""
         path = f"threads[id={TID}].mystery.revelations[id=R1].found"
         res = self.play(facts=[{"statement": "A raiz-de-lobo da horta do moleiro foi arrancada até a última"}],
@@ -162,7 +162,7 @@ class MysteryTest(SandboxCase):
         self.assertNotIn("THREAD_STALE", self.codes())
 
     def test_dead_scenes_with_every_revelation_found_ask_for_the_open_question(self):
-        """Achado do Grok Bot (dante_silverhawk T000086): quadro com as 3 revelações achadas, duas cenas mortas, e o aviso
+        """Quadro com as 3 revelações achadas, duas cenas mortas, e o aviso
         pedia 'a próxima revelação', que não existe. Sem revelação por achar, pede avanço numa pergunta aberta ou um passo
         rumo à verdade (o mundo age); quadro abaixo do máximo pode ganhar revelação nova ligada a uma pergunta."""
         self.board(revelations=[{**r, "found": f"F000{i}"} for i, r in enumerate(MYSTERY["revelations"], 1)])
@@ -173,7 +173,7 @@ class MysteryTest(SandboxCase):
         self.assertIn("pergunta aberta", stale)
 
     def test_scene_of_the_thread_is_inferred_from_who_is_in_it(self):
-        """Decisão do autor (2026-10-27; achado do Grok Bot, dante: 182 de 208 turnos sem intent.thread e o THREAD_STALE
+        """Decisão do autor (2026-10-27
         cego): sem intent.thread, o turno que põe em cena alguém só do fio (pessoa do 'about' de um fato do fio) é cena
         do fio. Quem está no related de outro fio ativo (o pai em toda cena) e o PC não ancoram."""
         facts = self.load("world/facts.json", {"facts": []})

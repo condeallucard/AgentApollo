@@ -158,7 +158,7 @@ class AtomicityTest(SandboxCase):
 
 
 class TurnSealTest(SandboxCase):
-    """Achado do Grok Bot (dante_silverhawk T000001, 2026-10-18): um segundo agente reescreveu por script um turno já
+    """Um segundo agente reescreveu por script um turno já
     aplicado e nada acusou. O apply sela o registro (hash do conteúdo); o validate e o apply idempotente conferem
     (eventos aplicados nunca são editados, AGENTS.md §4; correção só por /retcon). Decisão do autor: selo no
     registro, sem trava por campanha, selo só daqui em diante."""
@@ -184,7 +184,7 @@ class TurnSealTest(SandboxCase):
     def test_applied_turn_replaced_or_removed_is_caught(self):
         tid = self.play()["turn"]
         blank = turns_mod.blank_turn(self.c, "outra ação")
-        blank["turn"] = tid  # o caso do Grok: registro novo, proposto, por cima do aplicado
+        blank["turn"] = tid  # o caso medido: registro novo, proposto, por cima do aplicado
         self.c.write_now(f"turns/{tid}.json", blank)
         self.assertIn("TURN_TAMPERED", self.codes())
         self.c.remove_now(f"turns/{tid}.json")
@@ -245,13 +245,13 @@ class SessionTest(SandboxCase):
         self.play(state_changes=[op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 10, "reputacao": 60}})],
                   events=[dict(feat, summary="Ana mostra à vila o poço limpo")])
         self.assertEqual([b["npc"] for b in memory.session_review(self.reopen())["bonds"]], ["npc_bruno"])
-        # "fica" também é revisão (achado do Grok Bot, dante_silverhawk T000009): linha em history com change 0 e o porquê
+        # "fica" também é revisão: linha em history com change 0 e o porquê
         self.play(state_changes=[op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", {"turn": "T", "change": 0, "why": "uma noite só"})])
         rev = memory.session_review(self.reopen())
         self.assertEqual((rev["bonds"], rev["fame"]), ([], []))
 
     def test_session_review_lists_hooks_of_threads_played(self):
-        """Achado do Grok Bot (dante_silverhawk T000017): o gancho do fio da sucessão ainda dizia "esconde a tosse" depois da
+        """O gancho do fio da sucessão ainda dizia "esconde a tosse" depois da
         cura. O engine não sabe se o fato do gancho mudou; o review lista o gancho dos fios tocados na sessão, o DM relê."""
         self.c.path("memory/sessions/S0001.md").write_text(self.SUMMARY, encoding="utf-8")
         memory.session_close(self.reopen())
@@ -297,7 +297,7 @@ class SessionTest(SandboxCase):
         self.assertIn("primeiro turno da sessão 2", self.reopen().load_text("memory/episodic/S0002.md"))
 
     def test_cursor_is_per_table(self):
-        """Achado do Grok Bot (2026-10-17): o RETOMAR.md era um só, e o /fechar de uma mesa sobrescrevia o da outra.
+        """O RETOMAR.md era um só, e o /fechar de uma mesa sobrescrevia o da outra.
         Cada mesa grava o seu (campanha em campaigns/<id>/, Dev em dev/), e o cursor antigo da raiz só sai quando a
         mesa dele grava o novo (AGENTS §2, §3)."""
         legacy = self.root / "RETOMAR.md"
@@ -319,7 +319,7 @@ class SessionTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
     def test_cursor_older_than_the_last_turn_warns(self):
-        """Achado do Grok Bot (2026-10-27): o /salvar não regravava o cursor, e a klein ficou com 'abrir a S0009' e quatro
+        """O /salvar não regravava o cursor, e a klein ficou com 'abrir a S0009' e quatro
         turnos jogados depois (T000223–T000226). O retomar diz que o recap vence."""
         path = self.root / "campaigns" / CID / "RETOMAR.md"
         mine = lambda: next(x for x in memory.list_cursors() if x["campaign"] == CID)  # noqa: E731
@@ -375,7 +375,7 @@ class ConsequencesPersistTest(SandboxCase):
         self.assertIn("Otto", json.dumps(c.load("world/facts.json"), ensure_ascii=False))
         self.assertIn("Ana prometeu", memory.recap_text(memory.recap(c)))
 
-        # esclarecer sem reescrever (achado do Grok Bot, dante_silverhawk M0003): a nota se acrescenta e o recap a mostra
+        # esclarecer sem reescrever: a nota se acrescenta e o recap a mostra
         mid = promise[0]["id"]
         with self.assertRaises(ValidationFailed):
             self.play(c, memory={"episodic": "nota", "amend": [{"id": "M9999", "note": "não existe"}]})

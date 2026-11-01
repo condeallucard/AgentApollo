@@ -50,7 +50,6 @@ Cinco camadas separadas por campanha: **WORLD STATE** (`world/`,
 ## Documentos
 
 - [`docs/system_audit.md`](docs/system_audit.md) — auditoria dos `.md` originais
-- [`docs/research/rpg_architecture_research.md`](docs/research/rpg_architecture_research.md) — pesquisa (D&D, PF2e, GURPS, Blades, Ironsworn, Mythic; RePoG, Questforge, Vellum, CCGM, tabletop-dm, narutorpg…)
 - [`docs/architecture.md`](docs/architecture.md) — arquitetura
 - [`docs/state_format.md`](docs/state_format.md) — formato dos arquivos de estado
 - [`engine/README.md`](engine/README.md) — o engine e o contrato com módulos de universo

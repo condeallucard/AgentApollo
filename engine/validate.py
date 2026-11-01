@@ -81,8 +81,8 @@ def validate_campaign(c: Campaign) -> Report:
 
 
 def _validate_pointers(c: Campaign, rep: Report) -> None:
-    """Ponteiro de regra no DNA e no material do Mestre da mesa resolve (docs/research/caminho_do_gm.md §2.3: o DNA da
-    dante apontava a seção 8 do narration_review, que não existe, e nenhum teste lê arquivo de mesa)."""
+    """Ponteiro de regra no DNA e no material do Mestre da mesa resolve (um DNA apontava a seção 8 do
+    narration_review, que não existe, e nenhum teste lia arquivo de mesa)."""
     from .lookup import broken_pointers
 
     for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").glob("*.md"))]:
@@ -610,7 +610,7 @@ def thread_anchors(c: Campaign, t: dict) -> set[str]:
     """Quem e onde é só deste fio: o related e as pessoas do 'about' dos fatos do fio (a verdade, as revelações achadas e o
     fato que cita o fio em about ou tags), menos o PC e o que está no related de outro fio ativo (o pai que está em toda
     cena). Lugar só pelo related: o lugar de um fato (a estalagem onde se achou a pista) puxava toda cena dali. Infere o
-    fio do turno sem intent.thread (decisão do autor, 2026-10-27; achado do Grok Bot, dante: 182 de 208 turnos sem
+    fio do turno sem intent.thread (decisão do autor, 2026-10-27
     intent.thread e o THREAD_STALE cego; com as pessoas dos fatos, 12 cenas do Bastien e o 1º aviso no T000127)."""
     tid, m = t.get("id"), t.get("mystery") or {}
     linked = {str((m.get("truth") or {}).get("source") or "")} | {str(r.get("found") or "") for r in m.get("revelations") or []}
@@ -649,7 +649,7 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
         rep.warn("MYSTERY_BOARD", f"fio {tid}: {len(revs)} revelações; o quadro pede de {lo} a {hi}", "threads.json")
     pending = [r for r in revs if not r.get("found")]
     for r in revs:
-        if str(r.get("found") or "").startswith("@"):  # '@f<n>' é do turno; gravado assim, não aponta nada (Grok Bot, dante T000099)
+        if str(r.get("found") or "").startswith("@"):  # '@f<n>' é do turno; gravado assim, não aponta nada
             rep.warn("MYSTERY_BOARD", f"fio {tid}: revelação {r.get('id')} com found '{r['found']}' sem resolver: aponte o id "
                                       "do fato ou evento (F…/E…)", "threads.json")
     if pending and not 1 <= len(opens) <= int(rule.get("open_max", 3)):
@@ -679,7 +679,7 @@ def _validate_mystery(c: Campaign, t: dict, rep: Report) -> None:
                 not (turn.get("intent") or {}).get("thread") and turn_touches(turn, anchors):
             dead += 1
     if dead >= int(rule.get("dead_scenes", 2)):
-        # com todas achadas, não há 'próxima revelação' (achado do Grok Bot, dante_silverhawk T000086)
+        # com todas achadas, não há 'próxima revelação'
         owed = ("a próxima revelação por outro caminho" if pending else
                 "avanço numa pergunta aberta do quadro ou um passo concreto rumo à verdade" +
                 (f" (ou uma revelação nova ligada a uma pergunta aberta: o quadro tem {len(revs)} de {hi})" if len(revs) < hi else ""))
@@ -764,7 +764,7 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
                 and not any(isinstance(i, dict) and i.get("weapon") for i in inv.get("carried") or [])
                 and not any(R.trait_mechanics(c.universe, t).get("conjured_weapon") for t in (ch.get("abilities") or {}).get("traits") or []
                             if isinstance(t, dict))):
-            # a ficha nasceu sem a arma e o attack recusa (achado do Grok Bot, dante T000173: Mila, Hugo e Otto; klein 5 espadachins)
+            # a ficha nasceu sem a arma e o attack recusa (klein 5 espadachins)
             rep.warn("NPC_UNARMED", f"{who} está em cena com espada {sword['rank']} e nenhuma arma no inventário: o attack recusaria "
                                     f"(WEAPON_NOT_CARRIED); grave a que ele tem (item com \"weapon\" em inventory.carried; espada de "
                                     f"treino = improvisada com --nonlethal)", "scene.json")
@@ -775,8 +775,8 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
     if off:
         rep.warn("TIME_LABEL_CLOCK", f"a cena diz uma hora e o relógio outra ({off}): avance o relógio com 'time' no turno "
                                      f"que consumiu as horas (persistir antes de narrar); rótulo velho, o próximo apply o refaz pelo relógio", "scene.json")
-    # a situação que abre com a hora ("Meia-noite do dia 56, no quarto"); o resto do texto cita planos e véspera (achado do
-    # Grok Bot, dante T000283: nas 5 primeiras palavras, 3 acertos e 0 falsos em 346 turnos das duas mesas; no texto todo, 47)
+    # a situação que abre com a hora ("Meia-noite do dia 56, no quarto"); o resto do texto cita planos e véspera (nas 5 primeiras
+    # palavras, 3 acertos e 0 falsos em 346 turnos das duas mesas; no texto todo, 47)
     situation = scene.get("situation") if isinstance(scene.get("situation"), str) else ""
     off = cal_mod.label_mismatch(c.universe.calendar(), " ".join(situation.split()[:5]), c.clock)
     if off:
@@ -806,7 +806,7 @@ def _validate_facts_rumors(c: Campaign, rep: Report) -> None:
     ids = [f.get("id") for f in facts.get("facts", [])]
     if len(ids) != len(set(ids)):
         rep.error("SCHEMA", "fatos com id duplicado", "world/facts.json")
-    # a resposta do oráculo vale para sempre como fato (gm/dice_and_oracle.md); achado klein_caelwyn T000112: 14 sumiram
+    # a resposta do oráculo vale para sempre como fato (gm/oracle.md); achado klein_caelwyn T000112: 14 sumiram
     have = {f.get("statement") for f in facts.get("facts", [])}
     lost = sorted({t["turn"] for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
                    for o in t.get("oracle") or [] if f"{o.get('question')} → {o.get('answer')}" not in have})
@@ -853,7 +853,7 @@ def _validate_turns(c: Campaign, rep: Report) -> None:
         issue = seal_issue(c.meta, t)
         if issue:
             rep.error("TURN_TAMPERED", issue, rel)
-    # abaixo do contador, todo turno foi aplicado ou descartado: registro sumido ou proposto é sobrescrita (achado do Grok Bot)
+    # abaixo do contador, todo turno foi aplicado ou descartado: registro sumido ou proposto é sobrescrita
     counter = int(c.meta["counters"]["turn"])
     for n in range(1, counter):
         tid = f"T{n:06d}"

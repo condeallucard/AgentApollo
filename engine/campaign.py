@@ -210,8 +210,8 @@ class Campaign:
         return cal_mod.age_years(self.universe.calendar(), birth, self.today())
 
     def play_gap(self, since: str | None, now: int) -> int:
-        """Turnos de jogo depois de ``since`` (T…) até o número ``now``: meta e criação não são cena (achado do Grok Bot,
-        dante T000111–T000112: o PATRON_STINGY contava retcon e revisão)."""
+        """Turnos de jogo depois de ``since`` (T…) até o número ``now``: meta e criação não são cena (o PATRON_STINGY
+        contava retcon e revisão)."""
         start = int(str(since or "T0")[1:] or 0)
         return sum(1 for k in range(start + 1, now + 1) if not str(
             (self.load(f"turns/T{k:06d}.json", {}).get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")))

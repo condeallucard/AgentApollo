@@ -33,7 +33,7 @@ from .validate import validate_campaign
 def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) -> int:
     errors = errors or []
     warnings = warnings or []
-    for e in errors:  # 📚 o doc que explica a recusa, se a mensagem não aponta (docs/research/caminho_do_gm.md §2.4)
+    for e in errors:  # 📚 o doc que explica a recusa, se a mensagem não aponta
         try:
             see = lookup.see_for(e)
         except Exception:  # a ajuda nunca derruba a mensagem de erro
@@ -107,14 +107,14 @@ def cmd_turn_new(args) -> int:
     soul = R.soul_ruler(c.universe, (c.meta.get("config") or {}).get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"
-    if c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo (achado do Grok Bot, dante T000174)
+    if c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo
         text += "\n🎬 Estilo e correções desta mesa: memory/narration_dna.md (o recap o mostra inteiro; releia se a conversa foi resumida)"
     every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)
     streak = turns.rollless_streak(c) if every else 0
     if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)
         text += (f"\n🎲 {streak} turnos de jogo seguidos sem dado, oráculo nem ⚖️: cena com resistência ou incerteza pede check "
                  f"(--vs quem resiste); o que a ficha passa sem dado mostra a ⚖️ do scale (rules/checks.json#roll_streak)")
-    # reagir não é escolher (decisão do autor, 2026-10-27; achado do Grok Bot, dante T000001–T000208: arco do GM inflado)
+    # reagir não é escolher (decisão do autor, 2026-10-27)
     ceil = c.universe.rules("social").get("initiative_ceiling") or {}
     window, every_n = int(ceil.get("window") or 0), int((c.meta.get("config") or {}).get("npc_initiative_every_turns", 3) or 0)
     top = int(ceil.get("factor") or 0) * -(-window // every_n) if window and every_n else 0
@@ -167,14 +167,14 @@ def cmd_turn_add(args) -> int:
         except OSError as exc:
             raise EngineError("BAD_PIECE", f"{pieces[0]}: {exc}") from None
     else:
-        # um argumento só é o pedaço inteiro entre aspas (achado do Grok Bot, dante_silverhawk T000021)
+        # um argumento só é o pedaço inteiro entre aspas
         lines = [pieces[0] if len(pieces) == 1 else pieces] if pieces else sys.stdin.read().splitlines()
     try:
         res = turns.add_pieces(c, lines)
     except ValidationFailed as exc:
         return _out(args, False, None, f"❌ lote recusado; nada gravado no {turns.next_turn_id(c)}", exc.report.errors, exc.report.warnings)
     text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (", somados ao que já estava (refazer: turn reset)" if res["summed"] else "")]
-    text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo (achado do Grok Bot, dante T000107)
+    text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
     text += res["signatures"]
@@ -239,7 +239,7 @@ def cmd_scale(args) -> int:
 
 
 def _loose(c: Campaign, args) -> list[dict]:
-    """Rolagem sem --turn fica só no dice/log, fora de turno (achado do Grok Bot, dante_silverhawk T000020)."""
+    """Rolagem sem --turn fica só no dice/log, fora de turno."""
     if args.turn:
         return []
     tid = turns.next_turn_id(c)
@@ -254,7 +254,7 @@ def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     if args.vs and not args.dc and not args.disputa:
-        args.dc = f"vs:{args.vs}"  # --vs sozinho já diz quem resiste (achado do Grok Bot, dante_silverhawk T000025)
+        args.dc = f"vs:{args.vs}"  # --vs sozinho já diz quem resiste
     if args.disputa or not args.dc:
         if not (args.disputa and args.vs) or args.dc:
             raise EngineError("BAD_ARGS", "diga quem resiste: --vs <id> (= --dc vs:<id>), --dc <forma> (mundo:C, vs:<quem>…) "
@@ -298,7 +298,7 @@ def cmd_cast(args) -> int:
     if args.escala:
         u = c.universe
         heal = u.rules("magic").get("healing_table") or {}
-        heals = args.discipline in heal.get("applies_to", [])  # cura não é devastação (achado do Grok Bot, dante T000014)
+        heals = args.discipline in heal.get("applies_to", [])  # cura não é devastação
         what = [f"{t}: {d}" for t, d in (("dano/área", None if heals else (u.rules("ranks").get("impact_scale") or {}).get(args.escala)),
                                          ("obra", None if heals else ((u.rules("ranks").get("work_scale") or {}).get(args.escala) or {}).get("instant")),
                                          ("cura", heal.get(args.escala) if heals else None)) if d]
@@ -395,7 +395,7 @@ def cmd_time_advance(args) -> int:
 def cmd_knows(args) -> int:
     c = Campaign.open(args.campaign)
     items = knowledge_of(c, args.holder)
-    if args.about:  # o saber de um NPC antigo passa de 200 itens (achado do Grok Bot, dante: Mila, 211 itens, ~53 KB)
+    if args.about:  # o saber de um NPC antigo passa de 200 itens
         word = args.about.lower()
         items = [i for i in items if word in [str(a).lower() for a in i.get("about") or []] or word in str(i.get("belief") or "").lower()]
     if args.last:  # o K cresce com o tempo; o do grupo vem depois do próprio na lista

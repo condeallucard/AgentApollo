@@ -171,7 +171,7 @@ class EconomyAnchorsTest(SandboxCase):
         self.assertEqual(close("quest_e"), [])  # toda arte da ficha fica 2+ acima: a escala dispensa o nome
 
     def test_quest_decided_by_dice_in_other_turns_or_by_allies(self):
-        """Achado do Grok Bot (dante_silverhawk T000099): a quest do bosque foi decidida pelos dados do PC no T000092 e no
+        """A quest do bosque foi decidida pelos dados do PC no T000092 e no
         T000093, e o fecho foi de aliados com os dados deles; o QUEST_SCALE só olhava o turno que fecha, e o GM gravou
         "sem_resistencia", que não descreve o caso. 'dado:T…' confere os turnos; 'aliados' confere quem rolou ao fechar."""
         from engine import checks
@@ -341,14 +341,14 @@ class CreationStateTest(SandboxCase):
         codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
         self.assertIn("PATRON_STINGY", codes)
         stingy = next(w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "PATRON_STINGY")
-        self.assertIn("--extra '{\"blessing\"", stingy)  # a sintaxe do montador (achado do Grok Bot, dante T000020)
-        # achado do Grok Bot sobre a leva 45: a bênção era gatilho de fala, e o mínimo virava fala a cada 9 turnos
+        self.assertIn("--extra '{\"blessing\"", stingy)  # a sintaxe do montador
+
         how = self.u.rules("origins")["patron"]["unasked_offer"]["how"]
         self.assertIn("não é gatilho de fala", how)
         self.assertIn(how, stingy)
         self.assertNotIn("scene_importance_min", self.u.rules("origins")["patron"]["unasked_offer"])
         self.assertNotIn("PATRON_SILENT", codes)
-        # decisão do autor de 2026-10-19 (achado do Grok Bot, dante T000060), que troca a obrigação em toda cena em que ele
+        # decisão do autor de 2026-10-19, que troca a obrigação em toda cena em que ele
         # age: livre quando quiser; passado o limiar, a cena em que ele aparece, mesmo sem agir, traz uma ou o apply recusa
         self.play()  # ausente: a contagem segue, nada é devido
         self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"])
@@ -363,7 +363,7 @@ class CreationStateTest(SandboxCase):
         self.assert_refused("PATRON_STINGY", mentions=["npc_patrono"], blessing_deferred="de novo")  # sem válvula
         gift = {"type": "social", "summary": "P põe na mão de Ana o nome de quem a segue", "actors": ["npc_patrono", PC],
                 "location": "loc_vila", "importance": 6, "blessing": {"size": "pequena", "what": "informação"}}
-        # achado do Grok Bot (dante T000102): com o patrono só em witnesses a bênção passava calada e não contava
+
         self.assertIn("--actors", stingy)
         self.assert_refused("BLESSING_ACTOR", events=[{**gift, "actors": [PC], "witnesses": ["npc_patrono"]}], mentions=["npc_patrono"])
         self.play(events=[gift], mentions=["npc_patrono"])
@@ -372,7 +372,7 @@ class CreationStateTest(SandboxCase):
         self.assertIn("passageira", self.u.rules("origins")["patron"]["unasked_offer"]["rule"])
 
     def test_quiet_patron_named_in_prose_appears(self):
-        """Achado do Grok Bot sobre a leva 45 (dante T000184–T000208): 'calado ainda é presente e conta como aparição', mas
+        """'calado ainda é presente e conta como aparição', mas
         só contava com mentions, evento ou decisão, e o Aden só na prosa ficou fora 4 vezes (PATRON_SILENT falso, o mínimo
         da bênção sem cobrar). Pela scene.present não pegaria nenhuma: ele nunca está lá. O nome na prosa conta, mesmo com
         a vírgula do título; só no menu, não (SM XI-3, M4; rules/origins.json#patron.unasked_offer)."""
@@ -587,7 +587,7 @@ class ContentPolicyTest(SandboxCase):
         self.assert_refused("ACT_CUT_TWICE", time={"advance_minutes": 120}, act_cut=True, **scene)
 
     def test_player_skip_is_not_an_early_cut(self):
-        """Decisão do autor (2026-10-23, com o Grok Bot; revisão do main pelo Grok, item 8): o pulo pedido pelo jogador no
+        """Decisão do autor (2026-10-23): o pulo pedido pelo jogador no
         input do turno é escolha dele, não corte do GM, e não dispara ACT_CUT_EARLY; o corte do GM antes do limiar segue
         sendo evasão (content.md §1.1: o código existe porque mestres cortavam por pudor)."""
         self.add("npc_adulta", birth=(425, "verao", 3))

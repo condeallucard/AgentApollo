@@ -1,6 +1,6 @@
-"""Build overpower da sessão zero do Grok Bot (lacunas 22–33, decisões do autor de 2026-10-17).
+"""Build overpower da sessão zero (lacunas 22–33, decisões do autor de 2026-10-17).
 
-docs/research/grokbot_sessao0.md: escola própria na ficha com o teto do catálogo (rules/swordsmanship.json#own_school);
+Escola própria na ficha com o teto do catálogo (rules/swordsmanship.json#own_school);
 arma no inventário ou conjurada por traço (rules/combat.json#weapon_carried); aparar pela disciplina por traço
 (rules/combat.json#defense.parry_with); bônus de CA de visão não soma (rules/attributes.json#derived.ac); o patrono só
 o PC vê, e mostrá-lo é marco a pedido do jogador (rules/origins.json#patron.visibility); estágio de bênção sobe só com

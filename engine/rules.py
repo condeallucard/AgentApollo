@@ -549,13 +549,13 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
                                    f"se é o que um NPC pensa, quer ou aceita, decisão do NPC (rpg-npc-act). "
                                    f"Pergunte ao oráculo só o fato do mundo, sem o verbo de perceber ou conseguir ('há "
                                    f"criados no pátio?', não 'há criados que veem o treino?') e role a descoberta à parte "
-                                   f"(gm/dice_and_oracle.md)")
+                                   f"(gm/oracle.md)")
     who = next((w for w in toks if fold(w) in names), None)
     verb = next((w for w in toks if w in set(rules.get("choice_verbs", []))), None) if who else None
     if verb:
         return "ORACLE_IS_CHOICE", (f"'{who}' + '{verb}': é escolha de quem age, não fato do mundo — de NPC, papel NPC (rpg-npc-act), "
                                     f"pelo que ele sabe e quer; do PC, o jogador decide. Ao oráculo vai o fato: onde ele está, a "
-                                    f"rotina fora de cena, o que sabe ou viu (gm/dice_and_oracle.md, 'NPC: fato ou escolha?')")
+                                    f"rotina fora de cena, o que sabe ou viu (gm/oracle.md, 'NPC: fato ou escolha?')")
     return None
 
 

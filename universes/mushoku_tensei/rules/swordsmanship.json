@@ -1,6 +1,6 @@
 {
   "source": "SM §19, §20",
-  "own_school": {"source": "rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33)", "field": "abilities.sword = {school: \"<id que não está em schools>\", rank, mechanics: {…}}", "rule": "escola criada pelo personagem: a mecânica vem da ficha, com o vocabulário das escolas do mundo; cada número vai até o maior das escolas do catálogo e cada regra composta (counter_on_parry, contest_bonus) vem igual à de uma delas; chave fora do vocabulário ou acima do teto: SCHOOL_MECHANICS. Escola do catálogo não leva mechanics na ficha. O rank sobe pelo feito de demonstração; tutor é bônus, não porta (rules/progression.json#tutor)", "damage": "técnica não tem dano: o dano de um estilo vem da escola (damage, damage_dice_fraction) ou da Herança (heritage_strike)"},
+  "own_school": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "field": "abilities.sword = {school: \"<id que não está em schools>\", rank, mechanics: {…}}", "rule": "escola criada pelo personagem: a mecânica vem da ficha, com o vocabulário das escolas do mundo; cada número vai até o maior das escolas do catálogo e cada regra composta (counter_on_parry, contest_bonus) vem igual à de uma delas; chave fora do vocabulário ou acima do teto: SCHOOL_MECHANICS. Escola do catálogo não leva mechanics na ficha. O rank sobe pelo feito de demonstração; tutor é bônus, não porta (rules/progression.json#tutor)", "damage": "técnica não tem dano: o dano de um estilo vem da escola (damage, damage_dice_fraction) ou da Herança (heritage_strike)"},
   "schools": {
     "deus_espada": {
       "name": "Estilo Deus-Espada",
@@ -75,7 +75,7 @@
     "origins": ["tutor", "marco", "treino", "recompensa", "criada"],
     "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>. Técnica nova sem mecânica (na ficha ou no catálogo acima, pelo nome) ou sem origem é recusada (TECHNIQUE_INCOMPLETE); a que já estava na ficha é aviso",
     "from_a_work": {
-      "source": "decisão do autor, 2026-10-21 (achado do Grok Bot, dante_silverhawk T000099–T000101: o GM pôs no Corte do Adeus do Yhwach 'um golpe por luta' e 'o inimigo aprende o desenho', que o cânone não tem; o jogador recusou)",
+      "source": "decisão do autor, 2026-10-21 (o jogador recusou)",
       "rule": "técnica tirada de uma obra (poder herdado, cânone de outro universo) leva limite e contra-jogo só da obra ou desta regra, nunca inventados pelo GM; o effect diz o que a obra mostra, com a fonte. Se a obra não dá contra-jogo, a vantagem grava counter \"nenhum na obra (<fonte>)\" e vale sempre que o 'when' vale; segue sem acumular com outra vantagem e anulada pela desvantagem. Técnica sem obra (criada, de tutor, de treino) segue com contra-jogo real"
     }
   }

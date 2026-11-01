@@ -76,7 +76,7 @@ class HeritageTest(SandboxCase):
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "total")
 
     def test_approved_retcon_fixes_the_stage_without_a_fake_milestone(self):
-        """Achado do Grok Bot (dante_silverhawk T000110): o estágio corrigido por decisão do autor (o efeito declara a natureza,
+        """O estágio corrigido por decisão do autor (o efeito declara a natureza,
         release_stages.contida.effect) só passava com um 'marco:medio:…' que não houve. Como na promoção de rank, o
         /retcon aprovado (turno meta.retcon com 'retcon:<motivo>') corrige a ficha sem marco; fora dele, segue o marco."""
         fix = op("rules", "set", PCF, "abilities.heritage", stage("inicial"), reason="retcon:o efeito declara a natureza (decisão do autor)")
@@ -85,8 +85,8 @@ class HeritageTest(SandboxCase):
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "inicial")
 
     def test_locked_trait_waits_for_its_milestone(self):
-        """traits[].locked_until (achado do Grok Bot, dante_silverhawk T000005: a Usurpação, travada até o marco médio, ficava
-        num campo que o engine ignorava e acusava UNUSED_TRAIT): travado não acusa; a trava sai pelo marco do nível ou acima,
+        """traits[].locked_until (a trava num campo que o engine
+        ignorava acusava UNUSED_TRAIT): travado não acusa; a trava sai pelo marco do nível ou acima,
         como o estágio da Herança (RELEASE_UNLOCK)."""
         lock = {"id": "usurpacao", "name": "Usurpação", "kind": "supreme", "locked_until": "marco:medio"}
         self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", PCF, "abilities.traits", lock)])
@@ -102,7 +102,7 @@ class HeritageTest(SandboxCase):
         self.assert_refused("SCHEMA", intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, path, "marco:origin_work")])
 
     def test_reading_the_player_and_the_contained_stage(self):
-        """Decisões do autor de 2026-10-20 (achados do Grok Bot, dante_silverhawk T000089–T000093), só regra: o 'mapear por
+        """Decisões do autor de 2026-10-20, só regra: o 'mapear por
         efeito' é da criação, e no lance o elemento declarado vence ('Feuer Bogen' virou Qual Kreis de terra); a contida passa
         por magia comum; o redutor vale na disciplina inteira; manter efeito contínuo tem teste, e o sempre ligado fica de fora."""
         her = self.u.rules("origins")["origins"]["heritage"]
@@ -129,7 +129,7 @@ class HeritageTest(SandboxCase):
         res = magic.plan_cast(c, PC, "agua", "intermediario", release="total")
         total = res["cast"]
         self.assertEqual((total["cost"], total["effective_rank"]), (75, "avancado"))
-        # achados do Grok Bot (dante_silverhawk T000089–T000090): o ✨ diz qual poder herdado a disciplina hospeda, e o ⚙️
+
         # diz que a escala é da ficha, com o rank efetivo só no choque de potência (decisão do autor, 2026-10-20)
         self.assertIn(f"liberação total de {total['heritage_power']}", res["line"])
         self.assertIn("scale --potencia avancado", res["provenance"])
@@ -145,7 +145,7 @@ class HeritageTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "RELEASE_LOCKED")
 
     def test_release_stage_is_per_power(self):
-        """Achado do Grok Bot (dante_silverhawk, item 6): com dois poderes herdados na mesma disciplina, o estágio era o
+        """Com dois poderes herdados na mesma disciplina, o estágio era o
         do primeiro, e --release inicial valia para o que ainda está contido. O estágio é do poder (SM XI-5): com
         estágios diferentes, --power diz qual. O redutor de custo segue valendo para a disciplina (decisão do autor)."""
         sealed = dict(POWER, name="Selo Fundo", stage="contida")
@@ -169,7 +169,7 @@ class HeritageTest(SandboxCase):
         return out.getvalue()
 
     def test_signature_shows_where_the_gm_looks(self):
-        """Recado nº 2 do Designer (2026-10-31): a cena de poder é a que o Grok mais refaz (dante T018…T000277); o som saiu
+        """Recado nº 2 do Designer (2026-10-31): a cena de poder é a que mais se refaz; o som saiu
         'zumbido' contra o 'assobio e estalo' do JSON da mesa, que ninguém abre na hora do golpe. A assinatura
         (abilities.heritage[].assinatura, rules/origins.json#origins.heritage.signature) sai numa linha 🎨 no turn add, só
         pelo nome exato da ficha e de quem está em scene.present, e no cast do poder conhecido. Formato errado é schema."""
@@ -288,7 +288,7 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
 
     def test_barrier_acts_only_on_what_lands(self):
-        """Achado do Grok Bot (dante_silverhawk T000040–T000041): o attack barrava antes do dado e da reação, e a barreira
+        """O attack barrava antes do dado e da reação, e a barreira
         se mostrava num golpe que erraria ou que o PC esquivaria. Ordem do autor: escala → acerto → reação → barreira só
         no que pousa (rules/origins.json#heritage.body_and_barrier)."""
         self.trait(always_on_barrier="agua")
@@ -323,8 +323,8 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertIn(f"{PC} segue agindo: a barreira só para o que entra", res["line"])
 
     def test_three_ranks_below_does_not_reach(self):
-        """Decisão do autor (2026-10-19, achado do Grok Bot dante_silverhawk T000040–T000041: Hugo, Intermediário, contra
-        Dante, Rei): golpe 3+ ranks abaixo não chega, narrado e sem dado; 2 abaixo rola com desvantagem, e a surpresa existe
+        """Decisão do autor (2026-10-19, Intermediário contra
+        Rei): golpe 3+ ranks abaixo não chega, narrado e sem dado; 2 abaixo rola com desvantagem, e a surpresa existe
         (rules/ranks.json#scale_resolution.narrative_miss_if_rank_below_at_least)."""
         self.play(state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "santo", reason="marco:teste"),
                                  create("world", "entities/characters/npc_fera_f.json", beast("npc_fera_f", "F"))])
@@ -363,7 +363,7 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "NO_MANA")
 
     def test_chosen_curse_turns_the_barrier_off_while_sleeping(self):
-        """Achado do Grok Bot (dante_silverhawk, item 4): a maldição que o jogador escolheu desliga a barreira numa
+        """A maldição que o jogador escolheu desliga a barreira numa
         situação definida (origins.json#heritage.body_and_barrier.always_on_barrier.source_limits). O traço declara
         mechanics.barrier_off_when com condições de combat.json#conditions; com o portador nela, o golpe passa."""
         self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, "abilities.traits", [
@@ -382,7 +382,7 @@ class BodyAndBarrierTest(SandboxCase):
             self.assert_refused("SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.traits", bad)])
 
     def test_attack_never_writes_into_an_applied_turn(self):
-        """Achado do Grok Bot (2026-10-18), caminho do próprio engine: o custo da Herança entrava no registro já
+        """Caminho do próprio engine: o custo da Herança entrava no registro já
         aplicado antes de o attach_roll recusar o turno (engine/checks.py#_stage_inc; AGENTS.md §4)."""
         self.trait(heritage_strike=["agua"])
         tid = self.propose(intent={"type": "combat.attack"})
@@ -402,7 +402,7 @@ NPCF = "entities/characters/npc_varek.json"
 
 
 class AnchorAbsorbLendTest(SandboxCase):
-    """Achados do Grok Bot (2026-10-17, decisões do autor): poder herdado sem disciplina natural ancora num traço
+    """Poder herdado sem disciplina natural ancora num traço
     (rules/origins.json#heritage.anchor); a barreira absorve com o teto de um descanso leve por dia (#heritage.absorption);
     o Reencarnado empresta um fragmento a um NPC com a mana reservada (#heritage.lent_power)."""
 
@@ -445,7 +445,7 @@ class AnchorAbsorbLendTest(SandboxCase):
         self.assertIn("LENT_POWER_BACK", [w["code"] for w in res["warnings"]])
 
     def test_rest_does_not_list_the_lent_mana_as_recovery(self):
-        """Achado do Grok Bot (dante_silverhawk T000269–T000271): com 30 emprestados o teto é max − 30, e a pendência
+        """Com 30 emprestados o teto é max − 30, e a pendência
         'Recuperação … mana 70/100' voltava a cada turno (origins.json#origins.heritage.lent_power)."""
         npc = character("npc_varek", name="Varek", traits=[GIFT])
         reserve = op("rules", "set", PCF, "stats.mana.reserved", [{"to": "npc_varek", "trait": "letra_a", "amount": 30}])
@@ -457,7 +457,7 @@ class AnchorAbsorbLendTest(SandboxCase):
         self.assertIn("mana 60/70", rec(turns_mod.advance_time(self.reopen(), 1440))[0])
 
     def test_table_rule_opens_the_heritage_names_to_who_carries_the_gift(self):
-        """Achado do Grok Bot (dante_silverhawk T000110): a regra de mesa TR0001 manda o PC dar os nomes da obra aos seus
+        """A regra de mesa TR0001 manda o PC dar os nomes da obra aos seus
         portadores, e o HERITAGE_NOT_PC recusava. A exceção é dado da campanha (world/table_rules.json, 'nomes_herdados': as
         fontes de traço cujo portador pode usar o nome da técnica herdada); o sistema não muda: sem a regra, ou sem o dom,
         segue recusado, e a Herança em ficha de NPC nunca passa."""

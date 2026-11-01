@@ -35,10 +35,10 @@ def cli(*args, root=None):
 
 
 # Orçamento das regras que o DM lê, em bytes UTF-8: o tamanho depois da poda de 2026-10-16 + ~5%
-# (git show 1f9db2e:dev/plano_poda.md). Mais instrução, menos cumprimento (IFScale, docs/research/revisao_projeto.md §3).
+# (git show 1f9db2e:dev/plano_poda.md). Mais instrução, menos cumprimento (IFScale).
 RULE_BUDGET = {
     "AGENTS.md": 15500, "gm/canon_and_sources.md": 3000, "gm/character_creation.md": 8700, "gm/checklist.md": 2700,
-    "gm/combat.md": 8800, "gm/dice_and_oracle.md": 14500, "gm/governance.md": 10400, "gm/knowledge.md": 2400,
+    "gm/combat.md": 8800, "gm/dice.md": 7300, "gm/oracle.md": 7700, "gm/governance.md": 10400, "gm/knowledge.md": 2400,
     "gm/memory.md": 2700, "gm/narration_review.md": 4200, "gm/patron.md": 5400, "gm/README.md": 1600,
     "gm/save_and_resume.md": 5200, "gm/state_changes.md": 4900, "gm/time_and_world.md": 5500, "gm/turn.md": 5700,
     "agents/_template.md": 500, "agents/gm_orchestrator.md": 2100, "agents/narrator.md": 2400, "agents/npc.md": 2800,
@@ -98,7 +98,7 @@ class ContractFilesTest(unittest.TestCase):
 
 
     def test_each_rule_has_one_source(self):
-        """Crítica (e) do Grok Bot (2026-10-17): a mesma regra escrita em vários arquivos diverge com o tempo. Cada frase de
+        """Crítica (e) da revisão de 2026-10-17: a mesma regra escrita em vários arquivos diverge com o tempo. Cada frase de
         regra vive num arquivo; os outros apontam para ele (a poda de 1f9db2e tirou o grosso)."""
         files = rule_sizes()
         self.assertEqual(repeated_sentences({p: (REPO / p).read_text(encoding="utf-8") for p in files}), {})
@@ -107,7 +107,7 @@ class ContractFilesTest(unittest.TestCase):
         self.assertEqual(repeated_sentences({"a.md": rule, "b.md": "python3 -m engine train <c> --actor x " * 3}), {})
 
     def test_campaign_commit_survives_the_per_table_cursor(self):
-        """Cursor por mesa (achado do Grok Bot, 2026-10-17): depois que o engine tira o RETOMAR.md da raiz,
+        """Cursor por mesa: depois que o engine tira o RETOMAR.md da raiz,
         `git add campaigns/<c> RETOMAR.md` falha (pathspec sem arquivo). Nenhuma regra ensina essa forma."""
         docs = [REPO / "AGENTS.md", *REPO.glob("gm/*.md"), *REPO.glob(".agents/skills/*/SKILL.md")]
         bad = [p.relative_to(REPO).as_posix() for p in docs if "git add campaigns/<c> RETOMAR.md" in p.read_text(encoding="utf-8")]
@@ -149,7 +149,7 @@ class ContractFilesTest(unittest.TestCase):
         link = REPO / ".claude" / "skills"
         # no Windows sem privilégio de symlink, a junção de diretório é o link equivalente
         is_link = link.is_symlink() or (hasattr(link, "is_junction") and link.is_junction())
-        if is_link or link.exists():  # o link é local (fora do git): clone sem o Claude Code não o tem (achado do Grok Bot)
+        if is_link or link.exists():  # o link é local (fora do git): clone sem o Claude Code não o tem
             self.assertTrue(is_link, ".claude/skills deve ser link (ou junção, no Windows) para .agents/skills")
             self.assertEqual(link.resolve(), skills_dir.resolve())
         names = sorted(p.name for p in skills_dir.iterdir() if p.is_dir())
@@ -177,7 +177,7 @@ class ContractFilesTest(unittest.TestCase):
         self.assertEqual(missing((REPO / "tests" / "README.md").read_text(encoding="utf-8"), files), [])
 
     def test_documents_referenced_by_the_goal_exist(self):
-        for rel in ("docs/system_audit.md", "docs/research/rpg_architecture_research.md", "docs/architecture.md",
+        for rel in ("docs/system_audit.md", "docs/architecture.md",
                     "docs/state_format.md", "docs/player_guide.md", "gm/turn.md", "gm/state_changes.md",
                     "agents/narrator.md", "agents/npc.md", "agents/world.md", "agents/rules.md", "agents/gm_orchestrator.md"):
             self.assertTrue((REPO / rel).is_file(), rel)

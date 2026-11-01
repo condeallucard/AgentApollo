@@ -282,7 +282,7 @@ class DeathSaveTest(CombatCase):
 
 
 class DeathRiskTest(CombatCase):
-    """☠️ quem avisa que há chance de morte é o Mestre, no combate (t330 do Grok Bot; recado nº 3 do Designer, decisão do
+    """☠️ quem avisa que há chance de morte é o Mestre, no combate (recado nº 3 do Designer, decisão do
     autor, 2026-10-31: linha do engine + OOC, uma vez por cruzamento do limiar)."""
 
     def test_line_when_the_pc_falls_within_one_blow_and_only_once(self):

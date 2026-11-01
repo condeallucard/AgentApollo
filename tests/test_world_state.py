@@ -210,7 +210,7 @@ class DerivedSheetTest(SandboxCase):
         self.assertNotIn("AC_UNSOURCED", [w["code"] for w in res["warnings"]])
 
     def test_new_sheet_is_born_with_the_derived_ac(self):
-        """Achado do Grok Bot (dante_silverhawk T000021): o padre Anselm, copiado da ficha do Otto, nasceu com a CA 12 do
+        """O padre Anselm, copiado da ficha do Otto, nasceu com a CA 12 do
         molde e o AC_UNSOURCED só avisou. Ficha nova nasce no teto derivado (SM §6; rules/attributes.json#derived.ac):
         acima dele, recusa com a conta; ficha que já existia segue no aviso (test_ac_needs_a_source)."""
         anselm = dict(character("npc_anselm"), stats=dict(character("npc_anselm")["stats"], ac=12))

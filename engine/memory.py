@@ -24,8 +24,8 @@ SUMMARY_SECTIONS = ("## Aconteceu", "## Mudou no mundo", "## Fios abertos", "## 
 
 
 def fixed_lines(c: Campaign) -> list[str]:
-    """profile.fixed (o que a narração nunca contradiz) de quem está em cena e do patrono: o Grok narrou o Rei Sem Mãos
-    com gesto de mão, com a aparência na ficha (dante_silverhawk T000029/T000033; decisão do autor, 2026-10-19)."""
+    """profile.fixed (o que a narração nunca contradiz) de quem está em cena e do patrono: o GM narrou o Rei Sem Mãos
+    com gesto de mão, com a aparência na ficha (decisão do autor, 2026-10-19)."""
     patron = (c.meta.get("config") or {}).get("patron")
     ids = list(c.load("scene.json", {}).get("present", [])) + ([patron["id"]] if isinstance(patron, dict) and patron.get("id") else [])
     out = []
@@ -34,7 +34,7 @@ def fixed_lines(c: Campaign) -> list[str]:
         fixed = [prof["fixed"]] if isinstance(prof.get("fixed"), str) else prof.get("fixed") or []
         if fixed:
             out.append(f"📌 Fixo de {prof.get('name') or cid} ({cid}), a narração nunca contradiz: {' · '.join(fixed)}")
-    # a regra de mesa também (achado do Grok Bot, dante T000181: o GM procurou só na ficha e negou a Fala do Rei, TR0002)
+    # a regra de mesa também
     rules = [(r.get("id"), re.sub(r"\s*\([^)]*\)\s*$", "", str(r.get("name") or (r.get("lei") or {}).get("tema") or "")))
              for r in c.load("world/table_rules.json", {"rules": []}).get("rules") or [] if isinstance(r, dict)]
     rules = [f"{i} {name}".strip() for i, name in rules]
@@ -42,7 +42,7 @@ def fixed_lines(c: Campaign) -> list[str]:
         out.append(f"📜 Regras de mesa (world/table_rules.json; a narração nunca contradiz, leia a que a cena toca): {' · '.join(rules)}")
     lang = (c.meta.get("config") or {}).get("language")
     note = (((c.universe.rules("narration").get("language_register") or {}).get(lang) or {}).get("note")) if lang else None
-    if note:  # e a língua (achado do Grok Bot, dante T000176–T000179: a voz solene puxou o pt-BR para o português de Portugal)
+    if note:  # e a língua
         out.append(f"🗣️ {note}")
     return out
 
@@ -79,9 +79,9 @@ def shown_memories(c: Campaign, present: list[str]) -> dict[str, list[dict]]:
 
 def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
     """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
-    regras, o Grok lia isso a cada decisão e o DM daqui não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21).
+    regras, a dante lia isso a cada decisão e a klein não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21).
     '⏳ sem prazo': o NPC quer algo e nenhum agendado pendente o tem (decisão do autor, 2026-10-22: só no bloco, sem aviso,
-    porque o Grok também não agenda; o prazo de um plano é um schedule --actors <npc>)."""
+    porque a dante também não agenda; o prazo de um plano é um schedule --actors <npc>)."""
     present = list(dict.fromkeys(c.load("scene.json", {}).get("present", []) if present is None else present))
     shown = shown_memories(c, present)
     pending = json.dumps([s for s in c.load("agent_state/world.json", {}).get("scheduled") or []
@@ -98,7 +98,7 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
         ch = c.character(cid) or {}
         st = c.load(f"agent_state/{cid}.json", {})
         wants, step = npc_wants(st)
-        age = c.age_of(ch)  # a idade de hoje pelo birth: o texto da aparência envelhece (achado do Grok Bot, dante T000117)
+        age = c.age_of(ch)  # a idade de hoje pelo birth: o texto da aparência envelhece
         line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''}) · "
                 f"{st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
@@ -153,7 +153,7 @@ CAPITAL = re.compile(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}")
 
 def cited_lines(c: Campaign, text: str, cap: int = 3) -> list[str]:
     """Quem o jogador cita (na fala ou na opção do menu que ele escolheu pelo número) e não está na cena: onde está, o que
-    quer e o que lembra do PC (decisão do autor, 2026-10-27; pesquisa do Grok Bot, World Info do SillyTavern). Medido: a fala
+    quer e o que lembra do PC (decisão do autor, 2026-10-27; World Info do SillyTavern). Medido: a fala
     cita alguém fora da cena em 50 de 171 turnos de jogo da klein e 25 de 151 da dante. Nome com maiúscula; o que serve a
     dois (sobrenome da casa) fica de fora, e quem está no lugar da cena já vem no 🏠. shortcut: só NPC por nome e apelido; lugar e facção quando fizer falta."""
     from .knowledge import own_items
@@ -192,7 +192,7 @@ def cited_lines(c: Campaign, text: str, cap: int = 3) -> list[str]:
 
 
 def session_long_line(c: Campaign, every: int = 0) -> str | None:
-    """Sessão aberta há mais de config.session_long_turns turnos de jogo (decisão do autor, 2026-10-31; achado do Grok Bot,
+    """Sessão aberta há mais de config.session_long_turns turnos de jogo (decisão do autor, 2026-10-31
     dante S0005: 194 turnos, resumo parado no T105 e a revisão de vínculo, fama e ganchos nunca rodou; klein, no máximo 42).
     Com every, só no 1º turno acima do teto e a cada every depois (o turn new; o recap mostra sempre)."""
     session = c.meta["session"]
@@ -311,8 +311,7 @@ def recap_text(data: dict) -> str:
         lines.append(f"🎞️ Última imagem: {sc['last_image']}")
     menu = sc.get("pending_menu")
     if menu:
-        # o número no disco antes de narrar: depois do resumo do chat, o GM renarrou o turno aplicado (achado do Grok Bot,
-        # dante T000282 e T000284)
+        # o número no disco antes de narrar: depois do resumo do chat, o GM renarrou o turno aplicado
         lines.append(f"⚠️ MENU EM ABERTO do {menu.get('served_turn') or '?'} · último turno aplicado {cp.get('last_turn') or '?'} "
                      f"(servir igual, sem re-narrar; a escolha do jogador abre o turn new seguinte):")
         for i, opt in enumerate(menu.get("options", []), 1):
@@ -371,7 +370,7 @@ def recap_text(data: dict) -> str:
     if data.get("absent_bond_npcs"):
         lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} ({a['turns']} turnos)" for a in data["absent_bond_npcs"]))
     if data.get("narration_dna"):  # o estilo da mesa volta com a retomada, não só quando alguém lembra de abrir o arquivo
-        # (decisão do autor, 2026-10-26; achado do Grok Bot, dante T000174: o resumo da conversa perdia o tom e as correções)
+        # (decisão do autor, 2026-10-26)
         lines.append("🎬 DNA da narração (memory/narration_dna.md; estilo e correções desta mesa, leia antes de narrar):")
         lines.append(data["narration_dna"])
     if not data.get("narration_dna_filled"):
@@ -426,7 +425,7 @@ def session_review(c: Campaign) -> dict:
         fame += [{"id": r["id"], "summary": (f"(como {r['as']}) " if r.get("as") else "") + str(r.get("statement"))}
                  for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
                  if r.get("id") in born and pc in (r.get("about") or []) and not r.get("retracted")]
-    # o gancho é texto: o engine não sabe se o fato que ele cita mudou; lista o dos fios tocados (achado do Grok Bot, dante T000017)
+    # o gancho é texto: o engine não sabe se o fato que ele cita mudou; lista o dos fios tocados
     played = json.dumps(turns, ensure_ascii=False)
     hooks = [{"id": t["id"], "hook": t.get("hook")} for t in c.load("threads.json", {"threads": []}).get("threads", [])
              if t.get("status") == "active" and t.get("hook") and any(f'"{x}"' in played for x in [t.get("id")] + list(t.get("related") or []))]
@@ -468,7 +467,7 @@ _CURSOR_FIELD = re.compile(r"- \*\*(Modo|Campanha|Próximo passo|Escrito em):\*\
 
 
 def cursor_path(mode: str, campaign: str | None = None) -> Path:
-    """Um cursor por mesa (achado do Grok Bot, 2026-10-17): a campanha guarda o dela e o Dev o dele,
+    """Um cursor por mesa: a campanha guarda o dela e o Dev o dele,
     para o /fechar de uma mesa nunca sobrescrever o de outra."""
     if mode == "dev":
         return repo_root() / "dev" / CURSOR
@@ -491,7 +490,7 @@ def _read_cursor(path: Path, legacy: bool = False) -> dict:
 
 def _applied_after(x: dict) -> str | None:
     """O último turno da mesa, se foi aplicado depois do cursor: o /salvar não regravava o cursor, e a klein ficou com
-    'abrir a S0009' e quatro turnos jogados depois (achado do Grok Bot, 2026-10-27). O recap vence o cursor."""
+    'abrir a S0009' e quatro turnos jogados depois. O recap vence o cursor."""
     if not x["campaign"] or not x["written"]:
         return None
     root = campaigns_dir() / x["campaign"]

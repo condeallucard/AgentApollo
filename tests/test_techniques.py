@@ -77,7 +77,7 @@ class TechniqueTest(SandboxCase):
         self.assert_refused("TECHNIQUE_MECHANICS", state_changes=[op("rules", "append", PCF, "abilities.techniques",
                                                                      dict(STYLE, mechanics={"advantage": {"when": "sempre"}}))])
         # técnica de obra sem contra-jogo grava que a obra não dá um, e a recusa ensina como (decisão do autor, 2026-10-21;
-        # achado do Grok Bot, dante T000099–T000101: o GM inventou travas no Corte do Adeus que o cânone não tem)
+
         from engine.validate import technique_issues
 
         bad, _ = technique_issues(self.c, dict(STYLE, mechanics={"advantage": {"when": "sempre"}}))

@@ -28,7 +28,7 @@ def holder_kind(holder: str) -> str:
 
 
 def group_ok(c: Campaign, group) -> bool:
-    """Grupo de extras sem ficha (decisão do autor, 2026-10-20; achado do Grok Bot, dante_silverhawk T000092): quem, quantos, onde."""
+    """Grupo de extras sem ficha (decisão do autor, 2026-10-20): quem, quantos, onde."""
     return isinstance(group, dict) and bool(group.get("who")) and isinstance(group.get("size"), int) and group["size"] >= 1 \
         and (not group.get("where") or c.location(group["where"]) is not None)
 

@@ -41,7 +41,7 @@ python3 -m engine find <c> <nome|id>         # a memória pelo nome
    cria `turns/T*.json` com id, revisão-base, sessão e relógio.
 2. **Rules** (`agents/rules.md`): há resistência de verdade? Se não, sucesso
    limpo, sem dado. Se há, a CD pela forma de quem resiste (nunca pelo PC) e
-   o teste (`gm/dice_and_oracle.md`):
+   o teste (`gm/dice.md`):
    `python3 -m engine check <c> --actor <id> --skill <perícia> --dc <spec> --turn T…`
    (ou `--attr <ATR>` quando nenhuma perícia da tabela descreve a ação).
    Dano: `python3 -m engine roll <expr> --campaign <c> --turn T…`.
@@ -55,7 +55,7 @@ python3 -m engine find <c> <nome|id>         # a memória pelo nome
 4. **World** (`agents/world.md`): quanto tempo passou? Algum gatilho? O
    `apply` ou o `recap` avisou o mundo vivo? Um NPC estabelecido age agora.
 5. **Lacuna factual** que o estado não responde → oráculo
-   (`gm/dice_and_oracle.md`), nunca o mais dramático. Antes, **quem age?**:
+   (`gm/oracle.md`), nunca o mais dramático. Antes, **quem age?**:
    se alguém tenta algo, é `check` com a ficha dele; o oráculo só diz se a
    coisa existe ou é verdade.
 

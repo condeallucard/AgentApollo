@@ -27,7 +27,7 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Vale nas duas moedas:** rico por mérito é rico, forte por mérito é forte.
   Narrar o poder um rank abaixo é a mesma violação, só que silenciosa.
 - A CD vem da natureza do alvo; "a cena é importante" nunca sobe CD
-  (resolução por escala: `gm/dice_and_oracle.md`).
+  (resolução por escala: `gm/dice.md`).
 - O desafio legítimo para um PC de topo vem do topo do mundo (que é alto),
   de pessoas, e do que poder nenhum resolve (`rules/combat.json`).
 
@@ -58,7 +58,7 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 
 ### Todo NPC com ficha: pessoa, não caricatura
 
-Pesquisa em `docs/research/npc_design.md`. O erro tem nome: flanderização,
+O erro tem nome: flanderização,
 o traço leve que cresce até engolir a pessoa.
 
 - **Marca, não bordão.** `profile.unique` é a marca que identifica a pessoa e
@@ -156,7 +156,7 @@ Detalhe e códigos em `gm/governance.md`.
   decisão real, revelação ou cena de vínculo. Pulo pedido pelo jogador só
   para no que não espera; iniciativa de NPC vira evento (`SKIP_SHORT`).
 - **Entre inventar e pular tempo, pula-se o tempo** (lição do projeto
-  narutorpg): se o estado não tem o detalhe, oráculo (`gm/dice_and_oracle.md`)
+  narutorpg): se o estado não tem o detalhe, oráculo (`gm/oracle.md`)
   ou pergunta ao jogador — nunca preencher por conveniência. Vale para a
   referência do jogador que o GM não reconhece (meme, cena de outra obra):
   pergunta-se em uma linha, sem trocar por algo parecido.
@@ -171,7 +171,7 @@ Detalhe e códigos em `gm/governance.md`.
   sem motivo de ficha, multidão indiferente a feito público, conselho de
   moderação não pedido e "apesar de todo o seu poder…" são violações. Os
   sentidos e a escala do PC nunca viram cara ou coroa na investigação
-  (`gm/dice_and_oracle.md` §2).
+  (`gm/oracle.md` §2).
 - **Uso obrigatório:** bênção registrada que passa um arco sem importar é
   violação do GM (o engine audita `last_relevant_turn`). Bênção passiva
   (`"passive": true`: sempre ligada, ou que só dispara numa condição que o

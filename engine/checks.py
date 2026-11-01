@@ -55,9 +55,9 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
 
 def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None, rolls: bool) -> None:
     """Teste social do PC (CD social): quem pede o dado é o jogador, pela etiqueta que escolheu no menu, ou alguém que
-    resiste (--vs). Sem um nem outro não há teste: a régua decide (gm/dice_and_oracle.md, "Quando NÃO rolar"). Com
+    resiste (--vs). Sem um nem outro não há teste: a régua decide (gm/dice.md, "Quando NÃO rolar"). Com
     etiqueta escolhida, a perícia é a da etiqueta (achado klein_caelwyn T000093: Intimidação contra um pedido respeitoso).
-    ``rolls``: o feito casual não rola e passa, com o 📐 do tamanho (achado do Grok Bot, dante T000205: o CAR 24 contra um
+    ``rolls``: o feito casual não rola e passa, com o 📐 do tamanho (o CAR 24 contra um
     criado saía como erro, e o GM narrava abaixo de 'com sobra')."""
     from .apply import turn_rel
 
@@ -72,7 +72,7 @@ def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: 
         raise EngineError("CHECK_UNASKED", "teste social do PC que o jogador não escolheu e que ninguém resiste: sem oposição não há "
                                            "teste, a régua decide o impacto (narre a faixa dele, nunca abaixo). Se alguém resiste, declare --vs <quem>; "
                                            "se há risco real, ofereça a etiqueta no menu e deixe o jogador escolher "
-                                           "(gm/dice_and_oracle.md, 'Quando NÃO rolar')")
+                                           "(gm/dice.md, 'Quando NÃO rolar')")
 
 
 SCALE_PT = {"auto_success": "2+ ranks acima: narrativo, sem combate estruturado nem dado",
@@ -220,7 +220,7 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
             if cat not in cats:
                 raise EngineError("SOCIAL_CATEGORY", f"{who}: profile.social_category '{cat}' não é categoria ({', '.join(sorted(cats))})")
             rk, rb, kind = cat, int(table[cat].get("training", 0)), "treino"
-            floor = bands.get(cat)  # o ofício também sobe a faixa: ficha e categoria, mesma margem (achado do Grok Bot, dante T000096)
+            floor = bands.get(cat)  # o ofício também sobe a faixa: ficha e categoria, mesma margem
         else:
             floor = None
             ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
@@ -306,7 +306,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                                            f"mede monstro, não quem olha (SM §35; rules/checks.json#forms; achado klein_caelwyn T000146)")
     casual_gap = int((u.rules("attributes").get("task_bands") or {}).get("casual_if_gap_at_least", 2))
     if (spec[0].isdigit() or spec[0] == "fixed") and R.band_index(u, value) >= casual_gap:
-        # achado do Grok Bot, dante T000204: CON 24 com --dc 12 rolou, e o feito casual nem foi medido (klein T000125, o outro)
+
         raise EngineError("DC_HAND_CASUAL", f"{attr} {value} pode fazer isto sem esforço (feito casual, SM §6), e a CD à mão não diz "
                                             f"a faixa da tarefa: --dc mundo:<rank> (ninguém resiste), social:<categoria>, vs:<quem> "
                                             f"ou passive:<quem>:<ATR> (rules/attributes.json#task_bands)")
@@ -339,7 +339,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if world:
         vs_rank = spec[1]  # a CD de ameaça já diz o rank da tarefa: faixa inferior é narrativa (gm_conduct §9, SM §34)
     if vs or vs_rank:  # sem alvo com ficha (rastro, fechadura, tarefa), --vs-rank sozinho também resolve por escala
-        # grupo de extras sem ficha resiste pela categoria do --dc vs: (achado do Grok Bot, dante_silverhawk T000104)
+        # grupo de extras sem ficha resiste pela categoria do --dc vs:
         target = {} if vs and _group_known(c, vs, turn) else _who(c, vs, turn) if vs else {}
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {vs}" + ("" if not vs.startswith("_group_") else
@@ -434,7 +434,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if mband:  # a folga mede a escala: o narrador entrega a faixa, nem mais nem menos (rules/checks.json#margin_bands)
         out["band"] = f"📐 {mband['name']}: {mband['means']}"
         medium = u.rules("checks")["margin_bands"].get("medium") or {}
-        if mband["name"] in (medium.get("bands") or []):  # por onde sai a folga (achado do Grok Bot, dante T000205/T000208)
+        if mband["name"] in (medium.get("bands") or []):  # por onde sai a folga
             out["band"] += f" · por onde: {medium['rule']}"
         if scale == "auto_success" and rank and why == "ranks acima":
             out["band"] += f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
@@ -807,7 +807,7 @@ def _stage_inc(c: Campaign, turn: str, cid: str, path: str, value: int, reason: 
 
     rel = turn_rel(c, turn)
     data = c.load_copy(rel)
-    if data.get("status") != "proposed":  # o custo ia para o registro aplicado antes do attach_roll recusar (achado do Grok Bot)
+    if data.get("status") != "proposed":  # o custo ia para o registro aplicado antes do attach_roll recusar
         raise EngineError("TURN_NOT_PROPOSED", f"só se anexa custo a turno proposto ({turn})")
     data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": f"entities/characters/{cid}.json",
                                                  "path": path, "value": value, "reason": reason})
@@ -895,7 +895,7 @@ def encounter_sides(c: Campaign, turn: str | None = None) -> dict[str, str]:
 
 def _death_line(c: Campaign, turn: str | None, attacker: str, target: str, before: int, after: int) -> str | None:
     """☠️ quando o PV do PC ou de alguém do lado dele cruza o maior golpe de um inimigo que ainda age (recado nº 3 do Designer,
-    decisão do autor, 2026-10-31; t330 do Grok Bot: quem avisa que há chance de morte é o Mestre). Uma vez por cruzamento."""
+    decisão do autor, 2026-10-31: quem avisa que há chance de morte é o Mestre). Uma vez por cruzamento."""
     pc = c.meta.get("player_character")
     sides = encounter_sides(c, turn)
     if not after or (target != pc and not (sides.get(target) and sides.get(target) == sides.get(pc))):
@@ -1086,7 +1086,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 attach_roll(c, turn, rec)
         return out
     if brank and degree in ("success", "critical_success", "auto_success"):
-        # a barreira só age no que pousa: escala → acerto → reação → barreira (achado do Grok Bot, dante T000040–T000041;
+        # a barreira só age no que pousa: escala → acerto → reação → barreira (
         # ordem do autor). Errou ou foi esquivado, nada encosta nela, e nada se gasta.
         bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
         below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
@@ -1241,7 +1241,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
                                                  "reason": f"relogio_treino:{art}"})
     c.write_now(rel, data)
     gained = new["marcos"] - int(clock.get("marcos", 0))
-    # a linha 🎲 leva o total do registro, como a auditoria pede; o 🏋️ é prosa e vai com o nome (achado do Grok Bot, dante T000098)
+    # a linha 🎲 leva o total do registro, como a auditoria pede; o 🏋️ é prosa e vai com o nome
     rolled = "\n".join(f"🎲 treino {art}: {r['formula']} = {r['total']} {r['dice']}, cada semana {mod:+d} vs CD {dc} → "
                        + ", ".join(str(d + mod) for d in r["dice"]) for r in records)
     line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} semana(s) → progresso {new['progress']}, "
@@ -1339,7 +1339,7 @@ def mystery_served(t: dict, serves: str | None) -> str:
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
                rng: Callable[[int], int] | None = None, seen: bool = False, thread: str | None = None,
                serves: str | None = None) -> dict:
-    """Fato do mundo que o estado não responde (gm/dice_and_oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
+    """Fato do mundo que o estado não responde (gm/oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
     u = c.universe
     chance = R.oracle_chance(u, likelihood)
     misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()))

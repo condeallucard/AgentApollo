@@ -9,4 +9,4 @@
 
 Sem shell nenhum, use o pool pré-rolado da campanha
 (`campaigns/<id>/dice/pool.txt` + `dice/cursor.json`), conforme
-`gm/dice_and_oracle.md`.
+`gm/dice.md`.

@@ -30,7 +30,7 @@
     "hp_max": {"formula": "10 + 2*mod(VIT efetiva) + 2*marcos_fisicos (o Touki entra pela VIT efetiva: rules/swordsmanship.json#touki)", "source": "SM §6",
                "rank_floor": {"santo": 160, "rei": 300},
                "rank_floor_note": "rpg_adaptation — PV mínimo da ameaça equivalente (checks.json#threat_dc: A ↔ santo, S ↔ rei; ranks.json#guild_rank_to_rank) pelo maior rank da ficha (disciplina ou espada); acima do último rank listado vale o último. Sem piso, Santo de PV 10 cai com 1,6 feitiços de 2 ranks abaixo (SM §34; dev/playtest/bench_escala.py P6). O PV máximo é a fórmula ou o piso, o que for maior"},
-    "ac": {"formula": "10 + mod(AGI) + armadura + bonus_escola", "source": "SM §6", "traits": "ac de traço soma; ac_max (ver o golpe vindo: olhos, previsão) não soma entre traços, vale o maior (bônus do mesmo tipo não soma, vale o maior: o bônus tipado do Pathfinder 2e) (rpg_adaptation, decisão do autor 2026-10-17 (achados do Grok Bot, lacunas 22–33))"},
+    "ac": {"formula": "10 + mod(AGI) + armadura + bonus_escola", "source": "SM §6", "traits": "ac de traço soma; ac_max (ver o golpe vindo: olhos, previsão) não soma entre traços, vale o maior (bônus do mesmo tipo não soma, vale o maior: o bônus tipado do Pathfinder 2e) (rpg_adaptation, decisão do autor 2026-10-17)"},
     "initiative": {"formula": "mod(AGI) + bonus_escola", "source": "SM §6"},
     "mana": "por categoria (magic.json), recurso separado",
     "carry_capacity_kg": {

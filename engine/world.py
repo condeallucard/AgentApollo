@@ -49,7 +49,7 @@ def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
 
 def deliver_rumor(r: dict, day: int) -> tuple[list[dict], list[str]]:
     """Entrega o rumor (muda ``r``) aos lugares cujo dia de chegada já veio: o conhecimento regional e a linha do relatório.
-    Na origem ele não chega, espalha-se (mesmo assentamento: um dia; achado do Grok Bot, dante_silverhawk T000010)."""
+    Na origem ele não chega, espalha-se (mesmo assentamento: um dia)."""
     knowledge, report = [], []
     delivered = r.setdefault("delivered", [])
     for reach in r.get("reach", []):
@@ -125,8 +125,8 @@ def bond_npcs(c: Campaign) -> set[str]:
 
 
 def live_plan(state: dict) -> dict:
-    """O plano do NPC enquanto o objetivo dele está ativo: objetivo fechado leva o plano junto (achado do Grok Bot, dante
-    T000228: o G2 cumprido do Edric seguia com passos pendentes)."""
+    """O plano do NPC enquanto o objetivo dele está ativo: objetivo fechado leva o plano junto (o objetivo
+    cumprido seguia com passos pendentes)."""
     plan = state.get("plan") or {}
     closed = any(isinstance(g, dict) and g.get("id") == plan.get("goal") and g.get("status", "active") != "active"
                  for g in state.get("goals") or [])
@@ -150,8 +150,7 @@ def npc_wants(state: dict) -> tuple[list[str], str | None]:
 
 def wants_review(c: Campaign, npc: str, state: dict, today: int) -> dict | None:
     """O que o NPC quer (objetivos ativos e intenções) sem conferência com a história há review_days dias ou nunca: cada
-    objetivo com o dia em que moveu uma decisão por último (rules/social.json#npc_in_scene; decisão do autor, 2026-10-28;
-    achado do Grok Bot, dante T000228: o Edric agiu pelo G2 que a história cumprira 20 dias antes)."""
+    objetivo com o dia em que moveu uma decisão por último (rules/social.json#npc_in_scene; decisão do autor, 2026-10-28)."""
     days = int((c.universe.rules("social").get("npc_in_scene") or {}).get("review_days") or 0)
     since = state.get("wants_checked")
     goals = [g for g in state.get("goals") or [] if isinstance(g, dict) and g.get("status", "active") == "active"]
@@ -287,7 +286,7 @@ NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agor
 def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str]:
     """O lance da iniciativa fora de cena, sorteado pelos pesos (rules/social.json#npc_initiative.moves) entre os que o estado
     do NPC sustenta. Fixo por NPC e data da iniciativa (md5), como a fase: o mesmo lance até o GM agir. (lance, linha)
-    O lance que contraria o que o NPC quer cede ao próximo da lista (decisão do autor, 2026-10-23, com o Grok Bot)."""
+    O lance que contraria o que o NPC quer cede ao próximo da lista (decisão do autor, 2026-10-23)."""
     weights = (c.universe.rules("social").get("npc_initiative") or {}).get("moves") or {}
     moves = initiative_moves(c, npc, away)
     pool = [m for m in moves for _ in range(int(weights.get(m[0], 1)))]
@@ -316,7 +315,7 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     eligible: list[tuple[str, str]] = []
     _, step = npc_wants(st)
     # o objetivo parado há mais tempo (o último turno em que uma decisão dele o citou em motive), depois a prioridade; a
-    # intenção é do momento e só vale sem objetivo (decisão do autor, 2026-10-26; achado do Grok Bot, dante T000176–T000192: a
+    # intenção é do momento e só vale sem objetivo (decisão do autor, 2026-10-26
     # ordem aceita em G2/G3 nunca virava lance, porque a 1ª intenção 'Guardar o Rei' vencia sempre)
     goals = [g for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id") and g.get("status", "active") == "active"]
     cited = {str(m): t["turn"] for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
@@ -368,8 +367,8 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     (SM §38, presença contínua) o NPC de vínculo e quem tem motivo próprio (has_own_reason): sem isso, quem nunca agiu com
     'initiative' só aparecia se o PC fosse atrás. Iniciativa é o NPC avançar o próprio plano (quase sempre fora de cena),
     não vir procurar o PC. Vínculo baixo sem motivo (serviço pago, elenco de passagem) fica fora. Com ``at`` (período de
-    calendar.json#day_periods), no próprio dia só vence no começo do período (achado do Grok Bot, dante_silverhawk
-    T000010: a conversa "depois do desjejum" vencia à meia-noite)."""
+    calendar.json#day_periods), no próprio dia só vence no começo do período (a conversa
+    "depois do desjejum" vencia à meia-noite)."""
     periods = c.universe.calendar().get("day_periods", {})
     present = set(c.load("scene.json", {}).get("present", []))
     bonds = bond_npcs(c)
@@ -393,7 +392,7 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
 def initiative_pick(c: Campaign, pairs: list[tuple[str, bool]], since: int | None = None) -> tuple[list[tuple[str, bool]], int]:
     """Fora de cena, até rules/social.json#npc_initiative.offstage_per_tick por tick: primeiro quem tem plano ou prazo, depois
     quem decidiu há mais tempo; as outras seguem vencidas e voltam no tick seguinte, sem gravar nada. Em cena e com agenda
-    (SCH) vencida sempre aparecem, fora da conta (decisão do autor, 2026-10-24; achado do Grok Bot, dante_silverhawk T000107:
+    (SCH) vencida sempre aparecem, fora da conta (decisão do autor, 2026-10-24
     10 vencidas num salto de dois dias; Dungeon World, "think offscreen": o mundo se move, nem todo mundo é chamado).
     Agenda vencida: a que segue pendente com o dia passado e a que disparou depois de ``since`` (o começo do tick)."""
     cap = (c.universe.rules("social").get("npc_initiative") or {}).get("offstage_per_tick")
@@ -445,8 +444,8 @@ def rested(turn: dict, minutes_per_day: int) -> bool:
 def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict | None = None) -> list[str]:
     """Quem descansou abaixo do máximo: PC e presentes na cena (combat.json#hp_recovery, magic.json#recovery).
     Abaixo do máximo DEPOIS do turno (quem já se recuperou no próprio turno não volta à lista). Cheio ANTES e gasto no
-    turno, o engine não sabe a ordem: entra marcado, e o GM recupera se o gasto veio antes do descanso (achado do Grok Bot,
-    dante_silverhawk T000014: cura e sono no mesmo turno; o ferimento do fim do turno não se recupera nele)."""
+    turno, o engine não sabe a ordem: entra marcado, e o GM recupera se o gasto veio antes do descanso (cura e
+    sono no mesmo turno: o ferimento do fim do turno não se recupera nele)."""
     span = f"{minutes // minutes_per_day} dia(s)" if minutes >= minutes_per_day else f"{minutes // 60}h de descanso"
     who = [c.meta.get("player_character")] + list(c.load("scene.json", {}).get("present", []))
     out = []
@@ -462,7 +461,7 @@ def recovery_due(c: Campaign, minutes: int, minutes_per_day: int, before: dict |
             nums = [isinstance(p.get("current"), (int, float)) and isinstance(p.get("max"), (int, float)) for p in (b, a)]
             if not all(nums):
                 continue
-            # o emprestado não volta no descanso (origins.json#origins.heritage.lent_power; achado do Grok, dante T000269)
+            # o emprestado não volta no descanso (origins.json#origins.heritage.lent_power)
             cap_b, cap_a = [p["max"] - sum(r.get("amount") or 0 for r in p.get("reserved") or [] if isinstance(r, dict)
                                            and isinstance(r.get("amount"), int)) for p in (b, a)]
             if a["current"] >= cap_a:
@@ -549,7 +548,7 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
             continue
         ev = dict(s.get("event") or {})
         if day == end_abs and ev.get("location") and ev["location"] in here:  # vence hoje onde o PC está; num salto de dias, já passou
-            # vencido até a cena: o pedaço que a joga fecha (achado do Grok Bot, dante T000033–T000034; decisão do autor, 2026-10-19)
+            # vencido até a cena: o pedaço que a joga fecha (decisão do autor, 2026-10-19)
             s["status"], s["reminder"] = "due", True
             report.append(f"📅 venceu, com o PC no lugar: {s.get('description')} — é cena: jogue quando couber; o evento ou a "
                           f"decisão que a joga leva --fulfills {s.get('id')} (fica no recap até lá; o dia virando, acontece sem o PC)"
@@ -557,7 +556,7 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
                              if s.get("contest") and len(ev.get("actors") or []) == 2 else ""))
             continue
         if s.get("contest") and s.get("stake"):
-            # o PC tem palavra ou interesse nela: não se rola sem ele (decisão do autor, 2026-10-23, com o Grok Bot)
+            # o PC tem palavra ou interesse nela: não se rola sem ele (decisão do autor, 2026-10-23)
             s["status"], s["reminder"] = "due", True
             report.append(f"⚔️ disputa {s.get('id')} espera o PC (ele tem em jogo: {s['stake']}): {s.get('description')}")
             pending.append(f"Disputa {s.get('id')} ({s.get('description')}) não se rola sem o PC, que tem em jogo: {s['stake']} — "

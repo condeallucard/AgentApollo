@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · O Grok Bot sai do projeto (autor: "não vai mais mestrar dentro"; regra e teste citando um host fere o
+  AGENTS.md §1) · **leva 51**; decisões do autor pelo pop-up.
+  - `origin/mestre-grokbot` lido até `bf02612`: os [DEV] que ele copiou para o `dev/achados.md` já eram da leva 50; os 3
+    [Design] novos (catalisador Quincy, canto sem verso, Heilig Bogen) e o t366–t368 o Designer respondeu (recado nº 4). O
+    branch virou a tag `arquivo/mestre-grokbot` (o corpus da dante, T000001–T000290) e saiu do remoto.
+  - Saem da árvore `docs/research/` (38 arquivos, 470 KB, nenhum lido em jogo), `dev/recado-grok-pendente.md` e
+    `design/pesquisa/dores-demiurgus*.md` (OK do Designer). Para ler: `git show cec4c92:docs/research/<arquivo>`.
+  - Nenhuma citação de origem a host em `engine/`, `tests/`, `universes/`, `docs/` e `gm/` (cerca de 430 linhas em 58
+    arquivos): a regra fica com a decisão do autor como fonte, e a medição diz a mesa (klein, dante), não o host. As classes
+    `GrokT…Test` têm nome pelo que testam; o `test_lookup` não lê mais `hosts/*/*.md`. O histórico do Dev (este arquivo,
+    `session-handoff.md`, `playtest/`) fica como registro (decisão do autor).
+  - `gm/dice_and_oracle.md` (14 KB) vira `gm/dice.md` (fontes, teste, graus, quando não rolar) e `gm/oracle.md` (quem age,
+    investigação, mistério, consulta): o turno com dado lê a metade. Ponteiros repontados; o orçamento total não cresce.
+
 - 2026-10-31 · Grok Bot, os 10 [DEV] de `origin/mestre-grokbot` `66074a3` (com os resíduos que o Designer deixou em
   `e013e22`) e o recado nº 3 do Designer ao DEV · **leva 50**; medidos nas duas mesas, decisões do autor pelo pop-up
   (as recomendadas); simulação jogada `dev/playtest/leva50/transcript.md`; testes `tests/test_retomada.py`,

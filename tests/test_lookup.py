@@ -1,4 +1,4 @@
-"""O caminho do GM até a regra e até o estado (docs/research/caminho_do_gm.md, decisão do autor de 2026-10-28).
+"""O caminho do GM até a regra e até o estado.
 
 Auditoria: 14 de 17 casos de "a regra existia" eram de caminho; o GM leu regra por `python3 -c json.load` 156 vezes e
 o código-fonte do engine 88 vezes em 186 turnos; 4 de 619 ponteiros estavam quebrados (3 em mensagens do engine, 1 no
@@ -21,12 +21,12 @@ from engine import lookup
 
 
 def gm_scope() -> list[Path]:
-    """O que o GM lê ou recebe: as regras (docs e JSON), as mensagens do engine, o formato do estado e os perfis de host.
+    """O que o GM lê ou recebe: as regras (docs e JSON), as mensagens do engine, o formato do estado e o guia do jogador.
     O lookup.py fica de fora: os exemplos da gramática do ponteiro são ponteiros de mentira."""
     return [REPO / "AGENTS.md", *REPO.glob("gm/*.md"), *REPO.glob("agents/*.md"), *REPO.glob(".agents/skills/*/SKILL.md"),
             *REPO.glob("universes/*/policies/*.md"), *REPO.glob("universes/*/rules/*.json"),
             *[p for p in REPO.glob("engine/*.py") if p.name != "lookup.py"], REPO / "engine/README.md",
-            REPO / "docs/state_format.md", REPO / "docs/player_guide.md", *REPO.glob("hosts/*/*.md")]
+            REPO / "docs/state_format.md", REPO / "docs/player_guide.md"]
 
 
 class PointerTest(unittest.TestCase):
@@ -87,11 +87,11 @@ class RulesCommandTest(unittest.TestCase):
     def test_code_says_where_it_is_explained(self):
         """88 leituras do código-fonte em jogo, 30 logo depois de uma recusa: o código diz o doc que o explica."""
         data = self.rules("ORACLE_HAS_FACTS")["data"]
-        self.assertTrue(data["explained_at"][0]["pointer"].startswith("gm/dice_and_oracle.md"))
+        self.assertTrue(data["explained_at"][0]["pointer"].startswith("gm/oracle.md"))
         self.assertEqual(self.rules("CODIGO_QUE_NAO_EXISTE")["data"]["explained_at"], [])
 
     def test_subject_finds_the_rule_without_a_route(self):
-        """Dante T000210 e T000224: a regra existia só no JSON, sem rota de nenhum arquivo de entrada."""
+        """A regra existia só no JSON, sem rota de nenhum arquivo de entrada."""
         for words, want in (("NPC engana o PC", "rules/checks.json#forms.social_vs_sheet"),
                             ("poder herdado de outra obra", "rules/origins.json#origins.heritage.anchor"),
                             ("duelo entre figurantes sem ficha", "rules/checks.json#contests.extras")):
@@ -110,7 +110,7 @@ class RefusalPointsToTheRuleTest(SandboxCase):
         out = cli("check", "demo_roa", "--actor", "npc_hanna", "--skill", "persuasao", "--domain", "nobreza",
                   "--dc", "vs:comum", root=self.root)
         self.assertIn("[ANTECEDENT_DOMAIN]", out.stderr)
-        self.assertIn("📚 gm/dice_and_oracle.md", out.stderr)
+        self.assertIn("📚 gm/dice.md", out.stderr)
 
     def test_no_pointer_when_the_message_already_has_one_or_no_doc_exists(self):
         out = cli("check", "demo_roa", "--actor", "pc_rudi", "--skill", "persuasao", "--dc", "15", root=self.root)
@@ -146,7 +146,7 @@ class TablePointerTest(SandboxCase):
         return [w for w in out["warnings"] if w["code"] == "POINTER_BROKEN"]
 
     def test_broken_pointer_in_the_table_dna_warns(self):
-        """O DNA da dante apontava `gm/narration_review.md` §8, que não existe; nenhum teste lia arquivo de mesa."""
+        """Um DNA de mesa apontava `gm/narration_review.md` §8, que não existe; nenhum teste lia arquivo de mesa."""
         self.assertEqual(self.warnings(), [])
         dna = self.root / "campaigns/demo_roa/memory/narration_dna.md"
         dna.write_text(dna.read_text(encoding="utf-8") + "\n- Menu sai do estado (`gm/narration_review.md` §8).\n"

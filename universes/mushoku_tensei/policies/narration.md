@@ -179,7 +179,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    decide (fim do turno) e o 📅 que ele tem marcado; o `narration_dna`
    muda formato e repetição.
 2. Rolagens visíveis, uma por linha, no ponto da história em que acontecem
-   (o 🔮, com o d100, antes do trecho que decide): 🎲, ⚖️ e ⚙️ (`gm/dice_and_oracle.md`).
+   (o 🔮, com o d100, antes do trecho que decide): 🎲, ⚖️ e ⚙️ (`gm/dice.md`).
 3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
 4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38);
    turno que emenda no seguinte vai sem (`menu: null`). As

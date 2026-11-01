@@ -61,7 +61,7 @@ class TrainingClockTest(SandboxCase):
             checks.run_train(self.reopen(), PC, "culinaria", 4, turn=tid)
 
     def test_output_lines_pass_the_narration_audit(self):
-        """Achado do Grok Bot (dante_silverhawk T000098): o train gravava o d20 e só imprimia 🏋️/⚙️, sem a linha 🎲 com o total
+        """O train gravava o d20 e só imprimia 🏋️/⚙️, sem a linha 🎲 com o total
         que a auditoria pede (ROLLS), e o 🏋️ levava o id do ator (NO_IDS). Copiadas para a narração, as linhas passam."""
         from engine import narration
 
@@ -117,7 +117,7 @@ class TrainingYieldTest(SandboxCase):
         self.assertEqual(self.train(4, 10)["clock"], {"progress": 0, "marcos": 1, "pendentes": 1, "hours_at": 0})  # 16 por semana, 64 ≥ 50
 
     def test_native_child_trains_plain_and_grown_reincarnated_yields_one_and_a_half(self):
-        """Decisão do autor (2026-10-31; achado do Grok Bot, t298): o reencarnado segue mais rápido que o nativo depois da
+        """Decisão do autor (2026-10-31): o reencarnado segue mais rápido que o nativo depois da
         infância (multipliers.reencarnado_alma, ×1,5 a partir dos 10 anos; a fração cai)."""
         self.sheet(445, origin="native")
         self.assertEqual(self.train(4, 10)["clock"]["progress"], 16)
@@ -145,7 +145,7 @@ class TrainingYieldTest(SandboxCase):
         self.assertEqual(self.char()["training"]["agua"]["clock"]["hours_at"], 20)
 
     def test_teacher_hours_follow_the_teaching_rate(self):
-        """Achado do Grok Bot (dante_silverhawk T000069/T000074): o SM §36 só diz o que o aluno ganha. Decisão do autor
+        """O SM §36 só diz o que o aluno ganha. Decisão do autor
         (2026-10-19): quem ensina soma na própria arte, inteiro fazendo a forma ao lado, metade só corrigindo; a regra das
         horas em cena aponta para lá, onde o GM a procura ao somar horas."""
         prog = self.u.rules("progression")
@@ -154,7 +154,7 @@ class TrainingYieldTest(SandboxCase):
         self.assertIn("#tutor.teaching_hours", prog["training_clock"]["hours_rule"])
 
     def test_tutor_doubles_and_self_taught_counts_as_tutor(self):
-        """Achado do Grok Bot (dante_silverhawk t298, decisão do autor 2026-10-31): a Mila (+7) levava 27 semanas ao 2º marco e
+        """A Mila (+7) levava 27 semanas ao 2º marco e
         o tutor não contava no relógio. Tutor de rank maior na arte dobra a folga (multipliers.tutor); o autodidata
         (mechanics.self_taught) rende assim sozinho, e os dois não somam. O apply refaz a conta pelo tutor do registro."""
         self.sheet(430, origin="native")
@@ -181,8 +181,8 @@ class TrainingYieldTest(SandboxCase):
 
 
 class TrainingRoutineTest(SandboxCase):
-    """Rotina de treino (rules/progression.json#training_clock.routine; decisão do autor, 2026-10-27; achado do Grok Bot,
-    dante T000216: 28 dias sem treino porque ninguém lembrou de gravar): cada dia que fecha soma as horas sozinho."""
+    """Rotina de treino (rules/progression.json#training_clock.routine; decisão do autor, 2026-10-27:
+    28 dias sem treino porque ninguém lembrou de gravar): cada dia que fecha soma as horas sozinho."""
 
     def setUp(self):
         super().setUp()

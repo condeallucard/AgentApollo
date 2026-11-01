@@ -143,7 +143,7 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
                 p["status"] = "concluido"
                 concluidos.append(p.get("nome") or p.get("id"))
         projetos.append(p)
-    # mesada de quem é da casa, decidida pelo chefe (rules/domain.json#household; achado do Grok Bot, dante T000212)
+    # mesada de quem é da casa, decidida pelo chefe (rules/domain.json#household)
     mesadas = [(m.get("para"), m["copper"]) for m in d.get("mesadas", []) or []
                if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0]
     despesa = declared + juros + tributo + custo_proj + sum(v for _, v in mesadas)

@@ -45,7 +45,7 @@
     "tutor_bonus": ["tempo normal de treino (sem o fator)", "vantagem no teste do feito de demonstração", "técnicas nomeadas da escola (são transmitidas)", "folga ×2 no relógio de treino (#multipliers.tutor)"],
     "tutor_rank": "tutor citado ('tutor:<id>') precisa ter a disciplina acima do rank alvo (engine TUTOR_RANK)",
     "teaching_hours": {
-      "source": "rpg_adaptation, decisão do autor (2026-10-19, achado do Grok Bot, dante_silverhawk T000069/T000074): o SM §36 só diz o que o aluno ganha; no Ars Magica o mestre que ensina ganha 'exposição', cerca de metade da prática, e explicar uma técnica é recuperá-la (aprender ensinando)",
+      "source": "rpg_adaptation, decisão do autor (2026-10-19): o SM §36 só diz o que o aluno ganha; no Ars Magica o mestre que ensina ganha 'exposição', cerca de metade da prática, e explicar uma técnica é recuperá-la (aprender ensinando)",
       "rule": "a aula soma nas horas da arte de quem ensina (training.<arte>.hours, que viram semana do relógio pela #training_clock.hours_rule): taxa rate_practice enquanto ele faz a própria forma ao lado ou luta com o aluno, rate_correcting enquanto só olha e corrige; reason 'ensino:<aluno>'. As horas do aluno contam inteiras, como qualquer treino em cena",
       "rate_practice": 1,
       "rate_correcting": 0.5
@@ -65,8 +65,8 @@
     "hours_per_week": 20,
     "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio (quem ensina: #tutor.teaching_hours). O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)",
     "offscreen_hours_per_day": 3,
-    "offscreen_source": "rpg_adaptation (decisão do autor, 2026-10-25; achado do Grok Bot, dante_silverhawk T000167: Otto e Mila treinavam na estrada e nos dias sem cena, e o GM inventava ~3 h/dia à mão): travel e time advance com --training 'quem:arte' somam até 3 h por dia inteiro que passa em training.<arte>.hours. 3 h ≈ 20 h/semana ÷ 7 dias, o mesmo ritmo do skip com foco (1 semana do relógio por semana do calendário); a prática deliberada rende pouco além de 2–4 h/dia (Ericsson, Krampe e Tesch-Römer 1993). Quem ensina praticando junto entra na lista; só corrigindo, metade à mão (#tutor.teaching_hours)",
-    "routine": "rpg_adaptation (decisão do autor, 2026-10-27; achado do Grok Bot, dante_silverhawk T000216: 28 dias do arco sem treino porque o GM não lembrou de gravar; o detector por palavra da narração errava ~4 em 5): a rotina que o jogador declara para o PC (ou o plano de um NPC) fica na ficha, training.<arte>.routine = h/dia, de 0 a offscreen_hours_per_day. Cada dia que fecha num turno (cena, time advance, travel) soma as horas sozinho (aviso TRAINING_ROUTINE), salvo o dia que já teve treino gravado daquela arte (cena ou --training; training.<arte>.routine_day guarda o último). Esquecer pesa a favor do PC, não contra. Preso, ferido ou sem tempo: op set training.<arte>.routine 0 no turno em que para (no mesmo turno, o dia não soma); volta com o valor de novo, sem somar o intervalo"
+    "offscreen_source": "rpg_adaptation (decisão do autor, 2026-10-25): travel e time advance com --training 'quem:arte' somam até 3 h por dia inteiro que passa em training.<arte>.hours. 3 h ≈ 20 h/semana ÷ 7 dias, o mesmo ritmo do skip com foco (1 semana do relógio por semana do calendário); a prática deliberada rende pouco além de 2–4 h/dia (Ericsson, Krampe e Tesch-Römer 1993). Quem ensina praticando junto entra na lista; só corrigindo, metade à mão (#tutor.teaching_hours)",
+    "routine": "rpg_adaptation (decisão do autor, 2026-10-27; o detector por palavra da narração errava ~4 em 5): a rotina que o jogador declara para o PC (ou o plano de um NPC) fica na ficha, training.<arte>.routine = h/dia, de 0 a offscreen_hours_per_day. Cada dia que fecha num turno (cena, time advance, travel) soma as horas sozinho (aviso TRAINING_ROUTINE), salvo o dia que já teve treino gravado daquela arte (cena ou --training; training.<arte>.routine_day guarda o último). Esquecer pesa a favor do PC, não contra. Preso, ferido ou sem tempo: op set training.<arte>.routine 0 no turno em que para (no mesmo turno, o dia não soma); volta com o valor de novo, sem somar o intervalo"
   },
   "milestones": {
     "menor": [
@@ -89,7 +89,7 @@
       "peça do jogo cósmico"
     ],
     "validation": "'matei 50 lobos' não é marco; 'sobrevivi dois anos no Continente Demônio' é",
-    "origin_work": "rpg_adaptation (decisão do autor, 2026-10-27; achado do Grok Bot, dante_silverhawk T000218–T000221: o GM deu como marco salva de flechas, Hirenkyaku sem rastro e Blut Vene pelo toque, que o Yhwach já faz no cânone): o que a obra de origem da alma já faz não é técnica nova de marco nem compra de treino; é da herança (abilities.heritage, com canon), e o que ainda falta na ficha entra lá pelo cânone e sobe pelos estágios (origins.json#heritage.release_enforcement). Variação do que a herança já tem é uso dela"
+    "origin_work": "rpg_adaptation (decisão do autor, 2026-10-27): o que a obra de origem da alma já faz não é técnica nova de marco nem compra de treino; é da herança (abilities.heritage, com canon), e o que ainda falta na ficha entra lá pelo cânone e sobe pelos estágios (origins.json#heritage.release_enforcement). Variação do que a herança já tem é uso dela"
   },
   "multipliers": {
     "clock_rule": "no relógio de treino (#training_clock), a folga POSITIVA da semana é multiplicada pelo produto dos clock_factor que valem para a ficha naquela semana (origin = profile.origin; phase = idade em #life_phases na data da semana, uma fase ou a lista delas; trait = id em abilities.traits; tutor = semana com tutor ou ficha autodidata); a falha desconta sem fator. Reencarnado criança com Crescimento Acelerado: ×4 (decisão do autor, 2026-10-12). 'Rende em dobro' = o mesmo marco em metade do tempo; como o limiar cresce, os marcos de uma janela fixa não dobram",
@@ -108,13 +108,13 @@
       "trait": "crescimento_acelerado"
     },
     "reencarnado_alma": {
-      "note": "rpg_adaptation (decisão do autor, 2026-10-31; achado do Grok Bot, t298): a alma já sabe aprender, e o reencarnado segue mais rápido que o nativo depois da infância (que rende ×2, #reencarnado_infancia)",
+      "note": "rpg_adaptation (decisão do autor, 2026-10-31): a alma já sabe aprender, e o reencarnado segue mais rápido que o nativo depois da infância (que rende ×2, #reencarnado_infancia)",
       "clock_factor": 1.5,
       "origin": "reincarnated",
       "phase": ["adolescencia", "adulta"]
     },
     "tutor": {
-      "note": "rpg_adaptation (decisão do autor, 2026-10-31; achado do Grok Bot, t298: a Mila, +7, levava 27 semanas ao 2º marco): treinar com tutor de rank maior na arte rende o dobro (no GURPS, estudar sozinho rende metade do estudo com professor). engine train --tutor <id>; o autodidata (traço com mechanics.self_taught, #tutor.self_taught) rende assim sem tutor, e os dois não somam",
+      "note": "rpg_adaptation (decisão do autor, 2026-10-31): treinar com tutor de rank maior na arte rende o dobro (no GURPS, estudar sozinho rende metade do estudo com professor). engine train --tutor <id>; o autodidata (traço com mechanics.self_taught, #tutor.self_taught) rende assim sem tutor, e os dois não somam",
       "clock_factor": 2,
       "tutor": true
     }

@@ -108,7 +108,7 @@ def named_signatures(c: Campaign, text: str, present: list) -> list[str]:
 
 def _release_power(ch: dict, caster: str, discipline: str, name: str | None) -> dict:
     """Poder herdado que se libera: o estágio é do poder (SM XI-5). Com estágios diferentes na disciplina, --power diz
-    qual (achado do Grok Bot, dante_silverhawk item 6: valia o estágio do primeiro)."""
+    qual."""
     cands = [p for p in (ch.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict) and p.get("discipline") == discipline]
     if name is not None:
         cands = [p for p in cands if p.get("name") == name]
@@ -238,7 +238,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         damage = "narrative"
     healing = mr.get("healing_table") or {}
     heals = discipline in healing.get("applies_to", [])
-    if heals:  # cura e desintoxicação não ferem: a escala é a da cura (achado do Grok Bot, dante_silverhawk T000014)
+    if heals:  # cura e desintoxicação não ferem: a escala é a da cura
         damage = "narrative" if narrative else None
     if failed:
         effective_rank, damage, narrative = None, None, False
@@ -263,7 +263,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if chant and not can_silent:
         warnings.append("quem não domina a disciplina em silêncio encanta por necessidade: o canto não amplifica (SM §17)")
     default_chant = mr["amplification_chant"]["default_for_silent_casters"]
-    if amplifies and chant != default_chant:  # achado do Grok Bot, dante_silverhawk T000020: --chant nome sem o jogador dizer
+    if amplifies and chant != default_chant:
         warnings.append(f"canto {chant} escolhido: o tipo é pedido do jogador (sem pedido, vale o {default_chant}); o texto "
                         f"do canto é fala do PC, só o que ele escreveu (policies/narration.md §1)")
     if stage.get("exhaustion_condition"):

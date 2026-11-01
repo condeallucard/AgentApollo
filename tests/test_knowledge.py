@@ -73,7 +73,7 @@ class KnowledgeTest(SandboxCase):
         ded = [{"holder": "npc_carla", "item": {"belief": "Ana é a herdeira", "about": [PC], "source": "deduced", "secret": True}}]
         res = self.play(events=[ev], knowledge_changes=ded)
         self.assertIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
-        # achado do Grok Bot (dante_silverhawk T000031): o visível já se grava; a mensagem diz como, no montador
+
         self.assertIn('event … --public "', next(w["message"] for w in res["warnings"] if w["code"] == "SUMMARY_MAY_LEAK"))
         res = self.play(events=[dict(ev, public_summary=seen)], knowledge_changes=ded)
         self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
@@ -83,7 +83,7 @@ class KnowledgeTest(SandboxCase):
         self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])  # todos deduziram: nada vaza
 
     def test_names_alone_do_not_make_a_leak(self):
-        """Achado do Grok Bot (dante_silverhawk T000019): a dedução de Greta e o summary do desjejum só dividiam o nome
+        """A dedução de Greta e o summary do desjejum só dividiam o nome
         e 'tarde', no limiar. Nome de personagem diz quem, não o que se deduziu, e sai da conta (no histórico: dante 7 → 3
         avisos; klein 7 → 7, um falso a menos e um vazamento real a mais, T000023)."""
         ev = {"type": "social", "summary": "Bruno chama Carla para a tarde; Carla olha para Bruno", "location": "loc_vila",
@@ -94,7 +94,7 @@ class KnowledgeTest(SandboxCase):
         self.assertNotIn("SUMMARY_MAY_LEAK", [w["code"] for w in res["warnings"]])
 
     def test_what_was_said_aloud_is_not_a_leak(self):
-        """Achado do Grok Bot (dante_silverhawk T000051–T000052): a dedução de Edric repetia o que Ivo disse diante da mesa,
+        """A dedução de Edric repetia o que Ivo disse diante da mesa,
         e o aviso disparou. Vaza quem narra o pensamento (rules/narration.json#summary_mind_verbs); no histórico das duas
         campanhas, 13 avisos viram 6 e os 5 vazamentos reais ficam."""
         said = "Bruno diz diante da mesa que o castelão vai querer ver a herdeira com os próprios olhos"
@@ -110,7 +110,7 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("('deduz')", msg)
 
     def test_invalid_source_and_confidence_list_the_valid_values(self):
-        """Achado do Grok Bot (dante_silverhawk T000019–T000020): '--source read' e '--confidence 0.8' eram recusados sem
+        """'--source read' e '--confidence 0.8' eram recusados sem
         dizer o que vale (engine/knowledge.py SOURCES, CONFIDENCE)."""
         for item, valid in (({"source": "read"}, "witnessed, told, rumor"), ({"source": "told", "via": "npc_bruno",
                                                                              "confidence": "0.8"}, "high, medium, low")):
@@ -131,8 +131,8 @@ class KnowledgeTest(SandboxCase):
         self.assertEqual(state["last_decision"]["uses_knowledge"], [secret])
 
     def test_turn_new_shows_what_npcs_in_scene_want_and_remember(self):
-        """Pedido do autor (2026-10-21, a profundidade do Grok): o turn new dava o PC e nada dos NPCs; com as mesmas
-        regras, o Grok citava K em 100% das decisões e o DM daqui em 8%. Cada NPC da cena sai com humor, o que quer e as
+        """Pedido do autor (2026-10-21, a profundidade das mesas): o turn new dava o PC e nada dos NPCs; com as mesmas
+        regras, a dante citava K em 100% das decisões e a klein em 8%. Cada NPC da cena sai com humor, o que quer e as
         lembranças mais recentes sobre quem está ali (rules/social.json#npc_in_scene; agents/npc.md)."""
         from engine.memory import npc_lines
 
@@ -164,10 +164,10 @@ class KnowledgeTest(SandboxCase):
         self.assertNotIn("voz:", next(ln for ln in lines if "(npc_carla" in ln))
 
     def test_npc_in_scene_deciding_without_what_he_remembers_is_warned(self):
-        """Recomendação 4 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisões do autor (2026-10-22): o NPC
+        """Recomendação 4 da pesquisa, decisões do autor (2026-10-22): o NPC
         em cena que decide sem citar a lembrança que o bloco 🫂 mostrou dele sobre quem está ali ganha aviso com os K
-        (klein 60 de 67 nos últimos 40 turnos, Grok 0 de 76); o bloco marca '⏳ sem prazo' no NPC que quer algo e não tem
-        agendado (só no bloco: o Grok também não agenda)."""
+        (klein 60 de 67 nos últimos 40 turnos, dante 0 de 76); o bloco marca '⏳ sem prazo' no NPC que quer algo e não tem
+        agendado (só no bloco: a dante também não agenda)."""
         from engine.memory import npc_lines
 
         self.play(time={"advance_minutes": 1440})  # a chegada de Ana (sessão zero) vira lembrança de antes de hoje
@@ -258,7 +258,7 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("Rosa (npc_rosa) · quer: juntar a passagem para Milis", "\n".join(place_lines(self.reopen())))
 
     def test_npc_block_weighs_memories_and_merges_the_same_fact(self):
-        """Recomendação 2 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): das
+        """Recomendação 2 da pesquisa, decisão do autor (2026-10-21): das
         lembranças de cada NPC, uma pela importância do evento de origem e o resto pela recência (o salvamento não perde
         para o pão comprado depois); o mesmo evento visto por 2+ NPCs da cena sai numa linha só, com o K de cada um (na
         dante, 4 testemunhas repetiam "Volta de noite ao solar")."""
@@ -280,12 +280,12 @@ class KnowledgeTest(SandboxCase):
 
     def test_npc_static_warns_until_mood_intention_or_plan_moves(self):
         """Pedido do autor (2026-10-21): NPC que decide 3 vezes sem mudar humor, intenção nem plano ganha aviso
-        NPC_STATIC (rules/social.json#npc_in_scene.static_after). Medido nos últimos 60 turnos: 0 no Grok, 49 aqui."""
+        NPC_STATIC (rules/social.json#npc_in_scene.static_after). Medido nos últimos 60 turnos: 0 na dante, 49 na klein."""
         dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
         warned = [("NPC_STATIC" in [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]]) for _ in range(3)]
         self.assertEqual(warned, [False, False, True])
-        # decisão do autor (2026-10-23, com o Grok Bot): depois do aviso, a parada sem motivo avisa de novo, sem recusar;
-        # ficar parado é decisão do NPC (achado do Grok, revisão do main, item 1a)
+        # decisão do autor (2026-10-23): depois do aviso, a parada sem motivo avisa de novo, sem recusar;
+        # ficar parado é decisão do NPC
         self.assertIn("NPC_STATIC_UNEXPLAINED", [w["code"] for w in self.play(npc_decisions=[dec])["warnings"]])
         self.play(npc_decisions=[dict(dec, keeps="Bruno não confia em forasteiro desde o incêndio do moinho")])
         self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
@@ -320,7 +320,7 @@ class KnowledgeTest(SandboxCase):
             {"npc": "npc_bruno", "decision": "cobra o moleiro", "uses_knowledge": [kid], "perceived": []}])
 
     def test_retcon_event_gives_only_the_world_line_to_who_is_not_rewritten(self):
-        """Achado do Grok Bot (dante T000105, revisão do main): o K de testemunha do evento retcon duplicava o fato que o
+        """O K de testemunha do evento retcon duplicava o fato que o
         lote regravou (K0928 e K0948); na klein, o T000224 deu ao PC "Retcon do T000223: …" como coisa vista (15 K vivos
         com "Retcon do…"/"Correção do…"). O summary do retcon é da mesa (AGENTS.md §5): vira saber só a linha do mundo
         (public_summary), e só de quem o lote não regrava; sem ela, ninguém, com aviso para o saber não sumir calado."""
@@ -382,7 +382,7 @@ class KnowledgeTest(SandboxCase):
             {"holder": PC, "item": {"belief": "fofoca sem fonte", "source": "told"}}])
 
     def test_witnesses_without_sheet_know_as_a_group(self):
-        """Achado do Grok Bot (dante_silverhawk T000092): os cinco da carroça viram o fogo e o saber ficou num fato do mundo,
+        """Os cinco da carroça viram o fogo e o saber ficou num fato do mundo,
         porque o portador pedia ficha, região ou facção. Decisão do autor (2026-10-20): portador de grupo `_group_<nome>`,
         sem ficha; o primeiro saber do grupo diz quem são, quantos e onde (grupo sem isso não existe)."""
         seen = {"belief": "Um rapaz ergueu fogo azul na estrada", "source": "witnessed", "about": [PC], "secret": True}
@@ -450,7 +450,7 @@ class NpcDecisionStateTest(SandboxCase):
         self.assertEqual(self.load("agent_state/world.json")["turns_since_npc_initiative"], 1)
 
     def test_reflections_are_appended_not_replaced(self):
-        """Achado do Grok Bot (dante_silverhawk T000016): a reflexão nova pelo agent_state da decisão apagava a antiga (o merge
+        """A reflexão nova pelo agent_state da decisão apagava a antiga (o merge
         trocava a lista). Reflexão é histórico (gm/memory.md): acrescenta, e a que já está não se repete."""
         old, new = {"day": 162000, "text": "a filha guarda segredo"}, {"day": 162001, "text": "a filha é leal"}
         for refl in ([old], [new], [old, new]):
@@ -469,8 +469,8 @@ class WantsReviewTest(SandboxCase):
     review_wants = True
 
     def test_npc_decides_only_after_checking_what_it_wants_against_the_story(self):
-        """Decisão do autor (2026-10-28, pop-up: 'garantir que o GM confere a história antes de usar'; achado do Grok Bot,
-        dante T000228: o Edric agiu pelo G2 que a história cumprira 20 dias antes). O que o NPC quer sem conferência há
+        """Decisão do autor (2026-10-28, pop-up: 'garantir que o GM confere a história antes de usar').
+        O que o NPC quer sem conferência há
         rules/social.json#npc_in_scene.review_days dias, ou nunca, recusa a decisão até o --checked; o 🫂 marca quem precisa,
         com cada objetivo e há quanto tempo ele moveu uma decisão."""
         from engine.memory import npc_lines

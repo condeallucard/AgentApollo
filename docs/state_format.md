@@ -94,8 +94,7 @@ de jogo na sessão aberta, o recap e o `turn new` lembram o `/salvar` e o `/sair
 `time_label` é texto livre, mas o período ("começo da noite", "fim da manhã") e o "dia N"
 são lidos pelo `validate`: fora de `rules/calendar.json#day_periods` (folga de 1 h) dá
 `TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`; o rótulo que o turno
-não regravou e que o relógio desmente o apply refaz como "<período> do dia N" (achado do Grok Bot,
-dante_silverhawk T000179/T000187: o "pôr do sol" do dia 24 ficou até as 11:29 do dia 25). Quem está em
+não regravou e que o relógio desmente o apply refaz como "<período> do dia N". Quem está em
 `present` tem a ficha no `location` da cena (`SCENE_LOCATION_MISMATCH`; o patrono fica de fora).
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
@@ -234,7 +233,7 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 
 - **Dinheiro** (`money`): o que a pessoa pode gastar, sem lugar. Onde está (bolsa, arca, com quem
   guarda) é ficção; quando importa (roubo, acesso, "pega com o Otto"), vira fato com `about`
-  (decisão do autor, 2026-10-25; achado do Grok Bot, dante_silverhawk T000188).
+  (decisão do autor, 2026-10-25).
 - **Esboço** (`"stub": true`): NPC citado e nunca visto em cena. Exige só
   `id`, `kind: "npc"`, `status` e `profile.name`; nada de aparência ou
   números inventados (`null` ou ausentes). Não rola, não é alvo e não
@@ -251,8 +250,7 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
-  `fixed` de quem ela toca: "herdeiro da casa: Dante (F0092)", achado do Grok
-  Bot, dante T000153; o `turn new` e o recap a
+  `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a
   mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (o rumo do afeto;
   "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
 - **Ofício social** (`profile.social_category`, opcional: comum, profissional,
@@ -366,7 +364,7 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   `mechanics.conjured_weapon`; sem isso, `attack --weapon` recusa
   (`WEAPON_NOT_CARRIED`; desarmado e improvisada sempre valem; espada de treino = improvisada com
   `--nonlethal`). NPC com `abilities.sword` em cena sem arma avisa `NPC_UNARMED`: a ficha nasce com a
-  arma que ele leva (achado do Grok Bot, dante_silverhawk T000173).
+  arma que ele leva.
 - Traço com `mechanics.parry_with: "<disciplina>"` apara com o rank dela
   (`combat.json#defense.parry_with`). `ac_max` de traço não soma entre
   traços: vale o maior.
@@ -519,8 +517,8 @@ chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período 
 tick o marca `"status": "due"` com `"reminder": true` e lembra "📅 venceu, com o PC no lugar"; ele fica no
 recap até o evento ou a decisão de NPC que joga a cena levar `fulfills: "SCH…"` (`turn add event|npc … --fulfills
 SCH…`), que o fecha (`done`, `fulfilled_by`); o mesmo vale para um pendente que um NPC cumpre antes do dia. Se o dia
-vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19,
-achado do Grok Bot dante_silverhawk T000033–T000034). Num salto de dias, o agendado que passou vira evento, como sempre.
+vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19).
+Num salto de dias, o agendado que passou vira evento, como sempre.
 Disputa entre NPCs com prazo leva `"contest": "<caso>"` (`rules/checks.json#contests`) e os dois lados em `event.actors`
 (`turn add schedule … --contest <caso> --actors a,b`; senão `CONTEST_SCHEDULE`). Com o PC no lugar no dia, é cena como
 qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a ficha dos dois, com semente fixa pelo id
@@ -562,7 +560,7 @@ a faixa não é cobrada até a quest fechar, e concluir com `pending` é recusad
 
 `nature`: `politico | pessoal | economico | aventura | cosmico`.
 
-Fio de **mistério** leva `mystery` (`rules/checks.json#mystery`, `gm/dice_and_oracle.md` §3-A):
+Fio de **mistério** leva `mystery` (`rules/checks.json#mystery`, `gm/oracle.md` §3-A):
 
 ```json
 "mystery": {"question": "Quem envenenou o poço do moinho?",

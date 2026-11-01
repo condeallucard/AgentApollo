@@ -34,14 +34,14 @@ class TablesTest(SandboxCase):
     with_campaign = False
 
     def test_mana_trace_lasts_longer_the_stronger_the_spell(self):
-        """Achado do Grok Bot (dante_silverhawk T000098): nenhuma regra dizia quanto dura e como se lê o resto de um feitiço;
+        """Nenhuma regra dizia quanto dura e como se lê o resto de um feitiço;
         a mesa leu contra a ameaça do rank (o fogo santo ficava MAIS difícil de sentir). Decisão do autor (2026-10-21):
         magic.json#trace, prazo que cresce com o rank (como a aura que fica do D&D 3.5/PF1) e CD pelo terço passado."""
         trace = self.u.rules("magic")["trace"]
         days = [trace["by_rank_days"][r] for r in self.u.ranks]
         self.assertEqual(days, sorted(set(days)))  # todo rank do universo, estritamente crescente
         self.assertEqual([R.threat_dc(self.u, s.split(":")[1], False) for s in trace["sense_dc"]], [10, 15, 21])
-        # decisão do autor (2026-10-23, com o Grok Bot): a contida deixa o resto da disciplina hospedeira; o patrono, nenhum
+        # decisão do autor (2026-10-23): a contida deixa o resto da disciplina hospedeira; o patrono, nenhum
         self.assertIn("magia comum da disciplina que a hospeda, no rank da ficha", trace["sources"]["liberacao_contida"])
         self.assertIn("não deixa resto de mana", trace["sources"]["patrono"])
 
@@ -216,7 +216,7 @@ class CheckProvenanceTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
     def test_overcharge_potency_climbs_one_step_up_to_advantage(self):
-        """Achado do Grok Bot (dante_silverhawk T000090): o cast dizia 'rank efetivo rei' e o scale usava a ficha (santo).
+        """O cast dizia 'rank efetivo rei' e o scale usava a ficha (santo).
         Decisão do autor (2026-10-20): a escala é da ficha; no choque de potência pura, o rank efetivo acima dela sobe um
         degrau, no máximo até vantagem, nunca a narrado (ranks.json#scale_resolution.potency; o Canhão de Pedra fura o Touki,
         e quem o lança não vira rei)."""
@@ -241,7 +241,7 @@ class CheckProvenanceTest(SandboxCase):
         self.assertEqual(checks.run_check(c, "npc_mestra", "CON", "threat:F", rank_of="agua")["roll"]["degree"],
                          "auto_success")  # a CD de ameaça já diz o rank da tarefa
         # 1 rank acima, sem oponente: nem vantagem nem desvantagem, a CD já mede a tarefa (decisão do autor de 2026-10-20,
-        # achado do Grok Bot, dante_silverhawk T000092; antes, a letra dava vantagem e decidia o dado duas vezes)
+
         self.assertEqual(checks.run_check(c, PC, "CON", "threat:F", rank_of="agua", rng=scripted(4, 15))["roll"]["mode"], "normal")
         self.assertEqual(checks.run_check(c, PC, "CON", "mundo:F", rank_of="agua", vs_rank="F", rng=scripted(4, 15))["roll"]["mode"],
                          "adv")  # rank do alvo dito à parte: é oponente, a escala de sempre
@@ -265,7 +265,7 @@ class CheckProvenanceTest(SandboxCase):
     def test_margin_band_measures_the_scale(self):
         """A folga mede a escala (rules/checks.json#margin_bands; dev/playtest/bench_escala.py P1): a margem diz quanto o
         sucesso entrega. Ana INT 14 (+2) contra CD 12 rola (mesma faixa da tarefa). Raspando é só 0–1 (decisão do autor,
-        2026-10-24, achado do Grok Bot dante_silverhawk T000107: +4 é sucesso normal)."""
+        2026-10-24)."""
         for die, band in ((10, "raspando"), (11, "raspando"), (12, "limpo"), (20, "com sobra")):
             res = checks.run_check(self.c, PC, "INT", "threat:D", rng=scripted(die))
             self.assertEqual(res["roll"]["band"], band)
@@ -444,7 +444,7 @@ class OracleTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             checks.run_oracle(self.c, "certo", "Há uma taverna na rua das casas de prazer?", why=WHY)
         self.assertEqual(ctx.exception.code, "ORACLE_CERTAIN")
-        # decisão do autor (2026-10-23, com o Grok Bot): só o genérico; o específico ou o que dá vantagem vai como provavel
+        # decisão do autor (2026-10-23): só o genérico; o específico ou o que dá vantagem vai como provavel
         self.assertIn("dá vantagem ao PC (o ferreiro rúnico, o receptador que não pergunta) não é certo: vai ao oráculo como "
                       "provavel", ctx.exception.message)
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "o quase garantido não gasta dado")
@@ -453,7 +453,7 @@ class OracleTest(SandboxCase):
         checks.run_oracle(self.reopen(), "provavel", "Há uma taverna na rua das casas de prazer?", why=WHY, rng=scripted(40))
 
     def test_roll_without_turn_warns(self):
-        """Achado do Grok Bot (dante_silverhawk T000020): oráculo rolado antes do `turn new`, sem --turn; o dado ficou só no
+        """Oráculo rolado antes do `turn new`, sem --turn; o dado ficou só no
         dice/log, sem aviso. Rolagem de cena vai ao turno; sem --turn o engine avisa (no klein, 2 de 158 rolagens soltas)."""
         def out(*extra: str) -> str:
             buf = io.StringIO()
@@ -537,7 +537,7 @@ class WhoResistsTest(SandboxCase):
                                  op("rules", "set", f"entities/characters/{PC}.json", f"stats.casual_feats.{attr}", feats)])
 
     def test_casual_social_feat_is_not_an_unasked_roll(self):
-        """Achado do Grok Bot (dante T000205; o autor no t236): CAR 24 contra um criado comum, sem etiqueta, dava CHECK_UNASKED,
+        """CAR 24 contra um criado comum, sem etiqueta, dava CHECK_UNASKED,
         sem 📐 nem ✨, e o GM narrou no mínimo. O feito casual não rola: passa, e o tamanho é o do 📐 (3 faixas = escala)."""
         ask = dict(player_input="Usar o CAR para fazê-lo contar por que o mestre tem medo")
         free = self.propose(**ask)
@@ -554,8 +554,8 @@ class WhoResistsTest(SandboxCase):
         self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")  # 1 faixa: rolaria
 
     def test_hand_dc_hides_the_casual_feat(self):
-        """Achado do Grok Bot (dante T000204): CON 24 com --dc 12 rolou (26, com sobra), e o feito casual nem foi medido;
-        no histórico, 2 casos assim (klein T000125, dante T000204), os dois com a faixa da tabela à mão."""
+        """CON 24 com --dc 12 rolou (26, com sobra), e o feito casual nem foi medido;
+        no histórico, 2 casos assim (klein T000125), os dois com a faixa da tabela à mão."""
         self.superhuman("CON")
         self.reopen()
         self.assertEqual(self.code(PC, "CON", "12"), "DC_HAND_CASUAL")
@@ -587,7 +587,7 @@ class WhoResistsTest(SandboxCase):
         self.assertFalse(checks.run_check(self.c, PC, "INT", "17", rng=scripted(10))["roll"]["derived"])
 
     def test_social_against_a_sheet_is_his_attribute_plus_the_trade(self):
-        """rules/checks.json#forms.social_vs_sheet (decisão do autor, 2026-10-18, achado do Grok Bot dante_silverhawk T000004):
+        """rules/checks.json#forms.social_vs_sheet (decisão do autor, 2026-10-18):
         o CAR dele contra o do PC, + o treino do ofício (social_category); o rank da arte não blinda a mente."""
         res = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno", rng=scripted(10))
         self.assertEqual(res["roll"]["dc"], 10)  # sem categoria = comum: CAR 10 → 10 + 0 + 0
@@ -606,7 +606,7 @@ class WhoResistsTest(SandboxCase):
         self.assertIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})  # klein_caelwyn: npc_matthias
 
     def test_sheet_and_category_give_the_same_band(self):
-        """Achado do Grok Bot (dante_silverhawk T000093/T000096): a mesma CD social, e a faixa da tarefa saía do CAR cru da
+        """A mesma CD social, e a faixa da tarefa saía do CAR cru da
         ficha (gente comum) em vez do ofício (profissional): ganhar ficha deixava o NPC mais fácil de quebrar. O ofício
         também sobe a faixa (rules/checks.json#forms.social_vs_sheet; attributes.json#task_bands.social)."""
         from support import character, create
@@ -620,7 +620,7 @@ class WhoResistsTest(SandboxCase):
         self.assertEqual((sheet["roll"]["kept"], cat["roll"]["kept"]), (10, 10))  # 1 faixa acima nos dois: o dado decide
 
     def test_sheet_created_in_the_turn_resists_in_the_same_turn(self):
-        """Achado do Grok Bot (dante_silverhawk T000094/T000095): o mago ganhou ficha no turno proposto e o check sem --turn
+        """O mago ganhou ficha no turno proposto e o check sem --turn
         não a achou; o GM queimou um número de turno. Com --turn, o check lê a ficha criada no turno; sem, a recusa diz isso."""
         from support import character, create
 
@@ -632,7 +632,7 @@ class WhoResistsTest(SandboxCase):
         self.assertIn("--turn", ctx.exception.message)
 
     def test_who_acts_adds_the_trade_too(self):
-        """Decisão do autor (2026-10-19, a partir do T000025 do Grok Bot, dante_silverhawk): o ofício soma dos dois lados,
+        """Decisão do autor (2026-10-19): o ofício soma dos dois lados,
         como a proficiência do D&D 5e/PF2e e como já somava no debate; elite contra elite volta a ser Carisma contra
         Carisma, e a vantagem do antecedente soma junto (rules/checks.json#forms.social_vs_sheet)."""
         raw = checks.run_check(self.c, PC, "CAR", "mundo:C", rng=scripted(10))["roll"]["modifier"]
@@ -652,7 +652,7 @@ class WhoResistsTest(SandboxCase):
         checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="persuasao", turn=free, rng=scripted(10))  # Bruno resiste
 
     def test_vs_alone_is_who_resists(self):
-        """Achado do Grok Bot (dante_silverhawk T000025): `check --skill … --vs <id>` sem --dc nem --disputa dava BAD_ARGS;
+        """`check --skill … --vs <id>` sem --dc nem --disputa dava BAD_ARGS;
         o caso social mais comum é --dc vs:<id>, e --vs sozinho já diz quem resiste (rules/checks.json#forms)."""
         def out(*extra: str) -> dict:
             buf = io.StringIO()
@@ -666,7 +666,7 @@ class WhoResistsTest(SandboxCase):
         self.assertEqual(out("--skill", "persuasao")["errors"][0]["code"], "BAD_ARGS")  # sem ninguém, segue perguntando
 
     def test_group_without_sheet_resists_by_category(self):
-        """Achado do Grok Bot (dante_silverhawk T000104): Persuasão contra o conselho de três anciãos sem ficha. `--dc
+        """Persuasão contra o conselho de três anciãos sem ficha. `--dc
         vs:elite_mortal` sozinho era CHECK_UNASKED e `--vs _group_anciaos` dava REF; o GM criou ficha só para destravar.
         O grupo gravado (ou nascido no turno) resiste pela categoria do --dc (rules/checks.json#forms: grupo = a maior)."""
         council = {"holder": "_group_anciaos", "group": {"who": "os três anciãos do conselho", "size": 3, "where": "loc_vila"},

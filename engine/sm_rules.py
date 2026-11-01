@@ -183,7 +183,7 @@ def _heritage_exclusive(c: Campaign, rep: Report, chars: dict, pc: dict) -> None
     names = {str(p.get("name", "")).strip().lower() for p in (pc.get("abilities") or {}).get("heritage", []) or []
              if isinstance(p, dict) and p.get("name")}
     # regra de mesa abre o NOME da técnica a quem carrega um traço dessas fontes, nunca a Herança em ficha de NPC
-    # (world/table_rules.json#nomes_herdados; achado do Grok Bot, dante_silverhawk T000110)
+    # (world/table_rules.json#nomes_herdados)
     opened = {s for r in c.load("world/table_rules.json", {"rules": []}).get("rules", []) or [] for s in r.get("nomes_herdados") or []}
     for cid, ch in chars.items():
         if ch.get("kind") == "pc":

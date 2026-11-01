@@ -92,7 +92,7 @@ class TickTest(SandboxCase):
         self.assertTrue(any("Troca de estação" in p for p in res["world_tick"]["pending"]))
 
     def test_rumor_spreading_at_its_origin_says_so(self):
-        """Achado do Grok Bot (dante_silverhawk T000010): "rumor R0001 chegou a loc_vila_alva", a própria origem, um dia
+        """"rumor R0001 chegou a loc_vila_alva", a própria origem, um dia
         depois. É a regra (rules/social.json#rumor_propagation, mesmo assentamento: 1 dia; decisão do autor, 2026-10-18):
         o rumor nasce com quem viu e vira conversa do lugar no dia seguinte. A linha diz isso."""
         self.play(rumors=[{"statement": "Ana fala com os lobos", "origin": "loc_vila"}])
@@ -101,7 +101,7 @@ class TickTest(SandboxCase):
         self.assertFalse(any("chegou a loc_vila" in r for r in report), report)
 
     def test_old_rumor_arrives_where_time_already_took_it(self):
-        """Achado do Grok Bot (dante_silverhawk T000010): o rumor vago de anos atrás ficou só no conhecimento da vila, escrito
+        """O rumor vago de anos atrás ficou só no conhecimento da vila, escrito
         à mão (K0025; na klein_caelwyn K0017, K0018 e K0280), sem registro em world/rumors.json, e nunca chegou a Wishiru,
         que o fio diz que já falava dele. Rumor com started_day no passado (decisão do autor, 2026-10-18): o alcance conta
         desde aquele dia, o que o tempo já cobriu chega no mesmo apply, o resto viaja pelo tick; dia no futuro é recusado."""
@@ -183,7 +183,7 @@ class TickTest(SandboxCase):
         self.assertEqual(len(self._recovery(res)), 1)
 
     def test_spent_and_slept_in_the_same_turn_is_listed_marked(self):
-        """Achado do Grok Bot (dante_silverhawk T000014): cura (−mana) e sono no mesmo turno composto não listavam a
+        """Cura (−mana) e sono no mesmo turno composto não listavam a
         recuperação (a ficha de antes estava cheia). O engine não sabe a ordem: lista marcado, e o GM decide."""
         spend = {"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current", "value": -5}
         rec = self._recovery(self.play(time={"advance_minutes": 360, "rest": True}, state_changes=[spend]))
@@ -243,7 +243,7 @@ class TickTest(SandboxCase):
             self.assertFalse(any(out in p for p in pending), out)
 
     def test_offstage_initiatives_are_capped_per_tick(self):
-        """Decisão do autor (2026-10-24; achado do Grok Bot, dante_silverhawk T000107: 10 vencidas num salto de dois dias;
+        """Decisão do autor (2026-10-24;
         klein T000187: 15): o tick lista até rules/social.json#npc_initiative.offstage_per_tick fora de cena, plano ou prazo
         primeiro; as outras seguem vencidas para o tick seguinte. Em cena e com agenda (SCH) vencida, sempre, fora da conta."""
         from engine import memory
@@ -287,7 +287,7 @@ class TickTest(SandboxCase):
         self.assertFalse(alarm(res))
 
     def test_living_world_alarm_skips_meta_turns_and_names_the_unmarked_npc(self):
-        """Achado do Grok Bot (dante_silverhawk T000020–T000022): o aviso veio num turno meta.config (ajuste de ficha, sem
+        """O aviso veio num turno meta.config (ajuste de ficha, sem
         cena), e Leon tinha puxado o assunto e pedido nos dois turnos antes, sem 'initiative'. Turno meta.* e creation.*
         não é cena e não conta; o aviso nomeia o último NPC que decidiu sem a marca."""
         every = int(self.reopen().meta["config"].get("npc_initiative_every_turns", 3))
@@ -302,10 +302,10 @@ class TickTest(SandboxCase):
         self.assertIn("npc_bruno", msg[0])
 
     def test_offstage_trigger_names_the_forgotten_absent_npc(self):
-        """Recomendação 3 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisão do autor (2026-10-21): a
+        """Recomendação 3 da pesquisa, decisão do autor (2026-10-21): a
         cada offstage_after_turns turnos de cena sem evento longe do PC, o apply nomeia o NPC ausente com motivo próprio
         que decidiu há mais tempo, para um passo longe do PC. Não cala em cena cheia nem em combate (o aviso antigo calava
-        em 50 de 60 turnos da klein); evento sem o PC zera. Replay com N=8: 12 avisos na klein, 2 no Grok."""
+        em 50 de 60 turnos da klein); evento sem o PC zera. Replay com N=8: 12 avisos na klein, 2 na dante."""
         limit = int(self.u.rules("social")["npc_initiative"]["offstage_after_turns"])
         alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("Mundo fora de cena")]
         reacts = {"npc": "npc_bruno", "decision": "responde", "uses_knowledge": [], "perceived": [],
@@ -341,7 +341,7 @@ class TickTest(SandboxCase):
         self.assertIn("dívida impagável", alarm(quiet[-1])[0])
         self.play(narrative="No moinho, o escravo por dívida carrega os sacos.")
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
-        # decisão do autor (2026-10-23, com o Grok Bot): o GM diz por que o tema não cabe e o contador zera; sem motivo, não
+        # decisão do autor (2026-10-23): o GM diz por que o tema não cabe e o contador zera; sem motivo, não
         self.play(narrative="A vila dorme.")
         self.play(narrative="A vila dorme.", theme_skip={"slavery": " "})
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 2)
@@ -352,7 +352,7 @@ class TickTest(SandboxCase):
             "next_initiative": None, "last_decision": None, "reflections": []}
 
     def test_offstage_initiative_draws_only_moves_the_state_supports(self):
-        """Recomendação 5 da pesquisa (docs/research/profundidade_gm_llm/relatorio.md), decisões do autor (2026-10-22): o
+        """Recomendação 5 da pesquisa, decisões do autor (2026-10-22): o
         lance da iniciativa fora de cena sai só dos que o estado do NPC sustenta, cada um com o motivo a citar. O engine nunca
         inventa motivo (o medo do autor: vilão que nem a história explica). Só com intenção: avança ou nada; na facção, mexe
         com quem agiu e descobre o que não viu; relação hostil, situação dramática; o gatilho fora de cena tira o 'nada'."""
@@ -363,7 +363,7 @@ class TickTest(SandboxCase):
         self.assertEqual(kinds(), ["avanco", "nada"])
         self.assertIn("(motivo: i1)", initiative_moves(self.reopen(), "npc_davi")[0][1])
         self.assertIn("(motivo: G1)", initiative_moves(self.reopen(), "npc_bruno")[0][1])  # sem intenção, o objetivo
-        # decisão do autor (2026-10-23, com o Grok Bot): o lance que contraria o que ele quer cede ao próximo da lista
+        # decisão do autor (2026-10-23): o lance que contraria o que ele quer cede ao próximo da lista
         drawn, line = initiative_move(self.reopen(), "npc_davi")
         other = next(text for kind, text in initiative_moves(self.reopen(), "npc_davi") if kind != drawn)
         self.assertIn(f"se contraria o que ele quer, o próximo: {other}", line)
@@ -382,7 +382,7 @@ class TickTest(SandboxCase):
         self.assertEqual(initiative_move(self.reopen(), "npc_davi"), initiative_move(self.reopen(), "npc_davi"))  # fixo
 
     def test_plan_of_a_closed_goal_moves_nobody(self):
-        """Achado do Grok Bot (dante T000228, correção do autor no t272): a história cumpriu o G2 do Edric e o plano dele
+        """A história cumpriu o G2 do Edric e o plano dele
         seguia com passos pendentes; objetivo fechado leva o plano junto (agents/npc.md). E o passo atual do formato
         (pending + current_step, docs/state_format.md) é o passo do 🫂 e do lance: o engine só lia 'active'."""
         from engine.world import has_own_reason, npc_wants
@@ -397,7 +397,7 @@ class TickTest(SandboxCase):
 
     def test_offstage_initiative_needs_a_motive_and_warns_without_a_vector(self):
         """Decisões do autor (2026-10-22): iniciativa fora de cena sem motivo do estado do NPC é recusada (NPC_NO_MOTIVE;
-        histórico: 50 de 61 na klein, 0 de 21 no Grok); sem caminho para a notícia chegar ao PC, aviso (NPC_NO_VECTOR; 23 de
+        histórico: 50 de 61 na klein, 0 de 21 na dante); sem caminho para a notícia chegar ao PC, aviso (NPC_NO_VECTOR; 23 de
         61 e 5 de 21), salvo o lance 'nada'. Em cena, nada disso: o PC vê."""
         from unittest import mock
 
@@ -532,8 +532,7 @@ class SceneLocationTest(SandboxCase):
         self.assertEqual(self.mismatched(), [])
 
     def test_npc_follows_the_scene_and_the_patron_is_not_moved(self):
-        """Era só aviso para o NPC também; desde a decisão do autor de 2026-10-26 (achado do Grok Bot, dante T000192: Ivo no
-        jantar do Solar com a ficha em Wishiru) o apply põe o NPC presente no lugar da cena. O patrono fica onde está."""
+        """Era só aviso para o NPC também; desde a decisão do autor de 2026-10-26 o apply põe o NPC presente no lugar da cena. O patrono fica onde está."""
         away = op("gm", "set", "entities/characters/npc_bruno.json", "location", "loc_asura")
         self.play(state_changes=[away], scene={"location": "loc_vila", "present": [PC, "npc_bruno"]})
         self.assertEqual((self.char("npc_bruno")["location"], self.mismatched()), ("loc_vila", []))
@@ -579,7 +578,7 @@ class ScheduledHourTest(SandboxCase):
         self.assertEqual(self.council_events(), [])  # o evento sai do turno que joga a cena
 
     def test_due_waits_for_the_piece_that_plays_it(self):
-        """Achado do Grok Bot (dante_silverhawk T000033–T000034): o lembrete marcava 'done' na hora (o "depois do jantar"
+        """O lembrete marcava 'done' na hora (o "depois do jantar"
         venceu às 18:35, no meio do jantar) e nada ligava a cena jogada a ele. Decisão do autor (2026-10-19): fica
         'vencido' e no recap até um pedaço com --fulfills fechar; se o dia vira sem a cena, acontece sem o PC."""
         from engine import memory
@@ -638,7 +637,7 @@ class ScheduledHourTest(SandboxCase):
 
 
 class InitiativeHourTest(SandboxCase):
-    """Achado do Grok Bot (dante_silverhawk T000010): Leon marcou a conversa "depois do desjejum", a iniciativa só tinha o
+    """Leon marcou a conversa "depois do desjejum", a iniciativa só tinha o
     dia e venceu à meia-noite, horas antes. Com ``at`` (período de calendar.json#day_periods, o mesmo do agendado; decisão
     do autor, 2026-10-18) ela vence quando o relógio chega ao começo do período: a virada do dia não a lista, o turno que
     anda horas a lista uma vez, e o recap segue o relógio."""

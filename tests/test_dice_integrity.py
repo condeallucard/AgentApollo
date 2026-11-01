@@ -3,7 +3,7 @@
 Regras: rolagem "engine" precisa existir em dice/log.jsonl; rolagem de pool
 precisa bater com dice/pool.txt; total e grau são recomputados pelas regras;
 rolagem de tools/roll ou à mão é aceita com aviso de "não verificável"
-(gm/dice_and_oracle.md).
+(gm/dice.md).
 """
 
 from __future__ import annotations

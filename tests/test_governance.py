@@ -108,7 +108,7 @@ class SeasonCloseTest(GovernanceCase):
         self.assertEqual(dom_mod.season_plan(self.reopen(), "dom_vale")["record"]["label"], "Outono de 450")
 
     def test_household_allowance_is_paid_by_the_season(self):
-        """rules/domain.json#household (decisão do autor, 2026-10-27; achado do Grok Bot, dante T000212): a mesada que o chefe
+        """rules/domain.json#household (decisão do autor, 2026-10-27): a mesada que o chefe
         decidiu fica na ficha do domínio, o fechamento a paga a quem é da casa e a conta como despesa; mal formada é recusada."""
         self.assert_refused("SCHEMA", intent={"type": "world.domain"},
                             state_changes=[create("rules", DOM, sheet(mesadas=[{"para": PC, "copper": 400}]))])
