@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silverhawk
-- **Próximo passo:** Quarto de Mila, noite do dia 56; menu do T000290 em aberto; arcos dos companheiros na partida; /salvar S0005 antes da partida
-- **Escrito em:** 2026-11-01 12:45 UTC
+- **Próximo passo:** T000290 menu aberto: quarto de Mila, véspera da partida (opção 3 relida: catalisador do mundo, não Cruz Quincy)
+- **Escrito em:** 2026-11-01 12:53 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silverhawk`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
