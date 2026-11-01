@@ -35,15 +35,23 @@
   circular escondido na luz, o globo ocular de ágata, a língua dourada, a taça do crânio, o
   caixão dos inimigos de Aden. O que se ergue é o teu coração."*
 - **Aden:** o Rei das Almas; patrono de graça livre e `presente`; fala.
+- **Os pedaços do Aden viram Quincy, como no anime, e estão com o Dante desde o começo:**
+  - a mão esquerda é **Pernida** (o Progresso; no cânone, Schrift "C", The Compulsory);
+  - o coração é **Gerard** (o Milagre; no cânone, Schrift "M", The Miracle: quanto mais apanha,
+    maior e mais forte fica), com a personalidade do cânone (pedido do autor);
+  - a mão direita fica com o Aden;
+  - no cânone, as Letras deles são só reconhecimento; o poder é deles, de nascença.
+- **Milagre sem custo para todo patrono de graça livre:** regra do projeto, recado nº 5 ao DEV.
+- **Só o Dante vê e ouve o Aden.** Os Quincy dele podem nascer ou despertar com habilidades,
+  como a Isolde da mesa antiga (sentia onde o Aden estava, sem vê-lo nem ouvi-lo) e o
+  Haschwalth (poder parecido com o do Yhwach). Cabe na regra atual, como traço do NPC.
 
 ### Recusado pelo autor (não volta)
 O "Schatten Bereich" com a corte morando dentro da sombra, o prazo fora dela, a cidade-sede da
 sombra e as mãos do Aden caídas pelo mundo. Motivo: inventado, inviável de jogar.
 
-### Em aberto (perguntas ao autor)
-1. As mãos do Aden: ficam com ele, ou viram Quincy como no anime (no cânone, o braço esquerdo
-   e o coração do Rei das Almas viraram Pernida e Gerard, Quincy da guarda do Yhwach)?
-2. O milagre sem custo: o autor acha "horrível" o patrono de graça livre e presente pagar
-   custo pelo milagre (`gm/patron.md`). Vale só nesta campanha ou para todo patrono de graça
-   livre (regra do projeto, pelo DEV)?
-3. Quem vê e ouve o Aden: só o Dante (como na mesa antiga) ou quem ele quiser?
+- **Até onde o Aden vai** (`intervention`): a regra de hoje, sem custo. Poder direto
+  raríssimo, sem resolver o problema do Dante por ele; ele age no mundo pelo Gerard e pelo
+  Pernida, que agem em toda cena, e pela conversa e pelas bênçãos.
+
+**Passo 2 fechado.** Próximo: passo 3, o berço, o sobrenome e a ficha (números ao máximo).
