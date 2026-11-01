@@ -428,6 +428,14 @@ do personagem. Na Câmara, Edric ri, abraça o filho e não tosse; a ausência d
 é história. O contrário é o "casaco branco, alto, cabelo que pega a luz", repetido a cada
 cena pública do Dante: etiqueta, não motivo.
 
+**Poder de outra obra traz o que exige** (Grok, dante T000286–T000288, 2026-11-01). O Heilig Pfeil
+foi narrado do dedo de quatro companheiros. Na obra de origem só três figuras disparam sem
+catalisador. Corrigindo, o Mestre errou duas vezes mais: aceitou um "arco de verdade" sem checar
+e trouxe a Cruz Quincy, um item de Bleach que não existe neste mundo. A causa estava na ficha:
+a técnica dizia o que faz e não o que exige. Na criação de personagem, o poder de fora nasce com
+a exigência dita na gramática do mundo (aqui, uma arma comum que o reishi transforma). Assim o
+Mestre lê a exigência na ficha e não a busca na memória da outra obra (AGENTS.md §10).
+
 ### 4.4 A ficha visual (para o retrato sob pedido)
 
 O retrato só sai quando o autor pede (o Grok gera e salva). Por isso a ficha precisa bastar

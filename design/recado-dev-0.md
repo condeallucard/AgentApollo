@@ -1,8 +1,9 @@
-# Recado do Designer ao DEV — nº 0: a estrutura do Designer (RASCUNHO)
+# Recado do Designer ao DEV — nº 0: a estrutura do Designer
 
-> **Rascunho, não enviado.** Só vai ao DEV quando o autor liberar. Vem antes do nº 1.
-> Revisto em 2026-10-28 contra o AGENTS.md: tudo aqui vale para qualquer agente; o texto do
-> AGENTS.md vai pronto, por troca, com saldo de −4 bytes.
+> **Liberado pelo autor em 2026-11-01** (pop-up: "junto da leva do Grok"), porque o
+> `/retomar Design` não achou cursor. Conferido de novo no mesmo dia: o §2 do AGENTS.md ainda é o
+> "Atual" abaixo (15.467 de 15.500 bytes; com as trocas, 15.463). O DEV apaga este arquivo quando
+> aplicar.
 
 ## O pedido
 
@@ -11,7 +12,7 @@ arquivos (AGENTS.md §3), sem depender da memória de um chat. O contrato está 
 `design/README.md`: **o Designer escreve só em `design/`; o DEV continua o único que escreve
 o que o jogo lê.**
 
-## 1. `AGENTS.md`: quatro trocas (saldo −4 bytes, +1 linha; hoje 15.350 de 15.500 bytes)
+## 1. `AGENTS.md`: quatro trocas (saldo −4 bytes, +1 linha)
 
 **A. §2, um terceiro modo** (+89 bytes), logo depois do bullet do MODO DESENVOLVIMENTO:
 
@@ -56,8 +57,8 @@ sai "que o `/sair` escreve" e entra o cursor do Designer.
 ## 3. Skills `retomar` e `fechar`: o modo DESIGN
 
 - `retomar design`: lê `design/README.md` e `design/MEMORIA.md`;
-- `fechar` no modo DESIGN: atualiza o `MEMORIA.md` e escreve o cursor; sem rodar testes e
-  sem commit, salvo pedido do autor.
+- `fechar` no modo DESIGN: atualiza o `MEMORIA.md`, escreve o cursor, commit só de `design/` e
+  push, sem rodar testes (autor, 2026-10-31: "é igual ao Dev").
 - O como é do DEV, com saldo de bytes menor ou igual a zero em cada skill.
 
 ## 4. `docs/architecture.md`
@@ -67,5 +68,5 @@ Uma linha sobre `design/`: o que é e quem escreve.
 ## O que não muda
 
 - Nada do jogo: nenhuma regra, policy, engine de turno nem campanha.
-- O DEV continua sem commitar `design/` (`dev/RETOMAR.md` já diz isso); o Designer commita a
-  pasta dele só a pedido do autor, num commit só com `design/`.
+- O DEV continua sem commitar `design/` (`dev/RETOMAR.md` já diz isso), salvo apagar o recado
+  aplicado; o Designer commita a pasta dele ao fechar, num commit só com `design/`.

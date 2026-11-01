@@ -1,7 +1,7 @@
 """Medidas do Designer (F2): o mundo vivo no ledger e a forma da página.
 
 Rodar da raiz do projeto: python3 design/medir.py
-klein lê do disco; dante lê de origin/mestre-grokbot (faça git fetch antes).
+klein lê do disco; dante (mesa do Grok, saiu em 2026-11-01) lê da tag de arquivo ou do branch.
 Medidas grosseiras por desenho: servem para comparar antes e depois, não como nota.
 """
 import collections
@@ -12,7 +12,10 @@ import re
 import statistics
 import subprocess
 
-BRANCH = "origin/mestre-grokbot"
+# o primeiro ref que existe: a tag que guarda o corpus da dante, ou o branch antigo
+BRANCH = next((r for r in ("arquivo/mestre-grokbot", "origin/mestre-grokbot")
+               if subprocess.run(["git", "rev-parse", "--verify", "-q", r], capture_output=True).returncode == 0),
+              "origin/mestre-grokbot")
 MESAS = {"klein": ("campaigns/klein_caelwyn/", None, "Apeiron"),
          "dante": ("campaigns/dante_silverhawk/", BRANCH, "Aden")}
 TIQUES = {  # tiques de LLM vistos nas duas mesas (design/DIAGNOSTICO.md §3); contagem, não lista de proibição

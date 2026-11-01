@@ -3,6 +3,9 @@
 > O Designer é do sistema, não da klein. O capítulo 1 da bíblia serve mais ao Dante (76% dos
 > eventos no solar, contra 46% na klein). E o aprendizado vai nos dois sentidos: o que o
 > Claude aprende com o Grok, e o que o Grok recebe do projeto.
+>
+> **O Grok saiu do projeto em 2026-11-01.** O que ele ensinou (§1, §2) vale para todo Mestre e
+> entra pela fila do `MEMORIA.md`; o que era para ele receber (recados ao Demiurgus) fica no git.
 
 ## 1. Por que o Grok narra melhor
 
