@@ -1,0 +1,156 @@
+{
+  "turn": "T000289",
+  "session": "S0005",
+  "base_revision": 284,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 1245
+  },
+  "player_input": "Opção 1: Dizer à mesa quem vai: \"— Mila guia. Bram, Ilse e Hugo vão comigo.\"",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_edric",
+      "decision": "Aprova a lista: três da casa e a do Norte que conhece o caminho; diz que é boa conta",
+      "uses_knowledge": [
+        "K2260"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "keeps": "segue orgulhoso, querendo ver o filho sair do pátio amanhã",
+      "checked": true
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve o nome de Hugo dito em voz alta, diz 'Naturalmente' e manda a criada separar mais carne seca",
+      "uses_knowledge": [
+        "K2262"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "segue querendo não perder Hugo e mandar comida para cinco",
+      "checked": true
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Ouve o próprio nome da ponta da mesa, para de comer e põe a mão no arco de caça encostado no banco",
+      "uses_knowledge": [
+        "K2258"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "teimoso, escolhido",
+        "intentions": [
+          "Segurar a haste sem apagar",
+          "Atirar com o Heilig Bogen"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No jantar da noite do dia 56, no salão do Solar, Dante diz à mesa quem vai ao Norte: Mila guia, e Bram, Ilse e Hugo vão com ele; Edric aprova a conta; Greta ouve o nome de Hugo e manda separar mais carne seca; Isolde não diz nada e aperta o pulso do filho; Bram, na ponta de baixo, ouve o próprio nome e põe a mão no arco de caça encostado no banco",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_bram"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Noite do dia 56, jantar no salão do Solar: Dante disse à mesa que Mila guia e Bram, Ilse e Hugo vão com ele ao Norte; Edric aprovou, Greta separa carne seca para Hugo, Bram pôs a mão no arco de caça",
+    "present": [
+      "pc_dante",
+      "npc_edric",
+      "npc_isolde",
+      "npc_greta",
+      "npc_bram",
+      "npc_aden"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dizer a Greta: \"— Hugo volta comigo.\"",
+      "Dizer a Bram: \"— Traz o arco amanhã. É com ele que você aprende.\"",
+      "Depois do vinho, subir com Isolde à sala dela",
+      "Recolher-se cedo, para estar de pé quando Mila sair",
+      "Passar no quarto de Mila antes de dormir"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Solar Silverhawk · 🕰️ Dia 56 da primavera de K450, noite · 📅 Mila nas costureiras (amanhã, manhã) · partida ao Norte (amanhã, tarde)\n\nUma vela da ponta da mesa se afoga na própria cera e apaga com um chiado curto. Ninguém troca. A criada que ia trocar fica parada na porta, com a vela nova na mão, porque Dante pousou a taça.\n\nEle não ergue a voz. Não precisa. O salão é de pedra e devolve tudo.\n\n— Mila guia.\n\nEdric para a taça a meio caminho da boca.\n\n— Bram, Ilse e Hugo vão comigo.\n\nNa ponta de baixo, o banco de Bram range. Ele estava comendo de cabeça baixa e para com o pão na mão. Não olha para Dante. Olha para o próprio prato, como quem ouviu o nome de longe e precisa confirmar que era o dele. Depois, sem largar o pão, estende a outra mão para o lado, onde o arco de caça está encostado no banco e fecha os dedos na madeira.\n\nFica assim.\n\nEdric pousa a taça. Conta com o olhar, devagar, como conta o pedágio no livro da ponte.\n\n— Três da casa — diz. — E a do Norte, que sabe o caminho.\n\nPega a taça de novo.\n\n— Boa conta, meu terceiro.\n\nBebe. É só o que diz. Mas, ao beber, olha para Greta por cima do vinho, rápido, e desvia.\n\nGreta ouviu. A faca está alinhada com o prato, onde ela deixou. Ela não toca nela. Fica um instante olhando o queijo cortado em fatias iguais, como se uma estivesse sobrando.\n\nO nome do filho foi dito em voz alta, na mesa da casa. Ela sabia desde ontem, quando entrou na cozinha sem dizer nada. Saber e ouvir são duas coisas.\n\n— Naturalmente — diz.\n\nVira o rosto para a criada da porta, a da vela.\n\n— Mais carne seca. Separa à parte, num pano. — Uma pausa curta. — O pano bom.\n\nA criada some com a vela nova ainda na mão. A vela afogada continua apagada.\n\nGreta não olha para Dante. Ajeita a fatia de queijo que sobrava e a põe no prato de Edric, que não pediu.\n\nIsolde não diz nada. Os dois dedos dela ainda estão no pulso do filho, de antes, e agora apertam um pouco. Não é ironia. É a mão de uma mãe que acabou de ouvir os nomes de quem vai dormir na estrada ao lado do filho dela, e que conta, como Edric contou, só que outra coisa.\n\nAtrás da cadeira dela, Aden levanta o rosto devagar, de olhos fechados, virado para a ponta de baixo da mesa, onde Bram segura o arco.\n\nA voz chega dali, baixa, em três batidas:\n\n*Esse já tem o arco. Só não sabe ainda. O dedo nunca foi dele.*\n\nBram, na ponta, volta a comer. A mão continua no arco.\n\nEdric enche a taça do filho outra vez, sem perguntar. A garrafa do avô baixa mais um dedo.\n\nLá fora, do lado do estábulo, chega um relincho e a voz baixa e rápida de Otto falando com alguém que ainda não dormiu.\n\nA mesa espera o que o herdeiro vai dizer agora.\n\n1. Dizer a Greta: \"— Hugo volta comigo.\"\n2. Dizer a Bram: \"— Traz o arco amanhã. É com ele que você aprende.\"\n3. Depois do vinho, subir com Isolde à sala dela\n4. Recolher-se cedo, para estar de pé quando Mila sair\n5. Passar no quarto de Mila antes de dormir\n6. Outra ação (descreva)",
+  "revision_after": 285,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 1260,
+    "label": "K450 Primavera 56, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000431"
+    ],
+    "knowledge": [
+      "K2263",
+      "K2264",
+      "K2265",
+      "K2266",
+      "K2267",
+      "K2268"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T12:32:49+00:00",
+  "seal": "1ef43d699ba925556762daaa7aba9b142271ac6d617471dcbc62e49918cbc976"
+}

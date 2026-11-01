@@ -63,10 +63,10 @@
     "day": 162057
   },
   "last_decision": {
-    "turn": "T000288",
-    "decision": "Ouve que a partida é amanhã, decide estar no pátio para ver o filho sair e manda trazer o resto do vinho do pai",
+    "turn": "T000289",
+    "decision": "Aprova a lista: três da casa e a do Norte que conhece o caminho; diz que é boa conta",
     "uses_knowledge": [
-      "K2122"
+      "K2260"
     ]
   },
   "reflections": [
@@ -98,7 +98,7 @@
     }
   ],
   "trajectory": "respeito frio que esquenta: Dante falou uma vez, na hora certa, e deixou a casa falar; agora o trata como herdeiro que se pode levar à mesa dos outros",
-  "last_appearance_turn": "T000288",
+  "last_appearance_turn": "T000289",
   "last_blessing_turn": "T000102",
   "static_decisions": 0,
   "wants_checked": 162055

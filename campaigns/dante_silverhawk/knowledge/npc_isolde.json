@@ -1606,6 +1606,29 @@
         "day": 162055,
         "turn": "T000288"
       }
+    },
+    {
+      "belief": "No jantar da noite do dia 56, no salão do Solar, Dante diz à mesa quem vai ao Norte: Mila guia, e Bram, Ilse e Hugo vão com ele; Edric aprova a conta; Greta ouve o nome de Hugo e manda separar mais carne seca; Isolde não diz nada e aperta o pulso do filho; Bram, na ponta de baixo, ouve o próprio nome e põe a mão no arco de caça encostado no banco",
+      "about": [
+        "pc_dante",
+        "npc_edric",
+        "npc_greta",
+        "npc_isolde",
+        "npc_bram"
+      ],
+      "source": "witnessed",
+      "event": "E000431",
+      "confidence": "high",
+      "id": "K2267",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000289"
+      }
     }
   ]
 }

@@ -3,33 +3,32 @@
   "time_label": "noite do dia 56",
   "present": [
     "pc_dante",
+    "npc_edric",
+    "npc_isolde",
+    "npc_greta",
     "npc_bram",
-    "npc_ilse",
-    "npc_hugo",
-    "npc_mila",
-    "npc_otto",
     "npc_aden"
   ],
-  "situation": "Noite do dia 56, jantar no salão do Solar: Dante contou a Edric e Isolde que parte ao Norte amanhã à tarde; Edric vai vê-lo sair do pátio, Isolde diz que vai dormir nesta viagem, Greta põe pão para cinco",
+  "situation": "Noite do dia 56, jantar no salão do Solar: Dante disse à mesa que Mila guia e Bram, Ilse e Hugo vão com ele ao Norte; Edric aprovou, Greta separa carne seca para Hugo, Bram pôs a mão no arco de caça",
   "recent": [
-    "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele",
     "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46",
     "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar",
     "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite",
-    "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta"
+    "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta",
+    "No jantar da noite do dia 56, no salão do Solar, Dante diz à mesa quem vai ao Norte: Mila guia, e Bram, Ilse e Hugo vão com ele; Edric aprova a conta; Greta ouve o nome de Hugo e manda separar mais carne seca; Isolde não diz nada e aperta o pulso do filho; Bram, na ponta de baixo, ouve o próprio nome e põe a mão no arco de caça encostado no banco"
   ],
-  "last_image": "A garrafa fica no meio da mesa, com mais da metade, e o vinho do avô brilha escuro à luz das velas gastas.",
+  "last_image": "A mesa espera o que o herdeiro vai dizer agora.",
   "pending_menu": {
     "options": [
-      "Dizer à mesa quem vai: \"— Mila guia. Bram, Ilse e Hugo vão comigo.\"",
       "Dizer a Greta: \"— Hugo volta comigo.\"",
+      "Dizer a Bram: \"— Traz o arco amanhã. É com ele que você aprende.\"",
       "Depois do vinho, subir com Isolde à sala dela",
       "Recolher-se cedo, para estar de pé quando Mila sair",
       "Passar no quarto de Mila antes de dormir"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000288"
+    "served_turn": "T000289"
   },
   "pending_question": null,
-  "updated_turn": "T000288"
+  "updated_turn": "T000289"
 }

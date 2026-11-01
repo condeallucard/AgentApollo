@@ -6,19 +6,19 @@
     "Segurar a haste sem apagar",
     "Atirar com o Heilig Bogen"
   ],
-  "mood": "teimoso, mais perto",
+  "mood": "teimoso, escolhido",
   "next_initiative": {
     "day": 162056
   },
   "last_decision": {
-    "turn": "T000288",
-    "decision": "Treina a hora inteira sem pedir pausa; segura a haste mais tempo, contando as respirações; quando Dante encerra, responde 'Amanhã.'",
+    "turn": "T000289",
+    "decision": "Ouve o próprio nome da ponta da mesa, para de comer e põe a mão no arco de caça encostado no banco",
     "uses_knowledge": [
-      "K2235"
+      "K2258"
     ]
   },
   "reflections": [],
   "wants_checked": 162055,
   "static_decisions": 0,
-  "last_appearance_turn": "T000288"
+  "last_appearance_turn": "T000289"
 }

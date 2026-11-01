@@ -18,10 +18,10 @@
     "day": 162048
   },
   "last_decision": {
-    "turn": "T000288",
-    "decision": "Diz que a cozinha põe pão para cinco e pergunta só se Hugo come direito no caminho",
+    "turn": "T000289",
+    "decision": "Ouve o nome de Hugo dito em voz alta, diz 'Naturalmente' e manda a criada separar mais carne seca",
     "uses_knowledge": [
-      "K2131"
+      "K2262"
     ]
   },
   "reflections": [
@@ -34,7 +34,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000288",
+  "last_appearance_turn": "T000289",
   "trajectory": "madrasta que aceitou o Rei pelo sangue (T000200); leal, fria só por costume; vê Hugo a serviço do irmão e a casa maior do que sonhou",
   "static_decisions": 0,
   "wants_checked": 162055
