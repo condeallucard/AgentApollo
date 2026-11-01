@@ -1,0 +1,534 @@
+"""Eventos, conhecimento, fatos, rumores e memória do turno, e a emenda de turno aplicado (gm/memory.md, gm/knowledge.md)."""
+
+from __future__ import annotations
+
+import re
+
+from . import calendar as cal_mod
+from .campaign import Campaign
+from .errors import Report
+from .domain import pc_names
+from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid
+from .validate import EVENT_TYPES, MEMORY_KINDS, turn_seal
+from .world import deliver_rumor, rumor_reach
+from .apply_base import DEFAULT_SCENE, LEAK_OVERLAP, WORD4, _words, turn_rel
+
+
+# ---------------------------------------------------------------- eventos
+def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:
+    ids = []
+    rel = f"events/{turn['session']}.json"
+    data = c.load_copy(rel, {"session": turn["session"], "events": []})
+    private = [(kc.get("holder"), _words(kc["item"].get("belief") or "")) for kc in turn.get("knowledge_changes") or []
+               if isinstance(kc.get("item"), dict) and (kc["item"].get("source") == "deduced" or kc["item"].get("secret"))]
+    # nome diz quem, não o que se deduziu: fora da conta
+    names = {w for ch in c.characters().values() for n in [(ch.get("profile") or {}).get("name") or "",
+                                                           *((ch.get("profile") or {}).get("aliases") or [])]
+             for w in _words(n)} if private else set()
+    private = [(h, w - names) for h, w in private]
+    # vaza quem narra o pensamento ("Thomas deduz que…"), não quem repete o que se viu ou se disse;
+    # universo sem a lista fica só na sobreposição de palavras
+    verbs = c.universe.rules("narration").get("summary_mind_verbs", {}).get("verbs") if private else None
+    mind = re.compile(r"\b(?:" + "|".join(map(re.escape, verbs)) + r")\b", re.I) if verbs else None
+    for i, raw in enumerate(events):
+        ev = dict(raw)
+        if ev.get("type") not in EVENT_TYPES:
+            rep.error("SCHEMA", f"evento {i}: tipo inválido {ev.get('type')} (válidos: {', '.join(EVENT_TYPES)})")
+            continue
+        if not ev.get("summary"):
+            rep.error("SCHEMA", f"evento {i}: summary obrigatório")
+        patron = (c.meta.get("config") or {}).get("patron")
+        if ev.get("blessing") and isinstance(patron, dict) and patron.get("id") not in (ev.get("actors") or []):
+            # testemunha não dá bênção e o PATRON_STINGY não a contaria
+            rep.error("BLESSING_ACTOR", f"evento {i}: bênção sem o patrono em actors: --actors {patron.get('id')} "
+                                        f"(rules/origins.json#patron.unasked_offer)")
+        if ev.get("happened") is not None and not (isinstance(ev["happened"], str) and ev["happened"].strip()
+                                                   and ((turn.get("intent") or {}).get("type") or "").startswith("creation.")):
+            rep.error("EVENT_HAPPENED", f"evento {i}: 'happened' (a data narrada, texto) é só do feito de antes da campanha, "
+                                        f"num turno creation.*; em jogo o evento é do relógio")
+        eid = c.next_id("event", "E", 6)
+        ev["id"] = eid
+        ev["turn"] = turn["turn"]
+        ev.setdefault("day", end_abs)
+        ev.setdefault("minute", clock.get("minute", 0))
+        ev.setdefault("actors", [])
+        ev.setdefault("witnesses", [])
+        ev.setdefault("importance", 3)
+        ev.setdefault("offscreen", False)
+        for key in ("faction", "hostile_to", "cause", "creature_rank", "location", "domain"):
+            ev.setdefault(key, None)
+        auto = ev.pop("auto_knowledge", True)
+        data["events"].append(ev)
+        ids.append(eid)
+        if auto:
+            present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
+            if ev.get("type") == "retcon":
+                # o summary do retcon é da mesa ("Retcon do T…"): vira saber só a linha do mundo, de quem o lote não regrava
+                # (klein: 15 K vivos com "Retcon do…"/"Correção do…")
+                again = {k.get("holder") for k in turn.get("knowledge_changes") or [] if not k.get("retract")}
+                present = [w for w in present if w not in again]
+                if present and not ev.get("public_summary"):
+                    rep.warn("RETCON_KNOWLEDGE", f"evento {i}: o retcon não vira saber de {present}: o que eles passam a saber "
+                                                 f"vai na linha do mundo (event retcon … --public \"…\") ou no know de cada um")
+                    present = []
+            # dedução/segredo de só parte dos presentes, citado no summary: vira 'witnessed' de todos (achado klein_caelwyn T000065)
+            # ponytail: sobreposição de palavras ≥ 5 letras ≥ LEAK_OVERLAP (no histórico: sem relação 0–0.09, vazamento ≥ 0.36)
+            said = _words(ev["summary"]) - names
+            split = {h for h, w in private if h in present and w and len(w & said) / len(w) >= LEAK_OVERLAP}
+            thought = mind.search(ev["summary"]) if mind else None
+            if split and set(present) - split and not ev.get("public_summary") and (thought or not mind):
+                rep.warn("SUMMARY_MAY_LEAK", f"evento {i}: o summary narra o que {sorted(split)} pensaram"
+                                             + (f" ('{thought.group(0)}')" if thought else "") + f", e vira conhecimento de "
+                                             f"{sorted(set(present) - split)}; grave 'public_summary' só com o que se viu e "
+                                             f"ouviu (no montador: event … --public \"o que se viu e ouviu\")")
+            for who in present:
+                turn.setdefault("_auto_knowledge", []).append({
+                    "holder": who,
+                    "item": {"belief": ev.get("public_summary") or ev["summary"], "about": ev["actors"], "source": "witnessed",
+                             "event": eid, "confidence": "high"},
+                })
+    c.stage(rel, data)
+    return ids
+
+
+def _apply_events(c: Campaign, turn: dict, rep: Report, end_abs: int, clock: dict) -> tuple[list[str], list[str]]:
+    ids = _append_events(c, turn, rep, turn.get("events", []) or [], end_abs, clock)
+    auto = turn.pop("_auto_knowledge", [])
+    k_ids = _apply_knowledge(c, auto, rep, turn, end_abs, ids) if auto else []
+    return ids, k_ids
+
+
+def _fulfill_scheduled(c: Campaign, turn: dict, rep: Report, event_ids: list[str]) -> None:
+    """``fulfills: SCH…`` no evento ou na decisão de NPC fecha o agendado pendente ou vencido que a cena jogou (decisão do
+    autor, 2026-10-19)."""
+    marks = [(f"evento {i}", e.get("fulfills"), event_ids[i] if i < len(event_ids) else None)
+             for i, e in enumerate(turn.get("events") or [])]
+    marks += [(f"npc_decisions[{i}]", d.get("fulfills"), d.get("npc")) for i, d in enumerate(turn.get("npc_decisions") or [])]
+    marks = [m for m in marks if m[1]]
+    if not marks:
+        return
+    ws = c.load_copy("agent_state/world.json", {"scheduled": []})
+    for where, sid, by in marks:
+        # o id repetido de antes do id do engine: fecha o aberto (achado klein_caelwyn T000211)
+        s = next((x for x in ws.get("scheduled", []) if x.get("id") == sid and x.get("status") in ("pending", "due")), None)
+        if s is None:
+            rep.error("REF", f"{where}: fulfills {sid} não é agendado pendente nem vencido (agent_state/world.json#scheduled)")
+            continue
+        s["status"], s["fulfilled_by"] = "done", by
+    c.stage("agent_state/world.json", ws)
+
+
+def _resolve_event(turn: dict, ref: str, event_ids: list[str], c: Campaign) -> dict | None:
+    if isinstance(ref, str) and ref.startswith("@"):
+        try:
+            idx = int(ref[1:])
+            ev = dict((turn.get("events") or [])[idx])
+            ev["id"] = event_ids[idx] if idx < len(event_ids) else None
+            return ev
+        except (ValueError, IndexError):
+            return None
+    for rel in c.listdir("events"):
+        for ev in c.load(rel).get("events", []):
+            if ev.get("id") == ref:
+                return ev
+    return None
+
+
+# ---------------------------------------------------------------- conhecimento, fatos, rumores
+def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, end_abs: int, event_ids: list[str],
+                     by_index: dict[int, str] | None = None) -> list[str]:
+    """``by_index``: recebe o id de cada knowledge_changes[n] (o '@k<n>' do --uses do NPC)."""
+    ids = []
+    for i, kc in enumerate(changes or []):
+        where = f"knowledge_changes[{i}]"
+        holder = kc.get("holder")
+        item = dict(kc.get("item") or {})
+        new_group = bool(holder) and holder_kind(holder) == "group" and not holder_valid(c, holder)
+        if not holder or not holder_valid(c, holder) and not (new_group and group_ok(c, kc.get("group"))):
+            rep.error("REF", f"{where}: holder inexistente {holder}" + ("; grupo novo leva 'group': {who, size ≥ 1, where?} "
+                                                                       "(know … --group \"<quem>\" --size N --where <loc>)" if new_group else ""))
+            continue
+        if kc.get("retract"):
+            _retract_knowledge(c, rep, where, holder, kc, turn)
+            continue
+        if not item.get("belief"):
+            rep.error("SCHEMA", f"{where}: belief obrigatório")
+            continue
+        if item.get("source") not in SOURCES:
+            rep.error("SCHEMA", f"{where}: source inválida {item.get('source')} (vale: {', '.join(SOURCES)})")
+            continue
+        via = str(item.get("via") or "")
+        if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
+            rep.error("REF", f"{where}: 'told' exige 'via' com quem contou (id com ficha, ou 'fora:<quem>' para quem não tem ficha)")
+        if item.get("domain") == "earth":
+            ch = c.character(holder)
+            if ch is None or ch.get("profile", {}).get("origin") != "reincarnated":
+                rep.error("EARTH_KNOWLEDGE", f"{where}: conhecimento da Terra só no PC reencarnado (SM §5-A)")
+                continue
+        ev_ref = item.get("event")
+        if item["source"] == "witnessed" and ev_ref and holder_kind(holder) == "entity":
+            ev = _resolve_event(turn, ev_ref, event_ids, c)
+            if ev is not None and holder not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
+                rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {holder} não testemunhou {ev_ref}")
+            elif ev is not None and isinstance(ev_ref, str) and ev_ref.startswith("@"):
+                item["event"] = ev.get("id")
+        kid = c.next_id("knowledge", "K", 4)
+        item.update({"id": kid})
+        item.setdefault("fact", None)
+        item.setdefault("about", [])
+        item.setdefault("accurate", True)
+        item.setdefault("via", None)
+        item.setdefault("confidence", "high")
+        item.setdefault("secret", False)
+        item.setdefault("domain", "world")
+        item["learned"] = {"day": end_abs, "turn": turn["turn"]}
+        rel = holder_path(holder)
+        data = c.load_copy(rel, {"holder": holder, "kind": holder_kind(holder), "items": []})
+        if new_group:
+            data["group"] = kc["group"]
+        data["items"].append(item)
+        c.stage(rel, data)
+        ids.append(kid)
+        if by_index is not None:
+            by_index[i] = kid
+    return ids
+
+
+def _retract_knowledge(c: Campaign, rep: Report, where: str, holder: str, kc: dict, turn: dict) -> None:
+    """Anula um conhecimento que nunca deveria ter existido. Só em /retcon aprovado: o item fica
+    no arquivo (o ledger não se reescreve), marcado, e sai do `knows` e das decisões de NPC."""
+    kid = kc["retract"]
+    if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+        rep.error("RETRACT_RETCON_ONLY", f"{where}: retirar {kid} só em turno meta.retcon (/retcon aprovado); "
+                                         f"quem esquece ou muda de ideia ganha conhecimento novo, não apaga o antigo")
+        return
+    if not kc.get("reason"):
+        rep.error("SCHEMA", f"{where}: retract exige reason")
+        return
+    rel = holder_path(holder)
+    data = c.load_copy(rel, {"items": []})
+    item = next((i for i in data.get("items", []) if i.get("id") == kid), None)
+    if item is None or item.get("retracted"):
+        rep.error("REF", f"{where}: {holder} não tem {kid} ativo para retirar")
+        return
+    item["retracted"] = {"turn": turn["turn"], "reason": kc["reason"]}
+    c.stage(rel, data)
+
+
+def _apply_facts(c: Campaign, turn: dict, rep: Report, end_abs: int) -> tuple[list[str], dict[int, str]]:
+    """Ids dos fatos gravados e o id de cada facts[n] do turno (o '@f<n>' da verdade do mistério)."""
+    ids, by_index = [], {}
+    facts = list(turn.get("facts", []) or [])
+    # a resposta do oráculo vira fato pelo registro dele, não pelo 'facts' que o turno preenchido pode ter trocado
+    # (achado klein_caelwyn T000112: 14 de 42 respostas tinham sumido)
+    have = {f.get("statement") for f in facts}
+    facts += [{"statement": s, "by": "oracle", "about": []} for o in turn.get("oracle") or []
+              if (s := f"{o.get('question')} → {o.get('answer')}") not in have]
+    if not facts:
+        return ids, by_index
+    data = c.load_copy("world/facts.json", {"facts": []})
+    for i, f in enumerate(facts):
+        if f.get("retract"):  # fato que nunca deveria ter sido gravado: só em /retcon aprovado, como conhecimento e rumor
+            rec = next((x for x in data["facts"] if x.get("id") == f["retract"] and not x.get("retracted")), None)
+            if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+                rep.error("RETRACT_RETCON_ONLY", f"facts[{i}]: retirar {f['retract']} só em turno meta.retcon (/retcon aprovado); "
+                                                 f"o que a ficção muda depois é fato novo, não apaga o antigo")
+            elif not f.get("reason"):
+                rep.error("SCHEMA", f"facts[{i}]: retract exige reason")
+            elif rec is None:
+                rep.error("REF", f"facts[{i}]: não há fato {f['retract']} ativo para retirar")
+            else:
+                rec["retracted"] = {"turn": turn["turn"], "reason": f["reason"]}
+            continue
+        if f.get("oracle_of"):  # resposta de oráculo de turno antigo que não virou fato (ORACLE_FACT_MISSING): grava com a origem
+            old = c.load(f"turns/{f['oracle_of']}.json", None) if re.fullmatch(r"T\d{6}", str(f["oracle_of"])) else None
+            if not old or old.get("status") != "applied":
+                rep.error("REF", f"facts[{i}]: oracle_of {f['oracle_of']} não é turno aplicado")
+                continue
+            have = {x.get("statement") for x in data["facts"]}
+            for o in old.get("oracle") or []:
+                s = f"{o.get('question')} → {o.get('answer')}"
+                if s not in have:
+                    fid = c.next_id("fact", "F", 4)
+                    data["facts"].append({"id": fid, "statement": s, "about": [], "tags": [], "domain": "world", "secret": False,
+                                          "established": {"turn": old["turn"], "day": (old.get("clock_after") or {}).get("absolute_day"),
+                                                          "by": "oracle"}})
+                    ids.append(fid)
+            continue
+        if not f.get("statement"):
+            rep.error("SCHEMA", f"facts[{i}]: statement obrigatório")
+            continue
+        fid = c.next_id("fact", "F", 4)
+        rec = {"id": fid, "statement": f["statement"], "about": f.get("about", []), "tags": f.get("tags", []),
+               "domain": f.get("domain", "world"), "secret": bool(f.get("secret", False)),
+               "established": {"turn": turn["turn"], "day": end_abs, "by": f.get("by", "event")}}
+        data["facts"].append(rec)
+        ids.append(fid)
+        by_index[i] = fid
+    c.stage("world/facts.json", data)
+    return ids, by_index
+
+
+def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids: dict[int, str]) -> None:
+    """truth.source '@f<n>' (facts[n] do turno) ou '@<n>' (events[n]) vira o id que o apply acabou de dar: o mistério
+    nasce no mesmo turno do fato que fixa a verdade (checks.json#mystery)."""
+    data = c.load_copy("threads.json", None)
+    changed = False
+    for t in (data or {}).get("threads", []) or []:
+        mystery = t.get("mystery") if isinstance(t.get("mystery"), dict) else {}
+        # a revelação achada no turno também aponta o fato novo
+        slots = [(mystery.get("truth"), "source", "truth.source")] + \
+                [(r, "found", f"revelations[id={r.get('id')}].found") for r in mystery.get("revelations") or [] if isinstance(r, dict)]
+        for doc, key, label in slots:
+            src = doc.get(key) if isinstance(doc, dict) else None
+            if not (isinstance(src, str) and src.startswith("@")):
+                continue
+            m = re.fullmatch(r"@(f?)(\d+)", src)
+            n = int(m.group(2)) if m else -1
+            rid = (fact_ids.get(n) if m.group(1) else (event_ids[n] if n < len(event_ids) else None)) if m else None
+            if rid is None:
+                rep.error("REF", f"fio {t.get('id')}: {label} {src} não é fato nem evento deste turno "
+                                 f"('@f<n>' = facts[n], '@<n>' = events[n])", "threads.json")
+                continue
+            doc[key], changed = rid, True
+    if changed:
+        c.stage("threads.json", data)
+
+
+def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, turn: dict) -> None:
+    """Anula um rumor que nunca deveria ter nascido (achado klein_caelwyn T000094: o retcon do T000093 não tirava o
+    'Calamidade'). Só em /retcon aprovado: o rumor fica no arquivo, marcado, para de se espalhar, deixa de ser fonte
+    de fama, e o que ele já espalhou nas regiões (conhecimento 'via' ele) sai junto."""
+    rid = r["retract"]
+    if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+        rep.error("RETRACT_RETCON_ONLY", f"{where}: retirar {rid} só em turno meta.retcon (/retcon aprovado); rumor que a "
+                                         f"ficção desmente é rumor novo, não apaga o antigo")
+        return
+    if not r.get("reason"):
+        rep.error("SCHEMA", f"{where}: retract exige reason")
+        return
+    rec = next((x for x in data.get("rumors", []) if x.get("id") == rid), None)
+    if rec is None or rec.get("retracted"):
+        rep.error("REF", f"{where}: não há rumor {rid} ativo para retirar")
+        return
+    mark = {"turn": turn["turn"], "reason": r["reason"]}
+    rec["retracted"] = mark
+    for rel in c.listdir("knowledge"):
+        kdata = c.load_copy(rel, {"items": []})
+        spread = [i for i in kdata.get("items", []) if i.get("via") == rid and not i.get("retracted")]
+        for item in spread:
+            item["retracted"] = mark
+        if spread:
+            c.stage(rel, kdata)
+
+
+def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids: list[str]) -> tuple[list[str], list[dict], list[str]]:
+    """Grava os rumores do turno; devolve ids, o conhecimento regional e o relatório do que o rumor antigo (started_day no
+    passado) já alcançou."""
+    ids, knowledge, report = [], [], []
+    rumors = turn.get("rumors", []) or []
+    if not rumors:
+        return ids, knowledge, report
+    data = c.load_copy("world/rumors.json", {"rumors": []})
+    for i, r in enumerate(rumors):
+        if r.get("retract"):
+            _retract_rumor(c, rep, f"rumors[{i}]", data, r, turn)
+            continue
+        if r.get("rumor"):  # rumor já gravado que conhece o PC por outro nome (rules/social.json#fame.names)
+            rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)
+            if rec is None or r.get("as") not in pc_names(c) or rec.get("as") not in (None, r.get("as")):
+                rep.error("REF", f"rumors[{i}]: marcar {r['rumor']} com 'as' exige rumor ativo sem outro nome e um nome da ficha do PC")
+            else:
+                rec["as"] = r["as"]
+            continue
+        if not r.get("statement") or not r.get("origin") or c.location(r.get("origin")) is None:
+            rep.error("SCHEMA", f"rumors[{i}]: statement e origin (local existente) obrigatórios")
+            continue
+        if r.get("as") and r["as"] not in pc_names(c):
+            rep.error("REF", f"rumors[{i}]: 'as' '{r['as']}' não é nome do PC na ficha (profile.aliases, guild.alias)")
+            continue
+        started = r.get("started_day", end_abs)
+        if type(started) is not int or started > end_abs:
+            rep.error("SCHEMA", f"rumors[{i}]: started_day {started!r} é o dia absoluto em que o rumor nasceu, hoje ({end_abs}) ou antes")
+            continue
+        about_event = r.get("about_event")
+        if isinstance(about_event, str) and about_event.startswith("@"):  # '@n' = events[n] deste turno (turn add rumor --event)
+            about_event = (_resolve_event(turn, about_event, event_ids, c) or {}).get("id")
+            if about_event is None:
+                rep.error("REF", f"rumors[{i}]: about_event {r['about_event']} não é evento deste turno")
+                continue
+        rid = c.next_id("rumor", "R", 4)
+        rec = {"id": rid, "about_event": about_event, "about": r.get("about", []), "statement": r["statement"],
+               "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": started,
+               "reach": r.get("reach") or rumor_reach(c, r["origin"], started), "delivered": []}
+        if r.get("as"):
+            rec["as"] = r["as"]  # o nome por que o rumor conhece o PC: a fama vai para names.<nome> (SM §28)
+        k, lines = deliver_rumor(rec, end_abs)  # o rumor antigo já está aonde o tempo o levou; o novo viaja pelo tick
+        knowledge += k
+        report += lines
+        data["rumors"].append(rec)
+        ids.append(rid)
+    c.stage("world/rumors.json", data)
+    return ids, knowledge, report
+
+
+# ---------------------------------------------------------------- memória, cena, contadores
+def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], clock: dict) -> list[str]:
+    u = c.universe
+    cal = u.calendar()
+    mem = turn.get("memory") or {}
+    intent = turn.get("intent") or {}
+    session = turn["session"]
+    text = mem.get("episodic") or intent.get("summary") or (turn.get("player_input") or "")[:160]
+    scene_loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", DEFAULT_SCENE).get("location") or "?"
+    if text:
+        evs = f" ({', '.join(event_ids)})" if event_ids else ""
+        c.append_text(f"memory/episodic/{session}.md", f"- {turn['turn']} [{cal_mod.label(cal, clock)} · {scene_loc}] {text}{evs}\n",
+                      header=f"# Memória episódica — sessão {session}\n\n")
+    ids = []
+    persist = mem.get("persistent", []) or []
+    resolve = mem.get("resolve_persistent", []) or []
+    amend = mem.get("amend", []) or []
+    if persist or resolve or amend:
+        data = c.load_copy("memory/persistent.json", {"items": []})
+        for i, p in enumerate(persist):
+            if p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text"):
+                rep.error("SCHEMA", f"memory.persistent[{i}]: kind, text e importance (1–10) obrigatórios")
+                continue
+            mid = c.next_id("memory", "M", 4)
+            data["items"].append({"id": mid, "kind": p["kind"], "text": p["text"], "importance": p["importance"],
+                                  "status": p.get("status", "open"), "related": p.get("related", []),
+                                  "events": p.get("events", event_ids), "created_turn": turn["turn"], "resolved_turn": None})
+            ids.append(mid)
+        for mid in resolve:
+            target = next((x for x in data["items"] if x.get("id") == mid), None)
+            if target is None:
+                rep.error("REF", f"memória persistente inexistente: {mid}")
+                continue
+            target["status"] = "resolved"
+            target["resolved_turn"] = turn["turn"]
+        for i, a in enumerate(amend):  # o texto nunca muda; a nota se acrescenta, como evento compensatório
+            target = next((x for x in data["items"] if isinstance(a, dict) and x.get("id") == a.get("id")), None)
+            if target is None or not a.get("note"):
+                rep.error("REF", f"memory.amend[{i}]: id de memória persistente existente e note obrigatórios")
+                continue
+            target.setdefault("notes", []).append({"turn": turn["turn"], "note": a["note"]})
+        c.stage("memory/persistent.json", data)
+    # crônica: eventos de importância >= 6 (e texto explícito)
+    lines = []
+    ev_rel = f"events/{session}.json"
+    for ev in c.load(ev_rel, {"events": []}).get("events", []):
+        if ev.get("id") in event_ids and int(ev.get("importance", 0)) >= 6:
+            year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
+            when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            off = " [fora de cena]" if ev.get("offscreen") else ""
+            lines.append(f"- {when}{off}: {ev['summary']} ({ev['id']})")
+    if mem.get("chronicle"):
+        lines.append(f"- {cal_mod.label(cal, clock)}: {mem['chronicle']}")
+    if lines:
+        c.append_text("memory/chronicle.md", "\n".join(lines) + "\n", header="# Crônica da campanha\n\n")
+    return ids
+
+
+TURN_AMEND = re.compile(r"^(?:narrative|npc_decisions\[(\d+)\]\.decision|events\[(\d+)\]\.summary)$")
+
+
+def _amend_turn(c: Campaign, turn: dict, a: dict, where: str, rep: Report) -> None:
+    """Errata no registro selado: troca um trecho que aparece uma vez, o antigo fica em ``amended`` e o turno é selado de
+    novo; o menu fica de fora (decisão do autor, 2026-10-19: a escolha vale pelo número). Casos: a narração
+    selada com o herdeiro e o prazo errados, que a retomada relê para o estilo, e o lote reenviado que deixou uma decisão
+    com fato inventado."""
+    m = TURN_AMEND.match(str(a.get("field") or ""))
+    if not m or not a.get("old") or not isinstance(a.get("old"), str) or not isinstance(a.get("new"), str) or not a.get("reason"):
+        rep.error("SCHEMA", f'{where}: {{"turn": "T…", "field": "narrative|npc_decisions[n].decision|events[n].summary", '
+                            f'"old": "trecho", "new": "…", "reason": "…"}}')
+        return
+    rel = turn_rel(c, str(a["turn"]))
+    target = c.load_copy(rel) if c.exists(rel) else None
+    if not target or target.get("status") != "applied":
+        rep.error("REF", f"{where}: o turno {a['turn']} não existe ou não foi aplicado")
+        return
+    dec, ev = m.groups()
+    seq = target.get("npc_decisions") if dec else target.get("events") if ev else None
+    idx = int(dec or ev or 0)
+    if seq is not None and not (isinstance(seq, list) and idx < len(seq)):
+        rep.error("REF", f"{where}: {a['turn']} não tem {a['field']}")
+        return
+    holder, key = (target, "narrative") if seq is None else (seq[idx], "decision" if dec else "summary")
+    text = str(holder.get(key) or "")
+    if text.count(a["old"]) != 1:
+        rep.error("AMEND_OLD", f"{where}: o trecho aparece {text.count(a['old'])} vez(es) em {a['turn']} {a['field']}: "
+                               f"use um trecho que aparece uma vez")
+        return
+    start = text.index(a["old"])
+    end = text.find("\n", start + len(a["old"]))
+    if key == "narrative" and re.search(r"^\s*\d\.\s", text[text.rfind("\n", 0, start) + 1:end if end >= 0 else None], re.M):
+        rep.error("AMEND_MENU", f"{where}: a errata não mexe no menu (decisão do autor, 2026-10-19: a escolha vale pelo número)")
+        return
+    holder[key] = text.replace(a["old"], a["new"], 1)
+    # o saber nascido no turno corrigido que ainda diz o que a errata tirou.
+    # Medido na dante: 4 K velhos de verdade em 4 retcons com errata, 6 falsos num só.
+    words = lambda s: {w.lower() for w in WORD4.findall(s or "")}  # noqa: E731
+    gone = words(a["old"]) - words(holder[key])
+    out = {kc.get("retract") for kc in turn.get("knowledge_changes") or []}  # o que o mesmo retcon já retira
+    stale = []
+    for r in c.listdir("knowledge") if gone else []:
+        for i in c.load(r).get("items", []):
+            hit = gone & words(i.get("belief"))
+            if hit and not i.get("retracted") and i.get("id") not in out and (i.get("learned") or {}).get("turn") == a["turn"]:
+                stale.append(f"{i.get('id')} {r.rsplit('/', 1)[-1].removesuffix('.json')} «{' '.join(sorted(hit))}»")
+    if stale:
+        rep.warn("AMEND_KNOWLEDGE", f"{where}: o saber nascido em {a['turn']} ainda diz o que a errata tirou: {' · '.join(stale)}; "
+                                    f"se é o mesmo erro, retire (set knowledge_changes '{{\"holder\": \"…\", \"retract\": \"K…\", "
+                                    f"\"reason\": \"retcon:<motivo>\"}}' --append) e grave o certo com know")
+    target.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": a["old"], "new": a["new"],
+                                             "reason": a["reason"], "seal_was": target.get("seal")})
+    if target.get("seal"):
+        target["seal"] = turn_seal(target)
+    c.stage(rel, target)
+    ids = (target.get("assigned") or {}).get("events") or []
+    eid = ids[idx] if ev and idx < len(ids) else None
+    rel_ev = eid and next((r for r in c.listdir("events") if any(e.get("id") == eid for e in c.load(r).get("events", []))), None)
+    if rel_ev:  # o mesmo evento no ledger, enquanto o resumo dele for o do registro
+        data = c.load_copy(rel_ev)
+        led = next(e for e in data["events"] if e.get("id") == eid)
+        if led.get("summary") == text:
+            led.setdefault("amended", []).append({"turn": turn["turn"], "field": "summary", "old": text, "reason": a["reason"]})
+            led["summary"] = holder[key]
+            c.stage(rel_ev, data)
+
+
+def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
+    """Evento aplicado só se corrige por /retcon aprovado (AGENTS.md §4): o campo recebe o valor novo e o antigo fica em
+    ``amended``, como a nota do memory.amend (o events/ é do engine). Com ``turn`` em vez de ``event``, é a errata
+    do registro selado (_amend_turn)."""
+    if "event_amend" in turn and not (isinstance(turn["event_amend"], list) and turn["event_amend"]):
+
+        rep.error("SCHEMA", "event_amend vazio não corrige nada: uma lista de erratas (confira o lote que a montou)")
+        return
+    for i, a in enumerate(turn.get("event_amend") or []):
+        where = f"event_amend[{i}]"
+        if not ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+            rep.error("RETRACT_RETCON_ONLY", f"{where}: corrigir evento aplicado só em turno meta.retcon (/retcon aprovado)")
+            return
+        if isinstance(a, dict) and "turn" in a:
+            _amend_turn(c, turn, a, where, rep)
+            continue
+        fields = ("summary", "public_summary", "actors", "witnesses")
+        if not isinstance(a, dict) or a.get("field") not in fields or "value" not in a or not a.get("reason"):
+            rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"{'|'.join(fields)}\", \"value\": \"…\", \"reason\": \"…\"}}")
+            continue
+        # quem esteve lá, pelo ledger
+        if a["field"] in ("actors", "witnesses") and not (isinstance(a["value"], list) and all(
+                isinstance(w, str) and (w.startswith("_") or c.entity_exists(w)) for w in a["value"])):
+            rep.error("SCHEMA", f"{where}: {a['field']} é a lista de ids que fica; o saber de quem sai se retira à parte (knowledge_changes com retract)")
+            continue
+        rel = next((r for r in c.listdir("events") if any(e.get("id") == a.get("event") for e in c.load(r).get("events", []))), None)
+        if rel is None:
+            rep.error("REF", f"{where}: evento {a.get('event')} não existe")
+            continue
+        data = c.load_copy(rel)
+        ev = next(e for e in data["events"] if e.get("id") == a["event"])
+        ev.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": ev.get(a["field"]), "reason": a["reason"]})
+        ev[a["field"]] = a["value"]
+        c.stage(rel, data)

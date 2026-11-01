@@ -1,0 +1,282 @@
+"""Narração, menu e conteúdo do turno: violência fora de cena, consentimento, beat, skip, etiquetas do menu, menções (policies/narration.md)."""
+
+from __future__ import annotations
+
+import re
+
+from . import rules as R
+from .campaign import Campaign
+from .errors import Report
+from .world import bond_npcs, bond_with_pc
+
+
+def _patron_id(c: Campaign) -> str | None:
+    patron = (c.meta.get("config") or {}).get("patron")
+    return patron.get("id") if isinstance(patron, dict) else None
+
+
+def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
+    """policies/content.md §1.5: violência sexual existe no mundo como FATO fora de cena, com consequência; nunca como cena.
+    Só entre adultos (a proibição de menores vale aqui também, sem exceção)."""
+    if flags & {"romance", "intimidade", "sexual"}:
+        rep.error("CONTENT_ELIDED", "ato sem consentimento não vira cena íntima: registre o fato (evento) e narre o antes e o depois, "
+                                    "nunca o ato (policies/content.md §1.5)")
+    intent = turn.get("intent") or {}
+    people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
+    for who in dict.fromkeys(filter(None, people)):
+        ch = c.character(who)
+        if ch is None:
+            continue
+        ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
+        if not ok:
+            rep.error("CONTENT_POLICY", f"{who}: {why} — nenhum conteúdo sexual, nem como fato fora de cena (policies/content.md §1.2)")
+    if not any(e.get("type") in ("crime", "social", "world") for e in turn.get("events", []) or []):
+        rep.error("CONTENT_ELIDED", "violência sexual fora de cena é um FATO do mundo: registre o evento (type crime) com vítima e "
+                                    "testemunhas, para que as consequências existam (policies/content.md §1.5)")
+
+
+def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
+    """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
+    consent = c.universe.rules("social").get("consent", {})
+    blocking = set(consent.get("blocking_conditions", []))
+    flags = set(turn.get("content_flags") or [])
+    decided = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
+    for who in people:
+        ch = c.character(who) or {}
+        held = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)} & blocking
+        if ch.get("status") == "captive" or held:
+            rep.error("CONSENT_IMPOSSIBLE", f"{who} está {'cativo' if ch.get('status') == 'captive' else ', '.join(sorted(held))}: "
+                                            f"sem consentimento possível, não há cena romântica, íntima ou sexual (policies/content.md §1.3); "
+                                            f"o crime, se o PC o cometer, é fato fora de cena: content_flags violencia_sexual + evento crime (§1.5)")
+        elif ch.get("kind") == "npc" and flags & {"intimidade", "sexual"} and not (decided.get(who) or {}).get("consent"):
+            rep.error("CONSENT_REQUIRED", f"{who} precisa decidir no próprio turno (npc_decisions[].consent: true, com o conhecimento dele): "
+                                          f"interesse conquistado, nunca automático (policies/content.md §1.3)")
+
+
+def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
+    """Cena íntima roda em turnos (rules/narration.json#scene_altitude): o jogador age a cada beat; pular só a pedido dele."""
+    alt = c.universe.rules("narration").get("scene_altitude") or {}
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    beat_flags = set(alt.get("beat_flags", []))
+    if turn.get("act_cut"):
+        # o corte é escolha (content.md §1.1, sem teto): um só, no turno logo depois do beat que parou no limiar do ato
+        earlier = sorted((t for t in (c.load(r) for r in c.listdir("turns")) if t.get("status") == "applied"
+                          and t.get("turn", "") < turn["turn"]), key=lambda t: t["turn"], reverse=True)
+        scene_turns = []
+        for t in earlier:
+            if not set(t.get("content_flags") or []) & beat_flags:
+                break
+            scene_turns.append(t)
+        # o pulo pedido pelo jogador é escolha dele, não corte do GM (decisão do autor, 2026-10-23)
+        if (not earlier or not earlier[0].get("at_threshold")) and not turn.get("skip_requested"):
+            rep.error("ACT_CUT_EARLY", "act_cut sem um beat parado no limiar do ato logo antes (at_threshold): cortar antes do "
+                                       "limiar é evasão (content.md §1.1, M12); narre até o limiar e pare com o menu")
+        elif any(t.get("act_cut") for t in scene_turns):
+            rep.error("ACT_CUT_TWICE", "a cena já teve o corte do ato: o depois roda em beats (content.md §1.1)")
+        return
+    if set(turn.get("content_flags") or []) & beat_flags and minutes > alt.get("beat_max_minutes", minutes) \
+            and not turn.get("skip_requested"):
+        rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
+                                  f"gesto e pare com o menu, o jogador conduz (policies/narration.md §1-A); pular só se o jogador "
+                                  f"pediu, com as palavras dele em 'skip_requested'")
+
+
+def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
+    """Pedido de avanço honrado (rules/narration.json#skip_request
+    avançar até algo que me pare' andou 50 min, 'ir pro próximo dia' andou 4h30, cortados por iniciativa de NPC)."""
+    rule = c.universe.rules("narration").get("skip_request") or {}
+    if not rule or not turn.get("narrative") or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
+        return  # sem narração o tempo do turno ainda não é o final (o lote recusado dava 'andou 0 min')
+    words = str(turn.get("skip_requested") or "") + " " + str(turn.get("player_input") or "")
+    asked = re.search(rule["pattern"], words, re.I)
+    if not asked:
+        return
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    start = int((turn.get("clock_before") or c.load("world/clock.json", {})).get("minute", 0) or 0)
+    next_day = bool(re.search(rule.get("next_day") or r"$^", asked.group(0), re.I))
+    if (start + minutes) // int(c.universe.calendar()["minutes_per_day"]) if next_day else minutes >= int(rule.get("min_minutes", 60)):
+        return
+    rep.warn("SKIP_SHORT", f"o jogador pediu para avançar («{asked.group(0)}») e o turno andou {minutes} min"
+                           + (" sem virar o dia" if next_day else "") + ": o pulo para só por decisão que só o PC toma e não "
+                           "espera, por perigo ou pelo que ele nomeou; iniciativa de NPC no meio vira evento da montagem "
+                           "(policies/narration.md §1-A)")
+
+
+def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
+    """Turno que anda 1+ dia processa todos os fluxos (gm/time_and_world.md, Time skip; decisão do autor, 2026-10-31)."""
+    per_day = int(c.universe.calendar()["minutes_per_day"])
+    days = int((turn.get("time") or {}).get("advance_minutes", 0) or 0) // per_day
+    if not days or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    touched = {(o.get("file"), str(o.get("path") or "")) for o in turn.get("state_changes") or []}
+    still = [n for n in sorted(bond_npcs(c)) if (c.load(f"agent_state/{n}.json", {}) or {}).get("trajectory")
+             and not any(f == f"agent_state/{n}.json" and p.startswith("trajectory") for f, p in touched)]
+    missing = [f"trajetória de {', '.join(still)}"] if still else []
+    if (f"entities/characters/{c.meta.get('player_character')}.json", "money.copper") not in touched:
+        missing.append("finanças do PC (renda − custo de vida, money.copper)")
+    if not turn.get("rumors") and not any(f == "world/fame.json" for f, _ in touched):
+        missing.append("fama e rumor")
+    if missing:
+        rep.warn("SKIP_FLOWS", f"o turno andou {days} dia(s) e não tocou: {'; '.join(missing)} — o skip processa todos os "
+                               f"fluxos (gm/time_and_world.md, Time skip); o que de fato não mudou, diga na prosa")
+
+
+MENU_TAG = re.compile(r"\[([^\]]+)\]")
+
+
+def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
+    """Etiquetas do menu honestas (rules/narration.json#menu_tags; narration.md §6.5): perícia com o atributo da tabela,
+    antecedente com domínio declarado, teto de opções etiquetadas. Etiqueta de capacidade ([Seis Olhos · CON]) fica com o GM."""
+    u = c.universe
+    rule = u.rules("narration").get("menu_tags") or {}
+    options = (turn.get("menu") or {}).get("options") or []
+    if not rule or not options:
+        return
+    skills = {R.fold(v["name"]): v["attribute"] for v in (u.rules("checks").get("skills") or {}).values() if isinstance(v, dict)}
+    bg = (c.meta.get("config") or {}).get("background") or {}
+    domains = {R.fold(d) for d in bg.get("domains") or []}
+    soul = set(R.fold(bg["soul"].get("name") or "").split()) if isinstance(bg.get("soul"), dict) else set()  # alma de outra obra: [Antecedente: Goku] (soul_echo)
+    label = R.fold(rule.get("antecedent_label", ""))
+    tagged = 0
+    for i, option in enumerate(options, 1):
+        tags = MENU_TAG.findall(option)
+        tagged += bool(tags)
+        for tag in tags:
+            head, _, attr = (p.strip() for p in tag.partition("·"))
+            want = skills.get(R.fold(head))
+            if want:
+                aliases = u.manifest.get("attribute_aliases", {})
+                if aliases.get(attr.upper(), attr.upper()) != want:
+                    rep.error("MENU_TAG_ATTRIBUTE", f"menu {i}: [{tag}] — {head} usa {want} (rules/checks.json#skills): a etiqueta diz o "
+                                                    f"atributo que o check --skill vai usar")
+            name, _, domain = (p.strip() for p in tag.partition(":"))
+            named = set(R.fold(domain).split())
+            if label and R.fold(name) == label and R.fold(domain) not in domains and not (named and named <= soul):
+                rep.error("MENU_TAG_ANTECEDENT", f"menu {i}: [{tag}] — antecedente só com um domínio declarado "
+                                                 f"({', '.join(sorted(domains)) or 'nenhum'}), quando a ação cai nele, ou com o nome da "
+                                                 f"alma declarada em config.background.soul (narration.md §6.5)")
+    cap = rule.get("max_tagged")
+    if cap is not None and tagged > int(cap) and not ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        rep.error("MENU_TAGS_MAX", f"{tagged} de {len(options)} opções etiquetadas (máx. {cap}): a maioria é ação simples; a etiqueta "
+                                   f"marca o ponto disputado (narration.md §6.5)")
+
+
+def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
+    """O nome só está nas opções do menu, não na prosa: citar não é aparecer (achado do replay da poda, T000208;
+    na klein_caelwyn, 30 de 886 menções de NPC). Quem está num evento do turno apareceu."""
+    if any(who in (e.get("actors") or []) + (e.get("witnesses") or []) for e in turn.get("events") or []):
+        return False
+    menu, prose = _said(c, turn, who)
+    return menu and not prose
+
+
+def _said(c: Campaign, turn: dict, who: str) -> tuple[bool, bool]:
+    """(no menu, na prosa): o primeiro nome (sem a vírgula de 'Aden, o Rei Sem Mãos') ou um alias de quem, no turno."""
+    p = (c.character(who) or {}).get("profile") or {}
+    names = [n for n in [re.split(r"[\s,(]", p.get("name") or "")[0], *(p.get("aliases") or [])] if n]
+    lines = (turn.get("narrative") or "").splitlines()
+    prose = "\n".join(s for s in lines if not re.match(r"\s*\d\.\s", s))
+    menu = "\n".join([s for s in lines if re.match(r"\s*\d\.\s", s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []])
+    said = lambda txt: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731
+    return said(menu), said(prose)
+
+
+def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) -> None:
+    """Patrono de graça aparece sem bênção: passado o limiar (o PATRON_STINGY do validate), recusa; adiar vale uma vez e
+    não zera a contagem (decisão do autor de 2026-10-19; origins.json#patron.unasked_offer)."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    rules = c.universe.rules("origins").get("patron", {})
+    if not isinstance(patron, dict) or patron.get("id") != who or \
+            patron.get("counterpart") not in (rules.get("unasked_offer") or {}).get("counterparts", []) or \
+            ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    limit = (rules.get("silence_warning_turns") or {}).get(patron.get("presence"))
+    gap = c.play_gap(state.get("last_blessing_turn"), int(turn["turn"][1:]) - 1)
+    if not limit or gap <= int(limit):
+        return
+    done = state.get("blessing_deferred")
+    if turn.get("blessing_deferred") and not done:
+        state["blessing_deferred"] = {"turn": turn["turn"], "reason": str(turn["blessing_deferred"])}
+        return
+    rep.error("PATRON_STINGY", f"patrono '{who}' sem bênção há {gap} turnos (limiar {limit}) e aparece nesta cena: uma "
+                               f"pequena sem pedido, passageira (event … --actors {who} --extra '{{\"blessing\": {{\"size\": "
+                               f"\"pequena\", \"what\": \"…\"}}}}')" +
+              (f"; já adiada no {done['turn']} ({done['reason']}): sem válvula agora" if done else
+               "; se nenhuma cabe sem forçar, adie UMA vez: set blessing_deferred \"<motivo>\"") +
+              f". Como: {(rules.get('unasked_offer') or {}).get('how', '')} (rules/origins.json#patron.unasked_offer)")
+
+
+def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
+    _check_beat(c, turn, rep)
+    _check_skip_asked(c, turn, rep)
+    _check_skip_flows(c, turn, rep)
+    # quem age ou vê em cena apareceu, com ou sem `set mentions`
+    acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])
+             if c.exists(f"agent_state/{w}.json")]
+    # quem decide em cena também
+    here = c.load("scene.json", {}).get("present") or []  # a cena do fim do turno (o _apply_scene já rodou)
+    acted += [d.get("npc") for d in turn.get("npc_decisions") or [] if d.get("npc") in here and c.exists(f"agent_state/{d.get('npc')}.json")]
+    # o patrono calado também: o nome dele na prosa é aparição (leva 45: na dante, 4 turnos sem
+    # mentions; a scene.present não pegaria nenhum, e a lista parada esconderia o patrono que some da prosa)
+    patron = _patron_id(c)
+    if patron and c.exists(f"agent_state/{patron}.json") and _said(c, turn, patron)[1]:
+        acted.append(patron)
+    for m in dict.fromkeys(list(turn.get("mentions", []) or []) + acted):
+        if not c.entity_exists(m):
+            rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
+            continue
+        # rotação de elenco (SM §38): quem aparece em cena fica registrado
+        rel = f"agent_state/{m}.json"
+        if c.exists(rel) and not _menu_only(c, turn, m):
+            state = c.load_copy(rel)
+            state["last_appearance_turn"] = turn["turn"]
+            if any(e.get("blessing") and m in (e.get("actors") or []) for e in turn.get("events") or []):
+                state["last_blessing_turn"] = turn["turn"]  # bênção dada ou oferecida (origins.json#patron.unasked_offer)
+                state.pop("blessing_deferred", None)
+            else:
+                _patron_owes(c, turn, rep, m, state)
+            c.stage(rel, state)
+    from .narration import name_vocab, unregistered_names
+
+    names = unregistered_names(turn.get("narrative") or "", name_vocab(c)) if turn.get("narrative") else []
+    if names:
+        rep.warn("NAME_UNREGISTERED", f"a narrativa cita {', '.join(names)} sem ficha, local, facção nem cânone: registre "
+                                      f"(ou ponha o alias na ficha) antes de narrar de novo")
+    flags = set(turn.get("content_flags") or [])
+    if "violencia_sexual" in flags:
+        _check_offscreen_violence(c, turn, rep, flags)
+    if flags & {"romance", "intimidade", "sexual", "nudez"}:
+        intent = turn.get("intent") or {}
+        people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
+        exposed = set(people if turn.get("exposed") is None else turn["exposed"])  # quem se despe neste beat; sem a lista, todos
+        for who in dict.fromkeys(filter(None, people)):
+            ch = c.character(who)
+            if ch is None:
+                continue
+            ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
+            if not ok:
+                rep.error("CONTENT_POLICY", f"conteúdo romântico com {who}: {why} (policies/content.md)")
+                continue
+            prof = ch.get("profile") or {}
+            if ch.get("kind") != "npc":
+                continue
+            # o corpo exposto e o íntimo vivem na ficha antes da prosa (content.md §2, narration.md §5)
+            # o beat no limiar do ato despe: 'sexual' cobra o corpo como 'nudez' (decisão do autor, 2026-10-22; o T000067 escapou)
+            if flags & {"nudez", "sexual"} and who in exposed and not prof.get("body"):
+                rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
+                                              f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
+            if flags & {"intimidade", "sexual"} and bond_with_pc(c, who) is None:
+                rep.warn("BOND_UNRECORDED", f"cena íntima com {who} sem aresta com o PC em relationships/: grave o nível HONESTO que as "
+                                            f"cenas construíram, com history; serviço pago não sobe vínculo, e 0 (conhecido, sem romance) "
+                                            f"é registro válido (rules/social.json#bond_rules)")
+            if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
+                rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
+                                               f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")
+            # quem está na cena com desejo (os participantes; sem a lista, os alvos) grava o que quer, não só que escolheu
+            # (decisão do autor, 2026-10-22: no T000065–T000067, Nayra e Bettina só escolhiam; Monsterhearts e BG3: o desejo é do NPC)
+            if who in (turn.get("content_participants") or intent.get("targets") or []) and "intentions" not in (
+                    next((d for d in turn.get("npc_decisions") or [] if d.get("npc") == who), {}).get("agent_state") or {}):
+                rep.warn("DESIRE_SILENT", f"{who} está na cena com desejo sem dizer o que quer: grave na decisão dele(a) "
+                                          f"--agent-state '{{\"intentions\": [\"…\"]}}' (provocar, pedir, recuar, o que quer do PC) e "
+                                          f"narre a partir disso (policies/content.md §1.1)")
+        _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])

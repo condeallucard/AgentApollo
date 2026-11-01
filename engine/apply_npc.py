@@ -1,0 +1,252 @@
+"""Decisões e chegadas de NPC no turno: só com o que ele sabe, laços, iniciativa fora de cena (agents/npc.md)."""
+
+from __future__ import annotations
+
+import re
+
+from .campaign import Campaign
+from .errors import Report
+from .knowledge import knowledge_ids, knowledge_of, who_knows
+from .memory import shown_memories
+from .world import forgotten_offstage, initiative_move, motive_refs, next_initiative_day, review_line, unrecorded_ties, wants_review
+from .apply_memory import _resolve_event
+from .apply_narrative import _patron_id
+
+
+def _entering(seen: set, person: str) -> set:
+    """Cônjuges que entram NESTE turno (não reagem a si mesmos)."""
+    return {x for pair in seen if person in pair for x in pair if x != person}
+
+
+def _appeared_before(c: Campaign, npc: str, turn_id: str) -> bool:
+    """O NPC esteve em cena (ator ou testemunha de evento) num turno anterior a este."""
+    for rel in c.listdir("events"):
+        for ev in c.load(rel).get("events", []):
+            if str(ev.get("turn", "")) < turn_id and npc in (ev.get("actors") or []) + (ev.get("witnesses") or []):
+                return True
+    return False
+
+
+NPC_WANT = ("mood", "intentions", "plan", "goals", "trajectory")  # o que o NPC quer (rules/social.json#npc_in_scene)
+
+
+def npc_moved(turn: dict, d: dict) -> bool:
+    """A decisão mudou o que o NPC quer: na própria decisão (--agent-state) ou por op no agent state dele."""
+    rel = f"agent_state/{d.get('npc')}.json"
+    return any(k in NPC_WANT for k in d.get("agent_state") or {}) or any(
+        o.get("file") == rel and (o.get("op") == "create" or re.split(r"[.\[]", str(o.get("path") or ""))[0] in NPC_WANT)
+        for o in turn.get("state_changes", []) or [])
+
+
+def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
+                         k_index: dict[int, str]) -> None:
+    static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
+    present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
+    seen = set(c.load("scene.json", {}).get("present") or [])  # a cena do turn new (o scene.json muda depois, no _apply_scene)
+    remembered_by: dict[str, list[dict]] | None = None  # as lembranças do bloco 🫂, só se alguém em cena decidir sem citar
+    for i, d in enumerate(turn.get("npc_decisions", []) or []):
+        where = f"npc_decisions[{i}]"
+        npc = d.get("npc")
+        ch = c.character(npc) if npc else None
+        if ch is None or ch.get("kind") != "npc":
+            rep.error("REF", f"{where}: NPC inexistente {npc}")
+            continue
+        uses = []
+        for kid in d.get("uses_knowledge", []) or []:  # '@k<n>' = knowledge_changes[n] deste turno
+            m = re.fullmatch(r"@k(\d+)", str(kid))
+            if m and int(m.group(1)) not in k_index:
+                rep.error("REF", f"{where}: {kid} não é um know deste turno ('@k<n>' = o n-ésimo know do lote, a partir de 0)")
+                continue
+            uses.append(k_index[int(m.group(1))] if m else kid)
+        d["uses_knowledge"] = uses
+        known = knowledge_ids(c, npc)
+        for kid in uses:
+            if kid not in known:
+                # medido: o K era de outro ou era o id que o próprio turno ia dar
+                held = [h for h in who_knows(c, kid) if h["item"].get("id") == kid]
+                ev = next((h["item"].get("event") for h in held if h["item"].get("event")), None)
+                own = next((k["id"] for k in knowledge_of(c, npc) if ev and k.get("event") == ev), None)
+                why = (f"é de {', '.join(sorted({h['holder'] for h in held}))}" + (f"; o dele do mesmo evento é {own}" if own else "")
+                       if held else "ainda não existe: o que ele soube neste turno vai como @k<n> (o n-ésimo know do lote) "
+                                    "e o que ele percebe agora, em perceived")
+                rep.error("NPC_UNKNOWN_KNOWLEDGE", f"{where}: {npc} usou {kid}, que não está no conhecimento dele: {why} (knows)")
+        for ref in d.get("perceived", []) or []:
+            ev = _resolve_event(turn, ref, event_ids, c)
+            if ev is None:
+                rep.error("REF", f"{where}: evento percebido inexistente {ref} (perceived é id de evento: E…, ou @n = o n-ésimo "
+                                 f"evento deste turno; descrição vai na decisão)")
+            elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
+                rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
+        if d.get("initiative") and present and npc not in present:
+            _check_offstage_initiative(c, turn, rep, where, d, event_ids)
+        # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; dante 0 de 76); só de quem o 🫂 do turn new
+        # mostrou, a cena de antes do turno: quem entra agora o GM vê no turn add (achado da simulação, relacoes_sim.py)
+        if npc in seen and not uses:
+            if remembered_by is None:
+                remembered_by = shown_memories(c, sorted(seen))
+            remembered = remembered_by.get(npc)
+            if remembered:
+                rep.warn("NPC_MEMORY_IGNORED", f"{where}: {npc} decidiu sem o que lembra de quem está ali: "
+                                               f"{', '.join(i['id'] for i in remembered)} (bloco 🫂 do turn new); decida pelo que "
+                                               f"ele lembra e cite em --uses (agents/npc.md)")
+        rel = f"agent_state/{npc}.json"
+        state = c.load_copy(rel, {"npc": npc, "goals": [], "plan": None, "intentions": [], "mood": None,
+                                   "next_initiative": None, "last_decision": None, "reflections": []})
+        review = wants_review(c, npc, state, end_abs)
+        if review and not d.get("checked"):
+            rep.error("NPC_WANTS_UNCHECKED", f"{where}: o que {npc} quer não foi conferido com a história ({review_line(review, end_abs)}). "
+                                             f"Antes de usar, confira com o que ele viveu (knows {npc}): feche o que a história "
+                                             f"cumpriu ou tornou impossível (op set "
+                                             f"agent_state/{npc} goals[id=G…].status done; intenção nova em --agent-state) e marque "
+                                             f"--checked na decisão (rules/social.json#npc_in_scene.review_days)")
+        if d.get("checked"):
+            state["wants_checked"] = end_abs
+        if isinstance(d.get("agent_state"), dict):
+            upd = dict(d["agent_state"])
+            if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta
+                old = list(state.get("reflections") or [])
+                upd["reflections"] = old + [r for r in upd["reflections"] if r not in old]
+            state.update(upd)
+        nxt = (state.get("next_initiative") or {}).get("day")
+        interval = (c.universe.rules("social").get("npc_initiative") or {}).get("default_interval_days")
+        if d.get("initiative") and interval and "next_initiative" not in (d.get("agent_state") or {}) \
+                and (nxt is None or int(nxt) <= end_abs):
+            # agiu: a iniciativa vencida não fica vencida para sempre (rules/social.json#npc_initiative)
+            state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
+        state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
+        if static_after:
+            before = int(state.get("static_decisions") or 0)
+            still = not npc_moved(turn, d)
+            if still and not d.get("keeps") and before >= static_after:
+                # decisão do autor, 2026-10-23: aviso, não recusa; ficar parado é decisão do NPC, e a recusa
+                # convidava a inventar movimento para calar o apply (klein 75 de 79 paradas depois de 3; dante 0)
+                rep.warn("NPC_STATIC_UNEXPLAINED", f"{where}: {npc} já decidiu {before} vezes sem mudar humor, intenção nem "
+                                                   f"plano: mude o que ele quer pelo que viu (--agent-state) ou diga por que ele "
+                                                   f"não muda (--keeps \"<motivo>\"; o firme continua firme, sem troca cosmética)")
+            n = state["static_decisions"] = before + 1 if still and not d.get("keeps") else 0
+            if n == static_after:
+                rep.warn("NPC_STATIC", f"{where}: {npc} decide há {n} vezes sem mudar humor, intenção nem plano: o que ele "
+                                       f"quer mudou com o que viu? Grave na decisão (--agent-state '{{\"mood\": \"…\", "
+                                       f"\"intentions\": [\"…\"]}}') e decida pelo que ele quer, não pelo que a cena pede; a "
+                                       f"próxima parada volta sem --keeps \"<motivo>\" (agents/npc.md; "
+                                       f"rules/social.json#npc_in_scene)")
+        c.stage(rel, state)
+
+
+def _check_ties(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Laço citado sem relação gravada, de quem decide no turno ou nasce nele: aviso (decisão do autor, 2026-10-22)."""
+    born = [rel.rsplit("/", 1)[-1][:-5] for rel, doc in originals.items() if doc is None and rel.startswith("entities/characters/npc_")]
+    for npc in dict.fromkeys([d.get("npc") for d in turn.get("npc_decisions") or []] + born):
+        ties = unrecorded_ties(c, npc) if npc and c.character(npc) else []
+        if ties:
+            edge = f'{{"to": "{ties[0]}", "bond": 0-5, "attitude": "…", "wants": "…"}}'
+            how = (f"op append relationships/{npc} edges '{edge}'" if c.exists(f"relationships/{npc}.json")
+                   else f"op create relationships/{npc} '{{\"from\": \"{npc}\", \"edges\": [{edge}]}}'")
+            rep.warn("NPC_TIE_UNRECORDED", f"{npc} cita {', '.join(ties)} na ficha ou no que quer, sem relação gravada: grave o "
+                                           f"laço do ponto de vista dele ({how}), para o contato e a situação dramática da "
+                                           f"iniciativa e o bloco 🫂 o enxergarem")
+
+
+def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str, d: dict, event_ids: list[str]) -> None:
+    """Iniciativa fora de cena: o motivo citado vem do estado dele (recusa) e a notícia tem vetor até o PC (aviso), salvo o
+    lance 'nada' (rules/social.json#npc_initiative.moves_note; decisão do autor, 2026-10-22: o NPC do engine nunca age sem um
+    motivo que a história explique)."""
+    npc, pc = d["npc"], c.meta.get("player_character")
+    refs = [str(r) for r in d.get("motive") or []]
+    allowed = motive_refs(c, npc)
+    bad = [r for r in refs if r not in allowed and not (re.fullmatch(r"E\d+|@\d+", r) and _resolve_event(turn, r, event_ids, c))]
+    move, line = initiative_move(c, npc)
+    if bad:
+        rep.error("NPC_NO_MOTIVE", f"{where}: {', '.join(bad)} não é motivo gravado de {npc} (vale: objetivo, intenção i1…, plano, "
+                                   f"evento E…, facção dele, NPC ligado: {', '.join(sorted(allowed)[:8])})")
+    elif not refs and not d.get("uses_knowledge"):
+        rep.error("NPC_NO_MOTIVE", f"{where}: {npc} age fora de cena com 'initiative' sem motivo citado: o porquê vem do estado "
+                                   f"dele, --uses K… ou --motive <objetivo|i1|plano|E…|facção|ligado>; o lance sorteado: {line} "
+                                   f"(rules/social.json#npc_initiative)")
+    if move == "nada":
+        return
+    seen = any(set(e.get("witnesses") or []) - {npc, pc} or e.get("public_summary")
+               for e in turn.get("events") or [] if npc in (e.get("actors") or []))
+    told = any(k.get("holder") not in (npc, pc) for k in turn.get("knowledge_changes") or [])
+    scheduled = any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
+                    for o in turn.get("state_changes") or [])
+    if not (seen or told or scheduled or turn.get("rumors")):
+        rep.warn("NPC_NO_VECTOR", f"{where}: o que {npc} fez fora de cena não tem caminho até o PC: testemunha além dele, alguém "
+                                  f"que fica sabendo (know), rumor ou agendado (Sylvester: só existe o que chega ao jogador)")
+
+
+def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
+    """Ator e testemunha sabem o evento inteiro. No turno de um evento só, no lugar da cena e sem o PC viajar, quem não estava
+    na cena nem antes nem depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26).
+    Medido: klein 5 e dante 3 casos, quase todos reais; sem o
+    filtro, 63 e 31, quase todos montagem (vários eventos) ou recado de longe."""
+    events, pc = turn.get("events") or [], c.meta.get("player_character")
+    if len(events) != 1 or events[0].get("offscreen") or any(
+            o.get("file") == c.character_path(pc) and o.get("path") == "location" for o in turn.get("state_changes") or []):
+        return
+    old, new, e = c.load("scene.json", {}), turn.get("scene") or {}, events[0]
+    who = (e.get("actors") or []) + (e.get("witnesses") or [])
+    if pc not in who or not e.get("location") or e["location"] not in (old.get("location"), new.get("location")):
+        return
+    here = set(old.get("present") or []) | set(new.get("present") or [])
+    out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")})
+    if out:
+        rep.warn("EVENT_OUTSIDE_SCENE", f"evento @0: {', '.join(out)} não estava na cena antes nem depois do turno e sabe o evento "
+                                        f"inteiro: se estava lá, ponha em scene.present; se não, tire do evento (quem soube de "
+                                        f"longe vai num know com o que soube)")
+
+
+def _check_arrivals(c: Campaign, turn: dict, rep: Report) -> None:
+    """Chegada ou compromisso com prazo que vive só no saber nunca vem: o mundo traz o que tem schedule.
+    As palavras são da língua da campanha
+    (rules/narration.json#language_register.<config.language>.arrival; medido: klein 2, dante 5, 5 certos). Sem aviso se o
+    lote agenda ou se um agendado pendente divide 2+ palavras com o K (minúsculas de 5+ letras, fora as da chegada): o nome
+    de lugar ou casa calava o aviso (simulação da leva 42: 'Wishiru' e 'Goldhart' no prazo do decreto)."""
+    lang = (c.meta.get("config") or {}).get("language")
+    pattern = (((c.universe.rules("narration").get("language_register") or {}).get(lang) or {}).get("arrival")) if lang else None
+    if not pattern or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    if any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
+           for o in turn.get("state_changes") or []):
+        return
+    words = lambda text: set(re.findall(r"\b[a-zà-ÿ]{5,}\b", text))  # noqa: E731
+    pending = [words(f"{s.get('description') or ''} {(s.get('event') or {}).get('summary') or ''}")
+               for s in c.load("agent_state/world.json", {}).get("scheduled") or [] if s.get("status") == "pending"]
+    for kc in turn.get("knowledge_changes") or []:
+        belief = str((kc.get("item") or {}).get("belief") or "")
+        hits = [m.group(0) for m in re.finditer(pattern, belief, re.I)]
+        own = words(belief) - words(" ".join(hits))
+        if hits and not any(len(own & p) >= 2 for p in pending):
+            rep.warn("ARRIVAL_UNSCHEDULED", f"o saber do turno marca chegada ou compromisso («{belief[:100]}») e nenhum agendado o "
+                                            f"carrega: o mundo só o traz com schedule <dia|+N> \"…\" --at <período> --actors … "
+                                            f"(o PC sabendo: --agenda)")
+            return
+
+
+def _offstage_line(c: Campaign, n: int, limit: int) -> str:
+    npc = forgotten_offstage(c)
+    head = f"Mundo fora de cena: {n} turnos de cena sem evento longe do PC (limite {limit}) — "
+    tail = ("grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a "
+            "notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)")
+    if not npc:
+        return head + "nenhum NPC ausente tem motivo próprio: uma facção ou o próprio lugar age; " + tail
+    name = ((c.character(npc) or {}).get("profile") or {}).get("name") or npc
+    return (head + f"{name} ({npc}), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: "
+            f"{initiative_move(c, npc, away=True)[1]}; " + tail)
+
+
+def _last_unmarked_npc(c: Campaign, turn: dict, scenes: int, patron: str | None) -> tuple[str, str] | None:
+    """O NPC que decidiu sem 'initiative' nos últimos ``scenes`` turnos de cena."""
+    num = int(turn["turn"][1:])
+    for k in range(num - 1, 0, -1):
+        rel = f"turns/T{k:06d}.json"
+        if scenes <= 0 or not c.exists(rel):
+            return None
+        past = c.load(rel)
+        if ((past.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+            continue
+        scenes -= 1
+        npc = next((d.get("npc") for d in reversed(past.get("npc_decisions") or []) if d.get("npc") != patron), None)
+        if npc:
+            return npc, past["turn"]
+    return None

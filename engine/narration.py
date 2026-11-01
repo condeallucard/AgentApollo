@@ -390,7 +390,7 @@ def depth(c: Campaign, last: int | None = None) -> dict:
     """Profundidade do mundo, a régua das duas mesas a cada leva:
     decisão de NPC que cita o que ele sabe e que muda o que ele quer, oráculo por turno, eventos sem o PC
     e a maior sequência de decisões paradas por NPC. Só turnos de cena (fora meta./creation.)."""
-    from .apply import npc_moved
+    from .apply_npc import npc_moved
     from .knowledge import knowledge_ids
 
     scenes = sorted((t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"

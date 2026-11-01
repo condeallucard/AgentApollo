@@ -1,0 +1,132 @@
+"""Rolagens do turno: auditáveis, com referência e mostradas (gm/dice.md)."""
+
+from __future__ import annotations
+
+import re
+
+from . import dice as dice_mod
+from . import rules as R
+from .campaign import Campaign
+from .errors import EngineError, Report
+from .apply_base import _staged_value
+
+
+# ---------------------------------------------------------------- rolagens
+def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
+    u = c.universe
+    log = None
+    pool = None
+    for i, roll in enumerate(turn.get("rolls", []) or []):
+        where = f"rolls[{i}]"
+        src = str(roll.get("source", ""))
+        if roll.get("degree") == "auto_success":
+            continue
+        dice = roll.get("dice") or []
+        if not dice:
+            rep.error("ROLL_SCHEMA", f"{where}: rolagem sem dados")
+            continue
+        kept = roll.get("kept", sum(dice))
+        mod = roll.get("modifier", 0)
+        if roll.get("total") is not None and int(roll["total"]) != int(kept) + int(mod):
+            rep.error("ROLL_MATH", f"{where}: total {roll['total']} ≠ {kept} + {mod}")
+        if roll.get("dc") is not None and roll.get("degree"):
+            natural = kept if roll.get("formula", "").lower().startswith(("1d20", "d20")) else None
+            expected = R.degree(u, int(roll["total"]), int(roll["dc"]), natural)
+            if expected != roll["degree"]:
+                rep.error("ROLL_DEGREE", f"{where}: grau '{roll['degree']}' ≠ '{expected}' pelas regras")
+        if src == "engine":
+            log = log if log is not None else dice_mod.read_log(c.root)
+            rec = log.get(roll.get("log_id"))
+            if rec is None or rec.get("dice") != dice:
+                rep.error("ROLL_UNVERIFIED", f"{where}: rolagem 'engine' sem registro correspondente em dice/log.jsonl")
+        elif src.startswith("pool#"):
+            pool = pool if pool is not None else dice_mod.read_pool(c.root)
+            try:
+                _, sides, _ = dice_mod.parse(roll.get("formula", "d20"))
+                first = int(src.split("#", 1)[1])
+            except (EngineError, ValueError):
+                rep.error("ROLL_SCHEMA", f"{where}: fonte de pool inválida {src}")
+                continue
+            for k, value in enumerate(dice):
+                line = pool.get(first + k, {})
+                if line.get(sides) != value:
+                    rep.error("ROLL_UNVERIFIED", f"{where}: valor {value} não confere com pool#{first + k:04d}")
+        elif src in ("tools/roll", "manual", "player"):
+            rep.warn("ROLL_UNVERIFIABLE", f"{where}: rolagem '{src}' não é verificável pelo engine")
+        else:
+            rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
+    # nenhuma rolagem feita para este turno some do registro: rolar de novo até gostar é escolher o dado (AGENTS §8)
+    names = R.oracle_names(c.universe, c.characters()) if turn.get("oracle") else set()
+    for i, o in enumerate(turn.get("oracle", []) or []):  # também o oráculo à mão (pool, sem Python): fato do mundo, com o porquê
+        misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names)
+        if misuse:
+            rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
+        try:  # o oráculo à mão (pool) também não rola o quase garantido
+            R.oracle_chance(c.universe, o.get("likelihood") or "")
+        except EngineError as exc:
+            rep.error(exc.code, f"oracle[{i}]: {exc.message}")
+    log = log if log is not None else dice_mod.read_log(c.root)
+    shown ={r.get("log_id") for r in turn.get("rolls", []) or []} | {o.get("log_id") for o in turn.get("oracle", []) or []}
+    hidden = sorted(lid for lid, rec in log.items() if rec.get("turn") == turn.get("turn") and lid not in shown)
+    if hidden:
+        rep.error("ROLL_HIDDEN", f"rolagens feitas para {turn.get('turn')} e ausentes do registro: {', '.join(hidden)} — "
+                                 f"todo dado rolado vale; para refazer a ação, descarte o turno")
+    seen: dict[str, int] = {}
+    for roll in turn.get("rolls", []) or []:
+        if roll.get("initiative"):
+            seen[roll.get("actor")] = seen.get(roll.get("actor"), 0) + 1
+    for actor, n in seen.items():
+        if n > 1:
+            rep.error("ROLL_DUPLICATE", f"iniciativa de {actor} rolada {n} vezes no mesmo turno: vale a primeira; descarte o turno para recomeçar")
+
+
+def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
+    """Operação que cita rolagem (reason 'roll:r2', 'roll:r2+r3', 'roll:r2/2') grava exatamente o valor rolado (AGENTS §8).
+
+    Exceção: o recurso para em 0 ("PV 0 = caído", checks.json#death_saves) — o excesso do dano se perde.
+    """
+    totals = {r.get("id"): r.get("total") for r in turn.get("rolls", []) or [] if r.get("id")}
+    itype = (turn.get("intent") or {}).get("type") or ""
+    pc_file = f"entities/characters/{c.meta.get('player_character')}.json"
+    for i, op in enumerate(turn.get("state_changes", []) or []):
+        where = f"state_changes[{i}]"
+        reason = str(op.get("reason") or "")
+        if (op.get("file") == pc_file and op.get("path") == "money.copper" and op.get("op") in ("inc", "set")
+                and isinstance(op.get("value"), (int, float)) and op["value"] > 0 and not reason):
+            rep.warn("MONEY_UNSOURCED", f"{where}: dinheiro do PC {'vira' if op.get('op') == 'set' else 'ganha'} {op['value']} cobres sem 'reason' (quest:<id>, venda:<item>, "
+                                        f"negocio:<id>, roll:<id>…) — anti-inflação e anti-miséria pedem a conta (SM §24)")
+        if not reason.startswith("roll:"):
+            if (itype.startswith("combat.") and op.get("op") == "inc" and str(op.get("path", "")).endswith("stats.hp.current")
+                    and isinstance(op.get("value"), (int, float)) and op["value"] < 0 and not reason):
+                rep.warn("DAMAGE_UNSOURCED", f"{where}: dano sem rolagem citada (reason 'roll:<id>' liga o PV ao dado)")
+            continue
+        spec = reason[len("roll:"):]
+        spec, _, div = spec.partition("/")
+        ids = [x for x in spec.split("+") if x]
+        missing = [x for x in ids if totals.get(x) is None]
+        if not ids or missing or (div and not div.isdigit()) or div == "0":
+            rep.error("ROLL_REF", f"{where}: reason '{reason}' cita rolagem inexistente neste turno ({', '.join(missing) or 'formato'}; "
+                                  f"use roll:<id>[+<id>][/N])")
+            continue
+        expected = max(0, sum(int(totals[x]) for x in ids)) // (int(div) if div else 1)
+        value = op.get("value")
+        if op.get("op") == "inc" and isinstance(value, (int, float)) and value < 0 and abs(value) < expected \
+                and _staged_value(c, op) == 0:
+            continue  # parou em 0: o excesso se perde
+        if op.get("op") != "inc" or not isinstance(value, (int, float)) or abs(value) != expected:
+            rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação; "
+                                  f"só um recurso que para em 0 grava menos)")
+
+
+def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how) -> bool:
+    """A quest decidida com dado fora do turno que a fecha: 'aliados' = quem
+    fecha rolou neste turno; 'dado:T…' = turnos aplicados em que o PC rolou."""
+    by = lambda t, who: any(r.get("actor") == who for r in t.get("rolls") or []) or any(r.get("caster") == who for r in t.get("casts") or [])  # noqa: E731
+    if how == "aliados":
+        return any(r.get("actor") not in (None, pc) for r in turn.get("rolls") or []) or \
+            any(r.get("caster") not in (None, pc) for r in turn.get("casts") or [])
+    if not (isinstance(how, str) and how.startswith("dado:")):
+        return False
+    ids = [t.strip() for t in how[5:].split(",") if t.strip()]
+    olds = [c.load(f"turns/{t}.json", {}) if re.fullmatch(r"T\d{6}", t) else {} for t in ids]
+    return bool(ids) and all(o.get("status") == "applied" and by(o, pc) for o in olds)

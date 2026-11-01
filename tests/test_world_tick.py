@@ -406,12 +406,12 @@ class TickTest(SandboxCase):
         self.assert_refused("NPC_NO_MOTIVE", npc_decisions=[acts])
         self.assert_refused("NPC_NO_MOTIVE", npc_decisions=[dict(acts, motive=["G9"])])  # não é dele
         warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
-        with mock.patch("engine.apply.initiative_move", return_value=("avanco", "avança")):
+        with mock.patch("engine.apply_npc.initiative_move", return_value=("avanco", "avança")):
             self.assertIn("NPC_NO_VECTOR", warns(self.play(npc_decisions=[dict(acts, motive=["i1"])])))
             dig = {"type": "social", "summary": "Davi cava sob o carvalho", "actors": ["npc_davi"], "location": "loc_ars",
                    "witnesses": ["npc_davi", "npc_carla"], "importance": 3, "offscreen": True}
             self.assertNotIn("NPC_NO_VECTOR", warns(self.play(events=[dig], npc_decisions=[dict(acts, motive=["i1"])])))
-        with mock.patch("engine.apply.initiative_move", return_value=("nada", "nada visível")):
+        with mock.patch("engine.apply_npc.initiative_move", return_value=("nada", "nada visível")):
             self.assertNotIn("NPC_NO_VECTOR", warns(self.play(npc_decisions=[dict(acts, motive=["i1"])])))
         self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "chama Ana", "uses_knowledge": [], "perceived": [],
                                   "initiative": True}])  # em cena: sem motivo citado passa

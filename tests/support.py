@@ -195,7 +195,7 @@ class SandboxCase(unittest.TestCase):
         self.root = Path(self._tmp)
         self._old_root = os.environ.get("RPG_ROOT")
         patches = ([] if self.strict_rolls else [("engine.apply.unseen_rolls", [])]) + \
-            ([] if self.review_wants else [("engine.apply.wants_review", None), ("engine.memory.wants_review", None)])
+            ([] if self.review_wants else [("engine.apply_npc.wants_review", None), ("engine.memory.wants_review", None)])
         for target, value in patches:
             patcher = mock.patch(target, return_value=value)
             patcher.start()

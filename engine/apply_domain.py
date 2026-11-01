@@ -1,0 +1,236 @@
+"""Turno que mexe em domínio, política e economia: leis, selo, fama, tesouro, população, quest e o mundo em camadas (gm/governance.md)."""
+
+from __future__ import annotations
+
+from . import rules as R
+from .campaign import Campaign
+from .errors import Report
+from .domain import fame_records
+from .validate import world_layer_gaps
+from .apply_base import _reasons_for
+from .apply_rolls import _rolled_elsewhere
+
+
+def _check_laws(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Onde o tema é crime (rules/laws.json, world/table_rules.json), o ato exige evento crime no mesmo turno."""
+    from .sm_rules import law_status
+
+    laws = c.universe.rules("laws").get("themes", {}) if (c.universe.root / "rules" / "laws.json").exists() else {}
+    has_crime = any(e.get("type") == "crime" for e in turn.get("events", []) or [])
+    for theme, t in laws.items():
+        conds = set(t.get("conditions", []))
+        acts: list[tuple[str, str]] = []
+        for rel, before in originals.items():
+            after = c.load(rel, None)
+            if rel.startswith("entities/characters/") and isinstance(after, dict):
+                old = {x.get("id") for x in (before or {}).get("conditions", []) or [] if isinstance(x, dict)}
+                new = {x.get("id") for x in after.get("conditions", []) or [] if isinstance(x, dict)}
+                if (new - old) & conds:
+                    acts.append((after.get("location"), f"{after.get('id')} sob {', '.join(sorted((new - old) & conds))}"))
+                elif new & conds and before and before.get("location") != after.get("location") \
+                        and law_status(c, theme, before.get("location"))[0] != "crime":
+                    acts.append((after.get("location"), f"{after.get('id')} levado sob {', '.join(sorted(new & conds))} para onde é crime"))
+            if rel == "world/prices.json" and isinstance(after, dict):
+                n = len((before or {}).get("practiced", []) or [])
+                for p in (after.get("practiced") or [])[n:]:
+                    if t.get("price_tag") in (p.get("tags") or []):
+                        acts.append((p.get("region"), f"venda de {p.get('item')}"))
+        for loc, what in acts:
+            status, source = law_status(c, theme, loc)
+            if status == "crime" and not has_crime:
+                rep.error("CRIME_UNRECORDED", f"{what} em {loc}: {theme} é crime ali ({source}) — registre o evento type crime "
+                                              f"(testemunhas, rumor, lei) no mesmo turno")
+
+
+def _seal_owners(doc: dict | None) -> dict[str, str]:
+    return {x["id"]: x.get("owner") for x in (doc or {}).get("conditions", []) or []
+            if isinstance(x, dict) and x.get("id") and "owner" in x}
+
+
+def _check_seal_transfers(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Quem detém o selo manda na pessoa (L-CULT): a venda passa o owner ao comprador no mesmo turno, e dono trocado
+    sem venda nem evento com o novo dono é mudança só narrada (rules/laws.json#transfer; AGENTS.md §4)."""
+    sales: dict[str, dict] = {}
+    if "world/prices.json" in originals:
+        n = len((originals["world/prices.json"] or {}).get("practiced", []) or [])
+        for p in (c.load("world/prices.json", {}).get("practiced") or [])[n:]:
+            if isinstance(p, dict) and p.get("subject"):
+                sales[p["subject"]] = p
+    for subject, p in sales.items():
+        doc = c.load(c.character_path(subject), None)
+        buyer = p.get("buyer")
+        if doc is None or not buyer or not (c.character(buyer) or c.faction(buyer)):
+            continue  # REF do preço praticado (sm_rules._prices) já reprova
+        owners = _seal_owners(doc)
+        if not owners:
+            rep.error("SEAL_OWNER", f"venda de {subject}, que não está sob selo com owner: escravizar e vender são atos "
+                                    f"registrados (condição com owner) (rules/laws.json#transfer)")
+        elif any(o != buyer for o in owners.values()):
+            stale = ", ".join(f"{k}→{o}" for k, o in owners.items() if o != buyer)
+            rep.error("SEAL_OWNER", f"{subject} vendido a {buyer}, mas o selo segue com {stale}: a venda passa o owner ao "
+                                    f"comprador no mesmo turno (rules/laws.json#transfer)")
+    actors = {a for e in turn.get("events", []) or [] for a in (e.get("actors") or [])}
+    for rel, before in originals.items():
+        if not rel.startswith("entities/characters/") or before is None:
+            continue
+        after = c.load(rel, None)
+        old, new = _seal_owners(before), _seal_owners(after)
+        for cond, owner in new.items():
+            if cond in old and old[cond] != owner and (after or {}).get("id") not in sales and owner not in actors:
+                rep.error("SEAL_OWNER", f"{(after or {}).get('id')}: {cond} passou de {old[cond]} para {owner} sem venda "
+                                        f"(preço praticado com subject/buyer) nem evento com o novo dono (rules/laws.json#transfer)")
+
+
+def _in_place(c: Campaign, region: str | None, loc: str | None) -> bool:
+    return bool(region and loc) and (region in c.location_chain(loc) or loc in c.location_chain(region) or region == loc)
+
+
+def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, name: str | None = None) -> bool:
+    """Algo aconteceu ali neste turno (evento; com testemunhas se ``public``) ou a notícia chegou (rumor nascido neste
+    turno na cadeia da região ou já entregue a ela) — SM §28: fama viaja por boca, nunca por decreto. O rumor só conta
+    para o nome por que conhece o PC ('as'; None é o nome verdadeiro): o do Wyn não sobe a fama do herdeiro."""
+    for e in turn.get("events", []) or []:
+        if (e.get("witnesses") or not public) and _in_place(c, region, e.get("location")):
+            return True
+    if any(_in_place(c, region, r.get("origin")) for r in turn.get("rumors", []) or [] if r.get("as") == name):
+        return True
+    chain = set(c.location_chain(region)) | {region}
+    renamed = {r["rumor"]: r.get("as") for r in turn.get("rumors", []) or [] if r.get("rumor")}  # marcados neste turno
+    return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
+               if not r.get("retracted") and renamed.get(r.get("id"), r.get("as")) == name)
+
+
+def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Renome e reputação mudam por feito no lugar ou rumor que chegou (SM §28); devoção sobe devagar e por cena
+    pública, lenda ou estação (SM §30-C) — rules/social.json#fame.sourcing, rules/domain.json#popular_sentiment.devotion."""
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
+    if "world/fame.json" in originals and not any(r.startswith("sete_potencias:") for r in _reasons_for(turn, "world/fame.json")):
+        before = {(n, loc): rec for n, loc, rec in fame_records(originals["world/fame.json"] or {})}
+        for name, region, rec in fame_records(c.load("world/fame.json", {})):
+            b = before.get((name, region)) or {"renome": 0, "reputacao": 50}
+            grew = int(rec.get("renome", 0) or 0) > int(b.get("renome", 0) or 0)
+            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region, name=name):
+                rep.error("FAME_UNSOURCED", f"fama em {region}{f' (como {name})' if name else ''} muda sem feito ali nem rumor que tenha "
+                                            f"chegado: fama viaja por boca, local em dias, regional em meses (SM §28; exceção: reason "
+                                            f"sete_potencias:<assento>)")
+    dev = c.universe.rules("domain").get("popular_sentiment", {}).get("devotion", {})
+    step = int(dev.get("max_step_per_turn", 100))
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        season = any(e.get("domain") == after.get("id") for e in turn.get("events", []) or [])
+        old = before.get("sentimento") or {}
+        for region, sent in (after.get("sentimento") or {}).items():
+            if region not in old:
+                continue
+            delta = int(sent.get("devocao", 0) or 0) - int(old[region].get("devocao", 0) or 0)
+            if abs(delta) > step:
+                rep.error("DEVOTION_JUMP", f"{rel}: devoção em {region} {delta:+d} num turno (máx. ±{step}): amor ao governante "
+                                           f"é mais lento que a aprovação (SM §30-C; rules/domain.json#popular_sentiment.devotion)")
+            if delta and not season and not _place_sourced(c, turn, region, public=True):
+                rep.error("DEVOTION_UNSOURCED", f"{rel}: devoção em {region} muda sem cena pública ali (evento com testemunhas), "
+                                                f"lenda que chegou (rumor) nem evento da estação (SM §30-C)")
+
+
+def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Fazenda (SM §24, §30-A-2; rules/domain.json#fazenda): tesouro e reservas mudam com causa; emissão exige reserva;
+    confiança do banco só cai por causa real."""
+    from .sm_rules import bank_reserve_need
+
+    events = bool(turn.get("events"))
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        reasons = _reasons_for(turn, rel)
+        b_bank, a_bank = before.get("banco") or {}, after.get("banco") or {}
+        moved = [k for k, old, new in (("tesouro_copper", before.get("tesouro_copper"), after.get("tesouro_copper")),
+                                       ("banco.reservas_copper", b_bank.get("reservas_copper", 0), a_bank.get("reservas_copper", 0)))
+                 if old != new]
+        if moved and not reasons:
+            rep.error("TREASURY_UNSOURCED", f"{rel}: {', '.join(moved)} muda sem reason (domain_season:, banco:, causa:, tributo:…) — "
+                                            f"ouro não nasce de decreto (SM §24, §30-A-2)")
+        if not isinstance(a_bank, dict) or not a_bank:
+            continue
+        b_out = int((b_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(b_bank.get("depositos_copper", 0) or 0)
+        a_out = int((a_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(a_bank.get("depositos_copper", 0) or 0)
+        if a_out > b_out and int(a_bank.get("reservas_copper", 0) or 0) < bank_reserve_need(a_bank):
+            rep.error("BANK_RESERVE", f"{rel}: notas/depósitos sobem para {a_out} com reservas {a_bank.get('reservas_copper')} < "
+                                      f"{bank_reserve_need(a_bank)} (reserva_minima × emitido+depósitos; rules/domain.json#fazenda)")
+        b_conf, a_conf = b_bank.get("confianca"), a_bank.get("confianca")
+        if isinstance(b_conf, int) and isinstance(a_conf, int) and a_conf < b_conf:
+            mismanaged = int(b_bank.get("reservas_copper", 0) or 0) < bank_reserve_need(b_bank)
+            if not any(r.startswith("causa:") for r in reasons) or not (events or mismanaged):
+                rep.error("BANK_RUN_UNCAUSED", f"{rel}: confiança do banco {b_conf}→{a_conf} sem reason 'causa:<…>' e causa real "
+                                               f"(evento no turno ou reserva já abaixo do mínimo) — nunca punição por prosperar (SM §30-A-2)")
+
+
+def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Quest de guilda concluída sem dado do PC só é automática pela arte que fica 2+ ranks acima do rank da quest
+    (SM §34; achado klein_caelwyn T000143: "PC Santo, 2+ acima" de quest C, que é Avançado, 1 rank abaixo)."""
+    u = c.universe
+    pc = c.meta.get("player_character")
+    if any(r.get("actor") == pc for r in turn.get("rolls") or []) or any(r.get("caster") == pc for r in turn.get("casts") or []):
+        return
+    ab = (c.character(pc) or {}).get("abilities") or {}
+    arts = dict(ab.get("disciplines") or {})
+    if (ab.get("sword") or {}).get("rank"):
+        arts["espada"] = ab["sword"]["rank"]
+    gap = int(u.rules("ranks")["scale_resolution"]["narrative_if_rank_diff_at_least"])
+    for rel, before in originals.items():
+        q = c.load(rel, {}) if rel.startswith("quests/") else {}
+        if q.get("status") != "completed" or (before or {}).get("status") == "completed" or q.get("rank") not in u.guild_ranks:
+            continue
+        task = R.guild_rank_as_rank(u, q["rank"])
+        diff = {a: u.rank_index(r) - u.rank_index(task) for a, r in arts.items()}
+        auto = [a for a, d in diff.items() if d >= gap]
+        how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice.md, "Quando NÃO rolar")
+        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)) or _rolled_elsewhere(c, turn, pc, how):
+            continue
+        said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha "
+                                                                             "nem dado conferido")
+        rep.warn("QUEST_SCALE", f"{q.get('id')} ({q['rank']} = {task}) concluída sem dado do PC ({said}): só é automática pela arte "
+                                f"{gap}+ ranks acima ({', '.join(f'{a} {arts[a]}' for a in auto) or 'nenhuma'}), gravada em "
+                                f"resolved_by; com outra arte, role check --vs-rank {task}; o PC rolou antes: \"dado:T…[,T…]\"; "
+                                f"aliados rolaram neste turno: \"aliados\"; sem resistência real, \"sem_resistencia\" "
+                                f"(rules/ranks.json#scale_resolution)")
+
+
+def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Gente não aparece por decreto (SM §30, §24-A): migração respeita semanas e meses; sem causa, só crescimento orgânico."""
+    rules = c.universe.rules("domain").get("population_attraction", {})
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/") or not before:
+            continue
+        after = c.load(rel, {}) or {}
+        old, new = int(before.get("populacao", 0) or 0), int(after.get("populacao", 0) or 0)
+        if new <= old or old <= 0:
+            continue
+        share = (new - old) / old
+        reasons = _reasons_for(turn, rel)
+        migr = [r.split(":", 1)[1] for r in reasons if r.startswith("migracao:")]
+        if migr:
+            camp = (after.get("campanhas_atracao") or {}).get(migr[0])
+            if not isinstance(camp, dict):
+                rep.error("REF", f"{rel}: reason migracao:{migr[0]} sem campanha em campanhas_atracao")
+                continue
+            elapsed = c.today() - int(camp.get("inicio_day", c.today()))
+            if elapsed < int(rules.get("first_migrants_days", 14)) or (share > float(rules.get("wave_share", 0.1))
+                                                                      and elapsed < int(rules.get("wave_days", 60))):
+                rep.error("ATTRACTION_TOO_FAST", f"{rel}: +{share:.0%} de gente {elapsed} dia(s) após a campanha {migr[0]}: primeiros migrantes em "
+                                                 f"semanas, onda em meses — nunca instantâneo (SM §30)")
+        elif not any(":" in r for r in reasons) and share > float(rules.get("organic_share_per_turn", 0.02)):
+            rep.error("POPULATION_JUMP", f"{rel}: população {old}→{new} (+{share:.0%}) sem causa (migracao:, conquista:, crescimento:) — "
+                                         f"crescimento orgânico é lento (SM §30)")
+
+
+def _check_world_layers(c: Campaign, turn: dict, rep: Report) -> None:
+    """A criação entrega o mundo em camadas (rules/domain.json#political_discipline): o creation.world deixa um poder de
+    cada camada exigida, cada um com a ficha inteira. Fora dele, o validate avisa (WORLD_LAYERS)."""
+    if ((turn.get("intent") or {}).get("type") or "") == "creation.world":
+        for gap in world_layer_gaps(c):
+            rep.error("WORLD_LAYERS", f"criação: {gap} (gm/character_creation.md, creation.world; poderes do cânone)")

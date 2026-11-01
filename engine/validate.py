@@ -236,7 +236,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                          or set(off_when) - set(u.rules("combat").get("conditions", {}))):
                 rep.error("SCHEMA", f"traço '{trait['id']}': barrier_off_when é lista de condições de rules/combat.json#conditions "
                                     f"({off_when!r})", where)
-            lock = trait.get("locked_until")  # travado até o marco: não se usa ainda (apply.py#_check_release_unlock)
+            lock = trait.get("locked_until")  # travado até o marco: não se usa ainda (apply_sheet.py#_check_release_unlock)
             tiers = [k for k, v in u.rules("progression")["milestones"].items() if isinstance(v, list)]
             if lock is not None and lock not in [f"marco:{t}" for t in tiers]:
                 rep.error("SCHEMA", f"traço '{trait['id']}': locked_until = 'marco:<{'|'.join(tiers)}>' ({lock!r})", where)
