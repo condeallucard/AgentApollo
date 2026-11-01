@@ -122,5 +122,8 @@ gravação, pelas fórmulas do `gm/character_creation.md`, e o engine confere.
   balcão. Gerard e Pernida chegam, a alma do Yhwach desperta inteira (o marco que destranca o
   total). Quem vê vira testemunha; cada uso visto vira fama de anomalia.
 
+- **Título:** "O Império Invisível" (o sentido de "Wandenreich"). Id sugerido: `dante_silbern`.
+- **Onde gravar:** num chat de jogo novo, que roda o `/novo` lendo este arquivo (autor, 2026-11-01).
+
 **Passo 5 fechado. A sessão zero está decidida.** Falta gravar: `engine new`, os três turnos
 `creation.*` (setup, npc, world) e a narração da abertura, com o DNA da narração.
