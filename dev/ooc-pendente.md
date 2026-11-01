@@ -1,10 +1,10 @@
-# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 50 e a assinatura do poder
+# OOC pendente para o SESSÃO (klein_caelwyn) — levas 40 a 51 e a assinatura do poder
 
 > A klein parou no T000226. Cole o bloco abaixo no SESSÃO quando voltar a ela.
 > O Dev apaga este arquivo quando o SESSÃO aplicar.
 
 ```
-OOC: o Dev mudou o engine em onze levas (40 a 50) e acrescentou a assinatura do poder. Leia antes do próximo turno:
+OOC: o Dev mudou o engine em doze levas (40 a 51) e acrescentou a assinatura do poder. Leia antes do próximo turno:
 
 RECUSAS NOVAS (travam o apply):
 - EVENT_IMPORTANCE (leva 50): a peça event sem --importance 1–10 recusa o lote. A klein sempre grava (341 de 341), então
