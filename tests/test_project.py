@@ -137,7 +137,7 @@ class ContractFilesTest(unittest.TestCase):
     def test_explicit_play_request_beats_dev_cursor(self):
         """AGENTS §2: /novo e /continuar <id> são MODO JOGO mesmo com RETOMAR.md em DESENVOLVIMENTO."""
         text = (REPO / "AGENTS.md").read_text(encoding="utf-8")
-        self.assertIn("Pedido explícito de jogo é **MODO JOGO** mesmo que `RETOMAR.md` diga", text)
+        self.assertIn("é **MODO JOGO** mesmo contra o cursor", text)
         self.assertIn("`/novo`", text)
 
     def test_claude_md_redirects_to_agents_md(self):

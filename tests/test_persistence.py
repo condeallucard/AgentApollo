@@ -304,12 +304,15 @@ class SessionTest(SandboxCase):
         legacy.write_text("- **Modo:** JOGO\n- **Campanha:** outra_mesa\n- **Escrito em:** 2026-01-01 00:00 UTC\n", encoding="utf-8")
         memory.write_retomar("jogo", campaign=CID, next_step="voltar à praça")
         memory.write_retomar("dev", next_step="ler dev/achados.md")
+        memory.write_retomar("design", next_step="ler design/MEMORIA.md")  # o Designer também tem mesa (recado nº 0)
         self.assertIn("voltar à praça", (self.root / "campaigns" / CID / "RETOMAR.md").read_text(encoding="utf-8"))
         self.assertIn("ler dev/achados.md", (self.root / "dev" / "RETOMAR.md").read_text(encoding="utf-8"))
+        self.assertIn("ler design/MEMORIA.md", (self.root / "design" / "RETOMAR.md").read_text(encoding="utf-8"))
         self.assertTrue(legacy.exists())  # o antigo é de outra mesa: fica até ela fechar
         cursors = memory.list_cursors()
         self.assertEqual({(x["mode"], x["campaign"], x["legacy"]) for x in cursors},
-                         {("JOGO", CID, False), ("DESENVOLVIMENTO", None, False), ("JOGO", "outra_mesa", True)})
+                         {("JOGO", CID, False), ("DESENVOLVIMENTO", None, False), ("DESIGN", None, False),
+                          ("JOGO", "outra_mesa", True)})
         self.assertEqual(cursors[-1]["campaign"], "outra_mesa")  # mais recente primeiro
         legacy.write_text(f"- **Modo:** JOGO\n- **Campanha:** {CID}\n", encoding="utf-8")
         memory.write_retomar("jogo", campaign=CID, next_step="voltar à praça")

@@ -467,12 +467,12 @@ _CURSOR_FIELD = re.compile(r"- \*\*(Modo|Campanha|Próximo passo|Escrito em):\*\
 
 
 def cursor_path(mode: str, campaign: str | None = None) -> Path:
-    """Um cursor por mesa: a campanha guarda o dela e o Dev o dele,
+    """Um cursor por mesa: a campanha guarda o dela, o Dev e o Designer os deles,
     para o /fechar de uma mesa nunca sobrescrever o de outra."""
-    if mode == "dev":
-        return repo_root() / "dev" / CURSOR
+    if mode in ("dev", "design"):
+        return repo_root() / mode / CURSOR
     if mode != "jogo":
-        raise EngineError("BAD_ARGS", "modo deve ser 'jogo' ou 'dev'")
+        raise EngineError("BAD_ARGS", "modo deve ser 'jogo', 'dev' ou 'design'")
     if not campaign:
         raise EngineError("BAD_ARGS", "o cursor de jogo é da campanha: passe --campaign")
     return resolve_campaign(campaign) / CURSOR
@@ -505,7 +505,7 @@ def _applied_after(x: dict) -> str | None:
 
 def list_cursors() -> list[dict]:
     """Todos os cursores, o mais recente primeiro. O da raiz é o formato antigo (um só para todas as mesas)."""
-    paths = [repo_root() / "dev" / CURSOR, *sorted(campaigns_dir().glob(f"*/{CURSOR}"))]
+    paths = [repo_root() / "dev" / CURSOR, repo_root() / "design" / CURSOR, *sorted(campaigns_dir().glob(f"*/{CURSOR}"))]
     out = [_read_cursor(p) for p in paths if p.exists()]
     if (repo_root() / CURSOR).exists():
         out.append(_read_cursor(repo_root() / CURSOR, legacy=True))
@@ -518,7 +518,7 @@ def cursors_text(cursors: list[dict]) -> str:
     lines = ["cursores de retomada (o mais recente primeiro):"]
     for x in cursors:
         old = " · antigo, da raiz (sai quando essa mesa fechar de novo)" if x["legacy"] else ""
-        lines.append(f"- {x['mode']} · {x['campaign'] or 'dev'} · {x['written'] or 'sem data'} · {x['file']}{old}")
+        lines.append(f"- {x['mode']} · {x['campaign'] or ('design' if x['mode'] == 'DESIGN' else 'dev')} · {x['written'] or 'sem data'} · {x['file']}{old}")
         lines.append(f"  próximo passo: {x['next'] or '—'}")
         if x.get("stale_after"):
             lines.append(f"  ⚠️ o {x['stale_after']} foi aplicado depois deste cursor: a cena e o menu vêm do recap, não do "
@@ -529,20 +529,22 @@ def cursors_text(cursors: list[dict]) -> str:
 def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -> str:
     path = cursor_path(mode, campaign)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    table = f"da campanha `{campaign}`" if mode == "jogo" else "do desenvolvimento"
+    label, table = {"jogo": ("JOGO", f"da campanha `{campaign}`"), "dev": ("DESENVOLVIMENTO", "do desenvolvimento"),
+                    "design": ("DESIGN", "do Designer")}[mode]
     body = [
         "# RETOMAR — cursor de retomada",
         "",
         f"> Escrito pelo engine ao encerrar (`session close` / `retomar`). Um cursor por mesa: este é o {table}.",
         "> Diz ao próximo agente em que MODO voltar e qual é o próximo passo. Vence a memória da conversa.",
         "",
-        f"- **Modo:** {'JOGO' if mode == 'jogo' else 'DESENVOLVIMENTO'}",
+        f"- **Modo:** {label}",
         f"- **Campanha:** {campaign or '—'}",
         f"- **Próximo passo:** {next_step}",
         f"- **Escrito em:** {now}",
         "",
         "Modo JOGO → skill `rpg-resume` (`python3 -m engine recap " + (campaign or "<id>") + "`).",
         "Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.",
+        "Modo DESIGN → `design/README.md` e `design/MEMORIA.md`.",
         "",
     ]
     text = "\n".join(body)

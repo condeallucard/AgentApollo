@@ -438,7 +438,7 @@ def cmd_session(args) -> int:
 def cmd_retomar(args) -> int:
     if not args.mode:
         if args.next or args.campaign:
-            raise EngineError("BAD_ARGS", "para escrever o cursor, passe --mode jogo|dev")
+            raise EngineError("BAD_ARGS", "para escrever o cursor, passe --mode jogo|dev|design")
         cursors = memory.list_cursors()
         return _out(args, True, {"cursors": cursors}, memory.cursors_text(cursors))
     text = memory.write_retomar(args.mode, campaign=args.campaign, next_step=args.next or "")
@@ -729,8 +729,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("--next", help="próximo passo (vai para campaigns/<c>/RETOMAR.md)")
 
-    sp = add("retomar", cmd_retomar, "cursor da mesa: sem --mode lista todos; com --mode escreve (jogo: da campanha; dev: dev/RETOMAR.md)")
-    sp.add_argument("--mode", choices=["jogo", "dev"])
+    sp = add("retomar", cmd_retomar, "cursor da mesa: sem --mode lista todos; com --mode escreve (jogo: da campanha; dev: dev/RETOMAR.md; design: design/RETOMAR.md)")
+    sp.add_argument("--mode", choices=["jogo", "dev", "design"])
     sp.add_argument("--campaign")
     sp.add_argument("--next")
 

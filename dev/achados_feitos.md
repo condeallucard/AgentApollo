@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · Designer, recado nº 0 (o `/retomar design` não achava cursor; liberado pelo autor, confirmado no pop-up)
+  · **leva 51**. Teste `test_persistence.test_cursor_is_per_table` (reprovava com `BAD_ARGS`).
+  - **Modo DESIGN**: `retomar --mode design` escreve `design/RETOMAR.md`, e o `retomar` sem modo o lista com os outros.
+  - `AGENTS.md`: o modo na §2, o parágrafo do cursor com as três mesas, `fechar` e `retomar` na §15 (saldo −4 bytes).
+  - Skills `retomar` (lê `design/README.md` e `MEMORIA.md`) e `fechar` (MEMORIA, cursor, commit só de `design/` e push,
+    sem testes), as duas menores que antes; `docs/architecture.md` com a linha de `design/`.
+
 - 2026-11-01 · O Grok Bot sai do projeto (autor: "não vai mais mestrar dentro"; regra e teste citando um host fere o
   AGENTS.md §1) · **leva 51**; decisões do autor pelo pop-up.
   - `origin/mestre-grokbot` lido até `bf02612`: os [DEV] que ele copiou para o `dev/achados.md` já eram da leva 50; os 3

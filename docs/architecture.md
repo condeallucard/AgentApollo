@@ -71,6 +71,7 @@ AGENTS.md                      contrato (porta de entrada, magro)
 CLAUDE.md                      @AGENTS.md (adaptador fino)
 README.md                      visão humana + como jogar com qualquer agente
 dev/RETOMAR.md                 cursor do Dev (cada campanha tem o seu: campaigns/<c>/RETOMAR.md)
+design/                        mesa do Designer (condução do Mestre): só ele escreve; o jogo não lê; cursor design/RETOMAR.md
 .agents/skills/<skill>/SKILL.md procedimentos (padrão aberto Agent Skills) — fonte única
 .claude/skills → ../.agents/skills   link simbólico (descoberta no Claude Code)
 
@@ -91,7 +92,7 @@ tools/roll                     dados em shell POSIX (fallback sem Python)
 tests/                         unittest (biblioteca padrão)
 dev/achados.md                 caixa de entrada: só os achados de engenharia abertos, feitos em jogo
 dev/achados_feitos.md          histórico dos achados resolvidos no Dev (o mais novo no topo)
-docs/                          auditoria, pesquisa, arquitetura, formato de estado, guia do jogador
+docs/                          auditoria, arquitetura, formato de estado, guia do jogador
 ```
 
 Mapeamento para as pastas sugeridas no objetivo:
