@@ -488,7 +488,8 @@
 45. **2026-10-27 (feito, no `main`): leva 45, mestrar com motivo, e a suíte de testes** (pedido do autor, sem achado do
    Grok; registro em `dev/achados_feitos.md`; simulação `dev/playtest/leva45_sim.py`). Antes, a suíte: 341 s → ~54 s
    (`ec4d733` mundo pronto por processo, `456b5df` `tests/paralelo.py`, `6569abe` README com trava, `aba3849` o projeto
-   só aponta para o `paralelo.py`; sandboxes em `%TEMP%pg-testes`, pasta na exceção do Defender). Depois, pelo pop-up:
+   só aponta para o `paralelo.py`; sandboxes em `%TEMP%
+pg-testes`, pasta na exceção do Defender). Depois, pelo pop-up:
    patrono por gatilho (`PATRON_CLOSING`), reação com estímulo (Swain), voz no 🫂, ponytail fora do jogo (`AGENTS.md`
    §2), `EDGE_DUPLICATE`; memória do NPC fica aviso. Recado ao Grok em `dev/recado-grok-pendente.md`; OOC 40–45 em
    `dev/ooc-pendente.md` (klein no T000226). A simulação mostrou o GM contrariando o plano gravado de quem entra: próxima
@@ -535,6 +536,17 @@
    avisos de pé, `SCHEDULED_PAST`. O cálculo do dano da arma saiu para `checks._weapon_damage` (o `attack` e o
    `max_blow` usam). Recado ao Grok no `dev/recado-grok-pendente.md`, no mesmo bloco do nº 4 do Designer; OOC das levas
    40–50 em `dev/ooc-pendente.md` (klein no T000226). Orçamento de regra: 179 895 / 179 900.
+51. **2026-11-01 (feito, no `main`): leva 51, o Grok Bot sai e os recados nº 0 e nº 4 do Designer** (registro em
+   `dev/achados_feitos.md`). O Grok não mestra mais aqui: o branch `mestre-grokbot` virou a tag `arquivo/mestre-grokbot`
+   (`bf02612`, o corpus da dante) e saiu do remoto; saíram `docs/research/` (leitura: `git show cec4c92:docs/research/…`),
+   o recado ao Grok e as dores do Demiurgus. **Regra do autor: o projeto é agnóstico; nenhuma citação de origem a host**
+   (nem "achado do Grok Bot") em engine, testes, regras, docs e gm; a medição diz a mesa (klein, dante). O histórico do
+   Dev fica como registro. `gm/dice_and_oracle.md` virou `gm/dice.md` e `gm/oracle.md`. Modo DESIGN com cursor próprio
+   (`design/RETOMAR.md`, o Designer o grava e commita). `cast --verso` obrigatório no canto pleno e no ritual
+   (`CAST_NO_VERSE`, `VERSE_NOT_NARRATED`); `gm_conduct.md` §7 por troca. OOC das levas 40–51 em `dev/ooc-pendente.md`
+   (klein no T000226). Orçamento de regra: total abaixo de 179 900. **Próximo:** o §1 do recado nº 1 do Designer (mapa
+   político por camada), que ele quer antes da sessão zero da campanha nova; confirme com o autor e avise o Designer
+   quando estiver no `main` (ele não roda `engine new` antes).
 
 ## 1. Estado
 
