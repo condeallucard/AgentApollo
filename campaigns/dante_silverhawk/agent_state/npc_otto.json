@@ -22,23 +22,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Que a viagem ao Norte saia no dia que o senhor marcar"
+    "Deixar os cavalos e a bagagem prontos para amanhã à tarde",
+    "Avisar Bastien e o estábulo esta noite"
   ],
-  "mood": "eficiente, contente com as contas fechadas",
+  "mood": "eficiente, com pressa boa",
   "next_initiative": {
     "day": 162059
   },
   "last_decision": {
-    "turn": "T000286",
-    "decision": "Interrompe o treino ao anoitecer para dizer que a viagem ao Norte está pronta à espera do dia e entregar a cópia lacrada do ancião",
+    "turn": "T000287",
+    "decision": "Confirma a partida amanhã depois da costureira e decide avisar o estábulo e Bastien ainda esta noite",
     "uses_knowledge": [
-      "K2147",
-      "K2210"
+      "K2232"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade de irmão de criação; deixado de guarda, fica mais orgulhoso que nervoso",
-  "last_appearance_turn": "T000286",
+  "last_appearance_turn": "T000287",
   "static_decisions": 0,
   "wants_checked": 162055
 }

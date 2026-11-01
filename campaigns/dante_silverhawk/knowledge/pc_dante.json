@@ -9493,6 +9493,45 @@
         "day": 162055,
         "turn": "T000286"
       }
+    },
+    {
+      "belief": "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite",
+      "about": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000426",
+      "confidence": "high",
+      "id": "K2239",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000287"
+      }
+    },
+    {
+      "belief": "À luz do lampião de Otto, Dante quebra o lacre e lê a cópia do ancião mais velho: a linha da carta de Edric de Ars, 'Somos da Coroa. Temos cadeira na Câmara. Foi o herdeiro quem pediu, e o juiz deu inteiro.'; Hugo reconhece a carta do pai e Ilse pergunta quem são os cinco da viagem",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000427",
+      "confidence": "high",
+      "id": "K2247",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000287"
+      }
     }
   ]
 }

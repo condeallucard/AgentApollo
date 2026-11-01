@@ -3,7 +3,7 @@
     "day": 162055,
     "minute": 585
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -463,12 +463,30 @@
       },
       "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0029",
+      "day": 162056,
+      "description": "Partida de Dante ao Norte saindo do Solar Silverhawk, depois que Mila volta das costureiras; cavalos para cinco, mantas e ração prontos (Otto)",
+      "status": "pending",
+      "event": {
+        "type": "travel",
+        "location": "loc_solar_silverhawk",
+        "actors": [
+          "pc_dante",
+          "npc_mila",
+          "npc_otto"
+        ],
+        "importance": 6
+      },
+      "at": "tarde",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 2,
+  "turns_since_offstage_event": 3,
   "turns_since_theme": {
-    "slavery": 32,
-    "violence": 6,
-    "tragedy": 15
+    "slavery": 33,
+    "violence": 7,
+    "tragedy": 16
   }
 }

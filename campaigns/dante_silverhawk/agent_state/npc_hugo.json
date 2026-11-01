@@ -16,17 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ir ao Norte com o Rei e achar mais nomes"
+    "Ir ao Norte com o Rei e achar mais nomes",
+    "Saber antes de dormir se é um dos cinco"
   ],
-  "mood": "desajeitado, orgulhoso",
+  "mood": "quieto, ansioso pela lista",
   "next_initiative": {
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000277",
-    "decision": "Vem com Mila; consegue quase nada e passa a corrigir a postura de Bram",
+    "turn": "T000287",
+    "decision": "Reconhece na cópia a carta que o pai mandou de Ars e fica quieto, sem piada; quer saber se vai no Norte",
     "uses_knowledge": [
-      "K1757"
+      "K2229"
     ]
   },
   "reflections": [
@@ -48,9 +49,9 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000286",
+  "last_appearance_turn": "T000287",
   "trajectory": "rival humilhado que virou aluno sob acordo; a lista de nomes o põe a serviço do Rei, e a ferida fecha devagar se o irmão não o humilhar",
   "last_blessing_turn": "T000102",
-  "static_decisions": 2,
-  "wants_checked": 162054
+  "static_decisions": 0,
+  "wants_checked": 162055
 }

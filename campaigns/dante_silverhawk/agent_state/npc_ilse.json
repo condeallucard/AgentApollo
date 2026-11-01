@@ -3,21 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
+    "Ser uma dos cinco da viagem",
     "Aprender o que o Rei sabe, no Norte"
   ],
-  "mood": "curiosa, decidida",
+  "mood": "acesa, curiosa",
   "next_initiative": {
     "day": 162058
   },
   "last_decision": {
-    "turn": "T000277",
-    "decision": "Vem ver e tenta sem pedir licença; faz um ponto azul na ponta do dedo",
+    "turn": "T000287",
+    "decision": "Pergunta quem são os cinco dos cavalos",
     "uses_knowledge": [
-      "K2152"
+      "K2228"
     ]
   },
   "reflections": [],
-  "wants_checked": 162054,
-  "static_decisions": 2,
-  "last_appearance_turn": "T000286"
+  "wants_checked": 162055,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000287"
 }

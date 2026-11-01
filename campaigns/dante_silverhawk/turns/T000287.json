@@ -1,0 +1,233 @@
+{
+  "turn": "T000287",
+  "session": "S0005",
+  "base_revision": 282,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 1140
+  },
+  "player_input": "Opção 2: Dizer a Otto: \"— Partimos depois que a Mila voltar da costureira, amanhã.\" — Quebrar o lacre e ler a cópia do ancião ali mesmo, à luz do lampião de Otto",
+  "intent": {
+    "type": "social",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Confirma a partida amanhã depois da costureira e decide avisar o estábulo e Bastien ainda esta noite",
+      "uses_knowledge": [
+        "K2232"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "eficiente, com pressa boa",
+        "intentions": [
+          "Deixar os cavalos e a bagagem prontos para amanhã à tarde",
+          "Avisar Bastien e o estábulo esta noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve a data e decide ir às costureiras na primeira hora da manhã para não atrasar a partida",
+      "uses_knowledge": [
+        "K2230"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "leve, com pressa",
+        "intentions": [
+          "Ir às costureiras na primeira hora para não atrasar o Rei",
+          "Guiar o Rei ao Norte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hugo",
+      "decision": "Reconhece na cópia a carta que o pai mandou de Ars e fica quieto, sem piada; quer saber se vai no Norte",
+      "uses_knowledge": [
+        "K2229"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quieto, ansioso pela lista",
+        "intentions": [
+          "Ir ao Norte com o Rei e achar mais nomes",
+          "Saber antes de dormir se é um dos cinco"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ilse",
+      "decision": "Pergunta quem são os cinco dos cavalos",
+      "uses_knowledge": [
+        "K2228"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acesa, curiosa",
+        "intentions": [
+          "Ser uma dos cinco da viagem",
+          "Aprender o que o Rei sabe, no Norte"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0029",
+        "day": 162056,
+        "description": "Partida de Dante ao Norte saindo do Solar Silverhawk, depois que Mila volta das costureiras; cavalos para cinco, mantas e ração prontos (Otto)",
+        "status": "pending",
+        "event": {
+          "type": "travel",
+          "location": "loc_solar_silverhawk",
+          "actors": [
+            "pc_dante",
+            "npc_mila",
+            "npc_otto"
+          ],
+          "importance": 6
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite",
+      "witnesses": [
+        "npc_mila",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_otto"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "À luz do lampião de Otto, Dante quebra o lacre e lê a cópia do ancião mais velho: a linha da carta de Edric de Ars, 'Somos da Coroa. Temos cadeira na Câmara. Foi o herdeiro quem pediu, e o juiz deu inteiro.'; Hugo reconhece a carta do pai e Ilse pergunta quem são os cinco da viagem",
+      "witnesses": [
+        "npc_otto",
+        "npc_mila",
+        "npc_bram",
+        "npc_ilse",
+        "npc_hugo",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Anoitecer do dia 56, atrás das pedras do Solar: Dante marcou a partida ao Norte para amanhã, depois da costureira de Mila, e leu a cópia do ancião; Ilse perguntou quem são os cinco dos cavalos"
+  },
+  "menu": {
+    "options": [
+      "Responder a Ilse: \"— Os quatro que treinaram aqui hoje. E eu.\"",
+      "Subir ao Solar e contar a Edric e Isolde, no jantar, que a partida é amanhã",
+      "Mandar os outros dormirem e ficar mais uma hora com Bram, até a haste não apagar",
+      "Guardar a cópia no peito, sem responder ainda, e descer com todos",
+      "Perguntar a Aden, em pensamento, o que ele vê na cópia do velho"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Pedras atrás do Solar Silverhawk · 🕰️ Dia 56 da primavera de K450, anoitecer · 📅 Mila nas costureiras (amanhã, manhã) · partida ao Norte (amanhã, tarde)\n\nO lampião chia baixinho na pedra. Uma mariposa já achou o vidro e bate nele, teimosa, do jeito que Bram bate na própria mão vazia.\n\nDante segura a cópia sem abrir. Olha Otto por cima do papel.\n\n— Partimos depois que a Mila voltar da costureira, amanhã.\n\nOtto não pisca. Fica um instante parado, fazendo a conta por dentro, e a conta fecha.\n\n— Amanhã à tarde, então — diz, baixo e rápido. — Aviso o estábulo agora e o Bastien antes de ele apagar a vela. Ele vai querer fechar a bolsa da viagem hoje, linha por linha, meu senhor. — O \"meu senhor\" sai meio a sorriso. — Deixo.\n\nMila, que estava de pé com a mão no cabo, solta o cabo.\n\n— Então eu vou na primeira hora — diz. — Antes de o sol passar do muro. Costureira demora porque fala. Eu não deixo falar.\n\nHugo ri pelo nariz e não faz piada. É a primeira vez na tarde.\n\nDante passa o polegar no lacre. A cera é escura, sem sinete de casa, só a marca redonda de um polegar velho apertado ali enquanto estava quente. Ela estala seco quando ele quebra, um barulho pequeno demais para tudo o que está em volta, e se desfaz em três lascas na palma dele.\n\nO papel é grosso, de livro de conselho, dobrado em quatro. Dante abre perto do lampião. A mariposa sai do vidro e vem bater na folha.\n\nA letra não é a do pai. É mais lenta, de quem escreve pouco e por isso escreve com cuidado, cada perna de letra pesada de tinta, como se o velho tivesse medo de que a frase fugisse do papel. Uma linha só. Sem saudação, sem assinatura.\n\n*Somos da Coroa. Temos cadeira na Câmara. Foi o herdeiro quem pediu, e o juiz deu inteiro.*\n\nEmbaixo, nada. O resto da folha em branco, guardando lugar.\n\nHugo chega por cima do ombro dele antes de pensar se pode. Lê. O rosto dele muda devagar, como muda o de quem reconhece uma voz no escuro.\n\n— É a carta do pai — diz, e não diz alto. — A de Ars. A minha era mais curta.\n\nNão conta o que a dele dizia. Fica olhando a linha mais um tempo, depois dá um passo para trás e cruza os braços, como quem guarda alguma coisa no peito para depois.\n\nNa pedra mais alta, Aden vira o rosto para a folha, de olhos fechados, e o manto branco se acomoda nas costas dele como se o vento tivesse parado só para ele ouvir ler. Não diz nada.\n\nIlse é quem quebra o silêncio. Está agachada perto do lampião, com o xale caído de um ombro, e olha de Otto para Dante e de Dante para Otto.\n\n— Cavalos para cinco — diz. — Ele disse cinco, não é?\n\nNinguém responde. Bram para de abrir e fechar a mão.\n\n— O Rei. A Mila, que guia. — Ilse conta nos dedos, devagar, e o dedo seguinte fica no ar. — E três. Quem são os três, não é?\n\nEla não olha para Hugo. Hugo também não olha para ela. Os dois olham para Dante.\n\nBram não pergunta nada. Só levanta os olhos da mão e espera, com a teimosia de quem passou a tarde inteira esperando uma haste ficar acesa.\n\nOtto pega o lampião de volta da pedra e espera também, porque a lista do estábulo vai depender da resposta.\n\nO papel continua aberto na mão de Dante, a linha do velho brilhando de tinta à luz amarela, e a mariposa pousa bem em cima da palavra *herdeiro*.\n\n1. Responder a Ilse: \"— Os quatro que treinaram aqui hoje. E eu.\"\n2. Subir ao Solar e contar a Edric e Isolde, no jantar, que a partida é amanhã\n3. Mandar os outros dormirem e ficar mais uma hora com Bram, até a haste não apagar\n4. Guardar a cópia no peito, sem responder ainda, e descer com todos\n5. Perguntar a Aden, em pensamento, o que ele vê na cópia do velho\n6. Outra ação (descreva)",
+  "revision_after": 283,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 1155,
+    "label": "K450 Primavera 56, 19:15"
+  },
+  "assigned": {
+    "events": [
+      "E000426",
+      "E000427"
+    ],
+    "knowledge": [
+      "K2234",
+      "K2235",
+      "K2236",
+      "K2237",
+      "K2238",
+      "K2239",
+      "K2240",
+      "K2241",
+      "K2242",
+      "K2243",
+      "K2244",
+      "K2245",
+      "K2246",
+      "K2247"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T02:37:20+00:00",
+  "seal": "61e390ad9603ac4085b09d68974fd2f2ecde3456e0ba120e83e5a44b23c6fe26"
+}

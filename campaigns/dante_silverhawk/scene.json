@@ -10,26 +10,26 @@
     "npc_otto",
     "npc_aden"
   ],
-  "situation": "Anoitecer do dia 56, atrás das pedras grandes além do muro do fundo do Solar: o treino da Terra Quincy parou com Otto, que disse que a viagem ao Norte está pronta à espera do dia e entregou a Dante a cópia lacrada do ancião",
+  "situation": "Anoitecer do dia 56, atrás das pedras do Solar: Dante marcou a partida ao Norte para amanhã, depois da costureira de Mila, e leu a cópia do ancião; Ilse perguntou quem são os cinco dos cavalos",
   "recent": [
-    "Dante manda Bastien e Otto de volta ao Solar com os termos da Guilda da Vila Alva e fica em Wishiru para subir de rank; Mila escolhe ficar",
     "Dante passa a pagar da própria bolsa; pergunta à dupla se com eles pega pedido mais alto; não pode, então ele e Mila vão juntos ao quadro",
     "Skip pedido pelo Daniel: Dante e Mila sobem de rank na Guilda de Wishiru pelos pedidos, até algo precisar dele",
     "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46",
-    "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar"
+    "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar",
+    "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite"
   ],
-  "last_image": "O lacre é frio na mão de Dante. Atrás dele, Bram já abriu a mão de novo e está tentando outra vez, no escuro, sem pedir licença.",
+  "last_image": "O papel continua aberto na mão de Dante, a linha do velho brilhando de tinta à luz amarela, e a mariposa pousa bem em cima da palavra *herdeiro*.",
   "pending_menu": {
     "options": [
-      "Quebrar o lacre e ler a cópia do ancião ali mesmo, à luz do lampião de Otto",
-      "Dizer a Otto: \"— Partimos depois que a Mila voltar da costureira, amanhã.\"",
-      "Mandar os outros jantar e ficar mais uma hora com Bram, até a haste dele não apagar",
-      "Subir ao Solar para o jantar com Edric e contar que a viagem está pronta",
-      "Dispensar todos e ficar sozinho com Aden atrás das pedras"
+      "Responder a Ilse: \"— Os quatro que treinaram aqui hoje. E eu.\"",
+      "Subir ao Solar e contar a Edric e Isolde, no jantar, que a partida é amanhã",
+      "Mandar os outros dormirem e ficar mais uma hora com Bram, até a haste não apagar",
+      "Guardar a cópia no peito, sem responder ainda, e descer com todos",
+      "Perguntar a Aden, em pensamento, o que ele vê na cópia do velho"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000286"
+    "served_turn": "T000287"
   },
   "pending_question": null,
-  "updated_turn": "T000286"
+  "updated_turn": "T000287"
 }
