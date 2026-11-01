@@ -23,7 +23,7 @@
     {
       "id": "fac_corvo_cinzento",
       "name": "Bando do Corvo Cinzento",
-      "scale": "vila",
+      "scale": "cidade",
       "capital": "loc_esconderijo_corvo",
       "population": 20,
       "prosperity": "pobre",
