@@ -6,11 +6,11 @@
 ## Estado (2026-11-01)
 
 - **Campanha nova "O Império Invisível"** (`dante_silbern`): a sessão zero foi decidida aqui com
-  o autor, passo a passo (`design/sessao0-dante.md`), e está sendo gravada e aberta num chat de
-  jogo próprio (chat "Jogo: O Império Invisível"), que bateu no limite de uso no meio. Em
-  01/11 às 18h UTC: `engine new` feito, `campaigns/dante_silbern/` sem commit; o chat recebeu
-  "continue". O autor apaga esse chat depois da sessão zero e joga no chat SESSÃO (o chat novo
-  desligava o ponytail ou travava a interface). A klein fica de lado por enquanto.
+  o autor, passo a passo, gravada num chat de jogo próprio (T000001–T000003, `f0f05a2`) e
+  conferida pelo Designer contra o rascunho, que agora mora só em
+  `campaigns/dante_silbern/gm/criacao/sessao0.md`. A abertura está narrada, com o menu em aberto.
+  O chat de jogo fica só para a sessão zero; o autor joga depois no chat SESSÃO ou no Codex CLI
+  como Mestre (pensando, 01/11). A klein fica de lado por enquanto.
 - **A mesa da dante saiu do projeto** (autor, 2026-11-01). O corpus dela (T000001–T000290)
   fica na tag `arquivo/mestre-grokbot`, que o `medir.py` lê. A regra nova do autor: nenhuma
   correção mora em perfil de host, e nenhum texto cita host como origem; `design/` foi limpo
@@ -76,10 +76,12 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-1. **A campanha nova:** quando o chat de jogo terminar a gravação, conferir a ficha (Imperial
-   com Deus no total, atributos 26–30, Rei no resto, as bênçãos), o Aden, o Gerard e o Pernida e
-   o mapa (Walter, Konrad, Edmund) contra `design/sessao0-dante.md`; tirar o rascunho de
-   `design/` (já copiado para `campaigns/dante_silbern/gm/criacao/`). Medir depois de 20 turnos.
+1. **A campanha nova:** conferida em 01/11 e fiel ao rascunho (ficha com 30 efetivos, Imperial
+   e Rei, mana 4000, as bênçãos e as Dádivas; o total destrancado no reencontro da taverna;
+   Aden, Gerard, Pernida, Hans e Marta; Walter 4×5 dias, Konrad e Edmund 6×5; quatro fios,
+   o Conclave como `politico` porque o engine não tem natureza "fé"). Medir depois de 20
+   turnos. Se o Mestre for o Codex CLI, as conversas dele ficam em `~/.codex/sessions/` e dá
+   para lê-las para medir.
 2. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
 3. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):
