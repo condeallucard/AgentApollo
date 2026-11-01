@@ -94,5 +94,33 @@ gravação, pelas fórmulas do `gm/character_creation.md`, e o engine confere.
 - **Haschwalth:** encontra em jogo, **só quando o autor pedir**; o GM nunca o põe em cena sozinho.
 - **Vínculos de amor, desejo e corte:** nascem em jogo; ninguém pronto na abertura.
 
-**Passo 4 fechado.** Próximo: passo 5, o mundo em camadas (onde fica a taverna, os poderes de
-cada camada, os fios).
+**Passo 4 fechado.**
+
+## Passo 5 · O mundo em camadas
+
+### Decidido
+- **A taverna de Hans e Marta:** na Região do Rei, na estrada de Ars. Em Ars fica o Palácio de
+  Prata no alto da colina (cânone, `loc_ars`).
+- **Mundo · Igreja de Milis** (`org_igreja_milis`): rosto, o **Cardeal Edmund**, candidato da
+  Expulsão. Quer o trono de Papa no próximo conclave (agenda do cânone). Por quê: para a
+  Expulsão, a Aceitação do Papa deixa a raça demônio dentro da Igreja. Relógio **"O Conclave"**
+  (6, ~30 dias); se ninguém impedir, o Papa morre ou abdica, a Expulsão sobe e a Inquisição
+  ganha mão livre contra toda anomalia (cânone: `reaction_to_anomaly`).
+- **Reino · Coroa de Asura** (`loc_asura`, `cult_nobreza_asura`): rosto, o **Rei Konrad**, velho e
+  doente. Quer escolher o herdeiro e segurar as facções antes de morrer. Por quê: cada facção
+  por herdeiro já age como se ele estivesse morto. Relógio **"A Sucessão"** (6, ~30 dias); se
+  ninguém impedir, o rei morre e a facção mais forte coroa o seu herdeiro e cobra as dívidas.
+- **Feudo · o nobre da terra da taverna:** rosto, o **Barão Walter**, vassalo da Coroa na estrada
+  de Ars. Quer subir a visconde apostando numa facção da sucessão. Por quê: a casa perdeu um
+  título na sucessão passada. Relógio **"Escolher o lado"** (4, ~20 dias); se ninguém impedir, o
+  herdeiro dele vence, ele sobe e a estrada (com a taverna) paga mais tributo.
+- Nenhum dos três vem atrás do Dante: cada um anda pela própria agenda (BIBLIA §0).
+- **Fios da abertura (4, naturezas diferentes):** A Sucessão (político), O Conclave (mundo, fé),
+  O tributo do Barão (econômico, a estrada da taverna) e O Wandenreich (pessoal: a primeira
+  Letra, os primeiros que aceitam).
+- **A abertura:** o reencontro acontece na taverna, à noite, casa cheia, Hans e Marta no
+  balcão. Gerard e Pernida chegam, a alma do Yhwach desperta inteira (o marco que destranca o
+  total). Quem vê vira testemunha; cada uso visto vira fama de anomalia.
+
+**Passo 5 fechado. A sessão zero está decidida.** Falta gravar: `engine new`, os três turnos
+`creation.*` (setup, npc, world) e a narração da abertura, com o DNA da narração.

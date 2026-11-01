@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Sessão zero da campanha nova (Dante Silbern) com o autor, passo a passo, em design/sessao0-dante.md: passos 1 a 4 fechados. Próximo: passo 5, o mundo em camadas (onde fica a taverna dos pais em Asura, os poderes de cada camada pelo cânone, os fios). Toda pergunta com a recomendação do Designer; nada inventado. Recados ao DEV pendentes: §1 do nº 1 e nº 5; engine new só depois do aviso do DEV.
-- **Escrito em:** 2026-11-01 14:06 UTC
+- **Próximo passo:** Sessão zero da campanha nova (Dante Silbern) DECIDIDA com o autor, passos 1 a 5, em design/sessao0-dante.md. Falta gravar (engine new + creation.setup/npc/world + abertura), já liberado pelo DEV (leva 52, 50ad2d7). Perguntar ao autor o título e onde gravar (chat de jogo novo ou aqui). Depois de gravada, o rascunho vai para campaigns/<id>/gm/criacao/ e sai de design/.
+- **Escrito em:** 2026-11-01 14:14 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
