@@ -15,7 +15,7 @@ import unittest
 
 from support import ARMS, PC, SandboxCase, character, create, op
 
-from engine import checks
+from engine import checks, combat
 from engine.apply import ValidationFailed, apply_turn
 
 PCF = f"entities/characters/{PC}.json"
@@ -52,7 +52,7 @@ class CombatCase(SandboxCase):
 class InitiativeTest(CombatCase):
     def test_school_bonus_enters_initiative(self):
         tid = self.propose(intent={"type": "combat.start"})
-        res = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo"], turn=tid, rng=scripted(10))
+        res = combat.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo"], turn=tid, rng=scripted(10))
         rolls = {r["actor"]: r for r in res["rolls"]}
         self.assertEqual(rolls["npc_lilia"]["total"], 10 + 2 + 2)  # AGI 15 → +2; Deus-Espada +2
         self.assertEqual(rolls["npc_lobo"]["total"], 10 + 2)
@@ -65,9 +65,9 @@ class SameTurnCreationTest(CombatCase):
     def test_monster_created_in_combat_start_can_roll_at_once(self):
         """gm/combat.md §1: combat.start cria o monstro e já rola iniciativa e ataque no mesmo turno."""
         tid = self.propose(intent={"type": "combat.start"}, state_changes=[create("world", "entities/characters/npc_lobo_2.json", wolf("npc_lobo_2"))])
-        res = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo_2"], turn=tid, rng=scripted(10))
+        res = combat.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo_2"], turn=tid, rng=scripted(10))
         self.assertEqual(len(res["order"]), 2)
-        checks.run_attack(self.reopen(), "npc_lobo_2", PC, turn=tid, rng=scripted(10))
+        combat.run_attack(self.reopen(), "npc_lobo_2", PC, turn=tid, rng=scripted(10))
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
 
@@ -77,10 +77,10 @@ class InitiativeIntegrityTest(CombatCase):
 
         tid = self.propose(intent={"type": "combat.start"})
         with self.assertRaises(EngineError):
-            checks.run_initiative(self.reopen(), ["npc_lilia", "npc_fantasma"], turn=tid)
+            combat.run_initiative(self.reopen(), ["npc_lilia", "npc_fantasma"], turn=tid)
         self.assertFalse(self.reopen().load(f"turns/{tid}.json").get("rolls"))  # nada pela metade
-        checks.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(2))
-        checks.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(19))
+        combat.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(2))
+        combat.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(19))
         with self.assertRaises(ValidationFailed) as ctx:
             apply_turn(self.reopen(), tid)
         self.assertIn("ROLL_DUPLICATE", ctx.exception.report.codes())
@@ -89,7 +89,7 @@ class InitiativeIntegrityTest(CombatCase):
 class AttackTest(CombatCase):
     def test_weapon_damage_comes_from_the_tables(self):
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(15))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(15))
         # acerto: 15 + mod FOR 2 + intermediário 2 = 19 vs CA 13; dano 1d8+2(FOR)+2(escola) = 19 e extra 1d8 = 15 → 34
         self.assertEqual(res["degree"], "success")
         self.assertEqual(res["damage"], 34)
@@ -102,13 +102,13 @@ class AttackTest(CombatCase):
 
     def test_miss_rolls_no_damage(self):
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(2))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(2))
         self.assertEqual((res["degree"], res["damage"]), ("failure", 0))
         self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
 
     def test_monster_uses_its_rank_table(self):
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(6))
+        res = combat.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(6))
         hit = res["rolls"][0]
         self.assertEqual(hit["formula"], "1d20+4")  # combat.json#monster_by_rank.D.attack
         self.assertEqual(res["rolls"][1]["formula"], "1d8+2")
@@ -117,8 +117,8 @@ class AttackTest(CombatCase):
     def test_two_hits_on_the_same_target_stop_at_zero(self):
         tid = self.propose(intent={"type": "combat.attack"})
         c = self.reopen()
-        checks.run_attack(c, "npc_lobo", PC, turn=tid, rng=scripted(8))   # 8+4 vs CA 10; dano 8+2 = 10
-        res = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(8))
+        combat.run_attack(c, "npc_lobo", PC, turn=tid, rng=scripted(8))   # 8+4 vs CA 10; dano 8+2 = 10
+        res = combat.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(8))
         self.assertEqual(res["hp_after"], 0)  # Ana tem 12: 12 → 2 → 0
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
@@ -131,18 +131,18 @@ class AttackTest(CombatCase):
         """swordsmanship.json#deus_norte.unarmed_as_weapon: 'qualquer arma' inclui o corpo; Deus-Espada desarmado fica no fixo."""
         self.north()
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="desarmado", turn=tid, rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="desarmado", turn=tid, rng=scripted(10))
         self.assertEqual(res["rolls"][1]["formula"], "1d8+3")  # extra intermediário 1d8 + (1 + FOR 2)
         self.assertEqual(res["damage"], 13)
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="desarmado", turn=tid, rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="desarmado", turn=tid, rng=scripted(10))
         self.assertEqual((res["damage"], len(res["rolls"])), (5, 1))  # 1 + FOR 2 + escola 2, sem dado
 
     def test_critical_doubles_the_dice_not_the_modifier(self):
         """combat.json#critical: margem 10+ ou 20 natural rola os dados de dano em dobro."""
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(20, 3))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(20, 3))
         self.assertEqual(res["degree"], "critical_success")
         self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["2d8+4", "2d8"])
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
@@ -151,13 +151,13 @@ class AttackTest(CombatCase):
         """combat.json#nonlethal: PV 0 = 'estabilizado' (inconsciente), não 'morrendo'; lâmina de chapa com desvantagem."""
         self.north()
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_norte", "npc_lilia", weapon="desarmado", nonlethal=True, turn=tid, rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_norte", "npc_lilia", weapon="desarmado", nonlethal=True, turn=tid, rng=scripted(10))
         self.assertEqual(res["hp_after"], 0)
         self.assertEqual(res["rolls"][0]["mode"], "normal")
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         self.assertEqual([x["id"] for x in self.char("npc_lilia")["conditions"]], ["estabilizado"])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="espada", nonlethal=True, turn=tid, rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="espada", nonlethal=True, turn=tid, rng=scripted(10))
         self.assertEqual(res["rolls"][0]["mode"], "dis")
 
     def test_god_rank_damage_is_narrative_not_a_small_number(self):
@@ -165,7 +165,7 @@ class AttackTest(CombatCase):
         god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus", carried=ARMS)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_espada_deus.json", god)])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_espada_deus", "npc_lilia", weapon="espada", turn=tid, rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_espada_deus", "npc_lilia", weapon="espada", turn=tid, rng=scripted(10))
         self.assertTrue(res["narrative_event"])
         self.assertIsNone(res["damage"])
         self.assertIn("impact_scale", res["line"])
@@ -177,16 +177,16 @@ class AttackTest(CombatCase):
         rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei", carried=ARMS)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
                                                                  create("rules", "entities/characters/npc_rei.json", rei)])
-        res = checks.run_attack(self.reopen(), "npc_santo", "npc_rei", weapon="espada", rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_santo", "npc_rei", weapon="espada", rng=scripted(10))
         self.assertIn("elite_duel", res["line"])
 
     def test_hit_margin_measures_the_scale(self):
         """A folga mede a escala também no golpe (rules/checks.json#margin_bands; bench_escala P1): Lilia +4 vs CA 13."""
         for die, band in ((10, "raspando"), (11, "limpo"), (15, "limpo")):  # raspando 0–1 (decisão do autor, 2026-10-24)
-            res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(die))
+            res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(die))
             self.assertEqual(res["rolls"][0]["band"], band)
             self.assertIn(f"📐 {band}", res["line"])
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(2))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", rng=scripted(2))
         self.assertNotIn("band", res["rolls"][0])  # errou: sem faixa
 
     def test_hit_without_roll_takes_its_size_from_the_rank_gap(self):
@@ -195,11 +195,11 @@ class AttackTest(CombatCase):
         rei = character("npc_rei", name="Rei", attrs={"FOR": 18}, sword_rank="rei", carried=ARMS)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_santo.json", santo),
                                                                  create("rules", "entities/characters/npc_rei.json", rei)])
-        res = checks.run_attack(self.reopen(), "npc_santo", "npc_lobo", weapon="espada", rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_santo", "npc_lobo", weapon="espada", rng=scripted(10))
         self.assertEqual((res["degree"], res["rolls"][0]["band"]), ("auto_success", "com sobra"))  # 2 ranks
         self.assertIn("a sério", res["line"])  # a régua do rank vai junto (ranks.json#impact_scale)
         self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["1d8+3", "7d8", "4d8"])  # com sobra: +½ dos 8 dados
-        res = checks.run_attack(self.reopen(), "npc_rei", "npc_lobo", weapon="espada", rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_rei", "npc_lobo", weapon="espada", rng=scripted(10))
         self.assertEqual(res["rolls"][0]["band"], "escala")  # 3 ranks
         self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["2d8+4", "22d8"])  # escala: dados em dobro
 
@@ -208,18 +208,18 @@ class AttackTest(CombatCase):
         mais, arredondado para cima, somando os grupos (rules/combat.json#critical.by_band; simulação no achado do crítico:
         Santo com Estilo 50 de dano médio, nunca cai em ≤ 2 golpes). Lilia +4 vs CA 13: 19 → margem 10."""
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(19, 3))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(19, 3))
         self.assertEqual((res["degree"], res["rolls"][0]["band"]), ("success", "com sobra"))
         self.assertEqual([r["formula"] for r in res["rolls"][1:]], ["1d8+4", "1d8", "1d8"])  # 2 dados → +1, não o dobro
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="desarmado", rng=scripted(19))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="desarmado", rng=scripted(19))
         self.assertEqual(res["damage"], 5 + 1)  # sem dado: base 1 + FOR 2 + escola 2, e +½ da base (1, arredondado para cima)
 
     def test_unknown_weapon_is_refused(self):
         from engine.errors import EngineError
 
         with self.assertRaises(EngineError):
-            checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="bazuca")
+            combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="bazuca")
 
 
 class DeathSaveTest(CombatCase):
@@ -287,16 +287,16 @@ class DeathRiskTest(CombatCase):
 
     def test_line_when_the_pc_falls_within_one_blow_and_only_once(self):
         tid = self.propose(intent={"type": "combat.round"})
-        first = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))  # 1d8+2 = 3: PV 12 → 9
+        first = combat.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))  # 1d8+2 = 3: PV 12 → 9
         self.assertIn("☠️ pc_ana: PV 9; o golpe de npc_lobo chega a 10 (dano máx., dano do monstro)", first["line"])
-        again = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))  # 9 → 6: já estava abaixo
+        again = combat.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))  # 9 → 6: já estava abaixo
         self.assertNotIn("☠️", again["line"])
 
     def test_no_line_while_the_pv_is_above_the_biggest_blow(self):
         sheet = self.c.root / PCF
         sheet.write_text(sheet.read_text(encoding="utf-8").replace('"current": 12', '"current": 30', 1), encoding="utf-8")
         tid = self.propose(intent={"type": "combat.round"})
-        res = checks.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))
+        res = combat.run_attack(self.reopen(), "npc_lobo", PC, turn=tid, rng=scripted(11, 1))
         self.assertEqual(res["hp_after"], 27)
         self.assertNotIn("☠️", res["line"])
 
@@ -304,11 +304,11 @@ class DeathRiskTest(CombatCase):
         enc = {"id": "enc_0001", "active": True, "round": 1, "order": [], "log": [],
                "participants": [{"id": PC, "side": "pc"}, {"id": "npc_lilia", "side": "pc"}, {"id": "npc_lobo", "side": "lobos"}]}
         tid = self.propose(intent={"type": "combat.start"}, state_changes=[create("world", "world/encounter.json", enc)])
-        line = checks.run_initiative(self.reopen(), [PC, "npc_lilia", "npc_lobo"], turn=tid, rng=scripted(10))["line"]
+        line = combat.run_initiative(self.reopen(), [PC, "npc_lilia", "npc_lobo"], turn=tid, rng=scripted(10))["line"]
         self.assertIn("☠️ luta pela escala plena: pc_ana", line)
         self.assertIn("npc_lobo", line.split("☠️")[1])
         self.assertNotIn("npc_lilia", line.split("☠️")[1])  # aliada, não inimiga
-        alone = checks.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo"], rng=scripted(10))["line"]
+        alone = combat.run_initiative(self.reopen(), ["npc_lilia", "npc_lobo"], rng=scripted(10))["line"]
         self.assertNotIn("☠️", alone)  # sem o PC na luta: nada
 
 

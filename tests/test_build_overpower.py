@@ -14,7 +14,7 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import checks
+from engine import checks, combat
 from engine.errors import EngineError
 from engine.validate import validate_campaign
 
@@ -51,27 +51,27 @@ class WeaponCarriedTest(SandboxCase):
         self.play(intent={"type": "creation.npc"}, state_changes=[
             create("world", "entities/characters/npc_alvo.json", character("npc_alvo", name="Alvo", hp=40))])
         with self.assertRaises(EngineError) as ctx:
-            checks.run_attack(self.reopen(), PC, "npc_alvo", weapon="espada", rng=scripted(15, 4))
+            combat.run_attack(self.reopen(), PC, "npc_alvo", weapon="espada", rng=scripted(15, 4))
         self.assertEqual(ctx.exception.code, "WEAPON_NOT_CARRIED")
-        checks.run_attack(self.reopen(), PC, "npc_alvo", weapon="desarmado", rng=scripted(15))  # o corpo sempre está
-        checks.run_attack(self.reopen(), PC, "npc_alvo", weapon="improvisada", rng=scripted(15, 2))
+        combat.run_attack(self.reopen(), PC, "npc_alvo", weapon="desarmado", rng=scripted(15))  # o corpo sempre está
+        combat.run_attack(self.reopen(), PC, "npc_alvo", weapon="improvisada", rng=scripted(15, 2))
         self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
                                     {"id": "espada_de_mana", "name": "Espada de Mana", "mechanics": {"conjured_weapon": "espada"}})])
-        res = checks.run_attack(self.reopen(), PC, "npc_alvo", weapon="espada", rng=scripted(15, 4))
+        res = combat.run_attack(self.reopen(), PC, "npc_alvo", weapon="espada", rng=scripted(15, 4))
         self.assertIn("conjurada pelo traço espada_de_mana", res["line"])
         self.play(state_changes=[op("rules", "set", PCF, "abilities.traits", []), op("gm", "append", PCF, "inventory.carried", SWORD)])
-        checks.run_attack(self.reopen(), PC, "npc_alvo", weapon="espada", rng=scripted(15, 4))
+        combat.run_attack(self.reopen(), PC, "npc_alvo", weapon="espada", rng=scripted(15, 4))
 
 
 class ParryWithTest(SandboxCase):
     def test_trait_parries_with_a_discipline_rank(self):
         self.play(state_changes=[op("rules", "append", "entities/characters/npc_bruno.json", "inventory.carried", SWORD)])
         with self.assertRaises(EngineError) as ctx:
-            checks.run_attack(self.reopen(), "npc_bruno", PC, weapon="espada", apara=True, rng=scripted(15, 16))
+            combat.run_attack(self.reopen(), "npc_bruno", PC, weapon="espada", apara=True, rng=scripted(15, 16))
         self.assertEqual(ctx.exception.code, "PARRY_NO_SWORD")
         self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
                                     {"id": "palma", "name": "Palma da Barreira", "mechanics": {"parry_with": "agua"}})])
-        res = checks.run_attack(self.reopen(), "npc_bruno", PC, weapon="espada", apara=True, rng=scripted(15, 16))
+        res = combat.run_attack(self.reopen(), "npc_bruno", PC, weapon="espada", apara=True, rng=scripted(15, 16))
         self.assertTrue(res["defended"])  # agua = intermediario no lugar do rank de espada
         self.assertIn("traço palma", res["line"])
 

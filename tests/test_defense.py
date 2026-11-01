@@ -15,7 +15,7 @@ from pathlib import Path
 
 from support import ARMS, CID, PC, SandboxCase
 
-from engine import checks
+from engine import checks, combat
 from engine.errors import EngineError
 from engine.validate import technique_issues, validate_campaign
 
@@ -48,7 +48,7 @@ class DefenseTest(SandboxCase):
 
     def hit(self, attacker="npc_bruno", target="npc_carla", *dice, **kw):
         kw.setdefault("weapon", "espada")
-        return checks.run_attack(self.reopen(), attacker, target, rng=scripted(*dice), **kw)
+        return combat.run_attack(self.reopen(), attacker, target, rng=scripted(*dice), **kw)
 
     # ── aparar (SM §34) ─────────────────────────────────────────────────────────
     def test_parry_is_an_opposed_roll_after_the_hit(self):
@@ -103,17 +103,17 @@ class DefenseTest(SandboxCase):
         res = checks.run_contest(self.reopen(), "npc_bruno", "finta", "npc_carla", turn=tid, rng=scripted(10, 15))
         self.assertIn("escola deus_norte +2", res["provenance"])  # contest_bonus (SM §19 '+fintas')
         self.assertIn("effect", res)
-        res = checks.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20, 4))
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20, 4))
         self.assertIn("comprou a finta", res["line"])
         self.assertGreater(res["damage"], 0)
-        res = checks.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20))
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20))
         self.assertTrue(res["defended"])  # a finta vale só para o golpe seguinte
 
     def test_improvised_weapon_drops_the_rank_except_for_the_north(self):
-        res = checks.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
+        res = combat.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
         self.assertEqual(res["rolls"][0]["modifier"], 0)
         self.sword("npc_carla", "intermediario", "deus_norte")
-        res = checks.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
+        res = combat.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
         self.assertEqual(res["rolls"][0]["modifier"], 2)
 
     # ── técnicas (SM §20) ───────────────────────────────────────────────────────

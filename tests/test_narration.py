@@ -17,7 +17,7 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import checks, cli, memory, narration
+from engine import checks, cli, memory, narration, oracle
 from engine.apply import apply_turn
 
 MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
@@ -147,7 +147,7 @@ class NarrationAuditTest(SandboxCase):
         oráculos aparecem)."""
         def rolls_ok(text: str, question: str) -> bool:
             tid = self.propose(menu=MENU, narrative=text)
-            checks.run_oracle(self.reopen(), "provavel", question, why="a vila vive do rio e a cena não diz", turn=tid,
+            oracle.run_oracle(self.reopen(), "provavel", question, why="a vila vive do rio e a cena não diz", turn=tid,
                               rng=lambda sides: 39)
             apply_turn(self.reopen(), tid)
             return {ch["code"]: ch["ok"] for ch in narration.audit(self.reopen(), [tid])["turns"][0]["checks"]}["ROLLS"]

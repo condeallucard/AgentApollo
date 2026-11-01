@@ -13,7 +13,7 @@ import unittest
 
 from support import ARMS, PC, SandboxCase, character, create, op
 
-from engine import checks
+from engine import checks, combat
 from engine import rules as R
 from engine.errors import EngineError
 from engine.validate import validate_campaign
@@ -51,7 +51,7 @@ class TechniqueTest(SandboxCase):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_lilia.json", lilia),
                                                                  create("rules", "entities/characters/npc_lobo_x.json", lobo)])
         self.assertIn("advantage", R.technique_mechanics(self.u, lilia["abilities"]["techniques"][0]))  # SM §20 pelo nome
-        res = checks.run_attack(self.reopen(), "npc_lilia", "npc_lobo_x", weapon="espada", tecnica="Golpe da Luz", rng=scripted(3, 12))
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo_x", weapon="espada", tecnica="Golpe da Luz", rng=scripted(3, 12))
         self.assertEqual(res["rolls"][0]["mode"], "adv")
         self.assertIn("Golpe da Luz", res["line"])
 
@@ -60,7 +60,7 @@ class TechniqueTest(SandboxCase):
                     "mechanics": {"AGI": 2, "initiative": 1}, "source": "marco:fuga de Roa"})
         self.assertEqual(R.effective_attribute(self.u, self.char(), "AGI")[0], 12)
         tid = self.propose(intent={"type": "combat.start"})
-        res = checks.run_initiative(self.reopen(), [PC], turn=tid, rng=scripted(10))
+        res = combat.run_initiative(self.reopen(), [PC], turn=tid, rng=scripted(10))
         self.assertEqual(res["rolls"][0]["total"], 10 + 1 + 1)  # AGI 12 → +1; técnica +1
 
     def test_new_technique_needs_mechanics_and_origin(self):

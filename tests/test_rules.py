@@ -17,7 +17,7 @@ import unittest
 
 from support import PC, SandboxCase, op
 
-from engine import checks, cli
+from engine import checks, cli, oracle
 from engine import turns as turns_mod
 from engine.apply import apply_turn
 from engine import dice as dice_mod
@@ -357,7 +357,7 @@ STRESS_FACT = [  # inclusive as três da campanha reescritas sobre o fato (a des
 class OracleTest(SandboxCase):
     def test_oracle_answer_becomes_fact(self):
         tid = self.propose()
-        res = checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
+        res = oracle.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
         self.assertEqual(res["oracle"]["chance"], 70)
         self.assertEqual(res["oracle"]["why"], WHY)
         self.assertTrue(res["oracle"]["answer"].startswith("SIM"))
@@ -373,7 +373,7 @@ class OracleTest(SandboxCase):
         """Achado klein_caelwyn T000112: o script do DM preenche o turno trocando 'facts' inteiro, e a resposta do oráculo
         sumia (14 de 42 na campanha, entre elas as do valete). O apply grava o fato a partir do registro do oráculo."""
         tid = self.propose()
-        checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
+        oracle.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
         turn = self.load(f"turns/{tid}.json")
         turn["facts"] = [{"statement": "A porta do moinho está aberta"}]
         self.c.write_now(f"turns/{tid}.json", turn)
@@ -391,7 +391,7 @@ class OracleTest(SandboxCase):
         from engine.validate import validate_campaign
 
         tid = self.propose()
-        checks.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
+        oracle.run_oracle(self.c, "provavel", "O moleiro está em casa?", why=WHY, turn=tid, rng=scripted(65))
         apply_turn(self.reopen(), tid)
         data = self.load("world/facts.json")
         data["facts"] = [f for f in data["facts"] if "moleiro" not in f["statement"]]
@@ -414,12 +414,12 @@ class OracleTest(SandboxCase):
         before = len(dice_mod.read_log(self.c.root))
         q = "O homem que perguntou na ponte velha pelo moleiro desaparecido voltou hoje?"
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.reopen(), "incerto", q, why=WHY)
+            oracle.run_oracle(self.reopen(), "incerto", q, why=WHY)
         self.assertEqual(ctx.exception.code, "ORACLE_HAS_FACTS")
         self.assertIn("homem de fora da vila", str(ctx.exception))
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
-        checks.run_oracle(self.reopen(), "incerto", q, why=WHY, seen=True, rng=scripted(30))
-        checks.run_oracle(self.reopen(), "incerto", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(30))
+        oracle.run_oracle(self.reopen(), "incerto", q, why=WHY, seen=True, rng=scripted(30))
+        oracle.run_oracle(self.reopen(), "incerto", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(30))
 
     def test_answer_bands(self):
         """checks.json#oracle: extremos = excepcional; até 5 pontos do limite = 'SIM, mas' / 'NÃO, mas'."""
@@ -431,10 +431,10 @@ class OracleTest(SandboxCase):
                               95: "NÃO (excepcional)"}}
         for likelihood, rolls in cases.items():
             for value, answer in rolls.items():
-                got = checks.run_oracle(self.c, likelihood, "Chove?", why=WHY, rng=scripted(value))["oracle"]["answer"]
+                got = oracle.run_oracle(self.c, likelihood, "Chove?", why=WHY, rng=scripted(value))["oracle"]["answer"]
                 self.assertEqual(got, answer, f"{likelihood} d100={value}")
         with self.assertRaises(EngineError):
-            checks.run_oracle(self.c, "talvez", "Chove?", why=WHY)
+            oracle.run_oracle(self.c, "talvez", "Chove?", why=WHY)
 
     def test_almost_certain_does_not_go_to_the_dice(self):
         """Decisão do autor (2026-10-22), achado klein_caelwyn T000223: a 90%, um 96 apagou a taverna quase bordel pedida na
@@ -442,7 +442,7 @@ class OracleTest(SandboxCase):
         (ORACLE_CERTAIN), sem gastar dado, e também no oráculo à mão do turno; 'provavel' segue indo ao dado."""
         before = len(dice_mod.read_log(self.c.root))
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.c, "certo", "Há uma taverna na rua das casas de prazer?", why=WHY)
+            oracle.run_oracle(self.c, "certo", "Há uma taverna na rua das casas de prazer?", why=WHY)
         self.assertEqual(ctx.exception.code, "ORACLE_CERTAIN")
         # decisão do autor (2026-10-23): só o genérico; o específico ou o que dá vantagem vai como provavel
         self.assertIn("dá vantagem ao PC (o ferreiro rúnico, o receptador que não pergunta) não é certo: vai ao oráculo como "
@@ -450,7 +450,7 @@ class OracleTest(SandboxCase):
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "o quase garantido não gasta dado")
         self.assert_refused("ORACLE_CERTAIN", oracle=[{"question": "Há uma taverna na rua?", "likelihood": "certo", "chance": 90,
                                                        "why": WHY, "roll": 40, "answer": "SIM", "source": "manual"}])
-        checks.run_oracle(self.reopen(), "provavel", "Há uma taverna na rua das casas de prazer?", why=WHY, rng=scripted(40))
+        oracle.run_oracle(self.reopen(), "provavel", "Há uma taverna na rua das casas de prazer?", why=WHY, rng=scripted(40))
 
     def test_roll_without_turn_warns(self):
         """Oráculo rolado antes do `turn new`, sem --turn; o dado ficou só no
@@ -470,10 +470,10 @@ class OracleTest(SandboxCase):
         before = len(dice_mod.read_log(self.c.root))
         for why in (None, "", "porque sim"):
             with self.assertRaises(EngineError) as ctx:
-                checks.run_oracle(self.c, "incerto", "Chove?", why=why)
+                oracle.run_oracle(self.c, "incerto", "Chove?", why=why)
             self.assertEqual(ctx.exception.code, "ORACLE_WHY")
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.c, "incerto", CAMPAIGN_ABILITY[0], why=WHY)
+            oracle.run_oracle(self.c, "incerto", CAMPAIGN_ABILITY[0], why=WHY)
         self.assertEqual(ctx.exception.code, "ORACLE_IS_CHECK")
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
 
@@ -496,11 +496,11 @@ class OracleTest(SandboxCase):
         before = len(dice_mod.read_log(self.c.root))
         for q in ("Bruno vai junto à feira?", "Ana volta para a vila hoje?"):
             with self.assertRaises(EngineError) as ctx:
-                checks.run_oracle(self.c, "provavel", q, why=WHY)
+                oracle.run_oracle(self.c, "provavel", q, why=WHY)
             self.assertEqual(ctx.exception.code, "ORACLE_IS_CHOICE", q)
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
         for q in ("Bruno está em casa?", "A caravana vai chegar antes da chuva?", "Bruno viu alguém na estrada?"):
-            checks.run_oracle(self.c, "provavel", q, why=WHY)
+            oracle.run_oracle(self.c, "provavel", q, why=WHY)
         u, names = self.c.universe, {"aurel", "mirabel", "ossian", "thomas", "lorenz", "klein"}
         self.assertEqual(R.oracle_misuse(u, "Aurel vai junto à apresentação do filho na corte?", WHY, names)[0], "ORACLE_IS_CHOICE")
         for q in CAMPAIGN_FACT + STRESS_FACT:  # nenhum fato do estresse cai na trava (o 'por conta própria' de Ossian)
@@ -510,7 +510,7 @@ class OracleTest(SandboxCase):
         tid = self.play()["turn"]
         before = len(dice_mod.read_log(self.c.root))
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.reopen(), "incerto", "Chove?", why=WHY, turn=tid)
+            oracle.run_oracle(self.reopen(), "incerto", "Chove?", why=WHY, turn=tid)
         self.assertEqual(ctx.exception.code, "TURN_NOT_PROPOSED")
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before)
 

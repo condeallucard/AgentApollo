@@ -13,7 +13,7 @@ import unittest
 
 from support import SandboxCase, op
 
-from engine import checks
+from engine import checks, oracle
 from engine import dice as dice_mod
 from engine.apply import apply_turn
 from engine.errors import EngineError
@@ -100,7 +100,7 @@ class MysteryTest(SandboxCase):
     def test_oracle_serves_only_what_is_on_the_board(self):
         """P5: o oráculo do fio diz a que serve (R<n> ou Q<n>); pista lateral fora do quadro é recusada sem dado."""
         tid = self.propose()
-        res = checks.run_oracle(self.reopen(), "provavel", "Há marcas de bota na lama perto do balde?", why=WHY, turn=tid,
+        res = oracle.run_oracle(self.reopen(), "provavel", "Há marcas de bota na lama perto do balde?", why=WHY, turn=tid,
                                 thread=TID, serves="Q1", rng=scripted(30))
         self.assertEqual((res["oracle"]["thread"], res["oracle"]["serves"]), (TID, "Q1"))
         self.assertIn("🧵 O poço envenenado · serve a Q1 De onde veio o veneno?", res["line"])
@@ -108,7 +108,7 @@ class MysteryTest(SandboxCase):
         for thread, serves, code in ((TID, "Q2", "ORACLE_SERVES"), (TID, None, "ORACLE_SERVES"),
                                      ("thread_nada", "R1", "ORACLE_THREAD")):
             with self.assertRaises(EngineError) as ctx:
-                checks.run_oracle(self.reopen(), "provavel", "Há cavalos novos na estrebaria?", why=WHY,
+                oracle.run_oracle(self.reopen(), "provavel", "Há cavalos novos na estrebaria?", why=WHY,
                                   thread=thread, serves=serves)
             self.assertEqual(ctx.exception.code, code)
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
@@ -117,7 +117,7 @@ class MysteryTest(SandboxCase):
         """P1 + P5: pergunta do fio que toca a verdade é recusada mostrando a verdade ao GM; a verdade responde."""
         q = "O moleiro envenenou o próprio poço do moinho para vender a terra?"
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.reopen(), "incerto", q, why=WHY, thread=TID, serves="Q1")
+            oracle.run_oracle(self.reopen(), "incerto", q, why=WHY, thread=TID, serves="Q1")
         self.assertEqual(ctx.exception.code, "ORACLE_HAS_FACTS")
         self.assertIn(f"verdade de {TID}", str(ctx.exception))
 
@@ -128,20 +128,20 @@ class MysteryTest(SandboxCase):
         q = "Há raiz-de-lobo na horta do moleiro, junto ao moinho?"
         before = len(dice_mod.read_log(self.c.root))
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.reopen(), "provavel", q, why=WHY, rng=scripted(30))
+            oracle.run_oracle(self.reopen(), "provavel", q, why=WHY, rng=scripted(30))
         self.assertEqual(ctx.exception.code, "ORACLE_FISHING")
         self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
         data = self.load("threads.json")
         data["threads"].append({"id": "thread_horta", "title": "A horta do moleiro", "status": "active", "hook": "…"})
         self.c.write_now("threads.json", data)
-        res = checks.run_oracle(self.reopen(), "provavel", q, why=WHY, thread="thread_horta", rng=scripted(30))
+        res = oracle.run_oracle(self.reopen(), "provavel", q, why=WHY, thread="thread_horta", rng=scripted(30))
         self.assertEqual(res["oracle"]["thread"], "thread_horta")
         self.assertNotIn("serves", res["oracle"])
         with self.assertRaises(EngineError) as ctx:
-            checks.run_oracle(self.reopen(), "provavel", q, why=WHY, thread="thread_horta", serves="R1")
+            oracle.run_oracle(self.reopen(), "provavel", q, why=WHY, thread="thread_horta", serves="R1")
         self.assertEqual(ctx.exception.code, "ORACLE_SERVES")
-        self.assertNotIn("thread", checks.run_oracle(self.reopen(), "provavel", q, why=WHY, seen=True, rng=scripted(30))["oracle"])
-        res = checks.run_oracle(self.reopen(), "provavel", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(30))
+        self.assertNotIn("thread", oracle.run_oracle(self.reopen(), "provavel", q, why=WHY, seen=True, rng=scripted(30))["oracle"])
+        res = oracle.run_oracle(self.reopen(), "provavel", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(30))
         self.assertNotIn("fishing", res["oracle"])
 
     def test_dead_scenes_until_the_board_moves(self):
@@ -149,7 +149,7 @@ class MysteryTest(SandboxCase):
         é cena morta; duas seguidas avisam THREAD_STALE (a próxima entrega a revelação por outro caminho). Cena fora do
         fio não conta; achar uma revelação zera. Achado klein_caelwyn T000081/T000083: o disco deu duas cenas em nada."""
         tid = self.propose()
-        checks.run_oracle(self.reopen(), "provavel", "Há pegadas perto do balde de manhã?", why=WHY, turn=tid,
+        oracle.run_oracle(self.reopen(), "provavel", "Há pegadas perto do balde de manhã?", why=WHY, turn=tid,
                           thread=TID, serves="R1", rng=scripted(90))
         apply_turn(self.reopen(), tid)
         self.assertNotIn("THREAD_STALE", self.codes())

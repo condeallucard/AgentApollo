@@ -15,9 +15,11 @@ from . import __version__
 from . import calendar as cal_mod
 from . import canon as canon_mod
 from . import checks
+from . import combat
 from . import dice as dice_mod
 from . import lookup
 from . import memory
+from . import oracle
 from . import rules as R
 from . import sm_rules
 from . import turns
@@ -313,14 +315,14 @@ def cmd_cast(args) -> int:
 
 def cmd_initiative(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_initiative(c, [a.strip() for a in args.actors.split(",") if a.strip()], turn=args.turn)
+    res = combat.run_initiative(c, [a.strip() for a in args.actors.split(",") if a.strip()], turn=args.turn)
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
 def cmd_attack(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
-    res = checks.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
+    res = combat.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
                            defesa_total=args.defesa_total, oportunidade=args.oportunidade)
@@ -373,7 +375,7 @@ def cmd_roll(args) -> int:
 
 def cmd_oracle(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen,
+    res = oracle.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen,
                             thread=args.thread, serves=args.serves)
     return _out(args, True, res, res["line"], warnings=res["warnings"] + _loose(c, args))
 

@@ -21,7 +21,7 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import checks, cli, magic
+from engine import checks, cli, combat, magic
 from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
@@ -274,16 +274,16 @@ class BodyAndBarrierTest(SandboxCase):
 
     def test_without_the_trait_nothing_changes(self):
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(10))
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(10))
         self.assertNotEqual(res["degree"], "blocked")
         with self.assertRaises(EngineError) as ctx:
-            checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
+            combat.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
         self.assertEqual(ctx.exception.code, "HERITAGE_STRIKE")
 
     def test_barrier_blocks_at_or_below_its_rank_for_free(self):
         self.trait(always_on_barrier="agua")  # Ana: água intermediário; fera D = intermediário
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
         self.assertEqual((res["degree"], len(res["rolls"])), ("blocked", 1))  # o golpe rola; o que pousa, ela barra
         self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])
 
@@ -293,17 +293,17 @@ class BodyAndBarrierTest(SandboxCase):
         no que pousa (rules/origins.json#heritage.body_and_barrier)."""
         self.trait(always_on_barrier="agua")
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(1))
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(1))
         self.assertNotEqual(res["degree"], "blocked")
         self.assertNotIn("Infinito", res["line"])  # errou: nada encostou na barreira
         turns_mod.discard_turn(self.reopen(), tid)
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(15, 20), esquiva=True)
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(15, 20), esquiva=True)
         self.assertTrue(res.get("defended"))
         self.assertNotIn("Infinito", res["line"])  # esquivou: a barreira fica escondida
         turns_mod.discard_turn(self.reopen(), tid)
         tid = self.propose(intent={"type": "combat.attack"})
-        checks.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(1))  # acima do rank dela, mas errou
+        combat.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(1))  # acima do rank dela, mas errou
         self.assertFalse(self.reopen().load(f"turns/{tid}.json")["state_changes"])  # sem mana gasta
 
     def test_barrier_only_stops_what_comes_in(self):
@@ -319,7 +319,7 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertTrue(any(line.startswith("barreira sempre ligada — Infinito (agua intermediario): só para o que entra")
                             for line in ruler), ruler)
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
         self.assertIn(f"{PC} segue agindo: a barreira só para o que entra", res["line"])
 
     def test_three_ranks_below_does_not_reach(self):
@@ -329,37 +329,37 @@ class BodyAndBarrierTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, "abilities.disciplines.agua", "santo", reason="marco:teste"),
                                  create("world", "entities/characters/npc_fera_f.json", beast("npc_fera_f", "F"))])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_f", PC, turn=tid, rng=scripted(20))  # iniciante × santo: 3 abaixo
+        res = combat.run_attack(self.reopen(), "npc_fera_f", PC, turn=tid, rng=scripted(20))  # iniciante × santo: 3 abaixo
         self.assertEqual((res["degree"], res["rolls"]), ("auto_failure", []))
         self.assertIn("não chega", res["line"])
         self.assertIn("não chega", checks.run_scale(self.reopen(), "npc_fera_f", "espada", vs=PC)["line"])
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20, 20))  # intermediário: 2 abaixo
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20, 20))  # intermediário: 2 abaixo
         self.assertEqual(res["rolls"][0]["mode"], "dis")
 
     def test_barrier_above_its_rank_costs_mana_and_falls_without_it(self):
         self.trait(always_on_barrier="agua")
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(20))  # B = avançado > intermediário
+        res = combat.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(20))  # B = avançado > intermediário
         self.assertEqual(res["degree"], "blocked")
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         self.assertEqual(self.char()["stats"]["mana"]["current"], 100 - 40)  # ranks.json#mana_cost.avancado
         self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 10)])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(20))
+        res = combat.run_attack(self.reopen(), "npc_fera_b", PC, turn=tid, rng=scripted(20))
         self.assertNotEqual(res["degree"], "blocked")
         self.assertIn("cai", res["line"])
 
     def test_heritage_strike_uses_the_discipline_rank_and_costs_mana(self):
         self.trait(heritage_strike=["agua"])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua", turn=tid, rng=scripted(15, 4))
+        res = combat.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua", turn=tid, rng=scripted(15, 4))
         self.assertEqual(res["rolls"][0]["formula"], "1d20+1")  # FOR 8 → −1; água intermediário +2 (não a espada, que ela não tem)
         self.assertEqual(res["rolls"][1]["formula"], "1d8")  # extra intermediário + (1 + mod −1)
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
         self.assertEqual(self.char()["stats"]["mana"]["current"], 100 - 15)  # mana_cost.intermediario
         self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 10)])
         with self.assertRaises(EngineError) as ctx:
-            checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
+            combat.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua")
         self.assertEqual(ctx.exception.code, "NO_MANA")
 
     def test_chosen_curse_turns_the_barrier_off_while_sleeping(self):
@@ -370,11 +370,11 @@ class BodyAndBarrierTest(SandboxCase):
             {"id": "vazio", "name": "Infinito", "mechanics": {"always_on_barrier": "agua"}},
             {"id": "sono_do_pai", "name": "O Sono do Pai", "mechanics": {"barrier_off_when": ["dormindo"]}}])])
         tid = self.propose(intent={"type": "combat.attack"})
-        self.assertEqual(checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))["degree"], "blocked")
+        self.assertEqual(combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))["degree"], "blocked")
         turns_mod.discard_turn(self.reopen(), tid)
         self.play(state_changes=[op("rules", "append", PCF, "conditions", {"id": "dormindo", "since_turn": "T"})])
         tid = self.propose(intent={"type": "combat.attack"})
-        res = checks.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
+        res = combat.run_attack(self.reopen(), "npc_fera_d", PC, turn=tid, rng=scripted(20))
         self.assertNotEqual(res["degree"], "blocked")
         self.assertIn("O Sono do Pai", res["line"])
         for wrong in (["dormido"], [{"id": "dormindo"}], "dormindo"):
@@ -383,13 +383,13 @@ class BodyAndBarrierTest(SandboxCase):
 
     def test_attack_never_writes_into_an_applied_turn(self):
         """Caminho do próprio engine: o custo da Herança entrava no registro já
-        aplicado antes de o attach_roll recusar o turno (engine/checks.py#_stage_inc; AGENTS.md §4)."""
+        aplicado antes de o attach_roll recusar o turno (engine/combat.py#_stage_inc; AGENTS.md §4)."""
         self.trait(heritage_strike=["agua"])
         tid = self.propose(intent={"type": "combat.attack"})
         apply_turn(self.reopen(), tid)
         before = self.reopen().load(f"turns/{tid}.json")
         with self.assertRaises(EngineError) as ctx:
-            checks.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua", turn=tid, rng=scripted(15, 4))
+            combat.run_attack(self.reopen(), PC, "npc_fera_d", weapon="desarmado", discipline="agua", turn=tid, rng=scripted(15, 4))
         self.assertEqual(ctx.exception.code, "TURN_NOT_PROPOSED")
         self.assertEqual(before, self.reopen().load(f"turns/{tid}.json"))
 

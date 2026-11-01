@@ -102,7 +102,7 @@ Mapeamento para as pastas sugeridas no objetivo:
 | `canon/` | `universes/<u>/canon/` | cânone é por universo; o engine é genérico |
 | `campaign/` | `campaigns/<id>/` | várias campanhas convivem |
 | `agents/` | `agents/` (contratos) + `.agents/skills/` | o "agente" é o agente de terminal executando papéis |
-| `engine/` (world, combat, rules, quests, time, state) | `engine/` em Python: `state`, `ops`, `validate`, `rules`, `checks`, `world`, `knowledge`, `memory`, `canon` | módulos, não pastas: cada um é uma unidade coesa |
+| `engine/` (world, combat, rules, quests, time, state) | `engine/` em Python: `state`, `ops`, `validate`, `rules`, `checks`, `combat`, `oracle`, `world`, `knowledge`, `memory`, `canon` | módulos, não pastas: cada um é uma unidade coesa |
 | `narrative/` | `policies/narration.md` + campo `narrative` dos turnos | não justificava pasta |
 | `terminal/` | o próprio agente + `docs/player_guide.md` + skills de início/retomada/fim | a interface É o agente |
 | `logs/` | `campaigns/<id>/turns/` + `events/` + git | o log é parte do save |
