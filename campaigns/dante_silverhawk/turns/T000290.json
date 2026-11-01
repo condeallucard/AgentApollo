@@ -1,0 +1,118 @@
+{
+  "turn": "T000290",
+  "session": "S0005",
+  "base_revision": 285,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162055,
+    "minute": 1260
+  },
+  "player_input": "Ir no quarto de Mila antes de dormir.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Ainda acordada, cuidando da bainha para a costureira, pergunta quem são os cinco; ouve os nomes, comenta que Hugo vai ter de aprender a calar na estrada e larga a bainha para olhar o Rei",
+      "uses_knowledge": [
+        "K2250"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acordada, quente, sem pressa agora",
+        "intentions": [
+          "Ir às costureiras na primeira hora para não atrasar o Rei",
+          "Guiar o Rei ao Norte",
+          "Ficar à direita dele"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 56, depois do jantar, Dante vai ao quarto de Mila no Solar; ela ainda está acordada, passando sebo na bainha velha da espada para a costureira trocar o couro de manhã; pergunta quem são os cinco, e Dante diz que são Bram, Ilse e Hugo; Mila diz que o Hugo vai precisar aprender a calar na estrada e larga a bainha",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "location": "loc_solar_silverhawk",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_mila",
+      "npc_aden"
+    ],
+    "situation": "Noite do dia 56, quarto de Mila no Solar: Dante veio antes de dormir; Mila, acordada, soube os nomes dos cinco e largou a bainha para olhá-lo"
+  },
+  "menu": {
+    "options": [
+      "Ficar e dormir com ela, como na noite do dia 24",
+      "Dizer: \"— Fica comigo. Não só à direita.\"",
+      "Dizer: \"— Amanhã leva um arco também. Na estrada a gente treina.\"",
+      "Ficar até ela dormir e sair antes da primeira hora",
+      "Dar boa noite e voltar ao próprio quarto"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Solar Silverhawk, quarto de Mila · 🕰️ Dia 56 da primavera de K450, noite · 📅 Mila nas costureiras (amanhã, manhã) · partida ao Norte (amanhã, tarde)\n\nO corredor da ala de cima cheira a vela apagada e a pedra fria. Do fundo da casa ainda vem, abafado, o barulho da cozinha: panela, pano, a voz de Greta mandando embrulhar alguma coisa de novo.\n\nEmbaixo da última porta, um fio de luz.\n\nDante bate uma vez. Leve.\n\nLá dentro, alguma coisa de couro cai no chão. Um passo descalço. A tranca corre.\n\nMila abre só um palmo, a mão esquerda ainda na porta, a direita para trás, perto do quadril, onde a espada estaria se ela estivesse com a espada. Não está. Está de camisa larga, de dormir, o cabelo solto pela primeira vez no dia, os pés descalços na pedra.\n\nVê quem é. A mão de trás desce.\n\n— Meu Rei.\n\nAbre o resto da porta.\n\nO quarto é pequeno: cama estreita, um baú, uma bacia, a janela de folha única aberta para o pátio. Em cima da cama, um pano estendido, um pote de sebo destampado e a bainha velha da espada, a que caiu no chão quando ele bateu. A espada mesmo está encostada na cabeceira, nua, ao alcance do braço de quem deita.\n\nMila pega a bainha do chão, senta na beira da cama e volta a passar o sebo no couro rachado, de cabeça baixa, como se ele tivesse entrado no meio de um relatório.\n\n— A costureira troca o couro de manhã — diz. — Mas se eu levo assim, rachado, ela cobra o conserto e a troca. Se eu levo engraxado, ela só troca. — Passa o polegar numa rachadura. — Gente da vila. Cobra o que vê.\n\nAden está na janela, de pé, de costas para o quarto, o manto branco quieto contra o escuro do pátio, o rosto de olhos fechados virado para fora, para os lados do estábulo, de onde ainda chega a voz de Otto.\n\nMila passa o sebo mais uma vez. Para.\n\n— Os cinco — diz, sem levantar a cabeça. — Você não disse. Lá nas pedras.\n\n— Bram, Ilse e Hugo.\n\nEla fica um instante parada, o pano no meio do couro. Conta. Dá para ver que conta: os lábios mexem uma vez.\n\n— Bram não fala. Bom. Ilse pergunta. Na estrada, pergunta cansa, mas ela aprende rápido, então serve. — O pano volta a andar. — Hugo...\n\nSolta o ar pelo nariz.\n\n— Hugo vai ter que aprender a calar na estrada. No Norte, quem fala alto no caminho é o primeiro que o caminho escuta. — Uma palavra sai da boca dela, curta, áspera, de lá de cima, que não é desta língua e não é bonita. Ela percebe que disse e aperta os lábios. — Desculpa. Mas é verdade.\n\nLarga a bainha em cima do pano. Fecha o pote de sebo. Limpa os dedos na própria camisa, sem cuidado, duas vezes.\n\nE só então levanta os olhos para ele.\n\nEle está em pé no meio do quarto pequeno, com a cabeça quase no caibro, e o lampião da mesa pega o rosto dele de baixo. Mila olha como olhou debaixo das macieiras, de manhã: sem medir a sala, sem contar os armados. Só ele.\n\n— Achei que você já ia dormir — diz, baixo.\n\nNão é pergunta. Ela sabe que não é. Puxa os pés da pedra fria para cima da cama e abraça os joelhos.\n\n— Amanhã eu saio antes do sol. — A voz volta a ser de relatório, mas mais devagar. — Costureira, cabelo, bainha. Volto antes de o sol passar do muro. Prometi.\n\nLá fora, no pátio, um cavalo bate o casco duas vezes no chão do estábulo. Otto se cala. A casa vai ficando quieta, porta por porta.\n\nNa janela, Aden vira o rosto do pátio para o quarto, devagar, sem abrir os olhos, e a voz chega de lá, baixa, em três batidas:\n\n*Ela trancou a porta para todo mundo. Abriu para você inteira. Não pediu nada.*\n\nE volta o rosto para a noite.\n\nMila não ouve. Mila não sabe que há alguém na janela. Ela só está ali, de joelhos abraçados na cama estreita, o cabelo solto caindo de um lado, a espada nua encostada na cabeceira, olhando o Rei no meio do quarto dela, esperando para ver o que ele veio fazer.\n\n1. Ficar e dormir com ela, como na noite do dia 24\n2. Dizer: \"— Fica comigo. Não só à direita.\"\n3. Dizer: \"— Amanhã leva um arco também. Na estrada a gente treina.\"\n4. Ficar até ela dormir e sair antes da primeira hora\n5. Dar boa noite e voltar ao próprio quarto\n6. Outra ação (descreva)",
+  "revision_after": 286,
+  "clock_after": {
+    "absolute_day": 162055,
+    "minute": 1280,
+    "label": "K450 Primavera 56, 21:20"
+  },
+  "assigned": {
+    "events": [
+      "E000432"
+    ],
+    "knowledge": [
+      "K2269",
+      "K2270",
+      "K2271"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T12:45:33+00:00",
+  "seal": "32b1c3c01dea2b19761cfda77cd5c00965c7f4f1740905872b387e1da78e96ea"
+}

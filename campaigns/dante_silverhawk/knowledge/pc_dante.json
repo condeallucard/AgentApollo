@@ -9616,6 +9616,26 @@
         "day": 162055,
         "turn": "T000289"
       }
+    },
+    {
+      "belief": "Na noite do dia 56, depois do jantar, Dante vai ao quarto de Mila no Solar; ela ainda está acordada, passando sebo na bainha velha da espada para a costureira trocar o couro de manhã; pergunta quem são os cinco, e Dante diz que são Bram, Ilse e Hugo; Mila diz que o Hugo vai precisar aprender a calar na estrada e larga a bainha",
+      "about": [
+        "pc_dante",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000432",
+      "confidence": "high",
+      "id": "K2270",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162055,
+        "turn": "T000290"
+      }
     }
   ]
 }

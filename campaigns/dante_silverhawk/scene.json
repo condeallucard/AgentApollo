@@ -3,32 +3,29 @@
   "time_label": "noite do dia 56",
   "present": [
     "pc_dante",
-    "npc_edric",
-    "npc_isolde",
-    "npc_greta",
-    "npc_bram",
+    "npc_mila",
     "npc_aden"
   ],
-  "situation": "Noite do dia 56, jantar no salão do Solar: Dante disse à mesa que Mila guia e Bram, Ilse e Hugo vão com ele ao Norte; Edric aprovou, Greta separa carne seca para Hugo, Bram pôs a mão no arco de caça",
+  "situation": "Noite do dia 56, quarto de Mila no Solar: Dante veio antes de dormir; Mila, acordada, soube os nomes dos cinco e largou a bainha para olhá-lo",
   "recent": [
-    "Fechar na agenda o prazo do contrato Silverhawk–Goldhart, já desfeito no dia 46",
     "Debaixo das macieiras do rio, Dante diz a Mila que ela é bonita e que agora ninguém mais vai dizer que não; Mila fica vermelha até as orelhas, diz que diziam pelas costas, que pelas costas também acabou, e se levanta para ir com ele ao Solar",
     "Ao anoitecer do dia 56, atrás das pedras do Solar, Dante diz a Otto que partem para o Norte amanhã, depois que Mila voltar da costureira; Otto confirma que avisa o estábulo e Bastien ainda esta noite",
     "No anoitecer do dia 56, atrás das pedras do Solar, Dante manda Ilse, Hugo e Mila dormirem, sem responder ainda quem são os cinco; Mila vai porque sai cedo para as costureiras; Ilse e Hugo vão sem repetir a pergunta",
-    "No jantar da noite do dia 56, no salão do Solar, Dante diz à mesa quem vai ao Norte: Mila guia, e Bram, Ilse e Hugo vão com ele; Edric aprova a conta; Greta ouve o nome de Hugo e manda separar mais carne seca; Isolde não diz nada e aperta o pulso do filho; Bram, na ponta de baixo, ouve o próprio nome e põe a mão no arco de caça encostado no banco"
+    "No jantar da noite do dia 56, no salão do Solar, Dante diz à mesa quem vai ao Norte: Mila guia, e Bram, Ilse e Hugo vão com ele; Edric aprova a conta; Greta ouve o nome de Hugo e manda separar mais carne seca; Isolde não diz nada e aperta o pulso do filho; Bram, na ponta de baixo, ouve o próprio nome e põe a mão no arco de caça encostado no banco",
+    "Na noite do dia 56, depois do jantar, Dante vai ao quarto de Mila no Solar; ela ainda está acordada, passando sebo na bainha velha da espada para a costureira trocar o couro de manhã; pergunta quem são os cinco, e Dante diz que são Bram, Ilse e Hugo; Mila diz que o Hugo vai precisar aprender a calar na estrada e larga a bainha"
   ],
-  "last_image": "A mesa espera o que o herdeiro vai dizer agora.",
+  "last_image": "Mila não ouve. Mila não sabe que há alguém na janela. Ela só está ali, de joelhos abraçados na cama estreita, o cabelo solto caindo de um lado, a espada nua encostada na cabeceira, olhando o Rei no meio do quarto dela, esperando para ver o que ele veio fazer.",
   "pending_menu": {
     "options": [
-      "Dizer a Greta: \"— Hugo volta comigo.\"",
-      "Dizer a Bram: \"— Traz o arco amanhã. É com ele que você aprende.\"",
-      "Depois do vinho, subir com Isolde à sala dela",
-      "Recolher-se cedo, para estar de pé quando Mila sair",
-      "Passar no quarto de Mila antes de dormir"
+      "Ficar e dormir com ela, como na noite do dia 24",
+      "Dizer: \"— Fica comigo. Não só à direita.\"",
+      "Dizer: \"— Amanhã leva um arco também. Na estrada a gente treina.\"",
+      "Ficar até ela dormir e sair antes da primeira hora",
+      "Dar boa noite e voltar ao próprio quarto"
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000289"
+    "served_turn": "T000290"
   },
   "pending_question": null,
-  "updated_turn": "T000289"
+  "updated_turn": "T000290"
 }

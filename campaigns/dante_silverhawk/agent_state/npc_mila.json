@@ -23,22 +23,23 @@
   "plan": null,
   "intentions": [
     "Ir às costureiras na primeira hora para não atrasar o Rei",
-    "Guiar o Rei ao Norte"
+    "Guiar o Rei ao Norte",
+    "Ficar à direita dele"
   ],
-  "mood": "leve, com pressa",
+  "mood": "acordada, quente, sem pressa agora",
   "next_initiative": {
     "day": 162051
   },
   "last_decision": {
-    "turn": "T000287",
-    "decision": "Ouve a data e decide ir às costureiras na primeira hora da manhã para não atrasar a partida",
+    "turn": "T000290",
+    "decision": "Ainda acordada, cuidando da bainha para a costureira, pergunta quem são os cinco; ouve os nomes, comenta que Hugo vai ter de aprender a calar na estrada e larga a bainha para olhar o Rei",
     "uses_knowledge": [
-      "K2230"
+      "K2250"
     ]
   },
   "reflections": [],
   "trajectory": "lealdade e gratidão; a notícia da Câmara a faz ver o senhor ainda mais rei do que homem; não romântica por ora",
-  "last_appearance_turn": "T000288",
+  "last_appearance_turn": "T000290",
   "static_decisions": 0,
   "wants_checked": 162055
 }
