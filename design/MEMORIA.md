@@ -76,6 +76,11 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+0000000. **Recado nº 13** (rascunho, `design/recado-dev-13.md`, 02/11): o tom adulto. Medido no log do Codex: o
+   Mestre não abriu o `content.md` em 4 turnos de noitada (T047–T050); o AGENTS §13 só fala de limite; o
+   `⚙️ CONFIG` do recap omite o `config.content`; `engine rules "tom adulto"` não acha o §2; o ajuste ficou só
+   no chat. Pede o §13 do AGENTS com o tom positivo (saldo −5 B, sai o item 10 repetido), o tom no recap e uma
+   linha no índice. Esperando o OK do autor.
 000000. **Auditoria conjunta do j3** (recado do Dev nº 1, `dev/recado-designer-1.md`, 02/11; trava retirada
    pelo autor). Laudo do T01–T07 em `design/laudo-j3-T01-T07.md`: narração 100% na máquina; D1 (g2), o menu
    `[Antecedente]` entrega a invenção da Terra pronta (3 de 6 jogadas institucionais) → **recado nº 12**
