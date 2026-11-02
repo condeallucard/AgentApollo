@@ -37,9 +37,3 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
-
-- 2026-11-02 · Dev, fechamento da leva 55 · **[DEV] `test_dice_integrity.py` instável na suíte paralela.** Falhou uma
-  vez em `python3 tests/paralelo.py` (660 testes), mas passou sozinho e na rodada seguinte. A saída do erro não foi
-  guardada. Suspeito: o `tools/roll` roda por `subprocess` com `timeout=20` e a carga da suíte paralela pode estourar
-  esse tempo. Próximo passo: guardar a saída quando falhar de novo. Suspeitos: `tests/test_dice_integrity.py` (linhas
-  167–174), `tests/paralelo.py`.

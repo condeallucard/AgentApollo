@@ -164,14 +164,15 @@ class PortableRollerTest(unittest.TestCase):
 
     @unittest.skipIf(shutil.which("sh") is None, "sem sh")
     def test_tools_roll(self):
-        out = subprocess.run(["sh", str(REPO / "tools" / "roll"), "2d6+1"], capture_output=True, text=True, timeout=20)
+        # o sh do Git no Windows, frio e com a suíte paralela, passou de 20 s (12 de 12 numa rodada); o teto só pega travamento
+        out = subprocess.run(["sh", str(REPO / "tools" / "roll"), "2d6+1"], capture_output=True, text=True, timeout=120)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("2d6+1", out.stdout)
         total = int(out.stdout.strip().split("=")[-1].split()[0])
         self.assertTrue(3 <= total <= 13)
-        out = subprocess.run(["sh", str(REPO / "tools" / "roll"), "1d20", "adv"], capture_output=True, text=True, timeout=20)
+        out = subprocess.run(["sh", str(REPO / "tools" / "roll"), "1d20", "adv"], capture_output=True, text=True, timeout=120)
         self.assertEqual(out.returncode, 0, out.stderr)
-        bad = subprocess.run(["sh", str(REPO / "tools" / "roll"), "banana"], capture_output=True, text=True, timeout=20)
+        bad = subprocess.run(["sh", str(REPO / "tools" / "roll"), "banana"], capture_output=True, text=True, timeout=120)
         self.assertNotEqual(bad.returncode, 0)
 
 

@@ -4,6 +4,12 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · Dev, fechamento da leva 55 · **[DEV] `test_dice_integrity.py` instável na suíte paralela.** Reproduzido
+  com 12 processos do arquivo ao mesmo tempo: na primeira rodada, as 12 execuções caíram em `TimeoutExpired`. O
+  `sh` do Git no Windows, frio e sob carga, passou dos 20 s no primeiro `tools/roll`. As rodadas 2 e 3 passaram.
+  O rolador não tem defeito. O teto do `test_tools_roll` subiu para 120 s, porque ele só serve para pegar
+  travamento. Depois disso, 0 falhas em 36 execuções concorrentes.
+
 - 2026-11-02 · Designer, recado nº 7 (`design/recado-dev-7.md`, liberado pelo autor; responde ao [Design] da
   `dante_silbern` sobre reserva de mana e Quincy) · **leva 55**. Parte A: `origins.json#origins.heritage.lent_power`
   ganhou a exceção genérica (traço do PC com `mechanics.lend_free` dispensa a reserva) e o campo `blood` (quem
