@@ -43,6 +43,17 @@ class RollAuditTest(SandboxCase):
             apply_turn(self.reopen(), tid)
         return ctx.exception.report.codes()
 
+    def test_world_fact_roll_names_the_base_of_its_range(self):
+        """Laudo do Designer, j3 T07: "2d4 mortos em serviço" sem o porquê do 2d4; na klein, 14 vezes (1d4 prisioneiros).
+        A faixa também é escolha; decisão do autor (2026-11-02): roll --why, e sem ele um aviso."""
+        def codes(**kw):
+            tid = self.propose()
+            checks.run_roll(self.reopen(), "2d4", purpose="mortos em serviço", turn=tid, rng=scripted(2), **kw)
+            return [w["code"] for w in apply_turn(self.reopen(), tid)["warnings"]]
+
+        self.assertIn("ROLL_RANGE_UNSOURCED", codes())
+        self.assertNotIn("ROLL_RANGE_UNSOURCED", codes(why="1.800 guardas em dois anos de paz: poucos, nunca zero"))
+
     def test_engine_roll_is_accepted(self):
         tid = self.rolled_turn(rng=scripted(11))
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])

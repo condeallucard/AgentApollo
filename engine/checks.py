@@ -717,7 +717,7 @@ def attach_roll(c: Campaign, turn: str, record: dict) -> None:
 
 
 def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: str = "", turn: str | None = None,
-             rng: Callable[[int], int] | None = None, use_pool: bool = False) -> dict:
+             rng: Callable[[int], int] | None = None, use_pool: bool = False, why: str = "") -> dict:
     finish = None
     source = "engine"
     if use_pool:
@@ -729,12 +729,16 @@ def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: st
         source = f"pool#{finish()[0]:04d}"
     record = {"formula": res["expr"], "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": res["modifier"],
               "total": res["total"], "source": source, "purpose": purpose}
+    if why:  # a base da faixa: o que está gravado e por que esse tamanho de dado (ROLL_RANGE_UNSOURCED)
+        record["why"] = why
     if c is not None and source == "engine":
         log = dice_mod.append_log(c.root, {**{k: record[k] for k in ("mode", "dice", "kept", "modifier", "total", "source", "purpose")},
                                            "expr": res["expr"], "turn": turn})
         record["log_id"] = log["id"]
     line = f"🎲 {res['expr']} = [{', '.join(map(str, res['dice']))}]{res['modifier']:+d} = {res['total']}" if res["modifier"] else \
         f"🎲 {res['expr']} = [{', '.join(map(str, res['dice']))}] = {res['total']}"
+    if why:
+        line += f"\n⚙️ faixa: {why}"
     out = {"line": line, "roll": record}
     if turn and c is not None:
         attach_roll(c, turn, record)

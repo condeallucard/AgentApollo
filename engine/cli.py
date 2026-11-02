@@ -133,6 +133,12 @@ def cmd_turn_new(args) -> int:
         text += (f"\n🚪 {stayed} turnos de jogo seguidos em {(c.location(here) or {}).get('name') or here}: o menu traz uma saída "
                  f"(outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele; "
                  f"ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
+    from .domain import faceless_opposition
+    faceless = faceless_opposition(c) if int(tid[1:]) % 10 == 0 else []
+    if faceless:
+        text += (f"\n🎭 Oposição sem rosto: {', '.join(faceless)}. Sem NPC com ficha e agent_state, o mundo vivo e o 🫂 não a "
+                 f"alcançam, e o ato público que a atinge passa sem reação: dê um rosto num turno world.* (face = id do NPC, "
+                 f"ou membro em entities/factions/<id>.json; gm/governance.md, mapa político)")
     from .memory import checkpoint_line, cited_lines, fixed_lines, npc_lines, place_lines, session_long_line
     for line in (session_long_line(c, every=10), checkpoint_line(c)):
         if line:
@@ -370,7 +376,8 @@ def cmd_fame(args) -> int:
 def cmd_roll(args) -> int:
     c = Campaign.open(args.campaign) if args.campaign else None
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
-    res = checks.run_roll(c, args.expr, mode=mode, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool)
+    res = checks.run_roll(c, args.expr, mode=mode, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
+                          why=args.why or "")
     return _out(args, True, res, res["line"])
 
 
@@ -687,6 +694,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--adv", action="store_true")
     sp.add_argument("--dis", action="store_true")
     sp.add_argument("--purpose")
+    sp.add_argument("--why", help="fato do mundo que o estado não tem: a base da faixa (o que está gravado, por que esse dado)")
     sp.add_argument("--turn")
     sp.add_argument("--pool", action="store_true")
 

@@ -25,6 +25,20 @@ def season_charges(d: dict) -> dict:
                            if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0)}
 
 
+def faceless_opposition(c: Campaign) -> list[str]:
+    """Potência hostil, rival ou fria do mapa sem um rosto que o mundo vivo alcance: um NPC com ficha e agent_state, no
+    `face` (id) ou entre os membros de entities/factions/<id>.json. Achado D4 do Designer, j3 T07–T12: as casas antigas,
+    Markien e Valdren não reagiram a 6 atos públicos que as atingiam, porque ninguém delas tinha ficha."""
+    out = []
+    for p in c.load("world/political_map.json", {"powers": []}).get("powers", []):
+        if p.get("relation_to_pc") not in ("hostile", "rival", "cold"):
+            continue
+        ids = [p.get("face"), *((c.faction(p.get("id") or "") or {}).get("members") or [])]
+        if not any(isinstance(x, str) and x.startswith("npc_") and c.character(x) and c.exists(f"agent_state/{x}.json") for x in ids):
+            out.append(f"{p.get('name') or p.get('id')} ({p.get('relation_to_pc')})")
+    return out
+
+
 def domain_report(c: Campaign, domain_id: str) -> dict:
     rel = f"world/domains/{domain_id}.json"
     if not c.exists(rel):

@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · piloto j3, laudo do Designer (`design/laudo-j3-T01-T07.md`) · **leva 63**, com as decisões do autor:
+  - **D1 → recado nº 12** (`68972f0`): a etiqueta `[Antecedente]` abre a porta, nunca a invenção pronta (`narration.md` §4,
+    saldo 0 byte).
+  - **D4, parte do engine:** `turn new` mostra `🎭 Oposição sem rosto` a cada 10 turnos para potência hostil, rival ou fria
+    sem NPC com ficha e `agent_state` (no `face` como id ou entre os membros da facção; `domain.faceless_opposition`).
+    Medido: 0 na dante e na klein, 3 no j3. Teste `test_faceless_opposition_is_named`.
+  - **D6:** a persona do jogador cego fecha com "uma ação por mensagem, ou várias quando forem passos de uma mesma
+    decisão" (`programa.md` §4 e §10, `.claude/agents/jogador-cego.md`, `.codex/agents/jogador-cego.toml`).
+  - **Número do mundo por dado:** `roll --why` grava a base da faixa e a mostra no ⚙️; rolagem sem ator nem CD e sem
+    `--why` avisa `ROLL_RANGE_UNSOURCED`. Medido no histórico: 20 rolagens assim na klein, 1 na dante. Teste
+    `test_world_fact_roll_names_the_base_of_its_range`.
+  - D2, D3 e D5 ficam na fila do Designer (condução).
 - 2026-11-02 · piloto j3, T08 (auditoria do Dev) · **[DEV] O relatório do domínio e o fechamento da estação davam saldos diferentes** · **leva 62**. O `domain` somava só a `despesa_estacao` (149 Ouros de sobra na cópia); o `domain --season` cobra também juros, tributo, projetos e mesadas (89, o número que a ministra leu ao rei). Agora os dois usam `domain.season_charges`, e o relatório mostra a conta aberta ("declarada … + juros …"). Teste `test_debt_interest_enters_the_season` (reprova no código antigo). Junto, o `fill()` do driver de playtest deixava de pôr menu fictício em turno com `menu=None` explícito (o recap servia "1. a, 2. b").
 - 2026-11-02 · `dante_silbern`, T000046 · **[Design] Troca de chat e checkpoint sem iniciativa; venda consensual parada**
   → recado nº 11 do Designer (`design/recado-dev-11.md`, liberado pelo autor) · **leva 61** (`14fe456`). Medido: 23 e 20

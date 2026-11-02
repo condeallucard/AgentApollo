@@ -78,6 +78,13 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
     for actor, n in seen.items():
         if n > 1:
             rep.error("ROLL_DUPLICATE", f"iniciativa de {actor} rolada {n} vezes no mesmo turno: vale a primeira; descarte o turno para recomeçar")
+    # número do mundo que o estado não tem (quantos mortos, quantos presos): a faixa do dado também é escolha, e fica escrita
+    # (laudo do Designer, j3 T07: 2d4 mortos sem o porquê do 2d4; klein, 14 vezes; decisão do autor, 2026-11-02)
+    for i, roll in enumerate(turn.get("rolls", []) or []):
+        if not roll.get("actor") and roll.get("dc") is None and not roll.get("initiative") and not roll.get("why"):
+            rep.warn("ROLL_RANGE_UNSOURCED", f"rolls[{i}] {roll.get('formula')} ({roll.get('purpose') or 'sem propósito'}): "
+                                             f"rolagem que decide fato do mundo sem a base da faixa; roll --why \"<o que está "
+                                             f"gravado e por que esse dado>\" (AGENTS §8: o número nunca sai da imaginação)")
 
 
 def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:

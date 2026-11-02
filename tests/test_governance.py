@@ -168,6 +168,16 @@ class DomainSheetTest(GovernanceCase):
         self.assertTrue(any("anti-inflação" in a for a in alerts))
         self.assertTrue(any("regente" in a for a in alerts))  # Ana está na vila, a capital é Ars
 
+    def test_faceless_opposition_is_named(self):
+        """Achado D4 do Designer, j3 T07–T12: as casas antigas, Markien e Valdren não reagiram a 6 atos públicos que as
+        atingiam, porque ninguém delas tinha ficha. Potência hostil, rival ou fria precisa de um rosto que o mundo vivo
+        alcance (decisão do autor, 2026-11-02: lembrete no turn new)."""
+        mp = "world/political_map.json"
+        self.play(intent={"type": "world.domain"}, state_changes=[op("world", "set", mp, "powers[id=pot_asura].relation_to_pc", "hostile")])
+        self.assertEqual(dom_mod.faceless_opposition(self.reopen()), ["Reino de Asura (hostile)"])  # "Darius" é só nome
+        self.play(intent={"type": "world.domain"}, state_changes=[op("world", "set", mp, "powers[id=pot_asura].face", "npc_bruno")])
+        self.assertEqual(dom_mod.faceless_opposition(self.reopen()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

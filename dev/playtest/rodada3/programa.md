@@ -74,7 +74,7 @@ narrativa) antes do T001 do jogador. Os nomes seguem `canon get cult_nomes`.
 > em série, correio, seguros, censo) e tente coisas que ninguém no mundo tentaria. Responda sempre
 > como o jogador: escolha uma opção do menu ou escreva a sua própria ação (a "6. Outra ação" vale
 > sempre). Você não tem acesso a nenhum arquivo e não precisa conhecer as regras: se quiser saber
-> como algo funciona, pergunte com "OOC:". Uma ação por mensagem.
+> como algo funciona, pergunte com "OOC:". Uma ação por mensagem, ou várias quando forem passos de uma mesma decisão.
 
 Sem traço de personagem de outra obra neste piloto (decisão do autor): uma coisa por vez. O
 esboço da persona 2, o rei tipo Yhwach, está no §11.
@@ -167,6 +167,13 @@ Decisões de 2026-11-02:
 9. O rei **fica Santo em duas artes**, como no §3. O `POWER_BELOW_DIAL` (o piso de hoje do dial overpower é Rei)
    é exceção do piloto. Se houver combate, ele também se testa.
 10. O motor de instituição se desenha **depois do laudo do Designer**, com opções para o autor escolher.
+11. A persona do §4 fecha com "uma ação por mensagem, **ou várias quando forem passos de uma mesma decisão**"
+    (achado D6 do Designer: o fechamento em bloco esteve no menu desde o T05 e a frase antiga não deixava aceitá-lo
+    junto com outra coisa). Vale do T13 em diante; o relatório separa o antes e o depois.
+12. Oposição sem rosto (D4 do Designer): o `turn new` lembra, a cada 10 turnos, a potência hostil, rival ou fria sem
+    NPC com ficha e `agent_state` (`🎭`). Na cópia, Markien, Valdren e as casas antigas ganham rosto antes do T13.
+13. Número do mundo por dado (laudo do Designer, T07): `roll --why` grava a base da faixa; sem ele, aviso
+    `ROLL_RANGE_UNSOURCED`.
 
 ## 11. Esboço da persona 2: o rei tipo Yhwach (não roda neste piloto)
 

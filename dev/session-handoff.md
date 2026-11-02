@@ -577,7 +577,38 @@ pg-testes`, pasta na exceção do Defender). Depois, pelo pop-up:
 Não feito (fica com o GM): contar a reação gasta por rodada e o "1x/combate" das técnicas (a linha ⏳ e o limite
 saem na ⚙️).
 
-## 3. Próximo trabalho: continuar o j3 do T08
+## 3. Próximo trabalho: continuar o j3 do T13
+
+**Atualização de 2026-11-02 (levas 62–63).** O autor tirou a trava ("quero já resolver os problemas"): corrige-se
+no meio do episódio, com auditoria conjunta do Dev (engine e estado) e do Designer (condução e narração). O recado
+do Dev nº 1 está em `dev/recado-designer-1.md`, e o laudo do Designer em `design/laudo-j3-T01-T07.md` (com o
+adendo do T08–T12). Já jogados T08–T12 (`T000011`–`T000015`); `T000010` é o turno meta de migração para o engine
+de hoje. **A ação pendente é a resposta do jogador ao T12**, no fim do transcript ("T13 · pausado aqui"): a mesa
+da escola, que vai ao acordo com Milis no conselho da tarde (`SCH0003`).
+
+Para retomar:
+1. `driver.sandbox("rodada3_rei", base=<scratchpad novo>)`, copiar `copia/rei_que_delega/` para
+   `<cópia>/campaigns/` e `copia/gm/` para o scratchpad. Em `gm/gm.py`, trocar `<scratchpad>` pelo caminho
+   novo; em `gm/eng`, trocar o `ROOT`. O `gm.py` lê as narrações de `gm/narr/` e o `tr.py` acrescenta o turno ao
+   transcript do repositório.
+2. **Antes do T13, num turno `world.*` na cópia:** dar rosto com ficha e `agent_state` a Markien (hostil),
+   Valdren (rival) e as casas antigas, com a Blackboar à frente (fria). É o D4 do Designer, e o `🎭` do
+   `turn new` vai cobrar no T000020. Depois desse turno, as casas antigas reagem à unção, ao dízimo e ao
+   "caso igual para o nobre" pelo que querem.
+3. **Jogador:** um `jogador-cego` novo, com o `copia/gm/retomada.md` (proposta e respostas da sessão zero,
+   o "anteriormente" do T01–T06), o T07 e o P08, e depois as narrações `T011`–`T015` com as respostas
+   `P09`–`P13` na ordem. A persona nova (decisão 11 do programa) já deixa várias ações de uma mesma decisão.
+4. O T13 é o conselho da tarde: a carta do arcebispo aberta (o que ela autoriza sobre o dízimo é fato novo,
+   pelo oráculo, com `--why`), as duas contas da Hilda (lei do custo da guerra, `TR0007`), a mesa da escola e o
+   gatilho da fase 2 (o rei anunciar a partida) no menu. Número do mundo por dado vai com `roll --why`.
+5. **Motor de instituição:** o autor decidiu desenhá-lo depois do laudo do Designer, e o laudo chegou. O
+   desenho dele: na fundação, o Mestre decide 3 campos (o dono, um NPC que opera e responde; o custo por estação;
+   quem ganha e quem perde, com rosto). O motor guarda a maturação em estações e o estado (nova, funcionando,
+   falhando). O `domain --season` debita o custo, move o fundo, amadurece e pergunta ao GM, uma por uma,
+   "produziu, falhou ou nada?", com o `check` do dono quando há risco. Próximo passo: trazer ao autor o plano
+   com opções (bench contra o SM; REIGN e Kingmaker), cobrindo os 3 [DEV] do j3 em `dev/achados.md`.
+
+O texto abaixo é a retomada de outubro (T08), e serve de referência para os caminhos e as lições.
 
 **Onde está tudo**
 - Programa fixo (o GM não edita): `dev/playtest/rodada3/programa.md`. Transcript (o autor acompanha pelo
