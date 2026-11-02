@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 60 (d25aa99: QUEST_SCALE aceita os dados do grupo da quest, accepted_by e party) e 61 (14fe456: recado nº 11, ⏳ checkpoint no turn new com config.checkpoint_turns padrão 12 por decisão do autor; consulta pedida acaba em decisão) feitas. Nada [DEV] aberto. OOC único 60+61 entregue ao autor para colar no Codex (dante_silbern): perguntar se colou. O Designer confere a leva 61 e tira o [Design] do T000046 do dev/achados.md. Para o autor: os 3 atritos do piloto j3 esperam a ordem dele. OOC 40–52 da klein em dev/ooc-pendente.md. Não tocar campaigns/ (o Codex joga ao vivo). Testes: python3 tests/paralelo.py.
-- **Escrito em:** 2026-11-02 22:20 UTC
+- **Próximo passo:** Piloto j3 sem trava (decisão do autor 02/11): T08–T12 jogados na leva 62 (d0ed033), pausado no T13 com a resposta do jogador pendente (mesa da escola) no fim de dev/playtest/rodada3/transcript.md. Auditoria conjunta: recado do Dev nº 1 ao Designer (dev/recado-designer-1.md); esperar o laudo dele do T01–T12 e a medida de 'o que o Mestre precisa quando o jogador cria instituição'; depois desenhar com o autor o motor de instituição (fundo e garantia, legitimidade com número, economia por fonte), os 3 [DEV] do j3 em dev/achados.md. Pergunta ao autor: PC do j3 Santo (programa §3) x piso Rei do dial overpower (POWER_BELOW_DIAL). Retomar o j3: cópia de dev/playtest/rodada3/copia/ em driver.sandbox('rodada3_rei', base=<scratchpad>), copia/gm com os caminhos trocados, jogador-cego novo com copia/gm/retomada.md + narrações. Não tocar campaigns/ (o Codex joga a dante). Testes: python3 tests/paralelo.py.
+- **Escrito em:** 2026-11-02 22:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
