@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, T000046 · **[Design] Troca de chat e checkpoint sem iniciativa; venda consensual parada**
+  → recado nº 11 do Designer (`design/recado-dev-11.md`, liberado pelo autor) · **leva 61** (`14fe456`). Medido: 23 e 20
+  turnos por chat sem cursor nem commit; o `save_and_resume.md` proibia oferecer salvar, e o `⏳` de sessão (teto 50) não
+  vê o chat, porque a sessão atravessa chats. Novo: `⏳ checkpoint` no `turn new`, que conta os turnos de jogo desde o
+  cursor da mesa (`config.checkpoint_turns`, padrão 12; o 15 do recado contava os meta e só avisaria no T000046). Na
+  venda, consenso no T000045 e a narração "sem fechar a venda": `gm_conduct.md` §7, a consulta pedida acaba em decisão
+  (unânime, executa-se; dividida, para no PC). Recusados: `CONSULT_UNRESOLVED` e o "executar autorizadas" largo da mesa.
 - 2026-11-02 · `dante_silbern`, T000044 · **[DEV] QUEST_SCALE não reconhece combate de aliados em rodadas anteriores** ·
   **leva 60**. A aranha (quest A) caiu pelos dados de Gerard e Pernida no T000040–T000042, e o `resolved_by:
   "dado:T…"` só aceitava turno em que o PC rolou (`apply_rolls._rolled_elsewhere`). Agora vale o turno aplicado em

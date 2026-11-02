@@ -35,5 +35,3 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
-
-- 2026-11-02 · `dante_silbern`, T000046 · **[Design] Troca de chat e checkpoint ficaram sem iniciativa apesar da preferência do autor.** Conversa acumulou T000027–T000045 sem cursor atualizado nem commit. `gm/save_and_resume.md` diz que o GM não oferece salvar, enquanto o autor espera aviso de conversa longa e preparo proativo para trocar de chat (sem /clear). Preferência agora registrada no DNA e caderno e checkpoint/commit feitos ao fim de T000046, sem fechar S0001. Recomendação: o Designer harmonizar o protocolo geral para respeitar a preferência da mesa, separar troca de chat de encerramento de sessão e usar marcos/complexidade como sinal de checkpoint sem alegar acesso a porcentagem de contexto. Outro atrito: venda consensual ficou em menu repetido; concluída em T000046 por autorização do jogador. O Mestre deve executar decisões autorizadas em turno composto até a próxima decisão real.
