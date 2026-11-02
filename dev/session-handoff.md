@@ -579,6 +579,15 @@ saem na ⚙️).
 
 ## 3. Próximo trabalho: continuar o j3 do T13
 
+**Atualização de 2026-11-02, noite (leva 64).** Feito: o plano do motor de instituição foi ao autor
+(`dev/plano_motor_instituicao.md`, `5ed7e34`), que escolheu as quatro recomendadas: o desenho do Designer sobre
+`projetos` e `ministros`; a legitimidade medida dos insumos do SM §30; o sentimento com passo por alcance; as fontes com
+número e a tabela de soldo. O recado nº 13 do Designer foi aplicado (`f7be7a8`; registro em `dev/achados_feitos.md`;
+simulação em `dev/playtest/leva64/transcript.md`; o OOC da dante foi entregue ao autor no chat). **Próximo, nesta ordem:** (1) o
+recado nº 14 do Designer (`design/recado-dev-14.md`, liberado: a leitura do salão é opção do PC, não bloco do GM; D2 do
+j3); (2) a leva A do motor de instituição (plano §4.1), depois a leva B (§4.2); (3) o turno meta na cópia do j3 (plano
+§4.3, com os rostos de Markien, Valdren e das casas antigas) e o T13.
+
 **Atualização de 2026-11-02 (levas 62–63).** O autor tirou a trava ("quero já resolver os problemas"): corrige-se
 no meio do episódio, com auditoria conjunta do Dev (engine e estado) e do Designer (condução e narração). O recado
 do Dev nº 1 está em `dev/recado-designer-1.md`, e o laudo do Designer em `design/laudo-j3-T01-T07.md` (com o

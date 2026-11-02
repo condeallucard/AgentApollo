@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 62–63 feitas (d0ed033, 68972f0, 76ad507): j3 sem trava, T08–T12 jogados e auditados com o Designer (laudo em design/laudo-j3-T01-T07.md); recado nº 12 aplicado; 🎭 oposição sem rosto no turn new; roll --why com ROLL_RANGE_UNSOURCED; persona aceita várias ações de uma decisão. Próximo: ler dev/session-handoff.md §3 (topo, 'Atualização de 2026-11-02') e levar ao autor o plano do motor de instituição com opções (base: o desenho do laudo do Designer; os 3 [DEV] do j3 em dev/achados.md). Depois, retomar o j3 do T13: turno world.* dando rosto a Markien, Valdren e casas antigas na cópia, jogador-cego novo pelo copia/gm/retomada.md. Não tocar campaigns/ (o Codex joga a dante). Testes: python3 tests/paralelo.py.
-- **Escrito em:** 2026-11-02 22:53 UTC
+- **Próximo passo:** Leva 64 feita (f7be7a8): recado nº 13 do Designer aplicado (tom adulto no AGENTS §13, 🌑 com o cânone da região e skip recusado sem carregador, profile.build, linha 🔞 no recap); plano do motor de instituição com as decisões do autor (dev/plano_motor_instituicao.md: as 4 recomendadas). Próximo: ler dev/session-handoff.md §3 (topo, 'leva 64'); fazer o recado nº 14 do Designer (design/recado-dev-14.md, liberado: leitura do salão como opção do PC); depois a leva A do motor de instituição (plano §4.1), a leva B (§4.2) e o turno meta + T13 do j3 (§4.3). O Codex joga a dante no main: engine por worktree + fast-forward, nunca campaigns/. Testes: python3 tests/paralelo.py.
+- **Escrito em:** 2026-11-02 23:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
