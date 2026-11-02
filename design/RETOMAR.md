@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recados nº 9 e nº 10 aplicados (levas 57 e 58) e conferidos; os [Design] respondidos saíram do dev/achados.md. Ao retomar: conferir na dante_silbern o OOC da leva 58 (## Trilha no DNA, quincy_assinaturas.json em gm/) e medir a próxima luta real (⚔️ por rodada, a vez do inimigo, teste de saída do controle). Depois: novos [Design] e a fila de design/MEMORIA.md.
-- **Escrito em:** 2026-11-02 (Designer)
+- **Próximo passo:** Recado nº 11 aplicado (leva 61, teto 12 por decisão do autor) e conferido; o [Design] T000046 saiu do dev/achados.md. Ao retomar: na dante, conferir o ⏳ checkpoint e o /salvar no menu fora de luta, a próxima consulta ao grupo e a próxima luta real (recado nº 10). Depois: novos [Design] e a fila de design/MEMORIA.md.
+- **Escrito em:** 2026-11-02 22:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

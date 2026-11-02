@@ -80,9 +80,14 @@
    Medido: 23 e 20 turnos por chat sem cursor; o `save_and_resume.md` proíbe oferecer salvar; o `⏳`
    de sessão (teto 50) nunca dispara porque a sessão atravessa chats. A venda: consenso no T000045, a
    narração "sem fechar a venda", e o menu perdeu a venda. Pede o `⏳ checkpoint` (turnos desde o
-   cursor, teto 15: 2 disparos em 46, ambos certos) e 3 trocas (−16 B): a consulta pedida acaba em
+   cursor) e 3 trocas (−16 B): a consulta pedida acaba em
    decisão. Recusados: `CONSULT_UNRESOLVED`, medir por bytes e o "executar autorizadas" largo da mesa.
-   Ao retomar: conferir o diff da leva, simular o ⏳ na cópia e tirar o [Design] do dev/achados.md. OOC da leva 58 conferido na dante (`## Trilha`,
+   **Aplicado na leva 61 (`14fe456`) e conferido:** 3 trocas fiéis, `test_retomada` 15 de 15,
+   `test_project` 25 de 25. **Erro do Designer:** o teto 15 do recado contava os turnos meta; sem eles,
+   só avisaria no T000046, na hora da reclamação. O DEV mediu, e o autor fixou o teto em 12 (a recontagem
+   do Designer dá T000017 e T000043). Lição: medir com a mesma regra que o recado pede. O [Design]
+   saiu do `dev/achados.md`. Ao retomar: conferir na dante se o ⏳ aparece e se o Codex salva no
+   menu fora de luta; medir a próxima consulta ao grupo. OOC da leva 58 conferido na dante (`## Trilha`,
    `gm/quincy_assinaturas.json`, `validate` sem erro); a próxima luta real ainda não aconteceu.
 0000. **Recado nº 10** aplicado na leva 58 (`10bfde8`) e conferido: diff fiel, `RoundAndControlTest` 3 de 3,
    simulação com ⚔️, 🎵, a aranha resistindo (9% por teste, +13 da tabela A) e as recusas na rodada pulada.
