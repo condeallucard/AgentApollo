@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · dante_silbern T000008–T000010 (Codex) · **[Design] respondido pelo Designer, sem código.** O GM
+  marcou `incerto` por falta de dado (distância da taverna a Ars, horário da guilda) e o NÃO barrou a ida à guilda;
+  retcon autorizado no T000010. A regra já existe (`gm/oracle.md` §1, "Comum não vai ao dado";
+  `rules/checks.json#oracle.anchors.incerto`: indício para os dois lados). Medido: 2 de 2 `incerto` do Codex por
+  falta de dado, contra 0 erros reais em 31 na klein. Veredito: leitura de um Mestre novo, já corrigida no
+  `narration_dna.md` da mesa; regra sem mudança. Se repetir nos próximos 20 turnos, o remédio é um aviso no ponto de
+  uso (`oracle` com `incerto` lembra a âncora), pelo DEV, com o OK do autor.
+
 - 2026-11-01 · dante_silbern T000003 (Codex, criação) e Dev leva 52 · **leva 53**. Dois [DEV]:
   - `NAME_UNREGISTERED` acusava a alma declarada (Yhwach) e o GM a pôs em `pc_dante.profile.aliases`: o nome de
     `config.background.soul` agora é vocabulário registrado (`engine/narration.py#name_vocab`). Teste
