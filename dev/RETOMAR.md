@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 55 e 56 feitas e com o OOC colado no Codex (mesa dante_silbern): 55 = recado nº 7 (lend_free e blood no lent_power, 2fb10dc e 3959ced; aplicado no T000033); 56 = recado nº 8 (71456aa: origins.json#existing_character_paths.canon_in_sheet, a remissão à obra em abilities.traits[].canon e o GM completa pela obra com três travas) + OOC de estrutura do Mestre (caderno em campaigns/dante_silbern/gm/caderno.md, ponytail fora do jogo, ler a ficha antes de narrar). Teste do rolador estável (ead0fc1). Próximo: conferir na mesa o turno meta da 56 (4 traços com canon) e se o caderno nasceu; o Designer confere o diff da 56 e responde o [Design] T000031–32 (Gerard cauteloso), que pode virar recado nº 9. Para o autor: desativar o plugin ponytail no Codex enquanto joga. Abertos: os 3 atritos do piloto j3 (esperam o autor). OOC das levas 40–52 da klein em dev/ooc-pendente.md. Não tocar campaigns/. Testes: python3 tests/paralelo.py.
-- **Escrito em:** 2026-11-02 14:42 UTC
+- **Próximo passo:** Leva 56 conferida na mesa dante_silbern (2026-11-02): T000036 é o meta.config com os 4 traços com canon (Gerard: o_milagre, hoffnung; Pernida: os_nervos, o_progresso), validate ok (0 erros), caderno nasceu em campaigns/dante_silbern/gm/caderno.md com ponytail fora da mesa. Suíte: 661 testes ok. Nada [DEV] aberto. Esperando o Designer: [Design] T000031–32 (Gerard cauteloso) e [Design] T000037 (CD de busca herdada do rank do contrato; já corrigido na mesa por retcon em T000038), que podem virar recado nº 9. Para o autor: desativar o plugin ponytail no Codex enquanto joga; os 3 atritos do piloto j3 esperam a ordem do autor. OOC das levas 40–52 da klein em dev/ooc-pendente.md. Não tocar campaigns/. Testes: python3 tests/paralelo.py.
+- **Escrito em:** 2026-11-02 16:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
