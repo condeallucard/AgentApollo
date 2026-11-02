@@ -445,7 +445,7 @@ class AnchorAbsorbLendTest(SandboxCase):
         self.assertIn("LENT_POWER_BACK", [w["code"] for w in res["warnings"]])
 
     def test_lend_free_and_blood_need_no_reserve(self):
-        """Quem nasce de portador leva o dom com source 'sangue:<PC>', sem reserva; traço do PC com
+        """Quem nasce de portador ou do PC leva o dom com source 'sangue:<PC>', sem reserva; traço do PC com
         mechanics.lend_free dispensa a reserva do dom (origins.json#origins.heritage.lent_power, autor 2026-11-02)."""
         child = character("npc_filho", name="Filho", traits=[{**GIFT, "source": f"sangue:{PC}"}])
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_filho.json", child)])

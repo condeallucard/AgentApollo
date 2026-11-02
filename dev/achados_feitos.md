@@ -11,6 +11,9 @@
   a reserva quando o PC tem `lend_free`; a reserva que existir continua checada. O vocabulário de `mechanics` dos
   traços é aberto, então não houve o que mudar nele. Teste `test_heritage.test_lend_free_and_blood_need_no_reserve`:
   reprovava no engine antigo (`LENT_POWER` com `lend_free`). Parte B (o OOC à mesa) foi entregue ao autor.
+  §C (conferência do Designer): o `blood` cobre também o filho do próprio PC, como o eco de `descendants` e nunca a
+  Herança. O teste já cobria esse caso, porque o engine não exige pai portador. A tabela Echt/Gemischt é do Bleach
+  e fica na campanha, pelo OOC.
 
 - 2026-11-01 · Designer, recado nº 6 (`design/recado-dev-6.md`, liberado pelo autor) · **leva 54**. As 21 trocas do
   §C entraram como estavam: presente do indicativo, gente ocupada e nomes simples no `narration.md`; o limite do

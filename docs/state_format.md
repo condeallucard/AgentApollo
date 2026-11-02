@@ -357,7 +357,8 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   [{to, trait, amount}]`; a mana atual não passa de máximo − reservado
   (`LENT_POWER`); NPC morto com reserva avisa `LENT_POWER_BACK`. Traço do PC
   com `mechanics.lend_free: true` dispensa a reserva; quem nasce de portador
-  leva o traço com `source: "sangue:<id do PC>"`, sem reserva.
+  ou do PC leva o traço com `source: "sangue:<id do PC>"`, sem reserva (no
+  filho do PC é o eco de `descendants`, nunca a Herança).
 - `config.starting_power` com piso (`origins.json#mundo_pleno_dials.starting_power_floor`):
   ficha abaixo avisa `POWER_BELOW_DIAL`.
 - Escola própria: `abilities.sword = {school, rank, mechanics}` com o
