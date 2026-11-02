@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 6 fechado (leva 54: 339bb55, 73e2cc0, f32e954): o que o Mestre só sabia na memória do Claude foi para o projeto, a sessão zero ficou passo a passo com pergunta e recomendação, e entraram 6 ponteiros de narração no índice (8 de 8). O Codex CLI é o Mestre da dante_silbern; o autor cola o OOC das levas 53–54. Próximo: medir a mesa do Codex depois de ~20 turnos (presente, nomes, oráculo incerto, retcons); dev/achados.md tem [Design] novo?; depois a fila de design/MEMORIA.md, 'Próximo passo', um passo por vez e com o OK do autor.
-- **Escrito em:** 2026-11-02 02:22 UTC
+- **Próximo passo:** Recado nº 7 fechado no engine (leva 55: 2fb10dc, 3959ced): dons do Dante sem reserva (lend_free), sombra autorizada, Quincy pelo sangue com Echt/Gemischt do cânone. O autor colou o OOC no Codex: conferir na dante_silbern se a mesa aplicou (ficha do Dante, Gerard, Pernida, sessao0.md) e rodar engine validate. Depois: medir a mesa do Codex depois de ~20 turnos; dev/achados.md tem [Design] novo?; a fila de design/MEMORIA.md, um passo por vez com o OK do autor.
+- **Escrito em:** 2026-11-02 13:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -89,8 +89,10 @@
    B (o OOC) está com o autor, para colar no Codex; conferir na mesa depois.
    §C (o filho do próprio PC no `blood`, como o eco de `descendants`) aplicado (`3959ced`) e
    conferido. A linhagem do cânone (Echt + Echt = Echt; qualquer mistura = Gemischt) vai no OOC
-   da parte B, que o DEV reescreveu para o autor. O recado nº 7 está fechado do lado do engine;
-   falta conferir a mesa depois do OOC.
+   da parte B, que o DEV reescreveu e o autor colou no Codex (02/11). O recado nº 7 está
+   fechado do lado do engine. Ao retomar: conferir na dante_silbern se a mesa aplicou o OOC
+   (`lend_free` na ficha do Dante, sem o "reserva 5", sombra autorizada com `dom:pc_dante` no
+   Gerard e no Pernida, tabela Echt/Gemischt na `sessao0.md`) e rodar `engine validate`.
 1. **A campanha nova:** conferida em 01/11 e fiel ao rascunho (ficha com 30 efetivos, Imperial
    e Rei, mana 4000, as bênçãos e as Dádivas; o total destrancado no reencontro da taverna;
    Aden, Gerard, Pernida, Hans e Marta; Walter 4×5 dias, Konrad e Edmund 6×5; quatro fios,
