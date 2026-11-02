@@ -1,4 +1,4 @@
-# Recado nº 13 (rascunho v3, 2026-11-02) — o tom adulto nas duas faces, onde o Mestre lê
+# Recado nº 13 (liberado pelo autor, 2026-11-02) — o tom adulto nas duas faces, onde o Mestre lê
 
 > O autor (02/11), no chat do Designer: "tá faltando ponteiros pro Mestre sobre o contrato que deveria
 > estar em Agents, tom adulto é invariável e ele não leu, aparentemente não sabia. Agora ele já se
@@ -103,17 +103,39 @@ Novo:
 - **O Mundo Pleno** (autor, 02/11: "isso faz parte do Mundo Pleno"): `gm_conduct.md` §8 diz que "o
   mundo é sempre canônico e roda em profundidade total; só o PC tem diais". O tom adulto e o lado
   pior são a profundidade do mundo, não um dial.
-- **Decisão do autor (pendente): o `absent`.** Hoje o `config.content` tem três doses por tema
+- **Decisão do autor (02/11): o `absent` sai.** Era uma das três doses por tema do `config.content`
   (`present`, `background` ou `absent`; SM §8, Passo 0).
   - `present` põe o tema em cena; `background` o deixa na borda, como o rumor, o preço na tabuleta
-    ou o carro que passa. As duas mudam só a distância da câmera.
-  - O `absent` tira o tema do mundo, o que é um dial no mundo e contraria o §8.
-  - **Recomendação do Designer:** tirar o `absent` (o validate recusa e a sessão zero oferece só
-    `present`/`background`). Quem não quer o tema em cena tem o `background`. O texto acima já
-    está escrito assim ("só aproxima ou afasta").
-  - Se o autor mantiver o `absent`, a parte entre parênteses volta a ser "dosa só o tema pesado".
-  - A vida adulta e o registro não têm dose em nenhum caso. Na dante, os três temas estão em
-    `present`.
+    ou o carro que passa. As duas mudam só a distância da câmera, e por isso ficam.
+  - O `absent` tirava o tema do mundo, o que é um dial no mundo e contraria o §8.
+  - Quem não quer o tema em cena tem o `background`. A vida adulta e o registro não têm dose.
+  - **Medido:** nenhuma campanha usa o `absent`; a dante, a klein e a demo estão com os três temas
+    em `present`, e o `_template` não tem o bloco.
+
+### 1-A. `universes/mushoku_tensei/policies/content.md` §2, a tabela (saldo −36 B)
+
+Atual:
+```
+| `slavery` (escravidão) | `present` (em cena) · `background` (ao fundo) · `absent` |
+| `violence` (violência gráfica) | `present` · `background` · `absent` |
+| `tragedy` (perda, luto, morte de vínculos) | `present` · `background` · `absent` |
+```
+Novo:
+```
+| `slavery` (escravidão) | `present` (em cena) · `background` (ao fundo) |
+| `violence` (violência gráfica) | `present` · `background` |
+| `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
+```
+
+### 1-B. O validate recusa a dose fora da lista (engine)
+
+- O valor de tema em `config.content.themes` fora de `present`/`background` é erro (`SCHEMA`), com a
+  mensagem "Mundo Pleno: o tema pesado não sai do mundo; `background` o deixa na borda
+  (gm_conduct.md §8)".
+- Hoje não existe checagem desse campo, e um valor qualquer passa calado.
+- **Teste:** `absent` reprova; `present` e `background` passam; campanha sem o bloco passa.
+- O passo da sessão zero (`gm/character_creation.md`, onde cita `content.themes`) só oferece as duas
+  doses. Se a skill ou o guia listarem o `absent` em outro lugar, sai junto.
 
 ## 2. O 🌑 não se desarma com motivo genérico (engine)
 

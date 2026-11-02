@@ -76,12 +76,12 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-0000000. **Recado nº 13** (rascunho v3, `design/recado-dev-13.md`, 02/11): o tom adulto nas duas faces do Mundo Pleno.
+0000000. **Recado nº 13** (`design/recado-dev-13.md`, 02/11, liberado pelo autor com o `absent` fora; enviar ao Dev depois do /clear dele): o tom adulto nas duas faces do Mundo Pleno.
    Medido na dante (42 turnos narrados, temas em `present`): o Mestre não abriu o `content.md` até o autor pedir;
    0 escravidão, 0 bordel e 0 fome na prosa em Ars; o 🌑 disparou e o `theme_skip` genérico do T000028 o zerou;
    3 de 6 NPCs adultos sem compleição; o ajuste ficou só no chat. Pede: o AGENTS §13 positivo (+178 B, teto
    15.650), o skip que adia 5 cenas em vez de zerar (`THEME_SKIP_REPEAT`), `profile.build` com `BUILD_MISSING`,
-   a linha 🔞 no recap e uma linha no índice. Pendente com o autor: o OK e tirar o `absent` (recomendado).
+   a linha 🔞 no recap, uma linha no índice e o `absent` fora (tabela do content.md e o validate).
 000000. **Auditoria conjunta do j3** (recado do Dev nº 1, `dev/recado-designer-1.md`, 02/11; trava retirada
    pelo autor). Laudo do T01–T07 em `design/laudo-j3-T01-T07.md`: narração 100% na máquina; D1 (g2), o menu
    `[Antecedente]` entrega a invenção da Terra pronta (3 de 6 jogadas institucionais) → **recado nº 12**
