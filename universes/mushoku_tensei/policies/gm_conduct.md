@@ -50,10 +50,10 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Segmento é progresso concreto:** o relógio enche quando a facção acha,
   consegue ou faz algo (prova, aliado, ato). Suspeita, pergunta sem resposta
   ou intenção não enchem segmento; viram iniciativa de NPC até darem fruto.
-- **Iniciativa reativa:** toda ação pública relevante do PC gera reação de
-  pelo menos uma facção ou NPC no turno ou na sessão seguinte.
-- **Tamanho da iniciativa:** a iniciativa de NPC entra na altitude da cena e
-  não abre arco sozinha; arco é escolha do jogador, e reagir ao que um NPC
+- **Causa, não drama:** ação pública relevante do PC gera reação de
+  facção ou NPC no turno ou na sessão seguinte; sem causa, nada vem atrás.
+- **Tamanho da iniciativa:** entra na altitude da cena e não abre arco
+  sozinha; arco é escolha do jogador, e reagir ao que um NPC
   trouxe não é escolher (teto: 🏠, `social.json#initiative_ceiling`).
 - **Pessoa e vínculo:** `npc_conduct.md`.
 

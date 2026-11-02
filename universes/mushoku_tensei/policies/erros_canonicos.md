@@ -56,7 +56,7 @@
 | M5 | Mundo escala contra o PC / proposta de build contida | Justiça Absoluta; a criação erra para cima | `gm/character_creation.md` |
 | M6 | Poder militar resolve política | sucessão, nobreza e diplomacia seguem desafios reais | `gm/governance.md` |
 | M7 | Contrapartida do patrono vira side quest | trava absoluta | `gm/patron.md` |
-| M8 | Criação em rodadas de negociação | Criação Express: 1 mensagem, 3–4 perguntas | `gm/character_creation.md`; skill `rpg-start-campaign` |
+| M8 | Criação negociada sem proposta | passo a passo; toda pergunta traz a recomendação | `gm/character_creation.md`; skill `rpg-start-campaign` |
 | M9 | Deus Dragão antagonista fixo | raríssimo | `canon` `char_deus_dragao` |
 | M10 | Puxar o build para trás | contrato de sessão zero | `policies/gm_conduct.md` §8 |
 | M11 | Mundo morto | relógio de iniciativa | engine (contador; tick) |

@@ -88,7 +88,7 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
     if origin == "reincarnated_with_patron":
         need = ("id", "name", "domain", "personality", "why_this_soul", "presence", "counterpart", "intervention")
         if not isinstance(patron, dict) or any(not patron.get(k) for k in need):
-            rep.error("PATRON_INCOMPLETE", f"origem com patrono exige config.patron com {', '.join(need)} — desenhado na Criação Express (SM XI-3)", where)
+            rep.error("PATRON_INCOMPLETE", f"origem com patrono exige config.patron com {', '.join(need)} — desenhado na criação, junto com o PC (SM XI-3)", where)
         else:
             if patron["presence"] not in [k for k in dials.get("presence", {}) if k != "binding"]:
                 rep.error("PATRON_DIAL", f"patron.presence inválido: {patron['presence']} (SM XI-3)", where)

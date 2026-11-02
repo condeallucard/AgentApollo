@@ -16,7 +16,7 @@ Python, o mesmo protocolo é executado à mão sobre os mesmos JSON.
 | `combat.md` | combate estruturado |
 | `save_and_resume.md` | `/salvar`, `/sair`, `/continuar`, recuperação |
 | `canon_and_sources.md` | hierarquia de fontes (projeto > obra > RPG), cânone, criar conteúdo |
-| `character_creation.md` | sessão zero e **Criação Express** (SM XI-2) |
+| `character_creation.md` | sessão zero e criação em passos (SM XI-2) |
 | `patron.md` | o Deus Exterior: desenho, presença, bênçãos pedidas (SM XI-3) |
 | `governance.md` | nobreza, casas, mapa político, governo vivo (SM §29–§30-C) |
 | `domain.md` | ficha, estação, ministros, PIB (SM §30) |

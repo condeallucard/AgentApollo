@@ -229,14 +229,16 @@ class ModularizationTest(unittest.TestCase):
             self.assertIn(sec, t, sec)
 
 
-class CreationExpressTest(unittest.TestCase):
-    def test_skill_and_protocol_state_the_express_flow(self):
+class CreationStepsTest(unittest.TestCase):
+    def test_skill_and_protocol_state_the_step_flow(self):
+        """Autor, 2026-11-01 (recado nº 6 do Designer): na sessão zero toda escolha nova vira pergunta com a recomendação do
+        GM, um passo por mensagem; a proposta pronta que erra para cima fica (M5). Reprova na Criação Express (3–4 perguntas)."""
         for rel in (".agents/skills/rpg-start-campaign/SKILL.md", "gm/character_creation.md"):
             t = text_of(REPO / rel)
-            self.assertRegex(t, r"(?i)uma mensagem")
-            self.assertIn("3–4 perguntas", t)
-            self.assertIn("PROIBIDO", t)
-            self.assertRegex(t, r"(?i)erra(ndo)? para cima")
+            self.assertRegex(t, r"(?i)um\s+passo\s+por\s+mensagem")
+            self.assertRegex(t, r"(?i)escolha\s+nova[^.]*pergunta[^.]*recomendação")
+            self.assertRegex(t, r"(?i)erra(ndo)?\s+para\s+cima")
+            self.assertNotIn("3–4 perguntas", t)
         self.assertTrue((REPO / "gm/patron.md").exists())
         self.assertTrue((REPO / ".agents/skills/rpg-patron/SKILL.md").exists())
 

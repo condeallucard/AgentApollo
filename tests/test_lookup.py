@@ -64,6 +64,17 @@ class PointerTest(unittest.TestCase):
         self.assertGreaterEqual(len(entries), 30)
         self.assertTrue(all(e.get("when") and e.get("see") for e in entries))
 
+    def test_form_and_conduct_questions_find_their_rule(self):
+        """Recado nº 6 do Designer: o índice só tinha regra e engine, e cabeçalho, tempo verbal, nomes ou sessão zero caíam
+        em nada ou na magia (0 de 8). A pergunta de forma e de condução acha o ponteiro dela."""
+        for words, want in (("cabeçalho do turno", "policies/narration.md §6"), ("tempo verbal", "policies/narration.md §1"),
+                            ("fala do PC", "policies/narration.md §6"), ("nome de NPC novo", "policies/narration.md §5"),
+                            ("conhecer alguém", "policies/narration.md §5"),
+                            ("sessão zero", ".agents/skills/rpg-start-campaign/SKILL.md"),
+                            ("limite do modelo", "AGENTS.md §13"), ("nêmesis", "policies/gm_conduct.md §3")):
+            top = lookup.search(words, "mushoku_tensei")["index"]
+            self.assertIn(want, top[0]["see"] if top else [], words)
+
 
 class RulesCommandTest(unittest.TestCase):
     def rules(self, *args):

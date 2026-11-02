@@ -422,22 +422,22 @@
       "11. Registro na guilda (opcional)",
       "12. Motivação e arrependimento"
     ],
-    "express_rule": "o GM propõe o build completo em UMA mensagem, erra para cima, máximo 3–4 perguntas reais",
-    "express_flow": [
+    "rule": "um passo por mensagem, cada um com a proposta pronta, errando para cima (autor, 2026-11-01)",
+    "flow": [
       "1. O jogador declara o conceito em 1 mensagem (livre)",
       "2. O GM pesquisa a obra-fonte se houver Herança ou patrono inspirado em figura existente",
-      "3. O GM propõe o BUILD COMPLETO EM UMA MENSAGEM: origem e início; antecedente (perfil e domínios); Herança mapeada; Dádiva Suprema recomendada (+ alternativas em 1 linha); bênçãos; escola; atributos; contornos dos poderes já com a leitura generosa; perfil do patrono esboçado",
+      "3. O GM propõe o BUILD COMPLETO, passo a passo: origem e início; antecedente (perfil e domínios); Herança mapeada; Dádiva Suprema recomendada (+ alternativas em 1 linha); bênçãos; escola; atributos; contornos dos poderes já com a leitura generosa; perfil do patrono esboçado",
       "4. O jogador ajusta por cima; o que não comentar está aceito",
-      "5. Máximo 3–4 perguntas de decisão real em toda a criação; o resto o GM decide com a leitura mais generosa e documenta na ficha"
+      "5. Escolha nova vira pergunta com a recomendação do GM; ele decide sozinho só a ficha que sai das decisões"
     ],
-    "forbidden": "formato pergunta-a-pergunta; proposta contida esperando reclamação (SM XI-2, M5, M8)",
+    "forbidden": "pergunta sem recomendação; GM decidir o novo sozinho; proposta contida (M5, M8)",
     "golden_rule": "na proposta, o GM erra para CIMA"
   },
   "patron": {
     "source": "SM XI-3, XI-1, §4-B item 4",
     "what": "O Deus Exterior: entidade de fora do cosmos que reencarna o PC e concede as bênçãos iniciais, se o jogador escolher ter patrono (dial de origem). O PC é o único portal dele para dentro do mundo.",
     "design": {
-      "when": "na Criação Express, JUNTO com o personagem, na mesma mensagem de proposta — nunca depois, nunca como módulo separado",
+      "when": "na criação, JUNTO com a alma e o poder do personagem, no mesmo passo — nunca depois, nunca como módulo separado",
       "who": "o JOGADOR propõe (descrição solta, inspiração em obra/mitologia, conceito abstrato); o GM incorpora ajustando só a consistência de mundo",
       "fields": [
         "name",
@@ -518,7 +518,7 @@
   },
   "existing_character_paths": {
     "source": "SM XI-5-A",
-    "rule": "personagem de obra real: o GM pesquisa a obra-fonte, PERGUNTA qual caminho (a única pergunta obrigatória), propõe o build em 1 mensagem e explica a equivalência mecânica",
+    "rule": "personagem de obra real: o GM pesquisa a obra-fonte, PERGUNTA primeiro qual caminho, propõe o build passo a passo e explica a equivalência mecânica",
     "paths": {
       "1_heranca_de_alma": "Reencarnado cuja alma era esse personagem (XI-5): PODER + jornada de reaprender",
       "2_recriacao_nativa": "nasce no Mundo de Seis Faces com a ESSÊNCIA dele (personalidade, filosofia, estilo) reconstruída com raça, treino e sistema daqui",

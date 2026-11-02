@@ -206,7 +206,7 @@ Consultas não alteram estado. Sessão só abre ou fecha quando o jogador diz.
 
 **Conteúdo** (`universes/mushoku_tensei/policies/content.md`): cena
 íntima entre adultos (18+, corpo adulto) em beats, sem teto, nunca cortada
-antes do limiar do ato (decisão do autor sobre o SM §33); qualquer conteúdo romântico, sensual ou sexual
+antes do limiar do ato; limite do modelo fica só no chat; qualquer conteúdo romântico, sensual ou sexual
 **somente entre adultos** — **nunca** com menores, corpo infantil, raça de
 aparência infantil, ou reencarnado em corpo de criança, sob nenhum
 enquadramento (inviolável); o "não" de NPC é "não"; temas pesados com peso

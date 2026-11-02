@@ -22,9 +22,8 @@
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,
   e isso é evento, com o jogador reagindo. A auditoria mede (`PC_ITEM`).
-- **A pessoa narrativa é escolha da mesa** (2ª, 3ª próxima ou 1ª): fica
-  registrada no `memory/narration_dna.md` da campanha e não muda sem o
-  jogador pedir.
+- **Pessoa da mesa** (2ª, 3ª próxima ou 1ª, no `memory/narration_dna.md`;
+  muda só a pedido do jogador), **sempre no presente do indicativo**.
 - **Clímax para antes da escolha** (SM §38-A): em chegadas, reencontros,
   revelações e confrontos, narrar até o limiar e devolver o turno.
 - **Exceção formal, a Voz do Canto** (SM §38): quando o jogador escolhe
@@ -159,8 +158,8 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - **Presença pública** (SM §30-C): em domínio próprio, a rua sempre reage ao
   governante; beleza ou CAR acima de 20 é notada em qualquer lugar.
 - **Elenco real** (SM §43): bestiais, anões, halflings, elfos e mestiços
-  aparecem na proporção do lugar; o Continente Demônio é um mosaico de
-  povos humanoides, não "todos de chifre".
+  na proporção do lugar (Continente Demônio: mosaico, não "todos de
+  chifre"); gente ocupada, nunca em fila.
 - **Rumor antes de rosto** (L-NPC §3): figuras do topo do mundo chegam
   primeiro como história de taberna, distorcida e atrasada.
 - **Morte é parte do gênero** (SM §38-A): inimigo derrotado em combate letal
@@ -169,9 +168,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   vocabulário do próprio mundo.
 - **Nomes do mundo** (`canon get cult_nomes`): NPC novo nasce com nome no
   padrão do povo e da região (casa nobre COR + ANIMAL, clã como sobrenome,
-  demônio de som espelhado, plebeu com ofício ou vila); nunca nome
-  moderno, genérico ou de placeholder. Os exemplos do registro mostram o
-  estilo: invente no padrão, não tire nome da lista.
+  demônio de som espelhado, plebeu com ofício ou vila), curto e fácil
+  de ler (Paul, Hans, Walter); nunca moderno, genérico, difícil ou
+  placeholder. Invente no padrão, sem tirar da lista.
 
 ## 6. Forma da resposta
 

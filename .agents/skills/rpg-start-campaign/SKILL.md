@@ -14,19 +14,19 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
    Sem Python: copie `campaigns/_template/` para `campaigns/<id>/` e ajuste
    `campaign.json` (`id`, `title`, `player_character`, `config` do preset).
 
-2. **Criação Express (SM XI-2) — o formato pergunta-a-pergunta é PROIBIDO.**
-   - O jogador declara o conceito em 1 mensagem. Se ainda não declarou,
-     peça-o numa ÚNICA mensagem que lista o que ele pode dizer (origem,
-     ponto de partida, poder, deslocamento, patrono, herança, exposição a
-     temas pesados).
+2. **Criação passo a passo, com proposta** (autor, 2026-11-01; SM XI-2).
+   - O jogador declara o conceito em uma mensagem; se não declarou, peça-o
+     listando o que ele pode dizer (origem, partida, poder, deslocamento,
+     patrono, herança, temas pesados).
    - Pesquise a obra-fonte se houver Herança, personagem existente ou
      patrono inspirado em figura existente.
-   - **Proponha o build completo em UMA mensagem**, errando para CIMA (o que
-     vai nela: `gm/character_creation.md` §2, item 3, inclusive o perfil do
-     patrono e a descrição física concreta).
-   - O jogador ajusta por cima; o que não comentar está aceito.
-   - **No máximo 3–4 perguntas** de decisão real em toda a criação; o resto
-     você decide com a leitura mais generosa e documenta.
+   - **Um passo por mensagem**, cada um com a proposta pronta, errando para
+     CIMA: conceito → alma, poder e patrono → berço e ficha → elenco →
+     mundo e abertura (`gm/character_creation.md` §2).
+   - O que o jogador disse e o cânone direto entram sem pergunta. **Toda
+     escolha nova** (lore, mecânica, limite, elenco, lugar) vira pergunta,
+     com a sua recomendação primeiro; você decide sozinho só a ficha que
+     sai das decisões.
    Detalhes: `gm/character_creation.md`. Limites de conteúdo fixos:
    `policies/content.md`.
 

@@ -1,12 +1,11 @@
-# Sessão zero e criação de personagem — Criação Express
+# Sessão zero e criação de personagem — passo a passo
 
 > Fonte: SM §5, §5-A, §6, §7, §8, XI-1, XI-2, XI-4, XI-5, XI-5-A
 > (números e listas em `universes/mushoku_tensei/rules/origins.json`).
-> Mundo Pleno usa **Criação Express**: o formato pergunta-a-pergunta é
-> **PROIBIDO** (SM XI-2, M8), salvo pedido do jogador: então blocos de 2–3
-> decisões, cada um com a proposta pronta e para cima. O GM propõe o build
-> completo em UMA mensagem, **erra para cima** e faz no máximo **3–4
-> perguntas** de decisão real em toda a criação (SM XI-2, M5).
+> A criação anda **um passo por mensagem** (autor, 2026-11-01, sobre o
+> SM XI-2), cada passo com a proposta pronta, que **erra para cima** (M5).
+> Toda escolha nova vira pergunta com a recomendação do GM primeiro;
+> pergunta solta, sem proposta, é o erro M8.
 
 ## 1. Campanha
 
@@ -30,7 +29,7 @@ sempre em profundidade total. Só o **personagem** tem diais.
    GM pesquisa a obra-fonte ANTES de propor (habilidades, custos, limites,
    estágios, filosofia, voz). Sem acesso à web, use o que o jogador disser
    e marque o que é suposição.
-3. **O GM propõe O BUILD COMPLETO EM UMA MENSAGEM:**
+3. **O GM propõe O BUILD COMPLETO, passo a passo:**
    - origem e início (nascimento · adolescência · vida adulta);
    - **antecedente** da vida anterior, se Reencarnado (SM §5-A item 7):
      profissão/treino, perfil **especialista** ou **generalista**, domínios
@@ -64,9 +63,9 @@ sempre em profundidade total. Só o **personagem** tem diais.
    - **descrição física concreta** do PC (SM §6: obrigatória);
    - motivação e arrependimento (o que quer; o que se recusa a repetir).
 4. **O jogador ajusta por cima.** O que não comentar está aceito.
-5. Qualquer coisa além das 3–4 perguntas o GM **decide** com a leitura mais
-   generosa e documenta na ficha — ajustável depois sem cerimônia.
-   O que o GM decide sozinho é **ficha** (números, contornos, retrato).
+5. O GM decide sozinho só a **ficha** que sai das decisões (números pelas
+   fórmulas, contornos, retrato no molde dito). Lore, mecânica, limite,
+   elenco e lugar novos são perguntas, com a recomendação dele.
    **Passado com fato referenciável** — missões já feitas, quem sabe de um
    segredo, dívidas, inimigos — só entra na criação se o jogador
    declarou ou viu na proposta; senão vira gancho em aberto.
@@ -74,10 +73,10 @@ sempre em profundidade total. Só o **personagem** tem diais.
 **Regra de ouro:** na proposta, o GM erra para CIMA. Propor contido e
 esperar o jogador reclamar é o anti-padrão que este fluxo existe para matar.
 
-**Personagem de obra real** (SM XI-5-A): a única pergunta obrigatória é o
+**Personagem de obra real** (SM XI-5-A): a primeira pergunta é o
 caminho — 1) Herança de alma, 2) Recriação nativa (a essência, nascida
-aqui), 3) Híbrido (nativo + bênção que emula um traço). Depois, proposta em
-1 mensagem explicando a equivalência mecânica. No caminho 1 a alma **é** a
+aqui), 3) Híbrido (nativo + bênção que emula um traço). Depois, a
+proposta explica a equivalência mecânica. No caminho 1 a alma **é** a
 do personagem, com outro nome e outro corpo: o antecedente é a vida dele
 (`previous_life` e domínios), e `config.background.soul = {name, work,
 voice, kind: "alma"}` põe a voz dele em todo turno (régua 🎭;

@@ -12,7 +12,7 @@ se o jogador escolher ter patrono. Precisa de um **campeão** porque o PC é
 o único portal dele para dentro. Não conhece o Deus Dragão. Sem patrono, o
 poder vem só da origem e do treino.
 
-## Desenho (na Criação Express, junto com o PC)
+## Desenho (na criação, junto com o PC)
 
 O **jogador** cria o patrono como quiser (descrição solta, inspiração em
 obra ou mitologia, conceito abstrato); o GM incorpora à proposta de build

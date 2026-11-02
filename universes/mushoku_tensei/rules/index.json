@@ -45,6 +45,12 @@
     {"when": "atributo, modificador, PV máximo, valores derivados, crescimento", "see": ["rules/attributes.json#derived", "rules/attributes.json#modifier", "rules/attributes.json#growth"]},
     {"when": "raça, idade adulta, aparência, povo", "see": ["rules/races.json#races", "rules/races.json#content_rule"]},
     {"when": "retcon, errata, desfazer, corrigir algo já aplicado, retirar conhecimento", "see": ["gm/save_and_resume.md \"Recuperação\"", "docs/state_format.md \"Operações\""]},
-    {"when": "cânone, fato do mundo do projeto, obra original, criar conteúdo novo", "see": ["gm/canon_and_sources.md", "gm/canon_and_sources.md \"Criar conteúdo em jogo\""]}
+    {"when": "cânone, fato do mundo do projeto, obra original, criar conteúdo novo", "see": ["gm/canon_and_sources.md", "gm/canon_and_sources.md \"Criar conteúdo em jogo\""]},
+    {"when": "cabeçalho do turno, onde e quando, forma e tamanho da resposta, fala do PC em discurso direto, o PC fala em cena", "see": ["policies/narration.md §6", "policies/narration.md §1"]},
+    {"when": "pessoa narrativa, tempo verbal, presente ou pretérito, 2ª ou 3ª pessoa, estilo da mesa", "see": ["policies/narration.md §1"]},
+    {"when": "quem está em cena, elenco, raças do lugar, conhecer alguém, gente nova na taverna, retrato na primeira aparição, nome de NPC novo", "see": ["policies/narration.md §5", "rules/races.json#cast_rule", "policies/npc_conduct.md §1"]},
+    {"when": "sessão zero, campanha nova, criar personagem, build, perguntas da criação, o que o GM decide sozinho", "see": [".agents/skills/rpg-start-campaign/SKILL.md", "gm/character_creation.md §2", "rules/origins.json#character_creation_steps"]},
+    {"when": "limite do modelo que narra, o modelo recusa, mundo cruel, vilão, achatamento moral", "see": ["AGENTS.md §13", "policies/content.md §3"]},
+    {"when": "por que algo acontece ao PC, nêmesis, ameaça, drama, causa, PC parado, fio do mundo, mundo vivo", "see": ["policies/gm_conduct.md §3", "policies/gm_conduct.md §4"]}
   ]
 }

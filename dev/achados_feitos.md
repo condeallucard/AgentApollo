@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-01 · Designer, recado nº 6 (`design/recado-dev-6.md`, liberado pelo autor) · **leva 54**. As 21 trocas do
+  §C entraram como estavam: presente do indicativo, gente ocupada e nomes simples no `narration.md`; o limite do
+  modelo só no chat (AGENTS §13); causa antes de drama (`gm_conduct.md` §3); a sessão zero passo a passo, com
+  pergunta e recomendação para toda escolha nova, no lugar da Criação Express. Saldo de −252 bytes. As 6 linhas
+  do §D entraram no `rules/index.json`. Testes `test_fidelity.CreationStepsTest` e
+  `test_lookup.test_form_and_conduct_questions_find_their_rule`: 8 de 8 perguntas acham a regra (antes, 0 de 8).
+  Os dois reprovavam no texto antigo. Cosmético: a mensagem do `PATRON_INCOMPLETE`, e as chaves
+  `express_rule`/`express_flow` viraram `rule`/`flow`. Simulação de um passo em
+  `dev/playtest/sessao_zero_passo1.md`, com três buracos para o Designer.
+
 - 2026-11-01 · dante_silbern T000008–T000010 (Codex) · **[Design] respondido pelo Designer, sem código.** O GM
   marcou `incerto` por falta de dado (distância da taverna a Ars, horário da guilda) e o NÃO barrou a ida à guilda;
   retcon autorizado no T000010. A regra já existe (`gm/oracle.md` §1, "Comum não vai ao dado";
