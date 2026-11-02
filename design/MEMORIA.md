@@ -76,6 +76,15 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+000. **Recado nº 9** (`design/recado-dev-9.md`, 02/11, liberado pelo autor e enviado ao DEV): os
+   [Design] T000031–32 e T000037 da dante. Medido: o pedido A nasceu em 7 oráculos e 4 turnos (6 dos
+   13 oráculos da campanha), 12 de 15 opções pediam o campo seguinte; a personalidade estava certa
+   na ficha (1 turno de 4 fora, e ali os NPCs anunciavam o menu). CD 21 = acima do teto mortal
+   (`scale_bands`), o GM usou o rank da quest. Três textos (`guild.json#quest_card`, menu −26 B,
+   `oracle.md` §2 −11 B) e três recusas (`QUEST_NO_BRIEFING`, `ORACLE_IS_PRICE` 2/2 sem falso
+   positivo em 108, `DC_WORLD_ABOVE_MORTAL`). Ao retomar: conferir o diff da leva, tirar os dois
+   [Design] do `dev/achados.md` para o `achados_feitos.md` e conferir o OOC na mesa.
+   Fichas da dante conferidas em 02/11: recados nº 7 e nº 8 aplicados, `validate` sem erro.
 00. **Recado nº 8** (`design/recado-dev-8.md`, 02/11): aplicado na leva 56 (`71456aa`) e
    conferido: `origins.json#existing_character_paths.canon_in_sheet`, com as três travas; a remissão
    vai em `abilities.traits[].canon` (o DEV mudou do `source`, que guarda a procedência no mundo;
