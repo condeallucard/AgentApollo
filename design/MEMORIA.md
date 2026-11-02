@@ -88,8 +88,8 @@
    bytes; a A6 tira a "Criação Express" de todo lugar) e 6 linhas do índice (8 de 8 na
    cópia). Aplicado na leva 54 (`339bb55`) e conferido: 21 de 21 trocas, 8 de 8 ponteiros no
    projeto real. A parte B (§F: os 3 buracos da simulação, 3 trocas, −72 B, e o
-   `cosmologia.json`) enviada ao DEV em 01/11 com o OK do autor; conferir
-   quando ele aplicar.
+   `cosmologia.json`) aplicada (`73e2cc0`) e conferida. A parte C (§G, o ponto de partida no passo 1, saldo
+   0) espera o OK do autor.
 3. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
 4. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):

@@ -424,7 +424,8 @@ PERGUNTA primeiro qual caminho, propõe o build passo a passo e explica
 1. ~~O autor decide A5 e A6~~ (01/11: as duas valem para toda mesa).
 2. ~~O Designer escreve o texto pronto e as linhas do índice~~ (01/11, §C e §D).
 3. ~~O autor dá o OK e o DEV aplica~~ (01/11, leva 54, `339bb55`).
-4. A parte B (§F) foi enviada ao DEV em 01/11, com o OK do autor.
+4. ~~A parte B (§F)~~ aplicada (01/11, `73e2cc0`) e conferida.
+5. A parte C (§G) espera o OK do autor.
 
 ## F. Parte B: depois da leva 54 (`339bb55`)
 
@@ -505,3 +506,23 @@ novo:
 recomendação é trocar por "na criação", com `canon lint` e `canon index`, para nenhum texto
 mandar o fluxo antigo. O teste da leva 54 (`CreationStepsTest`) pode exigir a ordem no
 `rule` (reprova no JSON de hoje).
+
+## G. Parte C: o ponto de partida (achado do DEV na parte B)
+
+Erro do Designer: a U2 e a U3 trocaram a lista do convite por ponteiros, e os ponteiros não
+cobrem o ponto de partida (nascimento, adolescência ou vida adulta). A origem, o patrono e a
+herança estão no `mundo_pleno_dials` e no passo 2; a partida, não. Ela segue no item 3 e no
+`steps` nº 2, mas o convite não a cita mais, e no Dante ela foi parte do conceito (18 anos).
+
+### V1 · `universes/mushoku_tensei/rules/origins.json` · saldo +0 bytes
+
+atual:
+```
+"rule": "um passo por mensagem, com a proposta pronta, errando para cima (autor, 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, temas de content.md §2);
+```
+novo:
+```
+"rule": "um passo por mensagem, proposta pronta que erra para cima (autor 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, partida, temas: content.md §2);
+```
+
+O trecho "1 conceito (origins.json#mundo_pleno_dials" que o `CreationStepsTest` exige não muda.
