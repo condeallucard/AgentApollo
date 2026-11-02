@@ -14,6 +14,8 @@
 
 ## Abertos
 
+- 2026-11-02 · `dante_silbern`, T000031–T000032 · **[Design] Personalidade e escala diluídas em conversa burocrática.** O GM converteu Gerard (arrogante, deseja luta, Coração do Rei das Almas, Milagre) em avaliador cauteloso e fez a identificação de um alvo A ocupar menus sucessivos. O jogador reforça a imortalidade de Gerard e os ranks Rei dos companheiros e Imperial de Dante. Recomendação: separar a informação profissional de Albrecht da avaliação de perigo do grupo; Gerard procura o embate e Pernida aprende por curiosidade, sem prudência genérica. Consultar escala do engine antes de insinuar ameaça e entregar numa cena os detalhes do contrato solicitados, sem portas sucessivas para a mesma resposta. Não reescrever eventos já aplicados. Ponteiros: fichas dos três, `policies/npc_conduct.md`, `gm/dice.md`, `memory/narration_dna.md` da campanha.
+
 > **Piloto j3, parcial (T01–T07 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. Pelo `programa.md` §9, **nada se
 > corrige durante o episódio**: o relatório final consolida a lista e o autor escolhe a ordem.
@@ -35,3 +37,9 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
+
+- 2026-11-02 · Dev, fechamento da leva 55 · **[DEV] `test_dice_integrity.py` instável na suíte paralela.** Falhou uma
+  vez em `python3 tests/paralelo.py` (660 testes), mas passou sozinho e na rodada seguinte. A saída do erro não foi
+  guardada. Suspeito: o `tools/roll` roda por `subprocess` com `timeout=20` e a carga da suíte paralela pode estourar
+  esse tempo. Próximo passo: guardar a saída quando falhar de novo. Suspeitos: `tests/test_dice_integrity.py` (linhas
+  167–174), `tests/paralelo.py`.
