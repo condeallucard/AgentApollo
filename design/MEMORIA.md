@@ -76,7 +76,12 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-000. **Recado nº 9** (`design/recado-dev-9.md`, 02/11, liberado pelo autor e enviado ao DEV): os
+000. **Recado nº 9** aplicado na leva 57 (`5c0150c`) e conferido: textos fiéis (oráculo −9 B, não −11),
+   os 3 testes novos passam, a simulação recusa o `mundo:A` e o "anel de 200 cobres", `validate` da dante
+   sem erro. Os dois [Design] saíram para o `achados_feitos.md` (`035985e`). Ao retomar: conferir na
+   dante_silbern se o OOC da leva 57 chegou (próximo pedido de guilda nasce com `briefing`). Depois, o item 3
+   e a fila. Registro do recado:
+   (`design/recado-dev-9.md`, 02/11, liberado pelo autor e enviado ao DEV): os
    [Design] T000031–32 e T000037 da dante. Medido: o pedido A nasceu em 7 oráculos e 4 turnos (6 dos
    13 oráculos da campanha), 12 de 15 opções pediam o campo seguinte; a personalidade estava certa
    na ficha (1 turno de 4 fora, e ali os NPCs anunciavam o menu). CD 21 = acima do teto mortal
