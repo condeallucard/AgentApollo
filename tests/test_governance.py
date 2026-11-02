@@ -125,6 +125,10 @@ class SeasonCloseTest(GovernanceCase):
         self.found(tesouro_copper=-50000, divida=[{"id": "d1", "credor": "Banco do Vale", "principal_copper": 100000, "juros_estacao": 0.05}])
         plan = dom_mod.season_plan(self.reopen(), "dom_vale")
         self.assertEqual(plan["record"]["juros"], 5000)
+        # piloto j3, T000011: o relatório dava a sobra sem os juros (149 Ouros) e o fechamento cobraria 89
+        report = dom_mod.domain_report(self.reopen(), "dom_vale")["estacao"]
+        self.assertEqual(report["saldo_copper"], plan["record"]["saldo"])
+        self.assertEqual(report["juros_copper"], 5000)
 
 
 class DomainSheetTest(GovernanceCase):

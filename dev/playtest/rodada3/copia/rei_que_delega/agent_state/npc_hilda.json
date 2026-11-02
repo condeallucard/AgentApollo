@@ -15,11 +15,13 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000009",
-    "decision": "conta cinco mortos em serviço desde a coroação e mostra ao rei que o vigésimo é demais e que a parte do tesouro come a sobra da estação",
+    "turn": "T000014",
+    "decision": "anota o dízimo no livro do tesouro, sem comentar",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "gratidão que vira zelo: leal, mas briga por cada moeda",
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000014",
+  "wants_checked": 162000,
+  "static_decisions": 3
 }

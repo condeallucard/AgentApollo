@@ -14,11 +14,11 @@
 
 ## Abertos
 
-> **Piloto j3, parcial (T01–T07 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
-> evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. Pelo `programa.md` §9, **nada se
-> corrige durante o episódio**: o relatório final consolida a lista e o autor escolhe a ordem.
+> **Piloto j3, parcial (T01–T12 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
+> evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
+> autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 
-- 2026-10-11 · piloto j3 (cópia `rei_que_delega`, T02, T06, T07; g1 no T05) · **Instituição sem motor.**
+- 2026-10-11 · piloto j3 (cópia `rei_que_delega`, T02, T06, T07, T08; g1 no T05, T09) · **Instituição sem motor.**
   O rei criou um arquivo escrito da Inteligência (data, fonte, confiança 1–5), um Livro das Petições (caso
   igual, decisão igual), uma Caixa da Guarda (pensão por contribuição) e a medida única do reino. Tudo
   virou regra de mesa em texto: não guarda conhecimento, não mexe em legitimidade nem em sentimento, não
@@ -26,12 +26,12 @@
   na ficha do domínio que o `domain --season` não processa. Esperado: um motor de Organização/Instituição
   (handoff §4: as 5 qualidades do REIGN, só pelo bench). Suspeitos: `world/table_rules.json`,
   `rules/domain.json`, `engine/knowledge.py` (holders), `engine domain --season`.
-- 2026-10-11 · piloto j3 (T03, T04; g1 no T06) · **Economia do domínio sem granularidade.** A renda
+- 2026-10-11 · piloto j3 (T03, T04; g1 no T06, T10) · **Economia do domínio sem granularidade.** A renda
   tem fontes só em texto: para responder à petição do pedágio, o GM inventou a divisão (900 Ouros =
   300/400/200); não há regra para o efeito de uma política de pedágio ou comércio (frete, receita,
   prosperidade); o soldo de guarda não está nas tabelas. Suspeitos: `world/domains/*#fontes`,
   `rules/domain.json#gdp`, `rules/economy.json#income_sources`.
-- 2026-10-11 · piloto j3 (montagem, T03) · **Legitimidade e sentimento sem régua.** A legitimidade não
+- 2026-10-11 · piloto j3 (montagem, T03, T10; g1 no T09) · **Legitimidade e sentimento sem régua.** A legitimidade não
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.

@@ -229,6 +229,132 @@
         "day": 162000,
         "turn": "T000009"
       }
+    },
+    {
+      "belief": "O rei corrige a Caixa da Guarda no Livro: 1/50 do soldo dos homens (e da leva quando recebe), o tesouro só garante, dois guardas eleitos guardam as chaves e a Fazenda conta por estação na frente deles; Hilda confere 32 Ouros e meio por estação e avisa que a garantia não tem teto; Kurt marca a eleição das chaves para a noite no quartel",
+      "about": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt",
+        "npc_marthe"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0088",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "O rei decreta no Livro a lei do custo da guerra (TR0007: a Fazenda lê no conselho o custo em viúvas e aleijados antes de qualquer campanha, para o Marechal e para o rei; atacado, defende e conta em três dias); Kurt aceita em público e pede a conta de esperar Markien; Pax sai de trás do trono e pergunta por que a guerra tem conta",
+      "about": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt",
+        "npc_pax",
+        "npc_adelheid"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0103",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "O rei explica ao filho, na frente do salão, por que a guerra tem conta (o parafuso a mais) e combina com Kurt as duas contas no conselho da tarde",
+      "about": [
+        "pc_benedikt",
+        "npc_pax",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0105",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "O cônego Theodric faz em público a oferta da Igreja de Milis: templo, escola de cinco anos, orfanato e hospital sem custo ao tesouro, em troca do dízimo pelas mãos da Igreja, do príncipe educado na fé e da unção do rei; aponta a cadeira vazia dos Blackboar",
+      "about": [
+        "npc_theodric",
+        "pc_benedikt"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0114",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "O rei responde em público à oferta de Milis (escola, hospital e orfanato aceitos; dízimo recolhido pela Igreja, mas gasto em Thalmark com conta pública anual; o príncipe na escola com o povo; a unção depois da primeira febre curada e da primeira turma lendo; vale depois da carta); Theodric aceita a unção e o banco, e deixa o dízimo para a carta; Adelheid cala",
+      "about": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0122",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "No corredor do tear, a sós, o rei admite a Adelheid que decidiu Pax sem perguntar; ela aprova o banco da escola, diz que pesaram a Igreja e ele sozinho, e pede para conhecer o padre antes da sala, ver a sala e ser olhada antes da próxima decisão sobre o filho",
+      "about": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0129",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000015"
+      }
     }
   ]
 }

@@ -174,6 +174,146 @@
         }
       ],
       "delivered": []
+    },
+    {
+      "id": "R0006",
+      "about_event": null,
+      "about": [
+        "pc_benedikt"
+      ],
+      "statement": "a caixa da guarda é dos guardas: eles mesmos escolhem quem guarda as chaves, e o tesouro do rei paga se a caixa faltar",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0007",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "npc_hilda"
+      ],
+      "statement": "o rei de Thalmark pendurou a própria guerra na porta do tesouro: nenhuma campanha sai sem a Fazenda ler em voz alta quantas viúvas ela custa",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0008",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "fac_igreja_milis"
+      ],
+      "statement": "a Igreja de Milis quer ungir o rei de Thalmark: oferece templo, escola e hospital, e pede o dízimo e o príncipe",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0009",
+      "about_event": null,
+      "about": [
+        "pc_benedikt",
+        "npc_pax",
+        "fac_igreja_milis"
+      ],
+      "statement": "o rei de Thalmark só se deixa ungir depois que o hospital da Igreja curar a primeira febre, e o príncipe vai estudar no mesmo banco que o filho do moleiro",
+      "accurate": true,
+      "origin": "loc_brennvald",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_brennvald",
+          "day": 162001
+        },
+        {
+          "to": "loc_thalmark",
+          "day": 162090
+        },
+        {
+          "to": "loc_zona_conflito",
+          "day": 162030
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162030
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162365
+        }
+      ],
+      "delivered": []
     }
   ]
 }

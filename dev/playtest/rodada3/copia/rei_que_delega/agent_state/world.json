@@ -1,6 +1,6 @@
 {
   "last_tick": null,
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 3,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -25,6 +25,40 @@
         "location": "loc_paco_brennvald",
         "importance": 5
       }
+    },
+    {
+      "id": "SCH0003",
+      "day": 162000,
+      "at": "tarde",
+      "agenda": true,
+      "status": "pending",
+      "description": "conselho da tarde no paço: Hilda lê as duas contas (o custo da guerra com Markien e o de esperar), pela TR0007 e pelo combinado com Kurt",
+      "event": {
+        "type": "social",
+        "summary": "Conselho da tarde: as duas contas de Hilda",
+        "location": "loc_paco_brennvald",
+        "importance": 5
+      }
+    },
+    {
+      "id": "SCH0004",
+      "day": 162001,
+      "at": "manhã",
+      "agenda": true,
+      "status": "pending",
+      "description": "audiência: ferro do ferreiro, moenda da ponte caída e pasto das duas aldeias do Vau, os primeiros do Livro (os peticionários dormem no paço por conta do rei)",
+      "event": {
+        "type": "social",
+        "summary": "Ferro, moenda e pasto: os primeiros do Livro na manhã seguinte",
+        "location": "loc_paco_brennvald",
+        "importance": 4
+      }
     }
-  ]
+  ],
+  "turns_since_offstage_event": 5,
+  "turns_since_theme": {
+    "slavery": 5,
+    "violence": 2,
+    "tragedy": 2
+  }
 }

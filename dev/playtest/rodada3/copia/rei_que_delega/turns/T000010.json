@@ -1,0 +1,217 @@
+{
+  "turn": "T000010",
+  "session": "S0001",
+  "base_revision": 9,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 544
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.config",
+    "actor": null,
+    "targets": [],
+    "summary": "migração da cópia para o engine de 2026-11-02"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "ajuste de dados sem efeito na ficção",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_reino].scale",
+      "value": "reino",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_markien].scale",
+      "value": "reino",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_shirone].scale",
+      "value": "reino",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_valdren].scale",
+      "value": "reino",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_rei_dragao].scale",
+      "value": "reino",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_igreja_milis].scale",
+      "value": "mundo",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casas_antigas].scale",
+      "value": "regiao",
+      "reason": "migração: scale da lista de rules/domain.json#political_discipline.scales (o setup de 2026-10-11 gravou texto livre)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.topics",
+      "value": [
+        "a dívida de 3.000 Ouros com Shirone e os juros de 2% por estação",
+        "o que sobra no tesouro no fim da primavera",
+        "gasto que não tem conta escrita"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_kurt.json",
+      "path": "profile.topics",
+      "value": [
+        "Markien se armando do outro lado da fronteira",
+        "o soldo e o resmungo dos homens",
+        "os cinco mortos desde a coroação"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_marthe.json",
+      "path": "profile.topics",
+      "value": [
+        "os dois filhos e quem cuida deles enquanto ela lava roupa",
+        "o marido morto no inverno, no Vau"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_adelheid.json",
+      "path": "profile.topics",
+      "value": [
+        "as medidas que enganam o povo do vale na moenda",
+        "Pax e o medo que ela não quer que ele tenha",
+        "a corte das casas antigas, que ela despreza"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pax.json",
+      "path": "profile.topics",
+      "value": [
+        "a Muralha que o pai ergueu",
+        "como as coisas funcionam por dentro (o parafuso, o ábaco da Hilda)"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_theodric.json",
+      "path": "profile.topics",
+      "value": [
+        "a unção do rei pela Igreja de Milis",
+        "templos, dízimo e a educação do príncipe na fé"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ulrich.json",
+      "path": "profile.topics",
+      "value": [
+        "o pedágio que o barco do Vau paga a mais que o de Shirone",
+        "o frete do rio e os barqueiros"
+      ],
+      "reason": "migração: profile.topics (NPC_NO_TOPICS), tirados do que o NPC já mostrou no T01–T07"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_kurt.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "espada_kurt",
+        "name": "espada longa de marechal",
+        "weapon": "espada"
+      },
+      "reason": "migração: o marechal de espada avançado anda armado no paço (NPC_UNARMED)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 10,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 544,
+    "label": "K450 Primavera 1, 09:04"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:25:49+00:00",
+  "seal": "f42a737c6cbae4825bc77314012a3a173166615c2a7f45e0883ac8bec50cd282"
+}

@@ -21,7 +21,12 @@
     "earth_background": null,
     "wants": "que o filho cresça sem medo",
     "wound": "viu a vila queimar uma vez e não quer ver de novo",
-    "unique": "tece enquanto ouve e para de tecer quando discorda"
+    "unique": "tece enquanto ouve e para de tecer quando discorda",
+    "topics": [
+      "as medidas que enganam o povo do vale na moenda",
+      "Pax e o medo que ela não quer que ele tenha",
+      "a corte das casas antigas, que ela despreza"
+    ]
   },
   "stats": {
     "attributes": {

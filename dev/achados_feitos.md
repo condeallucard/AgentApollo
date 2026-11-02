@@ -4,6 +4,7 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · piloto j3, T08 (auditoria do Dev) · **[DEV] O relatório do domínio e o fechamento da estação davam saldos diferentes** · **leva 62**. O `domain` somava só a `despesa_estacao` (149 Ouros de sobra na cópia); o `domain --season` cobra também juros, tributo, projetos e mesadas (89, o número que a ministra leu ao rei). Agora os dois usam `domain.season_charges`, e o relatório mostra a conta aberta ("declarada … + juros …"). Teste `test_debt_interest_enters_the_season` (reprova no código antigo). Junto, o `fill()` do driver de playtest deixava de pôr menu fictício em turno com `menu=None` explícito (o recap servia "1. a, 2. b").
 - 2026-11-02 · `dante_silbern`, T000046 · **[Design] Troca de chat e checkpoint sem iniciativa; venda consensual parada**
   → recado nº 11 do Designer (`design/recado-dev-11.md`, liberado pelo autor) · **leva 61** (`14fe456`). Medido: 23 e 20
   turnos por chat sem cursor nem commit; o `save_and_resume.md` proibia oferecer salvar, e o `⏳` de sessão (teto 50) não

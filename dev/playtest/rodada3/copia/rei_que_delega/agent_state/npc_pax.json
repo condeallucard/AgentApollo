@@ -9,13 +9,21 @@
     }
   ],
   "plan": null,
-  "intentions": [],
+  "intentions": [
+    "saber por que a guerra tem conta"
+  ],
   "mood": "curioso",
   "next_initiative": {
     "day": 162006
   },
-  "last_decision": null,
+  "last_decision": {
+    "turn": "T000013",
+    "decision": "guarda o parafuso e volta para perto da mãe, contando nos dedos",
+    "uses_knowledge": []
+  },
   "reflections": [],
   "trajectory": "admira o pai e quase não o vê",
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000015",
+  "wants_checked": 162000,
+  "static_decisions": 1
 }

@@ -1,0 +1,231 @@
+{
+  "turn": "T000014",
+  "session": "S0001",
+  "base_revision": 13,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 579
+  },
+  "player_input": "Escolho a **6**.\n\nBenedikt não olha para a cadeira vazia. Olha para o cônego, e responde em público, porque foi em público que a pergunta foi feita.\n\n— O senhor disse que um rei coroado pela espada é rei até a próxima espada. Tem razão. Por isso eu passei a manhã escrevendo um livro. — Ele aponta com o queixo para o arauto. — Para o Livro, palavra por palavra, a oferta de Milis e a resposta do rei. A carta a Hilda abre hoje à tarde, no conselho, e o que estiver escrito nela e não tiver sido dito aqui a gente conversa lá.\n\nEle se apoia no braço do trono.\n\n— Templo, escola, orfanato e hospital: Thalmark aceita, e agradece. Agora, as três coisas.\n\n— O dízimo. A Igreja recolhe com as próprias mãos, como pede. Mas o dízimo que sai de Thalmark fica em Thalmark: paga a escola, o hospital e o orfanato daqui. E uma vez por ano um padre lê na praça de Brennvald quanto entrou e para onde foi, como a Hilda vai fazer com a caixa dos guardas. Quem dá tem o direito de ouvir a conta.\n\n— O meu filho. — A mão de Adelheid continua no ombro do menino; Benedikt não olha para trás. — Vai aprender a fé, sim. Na escola de vocês, no mesmo banco do filho do moleiro, e não num quarto do paço. E vai aprender a contar e a fazer ponte comigo. Educado na fé, sim. Só na fé, não.\n\n— A unção. — Pela primeira vez ele sorri, um sorriso curto. — Eu aceito. No dia em que o hospital curar a primeira febre e a primeira turma da escola ler em voz alta, aqui neste salão, o senhor me unge na praça, com essa gente olhando. Assim a unção fica valendo pelo que a Igreja fez, e não pelo que o rei pagou. Quanto mais cedo a escola abrir, mais cedo eu me ajoelho.\n\nPor fim, para o arauto:\n\n— Escreve também que a resposta é do rei, mas o acordo só vale depois que o conselho ler a carta. Cônego, o senhor está convidado para a tarde.",
+  "intent": {
+    "type": "social.negotiate",
+    "actor": "pc_benedikt",
+    "targets": [
+      "npc_theodric"
+    ],
+    "summary": "contraproposta à Igreja: dízimo fica em Thalmark com conta pública, príncipe na escola com o povo, unção depois da primeira febre curada; vale depois de o conselho ler a carta"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_theodric.json (G1 unção)",
+    "knowledge/npc_theodric.json",
+    "agent_state/npc_adelheid.json (intenção: Pax longe da escola de Milis)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o jogador não escolheu teste e o cônego decide pelo que quer (papel NPC). Theodric aceita a unção depois do serviço feito e o príncipe no banco da escola; o destino do dízimo depende do que a carta do arcebispo autoriza, e o que não couber ele escreve a Milis hoje. Adelheid cala em público e quer falar com o rei a sós.",
+  "npc_decisions": [
+    {
+      "npc": "npc_theodric",
+      "decision": "aceita em nome da Igreja a unção depois da primeira febre curada e o príncipe no banco da escola; o dízimo que fica em Thalmark depende da carta do arcebispo, lida à tarde, e o resto ele escreve a Milis hoje",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "motive": "G1",
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "ler a carta do arcebispo com o rei no conselho da tarde",
+          "escrever a Milis sobre o dízimo que fica em Thalmark"
+        ]
+      }
+    },
+    {
+      "npc": "npc_adelheid",
+      "decision": "não contradiz o rei em público; tira a mão do ombro de Pax e olha o marido como quem pesa um saco que veio leve",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contrariada",
+        "intentions": [
+          "falar com o rei a sós sobre Pax na escola de Milis"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "anota o dízimo no livro do tesouro, sem comentar",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "o rei respondeu em público à oferta de Milis, e o Livro das Petições guarda as duas palavra por palavra: aceita templo, escola, orfanato e hospital; o dízimo é recolhido pela Igreja, mas fica em Thalmark pagando escola, hospital e orfanato, com a conta lida por um padre uma vez por ano na praça de Brennvald; o príncipe aprende a fé na escola da Igreja, no banco do filho do moleiro, e a contar e fazer ponte com o pai; a unção acontece na praça depois que o hospital curar a primeira febre e a primeira turma ler em voz alta; o acordo só vale depois de o conselho ler a carta do arcebispo",
+      "about": [
+        "pc_benedikt",
+        "npc_theodric",
+        "fac_igreja_milis",
+        "npc_pax"
+      ],
+      "tags": [
+        "igreja",
+        "livro_das_peticoes"
+      ],
+      "domain": "world",
+      "secret": false
+    },
+    {
+      "statement": "o cônego Theodric aceitou em nome da Igreja a unção depois da primeira febre curada e o príncipe no banco da escola; o dízimo ficar em Thalmark depende do que a carta do arcebispo autoriza",
+      "about": [
+        "npc_theodric",
+        "pc_benedikt",
+        "fac_igreja_milis"
+      ],
+      "tags": [
+        "igreja"
+      ],
+      "domain": "world",
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "o rei de Thalmark só se deixa ungir depois que o hospital da Igreja curar a primeira febre, e o príncipe vai estudar no mesmo banco que o filho do moleiro",
+      "about": [
+        "pc_benedikt",
+        "npc_pax",
+        "fac_igreja_milis"
+      ],
+      "accurate": true,
+      "origin": "loc_brennvald"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O rei responde em público à oferta de Milis (escola, hospital e orfanato aceitos; dízimo recolhido pela Igreja, mas gasto em Thalmark com conta pública anual; o príncipe na escola com o povo; a unção depois da primeira febre curada e da primeira turma lendo; vale depois da carta); Theodric aceita a unção e o banco, e deixa o dízimo para a carta; Adelheid cala",
+      "actors": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_kurt",
+        "npc_adelheid",
+        "npc_pax",
+        "npc_marthe",
+        "npc_ulrich"
+      ],
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Resposta do rei a Milis no Livro: unção depois da primeira febre curada, príncipe na escola com o povo, dízimo gasto em Thalmark com conta pública; Theodric aceita duas e deixa o dízimo para a carta; Adelheid contrariada.",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "O rei prometeu em público receber a unção de Milis na praça de Brennvald no dia em que o hospital da Igreja curar a primeira febre e a primeira turma da escola ler em voz alta no salão; o acordo vale depois de o conselho ler a carta do arcebispo",
+        "importance": 7,
+        "related": [
+          "pc_benedikt",
+          "npc_theodric",
+          "fac_igreja_milis"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_paco_brennvald",
+    "time_label": "fim da manhã",
+    "present": [
+      "pc_benedikt",
+      "npc_hilda",
+      "npc_kurt",
+      "npc_marthe",
+      "npc_adelheid",
+      "npc_pax",
+      "npc_theodric",
+      "npc_ulrich"
+    ],
+    "situation": "audiência: o rei respondeu à oferta de Milis; o cônego aceitou duas coisas e deixou o dízimo para a carta, lida no conselho da tarde; Adelheid contrariada; ainda faltam ferro, moenda e pasto",
+    "last_image": "a lista do arauto, amassada de tanto ser desenrolada"
+  },
+  "menu": {
+    "options": [
+      "\"Ferro, moenda e pasto: Hilda decide pela verba, com o porquê no Livro, e eu assino à tarde. A audiência está encerrada.\"",
+      "\"Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. E encerro a audiência.\"",
+      "Encerrar a audiência e chamar Adelheid a sós, antes do conselho.",
+      "\"Mandem chamar Isolde. Antes da tarde quero saber quem, na Igreja, mandou esse cônego, e quem na Igreja não gostaria que ele tivesse vindo.\"",
+      "\"Sem almoço: conselho agora. A carta, as duas contas e o cônego.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_hilda",
+    "npc_kurt",
+    "npc_adelheid",
+    "npc_pax",
+    "npc_theodric",
+    "npc_marthe",
+    "npc_ulrich",
+    "npc_isolde",
+    "fac_igreja_milis",
+    "fac_shirone",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · eleição das chaves da Caixa (hoje à noite, quartel) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)\n\nO arauto escreve tão depressa que a pena espirra. Quando o rei diz \"só na fé, não\", ele erra uma letra e não para para corrigir.\n\nTheodric ouve tudo de pé, com as mãos cruzadas sobre o selo azul do peito. Na palavra \"unção\" o sorriso pequeno volta, e fica.\n\n— Sua Majestade negocia como um mercador de Shirone e fala como um pregador. — Inclina a cabeça. — A Santa gosta de reis que pagam depois do serviço feito: é o contrário do que a maioria pede. A unção depois da primeira febre curada, eu aceito em nome da Igreja, e o povo vai preferir assim. O príncipe no banco do filho do moleiro também aceito. — Uma pausa curta. — É um sermão que eu não saberia escrever.\n\nEle levanta um dedo, o mesmo gesto que o rei usou com a primeira fila.\n\n— O dízimo que fica em Thalmark não é meu para dar. O arcebispo diz na carta até onde eu posso ir. Leio com Sua Majestade à tarde, e o que não couber nela eu escrevo para Milis hoje mesmo. — Senta-se de novo, com a mesma calma com que se levantou. — Estarei no conselho.\n\nHilda, sem levantar os olhos, risca alguma coisa no livro do tesouro e escreve por cima. Só quem está ao lado dela vê a palavra: dízimo.\n\nAdelheid não disse nada o tempo todo. Continua sem dizer. Tira a mão do ombro de Pax, põe as duas no colo, sobre o tear parado, e olha para o marido do jeito que olha para um saco de farinha que pesa menos do que o moleiro jurou.\n\n🏛️ Leitura do salão: os moleiros do Vale contam nos dedos o que ouviram. Escola, hospital, orfanato, e o rei que só se ajoelha depois de ver a febre curada. Os barqueiros do Vau vão levar a história rio abaixo antes de anoitecer.\n\nO arauto pigarreia e levanta a lista, agora amassada de tanto ser desenrolada: o ferro do ferreiro, a moenda da ponte caída e o pasto das duas aldeias ainda estão nela. O sol já passou da janela do leste.\n\n1. \"Ferro, moenda e pasto: Hilda decide pela verba, com o porquê no Livro, e eu assino à tarde. A audiência está encerrada.\"\n2. \"Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. E encerro a audiência.\"\n3. Encerrar a audiência e chamar Adelheid a sós, antes do conselho.\n4. \"Mandem chamar Isolde. Antes da tarde quero saber quem, na Igreja, mandou esse cônego, e quem na Igreja não gostaria que ele tivesse vindo.\"\n5. \"Sem almoço: conselho agora. A carta, as duas contas e o cônego.\"\n6. Outra ação (descreva)",
+  "revision_after": 14,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 594,
+    "label": "K450 Primavera 1, 09:54"
+  },
+  "assigned": {
+    "events": [
+      "E000020"
+    ],
+    "knowledge": [
+      "K0120",
+      "K0121",
+      "K0122",
+      "K0123",
+      "K0124",
+      "K0125",
+      "K0126",
+      "K0127"
+    ],
+    "facts": [
+      "F0012",
+      "F0013"
+    ],
+    "rumors": [
+      "R0009"
+    ],
+    "memory": [
+      "M0007"
+    ]
+  },
+  "applied_at": "2026-11-02T22:37:09+00:00",
+  "seal": "7d964eea0d34e89170ab15fb8deed9c696b3a856dcf8df4108419dacf6ef09b1"
+}

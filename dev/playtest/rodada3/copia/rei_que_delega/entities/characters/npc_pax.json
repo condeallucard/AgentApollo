@@ -25,7 +25,11 @@
       "pc_benedikt",
       "npc_adelheid"
     ],
-    "unique": "anda com um parafuso de ferro no bolso, o primeiro que o pai forjou para ele"
+    "unique": "anda com um parafuso de ferro no bolso, o primeiro que o pai forjou para ele",
+    "topics": [
+      "a Muralha que o pai ergueu",
+      "como as coisas funcionam por dentro (o parafuso, o ábaco da Hilda)"
+    ]
   },
   "stats": {
     "attributes": {

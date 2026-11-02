@@ -21,7 +21,11 @@
     "earth_background": null,
     "wants": "a unção do rei em troca de templos, dízimo e o príncipe educado na fé",
     "wound": "",
-    "unique": "segura documentos com as duas mãos, como relíquia"
+    "unique": "segura documentos com as duas mãos, como relíquia",
+    "topics": [
+      "a unção do rei pela Igreja de Milis",
+      "templos, dízimo e a educação do príncipe na fé"
+    ]
   },
   "stats": {
     "attributes": {

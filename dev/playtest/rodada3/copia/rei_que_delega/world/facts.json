@@ -185,6 +185,65 @@
         "day": 162000,
         "by": "event"
       }
+    },
+    {
+      "id": "F0011",
+      "statement": "o cônego Theodric ofereceu em público, em nome da Igreja de Milis, um templo em Brennvald, uma escola de cinco anos, um orfanato e um hospital sem custo ao tesouro, em troca do dízimo dos fiéis recolhido pela Igreja, do príncipe educado na fé e da unção do rei",
+      "about": [
+        "npc_theodric",
+        "fac_igreja_milis",
+        "pc_benedikt"
+      ],
+      "tags": [
+        "igreja"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000013",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0012",
+      "statement": "o rei respondeu em público à oferta de Milis, e o Livro das Petições guarda as duas palavra por palavra: aceita templo, escola, orfanato e hospital; o dízimo é recolhido pela Igreja, mas fica em Thalmark pagando escola, hospital e orfanato, com a conta lida por um padre uma vez por ano na praça de Brennvald; o príncipe aprende a fé na escola da Igreja, no banco do filho do moleiro, e a contar e fazer ponte com o pai; a unção acontece na praça depois que o hospital curar a primeira febre e a primeira turma ler em voz alta; o acordo só vale depois de o conselho ler a carta do arcebispo",
+      "about": [
+        "pc_benedikt",
+        "npc_theodric",
+        "fac_igreja_milis",
+        "npc_pax"
+      ],
+      "tags": [
+        "igreja",
+        "livro_das_peticoes"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162000,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0013",
+      "statement": "o cônego Theodric aceitou em nome da Igreja a unção depois da primeira febre curada e o príncipe no banco da escola; o dízimo ficar em Thalmark depende do que a carta do arcebispo autoriza",
+      "about": [
+        "npc_theodric",
+        "pc_benedikt",
+        "fac_igreja_milis"
+      ],
+      "tags": [
+        "igreja"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162000,
+        "by": "event"
+      }
     }
   ]
 }

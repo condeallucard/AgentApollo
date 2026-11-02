@@ -21,7 +21,12 @@
     "earth_background": null,
     "wants": "esmagar Markien antes que Markien se arme",
     "wound": "deixou os irmãos de armas do outro lado da muralha",
-    "unique": "leva o dedo que perdeu num saquinho de couro no pescoço"
+    "unique": "leva o dedo que perdeu num saquinho de couro no pescoço",
+    "topics": [
+      "Markien se armando do outro lado da fronteira",
+      "o soldo e o resmungo dos homens",
+      "os cinco mortos desde a coroação"
+    ]
   },
   "stats": {
     "attributes": {
@@ -60,7 +65,13 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "espada_kurt",
+        "name": "espada longa de marechal",
+        "weapon": "espada"
+      }
+    ],
     "equipped": {}
   },
   "money": {

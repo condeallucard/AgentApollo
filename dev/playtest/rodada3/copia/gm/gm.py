@@ -1,17 +1,18 @@
 """Helpers do GM do piloto j3: cópia fixa (nunca chama sandbox, que apagaria a cópia)."""
 import json, os, sys
 from pathlib import Path
-SP = Path(r"C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\d4800d1f-2b0d-456c-8335-c50ee214b4d5\scratchpad")
+SP = Path(r"C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\0c398e3b-a865-446f-8cf5-04116e6f9fcc\scratchpad")
 ROOT = SP / "rpg-playtest-rodada3_rei"
 os.environ["RPG_ROOT"] = str(ROOT)
 sys.path.insert(0, r"C:\Users\Daniel\OneDrive\Documentos\MUSHOKU TENSEI RPG\dev\playtest")
 from driver import E, fill, load, load_turn  # noqa: E402
 C = "rei_que_delega"
+SP_GM = Path(__file__).resolve().parent
 CAMP = ROOT / "campaigns" / C
 
 
 def narr(name):
-    return (SP / "narr" / f"{name}.md").read_text(encoding="utf-8").strip()
+    return (Path(__file__).resolve().parent / "narr" / f"{name}.md").read_text(encoding="utf-8").strip()
 
 
 def menu_of(text):

@@ -9,17 +9,24 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "orgulhosa e sem jeito",
+  "intentions": [
+    "conhecer o padre que vai ensinar Pax antes da primeira aula",
+    "ver a sala da escola de Milis"
+  ],
+  "mood": "firme",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000007",
-    "decision": "aceita escolher a medida e aponta o alqueire de carvalho do moinho do pai como o honesto, pedindo a confirmação dos moleiros em público",
-    "uses_knowledge": []
+    "turn": "T000015",
+    "decision": "aprova o banco da escola; diz que pesaram a Igreja e o rei sozinho; quer saber quem é o padre antes de Pax entrar na sala, ver a sala, e ser olhada antes da próxima decisão sobre o filho",
+    "uses_knowledge": [
+      "K0068"
+    ]
   },
   "reflections": [],
   "trajectory": "ama o marido; não perdoa ausência longa sem aviso",
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000015",
+  "wants_checked": 162000,
+  "static_decisions": 0
 }

@@ -3,7 +3,7 @@
     {
       "id": "fac_reino",
       "name": "Reino de Thalmark",
-      "scale": "reino_pequeno",
+      "scale": "reino",
       "capital": "loc_brennvald",
       "population": 160000,
       "prosperity": "mediano",
@@ -13,7 +13,7 @@
     {
       "id": "fac_markien",
       "name": "Markien",
-      "scale": "reino_pequeno",
+      "scale": "reino",
       "capital": "loc_markien",
       "population": 350000,
       "prosperity": "mediano",
@@ -23,7 +23,7 @@
     {
       "id": "fac_shirone",
       "name": "Reino de Shirone",
-      "scale": "reino_pequeno",
+      "scale": "reino",
       "capital": "loc_latakia",
       "population": 400000,
       "prosperity": "prospero",
@@ -33,7 +33,7 @@
     {
       "id": "fac_rei_dragao",
       "name": "Reino do Rei Dragão",
-      "scale": "grande_reino",
+      "scale": "reino",
       "capital": "loc_reino_rei_dragao",
       "population": 6000000,
       "prosperity": "potencia",
@@ -43,7 +43,7 @@
     {
       "id": "fac_valdren",
       "name": "Reino de Valdren",
-      "scale": "reino_pequeno",
+      "scale": "reino",
       "capital": "loc_valdren",
       "population": 120000,
       "prosperity": "pobre",
@@ -53,7 +53,7 @@
     {
       "id": "fac_igreja_milis",
       "name": "Igreja de Milis",
-      "scale": "fé mundial",
+      "scale": "mundo",
       "capital": "loc_millishion",
       "population": null,
       "prosperity": "potencia",
@@ -63,7 +63,7 @@
     {
       "id": "fac_casas_antigas",
       "name": "As cinco casas antigas (Blackboar à frente)",
-      "scale": "casa",
+      "scale": "regiao",
       "capital": "loc_brennvald",
       "population": 900,
       "prosperity": "prospero",

@@ -21,7 +21,11 @@
     "earth_background": null,
     "wants": "o soldo do marido para criar os filhos",
     "wound": "o gelo levou o marido e o reino esqueceu dele",
-    "unique": "não sabe o que fazer com os olhos diante do trono"
+    "unique": "não sabe o que fazer com os olhos diante do trono",
+    "topics": [
+      "os dois filhos e quem cuida deles enquanto ela lava roupa",
+      "o marido morto no inverno, no Vau"
+    ]
   },
   "stats": {
     "attributes": {

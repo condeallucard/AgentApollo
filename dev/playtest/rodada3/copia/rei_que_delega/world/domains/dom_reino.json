@@ -9,7 +9,7 @@
   "imposto": 0.15,
   "tesouro_copper": 1600000,
   "renda_estacao": 14400000,
-  "despesa_estacao": 14263800,
+  "despesa_estacao": 14101800,
   "fontes": [
     "trigo e moinhos do Vale de Thal",
     "pedágio do Vau de Kessel",
@@ -97,14 +97,22 @@
       "dono": "a guarda do reino (o rei não tira dela)",
       "desde_turn": "T000009",
       "saldo_copper": 0,
-      "entrada_estacao_copper": 324000,
-      "regra": "1/20 do soldo de cada guarda e soldado + o mesmo do tesouro; viúva de morto em serviço recebe metade do soldo até o filho mais novo fazer 14; aleijado em serviço, metade enquanto viver",
+      "entrada_estacao_copper": 64800,
+      "regra": "1/50 do soldo de cada guarda e soldado, e da leva enquanto recebe soldo; o tesouro não contribui: garante (paga a viúva se a caixa faltar, antes de qualquer outra despesa do reino, até a do rei); viúva de morto em serviço recebe metade do soldo até o filho mais novo fazer 14; aleijado em serviço, metade enquanto viver",
+      "chaves": "dois guardas eleitos pelos homens; Hilda conta o livro da caixa uma vez por estação, na frente dos dois",
+      "garantia": {
+        "quem": "tesouro",
+        "prioridade": "antes de qualquer outra despesa do reino",
+        "nota_da_fazenda": "sem teto: num ano de guerra com 100 mortos, 45 Ouros por estação contra 32 de entrada"
+      },
       "pensionistas": [
         {
           "npc": "npc_marthe",
-          "copper_mes": 600,
-          "pago_por": "tesouro até a caixa encher",
-          "ate": "Primavera de K451 (depois 300 por mês até o filho mais novo fazer 14)"
+          "copper_mes": 300,
+          "pago_por": "caixa",
+          "desde": "Primavera de K451",
+          "ate": "o filho mais novo fazer 14",
+          "a_parte": "no primeiro ano o soldo inteiro (600/mês) vem do tesouro, à parte da caixa: promessa do rei, a primeira viúva com a caixa vazia"
         }
       ]
     }

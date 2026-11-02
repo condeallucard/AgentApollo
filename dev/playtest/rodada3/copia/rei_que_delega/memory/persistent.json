@@ -87,6 +87,40 @@
       ],
       "created_turn": "T000007",
       "resolved_turn": null
+    },
+    {
+      "id": "M0006",
+      "kind": "decision",
+      "text": "O rei se obrigou em público: nenhuma campanha nem chamada da leva sem a Fazenda ler antes, no conselho, o custo em viúvas e aleijados (TR0007); atacado, defende e conta em três dias",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt"
+      ],
+      "events": [
+        "E000017"
+      ],
+      "created_turn": "T000012",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0007",
+      "kind": "promise",
+      "text": "O rei prometeu em público receber a unção de Milis na praça de Brennvald no dia em que o hospital da Igreja curar a primeira febre e a primeira turma da escola ler em voz alta no salão; o acordo vale depois de o conselho ler a carta do arcebispo",
+      "importance": 7,
+      "status": "open",
+      "related": [
+        "pc_benedikt",
+        "npc_theodric",
+        "fac_igreja_milis"
+      ],
+      "events": [
+        "E000020"
+      ],
+      "created_turn": "T000014",
+      "resolved_turn": null
     }
   ]
 }

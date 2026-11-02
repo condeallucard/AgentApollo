@@ -32,6 +32,12 @@
           "why": "a mãe"
         }
       ]
+    },
+    {
+      "to": "npc_hilda",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "ver o livro vermelho e mexer no ábaco dela"
     }
   ]
 }

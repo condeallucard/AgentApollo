@@ -97,7 +97,7 @@ def fill(c: str, tid: str, **fields) -> None:
             d["state_changes"] = (d.get("state_changes") or []) + v
         else:
             d[k] = v
-    if not d.get("menu"):
+    if "menu" not in fields and not d.get("menu"):  # menu=None explícito (turno meta) fica None: o recap servia o fictício
         d["menu"] = {"options": ["a", "b", "c", "d", "e"], "free": "6. Outra ação (descreva)"}
     p.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 

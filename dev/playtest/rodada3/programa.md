@@ -12,15 +12,16 @@
 age é um **jogador cego**, que não conhece as regras e é inovador. O GM joga o protocolo completo
 e anota cada **atrito**. Um auditor lê tudo depois e pega o que o GM não confessou.
 
-O resultado é uma lista de atritos priorizada. Cada um vira achado em `dev/achados.md` e só é
-corrigido no fluxo de sempre (teste que reprova e passa, suíte, commit).
+O resultado é uma lista de atritos priorizada. Cada um vira achado em `dev/achados.md` e é
+corrigido no fluxo de sempre (teste que reprova e passa, suíte, commit), já durante o episódio
+(decisão do autor, 2026-11-02; §9).
 
 ## 2. Papéis (quem vê o quê)
 
 | Papel | Quem | Vê | Nunca |
 |---|---|---|---|
 | **Jogador cego** | subagente, persona fixa (§4) | só a narração, o menu e respostas OOC curtas do GM | ler arquivo, código, regra ou cânone; ver linha 🎲/⚙️ (o GM mostra igual ao jogo real: as linhas ficam, porque o jogador real as vê) |
-| **GM** | agente principal de Dev | tudo; joga AGENTS.md §6 com o engine, numa cópia isolada | editar este programa; decidir pelo jogador; "consertar" regra no meio do episódio |
+| **GM** | agente principal de Dev | tudo; joga AGENTS.md §6 com o engine, numa cópia isolada | editar este programa; decidir pelo jogador; consertar regra sem o fluxo de sempre (§9) |
 | **Auditor** | subagente novo, depois do episódio | `atritos.jsonl`, o transcript do jogador, os turnos e o ledger da cópia | editar qualquer coisa; conversar com o GM antes de entregar o laudo |
 
 - O jogador cego roda **sem ferramentas** (definição de agente com `tools: []`, ou a instrução
@@ -133,9 +134,14 @@ Prompt do auditor:
 Placar final = atritos do GM + atritos só do auditor. A razão "só do auditor / total" mede
 quanto o GM esconde de si mesmo.
 
-## 9. Depois do piloto: "fica ou volta"
+## 9. Correções e "fica ou volta"
 
-1. Os atritos de gravidade 2–3 viram achados. O autor escolhe a ordem.
+**Sem trava (decisão do autor, 2026-11-02):** o que o jogador cego achar e o que a auditoria conjunta
+do Dev e do Designer achar se corrige já, no meio do episódio. O GM aplica a correção na cópia antes do
+turno seguinte e anota no transcript em que turno ela entrou (o auditor separa o antes e o depois).
+
+1. Os atritos de gravidade 2–3 viram achados e se corrigem na mesma leva; a ordem, quando houver
+   escolha, é do autor.
 2. Cada correção segue o fluxo de sempre e é medida contra o SM com dados (memória "Importação
    de outro RPG só testada"). Importação de outro RPG (Kingmaker, Birthright, Reign para reino;
    Blades para projeto e facção) só entra pelo bench.

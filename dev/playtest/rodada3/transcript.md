@@ -14,7 +14,7 @@
 > - **Run de 2026-10-11 (chat Dev, sessão `d4800d1f`):** cópia em `C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\d4800d1f-2b0d-456c-8335-c50ee214b4d5\scratchpad\rpg-playtest-rodada3_rei` · campanha `rei_que_delega` ·
 >   agente jogador `ac42ef518e92ae292` (Opus 5.5), continuado por SendMessage.
 
-**Placar:** turnos 7/30 · estações fechadas 0/8 · retcons 0/2 · atritos 12 · OOCs do jogador 2
+**Placar:** turnos 12/30 · estações fechadas 0/8 · retcons 0/2 · atritos 18 · OOCs do jogador 2
 
 ---
 
@@ -567,9 +567,42 @@ Kurt ouve o número cinco e não diz nada; o saquinho de couro no pescoço dele 
 
 ---
 
-## T08 · pausado aqui (2026-10-11, pedido do autor)
+## Retomada (2026-11-02, chat Dev novo)
 
-### Jogador (resposta ao T07, **ainda não processada pelo GM**)
+- **Trava retirada pelo autor** (`programa.md` §9): o que for g2–g3 se corrige já, no meio do episódio. A
+  auditoria é conjunta, Dev e Designer (`dev/recado-designer-1.md`). Correção que entra na cópia leva a nota
+  "corrigido no T…" aqui, para o auditor separar o antes e o depois.
+- **Cópia remontada** do snapshot (`copia/rei_que_delega`) com o engine de hoje, 61 levas depois do T07. O
+  `validate` reprovou 7 `SCHEMA` no mapa político: o setup do GM (`mundo.py`) gravou `scale` em texto livre
+  ("reino_pequeno", "fé mundial", "casa"). O turno meta `T000010` (não conta nos 30) trocou as escalas, gravou
+  `profile.topics` dos 7 NPCs em cena (tirados do que eles já mostraram) e deu a espada ao Kurt. Ficaram os
+  avisos `WORLD_LAYERS` (potências sem rosto, ferida e relógio) e `POWER_BELOW_DIAL` (o PC Santo fica abaixo do
+  piso de hoje do dial overpower, que é Rei), anotados para a auditoria.
+- **Jogador novo:** o subagente de outubro não existe nesta sessão. O novo (mesma definição `jogador-cego`)
+  recebeu, na ordem: a proposta e a resposta da sessão zero, o "anteriormente" abaixo, a narração do T07 e a
+  resposta dele (a do T08) na íntegra, e a narração do T08.
+
+> **Anteriormente (resumo do GM, o que o jogador novo recebeu no lugar do T01–T06):** Dia 1 da primavera de
+> K450, a primeira audiência pública do seu reinado, no Paço de Brennvald. Antes de subir ao trono, você ouviu
+> Isolde: agentes de Markien no Vau e a cadeira vazia da Casa Blackboar. Mandou vigiar os Blackboar sem agir, e
+> ninguém age contra eles sem avisá-lo antes, nem Isolde nem Kurt. Criou o arquivo escrito da Inteligência
+> (data, fonte e confiança de 1 a 5 em cada informação), para que o saber sobreviva à ministra e ao rei; Isolde
+> vai pôr alguém dentro da casa de campo dos Blackboar. Na audiência, pôs o povo antes da Igreja: o cônego
+> Theodric, de Milis, que veio pedir a unção do rei, espera o fim das petições, e a carta lacrada dele está
+> dentro do livro de Hilda. Você sentou sem coroa. Ulrich do Vau, barqueiro, pediu que o barco do Vau pague o
+> mesmo pedágio que o de Shirone: você decretou que o desconto do tratado vai com a carga, não com o casco, com
+> papel em duas vias, e prometeu em público rever o pedágio com Ulrich e Hilda no fim da primavera e voltar atrás
+> em público se a conta não fechar. Decretou a medida única do reino (alqueire, vara e peso), com o alqueire do
+> moinho de Thal como referência, escolhido pela rainha e pelos moleiros, e prometeu fazer com as próprias mãos os
+> padrões de pedra na praça de Brennvald, no cais do Vau e no moinho maior do Vale. Criou o Livro das Petições:
+> cada sentença com o seu porquê, caso igual, decisão igual, seja quem for o juiz. Então a viúva Marthe, de um
+> guarda morto no inverno, pediu o soldo do marido, e você decretou a Caixa da Guarda.
+
+---
+
+## T08 · `T000011`
+
+### Jogador
 
 > Escolho a **6**, que é a 3 com o número corrigido pela conta da Hilda.
 >
@@ -591,5 +624,288 @@ Kurt ouve o número cinco e não diz nada; o saquinho de couro no pescoço dele 
 >
 > (Pela minha conta: 1.800 guardas a um cinquentavo dão uns 32 Ouros por estação, uns 130 por ano, só do bolso deles. A sobra prevista do tesouro volta para perto de 90, menos o Ouro por estação da Marthe. Hilda, confira.)
 
-*Bastidores: piloto pausado para o `/clear` do chat Dev. A resposta acima é a ação do T08; o GM a processa ao
-retomar (`dev/session-handoff.md` §3). Nada ficou em voo: o jogador não espera nada além da narração do T08.*
+### Mestre → jogador
+
+📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 cônego de Milis (depois das petições) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)
+
+O arauto risca a linha do vigésimo com dois traços, como se risca dívida paga, e escreve por cima. A pena range alto no salão parado.
+
+Hilda não espera o arauto terminar. O ábaco corre uma vez, e ela fala sem levantar os olhos.
+
+— Mil e oitocentos a seis pratas, um cinquentavo: vinte e um mil e seiscentos cobres por mês. Sessenta e quatro mil e oitocentos por estação. — As contas de osso param. — Trinta e dois Ouros e meio, Majestade. A conta do senhor está certa. A sobra da primavera volta para oitenta e nove, com a viúva.
+
+⚙️ conta pela ficha do reino: 1.800 guardas × 600 cobres × 1/50 × 3 meses = 64.800 cobres por estação, sem dado (a ministra conta o que está gravado)
+
+Ela fecha o livro sobre o dedo, para não perder a página.
+
+— Mas a garantia não tem teto. — Agora olha para ele. — Num ano de paz, dois ou três nomes. No ano da guerra do Kurt, se forem cem, são cem viúvas a três pratas: quarenta e cinco Ouros por estação, e a caixa só recebe trinta e dois. O tesouro paga a diferença antes do soldo, antes do trigo, antes do senhor. Eu escrevo isso no livro do tesouro, em vermelho, como dívida que ainda não existe.
+
+Kurt ouviu o próprio nome e a palavra guerra na mesma frase. Cruza os braços.
+
+— Se forem cem, a culpa não é da caixa. — Para o rei, mais baixo, com a voz de quartel que ele guarda para o particular: — Benedikt. Os dois das chaves eu faço escolher hoje à noite, no quartel, com a mão levantada. Se eu escolher, vão dizer que é meu dinheiro.
+
+Marthe ainda está de pé diante do estrado, com a criança dormindo no ombro. Ouviu "a viúva Marthe" sair duas vezes da boca do arauto e não sabe se pode ir embora. Adelheid resolve por ela: faz um sinal pequeno com a mão do tear para uma criada, que leva a viúva e os filhos para o lado, onde há banco e pão.
+
+💰 tesouro: a parte do rei na Caixa da Guarda sai da despesa (−81 Ouros por estação); fica o soldo da Marthe no primeiro ano, à parte (0,9 Ouro por estação). Sobra prevista da primavera: 89 Ouros
+🏛️ Leitura do salão: os guardas na porta trocam um olhar. O cinquentavo é deles, e a chave também. Ulrich, do Vau, cochicha com o barqueiro do lado; a palavra "chave" passa de boca em boca.
+
+O arauto desenrola de novo a lista e lê, depressa, o que falta: o ferreiro quer ferro das pedreiras da Muralha a preço de reino; os moleiros do Vale brigam pela moenda da ponte caída; duas aldeias do Vau disputam o pasto da beira do rio. Na primeira fila, o cônego Theodric segura a carta de Milis com as duas mãos e não pergunta nada.
+
+1. "Ferro, moenda e pasto: Hilda decide pela verba dela e escreve o porquê no Livro. Eu assino à tarde. Agora, o cônego."
+2. "Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. Depois, o cônego."
+3. "Cônego Theodric, venha. As petições esperam o senhor."
+4. "Encerro a audiência. O que falta vai para o Livro, e o cônego eu recebo no conselho da tarde, com os três ministros."
+5. "Kurt, por que esperar a noite? Os guardas que estão neste salão escolhem agora os dois das chaves, na frente do povo."
+6. Outra ação (descreva)
+
+*Bastidores: retomada: cópia com o engine de hoje e o turno meta T000010 · `turn new` · `apply` ❌ `NPC_WANTS_UNCHECKED` ×3 (erro do GM: regra nova, conferir o que o NPC quer com a história; os objetivos seguiam valendo) · `apply` ✅ (3 comandos). Sem dado: a ministra conta pelo gravado. Despesa −162.000 cobres; `fundos` refeito (1/50, tesouro garantidor sem teto, chaves com dois eleitos); `TR0006` corrige a `TR0005`. Auditoria: o `domain` dava 149 Ouros de sobra e a Hilda disse 89; os 60 de diferença são os juros de Shirone, que o relatório não somava e o fechamento soma (`INCOERÊNCIA` g2, corrigida no engine antes do T09). Atrito: `SEM_SISTEMA` g2 (garantia do tesouro sem mecânica).*
+
+---
+
+## T09 · `T000012`
+
+### Jogador
+
+> Escolho a **6**.
+>
+> Benedikt não discute com Hilda. Ele concorda com ela.
+>
+> — Escreve em vermelho, Hilda, e deixa o vermelho onde todo mundo veja. — Ele fala alto, para o arauto. — Para o Livro: essa dívida que ainda não existe vira regra do reino. Ninguém chama a leva nem manda um homem de Thalmark para uma campanha sem que antes a Fazenda leia em voz alta, no conselho, quanto aquela guerra vai custar à Caixa da Guarda em viúvas e aleijados, e de onde sai esse dinheiro. Isso vale para o Marechal e vale para mim. Se a guerra não cabe na conta da Hilda, o reino não tem como pagar por ela.
+>
+> Ele levanta um dedo antes que alguém da primeira fila entenda errado:
+>
+> — Se nos atacarem, a gente defende primeiro e conta depois. Mas a conta vem em três dias, por escrito, no mesmo livro.
+>
+> Para Kurt, mais baixo, com a mesma voz de quartel que o velho usou:
+>
+> — Hoje à noite, de mão levantada, como você disse. Amanhã cedo os dois nomes vão para o Livro. E essa regra não é contra você, Kurt. Quando a sua guerra vier, o dinheiro das viúvas já vai estar guardado, e ninguém vai poder dizer que o Marechal levou os homens sem saber o preço.
+>
+> (As petições do ferro, da moenda e do pasto e o cônego ficam para o próximo turno.)
+
+### Mestre → jogador
+
+📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 eleição das chaves da Caixa (hoje à noite, quartel) · cônego de Milis (depois das petições) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)
+
+O arauto para com a pena no ar quando ouve "isso vale para mim", e só depois escreve. Escreve devagar, duas linhas a mais que nas outras regras.
+
+Hilda não sorri, mas fecha o ábaco com um estalo seco, que é o mais perto disso que alguém já viu nela.
+
+— Em vermelho e na parede — diz. — Pendurado na porta do tesouro, onde o Marechal passa todo dia.
+
+Kurt demora. O salão inteiro olha para ele, e ele sabe. Quando fala, é alto, para os guardas da porta ouvirem.
+
+— Justo. — Uma pausa. — Então a Hilda lê duas contas no conselho, não uma. Quanto custa a guerra, e quanto custa esperar Markien encher os quartéis de novo. Porque essa segunda conta também tem viúva, Benedikt. Só chega mais tarde.
+
+Os moleiros do Vale batem com a mão aberta no peito, como na coroação. Dois barqueiros do Vau se olham: um rei que pendura a própria guerra na porta do tesouro é coisa que nenhum deles viu.
+
+Atrás do trono, onde ninguém o mandou ficar, uma cabeça de cabelo castanho aparece entre o espaldar e a parede.
+
+— Pai. — Pax tem um parafuso de ferro na mão e a pergunta já pronta. — Por que a guerra tem conta? — Antes que alguém responda: — E por que a viúva vem antes do trigo? E por que o tesouro paga depois, e não antes?
+
+Adelheid não o puxa de volta. Põe a mão no ombro do menino e espera, como o salão inteiro, a resposta do rei.
+
+🏛️ Leitura do salão: o povo ouviu o rei limitar o rei. Os guardas da porta vão contar isso no quartel antes da eleição das chaves.
+
+Na primeira fila, o cônego Theodric endireita a carta de Milis sobre os joelhos. Ainda não pediu nada.
+
+1. "Pax, venha cá." Responder ao filho na frente de todos.
+2. "Kurt tem razão: as duas contas, hoje à tarde, no conselho. Hilda, ferro, moenda e pasto são seus, pela verba, com o porquê no Livro. Cônego, agora é a sua vez."
+3. "Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. Depois, o cônego."
+4. "Encerro a audiência. O que falta vai para o Livro, e o cônego eu recebo à tarde, no conselho, com os três ministros."
+5. "Cônego Theodric, venha. Antes de qualquer pedido, diga: a Igreja de Milis conta os seus mortos?"
+6. Outra ação (descreva)
+
+*Bastidores: `turn new` · `apply` ✅ (2 comandos). Sem dado: decreto. `TR0007` (lei do custo da guerra), memória persistente da obrigação do rei. Mundo vivo (3 turnos desde a última iniciativa): Pax sai de trás do trono. Aviso `NPC_TIE_UNRECORDED` (o Pax cita a Hilda nos `topics` que o GM gravou, sem laço; gravado no T10). Atritos: `SEM_SISTEMA` g1 (lei que limita a guerra sem efeito no `war`) e `SISTEMA_RASO` g1 (quanto o rei que limita o rei move o sentimento; repete o T03).*
+
+---
+
+## T10 · `T000013`
+
+### Jogador
+
+> Escolho a **1**.
+>
+> Benedikt não chama o filho para o colo. Desce um degrau do estrado e se agacha, e assim os olhos dos dois ficam na mesma altura. Fala alto o bastante para o salão ouvir, mas é com o menino que ele fala.
+>
+> — Me empresta o parafuso.
+>
+> Pax entrega. Benedikt o vira entre os dedos.
+>
+> — Quando o seu pai fazia ponte, punha sempre um parafuso a mais do que a conta pedia. Esse a mais não faz nada, nem um dia. Ninguém nota que está ali. Mas no dia em que um dos outros quebra, é ele que segura a ponte, e ninguém cai no rio. — Devolve o parafuso. — O tesouro é esse parafuso a mais. A caixa é dos guardas: eles põem o dinheiro e eles pagam primeiro. O tesouro só trabalha no dia em que a caixa quebrar. Por isso paga depois.
+>
+> Pax olha o parafuso como se fosse a primeira vez.
+>
+> — A viúva vem antes do trigo porque o trigo que faltar este ano a gente compra no ano que vem. Mas o marido dela morreu acreditando numa promessa do rei, e ele não pode mais vir aqui cobrar. A promessa feita a quem não pode cobrar é a primeira que se paga. Se o rei não paga essa, ninguém mais acredita em nenhuma outra.
+>
+> Ele olha por cima do ombro do filho, para Kurt.
+>
+> — E a guerra tem conta porque gasta gente, e quem decide a guerra quase nunca é quem morre nela. Então quem decide tem que ver o preço antes. O Marechal acabou de dizer uma coisa certa: esperar também tem preço. Por isso a Hilda vai ler as duas contas. — Para Kurt, sem levantar a voz: — As duas, Kurt. Combinado.
+>
+> Ele se levanta e põe a mão na cabeça do menino.
+>
+> — Quando você souber contar até cem sem errar, a Hilda te mostra o livro vermelho. Agora fica aí com a sua mãe, quietinho, que o cônego veio de longe.
+
+### Mestre → jogador
+
+📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda) · eleição das chaves da Caixa (hoje à noite, quartel) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)
+
+Pax guarda o parafuso no bolso com cuidado, como quem guarda uma coisa que mudou de nome. Volta para trás do trono, mas agora em pé, ao lado da mãe, e conta baixinho nos dedos. Chega ao onze e recomeça.
+
+Kurt ouviu "as duas, Kurt" e faz que sim uma vez, curto. Não diz nada, e para ele isso já é muito.
+
+O cônego Theodric levanta-se do banco. É alto e magro, quarenta e poucos anos, a tonsura ainda marcada de recente, batina de lã branca fina com o selo de Milis bordado em azul no peito. Não pede licença ao arauto. Espera o silêncio vir sozinho, e ele vem.
+
+— Sua Majestade fala a um menino de parafusos e de promessas a quem não pode cobrar. — A voz enche o salão sem esforço, como se o salão fosse uma nave. — A Santa diz o mesmo com outras palavras. A Igreja de Milis cuida de viúva há séculos.
+
+Ele dá dois passos e para à distância certa do estrado.
+
+— Trago carta de um arcebispo. Sua Majestade a guardou sem abrir, e fez bem: carta de Milis se lê sem pressa. Mas o que ela diz eu posso dizer em voz alta, porque interessa a todos os que estão aqui. — Abre as mãos. — A Igreja oferece a Thalmark o que oferece a todo reino que a recebe: um templo em Brennvald, uma escola de cinco anos onde o filho do moleiro aprende a ler e a contar, um orfanato e um hospital com quem cure a febre e a ferida. Os padres pagam a si mesmos. O tesouro de Sua Majestade não põe uma moeda.
+
+Hilda levanta os olhos do ábaco pela primeira vez desde o vermelho.
+
+— E em troca — diz Theodric, sem baixar a voz — a Santa pede três coisas. Que o dízimo dos fiéis vá à Igreja pelas mãos da Igreja. Que o príncipe seja educado na fé. E que Sua Majestade receba a unção. — Ele olha, sem pressa, para a cadeira vazia da Casa Blackboar. — Um rei coroado pela espada é rei até a próxima espada. Um rei ungido por Milis é rei aos olhos de todo o Continente. Inclusive aos olhos de quem hoje não veio.
+
+A mão de Adelheid fecha no ombro de Pax. O menino para de contar.
+
+🏛️ Leitura do salão: metade do salão olhou para a cadeira vazia junto com o cônego. Os moleiros do Vale, que nunca viram um hospital, cochicham a palavra.
+
+1. "Hilda, abra a carta. Quero ler o que o arcebispo escreveu, não o que o cônego lembra."
+2. "Templo, escola, orfanato e hospital são bem-vindos, cônego. O dízimo passa pelo Livro e pela conta da Hilda. O meu filho é educado aqui. E a unção eu não compro."
+3. "Leve a proposta ao conselho da tarde, cônego. Lá a Hilda lê três contas em vez de duas."
+4. "Adelheid. O que a senhora diz?"
+5. "Encerro a audiência. Ferro, moenda e pasto vão para a Hilda pela verba, com o porquê no Livro; o cônego e as duas contas, no conselho da tarde."
+6. Outra ação (descreva)
+
+*Bastidores: `turn new` · `canon get org_igreja_milis` · `apply` ❌ `SCHEMA` (erro do GM: `attitude` fora da lista) · `apply` ✅ (4 comandos). Sem dado. A oferta do cônego vem do cânone (L-CULT §1.4: orfanatos, escolas de 5 anos, hospital) e da ficha dele (unção, dízimo, príncipe na fé). O GM tirou da narração uma frase que dava ao cônego um saber que ele não tem (a rainha que aprendeu a ler com o rei). Conselho da tarde agendado (`SCH0003`, no 📅). `NPC_STATIC` em Kurt e Adelheid: humor e intenção atualizados. Atritos: `SISTEMA_RASO` g2 (a unção vale legitimidade, que não tem número: nem o rei nem o conselho conseguem pesar a oferta) e `SEM_SISTEMA` g1 (o dízimo recolhido pela Igreja não tem efeito na renda do reino).*
+
+---
+
+## T11 · `T000014`
+
+### Jogador
+
+> Escolho a **6**.
+>
+> Benedikt não olha para a cadeira vazia. Olha para o cônego, e responde em público, porque foi em público que a pergunta foi feita.
+>
+> — O senhor disse que um rei coroado pela espada é rei até a próxima espada. Tem razão. Por isso eu passei a manhã escrevendo um livro. — Ele aponta com o queixo para o arauto. — Para o Livro, palavra por palavra, a oferta de Milis e a resposta do rei. A carta a Hilda abre hoje à tarde, no conselho, e o que estiver escrito nela e não tiver sido dito aqui a gente conversa lá.
+>
+> Ele se apoia no braço do trono.
+>
+> — Templo, escola, orfanato e hospital: Thalmark aceita, e agradece. Agora, as três coisas.
+>
+> — O dízimo. A Igreja recolhe com as próprias mãos, como pede. Mas o dízimo que sai de Thalmark fica em Thalmark: paga a escola, o hospital e o orfanato daqui. E uma vez por ano um padre lê na praça de Brennvald quanto entrou e para onde foi, como a Hilda vai fazer com a caixa dos guardas. Quem dá tem o direito de ouvir a conta.
+>
+> — O meu filho. — A mão de Adelheid continua no ombro do menino; Benedikt não olha para trás. — Vai aprender a fé, sim. Na escola de vocês, no mesmo banco do filho do moleiro, e não num quarto do paço. E vai aprender a contar e a fazer ponte comigo. Educado na fé, sim. Só na fé, não.
+>
+> — A unção. — Pela primeira vez ele sorri, um sorriso curto. — Eu aceito. No dia em que o hospital curar a primeira febre e a primeira turma da escola ler em voz alta, aqui neste salão, o senhor me unge na praça, com essa gente olhando. Assim a unção fica valendo pelo que a Igreja fez, e não pelo que o rei pagou. Quanto mais cedo a escola abrir, mais cedo eu me ajoelho.
+>
+> Por fim, para o arauto:
+>
+> — Escreve também que a resposta é do rei, mas o acordo só vale depois que o conselho ler a carta. Cônego, o senhor está convidado para a tarde.
+
+### Mestre → jogador
+
+📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · eleição das chaves da Caixa (hoje à noite, quartel) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)
+
+O arauto escreve tão depressa que a pena espirra. Quando o rei diz "só na fé, não", ele erra uma letra e não para para corrigir.
+
+Theodric ouve tudo de pé, com as mãos cruzadas sobre o selo azul do peito. Na palavra "unção" o sorriso pequeno volta, e fica.
+
+— Sua Majestade negocia como um mercador de Shirone e fala como um pregador. — Inclina a cabeça. — A Santa gosta de reis que pagam depois do serviço feito: é o contrário do que a maioria pede. A unção depois da primeira febre curada, eu aceito em nome da Igreja, e o povo vai preferir assim. O príncipe no banco do filho do moleiro também aceito. — Uma pausa curta. — É um sermão que eu não saberia escrever.
+
+Ele levanta um dedo, o mesmo gesto que o rei usou com a primeira fila.
+
+— O dízimo que fica em Thalmark não é meu para dar. O arcebispo diz na carta até onde eu posso ir. Leio com Sua Majestade à tarde, e o que não couber nela eu escrevo para Milis hoje mesmo. — Senta-se de novo, com a mesma calma com que se levantou. — Estarei no conselho.
+
+Hilda, sem levantar os olhos, risca alguma coisa no livro do tesouro e escreve por cima. Só quem está ao lado dela vê a palavra: dízimo.
+
+Adelheid não disse nada o tempo todo. Continua sem dizer. Tira a mão do ombro de Pax, põe as duas no colo, sobre o tear parado, e olha para o marido do jeito que olha para um saco de farinha que pesa menos do que o moleiro jurou.
+
+🏛️ Leitura do salão: os moleiros do Vale contam nos dedos o que ouviram. Escola, hospital, orfanato, e o rei que só se ajoelha depois de ver a febre curada. Os barqueiros do Vau vão levar a história rio abaixo antes de anoitecer.
+
+O arauto pigarreia e levanta a lista, agora amassada de tanto ser desenrolada: o ferro do ferreiro, a moenda da ponte caída e o pasto das duas aldeias ainda estão nela. O sol já passou da janela do leste.
+
+1. "Ferro, moenda e pasto: Hilda decide pela verba, com o porquê no Livro, e eu assino à tarde. A audiência está encerrada."
+2. "Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. E encerro a audiência."
+3. Encerrar a audiência e chamar Adelheid a sós, antes do conselho.
+4. "Mandem chamar Isolde. Antes da tarde quero saber quem, na Igreja, mandou esse cônego, e quem na Igreja não gostaria que ele tivesse vindo."
+5. "Sem almoço: conselho agora. A carta, as duas contas e o cônego."
+6. Outra ação (descreva)
+
+*Bastidores: `turn new` · `apply` ✅ (2 comandos). Sem dado: o jogador não escolheu teste e quem resiste decide pelo que quer (papel NPC); o cônego aceita a unção depois do serviço e o banco da escola, e o dízimo fica para a carta. Não agendei resposta de Milis: não há rota de Thalmark até lá em `rules/travel.json`, e o mandato do cônego está na carta, que se abre no conselho. Promessa da unção na memória persistente (importância 7). Aviso `NPC_STATIC` na Hilda (o GM não atualizou o humor dela). Sem atrito novo.*
+
+---
+
+## T12 · `T000015`
+
+### Jogador
+
+> Escolho a **3**.
+>
+> Benedikt viu o olhar. Conhece esse olhar há sete anos.
+>
+> — Arauto. Ferro, moenda e pasto ficam no Livro com a data de hoje, e são os primeiros de amanhã de manhã, antes de qualquer outro. Quem veio de longe dorme no paço por conta do rei. — Ele se levanta. — A audiência está encerrada.
+>
+> Espera o salão começar a se esvaziar e se vira para a criada que levou Marthe:
+>
+> — Leve o príncipe para a cozinha e dê alguma coisa para ele comer. Pax, o parafuso fica com você.
+>
+> Depois oferece o braço a Adelheid e sai com ela pela porta pequena atrás do estrado, a que dá para o corredor do tear, onde ministro nenhum entra sem bater. Fecha a porta. Não senta. Fala antes que ela precise falar.
+>
+> — Eu decidi o Pax na frente do reino inteiro sem perguntar à mãe dele. — Diz direto, sem enfeite, do jeito que ele assume um erro de cálculo. — Eu sei. Não vou defender o que eu disse antes de ouvir você. O que foi que pesou errado, Adelheid? O banco da escola, a Igreja, ou ter sido eu sozinho?
+>
+> E fica quieto, esperando.
+
+### Mestre → jogador
+
+📍 Paço de Brennvald, corredor do tear · 🕰️ Dia 1 da Primavera de K450, fim da manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · eleição das chaves da Caixa (hoje à noite, quartel) · ferro, moenda e pasto (amanhã cedo, primeiros do Livro) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)
+
+O corredor do tear é estreito e cheira a lã e a sebo de vela. O tear grande ocupa metade dele, com a peça azul da rainha pela metade, e a luz entra por uma seteira só. Do outro lado da porta, o salão esvazia devagar: passos, o arauto mandando os do Vau para as cozinhas, a voz de Kurt chamando dois guardas pelo nome.
+
+Adelheid não senta. Fica de pé ao lado do tear, com uma das mãos no batente, e deixa ele terminar. Quando ele para e espera, ela demora o tempo de uma lançadeira atravessar a peça inteira.
+
+— O banco não. — A voz é direta, com o sotaque do vale que a corte não tirou. — O banco eu teria escolhido. Ele sentado ao lado do filho do moleiro é a melhor coisa que você disse hoje.
+
+Ela passa o polegar num fio solto da peça azul, sem puxar.
+
+— Foi a Igreja e foi você sozinho, as duas coisas juntas. — Agora olha para ele. — Escola de Milis não ensina só a ler, Benedikt. Quem ensina o menino a ler escolhe o que ele lê primeiro. Daqui a dez anos, o padre que sentou na frente dele todo dia vai saber mais dele do que você. Você passou a manhã escrevendo um livro para quem sentar naquele trono depois de você. Eu sei ler, Benedikt. Você me ensinou.
+
+Ela solta o fio.
+
+— Eu não quero tirar o Pax da escola. Quero saber quem é o padre antes de ele entrar na sala. E quero ver a sala. — Uma pausa curta. — E da próxima vez que for o meu filho, você me olha antes. Não depois.
+
+1. "Você escolhe o mestre dele. Vai no acordo com Milis à tarde, com a sua assinatura do lado da minha."
+2. "Então vem ao conselho hoje. Não como rainha que assiste: como quem sabe o que essa escola tem que ensinar."
+3. "Eu vou embora, sim, Adelheid. Por isso preciso que o que eu deixar aqui funcione sem mim, e você é a primeira coisa que eu deixo."
+4. "Isolde vai saber quem é cada padre que pisar nessa escola antes de ele pisar. E você lê o que ela souber."
+5. "Você tem razão. Eu devia ter olhado antes."
+6. Outra ação (descreva)
+
+*Bastidores: `turn new` · `apply` ✅ (2 comandos). Sem dado: conversa de casal. A Adelheid responde pelo que quer (G1) e pelo que sabe (K0068, o Livro); o GM tirou da narração uma batida na porta (alguém do lado de fora que o estado não tem) e um "todo mundo no paço sabe que você quer ir" (saber que ela não tem gravado). As petições viram o primeiro compromisso de amanhã (`SCH0004`, no 📅). Sem atrito novo.*
+
+---
+
+## T13 · pausado aqui (2026-11-02, fim da rodada de 5 turnos pedida pelo autor)
+
+### Jogador (resposta ao T12, **ainda não processada pelo GM**)
+
+> Escolho a **6**.
+>
+> Benedikt não discute. Ele faz que sim com a cabeça, devagar, como quem confere um número e acha o erro na própria coluna.
+>
+> — Você tem razão. Eu devia ter olhado para você antes. Da próxima vez eu olho.
+>
+> Ele encosta o ombro no batente do outro lado do tear, de frente para ela.
+>
+> — E o que você disse do padre é verdade para todas as crianças, não só para o Pax. Então eu não quero resolver só o Pax. — Fala mais devagar agora, porque está montando a coisa enquanto fala. — A escola é de Milis, mas as crianças são de Thalmark. Hoje à tarde vai para o acordo uma mesa da escola. Você preside. Junto com você ficam dois pais escolhidos pelos pais dos alunos, de mão levantada, como os guardas vão fazer hoje à noite. Nenhum mestre entra numa sala sem a mesa ter conhecido ele antes. A mesa entra na sala na hora que quiser, sem avisar. E se um mestre ensinar o que não deve, a mesa manda embora e Milis manda outro. A Igreja paga os padres. Quem ensina os filhos do reino, o reino escolhe.
+>
+> Ele aponta com o queixo para a peça azul no tear.
+>
+> — E tem uma coisa que você sabe melhor do que eu e do que qualquer padre. Toda criança que sair dessa escola tem que saber fazer conta com os algarismos novos e pesar o alqueire de Thal. Assim nenhum moleiro engana mais nenhuma delas na medida. Quem escreve essa parte do que se ensina é você.
+>
+> Ele se afasta do batente.
+>
+> — Vem ao conselho hoje à tarde e assina o acordo do lado da minha assinatura. Ninguém precisa te chamar de rainha que assiste: você vai estar lá por causa da escola. Se o cônego não aceitar a mesa, a gente fica sem escola até ele aceitar.
+
+*Bastidores: pausa para a auditoria conjunta (Dev e Designer) e as correções. A resposta acima é a ação do T13: uma mesa da escola (a rainha preside, dois pais eleitos, veto e visita sem aviso, a rainha escreve a parte de contas e medidas do que se ensina), que vai ao acordo com Milis no conselho da tarde. Atrito provável: o mesmo `SEM_SISTEMA` de instituição. Nada em voo: o jogador não espera nada além da narração do T13.*

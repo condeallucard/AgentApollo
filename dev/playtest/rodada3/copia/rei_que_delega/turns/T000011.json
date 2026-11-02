@@ -1,0 +1,225 @@
+{
+  "turn": "T000011",
+  "session": "S0001",
+  "base_revision": 10,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 544
+  },
+  "player_input": "Escolho a **6**, que é a 3 com o número corrigido pela conta da Hilda.\n\nBenedikt faz a conta junto com ela, de cabeça. Cinco mortos em dois anos dão uns dois ou três por ano. Cada viúva fica uns dez anos na caixa e os aleijados ficam a vida inteira, então em tempo de paz a conta se firma em pouco mais de cem Ouros por ano. O perigo verdadeiro é um ano de guerra.\n\n— A Hilda tem razão, um vigésimo é demais. — Ele fala alto, e o arauto corrige o livro. — Fica assim: os homens põem na Caixa da Guarda um cinquentavo do soldo. O tesouro não põe nada todo mês. O que o tesouro dá é a garantia: se um dia a caixa não tiver com que pagar uma viúva, o tesouro paga, e isso vem antes de qualquer outra despesa do reino, até da minha.\n\nEle se vira para Kurt:\n\n— Em tempo de paz o cinquentavo sobra. É de propósito. Essa sobra é para o ano em que você tiver a sua guerra, Kurt, porque aí não vão ser cinco nomes. E a leva também entra: quem for chamado põe o cinquentavo enquanto receber soldo, e a viúva dele recebe igual à de um guarda.\n\nPara Hilda, mais baixo:\n\n— A caixa não fica nem com você nem comigo. Os guardas escolhem dois dos deles para guardar as chaves, e você conta o livro dela uma vez por estação, na frente dos dois. O dinheiro é deles; o que é seu é a conta.\n\nE, de volta ao livro:\n\n— A viúva Marthe recebe pela caixa como as outras, a metade, até o filho mais novo fazer catorze anos. O soldo inteiro deste primeiro ano é promessa minha, então quem paga é o tesouro, à parte da caixa. E vai para o livro com o porquê: foi a primeira, e a caixa ainda estava vazia.\n\n(Pela minha conta: 1.800 guardas a um cinquentavo dão uns 32 Ouros por estação, uns 130 por ano, só do bolso deles. A sobra prevista do tesouro volta para perto de 90, menos o Ouro por estação da Marthe. Hilda, confira.)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_benedikt",
+    "targets": [
+      "npc_hilda",
+      "npc_kurt",
+      "npc_marthe"
+    ],
+    "summary": "corrige a Caixa da Guarda: 1/50 dos homens, tesouro garantidor, chaves com dois eleitos"
+  },
+  "relevant": true,
+  "consulted": [
+    "world/domains/dom_reino.json (militar, despesa, fundos)",
+    "world/table_rules.json#TR0005",
+    "world/facts.json (soldo 6 pratas/mês)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Decreto do rei, sem resistência. Hilda confere a conta do rei pelo que está gravado (64.800 cobres por estação) e avisa que a garantia não tem teto (num ano de 100 mortos, 45 Ouros por estação contra 32 de entrada). Kurt faz a eleição das chaves no quartel, à noite. A parte do tesouro sai da despesa; o soldo da Marthe fica à parte.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "confirma a conta do rei e registra a garantia sem teto no livro do tesouro como dívida que ainda não existe",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_kurt",
+      "decision": "vai fazer os homens elegerem os dois das chaves hoje à noite no quartel, de mão levantada, para ninguém dizer que o dinheiro é dele",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_adelheid",
+      "decision": "manda uma criada levar a viúva e os filhos para o banco com pão",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "world/domains/dom_reino.json",
+      "path": "despesa_estacao",
+      "value": -162000,
+      "reason": "Caixa da Guarda corrigida (T000011, TR0006): o tesouro deixa de pôr 1/20 do soldo (162000 cobres por estação); fica o soldo da Marthe à parte"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "world/domains/dom_reino.json",
+      "path": "fundos",
+      "value": [
+        {
+          "id": "caixa_da_guarda",
+          "nome": "Caixa da Guarda",
+          "dono": "a guarda do reino (o rei não tira dela)",
+          "desde_turn": "T000009",
+          "saldo_copper": 0,
+          "entrada_estacao_copper": 64800,
+          "regra": "1/50 do soldo de cada guarda e soldado, e da leva enquanto recebe soldo; o tesouro não contribui: garante (paga a viúva se a caixa faltar, antes de qualquer outra despesa do reino, até a do rei); viúva de morto em serviço recebe metade do soldo até o filho mais novo fazer 14; aleijado em serviço, metade enquanto viver",
+          "chaves": "dois guardas eleitos pelos homens; Hilda conta o livro da caixa uma vez por estação, na frente dos dois",
+          "garantia": {
+            "quem": "tesouro",
+            "prioridade": "antes de qualquer outra despesa do reino",
+            "nota_da_fazenda": "sem teto: num ano de guerra com 100 mortos, 45 Ouros por estação contra 32 de entrada"
+          },
+          "pensionistas": [
+            {
+              "npc": "npc_marthe",
+              "copper_mes": 300,
+              "pago_por": "caixa",
+              "desde": "Primavera de K451",
+              "ate": "o filho mais novo fazer 14",
+              "a_parte": "no primeiro ano o soldo inteiro (600/mês) vem do tesouro, à parte da caixa: promessa do rei, a primeira viúva com a caixa vazia"
+            }
+          ]
+        }
+      ],
+      "reason": "TR0006: 1/50 dos homens (1800 × 600 × 1/50 × 3 = 64800 por estação), tesouro garantidor, chaves com dois eleitos"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0006",
+        "scope": "dominio:dom_reino",
+        "turn": "T000011",
+        "corrige": "TR0005",
+        "text": "Caixa da Guarda, corrigida no Livro das Petições: todo guarda e soldado põe 1/50 do soldo por mês, e a leva também enquanto recebe soldo; o tesouro não põe nada, mas garante: se a caixa faltar, paga a viúva antes de qualquer outra despesa do reino, até a do rei. Viúva de morto em serviço recebe metade do soldo até o filho mais novo fazer 14 anos; aleijado em serviço, metade enquanto viver. Dois guardas eleitos pelos homens guardam as chaves, e a Fazenda conta o livro da caixa por estação na frente deles. A viúva Marthe recebe pela caixa como as outras; o soldo inteiro do primeiro ano é promessa do rei e sai do tesouro, à parte, porque foi a primeira e a caixa estava vazia"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "a caixa da guarda é dos guardas: eles mesmos escolhem quem guarda as chaves, e o tesouro do rei paga se a caixa faltar",
+      "about": [
+        "pc_benedikt"
+      ],
+      "accurate": true,
+      "origin": "loc_brennvald"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O rei corrige a Caixa da Guarda no Livro: 1/50 do soldo dos homens (e da leva quando recebe), o tesouro só garante, dois guardas eleitos guardam as chaves e a Fazenda conta por estação na frente deles; Hilda confere 32 Ouros e meio por estação e avisa que a garantia não tem teto; Kurt marca a eleição das chaves para a noite no quartel",
+      "actors": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt",
+        "npc_marthe"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_adelheid",
+        "npc_pax",
+        "npc_theodric",
+        "npc_ulrich"
+      ],
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Caixa da Guarda corrigida (1/50 dos homens, tesouro garantidor sem teto, chaves com dois eleitos); sobra da primavera volta a 89 Ouros.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_paco_brennvald",
+    "time_label": "manhã",
+    "present": [
+      "pc_benedikt",
+      "npc_hilda",
+      "npc_kurt",
+      "npc_marthe",
+      "npc_adelheid",
+      "npc_pax",
+      "npc_theodric",
+      "npc_ulrich"
+    ],
+    "situation": "audiência: a Caixa da Guarda corrigida no Livro; faltam o ferreiro (ferro da Muralha), a moenda da ponte caída e o pasto do Vau; o cônego espera com a carta de Milis",
+    "last_image": "o cônego segurando a carta de Milis com as duas mãos"
+  },
+  "menu": {
+    "options": [
+      "\"Ferro, moenda e pasto: Hilda decide pela verba dela e escreve o porquê no Livro. Eu assino à tarde. Agora, o cônego.\"",
+      "\"Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. Depois, o cônego.\"",
+      "\"Cônego Theodric, venha. As petições esperam o senhor.\"",
+      "\"Encerro a audiência. O que falta vai para o Livro, e o cônego eu recebo no conselho da tarde, com os três ministros.\"",
+      "\"Kurt, por que esperar a noite? Os guardas que estão neste salão escolhem agora os dois das chaves, na frente do povo.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_hilda",
+    "npc_kurt",
+    "npc_marthe",
+    "npc_adelheid",
+    "npc_pax",
+    "npc_theodric",
+    "npc_ulrich",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 cônego de Milis (depois das petições) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)\n\nO arauto risca a linha do vigésimo com dois traços, como se risca dívida paga, e escreve por cima. A pena range alto no salão parado.\n\nHilda não espera o arauto terminar. O ábaco corre uma vez, e ela fala sem levantar os olhos.\n\n— Mil e oitocentos a seis pratas, um cinquentavo: vinte e um mil e seiscentos cobres por mês. Sessenta e quatro mil e oitocentos por estação. — As contas de osso param. — Trinta e dois Ouros e meio, Majestade. A conta do senhor está certa. A sobra da primavera volta para oitenta e nove, com a viúva.\n\n⚙️ conta pela ficha do reino: 1.800 guardas × 600 cobres × 1/50 × 3 meses = 64.800 cobres por estação, sem dado (a ministra conta o que está gravado)\n\nEla fecha o livro sobre o dedo, para não perder a página.\n\n— Mas a garantia não tem teto. — Agora olha para ele. — Num ano de paz, dois ou três nomes. No ano da guerra do Kurt, se forem cem, são cem viúvas a três pratas: quarenta e cinco Ouros por estação, e a caixa só recebe trinta e dois. O tesouro paga a diferença antes do soldo, antes do trigo, antes do senhor. Eu escrevo isso no livro do tesouro, em vermelho, como dívida que ainda não existe.\n\nKurt ouviu o próprio nome e a palavra guerra na mesma frase. Cruza os braços.\n\n— Se forem cem, a culpa não é da caixa. — Para o rei, mais baixo, com a voz de quartel que ele guarda para o particular: — Benedikt. Os dois das chaves eu faço escolher hoje à noite, no quartel, com a mão levantada. Se eu escolher, vão dizer que é meu dinheiro.\n\nMarthe ainda está de pé diante do estrado, com a criança dormindo no ombro. Ouviu \"a viúva Marthe\" sair duas vezes da boca do arauto e não sabe se pode ir embora. Adelheid resolve por ela: faz um sinal pequeno com a mão do tear para uma criada, que leva a viúva e os filhos para o lado, onde há banco e pão.\n\n💰 tesouro: a parte do rei na Caixa da Guarda sai da despesa (−81 Ouros por estação); fica o soldo da Marthe no primeiro ano, à parte (0,9 Ouro por estação). Sobra prevista da primavera: 89 Ouros\n🏛️ Leitura do salão: os guardas na porta trocam um olhar. O cinquentavo é deles, e a chave também. Ulrich, do Vau, cochicha com o barqueiro do lado; a palavra \"chave\" passa de boca em boca.\n\nO arauto desenrola de novo a lista e lê, depressa, o que falta: o ferreiro quer ferro das pedreiras da Muralha a preço de reino; os moleiros do Vale brigam pela moenda da ponte caída; duas aldeias do Vau disputam o pasto da beira do rio. Na primeira fila, o cônego Theodric segura a carta de Milis com as duas mãos e não pergunta nada.\n\n1. \"Ferro, moenda e pasto: Hilda decide pela verba dela e escreve o porquê no Livro. Eu assino à tarde. Agora, o cônego.\"\n2. \"Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. Depois, o cônego.\"\n3. \"Cônego Theodric, venha. As petições esperam o senhor.\"\n4. \"Encerro a audiência. O que falta vai para o Livro, e o cônego eu recebo no conselho da tarde, com os três ministros.\"\n5. \"Kurt, por que esperar a noite? Os guardas que estão neste salão escolhem agora os dois das chaves, na frente do povo.\"\n6. Outra ação (descreva)",
+  "revision_after": 11,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 554,
+    "label": "K450 Primavera 1, 09:14"
+  },
+  "assigned": {
+    "events": [
+      "E000016"
+    ],
+    "knowledge": [
+      "K0088",
+      "K0089",
+      "K0090",
+      "K0091",
+      "K0092",
+      "K0093",
+      "K0094",
+      "K0095"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0006"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:27:45+00:00",
+  "seal": "71d986395b3af61ba8f77153c72b1549b68e7860264df7dba6c70a099315ea0f"
+}

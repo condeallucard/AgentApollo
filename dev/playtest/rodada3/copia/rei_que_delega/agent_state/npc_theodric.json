@@ -10,19 +10,21 @@
   ],
   "plan": null,
   "intentions": [
-    "pôr escribas de Milis dentro do paço",
-    "falar depois do último peticionário"
+    "ler a carta do arcebispo com o rei no conselho da tarde",
+    "escrever a Milis sobre o dízimo que fica em Thalmark"
   ],
   "mood": "satisfeito",
   "next_initiative": {
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000008",
-    "decision": "aproveita o livro para oferecer em público dois escribas de Milis grátis, a partir de amanhã",
+    "turn": "T000014",
+    "decision": "aceita em nome da Igreja a unção depois da primeira febre curada e o príncipe no banco da escola; o dízimo que fica em Thalmark depende da carta do arcebispo, lida à tarde, e o resto ele escreve a Milis hoje",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "a Aceitação corteja o rei novo antes que a Expulsão o investigue",
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000014",
+  "wants_checked": 162000,
+  "static_decisions": 0
 }

@@ -29,6 +29,19 @@
       "scope": "dominio:dom_reino",
       "turn": "T000009",
       "text": "Caixa da Guarda (Livro das Petições, primeira linha): todo guarda e soldado põe 1/20 do soldo por mês e o tesouro põe outro tanto; a caixa é da guarda e ninguém tira dela para outra coisa, nem o rei; viúva de guarda morto em serviço recebe metade do soldo até o filho mais novo fazer 14 anos; guarda aleijado em serviço, metade enquanto viver. A viúva Marthe recebe do tesouro o soldo inteiro no primeiro ano e depois a metade"
+    },
+    {
+      "id": "TR0006",
+      "scope": "dominio:dom_reino",
+      "turn": "T000011",
+      "corrige": "TR0005",
+      "text": "Caixa da Guarda, corrigida no Livro das Petições: todo guarda e soldado põe 1/50 do soldo por mês, e a leva também enquanto recebe soldo; o tesouro não põe nada, mas garante: se a caixa faltar, paga a viúva antes de qualquer outra despesa do reino, até a do rei. Viúva de morto em serviço recebe metade do soldo até o filho mais novo fazer 14 anos; aleijado em serviço, metade enquanto viver. Dois guardas eleitos pelos homens guardam as chaves, e a Fazenda conta o livro da caixa por estação na frente deles. A viúva Marthe recebe pela caixa como as outras; o soldo inteiro do primeiro ano é promessa do rei e sai do tesouro, à parte, porque foi a primeira e a caixa estava vazia"
+    },
+    {
+      "id": "TR0007",
+      "scope": "dominio:dom_reino",
+      "turn": "T000012",
+      "text": "Lei do custo da guerra (Livro das Petições): ninguém chama a leva nem manda um homem de Thalmark para uma campanha sem que antes a Fazenda leia em voz alta, no conselho, quanto aquela guerra vai custar à Caixa da Guarda em viúvas e aleijados e de onde sai o dinheiro; vale para o Marechal e para o rei. Se a guerra não cabe na conta, o reino não a paga. Atacado, o reino defende primeiro, e a conta vem em três dias, por escrito, no mesmo livro"
     }
   ]
 }

@@ -5,7 +5,42 @@
 > O relatório final (§7 do [programa](programa.md)), o laudo do auditor (§8) e a lista para o autor
 > escolher a ordem (§9) só saem no fim do episódio. Nenhuma regra foi corrigida durante o episódio.
 
-## 1. Onde parou
+## 0. Atualização de 2026-11-02: T08–T12, sem trava, auditoria conjunta
+
+**Pausado no T12 de 30** (a resposta do jogador ao T12 está no fim do [transcript](transcript.md), pendente). A trava
+do §9 saiu (decisão do autor): o que for g2–g3 se corrige já. A auditoria é conjunta, com o Dev no engine e no
+estado e o Designer na condução e na narração (`dev/recado-designer-1.md`).
+
+| | |
+|---|---|
+| Turnos do jogador | **12/30** (`T000011`–`T000015` da cópia nesta rodada; `T000010` é o turno meta de migração) |
+| Fase | ainda a 1 (a audiência acabou no T12; o conselho da tarde é o próximo compromisso, e dele sai o gatilho da fase 2) |
+| Atritos | **18** (6 novos: `SEM_SISTEMA` 3, `SISTEMA_RASO` 2, `INCOERÊNCIA` 1); em jogo, 15 em 12 turnos ≈ 12,5 por 10 |
+| Custo | T08 3 comandos (1 recusa) · T09 2 · T10 4 (1 recusa) · T11 2 · T12 2: média 2,6. As 2 recusas são erros do GM (`NPC_WANTS_UNCHECKED`, regra nova; `attitude` fora da lista) |
+| Narração | 100 % nos turnos medidos (`engine narration`) |
+
+**Auditoria do Dev (engine e estado), T01–T12:**
+1. **Saldo da estação divergente** (`INCOERÊNCIA` g2, corrigido): o `domain` somava só a despesa declarada (149 Ouros
+   de sobra); o fechamento cobra também juros, tributo, projetos e mesadas (89, o número da Hilda). Agora os dois usam
+   `domain.season_charges`, e o relatório mostra a conta aberta.
+2. **A cópia de outubro não passava no engine de hoje:** 7 `SCHEMA` de `scale` em texto livre (erro do setup do GM).
+   Migrada no turno meta `T000010`. Ficam o `WORLD_LAYERS` (potências sem rosto, ferida e relógio: a fase 3 vai ter
+   pouco a mover no tick) e o `POWER_BELOW_DIAL` (o programa fixou "Santo em duas artes"; o piso de hoje do dial
+   overpower é Rei): pergunta ao autor.
+3. **Driver do playtest:** o `fill()` punha um menu fictício até em turno meta, e o recap passava a servir "1. a, 2. b"
+   como menu em aberto. Corrigido (`menu=None` explícito fica `None`).
+4. **Disciplina de conhecimento de NPC:** o GM tirou da narração, antes de aplicar, três falas que davam a um NPC um
+   saber que o estado não dá (cônego e a rainha letrada; Adelheid e "todo mundo sabe que você quer ir"; uma batida na
+   porta sem ninguém do lado de fora). O engine não pegaria nenhuma das três: ficam para o Designer.
+5. **O jogador novo** recebeu um "anteriormente" do GM no lugar do T01–T06 na íntegra (o texto está no transcript).
+
+**O que o jogador fez:** corrigiu a Caixa da Guarda (1/50, o tesouro como garantidor); criou a lei do custo da guerra
+(a Fazenda lê o custo em viúvas antes de qualquer campanha); respondeu ao filho com o "parafuso a mais"; negociou com
+Milis (o dízimo fica no reino com conta pública, o príncipe no banco da escola com o povo, a unção só depois da
+primeira febre curada); e, a sós com a rainha, criou a mesa da escola. **Em 12 turnos, 9 instituições.** O motor de
+instituição é a lacuna que domina o piloto.
+
+## 1. Onde parou (outubro, T07)
 
 | | |
 |---|---|

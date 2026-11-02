@@ -1,36 +1,30 @@
 {
   "location": "loc_paco_brennvald",
-  "time_label": "manhã",
+  "time_label": "fim da manhã",
   "present": [
     "pc_benedikt",
-    "npc_hilda",
-    "npc_kurt",
-    "npc_marthe",
-    "npc_adelheid",
-    "npc_pax",
-    "npc_theodric",
-    "npc_ulrich"
+    "npc_adelheid"
   ],
-  "situation": "audiência: a primeira linha do Livro das Petições é a Caixa da Guarda; Hilda acaba de dizer que o vigésimo é demais; faltam o ferreiro, a moenda e o pasto, e o cônego espera",
+  "situation": "corredor do tear, a sós com Adelheid: ela quer conhecer o padre antes da sala e ver a sala, e ser olhada antes da próxima decisão sobre Pax; o conselho é à tarde",
   "recent": [
-    "O rei põe a Igreja depois do povo e senta sem coroa; Ulrich do Vau pede o meio pedágio de Shirone para os barcos do Vau",
-    "Decreto do pedágio do Vau: o desconto de Shirone vai com a carga; papel em duas vias; prova até o fim da primavera. Adelheid aponta as medidas que não batem.",
-    "Medida única do reino decretada; o alqueire do moinho de Thal vira referência; o rei promete as pedras-padrão.",
-    "Livro das Petições criado (caso igual, decisão igual); Theodric oferece escribas; a viúva Marthe pede o soldo do marido.",
-    "Caixa da Guarda decretada; Marthe recebe o soldo inteiro no primeiro ano; Hilda: o vigésimo é demais e a sobra da primavera cai para 8 Ouros."
+    "Caixa da Guarda corrigida (1/50 dos homens, tesouro garantidor sem teto, chaves com dois eleitos); sobra da primavera volta a 89 Ouros.",
+    "Lei do custo da guerra no Livro (TR0007); Kurt pede também a conta de esperar Markien; Pax pergunta ao pai por que a guerra tem conta.",
+    "O parafuso a mais (o tesouro garante a caixa); as duas contas de Hilda no conselho da tarde; o cônego oferece templo, escola, orfanato e hospital em troca de dízimo, príncipe na fé e unção.",
+    "Resposta do rei a Milis no Livro: unção depois da primeira febre curada, príncipe na escola com o povo, dízimo gasto em Thalmark com conta pública; Theodric aceita duas e deixa o dízimo para a carta; Adelheid contrariada.",
+    "Audiência encerrada (ferro, moenda e pasto amanhã cedo); a sós com Adelheid: o banco sim, a Igreja e o rei sozinho não; ela quer conhecer o padre e ver a sala."
   ],
-  "last_image": "o saquinho de couro no pescoço de Kurt parado",
+  "last_image": "Adelheid soltando o fio solto da peça azul",
   "pending_menu": {
     "options": [
-      "\"Então um centésimo. Corrija o livro: um centésimo dos homens e um centésimo do tesouro.\"",
-      "\"Fica o vigésimo. O que sobrar na caixa vira empréstimo a juro baixo para os próprios guardas.\"",
-      "[Antecedente: economia e finanças] \"Fica o vigésimo, mas só deles. O tesouro não põe nada; põe a garantia: se um dia a caixa faltar, o tesouro cobre.\"",
-      "\"Arauto: ferro, moenda e pasto vão para Hilda decidir pela verba dela, com o porquê no livro. Agora, o cônego.\"",
-      "Encerrar a audiência depois do cônego e chamar o conselho para a tarde: o tesouro inteiro na mesa."
+      "\"Você escolhe o mestre dele. Vai no acordo com Milis à tarde, com a sua assinatura do lado da minha.\"",
+      "\"Então vem ao conselho hoje. Não como rainha que assiste: como quem sabe o que essa escola tem que ensinar.\"",
+      "\"Eu vou embora, sim, Adelheid. Por isso preciso que o que eu deixar aqui funcione sem mim, e você é a primeira coisa que eu deixo.\"",
+      "\"Isolde vai saber quem é cada padre que pisar nessa escola antes de ele pisar. E você lê o que ela souber.\"",
+      "\"Você tem razão. Eu devia ter olhado antes.\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000009"
+    "served_turn": "T000015"
   },
   "pending_question": null,
-  "updated_turn": "T000009"
+  "updated_turn": "T000015"
 }

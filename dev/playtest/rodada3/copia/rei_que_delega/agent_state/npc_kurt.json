@@ -9,17 +9,21 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "impaciente",
+  "intentions": [
+    "levar ao conselho a conta de esperar Markien"
+  ],
+  "mood": "contido",
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000009",
-    "decision": "aceita explicar a caixa aos homens hoje; prevê que vão resmungar do vigésimo até a primeira viúva receber",
+    "turn": "T000013",
+    "decision": "aceita o combinado das duas contas com um sim de cabeça, calado",
     "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": "irmão de armas; a paciência dele é finita",
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000014",
+  "wants_checked": 162000,
+  "static_decisions": 0
 }

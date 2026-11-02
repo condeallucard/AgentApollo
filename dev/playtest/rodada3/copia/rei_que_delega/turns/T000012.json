@@ -1,0 +1,213 @@
+{
+  "turn": "T000012",
+  "session": "S0001",
+  "base_revision": 11,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 554
+  },
+  "player_input": "Escolho a **6**.\n\nBenedikt não discute com Hilda. Ele concorda com ela.\n\n— Escreve em vermelho, Hilda, e deixa o vermelho onde todo mundo veja. — Ele fala alto, para o arauto. — Para o Livro: essa dívida que ainda não existe vira regra do reino. Ninguém chama a leva nem manda um homem de Thalmark para uma campanha sem que antes a Fazenda leia em voz alta, no conselho, quanto aquela guerra vai custar à Caixa da Guarda em viúvas e aleijados, e de onde sai esse dinheiro. Isso vale para o Marechal e vale para mim. Se a guerra não cabe na conta da Hilda, o reino não tem como pagar por ela.\n\nEle levanta um dedo antes que alguém da primeira fila entenda errado:\n\n— Se nos atacarem, a gente defende primeiro e conta depois. Mas a conta vem em três dias, por escrito, no mesmo livro.\n\nPara Kurt, mais baixo, com a mesma voz de quartel que o velho usou:\n\n— Hoje à noite, de mão levantada, como você disse. Amanhã cedo os dois nomes vão para o Livro. E essa regra não é contra você, Kurt. Quando a sua guerra vier, o dinheiro das viúvas já vai estar guardado, e ninguém vai poder dizer que o Marechal levou os homens sem saber o preço.\n\n(As petições do ferro, da moenda e do pasto e o cônego ficam para o próximo turno.)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_benedikt",
+    "targets": [
+      "npc_hilda",
+      "npc_kurt"
+    ],
+    "summary": "lei do custo da guerra: a Fazenda lê em voz alta o custo em viúvas antes de qualquer campanha"
+  },
+  "relevant": true,
+  "consulted": [
+    "world/table_rules.json#TR0006",
+    "agent_state/npc_kurt.json (G1 atacar Markien antes do verão)",
+    "agent_state/npc_pax.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Decreto do rei, sem resistência: o rei limita a si mesmo e ao Marechal. Kurt engole a regra em público e devolve o que serve ao objetivo dele: a Fazenda lê também o custo de esperar Markien. Mundo vivo (3 turnos de cena desde a última iniciativa): Pax sai de trás do trono e pergunta o porquê três vezes.",
+  "npc_decisions": [
+    {
+      "npc": "npc_kurt",
+      "decision": "aceita a lei em público e pede que a Fazenda leia também quanto custa esperar Markien se rearmar",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "motive": "G1"
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "vai pendurar a conta em vermelho na porta do tesouro, onde o Marechal passa",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pax",
+      "decision": "sai de trás do trono e pergunta ao pai por que a guerra tem conta, três vezes seguidas",
+      "initiative": true,
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso",
+        "intentions": [
+          "saber por que a guerra tem conta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_adelheid",
+      "decision": "não puxa o filho de volta; põe a mão no ombro dele e espera a resposta do rei",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0007",
+        "scope": "dominio:dom_reino",
+        "turn": "T000012",
+        "text": "Lei do custo da guerra (Livro das Petições): ninguém chama a leva nem manda um homem de Thalmark para uma campanha sem que antes a Fazenda leia em voz alta, no conselho, quanto aquela guerra vai custar à Caixa da Guarda em viúvas e aleijados e de onde sai o dinheiro; vale para o Marechal e para o rei. Se a guerra não cabe na conta, o reino não a paga. Atacado, o reino defende primeiro, e a conta vem em três dias, por escrito, no mesmo livro"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "o rei de Thalmark pendurou a própria guerra na porta do tesouro: nenhuma campanha sai sem a Fazenda ler em voz alta quantas viúvas ela custa",
+      "about": [
+        "pc_benedikt",
+        "npc_hilda"
+      ],
+      "accurate": true,
+      "origin": "loc_brennvald"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O rei decreta no Livro a lei do custo da guerra (TR0007: a Fazenda lê no conselho o custo em viúvas e aleijados antes de qualquer campanha, para o Marechal e para o rei; atacado, defende e conta em três dias); Kurt aceita em público e pede a conta de esperar Markien; Pax sai de trás do trono e pergunta por que a guerra tem conta",
+      "actors": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt",
+        "npc_pax",
+        "npc_adelheid"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_marthe",
+        "npc_theodric",
+        "npc_ulrich"
+      ],
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Lei do custo da guerra no Livro (TR0007); Kurt pede também a conta de esperar Markien; Pax pergunta ao pai por que a guerra tem conta.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "O rei se obrigou em público: nenhuma campanha nem chamada da leva sem a Fazenda ler antes, no conselho, o custo em viúvas e aleijados (TR0007); atacado, defende e conta em três dias",
+        "importance": 6,
+        "related": [
+          "pc_benedikt",
+          "npc_hilda",
+          "npc_kurt"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_paco_brennvald",
+    "time_label": "manhã",
+    "present": [
+      "pc_benedikt",
+      "npc_hilda",
+      "npc_kurt",
+      "npc_marthe",
+      "npc_adelheid",
+      "npc_pax",
+      "npc_theodric",
+      "npc_ulrich"
+    ],
+    "situation": "audiência: lei do custo da guerra no Livro; Pax pergunta ao pai por que a guerra tem conta; faltam o ferreiro, a moenda e o pasto; o cônego espera",
+    "last_image": "Pax entre o espaldar do trono e a parede, com o parafuso de ferro na mão"
+  },
+  "menu": {
+    "options": [
+      "\"Pax, venha cá.\" Responder ao filho na frente de todos.",
+      "\"Kurt tem razão: as duas contas, hoje à tarde, no conselho. Hilda, ferro, moenda e pasto são seus, pela verba, com o porquê no Livro. Cônego, agora é a sua vez.\"",
+      "\"Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. Depois, o cônego.\"",
+      "\"Encerro a audiência. O que falta vai para o Livro, e o cônego eu recebo à tarde, no conselho, com os três ministros.\"",
+      "\"Cônego Theodric, venha. Antes de qualquer pedido, diga: a Igreja de Milis conta os seus mortos?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_hilda",
+    "npc_kurt",
+    "npc_pax",
+    "npc_adelheid",
+    "npc_marthe",
+    "npc_theodric",
+    "npc_ulrich",
+    "fac_markien",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, salão de audiências · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 eleição das chaves da Caixa (hoje à noite, quartel) · cônego de Milis (depois das petições) · padrões de medida em pedra (o rei) · revisão do pedágio do Vau e juros de Shirone (fim da primavera)\n\nO arauto para com a pena no ar quando ouve \"isso vale para mim\", e só depois escreve. Escreve devagar, duas linhas a mais que nas outras regras.\n\nHilda não sorri, mas fecha o ábaco com um estalo seco, que é o mais perto disso que alguém já viu nela.\n\n— Em vermelho e na parede — diz. — Pendurado na porta do tesouro, onde o Marechal passa todo dia.\n\nKurt demora. O salão inteiro olha para ele, e ele sabe. Quando fala, é alto, para os guardas da porta ouvirem.\n\n— Justo. — Uma pausa. — Então a Hilda lê duas contas no conselho, não uma. Quanto custa a guerra, e quanto custa esperar Markien encher os quartéis de novo. Porque essa segunda conta também tem viúva, Benedikt. Só chega mais tarde.\n\nOs moleiros do Vale batem com a mão aberta no peito, como na coroação. Dois barqueiros do Vau se olham: um rei que pendura a própria guerra na porta do tesouro é coisa que nenhum deles viu.\n\nAtrás do trono, onde ninguém o mandou ficar, uma cabeça de cabelo castanho aparece entre o espaldar e a parede.\n\n— Pai. — Pax tem um parafuso de ferro na mão e a pergunta já pronta. — Por que a guerra tem conta? — Antes que alguém responda: — E por que a viúva vem antes do trigo? E por que o tesouro paga depois, e não antes?\n\nAdelheid não o puxa de volta. Põe a mão no ombro do menino e espera, como o salão inteiro, a resposta do rei.\n\n🏛️ Leitura do salão: o povo ouviu o rei limitar o rei. Os guardas da porta vão contar isso no quartel antes da eleição das chaves.\n\nNa primeira fila, o cônego Theodric endireita a carta de Milis sobre os joelhos. Ainda não pediu nada.\n\n1. \"Pax, venha cá.\" Responder ao filho na frente de todos.\n2. \"Kurt tem razão: as duas contas, hoje à tarde, no conselho. Hilda, ferro, moenda e pasto são seus, pela verba, com o porquê no Livro. Cônego, agora é a sua vez.\"\n3. \"Julgo os três agora: o ferreiro paga o ferro com ferramentas para as obras do reino; a moenda fica com quem reconstruir a ponte; o pasto se divide pelo rio. Depois, o cônego.\"\n4. \"Encerro a audiência. O que falta vai para o Livro, e o cônego eu recebo à tarde, no conselho, com os três ministros.\"\n5. \"Cônego Theodric, venha. Antes de qualquer pedido, diga: a Igreja de Milis conta os seus mortos?\"\n6. Outra ação (descreva)",
+  "revision_after": 12,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 564,
+    "label": "K450 Primavera 1, 09:24"
+  },
+  "assigned": {
+    "events": [
+      "E000017"
+    ],
+    "knowledge": [
+      "K0096",
+      "K0097",
+      "K0098",
+      "K0099",
+      "K0100",
+      "K0101",
+      "K0102",
+      "K0103"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0007"
+    ],
+    "memory": [
+      "M0006"
+    ]
+  },
+  "applied_at": "2026-11-02T22:31:27+00:00",
+  "seal": "afb789628abfe77cf3187568ae214db15546419441ddfe843bcc8facab646a9a"
+}

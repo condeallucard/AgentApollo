@@ -1,0 +1,40 @@
+from gm import *  # noqa: F403
+
+PC, HI, KU, PAX, AD, TH = "pc_benedikt", "npc_hilda", "npc_kurt", "npc_pax", "npc_adelheid", "npc_theodric"
+ops = [
+    {"by": "world", "op": "append", "file": "agent_state/world.json", "path": "scheduled", "value": {
+        "id": "SCH0003", "day": 162000, "at": "tarde", "agenda": True, "status": "pending",
+        "description": "conselho da tarde no paço: Hilda lê as duas contas (o custo da guerra com Markien e o de esperar), pela TR0007 e pelo combinado com Kurt",
+        "event": {"type": "social", "summary": "Conselho da tarde: as duas contas de Hilda", "location": "loc_paco_brennvald", "importance": 5}},
+     "reason": "o rei combinou em público com Kurt as duas contas no conselho (T000013)"},
+    {"by": "gm", "op": "append", "file": "relationships/npc_pax.json", "path": "edges",
+     "value": {"to": HI, "bond": 1, "attitude": "friendly", "wants": "ver o livro vermelho e mexer no ábaco dela"},
+     "reason": "laço já mostrado (os topics do Pax citam o ábaco da Hilda; o rei prometeu o livro vermelho quando ele contar até cem)"},
+]
+go("T000013", "T013",
+   player_input=(SP_GM / "narr" / "P10.txt").read_text(encoding="utf-8").strip(),
+   intent={"type": "social.talk", "actor": PC, "targets": [PAX, KU], "summary": "explica ao filho por que a guerra tem conta (o parafuso a mais), combina as duas contas com Kurt e dá a palavra ao cônego"},
+   relevant=True, consulted=["agent_state/npc_theodric.json (G1 unção; intenção: falar depois do último peticionário)", "canon org_igreja_milis (L-CULT §1.4: orfanatos, escolas de 5 anos, hospital)", "knowledge/npc_theodric.json"],
+   resolution="Fala do rei, sem resistência. As duas contas vão ao conselho da tarde (agendado com o rei sabendo). O cônego toma a palavra que o rei lhe deu: a oferta da Aceitação pelo cânone de Milis (templo, escola de cinco anos, orfanato, hospital, sem custo ao tesouro) em troca de dízimo pelas mãos da Igreja, o príncipe educado na fé e a unção, apontando a cadeira vazia dos Blackboar.",
+   npc_decisions=[{"npc": PAX, "decision": "guarda o parafuso e volta para perto da mãe, contando nos dedos", "uses_knowledge": [], "perceived": ["@0"], "checked": True},
+                  {"npc": KU, "decision": "aceita o combinado das duas contas com um sim de cabeça, calado", "uses_knowledge": [], "perceived": ["@0"], "checked": True, "motive": "G1",
+                   "agent_state": {"mood": "contido", "intentions": ["levar ao conselho a conta de esperar Markien"]}},
+                  {"npc": TH, "decision": "toma a palavra e faz em público a oferta da Igreja: templo, escola, orfanato e hospital em troca de dízimo, do príncipe educado na fé e da unção; aponta a cadeira vazia dos Blackboar", "uses_knowledge": ["K0042"], "perceived": ["@0"], "checked": True, "motive": "G1",
+                   "agent_state": {"intentions": ["que o rei abra a carta do arcebispo", "pôr escribas de Milis dentro do paço"], "mood": "confiante"}},
+                  {"npc": AD, "decision": "fecha a mão no ombro de Pax quando o cônego pede o príncipe educado na fé", "uses_knowledge": [], "perceived": ["@1"], "checked": True,
+                   "agent_state": {"mood": "alerta", "intentions": ["não deixar Pax ir para a escola de Milis"]}}],
+   state_changes=ops,
+   facts=[{"statement": "o cônego Theodric ofereceu em público, em nome da Igreja de Milis, um templo em Brennvald, uma escola de cinco anos, um orfanato e um hospital sem custo ao tesouro, em troca do dízimo dos fiéis recolhido pela Igreja, do príncipe educado na fé e da unção do rei",
+           "about": [TH, "fac_igreja_milis", PC], "tags": ["igreja"], "domain": "world", "secret": False}],
+   rumors=[{"statement": "a Igreja de Milis quer ungir o rei de Thalmark: oferece templo, escola e hospital, e pede o dízimo e o príncipe", "about": [PC, "fac_igreja_milis"], "accurate": True, "origin": "loc_brennvald"}],
+   events=[{"type": "social", "summary": "O rei explica ao filho, na frente do salão, por que a guerra tem conta (o parafuso a mais) e combina com Kurt as duas contas no conselho da tarde",
+            "actors": [PC, PAX, KU], "location": "loc_paco_brennvald", "witnesses": [HI, AD, "npc_marthe", TH, "npc_ulrich"], "importance": 4},
+           {"type": "social", "summary": "O cônego Theodric faz em público a oferta da Igreja de Milis: templo, escola de cinco anos, orfanato e hospital sem custo ao tesouro, em troca do dízimo pelas mãos da Igreja, do príncipe educado na fé e da unção do rei; aponta a cadeira vazia dos Blackboar",
+            "actors": [TH, PC], "location": "loc_paco_brennvald", "witnesses": [HI, KU, AD, PAX, "npc_marthe", "npc_ulrich"], "importance": 6}],
+   memory={"episodic": "O parafuso a mais (o tesouro garante a caixa); as duas contas de Hilda no conselho da tarde; o cônego oferece templo, escola, orfanato e hospital em troca de dízimo, príncipe na fé e unção.", "persistent": [], "resolve_persistent": [], "chronicle": None},
+   time={"advance_minutes": 15},
+   scene={"location": "loc_paco_brennvald", "time_label": "manhã", "present": [PC, HI, KU, "npc_marthe", AD, PAX, TH, "npc_ulrich"],
+          "situation": "audiência: o cônego Theodric acaba de fazer a oferta da Igreja (templo, escola, orfanato, hospital por dízimo, príncipe na fé e unção); a carta do arcebispo segue lacrada no livro de Hilda; faltam ferro, moenda e pasto",
+          "last_image": "a mão de Adelheid fechando no ombro de Pax"},
+   mentions=[PC, HI, KU, PAX, AD, TH, "npc_marthe", "npc_ulrich", "fac_igreja_milis", "fac_casas_antigas", "loc_paco_brennvald"],
+   content_flags=[])

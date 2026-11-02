@@ -21,7 +21,12 @@
     "earth_background": null,
     "wants": "um tesouro que nunca mais dependa de credor",
     "wound": "já foi coisa com preço",
-    "unique": "conta moedas de olhos fechados, pelo som que fazem na mesa"
+    "unique": "conta moedas de olhos fechados, pelo som que fazem na mesa",
+    "topics": [
+      "a dívida de 3.000 Ouros com Shirone e os juros de 2% por estação",
+      "o que sobra no tesouro no fim da primavera",
+      "gasto que não tem conta escrita"
+    ]
   },
   "stats": {
     "attributes": {

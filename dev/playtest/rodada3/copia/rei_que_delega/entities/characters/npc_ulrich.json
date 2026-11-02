@@ -21,7 +21,11 @@
     "earth_background": null,
     "wants": "que o barco do Vau pague o mesmo pedágio que o estrangeiro",
     "wound": "",
-    "unique": "para a três passos do estrado, onde o povo do Vau acha que se para"
+    "unique": "para a três passos do estrado, onde o povo do Vau acha que se para",
+    "topics": [
+      "o pedágio que o barco do Vau paga a mais que o de Shirone",
+      "o frete do rio e os barqueiros"
+    ]
   },
   "stats": {
     "attributes": {

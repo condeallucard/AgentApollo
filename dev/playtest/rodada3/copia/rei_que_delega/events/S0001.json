@@ -370,6 +370,167 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O rei corrige a Caixa da Guarda no Livro: 1/50 do soldo dos homens (e da leva quando recebe), o tesouro só garante, dois guardas eleitos guardam as chaves e a Fazenda conta por estação na frente deles; Hilda confere 32 Ouros e meio por estação e avisa que a garantia não tem teto; Kurt marca a eleição das chaves para a noite no quartel",
+      "actors": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt",
+        "npc_marthe"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_adelheid",
+        "npc_pax",
+        "npc_theodric",
+        "npc_ulrich"
+      ],
+      "importance": 5,
+      "id": "E000016",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 554,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O rei decreta no Livro a lei do custo da guerra (TR0007: a Fazenda lê no conselho o custo em viúvas e aleijados antes de qualquer campanha, para o Marechal e para o rei; atacado, defende e conta em três dias); Kurt aceita em público e pede a conta de esperar Markien; Pax sai de trás do trono e pergunta por que a guerra tem conta",
+      "actors": [
+        "pc_benedikt",
+        "npc_hilda",
+        "npc_kurt",
+        "npc_pax",
+        "npc_adelheid"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_marthe",
+        "npc_theodric",
+        "npc_ulrich"
+      ],
+      "importance": 6,
+      "id": "E000017",
+      "turn": "T000012",
+      "day": 162000,
+      "minute": 564,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O rei explica ao filho, na frente do salão, por que a guerra tem conta (o parafuso a mais) e combina com Kurt as duas contas no conselho da tarde",
+      "actors": [
+        "pc_benedikt",
+        "npc_pax",
+        "npc_kurt"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_adelheid",
+        "npc_marthe",
+        "npc_theodric",
+        "npc_ulrich"
+      ],
+      "importance": 4,
+      "id": "E000018",
+      "turn": "T000013",
+      "day": 162000,
+      "minute": 579,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O cônego Theodric faz em público a oferta da Igreja de Milis: templo, escola de cinco anos, orfanato e hospital sem custo ao tesouro, em troca do dízimo pelas mãos da Igreja, do príncipe educado na fé e da unção do rei; aponta a cadeira vazia dos Blackboar",
+      "actors": [
+        "npc_theodric",
+        "pc_benedikt"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_kurt",
+        "npc_adelheid",
+        "npc_pax",
+        "npc_marthe",
+        "npc_ulrich"
+      ],
+      "importance": 6,
+      "id": "E000019",
+      "turn": "T000013",
+      "day": 162000,
+      "minute": 579,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O rei responde em público à oferta de Milis (escola, hospital e orfanato aceitos; dízimo recolhido pela Igreja, mas gasto em Thalmark com conta pública anual; o príncipe na escola com o povo; a unção depois da primeira febre curada e da primeira turma lendo; vale depois da carta); Theodric aceita a unção e o banco, e deixa o dízimo para a carta; Adelheid cala",
+      "actors": [
+        "pc_benedikt",
+        "npc_theodric"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [
+        "npc_hilda",
+        "npc_kurt",
+        "npc_adelheid",
+        "npc_pax",
+        "npc_marthe",
+        "npc_ulrich"
+      ],
+      "importance": 7,
+      "id": "E000020",
+      "turn": "T000014",
+      "day": 162000,
+      "minute": 594,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No corredor do tear, a sós, o rei admite a Adelheid que decidiu Pax sem perguntar; ela aprova o banco da escola, diz que pesaram a Igreja e ele sozinho, e pede para conhecer o padre antes da sala, ver a sala e ser olhada antes da próxima decisão sobre o filho",
+      "actors": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "location": "loc_paco_brennvald",
+      "witnesses": [],
+      "importance": 5,
+      "id": "E000021",
+      "turn": "T000015",
+      "day": 162000,
+      "minute": 614,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

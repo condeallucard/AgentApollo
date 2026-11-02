@@ -14,6 +14,17 @@ from .errors import EngineError
 COPPER_PER_GOLD = 2000  # SM §24: 1 Ouro = 20 pratas = ~2.000 cobres
 
 
+def season_charges(d: dict) -> dict:
+    """O que a estação cobra além da despesa declarada. O relatório e o fechamento fazem a mesma conta (piloto j3, T000011:
+    o `domain` dava 149 Ouros de sobra, sem os juros de Shirone, e o fechamento daria 89)."""
+    return {"juros": sum(round(int(x.get("principal_copper", 0)) * float(x.get("juros_estacao", 0))) for x in d.get("divida", []) or []),
+            "tributo": round(int(d.get("renda_estacao", 0)) * float(d.get("tributo", 0) or 0)),
+            "projetos": sum(int(p.get("custo_estacao_copper", 0)) for p in d.get("projetos", []) or []
+                            if int(p.get("estacoes_restantes", 0)) > 0 and p.get("status", "andamento") == "andamento"),
+            "mesadas": sum(m["copper"] for m in d.get("mesadas", []) or []
+                           if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0)}
+
+
 def domain_report(c: Campaign, domain_id: str) -> dict:
     rel = f"world/domains/{domain_id}.json"
     if not c.exists(rel):
@@ -28,7 +39,8 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
     pop = int(d.get("populacao", 0))
     production = (pop * lo, pop * hi)
     tax_lo, tax_hi = gdp["tax_share"]
-    renda, despesa = int(d.get("renda_estacao", 0)), int(d.get("despesa_estacao", 0))
+    charges = season_charges(d)
+    renda, despesa = int(d.get("renda_estacao", 0)), int(d.get("despesa_estacao", 0)) + sum(charges.values())
     saldo = renda - despesa
     floor = rules["population_floor"].get(d.get("escala_populacao") or "", None)
     sentiment = d.get("sentimento") or {}
@@ -36,7 +48,8 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
         "domain": domain_id, "nome": d.get("nome"), "populacao": pop, "prosperidade": band,
         "producao_anual_ouros": [round(production[0]), round(production[1])],
         "arrecadacao_anual_esperada_ouros": [round(production[0] * tax_lo), round(production[1] * tax_hi)],
-        "estacao": {"renda_copper": renda, "despesa_copper": despesa, "saldo_copper": saldo,
+        "estacao": {"renda_copper": renda, "despesa_copper": despesa, "despesa_declarada_copper": int(d.get("despesa_estacao", 0)),
+                    **{f"{k}_copper": v for k, v in charges.items()}, "saldo_copper": saldo,
                     "tesouro_apos_copper": int(d.get("tesouro_copper", 0)) + saldo},
         "ciclo_da_estacao": rules["season_cycle"]["steps"],
         "verba_aprovada_executa_sozinha": rules["season_cycle"].get("approved_budget_executes"),
@@ -67,10 +80,14 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
 
 def domain_text(r: dict) -> str:
     e = r["estacao"]
+    season = f"   estação: renda {e['renda_copper']} − despesa {e['despesa_copper']} = {e['saldo_copper']} cobres → tesouro {e['tesouro_apos_copper']}"
+    charges = [f"{k} {e[f'{k}_copper']}" for k in ("juros", "tributo", "projetos", "mesadas") if e[f"{k}_copper"]]
+    if charges:
+        season += f" (declarada {e['despesa_declarada_copper']} + {' + '.join(charges)})"
     lines = [f"🏛️ {r['nome']} ({r['domain']}) · população {r['populacao']} · prosperidade {r['prosperidade']}",
              f"   PIB anual {r['producao_anual_ouros'][0]}–{r['producao_anual_ouros'][1]} Ouros · arrecadação esperada "
              f"{r['arrecadacao_anual_esperada_ouros'][0]}–{r['arrecadacao_anual_esperada_ouros'][1]} Ouros/ano (rules/domain.json#gdp)",
-             f"   estação: renda {e['renda_copper']} − despesa {e['despesa_copper']} = {e['saldo_copper']} cobres → tesouro {e['tesouro_apos_copper']}"]
+             season]
     for region, s in r["sentimento"].items():
         lines.append(f"   {region}: aprovação {s.get('aprovacao')} · devoção {s.get('devocao')}")
     lines.append("   ciclo: " + " → ".join(r["ciclo_da_estacao"]))
@@ -131,8 +148,8 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     label = season_label(c, idx)
     renda = int(d.get("renda_estacao", 0))
     declared = int(d.get("despesa_estacao", 0))
-    juros = sum(round(int(x.get("principal_copper", 0)) * float(x.get("juros_estacao", 0))) for x in d.get("divida", []) or [])
-    tributo = round(renda * float(d.get("tributo", 0) or 0))
+    charges = season_charges(d)
+    juros, tributo = charges["juros"], charges["tributo"]
     projetos, custo_proj, concluidos = [], 0, []
     for p in d.get("projetos", []) or []:
         p = dict(p)
