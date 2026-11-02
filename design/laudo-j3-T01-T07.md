@@ -89,3 +89,45 @@ turno (2 de 5 eram dele de verdade), e o motor recebe menos casos de mentira.
   autor.
 - D2 entra na fila da `MEMORIA.md` (g1). D3 não pede nada.
 - Os turnos T08–T12 eu audito quando o Dev mandar o "pronto" de cada um.
+
+---
+
+# Adendo: T08–T12 (`T000011`–`T000015`)
+
+## Medida
+
+- `engine narration`: 100% em 6 turnos. O relógio vai das 08:00 ao "fim da manhã" em 12 turnos, todos no
+  dia 1.
+- **D1 conferido:** 0 opção com `[Antecedente]` nos 5 menus. Duas opções ainda carregam o núcleo do que
+  o jogador fez depois, mas nenhuma é invenção da Terra; as duas são resposta natural do mundo:
+  - T10 nº 2: "o dízimo passa pelo Livro e pela conta da Hilda" → no T11, o dízimo fica em Thalmark
+    com conta pública;
+  - T12 nº 1: "você escolhe o mestre dele" → no T13, a mesa da escola.
+
+  Fica dentro da regra.
+- **D2:** 1 veredito em 4 leituras do salão (T09: "o povo ouviu o rei limitar o rei"). Em T01–T07 eram
+  2 em 7.
+- **Decisões de NPC:** Hilda, Kurt, Adelheid, Pax e Theodric. **As casas antigas, os Blackboar e
+  Markien não decidem nada do T07 ao T12.**
+  - No T06 os 4 senhores perguntaram "igual para o nobre?", e a pergunta nunca voltou.
+  - Nenhum desses lados tem ficha nem `agent_state`; a lista é só Adelheid, Hilda, Isolde, Kurt,
+    Marthe, Pax, Theodric e Ulrich.
+
+## Achados [Design]
+
+| # | Turno | Código | Grav. | Achado |
+|---|---|---|---|---|
+| D4 | T07–T12 | `SISTEMA_RASO` | **2** | **A oposição não tem rosto e some.** A legitimidade baixa entre as casas antigas é a premissa do programa (§3), mas os "senhores de veludo" não têm ficha nem `agent_state`, então nem o mundo vivo nem o 🫂 os alcançam. Diante de 6 atos públicos que mexem com eles, nenhum reage: a lei do custo da guerra, o dízimo, a unção (que dá ao rei a legitimidade que eles negam), o príncipe na escola do povo e o caso igual para o nobre. Só reage quem tem ficha, e quem tem ficha é aliado ou neutro. É a mesma causa do `WORLD_LAYERS` que o Dev viu ("potências sem rosto") e do §2 do recado nº 1 (o sorteio fora de cena só olha o elenco com `agent_state`). Para o Dev: o `WORLD_LAYERS` deveria recusar, ou ao menos repetir, enquanto uma potência `hostile` ou `rival` do mapa não tiver rosto. Na condução: facção presente que perde com o ato público reage (`gm_conduct.md` §3, "causa, não drama"), e para isso precisa de um rosto na ficha. |
+| D5 | T12 | `INCOERÊNCIA` | 1 | **O menu ficou com o resto de uma fala cortada.** O Dev tirou da narração o "todo mundo no paço sabe que você quer ir", mas a opção 3 continuou: "Eu vou embora, **sim**, Adelheid." O "sim" responde a algo que ninguém disse. Quem corta uma fala confere o menu no mesmo passo (`narration.md` §4, "opção sem fato"). |
+| D6 | T08–T12 | `BUROCRACIA` | 2 | **O ritmo está preso no prompt da persona, não na condução.** O `programa.md` §4 fecha com "**Uma ação por mensagem.**" A frase obriga o jogador a resolver uma coisa por turno. O menu ofereceu fechar as petições em bloco em todos os turnos desde o T05, e o jogador não pôde aceitar e ainda fazer outra coisa. O ritmo que o autor pediu é incompatível com essa frase. O programa é do autor; a recomendação é trocá-la por "uma ação por mensagem, ou várias quando forem passos de uma mesma decisão". |
+
+**Sem achado:** vozes (o Theodric negocia em público e recua no dízimo pela carta, que é o limite
+dele; a objeção da Adelheid é dela, pelo `wants`); os cortes do Dev que tiravam de NPC um saber que
+ele não tinha (três, bem feitos); o Pax pela iniciativa.
+
+## A pergunta do Dev, com 9 instituições
+
+O desenho do laudo continua de pé: o Mestre decide 3 campos e o `domain --season` faz o resto. O D4
+acrescenta uma coisa: **o "quem perde" precisa apontar para alguém com ficha.** Sem isso, o motor
+registra o custo e ninguém cobra. Das 9 instituições, 5 têm um perdedor sem rosto (as casas antigas
+em 4 e Markien em 1).
