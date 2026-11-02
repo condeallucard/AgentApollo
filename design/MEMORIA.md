@@ -76,17 +76,16 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-0000000. **Recado nº 13** (`design/recado-dev-13.md`, 02/11, liberado pelo autor com o `absent` fora; enviar ao Dev depois do /clear dele): o tom adulto nas duas faces do Mundo Pleno.
-   Medido na dante (42 turnos narrados, temas em `present`): o Mestre não abriu o `content.md` até o autor pedir;
-   0 escravidão, 0 bordel e 0 fome na prosa em Ars; o 🌑 disparou e o `theme_skip` genérico do T000028 o zerou;
-   3 de 6 NPCs adultos sem compleição; o ajuste ficou só no chat. Pede: o AGENTS §13 positivo (+178 B, teto
-   15.650), o skip que adia 5 cenas em vez de zerar (`THEME_SKIP_REPEAT`), `profile.build` com `BUILD_MISSING`,
-   a linha 🔞 no recap, uma linha no índice e o `absent` fora (tabela do content.md e o validate).
-   v4 (o autor pediu mais e o porquê do motivo genérico): os 2 skips da dante (T028 e T054, hoje) vieram
-   do próprio aviso: "ninguém no estado" mais "nunca por cena solta" só deixa o skip; o cânone sai cortado
-   em 220 caracteres, com o Norte e Milis e sem Asura; o skip zera; qualquer frase vale. Pede o trecho do
-   cânone pela região, o aviso pedindo o rosto, o skip recusado sem carregador (`THEME_SKIP_NO_CARRIER`) e
-   adiado 5 cenas, e os carregadores na linha 🔞. Esperando o autor fechar a v4 antes de enviar.
+0000000. **Recado nº 13** (`design/recado-dev-13.md`, v5, 02/11, liberado pelo autor e enviado ao Dev novo, depois do
+   /clear dele): o tom adulto nas duas faces do Mundo Pleno. Medido na dante: o Mestre não abriu o `content.md`;
+   0 escravidão, 0 bordel e 0 fome em 42 turnos; o 🌑 virou skip genérico 2 de 2 vezes (T028 e T054), porque o
+   próprio aviso empurrava ("ninguém no estado" + "nunca por cena solta", o cânone cortado em 220 caracteres sem
+   Asura, o skip zerando); 3 de 6 NPCs sem compleição. Pede: o AGENTS §13 positivo (+178 B, teto 15.650), o
+   `absent` fora, o 🌑 com o trecho da região, o rosto pedido, `THEME_SKIP_NO_CARRIER`, o skip que adia 5 cenas,
+   **o quadro de fundo como mangá** (uma frase visual sem gancho, que zera o contador; o autor: "não quero
+   forçado, mas tem que ter o tema"), `profile.build`/`BUILD_MISSING`, a linha 🔞 no recap e o índice. Ao
+   retomar: conferir o "pronto" do Dev (o diff, a simulação com o skip do T054 recusado e o quadro de fundo) e,
+   depois da leva, ver na dante se o tema aparece como quadro de fundo e se os NPCs ganham `build`.
 000000. **Auditoria conjunta do j3** (recado do Dev nº 1, `dev/recado-designer-1.md`, 02/11; trava retirada
    pelo autor). Laudo do T01–T07 em `design/laudo-j3-T01-T07.md`: narração 100% na máquina; D1 (g2), o menu
    `[Antecedente]` entrega a invenção da Terra pronta (3 de 6 jogadas institucionais) → **recado nº 12**
