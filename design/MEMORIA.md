@@ -86,8 +86,9 @@
    do Claude (6 lacunas) e os ponteiros de narração no `rules/index.json` (6 de 8 perguntas de
    forma erram). O autor decidiu A5 e A6 (01/11: toda mesa); texto pronto feito (21 trocas, −252
    bytes; a A6 tira a "Criação Express" de todo lugar) e 6 linhas do índice (8 de 8 na
-   cópia). Enviado ao DEV em 01/11 (SendMessage, com o OK do autor); quando ele aplicar, conferir o
-   diff, medir e registrar.
+   cópia). Aplicado na leva 54 (`339bb55`) e conferido: 21 de 21 trocas, 8 de 8 ponteiros no
+   projeto real. A parte B (§F: os 3 buracos da simulação, 3 trocas, −72 B, e o
+   `cosmologia.json`) espera o OK do autor para ir ao DEV.
 3. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
 4. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):

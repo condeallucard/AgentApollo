@@ -423,4 +423,85 @@ PERGUNTA primeiro qual caminho, propõe o build passo a passo e explica
 
 1. ~~O autor decide A5 e A6~~ (01/11: as duas valem para toda mesa).
 2. ~~O Designer escreve o texto pronto e as linhas do índice~~ (01/11, §C e §D).
-3. O autor dá o OK; o recado vai ao DEV, que aplica numa leva só e avisa o Codex pelo OOC.
+3. ~~O autor dá o OK e o DEV aplica~~ (01/11, leva 54, `339bb55`).
+4. A parte B (§F) espera o OK do autor.
+
+## F. Parte B: depois da leva 54 (`339bb55`)
+
+**Conferido pelo Designer em 01/11:**
+- as 21 trocas estão no main (a T11 ficou com a chave renomeada para `rule`, a pedido do DEV);
+- os 6 ponteiros acertam as 8 perguntas no projeto real;
+- a simulação (`dev/playtest/sessao_zero_passo1.md`) fez 3 perguntas de 3 com a recomendação primeiro.
+
+A simulação achou três buracos. O terceiro causou a primeira escrita com ranks e nomes de dial
+inventados:
+1. a ordem dos 5 passos só está na skill;
+2. nenhum arquivo diz o que vai no passo "conceito";
+3. a skill e o protocolo não apontam onde estão os valores das opções.
+
+O DEV estimou +120 B; as trocas abaixo saem por −72. A ordem vai para o JSON, que é onde o
+Mestre lê por campo (`character_creation_steps.rule`). O item 3 do `flow` deixa de repetir a
+lista do protocolo e aponta para ela. O protocolo e a skill apontam para os valores. Os três
+ponteiros resolvem pelo `engine rules`.
+
+### U1 · ordem e passo 1 · `universes/mushoku_tensei/rules/origins.json` · saldo -50 bytes
+
+atual:
+```
+"rule": "um passo por mensagem, cada um com a proposta pronta, errando para cima (autor, 2026-11-01)",
+```
+novo:
+```
+"rule": "um passo por mensagem, com a proposta pronta, errando para cima (autor, 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, temas de content.md §2); 2 alma, poder e patrono; 3 berço e ficha; 4 elenco; 5 mundo e abertura",
+```
+
+atual:
+```
+      "3. O GM propõe o BUILD COMPLETO, passo a passo: origem e início; antecedente (perfil e domínios); Herança mapeada; Dádiva Suprema recomendada (+ alternativas em 1 linha); bênçãos; escola; atributos; contornos dos poderes já com a leitura generosa; perfil do patrono esboçado",
+```
+novo:
+```
+      "3. O GM propõe o BUILD COMPLETO, passo a passo (o que entra: gm/character_creation.md §2, item 3)",
+```
+
+### U2 · ordem e valores · `gm/character_creation.md` · saldo -13 bytes
+
+atual:
+```
+   convidando o conceito e listando o que ele PODE (não precisa) dizer:
+   origem, ponto de partida, poder inicial, deslocamento, patrono, herança,
+   exposição a temas pesados.
+```
+novo:
+```
+   convidando o conceito, com o que ele PODE dizer em
+   `origins.json#mundo_pleno_dials` e `content.md` §2.
+```
+
+atual:
+```
+3. **O GM propõe O BUILD COMPLETO, passo a passo:**
+```
+novo:
+```
+3. **O GM propõe O BUILD COMPLETO, passo a passo** (ordem em
+   `origins.json#character_creation_steps.rule`):
+```
+
+### U3 · valores · `.agents/skills/rpg-start-campaign/SKILL.md` · saldo -9 bytes
+
+atual:
+```
+     listando o que ele pode dizer (origem, partida, poder, deslocamento,
+     patrono, herança, temas pesados).
+```
+novo:
+```
+     com as opções do arquivo, sem inventar (`origins.json#mundo_pleno_dials`,
+     `content.md` §2).
+```
+
+**Também para o DEV:** a frase "na Criação Express" do `canon/world/cosmologia.json`. A
+recomendação é trocar por "na criação", com `canon lint` e `canon index`, para nenhum texto
+mandar o fluxo antigo. O teste da leva 54 (`CreationStepsTest`) pode exigir a ordem no
+`rule` (reprova no JSON de hoje).
