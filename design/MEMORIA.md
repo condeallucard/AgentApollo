@@ -76,6 +76,16 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+0000. **Recado nº 10** (`design/recado-dev-10.md`, 02/11, liberado pelo autor e enviado ao DEV): o
+   combate da aranha na dante (T039–T042). Medido: a aranha perdeu 3 de 3 vezes por um controle sem
+   regra (Nervos rolados contra a CA, sem teste de saída), 2 rodadas viraram resumo (`menu: null`), e a
+   brecha é a §1-A da narration.md, que mede o patamar pelo PC (Dante Imperial) e não por quem luta
+   (Gerard e Pernida, Rei). Dante fora da luta é legítimo (autor). Pede: `conditions.controlado` (saída
+   por VIT ou CAR, a Constituição e a Sabedoria do D&D; o CON daqui é Controle), `round_narration` com
+   ⚔️ e 🎵, `narration.json#soundtrack`, 4 trocas com saldo negativo, `ROUND_WITHOUT_MENU`,
+   `TURN_SKIPPED` e o aviso `CONTROL_VS_AC` (medir antes). OOC: `## Trilha` no DNA da dante pela
+   pesquisa Quincy da tag (`quincy_visual.md`, `quincy_assinaturas.json`). Ao retomar: conferir o diff
+   da leva e jogar uma luta na cópia.
 000. **Recado nº 9** aplicado na leva 57 (`5c0150c`) e conferido: textos fiéis (oráculo −9 B, não −11),
    os 3 testes novos passam, a simulação recusa o `mundo:A` e o "anel de 200 cobres", `validate` da dante
    sem erro. Os dois [Design] saíram para o `achados_feitos.md` (`035985e`). Ao retomar: conferir na
