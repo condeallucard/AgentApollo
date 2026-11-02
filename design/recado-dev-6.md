@@ -425,7 +425,7 @@ PERGUNTA primeiro qual caminho, propõe o build passo a passo e explica
 2. ~~O Designer escreve o texto pronto e as linhas do índice~~ (01/11, §C e §D).
 3. ~~O autor dá o OK e o DEV aplica~~ (01/11, leva 54, `339bb55`).
 4. ~~A parte B (§F)~~ aplicada (01/11, `73e2cc0`) e conferida.
-5. A parte C (§G) foi enviada ao DEV em 01/11, com o OK do autor.
+5. ~~A parte C (§G)~~ aplicada (01/11, `f32e954`) e conferida. Recado fechado; o DEV apaga este arquivo.
 
 ## F. Parte B: depois da leva 54 (`339bb55`)
 
