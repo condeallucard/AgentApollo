@@ -13,6 +13,10 @@
   Os dois reprovavam no texto antigo. Cosmético: a mensagem do `PATRON_INCOMPLETE`, e as chaves
   `express_rule`/`express_flow` viraram `rule`/`flow`. Simulação de um passo em
   `dev/playtest/sessao_zero_passo1.md`, com três buracos para o Designer.
+  Parte B (recado §F, o Designer conferiu a 54): os três buracos foram fechados com 3 trocas, −72 B. A ordem dos
+  5 passos e os valores do passo 1 estão em `origins.json#character_creation_steps.rule`, e o protocolo e a skill
+  apontam para eles. "na Criação Express" saiu do `cosmologia.json` (passou no canon lint). O `CreationStepsTest`
+  agora exige a ordem no `rule`; reprovava no JSON antigo.
 
 - 2026-11-01 · dante_silbern T000008–T000010 (Codex) · **[Design] respondido pelo Designer, sem código.** O GM
   marcou `incerto` por falta de dado (distância da taverna a Ars, horário da guilda) e o NÃO barrou a ida à guilda;

@@ -422,11 +422,11 @@
       "11. Registro na guilda (opcional)",
       "12. Motivação e arrependimento"
     ],
-    "rule": "um passo por mensagem, cada um com a proposta pronta, errando para cima (autor, 2026-11-01)",
+    "rule": "um passo por mensagem, com a proposta pronta, errando para cima (autor, 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, temas de content.md §2); 2 alma, poder e patrono; 3 berço e ficha; 4 elenco; 5 mundo e abertura",
     "flow": [
       "1. O jogador declara o conceito em 1 mensagem (livre)",
       "2. O GM pesquisa a obra-fonte se houver Herança ou patrono inspirado em figura existente",
-      "3. O GM propõe o BUILD COMPLETO, passo a passo: origem e início; antecedente (perfil e domínios); Herança mapeada; Dádiva Suprema recomendada (+ alternativas em 1 linha); bênçãos; escola; atributos; contornos dos poderes já com a leitura generosa; perfil do patrono esboçado",
+      "3. O GM propõe o BUILD COMPLETO, passo a passo (o que entra: gm/character_creation.md §2, item 3)",
       "4. O jogador ajusta por cima; o que não comentar está aceito",
       "5. Escolha nova vira pergunta com a recomendação do GM; ele decide sozinho só a ficha que sai das decisões"
     ],

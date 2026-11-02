@@ -239,6 +239,9 @@ class CreationStepsTest(unittest.TestCase):
             self.assertRegex(t, r"(?i)escolha\s+nova[^.]*pergunta[^.]*recomendação")
             self.assertRegex(t, r"(?i)erra(ndo)?\s+para\s+cima")
             self.assertNotIn("3–4 perguntas", t)
+        # simulação da leva 54: a ordem dos passos só estava na skill, e o passo 1 sem os valores fez o GM inventar
+        rule = json.loads(text_of(U / "rules/origins.json"))["character_creation_steps"]["rule"]
+        self.assertRegex(rule, r"1 conceito \(origins\.json#mundo_pleno_dials.*2 alma.*3 berço.*4 elenco.*5 mundo")
         self.assertTrue((REPO / "gm/patron.md").exists())
         self.assertTrue((REPO / ".agents/skills/rpg-patron/SKILL.md").exists())
 

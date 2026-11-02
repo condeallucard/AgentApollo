@@ -21,15 +21,15 @@ sempre em profundidade total. Só o **personagem** tem diais.
 1. **O jogador declara o conceito em 1 mensagem** (livre: "quero um
    reencarnado com poderes de [obra/estilo], personalidade X, que vai
    construir Y"). Se ele ainda não disse nada, abra com **uma** mensagem
-   convidando o conceito e listando o que ele PODE (não precisa) dizer:
-   origem, ponto de partida, poder inicial, deslocamento, patrono, herança,
-   exposição a temas pesados.
+   convidando o conceito, com o que ele PODE dizer em
+   `origins.json#mundo_pleno_dials` e `content.md` §2.
 2. **Pesquisa**: se houver Herança de outra obra (XI-5), personagem
    existente (XI-5-A) ou patrono inspirado em figura existente (XI-3), o
    GM pesquisa a obra-fonte ANTES de propor (habilidades, custos, limites,
    estágios, filosofia, voz). Sem acesso à web, use o que o jogador disser
    e marque o que é suposição.
-3. **O GM propõe O BUILD COMPLETO, passo a passo:**
+3. **O GM propõe O BUILD COMPLETO, passo a passo** (ordem em
+   `origins.json#character_creation_steps.rule`):
    - origem e início (nascimento · adolescência · vida adulta);
    - **antecedente** da vida anterior, se Reencarnado (SM §5-A item 7):
      profissão/treino, perfil **especialista** ou **generalista**, domínios

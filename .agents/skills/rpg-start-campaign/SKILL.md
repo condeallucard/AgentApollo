@@ -16,8 +16,8 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
 
 2. **Criação passo a passo, com proposta** (autor, 2026-11-01; SM XI-2).
    - O jogador declara o conceito em uma mensagem; se não declarou, peça-o
-     listando o que ele pode dizer (origem, partida, poder, deslocamento,
-     patrono, herança, temas pesados).
+     com as opções do arquivo, sem inventar (`origins.json#mundo_pleno_dials`,
+     `content.md` §2).
    - Pesquise a obra-fonte se houver Herança, personagem existente ou
      patrono inspirado em figura existente.
    - **Um passo por mensagem**, cada um com a proposta pronta, errando para
