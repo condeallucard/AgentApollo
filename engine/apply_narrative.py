@@ -121,6 +121,36 @@ def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
                                f"fluxos (gm/time_and_world.md, Time skip); o que de fato não mudou, diga na prosa")
 
 
+def _check_combat_round(c: Campaign, turn: dict, rep: Report) -> None:
+    """Uma rodada por turno, com menu, e a vez de cada um na ordem (rules/combat.json#round_narration); controlado tenta
+    sair (#conditions.controlado). Recado nº 10, dante_silbern T000040–T000042: rodadas sem menu, aranha sem vez."""
+    itype = str((turn.get("intent") or {}).get("type", ""))
+    if not itype.startswith("combat."):
+        return
+    order = (c.load("world/encounter.json", {}) or {}).get("order") or []
+    sheets = {a: c.load(c.character_path(a), {}) or {} for a in order}
+    for a, ch in sheets.items():
+        held = any(isinstance(x, dict) and str(x.get("id", "")).startswith("controlado") for x in ch.get("conditions") or [])
+        if held and not any(r.get("actor") == a and r.get("dc") is not None for r in turn.get("rolls") or []):
+            rep.warn("CONTROL_NO_SAVE", f"{a} está controlado e não testou para sair neste turno: no fim da vez dele e a cada "
+                                        f"dano, check --actor {a} --attr VIT|CON --dc passive:<quem controla>:<ATR>:<arte> --vs "
+                                        f"<quem controla> (monstro: --rank-of monstro; rules/combat.json#conditions.controlado)")
+    if itype != "combat.round":
+        return
+    if not turn.get("menu"):
+        rep.error("ROUND_WITHOUT_MENU", "rodada sem menu: uma rodada por turno, narrada, e a vez volta ao jogador, mesmo com o PC "
+                                        "fora da luta (entrar, ordenar, seguir olhando); nunca resumo de várias "
+                                        "(rules/combat.json#round_narration)")
+    done = {t.get("actor") for t in (turn.get("round") or {}).get("turns") or [] if isinstance(t, dict) and t.get("did")}
+    alive = [a for a, ch in sheets.items() if ch.get("status") != "dead" and (ch.get("stats", {}).get("hp") or {}).get("current", 1) > 0]
+    missing = [a for a in alive if a not in done]
+    if missing:
+        rep.error("TURN_SKIPPED", f"sem a vez de {', '.join(missing)} na rodada: set round '{{\"n\": N, \"turns\": [{{\"actor\": "
+                                  f"\"<id>\", \"did\": \"o que tentou, a reação de quem recebeu\"}}, …]}}', um por vivo da ordem "
+                                  f"do encounter.json, o inimigo também; 'did' pode ser sem dado ('preso: tenta sair, falha, r4') "
+                                  f"(rules/combat.json#round_narration)")
+
+
 MENU_TAG = re.compile(r"\[([^\]]+)\]")
 
 

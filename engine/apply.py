@@ -30,7 +30,7 @@ from .apply_domain import (_check_fame_and_devotion, _check_laws, _check_populat
                            _check_seal_transfers, _check_treasury, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
-from .apply_narrative import _check_mentions_and_content, _check_menu_tags, _patron_id
+from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id
 from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_ties, _last_unmarked_npc,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
@@ -199,6 +199,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         wt["report"] += rumor_report
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
+    _check_combat_round(c, turn, rep)
     _check_turn_size(c, turn, rep)
 
     # a narração que falta não para aqui: o `turn add` a carrega pendente, e o lote ainda passa pela validação do estado

@@ -312,5 +312,52 @@ class DeathRiskTest(CombatCase):
         self.assertNotIn("☠️", alone)  # sem o PC na luta: nada
 
 
+class RoundAndControlTest(CombatCase):
+    """Recado nº 10 (dante_silbern T000040–T000042): os Nervos rolaram contra a CA 19 e a aranha nunca teve vez; duas
+    rodadas saíram com menu null e viraram resumo no T000042 (combat.json#round_narration, #conditions.controlado)."""
+
+    MENU = {"options": ["a", "b", "c", "d", "e"], "free": "6. Outra ação (descreva)"}
+
+    def open_fight(self):
+        enc = {"id": "enc_0001", "active": True, "round": 1, "order": ["npc_lilia", "npc_lobo"], "log": [],
+               "participants": [{"id": "npc_lilia", "side": "pc"}, {"id": "npc_lobo", "side": "lobos"}]}
+        self.play(intent={"type": "combat.start"}, state_changes=[create("world", "world/encounter.json", enc)], menu=self.MENU)
+
+    def test_control_is_the_target_saving_against_the_controller(self):
+        """Controle não rola contra a CA: o alvo resiste. Monstro pelo bônus da tabela do rank (como no attack); a CD é
+        10 + mod do atributo do poder + bônus do rank da arte de quem controla (passive:<id>:ATR:<arte>)."""
+        res = checks.run_check(self.c, "npc_lobo", "VIT", f"passive:{PC}:CON:agua", rank_of="monstro", vs=PC, rng=scripted(10))
+        self.assertEqual(res["roll"]["modifier"], 4)  # combat.json#monster_by_rank.D.attack, no lugar de atributo + rank
+        self.assertEqual(res["roll"]["dc"], 10 + 2 + 2)  # CON 15 → +2; agua intermediário → +2
+        self.assertIn("monstro D", res["provenance"])
+        with self.assertRaises(Exception):
+            checks.run_check(self.c, "npc_lilia", "VIT", f"passive:{PC}:CON:agua", rank_of="monstro", rng=scripted(10))
+
+    def test_round_returns_to_the_player_with_every_turn_in_order(self):
+        self.open_fight()
+        both = {"n": 1, "turns": [{"actor": "npc_lilia", "did": "corta o flanco"},
+                                  {"actor": "npc_lobo", "did": "preso: tenta sair, falha"}]}
+        self.assert_refused("ROUND_WITHOUT_MENU", intent={"type": "combat.round"}, round=both)
+        codes = self.assert_refused("TURN_SKIPPED", intent={"type": "combat.round"}, menu=self.MENU,
+                                    round={"n": 1, "turns": both["turns"][:1]})
+        self.assertNotIn("ROUND_WITHOUT_MENU", codes)
+        self.assert_refused("TURN_SKIPPED", intent={"type": "combat.round"}, menu=self.MENU)  # sem o registro da rodada
+        self.play(intent={"type": "combat.round"}, menu=self.MENU, round=both)
+        self.play(intent={"type": "combat.round"}, menu=self.MENU, round={"n": 2, "turns": both["turns"][:1]},
+                  state_changes=[op("rules", "set", "entities/characters/npc_lobo.json", "status", "dead")])  # morto não tem vez
+
+    def test_control_without_the_targets_save_warns(self):
+        self.open_fight()
+        held = op("gm", "append", "entities/characters/npc_lobo.json", "conditions",
+                  {"id": "controlado", "source": PC, "effect": "preso pela água"})
+        both = {"n": 1, "turns": [{"actor": "npc_lilia", "did": "corta"}, {"actor": "npc_lobo", "did": "preso"}]}
+        tid = self.propose(intent={"type": "combat.round"}, menu=self.MENU, round=both, state_changes=[held])
+        self.assertIn("CONTROL_NO_SAVE", [w["code"] for w in apply_turn(self.reopen(), tid)["warnings"]])
+        tid = self.propose(intent={"type": "combat.round"}, menu=self.MENU, round=dict(both, n=2))
+        checks.run_check(self.reopen(), "npc_lobo", "VIT", f"passive:{PC}:CON:agua", rank_of="monstro", vs=PC, turn=tid,
+                         rng=scripted(10))
+        self.assertNotIn("CONTROL_NO_SAVE", [w["code"] for w in apply_turn(self.reopen(), tid)["warnings"]])
+
+
 if __name__ == "__main__":
     unittest.main()

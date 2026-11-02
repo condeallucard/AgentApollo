@@ -59,11 +59,11 @@ pode reagir ao que não viu acontecer.
   - **Exceção, só a pedido:** se o jogador pedir a cena resolvida ("pula
     para a manhã", "faz direto"), grave as palavras dele em
     `skip_requested` e entregue a cena inteira.
-- **Combate no patamar do PC roda em beats.** Oponente a menos de 2 ranks
-  do PC (ou acima) é `rpg-combat`: uma rodada ou uma ação por turno, menu a
-  cada ação, e o golpe que chega perto do PC tem corpo (onde pegou, o que
-  doeu, o que ele vê). Só oponente 2+ ranks abaixo é resolvido por escala
-  e pode caber num parágrafo.
+- **Combate no patamar de quem luta roda em beats.** Oponente a menos de
+  2 ranks do PC ou de um companheiro que luta é `rpg-combat`: uma rodada
+  por turno, com menu, e o golpe que chega perto tem corpo (onde pegou, o
+  que doeu, o que se vê). Só oponente 2+ ranks abaixo de todos que lutam
+  cabe num parágrafo.
 - Também descem a beat: negociação sob pressão, revelação em curso, o
   limiar de um clímax. Rotina e viagem sobem para montagem.
 
@@ -178,7 +178,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    decide (fim do turno) e o 📅 que ele tem marcado; o `narration_dna`
    muda formato e repetição.
 2. Rolagens visíveis, uma por linha, no ponto da história em que acontecem
-   (o 🔮, com o d100, antes do trecho que decide): 🎲, ⚖️ e ⚙️ (`gm/dice.md`).
+   (o 🔮 antes do trecho que decide): 🎲, ⚖️, ⚙️ e 🎵 (`gm/dice.md`).
 3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
 4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38);
    turno que emenda no seguinte vai sem (`menu: null`). As

@@ -74,5 +74,10 @@
       "violence": {"label": "violência", "pattern": "sangue|sangr|feri[dm]|mat(a|ou|ar|aram)\\b|morto|morta|cad[áa]ver|tortur|forca\\b|enforc|execu[çc]"},
       "tragedy": {"label": "tragédia", "pattern": "luto|enterr|t[úu]mulo|vi[úu]v[oa]|[óo]rf[ãa]o|morreu|morreram|perdeu (o|a) (filh|pai|m[ãa]e|marido|mulher)"}
     }
+  },
+  "soundtrack": {
+    "source": "rpg_adaptation (decisão do autor 2026-11-02, recado nº 10)",
+    "default": "Mushoku Tensei (anime): orquestra de Yoshiaki Fujisawa, cordas e sopros de tom folclórico; percussão grave na luta; silêncio antes do golpe que decide",
+    "rule": "a mesa que importa poder de outra obra põe a trilha dela no `## Trilha` do DNA, com fonte"
   }
 }

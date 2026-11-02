@@ -179,9 +179,16 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
             raise EngineError("REF", f"alvo inexistente: {parts[1]}")
         attr = u.attribute(parts[2])
         value = 10 + R.modifier(u, target["stats"]["attributes"][attr])
+        if len(parts) > 3:  # passive:<id>:ATR:<arte>: a CD do poder de quem controla (combat.json#conditions.controlado)
+            rank = actor_rank(target, parts[3], u)
+            if not rank:
+                raise EngineError("BAD_DC", f"{parts[1]} não tem rank em '{parts[3]}' (disciplina, espada ou heranca da ficha)")
+            bonus = R.attack_bonus(u, rank)
+            value += bonus if isinstance(bonus, int) else 0
+            return value, f"CD {value} = 10 + mod {attr} + rank {parts[3]}={rank} de {parts[1]} (ficha; rules/ranks.json#attack_bonus)", False
         return value, f"CD {value} = 10 + mod {attr} de {parts[1]} (ficha)", False
     raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (mundo:C · vs:<id|categoria>[,…] · social:profissional · "
-                                f"ac:<id> · passive:<id>:ATR · death · rule:<arquivo>#<caminho> · 15)")
+                                f"ac:<id> · passive:<id>:ATR[:arte] · death · rule:<arquivo>#<caminho> · 15)")
 
 
 def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tuple[int, str, int | None]:
@@ -287,8 +294,15 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     value, notes = R.effective_attribute(u, ch, attr)
     touki_bonus = value - base_value
     mod = R.modifier(u, value)
-    rank = actor_rank(ch, rank_of, u)
-    rank_bonus = R.attack_bonus(u, rank) if rank else 0
+    monster = ch.get("monster") or {}
+    if rank_of == "monstro":  # resistência de monstro: o bônus da tabela do rank, como no attack (combat.json#conditions.controlado)
+        if not monster.get("guild_rank"):
+            raise EngineError("BAD_ARGS", f"--rank-of monstro é só para ficha com monster.guild_rank; {actor} usa a arte da ficha")
+        rank = R.guild_rank_as_rank(u, monster["guild_rank"])
+        rank_bonus = int(monster.get("attack", u.rules("combat")["monster_by_rank"][monster["guild_rank"]]["attack"])) - mod
+    else:
+        rank = actor_rank(ch, rank_of, u)
+        rank_bonus = R.attack_bonus(u, rank) if rank else 0
     if rank_bonus == "narrative":
         rank_bonus = 0
     trade, trade_bonus = None, 0
@@ -336,7 +350,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         prov.append(domain_note)
     if style_note:
         prov.append(style_note)
-    if rank:
+    if rank_of == "monstro":
+        prov.append(f"monstro {monster['guild_rank']}: bônus {mod + int(rank_bonus):+d} no lugar de atributo e rank "
+                    f"(rules/combat.json#monster_by_rank)")
+    elif rank:
         prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
     if trade_bonus:
         prov.append(f"ofício {trade} {trade_bonus:+d} (ficha {actor}; rules/checks.json#forms.social_vs_sheet)")

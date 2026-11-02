@@ -113,8 +113,8 @@ Para cada ação:
    `roll:r2/2` divide), condições (`append` em `conditions`), log em
    `world/encounter.json`.
 
-Um turno do engine pode cobrir uma rodada inteira (várias rolagens e
-operações) — o que importa é persistir antes de narrar.
+Uma rodada por turno, narrada e com menu, nunca resumo de várias; a
+forma, com 🎵, em `combat.json#round_narration`.
 
 ## 3. Morte e ferimento
 

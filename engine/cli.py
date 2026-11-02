@@ -595,14 +595,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--apara", action="store_true", help="feitiço contra a CA (--dc ac:<alvo>): o alvo apara com Quebra de Feitiço")
     sp.add_argument("--tecnica-alvo", help="Estilo de quem apara o feitiço → vantagem no aparar")
     sp.add_argument("--dc", help="quem resiste? ninguém: mundo:C[:boss] · alguém: vs:<id|categoria>[,…] (a maior passiva) · "
-                                 "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · rule:<arq>#<caminho> · 15 (à mão)")
+                                 "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR[:arte] · rule:<arq>#<caminho> · 15 (à mão)")
     sp.add_argument("--why", help="mundo:<rank> acima do teto mortal (CD 21+): o que faz este obstáculo ser daquele rank "
                                   "(rules/checks.json#forms.mundo_why_from_band)")
     sp.add_argument("--disputa", help="teste oposto da lista fechada (rules/checks.json#contests: leitura_duelo, clash, "
                                       "contramagia, finta, desarme), com --vs <id>; no lugar de --dc")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
     sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
-    sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…) ou 'espada'")
+    sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…), 'espada' ou 'monstro' (bônus da tabela do rank)")
     sp.add_argument("--vs", help="alvo (resolução por escala); sem --dc nem --disputa, vale --dc vs:<id>")
     sp.add_argument("--vs-rank", dest="vs_rank", help="rank do alvo (rank ou rank de guilda)")
     sp.add_argument("--adv", action="store_true")
