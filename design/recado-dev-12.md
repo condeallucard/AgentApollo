@@ -1,4 +1,4 @@
-# Recado nº 12 (rascunho, 2026-11-02) — o menu não entrega a invenção da Terra pronta
+# Recado nº 12 (liberado pelo autor, 2026-11-02) — o menu não entrega a invenção da Terra pronta
 
 > Achado D1 do laudo do piloto j3 (`design/laudo-j3-T01-T07.md`), na auditoria conjunta pedida pelo
 > autor (`dev/recado-designer-1.md`).
