@@ -1,4 +1,4 @@
-# Recado nº 14 (rascunho, 2026-11-02; espera o OK do autor) — a leitura do salão é opção do PC, não bloco do GM
+# Recado nº 14 (liberado pelo autor, 2026-11-02) — a leitura do salão é opção do PC, não bloco do GM
 
 > Achado D2 do laudo do piloto j3 (`design/laudo-j3-T01-T07.md`, tabela e adendo T08–T12), na
 > fila desde a leva 63. Gravidade 1.
