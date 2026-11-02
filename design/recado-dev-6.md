@@ -424,7 +424,7 @@ PERGUNTA primeiro qual caminho, propõe o build passo a passo e explica
 1. ~~O autor decide A5 e A6~~ (01/11: as duas valem para toda mesa).
 2. ~~O Designer escreve o texto pronto e as linhas do índice~~ (01/11, §C e §D).
 3. ~~O autor dá o OK e o DEV aplica~~ (01/11, leva 54, `339bb55`).
-4. A parte B (§F) espera o OK do autor.
+4. A parte B (§F) foi enviada ao DEV em 01/11, com o OK do autor.
 
 ## F. Parte B: depois da leva 54 (`339bb55`)
 
