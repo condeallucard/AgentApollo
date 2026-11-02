@@ -82,6 +82,11 @@
    3 de 6 NPCs adultos sem compleição; o ajuste ficou só no chat. Pede: o AGENTS §13 positivo (+178 B, teto
    15.650), o skip que adia 5 cenas em vez de zerar (`THEME_SKIP_REPEAT`), `profile.build` com `BUILD_MISSING`,
    a linha 🔞 no recap, uma linha no índice e o `absent` fora (tabela do content.md e o validate).
+   v4 (o autor pediu mais e o porquê do motivo genérico): os 2 skips da dante (T028 e T054, hoje) vieram
+   do próprio aviso: "ninguém no estado" mais "nunca por cena solta" só deixa o skip; o cânone sai cortado
+   em 220 caracteres, com o Norte e Milis e sem Asura; o skip zera; qualquer frase vale. Pede o trecho do
+   cânone pela região, o aviso pedindo o rosto, o skip recusado sem carregador (`THEME_SKIP_NO_CARRIER`) e
+   adiado 5 cenas, e os carregadores na linha 🔞. Esperando o autor fechar a v4 antes de enviar.
 000000. **Auditoria conjunta do j3** (recado do Dev nº 1, `dev/recado-designer-1.md`, 02/11; trava retirada
    pelo autor). Laudo do T01–T07 em `design/laudo-j3-T01-T07.md`: narração 100% na máquina; D1 (g2), o menu
    `[Antecedente]` entrega a invenção da Terra pronta (3 de 6 jogadas institucionais) → **recado nº 12**

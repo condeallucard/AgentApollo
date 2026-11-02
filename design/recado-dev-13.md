@@ -1,4 +1,4 @@
-# Recado nº 13 (liberado pelo autor, 2026-11-02) — o tom adulto nas duas faces, onde o Mestre lê
+# Recado nº 13 (liberado pelo autor, 2026-11-02; v4 em revisão com o autor) — o tom adulto nas duas faces, onde o Mestre lê
 
 > O autor (02/11), no chat do Designer: "tá faltando ponteiros pro Mestre sobre o contrato que deveria
 > estar em Agents, tom adulto é invariável e ele não leu, aparentemente não sabia. Agora ele já se
@@ -27,10 +27,10 @@
   medidos na prosa. Ars é a capital de Asura, e o cânone dá quem carrega a escravidão ali
   (`cult_escravidao`: "Asura: serviçal com dívida impagável"; o tráfico de crianças bestiais para
   salões nobres).
-- **O aviso que existe foi desarmado.** O `🌑 Mundo limpo` (`rules/narration.json#clean_world`, 20
-  cenas) disparou, e o Mestre gravou no T000028 o `theme_skip` "nenhum agente ou situação presente
-  carrega esse tema nesta conversa familiar" para a escravidão e para a tragédia. O skip **zera** o
-  contador, e o tema ganhou mais 20 cenas. Hoje o contador está em 19.
+- **O aviso que existe foi desarmado duas vezes.** O `🌑 Mundo limpo`
+  (`rules/narration.json#clean_world`, 20 cenas) disparou 2 vezes, e as 2 viraram `theme_skip` com
+  motivo genérico: no T000028 e no T000054. O segundo foi hoje, depois do pedido do autor pelo tom
+  adulto. O skip **zera** o contador, e cada um deu ao tema mais 20 cenas. A causa está na §2.
 - O motivo é genérico (vale para qualquer cena sem o tema), e a válvula vira saída.
 
 **3. O corpo não está na ficha.**
@@ -139,21 +139,70 @@ Novo:
 
 ## 2. O 🌑 não se desarma com motivo genérico (engine)
 
-- **Hoje:** o `theme_skip` zera o contador (`engine/apply.py`, `_clean_world_lines`).
-- **Pedido:** o skip **adia** o tema por `clean_world.skip_rearm` cenas (padrão 5) em vez de zerar
-  o contador. Um segundo skip seguido do mesmo tema vira o aviso `THEME_SKIP_REPEAT`, que lista quem
-  carrega o tema na cidade da cena (o `theme_carriers` já faz isso).
-- Narrar o tema continua sendo a única coisa que zera o contador.
-- **Por quê:** o skip existe para "o solar longe do mercado" (a decisão do autor de 23/10). Uma
-  conversa familiar dentro de uma capital não é esse caso, e com o adiamento a cidade volta à
-  cena em 5 cenas, não em 20.
-- **Medida:** na dante, o skip do T000028 teria rearmado o aviso no T000033. O 🌑 teria disparado
-  de novo no T000038 e, em Ars, no T000043 e no T000048. Nenhum desses é falso positivo: são
-  turnos de cidade.
+### Por que o motivo genérico entrou (medido no log do Codex)
+
+O 🌑 disparou 2 vezes na dante, e as 2 viraram `theme_skip` com motivo genérico:
+- **T000028**, na taverna dos pais: "nenhum agente ou situação presente carrega esse tema nesta
+  conversa familiar";
+- **T000054**, no Candeeiro em Ars, **hoje, logo depois do pedido do autor pelo tom adulto**:
+  "nenhuma pessoa em cena tem plano ou conhecimento estabelecido que traga o tema; conversa
+  recém-iniciada na taverna não justifica inserção arbitrária".
+
+Na klein não há nenhum skip. A causa não é má vontade do Mestre; **o próprio aviso o empurra para o
+skip**, por quatro defeitos que se somam:
+
+1. **Ninguém carrega o tema no estado.** O aviso diz "quem a carrega: ninguém no estado" e, na
+   mesma linha, "entra pela vontade de quem a carrega… nunca por cena solta". Sem ninguém, não há
+   vontade que traga o tema, e a única saída que obedece ao aviso é o skip. O Mestre seguiu o texto
+   à risca.
+2. **O cânone sai cortado, na região errada.** `theme_carriers` (`engine/world.py`) pega o primeiro
+   registro que casa e corta o resumo em 220 caracteres:
+   "Norte do Central: legal e banal… Milis: ilegal na doutrina… Tráfico de crianças bestiais:
+   Grande Floresta → portos → salões n». A linha de Asura ("serviçal com dívida impagável"), que é
+   a da cena, fica depois do corte. O Mestre lê que escravidão é coisa do Norte e de Milis, não de
+   Ars. O lugar tem a cadeia certa (Candeeiro → ruas da guilda → Ars → … → Asura); o engine só não a
+   usa para escolher o trecho.
+3. **O skip zera o contador.** Uma frase compra 20 cenas sem o tema.
+4. **Qualquer frase vale como motivo.** O aviso só diz "diga por quê". O caso que o autor aceitou
+   em 23/10 ("o solar longe do mercado") é de lugar; os dois motivos da dante são de cena ("ninguém
+   em cena", "conversa recém-iniciada") e valeriam para qualquer cena.
+
+### Pedido
+
+- **a) O trecho do cânone pela região da cena.** O `theme_carriers` escolhe, no resumo, o trecho
+  da região que está na cadeia do lugar (Ars → Asura: "serviçal com dívida impagável"; o tráfico de
+  crianças bestiais para os salões nobres de Asura), e não os primeiros 220 caracteres. Sem trecho
+  da região, mostra o resumo inteiro.
+- **b) Sem ninguém no estado, o aviso pede o rosto, não o skip.** O texto passa a dizer: "ninguém
+  no estado carrega isto em <cidade>; pelo cânone da região, <trecho>. Grave quem o carrega ali
+  (um NPC do lugar ou um fato do lugar, `rpg-npc-act`/`fact`) e deixe-o agir pela vontade dele
+  quando a cena cruzar com ele". **Gravar quem mora na cidade é povoar o Mundo Pleno, não forçar
+  drama.** O devedor que serve na cozinha, o corretor de dívidas da guilda e a casa nobre com a
+  serviçal comprada existem com ou sem o PC; o tema entra quando a vontade de um deles cruzar a
+  cena.
+- **c) O skip só vale com quem carrega o tema no estado.** Com ninguém gravado e o cânone da região
+  tendo o tema, o `theme_skip` é **recusado** (`THEME_SKIP_NO_CARRIER`): a falta é do estado, não
+  da cena. Com alguém gravado longe dali (o solar longe do mercado, que é o caso de 23/10), o skip
+  vale.
+- **d) O skip adia, não zera.** Ele adia o tema por `clean_world.skip_rearm` cenas (padrão 5). O
+  segundo skip seguido do mesmo tema gera o aviso `THEME_SKIP_REPEAT`, com quem carrega o tema na
+  cidade. Narrar o tema continua sendo a única coisa que zera o contador.
 - **Fica igual** o "entra pela vontade de quem o carrega, nunca por cena solta" (causa antes de
-  drama, BIBLIA §0). O aviso aponta quem carrega o tema; o Mestre decide pela vontade dessa pessoa.
-- **Teste:** o skip não zera, o aviso volta depois de `skip_rearm` cenas, e o segundo skip
-  seguido gera o `THEME_SKIP_REPEAT`.
+  drama, BIBLIA §0). O pedido só garante que esse alguém exista.
+
+### Medida do pedido
+
+- **Dante:** os 2 skips seriam recusados por (c), porque a cadeia é Asura, a linha de Asura tem o
+  tema e não havia ninguém gravado. O Mestre teria gravado um carregador em Ars (b) e o tema
+  poderia entrar pela vontade dele nas cenas seguintes da cidade.
+- **Klein:** 0 skips, nada muda.
+- **Falso positivo:** nenhum nas duas mesas; os 2 casos eram cenas em cidade e taverna.
+- **Testes:**
+  - o trecho do cânone sai pela região da cadeia;
+  - o skip sem carregador, com o tema no cânone da região, é recusado;
+  - o skip com carregador longe passa e adia 5 cenas;
+  - o segundo skip seguido gera o `THEME_SKIP_REPEAT`;
+  - narrar o tema zera o contador.
 
 ## 3. O corpo vestido tem campo (engine e ficha)
 
@@ -178,6 +227,8 @@ Novo:
   `🔞 tom adulto, sem nível (content.md §2) · escravidão=present (19 cenas sem) · violência=present
   (5) · tragédia=present (19)`
 - Os números vêm do `agent_state/world.json#turns_since_theme`.
+- Junto de cada tema, quem o carrega na cidade da cena (o `theme_carriers` da §2), ou "ninguém
+  gravado em <cidade>". Assim, ao retomar, o Mestre vê o buraco antes de o 🌑 disparar.
 - São uns 120 bytes por retomada e nada por turno. Sem `config.content`, mostra só o ponteiro do
   tom.
 - **Teste:** o recap com `config.content` mostra os temas e os contadores.
@@ -192,15 +243,22 @@ Uma linha nova no `universes/mushoku_tensei/rules/index.json`:
 
 ## Simulação (o DEV joga numa cópia da dante)
 
-Um turno no Candeeiro, com o contador da escravidão em 19:
-- o 🌑 aparece e aponta quem carrega o tema em Ars;
-- o `theme_skip` "conversa na taverna" adia o tema por 5 cenas e não zera o contador;
+Um turno no Candeeiro, numa cópia anterior ao T000054, com o contador da escravidão em 20:
+- o 🌑 traz a linha de Asura do cânone e pede o rosto em Ars;
+- o `theme_skip` do T000054, copiado palavra por palavra, é recusado (`THEME_SKIP_NO_CARRIER`);
+- o Mestre grava um carregador no lugar (um NPC ou fato do lugar), e o skip seguinte passa e adia
+  o tema 5 cenas;
 - a Mira e a Lina sem `build` geram o `BUILD_MISSING`;
-- o recap mostra a linha 🔞.
+- o recap mostra a linha 🔞 com os contadores e quem carrega cada tema na cidade, ou "ninguém
+  gravado em Ars".
 
 ## OOC para a dante (depois da leva)
 
 - O tom adulto agora está no AGENTS §13 e no recap. Não vai para o DNA nem para o caderno.
-- Um turno meta completa o `profile.build` dos NPCs adultos já vistos: Lina, Mira, as duas da
-  taverna, Helga, Albrecht e Otto.
+- O skip do T000054 fica no ledger, sem `/retcon`. No próximo turno de cena em Ars, o 🌑 volta.
+- Um turno meta faz duas coisas:
+  - grava quem carrega a escravidão e a tragédia em Ars pela linha de Asura do cânone: um NPC ou
+    fato do lugar, com vontade própria, que só entra em cena pela vontade dele;
+  - completa o `profile.build` dos NPCs adultos já vistos: Lina, Mira, as duas da taverna, Helga,
+    Albrecht e Otto.
 - Sem `/retcon` de narração.
