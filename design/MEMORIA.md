@@ -76,15 +76,14 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-00. **Recado nº 8** (`design/recado-dev-8.md`, 02/11, aprovado e enviado ao DEV [afde41]): o
-   [Design] da dante "Fichas incompletas de Hoffnung e Pernida". Medido: a sessão zero já diz
-   "poder do cânone"; a ficha guardou um resumo. O autor quer que o Mestre complete a ficha
-   pela obra; o Designer concordou com três travas (só o que a obra mostra, com `source`; nada
-   da sessão zero muda; limite só da obra). O OOC leva a correção: o Gerard é imortal para
-   todos menos o Rei (Auswählen, cap. 680); os outros só o contêm. Ao retomar: o DEV mandou o
-   "pronto"? Conferir o diff e as fichas na mesa; tirar o [Design] do `dev/achados.md` se o
-   DEV não tirou. Depois, responder o outro [Design] (Gerard avaliador cauteloso, T000031–32;
-   mesma causa: "personalidade do cânone" sem dizer qual).
+00. **Recado nº 8** (`design/recado-dev-8.md`, 02/11): aplicado na leva 56 (`71456aa`) e
+   conferido: `origins.json#existing_character_paths.canon_in_sheet`, com as três travas; a remissão
+   vai em `abilities.traits[].canon` (o DEV mudou do `source`, que guarda a procedência no mundo;
+   aceito, é o campo da Herança); `engine rules` acha. O [Design] saiu do `dev/achados.md`. O OOC
+   (os 4 traços e a imortalidade do Gerard: só o Auswählen do Rei o mata) está com o autor para
+   o Codex. Ao retomar: conferir na dante_silbern as fichas do Gerard e do Pernida (`canon` nos
+   traços, Hoffnung como traço) e `engine validate`; depois responder o [Design] T000031–32
+   (Gerard avaliador cauteloso; mesma causa: "personalidade do cânone" sem dizer qual).
 0. **Recado nº 7** (rascunho, `design/recado-dev-7.md`, 02/11): o [Design] da dante_silbern
    sobre reserva de mana, sombra e filhos Quincy. Medido: o Mestre do Codex respondeu certo ao
    que está gravado; o erro foi da sessão zero (o Fragmento herdou "reserva 5" da mesa antiga
