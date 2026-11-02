@@ -93,7 +93,7 @@ número.
 | `REFERENCIAS.md` | o catálogo de obras, por eixo, com o filtro de conteúdo |
 | `medir.py` | as medidas, para comparar antes e depois de cada leva |
 | `APRENDIZADO.md` | o que cada mesa ensinou e vale para todo Mestre |
-| `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar (nº 0 e nº 4 enviados em 01/11) |
+| `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar (nº 0, nº 4 e nº 6 enviados em 01/11) |
 | `pesquisa/<tema>.md` | pesquisa aberta, quando houver |
 
 ## Fluxo de trabalho

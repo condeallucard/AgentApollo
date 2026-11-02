@@ -86,7 +86,8 @@
    do Claude (6 lacunas) e os ponteiros de narração no `rules/index.json` (6 de 8 perguntas de
    forma erram). O autor decidiu A5 e A6 (01/11: toda mesa); texto pronto feito (21 trocas, −252
    bytes; a A6 tira a "Criação Express" de todo lugar) e 6 linhas do índice (8 de 8 na
-   cópia). Próximo: o OK do autor para enviar ao DEV.
+   cópia). Enviado ao DEV em 01/11 (SendMessage, com o OK do autor); quando ele aplicar, conferir o
+   diff, medir e registrar.
 3. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
 4. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):
