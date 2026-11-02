@@ -148,7 +148,7 @@ Regras do curador:
    o mundo segue.
 5. **Camada longe entra pequena.** Ninguém da casa sabe da guerra; sabe do preço.
 6. **O curador não inventa nem escolhe por drama:** só passa pela porta o que o mundo já fez
-   (relógio, iniciativa, evento agendado). Sem nada gravado, não há porta (`gm_conduct.md`,
+   (relógio, iniciativa, evento agendado). Sem nada gravado, não há porta (`narration.md` §6,
    opção sem fato inventado).
 
 O engine já tem metade disso: o "Mundo fora de cena" a cada 8 turnos de cena, com sorteio
@@ -409,7 +409,7 @@ o trabalho do Designer como editor, exigir a assinatura.
 
 Os ossos são bons. A ficha tem `appearance`, `unique` (a marca com gatilho), `topics`,
 `wants`, `wound`, `flaw`, `intimate`, `body` e `fixed`; o engine avisa `PERSON_INCOMPLETE` e
-`NPC_NO_TOPICS`; o `gm_conduct.md` tem "Marca, não bordão", contra a flanderização.
+`NPC_NO_TOPICS`; o `npc_conduct.md` §1 tem "Marca, não bordão", contra a flanderização.
 
 **O que falta (medido):** `topics` em 8 de 45 fichas na Klein; nenhum PC com `unique`; a
 aparência entra como inventário e depois volta como etiqueta.

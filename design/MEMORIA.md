@@ -82,8 +82,12 @@
    o Conclave como `politico` porque o engine não tem natureza "fé"). Medir depois de 20
    turnos. Se o Mestre for o Codex CLI, as conversas dele ficam em `~/.codex/sessions/` e dá
    para lê-las para medir.
-2. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
-3. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
+2. **Recado nº 6** (rascunho, `design/recado-dev-6.md`): o que o Mestre sabe só na memória
+   do Claude (6 lacunas) e os ponteiros de narração no `rules/index.json` (6 de 8 perguntas de
+   forma erram). Espera o autor decidir A5 (nomes em toda mesa?) e A6 (sessão zero pergunta
+   tudo?); depois, o texto pronto por troca.
+3. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
+4. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):
       - o que para a cena (D6), em JSON no `rules/narration.json`, ao lado do
         `combat.json#composite_turn.stops_when`;
@@ -97,7 +101,7 @@
       e duas falas reais por NPC na ficha (D4).
    Já feito: D1 (assinatura, leva 49) e o §1 do nº 1 (leva 52). Recusados: D2 e o
    `validate --recado`; D10 era do DNA da dante e saiu com a mesa.
-4. Depois: F4 (ficha visual), F5 (as policies por troca, com simulação) e F1 (o que vale da
+5. Depois: F4 (ficha visual), F5 (as policies por troca, com simulação) e F1 (o que vale da
    pesquisa, pelo git, vai para `CONHECIMENTO.md`; começar pelo `caminho_do_gm.md`).
-5. Sempre: causa antes de drama (BIBLIA §0); o design é do sistema e de todo agente; o que
+6. Sempre: causa antes de drama (BIBLIA §0); o design é do sistema e de todo agente; o que
    não melhora todos não entra; nada que aumente o uso por turno.
