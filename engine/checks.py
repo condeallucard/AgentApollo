@@ -246,7 +246,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
               skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
-              tecnica_alvo: str | None = None) -> dict:
+              tecnica_alvo: str | None = None, why: str | None = None) -> dict:
     """``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
     --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells)."""
@@ -318,6 +318,15 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
     if spec[0] in ("threat", "mundo"):
         dc_note += " · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)"
+        top = int(u.rules("checks")["forms"].get("mundo_why_from_band", 99))
+        if R.band_index(u, dc) >= top and not (why or "").strip():  # recado nº 9 (dante_silbern T000037)
+            names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
+            raise EngineError("DC_WORLD_ABOVE_MORTAL", f"CD {dc} ({dc_spec}) é '{names[R.band_index(u, dc)]}', acima de '{names[top - 1]}' "
+                                                       f"(rules/attributes.json#scale_bands): --why com o que faz ESTE obstáculo ser "
+                                                       f"desse rank. O rank da quest ou da criatura não vale para toda tarefa no lugar; "
+                                                       f"achar o que está escondido é mundo:<rank do esconderijo> (gm/oracle.md §2)")
+        if why:
+            dc_note += f" · porquê: {why.strip()}"
     if manual_dc and skill and entry.get("hidden_dc"):  # achado klein_caelwyn T000125: CD 18 à mão contra a passiva 13 da autora
         dc_note += f" · se alguém escondeu, a CD é a passiva dele: --dc {entry['hidden_dc']} (rules/checks.json#skills)"
     is_pc = actor == c.meta.get("player_character")

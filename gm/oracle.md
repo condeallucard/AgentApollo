@@ -44,7 +44,7 @@ Se a existência deu NÃO, não se rola a descoberta: não há o que achar ali.
 **A CD de achar segue quem escondeu:** pista com autor (registro adulterado,
 carta oculta, objeto guardado) usa a passiva dele, `--dc passive:<autor>:INT`
 em papel, `:AGI` em objeto; pista sem autor (rastro, ruína, resíduo),
-`mundo:<rank>` (`#skills.*.hidden_dc`; o `check` lembra quando a CD é à mão).
+`mundo:<rank do esconderijo>` (não o da quest; `#skills.*.hidden_dc`).
 
 ## 3. Pista central não morre num dado
 

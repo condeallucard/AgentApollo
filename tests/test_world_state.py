@@ -148,7 +148,8 @@ class QuestTest(SandboxCase):
     def test_accept_above_rank_is_refused(self):
         self.play(intent={"type": "creation.quest"}, state_changes=[create("rules", "quests/quest_ogro.json", {
             "id": "quest_ogro", "title": "Ogro na ponte", "type": "guild", "rank": "C", "giver": "npc_bruno", "status": "open",
-            "accepted_by": None, "objectives": [{"id": "o1", "text": "derrotar o ogro", "done": False}]})])
+            "accepted_by": None, "objectives": [{"id": "o1", "text": "derrotar o ogro", "done": False}],
+            "briefing": "ogro cobra pedágio na ponte; prova: a clava"})])
         self.assert_refused("QUEST_RANK", state_changes=[op("rules", "set", "quests/quest_ogro.json", "accepted_by", PC)])
 
     def test_quest_status_is_an_enum(self):

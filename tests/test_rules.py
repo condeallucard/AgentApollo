@@ -187,6 +187,17 @@ class CheckProvenanceTest(SandboxCase):
         res = checks.run_check(self.c, PC, "FOR", "18", rng=scripted(10))
         self.assertNotIn("quem escondeu", res["provenance"])
 
+    def test_world_dc_above_the_mortal_ceiling_needs_why(self):
+        """Recado nº 9 (dante_silbern T000037): 'percepcao --dc mundo:A' (CD 21) para achar uma bolsa nas teias; o GM pôs o rank
+        do contrato. CD acima do teto mortal (attributes.json#scale_bands) pede --why: o que faz o obstáculo ser daquele rank."""
+        for spec in ("mundo:A", "mundo:B:boss", "threat:S"):
+            with self.assertRaises(EngineError) as ctx:
+                checks.run_check(self.c, PC, None, spec, skill="percepcao", rng=scripted(10))
+            self.assertEqual(ctx.exception.code, "DC_WORLD_ABOVE_MORTAL", spec)
+        res = checks.run_check(self.c, PC, "CON", "mundo:A", why="veneno da aranha A do pedido", rng=scripted(10))
+        self.assertIn("veneno da aranha A", res["roll"]["dc_basis"])
+        self.assertEqual(checks.run_check(self.c, PC, None, "mundo:B", skill="percepcao", rng=scripted(10))["roll"]["dc"], 18)
+
     def test_scale_gives_advantage_against_lower_rank(self):
         # Ana: agua intermediário; Bruno: maior rank = fogo iniciante → diferença 1 → vantagem
         res = checks.run_check(self.c, PC, "INT", "passive:npc_bruno:INT", rank_of="agua", vs="npc_bruno", rng=scripted(4, 15))
@@ -505,6 +516,20 @@ class OracleTest(SandboxCase):
         self.assertEqual(R.oracle_misuse(u, "Aurel vai junto à apresentação do filho na corte?", WHY, names)[0], "ORACLE_IS_CHOICE")
         for q in CAMPAIGN_FACT + STRESS_FACT:  # nenhum fato do estresse cai na trava (o 'por conta própria' de Ossian)
             self.assertIsNone(R.oracle_misuse(u, q, WHY, names), q)
+
+    def test_price_is_a_table_not_an_oracle(self):
+        """Recado nº 9 (dante_silbern T000031): 'com recompensa de 10000 cobres?' a 70% cravou o piso da faixa A; valor sai
+        da tabela (economy.json) ou de quem cobra. Medido nos 108 oráculos das duas mesas: 2 disparos, os 2 certos."""
+        u = self.c.universe
+        for q in ("O pedido A disponível é uma expedição de combate em um labirinto, com recompensa de 10000 cobres pelo grupo?",
+                  "O tributo regular mensal da taverna é de 10 cobres?", "O frete custa 3 mil pratas?"):
+            self.assertEqual((R.oracle_misuse(u, q, WHY) or ("ok",))[0], "ORACLE_IS_PRICE", q)
+        for q in ("O livro-caixa da Casa Caelwyn de K439 tem uma saída de ouro sem destino claro nos dias do outono em que "
+                  "Ossian recebeu a encomenda paga em ouro?", "Há 3 pedidos de rank A no quadro hoje?"):
+            self.assertIsNone(R.oracle_misuse(u, q, WHY), q)
+        rec = {"question": "A recompensa é de 500 pratas?", "likelihood": "incerto", "chance": 50, "roll": 40, "answer": "SIM",
+               "source": "pool#0001", "why": WHY}
+        self.assert_refused("ORACLE_IS_PRICE", oracle=[rec])
 
     def test_oracle_on_applied_turn_rolls_nothing(self):
         tid = self.play()["turn"]
@@ -841,7 +866,8 @@ class SkillCheckTest(SandboxCase):
         self.assertIn("10× (≈ 70 m/s) (AGI 18, +2 faixa por Ao)", R.speed(self.u, ao))  # vale o maior; somados dariam 50×
         self.assertIn("fenômeno", R.speed(self.u, character("npc_x", attrs={"AGI": 45})))
         self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "stats.attributes.AGI", 22)])
-        self.assertIn("deslocamento 3×", checks.run_check(self.reopen(), PC, "AGI", "mundo:A", rng=scripted(10))["scale"])
+        self.assertIn("deslocamento 3×", checks.run_check(self.reopen(), PC, "AGI", "mundo:A", why="corrida contra a fera A",
+                                                                     rng=scripted(10))["scale"])
         self.assertTrue(any("deslocamento 3×" in line for line in R.scale_ruler(self.u, self.char())))
         from engine import memory
 

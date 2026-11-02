@@ -267,7 +267,8 @@ def cmd_check(args) -> int:
                     warnings=_loose(c, args))
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
-                           skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo)
+                           skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo,
+                           why=args.why)
     pc, present = c.meta.get("player_character"), set(c.load("scene.json", {}).get("present") or [])
     share = (args.skill in (c.universe.rules("checks").get("shared_reading") or {}).get("skills", []) and args.actor != pc
              and {args.actor, pc} <= present)
@@ -595,6 +596,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--tecnica-alvo", help="Estilo de quem apara o feitiço → vantagem no aparar")
     sp.add_argument("--dc", help="quem resiste? ninguém: mundo:C[:boss] · alguém: vs:<id|categoria>[,…] (a maior passiva) · "
                                  "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR · rule:<arq>#<caminho> · 15 (à mão)")
+    sp.add_argument("--why", help="mundo:<rank> acima do teto mortal (CD 21+): o que faz este obstáculo ser daquele rank "
+                                  "(rules/checks.json#forms.mundo_why_from_band)")
     sp.add_argument("--disputa", help="teste oposto da lista fechada (rules/checks.json#contests: leitura_duelo, clash, "
                                       "contramagia, finta, desarme), com --vs <id>; no lugar de --dc")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")

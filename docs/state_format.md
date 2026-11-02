@@ -536,8 +536,12 @@ qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a fich
 {"id": "quest_lobos_moinho", "title": "Lobos no moinho velho", "type": "guild", "rank": "D", "giver": "npc_hanna",
  "status": "open", "accepted_by": null, "objectives": [{"id": "o1", "text": "Expulsar a matilha", "done": false}],
  "progress": {"segments": 4, "filled": 0}, "deadline_day": 162025, "reward": {"copper": 30, "other": []},
- "on_fail": "O moleiro abandona o moinho", "on_ignore": "Outra party aceita em 5 dias"}
+ "on_fail": "O moleiro abandona o moinho", "on_ignore": "Outra party aceita em 5 dias",
+ "briefing": "Matilha de 5 lobos no moinho velho, a leste; prova: as orelhas; 4 dias"}
 ```
+
+Quest de guilda nasce com `briefing`, o papel inteiro (`rules/guild.json#quest_card`), no turno em que
+aparece; sem ele, `QUEST_NO_BRIEFING` (só na criação).
 
 Quest de guilda concluída num turno **sem dado do PC** grava `resolved_by`: a arte da ficha que a
 resolve por escala (2+ ranks acima do rank da quest, `rules/ranks.json#scale_resolution`; C e B são

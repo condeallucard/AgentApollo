@@ -150,6 +150,18 @@ class EconomyAnchorsTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", Q, "reward.copper", 300), op("rules", "set", Q, "reward.pending", False),
                                  op("rules", "set", Q, "status", "completed")])
 
+    def test_guild_quest_is_born_with_its_briefing(self):
+        """Recado nº 9 (dante_silbern T000031–T000035): o pedido A saiu em 7 oráculos e 4 turnos, um campo por vez, e a quest
+        só foi gravada na aceitação. O papel nasce inteiro (guild.json#quest_card): quest de guilda nova sem briefing é
+        recusada; a quest antiga sem briefing segue mudando (test_quest_reward_must_fit_the_rank)."""
+        q = {"id": "quest_aranha", "title": "Aranha do labirinto", "type": "guild", "rank": "E", "giver": "npc_bruno",
+             "status": "open", "accepted_by": None, "objectives": [{"id": "o1", "text": "abater a aranha", "done": False}],
+             "reward": {"copper": 4, "other": []}}
+        self.assert_refused("QUEST_NO_BRIEFING", state_changes=[create("rules", "quests/quest_aranha.json", q)])
+        self.assert_refused("QUEST_NO_BRIEFING", state_changes=[create("rules", "quests/quest_aranha.json", dict(q, briefing=" "))])
+        self.play(state_changes=[create("rules", "quests/quest_aranha.json",
+                                        dict(q, briefing="aranha no labirinto oeste; prova: presas e placa bucal; sem prazo"))])
+
     def test_quest_closed_without_roll_needs_the_art_two_ranks_above(self):
         """Achado klein_caelwyn T000143: "quests C contra um PC Santo, 2+ ranks acima, sem dado"; mas C é Avançado
         (ranks.json#scale_resolution.guild_rank_to_rank), 1 rank abaixo de Santo: pede check com vantagem. Quest concluída
@@ -158,7 +170,7 @@ class EconomyAnchorsTest(SandboxCase):
             q = {"id": qid, "title": "Ratos no paiol", "type": "guild", "rank": "E", "giver": "npc_bruno", "status": "completed",
                  "accepted_by": PC, "objectives": [{"id": "o1", "text": "limpar o paiol", "done": True}],
                  "progress": {"segments": 1, "filled": 1}, "deadline_day": None, "reward": {"copper": 4, "other": []},
-                 "on_fail": "x", "on_ignore": "x", **extra}
+                 "on_fail": "x", "on_ignore": "x", "briefing": "ratos no paiol do moleiro; prova: rabos", **extra}
             res = self.play(state_changes=[create("rules", f"quests/{qid}.json", q)])
             return [w["message"] for w in res["warnings"] if w["code"] == "QUEST_SCALE"]
 
@@ -180,7 +192,7 @@ class EconomyAnchorsTest(SandboxCase):
             q = {"id": qid, "title": "Ratos no paiol", "type": "guild", "rank": "E", "giver": "npc_bruno", "status": "completed",
                  "accepted_by": PC, "objectives": [{"id": "o1", "text": "limpar o paiol", "done": True}],
                  "progress": {"segments": 1, "filled": 1}, "deadline_day": None, "reward": {"copper": 4, "other": []},
-                 "on_fail": "x", "on_ignore": "x", **extra}
+                 "on_fail": "x", "on_ignore": "x", "briefing": "ratos no paiol do moleiro; prova: rabos", **extra}
             tid = self.propose(state_changes=[create("rules", f"quests/{qid}.json", q)])
             if roller:
                 checks.run_check(self.c, roller, None, "mundo:E", skill="atletismo", turn=tid, rng=lambda sides: 10)

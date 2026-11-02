@@ -31,6 +31,10 @@
     "A": "feras nomeadas, camadas fundas de labirinto",
     "S": "ameaça regional; um cartão por ano, às vezes"
   },
+  "quest_card": {
+    "source": "rpg_adaptation (achado dante_silbern T000031–T000035: 7 oráculos e 4 turnos para um papel só)",
+    "rule": "O pedido é um papel e nasce inteiro no turno em que aparece: tipo por quest_types[rank], alvo da fauna_band do lugar, recompensa rolada na faixa de economy.json#quest_rewards[rank], local, prova (parte identificável + relato) e prazo. Ao oráculo vai só 'há pedido deste rank hoje?' (certo se o rank cabe na faixa do lugar). Grava quests/<id>.json com status open e briefing no mesmo turno; quem entrega dá o papel todo de uma vez."
+  },
   "reclassification": {
     "source": "rpg_adaptation (achado klein_caelwyn T000037; regra que o NPC Konrad adotou em jogo)",
     "rule": "quando o que a quest revela supera o rank do cartão (investigação 'D' que vira S), a guilda reclassifica pelo relatório e paga pela faixa do rank novo (economy.json#quest_rewards); set em quests/<id>.json#rank com reason 'guilda:<NPC>; <achado>'; valor ainda a negociar em cena = reward.pending true até a quest fechar (achado klein_caelwyn T000056)",

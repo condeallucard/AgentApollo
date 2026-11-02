@@ -542,6 +542,12 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
             return False  # "se encontram" (reúnem-se), "acha-se" (está): fato do mundo
         return w in words or (w in if_verb and (i == 0 or toks[i - 1] not in articles))
 
+    coins = "|".join(map(re.escape, rules.get("price_words", [])))
+    price = coins and re.search(rf"\d[\d.,]*\s*(?:mil\s+)?(?:de\s+)?(?:{coins})\b", (question or "").lower())
+    if price:  # recado nº 9 (dante_silbern T000031): o SIM a 70% cravou a recompensa
+        return "ORACLE_IS_PRICE", (f"'{price.group(0)}': valor não é fato que o oráculo crava. Sai da tabela (rules/economy.json: "
+                                   f"quest_rewards, items, price_rules), rolado na faixa, ou de quem cobra (rpg-npc-act). Ao oráculo "
+                                   f"vai só se existe ('há pedido deste rank hoje?'; rules/guild.json#quest_card)")
     hit = next((w for i, w in enumerate(toks) if ability(i, w)), None)
     if hit:
         return "ORACLE_IS_CHECK", (f"'{hit}' pergunta se alguém CONSEGUE ou DECIDE algo: é teste com a ficha de quem age (check, "

@@ -37,7 +37,7 @@
     {"when": "o que o NPC sabe, conhecimento, segredo, quem sabe o quê, rumor", "see": ["gm/knowledge.md", "rules/social.json#rumor_propagation"]},
     {"when": "vínculo, relação sobe ou desce, amizade, romance, casamento, família", "see": ["rules/social.json#bond_rules", "rules/social.json#romance", "rules/social.json#marriage_and_family"]},
     {"when": "título de nobreza, conceder título, ascensão social, posto na corte", "see": ["rules/social.json#nobility.grant", "gm/governance.md \"Ascensão social\""]},
-    {"when": "promoção na guilda, rank de aventureiro, quest da guilda", "see": ["rules/guild.json#promotion", "rules/guild.json#accept_rule"]},
+    {"when": "promoção na guilda, rank de aventureiro, quest da guilda, pedido novo", "see": ["rules/guild.json#promotion", "rules/guild.json#accept_rule", "rules/guild.json#quest_card"]},
     {"when": "cargo, investigação, delegação ou mandato criado em cena, escopo do cargo", "see": ["gm/governance.md \"Cargos e mandatos\""]},
     {"when": "domínio, casa, estação, governo, ministro, PIB, feudo", "see": [".agents/skills/rpg-domain/SKILL.md", "rules/domain.json#season_cycle", "gm/domain.md \"A ficha de domínio\""]},
     {"when": "cena íntima, adultos, desejo, consentimento, limite de conteúdo", "see": ["policies/content.md §1", "rules/social.json#consent"]},

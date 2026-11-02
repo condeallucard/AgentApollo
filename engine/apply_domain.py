@@ -167,6 +167,17 @@ def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
                                                f"(evento no turno ou reserva já abaixo do mínimo) — nunca punição por prosperar (SM §30-A-2)")
 
 
+def _check_quest_card(c: Campaign, rep: Report, originals: dict) -> None:
+    """O pedido de guilda nasce inteiro (rules/guild.json#quest_card; recado nº 9, dante_silbern T000031–T000035: 7 oráculos
+    e 4 turnos para um papel). Só na criação: quest antiga sem briefing segue valendo."""
+    for rel, before in originals.items():
+        q = c.load(rel, {}) if rel.startswith("quests/") and not before else {}
+        if q.get("type") == "guild" and not str(q.get("briefing") or "").strip():
+            rep.error("QUEST_NO_BRIEFING", f"{q.get('id')}: pedido de guilda nasce com o papel inteiro em 'briefing' (tipo, alvo, "
+                                           f"local, prova, prazo; recompensa rolada na faixa do rank) no turno em que aparece "
+                                           f"(rules/guild.json#quest_card)", rel)
+
+
 def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Quest de guilda concluída sem dado do PC só é automática pela arte que fica 2+ ranks acima do rank da quest
     (SM §34; achado klein_caelwyn T000143: "PC Santo, 2+ acima" de quest C, que é Avançado, 1 rank abaixo)."""

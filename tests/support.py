@@ -151,7 +151,8 @@ def setup_fields() -> dict:
                {"id": "quest_ratos", "title": "Ratos no celeiro", "type": "guild", "rank": "E", "giver": "npc_bruno",
                 "status": "open", "accepted_by": None, "objectives": [{"id": "o1", "text": "limpar o celeiro", "done": False}],
                 "progress": {"segments": 2, "filled": 0}, "deadline_day": today + 6, "reward": {"copper": 4, "other": []},
-                "on_fail": "o celeiro perde a safra", "on_ignore": "outro aventureiro aceita"}),
+                "on_fail": "o celeiro perde a safra", "on_ignore": "outro aventureiro aceita",
+                "briefing": "ratos no celeiro de Bruno; prova: os rabos; 6 dias"}),
     ]
     knowledge = [
         {"holder": "npc_bruno", "item": {"belief": "O moleiro deve dinheiro ao agiota", "about": ["npc_bruno"], "source": "told",

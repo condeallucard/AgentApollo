@@ -190,10 +190,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    **Opção é ação ou fala do PC sobre o que já está gravado, nunca
    resultado.** Nem a opção nem a pergunta ao jogador carregam fato do
    mundo que ainda não existe: "conta a outra pista", "tenho novidade",
-   "o que ele achou". Antes de escrever, pergunte "isso está no estado?";
-   se não está, a opção vira a ação de buscar ("ir perguntar",
-   "procurar no arquivo"). Se foi escolhida, o fato sai por `/retcon` da
-   fala ou o PC diz o que sabe.
+   "o que ele achou". O que não está no estado vira a ação de buscar ("ir
+   perguntar"); o que está vem inteiro, sem opção para o resto. Se foi
+   escolhida, o fato sai por `/retcon` da fala ou o PC diz o que sabe.
    **Opção não tira do PC o que a ficha lhe dá** (SM §39 erro 32): nada de
    abrir ou desligar poder sempre ligado como preço ou condição para agir,
    nem de opção que contrarie o estilo de luta da régua 📏
