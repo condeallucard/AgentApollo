@@ -710,7 +710,7 @@ class BondPersonTest(SandboxCase):
 class NpcTopicsTest(SandboxCase):
     """Achado klein_caelwyn T000181–T000198: a Kira tinha um traço (fareja o ar) e nenhum assunto, e em 8 de 9 cenas o GM
     a fez farejar o PC. O LLM caricatura quando a conversa é genérica e a ficha não dá outro assunto (CoMPosT, Cheng et
-    al., EMNLP 2023). NPC presente com profile.unique tem 2+ profile.topics (policies/gm_conduct.md, "Marca, não
+    al., EMNLP 2023). NPC presente com profile.unique tem 2+ profile.topics (policies/npc_conduct.md, "Marca, não
     bordão"); quem não está em cena, quem ainda não tem marca e o patrono ficam de fora."""
 
     SHEET = "entities/characters/npc_bruno.json"

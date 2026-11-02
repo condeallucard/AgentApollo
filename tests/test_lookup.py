@@ -55,7 +55,7 @@ class PointerTest(unittest.TestCase):
     def test_good_pointer_passes(self):
         self.assertEqual(self.broken(
             "`gm/turn.md` §4 · `origins.json#patron.dials.visibility` · `policies/narration.md` §6 · "
-            "`policies/gm_conduct.md`, \"Marca, não bordão\" · `engine/apply.py#apply_turn` · `gm/patron.md`\n"
+            "`policies/npc_conduct.md`, \"Marca, não bordão\" · `engine/apply.py#apply_turn` · `gm/patron.md`\n"
             "fonte de fora: `dm/TEMPO.md` 49-1 e `88334ff:dev/plano.md` §4 · prosa: SKILL.md"), [])
 
     def test_index_points_only_at_real_rules(self):

@@ -487,7 +487,7 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
                                                     f"(policies/content.md)", rel)
             edges_of.setdefault(src, set()).add(tgt)
             if tgt == pc and chars[src].get("kind") == "npc" and isinstance(bond, int) and bond >= bond_at:
-                # NPC de vínculo é pessoa e anda sozinho (policies/gm_conduct.md, "NPC de vínculo"; NARUTO RPG 45-C-3/45-C-4)
+                # NPC de vínculo é pessoa e anda sozinho (policies/npc_conduct.md, "NPC de vínculo"; NARUTO RPG 45-C-3/45-C-4)
                 if not (c.load(f"agent_state/{src}.json", {}) or {}).get("trajectory"):
                     rep.warn("TRAJECTORY_MISSING", f"{src} tem vínculo {bond} com o PC e nenhuma trajetória em agent_state "
                                                    f"(uma linha do rumo do afeto; 'não definida' vale, ausente não)", rel)
@@ -782,7 +782,7 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
                 and not (isinstance(topics, list) and len([t for t in topics if isinstance(t, str) and t.strip()]) >= 2)):
             # a marca sem assunto vira bordão: o LLM caricatura a conversa genérica (achado klein_caelwyn T000181–T000198)
             rep.warn("NPC_NO_TOPICS", f"{who} está em cena com profile.unique e sem 2–3 profile.topics (assuntos que a pessoa "
-                                      f"puxa sozinha: ofício, opinião, preocupação; policies/gm_conduct.md, 'Marca, não bordão')",
+                                      f"puxa sozinha: ofício, opinião, preocupação; policies/npc_conduct.md, 'Marca, não bordão')",
                      "scene.json")
         sword = (ch.get("abilities") or {}).get("sword")
         inv = ch.get("inventory") if isinstance(ch.get("inventory"), dict) else {}

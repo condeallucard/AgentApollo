@@ -271,7 +271,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                                             f"é registro válido (rules/social.json#bond_rules)")
             if flags & {"intimidade", "sexual"} and not prof.get("intimate"):
                 rep.warn("INTIMATE_UNDEFINED", f"{who} sem profile.intimate: como essa pessoa é no íntimo, uma linha concreta que "
-                                               f"muda o comportamento dela em cena e evolui com a história (policies/gm_conduct.md, 'NPC de vínculo')")
+                                               f"muda o comportamento dela em cena e evolui com a história (policies/npc_conduct.md, 'NPC de vínculo')")
             # quem está na cena com desejo (os participantes; sem a lista, os alvos) grava o que quer, não só que escolheu
             # (decisão do autor, 2026-10-22: no T000065–T000067, Nayra e Bettina só escolhiam; Monsterhearts e BG3: o desejo é do NPC)
             if who in (turn.get("content_participants") or intent.get("targets") or []) and "intentions" not in (

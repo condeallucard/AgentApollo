@@ -31,7 +31,7 @@
 | 23 | Side quest maior que o arco / linguiça | hierarquia; montagem 2–4 eventos que mudam algo | `policies/gm_conduct.md` §7 |
 | 24 | NPC nativo citando conceito da Terra | só o PC reencarnado sabe | engine (`EARTH_KNOWLEDGE`) |
 | 25 | Narração evasiva | narração direta no máximo permitido | `policies/content.md` §2 |
-| 26 | Governante microgerenciando pasta | delegação em circuito fechado + relatório | `gm/governance.md` |
+| 26 | Governante microgerenciando pasta | delegação em circuito fechado + relatório | `gm/domain.md` |
 | 27 | Silencioso torna o canto inútil | Canto de Amplificação | `engine cast --chant` |
 | 28 | Poder herdado como sistema paralelo | XI-5: magia deste mundo com identidade estrangeira | `rules/origins.json#origins.heritage`; engine (`HERITAGE_SCHEMA`) |
 | 29 | Rolar contra o que não ameaça / inimigo levanta "por drama" | resolução por escala; a decisão do duelo vale | engine (`check --vs`: sucesso automático) |

@@ -18,7 +18,7 @@ Contrato: `agents/npc.md`. Isolamento de conhecimento: `gm/knowledge.md`.
 2. **Decidir** como ele, pelos objetivos, pela personalidade e, se for NPC de
    vínculo, pela `trajectory` dele (o que procura, evita, oferece sem ser
    pedido; pode iniciar e declarar-se; afeto nunca vira cobrança —
-   `policies/gm_conduct.md`, "NPC de vínculo"): reagir,
+   `policies/npc_conduct.md`, "NPC de vínculo"): reagir,
    avançar o plano, recusar, mentir, tomar iniciativa. Mentir ou manobrar o PC
    (oferta com outro fim) é `check --actor <npc> --skill enganacao
    --vs <pc>`. Em cena, a conversa

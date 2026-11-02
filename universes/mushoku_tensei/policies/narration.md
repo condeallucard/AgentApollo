@@ -148,7 +148,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   de quem está diante do PC (gente da cena, não o patrono), que faz virar
   a página.
 - **Gente, não caricatura:** assunto próprio, marca só no gatilho, raça como
-  pano de fundo (`gm_conduct.md`, "Marca, não bordão").
+  pano de fundo (`npc_conduct.md`, "Marca, não bordão").
 - **Reação com estímulo** (Swain, *Techniques of the Selling Writer*):
   toda reação de NPC nasce de algo que ele percebeu na cena e diz algo
   dele (o que quer, sabe ou teme; a voz da ficha, no 🫂), na ordem sentir

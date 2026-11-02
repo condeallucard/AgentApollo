@@ -32,14 +32,14 @@
 | §25–§27 Aquisições, negócios, formas de ganhar | `rules/economy.json#acquisitions_gold`, `#business`, `#income_sources` | ✅ |
 | §28 Fama | `rules/social.json#fame`, `world/fame.json`; engine (rumores, `FAME_RANGE`) | ✅ |
 | §29 Nobreza, soberania, escopo | `gm/governance.md`, `rules/social.json#nobility`; engine (`FACTION_SOVEREIGNTY`, `SCOPE_REQUIRED`) | ✅ |
-| §30–§30-C Governo, ministros, inteligência, fazenda, PIB, governo vivo | `gm/governance.md`, `rules/domain.json`; `engine domain`; engine (`MINISTER_REF`, `SENTIMENT_RANGE`, `POLITICAL_DISCIPLINE`) | ✅ |
+| §30–§30-C Governo, ministros, inteligência, fazenda, PIB, governo vivo | `gm/governance.md`, `gm/domain.md`, `rules/domain.json`; `engine domain`; engine (`MINISTER_REF`, `SENTIMENT_RANGE`, `POLITICAL_DISCIPLINE`) | ✅ |
 | §31 Religião, escravidão, duas faces | `policies/content.md`, `canon/culture/costumes.json`, `canon/organizations` | ✅ |
 | §32 Romance, casamento, poligamia, família | `rules/social.json#bond_levels`, `#marriage_and_family`; engine (bond 0–5) | ✅ |
 | §33 Tom adulto | `policies/content.md` (com a decisão do autor de 2026-10-03 sobre cenas íntimas entre adultos); engine (`CONTENT_POLICY`) | ✅ |
 | §34–§35 Combate, CD, Justiça Absoluta, escala de impacto | `rules/combat.json`, `rules/checks.json`, `rules/ranks.json`, `gm/combat.md`; `engine check`; engine (`MONSTER_STATS`, `ROLL_REF`) | ✅ |
 | §36 Progressão | `rules/progression.json`; engine (`PROMOTION_FEAT`: Santo+ sobe por feito; o tutor é bônus, `TUTOR_RANK`) | ✅ |
 | §37 Viagem, ritmo de arco | `rules/travel.json`, `policies/gm_conduct.md` §7 | ✅ |
-| §38, §38-A Guia do Mestre, mundo vivo/aberto, registros, anime, arco-mestre | `policies/gm_conduct.md`, `policies/narration.md`, `gm/governance.md`; engine (iniciativa, `FEW_THREADS`, rotação de elenco) | ✅ |
+| §38, §38-A Guia do Mestre, mundo vivo/aberto, registros, anime, arco-mestre | `policies/gm_conduct.md`, `policies/npc_conduct.md`, `policies/narration.md`, `gm/governance.md`; engine (iniciativa, `FEW_THREADS`, rotação de elenco) | ✅ |
 | §39 Erros 1–43 | `policies/erros_canonicos.md` | ✅ |
 | §40 Referência rápida | derivada de `rules/` (não precisa de cópia) | ✅ |
 | §41 Checklist | `gm/checklist.md` | ✅ |

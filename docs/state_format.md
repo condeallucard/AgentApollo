@@ -161,7 +161,7 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // Herança do PC (exceção da mesa ao names_are_pc_vocabulary; a Herança em ficha de NPC segue HERITAGE_NOT_PC)
 {"rules": [{"id": "TR0001", "text": "escravidão abolida no domínio", "scope": "dominio:dom_vale", "turn": "T000040"}]}
 
-// world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/governance.md; mesadas da casa: rules/domain.json#household
+// world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/domain.md; mesadas da casa: rules/domain.json#household
 // turno de fechamento: "domain_seasons" (escrito por `domain --season --turn`) + "domain_reports": [{"domain", "pasta", "ministro", "relatorio"}]
 {"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}, "mesadas": [{"para": "pc_…", "copper": 400, "decidido": "T… pelo chefe: …"}]}
 
@@ -242,7 +242,7 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
   (`STUB_IN_SCENE`). Na primeira aparição, o mesmo turno completa a ficha
   com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
   `money`, `location`) e `stub: false`.
-- **Pessoa** (`policies/gm_conduct.md`, "NPC de vínculo"): `profile.unique`
+- **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso
   `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles),

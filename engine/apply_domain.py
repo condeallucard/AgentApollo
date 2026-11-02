@@ -1,4 +1,4 @@
-"""Turno que mexe em domínio, política e economia: leis, selo, fama, tesouro, população, quest e o mundo em camadas (gm/governance.md)."""
+"""Turno que mexe em domínio, política e economia: leis, selo, fama, tesouro, população, quest e o mundo em camadas (gm/governance.md, gm/domain.md)."""
 
 from __future__ import annotations
 

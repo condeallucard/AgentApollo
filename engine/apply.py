@@ -604,7 +604,7 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list
     return out + [f"Mundo vivo: {n} turnos de cena sem iniciativa de NPC (limite {every}) — um NPC age por conta própria no "
                   f"próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, "
                   f"pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor "
-                  f"(skill rpg-npc-act, 'initiative': true; policies/gm_conduct.md, 'NPC de vínculo')"
+                  f"(skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo')"
                   + (f". Último NPC que decidiu sem a marca: {unmarked[0]} ({unmarked[1]}): se ele puxou o assunto ou pediu "
                      f"algo, era iniciativa" if unmarked else "")]
 

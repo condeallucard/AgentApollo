@@ -23,7 +23,7 @@ Protocolo completo: `gm/time_and_world.md`. Contrato: `agents/world.md`.
    - troca de estação → ciclo de domínio/economia (`rules/domain.json`).
 4. **Trajetórias de vínculo**: passou meio dia ou mais, ao menos uma
    `agent_state.trajectory` do elenco presente anda (no skip, todas), com
-   `set` no agent state e a mudança na prosa (`policies/gm_conduct.md`).
+   `set` no agent state e a mudança na prosa (`policies/npc_conduct.md`).
 5. **Time skip**: avance em passos (semana/mês), processe todos os fluxos
    (treino, atributos, finanças, vínculos sem subir nível, família,
    mundo, fama) e **interrompa** se surgir decisão do jogador.

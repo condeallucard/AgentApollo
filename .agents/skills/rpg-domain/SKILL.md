@@ -5,7 +5,7 @@ description: Conduz a camada política e de governo do RPG — ascensão social,
 
 # Política e governo
 
-Protocolo: `gm/governance.md` (SM §29–§30-C, §24-A, §38 arco-mestre).
+Protocolo: `gm/governance.md` e `gm/domain.md` (SM §29–§30-C, §24-A, §38 arco-mestre).
 
 1. **Primeira cena política** → complete o mapa político (4–8 poderes,
    ficha em `gm/governance.md`). Ameaça nova entra no mapa ANTES de agir.
@@ -13,7 +13,7 @@ Protocolo: `gm/governance.md` (SM §29–§30-C, §24-A, §38 arco-mestre).
    mercante sem título, soberana com justificativa, subordinada a quem).
    Regra de mesa → `world/table_rules.json` com escopo.
 3. **Domínio** → `world/domains/<id>.json` (campos de governo em
-   `gm/governance.md`); `python3 -m engine domain <c> <id>` mostra PIB e
+   `gm/domain.md`); `python3 -m engine domain <c> <id>` mostra PIB e
    alertas. A cada estação, um turno `world.domain`:
    `domain <c> <id> --season --turn T…` (conta e operações), ≥ 1 evento com
    `"domain": "<id>"`, `domain_reports` de cada pasta com verba (o que fez
