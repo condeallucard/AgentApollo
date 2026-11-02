@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, T000044 · **[DEV] QUEST_SCALE não reconhece combate de aliados em rodadas anteriores** ·
+  **leva 60**. A aranha (quest A) caiu pelos dados de Gerard e Pernida no T000040–T000042, e o `resolved_by:
+  "dado:T…"` só aceitava turno em que o PC rolou (`apply_rolls._rolled_elsewhere`). Agora vale o turno aplicado em
+  que rolou alguém do grupo da quest: o PC, `accepted_by` e a lista opcional `party` (documentada em
+  `docs/state_format.md`); quem rolou fora do grupo continua avisando. O alvo não se confere: a rolagem não grava alvo
+  em campo próprio (só no `purpose` do ataque). Conferido no estado real da dante (antes: aviso; agora: comprovado).
+  Teste `test_quest_decided_by_dice_in_other_turns_or_by_allies` (reprova no código antigo).
 - 2026-11-02 · `dante_silbern`, T000039 · **[DEV] Faixa local em objeto passa no validate e derruba o encontro** · **leva 59**.
   A causa: `R.fauna_band` desempacotava a faixa do lugar como lista, e `{"min": "D", "max": "S"}` (o formato do próprio
   `rules/fauna.json#bands`) virava os ranks "min" e "max" (`ValueError` no `_fauna_check` do apply). Agora os dois

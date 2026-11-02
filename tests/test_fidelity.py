@@ -206,6 +206,14 @@ class EconomyAnchorsTest(SandboxCase):
         self.assertEqual(close("quest_c", roller="npc_bruno", resolved_by="aliados"), [])
         self.assertEqual(close("quest_d", resolved_by="aliados"), ["QUEST_SCALE"])  # ninguém rolou ao fechar
 
+        # Achado dante_silbern T000044: a aranha caiu pelos dados de Gerard e Pernida (T000040–T000042), do party da quest;
+        # 'dado:T…' só aceitava o PC, e o GM não pode atribuir o golpe ao PC nem rerrolar no balcão.
+        tid = self.propose()
+        checks.run_check(self.c, "npc_bruno", None, "mundo:E", skill="atletismo", turn=tid, rng=lambda sides: 10)
+        apply_turn(self.c, tid)
+        self.assertEqual(close("quest_e", resolved_by=f"dado:{tid}", party=[PC, "npc_bruno"]), [])
+        self.assertEqual(close("quest_f", resolved_by=f"dado:{tid}"), ["QUEST_SCALE"])  # quem rolou não é do grupo
+
     def test_long_escort_pays_daily_times_days(self):
         # economy.json#escort: 12 dias de escolta C pagam até 100 × 12, não só os 500 da faixa
         def escort(days):

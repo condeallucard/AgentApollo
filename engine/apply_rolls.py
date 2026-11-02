@@ -118,10 +118,12 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
                                   f"só um recurso que para em 0 grava menos)")
 
 
-def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how) -> bool:
+def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how, crew=()) -> bool:
     """A quest decidida com dado fora do turno que a fecha: 'aliados' = quem
-    fecha rolou neste turno; 'dado:T…' = turnos aplicados em que o PC rolou."""
-    by = lambda t, who: any(r.get("actor") == who for r in t.get("rolls") or []) or any(r.get("caster") == who for r in t.get("casts") or [])  # noqa: E731
+    fecha rolou neste turno; 'dado:T…' = turnos aplicados em que o PC ou o grupo
+    da quest (crew: accepted_by, party) rolou."""
+    who = {pc, *(x for x in crew if x)}
+    by = lambda t: any(r.get("actor") in who for r in t.get("rolls") or []) or any(r.get("caster") in who for r in t.get("casts") or [])  # noqa: E731
     if how == "aliados":
         return any(r.get("actor") not in (None, pc) for r in turn.get("rolls") or []) or \
             any(r.get("caster") not in (None, pc) for r in turn.get("casts") or [])
@@ -129,4 +131,4 @@ def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how) -> bool:
         return False
     ids = [t.strip() for t in how[5:].split(",") if t.strip()]
     olds = [c.load(f"turns/{t}.json", {}) if re.fullmatch(r"T\d{6}", t) else {} for t in ids]
-    return bool(ids) and all(o.get("status") == "applied" and by(o, pc) for o in olds)
+    return bool(ids) and all(o.get("status") == "applied" and by(o) for o in olds)

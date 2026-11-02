@@ -198,13 +198,15 @@ def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) ->
         diff = {a: u.rank_index(r) - u.rank_index(task) for a, r in arts.items()}
         auto = [a for a, d in diff.items() if d >= gap]
         how = q.get("resolved_by")  # a arte que resolveu, ou "sem_resistencia" (gm/dice.md, "Quando NÃO rolar")
-        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)) or _rolled_elsewhere(c, turn, pc, how):
+        if how == "sem_resistencia" or how in auto or (not how and diff and len(auto) == len(diff)) or \
+                _rolled_elsewhere(c, turn, pc, how, [q.get("accepted_by"), *(q.get("party") or [])]):
             continue
         said = f"{how} {arts[how]} fica {diff[how]:+d}" if how in diff else ("sem 'resolved_by'" if not how else f"'{how}' não é arte da ficha "
                                                                              "nem dado conferido")
         rep.warn("QUEST_SCALE", f"{q.get('id')} ({q['rank']} = {task}) concluída sem dado do PC ({said}): só é automática pela arte "
                                 f"{gap}+ ranks acima ({', '.join(f'{a} {arts[a]}' for a in auto) or 'nenhuma'}), gravada em "
-                                f"resolved_by; com outra arte, role check --vs-rank {task}; o PC rolou antes: \"dado:T…[,T…]\"; "
+                                f"resolved_by; com outra arte, role check --vs-rank {task}; o PC ou o grupo da quest (party) rolou "
+                                f"antes: \"dado:T…[,T…]\"; "
                                 f"aliados rolaram neste turno: \"aliados\"; sem resistência real, \"sem_resistencia\" "
                                 f"(rules/ranks.json#scale_resolution)")
 

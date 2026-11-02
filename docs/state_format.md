@@ -547,7 +547,8 @@ aparece; sem ele, `QUEST_NO_BRIEFING` (só na criação).
 Quest de guilda concluída num turno **sem dado do PC** grava `resolved_by`: a arte da ficha que a
 resolve por escala (2+ ranks acima do rank da quest, `rules/ranks.json#scale_resolution`; C e B são
 Avançado, então Santo fica só +1 e rola com vantagem), `"dado:T000092,T000093"` (os turnos aplicados em
-que o PC rolou o que decidiu a quest), `"aliados"` (quem fecha rolou neste turno) ou `"sem_resistencia"`.
+que o PC ou o grupo da quest rolou o que a decidiu; o grupo é `accepted_by` e a lista opcional `party`),
+`"aliados"` (quem fecha rolou neste turno) ou `"sem_resistencia"`.
 Sem isso, `QUEST_SCALE` (aviso); se toda arte da ficha fica 2+ acima, a escala dispensa o nome.
 
 `reward.copper` é em **cobres**, na faixa do rank de `rules/economy.json#quest_rewards`
