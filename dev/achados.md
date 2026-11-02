@@ -17,6 +17,8 @@
 > **Piloto j3, parcial (T01–T12 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
+> **Os três abaixo têm plano decidido pelo autor** (2026-11-02, as 4 recomendadas): `dev/plano_motor_instituicao.md`,
+> levas A (instituição) e B (legitimidade, sentimento, fontes).
 
 - 2026-10-11 · piloto j3 (cópia `rei_que_delega`, T02, T06, T07, T08; g1 no T05, T09) · **Instituição sem motor.**
   O rei criou um arquivo escrito da Inteligência (data, fonte, confiança 1–5), um Livro das Petições (caso
