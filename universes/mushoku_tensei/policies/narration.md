@@ -185,7 +185,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
    turn new, uma saída, com o que fica e o que anda). Em cena social
-   ou de corte, incluir leitura de facções. Título que serve a dois na
+   ou de corte, uma opção lê as facções. Título que serve a dois na
    cena ("Pai": pai e patrono) vai pelo nome.
    **Opção é ação ou fala do PC sobre o que já está gravado, nunca
    resultado.** Nem a opção nem a pergunta ao jogador carregam fato do

@@ -583,10 +583,11 @@ saem na ⚙️).
 (`dev/plano_motor_instituicao.md`, `5ed7e34`), que escolheu as quatro recomendadas: o desenho do Designer sobre
 `projetos` e `ministros`; a legitimidade medida dos insumos do SM §30; o sentimento com passo por alcance; as fontes com
 número e a tabela de soldo. O recado nº 13 do Designer foi aplicado (`f7be7a8`; registro em `dev/achados_feitos.md`;
-simulação em `dev/playtest/leva64/transcript.md`; o OOC da dante foi entregue ao autor no chat). **Próximo, nesta ordem:** (1) o
-recado nº 14 do Designer (`design/recado-dev-14.md`, liberado: a leitura do salão é opção do PC, não bloco do GM; D2 do
-j3); (2) a leva A do motor de instituição (plano §4.1), depois a leva B (§4.2); (3) o turno meta na cópia do j3 (plano
-§4.3, com os rostos de Markien, Valdren e das casas antigas) e o T13.
+simulação em `dev/playtest/leva64/transcript.md`; o OOC da dante foi entregue ao autor no chat). O recado nº 14 do Designer
+(a leitura do salão é opção do PC, não bloco do GM; D2 do j3) também entrou: `narration.md` §6.4. **No j3, do T13 em
+diante, o GM não narra o bloco `🏛️ Leitura do salão`: a leitura das facções é uma opção do menu** (o Designer mede do
+T16 em diante). **Próximo, nesta ordem:** (1) a leva A do motor de instituição (plano §4.1), depois a leva B (§4.2);
+(2) o turno meta na cópia do j3 (plano §4.3, com os rostos de Markien, Valdren e das casas antigas) e o T13.
 
 **Atualização de 2026-11-02 (levas 62–63).** O autor tirou a trava ("quero já resolver os problemas"): corrige-se
 no meio do episódio, com auditoria conjunta do Dev (engine e estado) e do Designer (condução e narração). O recado

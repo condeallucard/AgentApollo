@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 64 feita (f7be7a8): recado nº 13 do Designer aplicado (tom adulto no AGENTS §13, 🌑 com o cânone da região e skip recusado sem carregador, profile.build, linha 🔞 no recap); plano do motor de instituição com as decisões do autor (dev/plano_motor_instituicao.md: as 4 recomendadas). Próximo: ler dev/session-handoff.md §3 (topo, 'leva 64'); fazer o recado nº 14 do Designer (design/recado-dev-14.md, liberado: leitura do salão como opção do PC); depois a leva A do motor de instituição (plano §4.1), a leva B (§4.2) e o turno meta + T13 do j3 (§4.3). O Codex joga a dante no main: engine por worktree + fast-forward, nunca campaigns/. Testes: python3 tests/paralelo.py.
-- **Escrito em:** 2026-11-02 23:42 UTC
+- **Próximo passo:** Leva 64 feita (f7be7a8 recado nº 13; recado nº 14 em narration.md §6.4): plano do motor de instituição com as decisões do autor (dev/plano_motor_instituicao.md: as 4 recomendadas). Próximo: ler dev/session-handoff.md §3 (topo, 'leva 64'); fazer a leva A do motor de instituição (plano §4.1), depois a leva B (§4.2), depois o turno meta + T13 do j3 (§4.3; no j3 a leitura do salão é opção do menu, sem bloco 🏛️). O Codex joga a dante no main: engine por worktree + fast-forward, nunca campaigns/. Testes: python3 tests/paralelo.py.
+- **Escrito em:** 2026-11-02 23:44 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
