@@ -221,9 +221,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    - `[<capacidade>]` (`[Herança: <técnica>]`, `[<patrono>]`): só o que está
      na ficha e tem uso real na cena, nunca para lembrar que o poder existe.
    - `[Antecedente: <domínio>]`, `[<raça>]`, `[<casa/título>]` marcam a porta
-     que **só esse PC** tem e normalmente **não rolam**. O antecedente nomeia
-     um domínio de `config.background.domains` em que a ação cai
-     (`MENU_TAG_ANTECEDENT` sem ele); `[Antecedente: <nome>]` de personagem de
+     que **só esse PC** tem (nunca a invenção pronta) e normalmente **não
+     rolam**. O antecedente nomeia um domínio de `config.background.domains`
+     (`MENU_TAG_ANTECEDENT`); `[Antecedente: <nome>]` de personagem de
      outra obra só com `config.background.soul` (`gm/character_creation.md`).
      A voz e o jeito do PC entram nas falas, sem etiqueta.
 
