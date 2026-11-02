@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, T000031–T000032 e T000037 · **[Design] Pedido A em gotas e CD 21 para achar uma bolsa**
+  → recado nº 9 do Designer (`design/recado-dev-9.md`, liberado pelo autor) · **leva 57** (`5c0150c`). Medido: o
+  pedido saiu em 7 oráculos e 4 turnos (6 dos 13 oráculos da campanha), e 12 de 15 opções pediam o campo seguinte.
+  A personalidade estava certa na ficha: só 1 turno de 4 saiu do tom, e ali os NPCs anunciavam o menu. Regra nova
+  `guild.json#quest_card` (o papel nasce inteiro pelas tabelas e entra gravado com `briefing`), menu sem gota
+  (`narration.md` §6.4, −26 B) e `mundo:<rank do esconderijo>` (`gm/oracle.md` §2, −9 B). Três recusas:
+  `QUEST_NO_BRIEFING`, `ORACLE_IS_PRICE` (2 disparos em 108 oráculos, os 2 certos) e `DC_WORLD_ABOVE_MORTAL` (CD do
+  mundo acima do teto mortal pede `--why`; 1 disparo em 18 checks `mundo:`). Testes `test_price_is_a_table_not_an_oracle`,
+  `test_world_dc_above_the_mortal_ceiling_needs_why` e `test_guild_quest_is_born_with_its_briefing`; simulação em
+  `dev/playtest/leva57/transcript.md`. Conferido pelo Designer.
+
 - 2026-11-02 · `dante_silbern`, antes de T000035 · **[Design] Fichas incompletas de Hoffnung e Pernida antes do
   combate** → recado nº 8 do Designer (`design/recado-dev-8.md`, aprovado pelo autor) · **leva 56**. A sessão zero
   já mandava seguir o poder do cânone; a ficha guardou um resumo que perdeu metade dele. Regra agnóstica nova em
