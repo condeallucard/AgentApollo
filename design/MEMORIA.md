@@ -89,9 +89,17 @@
    Asura, o skip zerando); 3 de 6 NPCs sem compleição. Pede: o AGENTS §13 positivo (+178 B, teto 15.650), o
    `absent` fora, o 🌑 com o trecho da região, o rosto pedido, `THEME_SKIP_NO_CARRIER`, o skip que adia 5 cenas,
    **o quadro de fundo como mangá** (uma frase visual sem gancho, que zera o contador; o autor: "não quero
-   forçado, mas tem que ter o tema"), `profile.build`/`BUILD_MISSING`, a linha 🔞 no recap e o índice. Ao
-   retomar: conferir o "pronto" do Dev (o diff, a simulação com o skip do T054 recusado e o quadro de fundo) e,
-   depois da leva, ver na dante se o tema aparece como quadro de fundo e se os NPCs ganham `build`.
+   forçado, mas tem que ter o tema"), `profile.build`/`BUILD_MISSING`, a linha 🔞 no recap e o índice.
+   **Aplicado na leva 64 (`f7be7a8`) e conferido:** AGENTS §13 ao pé da letra (15.616 B); a simulação
+   (`dev/playtest/leva64/transcript.md`) cobre os 6 pontos (o skip recusado com a linha de Asura; o Udo como
+   quadro de fundo, uma frase sem gancho, e o contador zera; o skip com carregador longe segura em 15; o
+   `BUILD_MISSING` de Lina e Mira; a linha 🔞); suíte 678 OK. Aceitos os três ajustes do Dev:
+   `BUILD_MISSING` no validate para `scene.present`; `THEME_SKIP_NO_SCENE`; sem ninguém no estado, o aviso
+   volta a cada 5 cenas. **Erro do Designer:** o recado dizia "o skip zerando", mas o skip do T054 estava num
+   `world.tick` e o engine o ignorou (o contador ficou em 20). Lição: conferir o contador no estado, não só
+   o texto do skip. **Buraco:** Gerard e Pernida não têm idade na ficha, então ficam fora do `BUILD_MISSING`
+   (`romance_eligible` falha); a idade é escolha da sessão zero e fica com o autor. Ao retomar: depois do OOC
+   da leva 64 na dante, ver se o tema aparece como quadro de fundo e se os NPCs ganham `build`.
 000000. **Auditoria conjunta do j3** (recado do Dev nº 1, `dev/recado-designer-1.md`, 02/11; trava retirada
    pelo autor). Laudo do T01–T07 em `design/laudo-j3-T01-T07.md`: narração 100% na máquina; D1 (g2), o menu
    `[Antecedente]` entrega a invenção da Terra pronta (3 de 6 jogadas institucionais) → **recado nº 12**
