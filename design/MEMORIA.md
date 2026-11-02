@@ -82,8 +82,9 @@
    sem pergunta; a Letra perdeu a reserva e a bênção juntas). O autor decidiu, tudo na
    recomendação: os dons do Dante não reservam (`mechanics.lend_free`, regra do universo
    intacta); a sombra é dom autorizado e revogável; filho de Quincy nasce Quincy pelo sangue
-   (`sangue:pc_dante`), e **todo Quincy é ligado ao Rei e alvo do Auswählen**; mana fica 4000.
-   Falta: o OK do autor para enviar; depois o DEV aplica (parte A) e manda o OOC à mesa
+   (`sangue:pc_dante`), e **todo Quincy é ligado ao Rei**: o Auswählen toma ou reparte (cap.
+   607–608: revive o Schutzstaffel com o que toma dos Sternritter); mana fica 4000.
+   Enviado ao DEV (02/11). Falta: o DEV aplica (parte A) e manda o OOC à mesa
    (parte B); aí tirar o [Design] do `dev/achados.md` (o que sobrar para o engine fica como [DEV]).
 1. **A campanha nova:** conferida em 01/11 e fiel ao rascunho (ficha com 30 efetivos, Imperial
    e Rei, mana 4000, as bênçãos e as Dádivas; o total destrancado no reencontro da taverna;

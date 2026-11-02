@@ -1,6 +1,6 @@
 # Recado nº 7 ao DEV: dom sem reserva, a sombra autorizada e o Quincy que nasce
 
-> Rascunho do Designer (2026-11-02), com as decisões do autor. Não enviado: espera o OK do autor.
+> Do Designer (2026-11-02), com as decisões do autor. Enviado ao DEV em 02/11, com o OK do autor.
 > Responde ao [Design] "Ligação dos Quincy ao Rei e reserva de mana" (`dev/achados.md`, dante_silbern, T000028).
 
 ## Por quê
@@ -28,8 +28,11 @@ pela Inquisição, o vínculo que o Auswählen cobra), e isso é causa, não ari
    usam sob as ordens dele.
 3. **O filho de Quincy nasce Quincy pelo sangue** (Echt se os dois pais são Quincy, Gemischt
    se um só é), como no anime, e os poderes aparecem com o crescimento. **Todo Quincy é ligado ao Rei, venha
-   de onde vier** (palavras do autor): tudo o que ele tem é alvo do Auswählen, e o Rei pode
-   tomar para si.
+   de onde vier** (palavras do autor). O Auswählen corre nos dois sentidos: o Rei toma o
+   que eles têm e reparte entre si mesmo e os seus. No cânone (Bleach cap. 607–608, contra a
+   Divisão Zero), ele toma dos Sternritter julgados dispensáveis e, com isso, revive o
+   Schutzstaffel e recupera o próprio poder. Isso já está na ficha ("repassa a quem escolhe",
+   "revive o portador", "restaura a mana dele") e não pede regra nova.
 4. **A mana máxima fica em 4000.** Sem reserva, o motivo para subir some.
 
 ## A. Para o DEV (regra, engine, teste)
@@ -67,7 +70,7 @@ escreve em campanha.
 
 O OOC também diz ao Mestre: filho de Quincy se grava com o traço `linhagem_quincy` e source
 `sangue:pc_dante`. Ele nasce Echt ou Gemischt, os poderes aparecem com o crescimento, e ele é
-alvo do Auswählen como todo Quincy.
+ligado ao Rei como todo Quincy: o Auswählen pode tomar dele ou repartir com ele.
 
 ## O que não entra
 
