@@ -180,6 +180,10 @@ O QUE ENTROU (leva 52; recado nº 1 do Designer, §1; e o nº 5):
   face e wound das duas casas. Regra em gm/governance.md (mapa político).
 - Patrono de graça livre não paga pelo milagre nem pela Proteção do Patrono; o investidor segue pagando (gm/patron.md).
   O milagre continua raríssimo e a Proteção 1x por arco.
+- Leva 64: o tom adulto está no AGENTS.md §13 e numa linha 🔞 do recap (cenas sem cada tema e quem o carrega em Ars).
+  O theme_skip só vale num turno de cena e com alguém no estado que carregue o tema (THEME_SKIP_NO_SCENE,
+  THEME_SKIP_NO_CARRIER), e adia 5 cenas em vez de zerar. NPC adulto em cena sem profile.build (o corpo vestido: uma
+  linha de compleição e proporção) gera BUILD_MISSING; na klein, só o Osric.
 
 NA CAMPANHA:
 1. um turno meta.ledger, sem narrativa e com menu null, gravando em inventory.carried a arma que cada um dos cinco
@@ -191,6 +195,8 @@ NA CAMPANHA:
    relation_to_pc, agenda, face, wound e clock {name, segments, filled 0, cadence_days, next_tick_day, on_complete}
    na escala da camada (reino em semanas, mundo em meses). Nenhum poder vem em direção ao Klein sem motivo gravado.
    O validate fica sem WORLD_LAYERS. Nada mais muda.
+3. no mesmo turno meta.ledger do item 1, o profile.build do Osric (e de quem mais o validate listar), tirado da ficha e do
+   que a prosa já mostrou.
 
 Depois, sirva o menu em aberto igual.
 ```
