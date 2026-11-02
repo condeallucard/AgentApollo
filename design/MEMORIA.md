@@ -76,6 +76,15 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+00. **Recado nº 8** (`design/recado-dev-8.md`, 02/11, aprovado e enviado ao DEV [afde41]): o
+   [Design] da dante "Fichas incompletas de Hoffnung e Pernida". Medido: a sessão zero já diz
+   "poder do cânone"; a ficha guardou um resumo. O autor quer que o Mestre complete a ficha
+   pela obra; o Designer concordou com três travas (só o que a obra mostra, com `source`; nada
+   da sessão zero muda; limite só da obra). O OOC leva a correção: o Gerard é imortal para
+   todos menos o Rei (Auswählen, cap. 680); os outros só o contêm. Ao retomar: o DEV mandou o
+   "pronto"? Conferir o diff e as fichas na mesa; tirar o [Design] do `dev/achados.md` se o
+   DEV não tirou. Depois, responder o outro [Design] (Gerard avaliador cauteloso, T000031–32;
+   mesma causa: "personalidade do cânone" sem dizer qual).
 0. **Recado nº 7** (rascunho, `design/recado-dev-7.md`, 02/11): o [Design] da dante_silbern
    sobre reserva de mana, sombra e filhos Quincy. Medido: o Mestre do Codex respondeu certo ao
    que está gravado; o erro foi da sessão zero (o Fragmento herdou "reserva 5" da mesa antiga
