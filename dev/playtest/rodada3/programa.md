@@ -161,6 +161,13 @@ turno seguinte e anota no transcript em que turno ela entrou (o auditor separa o
 6. O jogador cego vê as linhas 🎲/⚙️, **como um jogador real** (§2).
 7. **O GM pergunta ao autor antes de rodar o piloto.**
 
+Decisões de 2026-11-02:
+
+8. **Sem trava:** o que o jogador e a auditoria conjunta (Dev e Designer) acharem se corrige já (§9).
+9. O rei **fica Santo em duas artes**, como no §3. O `POWER_BELOW_DIAL` (o piso de hoje do dial overpower é Rei)
+   é exceção do piloto. Se houver combate, ele também se testa.
+10. O motor de instituição se desenha **depois do laudo do Designer**, com opções para o autor escolher.
+
 ## 11. Esboço da persona 2: o rei tipo Yhwach (não roda neste piloto)
 
 Yhwach (Bleach) é o Rei Quincy:

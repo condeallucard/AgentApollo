@@ -26,7 +26,7 @@ estado e o Designer na condução e na narração (`dev/recado-designer-1.md`).
 2. **A cópia de outubro não passava no engine de hoje:** 7 `SCHEMA` de `scale` em texto livre (erro do setup do GM).
    Migrada no turno meta `T000010`. Ficam o `WORLD_LAYERS` (potências sem rosto, ferida e relógio: a fase 3 vai ter
    pouco a mover no tick) e o `POWER_BELOW_DIAL` (o programa fixou "Santo em duas artes"; o piso de hoje do dial
-   overpower é Rei): pergunta ao autor.
+   overpower é Rei). O autor decidiu que ele **fica Santo** e que, se houver combate, testa-se também (`programa.md` §10).
 3. **Driver do playtest:** o `fill()` punha um menu fictício até em turno meta, e o recap passava a servir "1. a, 2. b"
    como menu em aberto. Corrigido (`menu=None` explícito fica `None`).
 4. **Disciplina de conhecimento de NPC:** o GM tirou da narração, antes de aplicar, três falas que davam a um NPC um
