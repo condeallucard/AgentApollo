@@ -76,6 +76,14 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+00000. **Recado nº 11** (`design/recado-dev-11.md`, 02/11, liberado pelo autor e enviado ao DEV): o [Design] da dante no T000046.
+   Medido: 23 e 20 turnos por chat sem cursor; o `save_and_resume.md` proíbe oferecer salvar; o `⏳`
+   de sessão (teto 50) nunca dispara porque a sessão atravessa chats. A venda: consenso no T000045, a
+   narração "sem fechar a venda", e o menu perdeu a venda. Pede o `⏳ checkpoint` (turnos desde o
+   cursor, teto 15: 2 disparos em 46, ambos certos) e 3 trocas (−16 B): a consulta pedida acaba em
+   decisão. Recusados: `CONSULT_UNRESOLVED`, medir por bytes e o "executar autorizadas" largo da mesa.
+   Ao retomar: conferir o diff da leva, simular o ⏳ na cópia e tirar o [Design] do dev/achados.md. OOC da leva 58 conferido na dante (`## Trilha`,
+   `gm/quincy_assinaturas.json`, `validate` sem erro); a próxima luta real ainda não aconteceu.
 0000. **Recado nº 10** aplicado na leva 58 (`10bfde8`) e conferido: diff fiel, `RoundAndControlTest` 3 de 3,
    simulação com ⚔️, 🎵, a aranha resistindo (9% por teste, +13 da tabela A) e as recusas na rodada pulada.
    `CONTROL_VS_AC` virou `CONTROL_NO_SAVE` (gatilho estrutural; aceito). Os 2 [Design] da luta saíram
