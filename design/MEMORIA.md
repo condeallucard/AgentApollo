@@ -87,10 +87,10 @@
    Parte A aplicada (leva 55, `2fb10dc`) e conferida: diff fiel, `test_heritage` 27 de 27. O
    [Design] saiu do `dev/achados.md`, e o registro já está no topo do `achados_feitos.md`. A parte
    B (o OOC) está com o autor, para colar no Codex; conferir na mesa depois.
-   Lacuna achada na conferência: o `blood` cobre "quem nasce de portador", mas o achado fala dos
-   **filhos do próprio Dante**, e o `descendants` (origins.json) diz que a Herança não passa aos
-   filhos e só deixa eco. Proposta (espera o OK do autor): uma frase no `blood` dizendo que o filho
-   do PC leva a linhagem como esse eco, com source `sangue:<PC>`, e nunca a Herança.
+   §C (o filho do próprio PC no `blood`, como o eco de `descendants`) aplicado (`3959ced`) e
+   conferido. A linhagem do cânone (Echt + Echt = Echt; qualquer mistura = Gemischt) vai no OOC
+   da parte B, que o DEV reescreveu para o autor. O recado nº 7 está fechado do lado do engine;
+   falta conferir a mesa depois do OOC.
 1. **A campanha nova:** conferida em 01/11 e fiel ao rascunho (ficha com 30 efetivos, Imperial
    e Rei, mana 4000, as bênçãos e as Dádivas; o total destrancado no reencontro da taverna;
    Aden, Gerard, Pernida, Hans e Marta; Walter 4×5 dias, Konrad e Edmund 6×5; quatro fios,
