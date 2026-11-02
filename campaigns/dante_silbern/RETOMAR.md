@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silbern
-- **Próximo passo:** Sessão S0001 aberta na abertura (T000003): reencontro na Taverna de Hans e Marta, noite, Gerard ajoelhado, Pernida perguntando, alma do Yhwach acordada inteira; menu de 5+1 em aberto. Próximo: a escolha do jogador (rpg-turn).
-- **Escrito em:** 2026-11-01 18:18 UTC
+- **Próximo passo:** S0001 aberta, T000026 meta.config após T000025. Dia8 anoitecer, guilda Ars. Todos B, 1097 cobres cada, total3291; Quincy fama local Ars4/55. Menu scene aguarda escolha do próximo contrato B. Jogador escolheu priorizar Schatten para deslocamentos e acelerar missões; profile.travel_style registrado, nenhum destino escolhido nem custo aplicado. Consultar herança Schatten e custos do engine quando houver uso; não inventar limite de prazo ou reino na sombra. Rotina abaixo da escala em montagem curta; paradas por consequência real. Levas53/54 aplicadas: aliasPC apenasDan, Hoffnung no item; NPCconduct e domain nos novos ponteiros; presente indicativo, nomes simples, NPCs ocupados, causas gravadas. Após commit de campanha fazer push. Achados só [DEV]/[Designer] com recomendação acionável. Retomar pelo recap/validate e mesmo menu; não fechar ou abrir sessão apenas por conversa nova.
+- **Escrito em:** 2026-11-02 02:49 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silbern`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

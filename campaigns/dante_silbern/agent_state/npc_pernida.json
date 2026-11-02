@@ -16,23 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Chegar esta noite à taverna onde o Dante está"
+    "Acompanhar Dante e conhecer a reputação dos Quincy"
   ],
-  "mood": "curioso",
+  "mood": "interessado na reação das pessoas",
   "next_initiative": {
-    "day": 162002
+    "day": 162008
   },
   "last_decision": {
-    "turn": "T000003",
-    "decision": "Entra atrás de Gerard, para de pé diante de Dante, inclina a cabeça e pergunta se ele já acordou",
+    "turn": "T000024",
+    "decision": "Executa os pedidos e acompanha como o nome Quincy passa a ser usado no balcão, cooperando com a divisão igual",
     "uses_knowledge": [
       "K0004",
-      "K0006"
+      "K0145"
     ]
   },
   "reflections": [],
-  "trajectory": "não definida",
-  "wants_checked": 162000,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000003"
+  "trajectory": "Aprende a ligação entre trabalho concluído, trato respeitoso e confiança dos clientes; vínculo mantido",
+  "wants_checked": 162007,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000025"
 }

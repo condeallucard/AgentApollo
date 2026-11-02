@@ -16,23 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Chegar esta noite à taverna onde o Dante está"
+    "Ganhar recursos com Dante e chegar a contratos maiores"
   ],
-  "mood": "exultante",
+  "mood": "satisfeito com a renda crescente",
   "next_initiative": {
-    "day": 162002
+    "day": 162008
   },
   "last_decision": {
-    "turn": "T000003",
-    "decision": "Entra abaixando a cabeça sob a verga, ri alto para o salão, atravessa a taverna e se ajoelha diante de Dante chamando o encontro de milagre",
+    "turn": "T000024",
+    "decision": "Executa seus serviços e divide os pagamentos; coopera com o trato respeitoso aos clientes, sem abandonar a preferência por combate",
     "uses_knowledge": [
       "K0003",
-      "K0005"
+      "K0144"
     ]
   },
   "reflections": [],
-  "trajectory": "não definida",
-  "wants_checked": 162000,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000003"
+  "trajectory": "Coopera com a formação do nome Quincy por serviços confiáveis, mantendo a lealdade e a preferência por combate",
+  "wants_checked": 162007,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000025"
 }

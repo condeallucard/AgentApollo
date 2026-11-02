@@ -58,6 +58,260 @@
         "day": 162000,
         "turn": "T000003"
       }
+    },
+    {
+      "belief": "Dante reconhece Pernida e Gerard, pede que Gerard se levante e responde educadamente ao chamado de Marta; Gerard se ergue, Pernida pergunta se os pais sabem quem são, Marta pergunta pelos olhos do filho e Hans oferece lugar aos visitantes",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0024",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Os olhos de Dante voltam ao azul comum enquanto o Vislumbre permanece aberto; ele assegura a Marta que está bem, apresenta Gerard e Pernida como conhecidos, oferece cerveja a Gerard e pergunta por Hoffnung; Gerard aceita a oferta e diz que carrega uma espada deste mundo; Pernida pergunta sobre a cerveja",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0031",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Dante pede cerveja a Hans para Gerard e pergunta a Pernida se quer provar; Hans serve Gerard, Pernida aceita e Marta lhe entrega outra caneca",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0033",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Dante pergunta sobre a espada; Gerard diz que é aço deste mundo e que sua luz a transforma quando a empunha. Dante pergunta como chegaram e Pernida responde que viajaram pelas sombras até a estrada e entraram pela porta",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0040",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Dante chama a espada de Gerard de Hoffnung e apresenta formalmente Gerard e Pernida a Hans e Marta; os pais dão boas-vindas aos visitantes",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000010",
+      "confidence": "high",
+      "id": "K0045",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Dante pergunta a Hans sobre os trabalhos da guilda e se ele apoia sua ida, mencionando influência de aventureiros de rank alto e ajuda à família; Hans diz não saber detalhes da guilda, recomenda perguntar nela, apoia a escolha e afirma que gostaria de vê-lo na casa sem exigir dinheiro; Marta pergunta se Dante pensa em partir",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0053",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Dante diz a Marta que não pretende partir, mas considera uma mudança melhor se decidirem juntos; Marta pede que ele conte como foi, Hans apoia a saída e deseja cuidado aos três",
+      "about": [
+        "pc_dante",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "Na taverna, Hans procura Marta para rever com ela as contas do tributo e quanto podem guardar para o inverno; Marta testemunha e pode contar a Dante depois",
+      "about": [
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Na taverna, Hans e Marta voltam às contas do tributo enquanto o filho trabalha em Ars; Marta decide continuar esperando as notícias dele quando volta para dormir",
+      "about": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0096",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "Na taverna, Hans conversa com Marta sobre manter a casa acolhedora quando Dante retorna dos trabalhos; Marta organiza a divisão das tarefas do salão com ele. Os dois guardam essa conversa para contar ao filho quando ele volta",
+      "about": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000035",
+      "confidence": "high",
+      "id": "K0135",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Hans e Marta mantêm o atendimento da taverna durante a rotina de trabalho do filho, conversam sobre as contas e continuam acolhendo o grupo nas noites em que retorna; podem contar a Dante essa rotina quando conversarem em casa",
+      "about": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000040",
+      "confidence": "high",
+      "id": "K0154",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Na taverna, Hans e Marta combinam a divisão do atendimento e preservam o lugar de Dante à mesa quando ele retorna; a conversa fica entre os dois e pode ser contada ao filho ao voltar",
+      "about": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000046",
+      "confidence": "high",
+      "id": "K0176",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
     }
   ]
 }

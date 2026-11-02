@@ -1,0 +1,130 @@
+{
+  "turn": "T000019",
+  "session": "S0001",
+  "base_revision": 18,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 1080
+  },
+  "player_input": "Perguntar a Albrecht sobre os riscos conhecidos do trajeto, o motivo de recomendar o grupo e a recompensa.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Albrecht explica termos e motivação sem inventar ameaça concreta; o contrato continua aberto, sem aceitação ou pagamento.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Responde com o que os relatórios e o contrato mostram; distingue riscos genéricos de uma ameaça confirmada, explica o preço e seu interesse em reter bons profissionais",
+      "uses_knowledge": [
+        "K0104",
+        "K0109"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "contractor_provides",
+      "value": [
+        "alimentação",
+        "pouso durante a escolta"
+      ],
+      "reason": "economy.json#escort.rule"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "briefing",
+      "value": "Contrato não identifica ataque específico ou inimigo nomeado; risco geral de proteger carga e passar uma noite fora. A guilda recomenda o grupo pelos relatórios de trabalho, não por combate já comprovado.",
+      "reason": "explicação de Albrecht"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta os riscos, a recomendação e a recompensa. Albrecht explica: trezentos cobres pelo grupo, alimentação e pouso pelo contratante, contrato sem ataque identificado ou inimigo nomeado; recomenda o grupo pelos relatórios de trabalho e quer mantê-lo na filial, mas não presume experiência de combate comprovada",
+      "witnesses": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Albrecht esclareceu os riscos gerais da escolta, a falta de ataque identificado no contrato e os trezentos cobres pelo grupo; alimentação e pouso são do contratante.",
+    "last_image": "Albrecht recolhe a mão e deixa o contrato ao alcance de Dante, ainda não aceito."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a escolta e pedir os detalhes da rota e da partida.",
+      "Perguntar a Albrecht sobre os riscos conhecidos do trajeto.",
+      "Pedir que mostre outros contratos C antes de escolher.",
+      "Conversar com Gerard e Pernida sobre a proposta.",
+      "Perguntar a Albrecht quais trabalhos de combate a filial oferece."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 4 da primavera de K450, anoitecer\n\nO contrato continua entre Albrecht e os três aventureiros. O mestre mantém os relatórios ao lado, sem empurrar o pedido para Dante.\n\n— Quais são os riscos conhecidos desse trajeto? — pergunta Dante. — Para recomendar a gente, deve haver um motivo. E uma recompensa que compense.\n\nAlbrecht apoia um dedo sobre o valor escrito.\n\n— Trezentos cobres: três pratas pelo serviço inteiro. Dividindo igualmente, uma prata para cada um. Alimentação e pouso durante a escolta ficam por conta do contratante, à parte.\n\nEle passa a mão para os relatórios.\n\n— Recomendei vocês porque cumpriram os serviços, foram rápidos e mostraram capacidade de trabalho acima do comum. Isso eu tenho por escrito. Ainda não vi vocês em combate; não vou fingir que esses papéis provam mais do que provam.\n\n— O contrato não traz um ataque identificado nem um inimigo nomeado. É proteção de carga numa viagem com uma noite fora. Roubo, animais e problemas na estrada são riscos de uma escolta; não estou dizendo que exista um bando específico esperando essa carroça. Se procura uma ameaça confirmada para caçar, este pedido não oferece isso.\n\nGerard tira os olhos do valor e volta a observar Albrecht. Pernida acompanha a conversa em silêncio.\n\n— A recompensa é a de uma escolta C — continua o mestre. — Não aumentei o preço por serem vocês. Quero vê-los num serviço fora da cidade e quero que bons aventureiros continuem trabalhando com esta filial. Esse é o meu interesse.\n\nAlbrecht recolhe a mão. O contrato permanece ao alcance de Dante, ainda sem aceitação.\n\n1. Aceitar a escolta e pedir os detalhes da rota e da partida.\n2. Perguntar a Albrecht sobre os riscos conhecidos do trajeto.\n3. Pedir que mostre outros contratos C antes de escolher.\n4. Conversar com Gerard e Pernida sobre a proposta.\n5. Perguntar a Albrecht quais trabalhos de combate a filial oferece.\n6. Outra ação (descreva)",
+  "revision_after": 19,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 1085,
+    "label": "K450 Primavera 4, 18:05"
+  },
+  "assigned": {
+    "events": [
+      "E000030"
+    ],
+    "knowledge": [
+      "K0114",
+      "K0115",
+      "K0116",
+      "K0117",
+      "K0118"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T00:57:13+00:00",
+  "seal": "c2dfdac0e0e4013b5517667e3226ad10d2c7ca954aaef3b84ba31736dbf1069a"
+}

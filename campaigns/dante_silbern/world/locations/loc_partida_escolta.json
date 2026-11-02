@@ -1,0 +1,10 @@
+{
+  "id": "loc_partida_escolta",
+  "canon_ref": null,
+  "name": "Estrada de Ars, saída da escolta",
+  "kind": "estrada",
+  "parent": "loc_baronia_walter",
+  "fauna_band": null,
+  "changes": [],
+  "state": "Trecho da estrada de Ars fora da capital; ponto de partida da carroça de mantimentos para as aldeias do Vau e do Brejo."
+}

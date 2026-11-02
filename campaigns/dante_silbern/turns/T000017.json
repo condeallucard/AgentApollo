@@ -1,0 +1,331 @@
+{
+  "turn": "T000017",
+  "session": "S0001",
+  "base_revision": 16,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 1080
+  },
+  "player_input": "Fim da montagem autorizada: reação do mestre da filial aos relatórios, proposta de trabalho fora da rotina urbana.",
+  "intent": {
+    "type": "social.guild",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem F/E completada sem interromper por burocracia. Promoções graduais baseadas nos relatórios: F para E no T000016, E para D agora. Interrupção na oferta concreta de contrato C com uma noite fora. Renda e descanso já aplicados; vínculos mantidos, sem treino ou fama regional.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Examina os relatórios, reconhece capacidade acima da rotina urbana, promove um rank de E para D e oferece contrato C, sem presumir aceitação",
+      "uses_knowledge": [],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado nos novos profissionais",
+        "intentions": [
+          "Encaminhar o grupo a contratos adequados e mantê-lo na filial"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Encaminha os relatórios ao mestre e acompanha a proposta",
+      "uses_knowledge": [
+        "K0101",
+        "K0095"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita com o encaminhamento",
+        "intentions": [
+          "Preparar os detalhes do contrato se o grupo aceitar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "value": {
+        "id": "npc_albrecht_guilda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Albrecht",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 405,
+            "season": "verao",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem adulto de cabelo castanho curto com fios grisalhos",
+          "personality": "Metódico e interessado em manter bons aventureiros na filial",
+          "voice": "Baixa e direta, com perguntas precisas",
+          "background": "Mestre da filial da Guilda de Aventureiros de Ars",
+          "earth_background": null,
+          "wants": "Reter aventureiros confiáveis e encaminhar os contratos adequados a eles",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_guilda_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "mestre da filial entra em cena pelos relatórios"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "value": {
+        "id": "quest_escolta_mantimentos",
+        "title": "Escolta de mantimentos na baronia",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "accepted_by": null,
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Escoltar uma carroça de mantimentos pela estrada de Ars até aldeias da Baronia de Walter",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 2,
+          "filled": 0
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 300,
+          "other": []
+        },
+        "on_fail": "A escolta não cumpre o contrato",
+        "on_ignore": "O contrato permanece disponível a outro grupo",
+        "plan_duration_days": 1
+      },
+      "reason": "contrato C de escolta curta; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "D",
+      "reason": "guilda:npc_albrecht_guilda; avaliação dos relatórios E concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.rank",
+      "value": "D",
+      "reason": "guilda:npc_albrecht_guilda; avaliação dos relatórios E concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.rank",
+      "value": "D",
+      "reason": "guilda:npc_albrecht_guilda; avaliação dos relatórios E concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=placa_guilda_dante].name",
+      "value": "Placa de aventureiro, rank D",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=placa_guilda_gerard].name",
+      "value": "Placa de aventureiro, rank D",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=placa_guilda_pernida].name",
+      "value": "Placa de aventureiro, rank D",
+      "reason": "promoção"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Helga entrega ao mestre Albrecht os relatórios dos trabalhos F e E concluídos pelos três, com destaque para rapidez e capacidade de movimentar cargas; ele lê os resultados e conhece os novos aventureiros",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Após examinar os relatórios E, Albrecht promove os três para D e oferece uma escolta C de mantimentos na Baronia de Walter por trezentos cobres pelo grupo, com uma noite fora; o contrato ainda não foi aceito",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "importance": 5,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_helga_guilda",
+      "npc_albrecht_guilda"
+    ],
+    "situation": "Fim da montagem no dia 4: todos promovidos a D; Albrecht oferece contrato C de escolta por trezentos cobres com uma noite fora. A proposta não foi aceita.",
+    "last_image": "Albrecht deixa o contrato no balcão; Gerard se endireita e Pernida observa o pedido.",
+    "time_label": "anoitecer do dia 4 da primavera de K450"
+  },
+  "menu": {
+    "options": [
+      "Aceitar a escolta e pedir os detalhes da rota e da partida.",
+      "Perguntar a Albrecht sobre os riscos conhecidos do trajeto.",
+      "Pedir que mostre outros contratos C antes de escolher.",
+      "Conversar com Gerard e Pernida sobre a proposta.",
+      "Perguntar a Albrecht quais trabalhos de combate a filial oferece."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 4 da primavera de K450, anoitecer\n\nNos dois dias seguintes, as idas ao quadro de pedidos viram rotina. Entregas para Dante; carga e organização de depósitos para Gerard; buscas de encomendas para Pernida. Cada um cuida do seu serviço, e os ganhos voltam para a mesma divisão em três.\n\nHelga deixa de explicar cada cartão. Recebe as confirmações, compara os horários e separa os relatórios dos três dos demais. Depois dos trabalhos F, troca as placas por E; os novos pedidos também chegam concluídos. A facilidade com que Gerard move mercadorias continua chamando atenção, assim como a rapidez das entregas e buscas.\n\nAs noites continuam na taverna. Hans e Marta mantêm a casa funcionando e revêm as contas do tributo; o dinheiro dos primeiros trabalhos não vira obrigação de sustentar a família. O vínculo permanece, agora com a rotina de sair para trabalhar e voltar para casa. Gerard coopera, mas seu interesse já está nos serviços com combate; Pernida começa a olhar os pedidos que saem dos muros. Aden acompanha Dante, presente e calado.\n\nNo quarto dia da primavera, Helga não aponta outro serviço urbano. Reúne os relatórios e os leva ao mestre da filial.\n\nPouco depois, um homem de cabelo castanho curto, grisalho nas têmporas, vem até o balcão com os papéis na mão.\n\n— Albrecht, mestre desta filial. — Ele olha primeiro para Dante, depois para seus companheiros. — Os resultados de vocês justificam uma revisão. Vou registrar os três no rank D.\n\nEle pousa os relatórios no balcão.\n\n— Isso permite aceitar trabalhos C. Tenho um contrato que pode interessar: escoltar uma carroça de mantimentos pela estrada de Ars, até aldeias da Baronia de Walter. Trezentos cobres pelo grupo. Contem com uma noite fora de casa.\n\nGerard se endireita ao ouvir “fora de casa”. Pernida acompanha o dedo do mestre sobre o pedido.\n\n— Se aceitarem, acertamos os detalhes da escolta. Se preferirem outro tipo de trabalho, digam agora.\n\nAlbrecht deixa o contrato entre os três. A rotina termina ali: o próximo serviço já pede que Dante escolha como quer trabalhar e se passará a noite longe dos pais.\n\n⚙️ Montagem concluída: três dias de serviços desde a primeira saída; os três agora são D e podem aceitar C. Cada um possui 7 cobres, mantendo a divisão igual. Descanso completo, PV e mana cheios; sem treino declarado, compras ou aumento de vínculos. Os trabalhos ainda não geraram fama regional, e os relógios políticos não chegaram à próxima data de avanço.\n\n1. Aceitar a escolta e pedir os detalhes da rota e da partida.\n2. Perguntar a Albrecht sobre os riscos conhecidos do trajeto.\n3. Pedir que mostre outros contratos C antes de escolher.\n4. Conversar com Gerard e Pernida sobre a proposta.\n5. Perguntar a Albrecht quais trabalhos de combate a filial oferece.\n6. Outra ação (descreva)",
+  "revision_after": 17,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 1080,
+    "label": "K450 Primavera 4, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000028",
+      "E000029"
+    ],
+    "knowledge": [
+      "K0104",
+      "K0105",
+      "K0106",
+      "K0107",
+      "K0108",
+      "K0109",
+      "K0110",
+      "K0111",
+      "K0112",
+      "K0113"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T23:54:02+00:00",
+  "seal": "27d41e73bed19d553bcd884234d8f94da0d2513a259225d45a21a100e96bda9e"
+}

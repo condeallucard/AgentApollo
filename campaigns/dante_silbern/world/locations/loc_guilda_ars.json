@@ -1,0 +1,10 @@
+{
+  "id": "loc_guilda_ars",
+  "canon_ref": "org_guilda_aventureiros",
+  "name": "Guilda de Aventureiros de Ars",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "changes": [],
+  "state": "Filial da Guilda de Aventureiros em Ars; há atendimento nesta noite."
+}

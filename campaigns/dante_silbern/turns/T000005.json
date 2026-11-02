@@ -1,0 +1,188 @@
+{
+  "turn": "T000005",
+  "session": "S0001",
+  "base_revision": 4,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1260
+  },
+  "player_input": "Em pensamento a Aden: É a hora do Império da Luz triunfar? Dizer a Marta que estou bem e apresentar Gerard e Pernida como conhecidos. Não espero ficar com os 3 olhos direto. Oferecer cerveja a Gerard e perguntar como vai a Hoffnung dele.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Aden responde sem prever o futuro; aparência dos olhos volta ao normal sem desligar o Vislumbre; Marta acolhe os visitantes; Gerard aceita a oferta e responde sobre a espada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Responde à pergunta do filho: o começo está diante dele, o triunfo ainda não aconteceu e Aden quer ver o que ele fará",
+      "uses_knowledge": [
+        "K0019"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Aceita a palavra do filho por ora, dá boas-vindas aos conhecidos e pede a Hans que cuide da cerveja derramada",
+      "uses_knowledge": [
+        "K0002",
+        "K0016",
+        "K0023"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Limpa a cerveja derramada a pedido de Marta",
+      "uses_knowledge": [
+        "K0001"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita a oferta de cerveja e diz que carrega uma espada deste mundo",
+      "uses_knowledge": [
+        "K0003",
+        "K0021"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Curioso com o gesto de Gerard e a bebida, pergunta se cerveja é boa de segurar",
+      "uses_knowledge": [
+        "K0004",
+        "K0022"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.appearance",
+      "value": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros normalmente, mesmo com o Vislumbre aberto; íris partidas e anel vermelho manifestam-se ao liberar o Todo-Poderoso, não permanentemente; traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Camisa de linho clara de mangas arregaçadas, colete escuro, calça e botas de estrada de filho de taverneiro. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
+      "reason": "preferência do jogador: olhos comuns fora da liberação; Vislumbre permanece aberto"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta em pensamento a Aden se é a hora do Império da Luz triunfar; Aden responde que é a hora de começar, que o triunfo ainda não aconteceu e que quer ver o que o filho fará dele",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Os olhos de Dante voltam ao azul comum enquanto o Vislumbre permanece aberto; ele assegura a Marta que está bem, apresenta Gerard e Pernida como conhecidos, oferece cerveja a Gerard e pergunta por Hoffnung; Gerard aceita a oferta e diz que carrega uma espada deste mundo; Pernida pergunta sobre a cerveja",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Dante apresentou Gerard e Pernida a Marta, que os recebeu; Gerard aceitou a oferta de cerveja e falou de sua espada; Pernida pergunta sobre a bebida.",
+    "last_image": "Gerard olha para a jarra, Marta está junto de Hans, e Pernida espera resposta sobre a cerveja."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Hans cerveja para Gerard e perguntar a Pernida se também quer provar.",
+      "Perguntar a Gerard o que ele sabe sobre a espada que carrega.",
+      "Perguntar a Gerard e Pernida como chegaram à taverna.",
+      "Conversar com Marta e Hans sobre seus visitantes.",
+      "Perguntar a Aden, em pensamento, o que ele deseja ver Dante construir."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta · 🕰️ Dia 1 da primavera de K450, noite\n\nO fogo estala na lareira. Marta espera atrás do balcão, com o pano preso entre as mãos; Hans mantém a jarra pousada ao lado da cerveja derramada.\n\nEm pensamento, Dante se dirige à figura sentada no degrau da escada:\n\n— É a hora do Império da Luz triunfar?\n\nAden permanece de olhos fechados. Sua única mão repousa sobre o joelho; a manga esquerda cai vazia. A resposta chega baixa, de onde ele está sentado:\n\n— A hora de começar está diante de você. — Uma pausa. — O triunfo ainda não aconteceu. — Seus dedos se movem uma vez sobre o joelho. — Quero ver o que você fará dele.\n\nO anel vermelho e a íris partida recuam dos olhos de Dante, deixando o azul-claro de sempre. O Vislumbre permanece aberto.\n\n— Estou bem, mãe. Estes são Gerard e Pernida; são meus conhecidos. Estou bem.\n\nMarta observa o rosto do filho por mais um instante. Seus ombros cedem um pouco, embora ela ainda mantenha os olhos nele.\n\n— Está bem. — Ela olha para os dois visitantes. — Se são conhecidos seus, sejam bem-vindos. Hans, a cerveja está pingando no chão.\n\nHans pega o pano do balcão e resmunga enquanto seca a madeira. Ao ouvir a mãe, um dos carroceiros volta a sacudir o copo de dados; o anão recolhe uma das torres de cobre para junto das outras.\n\n— Gerard, aceita uma cerveja? E como vai a sua Hoffnung?\n\nO cavaleiro põe a mão sobre o punho da espada à cintura, sem desembainhá-la. O sorriso volta a alargar sob o bigode.\n\n— Cerveja? Aceito! — Ele dá uma batatinha no punho. — Esta é uma espada deste mundo. Boa de segurar!\n\nPernida acompanha o gesto e olha para a jarra no balcão.\n\n— A cerveja também é boa de segurar?\n\nGerard olha para a jarra; Marta já está junto de Hans, e Pernida espera a resposta com os olhos na bebida.\n\n1. Pedir a Hans cerveja para Gerard e perguntar a Pernida se também quer provar.\n2. Perguntar a Gerard o que ele sabe sobre a espada que carrega.\n3. Perguntar a Gerard e Pernida como chegaram à taverna.\n4. Conversar com Marta e Hans sobre seus visitantes.\n5. Perguntar a Aden, em pensamento, o que ele deseja ver Dante construir.\n6. Outra ação (descreva)",
+  "revision_after": 5,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1260,
+    "label": "K450 Primavera 1, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000006",
+      "E000007"
+    ],
+    "knowledge": [
+      "K0025",
+      "K0026",
+      "K0027",
+      "K0028",
+      "K0029",
+      "K0030",
+      "K0031"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T20:03:34+00:00",
+  "seal": "90fbf7b6af6c5f8259237e6e811aa0511026ea577bf3028d419b5cd4628a1461"
+}

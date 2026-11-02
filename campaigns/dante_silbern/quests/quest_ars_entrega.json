@@ -1,0 +1,28 @@
+{
+  "id": "quest_ars_entrega",
+  "title": "Entrega de encomenda",
+  "type": "guild",
+  "rank": "F",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Entregar uma encomenda dentro de Ars",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": null,
+  "reward": {
+    "copper": 1,
+    "other": []
+  },
+  "on_fail": "A encomenda não é entregue pelo grupo",
+  "on_ignore": "O pedido fica disponível para outro aventureiro",
+  "resolved_by": "sem_resistencia"
+}

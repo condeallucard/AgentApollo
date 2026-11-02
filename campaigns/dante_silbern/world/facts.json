@@ -1,3 +1,60 @@
 {
-  "facts": []
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "A viagem de Gerard e Pernida até a estrada da taverna passou pelas sombras? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000006",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0002",
+      "statement": "Hans já ouviu viajantes falarem do funcionamento e dos trabalhos da Guilda de Aventureiros? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000008",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0003",
+      "statement": "A taverna fica a até uma hora de caminhada dos portões de Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000009",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0004",
+      "statement": "O atendimento da Guilda de Aventureiros de Ars está aberto à noite? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000009",
+        "day": 162000,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000010",
+        "reason": "retcon: fechamento por oráculo indevido"
+      }
+    }
+  ]
 }

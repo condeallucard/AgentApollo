@@ -1,0 +1,395 @@
+{
+  "turn": "T000022",
+  "session": "S0001",
+  "base_revision": 21,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 690
+  },
+  "player_input": "Ajudar a descarregar e dormir; adiantar a missão C até o desfecho, sem estender a rotina, interrompendo só em consequência relevante.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Desfecho da escolta em montagem autorizada: descarga, descanso, segunda entrega e pagamento. Sem treino declarado, compras ou ferimentos. Vínculos mantidos e trajetórias acompanhadas; fama restrita à confiança profissional na guilda, sem rumor regional de feito extraordinário. Família segue na taverna, sem notícia automática da missão; não há domínio governado nem mudança de estação. Tick político automático na virada do dia.",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Confere as entregas, volta à filial e confirma o cumprimento do contrato; depois retoma o cuidado da carroça",
+      "uses_knowledge": [
+        "K0134"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com o serviço",
+        "intentions": [
+          "Cuidar da carroça após o retorno"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Confere a confirmação de Otto, fecha o pedido e paga o valor contratado sem alterar o rank dos três",
+      "uses_knowledge": [
+        "K0123"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "profissional",
+        "intentions": [
+          "Manter os relatórios dos três disponíveis para a avaliação da filial"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Mantém a escolta até o retorno, aceita sua parte e continua preferindo um trabalho que envolva combate",
+      "uses_knowledge": [
+        "K0003",
+        "K0132"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com o ganho, sem luta nesta viagem",
+        "intentions": [
+          "Procurar contrato de combate com o grupo"
+        ],
+        "trajectory": "A lealdade se mantém; a primeira escolta confirma que o trabalho comum é fácil para ele e reforça a preferência por lutar"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Acompanha a entrega e o pagamento, aprendendo o ciclo completo do serviço sem mudar a lealdade a Dante",
+      "uses_knowledge": [
+        "K0004",
+        "K0133"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento ao pagamento",
+        "intentions": [
+          "Acompanhar Dante no próximo trabalho"
+        ],
+        "trajectory": "Conhece agora a rotina de uma escolta completa e a divisão dos ganhos, mantendo o vínculo"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Observa o filho cumprir a escolta com os companheiros, mantendo sua presença sem interferir no trabalho",
+      "uses_knowledge": [
+        "K0103"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno",
+        "intentions": [
+          "Observar o próximo passo do filho"
+        ],
+        "trajectory": "O afeto se mantém enquanto vê o filho cumprir o primeiro contrato fora da cidade com os companheiros"
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "objectives[0].done",
+      "value": true,
+      "reason": "entregas e escolta concluídas"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "progress.filled",
+      "value": 2,
+      "reason": "Vau e Brejo atendidos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "confirmação do carroceiro e pagamento na guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia",
+      "reason": "não houve oposição nesta viagem"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "reward.paid",
+      "value": true,
+      "reason": "pagamento de trezentos cobres"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 100,
+      "reason": "quest:quest_escolta_mantimentos; divisão igual"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 100,
+      "reason": "quest:quest_escolta_mantimentos; divisão igual"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 100,
+      "reason": "quest:quest_escolta_mantimentos; divisão igual"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.C",
+      "value": 1,
+      "reason": "quest_escolta_mantimentos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.completed.C",
+      "value": 1,
+      "reason": "quest_escolta_mantimentos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.completed.C",
+      "value": 1,
+      "reason": "quest_escolta_mantimentos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "escolta concluída"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "escolta concluída"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "escolta concluída"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "confirmação das entregas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Dante ajuda a descarregar os mantimentos no Vau, o grupo dorme no pouso do contrato e acompanha a carga restante ao Brejo; Otto confere as entregas e retorna com os três a Ars, sem incidente ou combate",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "location": "loc_brejo",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "summary": "Otto confirma na guilda a conclusão das entregas e da escolta; Helga fecha o pedido e paga trezentos cobres ao grupo, divididos em cem para cada um",
+      "witnesses": [
+        "npc_otto",
+        "npc_helga_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "npc_otto",
+        "npc_helga_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1830,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_otto",
+      "npc_helga_guilda",
+      "npc_aden"
+    ],
+    "location": "loc_guilda_ars",
+    "time_label": "anoitecer do dia 6 da primavera de K450",
+    "situation": "Escolta C concluída sem oposição, entregas confirmadas e trezentos cobres pagos; cada integrante tem 107 cobres. O trio continua no rank D.",
+    "last_image": "Helga guarda o contrato, Otto volta à carroça e os três estão com suas partes do pagamento."
+  },
+  "menu": {
+    "options": [
+      "Perguntar pelos próximos trabalhos de combate disponíveis ao grupo.",
+      "Perguntar a Albrecht como a conclusão da escolta conta para a progressão dos três.",
+      "Voltar à taverna e contar a Hans e Marta como vai o trabalho.",
+      "Conversar com Gerard e Pernida sobre o próximo passo.",
+      "Procurar outro contrato C e seguir em montagem até surgir algo relevante."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 6 da primavera de K450, anoitecer\n\nOs nós da lona cedem nas mãos de Otto. Dante ajuda a retirar os mantimentos destinados ao Vau; a carga sai da carroça com facilidade, e o carroceiro acompanha a contagem dos volumes. Não há motivo para prolongar o trabalho.\n\nA noite passa no pouso previsto pelo contrato. Pela manhã, o grupo acompanha o restante da carga até o Brejo. Otto confere a segunda entrega e conduz a carroça vazia de volta a Ars. A estrada não apresenta oposição nesta viagem; a escolta chega ao fim sem combate.\n\nNo balcão da guilda, Otto apresenta a confirmação do serviço e Helga fecha o pedido. As moedas tocam a madeira em três parcelas iguais.\n\n— Trezentos cobres. Cem para cada um — diz ela. — Escolta concluída.\n\nGerard recolhe sua parte, satisfeito com o pagamento, embora a viagem não lhe ofereça a luta que procura. Pernida observa a conferência até o fim. Otto já se ocupa da volta à carroça; Helga guarda o contrato e deixa o balcão livre para o próximo atendimento.\n\n💰 **107 cobres para cada um.** Missão C concluída e registrada para os três; rank D mantido. PV e mana completos, sem ferimentos. Alimentação e pouso cobertos pelo contrato.\n\n1. Perguntar pelos próximos trabalhos de combate disponíveis ao grupo.\n2. Perguntar a Albrecht como a conclusão da escolta conta para a progressão dos três.\n3. Voltar à taverna e contar a Hans e Marta como vai o trabalho.\n4. Conversar com Gerard e Pernida sobre o próximo passo.\n5. Procurar outro contrato C e seguir em montagem até surgir algo relevante.\n6. Outra ação (descreva)",
+  "skip_requested": "Adiantar a missão C até o desfecho após descarregar e dormir; combate só se houver causa",
+  "world_tick": {
+    "from_day": 162004,
+    "to_day": 162005,
+    "report": [
+      "⏰ Baronia de Walter: 'Escolher o lado' 1/4",
+      "⏰ Coroa de Asura: 'A Sucessão' 1/6",
+      "⏰ Igreja de Milis: 'O Conclave' 1/6"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 22,
+  "clock_after": {
+    "absolute_day": 162005,
+    "minute": 1080,
+    "label": "K450 Primavera 6, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000036",
+      "E000037"
+    ],
+    "knowledge": [
+      "K0137",
+      "K0138",
+      "K0139",
+      "K0140",
+      "K0141",
+      "K0142",
+      "K0143",
+      "K0144",
+      "K0145"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T02:38:52+00:00",
+  "seal": "0f606e47b5731a6e687ab287d946829ea16dd69109792b030b706614a3df2654"
+}

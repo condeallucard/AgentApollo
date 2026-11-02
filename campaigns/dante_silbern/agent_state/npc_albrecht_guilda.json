@@ -1,0 +1,25 @@
+{
+  "npc": "npc_albrecht_guilda",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Oferecer aos Quincy contratos B adequados ao histórico confirmado"
+  ],
+  "mood": "satisfeito com a progressão do grupo",
+  "next_initiative": {
+    "day": 162010
+  },
+  "last_decision": {
+    "turn": "T000025",
+    "decision": "Avalia os relatórios recebidos, confirma o histórico C e aprova a promoção dos três para B, com interesse em mantê-los na filial",
+    "uses_knowledge": [
+      "K0104",
+      "K0109",
+      "K0115"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162007,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000025"
+}

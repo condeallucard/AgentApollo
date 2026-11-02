@@ -1,0 +1,68 @@
+{
+  "turn": "T000026",
+  "session": "S0001",
+  "base_revision": 25,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1080
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Método de deslocamento escolhido para os próximos serviços: priorizar as sombras. Nenhum destino específico foi declarado neste pedido; não há uso, custo ou passagem de tempo aplicada agora.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.travel_style",
+      "value": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida também possuem viagem própria pelas sombras.",
+      "reason": "orientação expressa do jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 26,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1080,
+    "label": "K450 Primavera 8, 18:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T02:49:35+00:00",
+  "seal": "892be0800134b74f2aed040d7332ff5e82293b32b6140bae24c99a8f2b24962f"
+}

@@ -1,0 +1,111 @@
+{
+  "turn": "T000013",
+  "session": "S0001",
+  "base_revision": 12,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1335
+  },
+  "player_input": "Iniciativa de Hans na taverna",
+  "intent": {
+    "type": "world.npc",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Hans avança sua preocupação com o tributo conversando com Marta fora de cena; nenhum valor ou desfecho é presumido.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Procura Marta para rever as contas do tributo e a reserva de inverno; Marta é testemunha e pode levar a notícia ao filho",
+      "uses_knowledge": [
+        "K0001",
+        "K0053"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento às contas",
+        "intentions": [
+          "Rever com Marta as contas e a reserva para o inverno"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na taverna, Hans procura Marta para rever com ela as contas do tributo e quanto podem guardar para o inverno; Marta testemunha e pode contar a Dante depois",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162000,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_helga_guilda age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 13,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1335,
+    "label": "K450 Primavera 1, 22:15"
+  },
+  "assigned": {
+    "events": [
+      "E000019"
+    ],
+    "knowledge": [
+      "K0077",
+      "K0078"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T23:39:40+00:00",
+  "seal": "9e12b0ac0e2408bf8801fe944261a4ef7d477de458cf2e1478871aa77718f681"
+}

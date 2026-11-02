@@ -1,32 +1,34 @@
 {
-  "location": "loc_taverna_hans_marta",
-  "time_label": "noite",
+  "location": "loc_guilda_ars",
+  "time_label": "anoitecer do dia 8 da primavera de K450",
   "present": [
     "pc_dante",
-    "npc_hans",
-    "npc_marta",
     "npc_gerard",
     "npc_pernida",
+    "npc_helga_guilda",
+    "npc_albrecht_guilda",
     "npc_aden"
   ],
-  "situation": "Noite de casa cheia na Taverna de Hans e Marta. Gerard ajoelhado diante de Dante; Pernida de pé ao lado, perguntando; a alma do Yhwach acabou de acordar inteira; Hans e Marta olham do balcão; o salão calou. Aden sentado no degrau da escada, visto só por Dante.",
+  "situation": "Fim do skip no dia 8: Dante, Gerard e Pernida aprovados para B após avaliação dos relatórios C; cada um guarda 1097 cobres, nome Quincy com fama local inicial.",
   "recent": [
-    "Criação de Dante Silbern (alma do Yhwach, Herança de Bleach, patrono Aden, o Rei das Almas)",
-    "Elenco da abertura: Hans e Marta (pais, taverneiros), Gerard (o coração do Aden) e Pernida (a mão esquerda do Aden)",
-    "Reencontro na taverna: Gerard e Pernida chegam e a alma do Yhwach desperta inteira em Dante"
+    "Dante acompanha a carroça observando a estrada; Otto conduz o grupo da saída de Ars ao Vau durante a manhã, sem incidente; ao chegar ele prepara a descarga da primeira parte dos mantimentos",
+    "Dante ajuda a descarregar os mantimentos no Vau, o grupo dorme no pouso do contrato e acompanha a carga restante ao Brejo; Otto confere as entregas e retorna com os três a Ars, sem incidente ou combate",
+    "No dia 7, cada integrante dos Quincy conclui três pedidos D de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 30 cobres, total 270, dividido em 90 para cada um. Os relatórios e recibos confirmam as conclusões.",
+    "No dia 8, cada integrante dos Quincy conclui três pedidos C de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 300 cobres, total 2700, dividido em 900 para cada um. Os relatórios e recibos confirmam as conclusões.",
+    "Helga entrega a Albrecht os relatórios dos nove contratos D e nove contratos C concluídos pelos Quincy nos dias 7 e 8; ele confere os pagamentos e resultados"
   ],
-  "last_image": "Gerard continua de joelho, o riso ainda nos olhos, esperando. O fogo estala. Ninguém bebe.",
+  "last_image": "Albrecht deixa as três placas B diante do grupo, enquanto Helga recolhe os contratos quitados.",
   "pending_menu": {
     "options": [
-      "— Levante-se. Esta casa não é um trono. (a Gerard, diante do salão)",
-      "Ir até o balcão e falar com Hans e Marta antes de qualquer coisa.",
-      "Perguntar ao Aden, em pensamento, por que a alma acordou agora.",
-      "[Olhar do Rei] Olhar o salão cheio e ver o que falta a cada alma ali dentro.",
-      "Levar Gerard e Pernida para fora, para a estrada escura, longe dos ouvidos."
+      "Pedir a Albrecht os contratos B de combate disponíveis.",
+      "Perguntar por exploração e trabalhos com materiais valiosos.",
+      "Voltar à taverna e contar a Hans e Marta sobre a promoção.",
+      "Conversar com Gerard e Pernida sobre o uso do dinheiro acumulado.",
+      "Pedir os detalhes das escoltas maiores antes de escolher outro trabalho."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000003"
+    "served_turn": "T000025"
   },
   "pending_question": null,
-  "updated_turn": "T000003"
+  "updated_turn": "T000026"
 }

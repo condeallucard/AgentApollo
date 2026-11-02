@@ -1,5 +1,14 @@
 {
-  "last_tick": null,
+  "last_tick": {
+    "day": 162007,
+    "minute": 1080
+  },
   "turns_since_npc_initiative": 0,
-  "scheduled": []
+  "scheduled": [],
+  "turns_since_offstage_event": 0,
+  "turns_since_theme": {
+    "slavery": 19,
+    "violence": 0,
+    "tragedy": 19
+  }
 }

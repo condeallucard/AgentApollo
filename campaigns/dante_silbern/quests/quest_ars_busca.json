@@ -1,0 +1,28 @@
+{
+  "id": "quest_ars_busca",
+  "title": "Busca de animal desaparecido",
+  "type": "guild",
+  "rank": "E",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "npc_pernida",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Encontrar um gato desaparecido em Ars e devolvê-lo ao dono",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": null,
+  "reward": {
+    "copper": 5,
+    "other": []
+  },
+  "on_fail": "O gato continua desaparecido",
+  "on_ignore": "O pedido fica disponível para outro grupo",
+  "resolved_by": "aliados"
+}

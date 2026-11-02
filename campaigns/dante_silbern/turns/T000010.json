@@ -1,0 +1,229 @@
+{
+  "turn": "T000010",
+  "session": "S0001",
+  "base_revision": 9,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1320
+  },
+  "player_input": "Correção autorizada: chegada à guilda e atendimento, sem fechamento determinado por oráculo.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon autorizado: o fechamento da guilda é retirado; o grupo é recebido pela recepcionista. A viagem e a conversa com os pais são preservadas.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Recebe os três no balcão e pergunta como pode ajudá-los",
+      "uses_knowledge": [],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_guilda_ars.json",
+      "path": "state",
+      "value": "Filial da Guilda de Aventureiros em Ars; há atendimento nesta noite.",
+      "reason": "retcon: correção autorizada do fechamento decidido indevidamente por oráculo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "value": {
+        "id": "npc_helga_guilda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Helga",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 420,
+            "season": "primavera",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Recepcionista adulta de cabelo castanho preso",
+          "personality": "Prática e atenta",
+          "voice": "Direta e cordial",
+          "background": "Recepcionista da Guilda de Aventureiros em Ars",
+          "earth_background": null,
+          "wants": "Atender quem procura a guilda",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_guilda_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "retcon: atendimento da guilda autorizado pelo jogador"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "retract": "K0062",
+      "reason": "retcon: guilda recebe o grupo"
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K0063",
+      "reason": "retcon: guilda recebe o grupo"
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K0064",
+      "reason": "retcon: guilda recebe o grupo"
+    }
+  ],
+  "facts": [
+    {
+      "retract": "F0004",
+      "reason": "retcon: fechamento por oráculo indevido"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Correção autorizada do encontro na guilda: o atendimento está disponível; Dante, Gerard e Pernida são recebidos pela recepcionista Helga",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "public_summary": "Dante, Gerard e Pernida são recebidos pela recepcionista Helga na guilda de Ars",
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_helga_guilda"
+    ],
+    "situation": "Dante, Gerard e Pernida chegaram à guilda de Ars e são recebidos pela recepcionista Helga no balcão.",
+    "last_image": "Helga aguarda a resposta no balcão; Gerard e Pernida estão com Dante."
+  },
+  "menu": {
+    "options": [
+      "— Queremos nos registrar como aventureiros.",
+      "Perguntar quais trabalhos a guilda oferece e quanto pagam.",
+      "Perguntar como funciona a progressão de rank.",
+      "Pedir a Gerard e Pernida que se apresentem.",
+      "Olhar o quadro de pedidos antes de decidir."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 10,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1320,
+    "label": "K450 Primavera 1, 22:00"
+  },
+  "assigned": {
+    "events": [
+      "E000016"
+    ],
+    "knowledge": [
+      "K0065",
+      "K0066",
+      "K0067",
+      "K0068"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T21:22:21+00:00",
+  "seal": "44cf7ca3f6203562846c0bdb5cb0d60af70f3b69c27c0e0179f72788256dd422"
+}

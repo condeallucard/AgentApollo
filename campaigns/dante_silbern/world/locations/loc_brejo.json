@@ -1,0 +1,13 @@
+{
+  "id": "loc_brejo",
+  "canon_ref": null,
+  "name": "Aldeia do Brejo",
+  "aliases": [
+    "Brejo"
+  ],
+  "kind": "aldeia",
+  "parent": "loc_baronia_walter",
+  "fauna_band": null,
+  "changes": [],
+  "state": "Segunda parada do contrato de mantimentos depois do pernoite no Vau."
+}

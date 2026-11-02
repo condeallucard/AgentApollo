@@ -1,0 +1,28 @@
+{
+  "id": "quest_rotina_e_1",
+  "title": "Organização e movimentação de mercadorias em depósito",
+  "type": "guild",
+  "rank": "E",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "npc_gerard",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Organização e movimentação de mercadorias em depósito",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": null,
+  "reward": {
+    "copper": 3,
+    "other": []
+  },
+  "resolved_by": "sem_resistencia",
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Serviço não concluído"
+}

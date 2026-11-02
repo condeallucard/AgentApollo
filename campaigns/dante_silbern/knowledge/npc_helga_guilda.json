@@ -1,0 +1,386 @@
+{
+  "holder": "npc_helga_guilda",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Dante, Gerard e Pernida são recebidos pela recepcionista Helga na guilda de Ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0068",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Dante pede o registro dos três e pergunta sobre serviços, pagamentos, ranks e promoções; Helga registra Dante, Gerard e Pernida no rank F, entrega placas e explica o funcionamento, as faixas de recompensa, os tipos de trabalho, as exigências de promoção e os serviços da guilda",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0070",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Dante propõe dividir igualmente os ganhos do grupo; Gerard e Pernida concordam; Helga mostra três pedidos disponíveis: entrega F por um ferro, arrumação de depósito E por três ferros, gato desaparecido E por cinco ferros; os valores são pelo serviço inteiro",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0076",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Os três aceitam e executam separadamente os pedidos: Dante entrega a encomenda F, Gerard arruma o depósito E, Pernida encontra e devolve o gato E; Helga confere as conclusões e paga nove cobres, divididos em três para cada um",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0082",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Helga compara os relatórios e decide levá-los ao mestre da filial; antes pergunta aos três que experiência possuem com combate, magia ou escolta. O skip para antes de Dante decidir o que revelar",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0091",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "No dia 3, os três concluem um pedido urbano F cada, sem resistência, e dividem igualmente 3 cobres; cada um recebe 1. Os relatórios confirmam rapidez e capacidade de trabalho incomuns. Dormem na taverna da família, com recursos completos, sem compras ou treino declarado.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0095",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "No dia 4, os três concluem um pedido urbano E cada, sem resistência, e dividem igualmente 9 cobres; cada um recebe 3. Os relatórios confirmam rapidez e capacidade de trabalho incomuns. Dormem na taverna da família, com recursos completos, sem compras ou treino declarado.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0101",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Helga entrega ao mestre Albrecht os relatórios dos trabalhos F e E concluídos pelos três, com destaque para rapidez e capacidade de movimentar cargas; ele lê os resultados e conhece os novos aventureiros",
+      "about": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0108",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Após examinar os relatórios E, Albrecht promove os três para D e oferece uma escolta C de mantimentos na Baronia de Walter por trezentos cobres pelo grupo, com uma noite fora; o contrato ainda não foi aceito",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0113",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Dante pergunta os riscos, a recomendação e a recompensa. Albrecht explica: trezentos cobres pelo grupo, alimentação e pouso pelo contratante, contrato sem ataque identificado ou inimigo nomeado; recomenda o grupo pelos relatórios de trabalho e quer mantê-lo na filial, mas não presume experiência de combate comprovada",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0118",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Dante aceita a escolta e pede a rota e a partida; Gerard e Pernida concordam em acompanhá-lo. Albrecht explica a saída ao amanhecer, o carroceiro Otto, entrega e pernoite no Vau, segunda entrega no Brejo e retorno das confirmações à guilda",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0123",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Otto confirma na guilda a conclusão das entregas e da escolta; Helga fecha o pedido e paga trezentos cobres ao grupo, divididos em cem para cada um",
+      "about": [
+        "npc_otto",
+        "npc_helga_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0142",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "No dia 7, cada integrante dos Quincy conclui três pedidos D de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 30 cobres, total 270, dividido em 90 para cada um. Os relatórios e recibos confirmam as conclusões.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0149",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Durante os trabalhos, Dante trata carregadores e clientes com respeito, agradece o auxílio e não exige tratamento especial; Gerard e Pernida cooperam. O nome Quincy começa a ser reconhecido por dezenas de pessoas entre o balcão da guilda e os clientes de Ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0150",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "No dia 8, cada integrante dos Quincy conclui três pedidos C de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 300 cobres, total 2700, dividido em 900 para cada um. Os relatórios e recibos confirmam as conclusões.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0159",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Durante os trabalhos, Dante trata carregadores e clientes com respeito, agradece o auxílio e não exige tratamento especial; Gerard e Pernida cooperam. O nome Quincy começa a ser reconhecido por dezenas de pessoas entre o balcão da guilda e os clientes de Ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0160",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Helga entrega a Albrecht os relatórios dos nove contratos D e nove contratos C concluídos pelos Quincy nos dias 7 e 8; ele confere os pagamentos e resultados",
+      "about": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0168",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Albrecht avalia os relatórios C e promove Dante, Gerard e Pernida do rank C para B, retendo o grupo na filial para contratos mais exigentes",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0172",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
+    }
+  ]
+}

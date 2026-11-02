@@ -1,0 +1,149 @@
+{
+  "turn": "T000004",
+  "session": "S0001",
+  "base_revision": 3,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1260
+  },
+  "player_input": "Pernida The Compulsory e Gerard The Miracle Valkyrie. Quanto tempo. Levante-se aqui é a Taverna dos meus pais. Falar de forma amigável e casual. Responder Marta também com educação.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa sem resistência: Gerard se levanta; Pernida pergunta sobre os pais; Marta pergunta se Dante está bem e quem são os visitantes; Hans oferece lugar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Atende ao pedido, levanta-se e celebra o reencontro na casa dos pais de Dante",
+      "uses_knowledge": [
+        "K0003",
+        "K0005"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Ouve Dante chamar Marta de mãe e pergunta se os pais sabem quem são os visitantes",
+      "uses_knowledge": [
+        "K0004",
+        "K0006"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Ao ouvir a resposta do filho, pergunta se os visitantes são conhecidos dele e se ele está bem, preocupada com seus olhos",
+      "uses_knowledge": [
+        "K0002",
+        "K0016"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Oferece arranjar lugar para os amigos do filho e pede que ele responda à mãe",
+      "uses_knowledge": [
+        "K0001",
+        "K0015"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante reconhece Pernida e Gerard, pede que Gerard se levante e responde educadamente ao chamado de Marta; Gerard se ergue, Pernida pergunta se os pais sabem quem são, Marta pergunta pelos olhos do filho e Hans oferece lugar aos visitantes",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Gerard está de pé na taverna; Pernida pergunta se os pais de Dante sabem quem são; Marta pergunta se os visitantes são conhecidos e se Dante está bem; Hans oferece lugar.",
+    "last_image": "Gerard e Pernida aguardam diante de Dante; Marta espera a resposta atrás do balcão."
+  },
+  "menu": {
+    "options": [
+      "— Estou bem, mãe. Estes são Gerard e Pernida; são meus conhecidos.",
+      "Aproximar-se de Marta e conversar com ela sobre o que aconteceu com seus olhos.",
+      "Perguntar a Gerard e Pernida como chegaram à taverna.",
+      "Pedir a Hans um lugar para receber Gerard e Pernida.",
+      "Perguntar ao Aden, em pensamento, por que a alma acordou agora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta · 🕰️ Dia 1 da primavera de K450, noite\n\nA cerveja continua pingando da jarra de Hans. Na mesa comprida, os carroceiros mantêm o copo de dados entre as mãos; junto à lareira, a mercenária espera com a colher pousada.\n\n— Pernida, The Compulsory, e Gerard, The Miracle Valkyrie. Quanto tempo. Levante-se, aqui é a taverna dos meus pais.\n\nGerard ergue o rosto para Dante e abre um sorriso. A armadura range quando ele se levanta, tomando cuidado sob as vigas.\n\n— Então é aqui que o encontrei! — diz, com a voz cheia. — Uma boa casa para um reencontro!\n\nPernida olha de Dante para Marta, atrás do balcão, e depois para Gerard.\n\n— Seus pais? Eles sabem quem somos?\n\n— Sim, mãe? — responde Dante, com educação.\n\nMarta olha para os olhos do filho mais uma vez e recolhe o pano que deixou cair. A voz sai baixa, rápida:\n\n— Esses dois são seus conhecidos, Dante? E seus olhos... você está bem?\n\nHans enfim põe a jarra no balcão, ao lado da poça de cerveja. Olha para Gerard e para o espaço que ele ocupa entre as mesas.\n\n— Rapaz, se seus amigos vão ficar, arranjamos lugar. Mas primeiro sua mãe fez uma pergunta.\n\nGerard espera de pé; Pernida mantém a cabeça inclinada. Atrás do balcão, Marta segura o pano entre as mãos e aguarda a resposta do filho.\n\n1. — Estou bem, mãe. Estes são Gerard e Pernida; são meus conhecidos.\n2. Aproximar-se de Marta e conversar com ela sobre o que aconteceu com seus olhos.\n3. Perguntar a Gerard e Pernida como chegaram à taverna.\n4. Pedir a Hans um lugar para receber Gerard e Pernida.\n5. Perguntar ao Aden, em pensamento, por que a alma acordou agora.\n6. Outra ação (descreva)",
+  "revision_after": 4,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1260,
+    "label": "K450 Primavera 1, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000005"
+    ],
+    "knowledge": [
+      "K0020",
+      "K0021",
+      "K0022",
+      "K0023",
+      "K0024"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T19:44:11+00:00",
+  "seal": "474fc1ec6fa998a1feec17d7bdbd4fcb351ae221d0a3576b1440b12b13c2f645"
+}

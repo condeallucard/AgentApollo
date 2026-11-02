@@ -1,0 +1,50 @@
+{
+  "id": "quest_escolta_mantimentos",
+  "title": "Escolta de mantimentos na baronia",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Escoltar uma carroça de mantimentos pela estrada de Ars até aldeias da Baronia de Walter",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 2,
+    "filled": 2
+  },
+  "deadline_day": null,
+  "reward": {
+    "copper": 300,
+    "other": [],
+    "paid": true
+  },
+  "on_fail": "A escolta não cumpre o contrato",
+  "on_ignore": "O contrato permanece disponível a outro grupo",
+  "plan_duration_days": 1,
+  "contractor_provides": [
+    "alimentação",
+    "pouso durante a escolta"
+  ],
+  "briefing": "Contrato não identifica ataque específico ou inimigo nomeado; risco geral de proteger carga e passar uma noite fora. A guilda recomenda o grupo pelos relatórios de trabalho, não por combate já comprovado.",
+  "party": [
+    "pc_dante",
+    "npc_gerard",
+    "npc_pernida"
+  ],
+  "route": [
+    "Ars",
+    "aldeia do Vau",
+    "aldeia do Brejo"
+  ],
+  "departure": {
+    "day": 162004,
+    "period": "amanhecer",
+    "location": "loc_partida_escolta"
+  },
+  "resolved_by": "sem_resistencia"
+}

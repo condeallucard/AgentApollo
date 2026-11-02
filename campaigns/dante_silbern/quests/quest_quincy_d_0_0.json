@@ -1,0 +1,28 @@
+{
+  "id": "quest_quincy_d_0_0",
+  "title": "Coleta de materiais comuns fora dos muros",
+  "type": "guild",
+  "rank": "D",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Coleta de materiais comuns fora dos muros",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "reward": {
+    "copper": 30,
+    "paid": true,
+    "other": []
+  },
+  "resolved_by": "sem_resistencia",
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Serviço não concluído"
+}

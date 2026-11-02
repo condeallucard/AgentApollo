@@ -1,0 +1,420 @@
+{
+  "turn": "T000016",
+  "session": "S0001",
+  "base_revision": 15,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 1080
+  },
+  "player_input": "Skip autorizado: rotina de pedidos urbanos e reação da guilda, sem interromper em conversa administrativa.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem autorizada; renda dividida, descanso completo; sem treino, compras, negócio ou mudança de vínculo. Fama permanece restrita aos clientes e à guilda; relógios políticos pelo tick automático.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Promove os três para E pelos relatórios F e acompanha os novos resultados E; decide encaminhar o conjunto ao mestre da filial",
+      "uses_knowledge": [
+        "K0076",
+        "K0082"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "convencida da capacidade incomum dos recém-chegados",
+        "intentions": [
+          "Encaminhar ao mestre os relatórios e pedir avaliação para trabalhos mais exigentes"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Continua os serviços combinados e mantém a preferência por combate, sem abandonar o acordo de divisão",
+      "uses_knowledge": [
+        "K0074"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "impaciente com a rotina leve",
+        "intentions": [
+          "Chegar a trabalhos com adversários à altura"
+        ],
+        "trajectory": "Coopera com a rotina urbana, mas passa a procurar contratos que envolvam combate"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Executa sua parte e acompanha a progressão do grupo, interessado em conhecer trabalhos fora da cidade",
+      "uses_knowledge": [
+        "K0075"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso sobre o que vem depois",
+        "intentions": [
+          "Conhecer os trabalhos além dos urbanos"
+        ],
+        "trajectory": "Entende melhor os pedidos e passa a se interessar pelos trajetos fora dos muros"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Acompanha o filho e observa as escolhas de trabalho, mantendo sua decisão de não resolver os serviços por ele",
+      "uses_knowledge": [
+        "K0087"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento à nova rotina",
+        "intentions": [
+          "Acompanhar o filho na passagem dos trabalhos urbanos aos contratos maiores"
+        ],
+        "trajectory": "Permanece pai presente e observa a cooperação do trio sem mudar o afeto"
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "E",
+      "reason": "guilda:npc_helga_guilda; relatórios dos trabalhos F concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=placa_guilda_dante].name",
+      "value": "Placa de aventureiro, rank E",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_rotina_e_0.json",
+      "value": {
+        "id": "quest_rotina_e_0",
+        "title": "Entregas urbanas concluídas com confirmação de recebimento",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Entregas urbanas concluídas com confirmação de recebimento",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 3,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem de serviços urbanos; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.E",
+      "value": 1,
+      "reason": "quest:quest_rotina_e_0"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "quest:quest_rotina_e_0"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 3,
+      "reason": "quest: divisão igual do total 9"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.rank",
+      "value": "E",
+      "reason": "guilda:npc_helga_guilda; relatórios dos trabalhos F concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=placa_guilda_gerard].name",
+      "value": "Placa de aventureiro, rank E",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_rotina_e_1.json",
+      "value": {
+        "id": "quest_rotina_e_1",
+        "title": "Organização e movimentação de mercadorias em depósito",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_gerard",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Organização e movimentação de mercadorias em depósito",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 3,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem de serviços urbanos; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.completed.E",
+      "value": 2,
+      "reason": "quest:quest_rotina_e_1"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "quest:quest_rotina_e_1"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 3,
+      "reason": "quest: divisão igual do total 9"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.rank",
+      "value": "E",
+      "reason": "guilda:npc_helga_guilda; relatórios dos trabalhos F concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=placa_guilda_pernida].name",
+      "value": "Placa de aventureiro, rank E",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_rotina_e_2.json",
+      "value": {
+        "id": "quest_rotina_e_2",
+        "title": "Busca e devolução de encomendas extraviadas no comércio",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_pernida",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Busca e devolução de encomendas extraviadas no comércio",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 3,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem de serviços urbanos; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.completed.E",
+      "value": 2,
+      "reason": "quest:quest_rotina_e_2"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "quest:quest_rotina_e_2"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 3,
+      "reason": "quest: divisão igual do total 9"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No dia 4, os três concluem um pedido urbano E cada, sem resistência, e dividem igualmente 9 cobres; cada um recebe 3. Os relatórios confirmam rapidez e capacidade de trabalho incomuns. Dormem na taverna da família, com recursos completos, sem compras ou treino declarado.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "importance": 5,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Aden permanece ao lado de Dante durante os serviços e observa as escolhas do grupo; mantém seu papel de pai presente, sem interferir nas tarefas",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1440,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "anoitecer do dia 4 da primavera de K450",
+    "situation": "Dia 4 da montagem: trabalhos urbanos concluídos, pagos e relatórios sob análise da guilda."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 4, anoitecer\n\nNo dia 4, os três concluem um pedido urbano E cada, sem resistência, e dividem igualmente 9 cobres; cada um recebe 3. Os relatórios confirmam rapidez e capacidade de trabalho incomuns. Dormem na taverna da família, com recursos completos, sem compras ou treino declarado.\n\nOs vínculos com os pais e companheiros permanecem nos mesmos níveis; as trajetórias de convivência acompanham a rotina sem nova promessa ou ruptura. Não houve feito público de grande escala: fama e rumores regionais não mudam. O patrono segue presente, observando. Os relógios políticos ainda não alcançaram seu próximo avanço; não há domínio governado nem mudança de estação.",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162003,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 16,
+  "clock_after": {
+    "absolute_day": 162003,
+    "minute": 1080,
+    "label": "K450 Primavera 4, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000026",
+      "E000027"
+    ],
+    "knowledge": [
+      "K0098",
+      "K0099",
+      "K0100",
+      "K0101",
+      "K0102",
+      "K0103"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T23:52:46+00:00",
+  "seal": "a31f566d93232b1d07cecc753f28cf81078abfa4d6e6738eb3300b1e02d1c204"
+}

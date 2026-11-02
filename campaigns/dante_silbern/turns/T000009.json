@@ -1,0 +1,257 @@
+{
+  "turn": "T000009",
+  "session": "S0001",
+  "base_revision": 8,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1260
+  },
+  "player_input": "Partir não, só se um dia a gente puder mudar para algo melhor, estou virando aventureiro, mas se um dia a gente tiver uma oportunidade e resolvermos juntos, porque não. Ir à Guilda com Gerard e Pernida.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A taverna fica a até uma hora de caminhada dos portões de Ars?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "A taverna fica na estrada de Ars, mas a distância até a capital não está registrada.",
+      "roll": 35,
+      "answer": "SIM",
+      "log_id": "D000003"
+    },
+    {
+      "question": "O atendimento da Guilda de Aventureiros de Ars está aberto à noite?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "A capital possui uma filial e não há horário de funcionamento estabelecido para esta campanha.",
+      "roll": 88,
+      "answer": "NÃO",
+      "log_id": "D000004"
+    }
+  ],
+  "resolution": "Marta acolhe a resposta de Dante; os três caminham à filial de Ars, a até uma hora da taverna, e encontram o atendimento fechado conforme os oráculos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_marta",
+      "decision": "Aliviada com a resposta, pede que o filho conte como foi quando voltar",
+      "uses_knowledge": [
+        "K0002",
+        "K0054"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada e atenta",
+        "intentions": [
+          "Ouvir de Dante como foi a visita à guilda"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Deseja cuidado ao filho e aos companheiros",
+      "uses_knowledge": [
+        "K0001",
+        "K0053"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Acompanha Dante até a guilda e espera diante da entrada",
+      "uses_knowledge": [
+        "K0003",
+        "K0055"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Acompanha Dante até a guilda e observa a porta fechada",
+      "uses_knowledge": [
+        "K0004",
+        "K0056"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_guilda_ars.json",
+      "value": {
+        "id": "loc_guilda_ars",
+        "canon_ref": "org_guilda_aventureiros",
+        "name": "Guilda de Aventureiros de Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "changes": [],
+        "state": "Filial da Guilda de Aventureiros em Ars; atendimento fechado à noite."
+      },
+      "reason": "Filial em Ars, cidade relevante; org_guilda_aventureiros"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "caminhada à guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "acompanha Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "acompanha Dante"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A taverna fica a até uma hora de caminhada dos portões de Ars? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O atendimento da Guilda de Aventureiros de Ars está aberto à noite? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Marta que não pretende partir, mas considera uma mudança melhor se decidirem juntos; Marta pede que ele conte como foi, Hans apoia a saída e deseja cuidado aos três",
+      "witnesses": [
+        "pc_dante",
+        "npc_marta",
+        "npc_hans",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Gerard e Pernida saem da taverna e caminham até a Guilda de Aventureiros em Ars; o atendimento está fechado à noite",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "time_label": "noite do dia 1 da primavera de K450",
+    "situation": "Dante, Gerard e Pernida chegaram à Guilda de Aventureiros em Ars; o atendimento está fechado à noite.",
+    "last_image": "Gerard espera diante da entrada; Pernida observa a porta fechada."
+  },
+  "menu": {
+    "options": [
+      "Esperar até o atendimento da guilda abrir.",
+      "Procurar informação sobre o horário de abertura.",
+      "Voltar à taverna com Gerard e Pernida.",
+      "Procurar outro lugar em Ars para obter informações sobre trabalho.",
+      "Conversar com Gerard e Pernida sobre o que fazer enquanto a guilda está fechada."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros, Ars · 🕰️ Dia 1 da primavera de K450, tarde da noite\n\nMarta mantém a tigela junto ao balcão, esperando a resposta. Atrás dela, Hans escuta enquanto segura a jarra.\n\nDante responde:\n\n— Partir, não. Só se um dia a gente puder mudar para algo melhor. Estou virando aventureiro, mas, se um dia tivermos uma oportunidade e resolvermos juntos, por que não?\n\nMarta pousa a tigela e solta o ar.\n\n— Juntos, então. Quero ouvir como foi quando voltar.\n\nHans olha para a porta e depois para os dois visitantes.\n\n— Vão com cuidado, rapaz. Gerard, Pernida: cuidem uns dos outros.\n\nGerard ergue a caneca uma última vez antes de deixá-la no balcão. Pernida pousa a sua ao lado e acompanha os dois até a saída.\n\n🔮 Oráculo (incerto, 50%): a taverna fica a até uma hora de caminhada dos portões de Ars? d100 = 35 → **sim**.\n⚙️ A taverna fica na estrada de Ars; a distância ainda não estava registrada.\n\nA noite recebe os três à porta. Pela estrada, eles chegam a Ars e seguem até a Guilda de Aventureiros.\n\n🔮 Oráculo (incerto, 50%): o atendimento da guilda em Ars está aberto à noite? d100 = 88 → **não**.\n⚙️ Há uma filial na capital, mas seu horário ainda não estava estabelecido.\n\nO atendimento está fechado. Gerard para diante da entrada e olha para Dante; Pernida observa a porta. Não há ninguém atendendo os três.\n\n1. Esperar até o atendimento da guilda abrir.\n2. Procurar informação sobre o horário de abertura.\n3. Voltar à taverna com Gerard e Pernida.\n4. Procurar outro lugar em Ars para obter informações sobre trabalho.\n5. Conversar com Gerard e Pernida sobre o que fazer enquanto a guilda está fechada.\n6. Outra ação (descreva)",
+  "revision_after": 9,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1320,
+    "label": "K450 Primavera 1, 22:00"
+  },
+  "assigned": {
+    "events": [
+      "E000014",
+      "E000015"
+    ],
+    "knowledge": [
+      "K0057",
+      "K0058",
+      "K0059",
+      "K0060",
+      "K0061",
+      "K0062",
+      "K0063",
+      "K0064"
+    ],
+    "facts": [
+      "F0003",
+      "F0004"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T21:20:38+00:00",
+  "seal": "daa12f60ff6eedb9c8d5cb0ebbd3643ded2e17a68d7f2d0d266db7209258d457"
+}

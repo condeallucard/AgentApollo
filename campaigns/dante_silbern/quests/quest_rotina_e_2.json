@@ -1,0 +1,28 @@
+{
+  "id": "quest_rotina_e_2",
+  "title": "Busca e devolução de encomendas extraviadas no comércio",
+  "type": "guild",
+  "rank": "E",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "npc_pernida",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Busca e devolução de encomendas extraviadas no comércio",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": null,
+  "reward": {
+    "copper": 3,
+    "other": []
+  },
+  "resolved_by": "sem_resistencia",
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Serviço não concluído"
+}

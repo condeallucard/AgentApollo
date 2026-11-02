@@ -1,0 +1,13 @@
+{
+  "id": "loc_vau",
+  "canon_ref": null,
+  "name": "Aldeia do Vau",
+  "aliases": [
+    "Vau"
+  ],
+  "kind": "aldeia",
+  "parent": "loc_baronia_walter",
+  "fauna_band": null,
+  "changes": [],
+  "state": "Primeira parada da carroça de mantimentos na estrada da Baronia de Walter; casas baixas, campos e um ponto de descarga junto à estrada."
+}

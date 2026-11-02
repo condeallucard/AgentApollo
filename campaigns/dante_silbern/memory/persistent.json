@@ -56,6 +56,26 @@
       ],
       "created_turn": "T000003",
       "resolved_turn": null
+    },
+    {
+      "id": "M0004",
+      "kind": "promise",
+      "text": "Dante, Gerard e Pernida dividem igualmente os ganhos dos serviços feitos pelo grupo.",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "events": [
+        "E000020",
+        "E000021",
+        "E000022",
+        "E000023"
+      ],
+      "created_turn": "T000014",
+      "resolved_turn": null
     }
   ]
 }

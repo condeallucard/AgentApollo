@@ -1,0 +1,254 @@
+{
+  "turn": "T000012",
+  "session": "S0001",
+  "base_revision": 11,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1330
+  },
+  "player_input": "Dividimos entre iguais então. Pedir a Helga que mostre os trabalhos disponíveis para o grupo.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Divisão igual acordada antes do serviço; Helga apresenta três pedidos existentes no quadro, nenhum aceito.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Concorda em dividir igualmente e olha o quadro",
+      "uses_knowledge": [
+        "K0003",
+        "K0071"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado nos trabalhos",
+        "intentions": [
+          "Escolher com Dante e Pernida um trabalho para o grupo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Concorda com a divisão igual e olha o pedido do gato",
+      "uses_knowledge": [
+        "K0004",
+        "K0072"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso sobre o gato",
+        "intentions": [
+          "Entender os pedidos disponíveis"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Mostra três pedidos F e E dentro do acesso dos recém-registrados e oferece explicar os detalhes antes de aceitarem",
+      "uses_knowledge": [
+        "K0070"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_ars_entrega.json",
+      "value": {
+        "id": "quest_ars_entrega",
+        "title": "Entrega de encomenda",
+        "type": "guild",
+        "rank": "F",
+        "giver": "npc_helga_guilda",
+        "status": "open",
+        "accepted_by": null,
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Entregar uma encomenda dentro de Ars",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 0
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 1,
+          "other": []
+        },
+        "on_fail": "A encomenda não é entregue pelo grupo",
+        "on_ignore": "O pedido fica disponível para outro aventureiro"
+      },
+      "reason": "quadro da guilda de Ars; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_ars_deposito.json",
+      "value": {
+        "id": "quest_ars_deposito",
+        "title": "Arrumação de depósito",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_helga_guilda",
+        "status": "open",
+        "accepted_by": null,
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Arrumar mercadorias em um depósito de Ars",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 0
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 3,
+          "other": []
+        },
+        "on_fail": "O serviço fica incompleto",
+        "on_ignore": "O pedido fica disponível para outro grupo"
+      },
+      "reason": "quadro da guilda de Ars; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_ars_busca.json",
+      "value": {
+        "id": "quest_ars_busca",
+        "title": "Busca de animal desaparecido",
+        "type": "guild",
+        "rank": "E",
+        "giver": "npc_helga_guilda",
+        "status": "open",
+        "accepted_by": null,
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Encontrar um gato desaparecido em Ars e devolvê-lo ao dono",
+            "done": false
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 0
+        },
+        "deadline_day": null,
+        "reward": {
+          "copper": 5,
+          "other": []
+        },
+        "on_fail": "O gato continua desaparecido",
+        "on_ignore": "O pedido fica disponível para outro grupo"
+      },
+      "reason": "quadro da guilda de Ars; guild.json e economy.json"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante propõe dividir igualmente os ganhos do grupo; Gerard e Pernida concordam; Helga mostra três pedidos disponíveis: entrega F por um ferro, arrumação de depósito E por três ferros, gato desaparecido E por cinco ferros; os valores são pelo serviço inteiro",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "importance": 5,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "O grupo concordou em divisão igual; Helga mostrou três pedidos disponíveis F e E, ainda não aceitos.",
+    "last_image": "Gerard olha os anúncios, Pernida observa o pedido do gato e Helga espera no balcão."
+  },
+  "menu": {
+    "options": [
+      "Perguntar os detalhes da entrega de rank F.",
+      "Perguntar os detalhes da arrumação do depósito de rank E.",
+      "Perguntar os detalhes da busca pelo gato de rank E.",
+      "Conversar com Gerard e Pernida sobre qual pedido preferem.",
+      "Perguntar a Helga sobre trabalhos de combate ou maior recompensa para o futuro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 1 da primavera de K450, tarde da noite\n\nHelga espera atrás do balcão enquanto Pernida examina o quadro de pedidos. Gerard ainda tem os olhos nas placas.\n\n— Dividimos em partes iguais, então — diz Dante. — Helga, mostre-nos os trabalhos disponíveis para o grupo.\n\n— Por mim, sim! — Gerard bate de leve no peito da armadura. — Uma parte para cada um.\n\nPernida olha de Gerard para Dante.\n\n— Igual. Entendi.\n\nHelga percorre o quadro e indica três pedidos que os cartões deles permitem aceitar:\n\n— Uma **entrega dentro de Ars**, rank F: paga **um ferro**. Uma **arrumação de depósito**, rank E: **três ferros**. E há um **gato desaparecido**, também rank E: **cinco ferros** para quem o encontrar e devolver ao dono.\n\n— São os valores pelo serviço inteiro, para dividir entre vocês. Se quiserem um deles, eu explico o que o pedido diz antes de registrá-lo no nome do grupo.\n\nGerard olha os três anúncios e depois a própria espada; Pernida para diante do pedido do gato. Helga espera no balcão, sem retirar nenhum dos papéis.\n\n1. Perguntar os detalhes da entrega de rank F.\n2. Perguntar os detalhes da arrumação do depósito de rank E.\n3. Perguntar os detalhes da busca pelo gato de rank E.\n4. Conversar com Gerard e Pernida sobre qual pedido preferem.\n5. Perguntar a Helga sobre trabalhos de combate ou maior recompensa para o futuro.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162000,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Hans (npc_hans), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Que a taverna pague o tributo e sobre para o inverno (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 12,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1335,
+    "label": "K450 Primavera 1, 22:15"
+  },
+  "assigned": {
+    "events": [
+      "E000018"
+    ],
+    "knowledge": [
+      "K0073",
+      "K0074",
+      "K0075",
+      "K0076"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T23:39:26+00:00",
+  "seal": "955e2bc05a26aaeb9313168c67b5e3f82e439c980e42ec5f3520694e3c94d49e"
+}

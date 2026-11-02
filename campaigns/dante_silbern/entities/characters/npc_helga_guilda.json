@@ -1,0 +1,78 @@
+{
+  "id": "npc_helga_guilda",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Helga",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 420,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Recepcionista adulta de cabelo castanho preso",
+    "personality": "Prática e atenta",
+    "voice": "Direta e cordial",
+    "background": "Recepcionista da Guilda de Aventureiros em Ars",
+    "earth_background": null,
+    "wants": "Atender quem procura a guilda",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_guilda_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

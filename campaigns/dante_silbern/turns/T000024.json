@@ -1,0 +1,694 @@
+{
+  "turn": "T000024",
+  "session": "S0001",
+  "base_revision": 23,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162006,
+    "minute": 1080
+  },
+  "player_input": "Skip autorizado de várias missões por dia para os três até rank B ou consequência relevante; poupar e tratar bem as pessoas sob o nome Quincy.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Todos os fluxos: serviços e pagamentos aplicados, divisão igual, sem compras ou gastos novos; alimentação e descanso na rotina familiar e dos contratantes. Sem treino declarado; PV e mana completos. Vínculos mantidos, trajetórias acompanhadas; fama e rumor locais pelo trabalho visto, sem fama mundial. Família mantém a taverna; sem domínio ou troca de estação. Relógios e pendências pelo tick.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Confere e paga os relatórios; reconhece os resultados do grupo e prepara a avaliação de progressão pelos serviços concluídos",
+      "uses_knowledge": [
+        "K0142",
+        "K0118"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "confiante nos resultados dos Quincy",
+        "intentions": [
+          "Organizar os relatórios para a avaliação do mestre da filial"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Executa seus serviços e divide os pagamentos; coopera com o trato respeitoso aos clientes, sem abandonar a preferência por combate",
+      "uses_knowledge": [
+        "K0003",
+        "K0144"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com a renda crescente",
+        "intentions": [
+          "Ganhar recursos com Dante e chegar a contratos maiores"
+        ],
+        "trajectory": "Coopera com a formação do nome Quincy por serviços confiáveis, mantendo a lealdade e a preferência por combate"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Executa os pedidos e acompanha como o nome Quincy passa a ser usado no balcão, cooperando com a divisão igual",
+      "uses_knowledge": [
+        "K0004",
+        "K0145"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado na reação das pessoas",
+        "intentions": [
+          "Acompanhar Dante e conhecer a reputação dos Quincy"
+        ],
+        "trajectory": "Aprende a ligação entre trabalho concluído, trato respeitoso e confiança dos clientes; vínculo mantido"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.alias",
+      "value": "Quincy",
+      "reason": "nome de trabalho do grupo solicitado pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.party_name",
+      "value": "Quincy",
+      "reason": "grupo com nome próprio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "C",
+      "reason": "guilda:npc_helga_guilda; três relatórios D concluídos por integrante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=placa_guilda_dante].name",
+      "value": "Placa de aventureiro, rank C",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_0_0.json",
+      "value": {
+        "id": "quest_quincy_c_0_0",
+        "title": "Coleta de materiais comuns fora dos muros",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta de materiais comuns fora dos muros",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_0_1.json",
+      "value": {
+        "id": "quest_quincy_c_0_1",
+        "title": "Escolta curta de carga nos arredores de Ars",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Escolta curta de carga nos arredores de Ars",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_0_2.json",
+      "value": {
+        "id": "quest_quincy_c_0_2",
+        "title": "Coleta e transporte de materiais pela estrada",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "pc_dante",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta e transporte de materiais pela estrada",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.C",
+      "value": 4,
+      "reason": "três pedidos C concluídos no dia"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "três pedidos concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 900,
+      "reason": "quest: nove pagamentos de 300, divisão igual"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.alias",
+      "value": "Quincy",
+      "reason": "nome de trabalho do grupo solicitado pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.party_name",
+      "value": "Quincy",
+      "reason": "grupo com nome próprio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.rank",
+      "value": "C",
+      "reason": "guilda:npc_helga_guilda; três relatórios D concluídos por integrante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=placa_guilda_gerard].name",
+      "value": "Placa de aventureiro, rank C",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_1_0.json",
+      "value": {
+        "id": "quest_quincy_c_1_0",
+        "title": "Coleta de materiais comuns fora dos muros",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_gerard",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta de materiais comuns fora dos muros",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_1_1.json",
+      "value": {
+        "id": "quest_quincy_c_1_1",
+        "title": "Escolta curta de carga nos arredores de Ars",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_gerard",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Escolta curta de carga nos arredores de Ars",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_1_2.json",
+      "value": {
+        "id": "quest_quincy_c_1_2",
+        "title": "Coleta e transporte de materiais pela estrada",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_gerard",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta e transporte de materiais pela estrada",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.completed.C",
+      "value": 4,
+      "reason": "três pedidos C concluídos no dia"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "três pedidos concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 900,
+      "reason": "quest: nove pagamentos de 300, divisão igual"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.alias",
+      "value": "Quincy",
+      "reason": "nome de trabalho do grupo solicitado pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.party_name",
+      "value": "Quincy",
+      "reason": "grupo com nome próprio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.rank",
+      "value": "C",
+      "reason": "guilda:npc_helga_guilda; três relatórios D concluídos por integrante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=placa_guilda_pernida].name",
+      "value": "Placa de aventureiro, rank C",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_2_0.json",
+      "value": {
+        "id": "quest_quincy_c_2_0",
+        "title": "Coleta de materiais comuns fora dos muros",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_pernida",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta de materiais comuns fora dos muros",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_2_1.json",
+      "value": {
+        "id": "quest_quincy_c_2_1",
+        "title": "Escolta curta de carga nos arredores de Ars",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_pernida",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Escolta curta de carga nos arredores de Ars",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_quincy_c_2_2.json",
+      "value": {
+        "id": "quest_quincy_c_2_2",
+        "title": "Coleta e transporte de materiais pela estrada",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_helga_guilda",
+        "status": "completed",
+        "accepted_by": "npc_pernida",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta e transporte de materiais pela estrada",
+            "done": true
+          }
+        ],
+        "progress": {
+          "segments": 1,
+          "filled": 1
+        },
+        "reward": {
+          "copper": 300,
+          "paid": true,
+          "other": []
+        },
+        "resolved_by": "sem_resistencia",
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Serviço não concluído"
+      },
+      "reason": "montagem autorizada; guild.json e economy.json"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.completed.C",
+      "value": 4,
+      "reason": "três pedidos C concluídos no dia"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.consecutive",
+      "value": 3,
+      "reason": "três pedidos concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 900,
+      "reason": "quest: nove pagamentos de 300, divisão igual"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars",
+      "value": {
+        "renome": 4,
+        "reputacao": 55,
+        "epithets": []
+      },
+      "reason": "dezenas de clientes e frequentadores da guilda veem serviço e trato respeitoso"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Os Quincy trabalham rápido, cumprem os pedidos e tratam os carregadores e clientes com respeito",
+      "origin": "loc_guilda_ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "accurate": true,
+      "about_event": "@1",
+      "as": "Quincy"
+    }
+  ],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No dia 8, cada integrante dos Quincy conclui três pedidos C de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 300 cobres, total 2700, dividido em 900 para cada um. Os relatórios e recibos confirmam as conclusões.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Durante os trabalhos, Dante trata carregadores e clientes com respeito, agradece o auxílio e não exige tratamento especial; Gerard e Pernida cooperam. O nome Quincy começa a ser reconhecido por dezenas de pessoas entre o balcão da guilda e os clientes de Ars",
+      "witnesses": [
+        "npc_helga_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1440,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "anoitecer do dia 8 da primavera de K450",
+    "situation": "Rotina dos Quincy no dia 8: nove pedidos C concluídos e pagos, com divisão igual; relatórios aguardam avaliação."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 8, anoitecer\n\nNo dia 8, cada integrante dos Quincy conclui três pedidos C de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 300 cobres, total 2700, dividido em 900 para cada um. Os relatórios e recibos confirmam as conclusões.\n\nAs noites continuam na taverna da família, com alimentação e descanso. Sem treino declarado ou compra de equipamento; os vínculos não mudam de nível. Gerard coopera com os trabalhos e segue preferindo combater; Pernida acompanha como os clientes passam a conhecer o nome Quincy. Hans e Marta mantêm a casa, sem exigir os ganhos do filho. Aden segue presente, observando. A reputação cresce no circuito de clientes e guilda, não no mundo inteiro; os relógios políticos continuam pelo calendário, sem troca de estação ou governo de domínio.",
+  "skip_requested": "Várias missões por dia para o trio até rank B ou consequência relevante",
+  "world_tick": {
+    "from_day": 162006,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_albrecht_guilda age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Encaminhar o grupo a contratos adequados e mantê-lo na filial (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Ver o filho bem (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_marta age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_dante) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 24,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1080,
+    "label": "K450 Primavera 8, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000041",
+      "E000042"
+    ],
+    "knowledge": [
+      "K0156",
+      "K0157",
+      "K0158",
+      "K0159",
+      "K0160",
+      "K0161",
+      "K0162",
+      "K0163"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0001"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T02:45:56+00:00",
+  "seal": "b2646cd30c634179dd39c9b3d5605278931d65885d0ed8b174f8926f6cf9e2a0"
+}

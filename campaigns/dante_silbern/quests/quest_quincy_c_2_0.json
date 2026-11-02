@@ -1,0 +1,28 @@
+{
+  "id": "quest_quincy_c_2_0",
+  "title": "Coleta de materiais comuns fora dos muros",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "npc_pernida",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Coleta de materiais comuns fora dos muros",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "reward": {
+    "copper": 300,
+    "paid": true,
+    "other": []
+  },
+  "resolved_by": "sem_resistencia",
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Serviço não concluído"
+}

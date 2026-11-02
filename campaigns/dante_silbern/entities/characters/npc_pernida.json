@@ -109,20 +109,35 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "placa_guilda_pernida",
+        "name": "Placa de aventureiro, rank B",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      }
+    ],
     "equipped": {}
   },
   "money": {
-    "copper": 0
+    "copper": 1097
   },
-  "location": "loc_taverna_hans_marta",
+  "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": null,
-    "completed": {},
-    "consecutive": 0
+    "rank": "B",
+    "completed": {
+      "E": 2,
+      "F": 1,
+      "C": 4,
+      "D": 3
+    },
+    "consecutive": 10,
+    "alias": "Quincy",
+    "party_name": "Quincy"
   },
   "faction_ids": []
 }

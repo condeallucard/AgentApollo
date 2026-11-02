@@ -16,22 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Dar conta da casa cheia esta noite"
+    "Manter a taverna funcionando e acolher o filho ao retornar"
   ],
-  "mood": "ocupado",
+  "mood": "ocupado com o serviço",
   "next_initiative": {
-    "day": 162002
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000003",
-    "decision": "Para a jarra no meio do caminho e fica atrás do balcão olhando o cavaleiro ajoelhado diante do filho",
+    "turn": "T000025",
+    "decision": "Combina com Marta a rotina da casa e mantém o lugar do filho no convívio, sem condicionar isso à renda; Marta testemunha e pode contar depois",
     "uses_knowledge": [
-      "K0001"
+      "K0154",
+      "K0135"
     ]
   },
   "reflections": [],
-  "trajectory": "pai; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "wants_checked": 162000,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000003"
+  "trajectory": "Aceita a rotina profissional do filho e mantém a casa como lugar de retorno, sem cobrar sua renda",
+  "wants_checked": 162007,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000009"
 }

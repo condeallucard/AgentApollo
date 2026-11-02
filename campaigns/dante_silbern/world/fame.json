@@ -1,3 +1,14 @@
 {
-  "regions": {}
+  "regions": {},
+  "names": {
+    "Quincy": {
+      "regions": {
+        "loc_ars": {
+          "renome": 4,
+          "reputacao": 55,
+          "epithets": []
+        }
+      }
+    }
+  }
 }

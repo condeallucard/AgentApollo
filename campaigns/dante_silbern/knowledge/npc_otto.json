@@ -1,0 +1,95 @@
+{
+  "holder": "npc_otto",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na saída de Ars, o grupo encontra Otto conferindo as cordas da carroça carregada de mantimentos; ele se apresenta enquanto termina o serviço e põe a carroça em marcha rumo ao Vau, com a escolta dos três",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0130",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Dante acompanha a carroça observando a estrada; Otto conduz o grupo da saída de Ars ao Vau durante a manhã, sem incidente; ao chegar ele prepara a descarga da primeira parte dos mantimentos",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0134",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Dante ajuda a descarregar os mantimentos no Vau, o grupo dorme no pouso do contrato e acompanha a carga restante ao Brejo; Otto confere as entregas e retorna com os três a Ars, sem incidente ou combate",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0140",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "Otto confirma na guilda a conclusão das entregas e da escolta; Helga fecha o pedido e paga trezentos cobres ao grupo, divididos em cem para cada um",
+      "about": [
+        "npc_otto",
+        "npc_helga_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0141",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000022"
+      }
+    }
+  ]
+}

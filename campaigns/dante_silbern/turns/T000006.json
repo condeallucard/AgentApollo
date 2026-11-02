@@ -1,0 +1,219 @@
+{
+  "turn": "T000006",
+  "session": "S0001",
+  "base_revision": 5,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1260
+  },
+  "player_input": "Pedir a Hans cerveja para Gerard e perguntar a Pernida se também quer provar. Perguntar a Gerard o que ele sabe sobre a espada que carrega e perguntar a Pernida como eles chegaram na taverna.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A viagem de Gerard e Pernida até a estrada da taverna passou pelas sombras?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ambos possuem viagem imediata pelas sombras e buscavam chegar a Dante na taverna.",
+      "roll": 29,
+      "answer": "SIM",
+      "log_id": "D000001"
+    }
+  ],
+  "resolution": "Hans e Marta servem cerveja aos visitantes; Gerard descreve a própria espada e Pernida conta a chegada pelas sombras, conforme o oráculo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Serve a cerveja pedida e pede cuidado com as mesas; depois atende a mercenária",
+      "uses_knowledge": [
+        "K0001"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado, atento aos visitantes",
+        "intentions": [
+          "Servir a casa cheia e acomodar os visitantes"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Ao ouvir Pernida aceitar a bebida, pega uma caneca para ele e observa os visitantes",
+      "uses_knowledge": [
+        "K0002",
+        "K0030"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "mais tranquila, ainda atenta",
+        "intentions": [
+          "Receber os conhecidos do filho e cuidar da casa"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Recebe a cerveja, explica que sua luz transforma a espada comum deste mundo e brinda à casa",
+      "uses_knowledge": [
+        "K0003",
+        "K0028"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito",
+        "intentions": [
+          "Desfrutar o reencontro ao lado de Dante"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita provar cerveja e pergunta seu gosto; conta que viajaram pelas sombras até a estrada e entraram pela porta",
+      "uses_knowledge": [
+        "K0004",
+        "K0006",
+        "K0029"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso com a bebida",
+        "intentions": [
+          "Provar a cerveja e conhecer a casa de Dante"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A viagem de Gerard e Pernida até a estrada da taverna passou pelas sombras? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pede cerveja a Hans para Gerard e pergunta a Pernida se quer provar; Hans serve Gerard, Pernida aceita e Marta lhe entrega outra caneca",
+      "witnesses": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta sobre a espada; Gerard diz que é aço deste mundo e que sua luz a transforma quando a empunha. Dante pergunta como chegaram e Pernida responde que viajaram pelas sombras até a estrada e entraram pela porta",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Gerard e Pernida estão com canecas de cerveja; Gerard descreveu sua espada e Pernida disse que chegaram à estrada pelas sombras.",
+    "last_image": "Pernida segura a caneca olhando a espuma; Marta observa os visitantes e Hans atende a mercenária."
+  },
+  "menu": {
+    "options": [
+      "Perguntar a Pernida de onde eles partiram antes de viajar pelas sombras.",
+      "Perguntar a Gerard se pode ver a transformação da espada em outro lugar.",
+      "Conversar com Gerard e Pernida sobre os planos de Dante para o império.",
+      "Falar com Marta sobre como ela está depois da chegada dos visitantes.",
+      "Perguntar a Aden, em pensamento, o que ele deseja ver Dante construir."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta · 🕰️ Dia 1 da primavera de K450, noite\n\nO copo de dados volta a bater na mesa dos carroceiros. Perto da lareira, a mercenária ergue a tigela na direção do balcão; o anão junta seus cobres e acompanha a disputa pelo canto do olho.\n\n— Pai, uma cerveja para Gerard. Pernida, você também quer provar?\n\nHans pega uma caneca e a enche da jarra. A espuma sobe até a borda quando ele a estende ao cavaleiro.\n\n— Aqui está. Com cuidado perto das mesas, grandão.\n\nPernida olha a caneca passar e responde:\n\n— Quero. Tem gosto de quê?\n\nMarta pega outra caneca para ele. Gerard recebe a sua com uma mão, grande o bastante para esconder boa parte da alça, e o cheiro de cerveja chega junto da espuma.\n\nDante pergunta ao cavaleiro:\n\n— Gerard, o que você sabe sobre a espada que carrega?\n\nEle pousa a mão livre no punho, sem sacar a lâmina.\n\n— É aço deste mundo, meu rei. Quando eu a empunho, minha luz a transforma. — Ele lança um olhar satisfeito para a arma. — E continua sendo uma espada digna de Gerard!\n\n— Pernida, como vocês chegaram à taverna?\n\n🔮 Oráculo (provável, 70%): a viagem até a estrada passou pelas sombras? d100 = 29 → **sim**.\n⚙️ Ambos podem viajar pelas sombras e procuravam Dante na taverna.\n\nPernida olha para a sombra junto ao pé da mesa e então para Dante.\n\n— Pelas sombras. Saímos na estrada e entramos pela porta. — Ele olha para Gerard. — Ele precisou abaixar a cabeça.\n\n— Uma porta pequena! — Gerard responde, e ergue a caneca. — À sua casa!\n\nPernida recebe a própria caneca e a segura pelas duas mãos, olhando a espuma. Do outro lado do balcão, Marta observa os visitantes; Hans volta a atender a mercenária.\n\n1. Perguntar a Pernida de onde eles partiram antes de viajar pelas sombras.\n2. Perguntar a Gerard se pode ver a transformação da espada em outro lugar.\n3. Conversar com Gerard e Pernida sobre os planos de Dante para o império.\n4. Falar com Marta sobre como ela está depois da chegada dos visitantes.\n5. Perguntar a Aden, em pensamento, o que ele deseja ver Dante construir.\n6. Outra ação (descreva)",
+  "revision_after": 6,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1260,
+    "label": "K450 Primavera 1, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000008",
+      "E000009"
+    ],
+    "knowledge": [
+      "K0032",
+      "K0033",
+      "K0034",
+      "K0035",
+      "K0036",
+      "K0037",
+      "K0038",
+      "K0039",
+      "K0040",
+      "K0041"
+    ],
+    "facts": [
+      "F0001"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T20:06:35+00:00",
+  "seal": "10bbc43d8c8685bbb59b463dd7832e67c599381ed2589e5c8ae003d258cfe90f"
+}

@@ -1,0 +1,258 @@
+{
+  "turn": "T000021",
+  "session": "S0001",
+  "base_revision": 20,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162004,
+    "minute": 390
+  },
+  "player_input": "Acompanhar a carroça e observar a estrada até o Vau.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Viagem comum observada sem resistência real, sem necessidade de dado; chegada ao Vau. Iniciativas dos pais tratadas fora de cena sem conhecimento transmitido ao PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_otto",
+      "decision": "Mantém o ritmo compatível com os animais e a carga, leva a carroça ao Vau e começa a soltar a lona para a descarga",
+      "uses_knowledge": [
+        "K0130"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado com a descarga",
+        "intentions": [
+          "Entregar os mantimentos destinados ao Vau e obter a confirmação"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Conversa com Marta sobre acolher o filho ao retornar, sem cobrá-lo pelos ganhos ou pelo tempo de trabalho; Marta pode contar a conversa depois",
+      "uses_knowledge": [
+        "K0001",
+        "K0059"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado com a casa",
+        "intentions": [
+          "Manter a casa acolhedora para o filho e os viajantes"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Organiza com Hans as tarefas do salão para manter a casa funcionando, sem depender do trabalho de Dante; Hans testemunha e ambos podem contar a ele depois",
+      "uses_knowledge": [
+        "K0002",
+        "K0097"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "prática e ocupada",
+        "intentions": [
+          "Dividir com Hans o atendimento do salão"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_vau.json",
+      "value": {
+        "id": "loc_vau",
+        "canon_ref": null,
+        "name": "Aldeia do Vau",
+        "aliases": [
+          "Vau"
+        ],
+        "kind": "aldeia",
+        "parent": "loc_baronia_walter",
+        "fauna_band": null,
+        "changes": [],
+        "state": "Primeira parada da carroça de mantimentos na estrada da Baronia de Walter; casas baixas, campos e um ponto de descarga junto à estrada."
+      },
+      "reason": "primeira parada já estabelecida no contrato"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_brejo.json",
+      "value": {
+        "id": "loc_brejo",
+        "canon_ref": null,
+        "name": "Aldeia do Brejo",
+        "aliases": [
+          "Brejo"
+        ],
+        "kind": "aldeia",
+        "parent": "loc_baronia_walter",
+        "fauna_band": null,
+        "changes": [],
+        "state": "Segunda parada do contrato de mantimentos depois do pernoite no Vau."
+      },
+      "reason": "segunda parada já estabelecida no contrato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_vau",
+      "reason": "acompanha a carroça"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_vau",
+      "reason": "escolta da carroça"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_vau",
+      "reason": "escolta da carroça"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "location",
+      "value": "loc_vau",
+      "reason": "conduz a carroça"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Dante acompanha a carroça observando a estrada; Otto conduz o grupo da saída de Ars ao Vau durante a manhã, sem incidente; ao chegar ele prepara a descarga da primeira parte dos mantimentos",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "location": "loc_vau",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na taverna, Hans conversa com Marta sobre manter a casa acolhedora quando Dante retorna dos trabalhos; Marta organiza a divisão das tarefas do salão com ele. Os dois guardam essa conversa para contar ao filho quando ele volta",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 300
+  },
+  "scene": {
+    "location": "loc_vau",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_otto",
+      "npc_aden"
+    ],
+    "time_label": "perto do meio-dia do dia 5 da primavera de K450",
+    "situation": "A carroça chega ao Vau sem incidente; Otto prepara a primeira descarga. A entrega ainda não está confirmada e a recompensa permanece pendente.",
+    "last_image": "Otto solta um nó da lona; Gerard e Pernida estão ao lado da carga com Dante."
+  },
+  "menu": {
+    "options": [
+      "Ajudar Otto a descarregar os mantimentos destinados ao Vau.",
+      "Combinar com Gerard e Pernida a vigilância durante a descarga.",
+      "Perguntar a Otto quem recebe a carga e confirma a entrega.",
+      "Observar os arredores enquanto Otto prepara a descarga.",
+      "Perguntar onde o grupo passa a noite antes de seguir ao Brejo."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Aldeia do Vau · 🕰️ Dia 5 da primavera de K450, perto do meio-dia\n\nAs rodas seguem pelos sulcos da estrada, levantando poeira junto à lona. Otto mantém a carroça no trecho mais firme; quando o eixo sacode, ele alivia as rédeas e deixa a carga assentar antes de continuar.\n\nDante acompanha o percurso atento às margens. Os campos abrem a vista dos dois lados; nas curvas, a própria carroça limita o ritmo. Nada exige esforço dos três escoltas, mas a carga tem peso e os animais precisam manter o passo. Gerard anda junto dela, enquanto Pernida observa os arreios acompanhando o movimento da boleia.\n\nO sol sobe. A estrada passa entre terrenos cultivados e leva o grupo às casas baixas do Vau. Há gente trabalhando perto dos campos e carregando utensílios entre as casas; o ruído das rodas se mistura às vozes e ao bater de madeira.\n\nOtto conduz a carroça até o ponto de descarga junto à estrada. Desce da boleia, estica as pernas e confere a corda da lona.\n\n— Primeira parada. Uma parte fica aqui; o restante segue amanhã para o Brejo.\n\nEle começa a soltar um dos nós. Gerard para ao lado da carga e olha para Dante; Pernida acompanha a corda que corre pela mão do carroceiro. A primeira etapa da estrada termina sem incidente, e a descarga ainda está por fazer.\n\n1. Ajudar Otto a descarregar os mantimentos destinados ao Vau.\n2. Combinar com Gerard e Pernida a vigilância durante a descarga.\n3. Perguntar a Otto quem recebe a carga e confirma a entrega.\n4. Observar os arredores enquanto Otto prepara a descarga.\n5. Perguntar onde o grupo passa a noite antes de seguir ao Brejo.\n6. Outra ação (descreva)",
+  "revision_after": 21,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 690,
+    "label": "K450 Primavera 5, 11:30"
+  },
+  "assigned": {
+    "events": [
+      "E000034",
+      "E000035"
+    ],
+    "knowledge": [
+      "K0131",
+      "K0132",
+      "K0133",
+      "K0134",
+      "K0135",
+      "K0136"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T02:24:57+00:00",
+  "seal": "9ebe29f53ee5b33436783cb7335062610a4bddfe39381bf1e6434a4da7102502"
+}

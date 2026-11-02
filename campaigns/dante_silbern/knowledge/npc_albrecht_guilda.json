@@ -1,0 +1,126 @@
+{
+  "holder": "npc_albrecht_guilda",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Helga entrega ao mestre Albrecht os relatórios dos trabalhos F e E concluídos pelos três, com destaque para rapidez e capacidade de movimentar cargas; ele lê os resultados e conhece os novos aventureiros",
+      "about": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0104",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Após examinar os relatórios E, Albrecht promove os três para D e oferece uma escolta C de mantimentos na Baronia de Walter por trezentos cobres pelo grupo, com uma noite fora; o contrato ainda não foi aceito",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0109",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Dante pergunta os riscos, a recomendação e a recompensa. Albrecht explica: trezentos cobres pelo grupo, alimentação e pouso pelo contratante, contrato sem ataque identificado ou inimigo nomeado; recomenda o grupo pelos relatórios de trabalho e quer mantê-lo na filial, mas não presume experiência de combate comprovada",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0115",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Dante aceita a escolta e pede a rota e a partida; Gerard e Pernida concordam em acompanhá-lo. Albrecht explica a saída ao amanhecer, o carroceiro Otto, entrega e pernoite no Vau, segunda entrega no Brejo e retorno das confirmações à guilda",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0122",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Helga entrega a Albrecht os relatórios dos nove contratos D e nove contratos C concluídos pelos Quincy nos dias 7 e 8; ele confere os pagamentos e resultados",
+      "about": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0164",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Albrecht avalia os relatórios C e promove Dante, Gerard e Pernida do rank C para B, retendo o grupo na filial para contratos mais exigentes",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0173",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
+    }
+  ]
+}

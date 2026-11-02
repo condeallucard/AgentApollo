@@ -78,6 +78,791 @@
         "day": 162000,
         "turn": "T000003"
       }
+    },
+    {
+      "belief": "Dante reconhece Pernida e Gerard, pede que Gerard se levante e responde educadamente ao chamado de Marta; Gerard se ergue, Pernida pergunta se os pais sabem quem são, Marta pergunta pelos olhos do filho e Hans oferece lugar aos visitantes",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0020",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Dante pergunta em pensamento a Aden se é a hora do Império da Luz triunfar; Aden responde que é a hora de começar, que o triunfo ainda não aconteceu e que quer ver o que o filho fará dele",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0025",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Os olhos de Dante voltam ao azul comum enquanto o Vislumbre permanece aberto; ele assegura a Marta que está bem, apresenta Gerard e Pernida como conhecidos, oferece cerveja a Gerard e pergunta por Hoffnung; Gerard aceita a oferta e diz que carrega uma espada deste mundo; Pernida pergunta sobre a cerveja",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0027",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Dante pede cerveja a Hans para Gerard e pergunta a Pernida se quer provar; Hans serve Gerard, Pernida aceita e Marta lhe entrega outra caneca",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0032",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Dante pergunta sobre a espada; Gerard diz que é aço deste mundo e que sua luz a transforma quando a empunha. Dante pergunta como chegaram e Pernida responde que viajaram pelas sombras até a estrada e entraram pela porta",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0037",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Dante chama a espada de Gerard de Hoffnung e apresenta formalmente Gerard e Pernida a Hans e Marta; os pais dão boas-vindas aos visitantes",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000010",
+      "confidence": "high",
+      "id": "K0042",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Dante pergunta de forma reservada a Gerard e Pernida como obter a maior quantia para começarem e se a guilda seria a melhor entrada; Gerard sugere examinar as recompensas e Pernida pergunta quem pode aceitar os trabalhos",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0047",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Aden observa o filho buscar um começo com seus companheiros e o aconselha a ouvir as ofertas e escolher sua gente",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0050",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Dante pergunta a Hans sobre os trabalhos da guilda e se ele apoia sua ida, mencionando influência de aventureiros de rank alto e ajuda à família; Hans diz não saber detalhes da guilda, recomenda perguntar nela, apoia a escolha e afirma que gostaria de vê-lo na casa sem exigir dinheiro; Marta pergunta se Dante pensa em partir",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0052",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Dante diz a Marta que não pretende partir, mas considera uma mudança melhor se decidirem juntos; Marta pede que ele conte como foi, Hans apoia a saída e deseja cuidado aos três",
+      "about": [
+        "pc_dante",
+        "npc_marta",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0057",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "Dante, Gerard e Pernida saem da taverna e caminham até a Guilda de Aventureiros em Ars; o atendimento está fechado à noite",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0062",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      },
+      "retracted": {
+        "turn": "T000010",
+        "reason": "retcon: guilda recebe o grupo"
+      }
+    },
+    {
+      "belief": "Dante, Gerard e Pernida são recebidos pela recepcionista Helga na guilda de Ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0065",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000010"
+      }
+    },
+    {
+      "belief": "Dante pede o registro dos três e pergunta sobre serviços, pagamentos, ranks e promoções; Helga registra Dante, Gerard e Pernida no rank F, entrega placas e explica o funcionamento, as faixas de recompensa, os tipos de trabalho, as exigências de promoção e os serviços da guilda",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0069",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Dante propõe dividir igualmente os ganhos do grupo; Gerard e Pernida concordam; Helga mostra três pedidos disponíveis: entrega F por um ferro, arrumação de depósito E por três ferros, gato desaparecido E por cinco ferros; os valores são pelo serviço inteiro",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000012"
+      }
+    },
+    {
+      "belief": "Os três aceitam e executam separadamente os pedidos: Dante entrega a encomenda F, Gerard arruma o depósito E, Pernida encontra e devolve o gato E; Helga confere as conclusões e paga nove cobres, divididos em três para cada um",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0079",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "O grupo passa a primeira noite na taverna dos pais, descansa e retorna a Ars; não contrata pousada nem compra equipamento neste intervalo",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0083",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Aden alivia silenciosamente o cansaço cotidiano dos ombros de Dante durante o reencontro na guilda; graça passageira, sem bônus ou recurso guardado",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0086",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Helga compara os relatórios e decide levá-los ao mestre da filial; antes pergunta aos três que experiência possuem com combate, magia ou escolta. O skip para antes de Dante decidir o que revelar",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0088",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "No dia 3, os três concluem um pedido urbano F cada, sem resistência, e dividem igualmente 3 cobres; cada um recebe 1. Os relatórios confirmam rapidez e capacidade de trabalho incomuns. Dormem na taverna da família, com recursos completos, sem compras ou treino declarado.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0092",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "No dia 4, os três concluem um pedido urbano E cada, sem resistência, e dividem igualmente 9 cobres; cada um recebe 3. Os relatórios confirmam rapidez e capacidade de trabalho incomuns. Dormem na taverna da família, com recursos completos, sem compras ou treino declarado.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0098",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Aden permanece ao lado de Dante durante os serviços e observa as escolhas do grupo; mantém seu papel de pai presente, sem interferir nas tarefas",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0102",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Helga entrega ao mestre Albrecht os relatórios dos trabalhos F e E concluídos pelos três, com destaque para rapidez e capacidade de movimentar cargas; ele lê os resultados e conhece os novos aventureiros",
+      "about": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0105",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Após examinar os relatórios E, Albrecht promove os três para D e oferece uma escolta C de mantimentos na Baronia de Walter por trezentos cobres pelo grupo, com uma noite fora; o contrato ainda não foi aceito",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0110",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Dante pergunta os riscos, a recomendação e a recompensa. Albrecht explica: trezentos cobres pelo grupo, alimentação e pouso pelo contratante, contrato sem ataque identificado ou inimigo nomeado; recomenda o grupo pelos relatórios de trabalho e quer mantê-lo na filial, mas não presume experiência de combate comprovada",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0114",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "Dante aceita a escolta e pede a rota e a partida; Gerard e Pernida concordam em acompanhá-lo. Albrecht explica a saída ao amanhecer, o carroceiro Otto, entrega e pernoite no Vau, segunda entrega no Brejo e retorno das confirmações à guilda",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0119",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Dante e seus companheiros passam a noite na taverna da família, descansam e seguem ao ponto de partida ao amanhecer",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000032",
+      "confidence": "high",
+      "id": "K0124",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Na saída de Ars, o grupo encontra Otto conferindo as cordas da carroça carregada de mantimentos; ele se apresenta enquanto termina o serviço e põe a carroça em marcha rumo ao Vau, com a escolta dos três",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0127",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Dante acompanha a carroça observando a estrada; Otto conduz o grupo da saída de Ars ao Vau durante a manhã, sem incidente; ao chegar ele prepara a descarga da primeira parte dos mantimentos",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0131",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162004,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Dante ajuda a descarregar os mantimentos no Vau, o grupo dorme no pouso do contrato e acompanha a carga restante ao Brejo; Otto confere as entregas e retorna com os três a Ars, sem incidente ou combate",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0137",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "Otto confirma na guilda a conclusão das entregas e da escolta; Helga fecha o pedido e paga trezentos cobres ao grupo, divididos em cem para cada um",
+      "about": [
+        "npc_otto",
+        "npc_helga_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0143",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162005,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "No dia 7, cada integrante dos Quincy conclui três pedidos D de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 30 cobres, total 270, dividido em 90 para cada um. Os relatórios e recibos confirmam as conclusões.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0146",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Durante os trabalhos, Dante trata carregadores e clientes com respeito, agradece o auxílio e não exige tratamento especial; Gerard e Pernida cooperam. O nome Quincy começa a ser reconhecido por dezenas de pessoas entre o balcão da guilda e os clientes de Ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0151",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162006,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "No dia 8, cada integrante dos Quincy conclui três pedidos C de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 300 cobres, total 2700, dividido em 900 para cada um. Os relatórios e recibos confirmam as conclusões.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0156",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Durante os trabalhos, Dante trata carregadores e clientes com respeito, agradece o auxílio e não exige tratamento especial; Gerard e Pernida cooperam. O nome Quincy começa a ser reconhecido por dezenas de pessoas entre o balcão da guilda e os clientes de Ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0161",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Helga entrega a Albrecht os relatórios dos nove contratos D e nove contratos C concluídos pelos Quincy nos dias 7 e 8; ele confere os pagamentos e resultados",
+      "about": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0165",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Albrecht avalia os relatórios C e promove Dante, Gerard e Pernida do rank C para B, retendo o grupo na filial para contratos mais exigentes",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0169",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Aden toca o ombro de Dante e alivia a tensão cotidiana do trabalho com um calor passageiro, sem bônus ou recurso armazenado",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0174",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
     }
   ]
 }

@@ -16,22 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Dar conta da casa cheia esta noite"
+    "Cuidar do salão e preservar o tempo de convivência em casa"
   ],
-  "mood": "ocupada",
+  "mood": "tranquila com a rotina da casa",
   "next_initiative": {
-    "day": 162002
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000003",
-    "decision": "Chama o filho do balcão, baixo, pelo nome",
+    "turn": "T000025",
+    "decision": "Concorda em dividir o atendimento e manter a convivência familiar quando Dante volta dos serviços; Hans pode falar com ele depois",
     "uses_knowledge": [
-      "K0002"
+      "K0155",
+      "K0136"
     ]
   },
   "reflections": [],
-  "trajectory": "mãe; o afeto é dado e não muda com as escolhas, só a preocupação",
-  "wants_checked": 162000,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000003"
+  "trajectory": "Acompanha o crescimento profissional do filho sem mudar o afeto nem impor obrigação financeira",
+  "wants_checked": 162007,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000009"
 }

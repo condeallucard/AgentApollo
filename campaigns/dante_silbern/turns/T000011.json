@@ -1,0 +1,203 @@
+{
+  "turn": "T000011",
+  "session": "S0001",
+  "base_revision": 10,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1320
+  },
+  "player_input": "Queremos nos registrar como aventureiros; perguntar como funciona a guilda, os serviços, pagamentos, progressão de rank e o que se ganha em cada rank.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [
+    "rules/guild.json",
+    "rules/economy.json",
+    "org_guilda_aventureiros"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Os três são registrados no rank F; Helga explica serviços, recompensas indicativas e progressão conforme guild.json e economy.json.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Registra os três no rank F e explica as regras e serviços da guilda conforme seu ofício",
+      "uses_knowledge": [
+        "K0068"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "profissional e receptiva",
+        "intentions": [
+          "Orientar os novos aventureiros sobre os pedidos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Ouve a explicação e pergunta como subir de rank",
+      "uses_knowledge": [
+        "K0067"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso sobre a progressão",
+        "intentions": [
+          "Entender como funciona a guilda"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "F",
+      "reason": "registro na Guilda de Aventureiros de Ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.rank",
+      "value": "F",
+      "reason": "registro na Guilda de Aventureiros de Ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.rank",
+      "value": "F",
+      "reason": "registro na Guilda de Aventureiros de Ars"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "placa_guilda_dante",
+        "name": "Placa de aventureiro de Dante, rank F",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      "reason": "registro na guilda"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "placa_guilda_gerard",
+        "name": "Placa de aventureiro de Gerard, rank F",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      "reason": "registro na guilda"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "placa_guilda_pernida",
+        "name": "Placa de aventureiro de Pernida, rank F",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      "reason": "registro na guilda"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pede o registro dos três e pergunta sobre serviços, pagamentos, ranks e promoções; Helga registra Dante, Gerard e Pernida no rank F, entrega placas e explica o funcionamento, as faixas de recompensa, os tipos de trabalho, as exigências de promoção e os serviços da guilda",
+      "witnesses": [
+        "pc_dante",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 5,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Dante, Gerard e Pernida receberam registro F na guilda de Ars; Helga explicou os serviços, pagamentos e progressão.",
+    "last_image": "Helga deixa as placas ao alcance dos três; Gerard olha para Dante e Pernida para o quadro de pedidos."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Helga que mostre os trabalhos disponíveis para o grupo.",
+      "Perguntar como dividir recompensas e materiais entre os três.",
+      "Perguntar a Helga sobre a compra de materiais pela guilda.",
+      "Conversar com Gerard e Pernida sobre que tipo de trabalho procurar.",
+      "Examinar o quadro de pedidos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 1 da primavera de K450, tarde da noite\n\nHelga espera atrás do balcão. Gerard está ao lado de Dante, com Pernida perto o bastante para ouvir a conversa.\n\n— Queremos nos registrar como aventureiros — diz Dante. — Antes de escolher um trabalho, explique-nos como a guilda funciona: os serviços, os pagamentos e o que cada rank permite.\n\nHelga olha para os três e começa o registro. Ao terminar, aponta para as placas.\n\n— Cada um começa no rank F. A placa serve como identificação, e o rank mostra o histórico de trabalhos cumpridos. Vocês podem aceitar pedidos do próprio rank ou até um acima; os abaixo também estão disponíveis. Eu posso recusar um pedido se alguém quiser enfrentar sozinho algo claramente suicida.\n\nEla passa a explicar as faixas, marcando cada uma com um dedo no balcão:\n\n— F e E costumam ter entregas, limpeza e outros serviços urbanos. O F paga de moedas de pedra até um ferro; o E, entre um e cinco ferros. No D e no C já aparecem coleta fora dos muros, escoltas curtas e monstros menores: de dez a cinquenta cobres no D, de uma a cinco pratas no C.\n\n— No B entram ameaças maiores, escoltas longas e exploração, normalmente por dez a cinquenta pratas. No A, feras conhecidas e partes profundas de labirintos: cinco a trinta ouros. No S, são ameaças de alcance regional, por cinquenta a trezentos ouros. São faixas de recompensa, não promessa para qualquer pedido; materiais vendidos podem render à parte.\n\nGerard apoia a mão no balcão, interessado na parte das feras. Pernida acompanha os dedos de Helga.\n\n— E para subir? — pergunta Pernida.\n\n— De F para E, dez trabalhos F. De E para D, vinte e cinco trabalhos E ou cinco consecutivos; de D para C, quarenta trabalhos D. Para B há avaliação depois de muitas missões C; para A, histórico e recomendação. O S exige um feito excepcional e passa pela sede mundial. Quando os relatórios mostram alguém muito acima do cartão, a guilda pode adiantar a promoção.\n\nHelga junta as mãos sobre o balcão.\n\n— Rank maior dá acesso a pedidos mais exigentes e, em geral, recompensas maiores. Não há salário por ter uma placa. Além dos pedidos e pagamentos, a guilda compra materiais e oferece mensageria entre cidades.\n\nEla deixa as três placas ao alcance dos novos aventureiros. Gerard olha para Dante; Pernida volta os olhos para o quadro de pedidos.\n\n1. Pedir a Helga que mostre os trabalhos disponíveis para o grupo.\n2. Perguntar como dividir recompensas e materiais entre os três.\n3. Perguntar a Helga sobre a compra de materiais pela guilda.\n4. Conversar com Gerard e Pernida sobre que tipo de trabalho procurar.\n5. Examinar o quadro de pedidos.\n6. Outra ação (descreva)",
+  "revision_after": 11,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1330,
+    "label": "K450 Primavera 1, 22:10"
+  },
+  "assigned": {
+    "events": [
+      "E000017"
+    ],
+    "knowledge": [
+      "K0069",
+      "K0070",
+      "K0071",
+      "K0072"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T23:34:30+00:00",
+  "seal": "77c58841249901717b269b6bec217f72674166e46eb84a463a1fb6ab06fa4252"
+}

@@ -1,0 +1,153 @@
+{
+  "turn": "T000008",
+  "session": "S0001",
+  "base_revision": 7,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1260
+  },
+  "player_input": "Perguntar a Hans o que ele sabe sobre a guilda e seus trabalhos, e se apoia eu ir à guilda. Um aventureiro de rank alto tem influência e pode ajudar a família.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Hans já ouviu viajantes falarem do funcionamento e dos trabalhos da Guilda de Aventureiros?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Hans atende viajantes na estrada de Ars e os assuntos dele incluem o que eles contam.",
+      "roll": 73,
+      "answer": "NÃO, mas",
+      "log_id": "D000002"
+    }
+  ],
+  "resolution": "Hans apoia a ida à guilda e expressa que deseja o filho por perto, sem condicionar o afeto a dinheiro; não conhece detalhes dos trabalhos. Marta pergunta se Dante pensa em partir.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Não conhece o funcionamento da guilda; aconselha perguntar diretamente, apoia o filho e diz que gostaria que ele continuasse na casa sem pressioná-lo pelas contas",
+      "uses_knowledge": [
+        "K0001",
+        "K0045"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso e preocupado",
+        "intentions": [
+          "Apoiar a escolha de Dante e manter a casa acolhedora"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Ao ouvir a conversa, pergunta ao filho se ele está pensando em partir",
+      "uses_knowledge": [
+        "K0002",
+        "K0046"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "preocupada com a possibilidade de partida",
+        "intentions": [
+          "Entender os planos de Dante"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Hans já ouviu viajantes falarem do funcionamento e dos trabalhos da Guilda de Aventureiros? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Hans sobre os trabalhos da guilda e se ele apoia sua ida, mencionando influência de aventureiros de rank alto e ajuda à família; Hans diz não saber detalhes da guilda, recomenda perguntar nela, apoia a escolha e afirma que gostaria de vê-lo na casa sem exigir dinheiro; Marta pergunta se Dante pensa em partir",
+      "witnesses": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Dante perguntou a Hans sobre a guilda e recebeu apoio; Hans não sabe detalhes e Marta pergunta se o filho pensa em partir.",
+    "last_image": "Hans aguarda atrás do balcão e Marta segura a tigela olhando para Dante; Gerard e Pernida estão próximos."
+  },
+  "menu": {
+    "options": [
+      "— Quero conhecer a guilda, mãe. Ainda não decidi partir.",
+      "Contar a Hans e Marta o que pretende ao se tornar aventureiro.",
+      "Perguntar a Hans se sabe onde encontrar uma filial da guilda.",
+      "Pedir a Gerard e Pernida que acompanhem Dante à guilda.",
+      "Perguntar a Marta o que ela pensa da ideia de Dante se tornar aventureiro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta · 🕰️ Dia 1 da primavera de K450, noite\n\nHans termina de servir um freguês e recolhe a jarra. A mercenária junto à lareira parte um pedaço de pão sobre a tigela; na mesa comprida, um dos carroceiros reclama do resultado dos dados, enquanto o anão protege seus cobres com a mão.\n\nDante se dirige ao pai:\n\n— Pai, o que você sabe sobre a guilda e seus trabalhos? Você apoia que eu vá até lá? Um aventureiro de rank alto tem influência e pode ajudar a família.\n\n🔮 Oráculo (provável, 70%): Hans já ouviu viajantes falarem do funcionamento e dos trabalhos da Guilda de Aventureiros? d100 = 73 → **não, mas**.\n⚙️ Hans atende viajantes na estrada de Ars; neste assunto, porém, não tem relatos para contar. Há outro caminho: perguntar na própria guilda.\n\nHans deixa a jarra no balcão. O olhar passa por Gerard e Pernida antes de voltar ao filho.\n\n— Da guilda e dos serviços deles, não sei o bastante para lhe dar conselho, rapaz. Se quer saber o que pagam e como se entra, pergunte a quem trabalha lá.\n\nEle esfrega uma mancha de cerveja seca com o polegar.\n\n— Você sempre tem lugar nesta casa, Dante. Eu gostaria de ver você aqui com a gente. Mas, se quer ir à guilda, eu apoio. Não precisa fazer isso para pagar nossas contas.\n\nMarta para com uma tigela nas mãos. Ela olha para Hans e depois para o filho.\n\n— Você está pensando em partir? — pergunta, baixo.\n\nGerard permanece junto de Pernida, a caneca na mão. Hans espera atrás do balcão; Marta segura a tigela, sem tirar os olhos de Dante.\n\n1. — Quero conhecer a guilda, mãe. Ainda não decidi partir.\n2. Contar a Hans e Marta o que pretende ao se tornar aventureiro.\n3. Perguntar a Hans se sabe onde encontrar uma filial da guilda.\n4. Pedir a Gerard e Pernida que acompanhem Dante à guilda.\n5. Perguntar a Marta o que ela pensa da ideia de Dante se tornar aventureiro.\n6. Outra ação (descreva)",
+  "revision_after": 8,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1260,
+    "label": "K450 Primavera 1, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000013"
+    ],
+    "knowledge": [
+      "K0052",
+      "K0053",
+      "K0054",
+      "K0055",
+      "K0056"
+    ],
+    "facts": [
+      "F0002"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T20:40:45+00:00",
+  "seal": "06869ff2e7221787dfcbd8b8c3c9d5f789d5b64dbefeab24f0113d638989c1f1"
+}

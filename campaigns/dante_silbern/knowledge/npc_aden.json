@@ -20,6 +20,102 @@
         "day": 162000,
         "turn": "T000003"
       }
+    },
+    {
+      "belief": "Dante pergunta em pensamento a Aden se é a hora do Império da Luz triunfar; Aden responde que é a hora de começar, que o triunfo ainda não aconteceu e que quer ver o que o filho fará dele",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0026",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000005"
+      }
+    },
+    {
+      "belief": "Aden observa o filho buscar um começo com seus companheiros e o aconselha a ouvir as ofertas e escolher sua gente",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0051",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Aden alivia silenciosamente o cansaço cotidiano dos ombros de Dante durante o reencontro na guilda; graça passageira, sem bônus ou recurso guardado",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0087",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "Aden permanece ao lado de Dante durante os serviços e observa as escolhas do grupo; mantém seu papel de pai presente, sem interferir nas tarefas",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0103",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162003,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Aden toca o ombro de Dante e alivia a tensão cotidiana do trabalho com um calor passageiro, sem bônus ou recurso armazenado",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0175",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000025"
+      }
     }
   ]
 }

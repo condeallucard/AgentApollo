@@ -1,0 +1,413 @@
+{
+  "turn": "T000020",
+  "session": "S0001",
+  "base_revision": 19,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162003,
+    "minute": 1085
+  },
+  "player_input": "Gerard e Pernida são súditos; aceitar a escolta, pedir rota e partida e seguir para a escolta.",
+  "intent": {
+    "type": "quest.accept",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A aceitação e a ida à escolta são cumpridas; descanso completo sem alteração de recursos já cheios. Nenhum ataque ou incidente novo presumido.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Concorda com a escolta por lealdade a Dante e acompanha a carroça",
+      "uses_knowledge": [
+        "K0003",
+        "K0116"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "disposto para a estrada",
+        "intentions": [
+          "Proteger a carroça e acompanhar Dante"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Concorda em seguir Dante e observa o itinerário e os arreios",
+      "uses_knowledge": [
+        "K0004",
+        "K0117"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso com a viagem",
+        "intentions": [
+          "Acompanhar Dante na escolta e conhecer o caminho"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Confirma os termos, apresenta o itinerário e encaminha os três ao carroceiro na partida ao amanhecer",
+      "uses_knowledge": [
+        "K0115"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Confere a amarração dos mantimentos e inicia o percurso com a escolta",
+      "uses_knowledge": [],
+      "checked": true,
+      "agent_state": {
+        "mood": "concentrado no trabalho",
+        "intentions": [
+          "Entregar a primeira parte dos mantimentos no Vau"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_partida_escolta.json",
+      "value": {
+        "id": "loc_partida_escolta",
+        "canon_ref": null,
+        "name": "Estrada de Ars, saída da escolta",
+        "kind": "estrada",
+        "parent": "loc_baronia_walter",
+        "fauna_band": null,
+        "changes": [],
+        "state": "Trecho da estrada de Ars fora da capital; ponto de partida da carroça de mantimentos para as aldeias do Vau e do Brejo."
+      },
+      "reason": "ponto comum de saída do contrato"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_otto.json",
+      "value": {
+        "id": "npc_otto",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Otto",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 418,
+            "season": "outono",
+            "day": 2
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Homem adulto de barba castanha curta, mãos calejadas e casaco de lã cinzento",
+          "personality": "Cuidadoso com a carga e econômico nas palavras",
+          "voice": "Baixa e prática",
+          "background": "Carroceiro responsável pela carroça de mantimentos deste contrato",
+          "earth_background": null,
+          "wants": "Entregar os mantimentos e voltar com a carroça inteira",
+          "wound": "Nenhuma que diga em voz alta",
+          "unique": "Confere os nós puxando cada ponta duas vezes",
+          "topics": [
+            "estado dos arreios",
+            "conservação dos mantimentos",
+            "condições da estrada"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 10,
+            "VIT": 13,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_partida_escolta",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "carroceiro do contrato entra em cena trabalhando"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "status",
+      "value": "accepted",
+      "reason": "aceitação expressa do jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "accepted_by",
+      "value": "pc_dante",
+      "reason": "contrato aceito pelo grupo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "party",
+      "value": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "reason": "companhia aceita pelos NPCs"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "route",
+      "value": [
+        "Ars",
+        "aldeia do Vau",
+        "aldeia do Brejo"
+      ],
+      "reason": "itinerário apresentado pelo mestre da filial"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_escolta_mantimentos.json",
+      "path": "departure",
+      "value": {
+        "day": 162004,
+        "period": "amanhecer",
+        "location": "loc_partida_escolta"
+      },
+      "reason": "partida jogada neste turno"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_partida_escolta",
+      "reason": "ida à partida da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_partida_escolta",
+      "reason": "acompanha Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_partida_escolta",
+      "reason": "acompanha Dante"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Dante aceita a escolta e pede a rota e a partida; Gerard e Pernida concordam em acompanhá-lo. Albrecht explica a saída ao amanhecer, o carroceiro Otto, entrega e pernoite no Vau, segunda entrega no Brejo e retorno das confirmações à guilda",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "rest",
+      "summary": "Dante e seus companheiros passam a noite na taverna da família, descansam e seguem ao ponto de partida ao amanhecer",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 3
+    },
+    {
+      "type": "travel",
+      "summary": "Na saída de Ars, o grupo encontra Otto conferindo as cordas da carroça carregada de mantimentos; ele se apresenta enquanto termina o serviço e põe a carroça em marcha rumo ao Vau, com a escolta dos três",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_otto"
+      ],
+      "location": "loc_partida_escolta",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 745,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_partida_escolta",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_otto",
+      "npc_aden"
+    ],
+    "time_label": "começo da manhã do dia 5 da primavera de K450",
+    "situation": "Contrato de escolta aceito. Após o descanso, o trio encontra Otto e inicia a viagem de carroça rumo ao Vau; Brejo é a segunda entrega.",
+    "last_image": "Otto conduz a carroça para a estrada entre os campos; Gerard e Pernida acompanham Dante."
+  },
+  "menu": {
+    "options": [
+      "Acompanhar a carroça e observar a estrada até o Vau.",
+      "Combinar com Gerard e Pernida as posições e os sinais da escolta.",
+      "Perguntar a Otto como costuma ser esse trajeto.",
+      "Examinar a carroça e a amarração da carga enquanto acompanham a saída.",
+      "Seguir um pouco à frente para observar o caminho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Estrada de Ars · 🕰️ Dia 5 da primavera de K450, começo da manhã\n\nHelga aproxima o registro enquanto Albrecht mantém o contrato aberto. Dante confirma a aceitação e pede a rota e o horário.\n\n— Conte comigo — diz Gerard, sem hesitar.\n\nPernida acompanha o dedo do mestre sobre o percurso.\n\n— Eu também vou.\n\n— Partida ao amanhecer, na saída de Ars — explica Albrecht. — O carroceiro se chama Otto. Vocês seguem pela estrada da baronia até o Vau, onde fazem a primeira entrega e passam a noite. Depois vão ao Brejo, para descarregar o restante. A confirmação das entregas volta para este balcão. O pagamento continua sendo trezentos cobres pelo grupo, com comida e pouso por conta do contratante.\n\nA noite passa na taverna da família. Pela manhã, Dante, Gerard e Pernida retornam a Ars e encontram a carroça na saída da cidade.\n\nOtto já está ocupado com a carga. O casaco de lã cinzento prende entre o braço e a madeira enquanto ele puxa a corda sobre os volumes cobertos. A barba castanha curta acompanha o movimento do queixo quando ele conta os nós. Um cheiro seco de grão escapa da carga.\n\n— São os três da guilda? Otto. — Ele firma o último nó e aponta para a estrada. — É por aqui. O Vau primeiro.\n\nGerard para ao lado da carroça, olhando a carga e o espaço ao redor. Pernida acompanha o movimento dos arreios. Otto sobe à boleia, recolhe as rédeas e põe a carroça em movimento; as rodas rangem ao deixar o ponto de encontro.\n\nÀ frente, a estrada continua entre os campos da baronia. A escolta começa.\n\n⚙️ Contrato C aceito; recompensa de 300 cobres ainda a receber. Descanso completo, PV e mana cheios. Dinheiro atual: 7 cobres para cada um.\n\n1. Acompanhar a carroça e observar a estrada até o Vau.\n2. Combinar com Gerard e Pernida as posições e os sinais da escolta.\n3. Perguntar a Otto como costuma ser esse trajeto.\n4. Examinar a carroça e a amarração da carga enquanto acompanham a saída.\n5. Seguir um pouco à frente para observar o caminho.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162003,
+    "to_day": 162004,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Ver o filho bem (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_marta age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Manter a casa de pé (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 20,
+  "clock_after": {
+    "absolute_day": 162004,
+    "minute": 390,
+    "label": "K450 Primavera 5, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000031",
+      "E000032",
+      "E000033"
+    ],
+    "knowledge": [
+      "K0119",
+      "K0120",
+      "K0121",
+      "K0122",
+      "K0123",
+      "K0124",
+      "K0125",
+      "K0126",
+      "K0127",
+      "K0128",
+      "K0129",
+      "K0130"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T01:49:45+00:00",
+  "seal": "70b2dd713a3606c2d732c8e0b45c9904cd10579651f379125f184e4016ca0fe8"
+}

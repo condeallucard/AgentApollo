@@ -1,0 +1,301 @@
+{
+  "turn": "T000025",
+  "session": "S0001",
+  "base_revision": 24,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1080
+  },
+  "player_input": "Fim do skip autorizado no rank B: avaliação dos relatórios dos Quincy e preservação dos ganhos.",
+  "intent": {
+    "type": "social.guild",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Objetivo do skip atingido: promoções D para C e C para B em decisões separadas, após relatórios do rank atual. Dezoito contratos pagos sem compras; 990 cobres novos por integrante, total individual 1097. Fama local Quincy 4/55, vínculos mantidos e descanso cumprido. Sem treino declarado, troca de estação ou domínio governado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Avalia os relatórios recebidos, confirma o histórico C e aprova a promoção dos três para B, com interesse em mantê-los na filial",
+      "uses_knowledge": [
+        "K0104",
+        "K0109",
+        "K0115"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com a progressão do grupo",
+        "intentions": [
+          "Oferecer aos Quincy contratos B adequados ao histórico confirmado"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Oferece um pequeno conforto ao filho no fim da montagem e observa a promoção sem interferir na decisão da guilda",
+      "uses_knowledge": [
+        "K0103"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno diante do progresso do filho",
+        "intentions": [
+          "Observar as escolhas do filho no novo patamar de contratos"
+        ],
+        "trajectory": "Acompanha o crescimento profissional de Dante e oferece conforto de pai, sem escolher o caminho dele"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Combina com Marta a rotina da casa e mantém o lugar do filho no convívio, sem condicionar isso à renda; Marta testemunha e pode contar depois",
+      "uses_knowledge": [
+        "K0154",
+        "K0135"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado com o serviço",
+        "intentions": [
+          "Manter a taverna funcionando e acolher o filho ao retornar"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Concorda em dividir o atendimento e manter a convivência familiar quando Dante volta dos serviços; Hans pode falar com ele depois",
+      "uses_knowledge": [
+        "K0155",
+        "K0136"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "tranquila com a rotina da casa",
+        "intentions": [
+          "Cuidar do salão e preservar o tempo de convivência em casa"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "B",
+      "reason": "guilda:npc_albrecht_guilda; avaliação dos relatórios C concluídos e histórico da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.rank",
+      "value": "B",
+      "reason": "guilda:npc_albrecht_guilda; avaliação dos relatórios C concluídos e histórico da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.rank",
+      "value": "B",
+      "reason": "guilda:npc_albrecht_guilda; avaliação dos relatórios C concluídos e histórico da escolta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=placa_guilda_dante].name",
+      "value": "Placa de aventureiro, rank B",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=placa_guilda_gerard].name",
+      "value": "Placa de aventureiro, rank B",
+      "reason": "promoção"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=placa_guilda_pernida].name",
+      "value": "Placa de aventureiro, rank B",
+      "reason": "promoção"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Helga entrega a Albrecht os relatórios dos nove contratos D e nove contratos C concluídos pelos Quincy nos dias 7 e 8; ele confere os pagamentos e resultados",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Albrecht avalia os relatórios C e promove Dante, Gerard e Pernida do rank C para B, retendo o grupo na filial para contratos mais exigentes",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "importance": 5,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Aden toca o ombro de Dante e alivia a tensão cotidiana do trabalho com um calor passageiro, sem bônus ou recurso armazenado",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor passageiro que alivia a tensão cotidiana do trabalho, sem bônus mecânico"
+      },
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Na taverna, Hans e Marta combinam a divisão do atendimento e preservam o lugar de Dante à mesa quando ele retorna; a conversa fica entre os dois e pode ser contada ao filho ao voltar",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_helga_guilda",
+      "npc_albrecht_guilda",
+      "npc_aden"
+    ],
+    "situation": "Fim do skip no dia 8: Dante, Gerard e Pernida aprovados para B após avaliação dos relatórios C; cada um guarda 1097 cobres, nome Quincy com fama local inicial.",
+    "last_image": "Albrecht deixa as três placas B diante do grupo, enquanto Helga recolhe os contratos quitados."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Albrecht os contratos B de combate disponíveis.",
+      "Perguntar por exploração e trabalhos com materiais valiosos.",
+      "Voltar à taverna e contar a Hans e Marta sobre a promoção.",
+      "Conversar com Gerard e Pernida sobre o uso do dinheiro acumulado.",
+      "Pedir os detalhes das escoltas maiores antes de escolher outro trabalho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nOs dias seguintes correm entre o quadro de pedidos, as estradas próximas e o balcão de pagamento. Cada um assume três serviços por dia. A capacidade dos três torna leves as coletas e escoltas curtas; o tempo passa no deslocamento dos clientes e das cargas, sem prender o grupo a uma cena por tarefa.\n\nO nome Quincy acompanha os contratos. Dante cumprimenta os carregadores, agradece o auxílio e trata os clientes com respeito. Gerard mantém o acordo de trabalho e divisão; Pernida acompanha como o mesmo nome começa a ser usado por pessoas diferentes. Helga já separa os relatórios dos três ao reconhecer quem retorna ao balcão.\n\nOs primeiros nove serviços D rendem 270 cobres ao grupo. Helga confere os resultados e registra a promoção para C. No dia seguinte, outros nove contratos C rendem 2.700 cobres. Todo pagamento se divide igualmente, e o dinheiro fica guardado. As noites continuam na taverna da família, com descanso completo.\n\nNo oitavo dia da primavera, Albrecht se ocupa dos relatórios atrás do balcão. Helga deixa a última confirmação junto dos demais papéis; ele compara os registros e se aproxima com as placas.\n\nAo lado de Dante, Aden permanece de olhos fechados. Sua mão direita toca brevemente o ombro do filho; um calor brando alivia a tensão do trabalho. A manga esquerda continua vazia, e ele deixa o mestre da guilda falar.\n\n— Trabalho entregue, pagamento conferido, nenhuma pendência nestes pedidos — diz Albrecht. — Estou aprovando os três para o rank B.\n\nEle coloca as placas sobre o balcão.\n\n— A guilda precisa de gente que cumpra o contrato. E os clientes estão começando a pedir pelos Quincy. A partir de agora, podemos conversar sobre ameaças reais, exploração e escoltas maiores.\n\nGerard se inclina para olhar a nova placa. Pernida corre os olhos pelo registro do grupo. Helga recolhe os contratos quitados, deixando diante de Dante as três identificações novas.\n\n⚙️ **Dante, Gerard e Pernida: rank B.** Cada um tem **1.097 cobres**; total guardado pelo grupo: **3.291 cobres**. PV e mana completos. O nome Quincy ganha fama inicial em Ars: renome 4 e reputação 55, restritos ao circuito local de clientes e guilda. Vínculos mantidos, sem treino declarado ou compra de equipamento; a família segue com a taverna, e os relógios políticos continuam pelo calendário.\n\n1. Pedir a Albrecht os contratos B de combate disponíveis.\n2. Perguntar por exploração e trabalhos com materiais valiosos.\n3. Voltar à taverna e contar a Hans e Marta sobre a promoção.\n4. Conversar com Gerard e Pernida sobre o uso do dinheiro acumulado.\n5. Pedir os detalhes das escoltas maiores antes de escolher outro trabalho.\n6. Outra ação (descreva)",
+  "revision_after": 25,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1080,
+    "label": "K450 Primavera 8, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000043",
+      "E000044",
+      "E000045",
+      "E000046"
+    ],
+    "knowledge": [
+      "K0164",
+      "K0165",
+      "K0166",
+      "K0167",
+      "K0168",
+      "K0169",
+      "K0170",
+      "K0171",
+      "K0172",
+      "K0173",
+      "K0174",
+      "K0175",
+      "K0176",
+      "K0177"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T02:48:16+00:00",
+  "seal": "d34dd6004ac715b94ae002f28d5508a8b3014eeaaf5f117bd15b3ab59e7209bb"
+}

@@ -1,0 +1,24 @@
+{
+  "npc": "npc_helga_guilda",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Organizar os relatórios para a avaliação do mestre da filial"
+  ],
+  "mood": "confiante nos resultados dos Quincy",
+  "next_initiative": {
+    "day": 162009
+  },
+  "last_decision": {
+    "turn": "T000024",
+    "decision": "Confere e paga os relatórios; reconhece os resultados do grupo e prepara a avaliação de progressão pelos serviços concluídos",
+    "uses_knowledge": [
+      "K0142",
+      "K0118"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162007,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000025"
+}

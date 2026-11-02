@@ -1,0 +1,28 @@
+{
+  "id": "quest_rotina_e_0",
+  "title": "Entregas urbanas concluídas com confirmação de recebimento",
+  "type": "guild",
+  "rank": "E",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Entregas urbanas concluídas com confirmação de recebimento",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "deadline_day": null,
+  "reward": {
+    "copper": 3,
+    "other": []
+  },
+  "resolved_by": "sem_resistencia",
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Serviço não concluído"
+}

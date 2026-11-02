@@ -1,0 +1,28 @@
+{
+  "id": "quest_quincy_c_1_1",
+  "title": "Escolta curta de carga nos arredores de Ars",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_helga_guilda",
+  "status": "completed",
+  "accepted_by": "npc_gerard",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Escolta curta de carga nos arredores de Ars",
+      "done": true
+    }
+  ],
+  "progress": {
+    "segments": 1,
+    "filled": 1
+  },
+  "reward": {
+    "copper": 300,
+    "paid": true,
+    "other": []
+  },
+  "resolved_by": "sem_resistencia",
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Serviço não concluído"
+}

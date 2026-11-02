@@ -1,0 +1,23 @@
+{
+  "npc": "npc_otto",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Cuidar da carroça após o retorno"
+  ],
+  "mood": "satisfeito com o serviço",
+  "next_initiative": {
+    "day": 162008
+  },
+  "last_decision": {
+    "turn": "T000022",
+    "decision": "Confere as entregas, volta à filial e confirma o cumprimento do contrato; depois retoma o cuidado da carroça",
+    "uses_knowledge": [
+      "K0134"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162005,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000022"
+}

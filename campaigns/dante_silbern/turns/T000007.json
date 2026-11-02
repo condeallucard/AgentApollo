@@ -1,0 +1,219 @@
+{
+  "turn": "T000007",
+  "session": "S0001",
+  "base_revision": 6,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1260
+  },
+  "player_input": "Então é a Hoffnung. Perguntar como fazer a maior quantia de dinheiro para começarmos, só eu, Gerard e Pernida entendemos; perguntar se a Guilda não é a melhor forma de entrada. Apresentar Pernida e Gerard a Hans e Marta.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Dante apresenta os visitantes e pergunta reservadamente sobre dinheiro e guilda; os companheiros propõem investigar trabalhos e condições; Aden toma iniciativa ligada ao objetivo de observar as escolhas do filho.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Acolhe o nome Hoffnung para sua espada; sugere examinar trabalhos e recompensas da guilda, cujo pagamento não conhece",
+      "uses_knowledge": [
+        "K0003",
+        "K0038"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta quais trabalhos pagam mais e quem pode aceitá-los",
+      "uses_knowledge": [
+        "K0004",
+        "K0039"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Recebe os conhecidos do filho e pede cuidado com a mobília",
+      "uses_knowledge": [
+        "K0001",
+        "K0033"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Dá boas-vindas aos visitantes e oferece água se Pernida não gostar da cerveja",
+      "uses_knowledge": [
+        "K0002",
+        "K0034"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Ao ver o filho escolher com quem começar, o aconselha a ouvir ofertas e escolher sua gente",
+      "uses_knowledge": [
+        "K0019",
+        "K0026"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento ao começo do filho",
+        "intentions": [
+          "Observar as escolhas de Dante e seus companheiros"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=item_espada_gerard].name",
+      "value": "Hoffnung — espada larga comum deste mundo que o reishi de Gerard transforma",
+      "reason": "Dante reconhece o nome e Gerard o acolhe"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante chama a espada de Gerard de Hoffnung e apresenta formalmente Gerard e Pernida a Hans e Marta; os pais dão boas-vindas aos visitantes",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta de forma reservada a Gerard e Pernida como obter a maior quantia para começarem e se a guilda seria a melhor entrada; Gerard sugere examinar as recompensas e Pernida pergunta quem pode aceitar os trabalhos",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Aden observa o filho buscar um começo com seus companheiros e o aconselha a ouvir as ofertas e escolher sua gente",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Gerard e Pernida foram apresentados aos pais; conversam reservadamente com Dante sobre obter dinheiro e investigar a guilda.",
+    "last_image": "Gerard espera com a caneca; Pernida olha para o balcão, Marta recolhe tigelas e Hans atende outro freguês."
+  },
+  "menu": {
+    "options": [
+      "Perguntar a Hans o que ele sabe sobre a guilda e seus trabalhos.",
+      "Perguntar a Gerard e Pernida que tipo de trabalho preferem procurar.",
+      "Procurar a guilda com Gerard e Pernida.",
+      "Perguntar a Marta se conhece alguém que procure trabalhadores.",
+      "Conversar em particular com Gerard e Pernida sobre o que desejam construir juntos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta · 🕰️ Dia 1 da primavera de K450, noite\n\nOs dados rolam sobre a mesa comprida. A mercenária recebe outra tigela de Hans e volta para junto da lareira; o anão separa uma moeda de sua pilha, acompanhando a aposta dos carroceiros.\n\n— Então é a Hoffnung — diz Dante.\n\nGerard mantém a mão no punho da espada e abre um sorriso por trás da caneca.\n\n— Um bom nome para ela!\n\nDante apresenta os visitantes a seus pais:\n\n— Pai, mãe, estes são Gerard e Pernida. Gerard, Pernida: Hans e Marta.\n\n— Bem-vindos à nossa casa — diz Marta. Ela aponta para a caneca entre as mãos de Pernida. — Se não gostar, temos água também.\n\nHans apoia as mãos no balcão e olha para o cavaleiro.\n\n— Já que o rapaz conhece vocês, há lugar para os dois. Só não derrubem a mobília.\n\nCom Gerard e Pernida, Dante mantém a conversa sobre o que pretendem começar em termos que só os três compreendem:\n\n— Como podemos conseguir a maior quantia de dinheiro para começarmos? A guilda não seria a melhor forma de entrada?\n\nGerard baixa a caneca e responde em voz mais contida, embora ainda grave:\n\n— Se há recompensas por trabalho, posso lutar por elas. Mas não conheço os pagamentos dessa guilda. Vamos olhar o que oferecem antes de escolher.\n\nPernida observa a espuma que ficou na borda da caneca.\n\n— Se pagam por trabalhos, quais pagam mais? E quem decide quem pode aceitá-los?\n\nNo degrau da escada, Aden move a mão direita sobre o joelho. De olhos fechados, ele fala baixo, só para Dante:\n\n— Você procura um começo. — Uma pausa. — Ouça o que oferecem. — A cabeça inclina de leve. — E escolha sua gente.\n\nGerard espera com a caneca na mão. Pernida olha de Dante para o balcão; Marta volta a recolher as tigelas, e Hans serve outro freguês.\n\n1. Perguntar a Hans o que ele sabe sobre a guilda e seus trabalhos.\n2. Perguntar a Gerard e Pernida que tipo de trabalho preferem procurar.\n3. Procurar a guilda com Gerard e Pernida.\n4. Perguntar a Marta se conhece alguém que procure trabalhadores.\n5. Conversar em particular com Gerard e Pernida sobre o que desejam construir juntos.\n6. Outra ação (descreva)",
+  "revision_after": 7,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1260,
+    "label": "K450 Primavera 1, 21:00"
+  },
+  "assigned": {
+    "events": [
+      "E000010",
+      "E000011",
+      "E000012"
+    ],
+    "knowledge": [
+      "K0042",
+      "K0043",
+      "K0044",
+      "K0045",
+      "K0046",
+      "K0047",
+      "K0048",
+      "K0049",
+      "K0050",
+      "K0051"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-01T20:13:39+00:00",
+  "seal": "44cbd6f880b8a68c2a797b419401cf93fefcb228f41c5812b096ec9020621051"
+}

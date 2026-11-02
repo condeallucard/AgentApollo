@@ -7,6 +7,8 @@
 > turno (o resumo da conversa a perde; este arquivo volta a cada retomada).
 
 ## Decupagem típica
+- T000022: rotina muito abaixo da escala de Dante termina em montagem curta; descarregar, dormir e concluir escolta comum não viram menus sucessivos. Skip para no desfecho pedido ou numa consequência real com causa gravada; não cria complicação para compensar o poder do PC.
+- T000010: não usar oráculo para criar barreira em serviço comum ou substituir condução; seguir gm/oracle.md §1 e anchors. Um atendimento procurado deve avançar sem obstáculos arbitrários; incerteza exige fundamento real.
 - Todo turno abre com a linha do 🧭 cabeçalho: `📍 lugar · 🕰️ dia e período` (e `📅` quando houver agenda).
 - Terceira pessoa próxima de Dante, sempre no presente. Abre pelo mundo (o lugar, quem está nele fazendo
   a coisa dele), nunca pela ação do PC nem recapitulando o que o jogador escreveu.

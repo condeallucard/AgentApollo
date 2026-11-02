@@ -1,0 +1,78 @@
+{
+  "id": "npc_albrecht_guilda",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Albrecht",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 405,
+      "season": "verao",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Homem adulto de cabelo castanho curto com fios grisalhos",
+    "personality": "Metódico e interessado em manter bons aventureiros na filial",
+    "voice": "Baixa e direta, com perguntas precisas",
+    "background": "Mestre da filial da Guilda de Aventureiros de Ars",
+    "earth_background": null,
+    "wants": "Reter aventureiros confiáveis e encaminhar os contratos adequados a eles",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_guilda_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

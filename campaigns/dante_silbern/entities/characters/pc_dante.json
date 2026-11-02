@@ -14,7 +14,7 @@
     },
     "physically_adult": null,
     "origin": "reincarnated",
-    "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros (a íris se parte em duas, com um anel vermelho, quando o Vislumbre se firma); traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Camisa de linho clara de mangas arregaçadas, colete escuro, calça e botas de estrada de filho de taverneiro. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
+    "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros normalmente, mesmo com o Vislumbre aberto; íris partidas e anel vermelho manifestam-se ao liberar o Todo-Poderoso, não permanentemente; traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Camisa de linho clara de mangas arregaçadas, colete escuro, calça e botas de estrada de filho de taverneiro. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
     "personality": "Calmo, majestoso, paciente; generoso por princípio (governa dando, não tomando); frases de duplo sentido; não se apressa; protege o que é dele; livre para divergir do Yhwach do cânone em qualquer escolha",
     "voice": "Grave e baixa; frases curtas e solenes, de duplo sentido; nunca levanta a voz; trata a todos com cortesia de rei que não precisa provar nada",
     "background": "Filho de Hans e Marta, taverneiros na estrada de Ars, na Região do Rei de Asura; plebeu, sem casa nem título. Cresceu servindo mesa no salão dos pais. A alma do Yhwach lembra o teto, mas até a noite do reencontro só parte dela estava acordada",
@@ -23,15 +23,15 @@
     "wound": "Na Noite das Colunas tomou dos mestiços pelo Auswählen para vencer uma guerra; nunca mais toma de quem confia nele sem consentimento",
     "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está",
     "aliases": [
-      "Dan",
-      "Yhwach"
+      "Dan"
     ],
     "social_category": "comum",
     "fixed": [],
     "parents": [
       "npc_hans",
       "npc_marta"
-    ]
+    ],
+    "travel_style": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida também possuem viagem própria pelas sombras."
   },
   "stats": {
     "attributes": {
@@ -547,20 +547,35 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "placa_guilda_dante",
+        "name": "Placa de aventureiro, rank B",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      }
+    ],
     "equipped": {}
   },
   "money": {
-    "copper": 0
+    "copper": 1097
   },
-  "location": "loc_taverna_hans_marta",
+  "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": null,
-    "completed": {},
-    "consecutive": 0
+    "rank": "B",
+    "completed": {
+      "F": 2,
+      "E": 1,
+      "C": 4,
+      "D": 3
+    },
+    "consecutive": 10,
+    "alias": "Quincy",
+    "party_name": "Quincy"
   },
   "faction_ids": []
 }

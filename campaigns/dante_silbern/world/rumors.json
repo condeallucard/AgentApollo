@@ -1,3 +1,41 @@
 {
-  "rumors": []
+  "rumors": [
+    {
+      "id": "R0001",
+      "about_event": "E000042",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "statement": "Os Quincy trabalham rápido, cumprem os pedidos e tratam os carregadores e clientes com respeito",
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "started_day": 162007,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162008
+        },
+        {
+          "to": "loc_ars",
+          "day": 162008
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162037
+        },
+        {
+          "to": "loc_asura",
+          "day": 162097
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162372
+        }
+      ],
+      "delivered": [],
+      "as": "Quincy"
+    }
+  ]
 }
