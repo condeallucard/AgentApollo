@@ -1,4 +1,4 @@
-# Recado nº 13 (liberado pelo autor, 2026-11-02; v4 em revisão com o autor) — o tom adulto nas duas faces, onde o Mestre lê
+# Recado nº 13 (liberado pelo autor, 2026-11-02, v5) — o tom adulto nas duas faces, onde o Mestre lê
 
 > O autor (02/11), no chat do Designer: "tá faltando ponteiros pro Mestre sobre o contrato que deveria
 > estar em Agents, tom adulto é invariável e ele não leu, aparentemente não sabia. Agora ele já se
@@ -187,8 +187,25 @@ skip**, por quatro defeitos que se somam:
 - **d) O skip adia, não zera.** Ele adia o tema por `clean_world.skip_rearm` cenas (padrão 5). O
   segundo skip seguido do mesmo tema gera o aviso `THEME_SKIP_REPEAT`, com quem carrega o tema na
   cidade. Narrar o tema continua sendo a única coisa que zera o contador.
-- **Fica igual** o "entra pela vontade de quem o carrega, nunca por cena solta" (causa antes de
-  drama, BIBLIA §0). O pedido só garante que esse alguém exista.
+- **e) Como o tema entra sem forçar: o quadro de fundo, como num bom mangá** (autor, 02/11: "não
+  quero que fique forçado, mas tem que ter o tema… não preciso dar de cara, mas tem que ter visual
+  na história como um bom mangá"). O aviso oferece dois caminhos, nesta ordem:
+  1. **O quadro de fundo.** Uma frase visual no que o PC já vê, tirada de quem carrega o tema na
+     cidade, sem fala dirigida ao PC, sem gancho e sem opção no menu. Exemplos:
+     - o serviçal com o selo de obediência no pulso levando a água da guilda;
+     - o preço escrito a giz na tabuleta do leilão do porto;
+     - a viúva de luto que atravessa a praça.
+     É o painel de fundo do mangá: o leitor vê, e a cena segue. Isso zera o contador, porque o tema
+     está na prosa, e não abre arco.
+  2. **A vontade de quem o carrega**, quando a cena cruzar com ele (iniciativa, lance, decisão).
+     Aí o tema vira cena, pelo motivo dele.
+- **O que é forçado** e continua proibido: a cena solta que para tudo para mostrar o tema; o NPC
+  que aparece só para sofrer diante do PC; a opção de menu que empurra o PC para o tema; o sermão.
+  O quadro de fundo não pede nada ao PC; o jogador olha, se quiser.
+- O texto do aviso (b) passa a terminar assim: "…entra como quadro de fundo (uma frase do que se
+  vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta".
+- **Fica igual** o "nunca por cena solta" (causa antes de drama, BIBLIA §0). O pedido só garante
+  que quem carrega o tema exista, e dá o quadro de fundo como o jeito mais leve de ele aparecer.
 
 ### Medida do pedido
 
@@ -246,8 +263,9 @@ Uma linha nova no `universes/mushoku_tensei/rules/index.json`:
 Um turno no Candeeiro, numa cópia anterior ao T000054, com o contador da escravidão em 20:
 - o 🌑 traz a linha de Asura do cânone e pede o rosto em Ars;
 - o `theme_skip` do T000054, copiado palavra por palavra, é recusado (`THEME_SKIP_NO_CARRIER`);
-- o Mestre grava um carregador no lugar (um NPC ou fato do lugar), e o skip seguinte passa e adia
-  o tema 5 cenas;
+- o Mestre grava um carregador no lugar (um NPC ou fato do lugar) e põe um quadro de fundo dele
+  na prosa, uma frase sem gancho; o contador zera e a cena segue (mostrar o trecho no transcript);
+- noutra cópia, com o carregador gravado longe dali, o skip passa e adia o tema 5 cenas;
 - a Mira e a Lina sem `build` geram o `BUILD_MISSING`;
 - o recap mostra a linha 🔞 com os contadores e quem carrega cada tema na cidade, ou "ninguém
   gravado em Ars".
