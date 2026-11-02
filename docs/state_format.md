@@ -71,6 +71,9 @@ número livre de cada série. O agendado não tem contador: o `SCH` sai do maior
 id em `agent_state/world.json#scheduled` (o `schedule` que campanha antiga
 traz é morto). `config.session_long_turns` (padrão 50): passou disso em turnos
 de jogo na sessão aberta, o recap e o `turn new` lembram o `/salvar` e o `/sair`.
+`config.checkpoint_turns` (padrão 12; 0 desliga): passou disso em turnos de jogo aplicados depois do
+cursor da mesa (`campaigns/<c>/RETOMAR.md`, "Escrito em"), o `turn new` mostra o `⏳ checkpoint` (no 1º acima do teto e
+de 5 em 5): `/salvar` no próximo menu fora de luta, sem fechar a sessão, e chat novo sugerido no OOC.
 
 ## `scene.json` — memória imediata
 

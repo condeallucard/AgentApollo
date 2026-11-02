@@ -210,6 +210,29 @@ def session_long_line(c: Campaign, every: int = 0) -> str | None:
             f"é decisão dele")
 
 
+def checkpoint_line(c: Campaign, every: int = 5) -> str | None:
+    """Turnos de jogo aplicados depois do cursor da mesa, acima de config.checkpoint_turns (recado nº 11 do Designer,
+    dante T000046: 23 e 20 turnos por chat sem cursor nem commit; o ⏳ da sessão não vê, porque a sessão atravessa chats).
+    Teto 12 sem os meta (decisão do autor, 2026-11-02): dispara na dante no T000019 e no T000044, antes da reclamação.
+    Só no 1º turno acima do teto e a cada every depois; o /salvar regrava o cursor e zera a conta."""
+    limit = int((c.meta.get("config") or {}).get("checkpoint_turns", 12))
+    path = c.root / CURSOR
+    fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m) \
+        if path.exists() else {}
+    try:
+        since = datetime.strptime(fields.get("Escrito em", "").strip(), "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    except ValueError:  # sem cursor: conta desde o primeiro turno
+        since = None
+    n = sum(1 for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
+            and not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation."))
+            and (since is None or bool(t.get("applied_at"))  # aplicado à mão, sem hora: não se sabe se veio depois
+                 and datetime.fromisoformat(t["applied_at"]).replace(second=0, microsecond=0) > since))
+    if not limit or n <= limit or (n - limit - 1) % every:
+        return None
+    return (f"⏳ checkpoint: {n} turnos de jogo desde o último cursor da mesa (teto {limit}, config.checkpoint_turns): no "
+            f"próximo menu fora de luta, /salvar sem fechar a sessão e uma linha OOC sugerindo chat novo")
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe

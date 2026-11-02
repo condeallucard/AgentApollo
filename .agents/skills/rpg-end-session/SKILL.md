@@ -1,6 +1,6 @@
 ---
 name: rpg-end-session
-description: Salva e encerra a sessão do RPG (checkpoint, reflexões de NPC, resumo da sessão, cursor da campanha em campaigns/<c>/RETOMAR.md). Use em "/salvar", "/sair", "vou fechar", "vou dar /clear" ou quando o jogador encerrar o jogo.
+description: Salva e encerra a sessão do RPG (checkpoint, reflexões de NPC, resumo da sessão, cursor da campanha em campaigns/<c>/RETOMAR.md). Use em "/salvar", "/sair", "vou fechar", troca de chat, ⏳ checkpoint ou fim de jogo.
 ---
 
 # Salvar / encerrar sessão

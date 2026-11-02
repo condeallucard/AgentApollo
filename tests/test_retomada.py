@@ -164,6 +164,22 @@ class RecapTest(SandboxCase):
         self.play()
         self.assertIsNone(memory.session_long_line(self.reopen(), every=10))  # e só de 10 em 10 depois
 
+    def test_checkpoint_counts_play_turns_since_the_table_cursor(self):
+        """Recado nº 11 do Designer (dante T000046): 23 e 20 turnos por chat sem cursor nem commit, e o ⏳ da sessão
+        não via, porque a sessão atravessa chats. Conta turnos de jogo (sem meta.) depois do cursor da mesa."""
+        meta = json.loads((self.c.root / "campaign.json").read_text(encoding="utf-8"))
+        meta["config"]["checkpoint_turns"] = 2
+        (self.c.root / "campaign.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        self.reopen()
+        self.play()
+        self.play()
+        self.play(intent={"type": "meta.config"}, player_input="")
+        self.assertIsNone(memory.checkpoint_line(self.reopen()))  # 2 de jogo: no teto; o meta não conta
+        self.play()
+        self.assertIn("⏳ checkpoint: 3 turnos", memory.checkpoint_line(self.reopen()) or "")
+        memory.write_retomar("jogo", campaign=self.c.root.name, next_step="teste")  # o /salvar regrava o cursor
+        self.assertIsNone(memory.checkpoint_line(self.reopen()))
+
 
 class KnowsFilterTest(SandboxCase):
     def test_about_and_last_narrow_the_list(self):

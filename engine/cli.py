@@ -133,10 +133,10 @@ def cmd_turn_new(args) -> int:
         text += (f"\n🚪 {stayed} turnos de jogo seguidos em {(c.location(here) or {}).get('name') or here}: o menu traz uma saída "
                  f"(outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele; "
                  f"ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
-    from .memory import cited_lines, fixed_lines, npc_lines, place_lines, session_long_line
-    long = session_long_line(c, every=10)
-    if long:
-        text += f"\n{long}"
+    from .memory import checkpoint_line, cited_lines, fixed_lines, npc_lines, place_lines, session_long_line
+    for line in (session_long_line(c, every=10), checkpoint_line(c)):
+        if line:
+            text += f"\n{line}"
     fixed = fixed_lines(c)
     text += "".join(f"\n{line}" for line in fixed)
     npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)

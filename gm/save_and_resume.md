@@ -9,10 +9,9 @@ em andamento. Por isso:
   sessão (`retomar --mode jogo --campaign <c> --next "…"`) + commit git **de
   campanha**, separado de commits de desenvolvimento:
   `git add -A campaigns/<c> && git commit -m "campanha <c>: …"`.
-  Disco não é git: sem esse commit, o app mostra as mudanças como
-  pendentes. O `/sair` faz o mesmo commit depois do `session close`.
-- O GM **não oferece** salvar por iniciativa própria (quebra a imersão;
-  narutorpg 48).
+  O `/sair` faz o mesmo commit depois do `session close`.
+- O GM não para a cena para salvar (narutorpg 48). No `⏳ checkpoint`,
+  faz o `/salvar` no próximo menu fora de luta e sugere chat novo no OOC.
 
 ## Sessões
 
