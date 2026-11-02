@@ -84,8 +84,13 @@
    intacta); a sombra é dom autorizado e revogável; filho de Quincy nasce Quincy pelo sangue
    (`sangue:pc_dante`), e **todo Quincy é ligado ao Rei**: o Auswählen toma ou reparte (cap.
    607–608: revive o Schutzstaffel com o que toma dos Sternritter); mana fica 4000.
-   Enviado ao DEV (02/11). Falta: o DEV aplica (parte A) e manda o OOC à mesa
-   (parte B); aí tirar o [Design] do `dev/achados.md` (o que sobrar para o engine fica como [DEV]).
+   Parte A aplicada (leva 55, `2fb10dc`) e conferida: diff fiel, `test_heritage` 27 de 27. O
+   [Design] saiu do `dev/achados.md`, e o registro já está no topo do `achados_feitos.md`. A parte
+   B (o OOC) está com o autor, para colar no Codex; conferir na mesa depois.
+   Lacuna achada na conferência: o `blood` cobre "quem nasce de portador", mas o achado fala dos
+   **filhos do próprio Dante**, e o `descendants` (origins.json) diz que a Herança não passa aos
+   filhos e só deixa eco. Proposta (espera o OK do autor): uma frase no `blood` dizendo que o filho
+   do PC leva a linhagem como esse eco, com source `sangue:<PC>`, e nunca a Herança.
 1. **A campanha nova:** conferida em 01/11 e fiel ao rascunho (ficha com 30 efetivos, Imperial
    e Rei, mana 4000, as bênçãos e as Dádivas; o total destrancado no reencontro da taverna;
    Aden, Gerard, Pernida, Hans e Marta; Walter 4×5 dias, Konrad e Edmund 6×5; quatro fios,
