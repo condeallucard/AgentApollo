@@ -17,6 +17,7 @@
   5 passos e os valores do passo 1 estão em `origins.json#character_creation_steps.rule`, e o protocolo e a skill
   apontam para eles. "na Criação Express" saiu do `cosmologia.json` (passou no canon lint). O `CreationStepsTest`
   agora exige a ordem no `rule`; reprovava no JSON antigo.
+  Parte C (§G): o ponto de partida tinha saído do convite; voltou ao passo 1 do `rule` (saldo 0), e o teste o exige.
 
 - 2026-11-01 · dante_silbern T000008–T000010 (Codex) · **[Design] respondido pelo Designer, sem código.** O GM
   marcou `incerto` por falta de dado (distância da taverna a Ars, horário da guilda) e o NÃO barrou a ida à guilda;

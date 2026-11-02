@@ -422,7 +422,7 @@
       "11. Registro na guilda (opcional)",
       "12. Motivação e arrependimento"
     ],
-    "rule": "um passo por mensagem, com a proposta pronta, errando para cima (autor, 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, temas de content.md §2); 2 alma, poder e patrono; 3 berço e ficha; 4 elenco; 5 mundo e abertura",
+    "rule": "um passo por mensagem, proposta pronta que erra para cima (autor 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, partida, temas: content.md §2); 2 alma, poder e patrono; 3 berço e ficha; 4 elenco; 5 mundo e abertura",
     "flow": [
       "1. O jogador declara o conceito em 1 mensagem (livre)",
       "2. O GM pesquisa a obra-fonte se houver Herança ou patrono inspirado em figura existente",
