@@ -94,6 +94,13 @@
    ritmo (64 min em 7 turnos), não pede texto. A pergunta do Dev: é motor, não condução (5 de 5 com reação
    em cena, 1 de 5 lida depois); o Mestre decide 3 campos (dono, custo/estação, quem ganha e quem perde) e o
    `domain --season` faz o resto. Ao retomar: auditar o T08–T12 quando o Dev mandar o "pronto" de cada turno.
+   **j3, decisões do autor (leva 63, `76ad507`):** recado nº 12 aplicado (`68972f0`) e conferido (texto exato,
+   narration.md 14.788 B antes e depois); D6 → a persona aceita "várias quando forem passos de uma mesma
+   decisão" (programa §4, decisão 11); D4 → lembrete `🎭 Oposição sem rosto` a cada 10 turnos (o autor não
+   quis recusa); 2d4 → `roll --why` e `ROLL_RANGE_UNSOURCED` (sem linha no dice.md: o aviso basta); D5 aceito
+   pelo Dev. Ficam comigo: D2 (a leitura do salão como veredito, g1, fila) e D3 (sem texto). O motor de
+   instituição usa o desenho do laudo (`dev/session-handoff.md` §3, item 5). Ao retomar: auditar o T13 em
+   diante quando o Dev mandar.
 00000. **Recado nº 11** (`design/recado-dev-11.md`, 02/11, liberado pelo autor e enviado ao DEV): o [Design] da dante no T000046.
    Medido: 23 e 20 turnos por chat sem cursor; o `save_and_resume.md` proíbe oferecer salvar; o `⏳`
    de sessão (teto 50) nunca dispara porque a sessão atravessa chats. A venda: consenso no T000045, a
