@@ -177,6 +177,43 @@ class NarrationAuditTest(SandboxCase):
                             mentions=[PC, "npc_bruno", "npc_elsa"])
         self.assertFalse(checks["FIRST_LOOK"])
 
+    def test_first_appearance_brings_the_dressed_body(self):
+        """Recado nº 13 do Designer (2026-11-02): na dante, 3 de 6 NPCs adultos chegaram sem compleição; o content.md §2 pede o
+        físico completo na primeira aparição. profile.build é o corpo vestido (o profile.body é o nu): o NPC adulto criado em cena
+        sem ele gera BUILD_MISSING, e a auditoria confere que a prosa usa o que a ficha diz. Esboço, criança e criatura ficam fora."""
+        def first(cid, build=None, text=GOOD, **sheet):
+            npc = character(cid, name="Elsa", location="loc_vila", **sheet)
+            npc["profile"]["appearance"] = "ruiva sardenta de tranças longas, avental de ferreira"
+            if build:
+                npc["profile"]["build"] = build
+            res = self.play(intent={"type": "creation.npc"}, narrative=text, menu=MENU, mentions=[PC, "npc_bruno", cid],
+                            state_changes=[create("rules", f"entities/characters/{cid}.json", npc)])
+            look = {ch["code"]: ch["ok"] for ch in narration.audit(self.reopen(), [res["turn"]])["turns"][0]["checks"]}["FIRST_LOOK"]
+            return "BUILD_MISSING" in [w["code"] for w in res["warnings"]], look
+
+        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, enxuga as mãos no avental. A trilha")
+        build = "forte, ombros largos, cintura marcada sob o avental de couro"
+        self.assertEqual(first("npc_elsa", text=seen), (True, True))
+        self.assertEqual(first("npc_elsa2", build, text=seen), (False, False))  # a ficha tem o corpo e a prosa não o usa
+        body = seen.replace("enxuga", "ombros largos e cintura marcada, enxuga")
+        self.assertEqual(first("npc_elsa3", build, text=body), (False, True))
+        self.assertFalse(first("npc_menina", text=seen, birth=(445, "primavera", 1))[0])  # criança não é cobrada
+        # o esboço é cobrado no turno que tira o 'stub' (a primeira aparição dele)
+        stub = character("npc_otto", name="Otto", location="loc_vila")
+        stub["stub"] = True
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_otto.json", stub)])
+        res = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_bruno", "npc_otto"],
+                        state_changes=[op("rules", "set", "entities/characters/npc_otto.json", "stub", False)])
+        self.assertIn("BUILD_MISSING", [w["code"] for w in res["warnings"]])
+        # quem está em scene.present o validate cobra (no apply que o põe em cena, depois só no início e no fim da sessão), e
+        # isso pega o NPC criado fora de cena que aparece depois (o carregador de um tema gravado num turno meta)
+        hans = character("npc_hans", name="Hans", location="loc_vila")
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_hans.json", hans)])
+        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        self.assertIn("BUILD_MISSING", [w["code"] for w in enters["warnings"]])
+        again = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
+        self.assertNotIn("BUILD_MISSING", [w["code"] for w in again["warnings"]])  # aviso de pé não se repete a cada turno
+
 
     def test_dc_without_source_is_counted(self):
         """Achado klein_caelwyn T000146 (88334ff:dev/plano_cd_quem_resiste.md §4): a CD que não saiu de ficha nem de tabela é a

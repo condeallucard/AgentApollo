@@ -22,6 +22,7 @@ from .knowledge import own_items
 from .sm_rules import _ids, rewards_paid
 
 SETTLEMENT_KINDS = {"edificio", "distrito", "cidade", "vila", "porto", "fortaleza", "masmorra", "estrada", "passo"}
+CITY_KINDS = {"cidade", "vila", "porto", "fortaleza"}
 REGION_KINDS = {"regiao", "floresta", "lago", "montanha", "cordilheira", "ilha", "ermo"}
 REALM_KINDS = {"reino", "territorio"}
 CONTINENT_KINDS = {"continente", "mar"}
@@ -249,18 +250,22 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     return refs | ({pc} if bond_with_pc(c, npc) is not None else set())
 
 
-def theme_carriers(c: Campaign, pattern: str, near: str | None, cap: int = 3) -> list[str]:
-    """Quem carrega um tema no estado: local (nome e estado), NPC (perfil e o que quer) e facção (agenda), os do lugar do PC e
-    do pai dele primeiro, com o trecho que casou; sem ninguém, o registro do cânone (rules/narration.json#clean_world;
-    decisão do autor, 2026-10-22: o tema entra por quem o carrega, nunca por cena solta)."""
-    rx = re.compile(pattern, re.I)
-    region = set(c.location_chain(near)[:2])
+def scene_city(c: Campaign, near: str | None) -> str | None:
+    """O assentamento da cadeia do lugar (a taverna fica em Ars): é ali que o 🌑 e o recap procuram quem carrega um tema."""
+    return next((l for l in c.location_chain(near) if (c.location(l) or {}).get("kind") in CITY_KINDS), None)
+
+
+def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[bool, str]]:
+    """Quem carrega um tema no estado: local (nome e estado), NPC (perfil e o que quer), facção (agenda) e fato do lugar, com o
+    trecho que casou; (está na cidade da cena, rótulo), os da cidade primeiro."""
+    city = scene_city(c, near)
+    region = {city} if city else set(c.location_chain(near)[:2])
     found: list[tuple[bool, str]] = []
 
     def add(where: str | None, label: str, text: str) -> None:
         m = rx.search(text or "")
         if m:
-            found.append((not region & set(c.location_chain(where)), f"{label} «…{text[max(0, m.start() - 50):m.end() + 40]}…»"))
+            found.append((bool(region & set(c.location_chain(where))), f"{label} «…{text[max(0, m.start() - 50):m.end() + 40]}…»"))
 
     for rel in c.listdir("world/locations"):
         loc = c.load(rel)
@@ -273,10 +278,50 @@ def theme_carriers(c: Campaign, pattern: str, near: str | None, cap: int = 3) ->
             add(ch.get("location"), f"{(ch.get('profile') or {}).get('name') or cid} ({cid})", " · ".join(said))
     for fid, f in c.factions().items():
         add(f.get("base"), f"{f.get('name')} ({fid})", f.get("agenda") or "")
+    for f in c.load("world/facts.json", {"facts": []}).get("facts", []):  # o fato mora no lugar (ou com a pessoa) de que fala
+        where = [a if c.location(a) else (c.character(a) or {}).get("location") for a in f.get("about") or []]
+        add(next(filter(None, where), None), f"fato {f.get('id')}", f.get("statement") or "")
+    return sorted(found, key=lambda x: not x[0])
+
+
+def theme_canon(c: Campaign, rx: re.Pattern, near: str | None) -> tuple[str, str, bool] | None:
+    """O cânone do tema: (id, trecho, é da região). O resumo por região ("Asura: serviçal com dívida impagável.") dá a frase
+    do lugar mais perto na cadeia da cena; sem frase da região, o resumo inteiro. Recado nº 13 do Designer: o corte em 220
+    caracteres mostrava o Norte e Milis numa cena em Ars, e a linha de Asura ficava de fora."""
+    chain = c.location_chain(near)
+    names = [((c.location(l) or {}).get("name") or "").lower() for l in chain]
+    hits = [r for r in c.universe.canon().values() if rx.search(json.dumps(r, ensure_ascii=False))]
+    best: tuple[int, str, str] | None = None
+    for r in hits:
+        summary = r.get("summary") or r.get("name") or ""
+        if r.get("id") in chain:
+            rank, text = chain.index(r["id"]), summary
+        else:
+            heads = [(s, s.split(":", 1)[0].strip().lower()) for s in re.split(r"(?<=\.)\s+", summary) if ":" in s]
+            ranked = [(i, s) for s, h in heads for i, n in enumerate(names)
+                      if n and (rx.search(s) or rx.search(r.get("name") or ""))
+                      and (re.search(rf"\b{re.escape(h)}\b", n) or re.search(rf"\b{re.escape(n)}\b", h))]
+            if not ranked:
+                continue
+            rank, text = min(ranked)
+        if best is None or rank < best[0]:
+            best = (rank, r["id"], text)
+    if best:
+        return best[1], best[2], True
+    return (hits[0]["id"], hits[0].get("summary") or hits[0].get("name") or "", False) if hits else None
+
+
+def theme_carriers(c: Campaign, pattern: str, near: str | None, cap: int = 3) -> list[str]:
+    """Quem carrega um tema, para o 🌑: os do estado (theme_holders) e, sem ninguém, o cânone da região (rules/narration.json
+    #clean_world; decisão do autor, 2026-10-22: o tema entra por quem o carrega, nunca por cena solta)."""
+    rx = re.compile(pattern, re.I)
+    found = theme_holders(c, rx, near)
     if found:
-        return [label for _, label in sorted(found, key=lambda x: x[0])[:cap]]
-    canon = next((r for r in c.universe.canon().values() if rx.search(json.dumps(r, ensure_ascii=False))), None)
-    return [f"ninguém no estado; cânone {canon.get('id')} «{(canon.get('summary') or canon.get('name') or '')[:220]}»"] if canon \
+        return [label for _, label in found[:cap]]
+    canon, city = theme_canon(c, rx, near), (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena"
+    if canon and canon[2]:
+        return [f"ninguém no estado em {city}; pelo cânone da região ({canon[0]}), «{canon[1]}»"]
+    return [f"ninguém no estado; cânone {canon[0]} «{canon[1]}»"] if canon \
         else ["ninguém no estado nem no cânone: estabeleça quem, pela região"]
 
 

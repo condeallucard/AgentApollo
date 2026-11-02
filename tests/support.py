@@ -101,7 +101,9 @@ def setup_fields() -> dict:
     pc = character(PC, "pc", name="Ana", birth=(432, "primavera", 1), attrs={"INT": 14, "CON": 15, "CAR": 12, "FOR": 8},
                    hp=12, mana=(100, 100), disciplines={"agua": "intermediario"}, guild_rank="E", money=1000)
     bruno = character("npc_bruno", name="Bruno", attrs={"FOR": 14}, hp=14, guild_rank="D", disciplines={"fogo": "iniciante"})
-    carla = character("npc_carla", name="Carla", faction_ids=["fac_guarda"], sword_rank="intermediario", carried=[ARMS[0]])
+    bruno["profile"]["build"] = "atarracado, braços grossos, barriga firme sob o colete de couro"
+    carla =character("npc_carla", name="Carla", faction_ids=["fac_guarda"], sword_rank="intermediario", carried=[ARMS[0]])
+    carla["profile"]["build"] = "alta e seca, ombros de quem carrega lança, quadris estreitos sob o gibão"  # BUILD_MISSING
     davi = character("npc_davi", name="Davi", location="loc_ars")
     ops = [
         create("world", "world/locations/loc_vila.json",

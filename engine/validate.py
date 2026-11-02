@@ -54,6 +54,11 @@ def validate_campaign(c: Campaign) -> Report:
     except EngineError as exc:
         rep.error(exc.code, exc.message, "campaign.json")
         return rep
+    doses = (u.rules("narration").get("clean_world") or {}).get("doses") or []
+    for th, dose in ((((meta.get("config") or {}).get("content") or {}).get("themes")) or {}).items():
+        if doses and dose not in doses:  # o 'absent' tirava o tema do mundo: um dial no mundo (recado nº 13 do Designer)
+            rep.error("SCHEMA", f"config.content.themes.{th} = {dose!r} fora de {doses}: Mundo Pleno: o tema pesado não sai do "
+                                f"mundo; `background` o deixa na borda (policies/gm_conduct.md §8)", "campaign.json")
 
     _validate_clock(c, rep)
     chars = _validate_characters(c, rep)
@@ -797,6 +802,12 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
             rep.warn("NPC_NO_TOPICS", f"{who} está em cena com profile.unique e sem 2–3 profile.topics (assuntos que a pessoa "
                                       f"puxa sozinha: ofício, opinião, preocupação; policies/npc_conduct.md, 'Marca, não bordão')",
                      "scene.json")
+        if (ch.get("kind") == "npc" and ch.get("monster") is None and not ch.get("stub") and not prof.get("build")
+                and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]):  # criança, corpo não adulto e raça infantil ficam fora
+            # o corpo vestido chega com a pessoa (recado nº 13 do Designer: na dante, 3 de 6 NPCs adultos sem compleição)
+            rep.warn("BUILD_MISSING", f"{who} está em cena sem profile.build: a compleição e a proporção que se veem vestido, uma "
+                                      f"linha (\"forte, ombros largos, cintura marcada sob o cinto\"), e a prosa a usa "
+                                      f"(policies/content.md §2)", "scene.json")
         sword = (ch.get("abilities") or {}).get("sword")
         inv = ch.get("inventory") if isinstance(ch.get("inventory"), dict) else {}
         if (ch.get("kind") == "npc" and isinstance(sword, dict) and sword.get("rank")

@@ -126,6 +126,12 @@ class RulesCommandTest(unittest.TestCase):
         self.assertEqual(self.rules("zzzz", "wwww")["data"]["index"], [])
         self.assertGreaterEqual(len(self.rules()["data"]["index"]), 30)  # sem assunto: o índice inteiro
 
+    def test_adult_tone_is_found(self):
+        """Recado nº 13 do Designer: `engine rules "tom adulto"` devolvia os passos de criação, e a linha do índice apontava o
+        §1 do content.md (limites), não o §2 (o registro)."""
+        for words in ("tom adulto", "bordel", "escravidão"):  # em "escravidão", a lei de posse vem antes, com razão
+            self.assertIn("policies/content.md §2", [p for s in self.rules(*words.split())["data"]["index"] for p in s["see"]], words)
+
 
 class RefusalPointsToTheRuleTest(SandboxCase):
     with_campaign = False

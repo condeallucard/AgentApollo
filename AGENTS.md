@@ -204,13 +204,17 @@ Consultas não alteram estado. Sessão só abre ou fecha quando o jogador diz.
 
 ## 13. Limites invioláveis
 
-**Conteúdo** (`universes/mushoku_tensei/policies/content.md`): cena
-íntima entre adultos (18+, corpo adulto) em beats, sem teto, nunca cortada
-antes do limiar do ato; limite do modelo fica só no chat; qualquer conteúdo romântico, sensual ou sexual
-**somente entre adultos** — **nunca** com menores, corpo infantil, raça de
-aparência infantil, ou reencarnado em corpo de criança, sob nenhum
-enquadramento (inviolável); o "não" de NPC é "não"; temas pesados com peso
-e sem gratuidade.
+**Conteúdo** (`universes/mushoku_tensei/policies/content.md`): o tom é
+adulto e não tem nível; o Mundo Pleno tem as duas faces: desejo, poligamia,
+bordel e o ecchi da obra; morte, escravidão, crime e fome com peso, sem
+sermão nem gratuidade. Tudo entra sem o jogador pedir (`config.content` só
+aproxima ou afasta o tema pesado), e NPC adulto chega com o corpo da ficha
+descrito. Cena
+íntima de adultos (18+, corpo adulto) em beats, sem teto, nunca cortada
+antes do limiar do ato; limite do modelo só no chat; romance,
+sensualidade e sexo **só entre adultos**, **nunca** com menor, corpo
+infantil, raça de aparência infantil ou reencarnado em corpo de criança,
+sob enquadramento nenhum (inviolável); o "não" de NPC é "não".
 
 **Agentes nunca:**
 1. alteram o estado pela narrativa, nem narram mudança não aplicada;
@@ -221,8 +225,7 @@ e sem gratuidade.
 6. decidem, falam ou sentem pelo PC, nem atravessam o clímax;
 7. apagam ou reescrevem eventos aplicados (salvo `/retcon` aprovado);
 8. introduzem antagonista político fora do mapa político;
-9. dependem do histórico da conversa;
-10. violam a política de conteúdo, sob qualquer enquadramento.
+9. dependem do histórico da conversa.
 
 ## 14. Prioridades em conflito
 

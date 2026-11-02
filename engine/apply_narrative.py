@@ -236,6 +236,23 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
               f". Como: {(rules.get('unasked_offer') or {}).get('how', '')} (rules/origins.json#patron.unasked_offer)")
 
 
+def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
+    """NPC adulto que aparece pela primeira vez (criado no turno ou sem o 'stub') chega com o corpo vestido na ficha
+    (profile.build; policies/content.md §2). Quem fica em scene.present o validate já cobra (BUILD_MISSING, uma vez, como o
+    NPC_NO_TOPICS); aqui só quem passa pela prosa sem entrar na cena. Recado nº 13 do Designer."""
+    first = {o["file"].rsplit("/", 1)[-1][:-5] for o in turn.get("state_changes", []) or []
+             if str(o.get("file", "")).startswith("entities/characters/") and str(o.get("file", "")).endswith(".json")
+             and (o.get("op") == "create" or str(o.get("path", "")) == "stub")}
+    for who in sorted(first & in_scene - set(c.load("scene.json", {}).get("present") or [])):
+        ch = c.character(who) or {}
+        if ch.get("kind") != "npc" or ch.get("monster") is not None or ch.get("stub") or (ch.get("profile") or {}).get("build"):
+            continue
+        if R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:  # criança, corpo não adulto e raça de aparência infantil ficam fora
+            rep.warn("BUILD_MISSING", f"{who} aparece pela primeira vez sem profile.build: a compleição e a proporção que se veem "
+                                      f"vestido, uma linha (\"forte, ombros largos, cintura marcada sob o cinto\"), e a prosa a "
+                                      f"usa (policies/content.md §2)")
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     _check_skip_asked(c, turn, rep)
@@ -266,6 +283,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             else:
                 _patron_owes(c, turn, rep, m, state)
             c.stage(rel, state)
+    _check_build(c, turn, rep, set(turn.get("mentions", []) or []) | set(acted))
     from .narration import name_vocab, unregistered_names
 
     names = unregistered_names(turn.get("narrative") or "", name_vocab(c)) if turn.get("narrative") else []

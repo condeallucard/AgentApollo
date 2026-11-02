@@ -15,7 +15,8 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import anomaly_reaction_due, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, wants_review
+from .world import (anomaly_reaction_due, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
+                    theme_holders, wants_review)
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -233,6 +234,20 @@ def checkpoint_line(c: Campaign, every: int = 5) -> str | None:
             f"próximo menu fora de luta, /salvar sem fechar a sessão e uma linha OOC sugerindo chat novo")
 
 
+def content_tone(c: Campaign, ws: dict, near: str | None) -> dict:
+    """A linha 🔞 do recap: por tema do config, a dose, as cenas narradas sem ele e quem o carrega na cidade da cena. Recado
+    nº 13 do Designer: a regra positiva do tom morava só no content.md, que o Mestre não abria, e o buraco só aparecia no 🌑."""
+    cw = c.universe.rules("narration").get("clean_world") or {}
+    out = []
+    for th, dose in ((((c.meta.get("config") or {}).get("content") or {}).get("themes")) or {}).items():
+        spec = (cw.get("themes") or {}).get(th)
+        if spec:
+            held = [label.split(" «")[0] for here, label in theme_holders(c, re.compile(spec["pattern"], re.I), near) if here]
+            out.append({"label": spec["label"], "dose": dose, "scenes_without": int((ws.get("turns_since_theme") or {}).get(th, 0)),
+                        "carriers": held[:2]})
+    return {"city": (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena", "themes": out}
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe
@@ -301,6 +316,7 @@ def recap(c: Campaign) -> dict:
         "absent_bond_npcs": absent,
         "patron": patron,
         "config": cfg,
+        "content_tone": content_tone(c, ws, scene.get("location")),
         "narration_dna_filled": "## Trechos-exemplo reais\n(" not in dna and bool(dna.strip()),
         "narration_dna": dna.strip(),
         "anomaly_reaction": anomaly_reaction_due(c),
@@ -387,6 +403,11 @@ def recap_text(data: dict) -> str:
         lines.append(f"🎁 Recompensa devida (rules/rewards.json): {d['event']} — feito {d['rank']}, há {d['turns']} turnos — {d['summary']}")
     cfg = data.get("config") or {}
     lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))
+    tone = data.get("content_tone") or {"themes": []}
+    lines.append(" · ".join(["🔞 tom adulto, sem nível (policies/content.md §2)"] + [
+        f"{t['label']}={t['dose']} ({t['scenes_without']} cenas sem; "
+        + (f"em {tone['city']}: {', '.join(t['carriers'])}" if t["carriers"] else f"ninguém gravado em {tone['city']}") + ")"
+        for t in tone["themes"]]))
     if data.get("patron"):
         p = data["patron"]
         lines.append(f"🌌 Patrono: {p.get('name')} ({p.get('domain')}) · presença {p.get('presence')} · contrapartida {p.get('counterpart')} — é NPC do mundo vivo")

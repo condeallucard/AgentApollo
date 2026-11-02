@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, 42 turnos narrados · **recado nº 13 do Designer (v5, liberado pelo autor): o tom adulto nas
+  duas faces, onde o Mestre lê** · **leva 64**. AGENTS §13 com a regra positiva (o item 10 sai; teto 15.650); o `absent`
+  sai das doses (`clean_world.doses`, `SCHEMA` no validate); o 🌑 mostra a frase do cânone da região da cadeia (`theme_canon`:
+  "Asura: serviçal com dívida impagável", não o Norte e Milis cortados), procura quem carrega o tema também nos fatos, pede
+  o rosto na cidade e oferece o quadro de fundo; `THEME_SKIP_NO_CARRIER`; o skip adia `skip_rearm` (5), não zera;
+  `THEME_SKIP_REPEAT`; `profile.build` com `BUILD_MISSING` (validate para quem está em `scene.present`, como o
+  `NPC_NO_TOPICS`; apply para quem só passa pela prosa) e o `FIRST_LOOK` conferindo o build; linha 🔞 no recap; linha no
+  `rules/index.json`. **Achados da medição, além do recado:** o skip do T000054 foi num `world.tick` e o engine o ignorou
+  calado (o contador ficou em 20, não zerou): agora `THEME_SKIP_NO_SCENE`; e, sem ninguém no estado, o aviso volta a cada
+  `skip_rearm` cenas depois do limite (ignorá-lo não compra outras 20). Replay: a klein não muda (tem quem carregue os três
+  temas em Ars; 7 avisos de escravidão, como antes); "avisar a cada 5" para todos daria 21 na klein, descartado. Simulação
+  jogada numa cópia da dante: `dev/playtest/leva64/transcript.md`.
+
 - 2026-11-02 · piloto j3, laudo do Designer (`design/laudo-j3-T01-T07.md`) · **leva 63**, com as decisões do autor:
   - **D1 → recado nº 12** (`68972f0`): a etiqueta `[Antecedente]` abre a porta, nunca a invenção pronta (`narration.md` §4,
     saldo 0 byte).

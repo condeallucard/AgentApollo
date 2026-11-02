@@ -251,7 +251,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso
   `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
-  `INTIMATE_UNDEFINED` em cena íntima), `profile.body` (o corpo sob a roupa,
+  `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
+  NPC adulto: compleição e proporção, uma linha; aviso `BUILD_MISSING` na
+  primeira aparição), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
@@ -511,7 +513,8 @@ O lance `avanco` da iniciativa cita o objetivo ativo parado há mais tempo (o ú
 citou em `motive`; desempate: `priority`). Ordem do PC que o NPC aceita é objetivo,
 não intenção: a intenção é do momento e a próxima decisão a troca.
 `turns_since_theme` é do engine: por tema `present` do config, turnos de cena narrados sem ele; a cada
-`rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo").
+`rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo"); `theme_skips`
+conta os `theme_skip` seguidos de cada tema sem ele na prosa (o segundo avisa `THEME_SKIP_REPEAT`).
 `turns_since_offstage_event` é do engine: turnos de cena sem evento longe do PC; a cada
 `rules/social.json#npc_initiative.offstage_after_turns` o `apply` nomeia quem age fora de cena ("Mundo fora de cena").
 `static_decisions` é do engine: quantas decisões seguidas sem mudar humor, intenção, plano, objetivo ou trajetória
@@ -728,8 +731,9 @@ inteira num turno. Sem teto (`policies/content.md` §1.1): o ato roda em beats; 
 é escolha: `at_threshold: true` no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
 e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
 `ACT_CUT_TWICE`); com `skip_requested`, o pulo é do jogador e não é corte cedo.
-`theme_skip` (`{"<tema>": "<motivo>"}`): o tema `present` não cabe nesta cena; zera o contador do 🌑 Mundo limpo
-(`rules/narration.json#clean_world`).
+`theme_skip` (`{"<tema>": "<motivo>"}`): o tema `present` não cabe nesta cena; adia o 🌑 Mundo limpo
+`clean_world.skip_rearm` cenas (não zera) e só vale num turno de cena, com alguém no estado que carregue o tema
+(`THEME_SKIP_NO_SCENE`; `THEME_SKIP_NO_CARRIER` quando o cânone da região o tem; `rules/narration.json#clean_world`).
 `mentions` também registra a aparição de cada NPC com agent state
 (`last_appearance_turn`, rotação de elenco; do patrono, `last_blessing_turn`).
 `blessing_deferred` (motivo) adia uma vez a bênção devida do patrono de graça

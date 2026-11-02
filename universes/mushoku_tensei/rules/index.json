@@ -51,6 +51,7 @@
     {"when": "quem está em cena, elenco, raças do lugar, conhecer alguém, gente nova na taverna, retrato na primeira aparição, nome de NPC novo", "see": ["policies/narration.md §5", "rules/races.json#cast_rule", "policies/npc_conduct.md §1"]},
     {"when": "sessão zero, campanha nova, criar personagem, build, perguntas da criação, o que o GM decide sozinho", "see": [".agents/skills/rpg-start-campaign/SKILL.md", "gm/character_creation.md §2", "rules/origins.json#character_creation_steps"]},
     {"when": "limite do modelo que narra, o modelo recusa, mundo cruel, vilão, achatamento moral", "see": ["AGENTS.md §13", "policies/content.md §3"]},
+    {"when": "tom adulto, registro, noitada, taverna, bordel, poligamia, ecchi, descrever corpo, compleição, sanitizar, campanha limpa, lado pior, escravidão, fome, crime", "see": ["policies/content.md §2", "policies/content.md §3", "rules/narration.json#clean_world"]},
     {"when": "por que algo acontece ao PC, nêmesis, ameaça, drama, causa, PC parado, fio do mundo, mundo vivo", "see": ["policies/gm_conduct.md §3", "policies/gm_conduct.md §4"]}
   ]
 }

@@ -158,9 +158,13 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     for o in turn.get("state_changes", []) or []:
         v = o.get("value") if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") else None
         if isinstance(v, dict) and v.get("id") in (turn.get("mentions") or []) and not v.get("monster") and v.get("kind") == "npc":
+            words = {w.lower() for w in WORD.findall(text)}
             look = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("appearance") or "")}
-            seen = look & {w.lower() for w in WORD.findall(text)}
-            add("FIRST_LOOK", len(seen) >= 2, f"{v['id']} aparece sem descrição física (SM §6)")
+            # o corpo vestido da ficha também chega à prosa (profile.build; recado nº 13 do Designer)
+            build = {w.lower() for w in WORD.findall((v.get("profile") or {}).get("build") or "")}
+            add("FIRST_LOOK", len(look & words) >= 2 and (not build or len(build & words) >= 2),
+                f"{v['id']} aparece sem descrição física (SM §6)" if len(look & words) < 2
+                else f"{v['id']} aparece sem a compleição da ficha (profile.build)")
     pc = c.character(c.meta.get("player_character")) or {}
     inv = pc.get("inventory") or {}
     worn = set((inv.get("equipped") or {}).values())

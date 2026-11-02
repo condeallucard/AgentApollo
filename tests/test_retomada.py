@@ -133,6 +133,20 @@ class RecapTest(SandboxCase):
         text = memory.recap_text(memory.recap(self.reopen()))
         self.assertIn(f"MENU EM ABERTO do {res['turn']} · último turno aplicado {res['turn']}", text)
 
+    def test_recap_carries_the_adult_tone(self):
+        """Recado nº 13 do Designer: o Mestre da dante não abriu o content.md em 4 turnos de noitada; o ⚙️ CONFIG omitia o
+        config.content. A linha 🔞 leva o tom, as cenas sem cada tema e quem o carrega na cidade da cena."""
+        self.assertIn("🔞 tom adulto, sem nível (policies/content.md §2)", memory.recap_text(memory.recap(self.reopen())))
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present", "tragedy": "background"}}})
+        self.play(narrative="A vila acorda.")
+        text = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn("escravidão=present (1 cenas sem; ninguém gravado em Vila de Teste)", text)
+        self.assertIn("tragédia=background (0 cenas sem; ninguém gravado em Vila de Teste)", text)
+        self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "world/locations/loc_vila.json", "state",
+                                                                    "no moinho, dois homens servem por dívida impagável")])
+        self.assertIn("escravidão=present (1 cenas sem; em Vila de Teste: Vila de Teste (loc_vila))",
+                      memory.recap_text(memory.recap(self.reopen())))
+
     def test_option_copies_the_exact_menu_text(self):
         """O "Opção N" era digitado à mão (recado nº 3 do Designer)."""
         self.play(menu={"options": ["a", "Dizer: — Você é bonita.", "c", "d", "e"]})

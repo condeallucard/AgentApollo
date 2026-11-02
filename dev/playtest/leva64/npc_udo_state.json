@@ -1,0 +1,18 @@
+{
+  "npc": "npc_udo",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "pagar a dívida impagável do pai antes que o corretor o venda a uma casa nobre",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "intentions": [
+    "terminar a água da cozinha antes de Lina fechar"
+  ],
+  "mood": "cansado",
+  "next_initiative": null,
+  "last_decision": null,
+  "reflections": []
+}

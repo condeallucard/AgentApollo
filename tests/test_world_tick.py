@@ -341,11 +341,64 @@ class TickTest(SandboxCase):
         self.assertIn("dívida impagável", alarm(quiet[-1])[0])
         self.play(narrative="No moinho, o escravo por dívida carrega os sacos.")
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
-        # decisão do autor (2026-10-23): o GM diz por que o tema não cabe e o contador zera; sem motivo, não
+        # decisão do autor (2026-10-23): o GM diz por que o tema não cabe; sem motivo, não vale. Recado nº 13 do Designer
+        # (2026-11-02): o skip adia skip_rearm cenas, não zera (na dante, cada skip comprava 20 cenas)
         self.play(narrative="A vila dorme.")
         self.play(narrative="A vila dorme.", theme_skip={"slavery": " "})
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 2)
         self.play(narrative="A vila dorme.", theme_skip={"slavery": "a cena é no solar, longe do moinho e do mercado"})
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 3)
+
+    def test_theme_dose_is_present_or_background(self):
+        """Recado nº 13 do Designer, decisão do autor (2026-11-02): o 'absent' tirava o tema do mundo, um dial no mundo
+        (gm_conduct.md §8); 'background' o deixa na borda. Nenhuma mesa usava o 'absent'; um valor qualquer passava calado."""
+        for dose in ("present", "background"):
+            self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": dose}}})
+        self.assert_refused("SCHEMA", intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "absent"}}})
+
+    def test_clean_world_asks_for_a_face_and_refuses_the_skip_without_one(self):
+        """Recado nº 13 do Designer (2026-11-02), na dante: o 🌑 disparou 2 vezes e as 2 viraram theme_skip com motivo de cena
+        ("ninguém em cena"), porque o aviso dizia "quem a carrega: ninguém no estado" e mostrava o cânone cortado em 220
+        caracteres (o Norte e Milis, sem Asura). Agora: o trecho do cânone sai pela região da cadeia do lugar; sem ninguém no
+        estado, o aviso pede quem carrega o tema na cidade e o skip é recusado (THEME_SKIP_NO_CARRIER); com alguém gravado,
+        o skip adia skip_rearm cenas, e o segundo seguido avisa (THEME_SKIP_REPEAT). Narrar o tema é o que zera."""
+        import re as _re
+
+        from engine.world import theme_canon
+
+        cw = self.u.rules("narration")["clean_world"]
+        limit, rearm = int(cw["after_scenes"]), int(cw["skip_rearm"])
+        alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", [])  # noqa: E731
+                             if p.startswith("🌑 Mundo limpo: escravidão")]  # o fixture tem os três temas 'present'
+        rx = _re.compile(cw["themes"]["slavery"]["pattern"], _re.I)
+        rid, text, regional = theme_canon(self.reopen(), rx, "loc_vila")  # a vila fica em Roa, Fittoa, Asura
+        self.assertEqual((rid, regional), ("cult_escravidao", True))
+        self.assertIn("Asura:", text)
+        self.assertNotIn("Norte do Central", text)
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present"}}})
+        quiet = [self.play(narrative="A vila acorda.") for _ in range(limit)]
+        msg = alarm(quiet[-1])[0]
+        self.assertIn("ninguém no estado em Vila de Teste", msg)
+        self.assertIn("Asura:", msg)
+        self.assertIn("quadro de fundo", msg)
+        skip = {"slavery": "nenhuma pessoa em cena tem plano ou conhecimento estabelecido que traga o tema"}  # o do T000054
+        self.assert_refused("THEME_SKIP_NO_CARRIER", narrative="A vila dorme.", theme_skip=skip)
+        # o T000054 da dante era um world.tick: o skip fora de cena sumia calado; agora é recusado
+        self.assert_refused("THEME_SKIP_NO_SCENE", intent={"type": "meta.ledger"}, theme_skip=skip)
+        # sem ninguém no estado, ignorar o aviso não compra outras 20 cenas: ele volta a cada rearm
+        ignored = [self.play(narrative="A vila acorda.") for _ in range(rearm)]
+        self.assertEqual([bool(alarm(r)) for r in ignored], [False] * (rearm - 1) + [True])
+        # com quem o carrega gravado longe dali, o skip vale e adia; o segundo seguido avisa
+        self.play(intent={"type": "meta.ledger"}, facts=[{"statement": "Em Ars, a casa do barão compra serviçais por dívida "
+                                                                       "impagável", "about": ["loc_ars"], "domain": "world"}])
+        first = self.play(narrative="A vila dorme.", theme_skip=skip)
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], limit - rearm)
+        self.assertNotIn("THEME_SKIP_REPEAT", [w["code"] for w in first["warnings"]])
+        again = self.play(narrative="A vila dorme.", theme_skip=skip)
+        self.assertIn("THEME_SKIP_REPEAT", [w["code"] for w in again["warnings"]])
+        later = [self.play(narrative="A vila dorme.") for _ in range(rearm)]
+        self.assertEqual([bool(alarm(r)) for r in later], [False] * (rearm - 1) + [True])  # adiou rearm cenas, não mais 20
+        self.play(narrative="No mercado, o serviçal com o selo de obediência no pulso carrega a água.")
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
 
     DAVI = {"npc": "npc_davi", "goals": [], "plan": None, "intentions": ["achar o tesouro do carvalho"], "mood": None,

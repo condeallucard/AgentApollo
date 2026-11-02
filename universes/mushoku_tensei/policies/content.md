@@ -58,9 +58,9 @@ pesados (SM §1 e §31: "calibra-se a exposição com o jogador"):
 
 | Tema | Valores |
 |---|---|
-| `slavery` (escravidão) | `present` (em cena) · `background` (ao fundo) · `absent` |
-| `violence` (violência gráfica) | `present` · `background` · `absent` |
-| `tragedy` (perda, luto, morte de vínculos) | `present` · `background` · `absent` |
+| `slavery` (escravidão) | `present` (em cena) · `background` (ao fundo) |
+| `violence` (violência gráfica) | `present` · `background` |
+| `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
 
 **O registro de tom é ÚNICO e não tem nível** (SM §33, patch 7.7): o mais
 direto e adulto possível DENTRO dos limites fixos. O que a sessão zero
@@ -69,7 +69,8 @@ calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
 
 - **Narração direta:** personagens adultos descritos com precisão real
   (corpo, proporção, como a roupa assenta), no estilo da light novel; ficha
-  de NPC apresenta o físico completo na primeira aparição. "Ela é bonita"
+  de NPC apresenta o físico completo na primeira aparição (`profile.build`,
+  o corpo vestido; aviso `BUILD_MISSING`). "Ela é bonita"
   quando a cena pede descrição é evasão.
 - **Nudez de adulto com anatomia concreta** (decisão do autor, transposta
   do NARUTO RPG, `core/INVARIANTES.md` §3): quando a cena expõe o corpo,
