@@ -76,7 +76,12 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-0000. **Recado nº 10** (`design/recado-dev-10.md`, 02/11, liberado pelo autor e enviado ao DEV): o
+0000. **Recado nº 10** aplicado na leva 58 (`10bfde8`) e conferido: diff fiel, `RoundAndControlTest` 3 de 3,
+   simulação com ⚔️, 🎵, a aranha resistindo (9% por teste, +13 da tabela A) e as recusas na rodada pulada.
+   `CONTROL_VS_AC` virou `CONTROL_NO_SAVE` (gatilho estrutural; aceito). Os 2 [Design] da luta saíram
+   (`c3a4319`). Ao retomar: conferir na dante o OOC (`## Trilha` no DNA, `quincy_assinaturas.json` em
+   `gm/`) e a próxima luta real. Registro do recado:
+   (`design/recado-dev-10.md`, 02/11, liberado pelo autor e enviado ao DEV): o
    combate da aranha na dante (T039–T042). Medido: a aranha perdeu 3 de 3 vezes por um controle sem
    regra (Nervos rolados contra a CA, sem teste de saída), 2 rodadas viraram resumo (`menu: null`), e a
    brecha é a §1-A da narration.md, que mede o patamar pelo PC (Dante Imperial) e não por quem luta
