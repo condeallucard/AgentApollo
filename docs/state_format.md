@@ -170,7 +170,8 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 ```
 
 Locais canônicos não precisam de arquivo na campanha; `parent` liga a
-árvore (campanha → cânone). `fauna_band` nulo herda do pai
+árvore (campanha → cânone). `fauna_band` é `["D", "S"]` ou `{"min": "D", "max": "S"}` (o formato das regras);
+malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 (`rules/fauna.json#bands`).
 
 ---

@@ -84,6 +84,20 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual([e.get("location") for e in turn["events"]], ["loc_mata", "loc_vila"])
         self.assertEqual(turn["npc_decisions"][0]["perceived"], ["@0"])
 
+    def test_set_of_nested_id_list_takes_ids(self):
+        """Achado dante_silbern T000043: 'set events[3].witnesses npc_marta' gravou texto onde o evento tem lista e o lote
+        caiu com TypeError (can only concatenate str to list). Campo que já é lista recebe ids separados por vírgula; o
+        evento escrito à mão com texto ali recusa legível (SCHEMA), sem exceção."""
+        tid, rel = self.new()
+        turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --importance 3',
+                                  "set events[0].witnesses npc_bruno,npc_carla"])
+        self.assertEqual(self.c.load(rel)["events"][0]["witnesses"], ["npc_bruno", "npc_carla"])
+        turns.add_pieces(self.c, ["set events[0].witnesses npc_carla"])
+        self.assertEqual(self.c.load(rel)["events"][0]["witnesses"], ["npc_carla"])
+        turns.discard_turn(self.c, tid)
+        self.assert_refused("SCHEMA", events=[{"type": "social", "summary": "Ana fala com Bruno", "actors": ["pc_ana"],
+                                               "witnesses": "npc_bruno", "importance": 3}])
+
     def test_refused_batch_names_the_line_and_whose_knowledge_it_is(self):
         """NPC só usa o que sabe (AGENTS.md §13.4). Medido: 15 recusas NPC_UNKNOWN_KNOWLEDGE, o K era de outro ou
         ainda não existia (o id que o turno ia dar). A mensagem diz qual dos dois e a linha do pedaço."""

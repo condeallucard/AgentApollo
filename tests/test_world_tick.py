@@ -416,6 +416,21 @@ class TickTest(SandboxCase):
         self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "chama Ana", "uses_knowledge": [], "perceived": [],
                                   "initiative": True}])  # em cena: sem motivo citado passa
 
+    def test_co_actor_is_a_vector(self):
+        """Achado dante_silbern T000043: o coautor do evento fora de cena fica sabendo (o apply dá o conhecimento a atores e
+        testemunhas) e o NPC_NO_VECTOR não o contava; só a testemunha além do NPC contava."""
+        from unittest import mock
+
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json", self.DAVI)])
+        acts = {"npc": "npc_davi", "decision": "cava sob o carvalho com Carla", "uses_knowledge": [], "perceived": [],
+                "initiative": True, "motive": ["i1"]}
+        dig = {"type": "social", "summary": "Davi e Carla cavam sob o carvalho", "actors": ["npc_davi", "npc_carla"],
+               "location": "loc_ars", "witnesses": [], "importance": 3, "offscreen": True}
+        warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        with mock.patch("engine.apply_npc.initiative_move", return_value=("avanco", "avança")):
+            self.assertNotIn("NPC_NO_VECTOR", warns(self.play(events=[dig], npc_decisions=[acts])))
+            self.assertIn("NPC_NO_VECTOR", warns(self.play(events=[dict(dig, actors=["npc_davi"])], npc_decisions=[acts])))
+
     def test_initiative_taken_pushes_the_next_one(self):
         """Achado klein_caelwyn T000049–T000052: Aurel e Seraphine agiram com 'initiative': true e seguiram em 'Iniciativa
         vencida' até o GM gravar next_initiative à mão. Agir empurra a próxima pelo intervalo (social.json#npc_initiative)."""

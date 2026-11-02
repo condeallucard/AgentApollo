@@ -119,6 +119,14 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
             rep.error("ROLLS_UNSHOWN", f"rolagem sem a linha 🎲/🔮 com o total na narração: {', '.join(map(str, unseen))} (o 🔮 leva o "
                                        f"d100); ponha a linha no ponto da história com set narrative antes do apply")
 
+    for i, ev in enumerate(turn.get("events") or []):  # achado dante_silbern T000043: texto ali caía em TypeError
+        bad = [k for k in ("actors", "witnesses") if isinstance(ev, dict) and ev.get(k) is not None and not isinstance(ev[k], list)]
+        if bad:
+            rep.error("SCHEMA", f"evento {i}: {', '.join(bad)} é lista de ids ([\"npc_a\", \"npc_b\"]); no turn add, "
+                                f"set events[{i}].{bad[0]} npc_a,npc_b")
+    if any(e["code"] == "SCHEMA" and e["message"].startswith("evento ") for e in rep.errors):
+        raise _fail(rep)
+
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
     check_seasons(c, turn, rep)

@@ -69,6 +69,7 @@ def validate_campaign(c: Campaign) -> Report:
     _validate_agent_state(c, rep, chars)
     _validate_quests(c, rep, chars)
     _validate_threads(c, rep)
+    _validate_locations(c, rep)
     _validate_events(c, rep)
     _validate_scene(c, rep)
     _validate_engagement(c, rep)
@@ -739,9 +740,21 @@ def _validate_events(c: Campaign, rep: Report) -> None:
             _fauna_check(c, u, ev, rep, rel)
 
 
+def _validate_locations(c: Campaign, rep: Report) -> None:
+    for rel in c.listdir("world/locations"):
+        band = (c.load(rel, {}) or {}).get("fauna_band")
+        if band is not None and R.band_pair(c.universe, band) is None:
+            rep.error("FAUNA_BAND_FORMAT", f"fauna_band {json.dumps(band, ensure_ascii=False)} não é faixa: [\"D\", \"S\"] ou "
+                                           f"{{\"min\": \"D\", \"max\": \"S\"}}, ranks de rules/fauna.json#rank_order, o menor "
+                                           f"primeiro; null herda do pai", rel)
+
+
 def _fauna_check(c: Campaign, u, ev: dict, rep: Report, where: str) -> None:
     rank = ev.get("creature_rank")
     if ev.get("type") != "encounter" or not rank or not ev.get("location"):
+        return
+    if rank not in u.rules("fauna")["rank_order"]:
+        rep.error("SCHEMA", f"{ev.get('id')}: creature_rank {rank} fora de rules/fauna.json#rank_order", where)
         return
     local = {}
     for lid in c.location_chain(ev["location"]):

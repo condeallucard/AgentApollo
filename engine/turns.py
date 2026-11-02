@@ -19,7 +19,7 @@ from .apply import ENGINE_FIELDS, TURN_RECORD, ApplyResult, ValidationFailed, ap
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import EngineError, Report
-from .ops import OPS, apply_op
+from .ops import OPS, _step, apply_op, parse_path
 from .validate import hp_max, turn_seal
 from .world import contest_issue
 
@@ -566,6 +566,17 @@ def _menu(c: Campaign, turn: dict, a) -> tuple:
     return "menu", None, None
 
 
+def _at(turn: dict, field: str):
+    """O que o turno tem no caminho, ou None."""
+    node = turn
+    try:
+        for step in parse_path(field):
+            node = _step(node, step, False, field)
+    except EngineError:
+        return None
+    return node
+
+
 def _set(c: Campaign, turn: dict, a) -> tuple:
     head = re.split(r"[.\[]", a.field, maxsplit=1)[0]
     if head == "location":  # o turno não tem lugar: o campo ficava gravado sem mover ninguém
@@ -577,8 +588,8 @@ def _set(c: Campaign, turn: dict, a) -> tuple:
     if (a.value is None) == (a.src is None):
         raise EngineError("BAD_PIECE", "set <campo> <valor> (ou --from arquivo)")
     value = _value(a.value, a.src)
-    if isinstance(value, str) and a.field in LIST_FIELDS and not a.src:
-        value = _ids(value)
+    if isinstance(value, str) and not a.src and not a.append and (a.field in LIST_FIELDS or isinstance(_at(turn, a.field), list)):
+        value = _ids(value)  # campo que já é lista (events[3].witnesses) leva ids; achado dante_silbern T000043
     new, _, _ = apply_op(turn, {"op": "append" if a.append else "set", "path": a.field, "value": value})
     turn.clear()
     turn.update(new)

@@ -483,13 +483,22 @@ def fauna_band(u: Universe, location_chain: list[str], local_bands: dict[str, li
     """(min, max, de_onde) da primeira localização da cadeia com faixa declarada."""
     bands = u.rules("fauna")["bands"]
     for loc in location_chain:
-        if local_bands and local_bands.get(loc):
-            lo, hi = local_bands[loc]
-            return lo, hi, loc
+        pair = band_pair(u, (local_bands or {}).get(loc))
+        if pair:
+            return *pair, loc
         if loc in bands:
             b = bands[loc]
             return b.get("min"), b.get("max"), loc
     return None, None, None
+
+
+def band_pair(u: Universe, band) -> tuple[str, str] | None:
+    """(min, max) da fauna_band de um lugar, em lista ["D", "S"] ou no formato de rules/fauna.json#bands ({"min", "max"});
+    None se malformada (o validate recusa: FAUNA_BAND_FORMAT; achado dante_silbern T000039)."""
+    lo, hi = (band.get("min"), band.get("max")) if isinstance(band, dict) else \
+        tuple(band) if isinstance(band, (list, tuple)) and len(band) == 2 else (None, None)
+    order = u.rules("fauna")["rank_order"]
+    return (lo, hi) if lo in order and hi in order and order.index(lo) <= order.index(hi) else None
 
 
 def fauna_rank_index(u: Universe, rank: str) -> int:

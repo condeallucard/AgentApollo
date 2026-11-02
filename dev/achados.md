@@ -35,7 +35,3 @@
   tem número (os 4 eixos de `throne_axes` são só nomes), e a regra de sentimento só tem o teto da devoção:
   quanto uma decisão pública move a aprovação foi decidido de cabeça (+2/+2). Suspeitos:
   `rules/domain.json#throne_axes`, `#popular_sentiment`.
-
-- 2026-11-02 · `dante_silbern`, abertura T000039 · **[DEV] Faixa local em objeto passa validate e derruba o evento de encontro.** `loc_labirinto_oeste.fauna_band` estava como {min:D,max:S}; `fauna_band` em engine/rules.py espera lista e desempacota as chaves min,max; o encontro falha com ValueError 'max is not in list'. Resolvido o save pelo turno T000039, representando a mesma faixa como [D,S], sem mudar fauna. Recomendação: validar formato de fauna_band no validate (casos lista válida e objeto rejeitado com erro legível), antes de calcular encontro; não deixar ValueError escapar. Não alterado engine durante o jogo.
-
-- 2026-11-02 · `dante_silbern`, T000043 · **[DEV] Montador devolve TypeError ao set de testemunhas aninhadas.** `set events[3].witnesses npc_marta` tentou corrigir o vetor de evento fora de cena, mas o lote foi recusado com `can only concatenate str (not list) to str`, sem indicar formato esperado. Turno original aplicado sem esse lote; ambos os atores adquiriram conhecimento do evento, embora NPC_NO_VECTOR não conte o coator como vetor. Recomendação: aceitar lista de ids em witnesses aninhado ou recusar com erro de tipo legível; considerar coatores testemunhas para vetor quando são personagens diferentes e adquirem o evento. Sem alteração do engine em jogo.

@@ -172,6 +172,20 @@ class PoliticsAndFaunaTest(SandboxCase):
         self.play(events=[dict(wolf, creature_rank="C", location="loc_mata")])  # faixa local E–C
         self.assert_refused("FAUNA_BAND", events=[dict(wolf, creature_rank="B", location="loc_mata")])
 
+    def test_local_fauna_band_in_the_rules_shape_and_malformed(self):
+        """Achado dante_silbern T000039: fauna_band {"min": "D", "max": "S"} (o formato de rules/fauna.json#bands) passou
+        no validate e derrubou o encontro com ValueError ('max' is not in list). Os dois formatos valem; faixa malformada
+        recusa com o formato esperado, sem exceção."""
+        loc = {"id": "loc_covil", "name": "Covil do Teste", "kind": "ermo", "parent": "loc_fittoa"}
+        self.play(intent={"type": "creation.world"},
+                  state_changes=[create("world", "world/locations/loc_covil.json", dict(loc, fauna_band={"min": "D", "max": "S"}))])
+        spider = {"type": "encounter", "summary": "A aranha desce da teia", "actors": [PC], "location": "loc_covil",
+                  "creature_rank": "A", "importance": 4}
+        self.play(events=[spider])
+        for bad in ({"min": "D", "max": "Z"}, ["S", "D"], ["D"]):
+            self.assert_refused("FAUNA_BAND_FORMAT", state_changes=[op("world", "set", "world/locations/loc_covil.json",
+                                                                       "fauna_band", bad)], events=[spider])
+
 
 def power(pid: str, scale: str, **extra) -> dict:
     """Poder do mapa político com a ficha inteira (rosto, ferida, relógio com o 'se ninguém impedir')."""

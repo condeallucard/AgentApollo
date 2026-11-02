@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, T000039 · **[DEV] Faixa local em objeto passa no validate e derruba o encontro** · **leva 59**.
+  A causa: `R.fauna_band` desempacotava a faixa do lugar como lista, e `{"min": "D", "max": "S"}` (o formato do próprio
+  `rules/fauna.json#bands`) virava os ranks "min" e "max" (`ValueError` no `_fauna_check` do apply). Agora os dois
+  formatos valem (`R.band_pair`), e faixa malformada (rank fora de `rank_order`, invertida, um só) recusa no validate
+  com o formato esperado (`FAUNA_BAND_FORMAT`); `creature_rank` fora da ordem também recusa legível (`SCHEMA`). Teste
+  `test_local_fauna_band_in_the_rules_shape_and_malformed`; replay `dev/playtest/leva59/transcript.md`.
+- 2026-11-02 · `dante_silbern`, T000043 · **[DEV] Montador devolve TypeError ao set de testemunhas aninhadas** · **leva 59**.
+  `set events[3].witnesses npc_marta` gravava texto onde o evento tem lista. Agora todo campo que já é lista no turno
+  recebe ids por vírgula (`turns._at`), e o evento escrito à mão com `actors`/`witnesses` fora de lista recusa no começo
+  do apply (`SCHEMA`), sem exceção. Junto, o coautor do evento fora de cena conta como vetor no `NPC_NO_VECTOR` (ele fica
+  sabendo, como a testemunha): medido, 7 de 143 iniciativas das duas mesas ganham vetor, todas com outro NPC presente.
+  Testes `test_set_of_nested_id_list_takes_ids` e `test_co_actor_is_a_vector`.
 - 2026-11-02 · `dante_silbern`, T000040–T000042 · **[Design] Combate encadeado sem pausa; vez da aranha omitida**
   (os dois [Design] da mesa) → recado nº 10 do Designer (`design/recado-dev-10.md`, liberado pelo autor) · **leva 58**
   (`10bfde8`). Medido: a aranha perdeu 3 de 3 vezes por um controle sem regra (Nervos contra a CA 19, sem teste de
