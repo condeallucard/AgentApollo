@@ -1,7 +1,7 @@
 # Recado nº 6 ao DEV: o que o Mestre sabe só no Claude, e os ponteiros de narração
 
-> Rascunho do Designer (2026-11-01). Não enviado: espera o OK do autor e as decisões marcadas
-> **[autor]**. O texto pronto por troca (atual/novo, saldo ≤ 0) sai depois das decisões.
+> Rascunho do Designer (2026-11-01). Não enviado: as decisões do autor (A5, A6) saíram em 01/11; espera o texto
+> pronto e o OK do autor para enviar. O texto pronto por troca (atual/novo, saldo ≤ 0) sai depois das decisões.
 
 ## Por quê
 
@@ -18,8 +18,8 @@ nas policies, em `gm/`, nas skills, nas `rules/` e nos DNAs das mesas.
 | A2 | **O limite do modelo se diz no chat**, na hora, e nunca vira texto de arquivo (cursor, DNA, resumo, memória) (2026-10-06) | em lugar nenhum | `content.md`, uma linha. Mais urgente com dois modelos na mesma pasta |
 | A3 | **Causa antes de drama:** nada acontece para entreter o PC; nêmesis só com motivo gravado e decisão do NPC (2026-10-27) | `design/BIBLIA.md` §0 (o Mestre não lê) e o erro 29 (só combate) | `gm_conduct.md` §3, uma linha |
 | A4 | **Encontro de verdade:** gente fazendo as próprias coisas, não uma fila de apresentação (klein T000177) | `narration.md` só tem o elenco por raça | `narration.md`, junto do "Elenco real" |
-| A5 | **Nomes curtos e simples**, no estilo MT ou medieval (Paul, Hans, Walter) (klein T000160) | só no DNA da klein | **[autor]** vale para toda mesa? Se valer, `narration.md` |
-| A6 | **Sessão zero: toda escolha nova vira pergunta, com a recomendação** (2026-11-01) | a skill `rpg-start-campaign` diz o contrário: "no máximo 3–4 perguntas; o resto você decide" | **[autor]** vale para toda sessão zero ou só para a desta campanha? |
+| A5 | **Nomes curtos e simples**, no estilo MT ou medieval (Paul, Hans, Walter) (klein T000160) | só no DNA da klein | `narration.md` (autor, 01/11: toda mesa) |
+| A6 | **Sessão zero: toda escolha nova vira pergunta, com a recomendação** (2026-11-01) | a skill `rpg-start-campaign` diz o contrário: "no máximo 3–4 perguntas; o resto você decide" | a skill e `gm/character_creation.md` (autor, 01/11: toda sessão zero; a proposta completa segue pronta) |
 
 Ficou de fora: a leitura completa dos Seis Olhos, a faixa e os óculos e o Klein lutando sem
 arma. São da klein e já estão nos arquivos dela. A leitura completa já vale para o patrono
@@ -60,6 +60,6 @@ da leva 48: as 6 perguntas que hoje erram passam a cair no 📇 certo.
 
 ## Ordem
 
-1. O autor decide A5 e A6.
+1. ~~O autor decide A5 e A6~~ (feito em 01/11: as duas valem para toda mesa).
 2. O Designer escreve o texto pronto de A1–A6 por troca e as linhas do índice.
 3. O DEV aplica numa leva só, avisando o Mestre (Codex) pelo OOC.

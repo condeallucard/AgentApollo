@@ -84,8 +84,8 @@
    para lê-las para medir.
 2. **Recado nº 6** (rascunho, `design/recado-dev-6.md`): o que o Mestre sabe só na memória
    do Claude (6 lacunas) e os ponteiros de narração no `rules/index.json` (6 de 8 perguntas de
-   forma erram). Espera o autor decidir A5 (nomes em toda mesa?) e A6 (sessão zero pergunta
-   tudo?); depois, o texto pronto por troca.
+   forma erram). O autor decidiu A5 e A6 (01/11: toda mesa). Próximo: o texto pronto por troca
+   (saldo ≤ 0) e as linhas do índice, mostrados ao autor antes de enviar.
 3. `dev/achados.md` tem [Design] novo? Medir e responder (`README.md`, "[Design] respondido").
 4. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):
