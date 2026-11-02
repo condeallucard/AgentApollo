@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, antes de T000035 · **[Design] Fichas incompletas de Hoffnung e Pernida antes do
+  combate** → recado nº 8 do Designer (`design/recado-dev-8.md`, aprovado pelo autor) · **leva 56**. A sessão zero
+  já mandava seguir o poder do cânone; a ficha guardou um resumo que perdeu metade dele. Regra agnóstica nova em
+  `origins.json#existing_character_paths.canon_in_sheet`: o poder vindo de outra obra guarda a remissão em
+  `abilities.traits[].canon` (como `heritage[].canon`; o `source` do traço continua sendo a procedência no mundo),
+  e o GM completa em jogo o que a obra mostra, com três travas. Poder que a obra não mostra, limite novo ou rank
+  continuam sendo regra de mesa ou marco. A regra tem ponteiro no `rules/index.json`. Teste
+  `test_lookup.test_sheet_that_summarized_the_work_finds_the_canon_rule` (reprovava sem a regra). O OOC ao Codex
+  leva a transposição dos 4 traços e a correção da imortalidade do Gerard ("imortal para todos, menos para o Rei").
+  O outro [Design] do Codex (T000031–32) foi para o fim dos abertos, como manda o contrato do arquivo.
+
 - 2026-11-02 · Dev, fechamento da leva 55 · **[DEV] `test_dice_integrity.py` instável na suíte paralela.** Reproduzido
   com 12 processos do arquivo ao mesmo tempo: na primeira rodada, as 12 execuções caíram em `TimeoutExpired`. O
   `sh` do Git no Windows, frio e sob carga, passou dos 20 s no primeiro `tools/roll`. As rodadas 2 e 3 passaram.

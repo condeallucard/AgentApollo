@@ -75,6 +75,13 @@ class PointerTest(unittest.TestCase):
             top = lookup.search(words, "mushoku_tensei")["index"]
             self.assertIn(want, top[0]["see"] if top else [], words)
 
+    def test_sheet_that_summarized_the_work_finds_the_canon_rule(self):
+        """Recado nº 8 do Designer: o Mestre achou na obra o que a ficha do Gerard tinha perdido e não sabia se podia
+        completar (origins.json#existing_character_paths.canon_in_sheet)."""
+        for words in ("completar a ficha pelo cânone", "ficha que resumiu o poder da obra"):
+            top = lookup.search(words, "mushoku_tensei")["index"]
+            self.assertIn("rules/origins.json#existing_character_paths.canon_in_sheet", top[0]["see"] if top else [], words)
+
 
 class RulesCommandTest(unittest.TestCase):
     def rules(self, *args):

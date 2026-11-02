@@ -534,6 +534,12 @@
       },
       "default_kind": "alma",
       "rule": "as falas do PC e as opções do menu saem nessa voz (personalidade, jeito de falar, bordões, relação com o poder), sem etiqueta; a voz guia como o PC diz e faz o que o jogador escolhe, nunca o faz agir sozinho; [Antecedente: <nome>] marca só a fala que só ele diria, dentro do teto de etiquetas; ninguém do mundo reconhece o personagem nem a obra"
+    },
+    "canon_in_sheet": {
+      "source": "rpg_adaptation, decisão do autor 2026-11-02 (recado nº 8 do Designer: a ficha guardou um resumo que perdeu metade do poder da obra)",
+      "field": "abilities.traits[].canon = \"<obra, capítulo ou página>\", como abilities.heritage[].canon; o source do traço continua sendo a procedência no mundo (dom:, sangue:, tutor:)",
+      "rule": "poder de personagem vindo de outra obra, PC ou NPC, guarda em canon a remissão à obra. O que a ficha resumiu e a obra mostra, o GM completa em jogo, por turno e sem pergunta, com três travas: só o que a obra mostra, com o capítulo em canon; nada do que a sessão zero decidiu muda (raça, rank, catalisador, adaptação); o limite também vem da obra, nunca da prudência do GM",
+      "not": "poder que a obra não mostra, limite novo ou mudança de rank não se completam: são regra de mesa com o jogador ou marco (gm/oracle.md §1)"
     }
   }
 }
