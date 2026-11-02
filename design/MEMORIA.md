@@ -81,7 +81,7 @@
    regra (Nervos rolados contra a CA, sem teste de saída), 2 rodadas viraram resumo (`menu: null`), e a
    brecha é a §1-A da narration.md, que mede o patamar pelo PC (Dante Imperial) e não por quem luta
    (Gerard e Pernida, Rei). Dante fora da luta é legítimo (autor). Pede: `conditions.controlado` (saída
-   por VIT ou CAR, a Constituição e a Sabedoria do D&D; o CON daqui é Controle), `round_narration` com
+   por VIT ou CON, a Constituição e a Sabedoria do D&D, correção do autor), `round_narration` com
    ⚔️ e 🎵, `narration.json#soundtrack`, 4 trocas com saldo negativo, `ROUND_WITHOUT_MENU`,
    `TURN_SKIPPED` e o aviso `CONTROL_VS_AC` (medir antes). OOC: `## Trilha` no DNA da dante pela
    pesquisa Quincy da tag (`quincy_visual.md`, `quincy_assinaturas.json`). Ao retomar: conferir o diff

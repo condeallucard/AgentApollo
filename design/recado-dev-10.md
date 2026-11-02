@@ -38,9 +38,10 @@ turno do alvo ([bg3.wiki](https://bg3.wiki/wiki/Hold_Person)). Dominate Person: 
 o alvo toma dano ([bg3.wiki](https://bg3.wiki/wiki/Dominate_Person)). Reação é um recurso por rodada,
 gasto na vez do outro ([bg3.wiki](https://bg3.wiki/wiki/Reactions), [Riposte](https://bg3.wiki/wiki/Riposte)).
 
-**Atenção na tradução do D&D:** aqui `CON` é **Controle** (mana fina, percepção), não Constituição.
-A Constituição do D&D é a **VIT** (`attributes.json`: "PV, resistência"); a Sabedoria (vontade) é a
-**CAR** (`checks.json#check.attribute_aliases`: `VONT → CAR`).
+**Tradução do D&D (corrigida pelo autor, 2026-11-02: "Con aqui seria Sabedoria"):** a **Sabedoria** do
+D&D é a **CON** daqui (Controle: percepção, a mente que se segura; a Intuição já resiste com CON em
+`checks.json#forms.social_vs_sheet`), e a **Constituição** do D&D é a **VIT** ("PV, resistência"). O
+alias `VONT → CAR` segue só no social; teste de resistência a controle não usa CAR.
 
 ## O que mudar
 
@@ -49,7 +50,7 @@ A Constituição do D&D é a **VIT** (`attributes.json`: "PV, resistência"); a 
 ```json
 "controlado": {
   "source": "rpg_adaptation (D&D 5e/BG3: Hold Person no fim do turno, Dominate a cada dano; decisão do autor 2026-11-02, achado dante_silbern T000040–T000042)",
-  "enter": "quem controla não rola contra a CA: o alvo resiste com teste de resistência, d20 + mod + bônus do rank (monstro: o da tabela do rank, como monster_by_rank.attack), contra a CD do controlador, 10 + mod do atributo do poder + bônus do rank da disciplina. Atributo do alvo: mente (dominar, encantar, ordenar) CAR, a vontade; corpo (prender, paralisar, mover à força) VIT, a Constituição do D&D. Nunca CON, que aqui é Controle",
+  "enter": "quem controla não rola contra a CA: o alvo resiste com teste de resistência, d20 + mod + bônus do rank (monstro: o da tabela do rank, como monster_by_rank.attack), contra a CD do controlador, 10 + mod do atributo do poder + bônus do rank da disciplina. Atributo do alvo: mente (dominar, encantar, ordenar) CON, a Sabedoria do D&D; corpo (prender, paralisar, mover à força) VIT, a Constituição do D&D. Nunca CAR",
   "effect": "faz só o que o controlador permite; não reage",
   "retry": "novo teste no fim de cada turno dele e a cada vez que toma dano; passou, sai",
   "turn": "a vez dele existe e é narrada: tenta sair, ou usa a saída que o cânone do poder mostra (Nervos: arrancar a parte tomada, pagando o dano dela)",
@@ -139,7 +140,7 @@ e 3 danos): a luta ganha vida sem deixar de ser dos Quincy.
 ### 6. OOC à `dante_silbern` (depois da leva)
 
 1. As regras novas de rodada (uma por turno, a ordem à vista, a vez do inimigo, a saída do controle
-   por VIT ou CAR).
+   por VIT ou CON).
 2. O DNA ganha `## Trilha`, pela pesquisa dos Quincy da mesa antiga (tag `arquivo/mestre-grokbot`,
    `campaigns/dante_silverhawk/gm/research/quincy_visual.md` e `quincy_assinaturas.json`):
    - trilha de Bleach, *Thousand-Year Blood War*: Shiro Sagisu, orquestra e coro (London Studio
