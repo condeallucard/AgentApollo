@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · `dante_silbern`, T000040–T000042 · **[Design] Combate encadeado sem pausa; vez da aranha omitida**
+  (os dois [Design] da mesa) → recado nº 10 do Designer (`design/recado-dev-10.md`, liberado pelo autor) · **leva 58**
+  (`10bfde8`). Medido: a aranha perdeu 3 de 3 vezes por um controle sem regra (Nervos contra a CA 19, sem teste de
+  saída), e 2 rodadas saíram sem menu. A brecha era a `narration.md` §1-A, que media o patamar pelo PC (Dante, Imperial),
+  e não por quem lutava (Gerard e Pernida, Rei, 1 rank acima). Regras novas: `combat.json#conditions.controlado` (o
+  alvo resiste por CON, a Sabedoria do D&D, ou VIT, a Constituição; novo teste no fim da vez dele e a cada dano;
+  a saída do cânone vale), `combat.json#round_narration` (⚔️ com a ordem, a vez de cada um, 🎵 nas viradas) e
+  `narration.json#soundtrack`. Recusas `ROUND_WITHOUT_MENU` e `TURN_SKIPPED`; aviso `CONTROL_NO_SAVE` no lugar do
+  `CONTROL_VS_AC` (a lista de palavras não pegava o caso). Bancada `dev/playtest/controle_bench.py`; simulação
+  `dev/playtest/leva58/transcript.md`; testes `RoundAndControlTest`. O primeiro [Design] pedia "sem resistência
+  periódica"; o autor decidiu o contrário (o teste do D&D, 02/11), e a saída do cânone continua valendo junto.
+  Conferido pelo Designer.
+
 - 2026-11-02 · `dante_silbern`, T000031–T000032 e T000037 · **[Design] Pedido A em gotas e CD 21 para achar uma bolsa**
   → recado nº 9 do Designer (`design/recado-dev-9.md`, liberado pelo autor) · **leva 57** (`5c0150c`). Medido: o
   pedido saiu em 7 oráculos e 4 turnos (6 dos 13 oráculos da campanha), e 12 de 15 opções pediam o campo seguinte.
