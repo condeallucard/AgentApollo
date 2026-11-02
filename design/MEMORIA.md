@@ -76,6 +76,13 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+000000. **Auditoria conjunta do j3** (recado do Dev nº 1, `dev/recado-designer-1.md`, 02/11; trava retirada
+   pelo autor). Laudo do T01–T07 em `design/laudo-j3-T01-T07.md`: narração 100% na máquina; D1 (g2), o menu
+   `[Antecedente]` entrega a invenção da Terra pronta (3 de 6 jogadas institucionais) → **recado nº 12**
+   (rascunho, saldo 0, esperando o OK do autor); D2 (g1), a leitura do salão vira veredito (fila); D3, o
+   ritmo (64 min em 7 turnos), não pede texto. A pergunta do Dev: é motor, não condução (5 de 5 com reação
+   em cena, 1 de 5 lida depois); o Mestre decide 3 campos (dono, custo/estação, quem ganha e quem perde) e o
+   `domain --season` faz o resto. Ao retomar: auditar o T08–T12 quando o Dev mandar o "pronto" de cada turno.
 00000. **Recado nº 11** (`design/recado-dev-11.md`, 02/11, liberado pelo autor e enviado ao DEV): o [Design] da dante no T000046.
    Medido: 23 e 20 turnos por chat sem cursor; o `save_and_resume.md` proíbe oferecer salvar; o `⏳`
    de sessão (teto 50) nunca dispara porque a sessão atravessa chats. A venda: consenso no T000045, a
