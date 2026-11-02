@@ -1,4 +1,4 @@
-# Recado nº 15 (rascunho, 2026-11-02; espera o OK do autor) — idade e corpo de Gerard e Pernida (OOC e um [DEV] do recap)
+# Recado nº 15 (liberado pelo autor, 2026-11-02) — idade e corpo de Gerard e Pernida (OOC e um [DEV] do recap)
 
 > Saiu da conferência do recado nº 13: sem idade na ficha, os dois escapam do `BUILD_MISSING`, porque
 > o `romance_eligible` falha com "idade desconhecida". O pedido é um OOC para a mesa da dante e uma

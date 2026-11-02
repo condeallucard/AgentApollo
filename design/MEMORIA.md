@@ -76,12 +76,12 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-000000000. **Recado nº 15** (`design/recado-dev-15.md`, rascunho, 02/11, **espera o OK do autor**): idade e corpo de
+000000000. **Recado nº 15** (`design/recado-dev-15.md`, 02/11, liberado pelo autor e enviado ao Dev): idade e corpo de
    Gerard e Pernida. O autor decidiu: fora do romance com Dante, idade correta, romance possível com outros NPCs.
    O cânone (Bleach Wiki) não dá número; o piso é 1.000.000 de anos (são partes do Rei das Almas, e Adnyeus
    separou os Três Mundos há ~1 milhão de anos). O `age_of` aceita o número. Pede o OOC (`birth`,
    `physically_adult`, `build`, regra de mesa com `scope: mundo`) e um [DEV]: o recap mostra a regra de mesa
-   sem o texto (lê `name`, e o formato usa `text`; 7 de 7 só com o id no j3). Ao retomar: com o OK, enviar ao Dev.
+   sem o texto (lê `name`, e o formato usa `text`; 7 de 7 só com o id no j3). Ao retomar: conferir o pronto do Dev.
 00000000. **Recado nº 14** (`design/recado-dev-14.md`, 02/11, liberado pelo autor e enviado ao Dev): o D2 do j3.
    Medido: 11 blocos `🏛️ Leitura do salão` em 15 turnos, 0 opção de leitura nos 15 menus, 3 de 11 com
    veredito (T06, T07, T12). A causa é que a `narration.md` §6.4 perdeu o "opções" do SM ("incluir leitura
