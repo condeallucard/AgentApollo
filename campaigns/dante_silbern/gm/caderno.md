@@ -2,6 +2,8 @@
 
 ## Ao voltar
 
+Python neste computador: os atalhos `python`, `python3` e `py` podem apontar para WindowsApps e falhar com ResourceUnavailable. O executável que funciona é `C:\Users\Daniel\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`. Em PowerShell: `& 'C:\Users\Daniel\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m engine recap dante_silbern` (idem validate e demais comandos). Não concluir que Python está indisponível só porque os atalhos falharam. Conferência do chat DANTE 3 em 2026-11-02: recebeu explicitamente stop ponytail e recuperou corretamente o menu T000046; faltou usar este runtime para recap/validate. Não iniciar dois GMs escrevendo na campanha.
+
 Preferência expressa do autor em T000046: o Mestre deve perceber conversas longas, sugerir troca de chat num ponto estável e preparar `/salvar` (cursor, validação e commit de campanha) antes da troca. Chat novo não fecha sessão. O autor autoriza esse cuidado proativo; não deixar o aviso genérico de gm/save_and_resume.md sobre não oferecer salvamento anular esta preferência. Não existe acesso confiável a porcentagem exata de contexto: usar tamanho/complexidade da conversa e marcos concluídos; não alegar monitoramento exato de uso. Acompanhar sugestões, commit e cursor concretos, não só repetir promessa. Ao concluir proposta consensual já autorizada pelo jogador, aplicar a transação sem outro menu de confirmação.
 
 Rodar `python3 -m engine recap dante_silbern` e `validate`; ler `campaigns/dante_silbern/RETOMAR.md`, este caderno e o campo `narrative` dos dois últimos turnos aplicados. O cursor oficial continua sendo RETOMAR.md. Atualizar este caderno ao fim de cada cena grande e antes de /salvar.
