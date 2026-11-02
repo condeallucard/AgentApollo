@@ -4,6 +4,7 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · j3 (cópia do `rei_que_delega`), 7 de 7 regras · **recado nº 15 do Designer: o 📜 do recap mostrava a regra de mesa só com o id** · **leva 65**. `engine/memory.py#fixed_lines` lia `name` ou `lei.tema`; o formato do `docs/state_format.md` usa `text`. Agora `name` → `text` → `lei.tema` (teste `test_table_rule_with_only_text_shows_the_text`, reprova no antigo). Custo medido: no j3 a linha passa a ter ~2.900 caracteres (7 decretos longos), a cada `turn new` e recap.
 - 2026-11-02 · `dante_silbern`, 42 turnos narrados · **recado nº 13 do Designer (v5, liberado pelo autor): o tom adulto nas
   duas faces, onde o Mestre lê** · **leva 64**. AGENTS §13 com a regra positiva (o item 10 sai; teto 15.650); o `absent`
   sai das doses (`clean_world.doses`, `SCHEMA` no validate); o 🌑 mostra a frase do cânone da região da cadeia (`theme_canon`:

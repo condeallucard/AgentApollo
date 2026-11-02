@@ -36,7 +36,7 @@ def fixed_lines(c: Campaign) -> list[str]:
         if fixed:
             out.append(f"📌 Fixo de {prof.get('name') or cid} ({cid}), a narração nunca contradiz: {' · '.join(fixed)}")
     # a regra de mesa também
-    rules = [(r.get("id"), re.sub(r"\s*\([^)]*\)\s*$", "", str(r.get("name") or (r.get("lei") or {}).get("tema") or "")))
+    rules = [(r.get("id"), re.sub(r"\s*\([^)]*\)\s*$", "", str(r.get("name") or r.get("text") or (r.get("lei") or {}).get("tema") or "")))
              for r in c.load("world/table_rules.json", {"rules": []}).get("rules") or [] if isinstance(r, dict)]
     rules = [f"{i} {name}".strip() for i, name in rules]
     if rules:

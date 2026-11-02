@@ -579,6 +579,8 @@ saem na ⚙️).
 
 ## 3. Próximo trabalho: continuar o j3 do T13
 
+**Leva 65 (recado nº 15 do Designer).** O 📜 do recap mostra o `text` da regra de mesa (`engine/memory.py#fixed_lines`). O OOC da dante (idade e corpo de Gerard e Pernida, regra de mesa sem romance com Dante) foi ao autor no chat.
+
 **Atualização de 2026-11-02, noite (leva 64).** Feito: o plano do motor de instituição foi ao autor
 (`dev/plano_motor_instituicao.md`, `5ed7e34`), que escolheu as quatro recomendadas: o desenho do Designer sobre
 `projetos` e `ministros`; a legitimidade medida dos insumos do SM §30; o sentimento com passo por alcance; as fontes com

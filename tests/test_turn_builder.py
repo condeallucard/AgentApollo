@@ -792,6 +792,17 @@ class RollLineAndOffscreenTrainingTest(SandboxCase):
         self.assertFalse(lang("Ele estava a olhar o rio húmido; vós sabeis.")["ok"])
         self.assertTrue(lang("Ele estava olhando o rio úmido. — Vossa Senhoria manda, pois não?")["ok"])
 
+    def test_table_rule_with_only_text_shows_the_text(self):
+        """Recado nº 15 do Designer: a regra no formato do state_format.md (só "text") saía no 📜 só com o id, 7 de 7 no j3."""
+        from engine.memory import fixed_lines
+        from support import op
+
+        rules = [{"id": "TR0001", "name": "Fala do Rei (regra de mesa)", "scope": "mundo", "text": "Ana fala na mente."},
+                 {"id": "TR0002", "scope": "mundo", "text": "Ana não mente."}]
+        self.play(intent={"type": "meta.config"}, resolution="mesa",
+                  state_changes=[op("gm", "set", "world/table_rules.json", "rules", rules)])
+        self.assertIn("TR0001 Fala do Rei · TR0002 Ana não mente.", "\n".join(fixed_lines(self.reopen())))
+
     def test_swordsman_in_scene_without_a_weapon_warns(self):
         """T000173: Mila, Hugo e Otto com espada na ficha e inventário vazio; o attack recusou e o GM usou desarmado."""
         from support import ARMS, create, op
