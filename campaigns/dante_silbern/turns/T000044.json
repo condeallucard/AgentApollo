@@ -1,0 +1,599 @@
+{
+  "turn": "T000044",
+  "session": "S0001",
+  "base_revision": 42,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1275
+  },
+  "player_input": "Apresentar prova e relato do abate e pedir avaliação da carcaça, seda, espada e escudo. O feito deve gerar notícia e reconhecimento conforme testemunhas e regras.",
+  "intent": {
+    "type": "quest.complete",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conferência e recompensa contratada. Divisão3333 cada e1 ao saldo coletivo110. Promoção B-A por fast_track de Albrecht com históricoB já existente e primeiroA comprovado. AvaliaçãoNPC oferece18500 sem presumir aceitação. Fama por dezenas no salão, rumor nasce na filial; sem fama mundial instantânea.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Confere prova e relato, paga contrato e atualiza os registros e placas do trio",
+      "uses_knowledge": [
+        "K0253",
+        "K0298"
+      ],
+      "agent_state": {
+        "mood": "impressionada com a entrega e concentrada na conferência",
+        "intentions": [
+          "Registrar o contrato A quitado e aguardar decisão sobre o lote avaliado"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Confirma o relato e a prova, promove os três para A, oferece18500 pelo lote preservado e hospitalidade para manter bons aventureiros na filial",
+      "uses_knowledge": [
+        "K0252",
+        "K0242"
+      ],
+      "initiative": true,
+      "agent_state": {
+        "mood": "convencido da capacidade de entrega dos Quincy",
+        "intentions": [
+          "Reter os Quincy na filial com bons contratos e compra de materiais"
+        ],
+        "offers": [
+          {
+            "id": "compra_lote_aranha",
+            "copper": 18500,
+            "status": "offered",
+            "carcaca": 18000,
+            "seda": 200,
+            "espada": 200,
+            "escudo": 100
+          },
+          {
+            "id": "hospitalidade_quincy_noite9",
+            "status": "offered",
+            "includes": [
+              "refeição",
+              "dormitório"
+            ],
+            "beneficiaries": [
+              "pc_dante",
+              "npc_gerard",
+              "npc_pernida"
+            ]
+          }
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Confirma seus três golpes e comemora a promoção e a avaliação da carcaça, sem aceitar a oferta pelo PC",
+      "uses_knowledge": [
+        "K0287",
+        "K0299"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Confirma o controle dos movimentos, pergunta pelo uso das placas e acompanha a mudança da placa da guilda",
+      "uses_knowledge": [
+        "K0288",
+        "K0300"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_aranha_labirinto.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "prova e relato entregues e conferidos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_aranha_labirinto.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "guilda:npc_albrecht_guilda; prova e relato conferidos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_aranha_labirinto.json",
+      "path": "reward.paid",
+      "value": true,
+      "reason": "pagamento contratado de10000"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 3333,
+      "reason": "recompensa:quest_aranha_labirinto; terço inteiro"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 3333,
+      "reason": "recompensa:quest_aranha_labirinto; terço inteiro"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 3333,
+      "reason": "recompensa:quest_aranha_labirinto; terço inteiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=bolsa_teias_corredor].contents.copper",
+      "value": 110,
+      "reason": "109 de saque mais1 de resto indivisível da recompensa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=bolsa_teias_corredor].value_copper",
+      "value": 110,
+      "reason": "saldo coletivo atualizado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=bolsa_teias_corredor].name",
+      "value": "Bolsa de saque coletivo: 110 cobres ainda não repartidos",
+      "reason": "saldo coletivo atualizado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.A",
+      "value": 1,
+      "reason": "contratoA concluído"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.completed.A",
+      "value": 1,
+      "reason": "contratoA concluído"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.completed.A",
+      "value": 1,
+      "reason": "contratoA concluído"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "contratoA sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "contratoA sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "contratoA sem falha"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.rank",
+      "value": "A",
+      "reason": "guilda:npc_albrecht_guilda; reação ao abateA e históricoB"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.rank",
+      "value": "A",
+      "reason": "guilda:npc_albrecht_guilda; reação ao abateA e históricoB"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.rank",
+      "value": "A",
+      "reason": "guilda:npc_albrecht_guilda; reação ao abateA e históricoB"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=placa_guilda_dante].name",
+      "value": "Placa de aventureiro, rank A",
+      "reason": "guilda:npc_albrecht_guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=placa_guilda_gerard].name",
+      "value": "Placa de aventureiro, rank A",
+      "reason": "guilda:npc_albrecht_guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=placa_guilda_pernida].name",
+      "value": "Placa de aventureiro, rank A",
+      "reason": "guilda:npc_albrecht_guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.proof_delivered",
+      "value": true,
+      "reason": "guilda conferiu prova"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.appraisal_pending",
+      "value": false,
+      "reason": "oferta de compra registrada, sem venda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.offer_copper",
+      "value": 18000,
+      "reason": "ofertaNPC pela carcaça restante preservada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=espada_aco_covil].value_copper",
+      "value": 200,
+      "reason": "avaliaçãoNPC, equipamento usado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=espada_aco_covil].appraisal_pending",
+      "value": false,
+      "reason": "avaliado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=seda_aranha_amostra].value_copper",
+      "value": 200,
+      "reason": "ofertaNPC por seda limpa de monstro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried[id=seda_aranha_amostra].appraisal_pending",
+      "value": false,
+      "reason": "avaliado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=escudo_aco_galeria].value_copper",
+      "value": 100,
+      "reason": "avaliaçãoNPC de equipamento usado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=escudo_aco_galeria].appraisal_pending",
+      "value": false,
+      "reason": "avaliado"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 5,
+      "reason": "abateA e prova apresentados a dezenas na guilda, público do salão"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.reputacao",
+      "value": 5,
+      "reason": "prova preservada e contratoA concluído publicamente"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_aranha_labirinto.json",
+      "path": "resolved_by",
+      "value": "dado:T000040,T000041,T000042",
+      "reason": "rolagens reais dos aliados no combate registrado, sem atribuir ataque ao PC"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "carcaca_aranha_a_preservada",
+        "region": "loc_ars",
+        "price_copper": 18000,
+        "turn": "T000044",
+        "basis": "oferta de compra de Albrecht: carcaçaA preservada, várias placas e segmentos aproveitáveis; materiais de quest em economy.json#quest_rewards.plus",
+        "status": "offered"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "seda_aranha_amostra",
+        "region": "loc_ars",
+        "price_copper": 200,
+        "turn": "T000044",
+        "basis": "oferta de compra de Albrecht pela amostra limpa de seda",
+        "status": "offered"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "espada_aco_usada",
+        "region": "loc_ars",
+        "price_copper": 200,
+        "turn": "T000044",
+        "basis": "avaliação de Albrecht por equipamento usado; referência economy.json#items.equipamento_inicial_usado",
+        "status": "offered"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "escudo_aco_usado",
+        "region": "loc_ars",
+        "price_copper": 100,
+        "turn": "T000044",
+        "basis": "avaliação de Albrecht por equipamento usado; referência economy.json#items.equipamento_inicial_usado",
+        "status": "offered"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Os Quincy voltaram do labirinto com a aranha do contrato A abatida, carcaça preservada e ninguém ferido; Albrecht os promoveu para A",
+      "origin": "loc_guilda_ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "accurate": true,
+      "about_event": "@0",
+      "as": "Quincy"
+    }
+  ],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Na entrada da guilda diante de dezenas, os Quincy apresentam cabeça e carcaça da aranha A e relatam acesso, local e abate por controle de Pernida e golpes de Gerard. Helga e Albrecht conferem identificação, prova e relato e reconhecem o contrato concluído",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 6,
+      "feat": true,
+      "feat_rank": "A",
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "trade",
+      "summary": "Helga paga os 10000 cobres do contrato; divisão igual de 3333 para cada Quincy e um cobre para a bolsa coletiva, agora110. Albrecht avalia e oferece18500 pelo lote: carcaça18000, seda200, espada200, escudo100; oferta ainda não aceita, nenhum bem vendido",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Albrecht promove os três Quincy de B para A após um abate A comprovado e preservação da prova, com histórico B anterior; quer reter o grupo na filial. O retorno é comentado no salão por dezenas de aventureiros",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Por iniciativa própria, Albrecht oferece aos três refeição e dormitório na guilda por conta da filial nesta noite, em reconhecimento pelo feito, sem consumo ou compromisso de pernoite ainda",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "echo_of": "E000080",
+      "echo_kind": "hospitalidade",
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_helga_guilda",
+      "npc_albrecht_guilda"
+    ],
+    "situation": "ContratoA pago e três Quincy promovidos para A. Oferta18500 pelo lote ainda aberta, bens não vendidos. Hospitalidade oferecida para noite9, rumor local registrado."
+  },
+  "menu": {
+    "options": [
+      "Aceitar os 18.500 cobres pelo lote e dividir igualmente os ganhos.",
+      "Negociar a oferta, destacando a preservação das placas e das pernas.",
+      "Pedir os valores por partes da carcaça antes de decidir a venda.",
+      "Perguntar que tipo de trabalho a guilda recomenda agora para os Quincy A.",
+      "Agradecer o reconhecimento e levar a oferta para conversar com Gerard e Pernida."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 9 da primavera de K450, noite\n\nHelga aproxima a luz da cabeça da aranha. Confere as duas presas, acompanha a placa que ainda as une e compara o conjunto com a folha de identificação. Do lado de dentro, o atendimento perde o ritmo por alguns instantes: há gente olhando pela porta, tentando enxergar a carcaça por trás de Gerard.\n\n— A prova está aqui — diz Dante. — Pernida tomou os movimentos dela. Gerard fez o abate por trás da cabeça, preservando a boca e o restante do corpo. Trouxemos também seda e equipamento recuperado. Quero a avaliação de tudo.\n\nGerard põe a mão na cintura, satisfeito com o corte que Helga está examinando.\n\n— Três golpes. E ela não chegou a fechar a boca em ninguém!\n\n— Eu não deixei — acrescenta Pernida.\n\nHelga olha para ele e, em seguida, para o corte atrás da placa. Não tenta adivinhar o funcionamento dos nervos; registra o método como os três o relatam.\n\n— A cabeça corresponde ao pedido. Vou chamar Albrecht para fechar o registro e ver o material com vocês.\n\nO mestre vem até a entrada com o contrato. Para diante da carcaça, passa os olhos pelas placas maiores e se agacha para examinar onde a cabeça foi separada. Gerard se afasta meio passo para lhe dar espaço, sem esconder o sorriso.\n\n— O relatório — pede Albrecht.\n\nDante descreve o acesso percorrido, a câmara de teias e o lugar do abate. Helga anota os pontos do relato; Albrecht compara a descrição com o mapa e escuta o que Gerard e Pernida acrescentam sobre suas ações.\n\n— Ele segurou os movimentos e eu cortei — diz Gerard. — A cabeça ficou inteira. O corpo veio junto. Não há muito mais a explicar!\n\n— Há o suficiente para registrar — responde Albrecht. Ele se levanta e fecha a conferência. — Alvo identificado, prova entregue, relato recebido. Contrato concluído.\n\nHelga leva o registro para o balcão e prepara o pagamento. A notícia passa de boca em boca entre quem está perto: os Quincy voltaram com a aranha do pedido A, a cabeça preservada e o corpo inteiro o bastante para vender.\n\n💰 Recompensa do contrato: 10.000 cobres. Pela divisão igual, 3.333 para cada um; o cobre restante fica com o saque coletivo, que passa de 109 para 110.\n⚙️ Dante: 7.130 cobres. Gerard e Pernida: 7.430 cada. Nenhum material foi vendido ainda.\n\nAlbrecht continua diante da carcaça enquanto Helga termina a conferência das parcelas. O mestre toca a borda de uma placa e olha para os três.\n\n— Quando aceitei oferecer o pedido, eu tinha relatórios de serviço. Agora tenho um abate A comprovado, feito pelos três, sem perder a prova nem destruir o material.\n\nEle entrega o contrato fechado a Helga.\n\n— Vou registrar a promoção dos Quincy para A. Dos três. Quero que a filial de Ars seja o lugar para onde vocês continuem trazendo os resultados.\n\nGerard abre os braços, e sua voz alcança os que ainda tentam olhar pela porta.\n\n— Isso está melhor!\n\nPernida olha para o registro que Helga está atualizando.\n\n— A letra muda outra vez.\n\n— A letra da placa — esclarece ela. — O nome do grupo continua o mesmo.\n\nAlbrecht espera que a conversa ao redor baixe antes de voltar ao que Dante pediu. A avaliação passa pela carapaça, pelos segmentos rígidos das pernas, pela amostra de seda e pelos dois equipamentos usados. Ele examina a espada pelo fio e o escudo pelo lado interno, comparando o estado de cada peça.\n\n— Posso oferecer dezoito mil cobres pelo restante da carcaça preservada, duzentos pela seda, duzentos pela espada e cem pelo escudo. Dezoito mil e quinhentos pelo lote, além do contrato que já foi pago.\n\nPernida acompanha a mão do mestre quando ela volta às placas.\n\n— O que fazem com estas?\n\n— Peças de proteção e trabalho de artesão. A vantagem é receber material que ainda permite escolher os cortes. Se vocês a tivessem queimado ou esmagado, eu estaria avaliando outra coisa.\n\nGerard olha para Dante, claramente satisfeito.\n\n— A cabeça valeu o contrato. O resto vale mais!\n\nAlbrecht mantém a proposta aberta.\n\n— É uma oferta de compra da filial. Vocês podem aceitar ou conversar sobre ela. Enquanto decidirem, deixamos o lote separado e identificado como de vocês.\n\nEle olha para Helga antes de acrescentar:\n\n— E ofereçam uma refeição e o dormitório da guilda para os três esta noite, por conta da filial. Depois de trazerem isto, não precisam sair correndo para procurar pouso.\n\nA carcaça já não é apenas uma carga na entrada. Um aventureiro mostra o corte a outro, apontando sem tocar; do balcão, alguém repete o nome Quincy para quem acaba de chegar. Helga guarda o contrato quitado, deixa a avaliação por escrito diante de Dante e espera a resposta sobre o lote. Gerard está ao lado da prova; Pernida continua interessado nas placas que podem virar outras coisas.\n\n⚙️ Contrato A concluído e pago; os três promovidos para A. Oferta pelos materiais e equipamentos: 18.500 cobres, ainda não aceita. Saque coletivo: 110 cobres. Nome Quincy em Ars: renome 4 → 9, reputação 55 → 60; notícia registrada como rumor local. Mana de Dante mantida em 3.900/4.000.\n\n1. Aceitar os 18.500 cobres pelo lote e dividir igualmente os ganhos.\n2. Negociar a oferta, destacando a preservação das placas e das pernas.\n3. Pedir os valores por partes da carcaça antes de decidir a venda.\n4. Perguntar que tipo de trabalho a guilda recomenda agora para os Quincy A.\n5. Agradecer o reconhecimento e levar a oferta para conversar com Gerard e Pernida.\n6. Outra ação (descreva)",
+  "revision_after": 43,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1320,
+    "label": "K450 Primavera 9, 22:00"
+  },
+  "assigned": {
+    "events": [
+      "E000080",
+      "E000081",
+      "E000082",
+      "E000083"
+    ],
+    "knowledge": [
+      "K0304",
+      "K0305",
+      "K0306",
+      "K0307",
+      "K0308",
+      "K0309",
+      "K0310",
+      "K0311",
+      "K0312",
+      "K0313",
+      "K0314",
+      "K0315",
+      "K0316",
+      "K0317",
+      "K0318",
+      "K0319",
+      "K0320",
+      "K0321",
+      "K0322",
+      "K0323"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0002"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T18:16:47+00:00",
+  "seal": "ee8c84734f94f546adc0f4cbab048f41809f3331507a3ae807091d054fc968f4"
+}

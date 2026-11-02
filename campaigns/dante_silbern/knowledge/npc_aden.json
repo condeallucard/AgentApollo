@@ -116,6 +116,83 @@
         "day": 162007,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Aden se acomoda junto ao balcão, olhos fechados, mão direita no joelho e manga esquerda vazia, observando sem interferir",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000057",
+      "confidence": "high",
+      "id": "K0229",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Aden acompanha a descida e toca o ombro de Dante com a mão direita, oferecendo calor brando e conforto silencioso, olhos fechados e manga esquerda vazia",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000069",
+      "confidence": "high",
+      "id": "K0273",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Dante pergunta mentalmente a Aden como serão os primeiros Quincy. Aden responde do lugar físico onde está, só para Dante: não sabe seus rostos nem vê o futuro aqui, e a oferta não apaga as vidas e os motivos de quem a aceitar; aconselha conhecer as pessoas",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000090",
+      "confidence": "high",
+      "id": "K0345",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000046"
+      }
+    },
+    {
+      "belief": "Aden toca brevemente o braço de Dante com a mão direita, olhos fechados, manga esquerda vazia; calor brando alivia peso muscular do dia, sem bônus ou recurso guardado",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000091",
+      "confidence": "high",
+      "id": "K0347",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000046"
+      }
     }
   ]
 }

@@ -1,0 +1,179 @@
+{
+  "turn": "T000041",
+  "session": "S0001",
+  "base_revision": 39,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1190
+  },
+  "player_input": "Continuação autorizada da luta dos companheiros: Pernida mantém controle e Gerard conclui o corte sem estragar materiais.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+18",
+      "mode": "adv",
+      "dice": [
+        8,
+        16
+      ],
+      "kept": 16,
+      "modifier": 18,
+      "total": 34,
+      "source": "engine",
+      "purpose": "ataque em npc_aranha_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000023",
+      "dc": 19,
+      "dc_basis": "CA de npc_aranha_labirinto (ficha)",
+      "margin": 15,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 30 → mod +10 (ficha npc_gerard) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +10 + 11d8 (rei) (rules/combat.json) · CA 19 de npc_aranha_labirinto (ficha) · escala: rei vs santo → advantage",
+      "band": "com sobra",
+      "id": "r1"
+    },
+    {
+      "formula": "1d8+10",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 10,
+      "total": 13,
+      "source": "engine",
+      "purpose": "dano espada",
+      "actor": "npc_gerard",
+      "log_id": "D000024",
+      "id": "r2"
+    },
+    {
+      "formula": "11d8",
+      "mode": "normal",
+      "dice": [
+        3,
+        4,
+        3,
+        7,
+        4,
+        1,
+        3,
+        7,
+        3,
+        4,
+        3
+      ],
+      "kept": 42,
+      "modifier": 0,
+      "total": 42,
+      "source": "engine",
+      "purpose": "extra espada rei",
+      "actor": "npc_gerard",
+      "log_id": "D000025",
+      "id": "r3"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        4,
+        8,
+        8,
+        5,
+        6,
+        1
+      ],
+      "kept": 32,
+      "modifier": 0,
+      "total": 32,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "npc_gerard",
+      "log_id": "D000026",
+      "id": "r4"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Rodada2: controle mantido pelo efeito do traço, sem novo teste; ataque de Gerard deixa11PV. Sem ataque de Dante, sem ferir boca ou destruir corpo.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -87,
+      "reason": "roll:r2+r3+r4"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 2
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Pernida mantém a aranha sob controle enquanto Gerard aprofunda o corte atrás da cabeça: dano87, PV98 para11, boca e carapaça principal preservadas",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "importance": 4,
+      "location": "loc_labirinto_oeste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Pernida mantém a aranha imóvel. Gerard aprofunda o corte atrás da cabeça sem atingir a boca. 🎲 Ataque34 contra CA19; danos13+42+32=87; PV98 para11. ⚙️ Espada Rei, FOR30, vantagem contra Santo; com sobra soma metade dos dados.",
+  "revision_after": 40,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1190,
+    "label": "K450 Primavera 9, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000073"
+    ],
+    "knowledge": [
+      "K0283",
+      "K0284",
+      "K0285"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T16:40:17+00:00",
+  "seal": "d7709b91a1ee530ad6c301b7d735f34f07e125394c254170bbd0f31f00237733"
+}

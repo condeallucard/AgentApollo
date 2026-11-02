@@ -1,0 +1,9 @@
+{
+  "id": "loc_ruas_guilda_ars",
+  "name": "Ruas de Ars próximas à guilda",
+  "kind": "rua",
+  "parent": "loc_ars",
+  "canon_ref": "loc_ars",
+  "state": "Trecho do bulevar próximo da guilda, tarde da noite: lojas fechando, vitrines visíveis e taverna aberta com cheiro de caldo; moradores e viajantes em movimento",
+  "changes": []
+}

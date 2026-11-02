@@ -1,0 +1,303 @@
+{
+  "turn": "T000029",
+  "session": "S0001",
+  "base_revision": 28,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1140
+  },
+  "player_input": "Ir para o próximo dia, em turno composto fazendo missões; narrar com mais diálogo e avançar o tempo sem travar em rotina.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem de uma noite e um dia: descanso, três pedidos B individuais entregues e pagos em partes iguais; nenhuma compra nem treino.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Conversa com Marta sobre a ajuda recebida enquanto encerra o atendimento",
+      "uses_knowledge": [
+        "K0191"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Conta e guarda o presente para a casa e responde a Hans e Pernida",
+      "uses_knowledge": [
+        "K0192"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Conclui um serviço e mantém a divisão acordada, comentando sua preferência por luta",
+      "uses_knowledge": [
+        "K0193"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Conclui um serviço, acompanha os recibos e pergunta pelo valor dos pedidos",
+      "uses_knowledge": [
+        "K0194"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Confere as entregas e distribui os pagamentos do grupo",
+      "uses_knowledge": [
+        "K0179"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Confere os relatórios e explica a importância dos registros",
+      "uses_knowledge": [
+        "K0178"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 3000,
+      "reason": "terço de 9000 cobres de três pedidos B concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 3000,
+      "reason": "terço de 9000 cobres de três pedidos B concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 3000,
+      "reason": "terço de 9000 cobres de três pedidos B concluídos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.B",
+      "value": 1,
+      "reason": "pedido B concluído"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "guild.completed.B",
+      "value": 1,
+      "reason": "pedido B concluído"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "guild.completed.B",
+      "value": 1,
+      "reason": "pedido B concluído"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno dos trabalhos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno dos trabalhos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno dos trabalhos"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na noite do dia 8, Hans e Marta conversam sobre o presente de Dante e a casa; Gerard e Pernida participam da conversa antes do descanso",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "quest",
+      "summary": "No dia 9 os Quincy aceitam e concluem três pedidos B de recuperação e entrega de materiais, um por integrante, sem oposição à altura de sua escala; cada pedido paga 3000 cobres, total 9000, dividido igualmente",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Helga confere as três entregas e paga as parcelas; Gerard comenta que prefere combate, Albrecht valoriza os pedidos concluídos e Pernida pergunta sobre os pagamentos",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1380,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_helga_guilda",
+      "npc_albrecht_guilda",
+      "npc_aden"
+    ],
+    "location": "loc_guilda_ars",
+    "situation": "Fim do dia 9: Helga pagou três pedidos B, divididos entre os Quincy; Albrecht permanece junto ao balcão."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Albrecht os contratos B de combate disponíveis.",
+      "Perguntar se surgiu algum contrato A adequado ao grupo.",
+      "Procurar missões de exploração e materiais valiosos.",
+      "Voltar à taverna para passar a noite com a família.",
+      "Continuar fazendo missões em grupo nos próximos dias."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 9 da primavera de K450, anoitecer\n\nNa noite anterior, a taverna vai esvaziando aos poucos. Hans fecha uma conta enquanto Marta recolhe as canecas; a bolsa que Dante entregou já está guardada para a casa.\n\n— Trezentos cobres — diz Hans, ainda balançando a cabeça. — Sua mãe vai querer contar de novo antes de dormir.\n\n— Já contei duas vezes — responde Marta. — Você é que continua olhando para a prateleira.\n\nGerard solta uma risada que faz Hans erguer os olhos. Pernida observa a troca entre os dois e pergunta se eles sempre discutem por causa das contas. Marta passa por ele com duas canecas nas mãos.\n\n— Só quando ele resolve fazer a mesma conta que eu acabei de fazer.\n\nO jantar termina, a casa sossega e o grupo descansa. Na manhã seguinte, os três voltam ao trabalho. Agora com placas B, aceitam serviços desse patamar e os cumprem ao longo do dia: três pedidos de recuperação e entrega de materiais, um para cada integrante. Os deslocamentos e as tarefas passam em montagem; nenhum exige que o grupo se detenha para enfrentar uma resistência à altura do seu poder.\n\nNo retorno à guilda, o som de botas e vozes enche o salão. Helga confere as confirmações de entrega enquanto Albrecht examina os registros. Gerard se apoia junto ao balcão, e Pernida acompanha a pilha de papéis à medida que ela diminui.\n\n— Três pedidos, três confirmações — diz Helga. — Cada contratante conferiu o que recebeu.\n\n— E nenhum deles quis lutar pela encomenda — resmunga Gerard. Ele olha para Albrecht. — Seus pedidos de combate também vêm com tanta papelada?\n\n— Os que voltam concluídos, sim — responde o mestre. Ele aproxima os relatórios. — A papelada me diz quem entregou o que prometeu.\n\nPernida toca a borda de um dos recibos com a luva.\n\n— E os três valem a mesma coisa?\n\n— Estes, sim. Três mil cobres cada — diz Helga. — Nove mil ao todo.\n\nPelo acordo dos Quincy, o pagamento é dividido em três partes iguais. Helga confere as parcelas, Gerard recolhe a dele e Pernida observa a última moeda passar para a contagem. Atrás deles, outros aventureiros se aproximam do quadro enquanto Albrecht separa os relatórios concluídos.\n\n⚙️ Dia 9 concluído: três pedidos B pagos a 3.000 cobres cada, divididos igualmente. Dante recebe 3.000 e fica com 3.797; Gerard e Pernida ficam com 4.097 cada. Descanso completo; sem treino ou compras.\n\nAlbrecht mantém o lugar junto ao balcão livre para o grupo enquanto Helga termina de guardar os recibos.\n\n1. Pedir a Albrecht os contratos B de combate disponíveis.\n2. Perguntar se surgiu algum contrato A adequado ao grupo.\n3. Procurar missões de exploração e materiais valiosos.\n4. Voltar à taverna para passar a noite com a família.\n5. Continuar fazendo missões em grupo nos próximos dias.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162008,
+    "report": [
+      "🗣️ rumor R0001 espalhou-se em loc_guilda_ars, a origem",
+      "🗣️ rumor R0001 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerard age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: avança o próprio plano: Cuidar da carroça após o retorno (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_pernida age em cena (está presente) (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 29,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1080,
+    "label": "K450 Primavera 9, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000051",
+      "E000052",
+      "E000053"
+    ],
+    "knowledge": [
+      "K0196",
+      "K0197",
+      "K0198",
+      "K0199",
+      "K0200",
+      "K0201",
+      "K0202",
+      "K0203",
+      "K0204",
+      "K0205",
+      "K0206",
+      "K0207",
+      "K0208",
+      "K0209",
+      "K0210",
+      "K0211",
+      "K0212"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T13:13:45+00:00",
+  "seal": "f0295b7fe1ed4f573939a43c3c6f658b1d0beba872a060a5e2a62e58309a18af"
+}

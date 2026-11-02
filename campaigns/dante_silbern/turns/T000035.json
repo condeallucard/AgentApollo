@@ -1,0 +1,337 @@
+{
+  "turn": "T000035",
+  "session": "S0001",
+  "base_revision": 33,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1130
+  },
+  "player_input": "Aceitar o contrato A, pedir localização e caminho e seguir para o labirinto.",
+  "intent": {
+    "type": "quest.accept",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A entrada indicada no pedido é uma ruína a oeste de Ars, alcançável seguindo a estrada oeste e um desvio sinalizado no mapa do contrato?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Pedido aberto na filial tem rota de acesso para expedição; localização específica não registrada. Define destino de campanha e instruções ordinárias do contratante sem alterar geografia canônica ou criar obstáculo.",
+      "roll": 65,
+      "answer": "SIM",
+      "log_id": "D000012"
+    }
+  ],
+  "resolution": "Contrato aceito e destino explicado. Viagem preferencial por Schatten calculada no cast, 50 mana, NPCs via dom autorizado. Chegada à entrada, sem enfrentar o alvo nem decidir método de abate pelo PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Entrega o mapa e explica o acesso à ruína após a aceitação",
+      "uses_knowledge": [
+        "K0242",
+        "K0247"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Registra a aceitação e entrega a via, reiterando prova e pagamento",
+      "uses_knowledge": [
+        "K0243",
+        "K0248"
+      ],
+      "agent_state": {
+        "mood": "ocupada com o contrato registrado",
+        "intentions": [
+          "Aguardar a prova e o relatório dos Quincy para fechar o contrato A"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Segue pelas sombras e se dispõe a entrar na frente para lutar, com confiança arrogante",
+      "uses_knowledge": [
+        "K0244",
+        "K0249"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Segue pelas sombras e pede observar a teia se ela prender Gerard",
+      "uses_knowledge": [
+        "K0245",
+        "K0250"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "value": {
+        "id": "loc_labirinto_oeste",
+        "name": "Entrada do labirinto a oeste de Ars",
+        "kind": "labirinto",
+        "parent": "loc_asura",
+        "canon_ref": null,
+        "fauna_band": {
+          "min": "D",
+          "max": "S"
+        },
+        "state": "Entrada em uma ruína a oeste de Ars, indicada no mapa do contrato A da aranha; acesso pela estrada oeste e desvio marcado. Grupo na entrada, alvo no interior ainda não visto.",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_aranha_labirinto.json",
+      "value": {
+        "id": "quest_aranha_labirinto",
+        "title": "Abate da aranha do labirinto oeste",
+        "type": "guild",
+        "rank": "A",
+        "giver": "npc_albrecht_guilda",
+        "status": "accepted",
+        "accepted_by": "pc_dante",
+        "party": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Abater a aranha gigante do pedido, de teias e veneno relatados",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar as duas presas unidas à placa bucal e relatório do local do abate",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 10000,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": null,
+        "on_fail": "Sem comprovação não há pagamento de conclusão",
+        "on_ignore": "Pedido segue sem conclusão enquanto não houver prova",
+        "briefing": "Aranha gigante em labirinto a oeste de Ars. Teias e veneno relatados; mecanismo do veneno não descrito. Prova: duas presas unidas à placa bucal e relatório do local do abate. Acesso pela estrada oeste e desvio marcado no mapa."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "mapa_labirinto_oeste",
+        "name": "Via do contrato e mapa de acesso à ruína a oeste de Ars",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      "reason": "via entregue pela guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "Schatten até a entrada indicada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "sombra autorizada por Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "sombra autorizada por Dante"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A entrada indicada no pedido é uma ruína a oeste de Ars, alcançável seguindo a estrada oeste e um desvio sinalizado no mapa do contrato? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Dante aceita o pedido A de abate da aranha gigante; Helga registra e entrega via e mapa. Albrecht indica estrada oeste de Ars e desvio marcado até a ruína, entrada do labirinto. Recompensa 10000 pelo grupo, prova presas e placa bucal unidas mais relatório do local",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "travel",
+      "summary": "Dante usa Schatten fora da vista do salão, seguindo o destino indicado no mapa; Gerard e Pernida usam suas sombras autorizadas. Os três chegam à entrada da ruína a oeste de Ars, sem combate nem contato com a aranha",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Na entrada, Gerard deseja avançar e enfrentar a aranha sem preocupação; Pernida quer observar o funcionamento da teia antes de Gerard rompê-la. Aden acompanha em silêncio, olhos fechados, mão direita na pedra e manga esquerda vazia",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_labirinto_oeste",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "situation": "Quincy na entrada do labirinto a oeste de Ars, contrato A aceito. Aranha ainda não vista. Gerard pronto para avançar, Pernida curioso pela teia."
+  },
+  "menu": {
+    "options": [
+      "Entrar com Gerard e Pernida e avançar até encontrar a aranha.",
+      "Deixar Gerard seguir à frente, acompanhando-o pelo corredor.",
+      "Procurar os fios e seguir a teia até sua origem.",
+      "Examinar o interior pela percepção de mana antes de entrar.",
+      "Conversar com os companheiros sobre como preservar a placa bucal no abate."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Entrada do labirinto, a oeste de Ars · 🕰️ Dia 9 da primavera de K450, noite\n\nHelga abre o registro na página livre e aproxima a pena. Albrecht mantém o desenho da aranha ao lado da cláusula de pagamento, sem cobrir as presas que deverão voltar como prova.\n\n— Aceitamos — diz Dante. — Mostre a entrada e o caminho até ela.\n\nGerard bate uma das mãos na outra. O estalo atravessa o balcão.\n\n— Agora sim!\n\n🔮 Localização: entrada em ruína a oeste de Ars, acessível pela estrada oeste e por desvio indicado no mapa — d100 65, SIM, provável 70%.\n\nAlbrecht estende o mapa e acompanha a estrada com o dedo.\n\n— A saída oeste de Ars. Sigam a estrada até este desvio e, daqui, o traçado leva à ruína. É esta a entrada indicada no pedido.\n\nHelga termina o registro e separa a via do grupo.\n\n— Dez mil cobres pela conclusão. As duas presas unidas à placa bucal e o relatório do local onde abaterem o alvo.\n\n— A boca inteira — responde Gerard, já se afastando do balcão. — Eu ouvi!\n\nPernida olha a posição marcada no mapa, depois o desenho da criatura.\n\n— Quero ver a teia.\n\nAlbrecht entrega as folhas a Dante. A conversa termina com o contrato registrado; Helga recolhe a pena e o grupo deixa o atendimento para trás.\n\nOs três procuram um ponto fora da vista do salão. A sombra sob Dante abre passagem, e a distância marcada no papel deixa de exigir estrada. O espaço da guilda desaparece; em seu lugar vêm a pedra fria e o ar úmido da entrada. Gerard e Pernida atravessam pelas próprias sombras, autorizados por Dante, e se reúnem a ele na ruína.\n\n💧 Schatten: mana de Dante 4.000 → 3.950. Custo de uso: 50; nenhuma reserva de mana máxima.\n⚙️ Teleporte de Herança Santo, silencioso: custo-base 100 × 0,5 pela Coleta de Mana Pura. O uso é deslocamento, sem ataque.\n\nO vão escuro continua sob a pedra antiga. Do lado de fora, a noite ainda guarda o ar de Asura; mais adiante, a umidade se concentra no chão e nas paredes. O mapa basta para reconhecer a chegada ao lugar indicado. A aranha continua dentro do labirinto.\n\nGerard se coloca diante da entrada e ergue o rosto, procurando espaço sob a pedra para passar com a armadura. A mão repousa no punho de Hoffnung.\n\n— Uma aranha num buraco — diz ele, sorrindo sob a barba. — Vamos ver se pelo menos sabe morder!\n\nPernida se aproxima do limite entre a luz de fora e a escuridão do corredor. Seus olhos acompanham a pedra antes de voltar para Gerard.\n\n— Se ela te prender, espere.\n\nO cavaleiro olha de lado.\n\n— Para você ver como ela faz?\n\nPernida assente.\n\n— Depois você rompe.\n\nGerard ri e olha para Dante, pronto para avançar. Aden permanece junto à entrada, de olhos fechados, a manga esquerda vazia e a mão direita repousando sobre a pedra. O corredor está aberto diante dos três; o alvo ainda não entrou em vista.\n\n⚙️ Contrato A aceito: 10.000 cobres pelo grupo, ainda a receber. Dinheiro mantido: Dante 3.797; Gerard e Pernida 4.097 cada. Chegada à entrada concluída; nenhum combate iniciado.\n\n1. Entrar com Gerard e Pernida e avançar até encontrar a aranha.\n2. Deixar Gerard seguir à frente, acompanhando-o pelo corredor.\n3. Procurar os fios e seguir a teia até sua origem.\n4. Examinar o interior pela percepção de mana antes de entrar.\n5. Conversar com os companheiros sobre como preservar a placa bucal no abate.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.0,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "Passar pela própria sombra até a sombra da entrada da ruína indicada no mapa, a oeste de Ars",
+      "velocidade": null,
+      "verso": null,
+      "id": "c1"
+    }
+  ],
+  "revision_after": 34,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1150,
+    "label": "K450 Primavera 9, 19:10"
+  },
+  "assigned": {
+    "events": [
+      "E000063",
+      "E000064",
+      "E000065"
+    ],
+    "knowledge": [
+      "K0252",
+      "K0253",
+      "K0254",
+      "K0255",
+      "K0256",
+      "K0257",
+      "K0258",
+      "K0259",
+      "K0260",
+      "K0261",
+      "K0262"
+    ],
+    "facts": [
+      "F0013"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T13:56:06+00:00",
+  "seal": "017b71af31498b924215de31456b6fa681d4d6ccda881f14518ba418aab727db"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "npc_lina_candeeiro",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Lina",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 414,
+      "season": "verao",
+      "day": 1
+    },
+    "physically_adult": true,
+    "appearance": "Mulher adulta de cabelo castanho em trança grossa, mangas arregaçadas e avental claro",
+    "personality": "Atenta aos fregueses e prática com o movimento da noite",
+    "voice": "Clara e direta, sem gritar pelo salão",
+    "background": "Taverneira do Candeeiro, perto da guilda em Ars",
+    "wants": "Servir os fregueses tardios e encerrar a noite com as contas em ordem",
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "location": "loc_taverna_candeeiro",
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "conditions": [],
+  "injuries": [],
+  "training": {},
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

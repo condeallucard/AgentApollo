@@ -1,0 +1,210 @@
+{
+  "turn": "T000032",
+  "session": "S0001",
+  "base_revision": 30,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1100
+  },
+  "player_input": "Perguntar a prova para concluir o contrato A, examinar o pedido com Gerard e Pernida e ouvir a avaliação dos dois.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O contrato A exige abater uma criatura-alvo no labirinto e comprovar com uma parte identificável dela e relatório do local do abate?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Pedido já definido como expedição de combate; fauna.json hunting exige prova para bounty. Parte identificável e relatório são comprovação ordinária sem obrigar carregar corpo inteiro ou destruir labirinto.",
+      "roll": 33,
+      "answer": "SIM",
+      "log_id": "D000009"
+    },
+    {
+      "question": "O anexo descreve um quadrúpede de carapaça com dois chifres desiguais como alvo e indica a cabeça com os chifres como prova suficiente?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O contrato de abate confirmado precisa identificar o alvo e uma parte diagnóstica. Descrição de um indivíduo do labirinto, não espécie nova nem monstro casual na fauna de Asura; anexo de caça normalmente traz identificação e prova.",
+      "roll": 83,
+      "answer": "NÃO",
+      "log_id": "D000010"
+    }
+  ],
+  "resolution": "Consulta ao contrato e avaliação dos companheiros, sem aceitação pelo PC; detalhes factuais confirmados pelo oráculo, hipótese de criatura de carapaça recusada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Explica a comprovação e concorda em esclarecer alvo e prova antes da entrada",
+      "uses_knowledge": [
+        "K0213",
+        "K0218"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Explicar a identificação do alvo e a prova antes da aceitação"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Esclarece conferência do abate contra o pedido e pagamento coletivo de dez mil",
+      "uses_knowledge": [
+        "K0214",
+        "K0219"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Defende assumir a expedição pela luta e pelo trabalho conjunto; pede informações do inimigo",
+      "uses_knowledge": [
+        "K0215",
+        "K0220",
+        "K0225"
+      ],
+      "agent_state": {
+        "mood": "ansioso para conhecer o inimigo do labirinto"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Quer conhecer o labirinto e recomenda identificar alvo e preservar prova antes de lutar",
+      "uses_knowledge": [
+        "K0216",
+        "K0221",
+        "K0226"
+      ],
+      "agent_state": {
+        "mood": "interessado na criatura e na forma de reconhecê-la"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O contrato A exige abater uma criatura-alvo no labirinto e comprovar com uma parte identificável dela e relatório do local do abate? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O anexo descreve um quadrúpede de carapaça com dois chifres desiguais como alvo e indica a cabeça com os chifres como prova suficiente? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta a prova de conclusão e examina o pedido com Gerard e Pernida; Albrecht explica abate de criatura-alvo, parte identificável e relatório do local, conferidos contra o pedido por Helga",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard quer a expedição pela luta e cooperação do trio; Pernida também quer ir para conhecer o labirinto, mas ressalta que falta identificar o alvo e como luta. Pernida alerta Gerard a preservar a prova; Gerard pede ouvir sobre o alvo. Nenhuma aceitação pelo grupo",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Prova de abate explicada: parte identificável e relatório do local. Gerard e Pernida querem ir e aguardam a identificação do alvo; contrato ainda não aceito."
+  },
+  "menu": {
+    "options": [
+      "Pedir a identificação completa do alvo, suas capacidades conhecidas e a parte exata que serve de prova.",
+      "Pedir a localização e a rota até a entrada do labirinto.",
+      "Examinar todas as condições restantes do pedido com Albrecht antes de decidir.",
+      "Perguntar sobre relatos de expedições anteriores ao mesmo labirinto.",
+      "Recusar esse pedido e procurar outro trabalho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 9 da primavera de K450, anoitecer\n\nO cordão dos recibos estala entre os dedos de Helga quando ela aperta o nó. Albrecht deixa o contrato aberto e afasta o tinteiro para que os três possam se aproximar. Gerard ocupa um lado inteiro do balcão; Pernida se coloca junto à borda do papel, com as mãos enluvadas apoiadas na madeira.\n\n— O que devemos trazer para provar que o serviço está concluído? — pergunta Dante. — Vamos examinar isso juntos. Quero ouvir os dois.\n\n🔮 Prova do contrato: abate de criatura-alvo, parte identificável e relatório do local — d100 33, SIM, provável 70%. A hipótese de um quadrúpede de carapaça com chifres desiguais e cabeça como prova dá d100 83, NÃO; essa descrição não fica estabelecida.\n\nAlbrecht acompanha com o dedo a cláusula de conclusão.\n\n— O abate do alvo indicado no pedido. Vocês trazem uma parte que permita identificá-lo e um relatório de onde o encontraram e o mataram. A prova e o relato precisam corresponder ao mesmo bicho.\n\n— Não basta dizer que voltamos de um labirinto — acrescenta Helga. Ela deixa os recibos de lado. — Eu confiro a entrega contra o pedido antes de fechar o pagamento.\n\nGerard se inclina sobre o contrato. O couro das correias range quando ele cruza os braços.\n\n— Isso eu entendo. Encontramos o inimigo, matamos e voltamos com a prova. Não temos uma carroça para acompanhar nem um cliente para impedir que corra na direção errada.\n\nPernida passa os olhos da cláusula para o cavaleiro.\n\n— Você pode estragar a prova.\n\nGerard vira o rosto para ele.\n\n— Eu posso carregar o que sobrar.\n\n— E, se não sobrar a parte que identifica?\n\nAlbrecht ergue os olhos do papel.\n\n— Essa é a pergunta certa. Antes de entrarem, a identificação do alvo e da prova precisa estar clara para os três. O pagamento é por esse abate.\n\nO sorriso de Gerard diminui um pouco, mas a disposição continua na voz quando ele responde a Dante.\n\n— Eu quero esse trabalho. Já conhecemos o que cada um faz, e vamos juntos. Não vejo motivo para continuar carregando encomendas enquanto há uma luta esperando. Só precisamos saber qual é o inimigo e onde encontrá-lo.\n\nPernida demora mais sobre o pedido. Seu dedo acompanha a linha que exige o relato do local; depois ele olha para Dante.\n\n— Eu também quero ir. Quero ver o labirinto. Mas ainda não sei o que estamos caçando. Nem como ele luta. Sem isso, posso dizer que quero entrar; não posso dizer onde devemos bater.\n\n— É uma avaliação honesta — diz Albrecht.\n\nHelga aproxima novamente o pedido dos três, mantendo livre a margem ao lado da cláusula de conclusão.\n\n— Os dez mil continuam sendo pelo grupo. A parte que trouxerem serve para comprovar o serviço; não estou comprando qualquer material que apareça no caminho.\n\nGerard descruza os braços e pousa uma mão grande no balcão.\n\n— Então vamos ouvir sobre o alvo.\n\nPernida permanece junto ao papel, atento à resposta que ainda falta. Albrecht mantém o contrato aberto entre os três, pronto para passar da condição de pagamento à identificação da caça.\n\n⚙️ Prova exigida: parte identificável da criatura-alvo e relatório do local do abate. Gerard e Pernida querem participar; ambos apontam a necessidade de conhecer o alvo. Contrato ainda não aceito.\n\n1. Pedir a identificação completa do alvo, suas capacidades conhecidas e a parte exata que serve de prova.\n2. Pedir a localização e a rota até a entrada do labirinto.\n3. Examinar todas as condições restantes do pedido com Albrecht antes de decidir.\n4. Perguntar sobre relatos de expedições anteriores ao mesmo labirinto.\n5. Recusar esse pedido e procurar outro trabalho.\n6. Outra ação (descreva)",
+  "revision_after": 31,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1115,
+    "label": "K450 Primavera 9, 18:35"
+  },
+  "assigned": {
+    "events": [
+      "E000059",
+      "E000060"
+    ],
+    "knowledge": [
+      "K0232",
+      "K0233",
+      "K0234",
+      "K0235",
+      "K0236",
+      "K0237",
+      "K0238",
+      "K0239",
+      "K0240",
+      "K0241"
+    ],
+    "facts": [
+      "F0009",
+      "F0010"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T13:31:43+00:00",
+  "seal": "25588431918d5a1e5cd11c38288bf6d8063b3a5866dbea53360e2e39e797dbb5"
+}

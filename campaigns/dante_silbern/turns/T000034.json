@@ -1,0 +1,195 @@
+{
+  "turn": "T000034",
+  "session": "S0001",
+  "base_revision": 32,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1115
+  },
+  "player_input": "Pedir identificação completa do alvo, capacidades conhecidas e parte exata da prova.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O alvo do pedido é uma aranha gigante do labirinto, cujo relatório descreve teias e veneno e pede as duas presas ainda unidas à placa bucal como prova?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O contrato confirma criatura de labirinto e parte identificável. Define-se um indivíduo de campanha, sem espécie canônica nova; aranha, teia e veneno são um conjunto coerente, distinto da hipótese rejeitada de quadrúpede com chifres.",
+      "roll": 17,
+      "answer": "SIM",
+      "log_id": "D000011"
+    }
+  ],
+  "resolution": "Identificação e prova confirmadas pelo oráculo. Engine scale: Imperial contra A/Santo é resolução narrativa, sem dado. Nenhuma aceitação, viagem ou gasto.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Apresenta a identificação e os relatos disponíveis, distinguindo capacidade relatada de mecanismo desconhecido",
+      "uses_knowledge": [
+        "K0232",
+        "K0237"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Registrar a decisão dos Quincy após a explicação do alvo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Esclarece que as presas devem vir unidas à placa para conferência",
+      "uses_knowledge": [
+        "K0233"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Conferir a peça bucal e o relatório na conclusão, caso aceitem"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Ri do alvo, quer lutar e dispõe-se a preservar a cabeça para a prova, sem temor do monstro",
+      "uses_knowledge": [
+        "K0239"
+      ],
+      "agent_state": {
+        "mood": "entusiasmado com a possibilidade de finalmente lutar"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Quer observar como a criatura produz veneno e reage ao puxão de sua teia",
+      "uses_knowledge": [
+        "K0240"
+      ],
+      "agent_state": {
+        "mood": "curioso sobre o corpo e o funcionamento da aranha"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O alvo do pedido é uma aranha gigante do labirinto, cujo relatório descreve teias e veneno e pede as duas presas ainda unidas à placa bucal como prova? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pede identificação, capacidades e prova exata. Albrecht apresenta aranha gigante de labirinto: teias e veneno relatados; prova são duas presas ainda unidas à placa bucal e relatório do local. Não há explicação do mecanismo do veneno no relato",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard recebe o alvo com entusiasmo arrogante, promete preservar a cabeça se necessário e quer partir para lutar; Pernida quer observar o mecanismo do veneno e a teia. Helga esclarece a identificação pela peça bucal inteira. Contrato não aceito",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Identificação completa apresentada: aranha gigante de labirinto, teias e veneno relatados, prova de duas presas unidas à placa bucal e relatório do local. Gerard quer lutar e Pernida observar a criatura; decisão de Dante pendente."
+  },
+  "menu": {
+    "options": [
+      "Aceitar o contrato e pedir a localização e o caminho até o alvo, seguindo para o labirinto.",
+      "Pedir a localização e as condições de acesso antes de aceitar.",
+      "Perguntar pelo prazo e pelos direitos sobre os materiais da criatura.",
+      "Perguntar se o pedido oferece relatos ou mapas do interior do labirinto.",
+      "Deixar esse contrato em aberto e procurar outro trabalho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 9 da primavera de K450, anoitecer\n\nAlbrecht puxa a folha de identificação para cima do contrato. Helga afasta o registro de pagamentos, abrindo espaço para o desenho e as observações. Gerard já nem olha para o tinteiro; o grande corpo se inclina sobre o balcão, interessado no que finalmente vai poder enfrentar.\n\n— Mostre o alvo — diz Dante. — O que sabem que ele faz e o que devemos trazer dele.\n\n🔮 Identificação do pedido: aranha gigante de labirinto, teias e veneno relatados; prova são as duas presas unidas à placa bucal — d100 17, SIM, provável 70%.\n\nO dedo de Albrecht para sobre a parte dianteira do desenho.\n\n— Uma aranha gigante. O relato registra teias e veneno. A prova está descrita aqui: as duas presas, ainda presas à placa da boca. Tragam essa peça inteira, junto com o relatório do local do abate.\n\nHelga acompanha a indicação e vira a folha ligeiramente para Pernida.\n\n— Assim conferimos as presas e a estrutura de onde foram retiradas. Soltas, vocês perderiam a identificação que o pedido exige.\n\nGerard solta uma risada, grave e satisfeita.\n\n— Então querem a boca dela! Podiam ter começado por aí.\n\nEle estica a mão sobre o papel sem encostar no desenho, medindo com os dedos o lugar da peça.\n\n— Eu deixo a cabeça inteira, se for preciso. O resto não prometo!\n\nPernida se aproxima da ilustração. Seus olhos percorrem a região das presas e voltam para o texto.\n\n— O veneno sai daqui?\n\n— O relatório diz que é venenosa — responde Albrecht. — Não explica o mecanismo. Não vou completar a informação por conta própria.\n\n— Quero ver como faz — diz Pernida.\n\nGerard olha para ele, abrindo um sorriso largo.\n\n— Veja depressa. Eu esperei o dia inteiro!\n\n— Você pode puxar a teia — responde Pernida. — Quero ver se ela puxa de volta.\n\nA risada do cavaleiro cresce, e algumas cabeças se viram no salão. Ele se endireita com a capa branca descendo pelas costas, tão à vontade diante do desenho quanto estivera diante das encomendas.\n\n— Se conseguir me puxar, merece que eu me lembre dela!\n\nAlbrecht retira o dedo do desenho para deixar os três examinarem a folha. Sua voz continua prática, enquanto Gerard já fala da luta como de uma coisa que deseja começar.\n\n— Isso é o que posso confirmar pelo pedido: o alvo, as capacidades relatadas e a peça exigida. Dez mil cobres pela conclusão. O relato do lugar acompanha a prova.\n\nHelga toca a cláusula com a unha.\n\n— Presas e placa bucal juntas. Vou conferir isso quando voltarem.\n\nPernida olha mais uma vez o desenho antes de se afastar o suficiente para Dante ler. Gerard permanece ao lado dele, peito aberto, sorrindo para aquela promessa modesta de combate. Seu entusiasmo não depende da avaliação do mestre da guilda.\n\n⚖️ Escala do engine: espada Imperial de Dante contra referência A/Santo — dois ou mais ranks acima; resolução narrativa, sem dado nem combate estruturado. O rank do pedido não torna esse alvo um rival à altura do grupo.\n\nAlbrecht deixa as folhas reunidas sobre o balcão. Helga mantém o registro à mão, esperando a decisão de Dante; Gerard está pronto para ir, e Pernida ainda acompanha com os olhos o desenho da boca.\n\n1. Aceitar o contrato e pedir a localização e o caminho até o alvo, seguindo para o labirinto.\n2. Pedir a localização e as condições de acesso antes de aceitar.\n3. Perguntar pelo prazo e pelos direitos sobre os materiais da criatura.\n4. Perguntar se o pedido oferece relatos ou mapas do interior do labirinto.\n5. Deixar esse contrato em aberto e procurar outro trabalho.\n6. Outra ação (descreva)",
+  "revision_after": 33,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1130,
+    "label": "K450 Primavera 9, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000061",
+      "E000062"
+    ],
+    "knowledge": [
+      "K0242",
+      "K0243",
+      "K0244",
+      "K0245",
+      "K0246",
+      "K0247",
+      "K0248",
+      "K0249",
+      "K0250",
+      "K0251"
+    ],
+    "facts": [
+      "F0012"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T13:45:20+00:00",
+  "seal": "13054048f2fb97eec630f24d6b5b79cfa747afef96d82a70ee3e7ff194e1706a"
+}

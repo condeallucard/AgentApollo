@@ -1,0 +1,369 @@
+{
+  "turn": "T000042",
+  "session": "S0001",
+  "base_revision": 40,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1190
+  },
+  "player_input": "Concluir ações autorizadas dos companheiros e conferir materiais e saque da câmara.",
+  "intent": {
+    "type": "combat.end",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+18",
+      "mode": "adv",
+      "dice": [
+        10,
+        18
+      ],
+      "kept": 18,
+      "modifier": 18,
+      "total": 36,
+      "source": "engine",
+      "purpose": "ataque em npc_aranha_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000027",
+      "dc": 19,
+      "dc_basis": "CA de npc_aranha_labirinto (ficha)",
+      "margin": 17,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 30 → mod +10 (ficha npc_gerard) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +10 + 11d8 (rei) (rules/combat.json) · CA 19 de npc_aranha_labirinto (ficha) · escala: rei vs santo → advantage",
+      "band": "com sobra",
+      "id": "r1"
+    },
+    {
+      "formula": "1d8+10",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 10,
+      "total": 18,
+      "source": "engine",
+      "purpose": "dano espada",
+      "actor": "npc_gerard",
+      "log_id": "D000028",
+      "id": "r2"
+    },
+    {
+      "formula": "11d8",
+      "mode": "normal",
+      "dice": [
+        3,
+        8,
+        3,
+        2,
+        8,
+        8,
+        8,
+        3,
+        5,
+        1,
+        6
+      ],
+      "kept": 55,
+      "modifier": 0,
+      "total": 55,
+      "source": "engine",
+      "purpose": "extra espada rei",
+      "actor": "npc_gerard",
+      "log_id": "D000029",
+      "id": "r3"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        3,
+        3,
+        7,
+        6,
+        4,
+        2
+      ],
+      "kept": 25,
+      "modifier": 0,
+      "total": 25,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "npc_gerard",
+      "log_id": "D000030",
+      "id": "r4"
+    },
+    {
+      "actor": "npc_pernida",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 6,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 22 → mod +6 (ficha npc_pernida) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: — vs intermediario → normal (rules/ranks.json#scale_resolution) · faixa: INT 22 (sobre-humano (herói de era)) vs tarefa 'profissional treinado' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r5"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Nos embrulhos do covil, além dos espólios do corredor já recolhidos, há equipamento de aço ainda aproveitável para recolher e vender?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Câmara do predador que captura exploradores; já há espólios no corredor. Aqui se verifica somente equipamento recuperável do covil, sem inventar artefato raro nem preço.",
+      "roll": 37,
+      "answer": "SIM",
+      "log_id": "D000031"
+    }
+  ],
+  "resolution": "Conclusão encadeada das ações autorizadas dos NPCs. Rodada3, Gerard98 de dano leva11 para0; morte letal, corpo controlado e corte dirigido preservam boca e carapaça. Oráculo confirma equipamento aproveitável do covil; investigação casual localiza espada usada, sem valor de venda fixado. Cabeça e corpo ainda na câmara; primeiro objetivo feito, entrega pendente.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Conclui o corte preservando cabeça e carapaça e ajuda a baixar embrulhos em busca de material vendável",
+      "uses_knowledge": [
+        "K0277",
+        "K0282",
+        "K0285"
+      ],
+      "agent_state": {
+        "mood": "satisfeito com o abate",
+        "intentions": [
+          "Ajudar a levar a prova e a carcaça para receber e vender"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Mantém os movimentos da aranha sob controle, solta após a morte, procura e guarda a espada recuperada",
+      "uses_knowledge": [
+        "K0278",
+        "K0281",
+        "K0284"
+      ],
+      "agent_state": {
+        "mood": "interessado no aproveitamento da carcaça",
+        "intentions": [
+          "Entender que partes os artesãos aproveitam e guardar o saque para venda"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -11,
+      "reason": "roll:r2+r3+r4"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morte em combate letal; ataque e dano do engine"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "conditions",
+      "value": [],
+      "reason": "corpo morto, controle encerrado"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 3
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_aranha_labirinto.json",
+      "path": "objectives[id=o1].done",
+      "value": true,
+      "reason": "alvo abatido; prova ainda a entregar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials",
+      "value": {
+        "owner": "grupo Quincy",
+        "corpse": "npc_aranha_labirinto",
+        "condition": "cabeça separada atrás da placa; presas unidas à placa bucal; carapaça principal preservada",
+        "proof_delivered": false,
+        "sold": false,
+        "transported": false,
+        "appraisal_pending": true
+      },
+      "reason": "carcaça e prova preservadas no abate"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "state",
+      "value": "Aranha morta; covil examinado, espada usada recuperada. Cabeça com prova e carcaça preservadas na câmara aguardam transporte."
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "espada_aco_covil",
+        "name": "Espada de aço usada recuperada no covil, saque coletivo",
+        "qty": 1,
+        "weight_kg": 3,
+        "value_copper": 0,
+        "appraisal_pending": true,
+        "weapon": "espada",
+        "tags": [
+          "saque_coletivo",
+          "avaliacao_pendente"
+        ]
+      },
+      "reason": "busca no covil, equipamento confirmado pelo oráculo e localizado por investigação"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Nos embrulhos do covil, além dos espólios do corredor já recolhidos, há equipamento de aço ainda aproveitável para recolher e vender? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "death",
+      "summary": "Gerard termina o corte atrás da cabeça, sob controle dos nervos de Pernida; aranha morre. Placa com duas presas e carapaça principal preservadas para prova e venda, ainda na câmara",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 5,
+      "location": "loc_labirinto_oeste"
+    },
+    {
+      "type": "discovery",
+      "summary": "Pernida e Gerard procuram bens vendáveis no covil e recuperam uma espada de aço usada; Pernida a guarda para a divisão do saque. Carcaça preservada para transporte e avaliação, sem venda nem pagamento automático",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "importance": 4,
+      "location": "loc_labirinto_oeste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "situation": "Aranha morta. Prova e carcaça preservadas na câmara, espada usada recolhida por Pernida; grupo decide transporte, venda ou mais exploração."
+  },
+  "menu": {
+    "options": [
+      "Levar a prova, a carcaça e a espada à guilda, concluir o contrato e negociar a venda.",
+      "Guardar a prova e procurar outros objetos vendáveis nas partes próximas do labirinto.",
+      "Examinar com os companheiros quais partes da carcaça podem ser aproveitadas.",
+      "Organizar o transporte do corpo pelas sombras antes de voltar à guilda.",
+      "Continuar a exploração do labirinto, mantendo a carcaça marcada para recolher depois."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto a oeste de Ars, covil da aranha · 🕰️ Dia 9 da primavera de K450, noite\n\nA teia sustenta a aranha acima do chão. Sob o corpo, as presas se destacam na placa bucal; nas paredes, os embrulhos presos à seda interrompem a regularidade dos fios.\n\n— Podem se divertir — diz Dante. — Mas preservem o corpo. A boca é a prova; o restante também pode ser vendido. Artesãos e ferreiros aproveitam essas partes para fazer armaduras e outras peças. E procurem o que mais houver aqui para levar.\n\nGerard abre um sorriso e tira a espada da bainha. O reishi percorre a arma, e a luz azul-branca se espalha pela lâmina larga.\n\n— Uma luta, o pagamento e ainda a carcaça! — Ele olha para Pernida. — Ouviu? Não esmague tudo.\n\n— Eu posso segurar — responde Pernida.\n\n🎲 Iniciativa: Pernida [4]+8 = 12; Gerard [6]+5 = 11; aranha [8]+2 = 10.\n⚙️ AGI das fichas: 26, 20 e 14. Gerard e Pernida são Rei contra referência Santo da aranha A: um rank acima, com vantagem nas ações correspondentes.\n\nPernida ergue a mão esquerda. A pele se abre em fios prateados que avançam para o corpo da criatura. Eles encontram passagem antes que Gerard alcance a malha; as pernas da aranha se contraem e ficam presas no movimento que Pernida lhes impõe.\n\n🎲 Nervos de Pernida: vantagem [12, 3], maior 12 +18 = 30 contra CA 19 → sucesso com sobra.\n⚙️ CON 30: +10; Terra Rei: +8. Os Nervos controlam os movimentos do corpo; Pernida mantém as presas afastadas da lâmina sem esmagar a carcaça.\n\nA aranha continua viva. As pernas procuram apoio, mas obedecem aos fios que agora correm dentro dela. Pernida acompanha o movimento de uma articulação com os olhos.\n\n— Aqui também dobra.\n\n— Estude depois! — troveja Gerard, entrando no alcance da cabeça.\n\nO primeiro golpe entra por trás da placa bucal. A lâmina atravessa a articulação com um estalo úmido; Gerard a retira pelo mesmo corte, deixando as presas inteiras.\n\n🎲 Gerard: ataque 23 contra CA 19; dano 14 +48 = 62. Aranha: PV 160 → 98.\n\nPernida mantém o corpo suspenso na posição. O segundo golpe encontra a abertura do primeiro, e a cabeça cede mais para o lado enquanto os fios prateados impedem que a boca se volte contra o cavaleiro.\n\n🎲 Gerard: ataque 34 contra CA 19; dano 13 +42 +32 = 87. Aranha: PV 98 → 11.\n⚙️ FOR 30: +10; espada Rei: +8, vantagem. A folga do segundo golpe acrescenta metade dos dados de dano.\n\n— Segure assim — diz Gerard.\n\n— Estou segurando.\n\nA lâmina termina o trabalho. A cabeça se separa atrás da placa, e Gerard a acompanha com a mão livre para não deixar as presas baterem na pedra. Pernida baixa o restante do corpo; as pernas cedem uma após a outra, até a carcaça repousar no chão.\n\n🎲 Gerard: ataque 36 contra CA 19; dano 18 +55 +25 = 98. Aranha: PV 11 → 0; morte.\n⚙️ Folga com sobra. Corte atrás da cabeça: placa bucal, presas e carapaça principal preservadas. Nenhum dos Quincy sofre dano.\n\nGerard põe a cabeça ao lado do corpo e examina o resultado, espada ainda na mão.\n\n— Inteira onde importa!\n\nPernida recolhe os nervos, olhando a carcaça agora imóvel.\n\n— Não fez mais teia.\n\n— Também não vai precisar — responde o cavaleiro. — Agora veja o que ela guardou para nós.\n\nA busca continua pela câmara. Sem a criatura ocupando a malha, Pernida examina os volumes presos nas paredes e separa as camadas de seda. Gerard ajuda a baixar o que pode ser alcançado, cuidando para que nada caia sobre a cabeça reservada para a prova.\n\n🔮 Há equipamento de aço aproveitável nos embrulhos do covil — d100 37, SIM, provável 70%.\n⚙️ Investigação de Pernida: INT 22, duas faixas acima da inspeção profissional D/CD 12; sucesso automático, sem dado.\n\nDe um dos embrulhos sai uma espada de aço usada. Pernida limpa a seda do cabo e a retira inteira, sem sinais que permitam tratá-la como arma mágica. Ele a coloca junto dos bens recuperados para venda.\n\n— Esta ainda serve.\n\nGerard olha a arma e depois a carcaça.\n\n— E aquela também. Só precisamos levar.\n\nA cabeça fica separada com as duas presas unidas à placa bucal. O restante do corpo permanece preservado na câmara para transporte e aproveitamento. A espada recuperada está com Pernida; a bolsa de 109 cobres continua com Dante, ainda sem divisão. Nada disso foi vendido, e o pagamento do contrato ainda espera a entrega da prova.\n\n⚙️ Alvo morto e primeiro objetivo concluído. Prova preservada; carcaça recuperável; uma espada de aço usada recolhida, avaliação pendente. Bolsa coletiva: 109 cobres. Saldos pessoais mantidos; Dante com 3.950/4.000 de mana, companheiros sem ferimentos. Cerca de vinte e cinco minutos entre luta, conferência e busca.\n\n1. Levar a prova, a carcaça e a espada à guilda, concluir o contrato e negociar a venda.\n2. Guardar a prova e procurar outros objetos vendáveis nas partes próximas do labirinto.\n3. Examinar com os companheiros quais partes da carcaça podem ser aproveitadas.\n4. Organizar o transporte do corpo pelas sombras antes de voltar à guilda.\n5. Continuar a exploração do labirinto, mantendo a carcaça marcada para recolher depois.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Hans (npc_hans), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Que a taverna pague o tributo e sobre para o inverno (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 41,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1215,
+    "label": "K450 Primavera 9, 20:15"
+  },
+  "assigned": {
+    "events": [
+      "E000074",
+      "E000075"
+    ],
+    "knowledge": [
+      "K0286",
+      "K0287",
+      "K0288",
+      "K0289",
+      "K0290",
+      "K0291"
+    ],
+    "facts": [
+      "F0015"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T16:42:36+00:00",
+  "seal": "47bc8a09b948ac42f6e245c3932bd6f48e8fd33d0a98a061c483b917a8deab27"
+}

@@ -31,7 +31,7 @@
       "npc_hans",
       "npc_marta"
     ],
-    "travel_style": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida também possuem viagem própria pelas sombras."
+    "travel_style": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida viajam pelas sombras mediante autorização revogável de Dante, sob suas ordens, sem reserva."
   },
   "stats": {
     "attributes": {
@@ -43,7 +43,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 4000,
+      "current": 3900,
       "max": 4000,
       "category": "calamidade"
     },
@@ -212,7 +212,8 @@
         "name": "Distribuição da Alma (Schrift e Auswählen)",
         "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4",
         "mechanics": {
-          "CAR": 4
+          "CAR": 4,
+          "lend_free": true
         },
         "last_relevant_turn": null
       },
@@ -346,7 +347,7 @@
         "name": "Schrift",
         "discipline": "heranca",
         "stage": "total",
-        "effect": "dá uma Letra (fragmento de alma entalhado com uma inicial = um poder único) a um adulto que consente, que bebe uma taça do sangue dele; a taça dá também a Linhagem Quincy (Echt). Até Avançado na contida; o estágio inicial da Letra (Santo) é o Vollständig do portador (pilar, asas e halo); Rei na total",
+        "effect": "dá uma Letra (fragmento de alma entalhado com uma inicial = um poder único) a um adulto que consente, que bebe uma taça do sangue dele; a taça dá também a Linhagem Quincy (Echt). Até Avançado na contida; o estágio inicial da Letra (Santo) é o Vollständig do portador (pilar, asas e halo); Rei na total; sem reserva",
         "anchor": "distribuicao_da_alma",
         "canon": "Bleach cap. 543 p. 16 e cap. 565 p. 11–12 (a taça de sangue e a inicial); cap. 556 e 563 (o Vollständig)"
       },
@@ -354,7 +355,7 @@
         "name": "Fragmento",
         "discipline": "heranca",
         "stage": "total",
-        "effect": "um adulto que consente recebe uma gota do sangue dele: o fragmento cura ao entrar uma ferida ou condição que a alma da pessoa não curava sozinha (Cura do rank-âncora) e faz o portador Quincy Echt (traço linhagem_quincy, source dom:pc_dante; reserva 5 de mana). Na morte do portador, volta com o que ele aprendeu (Grimório da Alma). Separado da Letra",
+        "effect": "um adulto que consente recebe uma gota do sangue dele: o fragmento cura ao entrar uma ferida ou condição que a alma da pessoa não curava sozinha (Cura do rank-âncora) e faz o portador Quincy Echt (traço linhagem_quincy, source dom:pc_dante; sem reserva). Na morte do portador, volta com o que ele aprendeu (Grimório da Alma). Separado da Letra",
         "anchor": "distribuicao_da_alma",
         "canon": "Bleach cap. 565 p. 2–6"
       },
@@ -375,7 +376,7 @@
         "name": "Schatten",
         "discipline": "heranca",
         "stage": "total",
-        "effect": "usa a própria sombra como quiser: vai de qualquer sombra a qualquer sombra do mundo, na hora. Os Quincy dele também viajam pela sombra e ficam fora dela quanto quiserem. Sem prazo e sem reino dentro da sombra. Teleporte: uso visto vira fama de anomalia",
+        "effect": "usa a própria sombra como quiser: vai de qualquer sombra a qualquer sombra do mundo, na hora. Os Quincy que ele autoriza também viajam pela sombra, sob as ordens dele, e ficam fora dela quanto quiserem; ele revoga quando quer. Sem prazo e sem reino dentro da sombra. Teleporte: uso visto vira fama de anomalia",
         "anchor": "distribuicao_da_alma",
         "canon": "Klub Outside #937 (a sombra é poder de Yhwach, que ele dá a outros)"
       },
@@ -550,30 +551,53 @@
     "carried": [
       {
         "id": "placa_guilda_dante",
-        "name": "Placa de aventureiro, rank B",
+        "name": "Placa de aventureiro, rank A",
         "qty": 1,
         "weight_kg": 0,
         "value_copper": 0
+      },
+      {
+        "id": "mapa_labirinto_oeste",
+        "name": "Via do contrato e mapa de acesso à ruína a oeste de Ars",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      {
+        "id": "bolsa_teias_corredor",
+        "name": "Bolsa de saque coletivo: 112 cobres ainda não repartidos",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 112,
+        "contents": {
+          "copper": 112
+        },
+        "tags": [
+          "saque_coletivo"
+        ],
+        "source": "T000037; retcon T000038"
       }
     ],
     "equipped": {}
   },
   "money": {
-    "copper": 1097
+    "copper": 13296
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_taverna_candeeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": "B",
+    "rank": "A",
     "completed": {
       "F": 2,
       "E": 1,
       "C": 4,
-      "D": 3
+      "D": 3,
+      "B": 1,
+      "A": 1
     },
-    "consecutive": 10,
+    "consecutive": 11,
     "alias": "Quincy",
     "party_name": "Quincy"
   },

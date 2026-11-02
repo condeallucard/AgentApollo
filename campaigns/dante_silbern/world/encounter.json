@@ -1,0 +1,33 @@
+{
+  "active": false,
+  "round": 3,
+  "order": [
+    "npc_pernida",
+    "npc_gerard",
+    "npc_aranha_labirinto"
+  ],
+  "participants": [
+    {
+      "id": "npc_pernida",
+      "side": "quincy",
+      "engaged": [],
+      "far": []
+    },
+    {
+      "id": "npc_gerard",
+      "side": "quincy",
+      "engaged": [
+        "npc_aranha_labirinto"
+      ],
+      "far": []
+    },
+    {
+      "id": "npc_aranha_labirinto",
+      "side": "monstros",
+      "engaged": [
+        "npc_gerard"
+      ],
+      "far": []
+    }
+  ]
+}

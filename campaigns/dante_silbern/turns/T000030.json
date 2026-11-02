@@ -1,0 +1,44 @@
+{
+  "turn": "T000030",
+  "session": "S0001",
+  "base_revision": 29,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1080
+  },
+  "player_input": "Iniciativas do mundo no dia 9",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

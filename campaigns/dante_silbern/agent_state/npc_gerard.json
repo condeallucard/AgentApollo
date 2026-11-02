@@ -12,27 +12,34 @@
       "text": "Lutar com alguém que valha o milagre",
       "priority": 4,
       "status": "active"
+    },
+    {
+      "id": "G3",
+      "text": "Recomendar a Dante adultos voluntários com arte ao menos Avançada, após observar suas habilidades",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Ganhar recursos com Dante e chegar a contratos maiores"
+    "Observar combatentes adultos voluntários Avançados para recomendar a Dante",
+    "Continuar missões com Dante"
   ],
-  "mood": "satisfeito com a renda crescente",
+  "mood": "satisfeito e interessado em encontrar bons lutadores",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Executa seus serviços e divide os pagamentos; coopera com o trato respeitoso aos clientes, sem abandonar a preferência por combate",
+    "turn": "T000046",
+    "decision": "Confirma a venda pela oferta já examinada e volta a dormir após receber sua parte",
     "uses_knowledge": [
-      "K0003",
-      "K0144"
+      "K0311",
+      "K0320"
     ]
   },
   "reflections": [],
-  "trajectory": "Coopera com a formação do nome Quincy por serviços confiáveis, mantendo a lealdade e a preferência por combate",
+  "trajectory": "Usa a vida de aventureiro para lutar, ganhar e procurar gente que mereça apresentar ao rei",
   "wants_checked": 162007,
   "static_decisions": 0,
-  "last_appearance_turn": "T000025"
+  "last_appearance_turn": "T000046"
 }

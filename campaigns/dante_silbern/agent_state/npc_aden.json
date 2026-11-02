@@ -16,23 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Observar as escolhas do filho no novo patamar de contratos"
+    "Acompanhar como Dante conhece quem deseja receber seu sangue"
   ],
-  "mood": "sereno diante do progresso do filho",
+  "mood": "atento ao começo da procura do filho",
   "reflections": [],
   "trajectory": "Acompanha o crescimento profissional de Dante e oferece conforto de pai, sem escolher o caminho dele",
-  "last_appearance_turn": "T000025",
+  "last_appearance_turn": "T000046",
   "static_decisions": 0,
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Oferece um pequeno conforto ao filho no fim da montagem e observa a promoção sem interferir na decisão da guilda",
+    "turn": "T000046",
+    "decision": "Responde à pergunta do filho sem fingir previsão do futuro, afirma que cada candidato tem vida própria e oferece conforto silencioso",
     "uses_knowledge": [
+      "K0026",
       "K0103"
     ]
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
-  "last_blessing_turn": "T000025"
+  "last_blessing_turn": "T000046"
 }

@@ -1,0 +1,9 @@
+{
+  "id": "loc_dormitorio_guilda_ars",
+  "name": "Dormitório da guilda de Ars",
+  "kind": "aposento",
+  "parent": "loc_guilda_ars",
+  "canon_ref": null,
+  "state": "Pouso oferecido por Albrecht na noite9, aceito por Gerard e Pernida; os dois se recolhem para dormir",
+  "changes": []
+}

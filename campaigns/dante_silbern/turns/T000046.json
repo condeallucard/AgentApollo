@@ -1,0 +1,451 @@
+{
+  "turn": "T000046",
+  "session": "S0001",
+  "base_revision": 44,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1410
+  },
+  "player_input": "Concluir a venda do lote pela oferta aceita em consenso, dividir os ganhos; perguntar mentalmente a Aden como serão os primeiros Quincy e entrar na taverna aberta para conhecer a noite. Preparar checkpoint e commit para troca de chat sem encerrar sessão.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Venda consensual autorizada pelo jogador concluída, sem retcon dos turnos anteriores. Divisão6166 cada e2coletivo. Pergunta mental ao patrono respondida por sua presença física; entrada na taverna sem compras. Checkpoint de conversa será feito sem fechar a sessão.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Confirma a venda pela oferta já examinada e volta a dormir após receber sua parte",
+      "uses_knowledge": [
+        "K0311",
+        "K0320"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Observar combatentes adultos voluntários Avançados para recomendar a Dante",
+          "Continuar missões com Dante"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Concorda em vender, continua curioso sobre o trabalho dos artesãos e volta a dormir",
+      "uses_knowledge": [
+        "K0312",
+        "K0321"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Conclui a compra e distribui o pagamento após a concordância do grupo",
+      "uses_knowledge": [
+        "K0325",
+        "K0335"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Encerrar o registro do lote comprado dos Quincy"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Responde à pergunta do filho sem fingir previsão do futuro, afirma que cada candidato tem vida própria e oferece conforto silencioso",
+      "uses_knowledge": [
+        "K0026",
+        "K0103"
+      ],
+      "agent_state": {
+        "mood": "atento ao começo da procura do filho",
+        "intentions": [
+          "Acompanhar como Dante conhece quem deseja receber seu sangue"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Recebe o novo freguês, apresenta-se e oferece lugar, caldo ou bebida sem presumir pedido",
+      "uses_knowledge": [],
+      "checked": true,
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_taverna_candeeiro.json",
+      "value": {
+        "id": "loc_taverna_candeeiro",
+        "name": "Taverna do Candeeiro",
+        "kind": "taverna",
+        "parent": "loc_ruas_guilda_ars",
+        "canon_ref": null,
+        "state": "Taverna da esquina já aberta na cena anterior, formalizada com nome; Lina atende no fim da noite, há caldo quente, bebidas, balcão e mesa livre. Dante entra sem pedir consumo ainda.",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lina_candeeiro.json",
+      "value": {
+        "id": "npc_lina_candeeiro",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Lina",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 414,
+            "season": "verao",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher adulta de cabelo castanho em trança grossa, mangas arregaçadas e avental claro",
+          "personality": "Atenta aos fregueses e prática com o movimento da noite",
+          "voice": "Clara e direta, sem gritar pelo salão",
+          "background": "Taverneira do Candeeiro, perto da guilda em Ars",
+          "wants": "Servir os fregueses tardios e encerrar a noite com as contas em ordem",
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "location": "loc_taverna_candeeiro",
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "conditions": [],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "npc:npc_lina_candeeiro",
+      "op": "create",
+      "file": "agent_state/npc_lina_candeeiro.json",
+      "value": {
+        "npc": "npc_lina_candeeiro",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Servir fregueses tardios e fechar as contas da noite",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Receber Dante e perguntar se quer comida ou bebida"
+        ],
+        "mood": "ocupada com o fim da noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 6166,
+      "reason": "venda:lote_aranha; terço inteiro de18500"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 6166,
+      "reason": "venda:lote_aranha; terço inteiro de18500"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 6166,
+      "reason": "venda:lote_aranha; terço inteiro de18500"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=bolsa_teias_corredor].contents.copper",
+      "value": 112,
+      "reason": "resto indivisível de2 da venda somado ao coletivo110"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=bolsa_teias_corredor].value_copper",
+      "value": 112,
+      "reason": "saldo coletivo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=bolsa_teias_corredor].name",
+      "value": "Bolsa de saque coletivo: 112 cobres ainda não repartidos",
+      "reason": "saldo coletivo"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "espada_aco_covil"
+      },
+      "reason": "vendida à filial"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "seda_aranha_amostra"
+      },
+      "reason": "vendida à filial"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "escudo_aco_galeria"
+      },
+      "reason": "vendido à filial"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.sold",
+      "value": true,
+      "reason": "venda da carcaça aceita e paga"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.owner",
+      "value": "Guilda de Aventureiros de Ars",
+      "reason": "venda"
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "set",
+      "file": "agent_state/npc_albrecht_guilda.json",
+      "path": "offers[id=compra_lote_aranha].status",
+      "value": "accepted",
+      "reason": "grupo concordou e PC autorizou venda"
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "set",
+      "file": "agent_state/npc_albrecht_guilda.json",
+      "path": "offers[id=compra_lote_aranha].paid",
+      "value": true,
+      "reason": "pagamento18500"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_taverna_candeeiro",
+      "reason": "entra na taverna da esquina"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante volta brevemente, confirma concordância de Gerard e Pernida e vende à guilda o lote por18500; Helga regulariza entrega e pagamento. Cada um recebe6166, dois cobres vão para o coletivo112. Companheiros voltam a dormir. Carcaça, seda, espada e escudo passam para a guilda",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta mentalmente a Aden como serão os primeiros Quincy. Aden responde do lugar físico onde está, só para Dante: não sabe seus rostos nem vê o futuro aqui, e a oferta não apaga as vidas e os motivos de quem a aceitar; aconselha conhecer as pessoas",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Aden toca brevemente o braço de Dante com a mão direita, olhos fechados, manga esquerda vazia; calor brando alivia peso muscular do dia, sem bônus ou recurso guardado",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "alívio passageiro do peso muscular do dia"
+      }
+    },
+    {
+      "type": "travel",
+      "summary": "Dante entra na taverna aberta da esquina, chamada Candeeiro; Lina se apresenta e oferece lugar no balcão ou mesa, caldo ou bebida, sem consumo pedido. Salão com fregueses humanos, anão e mulher bestial em seus próprios assuntos; Aden permanece visível só a Dante",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_lina_candeeiro"
+    ],
+    "location": "loc_taverna_candeeiro",
+    "situation": "Dante no Candeeiro, recebido por Lina, sem pedir consumo. Venda concluída; companheiros dormem na guilda. Aden respondeu sobre primeiros Quincy e permanece calado no salão."
+  },
+  "menu": {
+    "options": [
+      "Sentar no balcão, pedir caldo e conversar com Lina sobre o movimento noturno.",
+      "Escolher a mesa junto à parede e observar o salão antes de pedir alguma coisa.",
+      "Perguntar a Lina que bebidas e pratos ainda estão disponíveis e quanto custam.",
+      "Aproximar-se dos viajantes e perguntar como está a estrada que pretendem seguir.",
+      "Ficar no balcão e perguntar se aventureiros costumam frequentar a casa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro, Ars · 🕰️ Dia 9 da primavera de K450, perto da meia-noite\n\nA oferta não fica para outra conversa. Dante volta brevemente à guilda, confirma a concordância de Gerard e Pernida e encerra a venda com a filial. Os dois são acordados apenas pelo tempo de acertar a decisão; Gerard continua querendo vender, e Pernida concorda em trocar os materiais pelo pagamento, guardando a curiosidade de ver o trabalho dos artesãos depois.\n\n— Feche o lote pelo valor combinado — diz Dante ao retornar ao atendimento.\n\nHelga confere a avaliação, e a guilda recebe a carcaça, a seda, a espada e o escudo. O pagamento é separado segundo a divisão que os três já usam. Gerard e Pernida recebem suas parcelas e voltam a se recolher; a carga deixa de ser responsabilidade do grupo.\n\n💰 Venda concluída: 18.500 cobres; 6.166 para cada um e dois cobres restantes para a bolsa coletiva.\n⚙️ Dante: 13.296 cobres. Gerard e Pernida: 13.596 cada. Saque coletivo ainda não repartido: 112 cobres. O lote foi entregue à guilda.\n\nDe volta à rua, Dante encontra Aden junto à pedra onde ele permanece sentado. O manto branco acompanha a dobra do joelho; a mão direita está pousada sobre ele, e a manga esquerda cai vazia. A pergunta chega em pensamento, sem que Dante a entregue à rua:\n\n— Como serão os primeiros Quincy?\n\nAden inclina ligeiramente o rosto na direção dele, os olhos ainda fechados.\n\n— Ainda não conheço seus rostos, filho. — A voz chega do lugar onde ele está sentado, baixa, só para Dante. — Aqui eu não vejo o que virá.\n\nEle deixa o som dos passos na rua passar entre as palavras.\n\n— Vão chegar com uma vida anterior à sua oferta. O sangue que você der não apaga o que já são.\n\nA mão direita se ergue e toca por um instante o braço de Dante. Um calor brando desfaz o peso do dia nos músculos, sem acrescentar força nem recurso guardado.\n\n— Conheça essas pessoas. A primeira coisa que terá de descobrir não é o poder delas.\n\nA conversa termina ali, com espaço para a resposta que só os encontros poderão dar. Dante segue até a porta iluminada da taverna e entra.\n\nO calor do salão encontra o rosto antes que o cheiro do caldo alcance a rua. Um anão está inclinado sobre uma tigela, juntando os últimos pedaços com o pão. Perto da parede, dois humanos conversam sobre uma carga que precisa sair cedo; junto ao balcão, uma mulher de orelhas bestiais aquece as mãos ao redor de uma caneca.\n\nHá vozes suficientes para preencher o lugar sem esconder o arrastar de uma cadeira. O fogo estala no fundo. Uma colher bate na borda de uma panela, e uma mulher de trança grossa, mangas arregaçadas e avental claro ergue os olhos para Dante.\n\nO olhar dela acompanha a altura do recém-chegado, o cabelo loiro comprido e a fita vermelha; depois volta ao rosto dele. A taverneira termina de pousar uma tigela antes de falar.\n\n— Boa noite. Pode entrar. Sou Lina.\n\nEla indica uma mesa livre junto à parede e o espaço disponível no balcão.\n\n— Ainda tem caldo quente. Se veio só beber, também dá tempo.\n\nA mulher bestial olha de relance para Dante e volta à caneca. Um dos homens perto da parede interrompe a frase por um instante, depois retoma a discussão da carga. A chegada é notada, mas a noite deles continua.\n\nAden está num canto do salão, de olhos fechados, com a mão direita apoiada no tampo de uma mesa vazia. Permanece calado enquanto Lina espera saber onde Dante quer ficar. Pela porta ainda aberta, a rua de Ars aparece como uma faixa escura entre as luzes das casas.\n\n⚙️ Venda resolvida; nenhum pedido de comida ou bebida feito ainda. Dante mantém 3.900/4.000 de mana. Gerard e Pernida descansam na guilda. Vinte minutos passam entre a conclusão do negócio, a conversa com Aden e a chegada ao Candeeiro.\n\n1. Sentar no balcão, pedir caldo e conversar com Lina sobre o movimento noturno.\n2. Escolher a mesa junto à parede e observar o salão antes de pedir alguma coisa.\n3. Perguntar a Lina que bebidas e pratos ainda estão disponíveis e quanto custam.\n4. Aproximar-se dos viajantes e perguntar como está a estrada que pretendem seguir.\n5. Ficar no balcão e perguntar se aventureiros costumam frequentar a casa.\n6. Outra ação (descreva)",
+  "revision_after": 45,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1430,
+    "label": "K450 Primavera 9, 23:50"
+  },
+  "assigned": {
+    "events": [
+      "E000089",
+      "E000090",
+      "E000091",
+      "E000092"
+    ],
+    "knowledge": [
+      "K0339",
+      "K0340",
+      "K0341",
+      "K0342",
+      "K0343",
+      "K0344",
+      "K0345",
+      "K0346",
+      "K0347",
+      "K0348",
+      "K0349"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T21:42:41+00:00",
+  "seal": "ee47bc93455f4f5824d7879b7832a5ce76bcb1058f434e5eb113640ce5902e23"
+}

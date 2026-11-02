@@ -1,0 +1,344 @@
+{
+  "turn": "T000045",
+  "session": "S0001",
+  "base_revision": 43,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1320
+  },
+  "player_input": "Agradecer reconhecimento, discutir oferta com Gerard e Pernida; perguntar se querem continuar aventureiros e recomendar adultos ao menos Avançados que queiram virar Quincy. Lembrar que hospedagem é na casa dos pais. Depois deixá-los descansar e passear só por Ars com dinheiro, sem falas literais pré-escritas.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa composta e passeio autorizados: intenções viram discurso direto na voz de Dante, NPCs escolhem pouso e aceitam objetivo de recomendar candidatos, sem criar nomes nem transformar ninguém. Transação permanece aberta; não passa noite inteira nem concede recuperação por sono ao PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Aceita que os Quincy conversem e aguarda decisão de venda",
+      "uses_knowledge": [
+        "K0310",
+        "K0315"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Indica o dormitório aos dois e confirma a hospitalidade oferecida, sem cobrar",
+      "uses_knowledge": [
+        "K0322"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Aguardar decisão sobre a compra do lote dos Quincy"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Recomenda vender o lote, quer continuar como aventureiro ao lado de Dante e assume observar combatentes adultos voluntários ao menos Avançados; escolhe o pouso da guilda nesta noite",
+      "uses_knowledge": [
+        "K0311",
+        "K0316",
+        "K0320"
+      ],
+      "agent_state": {
+        "mood": "satisfeito e interessado em encontrar bons lutadores",
+        "intentions": [
+          "Observar combatentes adultos com domínio ao menos Avançado para recomendar a Dante",
+          "Continuar trabalhando com Dante e pagar o próprio sustento"
+        ],
+        "trajectory": "Usa a vida de aventureiro para lutar, ganhar e procurar gente que mereça apresentar ao rei"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Quer seguir com o grupo, observar ofícios e recomendar adultos voluntários ao menos Avançados; aproveita o pouso da guilda sem ir atrás de Dante no passeio",
+      "uses_knowledge": [
+        "K0312",
+        "K0317",
+        "K0321"
+      ],
+      "agent_state": {
+        "mood": "curioso por possíveis novos Quincy",
+        "intentions": [
+          "Observar habilidades e interesse de adultos com domínio ao menos Avançado para apresentar a Dante",
+          "Entender o aproveitamento das placas da aranha por artesãos"
+        ],
+        "trajectory": "Conhece o mundo pelos trabalhos e passa a observar quem pode querer se juntar aos Quincy"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_dormitorio_guilda_ars.json",
+      "value": {
+        "id": "loc_dormitorio_guilda_ars",
+        "name": "Dormitório da guilda de Ars",
+        "kind": "aposento",
+        "parent": "loc_guilda_ars",
+        "canon_ref": null,
+        "state": "Pouso oferecido por Albrecht na noite9, aceito por Gerard e Pernida; os dois se recolhem para dormir",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_ruas_guilda_ars.json",
+      "value": {
+        "id": "loc_ruas_guilda_ars",
+        "name": "Ruas de Ars próximas à guilda",
+        "kind": "rua",
+        "parent": "loc_ars",
+        "canon_ref": "loc_ars",
+        "state": "Trecho do bulevar próximo da guilda, tarde da noite: lojas fechando, vitrines visíveis e taverna aberta com cheiro de caldo; moradores e viajantes em movimento",
+        "changes": []
+      }
+    },
+    {
+      "by": "npc:npc_gerard",
+      "op": "append",
+      "file": "agent_state/npc_gerard.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Recomendar a Dante adultos voluntários com arte ao menos Avançada, após observar suas habilidades",
+        "priority": 4,
+        "status": "active"
+      }
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "append",
+      "file": "agent_state/npc_pernida.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Recomendar a Dante adultos voluntários com arte ao menos Avançada, observando habilidades e interesse",
+        "priority": 4,
+        "status": "active"
+      }
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "set",
+      "file": "agent_state/npc_albrecht_guilda.json",
+      "path": "offers[id=hospitalidade_quincy_noite9].accepted_by",
+      "value": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "reason": "cada NPC aceita o pouso; nenhuma aceitação pelo PC"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_dormitorio_guilda_ars",
+      "reason": "recolhe-se para dormir"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_dormitorio_guilda_ars",
+      "reason": "recolhe-se para dormir"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "conditions",
+      "value": {
+        "id": "dormindo",
+        "source": "pouso na guilda noite9"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "conditions",
+      "value": {
+        "id": "dormindo",
+        "source": "pouso na guilda noite9"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_ruas_guilda_ars",
+      "reason": "passeio noturno autorizado pelo jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante agradece reconhecimento e hospitalidade e leva a oferta para conversa reservada com Gerard e Pernida. Albrecht aguarda decisão; nenhuma venda",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Em particular, Dante pergunta aos dois pelo futuro como aventureiros e hospedagem, lembrando que a taverna é de Hans e Marta; Gerard quer seguir lutando e ganhando ao lado de Dante, Pernida seguir com o grupo e aprender. Os dois escolhem usar o pouso oferecido na guilda nesta noite",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede recomendação de adultos voluntários com arte ao menos Avançada para se tornarem Quincy. Gerard aceita observar combatentes; Pernida aceita observar habilidades e interesse. Não indicam nomes, não prometem dom a terceiros nem decidem pelo PC. Sobre o lote, Gerard recomenda vender e Pernida quer conhecer o aproveitamento por artesãos; venda continua pendente",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "rest",
+      "summary": "Helga indica o dormitório e confirma pouso oferecido para Gerard e Pernida; os dois se recolhem e começam a dormir enquanto Dante sai para caminhar",
+      "witnesses": [
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "travel",
+      "summary": "Dante passeia sozinho pelas ruas próximas da guilda de Ars, sem comprar; observa lojas fechando, vitrines e taverna ainda aberta. Aden acompanha em silêncio, visível só ao PC",
+      "witnesses": [],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "location": "loc_ruas_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Dante passeia só por Ars perto da guilda, lojas fechando e taverna aberta; nenhuma compra. Gerard e Pernida dormem na guilda, assumindo buscar candidatos Quincy. Oferta de compra pendente."
+  },
+  "menu": {
+    "options": [
+      "Entrar na taverna aberta e conhecer o movimento da noite.",
+      "Caminhar pelo bulevar e observar Ars sem pressa.",
+      "Examinar as vitrines para escolher o que procurar durante o dia.",
+      "Sentar um pouco e conversar com Aden sobre os primeiros candidatos Quincy.",
+      "Voltar para a taverna de Hans e Marta e passar o restante da noite em casa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars, ruas próximas à guilda · 🕰️ Dia 9 da primavera de K450, perto da meia-noite\n\nHelga deixa a avaliação sobre o balcão. Albrecht recolhe o contrato quitado, e a conversa do salão já se mistura outra vez ao som das canecas e dos passos. A cabeça da aranha continua atraindo olhares na entrada.\n\n— Obrigado pelo reconhecimento e pela hospitalidade — diz Dante. — Vou conversar com os dois sobre a oferta.\n\nAlbrecht assente.\n\n— Falem entre vocês. A avaliação está aí.\n\nDante se afasta com Gerard e Pernida para um ponto da guilda onde podem conversar sem o salão ouvindo. A proposta de dezoito mil e quinhentos cobres fica entre os três.\n\nGerard nem precisa olhar outra vez para os valores.\n\n— Eu venderia. A aranha já me deu a luta; não preciso guardar a casca como lembrança!\n\nPernida toca a linha referente às placas.\n\n— Quero saber quem vai usar. Posso ver o trabalho depois.\n\n— Você quer acompanhar a aranha até ela virar armadura? — pergunta Gerard.\n\n— Quero ver o que muda.\n\nO cavaleiro ri, mas deixa que ele termine de ler. Dante passa da oferta para os próximos dias.\n\n— Querem continuar trabalhando como aventureiros? A casa onde estamos é de Hans e Marta. Vocês são hóspedes deles. Quero saber como pretendem viver daqui em diante.\n\nGerard se recosta, ocupando o espaço com os ombros largos.\n\n— Quero lutar, ganhar e estar ao seu lado. A guilda serve para isso, por enquanto. Se amanhã houver outro caminho para uma boa luta, eu o sigo. Não vou passar a vida esperando que seus pais me deem cama e comida.\n\nPernida olha para Dante.\n\n— Quero continuar indo com vocês. Nos trabalhos eu vejo coisas novas. Posso pagar onde dormir.\n\n— Hoje nem precisa — diz Gerard. — O mestre ofereceu cama. Vamos usar!\n\nDante mantém a voz baixa quando chega ao assunto que pertence apenas aos três.\n\n— E quero que me recomendem pessoas para se tornarem Quincy. Adultos que queiram receber o dom. Procurem quem já tenha pelo menos domínio Avançado de uma arte.\n\nGerard se inclina para a conversa, agora sem o tom de proclamação que usou no salão.\n\n— Posso procurar entre quem luta. Quero ver o que fazem antes de trazer alguém até você. A placa pendurada no pescoço não me diz se presta.\n\nPernida acompanha com os olhos a identificação nova de Gerard.\n\n— Avançado na arte. Não na guilda.\n\n— Exatamente — responde Dante.\n\n— Eu vou olhar como usam o que sabem — diz Pernida. — Depois pergunto se querem conhecer você.\n\nNenhum dos dois apresenta um nome naquela noite. Gerard assume a procura por combatentes que possa observar; Pernida se interessa por quem demonstra habilidade no próprio ofício. Ambos deixam a escolha final e a concessão do dom com Dante.\n\nA conversa termina sem fechar a venda. A oferta continua em aberto, mas os dois concordam em aproveitar o pouso oferecido pela guilda naquela noite, em vez de retornar à taverna dos pais. Helga indica o dormitório aos dois e confirma o que Albrecht ofereceu.\n\n— As camas desta noite ficam por conta da filial.\n\n— Se precisarem de nós, sabemos voltar pela sombra — diz Gerard a Dante antes de acompanhar Pernida.\n\nMais tarde, os dois se recolhem. A espada, o escudo e a amostra de seda continuam sob os cuidados deles; a carcaça permanece separada junto à guilda, ainda pertencendo ao grupo. Dante deixa o prédio para caminhar por Ars.\n\nA rua tem outro ritmo àquela hora. Um anão abaixa a portinhola de uma loja e testa a tranca; perto da esquina, uma mulher de orelhas bestiais sacode a água da capa antes de entrar numa taverna. Um elfo atravessa carregando um embrulho comprido debaixo do braço. O cheiro de caldo quente chega por uma porta ainda aberta, misturado à fumaça das lamparinas.\n\nDante segue sem os passos da armadura de Gerard atrás dele. As lojas que encerram o expediente deixam objetos nas vitrines; as casas de comida e bebida conservam faixas de luz sobre a pedra da rua. Perto de uma porta, a conversa de dois fregueses baixa quando ele passa. Um deles acompanha por um instante a altura do rapaz e o cabelo loiro preso pela fita vermelha, depois volta a falar com o companheiro.\n\nA bolsa pessoal tem sete mil cento e trinta cobres. Nenhuma entrega o leva de um balcão ao seguinte agora; diante das portas e das ruas que continuam abertas, a próxima parada é escolha dele.\n\nAden está sentado num ressalto de pedra junto ao caminho, olhos fechados, a mão direita pousada no joelho e a manga esquerda vazia. Permanece calado. Adiante, a taverna conserva a porta aberta; do outro lado, o bulevar segue para além das lojas que estão fechando.\n\n⚙️ Gerard e Pernida dormem na guilda, com pouso oferecido; passam a procurar possíveis candidatos adultos, voluntários e ao menos Avançados, sem nome indicado ou transformação realizada. Oferta de 18.500 cobres ainda pendente. Nenhuma compra: Dante mantém 7.130 cobres, saque coletivo 110 e mana 3.900/4.000. Uma hora e meia passa na conversa, recolhimento e passeio.\n\n1. Entrar na taverna aberta e conhecer o movimento da noite.\n2. Caminhar pelo bulevar e observar Ars sem pressa.\n3. Examinar as vitrines para escolher o que procurar durante o dia.\n4. Sentar um pouco e conversar com Aden sobre os primeiros candidatos Quincy.\n5. Voltar para a taverna de Hans e Marta e passar o restante da noite em casa.\n6. Outra ação (descreva)",
+  "revision_after": 44,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1410,
+    "label": "K450 Primavera 9, 23:30"
+  },
+  "assigned": {
+    "events": [
+      "E000084",
+      "E000085",
+      "E000086",
+      "E000087",
+      "E000088"
+    ],
+    "knowledge": [
+      "K0324",
+      "K0325",
+      "K0326",
+      "K0327",
+      "K0328",
+      "K0329",
+      "K0330",
+      "K0331",
+      "K0332",
+      "K0333",
+      "K0334",
+      "K0335",
+      "K0336",
+      "K0337",
+      "K0338"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T19:54:09+00:00",
+  "seal": "a5fb3a8433923b88f43f28694c543e875cb67a878643c6076eb8fabfba177f9c"
+}

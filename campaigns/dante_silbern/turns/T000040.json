@@ -1,0 +1,321 @@
+{
+  "turn": "T000040",
+  "session": "S0001",
+  "base_revision": 38,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1190
+  },
+  "player_input": "Resolver as ações autônomas de Gerard e Pernida autorizadas por Dante, preservando carcaça e buscando saque.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 5,
+      "total": 11,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_gerard",
+      "log_id": "D000016",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_gerard)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+8",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 8,
+      "total": 12,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_pernida",
+      "log_id": "D000017",
+      "initiative": true,
+      "provenance": "AGI 26 → mod +8 (ficha npc_pernida)",
+      "id": "r2"
+    },
+    {
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 2,
+      "total": 10,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_aranha_labirinto",
+      "log_id": "D000018",
+      "initiative": true,
+      "provenance": "AGI 14 → mod +2 (ficha npc_aranha_labirinto)",
+      "id": "r3"
+    },
+    {
+      "actor": "npc_pernida",
+      "purpose": "",
+      "attribute": "CON",
+      "dc": 19,
+      "dc_basis": "CD 19 = CA de npc_aranha_labirinto (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_aranha_labirinto",
+      "formula": "1d20+18",
+      "mode": "adv",
+      "dice": [
+        12,
+        3
+      ],
+      "kept": 12,
+      "modifier": 18,
+      "total": 30,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000019",
+      "provenance": "CON 30 → mod +10 (ficha npc_pernida) · rank terra=rei → +8 (ficha; rules/ranks.json#attack_bonus) · CD 19 = CA de npc_aranha_labirinto (ficha) · escala: rei vs santo → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r4"
+    },
+    {
+      "formula": "1d20+18",
+      "mode": "adv",
+      "dice": [
+        5,
+        1
+      ],
+      "kept": 5,
+      "modifier": 18,
+      "total": 23,
+      "source": "engine",
+      "purpose": "ataque em npc_aranha_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000020",
+      "dc": 19,
+      "dc_basis": "CA de npc_aranha_labirinto (ficha)",
+      "margin": 4,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 30 → mod +10 (ficha npc_gerard) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +10 + 11d8 (rei) (rules/combat.json) · CA 19 de npc_aranha_labirinto (ficha) · escala: rei vs santo → advantage",
+      "band": "limpo",
+      "id": "r5"
+    },
+    {
+      "formula": "1d8+10",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 10,
+      "total": 14,
+      "source": "engine",
+      "purpose": "dano espada",
+      "actor": "npc_gerard",
+      "log_id": "D000021",
+      "id": "r6"
+    },
+    {
+      "formula": "11d8",
+      "mode": "normal",
+      "dice": [
+        2,
+        7,
+        8,
+        5,
+        1,
+        6,
+        4,
+        3,
+        3,
+        5,
+        4
+      ],
+      "kept": 48,
+      "modifier": 0,
+      "total": 48,
+      "source": "engine",
+      "purpose": "extra espada rei",
+      "actor": "npc_gerard",
+      "log_id": "D000022",
+      "id": "r7"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Rodada1: nervos acertam30 contra CA19; corpo controlado, aranha não morde. Gerard causa62, PV98. Dante não ataca.",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Imobiliza o corpo com os nervos sem esmagar, deixando a boca fora do golpe",
+      "uses_knowledge": [
+        "K0278",
+        "K0275"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Preservar corpo e boca para venda e prova"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Avança e golpeia atrás da cabeça como ordenado, preservando a boca",
+      "uses_knowledge": [
+        "K0277",
+        "K0274"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -62,
+      "reason": "roll:r6+r7"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/encounter.json",
+      "value": {
+        "active": true,
+        "round": 1,
+        "order": [
+          "npc_pernida",
+          "npc_gerard",
+          "npc_aranha_labirinto"
+        ],
+        "participants": [
+          {
+            "id": "npc_pernida",
+            "side": "quincy",
+            "engaged": [],
+            "far": []
+          },
+          {
+            "id": "npc_gerard",
+            "side": "quincy",
+            "engaged": [
+              "npc_aranha_labirinto"
+            ],
+            "far": []
+          },
+          {
+            "id": "npc_aranha_labirinto",
+            "side": "monstros",
+            "engaged": [
+              "npc_gerard"
+            ],
+            "far": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "conditions",
+      "value": {
+        "id": "controlado_por_nervos",
+        "source": "npc_pernida",
+        "effect": "movimentos controlados por Pernida, sem mordida enquanto o corpo é mantido imóvel",
+        "reason": "check:r4; os_nervos da ficha"
+      }
+    },
+    {
+      "by": "npc:npc_aranha_labirinto",
+      "op": "create",
+      "file": "agent_state/npc_aranha_labirinto.json",
+      "value": {
+        "npc": "npc_aranha_labirinto",
+        "goals": [],
+        "intentions": [
+          "Capturar intrusos na teia"
+        ],
+        "mood": "predadora contida pelos nervos"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Pernida controla os movimentos da aranha sem esmagar; Gerard avança e corta atrás da cabeça: 62 de dano, PV160 para98; boca e carcaça preservadas. A criatura não consegue morder sob controle",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "importance": 4,
+      "location": "loc_labirinto_oeste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Pernida age primeiro e a aranha fica sob controle dos nervos. Gerard avança e corta atrás da cabeça, preservando a boca. 🎲 Iniciativa Gerard11, Pernida12, aranha10; nervos30 contra CA19; ataque23 contra CA19; danos14 e48, total62. ⚙️ CON30+TerraRei e FOR30+espadaRei, vantagem contra Santo; PV160 para98.",
+  "revision_after": 39,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1190,
+    "label": "K450 Primavera 9, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000072"
+    ],
+    "knowledge": [
+      "K0280",
+      "K0281",
+      "K0282"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T16:39:54+00:00",
+  "seal": "7070dd97f08db4f1780456752232bafa0c1966263db87fca0b0799f0ee35d770"
+}

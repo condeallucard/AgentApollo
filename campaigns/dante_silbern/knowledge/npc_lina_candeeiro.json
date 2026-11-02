@@ -1,0 +1,25 @@
+{
+  "holder": "npc_lina_candeeiro",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Dante entra na taverna aberta da esquina, chamada Candeeiro; Lina se apresenta e oferece lugar no balcão ou mesa, caldo ou bebida, sem consumo pedido. Salão com fregueses humanos, anão e mulher bestial em seus próprios assuntos; Aden permanece visível só a Dante",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0348",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000046"
+      }
+    }
+  ]
+}

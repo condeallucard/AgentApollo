@@ -1,0 +1,36 @@
+{
+  "id": "quest_aranha_labirinto",
+  "title": "Abate da aranha do labirinto oeste",
+  "type": "guild",
+  "rank": "A",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante",
+    "npc_gerard",
+    "npc_pernida"
+  ],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Abater a aranha gigante do pedido, de teias e veneno relatados",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Entregar as duas presas unidas à placa bucal e relatório do local do abate",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 10000,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": null,
+  "on_fail": "Sem comprovação não há pagamento de conclusão",
+  "on_ignore": "Pedido segue sem conclusão enquanto não houver prova",
+  "briefing": "Aranha gigante em labirinto a oeste de Ars. Teias e veneno relatados; mecanismo do veneno não descrito. Prova: duas presas unidas à placa bucal e relatório do local do abate. Acesso pela estrada oeste e desvio marcado no mapa.",
+  "resolved_by": "dado:T000040,T000041,T000042"
+}

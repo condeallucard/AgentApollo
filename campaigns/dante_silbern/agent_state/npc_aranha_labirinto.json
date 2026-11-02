@@ -1,0 +1,8 @@
+{
+  "npc": "npc_aranha_labirinto",
+  "goals": [],
+  "intentions": [
+    "Capturar intrusos na teia"
+  ],
+  "mood": "predadora contida pelos nervos"
+}

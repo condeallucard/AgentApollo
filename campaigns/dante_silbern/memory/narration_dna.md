@@ -7,6 +7,13 @@
 > turno (o resumo da conversa a perde; este arquivo volta a cada retomada).
 
 ## Decupagem típica
+- T000046: autor pede que o Mestre sugira troca de chat em conversas longas, em ponto estável, e prepare cursor/validate/commit sem aguardar uma reclamação; autorização específica supera a orientação genérica de não oferecer salvar. Preservar sessão aberta ao trocar apenas de chat. Não prometer acesso a medidor exato de contexto. Proposta de venda consensual e autorizada se conclui em turno composto, sem novo menu só para repetir a aceitação.
+- T000039–T000042: ler a intenção completa do jogador: falas sobre carcaça, armaduras, artesãos e venda explicam aos companheiros um objetivo prático. NPCs devem agir sobre isso (preservar corpo, procurar e recolher material vendável); não reduzir a fala à antiga exigência de placa bucal. Material de monstro e bens de labirinto são saque econômico; moedas só surgem da venda aplicada.
+- T000038: retcon aprovado da busca de T000037. A dificuldade mede a ocultação concreta, nunca herda rank do contrato ou do lugar. Inspeção profissional entre teias comuns, sem ocultação especial estabelecida, é casual para CON 30; consultar escala antes do dado. Bolsa original de 109 cobres recuperada sem rerrolar. Não explicar CD como obstáculo extraordinário só porque a quest é A.
+- T000037: instrução permanente da campanha, válida também em sessão nova ou após compactação: ignorar Ponytail em MODO JOGO. Não exigir que o jogador repita stop ponytail ao retomar. Este registro é preferência da mesa; não é alteração global do plugin.
+- T000036, recado 8 do autor: Ponytail desativado expressamente, inclusive se o aviso do plugin reaparecer. Ler ficha de cada NPC que fala/age e avisos do turn new; cenas completas com diálogo entre NPCs, avançando até decisão real. Leituras e decisões do mundo são do Mestre; não pedir licença para consultar ou conduzir. Caderno: gm/caderno.md.
+- T000034: não converter curiosidade de Pernida em cautela genérica nem Gerard em burocrata preocupado com o perigo; Gerard é arrogante, busca luta e tem O Milagre. Rank de guilda do contrato não mede ameaça para os ranks Rei/Imperial do grupo. Informação profissional de Albrecht não é limite dos Quincy. Entregar os detalhes pedidos numa cena, sem menus sucessivos para completar a mesma resposta.
+- T000029: jogador pede cenas mais desenvolvidas, com mais diálogos entre NPCs, e avanço efetivo do tempo em turnos compostos; não travar em menus de rotina. Ponytail desativado na mesa.
 - T000022: rotina muito abaixo da escala de Dante termina em montagem curta; descarregar, dormir e concluir escolta comum não viram menus sucessivos. Skip para no desfecho pedido ou numa consequência real com causa gravada; não cria complicação para compensar o poder do PC.
 - T000010: não usar oráculo para criar barreira em serviço comum ou substituir condução; seguir gm/oracle.md §1 e anchors. Um atendimento procurado deve avançar sem obstáculos arbitrários; incerteza exige fundamento real.
 - Todo turno abre com a linha do 🧭 cabeçalho: `📍 lugar · 🕰️ dia e período` (e `📅` quando houver agenda).
@@ -20,7 +27,7 @@
 
 ## Maneirismos de formatação
 - Fala em travessão, um parágrafo por fala; NPCs conversam entre si e reagem uns aos outros.
-- Fala do PC só a escolhida, ao pé da letra (opção de fala do menu já vem escrita).
+- Fala do PC: opção de fala escrita e escolhida vai ao pé da letra; intenção em texto livre vira discurso direto na voz de Dante, sem acrescentar decisões ou compromissos. T000031: jogador reforça cenas maiores, diálogo desenvolvido e resolução da conversa, não beats de rotina.
 - Menu: 5 opções + "6. Outra ação (descreva)"; no máximo 2 com etiqueta estilo Baldur's Gate 3
   (`[Perícia · ATR]`, `[Olhar do Rei]`, `[Antecedente: governo e corte]`); o resto é ação simples.
 - Linhas mecânicas (🎲, ⚙️, 💧) no ponto da história em que acontecem, uma por linha.
@@ -49,3 +56,7 @@
   tombar antes de o cotovelo dele se mexer.»
 - T000003: «— Acordou — diz Aden, baixo, e a voz chega de onde ele está, sem atravessar o barulho. —
   Inteiro. — Uma pausa do tamanho de um batimento. — Bem-vindo, filho.»
+
+## Trilha
+
+Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). Coro e sino só em momento sagrado e grande (Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391), nunca em toda flecha. Luta comum: cordas e percussão. O som da cena segue a paleta Quincy na prosa: estalo, zumbido, cristal. Linha 🎵 apenas na abertura da luta e nas viradas de fase, conforme round_narration.

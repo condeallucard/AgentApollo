@@ -312,6 +312,83 @@
         "day": 162007,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Na taverna, Dante conta a Hans e Marta a promoção dos três ao rank B e pergunta quanto pagam de imposto; Hans parabeniza os três e Marta informa que a taverna paga dez cobres mensais e já separou o valor, mas a reserva para o inverno pede cuidado",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000049",
+      "confidence": "high",
+      "id": "K0186",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Dante entrega 300 cobres a Marta para a casa e pergunta se ajuda; Hans diz que ajuda muito e Marta agradece, reservando a quantia para as necessidades da taverna e o inverno, sem pagamento de tributo neste momento",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000050",
+      "confidence": "high",
+      "id": "K0191",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Na noite do dia 8, Hans e Marta conversam sobre o presente de Dante e a casa; Gerard e Pernida participam da conversa antes do descanso",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0196",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Na taverna, Hans e Marta fazem uma lista de mantimentos para o inverno, planejando o uso da ajuda já recebida de Dante; não fazem compras nem pagam tributo nesta conversa. Os dois guardam a lista para discutir quando ele voltar",
+      "about": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000079",
+      "confidence": "high",
+      "id": "K0302",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000043"
+      }
     }
   ]
 }

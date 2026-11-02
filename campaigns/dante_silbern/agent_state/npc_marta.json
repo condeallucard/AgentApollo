@@ -16,23 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Cuidar do salão e preservar o tempo de convivência em casa"
+    "Conferir a lista de mantimentos e o dinheiro guardado antes de comprar"
   ],
-  "mood": "tranquila com a rotina da casa",
+  "mood": "concentrada nas provisões da casa",
   "next_initiative": {
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Concorda em dividir o atendimento e manter a convivência familiar quando Dante volta dos serviços; Hans pode falar com ele depois",
+    "turn": "T000043",
+    "decision": "Organiza a lista com Hans e guarda para discutir em família ao retorno do filho",
     "uses_knowledge": [
-      "K0155",
-      "K0136"
+      "K0192",
+      "K0197"
     ]
   },
   "reflections": [],
   "trajectory": "Acompanha o crescimento profissional do filho sem mudar o afeto nem impor obrigação financeira",
   "wants_checked": 162007,
   "static_decisions": 0,
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000029"
 }

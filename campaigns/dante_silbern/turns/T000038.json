@@ -1,0 +1,191 @@
+{
+  "turn": "T000038",
+  "session": "S0001",
+  "base_revision": 36,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1190
+  },
+  "player_input": "Retcon aprovado pelo autor: revisar e refazer T000037 inteiro; dificuldade de localizar bolsa não herda rank A do contrato. Preservar dados gerados e entregar cena completa corrigida.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "CON",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: — vs intermediario → normal (rules/ranks.json#scale_resolution) · faixa: CON 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'profissional treinado' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30; r1 de T000037 fica no histórico como teste invalidado, sem rerrolagem. Oráculo e 3d100 originais preservados. A resolução de falha antiga é substituída por esta correção. Nenhum ganho pessoal: 109 em bolsa coletiva no inventário.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "hidden_loot.discovered",
+      "value": true,
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "hidden_loot.taken",
+      "value": true,
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "state",
+      "value": "Grupo no acesso do covil, aranha visível e boca intacta; bolsa de 109 cobres recuperada por Dante durante a marcha e ainda não repartida.",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "bolsa_teias_corredor",
+        "name": "Bolsa recuperada nas teias: saque coletivo de 109 cobres, ainda não repartido",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 109,
+        "contents": {
+          "copper": 109
+        },
+        "tags": [
+          "saque_coletivo"
+        ],
+        "source": "T000037; retcon T000038"
+      },
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerard",
+      "retract": "K0266",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K0267",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0268",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado de T000037: inspeção entre teias é tarefa profissional, sem ocultação A estabelecida; CON 30 resolve automaticamente. Dante recupera a bolsa de 109 cobres, já determinada pelo oráculo e dados originais, e a guarda como saque coletivo ainda não repartido. Não há outra peça de valor identificável no trecho percorrido. A marcha, o acordo para preservar a boca e a chegada ao alvo permanecem; nenhum ataque ou tempo adicional.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "public_summary": "Durante a marcha pelo corredor, Dante encontra e recolhe uma bolsa de 109 cobres entre as teias, guardando-a como saque do grupo ainda não repartido. O grupo chega ao acesso do covil e combina preservar a boca da aranha, sem iniciar ataque."
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Acesso ao covil, aranha visível, sem ataque. Gerard na frente; boca será preservada. Bolsa coletiva de 109 cobres recuperada e com Dante, ainda não repartida."
+  },
+  "menu": {
+    "options": [
+      "Mandar Gerard abater a aranha, preservando a cabeça para a prova.",
+      "Avançar e abater a aranha com um corte atrás da cabeça.",
+      "Deixar Pernida agir e observar como seus nervos controlam a criatura.",
+      "Observar a reação da aranha à presença de Gerard antes de atacar.",
+      "Examinar a câmara em busca de outros objetos de valor antes de avançar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto a oeste de Ars, acesso ao covil · 🕰️ Dia 9 da primavera de K450, noite\n\nAs botas de Gerard entram primeiro no corredor. A capa branca roça a pedra úmida quando ele passa sob a abertura; o som da armadura desce pela galeria e volta menor, misturado ao gotejar. Pernida acompanha a parede, olhando os primeiros fios presos nas juntas da pedra.\n\n— Vá à frente, Gerard — diz Dante. — Vamos procurar o que tiver valor pelo caminho. E deixe a boca da aranha inteira.\n\nO cavaleiro olha por cima do ombro, com um sorriso largo.\n\n— Eu corto atrás dela. As presas voltam juntas, como o homem pediu!\n\nPernida segue um fio com os olhos até ele desaparecer na escuridão.\n\n— E se ela acertar a lâmina?\n\n— Então vai se ferir sozinha — responde Gerard. — Mas a minha espada não precisa passar pela boca para matar uma aranha.\n\nDante acompanha a marcha observando os cantos e as massas de seda que engrossam adiante. A pedra nua vai desaparecendo sob camadas opacas. Há volumes presos nos fios; alguns são apenas dobras sobrepostas, outros têm peso e contorno próprios. A inspeção distingue essas diferenças sem que a aparência uniforme das teias o engane.\n\n🔮 Espólios no trecho: d100 18, SIM, provável 70% — resultado original preservado.\n⚙️ Percepção: tarefa de inspeção profissional, referência D/CD 12. CON 30 está três faixas acima: sucesso automático, sem nova rolagem. A CD 21 anterior foi anulada pelo retcon.\n\nEntre as camadas de seda, Dante localiza uma bolsa. O volume redondo e baixo não acompanha as dobras dos fios: o couro cede ao redor do peso das moedas. Ele a retira e confere o conteúdo.\n\n🎲 Conteúdo da bolsa: 3d100 = [25, 79, 5] = 109 cobres — rolagem original preservada.\n\nGerard volta o rosto ao ouvir o pequeno choque do metal.\n\n— A aranha também cobra pedágio?\n\nPernida olha para a bolsa, depois para os embrulhos presos mais adiante.\n\n— Ela não gasta.\n\n— Então vamos gastar melhor que ela!\n\nA bolsa fica com Dante para a divisão do saque. A busca não revela outra peça de valor identificável nesse trecho; os cento e nove cobres já bastam para tornar a passagem diferente de uma caminhada vazia.\n\nAo lado de Dante, Aden acompanha a descida de olhos fechados. Sua mão direita toca brevemente o ombro do filho, deixando um calor brando sob o tecido; a manga esquerda permanece vazia. O grupo continua, e os fios deixam de aparecer isolados, cruzando o caminho à altura dos ombros e dos joelhos.\n\nGerard afasta os que interceptam sua passagem. Não anda curvado para se esconder; abre caminho com o corpo enorme e olha para a escuridão à frente, esperando que ela lhe devolva alguma coisa digna de um golpe.\n\nPernida se aproxima dele.\n\n— Atrás da cabeça — diz. — Se você corta atrás, a boca fica.\n\n— Foi o que eu disse!\n\n— Estou olhando onde começa.\n\nGerard solta uma risada.\n\n— Olhe quando ela estiver inteira. Depois você vai ter tempo para estudar a cabeça!\n\nA passagem desemboca numa abertura mais larga. Fios espessos se prendem às paredes e sustentam uma malha acima do chão; entre eles, a aranha ocupa a sombra da câmara. As pernas se distribuem pela seda, e as presas aparecem sob a parte dianteira do corpo. Pela primeira vez, o desenho da guilda tem diante dos três uma correspondência viva.\n\nGerard para no acesso, deixando espaço para Dante chegar ao lado. Sua mão fecha no punho da espada.\n\n— Aí está ela.\n\nPernida olha da trama para as pernas apoiadas nela, acompanhando as ligações entre uma coisa e outra.\n\n— Ela sente por esses fios?\n\nO cavaleiro inclina a cabeça para o interior do covil, sorrindo.\n\n— Vamos descobrir.\n\nA bolsa recuperada acompanha Dante. À frente, a boca que precisam preservar permanece inteira sob o corpo da criatura; o alvo está à vista, e Gerard espera o movimento dele.\n\n⚙️ Quarenta minutos de exploração, sem tempo adicional pelo retcon. Saque: bolsa com 109 cobres, ainda não repartidos; saldos pessoais mantidos. Plano combinado: cortar atrás da cabeça e conservar placa e presas. Nenhum ataque iniciado.\n\n1. Mandar Gerard abater a aranha, preservando a cabeça para a prova.\n2. Avançar e abater a aranha com um corte atrás da cabeça.\n3. Deixar Pernida agir e observar como seus nervos controlam a criatura.\n4. Observar a reação da aranha à presença de Gerard antes de atacar.\n5. Examinar a câmara em busca de outros objetos de valor antes de avançar.\n6. Outra ação (descreva)",
+  "event_amend": [
+    {
+      "turn": "T000037",
+      "field": "narrative",
+      "old": "📍 Labirinto a oeste de Ars, acesso ao covil · 🕰️ Dia 9 da primavera de K450, noite\n\nAs botas de Gerard entram primeiro no corredor. A capa branca roça a pedra úmida quando ele passa sob a abertura; o som da armadura desce pela galeria e volta menor, misturado ao gotejar. Pernida acompanha a parede, olhando os primeiros fios presos nas juntas da pedra.\n\n— Vá à frente, Gerard — diz Dante. — Vamos procurar o que tiver valor pelo caminho. E deixe a boca da aranha inteira.\n\nO cavaleiro olha por cima do ombro, com um sorriso largo.\n\n— Eu corto atrás dela. As presas voltam juntas, como o homem pediu!\n\nPernida segue um fio com os olhos até ele desaparecer na escuridão.\n\n— E se ele acertar a lâmina?\n\n— Então vai se ferir sozinho — responde Gerard. — Mas a minha espada não precisa passar pela boca para matar uma aranha.\n\nDante acompanha a marcha observando os cantos e as massas de seda que engrossam adiante. A pedra nua vai desaparecendo sob camadas opacas; em certos pontos, o chão e a parede parecem continuar um no outro, cobertos pelo mesmo tecido.\n\n🔮 Há espólios entre as teias neste trecho — d100 18, SIM, provável 70%.\n🎲 Percepção de Dante: CON 1d20+10 = [5]+10 = 15 contra CD 21 → falha.\n⚙️ CON 26 +4 do Todo-Poderoso; CD 21 pela ameaça A do trecho, sem pessoa resistindo. A busca não localiza os espólios.\n🎲 Rolagem de mundo: bolsa existente, 3d100 = [25, 79, 5] = 109 cobres. Continua oculta; nenhum dinheiro é recebido.\n\nOs minutos de procura passam sem que Dante encontre uma peça de valor para recolher. As camadas de seda não revelam seus conteúdos à inspeção durante a marcha. Ao lado de Dante, Aden acompanha a descida de olhos fechados. Sua mão direita toca brevemente o ombro do filho, deixando um calor brando sob o tecido; a manga esquerda permanece vazia. O grupo continua; a galeria começa a descer e os fios deixam de aparecer isolados, cruzando o caminho à altura dos ombros e dos joelhos.\n\nGerard afasta os que interceptam sua passagem. Não anda curvado para se esconder; abre caminho com o corpo enorme e olha para a escuridão à frente, esperando que ela lhe devolva alguma coisa digna de um golpe.\n\nPernida se aproxima dele.\n\n— Atrás da cabeça — diz. — Se você corta atrás, a boca fica.\n\n— Foi o que eu disse!\n\n— Estou olhando onde começa.\n\nGerard solta uma risada.\n\n— Olhe quando ela estiver inteira. Depois você vai ter tempo para estudar a cabeça!\n\nA passagem desemboca numa abertura mais larga. Fios espessos se prendem às paredes e sustentam uma malha acima do chão; entre eles, a aranha ocupa a sombra da câmara. As pernas se distribuem pela seda, e as presas aparecem sob a parte dianteira do corpo. Pela primeira vez, o desenho da guilda tem diante dos três uma correspondência viva.\n\nGerard para no acesso, deixando espaço para Dante chegar ao lado. Sua mão fecha no punho da espada.\n\n— Aí está ela.\n\nPernida olha da trama para as pernas apoiadas nela, acompanhando as ligações entre uma coisa e outra.\n\n— Ela sente por esses fios?\n\nO cavaleiro inclina a cabeça para o interior do covil, sorrindo.\n\n— Vamos descobrir.\n\nO trecho percorrido fica atrás dos três, ainda sem saque. À frente, a boca que precisam preservar permanece inteira sob o corpo da criatura; o alvo está à vista, e Gerard espera o movimento de Dante.\n\n⚙️ Cerca de quarenta minutos de exploração. Plano combinado: evitar a boca e separar a cabeça por trás da placa bucal. Contrato pendente, nenhum ataque iniciado; recursos mantidos.",
+      "new": "📍 Labirinto a oeste de Ars, acesso ao covil · 🕰️ Dia 9 da primavera de K450, noite\n\nAs botas de Gerard entram primeiro no corredor. A capa branca roça a pedra úmida quando ele passa sob a abertura; o som da armadura desce pela galeria e volta menor, misturado ao gotejar. Pernida acompanha a parede, olhando os primeiros fios presos nas juntas da pedra.\n\n— Vá à frente, Gerard — diz Dante. — Vamos procurar o que tiver valor pelo caminho. E deixe a boca da aranha inteira.\n\nO cavaleiro olha por cima do ombro, com um sorriso largo.\n\n— Eu corto atrás dela. As presas voltam juntas, como o homem pediu!\n\nPernida segue um fio com os olhos até ele desaparecer na escuridão.\n\n— E se ela acertar a lâmina?\n\n— Então vai se ferir sozinha — responde Gerard. — Mas a minha espada não precisa passar pela boca para matar uma aranha.\n\nDante acompanha a marcha observando os cantos e as massas de seda que engrossam adiante. A pedra nua vai desaparecendo sob camadas opacas. Há volumes presos nos fios; alguns são apenas dobras sobrepostas, outros têm peso e contorno próprios. A inspeção distingue essas diferenças sem que a aparência uniforme das teias o engane.\n\n🔮 Espólios no trecho: d100 18, SIM, provável 70% — resultado original preservado.\n⚙️ Percepção: tarefa de inspeção profissional, referência D/CD 12. CON 30 está três faixas acima: sucesso automático, sem nova rolagem. A CD 21 anterior foi anulada pelo retcon.\n\nEntre as camadas de seda, Dante localiza uma bolsa. O volume redondo e baixo não acompanha as dobras dos fios: o couro cede ao redor do peso das moedas. Ele a retira e confere o conteúdo.\n\n🎲 Conteúdo da bolsa: 3d100 = [25, 79, 5] = 109 cobres — rolagem original preservada.\n\nGerard volta o rosto ao ouvir o pequeno choque do metal.\n\n— A aranha também cobra pedágio?\n\nPernida olha para a bolsa, depois para os embrulhos presos mais adiante.\n\n— Ela não gasta.\n\n— Então vamos gastar melhor que ela!\n\nA bolsa fica com Dante para a divisão do saque. A busca não revela outra peça de valor identificável nesse trecho; os cento e nove cobres já bastam para tornar a passagem diferente de uma caminhada vazia.\n\nAo lado de Dante, Aden acompanha a descida de olhos fechados. Sua mão direita toca brevemente o ombro do filho, deixando um calor brando sob o tecido; a manga esquerda permanece vazia. O grupo continua, e os fios deixam de aparecer isolados, cruzando o caminho à altura dos ombros e dos joelhos.\n\nGerard afasta os que interceptam sua passagem. Não anda curvado para se esconder; abre caminho com o corpo enorme e olha para a escuridão à frente, esperando que ela lhe devolva alguma coisa digna de um golpe.\n\nPernida se aproxima dele.\n\n— Atrás da cabeça — diz. — Se você corta atrás, a boca fica.\n\n— Foi o que eu disse!\n\n— Estou olhando onde começa.\n\nGerard solta uma risada.\n\n— Olhe quando ela estiver inteira. Depois você vai ter tempo para estudar a cabeça!\n\nA passagem desemboca numa abertura mais larga. Fios espessos se prendem às paredes e sustentam uma malha acima do chão; entre eles, a aranha ocupa a sombra da câmara. As pernas se distribuem pela seda, e as presas aparecem sob a parte dianteira do corpo. Pela primeira vez, o desenho da guilda tem diante dos três uma correspondência viva.\n\nGerard para no acesso, deixando espaço para Dante chegar ao lado. Sua mão fecha no punho da espada.\n\n— Aí está ela.\n\nPernida olha da trama para as pernas apoiadas nela, acompanhando as ligações entre uma coisa e outra.\n\n— Ela sente por esses fios?\n\nO cavaleiro inclina a cabeça para o interior do covil, sorrindo.\n\n— Vamos descobrir.\n\nA bolsa recuperada acompanha Dante. À frente, a boca que precisam preservar permanece inteira sob o corpo da criatura; o alvo está à vista, e Gerard espera o movimento dele.\n\n⚙️ Quarenta minutos de exploração, sem tempo adicional pelo retcon. Saque: bolsa com 109 cobres, ainda não repartidos; saldos pessoais mantidos. Plano combinado: cortar atrás da cabeça e conservar placa e presas. Nenhum ataque iniciado.",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    },
+    {
+      "event": "E000067",
+      "field": "summary",
+      "value": "Dante procura tesouros durante a marcha e localiza uma bolsa de 109 cobres entre as teias; recolhe para a divisão do grupo, sem repartir ainda",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30"
+    }
+  ],
+  "revision_after": 37,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1190,
+    "label": "K450 Primavera 9, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000070"
+    ],
+    "knowledge": [
+      "K0274",
+      "K0275",
+      "K0276"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T15:54:10+00:00",
+  "seal": "f4804501f06ddccd437a6ee8acc68c49d0ca05a2bf320dd66c393bd31a920290"
+}

@@ -1,0 +1,251 @@
+{
+  "turn": "T000027",
+  "session": "S0001",
+  "base_revision": 26,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1080
+  },
+  "player_input": "Deixar recado sobre contrato A em grupo; dizer aos companheiros que seu dinheiro é deles e que ajudará os pais; voltar à taverna, contar a promoção e perguntar o tributo.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O tributo regular mensal da taverna é de 10 cobres?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Conta de uma pequena casa de estrada; quantia modesta diante da diária simples de um cobre e do sustento familiar, sem relação com a riqueza de Dante; caso negativo não fixa valor.",
+      "roll": 41,
+      "answer": "SIM",
+      "log_id": "D000005"
+    }
+  ],
+  "resolution": "Recado aceito para oportunidade futura; notícia e informação de tributo compartilhadas. Caminhada de até uma hora, sem uso de Schatten e sem pagamento.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Aceita lembrar dos Quincy para pedido A adequado quando surgir, sem assumir disponibilidade",
+      "uses_knowledge": [
+        "K0173"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Guarda sua parte e demonstra interesse no futuro contrato de combate",
+      "uses_knowledge": [
+        "K0170"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta se os pais pagam pela taverna",
+      "uses_knowledge": [
+        "K0171"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Parabeniza os três e deixa Marta informar o valor da conta que conhecem",
+      "uses_knowledge": [
+        "K0077",
+        "K0176"
+      ],
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Celebra o retorno dos três e informa o tributo e a situação da reserva",
+      "uses_knowledge": [
+        "K0078",
+        "K0177"
+      ],
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_taverna_hans_marta",
+      "reason": "retorno à casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_taverna_hans_marta",
+      "reason": "acompanha Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_taverna_hans_marta",
+      "reason": "acompanha Dante"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O tributo regular mensal da taverna é de 10 cobres? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pede a Albrecht que avise os Quincy quando houver contrato rank A para o grupo; Albrecht aceita lembrar deles quando surgir pedido adequado, sem prometer contrato específico",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Na saída, Dante diz a Gerard e Pernida que o dinheiro de cada um pertence a ele e que pretende ajudar os pais com o imposto; Gerard guarda sua parte e manifesta interesse em combate, Pernida pergunta sobre o tributo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Na taverna, Dante conta a Hans e Marta a promoção dos três ao rank B e pergunta quanto pagam de imposto; Hans parabeniza os três e Marta informa que a taverna paga dez cobres mensais e já separou o valor, mas a reserva para o inverno pede cuidado",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_hans",
+      "npc_marta",
+      "npc_aden"
+    ],
+    "location": "loc_taverna_hans_marta",
+    "situation": "Na taverna, Hans e Marta recebem a notícia da promoção e informam o tributo mensal de dez cobres; aguardam a resposta de Dante."
+  },
+  "menu": {
+    "options": [
+      "Oferecer a Hans e Marta dez cobres para o próximo tributo.",
+      "Perguntar quanto gostariam de guardar para o inverno.",
+      "Oferecer uma quantia maior para ajudar a manter a taverna.",
+      "Perguntar quando vence o próximo pagamento.",
+      "Celebrar a promoção com a família e os companheiros."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nAlbrecht mantém os relatórios no balcão enquanto Helga recolhe os contratos. As três placas novas ficam diante do grupo.\n\n— Quando tiver uma rank A, pode chamar a gente. A gente faz em grupo.\n\nAlbrecht assente.\n\n— Vou lembrar dos Quincy quando surgir uma adequada. Os detalhes ficam para quando houver um pedido concreto.\n\nNa saída, Dante diz a Gerard e Pernida que o dinheiro de cada um pertence a ele; pretende usar a própria parte para ajudar os pais com o imposto.\n\n— O meu está guardado! — diz Gerard. — E, quando chegar esse trabalho, quero ver o que um rank A tem para oferecer.\n\nPernida acompanha os dois pela estrada.\n\n— Seus pais pagam pela taverna?\n\nO grupo segue para casa. Na taverna, Hans cuida do balcão e Marta está ocupada com o atendimento. Dante conta aos dois que os três foram promovidos a rank B e pergunta quanto pagam de imposto.\n\nHans pousa a caneca que está secando e olha para a placa.\n\n— Rank B? Vocês não perderam tempo, rapaz! — O sorriso aparece sob a barba. — Bom trabalho, os três.\n\nMarta se aproxima para ver a placa. A mão dela aperta o braço de Dante antes de voltar ao avental.\n\n— Que notícia boa. E vocês voltaram inteiros.\n\nÀ pergunta sobre o tributo, Hans olha para Marta; ela responde enquanto confere a conta da casa:\n\n— São dez cobres por mês para a taverna. Temos separado para pagar; é o que conseguimos guardar depois para o inverno que pede cuidado.\n\n🔮 Oráculo: tributo mensal de 10 cobres · d100 41, SIM (provável, 70%).\n⚙️ Referência: diária simples de cerca de 1 cobre; nenhum pagamento foi feito. Dante, Gerard e Pernida mantêm 1.097 cobres cada.\n\nHans deixa o pano sobre o balcão e espera a resposta do filho. Marta volta os olhos para ele.\n\n1. Oferecer a Hans e Marta dez cobres para o próximo tributo.\n2. Perguntar quanto gostariam de guardar para o inverno.\n3. Oferecer uma quantia maior para ajudar a manter a taverna.\n4. Perguntar quando vence o próximo pagamento.\n5. Celebrar a promoção com a família e os companheiros.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone cult_escravidao «Norte do Central: legal e banal, selo mágico de obediência, escravidão por dívida. Milis: ilegal na doutrina, mas o mercado funciona dentro de Millishion. Tráfico de crianças bestiais: Grande Floresta → portos → salões n». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 27,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1140,
+    "label": "K450 Primavera 8, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000047",
+      "E000048",
+      "E000049"
+    ],
+    "knowledge": [
+      "K0178",
+      "K0179",
+      "K0180",
+      "K0181",
+      "K0182",
+      "K0183",
+      "K0184",
+      "K0185",
+      "K0186",
+      "K0187",
+      "K0188",
+      "K0189",
+      "K0190"
+    ],
+    "facts": [
+      "F0005"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T03:07:07+00:00",
+  "seal": "2c0b79c5cec5cb4c6966af2931019f6485b7d058f5fcdac90dbb95640e8ba023"
+}

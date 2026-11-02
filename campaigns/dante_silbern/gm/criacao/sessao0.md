@@ -136,7 +136,7 @@ Perguntas da gravação, todas respondidas pelo autor na recomendação:
 - **Atributos:** 30 efetivos em todos (físico: base 20 do Corpo de Lenda + 4 marcos + Touki Pleno;
   CON e CAR: base 26 + 4 das dádivas). PV 300 (piso do rank), CA 25.
 - **Gerard e Pernida:** rank Rei (Terra, Barreira e Vento, onde mora a luz Quincy; Gerard com espada Rei).
-- **A sombra dos Quincy dele:** traço próprio deles, sem reserva de mana do Dante.
+- **A sombra dos Quincy dele:** dom autorizado pelo Dante, revogável; nenhum dom dele reserva mana; filho de Quincy nasce Quincy pelo sangue (Echt com Echt dá Echt; Echt com Gemischt, Gemischt com qualquer um ou Echt com não Quincy dá Gemischt), ligado ao Rei: o Auswählen toma ou reparte, e o Gemischt é o primeiro alvo (autor, 2026-11-02).
 
 Leituras da gravação: "Luz/Terra" = Terra (a luz Quincy mora em Terra, como na regra de mesa antiga);
 a Herança nasce contida no `creation.setup` e sobe a total no `creation.world` com

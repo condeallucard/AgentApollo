@@ -1,34 +1,31 @@
 {
-  "location": "loc_guilda_ars",
-  "time_label": "anoitecer do dia 8 da primavera de K450",
+  "location": "loc_taverna_candeeiro",
+  "time_label": "noite do dia 9",
   "present": [
     "pc_dante",
-    "npc_gerard",
-    "npc_pernida",
-    "npc_helga_guilda",
-    "npc_albrecht_guilda",
-    "npc_aden"
+    "npc_aden",
+    "npc_lina_candeeiro"
   ],
-  "situation": "Fim do skip no dia 8: Dante, Gerard e Pernida aprovados para B após avaliação dos relatórios C; cada um guarda 1097 cobres, nome Quincy com fama local inicial.",
+  "situation": "Dante no Candeeiro, recebido por Lina, sem pedir consumo. Venda concluída; companheiros dormem na guilda. Aden respondeu sobre primeiros Quincy e permanece calado no salão.",
   "recent": [
-    "Dante acompanha a carroça observando a estrada; Otto conduz o grupo da saída de Ars ao Vau durante a manhã, sem incidente; ao chegar ele prepara a descarga da primeira parte dos mantimentos",
-    "Dante ajuda a descarregar os mantimentos no Vau, o grupo dorme no pouso do contrato e acompanha a carga restante ao Brejo; Otto confere as entregas e retorna com os três a Ars, sem incidente ou combate",
-    "No dia 7, cada integrante dos Quincy conclui três pedidos D de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 30 cobres, total 270, dividido em 90 para cada um. Os relatórios e recibos confirmam as conclusões.",
-    "No dia 8, cada integrante dos Quincy conclui três pedidos C de coleta ou escolta curta nos arredores de Ars, sem oposição: nove serviços a 300 cobres, total 2700, dividido em 900 para cada um. Os relatórios e recibos confirmam as conclusões.",
-    "Helga entrega a Albrecht os relatórios dos nove contratos D e nove contratos C concluídos pelos Quincy nos dias 7 e 8; ele confere os pagamentos e resultados"
+    "Gerard termina o corte atrás da cabeça, sob controle dos nervos de Pernida; aranha morre. Placa com duas presas e carapaça principal preservadas para prova e venda, ainda na câmara",
+    "Dante e companheiros examinam carcaça: placas, segmentos rígidos das pernas, cabeça e seda aproveitáveis para avaliação; preservam cabeça e não abrem região do veneno. Na galeria contígua recuperam escudo de aço usado e amostra de seda limpa, juntando à espada já encontrada",
+    "Na entrada da guilda diante de dezenas, os Quincy apresentam cabeça e carcaça da aranha A e relatam acesso, local e abate por controle de Pernida e golpes de Gerard. Helga e Albrecht conferem identificação, prova e relato e reconhecem o contrato concluído",
+    "Dante agradece reconhecimento e hospitalidade e leva a oferta para conversa reservada com Gerard e Pernida. Albrecht aguarda decisão; nenhuma venda",
+    "Dante volta brevemente, confirma concordância de Gerard e Pernida e vende à guilda o lote por18500; Helga regulariza entrega e pagamento. Cada um recebe6166, dois cobres vão para o coletivo112. Companheiros voltam a dormir. Carcaça, seda, espada e escudo passam para a guilda"
   ],
-  "last_image": "Albrecht deixa as três placas B diante do grupo, enquanto Helga recolhe os contratos quitados.",
+  "last_image": "Aden está num canto do salão, de olhos fechados, com a mão direita apoiada no tampo de uma mesa vazia. Permanece calado enquanto Lina espera saber onde Dante quer ficar. Pela porta ainda aberta, a rua de Ars aparece como uma faixa escura entre as luzes das casas.",
   "pending_menu": {
     "options": [
-      "Pedir a Albrecht os contratos B de combate disponíveis.",
-      "Perguntar por exploração e trabalhos com materiais valiosos.",
-      "Voltar à taverna e contar a Hans e Marta sobre a promoção.",
-      "Conversar com Gerard e Pernida sobre o uso do dinheiro acumulado.",
-      "Pedir os detalhes das escoltas maiores antes de escolher outro trabalho."
+      "Sentar no balcão, pedir caldo e conversar com Lina sobre o movimento noturno.",
+      "Escolher a mesa junto à parede e observar o salão antes de pedir alguma coisa.",
+      "Perguntar a Lina que bebidas e pratos ainda estão disponíveis e quanto custam.",
+      "Aproximar-se dos viajantes e perguntar como está a estrada que pretendem seguir.",
+      "Ficar no balcão e perguntar se aventureiros costumam frequentar a casa."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000025"
+    "served_turn": "T000046"
   },
   "pending_question": null,
-  "updated_turn": "T000026"
+  "updated_turn": "T000046"
 }

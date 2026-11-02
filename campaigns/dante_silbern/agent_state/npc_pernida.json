@@ -12,27 +12,34 @@
       "text": "Entender este mundo",
       "priority": 4,
       "status": "active"
+    },
+    {
+      "id": "G3",
+      "text": "Recomendar a Dante adultos voluntários com arte ao menos Avançada, observando habilidades e interesse",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar Dante e conhecer a reputação dos Quincy"
+    "Observar habilidades e interesse de adultos com domínio ao menos Avançado para apresentar a Dante",
+    "Entender o aproveitamento das placas da aranha por artesãos"
   ],
-  "mood": "interessado na reação das pessoas",
+  "mood": "curioso por possíveis novos Quincy",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Executa os pedidos e acompanha como o nome Quincy passa a ser usado no balcão, cooperando com a divisão igual",
+    "turn": "T000046",
+    "decision": "Concorda em vender, continua curioso sobre o trabalho dos artesãos e volta a dormir",
     "uses_knowledge": [
-      "K0004",
-      "K0145"
+      "K0312",
+      "K0321"
     ]
   },
   "reflections": [],
-  "trajectory": "Aprende a ligação entre trabalho concluído, trato respeitoso e confiança dos clientes; vínculo mantido",
+  "trajectory": "Conhece o mundo pelos trabalhos e passa a observar quem pode querer se juntar aos Quincy",
   "wants_checked": 162007,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000025"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000046"
 }

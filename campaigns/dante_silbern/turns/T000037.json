@@ -1,0 +1,283 @@
+{
+  "turn": "T000037",
+  "session": "S0001",
+  "base_revision": 35,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1150
+  },
+  "player_input": "Deixar Gerard à frente e acompanhá-lo pelo corredor, procurar tesouros para renda e combinar como preservar a placa bucal; percepção autorizada se necessária.",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "CON",
+      "dc": 21,
+      "dc_basis": "CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": "1d20+10",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 10,
+      "total": 15,
+      "margin": -6,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000014",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · CD 21 = ameaça A padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    },
+    {
+      "formula": "3d100",
+      "mode": "normal",
+      "dice": [
+        25,
+        79,
+        5
+      ],
+      "kept": 109,
+      "modifier": 0,
+      "total": 109,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000015",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há espólios de viajantes ou aventureiros entre as teias no caminho até o covil da aranha, incluindo uma bolsa de moedas recuperável?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Covil de predador em labirinto explorado por aventureiros, caça e teia já registradas; equipamento de vítimas é coerente, mas nenhum tesouro específico foi estabelecido.",
+      "roll": 18,
+      "answer": "SIM",
+      "log_id": "D000013"
+    }
+  ],
+  "resolution": "Oráculo confirma espólio; percepção falha, bolsa de 109 cobres permanece oculta. Avanço até o alvo e acordo de preservação da prova, sem decidir ataque pelo PC. Scale de Gerard contra A: Rei contra Santo, um rank acima, com vantagem se houver combate estruturado; Dante Imperial contra A é narrativo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Assume a vanguarda e abre caminho; aceita evitar a boca no golpe e para ao avistar o alvo, pronto para lutar",
+      "uses_knowledge": [
+        "K0254",
+        "K0260"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "satisfeito ao avistar o alvo",
+        "intentions": [
+          "Abater a aranha preservando a cabeça quando Dante der o sinal"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Examina teias e articulação da boca, confirma corte por trás e pergunta como a aranha sente pelos fios",
+      "uses_knowledge": [
+        "K0255",
+        "K0261"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "atento às conexões entre teia e corpo",
+        "intentions": [
+          "Observar como a aranha sente e se move na teia"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "hidden_loot",
+      "value": {
+        "id": "bolsa_teias_corredor",
+        "copper": 109,
+        "location": "camadas de seda no trecho entre entrada e acesso do covil",
+        "discovered": false,
+        "taken": false,
+        "roll_turn": "T000037"
+      },
+      "reason": "oráculo confirmou espólios; 3d100=109; percepção falhou"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "state",
+      "value": "Grupo no acesso do covil após percorrer a galeria com teias; aranha gigante visível na malha da câmara, boca intacta. Trecho anterior percorrido, nenhum espólio descoberto."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há espólios de viajantes ou aventureiros entre as teias no caminho até o covil da aranha, incluindo uma bolsa de moedas recuperável? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Gerard assume a frente por ordem de Dante, que acompanha procurando tesouros; o grupo percorre a galeria até o acesso da câmara da aranha, alvo visível entre teias, com presas intactas. Nenhum combate iniciado",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste"
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante procura tesouros durante a marcha, mas não localiza espólios na inspeção; nenhum saque ou dinheiro recebido",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste"
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede preservar a boca; Gerard propõe cortar por trás da cabeça para conservar placa e presas; Pernida examina o lugar do corte e a ligação das teias às pernas, interessado em como a aranha sente pelos fios",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste"
+    },
+    {
+      "type": "social",
+      "summary": "Aden acompanha a descida e toca o ombro de Dante com a mão direita, oferecendo calor brando e conforto silencioso, olhos fechados e manga esquerda vazia",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor brando e conforto silencioso no ombro do filho"
+      },
+      "location": "loc_labirinto_oeste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "situation": "No acesso ao covil: aranha visível, nenhum ataque. Gerard à frente, pronto; plano de preservar a boca com corte por trás da cabeça. Busca de tesouro falhou, sem saque."
+  },
+  "menu": {
+    "options": [
+      "Mandar Gerard abater a aranha, preservando a cabeça para a prova.",
+      "Avançar e abater a aranha com um corte atrás da cabeça.",
+      "Deixar Pernida agir e observar como seus nervos controlam a criatura.",
+      "Observar a reação da aranha à presença de Gerard antes de atacar.",
+      "Recuar do acesso e procurar os espólios com uma busca mais demorada."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto a oeste de Ars, acesso ao covil · 🕰️ Dia 9 da primavera de K450, noite\n\nAs botas de Gerard entram primeiro no corredor. A capa branca roça a pedra úmida quando ele passa sob a abertura; o som da armadura desce pela galeria e volta menor, misturado ao gotejar. Pernida acompanha a parede, olhando os primeiros fios presos nas juntas da pedra.\n\n— Vá à frente, Gerard — diz Dante. — Vamos procurar o que tiver valor pelo caminho. E deixe a boca da aranha inteira.\n\nO cavaleiro olha por cima do ombro, com um sorriso largo.\n\n— Eu corto atrás dela. As presas voltam juntas, como o homem pediu!\n\nPernida segue um fio com os olhos até ele desaparecer na escuridão.\n\n— E se ela acertar a lâmina?\n\n— Então vai se ferir sozinha — responde Gerard. — Mas a minha espada não precisa passar pela boca para matar uma aranha.\n\nDante acompanha a marcha observando os cantos e as massas de seda que engrossam adiante. A pedra nua vai desaparecendo sob camadas opacas. Há volumes presos nos fios; alguns são apenas dobras sobrepostas, outros têm peso e contorno próprios. A inspeção distingue essas diferenças sem que a aparência uniforme das teias o engane.\n\n🔮 Espólios no trecho: d100 18, SIM, provável 70% — resultado original preservado.\n⚙️ Percepção: tarefa de inspeção profissional, referência D/CD 12. CON 30 está três faixas acima: sucesso automático, sem nova rolagem. A CD 21 anterior foi anulada pelo retcon.\n\nEntre as camadas de seda, Dante localiza uma bolsa. O volume redondo e baixo não acompanha as dobras dos fios: o couro cede ao redor do peso das moedas. Ele a retira e confere o conteúdo.\n\n🎲 Conteúdo da bolsa: 3d100 = [25, 79, 5] = 109 cobres — rolagem original preservada.\n\nGerard volta o rosto ao ouvir o pequeno choque do metal.\n\n— A aranha também cobra pedágio?\n\nPernida olha para a bolsa, depois para os embrulhos presos mais adiante.\n\n— Ela não gasta.\n\n— Então vamos gastar melhor que ela!\n\nA bolsa fica com Dante para a divisão do saque. A busca não revela outra peça de valor identificável nesse trecho; os cento e nove cobres já bastam para tornar a passagem diferente de uma caminhada vazia.\n\nAo lado de Dante, Aden acompanha a descida de olhos fechados. Sua mão direita toca brevemente o ombro do filho, deixando um calor brando sob o tecido; a manga esquerda permanece vazia. O grupo continua, e os fios deixam de aparecer isolados, cruzando o caminho à altura dos ombros e dos joelhos.\n\nGerard afasta os que interceptam sua passagem. Não anda curvado para se esconder; abre caminho com o corpo enorme e olha para a escuridão à frente, esperando que ela lhe devolva alguma coisa digna de um golpe.\n\nPernida se aproxima dele.\n\n— Atrás da cabeça — diz. — Se você corta atrás, a boca fica.\n\n— Foi o que eu disse!\n\n— Estou olhando onde começa.\n\nGerard solta uma risada.\n\n— Olhe quando ela estiver inteira. Depois você vai ter tempo para estudar a cabeça!\n\nA passagem desemboca numa abertura mais larga. Fios espessos se prendem às paredes e sustentam uma malha acima do chão; entre eles, a aranha ocupa a sombra da câmara. As pernas se distribuem pela seda, e as presas aparecem sob a parte dianteira do corpo. Pela primeira vez, o desenho da guilda tem diante dos três uma correspondência viva.\n\nGerard para no acesso, deixando espaço para Dante chegar ao lado. Sua mão fecha no punho da espada.\n\n— Aí está ela.\n\nPernida olha da trama para as pernas apoiadas nela, acompanhando as ligações entre uma coisa e outra.\n\n— Ela sente por esses fios?\n\nO cavaleiro inclina a cabeça para o interior do covil, sorrindo.\n\n— Vamos descobrir.\n\nA bolsa recuperada acompanha Dante. À frente, a boca que precisam preservar permanece inteira sob o corpo da criatura; o alvo está à vista, e Gerard espera o movimento dele.\n\n⚙️ Quarenta minutos de exploração, sem tempo adicional pelo retcon. Saque: bolsa com 109 cobres, ainda não repartidos; saldos pessoais mantidos. Plano combinado: cortar atrás da cabeça e conservar placa e presas. Nenhum ataque iniciado.\n\n1. Mandar Gerard abater a aranha, preservando a cabeça para a prova.\n2. Avançar e abater a aranha com um corte atrás da cabeça.\n3. Deixar Pernida agir e observar como seus nervos controlam a criatura.\n4. Observar a reação da aranha à presença de Gerard antes de atacar.\n5. Recuar do acesso e procurar os espólios com uma busca mais demorada.\n6. Outra ação (descreva)",
+  "revision_after": 36,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1190,
+    "label": "K450 Primavera 9, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000066",
+      "E000067",
+      "E000068",
+      "E000069"
+    ],
+    "knowledge": [
+      "K0263",
+      "K0264",
+      "K0265",
+      "K0266",
+      "K0267",
+      "K0268",
+      "K0269",
+      "K0270",
+      "K0271",
+      "K0272",
+      "K0273"
+    ],
+    "facts": [
+      "F0014"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T14:45:04+00:00",
+  "seal": "ac1a3ab255105d520cd856cfc2503302950d62e1603a97acdd4344dd8e92fcdc",
+  "amended": [
+    {
+      "turn": "T000038",
+      "field": "narrative",
+      "old": "📍 Labirinto a oeste de Ars, acesso ao covil · 🕰️ Dia 9 da primavera de K450, noite\n\nAs botas de Gerard entram primeiro no corredor. A capa branca roça a pedra úmida quando ele passa sob a abertura; o som da armadura desce pela galeria e volta menor, misturado ao gotejar. Pernida acompanha a parede, olhando os primeiros fios presos nas juntas da pedra.\n\n— Vá à frente, Gerard — diz Dante. — Vamos procurar o que tiver valor pelo caminho. E deixe a boca da aranha inteira.\n\nO cavaleiro olha por cima do ombro, com um sorriso largo.\n\n— Eu corto atrás dela. As presas voltam juntas, como o homem pediu!\n\nPernida segue um fio com os olhos até ele desaparecer na escuridão.\n\n— E se ele acertar a lâmina?\n\n— Então vai se ferir sozinho — responde Gerard. — Mas a minha espada não precisa passar pela boca para matar uma aranha.\n\nDante acompanha a marcha observando os cantos e as massas de seda que engrossam adiante. A pedra nua vai desaparecendo sob camadas opacas; em certos pontos, o chão e a parede parecem continuar um no outro, cobertos pelo mesmo tecido.\n\n🔮 Há espólios entre as teias neste trecho — d100 18, SIM, provável 70%.\n🎲 Percepção de Dante: CON 1d20+10 = [5]+10 = 15 contra CD 21 → falha.\n⚙️ CON 26 +4 do Todo-Poderoso; CD 21 pela ameaça A do trecho, sem pessoa resistindo. A busca não localiza os espólios.\n🎲 Rolagem de mundo: bolsa existente, 3d100 = [25, 79, 5] = 109 cobres. Continua oculta; nenhum dinheiro é recebido.\n\nOs minutos de procura passam sem que Dante encontre uma peça de valor para recolher. As camadas de seda não revelam seus conteúdos à inspeção durante a marcha. Ao lado de Dante, Aden acompanha a descida de olhos fechados. Sua mão direita toca brevemente o ombro do filho, deixando um calor brando sob o tecido; a manga esquerda permanece vazia. O grupo continua; a galeria começa a descer e os fios deixam de aparecer isolados, cruzando o caminho à altura dos ombros e dos joelhos.\n\nGerard afasta os que interceptam sua passagem. Não anda curvado para se esconder; abre caminho com o corpo enorme e olha para a escuridão à frente, esperando que ela lhe devolva alguma coisa digna de um golpe.\n\nPernida se aproxima dele.\n\n— Atrás da cabeça — diz. — Se você corta atrás, a boca fica.\n\n— Foi o que eu disse!\n\n— Estou olhando onde começa.\n\nGerard solta uma risada.\n\n— Olhe quando ela estiver inteira. Depois você vai ter tempo para estudar a cabeça!\n\nA passagem desemboca numa abertura mais larga. Fios espessos se prendem às paredes e sustentam uma malha acima do chão; entre eles, a aranha ocupa a sombra da câmara. As pernas se distribuem pela seda, e as presas aparecem sob a parte dianteira do corpo. Pela primeira vez, o desenho da guilda tem diante dos três uma correspondência viva.\n\nGerard para no acesso, deixando espaço para Dante chegar ao lado. Sua mão fecha no punho da espada.\n\n— Aí está ela.\n\nPernida olha da trama para as pernas apoiadas nela, acompanhando as ligações entre uma coisa e outra.\n\n— Ela sente por esses fios?\n\nO cavaleiro inclina a cabeça para o interior do covil, sorrindo.\n\n— Vamos descobrir.\n\nO trecho percorrido fica atrás dos três, ainda sem saque. À frente, a boca que precisam preservar permanece inteira sob o corpo da criatura; o alvo está à vista, e Gerard espera o movimento de Dante.\n\n⚙️ Cerca de quarenta minutos de exploração. Plano combinado: evitar a boca e separar a cabeça por trás da placa bucal. Contrato pendente, nenhum ataque iniciado; recursos mantidos.",
+      "new": "📍 Labirinto a oeste de Ars, acesso ao covil · 🕰️ Dia 9 da primavera de K450, noite\n\nAs botas de Gerard entram primeiro no corredor. A capa branca roça a pedra úmida quando ele passa sob a abertura; o som da armadura desce pela galeria e volta menor, misturado ao gotejar. Pernida acompanha a parede, olhando os primeiros fios presos nas juntas da pedra.\n\n— Vá à frente, Gerard — diz Dante. — Vamos procurar o que tiver valor pelo caminho. E deixe a boca da aranha inteira.\n\nO cavaleiro olha por cima do ombro, com um sorriso largo.\n\n— Eu corto atrás dela. As presas voltam juntas, como o homem pediu!\n\nPernida segue um fio com os olhos até ele desaparecer na escuridão.\n\n— E se ela acertar a lâmina?\n\n— Então vai se ferir sozinha — responde Gerard. — Mas a minha espada não precisa passar pela boca para matar uma aranha.\n\nDante acompanha a marcha observando os cantos e as massas de seda que engrossam adiante. A pedra nua vai desaparecendo sob camadas opacas. Há volumes presos nos fios; alguns são apenas dobras sobrepostas, outros têm peso e contorno próprios. A inspeção distingue essas diferenças sem que a aparência uniforme das teias o engane.\n\n🔮 Espólios no trecho: d100 18, SIM, provável 70% — resultado original preservado.\n⚙️ Percepção: tarefa de inspeção profissional, referência D/CD 12. CON 30 está três faixas acima: sucesso automático, sem nova rolagem. A CD 21 anterior foi anulada pelo retcon.\n\nEntre as camadas de seda, Dante localiza uma bolsa. O volume redondo e baixo não acompanha as dobras dos fios: o couro cede ao redor do peso das moedas. Ele a retira e confere o conteúdo.\n\n🎲 Conteúdo da bolsa: 3d100 = [25, 79, 5] = 109 cobres — rolagem original preservada.\n\nGerard volta o rosto ao ouvir o pequeno choque do metal.\n\n— A aranha também cobra pedágio?\n\nPernida olha para a bolsa, depois para os embrulhos presos mais adiante.\n\n— Ela não gasta.\n\n— Então vamos gastar melhor que ela!\n\nA bolsa fica com Dante para a divisão do saque. A busca não revela outra peça de valor identificável nesse trecho; os cento e nove cobres já bastam para tornar a passagem diferente de uma caminhada vazia.\n\nAo lado de Dante, Aden acompanha a descida de olhos fechados. Sua mão direita toca brevemente o ombro do filho, deixando um calor brando sob o tecido; a manga esquerda permanece vazia. O grupo continua, e os fios deixam de aparecer isolados, cruzando o caminho à altura dos ombros e dos joelhos.\n\nGerard afasta os que interceptam sua passagem. Não anda curvado para se esconder; abre caminho com o corpo enorme e olha para a escuridão à frente, esperando que ela lhe devolva alguma coisa digna de um golpe.\n\nPernida se aproxima dele.\n\n— Atrás da cabeça — diz. — Se você corta atrás, a boca fica.\n\n— Foi o que eu disse!\n\n— Estou olhando onde começa.\n\nGerard solta uma risada.\n\n— Olhe quando ela estiver inteira. Depois você vai ter tempo para estudar a cabeça!\n\nA passagem desemboca numa abertura mais larga. Fios espessos se prendem às paredes e sustentam uma malha acima do chão; entre eles, a aranha ocupa a sombra da câmara. As pernas se distribuem pela seda, e as presas aparecem sob a parte dianteira do corpo. Pela primeira vez, o desenho da guilda tem diante dos três uma correspondência viva.\n\nGerard para no acesso, deixando espaço para Dante chegar ao lado. Sua mão fecha no punho da espada.\n\n— Aí está ela.\n\nPernida olha da trama para as pernas apoiadas nela, acompanhando as ligações entre uma coisa e outra.\n\n— Ela sente por esses fios?\n\nO cavaleiro inclina a cabeça para o interior do covil, sorrindo.\n\n— Vamos descobrir.\n\nA bolsa recuperada acompanha Dante. À frente, a boca que precisam preservar permanece inteira sob o corpo da criatura; o alvo está à vista, e Gerard espera o movimento dele.\n\n⚙️ Quarenta minutos de exploração, sem tempo adicional pelo retcon. Saque: bolsa com 109 cobres, ainda não repartidos; saldos pessoais mantidos. Plano combinado: cortar atrás da cabeça e conservar placa e presas. Nenhum ataque iniciado.",
+      "reason": "retcon: revisão integral de T000037 aprovada pelo autor; CD A herdada do contrato sem fundamento; inspeção profissional casual para CON 30",
+      "seal_was": "3f2d5909e0a78edb39b488c100e023d015e509b349d0390181723194993af697"
+    }
+  ]
+}

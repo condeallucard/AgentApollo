@@ -90,6 +90,25 @@
         "day": 162005,
         "turn": "T000022"
       }
+    },
+    {
+      "belief": "Otto inspeciona os arreios e a carroça na rotina de cuidado após a escolta, sem procurar os Quincy",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000031"
+      }
     }
   ]
 }

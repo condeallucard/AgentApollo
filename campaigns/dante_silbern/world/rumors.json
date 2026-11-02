@@ -34,6 +34,46 @@
           "day": 162372
         }
       ],
+      "delivered": [
+        "loc_guilda_ars",
+        "loc_ars"
+      ],
+      "as": "Quincy"
+    },
+    {
+      "id": "R0002",
+      "about_event": "E000080",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "statement": "Os Quincy voltaram do labirinto com a aranha do contrato A abatida, carcaça preservada e ninguém ferido; Albrecht os promoveu para A",
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "started_day": 162008,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162009
+        },
+        {
+          "to": "loc_ars",
+          "day": 162009
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162038
+        },
+        {
+          "to": "loc_asura",
+          "day": 162098
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162373
+        }
+      ],
       "delivered": [],
       "as": "Quincy"
     }

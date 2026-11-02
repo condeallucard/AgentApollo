@@ -3,23 +3,51 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Oferecer aos Quincy contratos B adequados ao histórico confirmado"
+    "Reter os Quincy na filial com bons contratos e compra de materiais"
   ],
-  "mood": "satisfeito com a progressão do grupo",
+  "mood": "convencido da capacidade de entrega dos Quincy",
   "next_initiative": {
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Avalia os relatórios recebidos, confirma o histórico C e aprova a promoção dos três para B, com interesse em mantê-los na filial",
+    "turn": "T000045",
+    "decision": "Aceita que os Quincy conversem e aguarda decisão de venda",
     "uses_knowledge": [
-      "K0104",
-      "K0109",
-      "K0115"
+      "K0310",
+      "K0315"
     ]
   },
   "reflections": [],
   "wants_checked": 162007,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000025"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000046",
+  "offers": [
+    {
+      "id": "compra_lote_aranha",
+      "copper": 18500,
+      "status": "accepted",
+      "carcaca": 18000,
+      "seda": 200,
+      "espada": 200,
+      "escudo": 100,
+      "paid": true
+    },
+    {
+      "id": "hospitalidade_quincy_noite9",
+      "status": "offered",
+      "includes": [
+        "refeição",
+        "dormitório"
+      ],
+      "beneficiaries": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "accepted_by": [
+        "npc_gerard",
+        "npc_pernida"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,138 @@
+{
+  "turn": "T000028",
+  "session": "S0001",
+  "base_revision": 27,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1140
+  },
+  "player_input": "Dar 300 cobres aos pais e perguntar se ajuda.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Transferência voluntária de 300 cobres do patrimônio pessoal de Dante para Marta, que os guarda para a casa; sem pagamento de tributo e sem uso do dinheiro dos companheiros.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Agradece a ajuda e explica o quanto a quantia alivia as contas e a reserva para o inverno",
+      "uses_knowledge": [
+        "K0186",
+        "K0077"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Aceita e guarda os 300 cobres para a casa, agradecendo ao filho",
+      "uses_knowledge": [
+        "K0187",
+        "K0078"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -300,
+      "reason": "presente para a casa dos pais"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_marta.json",
+      "path": "money.copper",
+      "value": 300,
+      "reason": "presente de Dante para a casa"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante entrega 300 cobres a Marta para a casa e pergunta se ajuda; Hans diz que ajuda muito e Marta agradece, reservando a quantia para as necessidades da taverna e o inverno, sem pagamento de tributo neste momento",
+      "witnesses": [
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Hans e Marta agradecem a ajuda de 300 cobres; Marta guarda o dinheiro para a casa."
+  },
+  "menu": {
+    "options": [
+      "Perguntar aos pais o que precisam para o inverno.",
+      "Celebrar a promoção com a família e os companheiros.",
+      "Conversar com Gerard e Pernida sobre o próximo trabalho.",
+      "Perguntar a Hans e Marta sobre as pessoas da estrada e suas necessidades.",
+      "Descansar com a família na taverna."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nMarta mantém a conta da casa aberta sobre o balcão. Hans espera ao lado dela; o cheiro de cerveja sobe da caneca que ele acaba de secar.\n\nDante entrega a Marta trezentos cobres.\n\n— Isso ajuda?\n\nEla conta as moedas uma vez, em silêncio, e olha para Hans. Ele passa a mão pela barba antes de responder.\n\n— Ajuda, rapaz. Ajuda muito. São trinta meses do tributo no valor de hoje. Dá para guardar uma boa parte para o inverno.\n\nMarta recolhe as moedas para a conta da casa.\n\n— Obrigada, Dante. Vamos cuidar disso com atenção.\n\n⚙️ Dante entrega 300 cobres a Marta para a casa: fica com 797. O tributo ainda não foi pago; Gerard e Pernida continuam com 1.097 cada.\n\nHans pega o pano outra vez, com um sorriso ainda preso na barba. Marta fecha a conta e olha para o filho.\n\n1. Perguntar aos pais o que precisam para o inverno.\n2. Celebrar a promoção com a família e os companheiros.\n3. Conversar com Gerard e Pernida sobre o próximo trabalho.\n4. Perguntar a Hans e Marta sobre as pessoas da estrada e suas necessidades.\n5. Descansar com a família na taverna.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "Nenhum agente ou situação presente carrega esse tema nesta conversa familiar.",
+    "tragedy": "Nenhum agente ou situação presente carrega esse tema nesta conversa familiar."
+  },
+  "revision_after": 28,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1140,
+    "label": "K450 Primavera 8, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000050"
+    ],
+    "knowledge": [
+      "K0191",
+      "K0192",
+      "K0193",
+      "K0194",
+      "K0195"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T03:12:45+00:00",
+  "seal": "ab2e3928df251c55187bb8873c3cc6382d47c010be53b96a4b0955ff6a548c4b"
+}

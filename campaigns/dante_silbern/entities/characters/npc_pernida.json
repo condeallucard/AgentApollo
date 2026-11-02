@@ -81,14 +81,16 @@
         "id": "os_nervos",
         "kind": "dom",
         "name": "Os nervos (C)",
-        "effect": "no cânone, Schrift \"C\", The Compulsory: fios de nervo prateado saem da pele da mão esquerda, entram no corpo do outro e o movem à força; quando quer, viram a mão gigante do Rei das Almas (Bleach, Guerra Sangrenta dos Mil Anos)"
+        "effect": "os nervos entram no corpo do outro e o movem à força; o controle só acaba quando a parte tomada é arrancada. Entram também em matéria sem vida (chão, prédio) e a moldam, até em braços gigantes; correm pela flecha de luz e a desviam no ar; quando quer, viram a mão gigante do Rei das Almas",
+        "canon": "Bleach, Schrift C, caps. 635–644"
       },
       {
         "id": "o_progresso",
         "kind": "dom",
         "name": "O Progresso",
         "passive": true,
-        "effect": "adapta-se ao que o fere: o que o feriu uma vez fere menos da próxima (no cânone, a evolução de Pernida)"
+        "effect": "passivo: aprende pelo que o nervo toca e evolui até o nível do que tocou, inclusive copiando a técnica; dedo cortado cresce como cópia própria; regenera dano pesado; o que o feriu uma vez fere menos da próxima. Limite da obra: cortar os nervos em camadas, como fez o Bankai do Mayuri, corta o controle",
+        "canon": "Bleach caps. 635–644 (copiou a técnica do Mayuri)"
       },
       {
         "id": "luz_quincy",
@@ -100,7 +102,8 @@
         "id": "a_sombra_do_rei",
         "kind": "dom",
         "name": "A sombra do Rei",
-        "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; traço próprio dos Quincy dele, sem custo para o Dante (decisão do autor, 2026-11-01)"
+        "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; autorizada pelo Dante, que revoga quando quer; sem reserva (decisão do autor, 2026-11-02)",
+        "source": "dom:pc_dante"
       }
     ],
     "languages": [
@@ -112,7 +115,7 @@
     "carried": [
       {
         "id": "placa_guilda_pernida",
-        "name": "Placa de aventureiro, rank B",
+        "name": "Placa de aventureiro, rank A",
         "qty": 1,
         "weight_kg": 0,
         "value_copper": 0
@@ -121,21 +124,28 @@
     "equipped": {}
   },
   "money": {
-    "copper": 1097
+    "copper": 13596
   },
-  "location": "loc_guilda_ars",
-  "conditions": [],
+  "location": "loc_dormitorio_guilda_ars",
+  "conditions": [
+    {
+      "id": "dormindo",
+      "source": "pouso na guilda noite9"
+    }
+  ],
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": "B",
+    "rank": "A",
     "completed": {
       "E": 2,
       "F": 1,
       "C": 4,
-      "D": 3
+      "D": 3,
+      "B": 1,
+      "A": 1
     },
-    "consecutive": 10,
+    "consecutive": 11,
     "alias": "Quincy",
     "party_name": "Quincy"
   },

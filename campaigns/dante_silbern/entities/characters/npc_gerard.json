@@ -78,7 +78,8 @@
         "kind": "dom",
         "name": "O Milagre (M)",
         "passive": true,
-        "effect": "no cânone, Schrift \"M\", The Miracle: quanto mais apanha, maior e mais forte fica; o dano que leva vira tamanho e força (Bleach, Guerra Sangrenta dos Mil Anos)"
+        "effect": "passivo: o dano que leva vira tamanho e força; o que perde (membro, carne) se refaz num clarão de luz; quanto mais apanha, maior fica. Imortal para todos, menos para o Rei: só o Auswählen do Rei o mata (na mesa, o do Dante); quem não é o Rei só o contém (congelar, prender, parar a lâmina sem feri-la). Não é invulnerável: sente o golpe, sangra e pode ser contido",
+        "canon": "Bleach, Schrift M; o Auswählen do Yhwach o reduz a ossos (cap. 680)"
       },
       {
         "id": "luz_quincy",
@@ -90,7 +91,15 @@
         "id": "a_sombra_do_rei",
         "kind": "dom",
         "name": "A sombra do Rei",
-        "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; traço próprio dos Quincy dele, sem custo para o Dante (decisão do autor, 2026-11-01)"
+        "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; autorizada pelo Dante, que revoga quando quer; sem reserva (decisão do autor, 2026-11-02)",
+        "source": "dom:pc_dante"
+      },
+      {
+        "id": "hoffnung",
+        "kind": "dom",
+        "name": "Hoffnung",
+        "effect": "quem fere a lâmina leva o ferimento no próprio corpo, maior que o dano à lâmina. Limite da obra: parar a lâmina sem feri-la; congelada por inteiro, ela se anula",
+        "canon": "Bleach cap. 667 (Kenpachi); a lâmina congelada por Hitsugaya"
       }
     ],
     "languages": [
@@ -126,7 +135,7 @@
       },
       {
         "id": "placa_guilda_gerard",
-        "name": "Placa de aventureiro, rank B",
+        "name": "Placa de aventureiro, rank A",
         "qty": 1,
         "weight_kg": 0,
         "value_copper": 0
@@ -135,21 +144,28 @@
     "equipped": {}
   },
   "money": {
-    "copper": 1097
+    "copper": 13596
   },
-  "location": "loc_guilda_ars",
-  "conditions": [],
+  "location": "loc_dormitorio_guilda_ars",
+  "conditions": [
+    {
+      "id": "dormindo",
+      "source": "pouso na guilda noite9"
+    }
+  ],
   "injuries": [],
   "titles": [],
   "guild": {
-    "rank": "B",
+    "rank": "A",
     "completed": {
       "E": 2,
       "F": 1,
       "C": 4,
-      "D": 3
+      "D": 3,
+      "B": 1,
+      "A": 1
     },
-    "consecutive": 10,
+    "consecutive": 11,
     "alias": "Quincy",
     "party_name": "Quincy"
   },

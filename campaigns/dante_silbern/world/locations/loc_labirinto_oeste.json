@@ -1,0 +1,37 @@
+{
+  "id": "loc_labirinto_oeste",
+  "name": "Entrada do labirinto a oeste de Ars",
+  "kind": "labirinto",
+  "parent": "loc_asura",
+  "canon_ref": null,
+  "fauna_band": [
+    "D",
+    "S"
+  ],
+  "state": "Aranha morta e carcaça retirada com cabeça para a guilda. Covil e galeria contígua examinados; espada, escudo e amostra de seda recolhidos. Resto do labirinto não explorado.",
+  "changes": [],
+  "hidden_loot": {
+    "id": "bolsa_teias_corredor",
+    "copper": 109,
+    "location": "camadas de seda no trecho entre entrada e acesso do covil",
+    "discovered": true,
+    "taken": true,
+    "roll_turn": "T000037"
+  },
+  "recovered_materials": {
+    "owner": "Guilda de Aventureiros de Ars",
+    "corpse": "npc_aranha_labirinto",
+    "condition": "cabeça separada atrás da placa; presas unidas à placa bucal; carapaça principal preservada",
+    "proof_delivered": true,
+    "sold": true,
+    "transported": true,
+    "appraisal_pending": false,
+    "location": "loc_guilda_ars",
+    "parts": [
+      "cabeça com duas presas unidas à placa bucal",
+      "carapaça principal preservada",
+      "segmentos rígidos das pernas"
+    ],
+    "offer_copper": 18000
+  }
+}

@@ -3,22 +3,22 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Organizar os relatórios para a avaliação do mestre da filial"
+    "Encerrar o registro do lote comprado dos Quincy"
   ],
-  "mood": "confiante nos resultados dos Quincy",
+  "mood": "impressionada com a entrega e concentrada na conferência",
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000024",
-    "decision": "Confere e paga os relatórios; reconhece os resultados do grupo e prepara a avaliação de progressão pelos serviços concluídos",
+    "turn": "T000046",
+    "decision": "Conclui a compra e distribui o pagamento após a concordância do grupo",
     "uses_knowledge": [
-      "K0142",
-      "K0118"
+      "K0325",
+      "K0335"
     ]
   },
   "reflections": [],
   "wants_checked": 162007,
   "static_decisions": 0,
-  "last_appearance_turn": "T000025"
+  "last_appearance_turn": "T000046"
 }

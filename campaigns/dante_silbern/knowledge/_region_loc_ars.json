@@ -1,0 +1,26 @@
+{
+  "holder": "_region_loc_ars",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Os Quincy trabalham rápido, cumprem os pedidos e tratam os carregadores e clientes com respeito",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "rumor",
+      "via": "R0001",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0212",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000029"
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "turn": "T000033",
+  "session": "S0001",
+  "base_revision": 31,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1115
+  },
+  "player_input": "decisão do autor, 2026-11-02: Leva 55, recado 7; dons sem reserva, sombra autorizada e sangue Quincy; mana 4000/4000",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "decisão do autor, 2026-11-02; Leva 55, recado 7: configuração conjunta de dons livres, sombra autorizada e herança pelo sangue. Sem tempo de jogo.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=distribuicao_da_alma].mechanics.lend_free",
+      "value": true,
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Schrift].effect",
+      "value": "dá uma Letra (fragmento de alma entalhado com uma inicial = um poder único) a um adulto que consente, que bebe uma taça do sangue dele; a taça dá também a Linhagem Quincy (Echt). Até Avançado na contida; o estágio inicial da Letra (Santo) é o Vollständig do portador (pilar, asas e halo); Rei na total; sem reserva",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Fragmento].effect",
+      "value": "um adulto que consente recebe uma gota do sangue dele: o fragmento cura ao entrar uma ferida ou condição que a alma da pessoa não curava sozinha (Cura do rank-âncora) e faz o portador Quincy Echt (traço linhagem_quincy, source dom:pc_dante; sem reserva). Na morte do portador, volta com o que ele aprendeu (Grimório da Alma). Separado da Letra",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Schatten].effect",
+      "value": "usa a própria sombra como quiser: vai de qualquer sombra a qualquer sombra do mundo, na hora. Os Quincy que ele autoriza também viajam pela sombra, sob as ordens dele, e ficam fora dela quanto quiserem; ele revoga quando quer. Sem prazo e sem reino dentro da sombra. Teleporte: uso visto vira fama de anomalia",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=a_sombra_do_rei].source",
+      "value": "dom:pc_dante",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=a_sombra_do_rei].effect",
+      "value": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; autorizada pelo Dante, que revoga quando quer; sem reserva (decisão do autor, 2026-11-02)",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=a_sombra_do_rei].source",
+      "value": "dom:pc_dante",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=a_sombra_do_rei].effect",
+      "value": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; autorizada pelo Dante, que revoga quando quer; sem reserva (decisão do autor, 2026-11-02)",
+      "reason": "decisão do autor, 2026-11-02"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.travel_style",
+      "value": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida viajam pelas sombras mediante autorização revogável de Dante, sob suas ordens, sem reserva.",
+      "reason": "decisão do autor, 2026-11-02"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Decisão do autor, 2026-11-02: nenhum dom de Dante reserva mana; mana permanece 4000/4000. Filhos de Quincy nascem Quincy ligados ao Rei: Echt com Echt dá Echt; Echt com Gemischt, Gemischt com qualquer um ou Echt com não Quincy dá Gemischt. Poderes surgem com crescimento. Gravar linhagem_quincy com source sangue:pc_dante; no filho do PC é eco de descendants, nunca Herança. Auswählen toma ou reparte; Gemischt é primeiro alvo.",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "decisao_autor",
+        "quincy"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": null,
+  "revision_after": 32,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1115,
+    "label": "K450 Primavera 9, 18:35"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0011"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T13:43:06+00:00",
+  "seal": "5e8e251a3b96db2d6ee67648c12f041015725d16395cd5162feadbfc1c80a876"
+}

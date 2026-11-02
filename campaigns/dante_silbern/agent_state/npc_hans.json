@@ -14,25 +14,25 @@
       "status": "active"
     }
   ],
-  "plan": null,
+  "plan": "Conferir preços dos mantimentos da lista antes de comprar",
   "intentions": [
     "Manter a taverna funcionando e acolher o filho ao retornar"
   ],
-  "mood": "ocupado com o serviço",
+  "mood": "aliviado e ocupado com o planejamento do inverno",
   "next_initiative": {
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Combina com Marta a rotina da casa e mantém o lugar do filho no convívio, sem condicionar isso à renda; Marta testemunha e pode contar depois",
+    "turn": "T000043",
+    "decision": "Faz com Marta a lista do que guardar para o inverno, sem gastar ainda; pode mostrar ao filho quando retornar",
     "uses_knowledge": [
-      "K0154",
-      "K0135"
+      "K0191",
+      "K0196"
     ]
   },
   "reflections": [],
   "trajectory": "Aceita a rotina profissional do filho e mantém a casa como lugar de retorno, sem cobrar sua renda",
   "wants_checked": 162007,
   "static_decisions": 0,
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000029"
 }

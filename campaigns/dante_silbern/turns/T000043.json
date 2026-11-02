@@ -1,0 +1,419 @@
+{
+  "turn": "T000043",
+  "session": "S0001",
+  "base_revision": 41,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1215
+  },
+  "player_input": "Examinar aproveitamento da carcaça com os companheiros, procurar bens vendáveis nas partes próximas do labirinto e voltar com carcaça e espada à guilda; encerrar a cena na recepção.",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 30 → mod +10 (ficha pc_dante) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · escala: — vs intermediario → normal (rules/ranks.json#scale_resolution) · faixa: INT 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'profissional treinado' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Na galeria contígua ao covil, ainda não examinada, há mais uma peça de equipamento recuperável entre os restos de expedições?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Labirinto explorado com equipamento de vítimas já encontrado no covil; busca agora na galeria contígua não examinada, distinta do trecho e da câmara já revistos. Não pressupõe item mágico ou valor.",
+      "roll": 17,
+      "answer": "SIM",
+      "log_id": "D000032"
+    }
+  ],
+  "resolution": "Turno composto autorizado até a recepção: inspeção e busca casual, peça adicional confirmada por oráculo, transporte pelo cast e chegada. Sessão e contrato continuam abertos. Iniciativa fora de cena de Hans resolvida com Marta e lista para o filho, sem movimentar dinheiro.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Ajuda a conferir placas e transportar a carcaça, recolhe escudo e anuncia a prova preservada na chegada",
+      "uses_knowledge": [
+        "K0287",
+        "K0291"
+      ],
+      "agent_state": {
+        "mood": "orgulhoso ao trazer a carcaça inteira",
+        "intentions": [
+          "Receber pelo serviço e vender o que o grupo recuperou"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Examina articulações e placas, recolhe amostra de seda e mantém a espada para avaliação",
+      "uses_knowledge": [
+        "K0288",
+        "K0290"
+      ],
+      "agent_state": {
+        "mood": "curioso pelo trabalho do artesão",
+        "intentions": [
+          "Ver como as partes da aranha serão usadas por artesãos"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Sai do atendimento e recebe os Quincy para a conferência do contrato e avaliação separada dos materiais",
+      "uses_knowledge": [
+        "K0253"
+      ],
+      "agent_state": {
+        "mood": "surpresa com o retorno rápido e atenta à prova",
+        "intentions": [
+          "Conferir placa bucal e relato antes de fechar pagamento"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Faz com Marta a lista do que guardar para o inverno, sem gastar ainda; pode mostrar ao filho quando retornar",
+      "uses_knowledge": [
+        "K0191",
+        "K0196"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "aliviado e ocupado com o planejamento do inverno",
+        "plan": "Conferir preços dos mantimentos da lista antes de comprar"
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Organiza a lista com Hans e guarda para discutir em família ao retorno do filho",
+      "uses_knowledge": [
+        "K0192",
+        "K0197"
+      ],
+      "agent_state": {
+        "mood": "concentrada nas provisões da casa",
+        "intentions": [
+          "Conferir a lista de mantimentos e o dinheiro guardado antes de comprar"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "escudo_aco_galeria",
+        "name": "Escudo de aço usado recuperado na galeria, saque coletivo",
+        "qty": 1,
+        "weight_kg": 4,
+        "value_copper": 0,
+        "appraisal_pending": true,
+        "tags": [
+          "saque_coletivo",
+          "avaliacao_pendente"
+        ]
+      },
+      "reason": "peça confirmada pelo oráculo na galeria nova, localizada pela inspeção casual"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "seda_aranha_amostra",
+        "name": "Amostra de seda limpa recolhida da teia, saque coletivo",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 0,
+        "appraisal_pending": true,
+        "tags": [
+          "material",
+          "saque_coletivo"
+        ]
+      },
+      "reason": "teias existentes, coleta comum autorizada e material ainda sem avaliação"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.transported",
+      "value": true,
+      "reason": "retorno com carcaça por Schatten"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.location",
+      "value": "loc_guilda_ars",
+      "reason": "carcaça junto à entrada da guilda, grupo ainda é dono"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "recovered_materials.parts",
+      "value": [
+        "cabeça com duas presas unidas à placa bucal",
+        "carapaça principal preservada",
+        "segmentos rígidos das pernas"
+      ],
+      "reason": "inspeção de anatomia externa preservada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "state",
+      "value": "Aranha morta e carcaça retirada com cabeça para a guilda. Covil e galeria contígua examinados; espada, escudo e amostra de seda recolhidos. Resto do labirinto não explorado."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "carcaça transportada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "retorno por Schatten"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "acompanha o retorno com carcaça"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "acompanha o retorno com saque"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na galeria contígua ao covil, ainda não examinada, há mais uma peça de equipamento recuperável entre os restos de expedições? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Dante e companheiros examinam carcaça: placas, segmentos rígidos das pernas, cabeça e seda aproveitáveis para avaliação; preservam cabeça e não abrem região do veneno. Na galeria contígua recuperam escudo de aço usado e amostra de seda limpa, juntando à espada já encontrada",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "travel",
+      "summary": "Quincy voltam por Schatten à área externa da guilda de Ars com carcaça, cabeça intacta, espada, escudo e amostra de seda. Nada vendido nem prova entregue ainda",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Helga percebe o retorno dos Quincy e vem à entrada, vendo cabeça preservada, carcaça e equipamentos; recebe o grupo e propõe conferir pedido e separar prova dos bens para venda, sem avaliação ou pagamento ainda",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na taverna, Hans e Marta fazem uma lista de mantimentos para o inverno, planejando o uso da ajuda já recebida de Dante; não fazem compras nem pagam tributo nesta conversa. Os dois guardam a lista para discutir quando ele voltar",
+      "witnesses": [],
+      "actors": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_helga_guilda"
+    ],
+    "location": "loc_guilda_ars",
+    "situation": "Quincy recebidos por Helga na entrada da guilda, carcaça e cabeça preservadas, espada, escudo e amostra de seda para avaliação. Conferência, venda e pagamento não iniciados."
+  },
+  "menu": {
+    "options": [
+      "Apresentar a prova e relatar o abate para concluir o contrato A.",
+      "Pedir a avaliação da carcaça, da seda, da espada e do escudo.",
+      "Perguntar se a guilda compra o material ou indica artesãos interessados.",
+      "Deixar Gerard e Pernida contarem como realizaram o abate.",
+      "Mostrar primeiro a cabeça preservada e explicar como o restante do corpo foi conservado."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 9 da primavera de K450, noite\n\nA carcaça repousa sob os fios rompidos. A cabeça fica ao lado, com as duas presas ainda unidas à placa bucal; atrás dela, o corte de Gerard termina sem atravessar as placas maiores do corpo.\n\n— Vamos ver o que pode ser aproveitado — diz Dante. — Depois procuramos o que falta por aqui e levamos tudo à guilda.\n\nGerard se agacha junto à aranha e passa a mão sobre uma das placas rígidas.\n\n— Não abri o corpo inteiro. Se querem fazer uma armadura, têm bastante onde escolher!\n\nPernida se aproxima das pernas. Move uma delas pela articulação e observa como a peça rígida encontra a seguinte.\n\n— Dobra aqui. A parte dura não dobra.\n\n— Por isso ninguém faz um cotovelo inteiro de ferro — responde Gerard.\n\nA inspeção separa o que já está evidente: as placas maiores da carapaça, os segmentos rígidos das pernas, a cabeça com as presas e a seda que pode ser retirada limpa das teias. O corte preservou o material principal. Dante e os companheiros mantêm a cabeça como prova e evitam abrir a região ligada ao veneno antes da avaliação.\n\n⚙️ Investigação de Dante: INT 30 contra inspeção profissional D/CD 12; três faixas acima, sucesso automático. O exame identifica e organiza materiais, sem fixar preço de venda.\n\nPernida acompanha com a ponta da luva a borda de uma placa, interessado na espessura e na maneira como ela se sobrepõe à seguinte.\n\n— Quero ver o artesão fazer.\n\nGerard olha para Dante por cima da carcaça.\n\n— Primeiro vamos ver quanto ele paga!\n\nA busca se estende à galeria contígua, ainda não examinada. As partes já revistadas ficam para trás; o grupo procura entre os novos volumes presos à seda, sem transformar a saída em outra expedição pelas profundezas.\n\n🔮 Há mais uma peça recuperável nessa galeria — d100 17, SIM, provável 70%.\n\nUm escudo de aço usado aparece entre os restos de equipamento. Dante distingue o contorno sob os fios e o grupo o retira, juntando-o à espada que Pernida já guarda. Também separam uma pequena porção de seda limpa para apresentar junto dos materiais. O restante da inspeção não rende outro objeto vendável identificado.\n\n— Mais um — diz Gerard, virando o escudo para olhar o lado interno.\n\nPernida observa a espada e o escudo lado a lado.\n\n— Para quem não tem os nossos.\n\n— Exatamente. Não preciso de dois escudos. Preciso de alguém que compre este!\n\nA cabeça é acomodada de modo que as presas não batam uma na outra. Gerard assume a maior parte do peso da carcaça; Pernida ajuda a conduzir as pernas recolhidas para que não arrastem. A força dos dois torna o carregamento uma questão de arranjar a carga, e a passagem pela sombra resolve a distância.\n\nO ar úmido do labirinto dá lugar ao ar noturno de Ars. A guilda reaparece diante deles, com luz escapando pela entrada e vozes vindas do salão. O grupo deposita a carcaça junto à área externa, sem arrastá-la pelo atendimento; a cabeça permanece próxima, com a placa bucal inteira à vista.\n\n💧 Schatten: mana de Dante 3.950 → 3.900.\n⚙️ Teleporte de Herança Santo, silencioso: custo-base 100 × 0,5 pela Coleta de Mana Pura. Prova, carcaça e bens recuperados chegam com o grupo.\n\nO primeiro aventureiro a sair pela porta diminui o passo ao ver as pernas recolhidas. Outro se inclina para enxergar melhor a cabeça. Gerard larga o peso e se endireita, a capa branca caindo atrás da armadura.\n\n— A boca inteira — anuncia, satisfeito. — Como foi pedido.\n\nHelga ergue os olhos do atendimento ao ouvir a voz. Reconhece os três, deixa a pena e vem até a entrada. Seu olhar passa pelas presas, pela carcaça e pelos equipamentos que acompanham o grupo.\n\n— Vocês já voltaram?\n\nEla chega perto o suficiente para ver onde a cabeça foi separada, sem tocar na prova ainda.\n\n— Está bem. Deixem o corpo aqui por enquanto. Vamos conferir o pedido e separar o que é prova do que veio para vender.\n\nPernida põe a espada recuperada junto do escudo. Gerard permanece ao lado da aranha, com uma das mãos na cintura, esperando que alguém lhe pergunte pela luta. Helga volta os olhos para Dante, pronta para recebê-los.\n\n⚙️ Retorno concluído após cerca de uma hora de inspeção, busca e organização. Prova e carcaça transportadas; espada, escudo usados e amostra de seda disponíveis para avaliação. Bolsa coletiva: 109 cobres. Nada vendido ou pago ainda; saldos pessoais mantidos.\n\n1. Apresentar a prova e relatar o abate para concluir o contrato A.\n2. Pedir a avaliação da carcaça, da seda, da espada e do escudo.\n3. Perguntar se a guilda compra o material ou indica artesãos interessados.\n4. Deixar Gerard e Pernida contarem como realizaram o abate.\n5. Mostrar primeiro a cabeça preservada e explicar como o restante do corpo foi conservado.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 50,
+      "mana_before": 3950,
+      "mana_after": 3900,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.0,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "Retorno pela sombra à área externa da guilda de Ars, transportando com os companheiros a carcaça e a prova da aranha e os bens recuperados",
+      "velocidade": null,
+      "verso": null,
+      "id": "c1"
+    }
+  ],
+  "revision_after": 42,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1275,
+    "label": "K450 Primavera 9, 21:15"
+  },
+  "assigned": {
+    "events": [
+      "E000076",
+      "E000077",
+      "E000078",
+      "E000079"
+    ],
+    "knowledge": [
+      "K0292",
+      "K0293",
+      "K0294",
+      "K0295",
+      "K0296",
+      "K0297",
+      "K0298",
+      "K0299",
+      "K0300",
+      "K0301",
+      "K0302",
+      "K0303"
+    ],
+    "facts": [
+      "F0016"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T17:10:47+00:00",
+  "seal": "ccf95431262150a375bf219bfe7db241dccab2ce26ba79ddb46c7a09859030c2"
+}

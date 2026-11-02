@@ -55,6 +55,167 @@
         "turn": "T000010",
         "reason": "retcon: fechamento por oráculo indevido"
       }
+    },
+    {
+      "id": "F0005",
+      "statement": "O tributo regular mensal da taverna é de 10 cobres? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000027",
+        "day": 162007,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0006",
+      "statement": "Há hoje na filial de Ars um pedido A de combate que admite um grupo de aventureiros B? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0007",
+      "statement": "O pedido A disponível é uma expedição de combate em um labirinto, com recompensa de 10000 cobres pelo grupo? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0008",
+      "statement": "Esse pedido de labirinto é o único contrato A aberto nesta filial hoje? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000031",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0009",
+      "statement": "O contrato A exige abater uma criatura-alvo no labirinto e comprovar com uma parte identificável dela e relatório do local do abate? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000032",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0010",
+      "statement": "O anexo descreve um quadrúpede de carapaça com dois chifres desiguais como alvo e indica a cabeça com os chifres como prova suficiente? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000032",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0011",
+      "statement": "Decisão do autor, 2026-11-02: nenhum dom de Dante reserva mana; mana permanece 4000/4000. Filhos de Quincy nascem Quincy ligados ao Rei: Echt com Echt dá Echt; Echt com Gemischt, Gemischt com qualquer um ou Echt com não Quincy dá Gemischt. Poderes surgem com crescimento. Gravar linhagem_quincy com source sangue:pc_dante; no filho do PC é eco de descendants, nunca Herança. Auswählen toma ou reparte; Gemischt é primeiro alvo.",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "decisao_autor",
+        "quincy"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000033",
+        "day": 162008,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0012",
+      "statement": "O alvo do pedido é uma aranha gigante do labirinto, cujo relatório descreve teias e veneno e pede as duas presas ainda unidas à placa bucal como prova? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000034",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0013",
+      "statement": "A entrada indicada no pedido é uma ruína a oeste de Ars, alcançável seguindo a estrada oeste e um desvio sinalizado no mapa do contrato? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000035",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0014",
+      "statement": "Há espólios de viajantes ou aventureiros entre as teias no caminho até o covil da aranha, incluindo uma bolsa de moedas recuperável? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000037",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0015",
+      "statement": "Nos embrulhos do covil, além dos espólios do corredor já recolhidos, há equipamento de aço ainda aproveitável para recolher e vender? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000042",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0016",
+      "statement": "Na galeria contígua ao covil, ainda não examinada, há mais uma peça de equipamento recuperável entre os restos de expedições? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000043",
+        "day": 162008,
+        "by": "oracle"
+      }
     }
   ]
 }

@@ -381,6 +381,389 @@
         "day": 162007,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Dante pede a Albrecht que avise os Quincy quando houver contrato rank A para o grupo; Albrecht aceita lembrar deles quando surgir pedido adequado, sem prometer contrato específico",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000047",
+      "confidence": "high",
+      "id": "K0179",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "No dia 9 os Quincy aceitam e concluem três pedidos B de recuperação e entrega de materiais, um por integrante, sem oposição à altura de sua escala; cada pedido paga 3000 cobres, total 9000, dividido igualmente",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000052",
+      "confidence": "high",
+      "id": "K0203",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Helga confere as três entregas e paga as parcelas; Gerard comenta que prefere combate, Albrecht valoriza os pedidos concluídos e Pernida pergunta sobre os pagamentos",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000053",
+      "confidence": "high",
+      "id": "K0208",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Dante pede os contratos A e a recomendação de Albrecht; Helga apresenta o único A aberto: expedição de combate em labirinto por 10000 cobres pelo grupo, sem adiantamento",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000054",
+      "confidence": "high",
+      "id": "K0214",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Albrecht recomenda examinar o pedido A para os três juntos, pelo histórico de entregas e cooperação, mas informa que não tem combate dos Quincy registrado; oferece localização e objetivo exato antes da aceitação. Nenhum compromisso assumido",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000055",
+      "confidence": "high",
+      "id": "K0219",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Gerard se entusiasma pela expedição e oferece obter relatório de combate; Pernida confere o pagamento coletivo e comenta o interesse do companheiro na papelada",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0224",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Otto inspeciona os arreios e a carroça na rotina de cuidado após a escolta, sem procurar os Quincy",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "Dante pergunta a prova de conclusão e examina o pedido com Gerard e Pernida; Albrecht explica abate de criatura-alvo, parte identificável e relatório do local, conferidos contra o pedido por Helga",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000059",
+      "confidence": "high",
+      "id": "K0233",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "Gerard quer a expedição pela luta e cooperação do trio; Pernida também quer ir para conhecer o labirinto, mas ressalta que falta identificar o alvo e como luta. Pernida alerta Gerard a preservar a prova; Gerard pede ouvir sobre o alvo. Nenhuma aceitação pelo grupo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000060",
+      "confidence": "high",
+      "id": "K0238",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "Dante pede identificação, capacidades e prova exata. Albrecht apresenta aranha gigante de labirinto: teias e veneno relatados; prova são duas presas ainda unidas à placa bucal e relatório do local. Não há explicação do mecanismo do veneno no relato",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000061",
+      "confidence": "high",
+      "id": "K0243",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Gerard recebe o alvo com entusiasmo arrogante, promete preservar a cabeça se necessário e quer partir para lutar; Pernida quer observar o mecanismo do veneno e a teia. Helga esclarece a identificação pela peça bucal inteira. Contrato não aceito",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000062",
+      "confidence": "high",
+      "id": "K0248",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Dante aceita o pedido A de abate da aranha gigante; Helga registra e entrega via e mapa. Albrecht indica estrada oeste de Ars e desvio marcado até a ruína, entrada do labirinto. Recompensa 10000 pelo grupo, prova presas e placa bucal unidas mais relatório do local",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000063",
+      "confidence": "high",
+      "id": "K0253",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Helga percebe o retorno dos Quincy e vem à entrada, vendo cabeça preservada, carcaça e equipamentos; recebe o grupo e propõe conferir pedido e separar prova dos bens para venda, sem avaliação ou pagamento ainda",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000078",
+      "confidence": "high",
+      "id": "K0298",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000043"
+      }
+    },
+    {
+      "belief": "Na entrada da guilda diante de dezenas, os Quincy apresentam cabeça e carcaça da aranha A e relatam acesso, local e abate por controle de Pernida e golpes de Gerard. Helga e Albrecht conferem identificação, prova e relato e reconhecem o contrato concluído",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000080",
+      "confidence": "high",
+      "id": "K0304",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000044"
+      }
+    },
+    {
+      "belief": "Helga paga os 10000 cobres do contrato; divisão igual de 3333 para cada Quincy e um cobre para a bolsa coletiva, agora110. Albrecht avalia e oferece18500 pelo lote: carcaça18000, seda200, espada200, escudo100; oferta ainda não aceita, nenhum bem vendido",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000081",
+      "confidence": "high",
+      "id": "K0309",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000044"
+      }
+    },
+    {
+      "belief": "Albrecht promove os três Quincy de B para A após um abate A comprovado e preservação da prova, com histórico B anterior; quer reter o grupo na filial. O retorno é comentado no salão por dezenas de aventureiros",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000082",
+      "confidence": "high",
+      "id": "K0314",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000044"
+      }
+    },
+    {
+      "belief": "Por iniciativa própria, Albrecht oferece aos três refeição e dormitório na guilda por conta da filial nesta noite, em reconhecimento pelo feito, sem consumo ou compromisso de pernoite ainda",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000083",
+      "confidence": "high",
+      "id": "K0322",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000044"
+      }
+    },
+    {
+      "belief": "Dante agradece reconhecimento e hospitalidade e leva a oferta para conversa reservada com Gerard e Pernida. Albrecht aguarda decisão; nenhuma venda",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000084",
+      "confidence": "high",
+      "id": "K0325",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000045"
+      }
+    },
+    {
+      "belief": "Helga indica o dormitório e confirma pouso oferecido para Gerard e Pernida; os dois se recolhem e começam a dormir enquanto Dante sai para caminhar",
+      "about": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000087",
+      "confidence": "high",
+      "id": "K0335",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000045"
+      }
+    },
+    {
+      "belief": "Dante volta brevemente, confirma concordância de Gerard e Pernida e vende à guilda o lote por18500; Helga regulariza entrega e pagamento. Cada um recebe6166, dois cobres vão para o coletivo112. Companheiros voltam a dormir. Carcaça, seda, espada e escudo passam para a guilda",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000089",
+      "confidence": "high",
+      "id": "K0341",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000046"
+      }
     }
   ]
 }

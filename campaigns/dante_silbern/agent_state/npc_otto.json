@@ -3,21 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Cuidar da carroça após o retorno"
+    "Manter a carroça pronta para outro frete"
   ],
-  "mood": "satisfeito com o serviço",
+  "mood": "ocupado com os arreios",
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000022",
-    "decision": "Confere as entregas, volta à filial e confirma o cumprimento do contrato; depois retoma o cuidado da carroça",
+    "turn": "T000031",
+    "decision": "Inspeciona os arreios por rotina e mantém a carroça pronta; o plano segue sem notícia dirigida aos Quincy",
     "uses_knowledge": [
       "K0134"
     ]
   },
   "reflections": [],
-  "wants_checked": 162005,
+  "wants_checked": 162008,
   "static_decisions": 0,
   "last_appearance_turn": "T000022"
 }

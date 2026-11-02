@@ -1,0 +1,325 @@
+{
+  "turn": "T000031",
+  "session": "S0001",
+  "base_revision": 29,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1080
+  },
+  "player_input": "Perguntar pelos contratos A disponíveis e pela recomendação de Albrecht para os três, comentando a vontade de Gerard de lutar; adaptar a fala à voz de Dante e desenvolver a cena.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há hoje na filial de Ars um pedido A de combate que admite um grupo de aventureiros B?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Filial da capital, grupo já promovido e convite de Albrecht para ameaças reais; disponibilidade concreta ainda não estabelecida. Não decide a recomendação do mestre.",
+      "roll": 21,
+      "answer": "SIM",
+      "log_id": "D000006"
+    },
+    {
+      "question": "O pedido A disponível é uma expedição de combate em um labirinto, com recompensa de 10000 cobres pelo grupo?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Labirintos comportam fauna D a S pela tabela; combate A em campo aberto de Asura contrariaria a fauna E-D. Dez mil é o piso da tabela A, sem escalar pela riqueza do grupo.",
+      "roll": 51,
+      "answer": "SIM",
+      "log_id": "D000007"
+    },
+    {
+      "question": "Esse pedido de labirinto é o único contrato A aberto nesta filial hoje?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Rank A é serviço raro comparado à rotina C e B; só um foi confirmado disponível. A capital torna um segundo possível, sem evidência específica.",
+      "roll": 34,
+      "answer": "SIM",
+      "log_id": "D000008"
+    }
+  ],
+  "resolution": "Disponibilidade pelo oráculo, recomendação por avaliação de Albrecht. Iniciativas vencidas dos presentes e de Otto resolvidas em seus próprios assuntos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Recomenda avaliar o único A para o trio, distinguindo confiabilidade profissional de combate comprovado",
+      "uses_knowledge": [
+        "K0178",
+        "K0204",
+        "K0209"
+      ],
+      "agent_state": {
+        "mood": "atento à primeira escolha A dos Quincy",
+        "intentions": [
+          "Explicar o pedido de labirinto antes de registrar aceitação"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Apresenta o pedido e explica pagamento coletivo sem adiantamento",
+      "uses_knowledge": [
+        "K0179",
+        "K0203"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Procura sua primeira luta registrada e demonstra interesse na expedição sem aceitar pelo grupo",
+      "uses_knowledge": [
+        "K0201",
+        "K0206"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "trajectory": "Procura converter trabalho de rotina em experiência de combate registrada"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Confere a divisão e comenta o interesse de Gerard nos relatórios",
+      "uses_knowledge": [
+        "K0202",
+        "K0207"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "trajectory": "Relaciona rank, pagamento e evidência escrita do serviço"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Observa a escolha do filho em silêncio, com presença física",
+      "uses_knowledge": [
+        "K0026"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Inspeciona os arreios por rotina e mantém a carroça pronta; o plano segue sem notícia dirigida aos Quincy",
+      "uses_knowledge": [
+        "K0134"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado com os arreios",
+        "intentions": [
+          "Manter a carroça pronta para outro frete"
+        ]
+      },
+      "perceived": [
+        "@4"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há hoje na filial de Ars um pedido A de combate que admite um grupo de aventureiros B? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O pedido A disponível é uma expedição de combate em um labirinto, com recompensa de 10000 cobres pelo grupo? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Esse pedido de labirinto é o único contrato A aberto nesta filial hoje? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pede os contratos A e a recomendação de Albrecht; Helga apresenta o único A aberto: expedição de combate em labirinto por 10000 cobres pelo grupo, sem adiantamento",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Albrecht recomenda examinar o pedido A para os três juntos, pelo histórico de entregas e cooperação, mas informa que não tem combate dos Quincy registrado; oferece localização e objetivo exato antes da aceitação. Nenhum compromisso assumido",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard se entusiasma pela expedição e oferece obter relatório de combate; Pernida confere o pagamento coletivo e comenta o interesse do companheiro na papelada",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Aden se acomoda junto ao balcão, olhos fechados, mão direita no joelho e manga esquerda vazia, observando sem interferir",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Otto inspeciona os arreios e a carroça na rotina de cuidado após a escolta, sem procurar os Quincy",
+      "witnesses": [
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_otto"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Albrecht apresenta o único A aberto, expedição de combate em labirinto por 10000 cobres pelo grupo, e recomenda avaliar para o trio; contrato não aceito."
+  },
+  "menu": {
+    "options": [
+      "Pedir a localização, o objetivo e os relatos sobre os inimigos antes de decidir.",
+      "Perguntar quais provas precisam trazer para concluir o contrato.",
+      "Examinar o pedido com Gerard e Pernida e ouvir a avaliação dos dois.",
+      "Perguntar sobre prazo, acesso ao labirinto e condições de retirada.",
+      "Deixar o pedido em aberto e procurar combate de rank B."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 9 da primavera de K450, anoitecer\n\nHelga termina de amarrar os recibos com um cordão enquanto Albrecht afasta o registro de pagamentos. Gerard acompanha com os olhos o quadro de pedidos; Pernida olha para o mestre da filial, esperando que ele termine o serviço.\n\n— E os contratos A? — pergunta Dante, a voz baixa atravessando o ruído do salão. — Mostre os disponíveis. Qual recomenda para nós três? Gerard já esperou bastante por uma luta.\n\nO cavaleiro abre um sorriso sob o bigode.\n\n— Finalmente! Começo a pensar que vou envelhecer carregando encomendas.\n\n— Você reclamou de três — observa Pernida.\n\n— Três a mais do que eu gostaria!\n\nAlbrecht acompanha a troca com um breve olhar para Helga.\n\n— A pasta dos pedidos A, por favor.\n\nEla guarda os recibos e busca o pedido. O mestre puxa o papel para o lado de dentro do balcão, lê primeiro e então o vira para Dante.\n\n🔮 Há pedido A de combate para grupo B: d100 21, SIM. É expedição em labirinto por 10.000 cobres: d100 51, SIM. É o único A aberto hoje: d100 34, SIM. Faixa provável, 70%, nas três consultas.\n\n— Hoje, este é o único A aberto na filial. Expedição de combate em um labirinto. Dez mil cobres pelo serviço, para o grupo inteiro.\n\nHelga mantém um dedo na linha do pagamento.\n\n— Pelo contrato concluído. A aceitação não rende adiantamento.\n\nPernida se aproxima o suficiente para ler ao lado de Dante.\n\n— Então não são dez mil para cada um.\n\n— Não — responde ela. — A divisão é de vocês.\n\nGerard quase não olha para as moedas escritas no papel.\n\n— Labirinto. Agora estamos falando de trabalho!\n\nO mestre deixa o cavaleiro terminar antes de responder à pergunta de Dante.\n\n— Para os três juntos, é um contrato adequado ao rank que vocês têm. Sim, recomendo que examinem este como primeiro A. Entregaram tudo que aceitaram e sabem trabalhar com a mesma divisão de ganhos.\n\nEle mantém o papel aberto, sem empurrá-lo para a assinatura.\n\n— Mas vou ser preciso. Seus relatórios provam serviço cumprido. Ainda não tenho um combate de vocês registrado para avaliar. Não vou dizer que conheço o limite dos Quincy só porque os pagamentos chegaram depressa.\n\nGerard se endireita; a armadura acompanha o movimento com um ranger baixo.\n\n— Esse relatório eu posso conseguir.\n\n— É o que espero de quem aceita — responde Albrecht. — Se houver interesse, passamos à localização e ao objetivo exato antes de fechar qualquer coisa.\n\nAo lado do balcão, Aden se acomoda, de olhos fechados, com a mão direita sobre o joelho e a manga esquerda vazia. Permanece calado enquanto Pernida volta a atenção do papel para Gerard.\n\n— Agora você quer a papelada?\n\n— Depois da luta — diz o cavaleiro, abrindo ainda mais o sorriso.\n\nHelga aproxima o registro de contratos, mas o mantém fechado. Albrecht deixa o pedido onde Dante consegue lê-lo; a recomendação está dada, e nenhum dos três foi inscrito ainda.\n\n⚙️ Oferta A: expedição de combate em labirinto, 10.000 cobres pelo grupo. Contrato ainda não aceito; dinheiro e recursos mantidos.\n\n1. Pedir a localização, o objetivo e os relatos sobre os inimigos antes de decidir.\n2. Perguntar quais provas precisam trazer para concluir o contrato.\n3. Examinar o pedido com Gerard e Pernida e ouvir a avaliação dos dois.\n4. Perguntar sobre prazo, acesso ao labirinto e condições de retirada.\n5. Deixar o pedido em aberto e procurar combate de rank B.\n6. Outra ação (descreva)",
+  "revision_after": 30,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1100,
+    "label": "K450 Primavera 9, 18:20"
+  },
+  "assigned": {
+    "events": [
+      "E000054",
+      "E000055",
+      "E000056",
+      "E000057",
+      "E000058"
+    ],
+    "knowledge": [
+      "K0213",
+      "K0214",
+      "K0215",
+      "K0216",
+      "K0217",
+      "K0218",
+      "K0219",
+      "K0220",
+      "K0221",
+      "K0222",
+      "K0223",
+      "K0224",
+      "K0225",
+      "K0226",
+      "K0227",
+      "K0228",
+      "K0229",
+      "K0230",
+      "K0231"
+    ],
+    "facts": [
+      "F0006",
+      "F0007",
+      "F0008"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T13:25:42+00:00",
+  "seal": "6d89801b00550112c4d030641d9cd023d0f0a1ee0ef3a30d034f99dbf71d2de8"
+}

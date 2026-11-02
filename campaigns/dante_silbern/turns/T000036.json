@@ -1,0 +1,122 @@
+{
+  "turn": "T000036",
+  "session": "S0001",
+  "base_revision": 34,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1150
+  },
+  "player_input": "decisão do autor, 2026-11-02 (recado nº 8): Leva 56, completar poderes canônicos de Gerard e Pernida",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "decisão do autor, 2026-11-02 (recado nº 8): Leva 56, transposição dos quatro traços com remissão à obra. Preservados humanoide, rank Rei, catalisador comum, sombra autorizada e linhagem. Não usar a morte de Pernida pela regeneração de Nemu sem conferir a página. Sem passagem de tempo ou cena.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=o_milagre].effect",
+      "value": "passivo: o dano que leva vira tamanho e força; o que perde (membro, carne) se refaz num clarão de luz; quanto mais apanha, maior fica. Imortal para todos, menos para o Rei: só o Auswählen do Rei o mata (na mesa, o do Dante); quem não é o Rei só o contém (congelar, prender, parar a lâmina sem feri-la). Não é invulnerável: sente o golpe, sangra e pode ser contido",
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=o_milagre].canon",
+      "value": "Bleach, Schrift M; o Auswählen do Yhwach o reduz a ossos (cap. 680)",
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "hoffnung",
+        "kind": "dom",
+        "name": "Hoffnung",
+        "effect": "quem fere a lâmina leva o ferimento no próprio corpo, maior que o dano à lâmina. Limite da obra: parar a lâmina sem feri-la; congelada por inteiro, ela se anula",
+        "canon": "Bleach cap. 667 (Kenpachi); a lâmina congelada por Hitsugaya"
+      },
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=os_nervos].effect",
+      "value": "os nervos entram no corpo do outro e o movem à força; o controle só acaba quando a parte tomada é arrancada. Entram também em matéria sem vida (chão, prédio) e a moldam, até em braços gigantes; correm pela flecha de luz e a desviam no ar; quando quer, viram a mão gigante do Rei das Almas",
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=os_nervos].canon",
+      "value": "Bleach, Schrift C, caps. 635–644",
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=o_progresso].effect",
+      "value": "passivo: aprende pelo que o nervo toca e evolui até o nível do que tocou, inclusive copiando a técnica; dedo cortado cresce como cópia própria; regenera dano pesado; o que o feriu uma vez fere menos da próxima. Limite da obra: cortar os nervos em camadas, como fez o Bankai do Mayuri, corta o controle",
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=o_progresso].canon",
+      "value": "Bleach caps. 635–644 (copiou a técnica do Mayuri)",
+      "reason": "decisão do autor, 2026-11-02 (recado nº 8)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": null,
+  "revision_after": 35,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1150,
+    "label": "K450 Primavera 9, 19:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T14:38:16+00:00",
+  "seal": "75ad23d17f09f06287558226708d87ba94f4d178689126590b228381e320dcf4"
+}
