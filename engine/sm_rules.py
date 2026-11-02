@@ -133,14 +133,16 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
 
 def _lent_power(c: Campaign, rep: Report, chars: dict, pc: dict) -> None:
     """Dom emprestado (rules/origins.json#origins.heritage.lent_power): traço do NPC com source 'dom:<PC>' anda junto
-    com a reserva na mana do PC; o dom de quem morreu volta."""
+    com a reserva na mana do PC, salvo traço do PC com mechanics.lend_free; o dom de quem morreu volta."""
     where = c.character_path(pc["id"])
     mana = (pc.get("stats") or {}).get("mana") or {}
     reserved = [r for r in mana.get("reserved") or [] if isinstance(r, dict)]
     keys = {(r.get("to"), r.get("trait")) for r in reserved}
+    free = any(R.trait_mechanics(c.universe, t).get("lend_free")
+               for t in (pc.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict))
     for cid, ch in chars.items():
         for t in (ch.get("abilities") or {}).get("traits", []) or []:
-            if (isinstance(t, dict) and t.get("source") == f"dom:{pc['id']}" and ch.get("status") != "dead"
+            if (not free and isinstance(t, dict) and t.get("source") == f"dom:{pc['id']}" and ch.get("status") != "dead"
                     and (cid, t.get("id")) not in keys):
                 rep.error("LENT_POWER", f"{cid}: dom '{t.get('id')}' de {pc['id']} sem a reserva em stats.mana.reserved do PC "
                                         f"(rules/origins.json#origins.heritage.lent_power)", c.character_path(cid))

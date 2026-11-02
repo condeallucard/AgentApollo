@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-02 · Designer, recado nº 7 (`design/recado-dev-7.md`, liberado pelo autor; responde ao [Design] da
+  `dante_silbern` sobre reserva de mana e Quincy) · **leva 55**. Parte A: `origins.json#origins.heritage.lent_power`
+  ganhou a exceção genérica (traço do PC com `mechanics.lend_free` dispensa a reserva) e o campo `blood` (quem
+  nasce de portador leva o dom com source `sangue:<PC>`, sem reserva e retomável). `sm_rules._lent_power` não pede
+  a reserva quando o PC tem `lend_free`; a reserva que existir continua checada. O vocabulário de `mechanics` dos
+  traços é aberto, então não houve o que mudar nele. Teste `test_heritage.test_lend_free_and_blood_need_no_reserve`:
+  reprovava no engine antigo (`LENT_POWER` com `lend_free`). Parte B (o OOC à mesa) foi entregue ao autor.
+
 - 2026-11-01 · Designer, recado nº 6 (`design/recado-dev-6.md`, liberado pelo autor) · **leva 54**. As 21 trocas do
   §C entraram como estavam: presente do indicativo, gente ocupada e nomes simples no `narration.md`; o limite do
   modelo só no chat (AGENTS §13); causa antes de drama (`gm_conduct.md` §3); a sessão zero passo a passo, com

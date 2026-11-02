@@ -444,6 +444,17 @@ class AnchorAbsorbLendTest(SandboxCase):
         res = self.play(state_changes=[op("rules", "set", NPCF, "status", "dead")])
         self.assertIn("LENT_POWER_BACK", [w["code"] for w in res["warnings"]])
 
+    def test_lend_free_and_blood_need_no_reserve(self):
+        """Quem nasce de portador leva o dom com source 'sangue:<PC>', sem reserva; traço do PC com
+        mechanics.lend_free dispensa a reserva do dom (origins.json#origins.heritage.lent_power, autor 2026-11-02)."""
+        child = character("npc_filho", name="Filho", traits=[{**GIFT, "source": f"sangue:{PC}"}])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_filho.json", child)])
+        npc = character("npc_varek", name="Varek", traits=[GIFT])
+        self.assert_refused("LENT_POWER", intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, npc)])
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
+                                    {"id": "doador", "name": "Doador", "mechanics": {"lend_free": True}})])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", NPCF, npc)])
+
     def test_rest_does_not_list_the_lent_mana_as_recovery(self):
         """Com 30 emprestados o teto é max − 30, e a pendência
         'Recuperação … mana 70/100' voltava a cada turno (origins.json#origins.heritage.lent_power)."""

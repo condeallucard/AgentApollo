@@ -355,7 +355,9 @@ Locais canônicos não precisam de arquivo na campanha; `parent` liga a
 - Dom emprestado (`origins.json#origins.heritage.lent_power`): traço do NPC
   com `source: "dom:<id do PC>"` e, no PC, `stats.mana.reserved =
   [{to, trait, amount}]`; a mana atual não passa de máximo − reservado
-  (`LENT_POWER`); NPC morto com reserva avisa `LENT_POWER_BACK`.
+  (`LENT_POWER`); NPC morto com reserva avisa `LENT_POWER_BACK`. Traço do PC
+  com `mechanics.lend_free: true` dispensa a reserva; quem nasce de portador
+  leva o traço com `source: "sangue:<id do PC>"`, sem reserva.
 - `config.starting_power` com piso (`origins.json#mundo_pleno_dials.starting_power_floor`):
   ficha abaixo avisa `POWER_BELOW_DIAL`.
 - Escola própria: `abilities.sword = {school, rank, mechanics}` com o
