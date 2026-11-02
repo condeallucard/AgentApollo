@@ -80,8 +80,11 @@
    Medido: 11 blocos `🏛️ Leitura do salão` em 15 turnos, 0 opção de leitura nos 15 menus, 3 de 11 com
    veredito (T06, T07, T12). A causa é que a `narration.md` §6.4 perdeu o "opções" do SM ("incluir leitura
    de facções"), e a `abertura.md` do j3 nasceu com o bloco. A troca tem saldo 0 ("uma opção lê as
-   facções"). Recusados: "sem veredito" (+14 B; medir antes) e o aviso no engine. Ao retomar: conferir o
-   pronto do Dev (frase exata, 14.788 B) e medir do T16 do j3 em diante.
+   facções"). Recusados: "sem veredito" (+14 B; medir antes) e o aviso no engine. **Aplicado (`7886c26`) e
+   conferido:** frase exata, 14.788 B. A nota ao GM do j3 foi para o `dev/session-handoff.md` §3, não para o
+   `retomada.md`, que é o "anteriormente" do jogador cego; aceito. O Dev agora faz as levas A e B do motor de
+   instituição, depois o turno meta e o T13 do j3. Ao retomar: medir cada "pronto" do T13 em diante (blocos
+   🏛️ = 0, opção de leitura em corte, veredito = 0).
 0000000. **Recado nº 13** (`design/recado-dev-13.md`, v5, 02/11, liberado pelo autor e enviado ao Dev novo, depois do
    /clear dele): o tom adulto nas duas faces do Mundo Pleno. Medido na dante: o Mestre não abriu o `content.md`;
    0 escravidão, 0 bordel e 0 fome em 42 turnos; o 🌑 virou skip genérico 2 de 2 vezes (T028 e T054), porque o
