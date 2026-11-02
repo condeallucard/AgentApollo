@@ -26,8 +26,10 @@ pela Inquisição, o vínculo que o Auswählen cobra), e isso é causa, não ari
    para os outros Reencarnados. Muda a ficha dele, por uma mecânica genérica.
 2. **A sombra é dom autorizado:** o Dante autoriza cada Quincy, revoga quando quer, e eles
    usam sob as ordens dele.
-3. **O filho de Quincy nasce Quincy pelo sangue** (Echt se os dois pais são Quincy, Gemischt
-   se um só é), como no anime, e os poderes aparecem com o crescimento. **Todo Quincy é ligado ao Rei, venha
+3. **O filho de Quincy nasce Quincy pelo sangue**, como no cânone: Echt com Echt dá Echt; Echt
+   com Gemischt dá Gemischt (o Uryū, filho do Ryūken Echt e da Kanae Gemischt); Gemischt com
+   qualquer um dá Gemischt; Echt com não Quincy dá Gemischt (só um dos pais é Quincy). Vale
+   também para os filhos do próprio Dante, e os poderes aparecem com o crescimento. **Todo Quincy é ligado ao Rei, venha
    de onde vier** (palavras do autor). O Auswählen corre nos dois sentidos: o Rei toma o
    que eles têm e reparte entre si mesmo e os seus. No cânone (Bleach cap. 607–608, contra a
    Divisão Zero), ele toma dos Sternritter julgados dispensáveis e, com isso, revive o
@@ -69,8 +71,19 @@ escreve em campanha.
 | `campaigns/dante_silbern/gm/criacao/sessao0.md`, Gravação | "A sombra dos Quincy dele: traço próprio deles, sem reserva de mana do Dante." | "A sombra dos Quincy dele: dom autorizado pelo Dante, revogável; nenhum dom dele reserva mana; filho de Quincy nasce Quincy pelo sangue, ligado ao Rei (autor, 2026-11-02)." |
 
 O OOC também diz ao Mestre: filho de Quincy se grava com o traço `linhagem_quincy` e source
-`sangue:pc_dante`. Ele nasce Echt ou Gemischt, os poderes aparecem com o crescimento, e ele é
-ligado ao Rei como todo Quincy: o Auswählen pode tomar dele ou repartir com ele.
+`sangue:pc_dante`. Ele nasce Echt ou Gemischt pela tabela da decisão 3, os poderes aparecem
+com o crescimento, e ele é ligado ao Rei como todo Quincy: o Auswählen pode tomar dele ou
+repartir com ele, e o Gemischt é o primeiro alvo. A tabela vai também na linha da `sessao0.md`.
+Echt e Gemischt são do Bleach e ficam na campanha, não no universo.
+
+## C. Ajuste depois da leva 55 (conferência do Designer)
+
+O `blood` cobre "quem nasce de portador", mas o achado fala dos **filhos do próprio Dante**. O
+`descendants` (`origins.json`) diz que a Herança do PC não passa aos filhos e só deixa um eco,
+"um dom menor ligado ao do pai". Falta uma frase no `blood`, genérica para todo Reencarnado: o filho do próprio PC
+leva o dom (a linhagem) como esse eco, com source `sangue:<id do PC>` e sem reserva, e nunca a
+Herança. Teste: filho do PC com `sangue:pc` sem reserva fica limpo (já coberto, se o caso do
+teste não exige pai portador; senão, um caso a mais).
 
 ## O que não entra
 
