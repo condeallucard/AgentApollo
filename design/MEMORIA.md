@@ -88,7 +88,7 @@
    🌑 nas duas cenas: com carregador, o aviso só volta na cena 40 → **nº 17** (o aviso volta a cada 5 com ou
    sem carregador; custo de 21 avisos contra 7 na klein, medido pelo Dev). O **nº 16** (a linha 📜 só com
    a cabeça da regra) leva o OOC da TR0001. Correção do autor: "eles são companheiros, não há envolvimento
-   romântico"; romance com outros é o padrão e não pede regra. Liberados ("Pode mandar brasa") e enviados ao Dev. Ao retomar: conferir os prontos.
+   romântico"; romance com outros é o padrão e não pede regra. Liberados ("Pode mandar brasa") e **aplicados na leva 67 (`3c625e9`) e conferidos**: a linha 📜 do j3 com 333 caracteres (os 238 medidos não contavam o cabeçalho), o rearme sem `not theme_holders`, 682 OK; o OOC da TR0001 foi ao autor. Ao retomar: medir na dante se o 🌑 da escravidão volta na cena 25 e se o tema entra. O Dev fechou a leva A do motor de instituição (`646bee0`, simulação em `dev/playtest/leva66/transcript.md`), aberta para auditoria.
 000000000. **Recado nº 15** (`design/recado-dev-15.md`, 02/11, liberado pelo autor e enviado ao Dev): idade e corpo de
    Gerard e Pernida. O autor decidiu: fora do romance com Dante, idade correta, romance possível com outros NPCs.
    O cânone (Bleach Wiki) não dá número; o piso é 1.000.000 de anos (são partes do Rei das Almas, e Adnyeus
