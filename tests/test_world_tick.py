@@ -452,6 +452,22 @@ class TickTest(SandboxCase):
         self.assertEqual(npc_wants(closed), ([], None))
         self.assertFalse(has_own_reason(closed))
 
+    def test_plan_is_an_object_or_null_and_legacy_text_does_not_break_the_tick(self):
+        """Achado dante_silbern T000080: o T000043 gravou agent_state.plan em texto (decisão de NPC) e o tick quebrou em
+        live_plan (AttributeError). O plan é objeto ou null (docs/state_format.md): o apply recusa o texto pelas duas
+        portas (decisão e op set) e o tick lê o legado sem quebrar."""
+        from engine.world import npc_wants
+
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json", self.DAVI)])
+        talk = {"npc": "npc_davi", "decision": "anota a lista", "uses_knowledge": [], "perceived": [], "checked": True}
+        self.assert_refused("SCHEMA", npc_decisions=[dict(talk, agent_state={"plan": "conferir preços"})])
+        self.assert_refused("SCHEMA", state_changes=[op("world", "set", "agent_state/npc_davi.json", "plan", "conferir preços")])
+        self.assert_refused("SCHEMA", state_changes=[op("world", "set", "agent_state/npc_davi.json", "plan", {"steps": ["conferir"]})])
+        plan = {"goal": None, "steps": [{"text": "conferir preços", "status": "pending"}], "current_step": 0}
+        self.play(npc_decisions=[dict(talk, agent_state={"plan": plan})])
+        self.assertEqual(self.load("agent_state/npc_davi.json")["plan"], plan)
+        self.assertEqual(npc_wants({"plan": "conferir preços"}), ([], None))  # legado em texto: o tick não quebra
+
     def test_offstage_initiative_needs_a_motive_and_warns_without_a_vector(self):
         """Decisões do autor (2026-10-22): iniciativa fora de cena sem motivo do estado do NPC é recusada (NPC_NO_MOTIVE;
         histórico: 50 de 61 na klein, 0 de 21 na dante); sem caminho para a notícia chegar ao PC, aviso (NPC_NO_VECTOR; 23 de

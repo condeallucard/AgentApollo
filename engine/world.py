@@ -128,7 +128,7 @@ def bond_npcs(c: Campaign) -> set[str]:
 def live_plan(state: dict) -> dict:
     """O plano do NPC enquanto o objetivo dele está ativo: objetivo fechado leva o plano junto (o objetivo
     cumprido seguia com passos pendentes)."""
-    plan = state.get("plan") or {}
+    plan = state.get("plan") if isinstance(state.get("plan"), dict) else {}  # legado em texto: o validate o recusa
     closed = any(isinstance(g, dict) and g.get("id") == plan.get("goal") and g.get("status", "active") != "active"
                  for g in state.get("goals") or [])
     return {} if closed else plan

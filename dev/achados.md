@@ -20,4 +20,4 @@
 > As levas A e B do plano (`dev/plano_motor_instituicao.md`) estão em `dev/achados_feitos.md`; falta o turno meta na cópia (plano §4.3).
 
 
-- 2026-11-03, jogo dante_silbern T000080: tick falha com AttributeError em engine/world.py live_plan quando agent_state.plan é string (npc_hans, legado T000043). Normalizado pelo engine no turno para objeto goal/steps/current_step preservando o texto. Dev: validar tipo e proteger leitura de legado, com testes de falha/passa. Engine não alterado durante jogo.
+- [DEV] [Design respondido: recado nº 19, rascunho] 2026-11-03, jogo dante_silbern T000085: `race_povos_demonio` existe no cânone (rótulo político das dezenas de povos "demônio", SM §43), mas não em `rules/races.json`; ficha nova (npc_vera_casa) dá UNKNOWN_RACE e o `pc_desire.chance` cai no default sem saber se é a raça certa. Dev: ou mapear o rótulo em races.json, ou o engine recusar o rótulo político na criação e pedir um povo concreto (teste que reprova e que passa). Também em T000083/84: o `op append relationships/... edges` com `attitude` livre é recusado por SCHEMA sem listar os valores aceitos na mensagem.

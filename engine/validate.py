@@ -602,6 +602,11 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
         at = (data.get("next_initiative") or {}).get("at")
         if at is not None and at not in cal.get("day_periods", {}):
             rep.error("SCHEMA", f"{stem}: next_initiative.at {at!r} não é período de calendar.json#day_periods", rel)
+        plan = data.get("plan")  # o plan em texto quebrava o tick (achado dante_silbern T000080)
+        if plan is not None and not (isinstance(plan, dict) and isinstance(plan.get("steps", []), list)
+                                     and all(isinstance(s, dict) and s.get("text") for s in plan.get("steps", []))):
+            rep.error("SCHEMA", f"{stem}: plan é objeto ou null, não {plan!r}: {{\"goal\": \"G…\", \"steps\": [{{\"text\": \"…\", "
+                                f"\"status\": \"pending\"}}], \"current_step\": 0}} (docs/state_format.md)", rel)
 
 
 def _validate_quests(c: Campaign, rep: Report, chars: dict) -> None:
