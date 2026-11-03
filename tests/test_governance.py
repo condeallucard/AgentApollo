@@ -131,6 +131,58 @@ class SeasonCloseTest(GovernanceCase):
         self.assertEqual(report["juros_copper"], 5000)
 
 
+INST = {"id": "inst_arquivo", "nome": "Arquivo da Inteligência", "tipo": "arquivo", "dono": "npc_bruno",
+        "custo_estacao_copper": 10000, "ganha": [], "perde": ["npc_bruno"], "eixos": ["legitimidade"]}
+
+
+class InstitutionTest(GovernanceCase):
+    """Motor de instituição (plano do Dev, opção A, decisão do autor 2026-11-02; achado 1 do j3: a regra de mesa era texto e
+    nada a lia depois): rules/domain.json#institutions."""
+
+    def report(self, resultado):
+        return [REPORT, {"domain": "dom_vale", "instituicao": "inst_arquivo", "dono": "npc_bruno", "resultado": resultado,
+                         "relatorio": "Três cartas cifradas no arquivo."}]
+
+    def close(self, resultado):
+        tid = self.season_turn(reports=self.report(resultado))
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        turns_mod.advance_time(self.reopen(), 90 * DAY)
+        return self.load(DOM)["instituicoes"][0]
+
+    def test_institution_costs_matures_and_answers_each_season(self):
+        self.found(instituicoes=[INST])
+        self.assertIn("INSTITUTION_REPORT", self.refused(self.season_turn()))  # sem "produziu, falhou ou nada?"
+        self.assertIn("INSTITUTION_REPORT", self.refused(self.season_turn(reports=self.report("talvez"))))
+        inst = self.close("nada")
+        self.assertEqual((inst["maturacao"], inst["estado"]), (1, "nova"))  # arquivo: 2 estações para valer
+        self.assertEqual(self.load(DOM)["tesouro_copper"], 100000 + 250000 - (180000 + 40000 + 10000))
+        self.assertEqual((self.close("produziu")["estado"]), "funcionando")
+        self.assertEqual((self.close("falhou")["estado"]), "falhando")
+        self.assertEqual((self.close("produziu")["estado"]), "funcionando")
+
+    def test_fund_gap_is_paid_by_the_guarantor(self):
+        """j3, Caixa da Guarda: a viúva recebe antes de qualquer despesa; o rombo do fundo sai do tesouro."""
+        fundo = {"saldo_copper": 1000, "entrada_estacao_copper": 500, "saidas": [{"para": "viúvas", "copper_estacao": 3000}],
+                 "garantidor": "tesouro"}
+        self.found(instituicoes=[dict(INST, tipo="oficio", custo_estacao_copper=0, fundo=fundo)])
+        plan = dom_mod.season_plan(self.reopen(), "dom_vale")
+        self.assertEqual(plan["record"]["garantia"], 1500)
+        self.assertEqual(dom_mod.domain_report(self.reopen(), "dom_vale")["estacao"]["saldo_copper"], plan["record"]["saldo"])
+        self.close("nada")
+        d = self.load(DOM)
+        self.assertEqual(d["instituicoes"][0]["fundo"]["saldo_copper"], 0)
+        self.assertEqual(d["tesouro_copper"], 100000 + 250000 - (180000 + 40000 + 1500))
+
+    def test_owner_and_loser_need_a_face(self):
+        """Adendo do laudo do Designer: o "quem perde" aponta para alguém com ficha, ou ninguém cobra (D4)."""
+        for bad in (dict(INST, perde=["pot_asura"]), dict(INST, dono="npc_carla"), dict(INST, tipo="taverna")):
+            self.assert_refused("INSTITUTION_FACELESS" if bad["tipo"] != "taverna" else "SCHEMA", intent={"type": "world.domain"},
+                                state_changes=[create("rules", DOM, sheet(instituicoes=[bad]))])
+        mp = "world/political_map.json"
+        self.play(intent={"type": "world.domain"}, state_changes=[op("world", "set", mp, "powers[id=pot_asura].face", "npc_bruno")])
+        self.found(instituicoes=[dict(INST, perde=["pot_asura"])])
+
+
 class DomainSheetTest(GovernanceCase):
     def refuse(self, code, **over):
         self.assert_refused(code, intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(**over))])

@@ -39,6 +39,7 @@
     {"when": "título de nobreza, conceder título, ascensão social, posto na corte", "see": ["rules/social.json#nobility.grant", "gm/governance.md \"Ascensão social\""]},
     {"when": "promoção na guilda, rank de aventureiro, quest da guilda, pedido novo", "see": ["rules/guild.json#promotion", "rules/guild.json#accept_rule", "rules/guild.json#quest_card"]},
     {"when": "cargo, investigação, delegação ou mandato criado em cena, escopo do cargo", "see": ["gm/governance.md \"Cargos e mandatos\""]},
+    {"when": "instituição, lei ou ofício que o governante funda, arquivo, escola, fundo, caixa", "see": ["rules/domain.json#institutions"]},
     {"when": "domínio, casa, estação, governo, ministro, PIB, feudo", "see": [".agents/skills/rpg-domain/SKILL.md", "rules/domain.json#season_cycle", "gm/domain.md \"A ficha de domínio\""]},
     {"when": "cena íntima, adultos, desejo, consentimento, limite de conteúdo", "see": ["policies/content.md §1", "rules/social.json#consent"]},
     {"when": "lei, crime, punição, escravidão, posse, transferência", "see": ["rules/laws.json#transfer", "rules/laws.json#enforcement"]},

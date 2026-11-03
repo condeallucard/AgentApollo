@@ -14,15 +14,38 @@ from .errors import EngineError
 COPPER_PER_GOLD = 2000  # SM §24: 1 Ouro = 20 pratas = ~2.000 cobres
 
 
+def fund_after(f: dict) -> int:
+    """Saldo do fundo de uma instituição depois da estação, antes do garantidor (rules/domain.json#institutions)."""
+    return int(f.get("saldo_copper", 0)) + int(f.get("entrada_estacao_copper", 0)) \
+        - sum(int(s.get("copper_estacao", 0)) for s in f.get("saidas") or [] if isinstance(s, dict))
+
+
 def season_charges(d: dict) -> dict:
     """O que a estação cobra além da despesa declarada. O relatório e o fechamento fazem a mesma conta (piloto j3, T000011:
     o `domain` dava 149 Ouros de sobra, sem os juros de Shirone, e o fechamento daria 89)."""
+    insts = [i for i in d.get("instituicoes", []) or [] if isinstance(i, dict)]
+    funds = [i["fundo"] for i in insts if isinstance(i.get("fundo"), dict) and i["fundo"].get("garantidor") == "tesouro"]
     return {"juros": sum(round(int(x.get("principal_copper", 0)) * float(x.get("juros_estacao", 0))) for x in d.get("divida", []) or []),
             "tributo": round(int(d.get("renda_estacao", 0)) * float(d.get("tributo", 0) or 0)),
             "projetos": sum(int(p.get("custo_estacao_copper", 0)) for p in d.get("projetos", []) or []
                             if int(p.get("estacoes_restantes", 0)) > 0 and p.get("status", "andamento") == "andamento"),
             "mesadas": sum(m["copper"] for m in d.get("mesadas", []) or []
-                           if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0)}
+                           if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0),
+            "instituicoes": sum(int(i.get("custo_estacao_copper", 0)) for i in insts),
+            "garantia": sum(max(0, -fund_after(f)) for f in funds)}  # o rombo do fundo sai do tesouro que o garante
+
+
+def faced(c: Campaign, ids) -> bool:
+    """Algum dos ids é NPC com ficha e agent_state: um rosto que o mundo vivo e o 🫂 alcançam."""
+    return any(isinstance(x, str) and x.startswith("npc_") and c.character(x) and c.exists(f"agent_state/{x}.json") for x in ids)
+
+
+def face_ids(c: Campaign, x: str) -> list:
+    """Quem dá rosto a x: o próprio NPC, ou o `face` e os membros do poder (ou facção) x."""
+    if x.startswith("npc_"):
+        return [x]
+    p = next((p for p in c.load("world/political_map.json", {"powers": []}).get("powers", []) if p.get("id") == x), {})
+    return [p.get("face"), *((c.faction(x) or {}).get("members") or [])]
 
 
 def faceless_opposition(c: Campaign) -> list[str]:
@@ -33,8 +56,7 @@ def faceless_opposition(c: Campaign) -> list[str]:
     for p in c.load("world/political_map.json", {"powers": []}).get("powers", []):
         if p.get("relation_to_pc") not in ("hostile", "rival", "cold"):
             continue
-        ids = [p.get("face"), *((c.faction(p.get("id") or "") or {}).get("members") or [])]
-        if not any(isinstance(x, str) and x.startswith("npc_") and c.character(x) and c.exists(f"agent_state/{x}.json") for x in ids):
+        if not faced(c, [p.get("face"), *((c.faction(p.get("id") or "") or {}).get("members") or [])]):
             out.append(f"{p.get('name') or p.get('id')} ({p.get('relation_to_pc')})")
     return out
 
@@ -89,13 +111,19 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
         out["alertas"].append("o governante está fora do domínio e não há regente: quem governa? (SM §30 — regente é NPC com vontade)")
     out["divida_copper"] = sum(int(x.get("principal_copper", 0)) for x in d.get("divida", []) or [])
     out["projetos"] = [f"{p.get('nome')}: {p.get('estacoes_restantes')} estação(ões), {p.get('status', 'andamento')}" for p in d.get("projetos", []) or []]
+    out["instituicoes"] = [f"{i.get('nome')} ({i.get('tipo')}, {i.get('dono')}): {i.get('estado', 'nova')}"
+                           + (f", vale em {i['maturacao']} estação(ões)" if i.get("maturacao") else "")
+                           + (f", fundo {i['fundo'].get('saldo_copper', 0)} c" if isinstance(i.get("fundo"), dict) else "")
+                           for i in d.get("instituicoes", []) or [] if isinstance(i, dict)]
     return out
 
 
 def domain_text(r: dict) -> str:
     e = r["estacao"]
     season = f"   estação: renda {e['renda_copper']} − despesa {e['despesa_copper']} = {e['saldo_copper']} cobres → tesouro {e['tesouro_apos_copper']}"
-    charges = [f"{k} {e[f'{k}_copper']}" for k in ("juros", "tributo", "projetos", "mesadas") if e[f"{k}_copper"]]
+    label = {"instituicoes": "instituições"}
+    charges = [f"{label.get(k, k)} {e[f'{k}_copper']}" for k in ("juros", "tributo", "projetos", "mesadas", "instituicoes", "garantia")
+               if e[f"{k}_copper"]]
     if charges:
         season += f" (declarada {e['despesa_declarada_copper']} + {' + '.join(charges)})"
     lines = [f"🏛️ {r['nome']} ({r['domain']}) · população {r['populacao']} · prosperidade {r['prosperidade']}",
@@ -104,6 +132,7 @@ def domain_text(r: dict) -> str:
              season]
     for region, s in r["sentimento"].items():
         lines.append(f"   {region}: aprovação {s.get('aprovacao')} · devoção {s.get('devocao')}")
+    lines += [f"   instituição {i}" for i in r["instituicoes"]]
     lines.append("   ciclo: " + " → ".join(r["ciclo_da_estacao"]))
     lines += [f"   ⚠️ {a}" for a in r["alertas"]]
     return "\n".join(lines)
@@ -174,10 +203,27 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
                 p["status"] = "concluido"
                 concluidos.append(p.get("nome") or p.get("id"))
         projetos.append(p)
+    # instituição: custa, move o fundo e amadurece; o que ela fez vem do relatório do dono (rules/domain.json#institutions)
+    maturation = (c.universe.rules("domain").get("institutions") or {}).get("maturation_seasons") or {}
+    instituicoes, maduras, faltas = [], [], []
+    for inst in d.get("instituicoes", []) or []:
+        inst = dict(inst)
+        inst["maturacao"] = max(0, int(inst.get("maturacao", maturation.get(inst.get("tipo"), 1))) - 1)
+        if inst.get("estado", "nova") == "nova" and inst["maturacao"] == 0:
+            maduras.append(inst.get("nome") or inst.get("id"))
+            inst["estado"] = "funcionando"
+        inst.setdefault("estado", "nova")
+        if isinstance(inst.get("fundo"), dict):
+            fundo, after = dict(inst["fundo"]), fund_after(inst["fundo"])
+            if after < 0 and fundo.get("garantidor") != "tesouro":
+                faltas.append(f"{inst.get('nome')}: faltaram {-after} c")
+            fundo["saldo_copper"] = max(0, after)
+            inst["fundo"] = fundo
+        instituicoes.append(inst)
     # mesada de quem é da casa, decidida pelo chefe (rules/domain.json#household)
     mesadas = [(m.get("para"), m["copper"]) for m in d.get("mesadas", []) or []
                if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0]
-    despesa = declared + juros + tributo + custo_proj + sum(v for _, v in mesadas)
+    despesa = declared + juros + tributo + custo_proj + sum(v for _, v in mesadas) + charges["instituicoes"] + charges["garantia"]
     saldo = renda - despesa
     tesouro = int(d.get("tesouro_copper", 0))
     delegados = [{"pasta": m.get("pasta"), "ministro": m.get("npc"), "verba_copper": int(m.get("verba_estacao_copper", 0)),
@@ -186,8 +232,10 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     behind = current - idx
     record = {"domain": domain_id, "season_index": idx, "label": label, "renda": renda, "despesa_declarada": declared,
               "juros": juros, "tributo": tributo, "projetos_custo": custo_proj, "mesadas": sum(v for _, v in mesadas),
+              "instituicoes_custo": charges["instituicoes"], "garantia": charges["garantia"],
               "despesa": despesa, "saldo": saldo,
-              "tesouro_antes": tesouro, "tesouro_depois": tesouro + saldo, "concluidos": concluidos, "delegados": delegados}
+              "tesouro_antes": tesouro, "tesouro_depois": tesouro + saldo, "concluidos": concluidos, "delegados": delegados,
+              "instituicoes": [{"id": i.get("id"), "dono": i.get("dono")} for i in instituicoes]}
     reason = f"domain_season:{domain_id}"
     ops = [{"by": "rules", "op": "set", "file": rel, "path": "tesouro_copper", "value": tesouro + saldo, "reason": reason},
            {"by": "rules", "op": "set", "file": rel, "path": "estacao_processada", "value": idx, "reason": reason},
@@ -195,6 +243,8 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
             "value": {"estacao": idx, "label": label, "renda": renda, "despesa": despesa, "saldo": saldo}, "reason": reason}]
     if projetos:
         ops.append({"by": "rules", "op": "set", "file": rel, "path": "projetos", "value": projetos, "reason": reason})
+    if instituicoes:
+        ops.append({"by": "rules", "op": "set", "file": rel, "path": "instituicoes", "value": instituicoes, "reason": reason})
     ops += [{"by": "rules", "op": "inc", "file": c.character_path(who), "path": "money.copper", "value": v, "reason": reason}
             for who, v in mesadas]
     if "historico" not in d:
@@ -203,6 +253,14 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     pending += [f"relatório da pasta {x['pasta']} ({x['ministro']}, verba {x['verba_copper']} c, {x['modo']}) em domain_reports — o que fez sozinha"
                 for x in delegados]
     pending += [f"projeto concluído: {n} → evento e consequência" for n in concluidos]
+    pending += [f"instituição {i.get('nome')} ({i.get('dono')}, {i['estado']}"
+                + (f", vale em {i['maturacao']} estação(ões)" if i["maturacao"] else "")
+                + f"): produziu, falhou ou nada? domain_reports {{domain, instituicao: {i.get('id')}, dono, resultado, relatorio}};"
+                  f" com risco, o resultado sai do check do dono" for i in instituicoes]
+    pending += [f"instituição madura: {n} passa a valer → evento e consequência" for n in maduras]
+    if charges["garantia"]:
+        pending.append(f"o tesouro garantiu {charges['garantia']} c de rombo de fundo (na despesa): quem lê o livro do fundo vê")
+    pending += [f"fundo sem garantidor, {x}: quem ficou sem receber?" for x in faltas]
     if tesouro + saldo < 0:
         pending.append("tesouro negativo: registrar dívida que o cubra (Fazenda, SM §30-A-2) ou cortar despesa")
     pending += c.universe.rules("domain").get("season_close", {}).get("reminders", [])
@@ -229,7 +287,8 @@ def season_text(plan: dict) -> str:
     r = plan["record"]
     lines = [f"🏛️ Fechamento da estação — {r['domain']} · {r['label']}",
              f"   renda {r['renda']} − despesa {r['despesa']} (declarada {r['despesa_declarada']} + juros {r['juros']} + tributo {r['tributo']}"
-             f" + projetos {r['projetos_custo']} + mesadas {r['mesadas']}) = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} cobres"]
+             f" + projetos {r['projetos_custo']} + mesadas {r['mesadas']} + instituições {r['instituicoes_custo']} + garantia {r['garantia']})"
+             f" = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} cobres"]
     lines += [f"   ▶ {p}" for p in plan["pending"]]
     return "\n".join(lines)
 
@@ -257,3 +316,19 @@ def check_seasons(c: Campaign, turn: dict, rep) -> None:
             if (dom, x["pasta"]) not in reports:
                 rep.error("DELEGATION_REPORT", f"{where}: pasta {x['pasta']} tem verba aprovada e executa sozinha — falta o relatório "
                                                f"em domain_reports (SM §30: o relatório mostra o que foi feito)")
+        # instituição: o dono responde "produziu, falhou ou nada?", e a resposta move o estado (rules/domain.json#institutions)
+        results = (c.universe.rules("domain").get("institutions") or {}).get("results") or []
+        said = {x.get("instituicao"): x for x in turn.get("domain_reports", []) or [] if x.get("domain") == dom and x.get("instituicao")}
+        after = {i.get("id"): i for o in fresh["ops"] if o["path"] == "instituicoes" for i in o["value"]}
+        for x in fresh["record"]["instituicoes"]:
+            r = said.get(x["id"]) or {}
+            if r.get("resultado") not in results or not r.get("relatorio"):
+                rep.error("INSTITUTION_REPORT", f"{where}: instituição {x['id']} ({x['dono']}) sem relatório com resultado ∈ {results} "
+                                                f"em domain_reports {{domain, instituicao, dono, resultado, relatorio}} (rules/domain.json#institutions)")
+                continue
+            inst = after.get(x["id"]) or {}
+            state = {"falhou": "falhando", "produziu": "funcionando" if inst.get("maturacao") == 0 else "nova"}.get(r["resultado"], inst.get("estado"))
+            op = {"by": "rules", "op": "set", "file": f"world/domains/{dom}.json", "path": f"instituicoes[id={x['id']}].estado",
+                  "value": state, "reason": f"domain_report:{dom}"}
+            if state != inst.get("estado") and op not in turn.get("state_changes", []):
+                turn.setdefault("state_changes", []).append(op)

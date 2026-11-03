@@ -237,6 +237,46 @@ def _fame(c: Campaign, rep: Report) -> None:
                                               f"linha em world/fame.json#{line}: registrar renome/reputação ali (SM §28)", "world/fame.json")
 
 
+# ---------------------------------------------------------------- instituição do domínio (rules/domain.json#institutions)
+def _institutions(c: Campaign, d: dict, rep: Report, rel: str, rules: dict) -> None:
+    from .domain import face_ids, faced
+
+    inst_rules = rules.get("institutions") or {}
+    maturation = inst_rules.get("maturation_seasons") or {}
+    trs = {r.get("id") for r in c.load("world/table_rules.json", {"rules": []}).get("rules") or [] if isinstance(r, dict)}
+    seen = set()
+    for i in d.get("instituicoes", []) or []:
+        i = i if isinstance(i, dict) else {}
+        f = i.get("fundo")
+        fund_ok = f is None or isinstance(f, dict) and all(isinstance(f.get(k, 0), int) and f.get(k, 0) >= 0
+                                                           for k in ("saldo_copper", "entrada_estacao_copper")) \
+            and f.get("garantidor") in (None, "tesouro") \
+            and all(isinstance(s, dict) and s.get("para") and isinstance(s.get("copper_estacao"), int) and s["copper_estacao"] >= 0
+                    for s in f.get("saidas") or [])
+        mat = maturation.get(i.get("tipo"))
+        if not i.get("id") or i["id"] in seen or not i.get("nome") or mat is None or not fund_ok \
+                or not isinstance(i.get("custo_estacao_copper", 0), int) or i.get("custo_estacao_copper", 0) < 0 \
+                or not all(isinstance(i.get(k, []), list) for k in ("ganha", "perde", "eixos")) \
+                or not set(i.get("eixos") or []) <= set(rules.get("throne_axes") or []) \
+                or i.get("estado", "nova") not in inst_rules.get("states", []) \
+                or not isinstance(i.get("maturacao", 0), int) or not 0 <= i.get("maturacao", 0) <= mat \
+                or (i.get("estado") == "funcionando" and i.get("maturacao") != 0):
+            rep.error("SCHEMA", f"instituição {i.get('id')}: id único, nome, tipo ∈ {list(maturation)}, custo_estacao_copper ≥ 0, "
+                                f"ganha/perde/eixos listas (eixos do trono), estado ∈ {inst_rules.get('states')} (funcionando só madura), "
+                                f"maturacao 0 até a do tipo, fundo {{saldo_copper, entrada_estacao_copper, saidas [{{para, copper_estacao}}], "
+                                f"garantidor: tesouro}} (rules/domain.json#institutions)", rel)
+            continue
+        seen.add(i["id"])
+        if i.get("regra") and i["regra"] not in trs:
+            rep.error("REF", f"instituição {i['id']}: regra {i['regra']} não está em world/table_rules.json", rel)
+        sem = [x for x in [i.get("dono")] if not faced(c, [x])] \
+            + [x for x in i.get("perde") or [] if not (isinstance(x, str) and faced(c, face_ids(c, x)))]
+        if sem:
+            rep.error("INSTITUTION_FACELESS", f"instituição {i['id']}: sem rosto que o mundo vivo alcance: {', '.join(map(str, sem))}. "
+                                              f"O dono é NPC com ficha e agent_state, que opera e responde; quem perde é NPC assim ou "
+                                              f"poder do mapa com face ou membro assim, senão ninguém cobra (rules/domain.json#institutions)", rel)
+
+
 # ---------------------------------------------------------------- governo do domínio (SM §29, §30, §30-A, §30-A-2, §30-B)
 def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict) -> None:
     rules = c.universe.rules("domain")
@@ -283,6 +323,7 @@ def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict)
         if not (p.get("nome") or p.get("id")) or not isinstance(p.get("estacoes_restantes", 0), int) or p.get("estacoes_restantes", 0) < 0 \
                 or not isinstance(p.get("custo_estacao_copper", 0), int) or p.get("status", "andamento") not in ("andamento", "concluido", "suspenso"):
             rep.error("SCHEMA", "projeto exige nome, custo_estacao_copper e estacoes_restantes inteiros ≥ 0, status andamento|concluido|suspenso (SM §30)", rel)
+    _institutions(c, d, rep, rel, rules)
     mil = d.get("militar")
     if isinstance(mil, dict) and pop and not mil.get("reason"):
         prop = rules.get("military_proportionality", {})

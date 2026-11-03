@@ -17,7 +17,7 @@ Protocolo: `gm/governance.md` e `gm/domain.md` (SM §29–§30-C, §24-A, §38 a
    alertas. A cada estação, um turno `world.domain`:
    `domain <c> <id> --season --turn T…` (conta e operações), ≥ 1 evento com
    `"domain": "<id>"`, `domain_reports` de cada pasta com verba (o que fez
-   sozinha), sentimento atualizado, audiência memorável. Estação atrasada
+   sozinha) e de cada instituição, sentimento atualizado, audiência memorável. Estação atrasada
    fecha uma por vez, em ordem.
 4. **Ministros** são NPCs apresentados em cena antes de assumir;
    confiáveis por padrão; inteligência resolve sem rolagem por padrão.

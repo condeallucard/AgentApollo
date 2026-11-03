@@ -86,9 +86,17 @@
     "shares_source": "rpg_adaptation",
     "shares_note": "O SM exige proporcionalidade sem número; tetos de referência de sociedades pré-industriais (tropa permanente ≤ 2% da população, leva ≤ 10%)"
   },
+  "institutions": {
+    "source": "rpg_adaptation",
+    "note": "SM §30 pede projetos com custo e estações e o conselho com personalidade, sem motor para o que o governante funda. Desenho do Designer (laudo do j3) e decisão do autor de 2026-11-02 (dev/plano_motor_instituicao.md, opção A): maturação fixa por tipo, régua de mesa; o dado fica para quando há risco",
+    "rule": "Lei, procedimento, ofício, arquivo, escola, banco ou ordem que o governante funda mora em instituicoes[] da ficha do domínio, com a regra de mesa (TR) que a descreve. Na fundação o Mestre escreve uma vez: id, nome, tipo, dono (NPC com ficha e agent_state que opera e responde), custo_estacao_copper (0 se não custa), ganha e perde (ids de NPC ou de poder do mapa; quem perde tem rosto, senão ninguém cobra), eixos (do trono que ela toca) e regra (o TR). Fundo opcional: fundo {saldo_copper, entrada_estacao_copper (de fora do tesouro ou já na despesa), saidas [{para, copper_estacao}], garantidor: tesouro}. O engine escreve maturacao e estado: o domain --season debita o custo, move o fundo (o rombo sai do garantidor e entra na despesa), amadurece (nova → funcionando) e recusa o fechamento sem domain_reports {domain, instituicao, dono, resultado, relatorio} de cada uma; com risco, o resultado sai do check do dono. falhou a põe em falhando; produziu, madura, a devolve a funcionando",
+    "maturation_seasons": {"lei": 1, "procedimento": 1, "oficio": 2, "arquivo": 2, "escola": 4, "banco": 4, "ordem": 4},
+    "results": ["produziu", "falhou", "nada"],
+    "states": ["nova", "funcionando", "falhando"]
+  },
   "season_close": {
     "source": "SM §30, §30-C",
-    "requires": ["≥ 1 evento de domínio (evento com 'domain')", "relatório de cada pasta com verba (domain_reports)", "uma vez por estação"],
+    "requires": ["≥ 1 evento de domínio (evento com 'domain')", "relatório de cada pasta com verba (domain_reports)", "relatório de cada instituição com resultado (#institutions)", "uma vez por estação"],
     "reminders": ["1 audiência memorável por estação (SM §30-C)", "atualizar sentimento popular por região", "o conselho age com personalidade"]
   }
 }

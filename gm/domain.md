@@ -42,7 +42,8 @@ python3 -m engine domain <c> <domínio> --season --turn T…   # conta + operaç
 O engine fecha a estação **aberta mais antiga** (skip não apaga estação:
 uma por vez, em ordem), recalcula a conta no `apply` e exige ≥ 1 evento com
 `"domain": "<id>"` e, por pasta com verba, a linha em `domain_reports`
-(`{"domain", "pasta", "ministro", "relatorio"}`). Passos:
+(`{"domain", "pasta", "ministro", "relatorio"}`); instituição:
+`rules/domain.json#institutions`. Passos:
 1. renda − (despesa declarada + juros da dívida + tributo + custo dos
    projetos) = saldo do tesouro; projetos avançam e os concluídos viram
    evento;

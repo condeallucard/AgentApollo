@@ -17,17 +17,9 @@
 > **Piloto j3, parcial (T01–T12 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
-> **Os três abaixo têm plano decidido pelo autor** (2026-11-02, as 4 recomendadas): `dev/plano_motor_instituicao.md`,
-> levas A (instituição) e B (legitimidade, sentimento, fontes).
+> **Os dois abaixo têm plano decidido pelo autor** (2026-11-02, as 4 recomendadas): `dev/plano_motor_instituicao.md`,
+> leva B (legitimidade, sentimento, fontes). A leva A (instituição) está em `dev/achados_feitos.md`.
 
-- 2026-10-11 · piloto j3 (cópia `rei_que_delega`, T02, T06, T07, T08; g1 no T05, T09) · **Instituição sem motor.**
-  O rei criou um arquivo escrito da Inteligência (data, fonte, confiança 1–5), um Livro das Petições (caso
-  igual, decisão igual), uma Caixa da Guarda (pensão por contribuição) e a medida única do reino. Tudo
-  virou regra de mesa em texto: não guarda conhecimento, não mexe em legitimidade nem em sentimento, não
-  tem custo nem risco calculado, e o fechamento da estação não enxerga. A Caixa ganhou um campo `fundos`
-  na ficha do domínio que o `domain --season` não processa. Esperado: um motor de Organização/Instituição
-  (handoff §4: as 5 qualidades do REIGN, só pelo bench). Suspeitos: `world/table_rules.json`,
-  `rules/domain.json`, `engine/knowledge.py` (holders), `engine domain --season`.
 - 2026-10-11 · piloto j3 (T03, T04; g1 no T06, T10) · **Economia do domínio sem granularidade.** A renda
   tem fontes só em texto: para responder à petição do pedágio, o GM inventou a divisão (900 Ouros =
   300/400/200); não há regra para o efeito de uma política de pedágio ou comércio (frete, receita,
