@@ -1,0 +1,153 @@
+{
+  "holder": "npc_mara_casa",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Dante pergunta o que os preços incluem e quem está disponível. Mara explica: 40 cobres por uma hora de companhia no salão, bebidas à parte; 100 por uma hora de quarto com companhia, qualquer serviço e custo extra combinados antes com a profissional, sem cobrança se não houver acordo. É uma casa voltada a clientes que pagam por privacidade; há casas mais simples em Ars. Perguntas não custam nada. Elsa se apresenta disponível para conversar, pergunta se Dante é de Ars ou de passagem; Mara e Elsa trocam palavras. Sem pagamento, reserva ou serviço contratado.",
+      "about": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_elsa_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0408",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Dante diz que mora perto de Ars e pergunta se sentar e conversar seria pago. Elsa explica que uma hora reservada com ela no salão custa 40 cobres, bebida à parte, enquanto as perguntas no balcão não custam nada; oferece mesa junto à janela se ele aceitar. Mara confirma. Dante ainda não concordou, pagou ou pediu bebida.",
+      "about": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0414",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000069"
+      }
+    },
+    {
+      "belief": "Dante propõe pagar 400 cobres incluindo 100 reservados ao quarto, bebidas à parte, para conversar com Elsa e quem quiser se juntar, inclusive Mara. Elsa aceita conversar; Mara aceita e explica que os 100 são reembolsados se não usar o quarto, os outros 300 são pela companhia no salão e ninguém é obrigado a se juntar; serviços adicionais exigem acordo separado. Dante entrega 400; Elsa senta com ele e Mara se junta por um momento, Elsa pede que conte sua história. Nenhum quarto, bebida ou serviço íntimo contratado.",
+      "about": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0417",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000070"
+      }
+    },
+    {
+      "belief": "Dante se identifica como aventureiro A e Quincy e pergunta se ouviram da aranha do labirinto. Elsa e Mara confirmam conhecer rumores R0002 e R0001: abate, carcaça aproveitável, nenhum ferido, promoção para A e reputação de serviços rápidos e respeito pelos carregadores e clientes. Elsa associa agora Dante ao nome Quincy, esclarece que desconhece a luta e pergunta como preservaram a carcaça e quem se aproximou da aranha. Mara permanece para ouvir.",
+      "about": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0420",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000071"
+      }
+    },
+    {
+      "belief": "Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; relata que Pernida controlou movimentos com nervos prateados e Gerard cortou atrás da cabeça em três golpes, preservando placa, presas e carcaça. Conta a busca e espada usada recuperada. Elsa e Mara fazem perguntas durante o relato; Elsa associa a espada a alguém que a levou ao covil, sem identificar destino ou dono. Mara pergunta se Gerard e Pernida servem a Dante por ele ter dito Rei. Nenhuma origem ou soberania territorial foi revelada.",
+      "about": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000127",
+      "confidence": "high",
+      "id": "K0423",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000072"
+      }
+    },
+    {
+      "belief": "Dante explica que entre os Quincys há um Rei e líder, ele mesmo, mas respeitosamente não pode revelar mais detalhes; lembra que disse que a história valia a pena. Mara compreende sua liderança sem conhecer origem ou soberania e respeita a reserva. Elsa diz que a história valeu a pena e que ele não precisa revelar segredos. As duas comentam preservação e venda da carcaça; Mara retorna ao balcão mantendo os 100 reservados. Elsa pergunta o que Dante gosta de fazer quando não cuida dos Quincys.",
+      "about": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_elsa_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000128",
+      "confidence": "high",
+      "id": "K0425",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Elsa comunica a Mara que vão usar o quarto; Mara entrega a chave e aplica os 100 cobres já reservados a uma hora de quarto com companhia, sem nova cobrança.",
+      "about": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000131",
+      "confidence": "high",
+      "id": "K0433",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000075"
+      }
+    }
+  ]
+}

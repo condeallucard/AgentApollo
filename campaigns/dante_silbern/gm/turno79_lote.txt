@@ -1,0 +1,9 @@
+event social "Dante volta ao abraço de Elsa. Ela o acolhe e inicia outro beijo; diz gostar da companhia e desejar continuar o momento, convidando-o a expressar o que quer além de beijos e conversa. A fala de Dante sobre como continuar ainda não foi especificada pelo jogador, portanto não foi inventada." --actors pc_dante,npc_elsa_casa --location loc_quarto_casa_ars --importance 3
+npc npc_elsa_casa "Acolhe o abraço, inicia beijo e expressa vontade de continuar a intimidade, aguardando a expressão da vontade de Dante" --uses K0442,K0440 --perceived @0 --consent --agent-state '{"mood":"afetuosa e interessada em continuar","intentions":["Ouvir o que Dante deseja e continuar a intimidade de comum acordo"]}'
+set time.advance_minutes 2
+set content_flags intimidade
+set content_participants pc_dante,npc_elsa_casa
+set scene.situation "Dante voltou ao abraço; Elsa o beijou e expressou vontade de continuar. Jogador ainda precisa especificar a fala sobre como Dante deseja continuar."
+set resolution "Abraço e beijo recíprocos resolvidos; fala não especificada de Dante permanece aberta."
+menu "Dizer que deseja aprofundar a intimidade, com a continuação narrada de forma não gráfica." "Dizer que quer continuar os beijos e o carinho por enquanto." "Perguntar a Elsa o que ela deseja para os dois." "Dizer com suas próprias palavras como deseja continuar." "Ficar abraçado a ela em silêncio."
+set narrative --from campaigns/dante_silbern/gm/turno79_narrativa.txt

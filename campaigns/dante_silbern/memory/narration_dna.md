@@ -60,3 +60,9 @@
 ## Trilha
 
 Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). Coro e sino só em momento sagrado e grande (Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391), nunca em toda flecha. Luta comum: cordas e percussão. O som da cena segue a paleta Quincy na prosa: estalo, zumbido, cristal. Linha 🎵 apenas na abertura da luta e nas viradas de fase, conforme round_narration.
+
+- T000069: o jogador prefere descrições físicas concretas e visualizáveis; evitar expressões vagas como 'compleição cheia' sem explicar proporções e características visíveis.
+
+- OOC após T000072: o jogador esclarece que o resultado automático do oráculo corporal por raça deve ser mostrado no próprio turno de apresentação da NPC, com dado, chance e faixa, junto de descrição corporal concreta que traduza esse resultado. Não deixar o resultado apenas no registro interno nem esperar consulta posterior. Correção de apresentação; não rerrolar NPC existente nem avançar a cena.
+
+- T000077–T000079: evitar cautela repetitiva após contato acolhido; NPC toma iniciativa coerente com sua vontade e o jogador reage. Explicar limites do assistente com clareza, sem usar menus ou demora narrativa como substituto. Fatos fora da narração na elipse não foram especificados; não inventá-los ao retomar.

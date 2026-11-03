@@ -1,0 +1,168 @@
+{
+  "turn": "T000081",
+  "session": "S0001",
+  "base_revision": 79,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 416
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Iniciativas vencidas do dia11 resolvidas fora de cena, sem consumir tempo adicional de Dante nem transmitir conhecimento que ele não adquiriu.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Separa na lista os preços a conferir e combina prioridades com Marta antes de comprar, deixando a lista anotada para mostrar a Dante no retorno",
+      "uses_knowledge": [
+        "K0302"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado com as prioridades do inverno",
+        "intentions": [
+          "Consultar preços dos itens prioritários antes de comprar"
+        ],
+        "trajectory": "Mantém o planejamento de inverno com Marta; a lista agora distingue prioridades sem presumir novas contribuições do filho."
+      }
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Confere lista e dinheiro guardado e marca com Hans prioridades sem fazer compras; preserva a lista para mostrar ao filho quando voltar",
+      "uses_knowledge": [
+        "K0303"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "concentrada nas prioridades da casa",
+        "intentions": [
+          "Conferir preços e provisões antes de gastar"
+        ],
+        "trajectory": "Cuida do orçamento da casa com Hans e mantém o filho acolhido, sem lhe impor compromisso de retorno ou contribuição."
+      }
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Encerra a noite de trabalho e fecha o registro para a rotina seguinte, sem procurar Dante",
+      "uses_knowledge": [
+        "K0374"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cansada após fechar a noite",
+        "intentions": [
+          "Retomar o atendimento no próximo horário de trabalho"
+        ],
+        "trajectory": "Concluiu a noite de atendimento e preserva o registro da casa para a próxima abertura."
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+      "witnesses": [],
+      "actors": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Lina encerra o movimento da noite anterior no Candeeiro, recolhe a louça e fecha o registro das contas da casa; o livro permanece no balcão para a rotina seguinte, sem mudança de dinheiro de Dante.",
+      "witnesses": [],
+      "actors": [
+        "npc_lina_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_albrecht_guilda age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Encaminhar a resposta dos Quincys ao convite de Walter caso desejem (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_elsa_casa age fora de cena — lance: avança o próprio plano: Retomar a rotina de trabalho na casa (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mara_casa age fora de cena — lance: avança o próprio plano: Manter o atendimento e o registro do quarto de Dante (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 80,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 416,
+    "label": "K450 Primavera 11, 06:56"
+  },
+  "assigned": {
+    "events": [
+      "E000141",
+      "E000142"
+    ],
+    "knowledge": [
+      "K0450",
+      "K0451",
+      "K0452"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T04:30:27+00:00",
+  "seal": "ebfc572a29bad74b6f2caced0b39fcc15171a8cd23bd5dd67b90fc14a51426f6"
+}

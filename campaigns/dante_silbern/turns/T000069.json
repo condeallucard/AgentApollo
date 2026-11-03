@@ -1,0 +1,133 @@
+{
+  "turn": "T000069",
+  "session": "S0001",
+  "base_revision": 67,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 754
+  },
+  "player_input": "OOC: preferir descrições físicas concretas, evitar compleição cheia vaga. Cena: dizer a Elsa que é de perto de Ars e quer sentar e conversar; perguntar se isso seria pago.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Esclarecido o preço da companhia; Dante não aceitou nem pagou.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Responde à pergunta, oferece uma hora de companhia por 40 cobres e aguarda a decisão de Dante sem cobrar",
+      "uses_knowledge": [
+        "K0409"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "curiosa sobre Dante",
+        "intentions": [
+          "Conversar com Dante e oferecer companhia no salão se ele aceitar o preço"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Confirma o que está incluído e esclarece que não há cobrança escondida pela bebida",
+      "uses_knowledge": [
+        "K0408"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "atenta às contas",
+        "intentions": [
+          "Manter os preços claros para os clientes"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "profile.build",
+      "value": "Mulher adulta com cintura mais estreita que os quadris, coxas arredondadas e busto volumoso visível sob o vestido verde."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz que mora perto de Ars e pergunta se sentar e conversar seria pago. Elsa explica que uma hora reservada com ela no salão custa 40 cobres, bebida à parte, enquanto as perguntas no balcão não custam nada; oferece mesa junto à janela se ele aceitar. Mara confirma. Dante ainda não concordou, pagou ou pediu bebida.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Elsa oferece a Dante uma hora de companhia por 40 cobres; conversa no balcão é gratuita. Aguarda decisão, sem pagamento ou bebida."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a companhia de Elsa por uma hora e sentar com ela.",
+      "Continuar conversando com Elsa no balcão antes de decidir.",
+      "Perguntar a Elsa sobre a casa e o que ela gosta de conversar com os clientes.",
+      "Perguntar a Mara sobre casas mais acessíveis em Ars.",
+      "Agradecer às duas e sair para explorar a cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nElsa apoia a mão na borda do balcão, aguardando. De perto, o vestido verde marca uma cintura mais estreita que os quadris; o tecido cai sobre coxas arredondadas, e o busto projeta a frente da roupa. Uma mecha escura escapa sobre a gola quando ela inclina a cabeça para ouvir.\n\n— Sou de perto de Ars — diz Dante. — Gostaria de sentar e conversar. Isso seria pago?\n\n— Se quiser reservar uma hora comigo à mesa, sim: quarenta cobres — responde Elsa. — É o meu tempo de trabalho no salão. A bebida, se pedir, fica por fora. Não precisa pagar por esta conversa no balcão, nem decidir depressa.\n\nMara ergue os olhos da conta que está conferindo.\n\n— Os quarenta são pelo tempo dela, não por cada cadeira que alguém ocupa. E não incluem uma bebida escondida na conta.\n\n— Ela diz isso porque já teve freguês tentando pagar com uma história — acrescenta Elsa.\n\n— Uma história comprida — corrige Mara. — E ruim.\n\nElsa ri e aponta uma mesa livre perto da janela, onde a cortina deixa passar uma faixa de luz sobre a madeira.\n\n— Podemos sentar ali, se aceitar o valor. Estou curiosa sobre quem mora tão perto e vem conhecer esta casa agora. E se quiser só perguntar mais alguma coisa antes, pode perguntar.\n\nEla espera ao lado do balcão, sem estender a mão para cobrar. Dante ainda não reservou a hora nem pediu bebida.\n\n1. Aceitar a companhia de Elsa por uma hora e sentar com ela.\n2. Continuar conversando com Elsa no balcão antes de decidir.\n3. Perguntar a Elsa sobre a casa e o que ela gosta de conversar com os clientes.\n4. Perguntar a Mara sobre casas mais acessíveis em Ars.\n5. Agradecer às duas e sair para explorar a cidade.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "A pessoa do fato F0018 não está nesta casa nem há vínculo conhecido com a conversa no balcão."
+  },
+  "revision_after": 68,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 759,
+    "label": "K450 Primavera 10, 12:39"
+  },
+  "assigned": {
+    "events": [
+      "E000124"
+    ],
+    "knowledge": [
+      "K0412",
+      "K0413",
+      "K0414"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:03:29+00:00",
+  "seal": "cc5051371cb45babc931d7e72b22a1cd5c97a53a5e022fd0f562e225ced2ed87"
+}

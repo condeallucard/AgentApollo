@@ -1,0 +1,207 @@
+{
+  "turn": "T000080",
+  "session": "S0001",
+  "base_revision": 78,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 819
+  },
+  "player_input": "OOC pede exemplo de descrição corporal neutra; autoriza elipse do encontro e salto para manhã seguinte acordando na guilda.",
+  "intent": {
+    "type": "rest.sleep",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Elipse autorizada pelo jogador, retorno e pernoite na guilda ao preço-base de 3 cobres, recuperação sem alteração pois recursos já estavam completos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Encerra o atendimento e retoma sua rotina na casa, sem compromisso futuro imposto a Dante",
+      "uses_knowledge": [
+        "K0444"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "tranquila ao encerrar o encontro",
+        "intentions": [
+          "Retomar a rotina de trabalho na casa"
+        ],
+        "trajectory": "Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hans.json",
+      "path": "plan",
+      "value": {
+        "goal": "G1",
+        "steps": [
+          {
+            "text": "Conferir preços dos mantimentos da lista antes de comprar",
+            "status": "pending"
+          }
+        ],
+        "current_step": 0
+      },
+      "reason": "Normalização estrutural do plano já registrado, sem alterar intenção, para permitir tick do mundo."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_dormitorio_guilda_ars"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda por uma noite, economy.items.dormitorio_guilda_noite.base"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.current_clothing",
+      "value": "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "location",
+      "value": "loc_ars"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    },
+    {
+      "type": "rest",
+      "summary": "Dante retorna à guilda, paga 3 cobres por uma noite no dormitório e dorme plenamente até 7h do dia 11; nenhum contrato novo aceito ou ação de treino executada no salto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Aden permanece silencioso num canto do dormitório, olhos fechados, manga esquerda vazia e mão direita no joelho; oferece a Dante um calor breve de conforto nas mãos ao despertar.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor breve de conforto nas mãos ao despertar"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1037,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_dormitorio_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "time_label": "manhã do dia 11, 7h",
+    "situation": "Dante acorda no dormitório da guilda na manhã do dia 11, após descanso completo; nada novo contratado."
+  },
+  "menu": {
+    "options": [
+      "Procurar Gerard e Pernida na guilda para ouvir sobre suas buscas.",
+      "Perguntar no balcão se chegou resposta do barão.",
+      "Vestir o conjunto branco Quincy e descer ao salão.",
+      "Procurar Albrecht para tratar das pendências do grupo.",
+      "Consultar os contratos disponíveis para o dia."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Dormitório da guilda de Ars · 🕰️ Dia 11 da primavera de K450, manhã, 7h\n\nO encontro com Elsa fica em elipse, conforme pedido. Depois, Dante retorna à guilda e se recolhe para dormir.\n\nPela manhã, a luz entra no dormitório e recorta o chão junto às camas. Vozes e passos chegam do salão da filial. O colete está novamente com Dante; seus pertences o acompanham, incluindo o conjunto branco que comprou para si.\n\nAden está sentado num canto, de olhos fechados, a manga esquerda vazia. Sua mão direita repousa no joelho. Um calor breve alcança as mãos de Dante, um pequeno conforto dado em silêncio, e desaparece sem deixar marca.\n\nO convite de Walter continua sem aceitação; Dante pediu outra carta com os objetivos do barão. Os trajes para Gerard e Pernida foram deixados na guilda, e os dois têm suas buscas em andamento. Nada disso exige que ele decida antes de se levantar.\n\n⚙️ Uma noite no dormitório: 3 cobres, conforme a tarifa-base da guilda. Saldo: 10.490 cobres. Descanso completo; PV 300/300, mana 4.000/4.000.\n\n1. Procurar Gerard e Pernida na guilda para ouvir sobre suas buscas.\n2. Perguntar no balcão se chegou resposta do barão.\n3. Vestir o conjunto branco Quincy e descer ao salão.\n4. Procurar Albrecht para tratar das pendências do grupo.\n5. Consultar os contratos disponíveis para o dia.\n6. Outra ação (descreva)",
+  "skip_requested": "Pode me mostrar como seria e pulamos pro outro dia acordando na guilda.",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162010,
+    "report": [
+      "⏰ Baronia de Walter: 'Escolher o lado' 2/4",
+      "⏰ Coroa de Asura: 'A Sucessão' 2/6",
+      "⏰ Igreja de Milis: 'O Conclave' 2/6"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Conferir preços dos mantimentos da lista antes de comprar (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lina_candeeiro age fora de cena — lance: avança o próprio plano: Servir fregueses tardios e fechar as contas da noite (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_marta age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Que o filho fique bem (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 3",
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 79,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 416,
+    "label": "K450 Primavera 11, 06:56"
+  },
+  "assigned": {
+    "events": [
+      "E000138",
+      "E000139",
+      "E000140"
+    ],
+    "knowledge": [
+      "K0445",
+      "K0446",
+      "K0447",
+      "K0448",
+      "K0449"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T04:29:55+00:00",
+  "seal": "4ccb15b72d8e284a93902aad62ae8bf0fed5a465a8151bd45a6496d8fdbac7fb"
+}

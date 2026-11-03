@@ -16,23 +16,30 @@
   ],
   "plan": null,
   "intentions": [
-    "Conferir a lista de mantimentos e o dinheiro guardado antes de comprar"
+    "Conferir preços e provisões antes de gastar"
   ],
-  "mood": "concentrada nas provisões da casa",
+  "mood": "concentrada nas prioridades da casa",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000043",
-    "decision": "Organiza a lista com Hans e guarda para discutir em família ao retorno do filho",
+    "turn": "T000081",
+    "decision": "Confere lista e dinheiro guardado e marca com Hans prioridades sem fazer compras; preserva a lista para mostrar ao filho quando voltar",
     "uses_knowledge": [
-      "K0192",
-      "K0197"
+      "K0303"
     ]
   },
-  "reflections": [],
-  "trajectory": "Acompanha o crescimento profissional do filho sem mudar o afeto nem impor obrigação financeira",
-  "wants_checked": 162007,
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+      "from_knowledge": [
+        "K0451"
+      ]
+    }
+  ],
+  "trajectory": "Cuida do orçamento da casa com Hans e mantém o filho acolhido, sem lhe impor compromisso de retorno ou contribuição.",
+  "wants_checked": 162010,
   "static_decisions": 0,
   "last_appearance_turn": "T000029"
 }

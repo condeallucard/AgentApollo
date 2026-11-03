@@ -19,9 +19,17 @@
     "Acompanhar como Dante conhece quem deseja receber seu sangue"
   ],
   "mood": "atento ao começo da procura do filho",
-  "reflections": [],
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Aden permanece silencioso num canto do dormitório, olhos fechados, manga esquerda vazia e mão direita no joelho; oferece a Dante um calor breve de conforto nas mãos ao despertar.",
+      "from_knowledge": [
+        "K0449"
+      ]
+    }
+  ],
   "trajectory": "Acompanha o crescimento profissional de Dante e oferece conforto de pai, sem escolher o caminho dele",
-  "last_appearance_turn": "T000057",
+  "last_appearance_turn": "T000080",
   "static_decisions": 0,
   "wants_checked": 162007,
   "last_decision": {
@@ -35,5 +43,5 @@
   "next_initiative": {
     "day": 162011
   },
-  "last_blessing_turn": "T000057"
+  "last_blessing_turn": "T000080"
 }

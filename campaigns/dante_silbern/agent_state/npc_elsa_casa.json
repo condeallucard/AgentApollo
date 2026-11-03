@@ -1,0 +1,30 @@
+{
+  "npc": "npc_elsa_casa",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Retomar a rotina de trabalho na casa"
+  ],
+  "mood": "tranquila ao encerrar o encontro",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000080",
+    "decision": "Encerra o atendimento e retoma sua rotina na casa, sem compromisso futuro imposto a Dante",
+    "uses_knowledge": [
+      "K0444"
+    ]
+  },
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro.",
+      "from_knowledge": [
+        "K0446"
+      ]
+    }
+  ],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000080",
+  "wants_checked": 162009,
+  "trajectory": "Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."
+}

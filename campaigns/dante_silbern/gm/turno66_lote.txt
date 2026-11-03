@@ -1,0 +1,12 @@
+op set pc_dante inventory.carried[id=trajes_quincy_tres].qty 1
+op append loc_guilda_ars changes "T000066: dois conjuntos brancos Quincy deixados por Dante para Gerard e Pernida, um para cada, junto do convite e recado."
+event social "Dante deixa na guilda dois conjuntos Quincy identificados para Gerard e Pernida; mantém o seu." --actors pc_dante --location loc_guilda_ars --importance 3
+event npc_offscreen "Pernida continua procurando os artesãos das placas e observa o trabalho nas oficinas de Ars, sem ainda identificar candidato." --actors npc_pernida --offscreen --importance 2
+npc npc_pernida "Prossegue com a busca dos artesãos e observa o trabalho em oficinas de Ars, sem declarar candidato" --uses K0391 --motive i1 --initiative
+fact "Casa de prazer em Ars anuncia companhia adulta no salão por 40 cobres e quarto privado por uma hora por 100 cobres; bebidas à parte e serviços íntimos negociados com a pessoa escolhida." --about loc_ars --tags economia
+ event discovery "Dante observa a entrada da casa de prazer e lê na placa os preços e condições anunciados, sem entrar ou contratar serviço." --actors pc_dante --location loc_ars --importance 3
+set time.advance_minutes 30
+set scene.situation "Dante observa a entrada da casa de prazer de Ars e leu os preços anunciados; dois trajes aguardam Gerard e Pernida na guilda."
+set resolution "Dois trajes deixados na guilda; Dante conserva o seu e conhece as informações afixadas na casa. Pernida avança sua busca fora de cena."
+menu "Entrar e conhecer o salão." "Pedir mais detalhes sobre as condições da casa." "Observar mais um pouco quem entra e sai." "Procurar Gerard e Pernida." "Seguir explorando outra parte de Ars."
+set narrative --from campaigns/dante_silbern/gm/turno66_narrativa.txt

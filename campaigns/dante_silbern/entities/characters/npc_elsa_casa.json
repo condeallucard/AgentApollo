@@ -1,0 +1,77 @@
+{
+  "id": "npc_elsa_casa",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Elsa",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 422,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": true,
+    "appearance": "Mulher adulta de cabelos escuros ondulados na altura dos ombros, olhos castanhos e vestido verde de mangas compridas",
+    "build": "Mulher adulta com cintura mais estreita que os quadris, coxas arredondadas e busto volumoso visível sob o vestido verde.",
+    "personality": "Observadora, conversa com franqueza e escolhe seus próprios atendimentos",
+    "voice": "Baixa, bem-humorada e sem pressa",
+    "background": "Trabalha na casa de prazer em Ars e gosta de ouvir notícias dos viajantes",
+    "wants": "Conhecer o novo cliente e decidir se deseja acompanhá-lo",
+    "social_category": "profissional",
+    "desire_match": "NÃO",
+    "intimate": "Gosta de proximidade sem pressa e de expressar vontades. Com o carinho acolhido, toma iniciativa de abraçar, beijar a face e acariciar costas e nuca, atenta à reação da companhia.",
+    "current_clothing": "Combinação de linho claro opaco, peça única com alças largas e gola arredondada abaixo das clavículas. Ombros e braços descobertos; tecido solto na cintura e quadris, pregas no colo sentada, barra abaixo dos joelhos; canelas e pés descalços visíveis. Vestido e sapatos na cadeira."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

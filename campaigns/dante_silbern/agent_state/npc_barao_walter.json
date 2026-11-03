@@ -27,5 +27,14 @@
     "decision": "Após receber a notícia do feito regional, convida os Quincys a conversar pela guilda para conhecer possíveis serviços, sem oferecimento de título ou condições",
     "uses_knowledge": []
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: O Barão Walter, senhor de terras na estrada de Ars, recebe notícia do feito público dos Quincys e decide convidá-los por intermédio da guilda para conversar sobre a região e serviços possíveis. Nenhum título, terra, recompensa ou contrato é oferecido.",
+      "from_knowledge": [
+        "K0392"
+      ]
+    }
+  ]
 }

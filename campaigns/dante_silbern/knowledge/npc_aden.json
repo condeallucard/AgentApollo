@@ -212,6 +212,46 @@
         "day": 162009,
         "turn": "T000057"
       }
+    },
+    {
+      "belief": "Aden oferece a Dante um breve calor de conforto ao tocar seu ombro, percebido apenas por Dante.",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0410",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Aden permanece silencioso num canto do dormitório, olhos fechados, manga esquerda vazia e mão direita no joelho; oferece a Dante um calor breve de conforto nas mãos ao despertar.",
+      "about": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0449",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000080"
+      }
     }
   ]
 }

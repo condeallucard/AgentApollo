@@ -389,6 +389,26 @@
         "day": 162008,
         "turn": "T000043"
       }
+    },
+    {
+      "belief": "Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+      "about": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000141",
+      "confidence": "high",
+      "id": "K0451",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000081"
+      }
     }
   ]
 }

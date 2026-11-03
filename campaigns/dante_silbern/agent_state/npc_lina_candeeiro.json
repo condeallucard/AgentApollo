@@ -9,20 +9,30 @@
     }
   ],
   "intentions": [
-    "Receber Dante e perguntar se quer comida ou bebida"
+    "Retomar o atendimento no próximo horário de trabalho"
   ],
-  "mood": "ocupada com o fim da noite",
-  "wants_checked": 162008,
+  "mood": "cansada após fechar a noite",
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000059",
-    "decision": "Comenta que ouviu várias versões sobre as presas e continua recolhendo as tigelas",
+    "turn": "T000081",
+    "decision": "Encerra a noite de trabalho e fecha o registro para a rotina seguinte, sem procurar Dante",
     "uses_knowledge": [
-      "K0371"
+      "K0374"
     ]
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000059",
   "next_initiative": {
-    "day": 162010
-  }
+    "day": 162013
+  },
+  "trajectory": "Concluiu a noite de atendimento e preserva o registro da casa para a próxima abertura.",
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Lina encerra o movimento da noite anterior no Candeeiro, recolhe a louça e fecha o registro das contas da casa; o livro permanece no balcão para a rotina seguinte, sem mudança de dinheiro de Dante.",
+      "from_knowledge": [
+        "K0452"
+      ]
+    }
+  ]
 }

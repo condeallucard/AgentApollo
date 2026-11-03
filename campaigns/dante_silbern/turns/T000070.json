@@ -1,0 +1,144 @@
+{
+  "turn": "T000070",
+  "session": "S0001",
+  "base_revision": 68,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 759
+  },
+  "player_input": "Oferece 400 cobres incluindo 100 reservados caso precise do quarto, bebidas à parte; conversar com Elsa e quem mais quiser, inclusive Mara; se história for ruim, ninguém precisa se aproximar e ele vai embora.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Proposta aceita e pagamento feito, com cem reservados reembolsáveis; conversa começa sem pedido de bebida nem contratação de quarto.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Aceita a companhia no salão e senta com Dante; convida-o a contar sua história, deixando eventual quarto para decisão posterior",
+      "uses_knowledge": [
+        "K0413"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Aceita a proposta, recebe 400, reserva 100 reembolsáveis para eventual quarto, esclarece condições e se junta brevemente por vontade própria",
+      "uses_knowledge": [
+        "K0414"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -400,
+      "reason": "companhia no salão e adiantamento reembolsável para quarto"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mara_casa.json",
+      "path": "money.copper",
+      "value": 400,
+      "reason": "recebimento de Dante, incluindo 100 cobres reservados reembolsáveis"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "reserva_dante",
+      "value": {
+        "total_copper": 400,
+        "companhia_copper": 300,
+        "adiantamento_quarto_copper": 100,
+        "adiantamento_status": "reservado_reembolsavel_se_nao_usado",
+        "bebidas": "a_parte",
+        "servicos_adicionais": "acordo_separado",
+        "quarto_contratado": false
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante propõe pagar 400 cobres incluindo 100 reservados ao quarto, bebidas à parte, para conversar com Elsa e quem quiser se juntar, inclusive Mara. Elsa aceita conversar; Mara aceita e explica que os 100 são reembolsados se não usar o quarto, os outros 300 são pela companhia no salão e ninguém é obrigado a se juntar; serviços adicionais exigem acordo separado. Dante entrega 400; Elsa senta com ele e Mara se junta por um momento, Elsa pede que conte sua história. Nenhum quarto, bebida ou serviço íntimo contratado.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Dante está sentado com Elsa e Mara no salão. Pagou 300 pela companhia e deixou 100 de adiantamento reembolsável para eventual quarto; Elsa pede uma história."
+  },
+  "menu": {
+    "options": [
+      "Contar a Elsa e Mara sobre a luta contra a aranha do labirinto.",
+      "Contar como conheceu Gerard e Pernida.",
+      "Falar sobre a taverna da família e a vida perto de Ars.",
+      "Perguntar a Elsa e Mara que tipo de história elas querem ouvir.",
+      "Conversar sobre outro assunto antes de contar uma história."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nA faixa de sol na mesa junto à janela avança sobre a madeira. Elsa ainda está ao lado do balcão quando Dante expõe a proposta.\n\n— Que tal eu pagar quatrocentos cobres para sentar e conversar com Elsa? Se mais alguém quiser se juntar a nós, como você, Mara, será bem-vinda. Deixe cem desses quatrocentos reservados para o caso de precisarmos do quarto. As bebidas ficam à parte.\n\nEle deixa a oferta entre as duas.\n\n— É um bom negócio, não? E, se minha história for ruim, ninguém precisa se aproximar de mim. Eu vou embora.\n\nMara olha para Elsa antes de responder. A outra ergue uma sobrancelha e solta uma risada baixa.\n\n— Não costumo mandar um homem embora antes de ouvir o começo — diz Elsa. — Aceito sentar e conversar. Quanto ao quarto, isso continua sendo uma escolha para depois, de nós dois.\n\n— Os cem ficam separados como adiantamento — diz Mara. — Se não usar o quarto, eu os devolvo. Os outros trezentos são pela companhia no salão. Bebidas e qualquer outro serviço ficam fora, combinados antes. E ninguém aqui precisa sentar se não quiser.\n\nMara recebe as moedas, separa cem e guarda o restante. Não há bebida encomendada. Elsa leva Dante à mesa junto da janela e se senta diante dele; a faixa de luz alcança a manga verde quando ela apoia os braços na madeira. Mara termina de guardar as moedas e puxa uma cadeira à ponta da mesa por um instante, sem perder de vista o balcão.\n\n— Por esse preço, espero pelo menos uma história com começo — diz Mara.\n\n— E se não tiver final, eu posso inventar um — acrescenta Elsa. — Então me diga: que história trouxe de perto de Ars?\n\n⚙️ Dante entrega 400 cobres: 300 pela companhia no salão e 100 ficam reservados como adiantamento reembolsável para o quarto. Bebidas à parte; nenhum quarto ou serviço íntimo foi contratado. Saldo de Dante: 10.493 cobres.\n\n1. Contar a Elsa e Mara sobre a luta contra a aranha do labirinto.\n2. Contar como conheceu Gerard e Pernida.\n3. Falar sobre a taverna da família e a vida perto de Ars.\n4. Perguntar a Elsa e Mara que tipo de história elas querem ouvir.\n5. Conversar sobre outro assunto antes de contar uma história.\n6. Outra ação (descreva)",
+  "revision_after": 69,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 764,
+    "label": "K450 Primavera 10, 12:44"
+  },
+  "assigned": {
+    "events": [
+      "E000125"
+    ],
+    "knowledge": [
+      "K0415",
+      "K0416",
+      "K0417"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:07:16+00:00",
+  "seal": "97b44781c1f8d367cd2e2e5488c75b31b7e0c6da70b60c8c581518cfd5bbc853"
+}

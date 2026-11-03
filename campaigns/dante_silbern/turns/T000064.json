@@ -1,0 +1,132 @@
+{
+  "turn": "T000064",
+  "session": "S0001",
+  "base_revision": 62,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 644
+  },
+  "player_input": "Responder ao barão pedindo detalhes de objetivos e encontro; deixar carta e recado para Gerard e Pernida; explorar a cidade. Esclarecimento: são súditos de Dante, partilha foi bondade, não obrigação.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Resposta redigida e entregue para encaminhamento; convite e recado deixados na guilda; Dante passeia nas ruas. Nenhuma resposta do barão ainda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Aceita encaminhar a resposta e guardar convite e recado para transmitir a Gerard e Pernida quando vierem",
+      "uses_knowledge": [
+        "K0394",
+        "K0396"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_ruas_guilda_ars"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante escreve resposta ao Barão Walter pedindo objetivos, natureza dos serviços, local e ocasião antes de decidir sobre encontro; pede a Albrecht que encaminhe a resposta e guarde convite e recado para Gerard e Pernida, informando que aguarda outra carta antes de aceitar. Albrecht aceita encaminhar e transmitir o recado quando os dois vierem.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "travel",
+      "summary": "Dante sai da guilda e caminha pelas ruas próximas para conhecer a cidade.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0004",
+        "note": "Esclarecimento do jogador em T000064: Gerard e Pernida são súditos de Dante, o Rei Quincy; dividir os ganhos foi sua bondade, não dívida ou obrigação inerente à condição deles. Preserva-se o histórico da promessa feita."
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ruas_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Dante passeia pelas ruas próximas à guilda; Albrecht ficou de encaminhar resposta ao barão e guardar convite e recado para Gerard e Pernida."
+  },
+  "menu": {
+    "options": [
+      "Caminhar pelo bulevar e observar o comércio.",
+      "Procurar uma praça ou outro lugar movimentado.",
+      "Entrar em uma das lojas próximas para conhecer seus produtos.",
+      "Retornar à guilda para aguardar notícias.",
+      "Procurar Gerard ou Pernida pela cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 10 da primavera de K450, manhã\n\nAlbrecht mantém a carta do barão sobre o balcão, à espera. Dante toma papel e responde com a precisão de quem conhece o peso de um convite entre casas:\n\n> Ao Barão Walter,\n>\n> Recebi seu convite e agradeço seu interesse pelos Quincys. Antes de decidir sobre um encontro, peço que esclareça os objetivos da conversa e a natureza dos serviços que pretende discutir, bem como o local e a ocasião propostos.\n>\n> Aguardo sua resposta por intermédio da guilda.\n>\n> Dante Silbern\n\n— Encaminhe esta resposta ao barão — diz Dante, em voz baixa. — Deixe o convite aqui para Gerard e Pernida. Diga a eles que aguardarei os objetivos de Walter por carta antes de aceitar um encontro.\n\nAlbrecht confere o endereço e recolhe a resposta.\n\n— Vou encaminhá-la. Guardarei o convite e transmitirei seu recado aos dois quando vierem. Não há aceitação de encontro por enquanto.\n\nDante deixa a guilda e caminha pelas ruas próximas. O movimento da manhã ocupa o bulevar diante das lojas; ele tem tempo para observar a cidade enquanto Gerard e Pernida seguem suas próprias buscas. Aden está por perto, olhos fechados, a manga esquerda vazia, em silêncio.\n\n1. Caminhar pelo bulevar e observar o comércio.\n2. Procurar uma praça ou outro lugar movimentado.\n3. Entrar em uma das lojas próximas para conhecer seus produtos.\n4. Retornar à guilda para aguardar notícias.\n5. Procurar Gerard ou Pernida pela cidade.\n6. Outra ação (descreva)",
+  "revision_after": 63,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 664,
+    "label": "K450 Primavera 10, 11:04"
+  },
+  "assigned": {
+    "events": [
+      "E000114",
+      "E000115"
+    ],
+    "knowledge": [
+      "K0398",
+      "K0399",
+      "K0400"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T02:06:23+00:00",
+  "seal": "84d50f4e1ba122e32303187dc05ed9af421766d31ac4b0329f01fe624dd16e40"
+}

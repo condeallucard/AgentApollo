@@ -1,0 +1,122 @@
+{
+  "turn": "T000072",
+  "session": "S0001",
+  "base_revision": 70,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 769
+  },
+  "player_input": "Explicar que Dante não lutou contra a aranha; entre Quincys o Rei luta quando é a hora. Relatar como Pernida e Gerard lutaram, numa conversa desenvolvida com idas e vindas.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa desenvolvida com perguntas respondidas dentro do relato autorizado, parando na nova pergunta sobre o título.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Ouve relato, pergunta como Pernida segurou a aranha, reage aos nervos e aos golpes, nota a implicação humana da espada recuperada e aguarda explicação do título",
+      "uses_knowledge": [
+        "K0419"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "atenta ao relato e intrigada pelo título",
+        "intentions": [
+          "Conhecer Dante além da notícia do labirinto"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Relaciona o controle à conservação da carcaça, comenta o aproveitamento e pergunta se os companheiros servem a Dante",
+      "uses_knowledge": [
+        "K0420"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "intrigada pelo título de Rei",
+        "intentions": [
+          "Entender o que Dante quer dizer ao se chamar Rei"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; relata que Pernida controlou movimentos com nervos prateados e Gerard cortou atrás da cabeça em três golpes, preservando placa, presas e carcaça. Conta a busca e espada usada recuperada. Elsa e Mara fazem perguntas durante o relato; Elsa associa a espada a alguém que a levou ao covil, sem identificar destino ou dono. Mara pergunta se Gerard e Pernida servem a Dante por ele ter dito Rei. Nenhuma origem ou soberania territorial foi revelada.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Dante contou a luta e chamou-se Rei dos Quincys. Elsa e Mara sabem como Pernida e Gerard abateram a aranha; Mara pergunta se os dois servem a Dante."
+  },
+  "menu": {
+    "options": [
+      "Confirmar que Gerard e Pernida são seus súditos e explicar o que significa ser Rei dos Quincys.",
+      "Dizer que o título pertence à história do seu povo e manter os detalhes em reserva.",
+      "Perguntar o que elas pensaram ao ouvir o título.",
+      "Falar mais sobre Gerard e Pernida, sem explicar o título agora.",
+      "Perguntar a Elsa e Mara sobre a vida delas em Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nMara tira o cotovelo do caminho de Elsa quando ela se acomoda melhor à mesa. A cortina se move com o ar da janela, deixando o rosto de uma, depois da outra, na faixa de luz.\n\n— Podemos dizer que eu não lutei contra a aranha — diz Dante. — Dentro dos Quincys, o Rei luta quando é a hora. Pernida e Gerard lutaram.\n\n— O Rei? — Elsa repete, olhando para ele.\n\nMara também ergue os olhos, mas deixa a pergunta suspensa enquanto Dante começa a explicar o que houve no covil.\n\n— Precisávamos preservar a boca para provar o abate. O restante podia ser vendido. Pernida segurou a criatura; Gerard entrou com a espada.\n\n— Segurou como? — pergunta Elsa. — Porque estou imaginando alguém abraçado numa perna enorme e não consigo fazer isso acabar bem.\n\n— Com nervos. Fios prateados saíram da mão dele e entraram no corpo da aranha. Os movimentos passaram a obedecer a Pernida.\n\nElsa retira uma das mãos da mesa e olha para os próprios dedos.\n\n— Dentro dela?\n\n— Dentro. Ele manteve as presas afastadas enquanto Gerard cortava atrás da cabeça.\n\nMara solta o ar pelo nariz, devagar.\n\n— Então é por isso que trouxeram a carcaça aproveitável. Eu tinha entendido que haviam matado depressa, antes que ela reagisse.\n\n— Não foi um golpe só — esclarece Dante. — Gerard abriu o corte, aprofundou e terminou no terceiro. Pernida manteve o controle até ela morrer. A placa da boca e as presas ficaram inteiras.\n\n— Três golpes com a coisa ainda viva na frente dele — murmura Elsa. — Não tenho vontade nenhuma de trocar de lugar com Gerard.\n\n— Pelo que ele conta, Gerard também não ia querer trocar — observa Mara.\n\nDante continua o relato: a cabeça separada, o corpo baixado sem destruir as partes valiosas, os dois procurando nos embrulhos da teia o que ainda podia ser aproveitado. Uma espada de aço usada saiu do covil junto do restante.\n\n— Até uma espada — diz Mara. — Vocês fizeram o serviço e ainda esvaziaram o depósito dela.\n\nElsa não acompanha o sorriso de imediato.\n\n— Se estava embrulhada na teia, alguém levou essa espada até lá.\n\nPor um instante, só chegam à mesa as vozes do restante do salão. Mara abaixa os olhos para a madeira.\n\n— Sim. Alguém levou.\n\nElsa passa o polegar pela costura da manga e volta ao relato.\n\n— Na notícia, tudo parecia muito simples. Aranha morta, aventureiros voltando. Assim contado, consigo imaginar onde cada um estava. O que Pernida fazia, onde Gerard precisava chegar...\n\nEla olha para Dante.\n\n— E você vendo tudo.\n\nMara acompanha o olhar dela. O interesse agora fica no homem sentado à mesa, não no monstro do relato.\n\n— Você disse “o Rei” — lembra, com a voz mais baixa. — Eles servem a você?\n\nElsa permanece voltada para Dante. Nenhuma das duas ri do título; também não parece saber ainda como entendê-lo.\n\n1. Confirmar que Gerard e Pernida são seus súditos e explicar o que significa ser Rei dos Quincys.\n2. Dizer que o título pertence à história do seu povo e manter os detalhes em reserva.\n3. Perguntar o que elas pensaram ao ouvir o título.\n4. Falar mais sobre Gerard e Pernida, sem explicar o título agora.\n5. Perguntar a Elsa e Mara sobre a vida delas em Ars.\n6. Outra ação (descreva)",
+  "revision_after": 71,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 784,
+    "label": "K450 Primavera 10, 13:04"
+  },
+  "assigned": {
+    "events": [
+      "E000127"
+    ],
+    "knowledge": [
+      "K0421",
+      "K0422",
+      "K0423"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:16:53+00:00",
+  "seal": "e69795b1c5d6406f89ce574c827cd777d2dbc2ebd1e723c07385875c02ce07d8"
+}

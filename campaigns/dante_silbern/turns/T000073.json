@@ -1,0 +1,141 @@
+{
+  "turn": "T000073",
+  "session": "S0001",
+  "base_revision": 71,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 784
+  },
+  "player_input": "Completar descrição de Mara conforme NÃO excepcional já rolado. Dante explica que entre Quincys há um Rei, um Líder, ele mesmo; respeitosamente não pode dar mais detalhes; lembra que disse que a história valia a pena.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Descrição de Mara completada conforme dado original, sem rerrolagem; explicação de Dante respeitada e conversa segue para vida pessoal.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Aceita a explicação sobre liderança sem insistir nos detalhes, comenta o aproveitamento da carcaça e retorna ao balcão",
+      "uses_knowledge": [
+        "K0423",
+        "K0417"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "satisfeita com a conversa",
+        "intentions": [
+          "Cuidar do atendimento e manter o adiantamento de Dante separado"
+        ]
+      }
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Aprecia a história, respeita a reserva de Dante e pergunta sobre seus gostos fora das missões",
+      "uses_knowledge": [
+        "K0422",
+        "K0416"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "à vontade e curiosa",
+        "intentions": [
+          "Conhecer os gostos de Dante fora das missões"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mara_casa.json",
+      "path": "profile.build",
+      "value": "Mulher adulta de ombros largos, braços espessos e mãos com asperezas do trabalho; cintura pouco marcada, abdômen arredondado e quadris quase da largura dos ombros. Seios pequenos, com curva discreta sob o corpete do vestido escuro."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante explica que entre os Quincys há um Rei e líder, ele mesmo, mas respeitosamente não pode revelar mais detalhes; lembra que disse que a história valia a pena. Mara compreende sua liderança sem conhecer origem ou soberania e respeita a reserva. Elsa diz que a história valeu a pena e que ele não precisa revelar segredos. As duas comentam preservação e venda da carcaça; Mara retorna ao balcão mantendo os 100 reservados. Elsa pergunta o que Dante gosta de fazer quando não cuida dos Quincys.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_elsa_casa"
+      ],
+      "importance": 3,
+      "location": "loc_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Mara retornou ao balcão após aceitar a explicação da liderança Quincy. Elsa continua à mesa com Dante e pergunta o que ele gosta de fazer fora das missões."
+  },
+  "menu": {
+    "options": [
+      "Contar a Elsa o que gosta de fazer fora das missões.",
+      "Perguntar o que Elsa faz quando não está trabalhando.",
+      "Conversar sobre a taverna da família e a vida na estrada.",
+      "Dizer que está conhecendo Ars e pedir que Elsa fale dos lugares de que gosta.",
+      "Chamar Mara para pedir uma bebida e consultar os preços."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, tarde\n\n🎲 Mara — resultado já registrado, sem nova rolagem: humana, d100 90 contra 30% → NÃO excepcional, longe do gosto corporal específico de Dante.\n\nMara se vira um pouco na cadeira para acompanhar a conversa. Os ombros largos sustentam o vestido escuro; os braços têm espessura e as mãos mostram pequenas asperezas do trabalho. A cintura é pouco marcada, o abdômen arredondado e os quadris quase da largura dos ombros. Sob o corpete, os seios são pequenos, formando uma curva discreta no tecido. O cabelo castanho permanece preso, deixando o rosto descoberto.\n\n— É assim entre os Quincys — diz Dante. — Há um Rei. Um líder. Sou eu. Além disso, respeitosamente, não posso revelar os detalhes.\n\nMara o escuta até o fim e faz um pequeno aceno.\n\n— Entendi. Você lidera os dois. O restante fica com vocês.\n\n— Mas eu disse que a história valia a pena — acrescenta Dante.\n\nElsa sorri, apoiando o queixo nos dedos.\n\n— Valia. Você começou com uma aranha e terminou sendo rei. Eu estava esperando um aventureiro contando quantas pernas precisou cortar.\n\n— E ele explicou por que não cortaram as pernas — observa Mara. — Isso eu gostei de saber. Sempre ouço falar do preço de uma carcaça; nunca de como conseguem trazer uma de volta sem fazer dela um monte de pedaços.\n\n— Você gosta da parte da venda.\n\n— Gosto de uma história em que alguém pensou antes de estragar uma coisa valiosa.\n\nElsa solta uma risada curta, depois volta os olhos para Dante.\n\n— Quanto aos detalhes que você guarda, pode guardar. Eu pergunto porque fico curiosa. Não precisa me contar um segredo para ficar sentado aqui.\n\nMara ajeita a cadeira ao se levantar, olhando o balcão onde deixou os copos.\n\n— Vou cuidar da casa. Se quiserem bebida, me chamem. E os cem continuam separados.\n\n— Vai perder a próxima história — diz Elsa.\n\n— Se for boa, você me conta depois.\n\nMara leva a cadeira de volta ao lugar e retorna ao balcão. Elsa acompanha sua saída com os olhos, ainda sorrindo, e depois se acomoda de lado para não ficar contra a luz da janela.\n\n— Ela vai ouvir daqui mesmo — comenta, em voz mais baixa. — Agora fiquei querendo saber de você longe do labirinto. Quando não está cuidando dos Quincys, o que gosta de fazer?\n\n1. Contar a Elsa o que gosta de fazer fora das missões.\n2. Perguntar o que Elsa faz quando não está trabalhando.\n3. Conversar sobre a taverna da família e a vida na estrada.\n4. Dizer que está conhecendo Ars e pedir que Elsa fale dos lugares de que gosta.\n5. Chamar Mara para pedir uma bebida e consultar os preços.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser derrotado.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 72,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 794,
+    "label": "K450 Primavera 10, 13:14"
+  },
+  "assigned": {
+    "events": [
+      "E000128"
+    ],
+    "knowledge": [
+      "K0424",
+      "K0425",
+      "K0426"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:24:02+00:00",
+  "seal": "7cb420e48e59ae5b43d6c205e262d0985ab5050ef335f5362a2451acee5a4db5"
+}

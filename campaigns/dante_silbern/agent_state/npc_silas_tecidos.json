@@ -21,5 +21,14 @@
     "decision": "Procura os Quincys pelo nome para sondar uma possível escolta, sem apresentar ainda proposta fechada",
     "uses_knowledge": []
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+      "from_knowledge": [
+        "K0380"
+      ]
+    }
+  ]
 }

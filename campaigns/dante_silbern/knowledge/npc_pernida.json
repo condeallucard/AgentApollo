@@ -1564,6 +1564,25 @@
         "day": 162009,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Pernida continua procurando os artesãos das placas e observa o trabalho nas oficinas de Ars, sem ainda identificar candidato.",
+      "about": [
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000119",
+      "confidence": "high",
+      "id": "K0404",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000066"
+      }
     }
   ]
 }

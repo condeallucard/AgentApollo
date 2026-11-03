@@ -12,9 +12,9 @@
       "clock": {
         "name": "Escolher o lado",
         "segments": 4,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 5,
-        "next_tick_day": 162010,
+        "next_tick_day": 162015,
         "on_complete": "se ninguém impedir: o herdeiro dele vence, ele sobe e a estrada (com a taverna) paga mais tributo"
       }
     },
@@ -30,9 +30,9 @@
       "clock": {
         "name": "A Sucessão",
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 5,
-        "next_tick_day": 162010,
+        "next_tick_day": 162015,
         "on_complete": "se ninguém impedir: o rei morre e a facção mais forte coroa o seu herdeiro e cobra as dívidas"
       }
     },
@@ -47,9 +47,9 @@
       "clock": {
         "name": "O Conclave",
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 5,
-        "next_tick_day": 162010,
+        "next_tick_day": 162015,
         "on_complete": "se ninguém impedir: o Papa morre ou abdica, a Expulsão sobe e a Inquisição ganha mão livre contra toda anomalia"
       }
     }

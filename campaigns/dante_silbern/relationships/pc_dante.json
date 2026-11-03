@@ -50,6 +50,22 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_elsa_casa",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": "T000077",
+      "history": [
+        {
+          "turn": "T000077",
+          "change": 0,
+          "reason": "Conhecidos em companhia paga; conversa e carinho não estabelecem por si vínculo amoroso."
+        }
+      ]
     }
   ]
 }

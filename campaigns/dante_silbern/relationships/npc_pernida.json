@@ -9,7 +9,14 @@
       "wants": "Entender o que ele vai fazer",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "session": "S0001",
+          "turn": "T000082",
+          "change": 0,
+          "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        }
+      ]
     },
     {
       "to": "npc_gerard",

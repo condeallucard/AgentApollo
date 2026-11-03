@@ -261,6 +261,23 @@
         "day": 162009,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0020",
+      "statement": "Casa de prazer em Ars anuncia companhia adulta no salão por 40 cobres e quarto privado por uma hora por 100 cobres; bebidas à parte e serviços íntimos negociados com a pessoa escolhida.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "economia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000066",
+        "day": 162009,
+        "by": "event"
+      }
     }
   ]
 }

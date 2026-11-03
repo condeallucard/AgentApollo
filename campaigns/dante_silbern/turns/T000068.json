@@ -1,0 +1,303 @@
+{
+  "turn": "T000068",
+  "session": "S0001",
+  "base_revision": 66,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 744
+  },
+  "player_input": "Perguntar à funcionária o que os preços incluem e quem está disponível para conversar; jogador pede cenas completas.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "As duas perguntas são respondidas na mesma cena; Elsa pede resposta de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Explica os preços, limites e perfil da casa, e apresenta Elsa disponível para conversar",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Apresenta-se para conversar e pergunta se Dante é da região ou está de passagem, sem compromisso de serviço",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_mara_casa.json",
+      "value": {
+        "id": "npc_mara_casa",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Mara",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 410,
+            "season": "verao",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher adulta de cabelo castanho preso, traje escuro de bom tecido, ombros largos e postura ereta",
+          "build": "Corpo adulto robusto, ombros largos e mãos marcadas pelo trabalho",
+          "personality": "Prática, franca sobre preços e responsável pelo salão",
+          "voice": "Clara, pausada e direta",
+          "background": "Recebe clientes e administra o salão de uma casa de prazer em Ars",
+          "wants": "Manter as contas claras e as profissionais livres para decidir seus atendimentos",
+          "social_category": "profissional",
+          "desire_match": "NÃO (excepcional)"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 12,
+            "CON": 12,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "value": {
+        "id": "npc_elsa_casa",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Elsa",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 422,
+            "season": "primavera",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher adulta de cabelos escuros ondulados na altura dos ombros, olhos castanhos e vestido verde de mangas compridas",
+          "build": "Corpo adulto de compleição cheia, quadris largos e busto volumoso, postura relaxada",
+          "personality": "Observadora, conversa com franqueza e escolhe seus próprios atendimentos",
+          "voice": "Baixa, bem-humorada e sem pressa",
+          "background": "Trabalha na casa de prazer em Ars e gosta de ouvir notícias dos viajantes",
+          "wants": "Conhecer o novo cliente e decidir se deseja acompanhá-lo",
+          "social_category": "profissional",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta o que os preços incluem e quem está disponível. Mara explica: 40 cobres por uma hora de companhia no salão, bebidas à parte; 100 por uma hora de quarto com companhia, qualquer serviço e custo extra combinados antes com a profissional, sem cobrança se não houver acordo. É uma casa voltada a clientes que pagam por privacidade; há casas mais simples em Ars. Perguntas não custam nada. Elsa se apresenta disponível para conversar, pergunta se Dante é de Ars ou de passagem; Mara e Elsa trocam palavras. Sem pagamento, reserva ou serviço contratado.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Aden oferece a Dante um breve calor de conforto ao tocar seu ombro, percebido apenas por Dante.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_ars",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor breve de conforto no ombro"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_mara_casa",
+      "npc_elsa_casa"
+    ],
+    "situation": "Mara esclareceu os preços e Elsa está disponível para conversar com Dante, perguntando se ele é da região ou de passagem; nada foi contratado."
+  },
+  "menu": {
+    "options": [
+      "Conversar com Elsa e contar que vive perto de Ars.",
+      "Perguntar a Elsa sobre ela e seu trabalho na casa.",
+      "Perguntar a Mara onde ficam as casas mais simples.",
+      "Combinar uma hora de companhia com Elsa no salão.",
+      "Agradecer e sair para explorar a cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nO pano de Mara fica dobrado ao lado dos copos. Atrás dela, uma jarra passa de mão em mão; uma conversa baixa continua numa das mesas, e o cheiro de vinho se mistura ao óleo perfumado do salão. Quando Dante se aproxima, a mulher do balcão endireita os ombros e sustenta o olhar dele.\n\n— O que os preços incluem? E quem está disponível para conversar? — pergunta Dante.\n\n— Mara — diz ela, indicando a si mesma. — Eu cuido do salão. Os quarenta cobres são pela companhia de uma das mulheres aqui embaixo, por uma hora; conversa, jogo ou o que os dois combinarem para fazer no salão. Bebida é à parte.\n\nEla toca a placa com a ponta do dedo.\n\n— Cem cobres reservam um quarto por uma hora com companhia. Não compram um serviço específico nem obrigam ninguém a aceitar um pedido. O que acontecer lá é combinado com ela antes, inclusive qualquer valor adicional. Se não houver acordo, não há quarto cobrado.\n\nMara lança um olhar pelo salão.\n\n— Não vou fingir que é barato. Trabalhamos com quartos reservados e atendimentos longos, para clientes que podem pagar por privacidade. Existem casas mais simples na cidade. Se veio apenas conhecer o lugar e fazer perguntas, isso não custa nada.\n\nEla chama uma mulher que termina de recolher os copos. Elsa se aproxima sem pressa, deixando a bandeja no balcão. É adulta, de cabelos escuros ondulados até os ombros e olhos castanhos; o vestido verde de mangas compridas acompanha sua compleição cheia, os quadris largos e o busto volumoso.\n\n— Estou livre para conversar — diz Elsa, olhando Dante de cima a baixo antes de voltar ao rosto dele. — Mara já explicou a parte das moedas? Ótimo. Assim posso perguntar o que me interessa primeiro: o senhor é daqui ou está de passagem?\n\n— Não faça o homem responder como se fosse uma cobrança — comenta Mara, recolhendo a bandeja.\n\nElsa sorri de lado.\n\n— É curiosidade. De passagem, ele talvez tenha histórias; daqui, talvez saiba quais histórias são verdade.\n\nO salão continua ao redor dos três. Elsa espera a resposta perto do balcão; não houve pagamento, reserva nem escolha de serviço.\n\n1. Conversar com Elsa e contar que vive perto de Ars.\n2. Perguntar a Elsa sobre ela e seu trabalho na casa.\n3. Perguntar a Mara onde ficam as casas mais simples.\n4. Combinar uma hora de companhia com Elsa no salão.\n5. Agradecer e sair para explorar a cidade.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "tragedy": "Uma conversa sobre preços e apresentação no salão não envolve quem carrega a tragédia já registrada."
+  },
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 67,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 754,
+    "label": "K450 Primavera 10, 12:34"
+  },
+  "assigned": {
+    "events": [
+      "E000122",
+      "E000123"
+    ],
+    "knowledge": [
+      "K0407",
+      "K0408",
+      "K0409",
+      "K0410",
+      "K0411"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T02:54:11+00:00",
+  "seal": "27eb29d84b7f556244283fcf2182dd9a5462ae6c69fd1babdcaf7b3152d5a046"
+}

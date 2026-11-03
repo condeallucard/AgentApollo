@@ -1,0 +1,142 @@
+{
+  "turn": "T000076",
+  "session": "S0001",
+  "base_revision": 74,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 809
+  },
+  "player_input": "Sentar ao lado de Elsa, dizer que prefere esquecer compromissos; retirar roupa pesada para ficar à vontade; dizer que gosta de carinho físico e que a mulher também deve ficar satisfeita, intimidade não é só satisfação do homem.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Carinho físico consentido por Elsa e solicitado por Dante; sem avançar para outro ato. Preferências registradas.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Aceita a proximidade, fala de suas preferências, toca o antebraço e ombro e oferece abraço, aguardando resposta",
+      "uses_knowledge": [
+        "K0435",
+        "K0428"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "confortável com a proximidade",
+        "intentions": [
+          "Trocar carinho com Dante e ajustar o contato ao que ambos desejarem"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.physically_adult",
+      "value": true,
+      "reason": "Corpo adulto já estabelecido na aparência e idade de 18 anos da ficha, sem mudança de idade."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.current_clothing",
+      "value": "No quarto com Elsa: camisa clara e calça de estrada; colete escuro retirado por escolha declarada e deixado na cadeira."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.desire.physical_affection",
+      "value": "Gosta de carinho físico e conversa próxima; deseja que a mulher também fique satisfeita na intimidade, conforme declaração em T000076."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "profile.intimate",
+      "value": "Prefere proximidade sem pressa e poder dizer o que quer; começa com carinho no braço e ombro e pergunta antes de mudar o contato."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante senta ao lado de Elsa, diz preferir esquecer compromissos, tira o colete e fica de camisa e calça. Diz gostar de carinho físico e considerar a satisfação da mulher tão importante quanto a do homem. Elsa diz gostar de poder expressar vontades e ter tempo para gostar da companhia; decide tocar seu antebraço, aproximar o ombro e acariciar até o ombro, perguntando se está bom ou se ele prefere abraço.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "situation": "Dante sentado com Elsa, colete na cadeira. Ela acaricia seu braço e ombro e pergunta se está bom ou se prefere abraço."
+  },
+  "menu": {
+    "options": [
+      "Dizer que está bom e continuar perto dela.",
+      "Abraçar Elsa e pedir que fique assim um pouco.",
+      "Segurar a mão dela e perguntar como ela gosta de receber carinho.",
+      "Pedir carinho nos cabelos.",
+      "Dizer a Elsa, com suas palavras, o que gostaria agora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Quarto reservado da casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, tarde\n\nO colchão cede quando Dante se senta ao lado de Elsa. O ruído do salão chega abafado através da porta; aqui, a voz dela não precisa atravessar outras conversas.\n\n— Prefiro esquecer os compromissos.\n\nDante retira o colete escuro e o deixa na cadeira, ficando com a camisa clara e a calça de estrada. Elsa recolhe a almofada que estava entre os dois e a apoia junto à cabeceira.\n\n— Gosto de receber carinho físico — continua ele. — E, para mim, a mulher também tem que ficar satisfeita. Intimidade não é só sobre o homem ficar satisfeito.\n\nElsa o observa por um instante antes de responder.\n\n— Gosto de ouvir isso. E gosto quando o homem presta atenção depois de dizer.\n\nHá um sorriso discreto na frase. Ela aproxima a mão e pousa os dedos sobre o antebraço dele, por cima da manga clara.\n\n— Eu gosto de poder dizer o que quero sem estragar o momento. De não precisar fingir que estou confortável se não estiver. E de ter tempo para gostar da companhia.\n\nO polegar dela percorre devagar uma pequena dobra do tecido. Elsa se aproxima até os ombros dos dois se encostarem, mantendo o rosto voltado para Dante.\n\n— Por enquanto, quero ficar aqui com você. Sem falar de trabalho.\n\nA mão sobe do antebraço ao ombro dele e para ali. Elsa inclina um pouco a cabeça para encontrar seus olhos de perto.\n\n— Assim está bom? Ou prefere um abraço?\n\n1. Dizer que está bom e continuar perto dela.\n2. Abraçar Elsa e pedir que fique assim um pouco.\n3. Segurar a mão dela e perguntar como ela gosta de receber carinho.\n4. Pedir carinho nos cabelos.\n5. Dizer a Elsa, com suas palavras, o que gostaria agora.\n6. Outra ação (descreva)",
+  "content_participants": [
+    "pc_dante",
+    "npc_elsa_casa"
+  ],
+  "revision_after": 75,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 812,
+    "label": "K450 Primavera 10, 13:32"
+  },
+  "assigned": {
+    "events": [
+      "E000134"
+    ],
+    "knowledge": [
+      "K0437",
+      "K0438"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:53:48+00:00",
+  "seal": "a0de939eeeb4a55980ae9a04b3ce2159d1211ef710f536e0cdbf8ef3725597aa"
+}

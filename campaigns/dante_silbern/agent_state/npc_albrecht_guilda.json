@@ -10,18 +10,25 @@
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000063",
-    "decision": "Esclarece o conteúdo do convite, a localização e o contrato anterior, reconhece que não conhece a vida íntima ou família do barão e distingue costumes nobres do caso concreto",
+    "turn": "T000064",
+    "decision": "Aceita encaminhar a resposta e guardar convite e recado para transmitir a Gerard e Pernida quando vierem",
     "uses_knowledge": [
-      "K0109",
-      "K0122",
-      "K0394"
+      "K0394",
+      "K0396"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Dante escreve resposta ao Barão Walter pedindo objetivos, natureza dos serviços, local e ocasião antes de decidir sobre encontro; pede a Albrecht que encaminhe a resposta e guarde convite e recado para Gerard e Pernida, informando que aguarda outra carta antes de aceitar. Albrecht aceita encaminhar e transmitir o recado quando os dois vierem.",
+      "from_knowledge": [
+        "K0399"
+      ]
+    }
+  ],
   "wants_checked": 162009,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000063",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000064",
   "offers": [
     {
       "id": "compra_lote_aranha",

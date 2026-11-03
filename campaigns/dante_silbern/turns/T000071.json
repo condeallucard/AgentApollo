@@ -1,0 +1,120 @@
+{
+  "turn": "T000071",
+  "session": "S0001",
+  "base_revision": 69,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 764
+  },
+  "player_input": "Sou aventureiro Rank A, algo um pouco raro. Sou um Quincy, geralmente me reconhecem pela Aranha do labirinto. Ouviram falar de algo assim?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Reconhecimento pelo nome e rumores efetivamente conhecidos, sem atribuir às mulheres conhecimento do combate.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Associa Dante ao nome Quincy, relata apenas rumores conhecidos e pede relato da luta que ainda desconhece",
+      "uses_knowledge": [
+        "K0359",
+        "K0212",
+        "K0416"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "interessada no relato do labirinto",
+        "intentions": [
+          "Ouvir de Dante como o grupo abateu a aranha sem feridos"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Confirma os rumores da aranha e do bom trato com trabalhadores, permanece para ouvir o relato",
+      "uses_knowledge": [
+        "K0359",
+        "K0212",
+        "K0417"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante se identifica como aventureiro A e Quincy e pergunta se ouviram da aranha do labirinto. Elsa e Mara confirmam conhecer rumores R0002 e R0001: abate, carcaça aproveitável, nenhum ferido, promoção para A e reputação de serviços rápidos e respeito pelos carregadores e clientes. Elsa associa agora Dante ao nome Quincy, esclarece que desconhece a luta e pergunta como preservaram a carcaça e quem se aproximou da aranha. Mara permanece para ouvir.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Elsa e Mara reconheceram o nome Quincy nos rumores e sabem agora que Dante integra o grupo. Elsa perguntou como abateram a aranha e preservaram a carcaça; ainda desconhecem a luta."
+  },
+  "menu": {
+    "options": [
+      "Contar como Pernida controlou a aranha e Gerard a abateu.",
+      "Explicar seu papel no grupo e por que deixou os dois lutarem.",
+      "Perguntar o que mais ouviram sobre os Quincys.",
+      "Perguntar a Elsa o que ela faria diante de uma aranha daquele tamanho.",
+      "Mudar o assunto para a vida delas em Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nO nome faz Elsa interromper o movimento de ajeitar a manga sobre a mesa.\n\n— Sou aventureiro Rank A, algo um pouco raro. Sou um Quincy, geralmente me reconhecem pela Aranha do labirinto. Ouviram falar de algo assim?\n\n— Da aranha, sim — responde ela. — Que voltaram com a carcaça inteira o bastante para aproveitar e sem ninguém ferido. E que o mestre da guilda promoveu vocês para A.\n\nElsa olha outra vez para o rosto de Dante, agora ligando o homem diante dela ao nome que já conhecia.\n\n— Eu conhecia a notícia. Não sabia quem era você.\n\nMara encosta as costas na cadeira.\n\n— Ouvi isso também. E antes já ouvia que os Quincys cumpriam os serviços depressa e tratavam direito os carregadores e os clientes. É uma boa coisa para acompanhar uma notícia de monstro morto.\n\n— Você está fazendo uma avaliação para contratar escolta? — pergunta Elsa, virando-se para ela.\n\n— Estou dizendo o que ouvi. Ele perguntou.\n\nElsa sorri, mas logo volta a Dante.\n\n— A parte da luta não chegou até mim. Só o resultado: a aranha morta, vocês inteiros e a carcaça trazida para a guilda. Como fizeram isso sem estragar tudo? Quem precisava entrar perto dela?\n\nMara permanece à mesa, interessada na resposta. O barulho de copos continua no balcão; Elsa se inclina um pouco para a frente, os antebraços apoiados na madeira. Agora espera o relato de alguém que esteve lá.\n\n1. Contar como Pernida controlou a aranha e Gerard a abateu.\n2. Explicar seu papel no grupo e por que deixou os dois lutarem.\n3. Perguntar o que mais ouviram sobre os Quincys.\n4. Perguntar a Elsa o que ela faria diante de uma aranha daquele tamanho.\n5. Mudar o assunto para a vida delas em Ars.\n6. Outra ação (descreva)",
+  "revision_after": 70,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 769,
+    "label": "K450 Primavera 10, 12:49"
+  },
+  "assigned": {
+    "events": [
+      "E000126"
+    ],
+    "knowledge": [
+      "K0418",
+      "K0419",
+      "K0420"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:11:26+00:00",
+  "seal": "0d72f31fb8a3ff587fe149bda16f589a650ab99f417bc2c34abe0139e85a90c3"
+}

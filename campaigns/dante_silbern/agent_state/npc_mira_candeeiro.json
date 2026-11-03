@@ -22,5 +22,14 @@
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000059"
+  "last_appearance_turn": "T000059",
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+      "from_knowledge": [
+        "K0376"
+      ]
+    }
+  ]
 }

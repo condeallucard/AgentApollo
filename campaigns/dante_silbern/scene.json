@@ -1,31 +1,30 @@
 {
-  "location": "loc_guilda_ars",
-  "time_label": "manhã do dia 10",
+  "location": "loc_dormitorio_guilda_ars",
+  "time_label": "manhã do dia 11, 7h",
   "present": [
     "pc_dante",
-    "npc_albrecht_guilda",
     "npc_aden"
   ],
-  "situation": "Dante leu o convite de Walter; Albrecht explicou o que sabe sobre a baronia e desconhece detalhes íntimos ou matrimoniais. A resposta ainda não foi enviada.",
+  "situation": "Dante acorda no dormitório da guilda na manhã do dia 11, após descanso completo; nada novo contratado.",
   "recent": [
-    "Dante confirma a Lina que pertence aos Quincys e pergunta o que Mira ouviu. Mira relata os rumores R0002 e R0001: aranha do contrato A abatida, carcaça preservada, ninguém ferido, promoção por Albrecht, rapidez e respeito por carregadores e clientes; ela não conhece detalhes do combate. Lina comenta a notícia que circula e Mira oferece ouvir o relato ou mudar de assunto.",
-    "Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
-    "Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
-    "Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
-    "Dante lê integralmente a carta do Barão Walter: notícia do feito no labirinto, convite aos três para conversar sobre a região e possíveis serviços, resposta pela guilda; sem data, local, preço, título ou condições. Pergunta a Albrecht sobre o barão, suas terras e interesses íntimos ou matrimoniais. Albrecht informa que a baronia vassala da Coroa compreende aldeias e campos na estrada, onde grupo escoltou mantimentos pelo Vau e Brejo, e que há tributo na estrada; não sabe de filha, plano de casamento ou preferências íntimas do barão. Indica casamento e serviço como possíveis caminhos de ascensão, sem atribuí-los ao convite."
+    "Dante aceita o abraço e convida Elsa a vestir roupa mais leve se quiser. Ela aceita, retira vestido e sapatos, fica de combinação de linho até abaixo dos joelhos e volta à cama. Toma iniciativa de abraçar Dante, acariciar suas costas por cima da camisa, beijar sua face e acariciar nuca e cabelos junto à fita, sem desfazê-la. Permanece abraçada sem exigir conversa.",
+    "Dante retribui o beijo procurando a boca de Elsa. Ela acolhe e retribui, mantém mão na nuca e toca seu rosto; diz que gostou e inicia outro beijo. Acomoda almofada e se ajeita na cama, convidando Dante a continuar abraçado. Combinação de linho opaco descrita concretamente; não houve nudez nem outro ato.",
+    "Dante volta ao abraço de Elsa. Ela o acolhe e inicia outro beijo; diz gostar da companhia e desejar continuar o momento, convidando-o a expressar o que quer além de beijos e conversa. A fala de Dante sobre como continuar ainda não foi especificada pelo jogador, portanto não foi inventada.",
+    "Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro.",
+    "Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior."
   ],
-  "last_image": "Albrecht deixa a carta ao alcance de Dante. Não há compromisso firmado, e ele aguarda o que o aventureiro quer fazer com o convite.",
+  "last_image": "O convite de Walter continua sem aceitação; Dante pediu outra carta com os objetivos do barão. Os trajes para Gerard e Pernida foram deixados na guilda, e os dois têm suas buscas em andamento. Nada disso exige que ele decida antes de se levantar.",
   "pending_menu": {
     "options": [
-      "Pedir a Albrecht que encaminhe uma resposta aceitando conversar com o barão.",
-      "Pedir que solicite ao barão mais detalhes sobre o encontro e seus objetivos.",
-      "Esperar Gerard e Pernida retornarem antes de responder.",
-      "Perguntar mais a Albrecht sobre a escolta que os Quincys fizeram na baronia.",
-      "Guardar o convite e sair para procurar Gerard e Pernida."
+      "Procurar Gerard e Pernida na guilda para ouvir sobre suas buscas.",
+      "Perguntar no balcão se chegou resposta do barão.",
+      "Vestir o conjunto branco Quincy e descer ao salão.",
+      "Procurar Albrecht para tratar das pendências do grupo.",
+      "Consultar os contratos disponíveis para o dia."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000063"
+    "served_turn": "T000080"
   },
   "pending_question": null,
-  "updated_turn": "T000063"
+  "updated_turn": "T000082"
 }

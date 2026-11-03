@@ -1,0 +1,20 @@
+op set agent_state/npc_hans plan '{"goal":"G1","steps":[{"text":"Conferir preços dos mantimentos da lista antes de comprar","status":"pending"}],"current_step":0}' --reason "Normalização estrutural do plano já registrado, sem alterar intenção, para permitir tick do mundo."
+op set pc_dante location loc_dormitorio_guilda_ars
+op inc pc_dante money.copper -3 --reason "dormitório da guilda por uma noite, economy.items.dormitorio_guilda_noite.base"
+op set pc_dante profile.current_clothing "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda."
+event social "Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro." --actors pc_dante,npc_elsa_casa --location loc_quarto_casa_ars --importance 3
+npc npc_elsa_casa "Encerra o atendimento e retoma sua rotina na casa, sem compromisso futuro imposto a Dante" --uses K0444 --perceived @0 --agent-state '{"mood":"tranquila ao encerrar o encontro","intentions":["Retomar a rotina de trabalho na casa"],"trajectory":"Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."}'
+op set npc_elsa_casa location loc_ars
+event rest "Dante retorna à guilda, paga 3 cobres por uma noite no dormitório e dorme plenamente até 7h do dia 11; nenhum contrato novo aceito ou ação de treino executada no salto." --actors pc_dante --location loc_dormitorio_guilda_ars --importance 2
+event social "Aden permanece silencioso num canto do dormitório, olhos fechados, manga esquerda vazia e mão direita no joelho; oferece a Dante um calor breve de conforto nas mãos ao despertar." --actors pc_dante,npc_aden --location loc_dormitorio_guilda_ars --importance 2 --extra '{"blessing":{"size":"pequena","what":"calor breve de conforto nas mãos ao despertar"}}'
+set time.advance_minutes 1037
+set time.rest full_sleep
+set skip_requested "Pode me mostrar como seria e pulamos pro outro dia acordando na guilda."
+set scene.location loc_dormitorio_guilda_ars
+set scene.present pc_dante,npc_aden
+set scene.time_label "manhã do dia 11, 7h"
+set scene.situation "Dante acorda no dormitório da guilda na manhã do dia 11, após descanso completo; nada novo contratado."
+set resolution "Elipse autorizada pelo jogador, retorno e pernoite na guilda ao preço-base de 3 cobres, recuperação sem alteração pois recursos já estavam completos."
+menu "Procurar Gerard e Pernida na guilda para ouvir sobre suas buscas." "Perguntar no balcão se chegou resposta do barão." "Vestir o conjunto branco Quincy e descer ao salão." "Procurar Albrecht para tratar das pendências do grupo." "Consultar os contratos disponíveis para o dia."
+set narrative --from campaigns/dante_silbern/gm/turno80_narrativa.txt
+

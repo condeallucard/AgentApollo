@@ -14,25 +14,41 @@
       "status": "active"
     }
   ],
-  "plan": "Conferir preços dos mantimentos da lista antes de comprar",
+  "plan": {
+    "goal": "G1",
+    "steps": [
+      {
+        "text": "Conferir preços dos mantimentos da lista antes de comprar",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
   "intentions": [
-    "Manter a taverna funcionando e acolher o filho ao retornar"
+    "Consultar preços dos itens prioritários antes de comprar"
   ],
-  "mood": "aliviado e ocupado com o planejamento do inverno",
+  "mood": "ocupado com as prioridades do inverno",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000043",
-    "decision": "Faz com Marta a lista do que guardar para o inverno, sem gastar ainda; pode mostrar ao filho quando retornar",
+    "turn": "T000081",
+    "decision": "Separa na lista os preços a conferir e combina prioridades com Marta antes de comprar, deixando a lista anotada para mostrar a Dante no retorno",
     "uses_knowledge": [
-      "K0191",
-      "K0196"
+      "K0302"
     ]
   },
-  "reflections": [],
-  "trajectory": "Aceita a rotina profissional do filho e mantém a casa como lugar de retorno, sem cobrar sua renda",
-  "wants_checked": 162007,
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+      "from_knowledge": [
+        "K0450"
+      ]
+    }
+  ],
+  "trajectory": "Mantém o planejamento de inverno com Marta; a lista agora distingue prioridades sem presumir novas contribuições do filho.",
+  "wants_checked": 162010,
   "static_decisions": 0,
   "last_appearance_turn": "T000029"
 }

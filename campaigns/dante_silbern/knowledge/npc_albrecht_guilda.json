@@ -565,6 +565,26 @@
         "day": 162009,
         "turn": "T000063"
       }
+    },
+    {
+      "belief": "Dante escreve resposta ao Barão Walter pedindo objetivos, natureza dos serviços, local e ocasião antes de decidir sobre encontro; pede a Albrecht que encaminhe a resposta e guarde convite e recado para Gerard e Pernida, informando que aguarda outra carta antes de aceitar. Albrecht aceita encaminhar e transmitir o recado quando os dois vierem.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000114",
+      "confidence": "high",
+      "id": "K0399",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000064"
+      }
     }
   ]
 }

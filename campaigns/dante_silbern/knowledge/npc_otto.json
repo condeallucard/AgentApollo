@@ -109,6 +109,25 @@
         "day": 162008,
         "turn": "T000031"
       }
+    },
+    {
+      "belief": "Otto limpa e lubrifica os eixos da carroça junto à guilda para mantê-la pronta para outro frete; registra em seu caderno de manutenção a revisão concluída, que pode mostrar no próximo encontro.",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0436",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000075"
+      }
     }
   ]
 }

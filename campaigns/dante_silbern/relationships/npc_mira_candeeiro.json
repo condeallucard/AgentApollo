@@ -1,0 +1,22 @@
+{
+  "from": "npc_mira_candeeiro",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "session": "S0001",
+          "turn": "T000082",
+          "change": 0,
+          "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        }
+      ]
+    }
+  ]
+}

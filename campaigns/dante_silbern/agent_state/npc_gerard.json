@@ -37,7 +37,15 @@
       "K0385"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+      "from_knowledge": [
+        "K0390"
+      ]
+    }
+  ],
   "trajectory": "Usa a vida de aventureiro para lutar, ganhar e procurar gente que mereça apresentar ao rei",
   "wants_checked": 162009,
   "static_decisions": 2,

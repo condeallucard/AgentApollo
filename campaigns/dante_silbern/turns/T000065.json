@@ -1,0 +1,140 @@
+{
+  "turn": "T000065",
+  "session": "S0001",
+  "base_revision": 63,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 664
+  },
+  "player_input": "Conferir os trajes dos três, comprar trajes Quincy caso faltem, depois procurar um bordel em Ars.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Três roupas boas compradas; Dante encontra uma casa de prazer.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -2400,
+      "reason": "três conjuntos de roupa boa Quincy"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "trajes_quincy_tres",
+        "name": "Três conjuntos brancos de roupa boa no estilo Quincy, para Dante, Gerard e Pernida",
+        "qty": 3,
+        "weight_kg": 1,
+        "value_copper": 800
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_ars"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante verifica que não há uniformes Quincy completos registrados, compra três conjuntos brancos de roupa boa por 2400 cobres e guarda as peças para si, Gerard e Pernida.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_ars"
+    },
+    {
+      "type": "travel",
+      "summary": "Dante procura e encontra entrada de casa de prazer em Ars, sem entrar ou contratar serviço.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "location": "loc_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Dante está diante da entrada de uma casa de prazer em Ars, levando três conjuntos Quincy comprados; não entrou."
+  },
+  "menu": {
+    "options": [
+      "Entrar e conhecer a casa.",
+      "Observar a entrada por alguns instantes.",
+      "Perguntar sobre os serviços e preços antes de entrar.",
+      "Guardar a visita para depois e explorar a região.",
+      "Levar os trajes a Gerard e Pernida."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nDante examina a própria roupa: camisa clara, colete escuro, calça e botas de estrada. Gerard usa armadura com capa branca; Pernida tem capa e luvas longas. Nenhum dos três tem um uniforme Quincy completo registrado.\n\nNuma loja de roupas, Dante escolhe três conjuntos brancos de boa qualidade, inspirados nos trajes dos Quincy: um para si e dois para Gerard e Pernida. O tecido claro contrasta com as peças escuras; os conjuntos para os companheiros ficam separados para entrega a eles. O vendedor recebe o pagamento e embrulha as roupas.\n\n⚙️ Três conjuntos de roupa boa, 800 cobres cada: 2.400 cobres. Saldo de Dante: 10.893 cobres.\n\nCom as roupas guardadas, Dante segue pelas ruas em busca de uma casa de prazer. O comércio muda ao longo do caminho, e ele encontra uma entrada que recebe clientes durante o dia. A porta está diante dele; ainda não contratou companhia nem entrou.\n\n1. Entrar e conhecer a casa.\n2. Observar a entrada por alguns instantes.\n3. Perguntar sobre os serviços e preços antes de entrar.\n4. Guardar a visita para depois e explorar a região.\n5. Levar os trajes a Gerard e Pernida.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_albrecht_guilda (T000064): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 64,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 709,
+    "label": "K450 Primavera 10, 11:49"
+  },
+  "assigned": {
+    "events": [
+      "E000116",
+      "E000117"
+    ],
+    "knowledge": [
+      "K0401",
+      "K0402"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T02:15:09+00:00",
+  "seal": "92efd0b9ee3a1597a41bca7fbfc2f1880db0596585d8af439f9ffc0a16a013fb"
+}

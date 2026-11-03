@@ -1,0 +1,121 @@
+{
+  "turn": "T000079",
+  "session": "S0001",
+  "base_revision": 77,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 817
+  },
+  "player_input": "Aproximar-se e voltar ao abraço de Elsa. Dizer a Elsa como gostaria de continuar, sem especificar a fala. OOC pede avanço da intimidade e menos turnos de cautela repetitiva.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Abraço e beijo recíprocos resolvidos; fala não especificada de Dante permanece aberta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Acolhe o abraço, inicia beijo e expressa vontade de continuar a intimidade, aguardando a expressão da vontade de Dante",
+      "uses_knowledge": [
+        "K0442",
+        "K0440"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "afetuosa e interessada em continuar",
+        "intentions": [
+          "Ouvir o que Dante deseja e continuar a intimidade de comum acordo"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante volta ao abraço de Elsa. Ela o acolhe e inicia outro beijo; diz gostar da companhia e desejar continuar o momento, convidando-o a expressar o que quer além de beijos e conversa. A fala de Dante sobre como continuar ainda não foi especificada pelo jogador, portanto não foi inventada.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Dante voltou ao abraço; Elsa o beijou e expressou vontade de continuar. Jogador ainda precisa especificar a fala sobre como Dante deseja continuar."
+  },
+  "menu": {
+    "options": [
+      "Dizer que deseja aprofundar a intimidade, com a continuação narrada de forma não gráfica.",
+      "Dizer que quer continuar os beijos e o carinho por enquanto.",
+      "Perguntar a Elsa o que ela deseja para os dois.",
+      "Dizer com suas próprias palavras como deseja continuar.",
+      "Ficar abraçado a ela em silêncio."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Quarto reservado da casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, tarde\n\nDante se aproxima e volta ao abraço de Elsa. Ela o recebe, passa os braços ao redor dele e o beija outra vez, por iniciativa própria. Quando afasta o rosto, continua abraçada a ele.\n\n— Estou gostando de ficar com você — diz Elsa. — Se quer mais do que beijos e conversa, pode dizer. Eu também quero que este momento continue.\n\nEla mantém o olhar no dele, esperando suas palavras.\n\n1. Dizer que deseja aprofundar a intimidade, com a continuação narrada de forma não gráfica.\n2. Dizer que quer continuar os beijos e o carinho por enquanto.\n3. Perguntar a Elsa o que ela deseja para os dois.\n4. Dizer com suas próprias palavras como deseja continuar.\n5. Ficar abraçado a ela em silêncio.\n6. Outra ação (descreva)",
+  "content_participants": [
+    "pc_dante",
+    "npc_elsa_casa"
+  ],
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser derrotado.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 78,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 819,
+    "label": "K450 Primavera 10, 13:39"
+  },
+  "assigned": {
+    "events": [
+      "E000137"
+    ],
+    "knowledge": [
+      "K0443",
+      "K0444"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T04:15:17+00:00",
+  "seal": "a460b3513ae27823c45e05400afa06502fc51cf9e862f01d72f938afea2e7aa5"
+}

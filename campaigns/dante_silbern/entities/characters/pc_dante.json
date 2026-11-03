@@ -12,7 +12,7 @@
       "season": "primavera",
       "day": 1
     },
-    "physically_adult": null,
+    "physically_adult": true,
     "origin": "reincarnated",
     "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros normalmente, mesmo com o Vislumbre aberto; íris partidas e anel vermelho manifestam-se ao liberar o Todo-Poderoso, não permanentemente; traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Camisa de linho clara de mangas arregaçadas, colete escuro, calça e botas de estrada de filho de taverneiro. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
     "personality": "Calmo, majestoso, paciente; generoso por princípio (governa dando, não tomando); frases de duplo sentido; não se apressa; protege o que é dele; livre para divergir do Yhwach do cânone em qualquer escolha",
@@ -37,8 +37,12 @@
       "attracted_to": [
         "f"
       ],
-      "taste": "Dante sente preferência por mulheres adultas com seios extremamente grandes; associa essa preferência, como crença pessoal oriunda de uma referência cultural japonesa, à ideia de fertilidade e carinho, sem tratar aparência como prova do caráter ou fertilidade de alguém."
-    }
+      "taste": "Dante sente preferência por mulheres adultas com seios extremamente grandes; associa essa preferência, como crença pessoal oriunda de uma referência cultural japonesa, à ideia de fertilidade e carinho, sem tratar aparência como prova do caráter ou fertilidade de alguém.",
+      "affection": "Dante gosta de mulheres carinhosas; aprecia carinho nas relações e na companhia, conforme declaração do jogador em T000074. Preferência de temperamento independente do gosto corporal.",
+      "physical_affection": "Gosta de carinho físico e conversa próxima; deseja que a mulher também fique satisfeita na intimidade, conforme declaração em T000076."
+    },
+    "leisure": "Gosta muito da vida noturna e de pessoas carinhosas; está conhecendo Ars.",
+    "current_clothing": "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda."
   },
   "stats": {
     "attributes": {
@@ -583,14 +587,21 @@
           "saque_coletivo"
         ],
         "source": "T000037; retcon T000038"
+      },
+      {
+        "id": "trajes_quincy_tres",
+        "name": "Três conjuntos brancos de roupa boa no estilo Quincy, para Dante, Gerard e Pernida",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 800
       }
     ],
     "equipped": {}
   },
   "money": {
-    "copper": 13293
+    "copper": 10490
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_dormitorio_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -53,3 +53,6 @@ Rodar `python3 -m engine recap dante_silbern` e `validate`; ler `campaigns/dante
 - `quests/quest_aranha_labirinto.json`, `world/locations/loc_labirinto_oeste.json`: contrato e lugar atuais.
 - `memory/persistent.json`, `threads.json`: promessas e questões persistentes; mistérios exigem verdade e quadro no fio.
 - `gm/README.md` e `gm/save_and_resume.md` na raiz do projeto: protocolos e mapa do save. `dev/achados.md`: problemas com etiqueta e recomendação; acrescentar ao fim.
+
+## Fechamento T000082
+Sessão S0001 encerrada por pedido expresso de salvar, fechar, commit e push. Cena atual substitui os apontamentos antigos acima: dia11,7h, dormitório da guilda, menu T000080. Leia memory/sessions/S0001.md, RETOMAR.md e recap. Saldo10490, recursos cheios. Pendências: recompensa E000080; carta de Walter; trajes para súditos; buscas de Gerard/Pernida; Silas; iniciativas vencidas de Albrecht/Elsa/Mara. Não reabrir cena do bordel nem inventar acontecimentos da elipse.

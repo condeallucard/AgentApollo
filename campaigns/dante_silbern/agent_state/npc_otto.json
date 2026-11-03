@@ -3,21 +3,30 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Manter a carroça pronta para outro frete"
+    "Manter a carroça pronta e procurar outro frete"
   ],
-  "mood": "ocupado com os arreios",
+  "mood": "satisfeito com a manutenção",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000031",
-    "decision": "Inspeciona os arreios por rotina e mantém a carroça pronta; o plano segue sem notícia dirigida aos Quincy",
+    "turn": "T000075",
+    "decision": "Conclui limpeza e lubrificação de rotina dos eixos e anota a manutenção no caderno, disponível para mostrar quando encontrar os Quincy",
     "uses_knowledge": [
-      "K0134"
+      "K0231"
     ]
   },
-  "reflections": [],
-  "wants_checked": 162008,
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Otto limpa e lubrifica os eixos da carroça junto à guilda para mantê-la pronta para outro frete; registra em seu caderno de manutenção a revisão concluída, que pode mostrar no próximo encontro.",
+      "from_knowledge": [
+        "K0436"
+      ]
+    }
+  ],
+  "wants_checked": 162009,
   "static_decisions": 0,
-  "last_appearance_turn": "T000022"
+  "last_appearance_turn": "T000022",
+  "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem."
 }

@@ -1,0 +1,2 @@
+event social "Aden oferece a Dante um breve calor de conforto ao tocar seu ombro, percebido apenas por Dante." --actors npc_aden,pc_dante --location loc_ars --importance 2 --extra '{"blessing":{"size":"pequena","what":"calor breve de conforto no ombro"}}'
+set narrative --from campaigns/dante_silbern/gm/turno68_narrativa.txt

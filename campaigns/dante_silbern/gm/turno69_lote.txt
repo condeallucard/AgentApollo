@@ -1,0 +1,10 @@
+op set npc_elsa_casa profile.build "Mulher adulta com cintura mais estreita que os quadris, coxas arredondadas e busto volumoso visível sob o vestido verde."
+event social "Dante diz que mora perto de Ars e pergunta se sentar e conversar seria pago. Elsa explica que uma hora reservada com ela no salão custa 40 cobres, bebida à parte, enquanto as perguntas no balcão não custam nada; oferece mesa junto à janela se ele aceitar. Mara confirma. Dante ainda não concordou, pagou ou pediu bebida." --actors pc_dante,npc_elsa_casa,npc_mara_casa --location loc_ars --importance 3
+npc npc_elsa_casa "Responde à pergunta, oferece uma hora de companhia por 40 cobres e aguarda a decisão de Dante sem cobrar" --uses K0409 --perceived @0 --agent-state '{"mood":"curiosa sobre Dante","intentions":["Conversar com Dante e oferecer companhia no salão se ele aceitar o preço"]}'
+npc npc_mara_casa "Confirma o que está incluído e esclarece que não há cobrança escondida pela bebida" --uses K0408 --perceived @0 --agent-state '{"mood":"atenta às contas","intentions":["Manter os preços claros para os clientes"]}'
+set time.advance_minutes 5
+set scene.situation "Elsa oferece a Dante uma hora de companhia por 40 cobres; conversa no balcão é gratuita. Aguarda decisão, sem pagamento ou bebida."
+set resolution "Esclarecido o preço da companhia; Dante não aceitou nem pagou."
+set theme_skip.slavery "A pessoa do fato F0018 não está nesta casa nem há vínculo conhecido com a conversa no balcão."
+menu "Aceitar a companhia de Elsa por uma hora e sentar com ela." "Continuar conversando com Elsa no balcão antes de decidir." "Perguntar a Elsa sobre a casa e o que ela gosta de conversar com os clientes." "Perguntar a Mara sobre casas mais acessíveis em Ars." "Agradecer às duas e sair para explorar a cidade."
+set narrative --from campaigns/dante_silbern/gm/turno69_narrativa.txt

@@ -159,6 +159,25 @@
         "day": 162009,
         "turn": "T000059"
       }
+    },
+    {
+      "belief": "Lina encerra o movimento da noite anterior no Candeeiro, recolhe a louça e fecha o registro das contas da casa; o livro permanece no balcão para a rotina seguinte, sem mudança de dinheiro de Dante.",
+      "about": [
+        "npc_lina_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000142",
+      "confidence": "high",
+      "id": "K0452",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000081"
+      }
     }
   ]
 }

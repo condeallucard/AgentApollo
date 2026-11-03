@@ -1,0 +1,11 @@
+op inc pc_dante money.copper -400 --reason "companhia no salão e adiantamento reembolsável para quarto"
+op inc npc_mara_casa money.copper 400 --reason "recebimento de Dante, incluindo 100 cobres reservados reembolsáveis"
+op set agent_state/npc_mara_casa reserva_dante '{"total_copper":400,"companhia_copper":300,"adiantamento_quarto_copper":100,"adiantamento_status":"reservado_reembolsavel_se_nao_usado","bebidas":"a_parte","servicos_adicionais":"acordo_separado","quarto_contratado":false}'
+event trade "Dante propõe pagar 400 cobres incluindo 100 reservados ao quarto, bebidas à parte, para conversar com Elsa e quem quiser se juntar, inclusive Mara. Elsa aceita conversar; Mara aceita e explica que os 100 são reembolsados se não usar o quarto, os outros 300 são pela companhia no salão e ninguém é obrigado a se juntar; serviços adicionais exigem acordo separado. Dante entrega 400; Elsa senta com ele e Mara se junta por um momento, Elsa pede que conte sua história. Nenhum quarto, bebida ou serviço íntimo contratado." --actors pc_dante,npc_elsa_casa,npc_mara_casa --location loc_ars --importance 4
+npc npc_elsa_casa "Aceita a companhia no salão e senta com Dante; convida-o a contar sua história, deixando eventual quarto para decisão posterior" --uses K0413 --perceived @0 --checked
+npc npc_mara_casa "Aceita a proposta, recebe 400, reserva 100 reembolsáveis para eventual quarto, esclarece condições e se junta brevemente por vontade própria" --uses K0414 --perceived @0 --checked
+set time.advance_minutes 5
+set scene.situation "Dante está sentado com Elsa e Mara no salão. Pagou 300 pela companhia e deixou 100 de adiantamento reembolsável para eventual quarto; Elsa pede uma história."
+set resolution "Proposta aceita e pagamento feito, com cem reservados reembolsáveis; conversa começa sem pedido de bebida nem contratação de quarto."
+menu "Contar a Elsa e Mara sobre a luta contra a aranha do labirinto." "Contar como conheceu Gerard e Pernida." "Falar sobre a taverna da família e a vida perto de Ars." "Perguntar a Elsa e Mara que tipo de história elas querem ouvir." "Conversar sobre outro assunto antes de contar uma história."
+set narrative --from campaigns/dante_silbern/gm/turno70_narrativa.txt

@@ -1,0 +1,94 @@
+{
+  "turn": "T000067",
+  "session": "S0001",
+  "base_revision": 65,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 739
+  },
+  "player_input": "Questiona a classe e os preços da casa e entra para conhecer o salão.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Dante entra e observa o salão, sem contratar ou pagar.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Dante entra na casa de prazer de Ars e encontra salão cuidado, mesas afastadas e funcionária adulta atrás do balcão; não há cobrança de entrada nem contratação. A placa não esclarece quais serviços estão incluídos nos valores.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Dante está dentro do salão da casa de prazer, diante do balcão; não contratou companhia, e os detalhes dos preços ainda não foram esclarecidos."
+  },
+  "menu": {
+    "options": [
+      "Perguntar à mulher o que os preços incluem.",
+      "Perguntar quem está disponível para conversar.",
+      "Procurar uma mesa e observar o salão.",
+      "Perguntar se há outras casas na cidade com preços diferentes.",
+      "Sair e continuar explorando Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nA porta abre para um salão cuidado. O piso de madeira foi limpo recentemente; cortinas pesadas filtram a luz que vem da rua, e o perfume de óleo cobre o cheiro de vinho. Mesas pequenas ficam afastadas umas das outras, com cadeiras estofadas. O lugar procura oferecer privacidade e conforto, embora isso, por si só, não explique o preço.\n\nDuas pessoas adultas conversam junto a uma mesa, enquanto uma terceira recolhe copos. Uma mulher adulta de cabelos castanhos presos trabalha atrás do balcão; veste um traje escuro de bom tecido e observa a entrada. Seus ombros são largos, a postura ereta, e ela pousa o pano que tem na mão quando vê Dante.\n\nA placa anunciava quarenta cobres pela companhia no salão e cem por uma hora no quarto, mas não esclarecia que serviços cada valor inclui. Dante está dentro, diante do balcão. Ninguém lhe cobrou entrada ou foi escolhido para acompanhá-lo.\n\n1. Perguntar à mulher o que os preços incluem.\n2. Perguntar quem está disponível para conversar.\n3. Procurar uma mesa e observar o salão.\n4. Perguntar se há outras casas na cidade com preços diferentes.\n5. Sair e continuar explorando Ars.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 30 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser derrotado.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 66,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 744,
+    "label": "K450 Primavera 10, 12:24"
+  },
+  "assigned": {
+    "events": [
+      "E000121"
+    ],
+    "knowledge": [
+      "K0406"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T02:40:32+00:00",
+  "seal": "cbc52ea2d91f032f89bd33efd82382a22dbee2b880cfbe3020c9e94d725bf042"
+}

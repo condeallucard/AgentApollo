@@ -75,7 +75,13 @@
         "E000023"
       ],
       "created_turn": "T000014",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000064",
+          "note": "Esclarecimento do jogador em T000064: Gerard e Pernida são súditos de Dante, o Rei Quincy; dividir os ganhos foi sua bondade, não dívida ou obrigação inerente à condição deles. Preserva-se o histórico da promessa feita."
+        }
+      ]
     }
   ]
 }

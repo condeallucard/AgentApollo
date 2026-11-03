@@ -1,0 +1,152 @@
+{
+  "turn": "T000066",
+  "session": "S0001",
+  "base_revision": 64,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 709
+  },
+  "player_input": "Deixar os trajes de Gerard e Pernida na guilda; depois observar a casa de prazer e conhecer serviços e preços antes de entrar.",
+  "intent": {
+    "type": "explore.travel",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Dois trajes deixados na guilda; Dante conserva o seu e conhece as informações afixadas na casa. Pernida avança sua busca fora de cena.",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Prossegue com a busca dos artesãos e observa o trabalho em oficinas de Ars, sem declarar candidato",
+      "uses_knowledge": [
+        "K0391"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=trajes_quincy_tres].qty",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/locations/loc_guilda_ars.json",
+      "path": "changes",
+      "value": "T000066: dois conjuntos brancos Quincy deixados por Dante para Gerard e Pernida, um para cada, junto do convite e recado."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Casa de prazer em Ars anuncia companhia adulta no salão por 40 cobres e quarto privado por uma hora por 100 cobres; bebidas à parte e serviços íntimos negociados com a pessoa escolhida.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "economia"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante deixa na guilda dois conjuntos Quincy identificados para Gerard e Pernida; mantém o seu.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Pernida continua procurando os artesãos das placas e observa o trabalho nas oficinas de Ars, sem ainda identificar candidato.",
+      "witnesses": [],
+      "actors": [
+        "npc_pernida"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante observa a entrada da casa de prazer e lê na placa os preços e condições anunciados, sem entrar ou contratar serviço.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Dante observa a entrada da casa de prazer de Ars e leu os preços anunciados; dois trajes aguardam Gerard e Pernida na guilda."
+  },
+  "menu": {
+    "options": [
+      "Entrar e conhecer o salão.",
+      "Pedir mais detalhes sobre as condições da casa.",
+      "Observar mais um pouco quem entra e sai.",
+      "Procurar Gerard e Pernida.",
+      "Seguir explorando outra parte de Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars · 🕰️ Dia 10 da primavera de K450, meio-dia\n\nNa guilda, Dante separa dois dos embrulhos brancos e os deixa identificados para Gerard e Pernida, junto do convite e do recado que Albrecht já guarda. O terceiro conjunto fica com ele. Não é preciso interromper as buscas dos dois para entregar os presentes.\n\nDe volta à casa de prazer, Dante fica do lado de fora por alguns instantes. A porta abre para um freguês sair, e o cheiro de óleo perfumado escapa para a rua antes de ela fechar. Uma placa junto à entrada anuncia companhia adulta e quartos privados. Os valores escritos são 40 cobres pela companhia no salão e 100 cobres por uma hora em quarto privado; bebidas são cobradas à parte. Os termos de qualquer serviço íntimo são combinados com a pessoa escolhida.\n\nDante continua diante da entrada. Ninguém foi escolhido, e nenhuma moeda mudou de mãos na casa.\n\n1. Entrar e conhecer o salão.\n2. Pedir mais detalhes sobre as condições da casa.\n3. Observar mais um pouco quem entra e sai.\n4. Procurar Gerard e Pernida.\n5. Seguir explorando outra parte de Ars.\n6. Outra ação (descreva)",
+  "revision_after": 65,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 739,
+    "label": "K450 Primavera 10, 12:19"
+  },
+  "assigned": {
+    "events": [
+      "E000118",
+      "E000119",
+      "E000120"
+    ],
+    "knowledge": [
+      "K0403",
+      "K0404",
+      "K0405"
+    ],
+    "facts": [
+      "F0020"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T02:22:41+00:00",
+  "seal": "d08e854e56d36e9472a95029a096c78e76645630b04d44c33bae65dc060393bc"
+}

@@ -1,0 +1,663 @@
+{
+  "turn": "T000082",
+  "session": "S0001",
+  "base_revision": 80,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 416
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Encerramento: revisão dos vínculos mantidos no nível estabelecido e reflexões baseadas apenas no conhecimento de cada NPC. Sem avanço de tempo, fama ou cena.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "append",
+      "file": "agent_state/npc_pernida.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Pernida continua procurando os artesãos das placas e observa o trabalho nas oficinas de Ars, sem ainda identificar candidato.",
+        "from_knowledge": [
+          "K0404"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_gerard",
+      "op": "append",
+      "file": "agent_state/npc_gerard.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+        "from_knowledge": [
+          "K0390"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_helga_guilda.json",
+      "value": {
+        "from": "npc_helga_guilda",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_helga_guilda.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_helga_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_helga_guilda",
+      "op": "append",
+      "file": "agent_state/npc_helga_guilda.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Na guilda, Helga fecha o registro da compra do lote dos Quincy, anotando o pagamento e a entrega dos materiais; o registro fica disponível na filial para conferência posterior.",
+        "from_knowledge": [
+          "K0360"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hans.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_hans",
+      "op": "append",
+      "file": "agent_state/npc_hans.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+        "from_knowledge": [
+          "K0450"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "append",
+      "file": "agent_state/npc_marta.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+        "from_knowledge": [
+          "K0451"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "value": {
+        "from": "npc_albrecht_guilda",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "append",
+      "file": "agent_state/npc_albrecht_guilda.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Dante escreve resposta ao Barão Walter pedindo objetivos, natureza dos serviços, local e ocasião antes de decidir sobre encontro; pede a Albrecht que encaminhe a resposta e guarde convite e recado para Gerard e Pernida, informando que aguarda outra carta antes de aceitar. Albrecht aceita encaminhar e transmitir o recado quando os dois vierem.",
+        "from_knowledge": [
+          "K0399"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_elsa_casa.json",
+      "value": {
+        "from": "npc_elsa_casa",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_elsa_casa.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_elsa_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_elsa_casa",
+      "op": "append",
+      "file": "agent_state/npc_elsa_casa.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro.",
+        "from_knowledge": [
+          "K0446"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lina_candeeiro.json",
+      "value": {
+        "from": "npc_lina_candeeiro",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lina_candeeiro.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lina_candeeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_lina_candeeiro",
+      "op": "set",
+      "file": "agent_state/npc_lina_candeeiro.json",
+      "path": "reflections",
+      "value": []
+    },
+    {
+      "by": "npc:npc_lina_candeeiro",
+      "op": "append",
+      "file": "agent_state/npc_lina_candeeiro.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Lina encerra o movimento da noite anterior no Candeeiro, recolhe a louça e fecha o registro das contas da casa; o livro permanece no balcão para a rotina seguinte, sem mudança de dinheiro de Dante.",
+        "from_knowledge": [
+          "K0452"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "agent_state/npc_aden.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Aden permanece silencioso num canto do dormitório, olhos fechados, manga esquerda vazia e mão direita no joelho; oferece a Dante um calor breve de conforto nas mãos ao despertar.",
+        "from_knowledge": [
+          "K0449"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_mara_casa.json",
+      "value": {
+        "from": "npc_mara_casa",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mara_casa.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mara_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_mara_casa",
+      "op": "append",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Elsa comunica a Mara que vão usar o quarto; Mara entrega a chave e aplica os 100 cobres já reservados a uma hora de quarto com companhia, sem nova cobrança.",
+        "from_knowledge": [
+          "K0433"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_otto.json",
+      "value": {
+        "from": "npc_otto",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_otto",
+      "op": "append",
+      "file": "agent_state/npc_otto.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Otto limpa e lubrifica os eixos da carroça junto à guilda para mantê-la pronta para outro frete; registra em seu caderno de manutenção a revisão concluída, que pode mostrar no próximo encontro.",
+        "from_knowledge": [
+          "K0436"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_mira_candeeiro.json",
+      "value": {
+        "from": "npc_mira_candeeiro",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mira_candeeiro.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mira_candeeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_mira_candeeiro",
+      "op": "set",
+      "file": "agent_state/npc_mira_candeeiro.json",
+      "path": "reflections",
+      "value": []
+    },
+    {
+      "by": "npc:npc_mira_candeeiro",
+      "op": "append",
+      "file": "agent_state/npc_mira_candeeiro.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+        "from_knowledge": [
+          "K0376"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_silas_tecidos.json",
+      "value": {
+        "from": "npc_silas_tecidos",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_silas_tecidos.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_silas_tecidos.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_silas_tecidos",
+      "op": "set",
+      "file": "agent_state/npc_silas_tecidos.json",
+      "path": "reflections",
+      "value": []
+    },
+    {
+      "by": "npc:npc_silas_tecidos",
+      "op": "append",
+      "file": "agent_state/npc_silas_tecidos.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+        "from_knowledge": [
+          "K0380"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_barao_walter.json",
+      "value": {
+        "from": "npc_barao_walter",
+        "edges": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_barao_walter.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_barao_walter.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0001",
+        "turn": "T000082",
+        "change": 0,
+        "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+      }
+    },
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "set",
+      "file": "agent_state/npc_barao_walter.json",
+      "path": "reflections",
+      "value": []
+    },
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "append",
+      "file": "agent_state/npc_barao_walter.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0001",
+        "text": "Guarda como lembrança da sessão: O Barão Walter, senhor de terras na estrada de Ars, recebe notícia do feito público dos Quincys e decide convidá-los por intermédio da guilda para conversar sobre a região e serviços possíveis. Nenhum título, terra, recompensa ou contrato é oferecido.",
+        "from_knowledge": [
+          "K0392"
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 81,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 416,
+    "label": "K450 Primavera 11, 06:56"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T14:53:19+00:00",
+  "seal": "7a21ec302c202eedd1630ad8abb7809595432efd2eb5c6b60b71d0b6b07461e7"
+}

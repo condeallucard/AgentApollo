@@ -1,0 +1,6 @@
+event discovery "Dante entra na casa de prazer de Ars e encontra salão cuidado, mesas afastadas e funcionária adulta atrás do balcão; não há cobrança de entrada nem contratação. A placa não esclarece quais serviços estão incluídos nos valores." --actors pc_dante --location loc_ars --importance 3
+set time.advance_minutes 5
+set scene.situation "Dante está dentro do salão da casa de prazer, diante do balcão; não contratou companhia, e os detalhes dos preços ainda não foram esclarecidos."
+set resolution "Dante entra e observa o salão, sem contratar ou pagar."
+menu "Perguntar à mulher o que os preços incluem." "Perguntar quem está disponível para conversar." "Procurar uma mesa e observar o salão." "Perguntar se há outras casas na cidade com preços diferentes." "Sair e continuar explorando Ars."
+set narrative --from campaigns/dante_silbern/gm/turno67_narrativa.txt

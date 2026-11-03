@@ -1,0 +1,13 @@
+event social "Dante escreve resposta ao Barão Walter pedindo objetivos, natureza dos serviços, local e ocasião antes de decidir sobre encontro; pede a Albrecht que encaminhe a resposta e guarde convite e recado para Gerard e Pernida, informando que aguarda outra carta antes de aceitar. Albrecht aceita encaminhar e transmitir o recado quando os dois vierem." --actors pc_dante,npc_albrecht_guilda --location loc_guilda_ars --importance 4
+npc npc_albrecht_guilda "Aceita encaminhar a resposta e guardar convite e recado para transmitir a Gerard e Pernida quando vierem" --uses K0394,K0396 --motive i1
+op set pc_dante location loc_ruas_guilda_ars
+event travel "Dante sai da guilda e caminha pelas ruas próximas para conhecer a cidade." --actors pc_dante --location loc_ruas_guilda_ars --importance 2
+set memory.amend '{"id":"M0004","note":"Esclarecimento do jogador em T000064: Gerard e Pernida são súditos de Dante, o Rei Quincy; dividir os ganhos foi sua bondade, não dívida ou obrigação inerente à condição deles. Preserva-se o histórico da promessa feita."}' --append
+set time.advance_minutes 20
+set scene.location loc_ruas_guilda_ars
+set scene.present pc_dante,npc_aden
+set scene.situation "Dante passeia pelas ruas próximas à guilda; Albrecht ficou de encaminhar resposta ao barão e guardar convite e recado para Gerard e Pernida."
+set resolution "Resposta redigida e entregue para encaminhamento; convite e recado deixados na guilda; Dante passeia nas ruas. Nenhuma resposta do barão ainda."
+menu "Caminhar pelo bulevar e observar o comércio." "Procurar uma praça ou outro lugar movimentado." "Entrar em uma das lojas próximas para conhecer seus produtos." "Retornar à guilda para aguardar notícias." "Procurar Gerard ou Pernida pela cidade."
+set narrative --from campaigns/dante_silbern/gm/turno64_narrativa.txt
+

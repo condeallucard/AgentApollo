@@ -1,0 +1,39 @@
+{
+  "npc": "npc_mara_casa",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Manter o atendimento e o registro do quarto de Dante"
+  ],
+  "mood": "ocupada com o salão",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000075",
+    "decision": "Entrega chave para uma hora e usa os cem reservados, sem cobrança adicional",
+    "uses_knowledge": [
+      "K0417"
+    ]
+  },
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Elsa comunica a Mara que vão usar o quarto; Mara entrega a chave e aplica os 100 cobres já reservados a uma hora de quarto com companhia, sem nova cobrança.",
+      "from_knowledge": [
+        "K0433"
+      ]
+    }
+  ],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000075",
+  "reserva_dante": {
+    "total_copper": 400,
+    "companhia_copper": 300,
+    "adiantamento_quarto_copper": 100,
+    "adiantamento_status": "usado_no_quarto",
+    "bebidas": "a_parte",
+    "servicos_adicionais": "acordo_separado",
+    "quarto_contratado": true,
+    "duracao_minutos": 60
+  },
+  "wants_checked": 162009
+}

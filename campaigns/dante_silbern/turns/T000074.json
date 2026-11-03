@@ -1,0 +1,132 @@
+{
+  "turn": "T000074",
+  "session": "S0001",
+  "base_revision": 72,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 794
+  },
+  "player_input": "Estou conhecendo Ars, minha família tem uma taverna. Basicamente, estou na luta para chegar no meu objetivo, aventureiro de Rank alto tem um objetivo para chegar de glória. Mas gosto muito da vida noturna e de pessoas carinhosas. Ao mestre: registrar que Dante gosta de mulheres carinhosas.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Preferências de Dante registradas na ficha; Elsa conhece apenas o que ele declarou na conversa.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Relaciona a taverna ao ofício, fala de suas preferências de conversa, convida Dante a falar dos gostos e oferece possibilidades de carinho sem iniciar toque",
+      "uses_knowledge": [
+        "K0426"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "interessada e receptiva",
+        "intentions": [
+          "Ouvir sobre a vida de Dante e entender o carinho que ele aprecia"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.desire.affection",
+      "value": "Dante gosta de mulheres carinhosas; aprecia carinho nas relações e na companhia, conforme declaração do jogador em T000074. Preferência de temperamento independente do gosto corporal."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.leisure",
+      "value": "Gosta muito da vida noturna e de pessoas carinhosas; está conhecendo Ars."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante conta a Elsa que está conhecendo Ars, que sua família tem uma taverna, que busca seu objetivo e glória como aventureiro de rank alto e gosta muito de vida noturna e pessoas carinhosas. Elsa conversa sobre os dois lados do balcão e sobre gostar de conversas sem pressa, pede uma história da taverna ou algo que o faça rir e o convida a dizer que carinho aprecia, citando mãos dadas ou escuta. Sua mão fica aberta na mesa sem tocar Dante.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Elsa sabe da taverna da família e do gosto de Dante pela vida noturna e pessoas carinhosas. Convida-o a contar uma história ou dizer que carinho aprecia; não iniciou toque."
+  },
+  "menu": {
+    "options": [
+      "Dizer a Elsa que gostaria de conversar de mãos dadas.",
+      "Contar uma história da taverna da família.",
+      "Explicar que tipo de carinho aprecia.",
+      "Perguntar o que faz Elsa rir e como gosta de passar o tempo.",
+      "Falar sobre o objetivo que deseja alcançar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars · 🕰️ Dia 10 da primavera de K450, tarde\n\nElsa afasta a cortina que insiste em encostar em seu ombro e a prende atrás do braço da cadeira. A luz deixa de oscilar sobre a mesa.\n\n— Estou conhecendo Ars. Minha família tem uma taverna — conta Dante.\n\n— Então você conhece os dois lados do balcão. — Elsa sorri. — Gente chegando com fome, contando vantagem, querendo ficar depois da hora... Aqui muda o motivo da visita, mas muita conversa começa do mesmo jeito.\n\nEla deixa espaço para ele continuar.\n\n— Basicamente, estou na luta para chegar ao meu objetivo. Aventureiro de rank alto tem um objetivo, uma glória a alcançar. Mas gosto muito da vida noturna e de pessoas carinhosas.\n\nO sorriso de Elsa se demora. Ela abaixa a mão com que brincava na costura da manga e presta atenção ao rosto dele.\n\n— Isso ajuda mais a conhecer você do que a placa A. Agora sei por que quis uma mesa e companhia.\n\nEla olha para o balcão. Mara está ocupada com os copos; Elsa volta a falar sem chamá-la.\n\n— Eu gosto de uma conversa que pode ir devagar. Tem homem que passa o tempo inteiro tentando parecer impressionante. No fim eu sei quanto ele ganhou, quem ele venceu e nem sei se ele se divertiu estando comigo.\n\nElsa apoia os braços sobre a mesa, aproximando-se o bastante para que a conversa fique entre os dois.\n\n— Pode falar da glória que procura se tiver vontade. Mas também quero ouvir o que faz você rir. Ou alguma coisa da taverna da sua família. Você cresceu no meio de gente; deve ter conhecido cada figura...\n\nEla deixa escapar uma risada baixa antes de terminar o pensamento.\n\n— E sobre carinho: pode me dizer o que gosta. Há quem queira conversar de mãos dadas; há quem prefira que eu só fique por perto e escute. Eu não adivinho isso pelo tamanho da bolsa nem pelo título.\n\nSua mão repousa aberta na mesa, perto da dele, sem tocá-lo. Elsa espera com a cabeça levemente inclinada, dando a Dante espaço para responder.\n\n1. Dizer a Elsa que gostaria de conversar de mãos dadas.\n2. Contar uma história da taverna da família.\n3. Explicar que tipo de carinho aprecia.\n4. Perguntar o que faz Elsa rir e como gosta de passar o tempo.\n5. Falar sobre o objetivo que deseja alcançar.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "tragedy": "A conversa pessoal à mesa não envolve portador de tragédia conhecido; não há motivo para inserir um episódio alheio."
+  },
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Otto (npc_otto), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Manter a carroça pronta para outro frete (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 73,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 804,
+    "label": "K450 Primavera 10, 13:24"
+  },
+  "assigned": {
+    "events": [
+      "E000129"
+    ],
+    "knowledge": [
+      "K0427",
+      "K0428"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:28:10+00:00",
+  "seal": "fc3d76e5355e806dc514d0784e4d46b951f3875d7239264b26f43ae3dc351819"
+}

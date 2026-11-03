@@ -14,7 +14,15 @@
       "K0341"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "session": "S0001",
+      "text": "Guarda como lembrança da sessão: Na guilda, Helga fecha o registro da compra do lote dos Quincy, anotando o pagamento e a entrega dos materiais; o registro fica disponível na filial para conferência posterior.",
+      "from_knowledge": [
+        "K0360"
+      ]
+    }
+  ],
   "wants_checked": 162009,
   "static_decisions": 0,
   "last_appearance_turn": "T000046"

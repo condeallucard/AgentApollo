@@ -2784,6 +2784,620 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante escreve resposta ao Barão Walter pedindo objetivos, natureza dos serviços, local e ocasião antes de decidir sobre encontro; pede a Albrecht que encaminhe a resposta e guarde convite e recado para Gerard e Pernida, informando que aguarda outra carta antes de aceitar. Albrecht aceita encaminhar e transmitir o recado quando os dois vierem.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000114",
+      "turn": "T000064",
+      "day": 162009,
+      "minute": 664,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante sai da guilda e caminha pelas ruas próximas para conhecer a cidade.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 2,
+      "id": "E000115",
+      "turn": "T000064",
+      "day": 162009,
+      "minute": 664,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante verifica que não há uniformes Quincy completos registrados, compra três conjuntos brancos de roupa boa por 2400 cobres e guarda as peças para si, Gerard e Pernida.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_ars",
+      "id": "E000116",
+      "turn": "T000065",
+      "day": 162009,
+      "minute": 709,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante procura e encontra entrada de casa de prazer em Ars, sem entrar ou contratar serviço.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_ars",
+      "id": "E000117",
+      "turn": "T000065",
+      "day": 162009,
+      "minute": 709,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante deixa na guilda dois conjuntos Quincy identificados para Gerard e Pernida; mantém o seu.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000118",
+      "turn": "T000066",
+      "day": 162009,
+      "minute": 739,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Pernida continua procurando os artesãos das placas e observa o trabalho nas oficinas de Ars, sem ainda identificar candidato.",
+      "witnesses": [],
+      "actors": [
+        "npc_pernida"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000119",
+      "turn": "T000066",
+      "day": 162009,
+      "minute": 739,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante observa a entrada da casa de prazer e lê na placa os preços e condições anunciados, sem entrar ou contratar serviço.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000120",
+      "turn": "T000066",
+      "day": 162009,
+      "minute": 739,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante entra na casa de prazer de Ars e encontra salão cuidado, mesas afastadas e funcionária adulta atrás do balcão; não há cobrança de entrada nem contratação. A placa não esclarece quais serviços estão incluídos nos valores.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000121",
+      "turn": "T000067",
+      "day": 162009,
+      "minute": 744,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta o que os preços incluem e quem está disponível. Mara explica: 40 cobres por uma hora de companhia no salão, bebidas à parte; 100 por uma hora de quarto com companhia, qualquer serviço e custo extra combinados antes com a profissional, sem cobrança se não houver acordo. É uma casa voltada a clientes que pagam por privacidade; há casas mais simples em Ars. Perguntas não custam nada. Elsa se apresenta disponível para conversar, pergunta se Dante é de Ars ou de passagem; Mara e Elsa trocam palavras. Sem pagamento, reserva ou serviço contratado.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 4,
+      "id": "E000122",
+      "turn": "T000068",
+      "day": 162009,
+      "minute": 754,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden oferece a Dante um breve calor de conforto ao tocar seu ombro, percebido apenas por Dante.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_ars",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor breve de conforto no ombro"
+      },
+      "id": "E000123",
+      "turn": "T000068",
+      "day": 162009,
+      "minute": 754,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz que mora perto de Ars e pergunta se sentar e conversar seria pago. Elsa explica que uma hora reservada com ela no salão custa 40 cobres, bebida à parte, enquanto as perguntas no balcão não custam nada; oferece mesa junto à janela se ele aceitar. Mara confirma. Dante ainda não concordou, pagou ou pediu bebida.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000124",
+      "turn": "T000069",
+      "day": 162009,
+      "minute": 759,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante propõe pagar 400 cobres incluindo 100 reservados ao quarto, bebidas à parte, para conversar com Elsa e quem quiser se juntar, inclusive Mara. Elsa aceita conversar; Mara aceita e explica que os 100 são reembolsados se não usar o quarto, os outros 300 são pela companhia no salão e ninguém é obrigado a se juntar; serviços adicionais exigem acordo separado. Dante entrega 400; Elsa senta com ele e Mara se junta por um momento, Elsa pede que conte sua história. Nenhum quarto, bebida ou serviço íntimo contratado.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 4,
+      "id": "E000125",
+      "turn": "T000070",
+      "day": 162009,
+      "minute": 764,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante se identifica como aventureiro A e Quincy e pergunta se ouviram da aranha do labirinto. Elsa e Mara confirmam conhecer rumores R0002 e R0001: abate, carcaça aproveitável, nenhum ferido, promoção para A e reputação de serviços rápidos e respeito pelos carregadores e clientes. Elsa associa agora Dante ao nome Quincy, esclarece que desconhece a luta e pergunta como preservaram a carcaça e quem se aproximou da aranha. Mara permanece para ouvir.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000126",
+      "turn": "T000071",
+      "day": 162009,
+      "minute": 769,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; relata que Pernida controlou movimentos com nervos prateados e Gerard cortou atrás da cabeça em três golpes, preservando placa, presas e carcaça. Conta a busca e espada usada recuperada. Elsa e Mara fazem perguntas durante o relato; Elsa associa a espada a alguém que a levou ao covil, sem identificar destino ou dono. Mara pergunta se Gerard e Pernida servem a Dante por ele ter dito Rei. Nenhuma origem ou soberania territorial foi revelada.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 4,
+      "id": "E000127",
+      "turn": "T000072",
+      "day": 162009,
+      "minute": 784,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante explica que entre os Quincys há um Rei e líder, ele mesmo, mas respeitosamente não pode revelar mais detalhes; lembra que disse que a história valia a pena. Mara compreende sua liderança sem conhecer origem ou soberania e respeita a reserva. Elsa diz que a história valeu a pena e que ele não precisa revelar segredos. As duas comentam preservação e venda da carcaça; Mara retorna ao balcão mantendo os 100 reservados. Elsa pergunta o que Dante gosta de fazer quando não cuida dos Quincys.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_elsa_casa"
+      ],
+      "importance": 3,
+      "location": "loc_ars",
+      "id": "E000128",
+      "turn": "T000073",
+      "day": 162009,
+      "minute": 794,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante conta a Elsa que está conhecendo Ars, que sua família tem uma taverna, que busca seu objetivo e glória como aventureiro de rank alto e gosta muito de vida noturna e pessoas carinhosas. Elsa conversa sobre os dois lados do balcão e sobre gostar de conversas sem pressa, pede uma história da taverna ou algo que o faça rir e o convida a dizer que carinho aprecia, citando mãos dadas ou escuta. Sua mão fica aberta na mesa sem tocar Dante.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000129",
+      "turn": "T000074",
+      "day": 162009,
+      "minute": 804,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante comenta os aventureiros que se vangloriam na taverna e sua confiança nas próprias capacidades, diz gostar de conversa próxima e pessoas genuinamente carinhosas; anuncia dia seguinte cheio e pede uso do quarto. Elsa diz gostar de ele ter atribuído mérito aos companheiros e aceita continuar a conversa no quarto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000130",
+      "turn": "T000075",
+      "day": 162009,
+      "minute": 809,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Elsa comunica a Mara que vão usar o quarto; Mara entrega a chave e aplica os 100 cobres já reservados a uma hora de quarto com companhia, sem nova cobrança.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3,
+      "id": "E000131",
+      "turn": "T000075",
+      "day": 162009,
+      "minute": 809,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante e Elsa entram no quarto. Elsa encosta a porta, senta na beirada da cama e abre espaço; diz que gosta da conversa sem fingir intimidade antiga, oferece a mão e convida Dante a sentar e falar dos compromissos ou esquecê-los um pouco. Dante ainda não sentou nem tomou a mão.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000132",
+      "turn": "T000075",
+      "day": 162009,
+      "minute": 809,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Otto limpa e lubrifica os eixos da carroça junto à guilda para mantê-la pronta para outro frete; registra em seu caderno de manutenção a revisão concluída, que pode mostrar no próximo encontro.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000133",
+      "turn": "T000075",
+      "day": 162009,
+      "minute": 809,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante senta ao lado de Elsa, diz preferir esquecer compromissos, tira o colete e fica de camisa e calça. Diz gostar de carinho físico e considerar a satisfação da mulher tão importante quanto a do homem. Elsa diz gostar de poder expressar vontades e ter tempo para gostar da companhia; decide tocar seu antebraço, aproximar o ombro e acariciar até o ombro, perguntando se está bom ou se ele prefere abraço.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000134",
+      "turn": "T000076",
+      "day": 162009,
+      "minute": 812,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita o abraço e convida Elsa a vestir roupa mais leve se quiser. Ela aceita, retira vestido e sapatos, fica de combinação de linho até abaixo dos joelhos e volta à cama. Toma iniciativa de abraçar Dante, acariciar suas costas por cima da camisa, beijar sua face e acariciar nuca e cabelos junto à fita, sem desfazê-la. Permanece abraçada sem exigir conversa.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000135",
+      "turn": "T000077",
+      "day": 162009,
+      "minute": 815,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante retribui o beijo procurando a boca de Elsa. Ela acolhe e retribui, mantém mão na nuca e toca seu rosto; diz que gostou e inicia outro beijo. Acomoda almofada e se ajeita na cama, convidando Dante a continuar abraçado. Combinação de linho opaco descrita concretamente; não houve nudez nem outro ato.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000136",
+      "turn": "T000078",
+      "day": 162009,
+      "minute": 817,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante volta ao abraço de Elsa. Ela o acolhe e inicia outro beijo; diz gostar da companhia e desejar continuar o momento, convidando-o a expressar o que quer além de beijos e conversa. A fala de Dante sobre como continuar ainda não foi especificada pelo jogador, portanto não foi inventada.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000137",
+      "turn": "T000079",
+      "day": 162009,
+      "minute": 819,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000138",
+      "turn": "T000080",
+      "day": 162010,
+      "minute": 416,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante retorna à guilda, paga 3 cobres por uma noite no dormitório e dorme plenamente até 7h do dia 11; nenhum contrato novo aceito ou ação de treino executada no salto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 2,
+      "id": "E000139",
+      "turn": "T000080",
+      "day": 162010,
+      "minute": 416,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden permanece silencioso num canto do dormitório, olhos fechados, manga esquerda vazia e mão direita no joelho; oferece a Dante um calor breve de conforto nas mãos ao despertar.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor breve de conforto nas mãos ao despertar"
+      },
+      "id": "E000140",
+      "turn": "T000080",
+      "day": 162010,
+      "minute": 416,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior.",
+      "witnesses": [],
+      "actors": [
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000141",
+      "turn": "T000081",
+      "day": 162010,
+      "minute": 416,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Lina encerra o movimento da noite anterior no Candeeiro, recolhe a louça e fecha o registro das contas da casa; o livro permanece no balcão para a rotina seguinte, sem mudança de dinheiro de Dante.",
+      "witnesses": [],
+      "actors": [
+        "npc_lina_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000142",
+      "turn": "T000081",
+      "day": 162010,
+      "minute": 416,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

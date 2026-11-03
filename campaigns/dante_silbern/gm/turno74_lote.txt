@@ -1,0 +1,10 @@
+op set pc_dante profile.desire.affection "Dante gosta de mulheres carinhosas; aprecia carinho nas relações e na companhia, conforme declaração do jogador em T000074. Preferência de temperamento independente do gosto corporal."
+op set pc_dante profile.leisure "Gosta muito da vida noturna e de pessoas carinhosas; está conhecendo Ars."
+event social "Dante conta a Elsa que está conhecendo Ars, que sua família tem uma taverna, que busca seu objetivo e glória como aventureiro de rank alto e gosta muito de vida noturna e pessoas carinhosas. Elsa conversa sobre os dois lados do balcão e sobre gostar de conversas sem pressa, pede uma história da taverna ou algo que o faça rir e o convida a dizer que carinho aprecia, citando mãos dadas ou escuta. Sua mão fica aberta na mesa sem tocar Dante." --actors pc_dante,npc_elsa_casa --location loc_ars --importance 3
+npc npc_elsa_casa "Relaciona a taverna ao ofício, fala de suas preferências de conversa, convida Dante a falar dos gostos e oferece possibilidades de carinho sem iniciar toque" --uses K0426 --perceived @0 --agent-state '{"mood":"interessada e receptiva","intentions":["Ouvir sobre a vida de Dante e entender o carinho que ele aprecia"]}'
+set time.advance_minutes 10
+set scene.situation "Elsa sabe da taverna da família e do gosto de Dante pela vida noturna e pessoas carinhosas. Convida-o a contar uma história ou dizer que carinho aprecia; não iniciou toque."
+set resolution "Preferências de Dante registradas na ficha; Elsa conhece apenas o que ele declarou na conversa."
+set theme_skip.tragedy "A conversa pessoal à mesa não envolve portador de tragédia conhecido; não há motivo para inserir um episódio alheio."
+menu "Dizer a Elsa que gostaria de conversar de mãos dadas." "Contar uma história da taverna da família." "Explicar que tipo de carinho aprecia." "Perguntar o que faz Elsa rir e como gosta de passar o tempo." "Falar sobre o objetivo que deseja alcançar."
+set narrative --from campaigns/dante_silbern/gm/turno74_narrativa.txt

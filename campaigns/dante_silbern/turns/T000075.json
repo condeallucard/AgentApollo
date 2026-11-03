@@ -1,0 +1,246 @@
+{
+  "turn": "T000075",
+  "session": "S0001",
+  "base_revision": 73,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 804
+  },
+  "player_input": "Sempre tem aventureiro se vangloriando e sendo bobo. Isso foi bom para me fazer ter certeza de minhas capacidades. Gosto de conversar de perto, gosto de pessoas genuinamente carinhosas. Dizer que amanhã tem um dia cheio e que gostaria de usar o quarto se não fosse muito incômodo.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pedido do quarto aceito e cem já reservados usados; nenhuma cobrança extra nem contato presumido. Otto conclui manutenção fora de cena.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Aceita continuar no quarto, pede a chave, abre espaço ao lado e oferece a mão, convidando Dante a decidir o assunto",
+      "uses_knowledge": [
+        "K0428",
+        "K0426"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ],
+      "agent_state": {
+        "mood": "receptiva e à vontade",
+        "intentions": [
+          "Continuar a conversa de perto e conhecer Dante sem simular vínculo antigo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Entrega chave para uma hora e usa os cem reservados, sem cobrança adicional",
+      "uses_knowledge": [
+        "K0417"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "ocupada com o salão",
+        "intentions": [
+          "Manter o atendimento e o registro do quarto de Dante"
+        ]
+      }
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Conclui limpeza e lubrificação de rotina dos eixos e anota a manutenção no caderno, disponível para mostrar quando encontrar os Quincy",
+      "uses_knowledge": [
+        "K0231"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com a manutenção",
+        "intentions": [
+          "Manter a carroça pronta e procurar outro frete"
+        ],
+        "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem."
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_quarto_casa_ars.json",
+      "value": {
+        "id": "loc_quarto_casa_ars",
+        "name": "Quarto reservado da casa de prazer em Ars",
+        "kind": "quarto",
+        "parent": "loc_ars",
+        "state": "Cama de madeira, coberta clara, duas almofadas, cadeira, bacia e pequena mesa; janela alta com cortina e luz da tarde, cheiro de roupa lavada.",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "reserva_dante.adiantamento_status",
+      "value": "usado_no_quarto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "reserva_dante.quarto_contratado",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "reserva_dante.duracao_minutos",
+      "value": 60
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_quarto_casa_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "location",
+      "value": "loc_quarto_casa_ars"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante comenta os aventureiros que se vangloriam na taverna e sua confiança nas próprias capacidades, diz gostar de conversa próxima e pessoas genuinamente carinhosas; anuncia dia seguinte cheio e pede uso do quarto. Elsa diz gostar de ele ter atribuído mérito aos companheiros e aceita continuar a conversa no quarto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    },
+    {
+      "type": "trade",
+      "summary": "Elsa comunica a Mara que vão usar o quarto; Mara entrega a chave e aplica os 100 cobres já reservados a uma hora de quarto com companhia, sem nova cobrança.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante e Elsa entram no quarto. Elsa encosta a porta, senta na beirada da cama e abre espaço; diz que gosta da conversa sem fingir intimidade antiga, oferece a mão e convida Dante a sentar e falar dos compromissos ou esquecê-los um pouco. Dante ainda não sentou nem tomou a mão.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_elsa_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Otto limpa e lubrifica os eixos da carroça junto à guilda para mantê-la pronta para outro frete; registra em seu caderno de manutenção a revisão concluída, que pode mostrar no próximo encontro.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_quarto_casa_ars",
+    "present": [
+      "pc_dante",
+      "npc_elsa_casa",
+      "npc_aden"
+    ],
+    "situation": "Dante e Elsa no quarto por uma hora já paga; Elsa senta e oferece mão e lugar ao lado, aguardando escolha de Dante."
+  },
+  "menu": {
+    "options": [
+      "Sentar ao lado de Elsa e segurar sua mão.",
+      "Sentar perto dela e falar sobre o dia seguinte.",
+      "Dizer que prefere esquecer os compromissos e perguntar sobre Elsa.",
+      "Explicar como gosta de receber carinho.",
+      "Pedir que continuem conversando sem contato por enquanto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa de prazer em Ars, quarto reservado · 🕰️ Dia 10 da primavera de K450, tarde\n\nElsa escuta com os braços apoiados na mesa. Quando Dante menciona os aventureiros da taverna, um sorriso pequeno lhe aparece no rosto.\n\n— Sempre tem aventureiro se vangloriando e sendo bobo. Isso foi bom para me fazer ter certeza de minhas capacidades — diz ele. — Gosto de conversar de perto. Gosto de pessoas genuinamente carinhosas.\n\n— Então já ouviu muita história que crescia a cada caneca. — Elsa passa o dedo por uma marca na madeira. — Eu também. Às vezes, quando o homem para de tentar me impressionar, a conversa finalmente fica boa.\n\nEla ergue os olhos para ele.\n\n— Gostei de ouvir você dar o mérito aos dois. Podia ter dito que matou a aranha. Eu não teria como saber.\n\n— Amanhã tenho um dia cheio. Gostaria de usar o quarto, se não for muito incômodo.\n\nElsa olha para a mesa junto à janela, depois volta a ele.\n\n— Não é incômodo. Podemos continuar lá, mais perto e sem o barulho do salão.\n\nEla se levanta e espera Dante acompanhá-la até o balcão.\n\n— Vamos usar o quarto, Mara.\n\nMara pega uma chave e a entrega a Elsa.\n\n— Uma hora, com os cem que já ficaram separados. Não precisa pagar de novo.\n\nO corredor abafa aos poucos as conversas do salão. Elsa abre a porta de um quarto com cama de madeira, coberta clara e duas almofadas junto à cabeceira. Há uma cadeira ao lado de uma bacia e uma janela alta, cuja cortina deixa entrar a luz da tarde. O ar cheira a roupa lavada.\n\nDepois que Dante entra, Elsa encosta a porta e deixa a chave sobre a pequena mesa. Senta-se na beirada da cama, com as botas ainda no chão, e desloca uma almofada para abrir espaço ao seu lado.\n\n— Você falou em carinho de verdade. Eu não vou fingir que já conheço você há anos — diz, num tom mais baixo. — Mas estou gostando da conversa. Isso posso dizer sem fingir.\n\nEla estende a mão, com a palma voltada para cima.\n\n— Venha sentar comigo. Quer me contar o que deixa esse amanhã tão cheio, ou prefere esquecer os compromissos um pouco?\n\n⚙️ Os 100 cobres reservados foram usados para uma hora de quarto com companhia. Nenhuma cobrança nova; saldo de Dante: 10.493 cobres.\n\n1. Sentar ao lado de Elsa e segurar sua mão.\n2. Sentar perto dela e falar sobre o dia seguinte.\n3. Dizer que prefere esquecer os compromissos e perguntar sobre Elsa.\n4. Explicar como gosta de receber carinho.\n5. Pedir que continuem conversando sem contato por enquanto.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "A pessoa do fato F0018 não tem vínculo conhecido com esta casa; a conversa privada não traz informação sobre ela."
+  },
+  "revision_after": 74,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 809,
+    "label": "K450 Primavera 10, 13:29"
+  },
+  "assigned": {
+    "events": [
+      "E000130",
+      "E000131",
+      "E000132",
+      "E000133"
+    ],
+    "knowledge": [
+      "K0429",
+      "K0430",
+      "K0431",
+      "K0432",
+      "K0433",
+      "K0434",
+      "K0435",
+      "K0436"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T03:35:22+00:00",
+  "seal": "db0d0765fa022dfc02eab61a7115f87c527ea342ea7d0b41bf1513018f7b0e44"
+}
