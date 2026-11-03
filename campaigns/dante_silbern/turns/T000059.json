@@ -1,0 +1,171 @@
+{
+  "turn": "T000059",
+  "session": "S0001",
+  "base_revision": 57,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 24
+  },
+  "player_input": "Contar a Mira como Gerard e Pernida venceram a aranha; voltar à guilda, observar locais exploráveis no caminho e dormir.",
+  "intent": {
+    "type": "rest.sleep",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Relato e despedida, caminhada com observação de locais, descanso completo e recuperação de mana.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Escuta o relato, reconhece a coordenação dos companheiros e agradece a conversa antes da partida",
+      "uses_knowledge": [
+        "K0370"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "intentions": [],
+        "mood": "satisfeita com a conversa"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Comenta que ouviu várias versões sobre as presas e continua recolhendo as tigelas",
+      "uses_knowledge": [
+        "K0371"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Precisa atender o salão e fechar as contas",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_dormitorio_guilda_ars",
+      "reason": "retorno_e_descanso"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "descanso_completo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "importance": 3
+    },
+    {
+      "type": "travel",
+      "summary": "Dante sai do Candeeiro e caminha à guilda, observando lojas fechadas e vitrines nas ruas, a guilda e a direção da estrada oeste. Vê uma serviçal adulta trabalhando tarde nos degraus de casa abastada enquanto um livro de contas é recolhido; desconhece a história dela.",
+      "witnesses": [],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "rest",
+      "summary": "Dante entra no dormitório oferecido pela guilda, onde Gerard e Pernida descansam, e dorme até a manhã, recuperando a mana.",
+      "witnesses": [],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 500,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_dormitorio_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "situation": "Dante acorda no dormitório da guilda após descanso completo; Gerard e Pernida estão no aposento."
+  },
+  "menu": {
+    "options": [
+      "Conversar com Gerard e Pernida sobre o que desejam fazer hoje.",
+      "Ir ao salão da guilda e examinar o quadro de pedidos.",
+      "Procurar Helga ou Albrecht para conversar sobre oportunidades na cidade.",
+      "Voltar às ruas e examinar as lojas quando abrirem.",
+      "Visitar a taverna de Hans e Marta na estrada de Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Dormitório da guilda de Ars · 🕰️ Dia 10 da primavera de K450, manhã\n\nO fogo estala no Candeeiro enquanto Mira espera. Dante conta que encontraram a aranha no labirinto e que Pernida tomou o controle dos movimentos dela com seus nervos. Gerard avançou com a espada e golpeou atrás da cabeça; Pernida manteve a criatura presa enquanto Gerard completava o corte. Preservaram as presas e a carcaça para apresentar a prova e aproveitar os materiais.\n\n— Foram eles que a venceram — conclui Dante.\n\nMira escuta sem interromper. Quando ele menciona o controle, ela apoia a caneca vazia no balcão e ergue uma das orelhas.\n\n— Prender uma coisa daquele tamanho e ainda deixar a carcaça aproveitável... Seus companheiros sabem trabalhar juntos.\n\nLina, que recolhe as tigelas à mesa, olha na direção deles.\n\n— Então a parte das presas inteiras era verdade. Já ouvi três versões desde ontem.\n\nMira ri baixo, depois olha novamente para Dante.\n\n— Obrigada por contar. Foi bom conhecer você, Dante.\n\nA conversa chega ao fim. Dante deixa o Candeeiro e segue pela rua até a guilda. À luz das lamparinas, vê fachadas de lojas fechadas, com vitrines que poderá examinar quando abrirem, e a entrada da própria guilda, onde o quadro de pedidos fica à disposição. O Candeeiro permanece iluminado atrás dele; a estrada oeste leva à ruína e ao labirinto que o grupo já visitou.\n\nNa casa abastada próxima ao caminho, uma serviçal adulta ainda esfrega os degraus à luz fraca da porta, enquanto alguém recolhe para dentro um livro de contas; Dante vê o trabalho tardio, mas não sabe nada sobre a vida dela.\n\nNo dormitório oferecido pela guilda, Gerard e Pernida continuam repousando. Dante se recolhe sem acordá-los. A noite passa; quando a luz da manhã chega ao aposento, ele desperta recuperado.\n\n⚙️ Descanso completo: mana de Dante 3.900 → 4.000/4.000; PV permanecem em 300/300. Nenhuma compra. O tempo avança até a manhã do dia 10.\n\n1. Conversar com Gerard e Pernida sobre o que desejam fazer hoje.\n2. Ir ao salão da guilda e examinar o quadro de pedidos.\n3. Procurar Helga ou Albrecht para conversar sobre oportunidades na cidade.\n4. Voltar às ruas e examinar as lojas quando abrirem.\n5. Visitar a taverna de Hans e Marta na estrada de Ars.\n6. Outra ação (descreva)",
+  "revision_after": 58,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 524,
+    "label": "K450 Primavera 10, 08:44"
+  },
+  "assigned": {
+    "events": [
+      "E000104",
+      "E000105",
+      "E000106"
+    ],
+    "knowledge": [
+      "K0374",
+      "K0375",
+      "K0376",
+      "K0377",
+      "K0378"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T00:39:09+00:00",
+  "seal": "7cb9f949568e8b971c9988ec38a5a4a9feeb6cbbc038888e2a5da21fc7f3fe59"
+}

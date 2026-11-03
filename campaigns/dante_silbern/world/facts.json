@@ -216,6 +216,51 @@
         "day": 162008,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0017",
+      "statement": "Há outros fregueses no salão do Candeeiro além dos quatro já observados? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000048",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0018",
+      "statement": "Em Ars, numa casa de família abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho compulsório marcam sua vida. Escravidão e tragédia local, conforme a modalidade de Asura em cult_escravidao; não é algo que Dante tenha visto ou saiba.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "escravidao",
+        "tragedia",
+        "asura"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000055",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0019",
+      "statement": "Desde a promoção, alguém procurou os Quincys pelo nome na filial de Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000060",
+        "day": 162009,
+        "by": "oracle"
+      }
     }
   ]
 }

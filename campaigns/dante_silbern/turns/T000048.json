@@ -1,0 +1,149 @@
+{
+  "turn": "T000048",
+  "session": "S0001",
+  "base_revision": 46,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1433
+  },
+  "player_input": "Pedir apenas vinho. Olhar mais atentamente para quem está na taverna, quem presta atenção e características físicas.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há outros fregueses no salão do Candeeiro além dos quatro já observados?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "A taverna está aberta perto da guilda, com fregueses de diferentes povos, embora seja tarde.",
+      "roll": 100,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000033"
+    }
+  ],
+  "resolution": "Venda de vinho concluída ao preço informado; observação aberta e sem resistência. Oráculo verifica a presença de outros fregueses.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Recebe os três cobres, serve vinho e retorna a atenção ao salão",
+      "uses_knowledge": [
+        "K0350"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "vinho_no_Candeeiro"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_lina_candeeiro.json",
+      "path": "money.copper",
+      "value": 3,
+      "reason": "venda_de_vinho"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há outros fregueses no salão do Candeeiro além dos quatro já observados? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante pede vinho, paga 3 cobres e recebe uma caneca servida por Lina.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "importance": 2,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro"
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante observa quatro fregueses além de Lina: anão de barba escura presa, dois homens humanos de cabelos escuro e claro e mulher adulta de orelhas bestiais e cabelos castanhos escuros. O homem de cabelo escuro e a mulher olham brevemente para Dante. Não há outros fregueses no salão.",
+      "witnesses": [],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Dante tem vinho no balcão do Candeeiro; observa quatro fregueses e Lina."
+  },
+  "menu": {
+    "options": [
+      "Aproximar a caneca e conversar com a mulher bestial.",
+      "Cumprimentar o anão e perguntar sobre a noite dele.",
+      "Dirigir-se aos dois homens e perguntar sobre a estrada.",
+      "Conversar com Lina sobre o movimento da taverna e da cidade.",
+      "Permanecer no balcão e apreciar o vinho, observando o salão."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 9 da primavera de K450, meia-noite\n\nO salão não está cheio. O fogo no fundo ilumina as mesas ocupadas e deixa sombras sob os bancos; entre o barulho baixo de uma conversa e o movimento de Lina atrás do balcão, Dante consegue distinguir cada freguês.\n\n— Apenas vinho — diz ele.\n\n— Três cobres.\n\nLina recebe o pagamento, serve o vinho numa caneca e a coloca diante dele. De perto, a taverneira é uma mulher adulta de cabelo castanho preso numa trança grossa; as mangas arregaçadas deixam os antebraços à mostra acima do avental claro. Ela confere se a caneca está firme no balcão e, depois de atender Dante, volta os olhos para o restante do salão.\n\n⚙️ Vinho: −3 cobres. Dante fica com 13.293 cobres.\n\nAlém de Lina, há quatro fregueses no salão. O anão tem uma barba escura e espessa, presa perto da ponta, e ombros largos sob uma túnica de trabalho. A tigela dele está vazia; ele acompanha Lina com os olhos enquanto ela a recolhe, sem se voltar para Dante.\n\nOs dois homens à mesa junto à parede são humanos adultos. Um tem cabelo escuro curto e rosto comprido; o outro, mais largo de ombros, usa o cabelo claro rente à cabeça. O de cabelo escuro olha novamente para Dante por um instante, depois inclina o rosto para ouvir o companheiro, que continua falando da carga. Não é possível saber só pelo olhar o que ele pensa.\n\nA mulher junto ao balcão é adulta, de orelhas bestiais visíveis entre cabelos castanhos escuros, que caem até os ombros. Usa uma roupa de viagem simples; segura a caneca com as duas mãos. Ela ergue os olhos quando Lina serve o vinho e olha para Dante por um momento antes de voltar à bebida. Está perto o bastante para ouvir uma abordagem em tom normal.\n\n🔮 Oráculo: há outros fregueses além dos quatro já observados? Provável, 70%; d100 = 100 — não, excepcional. O salão está especialmente quieto a esta hora.\n⚙️ A observação é aberta e não exige teste. Quatro fregueses, além de Lina; nenhum nome ou intenção dos fregueses foi identificado.\n\n1. Aproximar a caneca e conversar com a mulher bestial.\n2. Cumprimentar o anão e perguntar sobre a noite dele.\n3. Dirigir-se aos dois homens e perguntar sobre a estrada.\n4. Conversar com Lina sobre o movimento da taverna e da cidade.\n5. Permanecer no balcão e apreciar o vinho, observando o salão.\n6. Outra ação (descreva)",
+  "revision_after": 47,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1435,
+    "label": "K450 Primavera 9, 23:55"
+  },
+  "assigned": {
+    "events": [
+      "E000094",
+      "E000095"
+    ],
+    "knowledge": [
+      "K0352",
+      "K0353",
+      "K0354"
+    ],
+    "facts": [
+      "F0017"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:20:34+00:00",
+  "seal": "adb1cf3f3ca33fdde15d01a1e374ed803355e7d3ae83d2ad59ba7b6fb65d3c02"
+}

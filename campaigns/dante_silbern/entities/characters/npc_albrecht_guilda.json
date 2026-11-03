@@ -20,7 +20,8 @@
     "background": "Mestre da filial da Guilda de Aventureiros de Ars",
     "earth_background": null,
     "wants": "Reter aventureiros confiáveis e encaminhar os contratos adequados a eles",
-    "wound": ""
+    "wound": "",
+    "build": "Homem de compleição robusta, ombros largos e tronco espesso sob a roupa."
   },
   "stats": {
     "attributes": {

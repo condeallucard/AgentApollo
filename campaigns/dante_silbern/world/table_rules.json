@@ -1,3 +1,10 @@
 {
-  "rules": []
+  "rules": [
+    {
+      "id": "TR0001",
+      "scope": "mundo",
+      "turn": "T000058",
+      "text": "Gerard e Pernida são companheiros de Dante, sem envolvimento romântico com ele."
+    }
+  ]
 }

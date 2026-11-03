@@ -1,31 +1,31 @@
 {
-  "location": "loc_taverna_candeeiro",
-  "time_label": "noite do dia 9",
+  "location": "loc_guilda_ars",
+  "time_label": "manhã do dia 10",
   "present": [
     "pc_dante",
-    "npc_aden",
-    "npc_lina_candeeiro"
+    "npc_albrecht_guilda",
+    "npc_aden"
   ],
-  "situation": "Dante no Candeeiro, recebido por Lina, sem pedir consumo. Venda concluída; companheiros dormem na guilda. Aden respondeu sobre primeiros Quincy e permanece calado no salão.",
+  "situation": "Dante leu o convite de Walter; Albrecht explicou o que sabe sobre a baronia e desconhece detalhes íntimos ou matrimoniais. A resposta ainda não foi enviada.",
   "recent": [
-    "Gerard termina o corte atrás da cabeça, sob controle dos nervos de Pernida; aranha morre. Placa com duas presas e carapaça principal preservadas para prova e venda, ainda na câmara",
-    "Dante e companheiros examinam carcaça: placas, segmentos rígidos das pernas, cabeça e seda aproveitáveis para avaliação; preservam cabeça e não abrem região do veneno. Na galeria contígua recuperam escudo de aço usado e amostra de seda limpa, juntando à espada já encontrada",
-    "Na entrada da guilda diante de dezenas, os Quincy apresentam cabeça e carcaça da aranha A e relatam acesso, local e abate por controle de Pernida e golpes de Gerard. Helga e Albrecht conferem identificação, prova e relato e reconhecem o contrato concluído",
-    "Dante agradece reconhecimento e hospitalidade e leva a oferta para conversa reservada com Gerard e Pernida. Albrecht aguarda decisão; nenhuma venda",
-    "Dante volta brevemente, confirma concordância de Gerard e Pernida e vende à guilda o lote por18500; Helga regulariza entrega e pagamento. Cada um recebe6166, dois cobres vão para o coletivo112. Companheiros voltam a dormir. Carcaça, seda, espada e escudo passam para a guilda"
+    "Dante confirma a Lina que pertence aos Quincys e pergunta o que Mira ouviu. Mira relata os rumores R0002 e R0001: aranha do contrato A abatida, carcaça preservada, ninguém ferido, promoção por Albrecht, rapidez e respeito por carregadores e clientes; ela não conhece detalhes do combate. Lina comenta a notícia que circula e Mira oferece ouvir o relato ou mudar de assunto.",
+    "Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+    "Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+    "Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+    "Dante lê integralmente a carta do Barão Walter: notícia do feito no labirinto, convite aos três para conversar sobre a região e possíveis serviços, resposta pela guilda; sem data, local, preço, título ou condições. Pergunta a Albrecht sobre o barão, suas terras e interesses íntimos ou matrimoniais. Albrecht informa que a baronia vassala da Coroa compreende aldeias e campos na estrada, onde grupo escoltou mantimentos pelo Vau e Brejo, e que há tributo na estrada; não sabe de filha, plano de casamento ou preferências íntimas do barão. Indica casamento e serviço como possíveis caminhos de ascensão, sem atribuí-los ao convite."
   ],
-  "last_image": "Aden está num canto do salão, de olhos fechados, com a mão direita apoiada no tampo de uma mesa vazia. Permanece calado enquanto Lina espera saber onde Dante quer ficar. Pela porta ainda aberta, a rua de Ars aparece como uma faixa escura entre as luzes das casas.",
+  "last_image": "Albrecht deixa a carta ao alcance de Dante. Não há compromisso firmado, e ele aguarda o que o aventureiro quer fazer com o convite.",
   "pending_menu": {
     "options": [
-      "Sentar no balcão, pedir caldo e conversar com Lina sobre o movimento noturno.",
-      "Escolher a mesa junto à parede e observar o salão antes de pedir alguma coisa.",
-      "Perguntar a Lina que bebidas e pratos ainda estão disponíveis e quanto custam.",
-      "Aproximar-se dos viajantes e perguntar como está a estrada que pretendem seguir.",
-      "Ficar no balcão e perguntar se aventureiros costumam frequentar a casa."
+      "Pedir a Albrecht que encaminhe uma resposta aceitando conversar com o barão.",
+      "Pedir que solicite ao barão mais detalhes sobre o encontro e seus objetivos.",
+      "Esperar Gerard e Pernida retornarem antes de responder.",
+      "Perguntar mais a Albrecht sobre a escolta que os Quincys fizeram na baronia.",
+      "Guardar o convite e sair para procurar Gerard e Pernida."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000046"
+    "served_turn": "T000063"
   },
   "pending_question": null,
-  "updated_turn": "T000046"
+  "updated_turn": "T000063"
 }

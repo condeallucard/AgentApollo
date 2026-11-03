@@ -2327,6 +2327,463 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante senta no balcão e pede as opções; Lina informa caldo com pão por 8 cobres, cerveja por 2, vinho por 3 e água sem cobrança. Nenhum pedido ou pagamento. Dante observa o anão comendo, dois homens conversando sobre carga e mulher bestial junto ao balcão.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "id": "E000093",
+      "turn": "T000047",
+      "day": 162008,
+      "minute": 1433,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante pede vinho, paga 3 cobres e recebe uma caneca servida por Lina.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "importance": 2,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "id": "E000094",
+      "turn": "T000048",
+      "day": 162008,
+      "minute": 1435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante observa quatro fregueses além de Lina: anão de barba escura presa, dois homens humanos de cabelos escuro e claro e mulher adulta de orelhas bestiais e cabelos castanhos escuros. O homem de cabelo escuro e a mulher olham brevemente para Dante. Não há outros fregueses no salão.",
+      "witnesses": [],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "id": "E000095",
+      "turn": "T000048",
+      "day": 162008,
+      "minute": 1435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante observa os fregueses: mulher bestial adulta de pele dourada, olhos âmbar, cabelo castanho escuro ondulado até os ombros, orelhas castanhas de pontas escuras e cicatriz clara junto à sobrancelha esquerda; anão de pele avermelhada, olhos escuros, cabelo e barba negros presos, ombros largos e mãos grossas; homem humano de cabelo escuro, olhos castanhos, pele tostada, rosto comprido e barba curta irregular; outro homem humano de cabelo claro rente, olhos cinzentos, nariz largo e ombros largos. Olhares e pausa na conversa reagem à presença de Dante; Lina trabalha e olha para ele.",
+      "witnesses": [],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "id": "E000096",
+      "turn": "T000049",
+      "day": 162008,
+      "minute": 1435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Os dois homens que discutiam a carga saem da taverna; o anão permanece e Lina recolhe sua tigela. Duas mulheres adultas entram de mãos dadas e se sentam: uma humana alta, pele escura, olhos castanhos, cabelo negro em coque, vestido verde gasto; outra elfa de pele clara, olhos verdes, cabelo ruivo trançado, corpo de quadris largos, saia azul e blusa de linho. A humana pergunta se está aberto, Lina oferece vinho e caldo, e as duas decidem o pedido. A mulher bestial termina a bebida e cumprimenta Dante com uma inclinação de cabeça.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "id": "E000097",
+      "turn": "T000050",
+      "day": 162009,
+      "minute": 7,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na guilda, Helga fecha o registro da compra do lote dos Quincy, anotando o pagamento e a entrega dos materiais; o registro fica disponível na filial para conferência posterior.",
+      "witnesses": [],
+      "actors": [
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000098",
+      "turn": "T000051",
+      "day": 162009,
+      "minute": 7,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Após alguns minutos, a mulher bestial aproxima-se do banco ao lado de Dante, comenta a presença dele, pergunta se veio conhecer a cidade ou espera alguém, apresenta-se como Mira e diz que respeitará se ele preferir ficar sozinho. Ela aguarda sem sentar ou tocar nele.",
+      "witnesses": [],
+      "actors": [
+        "npc_mira_candeeiro",
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro",
+      "id": "E000099",
+      "turn": "T000052",
+      "day": 162009,
+      "minute": 12,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante apresenta-se como Dante Silbern, diz que veio conhecer a noite da cidade, convida Mira a sentar e pergunta por que veio ao Candeeiro. Mira aceita, explica que acompanhou uma carroça de tecidos, terminou a entrega tarde e veio comer por indicação; troca uma brincadeira com Lina e pergunta o que Dante encontrou naquela noite.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro",
+      "id": "E000100",
+      "turn": "T000053",
+      "day": 162009,
+      "minute": 17,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Mira que é só um aventureiro de Rank A. Mira reage à raridade e ao peso do histórico, sem inferir poder exato. Lina, que ouve e conhece o rumor da cidade, pergunta se ele e os companheiros são os Quincy; Mira lembra do rumor da aranha e pergunta como foi o labirinto, sem afirmar que o reconheceu antes.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro",
+      "id": "E000101",
+      "turn": "T000056",
+      "day": 162009,
+      "minute": 20,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante confirma a Lina que pertence aos Quincys e pergunta o que Mira ouviu. Mira relata os rumores R0002 e R0001: aranha do contrato A abatida, carcaça preservada, ninguém ferido, promoção por Albrecht, rapidez e respeito por carregadores e clientes; ela não conhece detalhes do combate. Lina comenta a notícia que circula e Mira oferece ouvir o relato ou mudar de assunto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro",
+      "id": "E000102",
+      "turn": "T000057",
+      "day": 162009,
+      "minute": 24,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sentado no canto, oferece a Dante um calor brando que alivia uma tensão passageira no ombro, sem ganho de recurso ou bônus.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "alívio passageiro de tensão no ombro"
+      },
+      "location": "loc_taverna_candeeiro",
+      "id": "E000103",
+      "turn": "T000057",
+      "day": 162009,
+      "minute": 24,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "importance": 3,
+      "id": "E000104",
+      "turn": "T000059",
+      "day": 162009,
+      "minute": 524,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante sai do Candeeiro e caminha à guilda, observando lojas fechadas e vitrines nas ruas, a guilda e a direção da estrada oeste. Vê uma serviçal adulta trabalhando tarde nos degraus de casa abastada enquanto um livro de contas é recolhido; desconhece a história dela.",
+      "witnesses": [],
+      "location": "loc_ruas_guilda_ars",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000105",
+      "turn": "T000059",
+      "day": 162009,
+      "minute": 524,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante entra no dormitório oferecido pela guilda, onde Gerard e Pernida descansam, e dorme até a manhã, recuperando a mana.",
+      "witnesses": [],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000106",
+      "turn": "T000059",
+      "day": 162009,
+      "minute": 524,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_silas_tecidos"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000107",
+      "turn": "T000060",
+      "day": 162009,
+      "minute": 544,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Gerard e Pernida se desejam missões ou descanso. Gerard quer continuar ativo e ouvir quem os procura; Pernida quer acompanhar e conhecer o trabalho dos artesãos que aproveitam as placas. Os três vão à filial juntos.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 3,
+      "id": "E000108",
+      "turn": "T000060",
+      "day": 162009,
+      "minute": 544,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda, Dante pergunta a Albrecht se alguém procura os Quincys. Albrecht informa a visita de Silas e seu interesse em conversar sobre escolta, esclarece que não recebeu condições de contrato e explica que pedidos S são raros e a promoção A para S requer feito excepcional e sede mundial. Gerard quer ouvir Silas e Pernida pergunta quantas carroças, informação ainda desconhecida.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000109",
+      "turn": "T000060",
+      "day": 162009,
+      "minute": 544,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars",
+      "id": "E000110",
+      "turn": "T000062",
+      "day": 162009,
+      "minute": 634,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O Barão Walter, senhor de terras na estrada de Ars, recebe notícia do feito público dos Quincys e decide convidá-los por intermédio da guilda para conversar sobre a região e serviços possíveis. Nenhum título, terra, recompensa ou contrato é oferecido.",
+      "witnesses": [],
+      "actors": [
+        "npc_barao_walter"
+      ],
+      "location": "loc_baronia_walter",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000111",
+      "turn": "T000062",
+      "day": 162009,
+      "minute": 634,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um mensageiro entrega à guilda carta do Barão Walter convidando os Quincys a conversar. Albrecht lê e transmite a Dante o convite, sem prometer condições ou aceitação em nome de qualquer parte.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000112",
+      "turn": "T000062",
+      "day": 162009,
+      "minute": 634,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante lê integralmente a carta do Barão Walter: notícia do feito no labirinto, convite aos três para conversar sobre a região e possíveis serviços, resposta pela guilda; sem data, local, preço, título ou condições. Pergunta a Albrecht sobre o barão, suas terras e interesses íntimos ou matrimoniais. Albrecht informa que a baronia vassala da Coroa compreende aldeias e campos na estrada, onde grupo escoltou mantimentos pelo Vau e Brejo, e que há tributo na estrada; não sabe de filha, plano de casamento ou preferências íntimas do barão. Indica casamento e serviço como possíveis caminhos de ascensão, sem atribuí-los ao convite.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000113",
+      "turn": "T000063",
+      "day": 162009,
+      "minute": 644,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

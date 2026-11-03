@@ -7,7 +7,11 @@
     "name": "Gerard",
     "race": "race_humano",
     "sex": "m",
-    "birth": null,
+    "birth": {
+      "year": -999550,
+      "season": "primavera",
+      "day": 1
+    },
     "physically_adult": true,
     "origin": "native",
     "appearance": "Um cavaleiro enorme, mais alto que a porta da taverna, peito de barril; cabelo loiro longo e farto, barba e bigode loiros; capa branca longa sobre a armadura; espada e escudo largos, armas comuns deste mundo que o reishi dele transforma",
@@ -22,7 +26,8 @@
       "os próprios feitos, contados como milagres",
       "luta e quem vale a pena enfrentar",
       "o rei a quem serve"
-    ]
+    ],
+    "build": "colossal, 2,22 m, ombros e peito de barril, braços grossos de quem ergue escudo"
   },
   "stats": {
     "attributes": {
@@ -146,7 +151,7 @@
   "money": {
     "copper": 13596
   },
-  "location": "loc_dormitorio_guilda_ars",
+  "location": "loc_ars",
   "conditions": [
     {
       "id": "dormindo",

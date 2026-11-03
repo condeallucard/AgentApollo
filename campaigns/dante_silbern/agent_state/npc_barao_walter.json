@@ -1,0 +1,31 @@
+{
+  "npc": "npc_barao_walter",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Subir a visconde apostando numa facção da sucessão",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Conhecer os Quincys após notícia do feito na região",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "intentions": [
+    "Convidar os Quincys a uma conversa sobre a região e serviços possíveis"
+  ],
+  "mood": "interessado",
+  "wants_checked": 162009,
+  "next_initiative": {
+    "day": 162013
+  },
+  "last_decision": {
+    "turn": "T000062",
+    "decision": "Após receber a notícia do feito regional, convida os Quincys a conversar pela guilda para conhecer possíveis serviços, sem oferecimento de título ou condições",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0
+}

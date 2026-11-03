@@ -1,0 +1,74 @@
+{
+  "id": "npc_mira_candeeiro",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Mira",
+    "race": "race_bestial",
+    "sex": "f",
+    "birth": {
+      "year": 418,
+      "season": "outono",
+      "day": 1
+    },
+    "physically_adult": true,
+    "appearance": "Mulher bestial adulta, pele dourada, olhos âmbar, cabelo castanho escuro ondulado até os ombros e orelhas castanhas de pontas escuras; rosto firme, nariz reto e pequena cicatriz clara junto à sobrancelha esquerda. Corpo forte, cintura marcada, seios médios sob túnica de tecido, braços firmes e casaco de viagem.",
+    "personality": "Curiosa e franca, respeita espaço alheio",
+    "voice": "Baixa e direta, com humor seco",
+    "background": "Viajante em Ars; acompanhou carroça de tecidos e concluiu entrega tarde no dia 9, antes de visitar o Candeeiro para comer.",
+    "wants": "Conversar um pouco antes de encerrar a noite",
+    "social_category": "comum",
+    "build": "Forte, ombros e braços firmes, cintura marcada e seios médios visíveis sob a túnica."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "location": "loc_taverna_candeeiro",
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "conditions": [],
+  "injuries": [],
+  "training": {},
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -1,0 +1,88 @@
+{
+  "turn": "T000061",
+  "session": "S0001",
+  "base_revision": 59,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 544
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Decisão do autor: texto de TR0001 substituído com escopo e turno preservados; orientação e gosto migrados para profile.desire, incluindo mulheres cis ou trans.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0001].text",
+      "value": "Gerard e Pernida são companheiros de Dante, sem envolvimento romântico com ele.",
+      "reason": "decisao_do_autor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.desire",
+      "value": {
+        "attracted_to": [
+          "f"
+        ],
+        "taste": "Dante sente preferência por mulheres adultas com seios extremamente grandes; associa essa preferência, como crença pessoal oriunda de uma referência cultural japonesa, à ideia de fertilidade e carinho, sem tratar aparência como prova do caráter ou fertilidade de alguém."
+      },
+      "reason": "decisao_do_autor"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.preference",
+      "reason": "migracao_para_profile_desire"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 60,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 544,
+    "label": "K450 Primavera 10, 09:04"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T01:38:46+00:00",
+  "seal": "8a19c1d89a8557b78b9f1357a5b2d23dfdc6da848a1d618ac279d80905a1fa92"
+}

@@ -74,7 +74,10 @@
           "day": 162373
         }
       ],
-      "delivered": [],
+      "delivered": [
+        "loc_guilda_ars",
+        "loc_ars"
+      ],
       "as": "Quincy"
     }
   ]

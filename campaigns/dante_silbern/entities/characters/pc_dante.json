@@ -31,7 +31,14 @@
       "npc_hans",
       "npc_marta"
     ],
-    "travel_style": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida viajam pelas sombras mediante autorização revogável de Dante, sob suas ordens, sem reserva."
+    "travel_style": "Por orientação do jogador, usar Schatten como método preferencial de deslocamento nas missões para reduzir o tempo de viagem; resolver cada uso pelo engine e pelos contornos da ficha, sem escolher contrato ou destino pelo PC. Gerard e Pernida viajam pelas sombras mediante autorização revogável de Dante, sob suas ordens, sem reserva.",
+    "group_plural": "Quincys é o plural usado para os integrantes do grupo Quincy.",
+    "desire": {
+      "attracted_to": [
+        "f"
+      ],
+      "taste": "Dante sente preferência por mulheres adultas com seios extremamente grandes; associa essa preferência, como crença pessoal oriunda de uma referência cultural japonesa, à ideia de fertilidade e carinho, sem tratar aparência como prova do caráter ou fertilidade de alguém."
+    }
   },
   "stats": {
     "attributes": {
@@ -43,7 +50,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 3900,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -581,9 +588,9 @@
     "equipped": {}
   },
   "money": {
-    "copper": 13296
+    "copper": 13293
   },
-  "location": "loc_taverna_candeeiro",
+  "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

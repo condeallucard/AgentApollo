@@ -1,0 +1,117 @@
+{
+  "turn": "T000050",
+  "session": "S0001",
+  "base_revision": 48,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1435
+  },
+  "player_input": "Deixar o tempo passar um pouco no Candeeiro, enquanto a noite e as pessoas seguem.",
+  "intent": {
+    "type": "time.wait",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Doze minutos de espera no salão; fregueses mudam, Lina atende e a mulher bestial cumprimenta Dante sem exigir resposta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Recolhe a tigela do anão, recebe duas freguesas tardias, oferece caldo e vinho e aguarda a escolha delas",
+      "uses_knowledge": [
+        "K0352"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Os dois homens que discutiam a carga saem da taverna; o anão permanece e Lina recolhe sua tigela. Duas mulheres adultas entram de mãos dadas e se sentam: uma humana alta, pele escura, olhos castanhos, cabelo negro em coque, vestido verde gasto; outra elfa de pele clara, olhos verdes, cabelo ruivo trançado, corpo de quadris largos, saia azul e blusa de linho. A humana pergunta se está aberto, Lina oferece vinho e caldo, e as duas decidem o pedido. A mulher bestial termina a bebida e cumprimenta Dante com uma inclinação de cabeça.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {
+    "situation": "No balcão do Candeeiro, Dante tem vinho; dois homens saíram e duas mulheres adultas entraram. A mulher bestial o cumprimentou; o anão permanece."
+  },
+  "menu": {
+    "options": [
+      "Cumprimentar a mulher bestial e iniciar uma conversa.",
+      "Perguntar a Lina sobre o movimento da cidade à noite.",
+      "Cumprimentar as duas recém-chegadas na mesa.",
+      "Aproximar-se do anão e conversar com ele.",
+      "Permanecer no balcão e observar a taverna mais um pouco."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 10 da primavera de K450, madrugada\n\nO fogo baixa um pouco, e o cheiro de lenha se mistura ao vinho. Os homens da mesa junto à parede terminam a discussão sobre a carga, recolhem suas coisas e saem para a rua. O anão continua no salão; Lina retira a tigela vazia, e ele agradece com um aceno antes de voltar a se acomodar no banco.\n\nA porta abre novamente. Duas mulheres adultas entram juntas, trazendo o ar fresco da rua. Uma é humana, de pele escura, olhos castanhos e cabelos negros presos num coque que já começou a se desfazer; alta e de ombros estreitos, usa um vestido verde de tecido gasto, ajustado por um cinto. A outra é elfa, de pele clara, olhos verdes e cabelo ruivo trançado sobre um ombro. Mais baixa que a companheira, tem quadris largos sob uma saia azul e usa uma blusa de linho com o colarinho aberto no pescoço. Caminham próximas, com as mãos entrelaçadas, e escolhem a mesa deixada vaga.\n\n— Achei que já tivesse fechado — diz a humana, soltando a mão da companheira para puxar o banco.\n\n— Ainda não. Tenho vinho e caldo — responde Lina. — O pão está no fim, então decidam antes que ele desapareça.\n\nA elfa ri e encosta o ombro no da outra enquanto examina a panela ao longe. As duas conversam em voz baixa; Lina lhes dá tempo para escolher e volta ao balcão.\n\nA mulher bestial ergue a caneca, termina o que restava e a gira devagar pela alça. Sob o casaco, sua túnica acompanha o corpo forte, com cintura marcada pelo cinto e braços firmes nas mangas dobradas. Os olhos âmbar vão até a porta por onde os homens saíram; depois retornam a Dante. Desta vez ela sustenta o olhar, inclina a cabeça numa saudação breve e permanece onde está, deixando espaço para ele responder ou não.\n\nO anão observa as recém-chegadas se acomodarem e torna a atenção à própria mesa. Lina passa um pano pelo balcão ao lado da caneca de Dante e olha para as duas mulheres, aguardando que façam o pedido. A noite continua ao redor dele.\n\n⚙️ Doze minutos passam; chega o dia 10. Dante continua no balcão, com seu vinho; nenhuma nova compra é feita.\n\n1. Cumprimentar a mulher bestial e iniciar uma conversa.\n2. Perguntar a Lina sobre o movimento da cidade à noite.\n3. Cumprimentar as duas recém-chegadas na mesa.\n4. Aproximar-se do anão e conversar com ele.\n5. Permanecer no balcão e observar a taverna mais um pouco.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162009,
+    "report": [
+      "🗣️ rumor R0002 espalhou-se em loc_guilda_ars, a origem",
+      "🗣️ rumor R0002 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_helga_guilda age fora de cena — lance: avança o próprio plano: Encerrar o registro do lote comprado dos Quincy (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 49,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 7,
+    "label": "K450 Primavera 10, 00:07"
+  },
+  "assigned": {
+    "events": [
+      "E000097"
+    ],
+    "knowledge": [
+      "K0356",
+      "K0357",
+      "K0358",
+      "K0359"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:29:14+00:00",
+  "seal": "ebe0f93579f381368e2421ad07b666452541449f70c262a7b044307bbca6210b"
+}

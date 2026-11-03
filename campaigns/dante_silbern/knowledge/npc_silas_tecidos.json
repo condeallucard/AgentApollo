@@ -1,0 +1,25 @@
+{
+  "holder": "npc_silas_tecidos",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+      "about": [
+        "npc_silas_tecidos"
+      ],
+      "source": "witnessed",
+      "event": "E000107",
+      "confidence": "high",
+      "id": "K0380",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000060"
+      }
+    }
+  ]
+}

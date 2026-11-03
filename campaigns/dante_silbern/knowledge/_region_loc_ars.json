@@ -21,6 +21,26 @@
         "day": 162008,
         "turn": "T000029"
       }
+    },
+    {
+      "belief": "Os Quincy voltaram do labirinto com a aranha do contrato A abatida, carcaça preservada e ninguém ferido; Albrecht os promoveu para A",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "rumor",
+      "via": "R0002",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0359",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000050"
+      }
     }
   ]
 }

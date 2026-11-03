@@ -1,0 +1,25 @@
+{
+  "holder": "npc_barao_walter",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O Barão Walter, senhor de terras na estrada de Ars, recebe notícia do feito público dos Quincys e decide convidá-los por intermédio da guilda para conversar sobre a região e serviços possíveis. Nenhum título, terra, recompensa ou contrato é oferecido.",
+      "about": [
+        "npc_barao_walter"
+      ],
+      "source": "witnessed",
+      "event": "E000111",
+      "confidence": "high",
+      "id": "K0392",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000062"
+      }
+    }
+  ]
+}

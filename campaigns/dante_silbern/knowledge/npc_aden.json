@@ -193,6 +193,25 @@
         "day": 162008,
         "turn": "T000046"
       }
+    },
+    {
+      "belief": "Aden, sentado no canto, oferece a Dante um calor brando que alivia uma tensão passageira no ombro, sem ganho de recurso ou bônus.",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000103",
+      "confidence": "high",
+      "id": "K0373",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000057"
+      }
     }
   ]
 }

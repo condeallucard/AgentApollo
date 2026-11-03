@@ -1,0 +1,206 @@
+{
+  "turn": "T000052",
+  "session": "S0001",
+  "base_revision": 50,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 7
+  },
+  "player_input": "Dante fica parado no balcão esperando para ver se alguém quer vir falar com ele.",
+  "intent": {
+    "type": "social.wait",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Após espera, Mira decide abordar Dante; nenhum consumo novo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Curiosa após notar Dante, aproxima-se por iniciativa própria, apresenta-se e abre conversa respeitando a possibilidade de recusa",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_mira_candeeiro.json",
+      "value": {
+        "id": "npc_mira_candeeiro",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Mira",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 418,
+            "season": "outono",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher bestial adulta, pele dourada, olhos âmbar, cabelo castanho escuro ondulado até os ombros e orelhas castanhas de pontas escuras; rosto firme, nariz reto e pequena cicatriz clara junto à sobrancelha esquerda. Corpo forte, cintura marcada, seios médios sob túnica de tecido, braços firmes e casaco de viagem.",
+          "personality": "Curiosa e franca, respeita espaço alheio",
+          "voice": "Baixa e direta, com humor seco",
+          "background": "Viajante em Ars",
+          "wants": "Conversar um pouco antes de encerrar a noite",
+          "social_category": "comum"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "location": "loc_taverna_candeeiro",
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "conditions": [],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "npc:npc_mira_candeeiro",
+      "op": "create",
+      "file": "agent_state/npc_mira_candeeiro.json",
+      "value": {
+        "npc": "npc_mira_candeeiro",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Conversar um pouco antes de encerrar a noite",
+            "priority": 2,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Conversar com Dante se ele estiver disposto"
+        ],
+        "mood": "curiosa"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Após alguns minutos, a mulher bestial aproxima-se do banco ao lado de Dante, comenta a presença dele, pergunta se veio conhecer a cidade ou espera alguém, apresenta-se como Mira e diz que respeitará se ele preferir ficar sozinho. Ela aguarda sem sentar ou tocar nele.",
+      "witnesses": [],
+      "actors": [
+        "npc_mira_candeeiro",
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_lina_candeeiro",
+      "npc_mira_candeeiro"
+    ],
+    "situation": "Mira está de pé ao lado do balcão, apresentou-se e perguntou a Dante se conhece a cidade ou espera alguém; aguarda resposta."
+  },
+  "menu": {
+    "options": [
+      "Apresentar-se a Mira e dizer que veio conhecer a noite da cidade.",
+      "Convidar Mira a sentar e perguntar sobre ela.",
+      "Perguntar o que a trouxe ao Candeeiro.",
+      "Dizer que prefere ficar sozinho por enquanto.",
+      "Perguntar a Mira o que ela conhece sobre Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 10 da primavera de K450, madrugada\n\nAs duas mulheres à mesa se inclinam uma para a outra enquanto Lina escuta o pedido delas. O anão se acomoda no banco. O salão continua pequeno e quente, com espaço entre as conversas e o crepitar da lenha.\n\nJunto ao balcão, a mulher bestial deixa a caneca vazia. Seu corpo é forte: a túnica acompanha os ombros e os seios médios antes de se ajustar à cintura sob o cinto; as mangas dobradas deixam ver os antebraços firmes. O casaco de viagem cai aberto dos dois lados. Quando ela vira o rosto, a luz encontra os olhos âmbar e a pequena cicatriz clara junto à sobrancelha esquerda.\n\nDepois de alguns minutos, ela se ergue e caminha até o lugar ao lado de Dante, sem tocar nele. Apoia a mão no encosto do banco vazio e olha primeiro para seu rosto, depois para a caneca de vinho.\n\n— Você tem uma presença difícil de ignorar. Fiquei me perguntando se veio conhecer a cidade ou se está esperando alguém.\n\nEla deixa a pergunta entre os dois, sem ocupar o banco.\n\n— Sou Mira. Se preferir ficar sozinho, não vou atrapalhar seu vinho.\n\nLina segue atendendo a mesa; o anão não interrompe. Mira permanece de pé, com a mão no encosto e as orelhas voltadas para Dante, aguardando a resposta dele.\n\n⚙️ Cinco minutos passam; nenhuma nova compra é feita.\n\n1. Apresentar-se a Mira e dizer que veio conhecer a noite da cidade.\n2. Convidar Mira a sentar e perguntar sobre ela.\n3. Perguntar o que a trouxe ao Candeeiro.\n4. Dizer que prefere ficar sozinho por enquanto.\n5. Perguntar a Mira o que ela conhece sobre Ars.\n6. Outra ação (descreva)",
+  "revision_after": 51,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 12,
+    "label": "K450 Primavera 10, 00:12"
+  },
+  "assigned": {
+    "events": [
+      "E000099"
+    ],
+    "knowledge": [
+      "K0361",
+      "K0362"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:39:39+00:00",
+  "seal": "47f70600a7d421187b379fb1c194109e4b8ebded0b86cb98cf8de8e53f3003d7"
+}

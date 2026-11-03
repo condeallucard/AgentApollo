@@ -1,0 +1,125 @@
+{
+  "turn": "T000063",
+  "session": "S0001",
+  "base_revision": 61,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 634
+  },
+  "player_input": "Ler a carta com atenção e perguntar a Albrecht o que sabe sobre Barão Walter, suas terras e possíveis interesses íntimos ou matrimoniais.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Carta lida por inteiro com o que já estava estabelecido; mestre responde pelo conhecimento profissional e informa lacunas sobre vida íntima e família. Nenhuma resposta enviada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Esclarece o conteúdo do convite, a localização e o contrato anterior, reconhece que não conhece a vida íntima ou família do barão e distingue costumes nobres do caso concreto",
+      "uses_knowledge": [
+        "K0109",
+        "K0122",
+        "K0394"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "atento à decisão dos Quincys",
+        "intentions": [
+          "Encaminhar a resposta dos Quincys ao convite de Walter caso desejem"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_albrecht_guilda",
+      "item": {
+        "belief": "A Baronia de Walter é vassala da Coroa e se estende por aldeias e campos na estrada de Ars, sujeita a tributo.",
+        "about": [
+          "loc_baronia_walter"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante lê integralmente a carta do Barão Walter: notícia do feito no labirinto, convite aos três para conversar sobre a região e possíveis serviços, resposta pela guilda; sem data, local, preço, título ou condições. Pergunta a Albrecht sobre o barão, suas terras e interesses íntimos ou matrimoniais. Albrecht informa que a baronia vassala da Coroa compreende aldeias e campos na estrada, onde grupo escoltou mantimentos pelo Vau e Brejo, e que há tributo na estrada; não sabe de filha, plano de casamento ou preferências íntimas do barão. Indica casamento e serviço como possíveis caminhos de ascensão, sem atribuí-los ao convite.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Dante leu o convite de Walter; Albrecht explicou o que sabe sobre a baronia e desconhece detalhes íntimos ou matrimoniais. A resposta ainda não foi enviada."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Albrecht que encaminhe uma resposta aceitando conversar com o barão.",
+      "Pedir que solicite ao barão mais detalhes sobre o encontro e seus objetivos.",
+      "Esperar Gerard e Pernida retornarem antes de responder.",
+      "Perguntar mais a Albrecht sobre a escolta que os Quincys fizeram na baronia.",
+      "Guardar o convite e sair para procurar Gerard e Pernida."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 10 da primavera de K450, manhã\n\nAlbrecht deixa a carta à disposição de Dante e afasta o livro de registros para que ele tenha espaço no balcão. O selo foi rompido pelo mestre da filial; no papel, a mensagem é breve e dirigida aos Quincys:\n\n> Aos Quincys,\n>\n> Chegou a mim notícia de seu feito no labirinto. Desejo conversar com os três sobre nossa região e possíveis serviços. Peço que transmitam sua resposta por intermédio da Guilda de Aventureiros de Ars.\n>\n> Barão Walter\n\nNão há no texto data, local de encontro, descrição de serviço, valor ou promessa de título. A carta pede uma resposta; o barão ainda não apresentou condições.\n\nDante ergue os olhos para o mestre da filial.\n\n— O que sabe de Walter e de suas terras? E de seus interesses particulares? Falo de mulheres a seu serviço ou de casamento para alguém de sua família.\n\nAlbrecht apoia as duas mãos no balcão. A voz baixa mantém a conversa entre eles, sob o ruído do salão.\n\n— As terras dele ficam ao longo da estrada de Ars. Vocês já trabalharam naquela direção: a escolta de mantimentos passou pelo Vau e pelo Brejo, dentro da baronia. Ele é vassalo da Coroa; aldeias e campos dependem daquela estrada, e há tributo sobre ela.\n\nEle toca a borda da carta com um dedo.\n\n— Sobre uma filha, casamento ou o que procura entre suas empregadas: não tenho informação para lhe dar. Não seria honesto transformar o costume de uma casa em notícia sobre a dele. O convite não menciona família nem oferece casamento.\n\n— Na nobreza de Asura, alianças matrimoniais e serviço à casa podem abrir portas — continua, com cuidado. — Isso não me diz por que Walter chamou vocês. Se quiser saber o que ele oferece ou espera, posso encaminhar uma resposta pedindo os termos ou um encontro. Você também pode esperar seus companheiros.\n\nAlbrecht deixa a carta ao alcance de Dante. Não há compromisso firmado, e ele aguarda o que o aventureiro quer fazer com o convite.\n\n⚙️ A carta foi lida; Albrecht distinguiu o que sabe daquilo que desconhece. Nenhuma resposta foi enviada. Dez minutos passam.\n\n1. Pedir a Albrecht que encaminhe uma resposta aceitando conversar com o barão.\n2. Pedir que solicite ao barão mais detalhes sobre o encontro e seus objetivos.\n3. Esperar Gerard e Pernida retornarem antes de responder.\n4. Perguntar mais a Albrecht sobre a escolta que os Quincys fizeram na baronia.\n5. Guardar o convite e sair para procurar Gerard e Pernida.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "A cena é uma conversa no salão sobre a carta; a pessoa do fato F0018 não está presente e não há motivo para expor sua história aqui."
+  },
+  "revision_after": 62,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 644,
+    "label": "K450 Primavera 10, 10:44"
+  },
+  "assigned": {
+    "events": [
+      "E000113"
+    ],
+    "knowledge": [
+      "K0395",
+      "K0396",
+      "K0397"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T01:59:53+00:00",
+  "seal": "7104c14a037d3a03b6cce1cd3f9a30b9490d38396120dabc3d81139274b019bc"
+}

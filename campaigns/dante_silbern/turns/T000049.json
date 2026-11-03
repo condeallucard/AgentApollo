@@ -1,0 +1,94 @@
+{
+  "turn": "T000049",
+  "session": "S0001",
+  "base_revision": 47,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1435
+  },
+  "player_input": "Observar com atenção a aparência, feições e reações das pessoas na taverna.",
+  "intent": {
+    "type": "explore.observe",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Complemento de observação com descrição física e reações perceptíveis, sem deduzir intenções.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lina_candeeiro.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta de pele morena clara, olhos castanhos, rosto arredondado e pequenas linhas nos cantos dos olhos; cabelo castanho preso em trança grossa com fios soltos na têmpora, mangas arregaçadas e avental claro",
+      "reason": "detalhes_observados"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Dante observa os fregueses: mulher bestial adulta de pele dourada, olhos âmbar, cabelo castanho escuro ondulado até os ombros, orelhas castanhas de pontas escuras e cicatriz clara junto à sobrancelha esquerda; anão de pele avermelhada, olhos escuros, cabelo e barba negros presos, ombros largos e mãos grossas; homem humano de cabelo escuro, olhos castanhos, pele tostada, rosto comprido e barba curta irregular; outro homem humano de cabelo claro rente, olhos cinzentos, nariz largo e ombros largos. Olhares e pausa na conversa reagem à presença de Dante; Lina trabalha e olha para ele.",
+      "witnesses": [],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Dante está no balcão com vinho; observou quatro fregueses e Lina, alguns olham para ele."
+  },
+  "menu": {
+    "options": [
+      "Conversar com a mulher bestial.",
+      "Cumprimentar o anão e perguntar sobre a noite dele.",
+      "Dirigir-se aos dois homens e perguntar sobre a estrada.",
+      "Conversar com Lina sobre o movimento da taverna e da cidade.",
+      "Permanecer no balcão e apreciar o vinho, observando o salão."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 9 da primavera de K450, perto da meia-noite\n\nO vinho repousa diante de Dante enquanto a luz do fogo alcança os rostos ao redor do salão.\n\nLina tem pele morena clara, olhos castanhos e um rosto arredondado, marcado por pequenas linhas nos cantos dos olhos. Alguns fios escapam da trança castanha junto à têmpora. Ela se move com rapidez entre as tigelas; ao passar pelo balcão, sustenta por um instante o olhar em Dante, antes de conferir a mesa dos homens.\n\nA mulher bestial está sentada a poucos lugares dele. Tem pele dourada, olhos âmbar e cabelos castanhos escuros até os ombros, ligeiramente ondulados. As orelhas de pelo castanho, com pontas mais escuras, sobressaem entre os fios. O rosto é de traços firmes, com nariz reto e uma pequena cicatriz clara junto à sobrancelha esquerda. Sob o casaco de viagem, os ombros têm a postura de quem passou tempo carregando peso; suas mãos rodeiam a caneca quente. Ela levanta o rosto ao perceber o olhar de Dante, e seus olhos se demoram nele por um momento antes de descerem para a bebida. Não há como concluir por esse gesto o que deseja.\n\nÀ mesa da parede, o homem de cabelo escuro tem olhos castanhos, pele tostada e um rosto comprido, com barba curta e irregular. O companheiro, de cabelo claro cortado rente, tem olhos cinzentos, nariz largo e uma dobra profunda entre as sobrancelhas. Ambos vestem roupas práticas de viagem. O primeiro torna a olhar para Dante; o segundo acompanha a direção do olhar, interrompe a frase sobre a carga e baixa um pouco a voz ao retomá-la. Os dois continuam atentos à presença dele entre uma palavra e outra.\n\nO anão tem pele avermelhada pelo calor, olhos escuros sob sobrancelhas espessas e cabelo negro recolhido atrás da cabeça. Sua barba, também escura, é presa perto da ponta por uma tira de couro. De ombros largos e mãos grossas, ele afasta a tigela vazia, olha para Dante por cima dela e depois para Lina, esperando que a recolha.\n\nA presença de Dante alcança a mesa dos homens e o balcão sem que ele precise chamar ninguém: há olhares demorados, uma conversa que baixa de volume e uma pausa no movimento do anão. Lina continua trabalhando. A mulher bestial mantém a caneca nas mãos, agora com o rosto voltado o suficiente para perceber se Dante falar com ela.\n\n1. Conversar com a mulher bestial.\n2. Cumprimentar o anão e perguntar sobre a noite dele.\n3. Dirigir-se aos dois homens e perguntar sobre a estrada.\n4. Conversar com Lina sobre o movimento da taverna e da cidade.\n5. Permanecer no balcão e apreciar o vinho, observando o salão.\n6. Outra ação (descreva)",
+  "revision_after": 48,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1435,
+    "label": "K450 Primavera 9, 23:55"
+  },
+  "assigned": {
+    "events": [
+      "E000096"
+    ],
+    "knowledge": [
+      "K0355"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:25:50+00:00",
+  "seal": "2d245d300ac37b06372c09ae7c20d15d931e552649080c96f375e3fe76806d4b"
+}

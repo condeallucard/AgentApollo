@@ -1,0 +1,103 @@
+{
+  "turn": "T000047",
+  "session": "S0001",
+  "base_revision": 45,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1430
+  },
+  "player_input": "Sentar no balcão e pedir cardápio e ver quem está na taverna.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Atendimento comum sem resistência; opções e preços definidos por Lina, refeição na base de economy.json; nenhum consumo ou pagamento.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Atende ao pedido, informa as opções e preços disponíveis e recolhe a tigela vazia de outro freguês, aguardando a escolha de Dante",
+      "uses_knowledge": [
+        "K0348"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante senta no balcão e pede as opções; Lina informa caldo com pão por 8 cobres, cerveja por 2, vinho por 3 e água sem cobrança. Nenhum pedido ou pagamento. Dante observa o anão comendo, dois homens conversando sobre carga e mulher bestial junto ao balcão.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "situation": "Dante está sentado ao balcão do Candeeiro; Lina informou as opções e preços e espera seu pedido. Outros fregueses seguem no salão."
+  },
+  "menu": {
+    "options": [
+      "Pedir o caldo com pão e uma caneca de cerveja.",
+      "Pedir o caldo com pão e vinho.",
+      "Pedir apenas água e conversar com Lina.",
+      "Aproximar-se da mulher bestial e iniciar uma conversa.",
+      "Aproximar-se dos homens junto à parede e perguntar sobre a estrada."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 9 da primavera de K450, noite\n\nO anão raspa o fundo da tigela com um pedaço de pão. Perto da parede, os dois homens continuam falando da carga que precisa sair cedo; junto ao balcão, a mulher de orelhas bestiais conserva as mãos ao redor da caneca. O fogo estala ao fundo e Lina volta da panela, limpando as mãos no avental.\n\nDante toma lugar no balcão. A madeira cede um ruído breve sob seu peso; do assento ele tem o salão inteiro à vista, sem precisar se voltar a cada voz. O anão ainda está comendo, os dois homens permanecem junto à parede e a mulher bestial está a poucos lugares dele. Nenhum deles se apresenta ou pede sua atenção.\n\n— Mostre-me o que ainda serve esta noite.\n\nLina se aproxima. Ela aponta para a panela e enumera o que tem disponível, deixando os preços claros antes de pegar qualquer tigela.\n\n— Caldo com pão, oito cobres. Para beber, cerveja por dois cobres a caneca ou vinho por três. Água, se preferir, não cobro. É o que tenho para servir agora.\n\nO anão ergue a tigela vazia na direção dela. Lina vê o gesto e responde antes de voltar a Dante:\n\n— Já levo. Um instante.\n\nEla recolhe a tigela e a deixa atrás do balcão. A mulher bestial olha de relance para a panela; um dos homens junto à parede continua a conversa em voz baixa. No canto, visível apenas para Dante, Aden permanece sentado, olhos fechados, a manga esquerda vazia e a mão direita sobre a mesa.\n\nLina aguarda diante do balcão, pronta para anotar o pedido.\n\n⚙️ Cardápio informado: caldo com pão, 8 cobres; cerveja, 2; vinho, 3; água sem cobrança. Nada foi pedido ou pago. Três minutos passam.\n\n1. Pedir o caldo com pão e uma caneca de cerveja.\n2. Pedir o caldo com pão e vinho.\n3. Pedir apenas água e conversar com Lina.\n4. Aproximar-se da mulher bestial e iniciar uma conversa.\n5. Aproximar-se dos homens junto à parede e perguntar sobre a estrada.\n6. Outra ação (descreva)",
+  "revision_after": 46,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1433,
+    "label": "K450 Primavera 9, 23:53"
+  },
+  "assigned": {
+    "events": [
+      "E000093"
+    ],
+    "knowledge": [
+      "K0350",
+      "K0351"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:04:43+00:00",
+  "seal": "0cdcb03d9fbf2962e7d98654e2e7c9b8608c79256c4444d689171cf760ad9af5"
+}

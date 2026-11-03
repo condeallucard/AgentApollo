@@ -20,6 +20,145 @@
         "day": 162008,
         "turn": "T000046"
       }
+    },
+    {
+      "belief": "Dante senta no balcão e pede as opções; Lina informa caldo com pão por 8 cobres, cerveja por 2, vinho por 3 e água sem cobrança. Nenhum pedido ou pagamento. Dante observa o anão comendo, dois homens conversando sobre carga e mulher bestial junto ao balcão.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000093",
+      "confidence": "high",
+      "id": "K0350",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000047"
+      }
+    },
+    {
+      "belief": "Dante pede vinho, paga 3 cobres e recebe uma caneca servida por Lina.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000094",
+      "confidence": "high",
+      "id": "K0352",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000048"
+      }
+    },
+    {
+      "belief": "Os dois homens que discutiam a carga saem da taverna; o anão permanece e Lina recolhe sua tigela. Duas mulheres adultas entram de mãos dadas e se sentam: uma humana alta, pele escura, olhos castanhos, cabelo negro em coque, vestido verde gasto; outra elfa de pele clara, olhos verdes, cabelo ruivo trançado, corpo de quadris largos, saia azul e blusa de linho. A humana pergunta se está aberto, Lina oferece vinho e caldo, e as duas decidem o pedido. A mulher bestial termina a bebida e cumprimenta Dante com uma inclinação de cabeça.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0356",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000050"
+      }
+    },
+    {
+      "belief": "Dante apresenta-se como Dante Silbern, diz que veio conhecer a noite da cidade, convida Mira a sentar e pergunta por que veio ao Candeeiro. Mira aceita, explica que acompanhou uma carroça de tecidos, terminou a entrega tarde e veio comer por indicação; troca uma brincadeira com Lina e pergunta o que Dante encontrou naquela noite.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0363",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "Dante diz a Mira que é só um aventureiro de Rank A. Mira reage à raridade e ao peso do histórico, sem inferir poder exato. Lina, que ouve e conhece o rumor da cidade, pergunta se ele e os companheiros são os Quincy; Mira lembra do rumor da aranha e pergunta como foi o labirinto, sem afirmar que o reconheceu antes.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0368",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Dante confirma a Lina que pertence aos Quincys e pergunta o que Mira ouviu. Mira relata os rumores R0002 e R0001: aranha do contrato A abatida, carcaça preservada, ninguém ferido, promoção por Albrecht, rapidez e respeito por carregadores e clientes; ela não conhece detalhes do combate. Lina comenta a notícia que circula e Mira oferece ouvir o relato ou mudar de assunto.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0371",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000057"
+      }
+    },
+    {
+      "belief": "Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000104",
+      "confidence": "high",
+      "id": "K0374",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000059"
+      }
     }
   ]
 }

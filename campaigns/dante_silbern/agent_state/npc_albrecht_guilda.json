@@ -3,24 +3,25 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Reter os Quincy na filial com bons contratos e compra de materiais"
+    "Encaminhar a resposta dos Quincys ao convite de Walter caso desejem"
   ],
-  "mood": "convencido da capacidade de entrega dos Quincy",
+  "mood": "atento à decisão dos Quincys",
   "next_initiative": {
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000045",
-    "decision": "Aceita que os Quincy conversem e aguarda decisão de venda",
+    "turn": "T000063",
+    "decision": "Esclarece o conteúdo do convite, a localização e o contrato anterior, reconhece que não conhece a vida íntima ou família do barão e distingue costumes nobres do caso concreto",
     "uses_knowledge": [
-      "K0310",
-      "K0315"
+      "K0109",
+      "K0122",
+      "K0394"
     ]
   },
   "reflections": [],
-  "wants_checked": 162007,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000046",
+  "wants_checked": 162009,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000063",
   "offers": [
     {
       "id": "compra_lote_aranha",

@@ -1500,6 +1500,70 @@
         "day": 162008,
         "turn": "T000046"
       }
+    },
+    {
+      "belief": "Dante pergunta a Gerard e Pernida se desejam missões ou descanso. Gerard quer continuar ativo e ouvir quem os procura; Pernida quer acompanhar e conhecer o trabalho dos artesãos que aproveitam as placas. Os três vão à filial juntos.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000108",
+      "confidence": "high",
+      "id": "K0382",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000060"
+      }
+    },
+    {
+      "belief": "Na guilda, Dante pergunta a Albrecht se alguém procura os Quincys. Albrecht informa a visita de Silas e seu interesse em conversar sobre escolta, esclarece que não recebeu condições de contrato e explica que pedidos S são raros e a promoção A para S requer feito excepcional e sede mundial. Gerard quer ouvir Silas e Pernida pergunta quantas carroças, informação ainda desconhecida.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0385",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000060"
+      }
+    },
+    {
+      "belief": "Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0390",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000062"
+      }
     }
   ]
 }

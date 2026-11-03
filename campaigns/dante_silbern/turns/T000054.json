@@ -1,0 +1,70 @@
+{
+  "turn": "T000054",
+  "session": "S0001",
+  "base_revision": 52,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 17
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pendências de exposição revistas: nenhum portador ou causa estabelecida nesta cena.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "theme_skip": {
+    "slavery": "Nenhuma pessoa em cena tem plano ou conhecimento estabelecido que traga o tema; conversa recém-iniciada na taverna não justifica inserção arbitrária.",
+    "tragedy": "Nenhuma pessoa em cena carrega tragédia estabelecida ou iniciativa ligada a ela; não introduzir ocorrência solta na conversa."
+  },
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 53,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 17,
+    "label": "K450 Primavera 10, 00:17"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:44:20+00:00",
+  "seal": "cf6ce82a6cfa33631920bf66a50e07cd17f441fe4c6dfe96270ad27a80f17995"
+}

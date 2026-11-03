@@ -1,0 +1,80 @@
+{
+  "id": "npc_barao_walter",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Barão Walter",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 400,
+      "season": "outono",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Homem adulto, cabelo castanho com grisalho nas têmporas, olhos castanhos e rosto de linhas firmes.",
+    "personality": "Ambicioso, atento a oportunidades e à posição da casa",
+    "voice": "Controlada, direta e cortês",
+    "background": "Barão vassalo da Coroa, com terras na estrada de Ars",
+    "earth_background": null,
+    "wants": "Fortalecer sua posição na sucessão e conhecer gente capaz que atua na região",
+    "wound": "",
+    "build": "Ombros largos, corpo robusto sob vestes nobres.",
+    "social_category": "profissional"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 0
+  },
+  "location": "loc_baronia_walter",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

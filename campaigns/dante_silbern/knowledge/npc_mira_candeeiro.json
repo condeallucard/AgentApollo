@@ -1,0 +1,108 @@
+{
+  "holder": "npc_mira_candeeiro",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Após alguns minutos, a mulher bestial aproxima-se do banco ao lado de Dante, comenta a presença dele, pergunta se veio conhecer a cidade ou espera alguém, apresenta-se como Mira e diz que respeitará se ele preferir ficar sozinho. Ela aguarda sem sentar ou tocar nele.",
+      "about": [
+        "npc_mira_candeeiro",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000099",
+      "confidence": "high",
+      "id": "K0361",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Dante apresenta-se como Dante Silbern, diz que veio conhecer a noite da cidade, convida Mira a sentar e pergunta por que veio ao Candeeiro. Mira aceita, explica que acompanhou uma carroça de tecidos, terminou a entrega tarde e veio comer por indicação; troca uma brincadeira com Lina e pergunta o que Dante encontrou naquela noite.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0365",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "Dante diz a Mira que é só um aventureiro de Rank A. Mira reage à raridade e ao peso do histórico, sem inferir poder exato. Lina, que ouve e conhece o rumor da cidade, pergunta se ele e os companheiros são os Quincy; Mira lembra do rumor da aranha e pergunta como foi o labirinto, sem afirmar que o reconheceu antes.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0367",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Dante confirma a Lina que pertence aos Quincys e pergunta o que Mira ouviu. Mira relata os rumores R0002 e R0001: aranha do contrato A abatida, carcaça preservada, ninguém ferido, promoção por Albrecht, rapidez e respeito por carregadores e clientes; ela não conhece detalhes do combate. Lina comenta a notícia que circula e Mira oferece ouvir o relato ou mudar de assunto.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0370",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000057"
+      }
+    },
+    {
+      "belief": "Dante relata a Mira como Pernida controlou a aranha com nervos e Gerard a matou com cortes atrás da cabeça, preservando as presas e a carcaça. Mira reconhece o trabalho conjunto, Lina comenta as versões que ouviu, e Mira agradece a conversa; despedem-se.",
+      "about": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000104",
+      "confidence": "high",
+      "id": "K0376",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000059"
+      }
+    }
+  ]
+}

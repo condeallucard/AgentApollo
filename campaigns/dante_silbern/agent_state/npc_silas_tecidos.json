@@ -1,0 +1,25 @@
+{
+  "npc": "npc_silas_tecidos",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Encontrar escolta confiável para uma remessa de tecidos",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "intentions": [
+    "Conversar com os Quincys pela filial antes de propor condições"
+  ],
+  "mood": "interessado",
+  "wants_checked": 162009,
+  "next_initiative": {
+    "day": 162013
+  },
+  "last_decision": {
+    "turn": "T000060",
+    "decision": "Procura os Quincys pelo nome para sondar uma possível escolta, sem apresentar ainda proposta fechada",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0
+}

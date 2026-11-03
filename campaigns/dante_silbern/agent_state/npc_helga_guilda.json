@@ -2,23 +2,20 @@
   "npc": "npc_helga_guilda",
   "goals": [],
   "plan": null,
-  "intentions": [
-    "Encerrar o registro do lote comprado dos Quincy"
-  ],
-  "mood": "impressionada com a entrega e concentrada na conferência",
+  "intentions": [],
+  "mood": "satisfeita com a conferência encerrada",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Conclui a compra e distribui o pagamento após a concordância do grupo",
+    "turn": "T000051",
+    "decision": "Encerra o registro do lote comprado e deixa o documento na filial para consulta",
     "uses_knowledge": [
-      "K0325",
-      "K0335"
+      "K0341"
     ]
   },
   "reflections": [],
-  "wants_checked": 162007,
+  "wants_checked": 162009,
   "static_decisions": 0,
   "last_appearance_turn": "T000046"
 }

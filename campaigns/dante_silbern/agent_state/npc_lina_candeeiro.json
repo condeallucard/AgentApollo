@@ -14,10 +14,15 @@
   "mood": "ocupada com o fim da noite",
   "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Recebe o novo freguês, apresenta-se e oferece lugar, caldo ou bebida sem presumir pedido",
-    "uses_knowledge": []
+    "turn": "T000059",
+    "decision": "Comenta que ouviu várias versões sobre as presas e continua recolhendo as tigelas",
+    "uses_knowledge": [
+      "K0371"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000046"
+  "last_appearance_turn": "T000059",
+  "next_initiative": {
+    "day": 162010
+  }
 }

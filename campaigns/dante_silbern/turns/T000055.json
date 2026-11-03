@@ -1,0 +1,155 @@
+{
+  "turn": "T000055",
+  "session": "S0001",
+  "base_revision": 53,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 17
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Leva 64: compleições, preferência pessoal de Dante e portador local de escravidão e tragédia; sem alterar cena nem narrativa anterior.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lina_candeeiro.json",
+      "path": "profile.build",
+      "value": "Compleição cheia, ombros arredondados e cintura sob o avental; braços fortes de trabalho.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira_candeeiro.json",
+      "path": "profile.build",
+      "value": "Forte, ombros e braços firmes, cintura marcada e seios médios visíveis sob a túnica.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "profile.build",
+      "value": "Compleição média, ombros retos e cintura moderada sob a roupa de trabalho.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "path": "profile.build",
+      "value": "Homem de compleição robusta, ombros largos e tronco espesso sob a roupa.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "profile.build",
+      "value": "Compleição sólida, braços de trabalhador e tronco largo sob o casaco.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hans.json",
+      "path": "profile.build",
+      "value": "Largo e barrigudo, com braços grossos sob o avental de couro.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.build",
+      "value": "Magra e ágil, ombros estreitos e cintura fina sob a roupa de trabalho.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.build",
+      "value": "Enorme, muito alto, peito de barril e ombros vastos sob a armadura.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.build",
+      "value": "Magro e andrógino, ombros estreitos e membros finos sob as roupas.",
+      "reason": "leva64"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.preference",
+      "value": "Dante sente preferência por mulheres adultas com seios extremamente grandes; associa essa preferência, como crença pessoal oriunda de uma referência cultural japonesa, à ideia de fertilidade e carinho, sem tratar aparência como prova do caráter ou fertilidade de alguém.",
+      "reason": "preferencia_declarada_pelo_jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Em Ars, numa casa de família abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho compulsório marcam sua vida. Escravidão e tragédia local, conforme a modalidade de Asura em cult_escravidao; não é algo que Dante tenha visto ou saiba.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "escravidao",
+        "tragedia",
+        "asura"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 54,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 17,
+    "label": "K450 Primavera 10, 00:17"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0018"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T23:57:23+00:00",
+  "seal": "4c5b47aaf82b740105dc7e34abefb37d2ee1b98d0d803aed91cdcc732529637d"
+}

@@ -30,16 +30,16 @@
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Confirma a venda pela oferta já examinada e volta a dormir após receber sua parte",
+    "turn": "T000062",
+    "decision": "Aceita avisar sobre adultos interessados e capazes, e escolhe observar combatentes na cidade",
     "uses_knowledge": [
-      "K0311",
-      "K0320"
+      "K0332",
+      "K0385"
     ]
   },
   "reflections": [],
   "trajectory": "Usa a vida de aventureiro para lutar, ganhar e procurar gente que mereça apresentar ao rei",
-  "wants_checked": 162007,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000046"
+  "wants_checked": 162009,
+  "static_decisions": 2,
+  "last_appearance_turn": "T000062"
 }

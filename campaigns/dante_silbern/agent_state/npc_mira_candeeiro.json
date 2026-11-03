@@ -1,0 +1,26 @@
+{
+  "npc": "npc_mira_candeeiro",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Conversar um pouco antes de encerrar a noite",
+      "priority": 2,
+      "status": "active"
+    }
+  ],
+  "intentions": [],
+  "mood": "satisfeita com a conversa",
+  "wants_checked": 162009,
+  "next_initiative": {
+    "day": 162012
+  },
+  "last_decision": {
+    "turn": "T000059",
+    "decision": "Escuta o relato, reconhece a coordenação dos companheiros e agradece a conversa antes da partida",
+    "uses_knowledge": [
+      "K0370"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000059"
+}

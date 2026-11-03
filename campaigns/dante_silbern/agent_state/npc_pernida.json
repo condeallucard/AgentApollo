@@ -22,24 +22,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Observar habilidades e interesse de adultos com domínio ao menos Avançado para apresentar a Dante",
-    "Entender o aproveitamento das placas da aranha por artesãos"
+    "Procurar os artesãos das placas",
+    "Observar possíveis candidatos adultos voluntários para informar Dante"
   ],
-  "mood": "curioso por possíveis novos Quincy",
+  "mood": "curioso sobre as placas",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Concorda em vender, continua curioso sobre o trabalho dos artesãos e volta a dormir",
+    "turn": "T000062",
+    "decision": "Aceita procurar os artesãos das placas e observar candidatos adultos voluntários sem prometer qualquer dom",
     "uses_knowledge": [
-      "K0312",
-      "K0321"
+      "K0333",
+      "K0386"
     ]
   },
   "reflections": [],
   "trajectory": "Conhece o mundo pelos trabalhos e passa a observar quem pode querer se juntar aos Quincy",
-  "wants_checked": 162007,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000046"
+  "wants_checked": 162009,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000062"
 }

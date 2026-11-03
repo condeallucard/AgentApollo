@@ -446,6 +446,125 @@
         "day": 162008,
         "turn": "T000046"
       }
+    },
+    {
+      "belief": "Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+      "about": [
+        "npc_silas_tecidos"
+      ],
+      "source": "witnessed",
+      "event": "E000107",
+      "confidence": "high",
+      "id": "K0379",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000060"
+      }
+    },
+    {
+      "belief": "Na guilda, Dante pergunta a Albrecht se alguém procura os Quincys. Albrecht informa a visita de Silas e seu interesse em conversar sobre escolta, esclarece que não recebeu condições de contrato e explica que pedidos S são raros e a promoção A para S requer feito excepcional e sede mundial. Gerard quer ouvir Silas e Pernida pergunta quantas carroças, informação ainda desconhecida.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0387",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000060"
+      }
+    },
+    {
+      "belief": "Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0388",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Um mensageiro entrega à guilda carta do Barão Walter convidando os Quincys a conversar. Albrecht lê e transmite a Dante o convite, sem prometer condições ou aceitação em nome de qualquer parte.",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000112",
+      "confidence": "high",
+      "id": "K0394",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Dante lê integralmente a carta do Barão Walter: notícia do feito no labirinto, convite aos três para conversar sobre a região e possíveis serviços, resposta pela guilda; sem data, local, preço, título ou condições. Pergunta a Albrecht sobre o barão, suas terras e interesses íntimos ou matrimoniais. Albrecht informa que a baronia vassala da Coroa compreende aldeias e campos na estrada, onde grupo escoltou mantimentos pelo Vau e Brejo, e que há tributo na estrada; não sabe de filha, plano de casamento ou preferências íntimas do barão. Indica casamento e serviço como possíveis caminhos de ascensão, sem atribuí-los ao convite.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000113",
+      "confidence": "high",
+      "id": "K0396",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000063"
+      }
+    },
+    {
+      "belief": "A Baronia de Walter é vassala da Coroa e se estende por aldeias e campos na estrada de Ars, sujeita a tributo.",
+      "about": [
+        "loc_baronia_walter"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0397",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000063"
+      }
     }
   ]
 }

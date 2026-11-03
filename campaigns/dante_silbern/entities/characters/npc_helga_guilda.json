@@ -20,7 +20,8 @@
     "background": "Recepcionista da Guilda de Aventureiros em Ars",
     "earth_background": null,
     "wants": "Atender quem procura a guilda",
-    "wound": ""
+    "wound": "",
+    "build": "Compleição média, ombros retos e cintura moderada sob a roupa de trabalho."
   },
   "stats": {
     "attributes": {

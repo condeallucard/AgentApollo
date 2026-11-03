@@ -21,7 +21,7 @@
   "mood": "atento ao começo da procura do filho",
   "reflections": [],
   "trajectory": "Acompanha o crescimento profissional de Dante e oferece conforto de pai, sem escolher o caminho dele",
-  "last_appearance_turn": "T000046",
+  "last_appearance_turn": "T000057",
   "static_decisions": 0,
   "wants_checked": 162007,
   "last_decision": {
@@ -35,5 +35,5 @@
   "next_initiative": {
     "day": 162011
   },
-  "last_blessing_turn": "T000046"
+  "last_blessing_turn": "T000057"
 }

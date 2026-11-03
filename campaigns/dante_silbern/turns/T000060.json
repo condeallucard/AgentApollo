@@ -1,0 +1,351 @@
+{
+  "turn": "T000060",
+  "session": "S0001",
+  "base_revision": 58,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 524
+  },
+  "player_input": "Perguntar a Gerard e Pernida se querem missões ou descansar, e ir com eles falar com Albrecht se alguém procura os Quincys.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Desde a promoção, alguém procurou os Quincys pelo nome na filial de Ars?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O feito público de ontem espalhou rumor em Ars e o grupo tem renome local 9, embora a promoção seja recente.",
+      "roll": 19,
+      "answer": "SIM",
+      "log_id": "D000034"
+    }
+  ],
+  "resolution": "Consulta aos companheiros e ao mestre concluída; interesse de Silas verificado pelo oráculo e detalhado sem assumir contrato ou escolha do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_silas_tecidos",
+      "decision": "Procura os Quincys pelo nome para sondar uma possível escolta, sem apresentar ainda proposta fechada",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Quer continuar em missão, conhecer o interessado e observar possíveis candidatos, sem aceitar trabalho sem saber termos",
+      "uses_knowledge": [
+        "K0329",
+        "K0332"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Quer acompanhar o grupo e conhecer o destino artesanal das placas; pergunta quantas carroças há, sem aceitar contrato",
+      "uses_knowledge": [
+        "K0330",
+        "K0340"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso sobre a remessa e as placas",
+        "intentions": [
+          "Ouvir as condições de Silas",
+          "Conhecer o trabalho dos artesãos com as placas"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Transmite o interesse recebido de Silas, aponta condições ainda desconhecidas e explica a raridade de pedidos S e a promoção por sede e feito excepcional",
+      "uses_knowledge": [
+        "K0315",
+        "K0178"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_silas_tecidos.json",
+      "value": {
+        "id": "npc_silas_tecidos",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Silas",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 410,
+            "season": "outono",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem adulto de cabelos escuros e curtos, olhos castanhos, pele morena e rosto largo; usa casaco de comerciante.",
+          "personality": "Prático, negocia com cuidado",
+          "voice": "Rápida e cordial",
+          "background": "Comerciante de tecidos em Ars",
+          "earth_background": null,
+          "wants": "Conversar com os Quincys sobre escolta de uma remessa",
+          "wound": "",
+          "build": "Corpo robusto e baixa estatura, barriga sob casaco de lã.",
+          "social_category": "profissional"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "npc:npc_silas_tecidos",
+      "op": "create",
+      "file": "agent_state/npc_silas_tecidos.json",
+      "value": {
+        "npc": "npc_silas_tecidos",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Encontrar escolta confiável para uma remessa de tecidos",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Conversar com os Quincys pela filial antes de propor condições"
+        ],
+        "mood": "interessado"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "visita_ao_mestre"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "acompanha_Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "acompanha_Dante"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Desde a promoção, alguém procurou os Quincys pelo nome na filial de Ars? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Nesta manhã, Silas, comerciante de tecidos de Ars, procura na filial os Quincys pelo nome após ouvir do feito da aranha. Quer conversar sobre possível escolta de remessa; ainda não informa destino, prazo, valor ou condições de contrato.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_silas_tecidos"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Gerard e Pernida se desejam missões ou descanso. Gerard quer continuar ativo e ouvir quem os procura; Pernida quer acompanhar e conhecer o trabalho dos artesãos que aproveitam as placas. Os três vão à filial juntos.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda, Dante pergunta a Albrecht se alguém procura os Quincys. Albrecht informa a visita de Silas e seu interesse em conversar sobre escolta, esclarece que não recebeu condições de contrato e explica que pedidos S são raros e a promoção A para S requer feito excepcional e sede mundial. Gerard quer ouvir Silas e Pernida pergunta quantas carroças, informação ainda desconhecida.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_albrecht_guilda",
+      "npc_aden"
+    ],
+    "location": "loc_guilda_ars",
+    "situation": "Albrecht informou que Silas procura os Quincys para conversar sobre possível escolta; nenhuma proposta completa ou aceitação. Gerard e Pernida querem ouvir; Pernida deseja ver artesãos."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Albrecht que mande recado a Silas para conversar com os Quincys.",
+      "Perguntar a Albrecht quais pedidos completos estão abertos na guilda.",
+      "Perguntar onde os artesãos estão trabalhando nos materiais da aranha.",
+      "Perguntar a Albrecht como a filial e a sede acompanham feitos de grupos Rank A.",
+      "Agradecer e sair com Gerard e Pernida para conhecer a cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 10 da primavera de K450, manhã\n\nO salão da guilda já está acordado. Perto do quadro, uma mulher de orelhas bestiais compara dois papéis enquanto um homem de avental espera sua vez no balcão; mais adiante, um anão limpa a lama seca de uma bota com a ponta de uma faca. O cheiro de pão chega de algum lugar atrás do atendimento, junto ao ruído de vozes e madeira arrastando no chão.\n\nNo dormitório, Gerard está acordado quando Dante fala com os companheiros. O cavaleiro colossal se endireita, abrindo os ombros largos; Pernida, esguio sob a capa, levanta o rosto para ouvir.\n\n— Quero saber o que desejam hoje. Podemos procurar trabalho. Se preferirem descansar, também está bem.\n\nGerard responde primeiro, com a voz enchendo o quarto:\n\n— Descansei. Se existe uma luta digna de ser contada, quero estar nela! Mas conhecer quem procura os Quincys também vale a manhã. Um homem que deseja nosso nome pode ter visto outros capazes de carregá-lo.\n\nPernida olha para a porta, depois para Gerard.\n\n— Quero ir. E as placas? Gostaria de ver o que os artesãos fazem com elas. Podemos perguntar depois do trabalho de Albrecht.\n\n— Depois de perguntar — corrige Gerard. — Se o trabalho for uma luta, não conte comigo para passar o dia inteiro olhando um martelo.\n\n— Eu não pedi que olhasse — responde Pernida.\n\nOs três descem juntos. A conversa perto do quadro perde volume quando Gerard passa; o anão ergue os olhos para o tamanho do cavaleiro, e a mulher dos papéis acompanha Dante por um instante antes de voltar ao que está lendo. Helga atende no balcão. Ao ver o grupo, chama Albrecht, que aparece com um livro de registros nas mãos.\n\nO mestre da filial é um homem robusto, de ombros largos e tronco espesso sob a roupa. O cabelo castanho curto já tem fios grisalhos. Ele fecha o livro com cuidado e cumprimenta os três pelo nome.\n\n— Há alguém procurando os Quincys? — pergunta Dante.\n\n🔮 Oráculo: alguém procurou os Quincys pelo nome na filial desde a promoção? **Provável, 70%**; d100 = **19** — sim.\n⚙️ A chance foi fixada pela repercussão pública do feito e pelo renome que o grupo já tem em Ars.\n\n— Sim. Silas, um comerciante de tecidos da cidade, veio esta manhã. Ouviu sobre a aranha e perguntou pelos três, pelo nome do grupo. Quer conversar sobre escolta para uma remessa.\n\nAlbrecht abre o livro na página marcada e aponta a anotação.\n\n— Ele pediu que eu transmitisse o interesse. Ainda não deixou destino, prazo, valor ou condições suficientes para eu apresentar um contrato. Posso mandar recado de que vocês querem ouvi-lo; ele também pode voltar à filial. Vocês não devem resposta a ele só porque perguntou.\n\nGerard se inclina para ver a página. A sombra dos ombros cobre parte do registro.\n\n— Tecidos. Não prometem uma luta, mas alguém escolheu procurar os Quincys. Quero ouvir o que ele tem a dizer.\n\n— Quantas carroças? — pergunta Pernida.\n\n— Não sei ainda — diz Albrecht. — É uma das coisas que teremos de perguntar a Silas.\n\nO mestre fecha o livro, mas não o guarda.\n\n— Sobre Rank S: um pedido desse nível envolve ameaça regional. Alguns anos não trazem mais que um cartão assim. E a promoção de A para S não é uma placa que eu entregue aqui sozinho: precisa de feito excepcional e da sede mundial. O que vocês fizeram já chama atenção; não vou inventar um pedido S só para preencher o quadro.\n\nPernida observa o livro e volta a Dante. Gerard mantém a mão no encosto de uma cadeira próxima, aguardando. Albrecht está pronto para encaminhar a resposta do grupo a Silas.\n\n⚙️ Gerard e Pernida querem continuar ativos e ouvir o interessado; Pernida também quer conhecer o trabalho dos artesãos. Nenhum contrato foi oferecido ou aceito. Cerca de vinte minutos passam.\n\n1. Pedir a Albrecht que mande recado a Silas para conversar com os Quincys.\n2. Perguntar a Albrecht quais pedidos completos estão abertos na guilda.\n3. Perguntar onde os artesãos estão trabalhando nos materiais da aranha.\n4. Perguntar a Albrecht como a filial e a sede acompanham feitos de grupos Rank A.\n5. Agradecer e sair com Gerard e Pernida para conhecer a cidade.\n6. Outra ação (descreva)",
+  "revision_after": 59,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 544,
+    "label": "K450 Primavera 10, 09:04"
+  },
+  "assigned": {
+    "events": [
+      "E000107",
+      "E000108",
+      "E000109"
+    ],
+    "knowledge": [
+      "K0379",
+      "K0380",
+      "K0381",
+      "K0382",
+      "K0383",
+      "K0384",
+      "K0385",
+      "K0386",
+      "K0387"
+    ],
+    "facts": [
+      "F0019"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T01:00:28+00:00",
+  "seal": "e46ea61332be79d0cdf4cddd008689b17b587fd7ef4ea265f5ed4aa10494936e"
+}

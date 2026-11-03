@@ -1,0 +1,338 @@
+{
+  "turn": "T000062",
+  "session": "S0001",
+  "base_revision": 60,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 544
+  },
+  "player_input": "Pedir a Pernida que vá ver os artesãos, deixar Gerard livre, pedir que avisem se encontrarem adulto digno e voluntário para Quincy; esperar um nobre entrar no jogo.",
+  "intent": {
+    "type": "social.wait",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Companheiros saem sem candidato identificado; Barão Walter do mapa político toma iniciativa e envia convite pela filial, sem contrato nem compromisso.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita avisar sobre adultos interessados e capazes, e escolhe observar combatentes na cidade",
+      "uses_knowledge": [
+        "K0332",
+        "K0385"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita procurar os artesãos das placas e observar candidatos adultos voluntários sem prometer qualquer dom",
+      "uses_knowledge": [
+        "K0333",
+        "K0386"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Procurar os artesãos das placas",
+          "Observar possíveis candidatos adultos voluntários para informar Dante"
+        ],
+        "mood": "curioso sobre as placas"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Após receber a notícia do feito regional, convida os Quincys a conversar pela guilda para conhecer possíveis serviços, sem oferecimento de título ou condições",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Indica a Pernida onde perguntar pelos artesãos e entrega a Dante o convite recebido, deixando a decisão ao grupo",
+      "uses_knowledge": [
+        "K0315",
+        "K0387"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_barao_walter.json",
+      "value": {
+        "id": "npc_barao_walter",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Barão Walter",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 400,
+            "season": "outono",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem adulto, cabelo castanho com grisalho nas têmporas, olhos castanhos e rosto de linhas firmes.",
+          "personality": "Ambicioso, atento a oportunidades e à posição da casa",
+          "voice": "Controlada, direta e cortês",
+          "background": "Barão vassalo da Coroa, com terras na estrada de Ars",
+          "earth_background": null,
+          "wants": "Fortalecer sua posição na sucessão e conhecer gente capaz que atua na região",
+          "wound": "",
+          "build": "Ombros largos, corpo robusto sob vestes nobres.",
+          "social_category": "nobre"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_baronia_walter",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "create",
+      "file": "agent_state/npc_barao_walter.json",
+      "value": {
+        "npc": "npc_barao_walter",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Subir a visconde apostando numa facção da sucessão",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Conhecer os Quincys após notícia do feito na região",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Convidar os Quincys a uma conversa sobre a região e serviços possíveis"
+        ],
+        "mood": "interessado"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "procura_combatentes"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "procura_artesaos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "profile.social_category",
+      "value": "profissional",
+      "reason": "oficio_de_governo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pede a Pernida que procure os artesãos, deixa Gerard livre e pede aos dois que avisem se encontrarem adultos dignos e voluntários para se tornarem Quincy. Pernida aceita procurar as placas e consultar o interesse de possíveis pessoas sem oferecer dom; Gerard escolhe procurar combatentes e avisar Dante. Ainda não há candidato.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O Barão Walter, senhor de terras na estrada de Ars, recebe notícia do feito público dos Quincys e decide convidá-los por intermédio da guilda para conversar sobre a região e serviços possíveis. Nenhum título, terra, recompensa ou contrato é oferecido.",
+      "witnesses": [],
+      "actors": [
+        "npc_barao_walter"
+      ],
+      "location": "loc_baronia_walter",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Um mensageiro entrega à guilda carta do Barão Walter convidando os Quincys a conversar. Albrecht lê e transmite a Dante o convite, sem prometer condições ou aceitação em nome de qualquer parte.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_albrecht_guilda",
+      "npc_aden"
+    ],
+    "situation": "Dante espera na guilda; Gerard e Pernida foram por conta própria observar combatentes e procurar artesãos. Albrecht entrega convite do Barão Walter para conversar; nenhuma proposta nem aceitação."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Albrecht que aceite a conversa com o Barão Walter em nome do grupo.",
+      "Ler a carta com atenção e perguntar como responder diretamente ao barão.",
+      "Esperar o retorno de Gerard e Pernida antes de responder.",
+      "Perguntar a Albrecht o que sabe sobre o Barão Walter e suas terras.",
+      "Recusar o convite por enquanto e perguntar por outros caminhos na cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 10 da primavera de K450, manhã\n\nO livro de Albrecht permanece aberto sobre o balcão. A poucos passos, dois aventureiros discutem um dos papéis do quadro; um deles cede lugar a uma mulher que precisa passar com uma cesta de mantimentos. O salão segue seu movimento enquanto Dante se volta aos companheiros.\n\n— Pernida, vá ver os artesãos. Gerard, está livre para fazer o que desejar. Se encontrarem alguém digno de se tornar Quincy, avisem-me.\n\nPernida inclina a cabeça.\n\n— Vou ver as placas. Se encontrar alguém, pergunto se quer conhecer você. Não ofereço nada em seu nome.\n\n— E eu procurarei gente que saiba lutar! — Gerard bate o punho na palma aberta. — Se eu encontrar alguém digno e disposto, você será o primeiro a ouvir.\n\nAlbrecht explica a Pernida onde perguntar pelo destino dos materiais comprados pela filial. Os dois saem por escolha própria: Pernida para procurar os artesãos; Gerard interessado nos combatentes da cidade. Nenhum nome foi apresentado a Dante ainda.\n\nO tempo passa na guilda. Papéis saem do quadro e outros chegam às mãos dos atendentes; uma carroça para diante da entrada, descarrega e segue. O interesse de Silas permanece com Albrecht, sem resposta assumida pelo grupo.\n\nMais tarde, um mensageiro entrega ao mestre da filial uma carta fechada. Albrecht examina o selo e pede licença para abri-la. Depois de ler, procura Dante entre as mesas.\n\n— O Barão Walter quer conhecer os Quincys.\n\nEle coloca a carta diante de Dante. O texto pede uma conversa com o grupo sobre a região e possíveis serviços. Não traz título, terra nem recompensa prometida; é um convite para tratar pessoalmente, não um contrato já aceito.\n\n— As terras dele ficam na estrada de Ars. A notícia da aranha chegou à casa, e ele pediu que eu transmitisse o convite. Posso fazer chegar a resposta de vocês. Se quiserem os detalhes de qualquer serviço, será com ele.\n\nAlbrecht deixa a carta sobre a mesa. Do lado de fora, a carroça que chegou há pouco já abriu espaço para quem entra. Na filial, o assunto continua sendo a primeira aproximação de um nobre — e o que Dante fará com ela ainda está em aberto.\n\n⚙️ Gerard e Pernida saíram por iniciativa própria; ainda não há candidato identificado. Um convite do Barão Walter chegou pela guilda. Nenhum serviço, favor, título ou território foi aceito ou concedido. Noventa minutos passam.\n\n1. Pedir a Albrecht que aceite a conversa com o Barão Walter em nome do grupo.\n2. Ler a carta com atenção e perguntar como responder diretamente ao barão.\n3. Esperar o retorno de Gerard e Pernida antes de responder.\n4. Perguntar a Albrecht o que sabe sobre o Barão Walter e suas terras.\n5. Recusar o convite por enquanto e perguntar por outros caminhos na cidade.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 25 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 25 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser derrotado.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 61,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 634,
+    "label": "K450 Primavera 10, 10:34"
+  },
+  "assigned": {
+    "events": [
+      "E000110",
+      "E000111",
+      "E000112"
+    ],
+    "knowledge": [
+      "K0388",
+      "K0389",
+      "K0390",
+      "K0391",
+      "K0392",
+      "K0393",
+      "K0394"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T01:44:06+00:00",
+  "seal": "1912ef05c400e72e07deec96fd86ed821457f6397c6bed1b357ccd4d3fa40231"
+}

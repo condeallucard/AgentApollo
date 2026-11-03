@@ -7,7 +7,11 @@
     "name": "Pernida",
     "race": "race_humano",
     "sex": "andrógino",
-    "birth": null,
+    "birth": {
+      "year": -999550,
+      "season": "primavera",
+      "day": 1
+    },
     "physically_adult": true,
     "origin": "native",
     "appearance": "Adulto andrógino, magro, cabelo branco curto, luvas longas até o cotovelo; quando quer, a pele da mão esquerda se abre em fios de nervo prateado que viram a mão gigante do Rei das Almas",
@@ -22,7 +26,8 @@
       "o que é cada coisa deste mundo e como se mexe",
       "o que fere e o que não fere",
       "por que as pessoas fazem o que fazem"
-    ]
+    ],
+    "build": "1,70 m, esguio e magro, corpo e proporções de adulto, andrógino sob a capa"
   },
   "stats": {
     "attributes": {
@@ -126,7 +131,7 @@
   "money": {
     "copper": 13596
   },
-  "location": "loc_dormitorio_guilda_ars",
+  "location": "loc_ars",
   "conditions": [
     {
       "id": "dormindo",

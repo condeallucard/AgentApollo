@@ -1,0 +1,143 @@
+{
+  "turn": "T000053",
+  "session": "S0001",
+  "base_revision": 51,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 12
+  },
+  "player_input": "Apresentar-se a Mira e dizer que veio conhecer a noite da cidade. Pedir para ela se sentar e perguntar o que a traz ao Candeeiro.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Convite aceito sem resistência; Mira responde ao motivo da visita e puxa assunto.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Aceita sentar para conversar, conta que acompanhou entrega de tecidos e veio comer depois do trabalho; pergunta a Dante o que encontrou na noite",
+      "uses_knowledge": [
+        "K0361"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "à vontade e curiosa",
+        "intentions": [
+          "Conhecer Dante e ouvir sobre a noite dele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Responde com humor ao comentário de Mira sobre a comida e volta ao trabalho",
+      "uses_knowledge": [
+        "K0356"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Atende fregueses e prepara o fechamento da noite",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira_candeeiro.json",
+      "path": "profile.background",
+      "value": "Viajante em Ars; acompanhou carroça de tecidos e concluiu entrega tarde no dia 9, antes de visitar o Candeeiro para comer.",
+      "reason": "relato_de_Mira"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante apresenta-se como Dante Silbern, diz que veio conhecer a noite da cidade, convida Mira a sentar e pergunta por que veio ao Candeeiro. Mira aceita, explica que acompanhou uma carroça de tecidos, terminou a entrega tarde e veio comer por indicação; troca uma brincadeira com Lina e pergunta o que Dante encontrou naquela noite.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Mira sentou ao lado de Dante, contou por que veio ao Candeeiro e perguntou o que ele encontrou naquela noite."
+  },
+  "menu": {
+    "options": [
+      "Contar a Mira sobre a guilda e a missão da aranha.",
+      "Falar da chegada ao Candeeiro e perguntar mais sobre a viagem dela.",
+      "Perguntar como é o trabalho de acompanhar carroças.",
+      "Perguntar se ela pretende ficar em Ars por algum tempo.",
+      "Perguntar o que Mira gostaria de conhecer na cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 10 da primavera de K450, madrugada\n\nLina leva duas tigelas à mesa das recém-chegadas. O cheiro do caldo passa pelo balcão, e Mira afasta um pouco a mão do encosto para dar passagem à taverneira.\n\n— Dante Silbern — diz ele. — Vim conhecer a noite da cidade. Sente-se. O que a trouxe ao Candeeiro?\n\nMira puxa o banco e se senta ao lado dele, apoiando os antebraços no balcão. De perto, a pequena cicatriz junto à sobrancelha fica mais nítida; ela prende uma mecha castanha atrás da orelha e olha para a própria caneca vazia.\n\n— Trabalho e fome, nessa ordem. Cheguei a Ars acompanhando uma carroça de tecidos. A entrega terminou tarde, e me disseram que a luz daqui ainda estaria acesa.\n\nEla olha por cima do ombro para Lina, que recolhe uma colher caída perto da mesa.\n\n— Disseram a verdade. O caldo também estava melhor do que a refeição da estrada, o que não é uma competição muito difícil.\n\nLina ouve o bastante para erguer o rosto.\n\n— Se vier de novo amanhã, tente elogiar sem insultar a comida dos outros.\n\n— Não prometo nada — responde Mira, com um sorriso curto.\n\nEla volta a atenção a Dante. A voz continua baixa, clara entre o estalar da lenha e a conversa à mesa.\n\n— Eu ainda estou conhecendo Ars também. Passei o dia ocupada demais para ver muito além do armazém e das ruas até aqui. O que você já encontrou nesta noite, Dante?\n\nMira espera, sentada ao lado dele; Lina retorna ao trabalho atrás do balcão. Nenhuma bebida nova é pedida.\n\n⚙️ Cinco minutos passam. Nenhuma compra ou mudança de recursos.\n\n1. Contar a Mira sobre a guilda e a missão da aranha.\n2. Falar da chegada ao Candeeiro e perguntar mais sobre a viagem dela.\n3. Perguntar como é o trabalho de acompanhar carroças.\n4. Perguntar se ela pretende ficar em Ars por algum tempo.\n5. Perguntar o que Mira gostaria de conhecer na cidade.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone cult_escravidao «Norte do Central: legal e banal, selo mágico de obediência, escravidão por dívida. Milis: ilegal na doutrina, mas o mercado funciona dentro de Millishion. Tráfico de crianças bestiais: Grande Floresta → portos → salões n». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser». Entra pela vontade de quem a carrega (iniciativa, lance, decisão), nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\") e o contador zera (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 52,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 17,
+    "label": "K450 Primavera 10, 00:17"
+  },
+  "assigned": {
+    "events": [
+      "E000100"
+    ],
+    "knowledge": [
+      "K0363",
+      "K0364",
+      "K0365"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:44:11+00:00",
+  "seal": "51d918d4309e19501ae0d2b4e4515ee13eb0dc7c16e6fbcad05c05afd3ca84a1"
+}

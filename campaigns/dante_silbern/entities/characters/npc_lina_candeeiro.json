@@ -12,12 +12,13 @@
       "day": 1
     },
     "physically_adult": true,
-    "appearance": "Mulher adulta de cabelo castanho em trança grossa, mangas arregaçadas e avental claro",
+    "appearance": "Mulher adulta de pele morena clara, olhos castanhos, rosto arredondado e pequenas linhas nos cantos dos olhos; cabelo castanho preso em trança grossa com fios soltos na têmpora, mangas arregaçadas e avental claro",
     "personality": "Atenta aos fregueses e prática com o movimento da noite",
     "voice": "Clara e direta, sem gritar pelo salão",
     "background": "Taverneira do Candeeiro, perto da guilda em Ars",
     "wants": "Servir os fregueses tardios e encerrar a noite com as contas em ordem",
-    "social_category": "profissional"
+    "social_category": "profissional",
+    "build": "Compleição cheia, ombros arredondados e cintura sob o avental; braços fortes de trabalho."
   },
   "stats": {
     "attributes": {
@@ -58,7 +59,7 @@
     "equipped": {}
   },
   "money": {
-    "copper": 0
+    "copper": 3
   },
   "conditions": [],
   "injuries": [],

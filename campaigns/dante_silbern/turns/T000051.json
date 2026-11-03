@@ -1,0 +1,102 @@
+{
+  "turn": "T000051",
+  "session": "S0001",
+  "base_revision": 49,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 7
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Iniciativa vencida: trabalho rotineiro de registro concluído fora de cena, com documento disponível na guilda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Encerra o registro do lote comprado e deixa o documento na filial para consulta",
+      "uses_knowledge": [
+        "K0341"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [],
+        "mood": "satisfeita com a conferência encerrada"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Na guilda, Helga fecha o registro da compra do lote dos Quincy, anotando o pagamento e a entrega dos materiais; o registro fica disponível na filial para conferência posterior.",
+      "witnesses": [],
+      "actors": [
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 50,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 7,
+    "label": "K450 Primavera 10, 00:07"
+  },
+  "assigned": {
+    "events": [
+      "E000098"
+    ],
+    "knowledge": [
+      "K0360"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T22:29:30+00:00",
+  "seal": "cecd4f6afd8a1704635a102bc212b77b5d23e828a22d4dcce4f93da0f802951d"
+}

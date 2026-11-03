@@ -1,0 +1,119 @@
+{
+  "turn": "T000056",
+  "session": "S0001",
+  "base_revision": 54,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 17
+  },
+  "player_input": "Sou só um aventureiro de Rank A.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Mira e Lina reagem à declaração e ao rumor local sem presumir vínculo confirmado nem poder pessoal.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Surpreende-se com o modo casual de apresentar um rank de guilda elevado, relembra rumor público e pergunta pela experiência de Dante no labirinto sem presumir sua identidade de grupo",
+      "uses_knowledge": [
+        "K0359",
+        "K0365"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Ao ouvir a conversa sobre rank A, associa com cautela ao rumor da aranha e pergunta se Dante e os companheiros são os Quincy",
+      "uses_knowledge": [
+        "K0359",
+        "K0363"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Continua atendendo fregueses enquanto presta atenção à conversa próxima",
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Mira que é só um aventureiro de Rank A. Mira reage à raridade e ao peso do histórico, sem inferir poder exato. Lina, que ouve e conhece o rumor da cidade, pergunta se ele e os companheiros são os Quincy; Mira lembra do rumor da aranha e pergunta como foi o labirinto, sem afirmar que o reconheceu antes.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "situation": "Mira perguntou a Dante como foi no labirinto; Lina perguntou se ele pertence aos Quincy."
+  },
+  "menu": {
+    "options": [
+      "Confirmar que pertence aos Quincy e contar como Gerard e Pernida venceram a aranha.",
+      "Confirmar a Lina e perguntar a Mira o que ouviu sobre os Quincy.",
+      "Dizer que foi um trabalho de grupo e perguntar sobre as próprias viagens de Mira.",
+      "Perguntar a Lina como a notícia chegou à taverna.",
+      "Deixar o assunto da missão de lado e perguntar se Mira pretende ficar em Ars."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 10 da primavera de K450, madrugada\n\nO caldo fumega na mesa junto à parede. Lina volta ao balcão com a bandeja sob o braço, enquanto Mira espera a resposta de Dante.\n\n— Sou só um aventureiro de Rank A.\n\nMira ergue as sobrancelhas. O olhar desce por um instante até as mãos dele e torna ao rosto; ela solta uma pequena risada pelo nariz.\n\n— Só um Rank A?\n\nEla se recosta no banco, observando-o por mais um momento.\n\n— Quem acompanha carga aprende a prestar atenção nessas placas. Um grupo com esse histórico pode pegar serviço que o resto de nós prefere ouvir contar depois.\n\nLina pousa a bandeja. A palavra chega até ela; seus olhos passam de Mira a Dante.\n\n— Ele e os companheiros trouxeram uma aranha do labirinto à guilda — diz, reconhecendo-o pelo que viu e ouviu na cidade. — São os Quincy, não são?\n\nMira olha novamente para ele, agora com a pergunta de Lina ainda no ar.\n\n— Ouvi falar da aranha e de um grupo promovido. Não sabia que estava sentada ao lado de um deles.\n\nEla apoia o cotovelo no balcão, sem desviar os olhos dos dele.\n\n— Como foi lá dentro?\n\nNa mesa, uma das mulheres sopra o caldo; o anão continua no próprio lugar. Lina espera apenas o bastante para ouvir se reconheceu Dante corretamente antes de retomar o serviço.\n\n⚙️ A informação do rank foi dita em voz baixa a Mira; Lina está perto o bastante para ouvi-la. Três minutos passam.\n\n1. Confirmar que pertence aos Quincy e contar como Gerard e Pernida venceram a aranha.\n2. Confirmar a Lina e perguntar a Mira o que ouviu sobre os Quincy.\n3. Dizer que foi um trabalho de grupo e perguntar sobre as próprias viagens de Mira.\n4. Perguntar a Lina como a notícia chegou à taverna.\n5. Deixar o assunto da missão de lado e perguntar se Mira pretende ficar em Ars.\n6. Outra ação (descreva)",
+  "revision_after": 55,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 20,
+    "label": "K450 Primavera 10, 00:20"
+  },
+  "assigned": {
+    "events": [
+      "E000101"
+    ],
+    "knowledge": [
+      "K0366",
+      "K0367",
+      "K0368"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-02T23:57:57+00:00",
+  "seal": "7cf4131f3fabdf57aa5a7ac24b332a66e848f1065c377f5b548b9612769868ff"
+}

@@ -1,0 +1,147 @@
+{
+  "turn": "T000057",
+  "session": "S0001",
+  "base_revision": 55,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 20
+  },
+  "player_input": "Confirmar que pertenço aos Quincys e perguntar o que Mira ouviu.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Identidade confirmada; Mira transmite os rumores disponíveis em seu conhecimento, sem inventar detalhes do combate. Aden oferece pequeno conforto.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Relata integralmente o que sabe pelos rumores e diz que não conhece os detalhes; deixa Dante livre para contar ou mudar de assunto",
+      "uses_knowledge": [
+        "K0212",
+        "K0359",
+        "K0367"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Reconhece a confirmação de Dante e comenta que a notícia circulou perto da guilda",
+      "uses_knowledge": [
+        "K0359",
+        "K0368"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.group_plural",
+      "value": "Quincys é o plural usado para os integrantes do grupo Quincy.",
+      "reason": "preferencia_do_jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante confirma a Lina que pertence aos Quincys e pergunta o que Mira ouviu. Mira relata os rumores R0002 e R0001: aranha do contrato A abatida, carcaça preservada, ninguém ferido, promoção por Albrecht, rapidez e respeito por carregadores e clientes; ela não conhece detalhes do combate. Lina comenta a notícia que circula e Mira oferece ouvir o relato ou mudar de assunto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_mira_candeeiro",
+        "npc_lina_candeeiro"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_candeeiro"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, sentado no canto, oferece a Dante um calor brando que alivia uma tensão passageira no ombro, sem ganho de recurso ou bônus.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "alívio passageiro de tensão no ombro"
+      },
+      "location": "loc_taverna_candeeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4
+  },
+  "scene": {
+    "situation": "Mira relatou a Dante o que ouviu sobre os Quincys e aguarda que ele escolha contar o combate ou mudar de assunto."
+  },
+  "menu": {
+    "options": [
+      "Contar a Mira como Gerard e Pernida venceram a aranha.",
+      "Perguntar a Mira sobre a viagem e o trabalho com a carroça.",
+      "Perguntar se ela pretende ficar em Ars e conhecer mais da cidade.",
+      "Perguntar a Lina o que as pessoas dizem sobre os Quincys na taverna.",
+      "Perguntar a Mira o que ela gosta de fazer quando não está trabalhando."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna do Candeeiro · 🕰️ Dia 10 da primavera de K450, madrugada\n\nLina permanece junto ao balcão, a bandeja apoiada no quadril. Mira espera ao lado de Dante, com o cotovelo sobre a madeira e os olhos âmbar atentos ao rosto dele.\n\n— Sim. Pertenço aos Quincys. — Dante volta-se para Mira. — O que ouviu sobre nós?\n\nLina sorri, satisfeita com a confirmação.\n\n— Achei que tinha reconhecido seu rosto. A notícia passou depressa perto da guilda.\n\nMira gira a caneca vazia pela alça enquanto procura as palavras.\n\n— Ouvi que voltaram do labirinto com a aranha do contrato de Rank A abatida. Trouxeram a carcaça preservada, ninguém ficou ferido e Albrecht promoveu os três. Foi isso que chegou até mim.\n\nNo canto do salão, Aden continua sentado, os olhos fechados e a manga esquerda vazia. Sua mão direita repousa sobre a mesa; por um instante, um calor suave alcança o ombro de Dante e alivia a tensão que ainda restava ali. Aden não interrompe a conversa.\n\n— Antes disso — continua Mira —, já se dizia que os Quincys cumprem os pedidos depressa e tratam carregadores e clientes com respeito. Sobre o que aconteceu dentro do labirinto, não ouvi detalhes. Por isso perguntei.\n\nLina recolhe a bandeja do balcão.\n\n— A cabeça da aranha já era assunto suficiente para quem estava na entrada. O resto cada um acrescenta por conta própria, se deixar.\n\nMira sorri de lado e deixa a caneca parada entre as mãos.\n\n— Então prefiro ouvir de quem estava lá. Ou podemos falar de outra coisa, se você já contou essa história vezes demais.\n\nEla espera ao lado de Dante; Lina se volta para a mesa das outras freguesas.\n\n⚙️ Alguns minutos passam. Nenhuma compra ou mudança de recursos.\n\n1. Contar a Mira como Gerard e Pernida venceram a aranha.\n2. Perguntar a Mira sobre a viagem e o trabalho com a carroça.\n3. Perguntar se ela pretende ficar em Ars e conhecer mais da cidade.\n4. Perguntar a Lina o que as pessoas dizem sobre os Quincys na taverna.\n5. Perguntar a Mira o que ela gosta de fazer quando não está trabalhando.\n6. Outra ação (descreva)",
+  "revision_after": 56,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 24,
+    "label": "K450 Primavera 10, 00:24"
+  },
+  "assigned": {
+    "events": [
+      "E000102",
+      "E000103"
+    ],
+    "knowledge": [
+      "K0369",
+      "K0370",
+      "K0371",
+      "K0372",
+      "K0373"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T00:24:35+00:00",
+  "seal": "fd7318f43eecf8b77ee4f18d1db763670f76456eed47daeb8d5c1749dbf8aa6e"
+}
