@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 13 v5 enviado ao Dev (o tom adulto no Mundo Pleno; o 🌑 com quadro de fundo sem forçar; o skip recusado sem carregador; profile.build; absent fora): conferir o pronto dele (diff, simulação com o skip do T054 recusado) e, depois, medir na dante. Recados 11 e 12 aplicados e conferidos. j3: auditar o T13 em diante quando o Dev mandar; D2 na fila. Depois: novos [Design] e a fila de design/MEMORIA.md.
-- **Escrito em:** 2026-11-02 22:59 UTC
+- **Próximo passo:** Recados 13 a 18 aplicados e conferidos (levas 64, 65, 67 e 69); OOC do nº 18 aplicado na dante no T000061 e conferido. Próximo: medir na dante (1) o 🌑 da escravidão e da tragédia na cena 25 e se o tema entra como quadro de fundo; (2) o dado 💗 na primeira mulher adulta nova e a brecha da ficha sem sex ou birth; (3) os prontos do j3 do T13 em diante (🏛️ = 0, opção de leitura no menu, veredito = 0). Auditar, se der: leva A e leva B do motor de instituição (dev/playtest/leva66 e leva68). Depois, a fila de design/MEMORIA.md.
+- **Escrito em:** 2026-11-03 03:16 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
