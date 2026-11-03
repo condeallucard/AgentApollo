@@ -251,7 +251,12 @@ def content_tone(c: Campaign, ws: dict, near: str | None) -> dict:
             held = [label.split(" «")[0] for here, label in theme_holders(c, re.compile(spec["pattern"], re.I), near) if here]
             out.append({"label": spec["label"], "dose": dose, "scenes_without": int((ws.get("turns_since_theme") or {}).get(th, 0)),
                         "carriers": held[:2]})
-    return {"city": (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena", "themes": out}
+    from .oracle import pc_desire
+
+    desire = pc_desire(c)  # o desejo do PC, uma vez por retomada (recado nº 18 do Designer; rules/social.json#pc_desire)
+    pc = ((c.character(c.meta.get("player_character") or "") or {}).get("profile") or {}).get("name")
+    return {"city": (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena", "themes": out,
+            "desire": f"desejo de {pc}: {', '.join(desire.get('attracted_to') or [])}; gosto: {desire.get('taste')}" if desire else None}
 
 
 def recap(c: Campaign) -> dict:
@@ -413,7 +418,7 @@ def recap_text(data: dict) -> str:
     lines.append(" · ".join(["🔞 tom adulto, sem nível (policies/content.md §2)"] + [
         f"{t['label']}={t['dose']} ({t['scenes_without']} cenas sem; "
         + (f"em {tone['city']}: {', '.join(t['carriers'])}" if t["carriers"] else f"ninguém gravado em {tone['city']}") + ")"
-        for t in tone["themes"]]))
+        for t in tone["themes"]] + ([tone["desire"]] if tone.get("desire") else [])))
     if data.get("patron"):
         p = data["patron"]
         lines.append(f"🌌 Patrono: {p.get('name')} ({p.get('domain')}) · presença {p.get('presence')} · contrapartida {p.get('counterpart')} — é NPC do mundo vivo")

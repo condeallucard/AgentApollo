@@ -35,6 +35,41 @@ def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) 
                                     "testemunhas, para que as consequências existam (policies/content.md §1.5)")
 
 
+def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
+    """O desejo do PC (rules/social.json#pc_desire; recado nº 18 do Designer): a cena romântica do PC respeita o attracted_to,
+    e o corpo do gosto na NPC nova é o do dado do engine, nunca o do Mestre. Roda antes das operações (a ficha ainda não existe)."""
+    from .oracle import desire_roll, pc_desire
+
+    desire, pc = pc_desire(c), c.meta.get("player_character")
+    intent = turn.get("intent") or {}
+    people = set(filter(None, [intent.get("actor") or pc, *(intent.get("targets") or []), *(turn.get("content_participants") or [])]))
+    if desire and set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"} and pc in people:
+        off = sorted(w for w in people if (c.character(w) or {}).get("kind") == "npc"
+                     and ((c.character(w) or {}).get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []))
+        if off:
+            rep.error("DESIRE_ORIENTATION", f"cena romântica, íntima ou sexual do PC com {', '.join(off)}, fora do profile.desire.attracted_to "
+                                            f"({', '.join(desire.get('attracted_to') or [])}): o NPC pode desejar quem quiser, mas a cena "
+                                            f"não vira romance com o PC (rules/social.json#pc_desire)")
+    for o in turn.get("state_changes") or []:
+        rel = str(o.get("file") or "")
+        if not rel.startswith("entities/characters/"):
+            continue
+        npc, value = rel.rsplit("/", 1)[-1].removesuffix(".json"), o.get("value")
+        if o.get("op") == "create" and isinstance(value, dict) and not c.exists(rel):
+            roll = desire_roll(c, npc, value, draw=False)  # o dado sai no turn add (op create), antes da prosa
+            got = (value.get("profile") or {}).get("desire_match")
+            if roll == {}:
+                rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: NPC nova do sexo do profile.desire do PC sem o dado do engine: crie a ficha "
+                                                  f"com o turn add (op create {npc} …), que rola e grava o profile.desire_match antes "
+                                                  f"da prosa (rules/social.json#pc_desire)")
+            elif (roll or {}).get("answer") != got:
+                rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match {got!r}, e o dado do engine deu "
+                                                  f"{(roll or {}).get('answer')!r}: só o engine grava o campo (rules/social.json#pc_desire)")
+        elif "desire_match" in str(o.get("path") or "") or (isinstance(value, dict) and "desire_match" in value):
+            rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match é do dado do engine na criação da ficha; o Mestre não o "
+                                              f"troca nem o grava depois (rules/social.json#pc_desire)")
+
+
 def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
     """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
     consent = c.universe.rules("social").get("consent", {})

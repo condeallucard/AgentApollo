@@ -195,6 +195,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
     "name": "Rudi",
     "race": "race_humano",
     "sex": "m",
+    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador"},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add
     "birth": {"year": 433, "season": "inverno", "day": 3},
     "physically_adult": null,
     "origin": "native",

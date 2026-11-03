@@ -156,6 +156,12 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 rep.error("SCHEMA", f"profile.{key} obrigatório (descrição física: SM §6)", where)
         if monster is not None:
             _validate_monster(c, ch, rep, where)
+        desire = prof.get("desire")
+        if desire is not None and not (isinstance(desire, dict) and isinstance(desire.get("attracted_to"), list) and desire["attracted_to"]
+                                       and all(isinstance(x, str) and x for x in desire["attracted_to"])
+                                       and isinstance(desire.get("taste", ""), str)):
+            rep.error("SCHEMA", "profile.desire é {attracted_to: [sexos do profile.sex, ex. \"f\"], taste: \"as palavras do jogador\"} "
+                                "(rules/social.json#pc_desire)", where)
         if prof.get("race") and stem != patron_id and u.race(prof["race"]) is None:
             rep.warn("UNKNOWN_RACE", f"raça fora de rules/races.json: {prof['race']}", where)
         if prof.get("social_category") and prof["social_category"] not in u.rules("checks")["social_dc"]:

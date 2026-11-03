@@ -58,6 +58,31 @@ def mystery_served(t: dict, serves: str | None) -> str:
                                        "central (checks.json#mystery.rule)")
 
 
+def pc_desire(c: Campaign) -> dict | None:
+    """profile.desire do PC (rules/social.json#pc_desire), ou None."""
+    d = ((c.character(c.meta.get("player_character") or "") or {}).get("profile") or {}).get("desire")
+    return d if isinstance(d, dict) else None
+
+
+def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
+    """O corpo do gosto do PC numa NPC nova (rules/social.json#pc_desire; recado nº 18 do Designer): o dado é do engine e
+    fica no dice/log; a segunda chamada devolve o mesmo registro, então refazer o lote não rola de novo. None: não rola;
+    {}: rolaria e ainda não rolou (draw=False, o apply só confere: tudo ou nada)."""
+    desire = pc_desire(c)
+    if not desire or ch.get("kind") != "npc" or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
+            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
+        return None
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "desire" and r.get("npc") == npc), None)
+    if done or not draw:
+        return done or {}
+    chances = c.universe.rules("social")["pc_desire"]["chance"]
+    likelihood = chances.get(ch["profile"].get("race"), chances["default"])
+    chance = R.oracle_chance(c.universe, likelihood)
+    value = dice_mod.roll("1d100", rng=rng)["total"]
+    return dice_mod.append_log(c.root, {"kind": "desire", "npc": npc, "expr": "1d100", "likelihood": likelihood, "chance": chance,
+                                        "total": value, "answer": R.oracle_answer(c.universe, chance, value)})
+
+
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
                rng: Callable[[int], int] | None = None, seen: bool = False, thread: str | None = None,
                serves: str | None = None) -> dict:

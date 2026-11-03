@@ -30,7 +30,7 @@ from .apply_domain import (_check_fame_and_devotion, _check_laws, _check_populat
                            _check_seal_transfers, _check_treasury, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
-from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id
+from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_desire
 from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_ties, _last_unmarked_npc,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
@@ -130,6 +130,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
     check_seasons(c, turn, rep)
+    check_desire(c, turn, rep)
     check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)

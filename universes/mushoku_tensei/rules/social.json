@@ -25,6 +25,16 @@
     "devoted"
   ],
   "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático; 'não' é 'não' (SM §32, §33). Na criação, o vínculo que o jogador declarou e viu na proposta (consorte, pretendente) entra com o nível declarado, até 4 (declarado), e o NPC continua pessoa: o passado não obriga o presente (rpg_adaptation, decisão do autor 2026-10-17)",
+  "pc_desire": {
+    "source": "projeto (decisão do autor, 2026-11-02; recado nº 18 do Designer, v4)",
+    "rule": "profile.desire {attracted_to: [sexos do profile.sex], taste: as palavras do jogador} na ficha do PC; mulher trans se grava com o sex dela. Romance, intimidade ou sexo do PC com NPC fora do attracted_to é recusado (DESIRE_ORIENTATION); o NPC deseja quem quiser. Cada NPC nova, romance_eligible e de um sexo do attracted_to, ganha do dado do engine, no turn add que a cria e sem o Mestre chamar, profile.desire_match: a resposta do oráculo na chance da raça, gravada também no dice/log; valor do Mestre diferente do dado é recusado (DESIRE_ROLL_OVERRIDE). Quem já tem ficha não rola. O engine não lê o build: o dado fixa o fato, a prosa é do Mestre",
+    "chance": {"race_humano": "improvavel", "default": "incerto"},
+    "chance_note": "regra de mundo do autor, camada projeto: humana rola com 30%, toda outra raça adulta com 50% (elfa, anã, bestial, demônio, mestiça e as demais); o cânone não fala de proporção por raça. Raça de aparência infantil não rola (romance_eligible)",
+    "bands": {"SIM (excepcional)": "extraordinário: o gosto no extremo, mesmo para a raça dela, o corpo que a rua inteira nota vestida; na humana, a rara entre as humanas",
+              "SIM": "tem o gosto", "SIM, mas": "tem, mas algo o encobre na hora (armadura, roupa de trabalho, capa, escuro)",
+              "NÃO, mas": "perto, sem chegar", "NÃO": "o corpo da gente do lugar", "NÃO (excepcional)": "longe do gosto"},
+    "line": "a ficha tem o gosto do jogador (profile.desire.taste), no grau da faixa: o build e a prosa o descrevem; é gente da cidade, nunca prêmio nem preço. O dado decide o corpo, nunca o desejo: o que ela sente e quer é dela (rpg-npc-act)"
+  },
   "fame": {
     "source": "SM §28",
     "no_mass_media": true,

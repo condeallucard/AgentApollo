@@ -297,6 +297,31 @@ def _derive_hp(c: Campaign, sheet) -> None:
         hp.setdefault("current", hp["max"])
 
 
+def _desire_match(c: Campaign, rel: str, sheet) -> None:
+    """A NPC nova chega com o dado do corpo do gosto do PC, antes da prosa (rules/social.json#pc_desire)."""
+    from .oracle import desire_roll
+
+    roll = desire_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"), sheet) if isinstance(sheet, dict) and not c.exists(rel) else None
+    if roll:
+        sheet.setdefault("profile", {})["desire_match"] = roll["answer"]
+
+
+def desire_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 💗 do turn add: o dado que o engine rolou para cada NPC nova do turno, com o que a faixa quer dizer."""
+    from .dice import read_log
+
+    rules = c.universe.rules("social").get("pc_desire") or {}
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "desire"}
+    out = []
+    for o in turn.get("state_changes") or []:
+        npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
+        r = log.get(npc) if o.get("op") == "create" and str(o.get("file")).startswith("entities/characters/") else None
+        if r:
+            out.append(f"💗 {npc}: o corpo do gosto do PC, d100 {r['total']} contra {r['chance']}% ({r['likelihood']}) → {r['answer']}: "
+                       f"{rules['bands'].get(r['answer'], '')}" + (f". {rules['line']}" if r["answer"].startswith("SIM") else ""))
+    return out
+
+
 def _op(c: Campaign, turn: dict, a) -> tuple:
     rel = _file_of(a.target)
     op = {"by": a.by, "op": a.kind, "file": rel}
@@ -307,6 +332,7 @@ def _op(c: Campaign, turn: dict, a) -> tuple:
         op["value"] = _value(rest[0] if rest else None, a.src)
         if rel.startswith("entities/characters/"):
             _derive_hp(c, op["value"])
+            _desire_match(c, rel, op["value"])
     else:
         if not rest:
             raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: falta o caminho")
@@ -769,7 +795,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value'])} «{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
-            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures}
+            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
+            "desire": desire_lines(c, turn)}
 
 
 def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:

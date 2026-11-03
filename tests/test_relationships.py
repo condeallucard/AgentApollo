@@ -93,5 +93,73 @@ class RomancePolicyTest(SandboxCase):
         self.assert_refused("CONTENT_POLICY", state_changes=[self.romance_edge("npc_roxa", PC)])
 
 
+class DesireTest(SandboxCase):
+    """Recado nº 18 do Designer, decisão do autor (2026-11-02): o desejo do PC tem campo e fica vivo
+    (rules/social.json#pc_desire). Na dante, a preferência estava gravada e nada a lia, e a orientação não existia."""
+
+    def want(self):
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[op(
+            "gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "seios grandes"})])
+
+    def add(self, cid, sex="f", **kw):
+        sheet = character(cid, **kw)
+        sheet["profile"]["sex"] = sex
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", sheet)])
+
+    def flirt(self, who):
+        return dict(intent={"type": "social.flirt", "targets": [who]}, content_flags=["romance"])
+
+    def test_orientation_is_refused_at_the_point_of_use(self):
+        self.add("npc_hugo", sex="m", birth=(425, "verao", 3))
+        self.add("npc_elena", birth=(425, "verao", 3))
+        self.play(**self.flirt("npc_hugo"))  # sem profile.desire, nada muda
+        self.want()
+        self.assert_refused("DESIRE_ORIENTATION", **self.flirt("npc_hugo"))
+        self.play(**self.flirt("npc_elena"))
+
+    def test_new_woman_gets_the_body_roll_from_the_engine(self):
+        """A chance é da raça (humana 30%, as outras 50%); a resposta inteira do oráculo vai para a ficha e o log."""
+        import json
+
+        from engine import dice as dice_mod
+        from engine import turns as turns_mod
+
+        self.want()
+        cases = [("npc_a", "race_humano", 6, "SIM (excepcional)"), ("npc_b", "race_humano", 33, "NÃO, mas"),
+                 ("npc_c", "race_elfo", 45, "SIM"), ("npc_d", "race_elfo", 46, "SIM, mas")]
+        old = dice_mod.default_rng
+        try:
+            for cid, race, value, answer in cases:
+                dice_mod.default_rng = lambda sides, v=value: v
+                turns_mod.new_turn(self.c, "", "")
+                sheet = character(cid, race=race, birth=(425, "verao", 3))
+                res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])
+                self.assertIn(answer, "\n".join(res["desire"]))
+                self.assertTrue(self.apply_pending())
+                self.assertEqual(self.char(cid)["profile"]["desire_match"], answer)
+        finally:
+            dice_mod.default_rng = old
+        log = [r for r in dice_mod.read_log(self.c.root).values() if r.get("kind") == "desire"]
+        self.assertEqual([r["npc"] for r in log], ["npc_a", "npc_b", "npc_c", "npc_d"])
+        # o Mestre não troca o dado, e quem não rola não ganha o campo
+        bad = character("npc_e", birth=(425, "verao", 3))
+        bad["profile"]["desire_match"] = "SIM (excepcional)"
+        self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_e.json", bad)])
+        self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "meta.ledger"},
+                            state_changes=[op("gm", "set", "entities/characters/npc_b.json", "profile.desire_match", "SIM")])
+        for cid, kw in (("npc_hal", {"race": "race_halfling", "birth": (400, "verao", 3)}), ("npc_mig", {"race": "race_migurd", "birth": (380, "verao", 3)}),
+                        ("npc_men", {"birth": (440, "verao", 3)}), ("npc_ivo", {"birth": (425, "verao", 3)})):
+            self.add(cid, sex="m" if cid == "npc_ivo" else "f", **kw)  # Halfling, Migurd, menor, homem: sem dado
+            self.assertNotIn("desire_match", self.char(cid)["profile"])
+
+    def apply_pending(self):
+        from engine.apply import apply_turn
+        from engine.turns import next_turn_id
+
+        c = self.reopen()
+        return apply_turn(c, next_turn_id(c))["ok"]
+
+
 if __name__ == "__main__":
     unittest.main()
