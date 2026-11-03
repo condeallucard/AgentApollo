@@ -19,3 +19,5 @@
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > As levas A e B do plano (`dev/plano_motor_instituicao.md`) estão em `dev/achados_feitos.md`; falta o turno meta na cópia (plano §4.3).
 
+
+- 2026-11-03, jogo dante_silbern T000080: tick falha com AttributeError em engine/world.py live_plan quando agent_state.plan é string (npc_hans, legado T000043). Normalizado pelo engine no turno para objeto goal/steps/current_step preservando o texto. Dev: validar tipo e proteger leitura de legado, com testes de falha/passa. Engine não alterado durante jogo.
