@@ -476,6 +476,12 @@
     "absent_owner": "negócio sem dono definha; gestor é NPC com vontade própria",
     "copies": "patente não existe; concorrente copiando é evento garantido"
   },
+  "soldo": {
+    "source": "rpg_adaptation",
+    "copper_per_month": {"leva": 300, "guarda": 600, "cavaleiro": 2400},
+    "rule": "soldo de quem serve ao domínio, a pagar pela despesa da estação (× 3 meses): leva só enquanto convocada; guarda e cavaleiro permanentes. Cavaleiro de casa alta e mago de corte negociam acima (servico_nobre)",
+    "note": "o SM não dá soldo. Âncora do SM §24: 10 cobres = diária simples. Proporção dos soldos da Inglaterra do séc. XIV (arqueiro a pé 2–3 d/dia, como o artesão de 3–5 d; homem de armas 12 d; cavaleiro 24 d; medievalsoldier.org, The National Archives): leva = 1 diária simples, guarda = 2, cavaleiro = 8. No j3, a guarda a 600/mês é o número do GM (a Caixa: 64.800 = 1/50 de 1.800 guardas por estação), e 1.800 guardas + 120 cavaleiros custam ~4,1 milhões por estação, dentro da verba de 6 milhões do marechal"
+  },
   "income_sources": {
     "source": "SM §27, §26",
     "quests_e_materiais": "o arroz-com-feijão; venda de materiais frequentemente vale mais que a recompensa",

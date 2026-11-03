@@ -115,7 +115,29 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
                            + (f", vale em {i['maturacao']} estação(ões)" if i.get("maturacao") else "")
                            + (f", fundo {i['fundo'].get('saldo_copper', 0)} c" if isinstance(i.get("fundo"), dict) else "")
                            for i in d.get("instituicoes", []) or [] if isinstance(i, dict)]
+    out["legitimidade"] = legitimacy(c, d.get("trono"), d.get("tratados") or [])
+    out["tronos"] = [f"{p.get('name') or p.get('id')} {lg['pontos']}/{lg['de']}" for p in c.load("world/political_map.json", {"powers": []})
+                     .get("powers", []) if (lg := legitimacy(c, p.get("trono")))]
     return out
+
+
+def legitimacy(c: Campaign, trono, tratados=None) -> dict | None:
+    """Régua entre tronos (SM §30): a legitimidade sai dos insumos, nunca da cabeça (rules/domain.json#legitimacy). Com
+    `tratados` (o domínio), o reconhecimento são os poderes de reino ou mundo com tratado; sem (um poder do mapa), o campo."""
+    if not isinstance(trono, dict):
+        return None
+    t = c.universe.rules("domain")["legitimacy"]
+    years = int(c.clock["year"]) - int(trono.get("desde_ano", c.clock["year"]))
+    if tratados is None:
+        rec = int(trono.get("reconhecimento", 0) or 0)
+    else:
+        scales = {p.get("id"): p.get("scale") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+        rec = len({x.get("com") for x in tratados if scales.get(x.get("com")) in t["recognition"]["scales"]})
+    points = t["recognition"]["points"]
+    insumos = {"anos": t["dynasty"] if trono.get("dinastia") else next((p for lim, p in t["years"] if years < lim), t["years_else"]),
+               "direito": t["right"].get(trono.get("direito"), 0), "milis": t["milis"].get(trono.get("milis", "neutra"), 0),
+               "reconhecimento": points[min(rec, len(points) - 1)]}
+    return {"pontos": sum(insumos.values()), "de": t["max"], "insumos": insumos}
 
 
 def domain_text(r: dict) -> str:
@@ -133,6 +155,10 @@ def domain_text(r: dict) -> str:
     for region, s in r["sentimento"].items():
         lines.append(f"   {region}: aprovação {s.get('aprovacao')} · devoção {s.get('devocao')}")
     lines += [f"   instituição {i}" for i in r["instituicoes"]]
+    lg = r.get("legitimidade")
+    if lg:
+        lines.append(f"   legitimidade {lg['pontos']} de {lg['de']} (" + " · ".join(f"{k} {v}" for k, v in lg["insumos"].items())
+                     + "; rules/domain.json#legitimacy)" + (f" · régua entre tronos: {', '.join(r['tronos'])}" if r.get("tronos") else ""))
     lines.append("   ciclo: " + " → ".join(r["ciclo_da_estacao"]))
     lines += [f"   ⚠️ {a}" for a in r["alertas"]]
     return "\n".join(lines)
@@ -332,3 +358,40 @@ def check_seasons(c: Campaign, turn: dict, rep) -> None:
                   "value": state, "reason": f"domain_report:{dom}"}
             if state != inst.get("estado") and op not in turn.get("state_changes", []):
                 turn.setdefault("state_changes", []).append(op)
+        _institution_effects(c, dom, turn, after, said)
+
+
+def _institution_effects(c: Campaign, dom: str, turn: dict, after: dict, said: dict) -> None:
+    """A instituição madura que produziu dá o passo de região onde opera e a fatia da fonte que toca; a que falhou os tira
+    (rules/domain.json#institutions.effects; leva B do plano do motor de instituição). O engine escreve, o Mestre não conta."""
+    rules = c.universe.rules("domain")
+    rel = f"world/domains/{dom}.json"
+    d = c.load(rel)
+    step = int(rules["popular_sentiment"]["approval"]["steps"]["regiao"])
+    lo_hi = rules["gdp"]["per_capita_gold_per_year"].get(d.get("prosperidade", "mediano"), [0, 0])
+    ceiling = round(int(d.get("populacao", 0)) * lo_hi[1] * rules["gdp"]["tax_share"][1] * 1.5 * COPPER_PER_GOLD / 4)  # anti-inflação
+    approval = {k: int((v or {}).get("aprovacao", 50)) for k, v in (d.get("sentimento") or {}).items()}
+    fontes = [dict(f) if isinstance(f, dict) else f for f in d.get("fontes") or []]  # a fonte em texto fica como está
+    renda = int(d.get("renda_estacao", 0))
+    ops = []
+    for iid, inst in after.items():
+        sign = {"produziu": 1, "falhou": -1}.get((said.get(iid) or {}).get("resultado"), 0)
+        if not sign or inst.get("maturacao") != 0:
+            continue
+        for region in inst.get("regioes") or []:
+            if region in approval:
+                new = max(0, min(100, approval[region] + sign * step))
+                if new != approval[region]:
+                    ops.append({"by": "rules", "op": "inc", "file": rel, "path": f"sentimento.{region}.aprovacao",
+                                "value": new - approval[region], "reason": "alcance:regiao"})
+                    approval[region] = new
+        f = next((f for f in fontes if isinstance(f, dict) and f.get("nome") == inst.get("fonte")), None)
+        if f:
+            delta = sign * round(int(f["renda_estacao_copper"]) * float(rules["sources"]["source_step"]))
+            delta = min(delta, max(0, ceiling - renda)) if delta > 0 else max(delta, -int(f["renda_estacao_copper"]))
+            f["renda_estacao_copper"] = int(f["renda_estacao_copper"]) + delta
+            renda += delta
+    if renda != int(d.get("renda_estacao", 0)):
+        ops += [{"by": "rules", "op": "set", "file": rel, "path": "fontes", "value": fontes, "reason": f"domain_report:{dom}"},
+                {"by": "rules", "op": "set", "file": rel, "path": "renda_estacao", "value": renda, "reason": f"domain_report:{dom}"}]
+    turn.setdefault("state_changes", []).extend(op for op in ops if op not in turn["state_changes"])

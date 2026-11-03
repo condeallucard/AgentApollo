@@ -182,6 +182,49 @@ class InstitutionTest(GovernanceCase):
         self.play(intent={"type": "world.domain"}, state_changes=[op("world", "set", mp, "powers[id=pot_asura].face", "npc_bruno")])
         self.found(instituicoes=[dict(INST, perde=["pot_asura"])])
 
+    def test_institution_moves_its_region_and_its_source(self):
+        """Leva B do plano (decisão do autor, 2026-11-02; j3 T03, T10): a lei que produziu dá o passo de região onde opera e
+        +5% da fonte que ela toca; a que falhou os tira. O pedágio do j3 saiu de cabeça (300/400/200), e o +2/+2 também."""
+        fontes = [{"nome": "trigo", "renda_estacao_copper": 150000, "regiao": "loc_vila"}, {"nome": "pedágio", "renda_estacao_copper": 100000}]
+        self.found(fontes=fontes, instituicoes=[dict(INST, tipo="lei", regioes=["loc_vila"], fonte="pedágio")])
+        self.close("produziu")
+        d = self.load(DOM)
+        self.assertEqual((d["sentimento"]["loc_vila"]["aprovacao"], d["fontes"][1]["renda_estacao_copper"], d["renda_estacao"]),
+                         (60, 105000, 255000))
+        self.close("falhou")
+        d = self.load(DOM)
+        self.assertEqual((d["sentimento"]["loc_vila"]["aprovacao"], d["fontes"][1]["renda_estacao_copper"], d["renda_estacao"]),
+                         (55, 99750, 249750))
+
+
+class ThroneTest(GovernanceCase):
+    """Leva B do plano do motor de instituição (decisão do autor, 2026-11-02; achado 3 do j3): legitimidade medida dos insumos
+    do SM §30, o passo da aprovação por alcance, as fontes com número (rules/domain.json#legitimacy, #popular_sentiment, #sources)."""
+
+    def test_legitimacy_is_measured_from_the_inputs(self):
+        self.refuse_sheet("SCHEMA", trono={"desde_ano": 449, "direito": "usurpacao", "milis": "neutra"})
+        self.found(trono={"desde_ano": 449, "direito": "conquista", "milis": "neutra"}, tratados=[{"com": "pot_asura"}])
+        self.assertEqual(dom_mod.domain_report(self.reopen(), "dom_vale")["legitimidade"]["pontos"], 2)  # Thalmark: o parvenu
+        self.play(intent={"type": "world.domain"}, state_changes=[op("rules", "set", DOM, "trono.milis", "uncao")])
+        self.assertEqual(dom_mod.domain_report(self.reopen(), "dom_vale")["legitimidade"]["pontos"], 4)  # o peso da unção
+
+    def test_approval_moves_by_the_reach_of_the_decision(self):
+        self.found()
+        path = "sentimento.loc_vila.aprovacao"
+        self.assert_refused("APPROVAL_STEP", intent={"type": "world.domain"}, state_changes=[op("rules", "set", DOM, path, 57)])
+        self.assert_refused("APPROVAL_STEP", intent={"type": "world.domain"},
+                            state_changes=[op("rules", "set", DOM, path, 60, reason="alcance:local")])
+        self.play(intent={"type": "world.domain"}, state_changes=[op("rules", "set", DOM, path, 60, reason="alcance:regiao")])
+
+    def test_sources_add_up_to_the_income(self):
+        self.refuse_sheet("DOMAIN_SOURCES", fontes=[{"nome": "trigo", "renda_estacao_copper": 100000}])
+        self.found(fontes=[{"nome": "trigo", "renda_estacao_copper": 250000}])
+        soldo = self.u.rules("economy")["soldo"]["copper_per_month"]
+        self.assertEqual((soldo["leva"], soldo["guarda"], soldo["cavaleiro"]), (300, 600, 2400))  # j3: 64.800 = 1/50 de 1.800 guardas
+
+    def refuse_sheet(self, code, **over):
+        self.assert_refused(code, intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(**over))])
+
 
 class DomainSheetTest(GovernanceCase):
     def refuse(self, code, **over):

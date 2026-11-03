@@ -11,7 +11,7 @@
 {"id": "dom_vale", "nome": "Vale de …", "escala": "condado", "escala_populacao": "cidade_media",
  "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "imposto": 0.15,
  "tesouro_copper": 400000, "renda_estacao": 900000, "despesa_estacao": 600000,
- "fontes": ["agricultura", "rota"], "militar": {"guarda": 300, "cavaleiros": 20, "leva": 1500},
+ "fontes": [{"nome": "rota", "renda_estacao_copper": 900000}], "militar": {"guarda": 300, "cavaleiros": 20, "leva": 1500},
  "faccoes_internas": ["…"], "vizinhos": {"fac_…": "neutro"}, "problemas_abertos": ["…"],
  "projetos": [{"nome": "muralha", "custo_estacao_copper": 20000, "estacoes_restantes": 3, "status": "andamento"}],
  "ministros": [{"npc": "npc_…", "pasta": "fazenda", "traco": "avarento", "origem_da_confianca": "…",

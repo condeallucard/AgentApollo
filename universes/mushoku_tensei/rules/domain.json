@@ -42,6 +42,8 @@
     "neighbors_react": "domínio com banco: os vizinhos do mapa político notam (inveja, aliança, espionagem — roubar o segredo, sequestrar o ministro); o tick lembra até existir fio ativo ligando o domínio a um vizinho"
   },
   "popular_sentiment": {"source": "SM §30-C", "metrics": {"aprovacao": [0, 100], "devocao": [0, 100]}, "scope": "por região do domínio",
+    "approval": {"rule": "aprovação muda por decisão pública com reason alcance:<local|regiao|reino> no op, até o passo do alcance por turno (APPROVAL_STEP); a instituição madura que produziu dá o passo de regiao em cada uma de suas regioes, e a que falhou o tira (#institutions)",
+      "steps": {"local": 2, "regiao": 5, "reino": 10}, "step_source": "rpg_adaptation", "note": "SM §30-C pede o sentimento por região sem número; decisão do autor de 2026-11-02 (plano do motor de instituição): local é uma vila, regiao uma região do domínio, reino o domínio inteiro, e o teto do reino é o mesmo da devoção (10). No j3, o +2/+2 do T10 saiu de cabeça"},
     "devotion": {"rule": "devoção é amor ao governante como pessoa/símbolo: sobe por feito testemunhado, presença, beleza, lenda — mais lenta que a aprovação e mais difícil de derrubar; mudar exige cena pública na região (evento com testemunhas), lenda que chegou (rumor entregue ou nascido ali) ou o evento da estação do domínio (DEVOTION_UNSOURCED)",
       "max_step_per_turn": 10, "step_source": "rpg_adaptation", "note": "SM §30-C diz 'mais lento pra subir'; o passo de 10 por turno (DEVOTION_JUMP) é a régua de mesa"}},
   "ministers": {"source": "SM §30-A", "rule": "toda pasta é um NPC de confiança apresentado em cena antes de assumir; não trai por capricho narrativo"},
@@ -86,13 +88,30 @@
     "shares_source": "rpg_adaptation",
     "shares_note": "O SM exige proporcionalidade sem número; tetos de referência de sociedades pré-industriais (tropa permanente ≤ 2% da população, leva ≤ 10%)"
   },
+  "legitimacy": {
+    "source": "SM §30 (régua entre tronos: há quanto tempo governa, sangue ou direito reconhecido, apoio da religião de Milis, tratados)",
+    "rule": "medida, nunca escrita: trono {desde_ano, direito, milis, dinastia} na ficha do domínio (ou no poder do mapa, com reconhecimento 0–2); o engine soma os insumos e mostra no domain. A aceitação de cada facção continua sendo o relation_to_pc do mapa",
+    "years": [[1, 0], [6, 1], [21, 2]], "years_else": 3, "dynasty": 3,
+    "right": {"conquista": 0, "aclamacao": 1, "eleicao": 1, "sangue": 2},
+    "milis": {"hostil": -1, "neutra": 0, "uncao": 2},
+    "recognition": {"scales": ["reino", "mundo"], "points": [0, 1, 2]},
+    "max": 9, "weights_source": "rpg_adaptation",
+    "note": "o SM dá os insumos e nenhum número; os pesos são de mesa (decisão do autor, 2026-11-02): anos no trono < 1 → 0, 1–5 → 1, 6–20 → 2, mais ou dinastia → 3; reconhecimento = poderes de escala reino ou mundo com tratado (1 → 1, 2+ → 2). No j3, Thalmark mede 2 de 9 e a unção de Milis o levaria a 4"
+  },
+  "sources": {
+    "source": "rpg_adaptation",
+    "rule": "fontes da renda com número: [{nome, renda_estacao_copper, regiao}], a soma igual a renda_estacao (DOMAIN_SOURCES); fonte em texto avisa. A instituição com fonte (a política sobre ela, como um pedágio) que produziu madura dá +source_step dessa fonte, e a que falhou tira; a renda nova não passa do teto anti-inflação (1,5× a arrecadação esperada)",
+    "source_step": 0.05,
+    "note": "decisão do autor, 2026-11-02 (plano do motor de instituição): no j3, a divisão do pedágio (300/400/200 Ouros) saiu de cabeça para responder a uma petição"
+  },
   "institutions": {
     "source": "rpg_adaptation",
     "note": "SM §30 pede projetos com custo e estações e o conselho com personalidade, sem motor para o que o governante funda. Desenho do Designer (laudo do j3) e decisão do autor de 2026-11-02 (dev/plano_motor_instituicao.md, opção A): maturação fixa por tipo, régua de mesa; o dado fica para quando há risco",
     "rule": "Lei, procedimento, ofício, arquivo, escola, banco ou ordem que o governante funda mora em instituicoes[] da ficha do domínio, com a regra de mesa (TR) que a descreve. Na fundação o Mestre escreve uma vez: id, nome, tipo, dono (NPC com ficha e agent_state que opera e responde), custo_estacao_copper (0 se não custa), ganha e perde (ids de NPC ou de poder do mapa; quem perde tem rosto, senão ninguém cobra), eixos (do trono que ela toca) e regra (o TR). Fundo opcional: fundo {saldo_copper, entrada_estacao_copper (de fora do tesouro ou já na despesa), saidas [{para, copper_estacao}], garantidor: tesouro}. O engine escreve maturacao e estado: o domain --season debita o custo, move o fundo (o rombo sai do garantidor e entra na despesa), amadurece (nova → funcionando) e recusa o fechamento sem domain_reports {domain, instituicao, dono, resultado, relatorio} de cada uma; com risco, o resultado sai do check do dono. falhou a põe em falhando; produziu, madura, a devolve a funcionando",
     "maturation_seasons": {"lei": 1, "procedimento": 1, "oficio": 2, "arquivo": 2, "escola": 4, "banco": 4, "ordem": 4},
     "results": ["produziu", "falhou", "nada"],
-    "states": ["nova", "funcionando", "falhando"]
+    "states": ["nova", "funcionando", "falhando"],
+    "effects": "madura, produziu: o passo de regiao em cada uma de suas regioes (#popular_sentiment.approval) e a fonte que ela toca (#sources); falhou: o contrário; nada: nada"
   },
   "season_close": {
     "source": "SM §30, §30-C",

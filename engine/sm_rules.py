@@ -324,6 +324,20 @@ def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict)
                 or not isinstance(p.get("custo_estacao_copper", 0), int) or p.get("status", "andamento") not in ("andamento", "concluido", "suspenso"):
             rep.error("SCHEMA", "projeto exige nome, custo_estacao_copper e estacoes_restantes inteiros ≥ 0, status andamento|concluido|suspenso (SM §30)", rel)
     _institutions(c, d, rep, rel, rules)
+    lg = rules.get("legitimacy") or {}
+    trono = d.get("trono")
+    if trono is not None and not (isinstance(trono, dict) and isinstance(trono.get("desde_ano"), int)
+                                  and trono.get("direito") in lg.get("right", {}) and trono.get("milis", "neutra") in lg.get("milis", {})):
+        rep.error("SCHEMA", f"trono exige desde_ano (inteiro), direito ∈ {list(lg.get('right', {}))}, milis ∈ {list(lg.get('milis', {}))} "
+                            f"e dinastia opcional (rules/domain.json#legitimacy)", rel)
+    fontes = d.get("fontes") or []
+    if any(not isinstance(f, dict) for f in fontes):
+        rep.warn("DOMAIN_SOURCES", "fonte da renda em texto: a petição ou a política sobre ela não tem conta; grave "
+                                   "[{nome, renda_estacao_copper, regiao}] com a soma igual a renda_estacao (rules/domain.json#sources)", rel)
+    elif fontes and (not all(f.get("nome") and isinstance(f.get("renda_estacao_copper"), int) and f["renda_estacao_copper"] >= 0 for f in fontes)
+                     or sum(f["renda_estacao_copper"] for f in fontes) != d.get("renda_estacao")):
+        rep.error("DOMAIN_SOURCES", f"fontes: cada uma com nome e renda_estacao_copper ≥ 0, e a soma igual a renda_estacao "
+                                    f"({d.get('renda_estacao')}) (rules/domain.json#sources)", rel)
     mil = d.get("militar")
     if isinstance(mil, dict) and pop and not mil.get("reason"):
         prop = rules.get("military_proportionality", {})

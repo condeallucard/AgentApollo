@@ -579,6 +579,8 @@ saem na ⚙️).
 
 ## 3. Próximo trabalho: continuar o j3 do T13
 
+**Leva 68 (leva B do motor de instituição).** Feita: legitimidade medida, passo da aprovação por alcance, fontes com número, efeito da instituição na aprovação e na fonte, soldo. Próximo: o turno meta na cópia do j3 (plano §4.3): as 9 instituições com dono, ganha/perde, regiões e fonte; a Caixa migrada de `fundos` para `instituicoes[].fundo`; o `trono` de Thalmark; as fontes com número; os rostos de Markien, Valdren e das casas antigas. Depois, o T13.
+
 **Leva 67 (recados nº 16 e 17 do Designer).** O 📜 mostra a cabeça da regra; o 🌑 volta a cada 5 cenas também com carregador. OOC da dante (TR0001 com o texto novo) ao autor.
 
 **Leva 66 (leva A do motor de instituição).** Feita: `instituicoes[]` com custo, fundo, maturação, relatório `produziu|falhou|nada` e rosto (`rules/domain.json#institutions`, registro em `dev/achados_feitos.md`). Próximo: a leva B (plano §4.2), depois o turno meta na cópia do j3 com as 9 instituições e a Caixa migrada de `fundos` para `instituicoes[].fundo`.

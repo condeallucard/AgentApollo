@@ -166,8 +166,11 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 
 // world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/domain.md; mesadas da casa: rules/domain.json#household
 // turno de fechamento: "domain_seasons" (escrito por `domain --season --turn`) + "domain_reports": [{"domain", "pasta", "ministro", "relatorio"}] e, por instituição, [{"domain", "instituicao", "dono", "resultado": "produziu|falhou|nada", "relatorio"}] (rules/domain.json#institutions)
+// a aprovação muda com reason "alcance:local|regiao|reino" no op (APPROVAL_STEP); a legitimidade sai do trono (#legitimacy)
 {"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}, "mesadas": [{"para": "pc_…", "copper": 400, "decidido": "T… pelo chefe: …"}],
- "instituicoes": [{"id": "inst_…", "nome": "…", "tipo": "arquivo", "dono": "npc_…", "custo_estacao_copper": 0, "ganha": [], "perde": ["npc_…"], "eixos": ["legitimidade"], "regra": "TR…", "maturacao": 2, "estado": "nova", "fundo": {"saldo_copper": 0, "entrada_estacao_copper": 0, "saidas": [], "garantidor": "tesouro"}}]}
+ "trono": {"desde_ano": 449, "direito": "conquista|aclamacao|eleicao|sangue", "milis": "hostil|neutra|uncao", "dinastia": false},
+ "fontes": [{"nome": "pedágio", "renda_estacao_copper": 0, "regiao": "loc_…"}],
+ "instituicoes": [{"id": "inst_…", "nome": "…", "tipo": "arquivo", "dono": "npc_…", "custo_estacao_copper": 0, "ganha": [], "perde": ["npc_…"], "eixos": ["legitimidade"], "regra": "TR…", "maturacao": 2, "estado": "nova", "regioes": ["loc_…"], "fonte": "<nome da fonte>", "fundo": {"saldo_copper": 0, "entrada_estacao_copper": 0, "saidas": [], "garantidor": "tesouro"}}]}
 
 // world/encounter.json — só durante combate
 {"id": "enc_0001", "active": true, "round": 2, "order": ["pc_rudi", "npc_bandido_1"], "participants": [{"id": "pc_rudi", "side": "pc", "initiative": 17}], "log": []}

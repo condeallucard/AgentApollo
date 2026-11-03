@@ -118,8 +118,10 @@ class DevotionTest(SandboxCase):
         self.assert_refused("DEVOTION_UNSOURCED", state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 48)])
         self.assert_refused("DEVOTION_UNSOURCED", events=[PRIVATE], state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 48)])
         self.play(events=[FEAT], state_changes=[op("world", "set", DOM, "sentimento.loc_vila.devocao", 48)])
-        self.play(state_changes=[op("world", "set", DOM, "sentimento.loc_vila.aprovacao", 35)])  # aprovação segue decisão, sem passo
-        self.assertEqual(self.reopen().load(DOM)["sentimento"]["loc_vila"], {"aprovacao": 35, "devocao": 48})
+        # aprovação segue a decisão, pelo passo do alcance (leva B, decisão do autor de 2026-11-02): o reino move até 10
+        self.assert_refused("APPROVAL_STEP", state_changes=[op("world", "set", DOM, "sentimento.loc_vila.aprovacao", 35, reason="alcance:reino")])
+        self.play(state_changes=[op("world", "set", DOM, "sentimento.loc_vila.aprovacao", 40, reason="alcance:reino")])
+        self.assertEqual(self.reopen().load(DOM)["sentimento"]["loc_vila"], {"aprovacao": 40, "devocao": 48})
 
 
 class SainthoodTest(SandboxCase):

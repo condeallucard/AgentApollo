@@ -116,6 +116,7 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
                                             f"sete_potencias:<assento>)")
     dev = c.universe.rules("domain").get("popular_sentiment", {}).get("devotion", {})
     step = int(dev.get("max_step_per_turn", 100))
+    steps = c.universe.rules("domain").get("popular_sentiment", {}).get("approval", {}).get("steps") or {}
     for rel, before in originals.items():
         if not rel.startswith("world/domains/") or not before:
             continue
@@ -132,6 +133,15 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
             if delta and not season and not _place_sourced(c, turn, region, public=True):
                 rep.error("DEVOTION_UNSOURCED", f"{rel}: devoção em {region} muda sem cena pública ali (evento com testemunhas), "
                                                 f"lenda que chegou (rumor) nem evento da estação (SM §30-C)")
+            # a aprovação anda pelo alcance da decisão (leva B; no j3, o +2/+2 do T10 saiu de cabeça)
+            moved = int(sent.get("aprovacao", 50) or 0) - int(old[region].get("aprovacao", 50) or 0)
+            touch = ("sentimento", f"sentimento.{region}", f"sentimento.{region}.aprovacao")
+            allowed = sum(int(steps.get(str(o["reason"])[len("alcance:"):], 0)) for o in turn.get("state_changes", []) or []
+                          if o.get("file") == rel and o.get("path") in touch and str(o.get("reason") or "").startswith("alcance:"))
+            if abs(moved) > allowed:
+                rep.error("APPROVAL_STEP", f"{rel}: aprovação em {region} {moved:+d} num turno, com passo {allowed}: a decisão pública "
+                                           f"move pelo alcance, reason alcance:<local|regiao|reino> no op (±{'/±'.join(map(str, steps.values()))}; "
+                                           f"rules/domain.json#popular_sentiment.approval)")
 
 
 def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
