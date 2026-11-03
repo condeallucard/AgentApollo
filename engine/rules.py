@@ -587,6 +587,20 @@ def oracle_answer(u: Universe, chance: int, value: int) -> str:
     return "NÃO, mas" if value <= chance + band else "NÃO"
 
 
+def race_words(u: Universe, race_id: str) -> list[str]:
+    """Como a prosa diz a raça: o nome (e o parêntese dele) e os aliases (rules/races.json#races.<id>; recado nº 19)."""
+    race = u.race(race_id) or {}
+    name = str(race.get("name") or "")
+    words = [w.strip() for w in re.split(r"[()]", name) if w.strip()] + list(race.get("aliases") or [])
+    return list(dict.fromkeys(w.lower() for w in words))
+
+
+def race_said(u: Universe, race_id: str, text: str) -> bool:
+    """A prosa diz a raça (palavra inteira; 'meio-daemon' não diz 'daemon'). As linhas 💗/🎲/⚙️ são mecânica, não cena."""
+    prose = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith(("💗", "🎲", "⚙️")))
+    return any(re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", prose, re.I) for w in race_words(u, race_id))
+
+
 def romance_eligible(u: Universe, character: dict, age: int | None) -> tuple[bool, str]:
     """Política de conteúdo: só adultos, de corpo adulto, de raça sem aparência infantil."""
     profile = character.get("profile", {})

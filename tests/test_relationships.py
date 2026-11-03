@@ -21,6 +21,18 @@ def bond_of(case, src="npc_bruno", to=PC):
 
 
 class RelationshipTest(SandboxCase):
+    def test_free_attitude_is_refused_with_the_accepted_values(self):
+        """Achado dante_silbern T000083/84: o attitude livre era recusado por SCHEMA sem dizer os valores aceitos."""
+        from engine.apply import ValidationFailed, apply_turn
+
+        edge = {"to": "npc_carla", "bond": 0, "attitude": "curiosa", "romance": False, "wants": "", "wound": "", "last_scene": None,
+                "history": []}
+        tid = self.propose(state_changes=[op("rules", "append", BRUNO_REL, "edges", edge)])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, tid)
+        said = " ".join(e["message"] for e in ctx.exception.report.errors if e["code"] == "SCHEMA")
+        self.assertIn("hostile, cold, neutral, friendly, devoted", said)
+
     def test_bond_grows_in_scene_with_history(self):
         self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, state_changes=[
             op("npc:npc_bruno", "inc", BRUNO_REL, f"edges[to={PC}].bond", 1),

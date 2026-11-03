@@ -297,6 +297,48 @@ def _derive_hp(c: Campaign, sheet) -> None:
         hp.setdefault("current", hp["max"])
 
 
+def _race_of(c: Campaign, turn: dict, rel: str, sheet) -> None:
+    """O NPC novo sem raça concreta ganha a do dado pela demografia do lugar (rules/races.json#demography; recado nº 19 do
+    Designer): o Mestre passa só o filtro em profile.race; 'adulta' entra sozinha em cena íntima e em local adult_venue."""
+    from .oracle import race_roll
+    from .world import adult_venue
+
+    if not isinstance(sheet, dict) or sheet.get("kind") != "npc" or sheet.get("stub") or sheet.get("monster") is not None or c.exists(rel):
+        return
+    prof = sheet.setdefault("profile", {})
+    asked = str(prof.get("race") or "")
+    filters = [f for f in asked.split("+") if f]
+    known = set((c.universe.rules("races").get("demography") or {}).get("filters") or {}) | {"adulta"}
+    if c.universe.race(asked) is not None or not set(filters) <= known:
+        return  # à mão: o ⚙️ do turn add a mostra; fora da tabela, o apply recusa (RACE_NOT_CONCRETE)
+    lid = sheet.get("location") or (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
+    if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"} or adult_venue(c, lid):
+        filters.append("adulta")
+    prof["race"] = race_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"), lid, sorted(set(filters)))["answer"]
+
+
+def race_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 🎲 da raça que o engine rolou para cada NPC novo do turno, ou o ⚙️ da escolhida pelo Mestre, e como a prosa a diz."""
+    from .dice import read_log
+    from .rules import race_words
+
+    log = [r for r in read_log(c.root).values() if r.get("kind") == "race"]
+    out = []
+    for o in turn.get("state_changes") or []:
+        rel, v = str(o.get("file") or ""), o.get("value")
+        if o.get("op") != "create" or not rel.startswith("entities/characters/") or not isinstance(v, dict) \
+                or v.get("kind") != "npc" or v.get("stub") or v.get("monster") is not None:
+            continue
+        npc, race = rel.rsplit("/", 1)[-1].removesuffix(".json"), (v.get("profile") or {}).get("race") or ""
+        if c.universe.race(race) is None:
+            continue
+        said = f"; a prosa diz a raça ({', '.join(race_words(c.universe, race)[:4])})"
+        r = next((r for r in reversed(log) if r.get("npc") == npc and r.get("answer") == race), None)
+        out.append(f"🎲 {npc}: raça pela demografia de {r['where']}" + (f" ({'+'.join(r['filters'])})" if r["filters"] else "")
+                   + f", {r['expr']} → {r['total']}: {race}{said}" if r else f"⚙️ {npc}: raça escolhida pelo Mestre, sem dado ({race}){said}")
+    return out
+
+
 def _desire_match(c: Campaign, rel: str, sheet) -> None:
     """A NPC nova chega com o dado do corpo do gosto do PC, antes da prosa (rules/social.json#pc_desire)."""
     from .oracle import desire_roll
@@ -331,6 +373,7 @@ def _op(c: Campaign, turn: dict, a) -> tuple:
             raise EngineError("BAD_PIECE", "create <alvo> <documento JSON> (ou --from arquivo.json)")
         op["value"] = _value(rest[0] if rest else None, a.src)
         if rel.startswith("entities/characters/"):
+            _race_of(c, turn, rel, op["value"])  # antes do PV e do 💗: o dado do desejo lê a raça
             _derive_hp(c, op["value"])
             _desire_match(c, rel, op["value"])
     else:
@@ -796,7 +839,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
-            "desire": desire_lines(c, turn)}
+            "desire": desire_lines(c, turn), "race": race_lines(c, turn)}
 
 
 def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:

@@ -186,6 +186,7 @@ def cmd_turn_add(args) -> int:
     text += [f"⏳ pendente (já estava no turno): [{e['code']}] {e['message']}" for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
     text += res["signatures"]
+    text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)
     text += res["desire"]  # o dado do corpo do gosto, antes da prosa (rules/social.json#pc_desire)
     if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
         text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")

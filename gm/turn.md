@@ -76,7 +76,7 @@ FIM
 python3 -m engine apply <c> T…
 ```
 
-O engine deduz arquivo, ator, local, `perceived` e PV de ficha nova; `set`
+O engine deduz arquivo, ator, local, `perceived`, PV e raça de ficha nova; `set`
 cobre o resto (`intent.*`, `resolution`, `memory.*`, `time.*`, `mentions`).
 Cada lote passa pelo `apply` sem gravar: com erro, nada é gravado e a
 mensagem dá a linha e a correção. A `narrative` é o texto inteiro mostrado

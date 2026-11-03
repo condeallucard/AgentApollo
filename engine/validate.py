@@ -490,7 +490,7 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
             if not isinstance(bond, int) or not 0 <= bond <= 5:
                 rep.error("BAD_BOND", f"bond fora de 0–5: {bond} (SM §32)", rel)
             if e.get("attitude") not in ATTITUDES:
-                rep.error("SCHEMA", f"attitude inválida: {e.get('attitude')}", rel)
+                rep.error("SCHEMA", f"attitude inválida: {e.get('attitude')!r} (vale: {', '.join(ATTITUDES)}; o matiz vai em wants)", rel)
             if e.get("romance") or e.get("conjuge") is not None:
                 for who in (src, tgt):
                     ok, why = R.romance_eligible(u, chars[who], c.age_of(chars[who]))

@@ -146,6 +146,10 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 
 // world/locations/<id>.json — local criado ou alterado pela campanha
 {"id": "loc_roa_guilda", "canon_ref": null, "name": "Filial da Guilda de Roa", "kind": "edificio", "parent": "loc_roa", "fauna_band": null, "state": "movimentada", "changes": [{"turn": "T000002", "description": "janela quebrada"}]}
+// casa de adultos (bordel, casa de prazer): "adult_venue": true vale para o local e os filhos (parent). O NPC novo ali rola a raça
+// com o filtro adulta, e a ficha de aparência infantil ou de corpo não adulto que o turno cria, põe ou move para lá é recusada
+// (CHILDLIKE_IN_ADULT_VENUE; policies/content.md). O quarto com parent na cidade, não na casa, leva o campo também
+{"id": "loc_casa_prazer_ars", "name": "…", "kind": "edificio", "parent": "loc_ars", "adult_venue": true}
 // assentamento com população: "size" ∈ rules/domain.json#population_floor e "population" acima do piso (SM §24-A)
 {"id": "loc_vila_nova", "name": "…", "kind": "vila", "parent": "loc_fittoa", "size": "aldeia", "population": 320}
 
@@ -193,7 +197,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   "status": "alive",
   "profile": {
     "name": "Rudi",
-    "race": "race_humano",
+    "race": "race_humano",  // povo concreto de rules/races.json (RACE_NOT_CONCRETE); no NPC novo, sem raça ou só o filtro ("nao_humana", "adulta"), o turn add rola pela demografia do lugar (rules/races.json#demography) e a prosa que o apresenta diz a raça (RACE_NOT_NARRATED), salvo a mais comum do lugar
     "sex": "m",
     "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador"},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add
     "birth": {"year": 433, "season": "inverno", "day": 3},

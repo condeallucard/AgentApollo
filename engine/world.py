@@ -28,6 +28,11 @@ REALM_KINDS = {"reino", "territorio"}
 CONTINENT_KINDS = {"continente", "mar"}
 
 
+def adult_venue(c: Campaign, lid: str | None) -> bool:
+    """O local (ou um pai dele) é casa de adultos: adult_venue (docs/state_format.md; recado nº 19 do Designer)."""
+    return any((c.location(x) or {}).get("adult_venue") for x in c.location_chain(lid))
+
+
 def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
     """Calcula o alcance de um rumor pela cadeia de locais (rules/social.json)."""
     prop = c.universe.rules("social")["rumor_propagation"]

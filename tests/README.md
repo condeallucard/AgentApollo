@@ -30,6 +30,7 @@ essa pasta, nunca o `%TEMP%` inteiro.
 | Dados verificáveis | `test_dice_integrity.py` | `ROLL_UNVERIFIED`, `ROLL_MATH`, `ROLL_DEGREE`, pool conferido, `tools/roll` |
 | Inventário e dinheiro | `test_inventory.py` | compra atômica, quantidade, equipar, remover, sobrecarga, dinheiro ≥ 0 |
 | Relações | `test_relationships.py` | vínculo 0–5, `BOND_IN_SKIP`, NPC só nas próprias relações, política de romance |
+| Raça pela demografia | `test_races.py` | raça concreta (`RACE_NOT_CONCRETE`), dita na prosa da apresentação (`RACE_NOT_NARRATED`), o dado da demografia do lugar com filtros, `adult_venue` (`CHILDLIKE_IN_ADULT_VENUE`) |
 | Conhecimento individual | `test_knowledge.py` | próprio ∪ região ∪ facção; segue o local; testemunhas aprendem; `NPC_UNKNOWN_KNOWLEDGE`, `NPC_DID_NOT_PERCEIVE`, `EARTH_KNOWLEDGE`, `RETRACT_RETCON_ONLY`, 1 reencarnado |
 | Limites dos agentes | `test_agent_limits.py` | narrativa não muda estado; `NARRATOR_WRITE`; matriz de papéis; arquivos do engine fechados; `PATH_ESCAPE`; `MENTION_UNREGISTERED`; diais |
 | Integridade do World State | `test_world_state.py` | PV/mana, ranks, locais, `MANA_LOCKED`, `TUTOR_REQUIRED`, `DEATH_PERMANENT`, `QUEST_RANK`, `POLITICAL_DISCIPLINE`, `FAUNA_BAND`, corrupção à mão |

@@ -41,6 +41,7 @@
     {"when": "cargo, investigação, delegação ou mandato criado em cena, escopo do cargo", "see": ["gm/governance.md \"Cargos e mandatos\""]},
     {"when": "instituição, lei ou ofício que o governante funda, arquivo, escola, fundo, caixa", "see": ["rules/domain.json#institutions"]},
     {"when": "desejo, orientação ou gosto do PC, corpo da NPC nova, desire_match", "see": ["rules/social.json#pc_desire"]},
+    {"when": "raça do NPC novo, demografia do lugar, povo \"demônio\", raça na prosa, bordel ou casa de prazer (adult_venue)", "see": ["rules/races.json#demography", "rules/races.json#political_labels", "docs/state_format.md \"`world/`\""]},
     {"when": "legitimidade, trono, régua entre tronos, unção de Milis", "see": ["rules/domain.json#legitimacy"]},
     {"when": "aprovação, sentimento popular, decisão pública, quanto o povo gosta", "see": ["rules/domain.json#popular_sentiment"]},
     {"when": "fonte da renda, pedágio, imposto de uma fonte, soldo de guarda, cavaleiro ou leva", "see": ["rules/domain.json#sources", "rules/economy.json#soldo"]},

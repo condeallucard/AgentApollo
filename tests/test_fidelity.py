@@ -317,17 +317,16 @@ class CreationStateTest(SandboxCase):
         self.assertIn(f"🌌 Régua do {forms['presente']}", buf.getvalue())
 
     def test_patron_needs_no_race(self):
-        # SM XI-3: o patrono é o Deus Exterior, fora de rules/races.json; NPC comum segue avisando
+        # SM XI-3: o patrono é o Deus Exterior, fora de rules/races.json. NPC comum avisava; desde o recado nº 19 do Designer
+        # (decisão do autor, 2026-11-03: "raça é para sair raça") a ficha nova com raça fora da tabela é recusada
         bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
         patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
                   "presence": "presente", "counterpart": "investidor", "intervention": "i"}
-        res = self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
-                        state_changes=[create("gm", "entities/characters/npc_patrono.json",
-                                              character("npc_patrono", race=None, location="loc_mundo_seis_faces")),
-                                       create("gm", "entities/characters/npc_eco.json",
-                                              character("npc_eco", race="deus_exterior", location="loc_mundo_seis_faces"))])
-        self.assertEqual(["entities/characters/npc_eco.json"],
-                         [w["where"] for w in res["warnings"] if w["code"] == "UNKNOWN_RACE"])
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json",
+                                        character("npc_patrono", race=None, location="loc_mundo_seis_faces"))])
+        self.assert_refused("RACE_NOT_CONCRETE", state_changes=[create("gm", "entities/characters/npc_eco.json",
+                                                                       character("npc_eco", race="deus_exterior", location="loc_mundo_seis_faces"))])
         self.assert_refused("SCHEMA", state_changes=[create("gm", "entities/characters/npc_sem_raca.json",
                                                             character("npc_sem_raca", race=None))])
 

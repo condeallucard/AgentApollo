@@ -7,6 +7,7 @@
   "races": {
     "race_humano": {
       "name": "Humano",
+      "aliases": ["humano", "humana", "humanos", "humanas"],
       "bonuses": {},
       "lifespan_years": 80,
       "childlike_appearance": false,
@@ -15,6 +16,7 @@
     },
     "race_elfo": {
       "name": "Elfo",
+      "aliases": ["elfo", "elfa", "elfos", "elfas"],
       "bonuses": {
         "AGI": 1
       },
@@ -26,6 +28,7 @@
     },
     "race_anao": {
       "name": "Anão",
+      "aliases": ["anão", "anã", "anões", "anãs"],
       "bonuses": {
         "FOR": 1,
         "VIT": 1
@@ -39,6 +42,7 @@
     },
     "race_halfling": {
       "name": "Halfling (povo pequeno)",
+      "aliases": ["halfling", "halflings", "povo pequeno"],
       "bonuses": {
         "AGI": 2,
         "FOR": -1
@@ -52,6 +56,7 @@
     },
     "race_bestial": {
       "name": "Raça Bestial (homens-fera)",
+      "aliases": ["bestial", "bestiais", "povo-fera", "homem-fera", "mulher-fera", "homens-fera", "mulheres-fera"],
       "bonuses": {
         "FOR": 1
       },
@@ -64,6 +69,7 @@
     },
     "race_migurd": {
       "name": "Migurd",
+      "aliases": ["migurd", "migurds"],
       "bonuses": {},
       "special": "telepatia racial entre si",
       "lifespan_years": 200,
@@ -74,6 +80,7 @@
     },
     "race_superd": {
       "name": "Superd",
+      "aliases": ["superd", "superds"],
       "bonuses": {},
       "special": "terceiro olho: sente vida e fluxo de mana (impossível emboscar); fama negativa de nascença em todo lugar",
       "lifespan_years": 500,
@@ -83,6 +90,7 @@
     },
     "race_demonio_imortal": {
       "name": "Demônio Imortal",
+      "aliases": ["demônio imortal", "demônia imortal", "demônios imortais"],
       "bonuses": {},
       "special": "regenera de quase tudo; raríssimo; poder de Lorde",
       "lifespan_years": null,
@@ -92,6 +100,7 @@
     },
     "race_mar": {
       "name": "Raça do Mar (Seafolk)",
+      "aliases": ["raça do mar", "povo do mar", "seafolk"],
       "bonuses": {},
       "lifespan_years": null,
       "childlike_appearance": false,
@@ -100,6 +109,7 @@
     },
     "race_celeste": {
       "name": "Raça Celeste",
+      "aliases": ["raça celeste", "povo celeste"],
       "bonuses": {},
       "special": "alados, séculos de vida",
       "lifespan_years": 300,
@@ -110,6 +120,7 @@
     },
     "race_dragao": {
       "name": "Raça Dragão",
+      "aliases": ["raça dragão", "povo dragão"],
       "bonuses": {},
       "lifespan_years": null,
       "childlike_appearance": false,
@@ -119,6 +130,7 @@
     },
     "race_mestico": {
       "name": "Mestiço",
+      "aliases": ["mestiço", "mestiça", "mestiços", "mestiças"],
       "bonuses": "customizar com o GM a partir das duas origens",
       "lifespan_years": null,
       "childlike_appearance": false,
@@ -127,6 +139,7 @@
     },
     "race_goblin": {
       "name": "Goblin",
+      "aliases": ["goblin", "goblins"],
       "bonuses": {
         "AGI": 1,
         "FOR": -1
@@ -141,6 +154,7 @@
     },
     "race_hobgoblin": {
       "name": "Hobgoblin",
+      "aliases": ["hobgoblin", "hobgoblins"],
       "bonuses": {
         "FOR": 1,
         "VIT": 1
@@ -155,6 +169,7 @@
     },
     "race_ogro": {
       "name": "Ogro",
+      "aliases": ["ogro", "ogra", "ogros", "ogras"],
       "bonuses": {
         "FOR": 2,
         "VIT": 1,
@@ -170,6 +185,7 @@
     },
     "race_kijin": {
       "name": "Kijin (ogro-nobre)",
+      "aliases": ["kijin", "kijins", "ogro-nobre", "ogra-nobre"],
       "bonuses": {
         "FOR": 1,
         "CON": 1
@@ -184,6 +200,7 @@
     },
     "race_daemon": {
       "name": "Daemon",
+      "aliases": ["daemon", "daemons"],
       "bonuses": {
         "CON": 2,
         "VIT": -1
@@ -198,6 +215,7 @@
     },
     "race_meio_daemon": {
       "name": "Meio-Daemon",
+      "aliases": ["meio-daemon", "meio-daemons"],
       "bonuses": {
         "CON": 1
       },
@@ -211,12 +229,27 @@
     },
     "race_orc": {
       "name": "Orc",
+      "aliases": ["orc", "orcs"],
       "bonuses": {},
       "lifespan_years": 80,
       "childlike_appearance": false,
       "pc_availability": "comum",
       "source": "L-GEO §1.3 (convivem com humanos em Biheiril)",
       "bonus_source": "rpg_interpretation: sem bônus definido pelo projeto; usar o padrão humano até o autor decidir"
+    }
+  },
+  "political_labels": {
+    "source": "SM §43 (A REGRA-MÃE: \"demônio\" é rótulo político de dezenas de povos); MT-CAN-18",
+    "race_povos_demonio": "rótulo político das dezenas de povos chamados \"demônio\" (SM §43), não um povo: escolha o povo (race_meio_daemon, race_daemon, race_migurd, race_superd, ou race_mestico de sangue demônio)"
+  },
+  "demography": {
+    "source": "SM §43 (\"a rua mostra a demografia real do lugar\": Central, Milis e Continente Demônio, só a ordem); pesos = rpg_adaptation",
+    "note": "números do Designer, aprovados pelo autor (recado nº 19, 2026-11-03); o SM só dá a ordem. Pesos relativos (o engine normaliza). Demônio Imortal e Raça Dragão ficam fora: indivíduos lendários, não elenco de rua (SM §43). O Continente Demônio fica para quando uma mesa for para lá, com o autor",
+    "rule": "NPC novo sem raça concreta: o turn add rola a raça pelo primeiro local da cadeia do location da ficha (sem ele, o da cena) que tem pesos aqui, grava em profile.race e no dice/log. O Mestre passa só o filtro em profile.race: \"nao_humana\", \"adulta\" ou \"nao_humana+adulta\". Adulta tira as raças childlike_appearance e entra sozinha com content_flags romance, intimidade ou sexual, ou num local adult_venue (ou filho dele). Raça concreta passada à mão vale e o turn add mostra ⚙️ raça escolhida pelo Mestre, sem dado",
+    "filters": {"nao_humana": ["race_humano"]},
+    "weights": {
+      "loc_continente_central": {"race_humano": 700, "race_bestial": 80, "race_mestico": 70, "race_anao": 50, "race_halfling": 30, "race_elfo": 30, "race_meio_daemon": 10, "race_daemon": 5, "race_ogro": 5, "race_orc": 5, "race_hobgoblin": 3, "race_goblin": 2, "race_migurd": 3, "race_superd": 2, "race_kijin": 2, "race_mar": 2, "race_celeste": 1},
+      "loc_continente_milis": {"race_humano": 650, "race_bestial": 150, "race_mestico": 60, "race_anao": 30, "race_halfling": 20, "race_elfo": 80, "race_meio_daemon": 2, "race_ogro": 3, "race_kijin": 1, "race_mar": 5, "race_celeste": 2}
     }
   },
   "cast_rule": "A rua mostra a demografia real do lugar; raças expandidas (XI-6) são adições minoritárias, nunca substituem os povos canônicos (SM §43)",

@@ -320,3 +320,42 @@ def _check_promotion(c: Campaign, rep: Report, rel: str, reasons: list[str], dis
         trank = (ab.get("sword") or {}).get("rank") if discipline == "espada" else (ab.get("disciplines") or {}).get(discipline)
         if not trank or (_rank_or_none(u, trank) or 0) <= (_rank_or_none(u, rank) or 0):
             rep.error("TUTOR_RANK", f"{rel}: {p} não tem {discipline} acima de {rank} — tutor ensina o rank que já tem")
+
+
+def _check_race_and_venue(c: Campaign, rep: Report) -> None:
+    """Recado nº 19 do Designer (decisões do autor, 2026-11-03): a ficha que o turno cria ou muda tem povo concreto
+    (RACE_NOT_CONCRETE; o legado só avisa no validate), e corpo de aparência infantil ou não adulto não entra em local
+    adult_venue (CHILDLIKE_IN_ADULT_VENUE, policies/content.md). Roda depois da cena: quem entra nela vai para o lugar dela."""
+    from .apply_narrative import _patron_id
+    from .jsonio import load_json
+    from .world import adult_venue
+
+    u, patron = c.universe, _patron_id(c)
+    rules = u.rules("races")
+
+    def childlike_here(doc: dict | None) -> str | None:
+        if not isinstance(doc, dict) or not adult_venue(c, doc.get("location")):
+            return None
+        age = c.age_of(doc)  # idade desconhecida não recusa: conta o corpo e a raça
+        ok, why = R.romance_eligible(u, doc, u.content_adult_age() if age is None else age)
+        return None if ok else why
+
+    for rel in c.staged_files():
+        if not rel.startswith("entities/characters/") or not rel.endswith(".json"):
+            continue
+        after = c.load(rel)
+        before = load_json(c.path(rel)) if c.path(rel).exists() else None
+        who, race = after.get("id"), (after.get("profile") or {}).get("race")
+        if race and u.race(race) is None and not after.get("stub") and after.get("monster") is None and who != patron \
+                and race != ((before or {}).get("profile") or {}).get("race"):
+            label = (rules.get("political_labels") or {}).get(race)
+            filters = sorted(set((rules.get("demography") or {}).get("filters") or {}) | {"adulta"})
+            rep.error("RACE_NOT_CONCRETE", f"{who}: profile.race {race!r} " + (f"é {label}" if label else "fora de rules/races.json") +
+                                           f". A ficha leva um povo concreto ({', '.join(rules['races'])}); no turn add (op create), "
+                                           f"sem raça ou com o filtro ({'+'.join(filters)}) em profile.race, o dado da demografia "
+                                           f"escolhe (rules/races.json#demography)", rel)
+        why = childlike_here(after)
+        if why and not childlike_here(before):
+            rep.error("CHILDLIKE_IN_ADULT_VENUE", f"{who}: {why}, e {after.get('location')} é casa de adultos (adult_venue nele ou num "
+                                                  f"pai): ficha de aparência infantil ou de corpo não adulto não entra lá, de "
+                                                  f"categoria nenhuma (policies/content.md; docs/state_format.md)", rel)

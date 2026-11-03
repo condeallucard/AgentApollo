@@ -288,6 +288,26 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
                                       f"usa (policies/content.md §2)")
 
 
+def _check_race_said(c: Campaign, turn: dict, rep: Report, introduced: list[str]) -> None:
+    """O NPC que o turno apresenta tem a raça dita na prosa (recado nº 19 do Designer; decisão do autor, 2026-11-03: "o Mestre
+    tem que na descrição dizer a raça"). A raça mais comum da demografia do lugar pode ficar sem nome (decisão do autor, 2026-11-03:
+    no histórico, 38 de 43 humanos de Ars apresentados sem "humano"). Sem a narração ainda, nada: o turn add cobra no lote que a traz."""
+    from .oracle import common_race
+
+    text, patron = turn.get("narrative") or "", _patron_id(c)
+    where = c.load("scene.json", {}).get("location")
+    for who in introduced if text else []:
+        ch = c.character(who) or {}
+        race = (ch.get("profile") or {}).get("race") or ""
+        if ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or who == patron or c.universe.race(race) is None \
+                or race == common_race(c, ch.get("location") or where):
+            continue
+        if not R.race_said(c.universe, race, text):
+            rep.error("RACE_NOT_NARRATED", f"{who} ({ch['profile'].get('name')}) aparece pela primeira vez e a prosa não diz a raça: "
+                                           f"diga-a na narrative ({', '.join(R.race_words(c.universe, race))}); a linha 💗 é mecânica, "
+                                           f"não cena (rules/races.json#races.{race}.aliases)")
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     _check_skip_asked(c, turn, rep)
@@ -303,12 +323,20 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     patron = _patron_id(c)
     if patron and c.exists(f"agent_state/{patron}.json") and _said(c, turn, patron)[1]:
         acted.append(patron)
+    from .apply_npc import _appeared_before
+
+    # a primeira aparição: sem last_appearance_turn e sem evento anterior (a ficha criada antes e vista agora também)
+    # shortcut: NPC sem agent_state citado só na prosa de turnos antigos é cobrado de novo; se aparecer, gravar a aparição sem agent_state
+    introduced = []
     for m in dict.fromkeys(list(turn.get("mentions", []) or []) + acted):
         if not c.entity_exists(m):
             rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
             continue
         # rotação de elenco (SM §38): quem aparece em cena fica registrado
         rel = f"agent_state/{m}.json"
+        if (c.character(m) or {}).get("kind") == "npc" and not _menu_only(c, turn, m) \
+                and not (c.load(rel, {}) or {}).get("last_appearance_turn") and not _appeared_before(c, m, turn["turn"]):
+            introduced.append(m)
         if c.exists(rel) and not _menu_only(c, turn, m):
             state = c.load_copy(rel)
             state["last_appearance_turn"] = turn["turn"]
@@ -319,6 +347,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                 _patron_owes(c, turn, rep, m, state)
             c.stage(rel, state)
     _check_build(c, turn, rep, set(turn.get("mentions", []) or []) | set(acted))
+    _check_race_said(c, turn, rep, introduced)
     from .narration import name_vocab, unregistered_names
 
     names = unregistered_names(turn.get("narrative") or "", name_vocab(c)) if turn.get("narrative") else []

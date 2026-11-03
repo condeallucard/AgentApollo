@@ -18,6 +18,3 @@
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > As levas A e B do plano (`dev/plano_motor_instituicao.md`) estão em `dev/achados_feitos.md`; falta o turno meta na cópia (plano §4.3).
-
-
-- [DEV] [Design respondido: recado nº 19, rascunho] 2026-11-03, jogo dante_silbern T000085: `race_povos_demonio` existe no cânone (rótulo político das dezenas de povos "demônio", SM §43), mas não em `rules/races.json`; ficha nova (npc_vera_casa) dá UNKNOWN_RACE e o `pc_desire.chance` cai no default sem saber se é a raça certa. Dev: ou mapear o rótulo em races.json, ou o engine recusar o rótulo político na criação e pedir um povo concreto (teste que reprova e que passa). Também em T000083/84: o `op append relationships/... edges` com `attitude` livre é recusado por SCHEMA sem listar os valores aceitos na mensagem.

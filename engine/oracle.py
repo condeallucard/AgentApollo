@@ -83,6 +83,56 @@ def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | Non
                                         "total": value, "answer": R.oracle_answer(c.universe, chance, value)})
 
 
+def demography_at(c: Campaign, lid: str | None) -> str | None:
+    """O primeiro local da cadeia com pesos em rules/races.json#demography.weights, ou None."""
+    weights = (c.universe.rules("races").get("demography") or {}).get("weights") or {}
+    return next((x for x in c.location_chain(lid) if x in weights), None)
+
+
+def common_race(c: Campaign, lid: str | None) -> str | None:
+    """A raça de maior peso na demografia do lugar: a da rua, que a prosa pode não nomear (decisão do autor, 2026-11-03)."""
+    where = demography_at(c, lid)
+    weights = c.universe.rules("races")["demography"]["weights"][where] if where else {}
+    return max(weights, key=lambda r: int(weights[r])) if weights else None
+
+
+def race_table(c: Campaign, lid: str | None, filters: list[str]) -> tuple[str, list[tuple[str, int]]]:
+    """Os pesos da demografia do primeiro local da cadeia que os tem, com os filtros (rules/races.json#demography; recado nº
+    19 do Designer): os de `filters` tiram as raças listadas, e 'adulta' tira as de aparência infantil."""
+    demo = c.universe.rules("races").get("demography") or {}
+    weights = demo.get("weights") or {}
+    where = demography_at(c, lid)
+    if where is None:
+        raise EngineError("RACE_NO_DEMOGRAPHY", f"{lid or 'sem local'}: nenhum local da cadeia tem pesos em rules/races.json#demography "
+                                                f"({', '.join(weights)}): passe profile.race concreto")
+    drop = {r for f in filters for r in (demo.get("filters") or {}).get(f, [])}
+    return where, [(r, int(w)) for r, w in weights[where].items() if r not in drop and int(w) > 0
+                   and not ("adulta" in filters and (c.universe.race(r) or {}).get("childlike_appearance"))]
+
+
+def race_pick(rows: list[tuple[str, int]], value: int) -> str:
+    """A raça da face `value` (1..soma dos pesos)."""
+    for race, weight in rows:
+        value -= weight
+        if value <= 0:
+            return race
+    raise EngineError("RACE_NO_DEMOGRAPHY", "face do dado acima da soma dos pesos")
+
+
+def race_roll(c: Campaign, npc: str, lid: str | None, filters: list[str], rng: Callable[[int], int] | None = None) -> dict:
+    """A raça do NPC novo pelo dado do engine (rules/races.json#demography), no dice/log; o mesmo lote refeito devolve o
+    mesmo registro, como o dado do desejo."""
+    where, rows = race_table(c, lid, filters)
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "race" and r.get("npc") == npc
+                 and r.get("where") == where and r.get("filters") == filters), None)
+    if done:
+        return done
+    total = sum(w for _, w in rows)
+    value = dice_mod.roll(f"1d{total}", rng=rng)["total"]
+    return dice_mod.append_log(c.root, {"kind": "race", "npc": npc, "expr": f"1d{total}", "where": where, "filters": filters,
+                                        "total": value, "answer": race_pick(rows, value)})
+
+
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
                rng: Callable[[int], int] | None = None, seen: bool = False, thread: str | None = None,
                serves: str | None = None) -> dict:
