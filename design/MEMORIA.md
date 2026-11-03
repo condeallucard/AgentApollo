@@ -81,7 +81,7 @@
    O cânone (Bleach Wiki) não dá número; o piso é 1.000.000 de anos (são partes do Rei das Almas, e Adnyeus
    separou os Três Mundos há ~1 milhão de anos). O `age_of` aceita o número. Pede o OOC (`birth`,
    `physically_adult`, `build`, regra de mesa com `scope: mundo`) e um [DEV]: o recap mostra a regra de mesa
-   sem o texto (lê `name`, e o formato usa `text`; 7 de 7 só com o id no j3). Ao retomar: conferir o pronto do Dev.
+   sem o texto (lê `name`, e o formato usa `text`; 7 de 7 só com o id no j3). **Aplicado na leva 65 (`0f460e8`) e conferido:** o recap lê `name` → `text` → `lei.tema`; o teste reprova e passa; 679 OK. O OOC foi ao autor com o Pernida em 1,70 m (pedido do autor) e o `build` do Codex substituído. Custo: a linha 📜 do j3 foi a 3.068 caracteres → **recado nº 16** (`design/recado-dev-16.md`, rascunho, espera o OK do autor: só a cabeça de cada regra, 238 caracteres). Ao retomar: depois do OOC, rodar `validate` na dante.
 00000000. **Recado nº 14** (`design/recado-dev-14.md`, 02/11, liberado pelo autor e enviado ao Dev): o D2 do j3.
    Medido: 11 blocos `🏛️ Leitura do salão` em 15 turnos, 0 opção de leitura nos 15 menus, 3 de 11 com
    veredito (T06, T07, T12). A causa é que a `narration.md` §6.4 perdeu o "opções" do SM ("incluir leitura
