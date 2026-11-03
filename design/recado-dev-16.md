@@ -1,4 +1,4 @@
-# Recado nº 16 (rascunho, 2026-11-02; espera o OK do autor) — a linha 📜 leva a cabeça da regra, não o texto inteiro
+# Recado nº 16 (liberado pelo autor, 2026-11-02) — a linha 📜 leva a cabeça da regra, não o texto inteiro
 
 > Saiu da conferência da leva 65 (`0f460e8`, recado nº 15). O Dev mediu o custo e perguntou se pesa.
 

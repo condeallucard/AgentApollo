@@ -1,4 +1,4 @@
-# Recado nº 17 (rascunho, 2026-11-02; espera o OK do autor) — com quem carregue o tema, ignorar o 🌑 ainda compra 20 cenas
+# Recado nº 17 (liberado pelo autor, 2026-11-02) — com quem carregue o tema, ignorar o 🌑 ainda compra 20 cenas
 
 > Saiu da medida da dante depois da leva 64 (recado nº 13), pedida pelo autor ("o jogo andou, dá uma olhada").
 
