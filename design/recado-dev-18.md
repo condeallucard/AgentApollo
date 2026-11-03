@@ -29,11 +29,22 @@
 2. **`DESIRE_ORIENTATION` (erro, no ponto de uso):** um turno com flag `romance`, `intimidade` ou `sexual`
    em que o PC e um NPC fora do `attracted_to` são o par é recusado. O NPC continua com vontade própria e
    pode desejar quem quiser, mas a cena não vira romance com o PC.
-3. **Vivo no ponto em que o mundo ganha gente:** quando o turno cria um NPC adulto de um sexo do
-   `attracted_to` e o põe em cena (o mesmo ponto do `FIRST_LOOK`), sai uma linha: "o gosto do jogador
-   (`profile.desire.taste`) é um corpo que existe nesta cidade como qualquer outro: a ficha nova o tem ou
-   não pela gente do lugar, e a prosa o descreve pelo `build`; nunca como prêmio nem como preço". O gosto
-   entra no mundo como as raças entram na taverna viva: pela gente que mora ali, não pelo PC.
+3. **Vivo no ponto em que o mundo ganha gente, pelo dado do engine e não pelo Mestre** (autor, 02/11:
+   "quanto menos o Mestre puder decidir… se for engine, o Mestre não consegue evitar"). Quando o turno cria
+   um NPC elegível (`romance_eligible`) de um sexo do `attracted_to`, o próprio engine rola, sem o Mestre
+   chamar nem poder pular, se ele tem o corpo do gosto:
+   - a chance é a `improvavel` (30) da tabela que já existe (`checks.json#oracle.likelihoods`), nomeada num
+     campo de regra (`social.json#pc_desire.chance: "improvavel"`). Não há número novo;
+   - o resultado vai para a ficha nova, gravado pelo engine (`profile.desire_match: true|false`), e para o
+     `dice/log.jsonl`. Valor do Mestre diferente do dado é recusado (`DESIRE_ROLL_OVERRIDE`);
+   - com `true`, sai a linha: "a ficha tem o gosto do jogador (`profile.desire.taste`): o `build` e a prosa o
+     descrevem; é gente da cidade, nunca prêmio nem preço". Com `false`, o corpo é o da gente do lugar,
+     sem linha;
+   - **o engine não lê o `build`** para saber se o corpo bate: isso seria medir por palavra. O dado fixa o
+     fato, e a prosa fica com o Mestre, como todo fato do oráculo;
+   - quem já tem ficha não rola de novo: Helga, Lina, Marta e Mira ficam como estão, sem `/retcon`.
+
+   A conta: com 30%, em 10 mulheres novas o gosto aparece em 3, em média, e nunca em todas. Hoje são 0 de 4.
 4. **No recap**, a linha 🔞 ganha "desejo de <PC>: <attracted_to>; gosto: <taste>", uma vez por retomada.
 
 ## Recusados
@@ -47,11 +58,13 @@
 
 > OOC: num turno meta, sem /retcon: `profile.desire` no Dante, com `attracted_to: ["f"]` (mulheres, cis ou
 > trans, decisão do autor) e `taste` com o texto que está hoje em `profile.preference`; `profile.preference`
-> sai. Daqui em diante, adulta nova que entra em cena tem o corpo pela gente da cidade, e o gosto do Dante é
-> um dos corpos que existem nela.
+> sai. Daqui em diante, o engine rola para cada mulher adulta nova se ela tem o corpo do gosto do Dante
+> (30%); o resultado já vem na ficha, e a prosa o descreve.
 
 ## Teste
 
 - Uma flag `romance` com o PC e um NPC fora do `attracted_to` reprova; com um NPC dentro, passa; sem
   `profile.desire`, passa.
-- Um NPC adulto novo do sexo do `attracted_to` em cena traz a linha do gosto; um de outro sexo não traz.
+- Uma NPC adulta nova do sexo do `attracted_to` ganha `desire_match` pelo dado do engine (semente fixa: 1 a
+  30 dá `true`, 31 a 100 dá `false`); `desire_match` gravado pelo Mestre contra o dado reprova; um NPC de
+  outro sexo, ou não elegível, não rola.
