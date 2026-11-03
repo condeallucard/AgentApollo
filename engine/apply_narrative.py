@@ -308,6 +308,41 @@ def _check_race_said(c: Campaign, turn: dict, rep: Report, introduced: list[str]
                                            f"não cena (rules/races.json#races.{race}.aliases)")
 
 
+# "um curtidor, Otto" / "uma ama chamada Hilde": a prosa apresenta alguém novo pelo ofício
+INTRO = re.compile(r"\b(?:um|uma)\s+((?:[a-zà-ÿ]{3,}\s+)?[a-zà-ÿ]{3,})(?:\s*,\s*|\s+chamad[oa]\s+)([A-ZÀ-Ý][\w-]+)")
+
+
+def _check_name_clash(c: Campaign, turn: dict, rep: Report, acted: list[str]) -> None:
+    """Achado dante_silbern T000087: o curtidor Otto entrou só na prosa, e o nome era do carroceiro npc_otto; o
+    NAME_UNREGISTERED calou (o nome existe) e o engine casou o texto com o carroceiro. No histórico, o aviso por nome
+    solto daria 84 turnos para 1 acerto; a apresentação pelo ofício dá 1 para 1.
+    ponytail: só a forma 'um <ofício>, <Nome>' ou 'chamado <Nome>'; outra forma de apresentar passa."""
+    hon = {w.lower() for w in c.universe.rules("narration").get("honorifics", {}).get("terms", [])}
+
+    def given(p: dict) -> str:
+        return next((w for w in (p.get("name") or "").split() if w.lower() not in hon), "")
+
+    texts = [turn.get("narrative") or ""] + [f.get("statement") or "" for f in turn.get("facts") or []] \
+        + [(k.get("item") or {}).get("belief") or "" for k in turn.get("knowledge_changes") or []]
+    here = set(turn.get("mentions") or []) | set(acted) | set(c.load("scene.json", {}).get("present") or [])
+    born = {given(o["value"].get("profile") or {}) for o in turn.get("state_changes") or []
+            if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") and isinstance(o.get("value"), dict)}
+    warned = set()
+    for m in INTRO.finditer("\n".join(texts)):
+        name = m.group(2)
+        if name in born or name in warned:
+            continue
+        for cid, ch in c.characters().items():
+            p = ch.get("profile") or {}
+            if ch.get("kind") == "npc" and cid not in here and given(p) == name:
+                role = " ".join(re.split(r"[.;,]", p.get("background") or p.get("appearance") or "")[0].split()[:8])
+                warned.add(name)
+                rep.warn("NAME_CLASH", f"a prosa apresenta \"{m.group(0)}\" como alguém novo, mas {name} já é {cid} ({role}): se "
+                                       f"é ele, ponha {cid} em mentions; se é outro, dê ficha a ele antes de narrar de novo, de "
+                                       f"preferência com outro nome (o mesmo nome em duas fichas confunde o jogador e o engine)")
+                break
+
+
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     _check_skip_asked(c, turn, rep)
@@ -354,6 +389,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     if names:
         rep.warn("NAME_UNREGISTERED", f"a narrativa cita {', '.join(names)} sem ficha, local, facção nem cânone: registre "
                                       f"(ou ponha o alias na ficha) antes de narrar de novo")
+    _check_name_clash(c, turn, rep, acted)
     flags = set(turn.get("content_flags") or [])
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)

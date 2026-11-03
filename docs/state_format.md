@@ -745,6 +745,9 @@ e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
 (`THEME_SKIP_NO_SCENE`; `THEME_SKIP_NO_CARRIER` quando o cânone da região o tem; `rules/narration.json#clean_world`).
 `mentions` também registra a aparição de cada NPC com agent state
 (`last_appearance_turn`, rotação de elenco; do patrono, `last_blessing_turn`).
+A prosa, o fato ou o saber que apresenta alguém pelo ofício ("um curtidor, Otto") com o nome de um NPC
+fora de `mentions` e da cena, sem ficha nova com esse nome no turno, ganha `NAME_CLASH`: se é ele, o id
+em `mentions`; se é outro, ficha nova (de preferência com outro nome).
 `blessing_deferred` (motivo) adia uma vez a bênção devida do patrono de graça
 (`rules/origins.json#patron.unasked_offer`; gravado no agent state dele). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,

@@ -292,6 +292,19 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(menu=MENU, narrative=clean, player_input="espero")
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
+    def test_homonym_introduced_as_someone_new(self):
+        """Achado dante_silbern T000087: 'há um curtidor, Otto' com npc_otto (carroceiro) já em jogo; o NAME_UNREGISTERED
+        calava porque o nome existe. NAME_CLASH: apresentado pelo ofício, fora de mentions e sem ficha nova no turno."""
+        clash = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NAME_CLASH"]  # noqa: E731
+        text = "Junto ao rio há um curtidor, Davi, que raspa carapaça de monstro.\n\nA chuva engrossa.\n\n" + MENU_TXT
+        warned = clash(self.play(menu=MENU, narrative=text, player_input="pergunto do couro"))
+        self.assertTrue(warned and "npc_davi" in warned[0], warned)
+        self.assertEqual(clash(self.play(menu=MENU, narrative=text, player_input="pergunto do couro", mentions=[PC, "npc_davi"])), [])
+        twin = character("npc_davi_rio", name="Davi", location="loc_vila")
+        res = self.play(intent={"type": "creation.npc"}, menu=MENU, narrative=text, mentions=[PC, "npc_davi_rio"],
+                        state_changes=[create("rules", "entities/characters/npc_davi_rio.json", twin)])
+        self.assertEqual(clash(res), [])
+
     def test_names_on_the_sheet_abilities_are_registered(self):
         """Achado klein_caelwyn T000112: 'Jutsushiki Junten: Ao' e 'Jutsushiki Hanten: Aka' são nomes de
         abilities.heritage do Klein, e o NAME_UNREGISTERED os acusava. Nome de técnica, herança e traço da ficha é
