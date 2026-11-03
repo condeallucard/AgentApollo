@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 65 feita (0f460e8): recado nº 15 do Designer, o 📜 do recap mostra o text da regra de mesa; OOC da dante com idade e corpo de Gerard e Pernida (Pernida 1,70 m por decisão do autor) entregue ao autor, perguntar se o Codex aplicou (turno meta com birth −999550, build novo e regra de mesa TR sem romance com Dante; validate sem BUILD_MISSING). O OOC da leva 64 já foi aplicado pelo Codex no T000055. Próximo: ler dev/session-handoff.md §3 (topo) e dev/plano_motor_instituicao.md; fazer a leva A do motor de instituição (plano §4.1: instituicoes[] sobre projetos/ministros, fundo, relatório produziu|falhou|nada, INSTITUTION_FACELESS), depois a leva B (§4.2), depois o turno meta + T13 do j3 (§4.3; sem bloco 🏛️). O Codex joga a dante no main: engine por worktree + fast-forward, nunca campaigns/. Testes: python3 tests/paralelo.py.
-- **Escrito em:** 2026-11-03 00:25 UTC
+- **Próximo passo:** Levas 65–69 feitas: recados nº 15 a 18 do Designer (0f460e8 📜 com o text; 3c625e9 📜 pela cabeça e 🌑 que volta com carregador; 8addf9b1 o desejo do PC: profile.desire, DESIRE_ORIENTATION, o dado do corpo do gosto no turn add) e as levas A (646bee0) e B (f27e1b3) do motor de instituição. OOC único da dante (recados 16, 17, TR0001 e 18) entregue ao autor: perguntar se o Codex aplicou. Próximo: o turno meta na cópia do j3 (dev/plano_motor_instituicao.md §4.3): as 9 instituições com dono, ganha/perde, regiões e fonte; a Caixa migrada de fundos para instituicoes[].fundo; o trono de Thalmark; as fontes com número; os rostos de Markien, Valdren e das casas antigas. Depois, o T13 do j3 (sem bloco 🏛️; o Designer mede do T16). Recado do Designer liberado passa na frente (pedido do autor). O Codex joga a dante no main: engine por worktree + fast-forward, nunca campaigns/. Testes: python3 tests/paralelo.py (688).
+- **Escrito em:** 2026-11-03 01:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
