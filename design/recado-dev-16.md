@@ -13,8 +13,14 @@
   parêntese final (o mesmo `re.sub` que já existe); sem ":", corta em 90 na palavra, com "…".
   - j3: a linha das 7 regras cai para **238 caracteres** ("TR0001 Arquivo da Inteligência · TR0002 Pedágio
     do Vau de Kessel · … · TR0007 Lei do custo da guerra").
-  - dante: "Gerard e Pernida não têm romance com Dante (decisão do autor); com outros NPCs adultos, o…".
-    A proibição fica inteira.
+  - dante: a regra cabe inteira depois do OOC abaixo.
+
+## OOC para a dante (o texto da regra TR0001)
+
+O autor corrigiu o Designer em 02/11: "eles são companheiros, não há envolvimento romântico. Nesse caso."
+Romance com outros NPCs é o padrão de todo mundo e não precisa de regra. O `text` da TR0001 passa a ser:
+"Gerard e Pernida são companheiros de Dante, sem envolvimento romântico com ele." São 79 caracteres e
+cabem inteiros na linha. A decisão do autor já está no turno meta T000058. Sem `/retcon`.
 
 ## Pedido (engine)
 

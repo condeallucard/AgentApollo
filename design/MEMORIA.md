@@ -76,6 +76,13 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
+0000000000. **Recados nº 16 e nº 17** (rascunhos, 02/11, **esperam o OK do autor**). Medida da dante T055–T058: o OOC da
+   leva 64 chegou em parte (`build` de 9 NPCs; o carregador F0018 para a escravidão; a tragédia sem ninguém); o
+   OOC de Gerard e Pernida foi aplicado no T058; `validate` limpo. Escravidão e tragédia em 22 cenas sem, e nenhum
+   🌑 nas duas cenas: com carregador, o aviso só volta na cena 40 → **nº 17** (o aviso volta a cada 5 com ou
+   sem carregador; custo de 21 avisos contra 7 na klein, medido pelo Dev). O **nº 16** (a linha 📜 só com
+   a cabeça da regra) leva o OOC da TR0001. Correção do autor: "eles são companheiros, não há envolvimento
+   romântico"; romance com outros é o padrão e não pede regra. Ao retomar: com o OK, enviar os dois ao Dev.
 000000000. **Recado nº 15** (`design/recado-dev-15.md`, 02/11, liberado pelo autor e enviado ao Dev): idade e corpo de
    Gerard e Pernida. O autor decidiu: fora do romance com Dante, idade correta, romance possível com outros NPCs.
    O cânone (Bleach Wiki) não dá número; o piso é 1.000.000 de anos (são partes do Rei das Almas, e Adnyeus
