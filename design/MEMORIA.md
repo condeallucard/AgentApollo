@@ -76,7 +76,7 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-00000000000. **Recado nº 18** (`design/recado-dev-18.md`, v4, 02/11, liberado pelo autor e enviado ao Dev; o autor pediu o OOC primeiro): o desejo do PC.
+00000000000. **Recado nº 18** (`design/recado-dev-18.md`, v4, 02/11, liberado pelo autor e enviado ao Dev; o autor pediu o OOC primeiro): o desejo do PC. **Aplicado na leva 69 (`8addf9b1`) e conferido:** `profile.desire`, `DESIRE_ORIENTATION` (o flerte com o Gerard foi recusado na cópia), o dado no `turn add` com 💗 e a resposta inteira, 688 OK. Aceito: o dado sai no `turn add`, não no `apply` (o apply é tudo ou nada; refazer o lote reusa o registro). **Brecha pequena:** a ficha criada sem `sex` ou `birth` não é elegível e não rola, e um `set` depois não cobra o dado (fichas sem birth: 2 de 12 na dante, 5 de 44 na klein). Ao retomar: medir na dante as primeiras adultas novas e, se a brecha aparecer, recado ao Dev.
    O autor: Dante só se relaciona com mulheres (cis ou trans), e a preferência que pediu ao Mestre deve ficar viva.
    Medido: `profile.preference` gravada no T055 e lida por ninguém (0 no engine); orientação sem campo em mesa
    nenhuma; 4 adultas com ficha, nenhuma com o gosto. Pede `profile.desire` (`attracted_to`, `taste`),
