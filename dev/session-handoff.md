@@ -579,6 +579,8 @@ saem na ⚙️).
 
 ## 3. Próximo trabalho: continuar o j3 do T13
 
+**Leva 72 (achados da dante T000087–T000089).** `NAME_CLASH` (aviso: a prosa apresenta pelo ofício alguém com o nome de um NPC fora de cena; 1 em 308 turnos), `ASLEEP_ACTS` (recusa: quem dorme não age, vê nem decide; dante 6 turnos com o sono do T045), a saída do homônimo no `NPC_TIE_UNRECORDED`, Vera → `race_meio_daemon` (troca o `race_mestico` do OOC da leva 71). Simulação em `dev/playtest/leva72/transcript.md`. OOC único (levas 71 e 72) ao autor.
+
 **Leva 71 (recado nº 19 do Designer).** Raça concreta (`RACE_NOT_CONCRETE`), dita na prosa da apresentação (`RACE_NOT_NARRATED`; decisão do autor: a raça mais comum da demografia do lugar fica sem nome), o dado da demografia no `turn add` (`rules/races.json#demography`, filtros `nao_humana`/`adulta`), `adult_venue` com `CHILDLIKE_IN_ADULT_VENUE`. "Pronto" mandado ao Designer (ele confere o diff e a medida); OOC da dante (Vera → `race_mestico`; a casa e o quarto com `adult_venue`) ao autor. **Leva 70:** `agent_state.plan` em texto é recusado (`SCHEMA`) e o tick não quebra mais com o legado.
 
 **Leva 69 (recado nº 18 do Designer).** O desejo do PC: `profile.desire`, `DESIRE_ORIENTATION`, o dado do corpo do gosto no `turn add` (`rules/social.json#pc_desire`). OOC da dante ao autor.
