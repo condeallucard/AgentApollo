@@ -1,0 +1,32 @@
+{
+  "from": "npc_ilse_casa",
+  "edges": [
+    {
+      "to": "npc_mara_casa",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "dividir as contas da casa sem atrito",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": "T000086",
+      "history": [
+        {
+          "session": "S0002",
+          "turn": "T000088",
+          "change": 0,
+          "reason": "Gostou da resposta sobre o livro; cliente educado, sem laço."
+        }
+      ]
+    }
+  ]
+}

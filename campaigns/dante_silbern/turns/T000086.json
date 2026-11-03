@@ -1,0 +1,247 @@
+{
+  "turn": "T000086",
+  "session": "S0002",
+  "base_revision": 84,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 481
+  },
+  "player_input": "Convidar Vera para subir ao quarto e pagar os 100 cobres.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: convite aceito por Vera (consentimento próprio). Pagamento pela placa.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Aceita subir com Dante, leva o pão, toma a iniciativa com carinho no quarto: desabotoa o casaco dele, abre o roupão, o beija e pergunta como ele gosta",
+      "uses_knowledge": [
+        "K0468"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "alegre e com desejo, à vontade com Dante",
+        "intentions": [
+          "Passar a hora de quarto com Dante do jeito que os dois gostarem"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Recebe os 100 cobres, entrega a chave por uma hora e diz que Vera avisa se quiserem mais",
+      "uses_knowledge": [
+        "K0464"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita com a manhã que rendeu",
+        "intentions": [
+          "Controlar a hora do quarto de cima"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Brinda com a xícara, brinca que Dante sabe pedir e fica no salão terminando o chá de Vera, sem ciúme",
+      "uses_knowledge": [
+        "K0467"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "bem-humorada",
+        "intentions": [
+          "Seguir a manhã no salão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Fica no degrau do salão e abre caminho com a mão; não sobe ao quarto",
+      "uses_knowledge": [
+        "K0469"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "discreto",
+        "intentions": [
+          "Esperar no salão enquanto o filho está no quarto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -100,
+      "reason": "hora de quarto com companhia de Vera, preço da placa"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_mara_casa.json",
+      "path": "money.copper",
+      "value": 100,
+      "reason": "recebe pela casa a hora de quarto de Dante com Vera"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_quarto_casa_ars",
+      "reason": "sobe ao quarto com Vera"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "location",
+      "value": "loc_quarto_casa_ars",
+      "reason": "sobe ao quarto com Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.intimate",
+      "value": "Gosta de rir, comer e conversar na cama e de ser tocada sem pressa; toma a iniciativa com carinho e pergunta do que a companhia gosta."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.current_clothing",
+      "value": "Roupão de algodão cru aberto, caído até os cotovelos; nada por baixo; descalça."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.equipped.corpo",
+      "value": "trajes_quincy_tres",
+      "reason": "casaco desabotoado por Vera, ainda vestido"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante convida Vera a subir ao quarto levando o pão; ela aceita rindo. Dante paga a Mara 100 cobres pela hora de quarto com companhia; Mara entrega a chave e diz que Vera avisa se quiserem mais tempo. Elsa brinda com o chá, Nina assobia, Ilse volta ao livro.",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_vera_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No quarto reservado, Vera termina o pão, desabotoa o casaco branco de Dante com permissão dele, abre o próprio roupão, põe a mão dele em sua cintura, o beija e deita na cama, pedindo que ele diga como gosta.",
+      "witnesses": [
+        "npc_vera_casa"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_quarto_casa_ars",
+    "present": [
+      "pc_dante",
+      "npc_vera_casa"
+    ],
+    "time_label": "manhã do dia 11, começo da hora de quarto",
+    "situation": "Quarto reservado da casa de prazer: Vera deitada de costas na cama, roupão aberto, pede que Dante diga como gosta; Dante sentado ao lado, casaco desabotoado. Hora paga (100), Mara controla o tempo; Aden ficou no salão."
+  },
+  "menu": {
+    "options": [
+      "Inclinar-se sobre ela, devagar, e beijá-la de novo.",
+      "Tirar o casaco de vez e deitar ao lado dela.",
+      "Deixar que Vera conduza e dizer a ela que faça do jeito dela.",
+      "Acariciar o corpo dela com calma, antes de qualquer outra coisa.",
+      "Dizer a Vera, na própria voz, do que gosta."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Quarto reservado da casa de prazer em Ars · 🕰️ Dia 11 da primavera de K450, manhã\n\nMara põe na mesa um prato de pão de centeio cortado, manteiga e um pedaço de queijo branco. Vera estende a mão antes que o prato termine de pousar.\n\nDante espera ela dar a primeira mordida e então fala, grave e baixo, só para a mesa:\n\n— Vera. Traga o pão. Suba comigo.\n\nEla para de mastigar. Os olhos violeta se erguem devagar do prato para o rosto dele, e o sorriso volta inteiro, ainda com a boca cheia. Ela engole, limpa uma migalha do lábio com o polegar e ri.\n\n— Com pão e tudo? — Ela já está se levantando, com o prato numa mão e o laço do roupão na outra. — Elsa, ele é melhor do que você disse.\n\n— Eu disse que ele sabia pedir — responde Elsa do balcão, erguendo a xícara num brinde pequeno, com o riso nos olhos. — Vai, que eu termino o seu chá.\n\nDante vai até o balcão e põe as moedas ao lado da chave: cem cobres, contados em pilhas de dez, como Mara contava as dela.\n\n⚙️ 💰 −100 cobres (hora de quarto com companhia, preço da placa) · saldo 10.390\n\nMara conta com a ponta de dois dedos, sem pressa, e empurra a chave para ele.\n\n— Uma hora. Se quiserem mais, ela me avisa na descida. — Ela olha de Dante para Vera. — Vera, o pão sobe, as migalhas descem com você.\n\n— Sim, *senhora* — canta Vera, e passa à frente dele na escada.\n\nNina assobia do divã, comprido e desafinado. Ilse reabre o livro na página marcada sem comentar nada, mas o canto da boca fica levantado. No último degrau, Aden continua sentado de olhos fechados e não se levanta. Quando Dante passa por ele, a mão direita sai do joelho e se afasta um palmo, abrindo caminho. Ele fica para trás, no salão.\n\nO quarto é o mesmo: cama de madeira com coberta clara, duas almofadas, uma cadeira, a bacia e a mesinha. Só a luz é outra. De manhã ela entra fria e branca pela janela alta e deixa a cortina quase transparente. Vera chuta a porta para fechar com o calcanhar, põe o prato na mesinha e se senta na beira da cama com uma fatia de pão na mão.\n\n— Você vai ficar de pé aí, todo abotoado, me olhando comer? — Ela dá outra mordida. — Senta. Eu não mordo antes de terminar o pão.\n\nEle senta ao lado dela. O colchão afunda para o lado dele, e ela escorrega um pouco na direção do peso, até os quadris se encostarem. Ela termina a fatia, sacode as migalhas dos dedos por cima do prato e olha o casaco de perto pela primeira vez, a fileira de botões subindo até o pescoço.\n\n— Quanto botão. — A voz desce meio tom. — Posso?\n\nEla não espera a mão dele chegar. Começa pelo de cima, embaixo do queixo, e vai descendo, um botão de cada vez, com dedos quentes que roçam o pescoço dele de propósito. Quando chega ao meio do peito, abre as duas bandas do casaco com as palmas e para.\n\nO peito de Dante é longo e seco: músculo denso colado no osso, sem um grama de sobra, a pele clara marcada pela luz fria. Vera passa a ponta dos dedos pela linha do esterno, devagar, até a barriga, e solta o ar pela boca, meio riso, meio outra coisa.\n\n— Ah. Então é por isso que veio de branco. — Ela sobe a mão de volta e para espalmada sobre o coração dele, sentindo a batida. — Calmo. Tão calmo. Você não tem pressa de nada, não é?\n\nSem tirar a mão do peito dele, ela usa a outra para puxar a ponta do laço do roupão. O nó frouxo se desfaz sozinho. O algodão cru escorrega dos ombros arredondados e para nos cotovelos, e então não há mais nada segurando nada. Os seios são enormes e pesados. Caem macios contra o próprio peso e se acomodam no colo dela, com a pele cinza-azulada mais clara ali, quase pérola, e os bicos escuros, cor de ameixa. A cintura se marca embaixo deles, e as coxas largas se abrem um pouco na beira da cama. Ela não faz pose nem esconde nada: fica sentada como estava, quente, com as duas pintas escuras sob o olho e um riso de canto.\n\n— Pronto — diz. — Agora estamos quites de botões.\n\nEla pega a mão dele, a de dedos longos, e a traz para si, sem pressa, até pousá-la aberta na curva da cintura, logo abaixo do peso dos seios. Depois se inclina e o beija. O beijo é lento e quente, com gosto de manteiga e pão, e ela sorri no meio dele. Quando se afasta, deita-se de costas na coberta clara, com o cabelo branco espalhado sobre as duas almofadas e o roupão aberto embaixo dela, e o olha de baixo, à espera.\n\n— Do seu jeito, rapaz de branco. — Ela estende uma mão para o pescoço dele. — Me diz como você gosta.\n\n1. Inclinar-se sobre ela, devagar, e beijá-la de novo.\n2. Tirar o casaco de vez e deitar ao lado dela.\n3. Deixar que Vera conduza e dizer a ela que faça do jeito dela.\n4. Acariciar o corpo dela com calma, antes de qualquer outra coisa.\n5. Dizer a Vera, na própria voz, do que gosta.\n6. Outra ação (descreva)",
+  "revision_after": 85,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 491,
+    "label": "K450 Primavera 11, 08:11"
+  },
+  "assigned": {
+    "events": [
+      "E000147",
+      "E000148"
+    ],
+    "knowledge": [
+      "K0472",
+      "K0473",
+      "K0474",
+      "K0475",
+      "K0476",
+      "K0477",
+      "K0478",
+      "K0479",
+      "K0480"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T16:22:32+00:00",
+  "seal": "257635028074acf7b35d2e24eb25f2a031f976afc96e5ee62168e27e9323fb13"
+}

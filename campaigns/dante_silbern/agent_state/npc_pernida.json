@@ -22,16 +22,16 @@
   ],
   "plan": null,
   "intentions": [
-    "Procurar os artesãos das placas",
+    "Levar a carapaça da aranha ao curtidor Otto se Dante quiser",
     "Observar possíveis candidatos adultos voluntários para informar Dante"
   ],
-  "mood": "curioso sobre as placas",
+  "mood": "contente com o traje e curiosa sobre o ofício do curtidor",
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000066",
-    "decision": "Prossegue com a busca dos artesãos e observa o trabalho em oficinas de Ars, sem declarar candidato",
+    "turn": "T000087",
+    "decision": "Volta, pega o traje e o guarda até lavar as mãos; relata que não há armeiro de quitina em Ars e que o curtidor Otto quer ver a carapaça da aranha",
     "uses_knowledge": [
       "K0391"
     ]
@@ -43,10 +43,17 @@
       "from_knowledge": [
         "K0404"
       ]
+    },
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: não há armeiro de quitina em Ars; o curtidor junto ao rio limpa e vende placa e quer ver a carapaça da aranha; pegou o traje e o guarda até lavar as mãos.",
+      "from_knowledge": [
+        "K0490"
+      ]
     }
   ],
   "trajectory": "Conhece o mundo pelos trabalhos e passa a observar quem pode querer se juntar aos Quincy",
-  "wants_checked": 162009,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000062"
+  "wants_checked": 162011,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000087"
 }

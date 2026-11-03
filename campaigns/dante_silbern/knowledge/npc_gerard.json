@@ -1564,6 +1564,27 @@
         "day": 162009,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "Gerard e Pernida voltam à guilda, recebem de Albrecht os trajes brancos e o recado do convite do Barão Walter, e relatam suas buscas a Dante",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000150",
+      "confidence": "high",
+      "id": "K0489",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000087"
+      }
     }
   ]
 }

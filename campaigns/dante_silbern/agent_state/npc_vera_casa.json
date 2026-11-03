@@ -1,0 +1,31 @@
+{
+  "npc": "npc_vera_casa",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Receber Dante de novo quando ele voltar à casa"
+  ],
+  "mood": "contente e afeiçoada a Dante",
+  "next_initiative": {
+    "day": 162013
+  },
+  "last_decision": {
+    "turn": "T000087",
+    "decision": "Encerra a hora contente, desce com Dante, devolve o prato a Mara e anuncia ao salão que ele volta",
+    "uses_knowledge": [
+      "K0468"
+    ]
+  },
+  "reflections": [
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: o rapaz de branco que Elsa recomendou subiu com ela e com o pão; foi uma hora boa, sem pressa, e ela disse ao salão que ele volta.",
+      "from_knowledge": [
+        "K0486"
+      ]
+    }
+  ],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000087",
+  "wants_checked": 162011
+}

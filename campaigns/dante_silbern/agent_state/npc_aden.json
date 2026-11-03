@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar como Dante conhece quem deseja receber seu sangue"
+    "Acompanhar o filho em silêncio"
   ],
-  "mood": "atento ao começo da procura do filho",
+  "mood": "sereno",
   "reflections": [
     {
       "session": "S0001",
@@ -26,18 +26,24 @@
       "from_knowledge": [
         "K0449"
       ]
+    },
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: viu o filho vestir o branco e, na manhã seguinte, o coração e a mão voltarem para perto dele.",
+      "from_knowledge": [
+        "K0488"
+      ]
     }
   ],
   "trajectory": "Acompanha o crescimento profissional de Dante e oferece conforto de pai, sem escolher o caminho dele",
-  "last_appearance_turn": "T000080",
+  "last_appearance_turn": "T000087",
   "static_decisions": 0,
-  "wants_checked": 162007,
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000046",
-    "decision": "Responde à pergunta do filho sem fingir previsão do futuro, afirma que cada candidato tem vida própria e oferece conforto silencioso",
+    "turn": "T000087",
+    "decision": "Fica sentado perto da lareira; ergue a mão direita à altura do peito quando o coração e a mão entram, e a baixa sem falar",
     "uses_knowledge": [
-      "K0026",
-      "K0103"
+      "K0410"
     ]
   },
   "next_initiative": {

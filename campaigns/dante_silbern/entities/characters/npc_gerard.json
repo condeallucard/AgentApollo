@@ -151,7 +151,7 @@
   "money": {
     "copper": 13596
   },
-  "location": "loc_ars",
+  "location": "loc_guilda_ars",
   "conditions": [
     {
       "id": "dormindo",

@@ -3,15 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Retomar a rotina de trabalho na casa"
+    "Seguir a manhã no salão"
   ],
-  "mood": "tranquila ao encerrar o encontro",
-  "next_initiative": null,
+  "mood": "bem-humorada",
+  "next_initiative": {
+    "day": 162013
+  },
   "last_decision": {
-    "turn": "T000080",
-    "decision": "Encerra o atendimento e retoma sua rotina na casa, sem compromisso futuro imposto a Dante",
+    "turn": "T000086",
+    "decision": "Brinda com a xícara, brinca que Dante sabe pedir e fica no salão terminando o chá de Vera, sem ciúme",
     "uses_knowledge": [
-      "K0444"
+      "K0467"
     ]
   },
   "reflections": [
@@ -21,10 +23,17 @@
       "from_knowledge": [
         "K0446"
       ]
+    },
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: Dante voltou à casa vestido de branco, conversou bem com todas e subiu com Vera; ela tinha dito que ele sabia pedir.",
+      "from_knowledge": [
+        "K0482"
+      ]
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000080",
-  "wants_checked": 162009,
+  "last_appearance_turn": "T000087",
+  "wants_checked": 162010,
   "trajectory": "Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."
 }

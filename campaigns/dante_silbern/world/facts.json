@@ -278,6 +278,63 @@
         "day": 162009,
         "by": "event"
       }
+    },
+    {
+      "id": "F0021",
+      "statement": "Nesta manhã, outra profissional da casa, além de Nina, Ilse e Mara, desce ao salão durante a próxima meia hora? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000085",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0022",
+      "statement": "há em Ars uma oficina que trabalha placa e quitina de monstro grande para armadura? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000087",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0023",
+      "statement": "há em Ars, nestes dias, um combatente adulto de arte ao menos Avançada que Gerard observou lutando? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000087",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0024",
+      "statement": "Nenhuma oficina de Ars faz armadura de placa ou quitina de monstro grande; o curtidor Otto, junto ao rio, limpa, guarda e vende carapaça e placa de bicho de labirinto a compradores de fora",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "economia",
+        "oficio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000087",
+        "day": 162011,
+        "by": "event"
+      }
     }
   ]
 }

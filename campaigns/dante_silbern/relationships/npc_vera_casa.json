@@ -1,0 +1,32 @@
+{
+  "from": "npc_vera_casa",
+  "edges": [
+    {
+      "to": "npc_elsa_casa",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "dividir as manhãs e as conversas da casa",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "recebê-lo de novo quando ele voltar",
+      "wound": "",
+      "last_scene": "T000087",
+      "history": [
+        {
+          "session": "S0002",
+          "turn": "T000088",
+          "change": 1,
+          "reason": "Primeira hora com ele foi boa para os dois; ela anunciou ao salão que ele volta."
+        }
+      ]
+    }
+  ]
+}

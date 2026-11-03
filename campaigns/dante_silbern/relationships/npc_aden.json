@@ -15,6 +15,12 @@
           "turn": "T000082",
           "change": 0,
           "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        },
+        {
+          "session": "S0002",
+          "turn": "T000088",
+          "change": 0,
+          "reason": "Revisão da sessão: acompanha o filho em silêncio; nada nesta sessão muda o laço já alto."
         }
       ]
     },

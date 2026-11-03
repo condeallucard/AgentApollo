@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "",
@@ -15,6 +15,12 @@
           "turn": "T000082",
           "change": 0,
           "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        },
+        {
+          "session": "S0002",
+          "turn": "T000088",
+          "change": 1,
+          "reason": "Revisão da sessão: ele voltou à casa, ela o recebeu pelo nome e com afeto e o aproximou de Vera; segundo encontro gostoso, laço de conhecido querido."
         }
       ]
     }

@@ -1,0 +1,78 @@
+{
+  "id": "npc_vera_casa",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Vera",
+    "race": "race_povos_demonio",
+    "sex": "f",
+    "birth": {
+      "year": 419,
+      "season": "verao",
+      "day": 1
+    },
+    "physically_adult": true,
+    "appearance": "Mulher adulta de um dos povos chamados demônio: pele cinza-azulada clara, cabelo branco liso até as costas, olhos violeta e duas pintas escuras sob o olho esquerdo",
+    "personality": "Calorosa, risonha, gosta de cuidar de quem chega e de comer bem",
+    "voice": "Quente e cantada, com riso fácil",
+    "background": "Veio do porto do leste com uma família de mercadores e ficou em Ars; trabalha na casa de prazer",
+    "wants": "Tomar o desjejum com calma e ver quem chegou",
+    "social_category": "profissional",
+    "desire_match": "SIM",
+    "build": "Alta e de corpo cheio e macio: ombros arredondados, braços fortes, cintura marcada, quadris largos; seios muito grandes e pesados, que o roupão cruzado não fecha por cima.",
+    "current_clothing": "Roupão de algodão cru aberto, caído até os cotovelos; nada por baixo; descalça.",
+    "intimate": "Gosta de rir, comer e conversar na cama e de ser tocada sem pressa; toma a iniciativa com carinho e pergunta do que a companhia gosta."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 11,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 11,
+      "CAR": 14
+    },
+    "mana": {
+      "current": 40,
+      "max": 40
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana",
+      "lingua_demonio"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 200
+  },
+  "location": "loc_casa_prazer_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

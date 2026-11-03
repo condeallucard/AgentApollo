@@ -1,0 +1,216 @@
+{
+  "session": "S0002",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante desce ao salão da guilda vestindo o conjunto branco Quincy e pergunta a Albrecht se o Barão Walter respondeu. Albrecht diz que não: entregou a carta lacrada de Dante ao correio da estrada na tarde do dia 10, mostra a linha do registro, explica que ida e volta não cabem numa noite e que guardará a resposta. Mostra os dois embrulhos brancos de Gerard e Pernida, ainda não retirados, nem o recado.",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "O jovem Quincy desce ao salão da guilda num casaco branco longo e fala com Albrecht no balcão.",
+      "importance": 3,
+      "id": "E000143",
+      "turn": "T000083",
+      "day": 162010,
+      "minute": 431,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Albrecht que está tudo certo: Gerard e Pernida virão buscar os trajes e o recado quando passarem, e a resposta do barão pode esperar no balcão. Depois sai da guilda.",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000144",
+      "turn": "T000084",
+      "day": 162010,
+      "minute": 451,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega de branco à casa de prazer de Ars pela manhã. Mara o reconhece, diz que a casa está aberta mas devagar e repete os preços da placa: 40 cobres a hora de companhia no salão, bebida à parte; 100 a hora de quarto. Nina, homem-fera de orelhas de gato, acorda no divã e pergunta se o branco é de casamento ou de enterro; Ilse, elfa que lê junto à janela, responde que nenhum dos dois, se apresenta e diz que termina o último capítulo antes. Nada contratado nem pago.",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3,
+      "id": "E000145",
+      "turn": "T000084",
+      "day": 162010,
+      "minute": 451,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 11, Dante conversa educadamente no salão da casa de prazer: responde a Nina que o branco não é de casamento nem de enterro, mas o primeiro dia de algo sem nome; brinca com Ilse sobre o fim do livro. Mara serve chá dos fundos sem cobrar. Elsa desce e o reconhece; Vera, de um dos povos chamados demônio, desce com ela, se apresenta, senta-se ao lado dele e pede pão. Mara diz que o quarto de cima está livre a 100 cobres a hora, que quem sobe decide junto com ele, e deixa a chave no balcão. Nada contratado nem pago.",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3,
+      "id": "E000146",
+      "turn": "T000085",
+      "day": 162010,
+      "minute": 481,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante convida Vera a subir ao quarto levando o pão; ela aceita rindo. Dante paga a Mara 100 cobres pela hora de quarto com companhia; Mara entrega a chave e diz que Vera avisa se quiserem mais tempo. Elsa brinda com o chá, Nina assobia, Ilse volta ao livro.",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_vera_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3,
+      "id": "E000147",
+      "turn": "T000086",
+      "day": 162010,
+      "minute": 491,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto reservado, Vera termina o pão, desabotoa o casaco branco de Dante com permissão dele, abre o próprio roupão, põe a mão dele em sua cintura, o beija e deita na cama, pedindo que ele diga como gosta.",
+      "witnesses": [
+        "npc_vera_casa"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000148",
+      "turn": "T000086",
+      "day": 162010,
+      "minute": 491,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A hora de quarto de Dante com Vera termina em elipse; Vera desce com ele e anuncia ao salão que ele volta",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "importance": 3,
+      "location": "loc_quarto_casa_ars",
+      "id": "E000149",
+      "turn": "T000087",
+      "day": 162011,
+      "minute": 450,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Gerard e Pernida voltam à guilda, recebem de Albrecht os trajes brancos e o recado do convite do Barão Walter, e relatam suas buscas a Dante",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000150",
+      "turn": "T000087",
+      "day": 162011,
+      "minute": 450,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

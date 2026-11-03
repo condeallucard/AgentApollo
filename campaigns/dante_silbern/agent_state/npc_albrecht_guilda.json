@@ -3,18 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Encaminhar a resposta dos Quincys ao convite de Walter caso desejem"
+    "Guardar a resposta do Barão Walter para os Quincys quando chegar"
   ],
-  "mood": "atento à decisão dos Quincys",
+  "mood": "atento aos Quincys",
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000064",
-    "decision": "Aceita encaminhar a resposta e guardar convite e recado para transmitir a Gerard e Pernida quando vierem",
+    "turn": "T000087",
+    "decision": "Entrega os trajes e o recado a Gerard e Pernida; informa que a resposta do barão não chegou e lista o quadro do dia",
     "uses_knowledge": [
-      "K0394",
-      "K0396"
+      "K0399"
     ]
   },
   "reflections": [
@@ -24,11 +23,18 @@
       "from_knowledge": [
         "K0399"
       ]
+    },
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: entregou os trajes e o recado a Gerard e Pernida; a resposta do Barão Walter ainda não veio.",
+      "from_knowledge": [
+        "K0491"
+      ]
     }
   ],
-  "wants_checked": 162009,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000064",
+  "wants_checked": 162011,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000087",
   "offers": [
     {
       "id": "compra_lote_aranha",

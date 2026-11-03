@@ -21,7 +21,7 @@
     "social_category": "profissional",
     "desire_match": "NÃO",
     "intimate": "Gosta de proximidade sem pressa e de expressar vontades. Com o carinho acolhido, toma iniciativa de abraçar, beijar a face e acariciar costas e nuca, atenta à reação da companhia.",
-    "current_clothing": "Combinação de linho claro opaco, peça única com alças largas e gola arredondada abaixo das clavículas. Ombros e braços descobertos; tecido solto na cintura e quadris, pregas no colo sentada, barra abaixo dos joelhos; canelas e pés descalços visíveis. Vestido e sapatos na cadeira."
+    "current_clothing": "Vestido verde simples de casa, mangas compridas, amarrado na cintura; cabelo solto e úmido nas pontas."
   },
   "stats": {
     "attributes": {
@@ -64,7 +64,7 @@
   "money": {
     "copper": 0
   },
-  "location": "loc_ars",
+  "location": "loc_casa_prazer_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

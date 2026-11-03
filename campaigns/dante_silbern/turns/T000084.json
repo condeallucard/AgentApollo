@@ -1,0 +1,443 @@
+{
+  "turn": "T000084",
+  "session": "S0002",
+  "base_revision": 82,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 431
+  },
+  "player_input": "Dizer que tá tudo certo com Albrecht. Não crie drama com Pernida e Gerard, eles são fortes mas podem não ter vindo pegar ainda. Dante vai no bordel mais próximo já que está livre.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência; ida curta pela cidade. Nina e Ilse novas, dado do corpo NÃO para as duas.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Reconhece Dante, informa que a casa está aberta mas devagar de manhã e repete os preços da placa, deixando-o escolher",
+      "uses_knowledge": [
+        "K0417"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_nina_casa",
+      "decision": "Acorda curiosa com o casaco branco e provoca Dante perguntando se é de casamento ou de enterro, interessada em conversar",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ilse_casa",
+      "decision": "Continua lendo, responde a Nina com ironia, apresenta-se e diz que termina o último capítulo antes de atender",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Senta no último degrau da escada em silêncio; sem gatilho para falar",
+      "uses_knowledge": [
+        "K0454"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_casa_prazer_ars.json",
+      "value": {
+        "id": "loc_casa_prazer_ars",
+        "name": "Salão da casa de prazer em Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "state": "Salão cuidado de mesas afastadas, balcão com funcionária adulta e escada para os quartos reservados; a casa mais próxima da guilda, a poucas ruas, onde Dante já esteve.",
+        "changes": []
+      },
+      "reason": "lugar já visitado no T0006x, sem ficha de local"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_prazer_ars",
+      "reason": "caminha da guilda até a casa de prazer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_nina_casa.json",
+      "value": {
+        "id": "npc_nina_casa",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Nina",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 424,
+            "season": "outono",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher adulta homem-fera de orelhas de gato ruivas, cauda longa e olhos âmbar",
+          "personality": "Preguiçosa de manhã, curiosa e provocadora",
+          "voice": "Rouca de sono, arrastada",
+          "background": "Trabalha na casa de prazer de Ars; veio do sul com uma caravana",
+          "wants": "Acordar devagar e escolher com quem passa o dia",
+          "social_category": "profissional",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 13,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 11,
+            "CAR": 13
+          },
+          "mana": {
+            "current": 20,
+            "max": 20
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana",
+            "lingua_bestial"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 120
+        },
+        "location": "loc_casa_prazer_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ilse_casa.json",
+      "value": {
+        "id": "npc_ilse_casa",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Ilse",
+          "race": "race_elfo",
+          "sex": "f",
+          "birth": {
+            "year": 391,
+            "season": "inverno",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher adulta elfa de cabelo verde-claro trançado, orelhas longas e olhos cinza",
+          "personality": "Calma, irônica, lê nas horas vagas",
+          "voice": "Clara e baixa, com sotaque da floresta",
+          "background": "Trabalha na casa de prazer de Ars há anos; cuida também das contas com Mara",
+          "wants": "Terminar o livro antes do movimento da tarde",
+          "social_category": "profissional",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 12,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 60,
+            "max": 60
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_casa_prazer_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nina_casa.json",
+      "path": "profile.build",
+      "value": "Esguia e de pernas compridas: ombros estreitos, cintura fina, quadris modestos, seios pequenos; orelhas de gato ruivas de pontas escuras e cauda longa da mesma cor.",
+      "reason": "corpo pela faixa NÃO do dado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nina_casa.json",
+      "path": "profile.current_clothing",
+      "value": "Camisola de algodão cor de mel, de alças finas, até o meio das coxas, e xale de lã sobre os ombros; pés descalços."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ilse_casa.json",
+      "path": "profile.build",
+      "value": "Alta, magra e longilínea: braços finos, mãos compridas, quadris estreitos, seios pequenos; orelhas longas de elfa.",
+      "reason": "corpo pela faixa NÃO do dado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ilse_casa.json",
+      "path": "profile.current_clothing",
+      "value": "Vestido cinza-azulado de mangas compridas e gola alta, abotoado até o queixo; trança verde-clara sobre o ombro."
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ilse_casa.json",
+      "value": {
+        "from": "npc_ilse_casa",
+        "edges": [
+          {
+            "to": "npc_mara_casa",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "dividir as contas da casa sem atrito",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_barao_walter",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "encaminhar a correspondência sem comprometer a guilda",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_gerard",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "mantê-lo trabalhando pela filial",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_pernida",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "mantê-la trabalhando pela filial",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Albrecht que está tudo certo: Gerard e Pernida virão buscar os trajes e o recado quando passarem, e a resposta do barão pode esperar no balcão. Depois sai da guilda.",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega de branco à casa de prazer de Ars pela manhã. Mara o reconhece, diz que a casa está aberta mas devagar e repete os preços da placa: 40 cobres a hora de companhia no salão, bebida à parte; 100 a hora de quarto. Nina, homem-fera de orelhas de gato, acorda no divã e pergunta se o branco é de casamento ou de enterro; Ilse, elfa que lê junto à janela, responde que nenhum dos dois, se apresenta e diz que termina o último capítulo antes. Nada contratado nem pago.",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_casa_prazer_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_mara_casa",
+      "npc_nina_casa",
+      "npc_ilse_casa"
+    ],
+    "time_label": "manhã do dia 11, 7h35",
+    "situation": "Dante, de branco, no salão da casa de prazer de Ars pela manhã: Mara no balcão com os preços da placa; Nina no divã e Ilse com o livro à janela. Nada contratado."
+  },
+  "menu": {
+    "options": [
+      "Sentar no divã com Nina e responder à pergunta dela.",
+      "Ir até a janela e perguntar a Ilse pelo livro.",
+      "Perguntar a Mara por Elsa.",
+      "Pagar a hora de Nina e de Ilse e chamar as duas para a mesma mesa.",
+      "Pedir uma bebida no balcão e conversar com Mara."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Salão da casa de prazer em Ars · 🕰️ Dia 11 da primavera de K450, manhã\n\n— Está tudo certo, Albrecht — diz Dante. — Eles vêm quando vierem. A resposta do barão pode esperar aqui.\n\nAlbrecht faz que sim uma vez e volta a pena ao registro.\n\n— Fica na prateleira — diz, sem tirar os olhos da linha que está escrevendo.\n\nA rua lá fora já está molhada de manhã: carroças de leite, um aprendiz de padeiro levando uma tábua de pães na cabeça, uma velha jogando água suja da porta para a sarjeta. O branco atravessa tudo isso, e as pessoas abrem espaço sem saber por quê. Bastam poucas ruas. A porta da casa de prazer é a mesma da outra vez, madeira escura com aldrava de latão, e a placa dos preços continua pregada ao lado, com a tinta um pouco mais gasta pela chuva da noite.\n\nPor dentro, a casa ainda está acordando. As cortinas da frente estão meio abertas e a luz entra em faixas compridas sobre as mesas afastadas, onde ainda há cadeiras viradas de pernas para cima. O cheiro é de cera fria, lavanda seca e chá preto fervendo em algum lugar dos fundos.\n\nMara está atrás do balcão, no traje escuro de bom tecido, com o cabelo castanho preso e as mangas dobradas até o cotovelo, contando moedas de uma caixa de madeira em pilhas de dez. Ela levanta os olhos ao ouvir a porta e para no meio de uma pilha. Mede o casaco branco da gola às botas, demora um instante no rosto e reconhece.\n\n— Silbern. — A voz sai clara, pausada. — De branco, a esta hora. — Ela empurra as pilhas para o lado com a palma. — A casa está aberta, mas de manhã é devagar. Os preços são os da placa: quarenta a hora de companhia aqui no salão, bebida à parte; cem a hora de quarto. Quem está acordada, o senhor está vendo.\n\nNum divã junto à parede, debaixo de um xale de lã jogado de qualquer jeito, uma mulher homem-fera se espreguiça com o corpo inteiro, como gato ao sol. As orelhas são de gato, ruivas, com pontas mais escuras, e uma delas vira para a porta antes que ela abra os olhos. Os olhos são âmbar, ainda pesados de sono. É esguia e de pernas compridas, com ombros estreitos, cintura fina e quadris modestos. A camisola de algodão cor de mel, de alças finas, cai solta sobre seios pequenos e levanta até o meio das coxas quando ela dobra os joelhos para se sentar. A cauda longa, da mesma ruiva das orelhas, desce do divã e varre o chão devagar.\n\n— Hm. — A voz é rouca de sono, arrastada. — Mara, você não falou que vinha noivo.\n\n— Nina — diz Mara, sem levantar a voz.\n\n— Ué. É branco. — Nina apoia o queixo na mão e olha Dante de baixo para cima, sem pressa nenhuma. — Ou é de casamento, ou é de enterro. Qual dos dois?\n\nJunto à janela, numa poltrona alta com um livro aberto no colo, uma elfa não levanta a cabeça. Ela é alta mesmo sentada, magra e longilínea, de braços finos e mãos compridas que seguram a página pela beirada. Tem quadris estreitos e seios pequenos sob o vestido cinza-azulado de mangas compridas e gola alta, abotoado até o queixo. O cabelo verde-claro está trançado sobre um ombro, e as orelhas longas atravessam a trança. Ela vira a página e só então ergue os olhos cinza, frios e divertidos.\n\n— Nenhum dos dois, Nina. Noivo não chega sozinho, e defunto não chega andando. — O sotaque é da floresta, claro e baixo. Ela volta ao livro. — Bom dia, senhor. Eu sou Ilse. Estou no último capítulo, então, se for comigo, que seja depois da morte do vilão.\n\nNina ri pelo nariz e puxa o xale até os ombros, mas não tira os olhos do casaco.\n\nNo último degrau da escada que sobe para os quartos, Aden está sentado de olhos fechados, com a mão direita no joelho e a manga esquerda pousada no degrau de cima. Ninguém olha para lá. Ele inclina a cabeça um pouco, como quem ouve uma música vinda de outro cômodo, e não diz nada.\n\nMara volta a contar as moedas, mas deixa a caixa aberta e uma das mãos livre, pronta para atender.\n\n1. Sentar no divã com Nina e responder à pergunta dela.\n2. Ir até a janela e perguntar a Ilse pelo livro.\n3. Perguntar a Mara por Elsa.\n4. Pagar a hora de Nina e de Ilse e chamar as duas para a mesma mesa.\n5. Pedir uma bebida no balcão e conversar com Mara.\n6. Outra ação (descreva)",
+  "revision_after": 83,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 451,
+    "label": "K450 Primavera 11, 07:31"
+  },
+  "assigned": {
+    "events": [
+      "E000144",
+      "E000145"
+    ],
+    "knowledge": [
+      "K0456",
+      "K0457",
+      "K0458",
+      "K0459",
+      "K0460",
+      "K0461",
+      "K0462",
+      "K0463"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T15:25:43+00:00",
+  "seal": "599ad3d3a505f2f4d8281566cb7ac6e4ed270376549442bcfa61e185ddf1f538"
+}

@@ -1,0 +1,348 @@
+{
+  "turn": "T000087",
+  "session": "S0002",
+  "base_revision": 85,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 491
+  },
+  "player_input": "Turno composto: fim da hora com Vera, volta à guilda, noite no dormitório e manhã do dia 12 na guilda",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Turno composto pedido pelo jogador: fim da hora com Vera, volta à guilda, noite e manhã do dia 12 na guilda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "há em Ars uma oficina que trabalha placa e quitina de monstro grande para armadura?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ars é cidade de guilda com aventureiros de rank alto e contratos de monstro; trabalhar carcaça é ofício comum onde há guilda; Pernida procura há dias",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000041"
+    },
+    {
+      "question": "há em Ars, nestes dias, um combatente adulto de arte ao menos Avançada que Gerard observou lutando?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Avançado é raro mas existe numa cidade de guilda com rank A no quadro; dois dias de observação; incerto",
+      "roll": 55,
+      "answer": "NÃO, mas",
+      "log_id": "D000042"
+    }
+  ],
+  "resolution": "Hora com Vera termina em elipse; dia 11 sem decisões; noite no dormitório (3 cobres, sono completo); dia 12: Gerard e Pernida voltam e pegam os trajes; oráculos NÃO, mas para armeiro de quitina (curtidor Otto) e para lutador Avançado (homem-fera promissora abaixo da régua); barão sem resposta",
+  "npc_decisions": [
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Encerra a hora contente, desce com Dante, devolve o prato a Mara e anuncia ao salão que ele volta",
+      "uses_knowledge": [
+        "K0468"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente e afeiçoada a Dante",
+        "intentions": [
+          "Receber Dante de novo quando ele voltar à casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Volta, pega o traje e o guarda até lavar as mãos; relata que não há armeiro de quitina em Ars e que o curtidor Otto quer ver a carapaça da aranha",
+      "uses_knowledge": [
+        "K0391"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente com o traje e curiosa sobre o ofício do curtidor",
+        "intentions": [
+          "Levar a carapaça da aranha ao curtidor Otto se Dante quiser",
+          "Observar possíveis candidatos adultos voluntários para informar Dante"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Volta, veste o traje branco na hora e relata que não viu ninguém Avançado; aponta a homem-fera do quadro como a única promissora, ainda abaixo da régua",
+      "uses_knowledge": [
+        "K0390"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "animado com o traje e impaciente por uma luta que valha",
+        "intentions": [
+          "Continuar missões com Dante",
+          "Observar combatentes adultos voluntários Avançados para recomendar a Dante"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Entrega os trajes e o recado a Gerard e Pernida; informa que a resposta do barão não chegou e lista o quadro do dia",
+      "uses_knowledge": [
+        "K0399"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento aos Quincys",
+        "intentions": [
+          "Guardar a resposta do Barão Walter para os Quincys quando chegar"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Fica sentado perto da lareira; ergue a mão direita à altura do peito quando o coração e a mão entram, e a baixa sem falar",
+      "uses_knowledge": [
+        "K0410"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno",
+        "intentions": [
+          "Acompanhar o filho em silêncio"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "location",
+      "value": "loc_casa_prazer_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda por uma noite, economy.items.dormitorio_guilda_noite.base"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Nenhuma oficina de Ars faz armadura de quitina; o curtidor Otto, junto ao rio, limpa e vende placa de monstro e quer ver a carapaça da aranha",
+        "about": [
+          "loc_ars"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_pernida"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Gerard não viu ninguém Avançado em Ars; a homem-fera de orelhas de cão do quadro é a lutadora mais promissora que ele viu, abaixo da régua",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_gerard"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "há em Ars uma oficina que trabalha placa e quitina de monstro grande para armadura? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "há em Ars, nestes dias, um combatente adulto de arte ao menos Avançada que Gerard observou lutando? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Nenhuma oficina de Ars faz armadura de placa ou quitina de monstro grande; o curtidor Otto, junto ao rio, limpa, guarda e vende carapaça e placa de bicho de labirinto a compradores de fora",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "economia",
+        "oficio"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "A hora de quarto de Dante com Vera termina em elipse; Vera desce com ele e anuncia ao salão que ele volta",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "importance": 3,
+      "location": "loc_quarto_casa_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard e Pernida voltam à guilda, recebem de Albrecht os trajes brancos e o recado do convite do Barão Walter, e relatam suas buscas a Dante",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1399,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_albrecht_guilda",
+      "npc_aden"
+    ],
+    "situation": "Manhã do dia 12 no salão da guilda de Ars: Gerard e Pernida voltaram e pegaram os trajes brancos com Albrecht (Gerard vestiu; Pernida guarda o dela até lavar as mãos). Pernida não achou armeiro de quitina em Ars, mas o curtidor Otto, junto ao rio, limpa e vende placa de monstro e quer ver a carapaça da aranha. Gerard não viu ninguém Avançado; a homem-fera de orelhas de cão do quadro é a mais promissora, abaixo da régua. Resposta do Barão Walter ainda não veio. Quadro: escoltas, esgoto, lobo, nada acima de C."
+  },
+  "menu": {
+    "options": [
+      "Ir com Pernida até o curtidor Otto e mostrar a ele a carapaça da aranha.",
+      "Ir até o quadro e falar com a homem-fera que Gerard viu lutar.",
+      "Pegar um contrato do quadro de hoje com Gerard e Pernida.",
+      "Repartir com os dois os 112 cobres da bolsa do labirinto.",
+      "Esperar no salão a resposta do Barão Walter, ouvindo os dois contarem o resto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_mara_casa",
+    "npc_elsa_casa",
+    "npc_barao_walter"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 12 da primavera de K450, manhã\n\nA hora com Vera fica em elipse.\n\nQuando a luz da janela alta já esquentou e deixou de ser branca, Vera está sentada na beira da cama, amarrando o roupão com um nó que não aperta nada, e come a última fatia de pão, que ficou fria no prato.\n\n— A Mara vai dizer que passou da hora — diz, de boca cheia, sem nenhuma pressa. — Eu vou dizer que não passou. — Ela olha Dante abotoar o casaco de baixo para cima, um botão de cada vez, e ri pelo nariz. — Você desabotoa mais rápido do que abotoa. Isso é bom sinal.\n\nNa escada, ela vai na frente, descalça, com o prato vazio na mão. Lá embaixo, entrega o prato a Mara, dá um beijo estalado na bochecha de Elsa e diz para o salão inteiro:\n\n— Ele volta.\n\nNão é pergunta. Mara anota alguma coisa no caderno do balcão, sem levantar a cabeça. Aden se levanta do último degrau quando Dante desce e sai atrás dele, um passo atrás, de olhos fechados, como quem segue uma música conhecida.\n\nO resto do dia 11 passa sem nada que peça decisão. O branco atravessa Ars até a tarde: a feira do meio-dia, a ponte de pedra, o cheiro de peixe frito perto do rio. Na guilda há caldo de cevada no fim do dia, e Albrecht diz, do balcão, sem que ninguém pergunte, que o correio do barão não passou. À noite, a mesma cama do dormitório.\n\n⚙️ 💰 −3 cobres (uma noite no dormitório da guilda, tarifa-base) · saldo 10.387 · sono completo, PV 300/300, mana 4.000/4.000\n\nA manhã do dia 12 começa com barulho de porta.\n\nGerard entra primeiro, como entra em qualquer lugar: o casaco de couro aberto, os ombros largos ocupando o vão, e o olhar passando pelo salão como quem conta quantos ali valeriam uma luta. Não acha nenhum e não esconde que não achou. Pernida vem atrás, mais devagar, com as mãos sujas de pó cinza até os pulsos, olhando o teto de vigas como se ele tivesse sido construído naquela madrugada.\n\nOs dois param ao mesmo tempo quando veem o branco junto ao balcão.\n\n— HA! — A voz de Gerard sobe até as vigas, e o anão do canto derruba o pano de sebo. Ele demora no casaco, da gola às botas, com o canto da boca levantado. — O rei de branco! Agora sim parece o dono do milagre.\n\n— Fica bem — diz Pernida, simples, chegando mais perto para olhar os botões. — É o mesmo tecido dos nossos?\n\nAlbrecht não espera a pergunta chegar até ele. Abaixa-se atrás do balcão e põe os dois embrulhos de pano em cima da madeira, cada um com o nome a carvão.\n\n— *Gerard*. *Pernida*. — Ele empurra um para cada lado. — E o recado de Silbern: o Barão Walter quer conversar com os Quincy. A carta de volta já foi. A resposta ainda não veio.\n\n— Um barão! — proclama Gerard, desamarrando o embrulho com um puxão. — E ele luta?\n\n— Ele cobra tributo de estrada — responde Albrecht, seco, e volta ao registro.\n\nPernida ri baixo. Gerard sacode o casaco branco no ar, veste por cima da camisa ali mesmo e gira os ombros duas vezes, para trás e para a frente, testando a costura no ponto em que um golpe largo puxaria o tecido. A costura aguenta. Ele faz que sim para si mesmo. Pernida não veste o dela: dobra o pano de novo com cuidado, segurando pelas pontas por causa das mãos sujas, e o abraça contra o peito.\n\n— Lavo as mãos primeiro, não? — pergunta, mais para si. — É pó de carapaça. O dia inteiro de ontem.\n\nEla conta como quem relata uma coisa interessante, não um fracasso. Ninguém em Ars faz armadura de placa de monstro grande. Os ferreiros da cidade batem ferro e cota, e o mestre do bairro novo riu quando ela perguntou de quitina. Mas, junto ao rio, há um curtidor, Otto, que limpa e guarda carapaça e placa de bicho de labirinto, raspa por dentro, seca e vende para quem passa comprando, gente de fora que leva para armeiros de outra terra. Foi na oficina dele que ela sujou as mãos, olhando como ele separa a camada boa da podre com uma faca curva.\n\n🔮 Oráculo (provável, 70%): há em Ars uma oficina que trabalha placa e quitina de monstro grande para armadura? d100 = 72 → **NÃO, mas**\n⚙️ Ninguém faz a armadura em Ars, mas o curtidor Otto limpa, guarda e vende placa de monstro a compradores de fora.\n\n— Ele quer ver a nossa. A carapaça da aranha. — Ela inclina a cabeça para Dante. — Se for inteira, tem quem pague bem. Ou ele limpa e a gente guarda?\n\n— E eu vi lutar meia cidade! — Gerard se senta de lado num banco, com o casaco novo aberto, como se o banco fosse um trono emprestado. — Pátio dos mercenários, briga de taverna, dois guardas treinando na muralha. Nenhum vale o milagre. — Ele indica com o queixo, sem nenhuma discrição, o quadro de contratos.\n\nA mulher homem-fera de orelhas de cão caídas está de novo diante do quadro, com o mesmo casaco curtido de chuva, lendo os papéis para si dessa vez.\n\n— Aquela ali quase. Ontem, no pátio, derrubou dois com uma faca curta e o cabo de outra. Mão boa, pé bom. Não é Avançada. — Ele dá de ombros. — Ainda não. Talvez nunca. Mas é a única que olhou para mim e não abaixou os olhos.\n\n🔮 Oráculo (incerto, 50%): há em Ars, nestes dias, um combatente adulto de arte ao menos Avançada que Gerard observou lutando? d100 = 55 → **NÃO, mas**\n⚙️ Nenhum Avançado à vista; a homem-fera do quadro é a lutadora mais promissora que Gerard viu, abaixo da régua.\n\nA homem-fera sente o peso de três olhares nas costas. As orelhas sobem antes de o rosto virar. Ela olha o branco de Dante, depois o branco de Gerard, depois Pernida com o embrulho no colo, e volta ao quadro devagar demais para quem não está ouvindo.\n\nNo canto do salão, perto da lareira apagada, Aden está sentado num banco baixo, de olhos fechados. Quando Gerard e Pernida entraram, a mão direita dele subiu do joelho e parou no ar um instante, à altura do peito, onde fica o coração, e depois desceu. A manga esquerda vazia continua pousada no banco ao lado.\n\nAlbrecht molha a pena no tinteiro.\n\n— Quadro de hoje: dois contratos de escolta, um de esgoto e um de lobo na estrada do norte. Nada acima de C. — Ele não levanta os olhos. — Para vocês, isso é passeio.\n\n1. Ir com Pernida até o curtidor Otto e mostrar a ele a carapaça da aranha.\n2. Ir até o quadro e falar com a homem-fera que Gerard viu lutar.\n3. Pegar um contrato do quadro de hoje com Gerard e Pernida.\n4. Repartir com os dois os 112 cobres da bolsa do labirinto.\n5. Esperar no salão a resposta do Barão Walter, ouvindo os dois contarem o resto.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: avança o próprio plano: Manter a carroça pronta e procurar outro frete (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 25 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 86,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 450,
+    "label": "K450 Primavera 12, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000149",
+      "E000150"
+    ],
+    "knowledge": [
+      "K0481",
+      "K0482",
+      "K0483",
+      "K0484",
+      "K0485",
+      "K0486",
+      "K0487",
+      "K0488",
+      "K0489",
+      "K0490",
+      "K0491",
+      "K0492",
+      "K0493"
+    ],
+    "facts": [
+      "F0022",
+      "F0023",
+      "F0024"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T18:21:41+00:00",
+  "seal": "edf7f0886db23fc7db10f77132f4a13f1bd2f12921f67fa962126d8c6082f4c5"
+}

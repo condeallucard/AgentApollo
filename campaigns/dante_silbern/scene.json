@@ -1,30 +1,23 @@
 {
-  "location": "loc_dormitorio_guilda_ars",
-  "time_label": "manhã do dia 11, 7h",
+  "location": "loc_guilda_ars",
+  "time_label": "manhã do dia 12",
   "present": [
     "pc_dante",
+    "npc_gerard",
+    "npc_pernida",
+    "npc_albrecht_guilda",
     "npc_aden"
   ],
-  "situation": "Dante acorda no dormitório da guilda na manhã do dia 11, após descanso completo; nada novo contratado.",
+  "situation": "Manhã do dia 12 no salão da guilda de Ars: Gerard e Pernida voltaram e pegaram os trajes brancos com Albrecht (Gerard vestiu; Pernida guarda o dela até lavar as mãos). Pernida não achou armeiro de quitina em Ars, mas o curtidor Otto, junto ao rio, limpa e vende placa de monstro e quer ver a carapaça da aranha. Gerard não viu ninguém Avançado; a homem-fera de orelhas de cão do quadro é a mais promissora, abaixo da régua. Resposta do Barão Walter ainda não veio. Quadro: escoltas, esgoto, lobo, nada acima de C.",
   "recent": [
-    "Dante aceita o abraço e convida Elsa a vestir roupa mais leve se quiser. Ela aceita, retira vestido e sapatos, fica de combinação de linho até abaixo dos joelhos e volta à cama. Toma iniciativa de abraçar Dante, acariciar suas costas por cima da camisa, beijar sua face e acariciar nuca e cabelos junto à fita, sem desfazê-la. Permanece abraçada sem exigir conversa.",
-    "Dante retribui o beijo procurando a boca de Elsa. Ela acolhe e retribui, mantém mão na nuca e toca seu rosto; diz que gostou e inicia outro beijo. Acomoda almofada e se ajeita na cama, convidando Dante a continuar abraçado. Combinação de linho opaco descrita concretamente; não houve nudez nem outro ato.",
-    "Dante volta ao abraço de Elsa. Ela o acolhe e inicia outro beijo; diz gostar da companhia e desejar continuar o momento, convidando-o a expressar o que quer além de beijos e conversa. A fala de Dante sobre como continuar ainda não foi especificada pelo jogador, portanto não foi inventada.",
-    "Encontro de Dante e Elsa encerrado em elipse a pedido do jogador, sem descrição de detalhes sexuais ou novo serviço cobrado. Elsa retoma a disponibilidade de seu trabalho após o encontro.",
-    "Na manhã do dia11, Hans e Marta revisam a lista de inverno na taverna. Hans separa os mantimentos cujos preços precisa conferir e Marta coteja a lista com o dinheiro guardado; marcam prioridades no mesmo papel para discutir em família quando Dante voltar. Não compram, não transferem moedas e não sabem onde Dante passou a tarde anterior."
+    "Dante diz a Albrecht que está tudo certo: Gerard e Pernida virão buscar os trajes e o recado quando passarem, e a resposta do barão pode esperar no balcão. Depois sai da guilda.",
+    "Na manhã do dia 11, Dante conversa educadamente no salão da casa de prazer: responde a Nina que o branco não é de casamento nem de enterro, mas o primeiro dia de algo sem nome; brinca com Ilse sobre o fim do livro. Mara serve chá dos fundos sem cobrar. Elsa desce e o reconhece; Vera, de um dos povos chamados demônio, desce com ela, se apresenta, senta-se ao lado dele e pede pão. Mara diz que o quarto de cima está livre a 100 cobres a hora, que quem sobe decide junto com ele, e deixa a chave no balcão. Nada contratado nem pago.",
+    "Dante convida Vera a subir ao quarto levando o pão; ela aceita rindo. Dante paga a Mara 100 cobres pela hora de quarto com companhia; Mara entrega a chave e diz que Vera avisa se quiserem mais tempo. Elsa brinda com o chá, Nina assobia, Ilse volta ao livro.",
+    "Turno composto pedido pelo jogador: fim da hora com Vera, volta à guilda, noite e manhã do dia 12 na guilda",
+    "Fechamento da sessão S0002: revisão de vínculos e reflexões dos NPCs, sem avanço de tempo"
   ],
-  "last_image": "O convite de Walter continua sem aceitação; Dante pediu outra carta com os objetivos do barão. Os trajes para Gerard e Pernida foram deixados na guilda, e os dois têm suas buscas em andamento. Nada disso exige que ele decida antes de se levantar.",
-  "pending_menu": {
-    "options": [
-      "Procurar Gerard e Pernida na guilda para ouvir sobre suas buscas.",
-      "Perguntar no balcão se chegou resposta do barão.",
-      "Vestir o conjunto branco Quincy e descer ao salão.",
-      "Procurar Albrecht para tratar das pendências do grupo.",
-      "Consultar os contratos disponíveis para o dia."
-    ],
-    "free": "6. Outra ação (descreva)",
-    "served_turn": "T000080"
-  },
+  "last_image": "OOC: sessão fechada. A cena segue na manhã do dia 12, no salão da guilda, com o mesmo menu em aberto.",
+  "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000082"
+  "updated_turn": "T000088"
 }

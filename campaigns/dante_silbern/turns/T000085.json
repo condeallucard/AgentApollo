@@ -1,0 +1,341 @@
+{
+  "turn": "T000085",
+  "session": "S0002",
+  "base_revision": 83,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 451
+  },
+  "player_input": "Conversar educadamente e ver se aparece mais alguém, npc, para Dante poder ir pro quarto.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Nesta manhã, outra profissional da casa, além de Nina, Ilse e Mara, desce ao salão durante a próxima meia hora?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Casa de prazer aberta de manhã, com mais de uma profissional morando nela; a manhã é devagar, mas quem mora na casa desce para o chá e o desjejum",
+      "roll": 4,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000039"
+    }
+  ],
+  "resolution": "Oráculo provável d100 4: SIM excepcional, descem duas (Elsa e Vera, nova). Vera: dado do corpo SIM. Nenhum pagamento.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Serve chá dos fundos sem cobrar; informa que o quarto de cima está livre a 100 a hora e que quem sobe decide junto com Dante; deixa a chave no balcão",
+      "uses_knowledge": [
+        "K0459"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "à vontade com um cliente que paga e respeita a casa",
+        "intentions": [
+          "Deixar a escolha do quarto a Dante e às profissionais"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_nina_casa",
+      "decision": "Conversa à vontade sobre o casaco e a roupa branca, sem pedir hora paga",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ilse_casa",
+      "decision": "Aceita a brincadeira sobre o livro, sorri e fecha o livro quando a manhã enche",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Desce para o chá, reconhece Dante com bom humor e fica no balcão olhando para ele, disponível",
+      "uses_knowledge": [
+        "K0444"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Desce para o desjejum, acha Dante bonito, apresenta-se e senta ao lado dele, interessada em conversar e em acompanhá-lo se ele quiser",
+      "uses_knowledge": [
+        "K0471"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Recolhe o pé no degrau quando Elsa passa; em silêncio",
+      "uses_knowledge": [
+        "K0462"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "divertido em silêncio com a manhã do filho",
+        "intentions": [
+          "Deixar o filho escolher a própria companhia sem palavra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_vera_casa.json",
+      "value": {
+        "id": "npc_vera_casa",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Vera",
+          "race": "race_povos_demonio",
+          "sex": "f",
+          "birth": {
+            "year": 419,
+            "season": "verao",
+            "day": 1
+          },
+          "physically_adult": true,
+          "appearance": "Mulher adulta de um dos povos chamados demônio: pele cinza-azulada clara, cabelo branco liso até as costas, olhos violeta e duas pintas escuras sob o olho esquerdo",
+          "personality": "Calorosa, risonha, gosta de cuidar de quem chega e de comer bem",
+          "voice": "Quente e cantada, com riso fácil",
+          "background": "Veio do porto do leste com uma família de mercadores e ficou em Ars; trabalha na casa de prazer",
+          "wants": "Tomar o desjejum com calma e ver quem chegou",
+          "social_category": "profissional",
+          "desire_match": "SIM"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 11,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 11,
+            "CAR": 14
+          },
+          "mana": {
+            "current": 40,
+            "max": 40
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana",
+            "lingua_demonio"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 200
+        },
+        "location": "loc_casa_prazer_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.build",
+      "value": "Alta e de corpo cheio e macio: ombros arredondados, braços fortes, cintura marcada, quadris largos; seios muito grandes e pesados, que o roupão cruzado não fecha por cima.",
+      "reason": "corpo pela faixa SIM do dado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.current_clothing",
+      "value": "Roupão de algodão cru cruzado, preso por laço frouxo, barra nas canelas; descalça."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "profile.current_clothing",
+      "value": "Vestido verde simples de casa, mangas compridas, amarrado na cintura; cabelo solto e úmido nas pontas."
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_vera_casa.json",
+      "value": {
+        "from": "npc_vera_casa",
+        "edges": [
+          {
+            "to": "npc_elsa_casa",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "dividir as manhãs e as conversas da casa",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_vera_casa",
+      "item": {
+        "belief": "Elsa contou na casa que o cliente Dante, que esteve com ela, era bonito",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_elsa_casa"
+      },
+      "label": "elsa_contou"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Nesta manhã, outra profissional da casa, além de Nina, Ilse e Mara, desce ao salão durante a próxima meia hora? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 11, Dante conversa educadamente no salão da casa de prazer: responde a Nina que o branco não é de casamento nem de enterro, mas o primeiro dia de algo sem nome; brinca com Ilse sobre o fim do livro. Mara serve chá dos fundos sem cobrar. Elsa desce e o reconhece; Vera, de um dos povos chamados demônio, desce com ela, se apresenta, senta-se ao lado dele e pede pão. Mara diz que o quarto de cima está livre a 100 cobres a hora, que quem sobe decide junto com ele, e deixa a chave no balcão. Nada contratado nem pago.",
+      "witnesses": [
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_mara_casa",
+      "npc_nina_casa",
+      "npc_ilse_casa",
+      "npc_elsa_casa",
+      "npc_vera_casa"
+    ],
+    "time_label": "manhã do dia 11, depois das 8h",
+    "situation": "Salão da casa de prazer: Vera sentada ao lado de Dante, Elsa no balcão com chá, Nina no divã, Ilse com o livro fechado; Mara deixou a chave do quarto de cima no balcão (100 cobres a hora). Nada contratado."
+  },
+  "menu": {
+    "options": [
+      "Convidar Vera para subir ao quarto.",
+      "Convidar Elsa para subir ao quarto de novo.",
+      "Conversar com Vera enquanto ela toma o desjejum, antes de decidir.",
+      "Convidar Elsa e Vera juntas e perguntar a Mara como fica o preço para duas.",
+      "Esperar Ilse terminar o capítulo."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Salão da casa de prazer em Ars · 🕰️ Dia 11 da primavera de K450, manhã\n\nDante não senta, mas também não fica parado na porta. Vai até a mesa do meio, a única com as cadeiras desviradas, apoia a mão no espaldar de uma delas e olha Nina com a calma de quem tem a manhã inteira.\n\n— Nem casamento nem enterro — diz, grave e baixo. — É o primeiro dia de uma coisa que ainda não tem nome.\n\nNina pisca devagar. As orelhas viram para frente.\n\n— Isso é resposta de padre.\n\n— É resposta de quem já viu o fim do livro — diz Ilse, sem levantar os olhos da página. — Ele que não conte o meu.\n\n— O seu, eu deixo terminar — responde Dante. — Que o vilão morra bem.\n\nIlse demora uma batida e então sorri de canto, só com metade da boca, e vira mais uma página. Do balcão, Mara solta o ar pelo nariz, uma risada curta que ela não se dá ao trabalho de esconder, e empurra para a beirada um bule pequeno e uma xícara limpa.\n\n— Chá dos fundos. Esse não se cobra.\n\nA conversa vai acontecendo do jeito que acontece de manhã. Nina quer saber se o casaco é de lã ou de linho e se suja fácil. Ilse diz que branco é coisa de quem tem alguém para lavar ou de quem não pretende se sujar, e Nina responde que então ele é das duas coisas. Mara conta que a chuva da noite entrou pela janela de cima e que o carpinteiro só vem amanhã. O vapor do chá sobe reto no ar parado. Lá fora, um sino de igreja longe bate as oito.\n\n🔮 Oráculo (provável, 70%): outra profissional da casa desce ao salão na próxima meia hora? d100 = 4 → **SIM (excepcional)**\n⚙️ Faixa provável: casa aberta de manhã, com mais de uma profissional morando nela; quem mora na casa desce para o chá e o desjejum.\n\nA escada range duas vezes, em dois pesos diferentes.\n\nElsa desce primeiro. O cabelo escuro ondulado ainda está solto, úmido nas pontas, como se ela tivesse acabado de lavar o rosto. Usa um vestido verde de mangas compridas, o mesmo tom da outra vez, só que mais simples e de casa, amarrado na cintura estreita, com o tecido marcando os quadris e o busto volumoso. Ela passa pelo último degrau, onde Aden está sentado, sem ver o que há ali. Ele recolhe o pé de leve, de olhos fechados. Os olhos castanhos de Elsa encontram o branco no meio do salão e ficam ali.\n\n— Ora. — A voz é baixa, bem-humorada, sem pressa. — Dante. — Ela desce o resto devagar, sorrindo com o canto da boca. — Ontem você saiu daqui de linho. Hoje voltou de bandeira.\n\n💗 Vera: d100 37 contra 50% (povos demônio, incerto) → **SIM**: tem o gosto.\n\nAtrás dela vem outra mulher, e a escada pede mais do degrau. É alta, de pele cinza-azulada clara, como pedra de rio molhada. O cabelo é branco e liso até o meio das costas, e os olhos são violeta, com duas pintas escuras logo abaixo do olho esquerdo. O corpo é cheio e macio: ombros arredondados, braços fortes, cintura marcada e quadris largos. Os seios são muito grandes e pesados. O roupão de algodão cru, cruzado e preso com um laço frouxo, não dá conta de fechar sobre eles, e eles balançam a cada degrau, contidos só pelo braço que ela passa por baixo enquanto se segura no corrimão com a outra mão. Os pés estão descalços e a barra do roupão bate nas canelas.\n\nEla para no último degrau, olha o casaco branco, olha o rosto acima dele e abre um sorriso inteiro, sem cálculo nenhum.\n\n— Elsa, você disse que era bonito. Não disse que era *tanto*. — A voz é quente, quase cantada, com um sotaque que arrasta as vogais. — Bom dia. Eu sou Vera. Tem pão? Diga que tem pão.\n\n— Tem pão — diz Mara, do balcão. — E tem cliente, Vera.\n\n— Eu vi o cliente. — Vera atravessa o salão, puxa a cadeira ao lado da de Dante, senta de lado, com um joelho dobrado, e apoia o cotovelo na mesa. Ela tem cheiro de sabão de leite e de sono. — Por isso pedi o pão primeiro. De barriga vazia eu não presto para conversar.\n\nNina se espreguiça de novo no divã e avisa, para ninguém em especial, que agora a manhã ficou cheia. Ilse marca a página com o dedo e, pela primeira vez, fecha o livro no colo. Elsa vai ao balcão, pega a xícara que Mara deixou e se serve. Depois fica ali, encostada, olhando Dante por cima da borda, com o riso guardado nos olhos.\n\n— Fique à vontade — diz Mara a Dante, sem baixar a voz e sem subi-la. — O quarto de cima está livre. Cem a hora, como na placa. Quem sobe com o senhor, ela decide e o senhor decide. Eu só seguro a chave.\n\nE deixa a chave em cima do balcão, entre as pilhas de moedas.\n\n1. Convidar Vera para subir ao quarto.\n2. Convidar Elsa para subir ao quarto de novo.\n3. Conversar com Vera enquanto ela toma o desjejum, antes de decidir.\n4. Convidar Elsa e Vera juntas e perguntar a Mara como fica o preço para duas.\n5. Esperar Ilse terminar o capítulo.\n6. Outra ação (descreva)",
+  "revision_after": 84,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 481,
+    "label": "K450 Primavera 11, 08:01"
+  },
+  "assigned": {
+    "events": [
+      "E000146"
+    ],
+    "knowledge": [
+      "K0464",
+      "K0465",
+      "K0466",
+      "K0467",
+      "K0468",
+      "K0469",
+      "K0470",
+      "K0471"
+    ],
+    "facts": [
+      "F0021"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T16:11:00+00:00",
+  "seal": "52e821e4e8388564bef84241d1f5f9a1bda84a1a316bd724cd4e6f9776d75df1"
+}

@@ -3,15 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Manter o atendimento e o registro do quarto de Dante"
+    "Controlar a hora do quarto de cima"
   ],
-  "mood": "ocupada com o salão",
-  "next_initiative": null,
+  "mood": "satisfeita com a manhã que rendeu",
+  "next_initiative": {
+    "day": 162013
+  },
   "last_decision": {
-    "turn": "T000075",
-    "decision": "Entrega chave para uma hora e usa os cem reservados, sem cobrança adicional",
+    "turn": "T000086",
+    "decision": "Recebe os 100 cobres, entrega a chave por uma hora e diz que Vera avisa se quiserem mais",
     "uses_knowledge": [
-      "K0417"
+      "K0464"
     ]
   },
   "reflections": [
@@ -21,10 +23,17 @@
       "from_knowledge": [
         "K0433"
       ]
+    },
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: Silbern voltou de manhã, pagou a hora de quarto pela placa e subiu com Vera; cliente que paga certo e não cria problema.",
+      "from_knowledge": [
+        "K0481"
+      ]
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000075",
+  "last_appearance_turn": "T000087",
   "reserva_dante": {
     "total_copper": 400,
     "companhia_copper": 300,
@@ -35,5 +44,5 @@
     "quarto_contratado": true,
     "duracao_minutos": 60
   },
-  "wants_checked": 162009
+  "wants_checked": 162010
 }

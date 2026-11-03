@@ -22,19 +22,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Observar combatentes adultos voluntários Avançados para recomendar a Dante",
-    "Continuar missões com Dante"
+    "Continuar missões com Dante",
+    "Observar combatentes adultos voluntários Avançados para recomendar a Dante"
   ],
-  "mood": "satisfeito e interessado em encontrar bons lutadores",
+  "mood": "animado com o traje e impaciente por uma luta que valha",
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000062",
-    "decision": "Aceita avisar sobre adultos interessados e capazes, e escolhe observar combatentes na cidade",
+    "turn": "T000087",
+    "decision": "Volta, veste o traje branco na hora e relata que não viu ninguém Avançado; aponta a homem-fera do quadro como a única promissora, ainda abaixo da régua",
     "uses_knowledge": [
-      "K0332",
-      "K0385"
+      "K0390"
     ]
   },
   "reflections": [
@@ -44,10 +43,17 @@
       "from_knowledge": [
         "K0390"
       ]
+    },
+    {
+      "session": "S0002",
+      "text": "Guarda da sessão: pegou o traje branco na guilda e o vestiu na hora; não viu ninguém Avançado em Ars; a homem-fera do quadro é a única que não baixou os olhos.",
+      "from_knowledge": [
+        "K0489"
+      ]
     }
   ],
   "trajectory": "Usa a vida de aventureiro para lutar, ganhar e procurar gente que mereça apresentar ao rei",
-  "wants_checked": 162009,
-  "static_decisions": 2,
-  "last_appearance_turn": "T000062"
+  "wants_checked": 162011,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000087"
 }

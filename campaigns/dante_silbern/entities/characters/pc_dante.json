@@ -596,12 +596,14 @@
         "value_copper": 800
       }
     ],
-    "equipped": {}
+    "equipped": {
+      "corpo": "trajes_quincy_tres"
+    }
   },
   "money": {
-    "copper": 10490
+    "copper": 10387
   },
-  "location": "loc_dormitorio_guilda_ars",
+  "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

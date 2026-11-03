@@ -1,0 +1,77 @@
+{
+  "id": "npc_nina_casa",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Nina",
+    "race": "race_bestial",
+    "sex": "f",
+    "birth": {
+      "year": 424,
+      "season": "outono",
+      "day": 1
+    },
+    "physically_adult": true,
+    "appearance": "Mulher adulta homem-fera de orelhas de gato ruivas, cauda longa e olhos âmbar",
+    "personality": "Preguiçosa de manhã, curiosa e provocadora",
+    "voice": "Rouca de sono, arrastada",
+    "background": "Trabalha na casa de prazer de Ars; veio do sul com uma caravana",
+    "wants": "Acordar devagar e escolher com quem passa o dia",
+    "social_category": "profissional",
+    "desire_match": "NÃO",
+    "build": "Esguia e de pernas compridas: ombros estreitos, cintura fina, quadris modestos, seios pequenos; orelhas de gato ruivas de pontas escuras e cauda longa da mesma cor.",
+    "current_clothing": "Camisola de algodão cor de mel, de alças finas, até o meio das coxas, e xale de lã sobre os ombros; pés descalços."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 13,
+      "VIT": 11,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 13
+    },
+    "mana": {
+      "current": 20,
+      "max": 20
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana",
+      "lingua_bestial"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 120
+  },
+  "location": "loc_casa_prazer_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** dante_silbern
-- **Próximo passo:** T000082 encerramento aplicado. Retomar no dormitório da guilda de Ars, dia11 às7h, PV300/300 mana4000/4000 saldo10490. Servir menu T000080 sem alterar opções. Ler memory/sessions/S0001.md e gm/caderno.md; recompensa E000080 ainda devida, carta de Walter sem aceitação, buscas de Gerard/Pernida e trajes deixados na guilda. Iniciativas pendentes Albrecht/Elsa/Mara. Sessão S0001 fechada por pedido do jogador; abrir nova ao retomar.
-- **Escrito em:** 2026-11-03 14:53 UTC
+- **Próximo passo:** Sessão S0002 fechada em T000088. Abrir S0003 ao retomar. Salão da guilda de Ars, dia 12 manhã, com Dante, Gerard, Pernida, Albrecht e Aden; servir igual o menu do T000087. Ler memory/sessions/S0002.md. Pendências: REWARD_DUE E000080 (entregar ou agendar com reward_of até 162038); Walter age no dia 13; iniciativa de Aden em cena; npc_otto (carroceiro) fora de cena, que não é o curtidor Otto do rio (sem ficha); escravidão como quadro de fundo (F0018); raça de Vera aguarda o Designer.
+- **Escrito em:** 2026-11-03 18:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap dante_silbern`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

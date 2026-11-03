@@ -60,9 +60,9 @@
     "equipped": {}
   },
   "money": {
-    "copper": 400
+    "copper": 500
   },
-  "location": "loc_ars",
+  "location": "loc_casa_prazer_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

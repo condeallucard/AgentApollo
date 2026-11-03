@@ -1,0 +1,303 @@
+{
+  "turn": "T000088",
+  "session": "S0002",
+  "base_revision": 86,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 450
+  },
+  "player_input": "Fechar a sessão",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Fechamento da sessão S0002: revisão de vínculos e reflexões dos NPCs, sem avanço de tempo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Vínculos revisados (Elsa +1, Vera nasce em 1, Nina e Ilse em 0, demais mantidos); reflexões gravadas",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0002",
+        "turn": "T000088",
+        "change": 0,
+        "reason": "Revisão da sessão: acompanha o filho em silêncio; nada nesta sessão muda o laço já alto."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mara_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0002",
+        "turn": "T000088",
+        "change": 0,
+        "reason": "Revisão da sessão: cliente que paga a placa e respeita a casa; boa vontade, ainda sem laço próprio."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_elsa_casa.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_elsa_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0002",
+        "turn": "T000088",
+        "change": 1,
+        "reason": "Revisão da sessão: ele voltou à casa, ela o recebeu pelo nome e com afeto e o aproximou de Vera; segundo encontro gostoso, laço de conhecido querido."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0002",
+        "turn": "T000088",
+        "change": 0,
+        "reason": "Revisão da sessão: relação de balcão, cumprida com correção dos dois lados."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vera_casa.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "recebê-lo de novo quando ele voltar",
+        "wound": "",
+        "last_scene": "T000087",
+        "history": [
+          {
+            "session": "S0002",
+            "turn": "T000088",
+            "change": 1,
+            "reason": "Primeira hora com ele foi boa para os dois; ela anunciou ao salão que ele volta."
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ilse_casa.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": "T000086",
+        "history": [
+          {
+            "session": "S0002",
+            "turn": "T000088",
+            "change": 0,
+            "reason": "Gostou da resposta sobre o livro; cliente educado, sem laço."
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_nina_casa.json",
+      "value": {
+        "from": "npc_nina_casa",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": "T000086",
+            "history": [
+              {
+                "session": "S0002",
+                "turn": "T000088",
+                "change": 0,
+                "reason": "Curiosa sobre o homem de branco; cliente educado, sem laço."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0002",
+        "turn": "T000088",
+        "change": 0,
+        "reason": "Revisão da sessão: um único encontro de relato; laço segue no nível estabelecido."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0002",
+        "turn": "T000088",
+        "change": 0,
+        "reason": "Revisão da sessão: um único encontro de relato; laço segue no nível estabelecido."
+      }
+    },
+    {
+      "by": "npc:npc_vera_casa",
+      "op": "append",
+      "file": "agent_state/npc_vera_casa.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: o rapaz de branco que Elsa recomendou subiu com ela e com o pão; foi uma hora boa, sem pressa, e ela disse ao salão que ele volta.",
+        "from_knowledge": [
+          "K0486"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_elsa_casa",
+      "op": "append",
+      "file": "agent_state/npc_elsa_casa.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: Dante voltou à casa vestido de branco, conversou bem com todas e subiu com Vera; ela tinha dito que ele sabia pedir.",
+        "from_knowledge": [
+          "K0482"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_mara_casa",
+      "op": "append",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: Silbern voltou de manhã, pagou a hora de quarto pela placa e subiu com Vera; cliente que paga certo e não cria problema.",
+        "from_knowledge": [
+          "K0481"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_gerard",
+      "op": "append",
+      "file": "agent_state/npc_gerard.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: pegou o traje branco na guilda e o vestiu na hora; não viu ninguém Avançado em Ars; a homem-fera do quadro é a única que não baixou os olhos.",
+        "from_knowledge": [
+          "K0489"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "append",
+      "file": "agent_state/npc_pernida.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: não há armeiro de quitina em Ars; o curtidor junto ao rio limpa e vende placa e quer ver a carapaça da aranha; pegou o traje e o guarda até lavar as mãos.",
+        "from_knowledge": [
+          "K0490"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "append",
+      "file": "agent_state/npc_albrecht_guilda.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: entregou os trajes e o recado a Gerard e Pernida; a resposta do Barão Walter ainda não veio.",
+        "from_knowledge": [
+          "K0491"
+        ]
+      }
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "agent_state/npc_aden.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0002",
+        "text": "Guarda da sessão: viu o filho vestir o branco e, na manhã seguinte, o coração e a mão voltarem para perto dele.",
+        "from_knowledge": [
+          "K0488"
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: sessão fechada. A cena segue na manhã do dia 12, no salão da guilda, com o mesmo menu em aberto.",
+  "revision_after": 87,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 450,
+    "label": "K450 Primavera 12, 07:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T18:22:56+00:00",
+  "seal": "e814bc2fdbf5a7fe0c23a962eb1d5e3aceab55ae093b5655432444d41b071b68"
+}

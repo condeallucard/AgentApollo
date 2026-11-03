@@ -148,6 +148,93 @@
         "day": 162009,
         "turn": "T000075"
       }
+    },
+    {
+      "belief": "Dante chega de branco à casa de prazer de Ars pela manhã. Mara o reconhece, diz que a casa está aberta mas devagar e repete os preços da placa: 40 cobres a hora de companhia no salão, bebida à parte; 100 a hora de quarto. Nina, homem-fera de orelhas de gato, acorda no divã e pergunta se o branco é de casamento ou de enterro; Ilse, elfa que lê junto à janela, responde que nenhum dos dois, se apresenta e diz que termina o último capítulo antes. Nada contratado nem pago.",
+      "about": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0459",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000084"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 11, Dante conversa educadamente no salão da casa de prazer: responde a Nina que o branco não é de casamento nem de enterro, mas o primeiro dia de algo sem nome; brinca com Ilse sobre o fim do livro. Mara serve chá dos fundos sem cobrar. Elsa desce e o reconhece; Vera, de um dos povos chamados demônio, desce com ela, se apresenta, senta-se ao lado dele e pede pão. Mara diz que o quarto de cima está livre a 100 cobres a hora, que quem sobe decide junto com ele, e deixa a chave no balcão. Nada contratado nem pago.",
+      "about": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa",
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0464",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Dante convida Vera a subir ao quarto levando o pão; ela aceita rindo. Dante paga a Mara 100 cobres pela hora de quarto com companhia; Mara entrega a chave e diz que Vera avisa se quiserem mais tempo. Elsa brinda com o chá, Nina assobia, Ilse volta ao livro.",
+      "about": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000147",
+      "confidence": "high",
+      "id": "K0472",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "A hora de quarto de Dante com Vera termina em elipse; Vera desce com ele e anuncia ao salão que ele volta",
+      "about": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000149",
+      "confidence": "high",
+      "id": "K0481",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000087"
+      }
     }
   ]
 }

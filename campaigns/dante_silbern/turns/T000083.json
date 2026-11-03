@@ -1,0 +1,170 @@
+{
+  "turn": "T000083",
+  "session": "S0002",
+  "base_revision": 81,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 416
+  },
+  "player_input": "Vestir o conjunto branco Quincy e descer ao salão. Perguntar se chegou resposta do barão.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: pergunta respondida pelo estado. Albrecht cumpre a iniciativa (encaminhou a carta).",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Na tarde do dia 10 entregou ao correio da estrada a carta lacrada de Dante ao Barão Walter; hoje informa que não há resposta, mostra o registro e aguarda Gerard e Pernida para entregar os trajes e o recado",
+      "uses_knowledge": [
+        "K0399"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Guardar a resposta do Barão Walter para os Quincys quando chegar",
+          "Entregar os trajes e o recado a Gerard e Pernida quando passarem"
+        ],
+        "mood": "atento aos Quincys"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Retoma a rotina de trabalho na casa de prazer de Ars pela manhã",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Mantém o atendimento da casa e o registro do quarto em que recebeu Dante",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Acompanha em silêncio Dante vestir o branco; não fala, sem gatilho",
+      "uses_knowledge": [
+        "K0410"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.equipped.corpo",
+      "value": "trajes_quincy_tres",
+      "reason": "Dante veste o próprio conjunto branco Quincy"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "desce do dormitório ao salão da guilda"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante desce ao salão da guilda vestindo o conjunto branco Quincy e pergunta a Albrecht se o Barão Walter respondeu. Albrecht diz que não: entregou a carta lacrada de Dante ao correio da estrada na tarde do dia 10, mostra a linha do registro, explica que ida e volta não cabem numa noite e que guardará a resposta. Mostra os dois embrulhos brancos de Gerard e Pernida, ainda não retirados, nem o recado.",
+      "witnesses": [
+        "npc_albrecht_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "O jovem Quincy desce ao salão da guilda num casaco branco longo e fala com Albrecht no balcão.",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_albrecht_guilda"
+    ],
+    "time_label": "manhã do dia 11, 7h15",
+    "situation": "Dante, de branco, no balcão da guilda; Albrecht informa que o barão não respondeu (carta saiu no dia 10 à tarde pelo correio da estrada) e guarda os trajes e o recado de Gerard e Pernida, que ainda não passaram."
+  },
+  "menu": {
+    "options": [
+      "Esperar Gerard e Pernida no salão.",
+      "Sair por Ars atrás de Gerard e Pernida.",
+      "Consultar os contratos do quadro para o dia.",
+      "Perguntar a Albrecht por Silas e pela escolta que ele queria tratar.",
+      "Ir visitar Hans e Marta na taverna da estrada."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 11 da primavera de K450, alvorada\n\nO tecido branco é mais pesado do que parece no braço. Ao vestir, o casaco desce justo pelos ombros largos, fecha em botões até a base do pescoço e cai reto até abaixo dos joelhos, sem uma ruga. O linho claro de filho de taverneiro fica dobrado na cama de três cobres. Dante prende o cabelo loiro-claro com a fita vermelha, baixo, como sempre, e a fita é a única cor que sobra nele. No baú dos lençóis, Aden continua sentado de olhos fechados e não diz nada. Só a mão direita sai do joelho e volta, como quem alisa um pano que não está ali.\n\nA escada range sob as botas, e o cheiro do salão sobe antes do barulho: pão dormido, cera de vela e lã molhada de orvalho. Lá embaixo a guilda acorda devagar. Diante do quadro de contratos, uma mulher homem-fera, de orelhas de cão caídas e casaco de couro curtido pela chuva, lê os papéis pregados em voz alta, devagar, para um rapaz humano de lança curta que acompanha a leitura com o dedo, sem saber ler. Numa mesa de canto, um anão de barba trançada em três cordões passa sebo na correia de um escudo redondo e reclama baixinho da fivela, sem levantar a cabeça.\n\nO anão levanta a cabeça.\n\nPara com o pano no meio da correia e fica olhando o branco descer a escada degrau por degrau. A mulher homem-fera perde a linha que estava lendo; as orelhas dela sobem antes do rosto se virar. O rapaz da lança é o último a perceber e o único a dar um passo atrás. Ninguém fala. O salão não chega a ficar em silêncio, mas fica mais baixo, como uma mesa onde alguém pousou a mão.\n\nAtrás do balcão, Albrecht está passando a limpo o registro da noite, com a pena presa entre dois dedos grossos. O cabelo castanho curto já tem fios grisalhos. Ele ergue os olhos, mede o casaco da gola até a barra com uma única passada de vista e larga a pena no tinteiro.\n\n— Bom dia, Silbern.\n\nDante para diante do balcão. A voz sai grave e baixa, sem pressa nenhuma.\n\n— Bom dia, Albrecht. O barão respondeu?\n\n— Ainda não. — Albrecht vira o registro de lado para que Dante veja a linha, com a data de ontem e a letra dele. — A sua carta saiu ontem à tarde, com o correio que desce a estrada. Fui eu que entreguei, lacrada. Daqui até as terras do barão, e depois de volta, não chega numa noite, mesmo que ele escreva na mesma hora. Quando a resposta vier, vem para este balcão, e eu guardo para vocês.\n\nEle bate dois nós dos dedos na prateleira de baixo, onde estão dois embrulhos de pano branco, cada um com um nome escrito a carvão num pedaço de papel: *Gerard*, *Pernida*.\n\n— Os seus dois ainda não vieram buscar. Nem o recado. Se passarem por aqui, entrego as duas coisas.\n\nPor cima do ombro de Dante, a mulher homem-fera desistiu de fingir que lê o quadro. O anão voltou para a fivela, mas o pano parou de se mexer.\n\n1. Esperar Gerard e Pernida no salão.\n2. Sair por Ars atrás de Gerard e Pernida.\n3. Consultar os contratos do quadro para o dia.\n4. Perguntar a Albrecht por Silas e pela escolta que ele queria tratar.\n5. Ir visitar Hans e Marta na taverna da estrada.\n6. Outra ação (descreva)",
+  "revision_after": 82,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 431,
+    "label": "K450 Primavera 11, 07:11"
+  },
+  "assigned": {
+    "events": [
+      "E000143"
+    ],
+    "knowledge": [
+      "K0453",
+      "K0454",
+      "K0455"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T15:05:57+00:00",
+  "seal": "2a4bf9023c9931c9837605d97f26ce73eada392f1c7c871087f912d0d46a71d2"
+}

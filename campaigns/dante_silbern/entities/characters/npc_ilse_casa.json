@@ -1,0 +1,76 @@
+{
+  "id": "npc_ilse_casa",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Ilse",
+    "race": "race_elfo",
+    "sex": "f",
+    "birth": {
+      "year": 391,
+      "season": "inverno",
+      "day": 1
+    },
+    "physically_adult": true,
+    "appearance": "Mulher adulta elfa de cabelo verde-claro trançado, orelhas longas e olhos cinza",
+    "personality": "Calma, irônica, lê nas horas vagas",
+    "voice": "Clara e baixa, com sotaque da floresta",
+    "background": "Trabalha na casa de prazer de Ars há anos; cuida também das contas com Mara",
+    "wants": "Terminar o livro antes do movimento da tarde",
+    "social_category": "profissional",
+    "desire_match": "NÃO",
+    "build": "Alta, magra e longilínea: braços finos, mãos compridas, quadris estreitos, seios pequenos; orelhas longas de elfa.",
+    "current_clothing": "Vestido cinza-azulado de mangas compridas e gola alta, abotoado até o queixo; trança verde-clara sobre o ombro."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 12,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 60,
+      "max": 60
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_casa_prazer_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

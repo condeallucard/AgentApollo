@@ -15,8 +15,44 @@
           "turn": "T000082",
           "change": 0,
           "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        },
+        {
+          "session": "S0002",
+          "turn": "T000088",
+          "change": 0,
+          "reason": "Revisão da sessão: relação de balcão, cumprida com correção dos dois lados."
         }
       ]
+    },
+    {
+      "to": "npc_barao_walter",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "encaminhar a correspondência sem comprometer a guilda",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_gerard",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "mantê-lo trabalhando pela filial",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_pernida",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "mantê-la trabalhando pela filial",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }
