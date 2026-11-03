@@ -330,7 +330,7 @@ class TickTest(SandboxCase):
         after_scenes cenas narradas faz o apply apontar quem o carrega no estado, nunca uma cena solta (o medo do autor: o
         engine forçar o que a história não explica). Em MT a escravidão é rede de gente (canon cult_escravidao). Replay
         com 20: violência nunca dispara; escravidão 7 na klein e 2 na dante. Narrar o tema zera o contador."""
-        limit = int(self.u.rules("narration")["clean_world"]["after_scenes"])
+        limit, rearm = (int(self.u.rules("narration")["clean_world"][k]) for k in ("after_scenes", "skip_rearm"))
         alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("🌑 Mundo limpo")]  # noqa: E731
         self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present"}}})
         self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "world/locations/loc_vila.json", "state",
@@ -339,6 +339,10 @@ class TickTest(SandboxCase):
         self.assertEqual([bool(alarm(r)) for r in quiet], [False] * (limit - 1) + [True])
         self.assertIn("Vila de Teste (loc_vila) «", alarm(quiet[-1])[0])
         self.assertIn("dívida impagável", alarm(quiet[-1])[0])
+        # recado nº 17 do Designer (dante, T055–T058): com quem o carregue gravado, ignorar o aviso comprava outras 20 cenas
+        ignored = [self.play(narrative="A vila acorda.") for _ in range(rearm)]
+        slavery = [[p for p in alarm(r) if p.startswith("🌑 Mundo limpo: escravidão")] for r in ignored]  # o fixture tem 3 temas
+        self.assertEqual([bool(x) for x in slavery], [False] * (rearm - 1) + [True])
         self.play(narrative="No moinho, o escravo por dívida carrega os sacos.")
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
         # decisão do autor (2026-10-23): o GM diz por que o tema não cabe; sem motivo, não vale. Recado nº 13 do Designer

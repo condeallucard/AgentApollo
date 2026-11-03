@@ -802,6 +802,13 @@ class RollLineAndOffscreenTrainingTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa",
                   state_changes=[op("gm", "set", "world/table_rules.json", "rules", rules)])
         self.assertIn("TR0001 Fala do Rei · TR0002 Ana não mente.", "\n".join(fixed_lines(self.reopen())))
+        # recado nº 16: a linha é índice; o texto longo entra pela cabeça (antes do ":" nos 90 primeiros, ou cortado em 90)
+        titled = "Arquivo da Inteligência (ordem do rei, K450): cada informação registrada por escrito com data, fonte e confiança"
+        flat = "Pedágio do Vau de Kessel em prova até o fim da primavera, o meio pedágio do tratado acompanha a carga do mercador"
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[op("gm", "set", "world/table_rules.json", "rules", [
+            {"id": "TR0003", "scope": "mundo", "text": titled}, {"id": "TR0004", "scope": "mundo", "text": flat}])])
+        self.assertIn("TR0003 Arquivo da Inteligência · TR0004 Pedágio do Vau de Kessel em prova até o fim da primavera, o meio "
+                      "pedágio do tratado…\n", "\n".join(fixed_lines(self.reopen())) + "\n")
 
     def test_swordsman_in_scene_without_a_weapon_warns(self):
         """T000173: Mila, Hugo e Otto com espada na ficha e inventário vazio; o attack recusou e o GM usou desarmado."""

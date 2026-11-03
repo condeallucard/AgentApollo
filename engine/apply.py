@@ -658,8 +658,8 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
         else:
             counts[th] = int(counts.get(th, 0)) + 1
         n = counts[th]
-        # sem ninguém no estado, depois do limite o aviso volta a cada rearm cenas: ignorá-lo não compra outras 20
-        if limit and n and (n % limit == 0 or (rearm and n > limit and (n - limit) % rearm == 0 and not theme_holders(c, rx, near))):
+        # depois do limite o aviso volta a cada rearm cenas, com ou sem quem o carregue: ignorá-lo não compra outras 20 (recado nº 17)
+        if limit and n and (n % limit == 0 or (rearm and n > limit and (n - limit) % rearm == 0)):
             who = theme_carriers(c, spec["pattern"], near)
             nobody = who[0].startswith("ninguém no estado em")
             out.append(f"🌑 Mundo limpo: {spec['label']} ('present' no config) não aparece há {counts[th]} cenas narradas — quem "

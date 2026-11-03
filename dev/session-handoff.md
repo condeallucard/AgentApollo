@@ -579,6 +579,8 @@ saem na ⚙️).
 
 ## 3. Próximo trabalho: continuar o j3 do T13
 
+**Leva 67 (recados nº 16 e 17 do Designer).** O 📜 mostra a cabeça da regra; o 🌑 volta a cada 5 cenas também com carregador. OOC da dante (TR0001 com o texto novo) ao autor.
+
 **Leva 66 (leva A do motor de instituição).** Feita: `instituicoes[]` com custo, fundo, maturação, relatório `produziu|falhou|nada` e rosto (`rules/domain.json#institutions`, registro em `dev/achados_feitos.md`). Próximo: a leva B (plano §4.2), depois o turno meta na cópia do j3 com as 9 instituições e a Caixa migrada de `fundos` para `instituicoes[].fundo`.
 
 **Leva 65 (recado nº 15 do Designer).** O 📜 do recap mostra o `text` da regra de mesa (`engine/memory.py#fixed_lines`). O OOC da dante (idade e corpo de Gerard e Pernida, regra de mesa sem romance com Dante) foi ao autor no chat.
