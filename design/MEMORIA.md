@@ -76,7 +76,7 @@
 
 ## Próximo passo (ao retomar depois do /clear)
 
-00000000000. **Recado nº 18** (`design/recado-dev-18.md`, rascunho, 02/11, **espera o OK do autor**): o desejo do PC.
+00000000000. **Recado nº 18** (`design/recado-dev-18.md`, v4, 02/11, liberado pelo autor e enviado ao Dev; o autor pediu o OOC primeiro): o desejo do PC.
    O autor: Dante só se relaciona com mulheres (cis ou trans), e a preferência que pediu ao Mestre deve ficar viva.
    Medido: `profile.preference` gravada no T055 e lida por ninguém (0 no engine); orientação sem campo em mesa
    nenhuma; 4 adultas com ficha, nenhuma com o gosto. Pede `profile.desire` (`attracted_to`, `taste`),

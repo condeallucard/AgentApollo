@@ -1,4 +1,4 @@
-# Recado nº 18 (rascunho v4, 2026-11-02; espera o OK do autor) — o desejo do PC tem campo e fica vivo
+# Recado nº 18 (liberado pelo autor, 2026-11-02, v4) — o desejo do PC tem campo e fica vivo
 
 > Pedido do autor (02/11), depois do engano do Designer com Gerard e Pernida: "para evitar mais
 > constrangimentos, coloque que Dante só se relaciona com mulheres ou mulheres trans caso apareça na
@@ -47,7 +47,7 @@
      Mestre diferente do dado é recusado (`DESIRE_ROLL_OVERRIDE`). Cada faixa quer dizer:
      | humana (30%) | outras raças (50%) | resposta | o corpo da ficha nova |
      |---|---|---|---|
-     | 1–6 | 1–10 | SIM excepcional | o gosto no grau mais marcado, visível ao primeiro olhar mesmo vestida |
+     | 1–6 | 1–10 | SIM excepcional | **extraordinário**: o gosto no extremo, seios enormes mesmo para a raça dela, o corpo que a rua inteira nota vestida; na humana, a rara entre as humanas (decisão do autor) |
      | 7–25 | 11–45 | SIM | tem o gosto |
      | 26–30 | 46–50 | SIM, mas | tem, mas algo o encobre na hora: armadura, roupa de trabalho, capa, escuro |
      | 31–35 | 51–55 | NÃO, mas | perto, sem chegar (como o "seios médios" da Mira) |
