@@ -35,11 +35,24 @@
    chamar nem poder pular, se ele tem o corpo do gosto:
    - a chance é a `improvavel` (30) da tabela que já existe (`checks.json#oracle.likelihoods`), nomeada num
      campo de regra (`social.json#pc_desire.chance: "improvavel"`). Não há número novo;
-   - o resultado vai para a ficha nova, gravado pelo engine (`profile.desire_match: true|false`), e para o
-     `dice/log.jsonl`. Valor do Mestre diferente do dado é recusado (`DESIRE_ROLL_OVERRIDE`);
-   - com `true`, sai a linha: "a ficha tem o gosto do jogador (`profile.desire.taste`): o `build` e a prosa o
-     descrevem; é gente da cidade, nunca prêmio nem preço". Com `false`, o corpo é o da gente do lugar,
-     sem linha;
+   - o resultado é a resposta inteira do oráculo, com as faixas que ele já tem (`checks.json#oracle`:
+     excepcional em chance/5, margem 5). Vai para a ficha nova, gravado pelo engine
+     (`profile.desire_match: "<resposta>"`), e para o `dice/log.jsonl`. Valor do Mestre diferente do dado é
+     recusado (`DESIRE_ROLL_OVERRIDE`). Com 30%, cada faixa quer dizer:
+     | d100 | resposta | o corpo da ficha nova |
+     |---|---|---|
+     | 1–6 | SIM excepcional | o gosto no grau mais marcado, visível ao primeiro olhar mesmo vestida |
+     | 7–25 | SIM | tem o gosto |
+     | 26–30 | SIM, mas | tem, mas algo o encobre na hora: armadura, roupa de trabalho, capa, escuro |
+     | 31–35 | NÃO, mas | perto, sem chegar (como o "seios médios" da Mira) |
+     | 36–86 | NÃO | o corpo da gente do lugar |
+     | 87–100 | NÃO excepcional | longe do gosto |
+
+     **Nenhuma faixa dá interesse pelo Dante.** O que ela sente e quer é decisão dela, pelo papel NPC
+     (`rpg-npc-act`), como para qualquer um. O dado decide o corpo, nunca o desejo;
+   - com SIM (qualquer faixa), sai a linha: "a ficha tem o gosto do jogador (`profile.desire.taste`), no grau
+     da faixa: o `build` e a prosa o descrevem; é gente da cidade, nunca prêmio nem preço". Com NÃO, o corpo
+     é o da gente do lugar, sem linha;
    - **o engine não lê o `build`** para saber se o corpo bate: isso seria medir por palavra. O dado fixa o
      fato, e a prosa fica com o Mestre, como todo fato do oráculo;
    - quem já tem ficha não rola de novo: Helga, Lina, Marta e Mira ficam como estão, sem `/retcon`.
@@ -66,5 +79,5 @@
 - Uma flag `romance` com o PC e um NPC fora do `attracted_to` reprova; com um NPC dentro, passa; sem
   `profile.desire`, passa.
 - Uma NPC adulta nova do sexo do `attracted_to` ganha `desire_match` pelo dado do engine (semente fixa: 1 a
-  30 dá `true`, 31 a 100 dá `false`); `desire_match` gravado pelo Mestre contra o dado reprova; um NPC de
+  6 dá "SIM (excepcional)", 31 a 35 dá "NÃO, mas"); `desire_match` gravado pelo Mestre contra o dado reprova; um NPC de
   outro sexo, ou não elegível, não rola.
