@@ -1,4 +1,4 @@
-# Recado nº 18 (rascunho, 2026-11-02; espera o OK do autor) — o desejo do PC tem campo e fica vivo
+# Recado nº 18 (rascunho v4, 2026-11-02; espera o OK do autor) — o desejo do PC tem campo e fica vivo
 
 > Pedido do autor (02/11), depois do engano do Designer com Gerard e Pernida: "para evitar mais
 > constrangimentos, coloque que Dante só se relaciona com mulheres ou mulheres trans caso apareça na
@@ -33,20 +33,26 @@
    "quanto menos o Mestre puder decidir… se for engine, o Mestre não consegue evitar"). Quando o turno cria
    um NPC elegível (`romance_eligible`) de um sexo do `attracted_to`, o próprio engine rola, sem o Mestre
    chamar nem poder pular, se ele tem o corpo do gosto:
-   - a chance é a `improvavel` (30) da tabela que já existe (`checks.json#oracle.likelihoods`), nomeada num
-     campo de regra (`social.json#pc_desire.chance: "improvavel"`). Não há número novo;
+   - **a chance depende da raça** (autor, 02/11: "isso serve para as outras, não só bestiais e demônios,
+     elfas e anãs também… eles podem ter mais chances do que humana"). Os nomes vêm da tabela que já existe
+     (`checks.json#oracle.likelihoods`), num campo de regra, sem número novo:
+     `social.json#pc_desire.chance: {"race_humano": "improvavel", "default": "incerto"}`. Humana rola com 30%;
+     toda outra raça adulta (elfa, anã, bestial, demônio, mestiça e as demais) rola com 50%. É regra de mundo
+     do autor, camada projeto: o cânone não fala de proporção por raça;
+   - **raça de aparência infantil não rola** (Halfling e Migurd, `races.json#childlike_appearance`), nem
+     nenhum NPC que o `romance_eligible` recusa;
    - o resultado é a resposta inteira do oráculo, com as faixas que ele já tem (`checks.json#oracle`:
-     excepcional em chance/5, margem 5). Vai para a ficha nova, gravado pelo engine
-     (`profile.desire_match: "<resposta>"`), e para o `dice/log.jsonl`. Valor do Mestre diferente do dado é
-     recusado (`DESIRE_ROLL_OVERRIDE`). Com 30%, cada faixa quer dizer:
-     | d100 | resposta | o corpo da ficha nova |
-     |---|---|---|
-     | 1–6 | SIM excepcional | o gosto no grau mais marcado, visível ao primeiro olhar mesmo vestida |
-     | 7–25 | SIM | tem o gosto |
-     | 26–30 | SIM, mas | tem, mas algo o encobre na hora: armadura, roupa de trabalho, capa, escuro |
-     | 31–35 | NÃO, mas | perto, sem chegar (como o "seios médios" da Mira) |
-     | 36–86 | NÃO | o corpo da gente do lugar |
-     | 87–100 | NÃO excepcional | longe do gosto |
+     excepcional em chance/5, margem 5; as faixas abaixo foram conferidas no `oracle_answer`). Vai para a ficha
+     nova, gravado pelo engine (`profile.desire_match: "<resposta>"`), e para o `dice/log.jsonl`. Valor do
+     Mestre diferente do dado é recusado (`DESIRE_ROLL_OVERRIDE`). Cada faixa quer dizer:
+     | humana (30%) | outras raças (50%) | resposta | o corpo da ficha nova |
+     |---|---|---|---|
+     | 1–6 | 1–10 | SIM excepcional | o gosto no grau mais marcado, visível ao primeiro olhar mesmo vestida |
+     | 7–25 | 11–45 | SIM | tem o gosto |
+     | 26–30 | 46–50 | SIM, mas | tem, mas algo o encobre na hora: armadura, roupa de trabalho, capa, escuro |
+     | 31–35 | 51–55 | NÃO, mas | perto, sem chegar (como o "seios médios" da Mira) |
+     | 36–86 | 56–90 | NÃO | o corpo da gente do lugar |
+     | 87–100 | 91–100 | NÃO excepcional | longe do gosto |
 
      **Nenhuma faixa dá interesse pelo Dante.** O que ela sente e quer é decisão dela, pelo papel NPC
      (`rpg-npc-act`), como para qualquer um. O dado decide o corpo, nunca o desejo;
@@ -57,7 +63,13 @@
      fato, e a prosa fica com o Mestre, como todo fato do oráculo;
    - quem já tem ficha não rola de novo: Helga, Lina, Marta e Mira ficam como estão, sem `/retcon`.
 
-   A conta: com 30%, em 10 mulheres novas o gosto aparece em 3, em média, e nunca em todas. Hoje são 0 de 4.
+   A conta: em 10 mulheres novas, o gosto aparece em média em 3 humanas ou em 5 de outras raças, e nunca em
+   todas. Hoje são 0 de 4.
+
+   **O afeto à vista nas outras raças já é cânone e não pede engine.** O SM XI-6 e o
+   `canon/races/povos.json#race_bestial` dizem que a raça bestial e vários outros povos têm contato físico
+   normalizado: afeto e intimidade como linguagem do dia a dia, sem o pudor de Milis e Asura, e "não é
+   convite gratuito". Numa bestial, o carinho aparece no gesto pela cultura dela, com ou sem o gosto.
 4. **No recap**, a linha 🔞 ganha "desejo de <PC>: <attracted_to>; gosto: <taste>", uma vez por retomada.
 
 ## Recusados
@@ -66,6 +78,10 @@
   palavra induz a enfiar a palavra. Medir à mão depois de 20 turnos.
 - **Narrar a atração do Dante**: o desejo dele é do jogador (narration.md §1). O mundo mostra o corpo, e o
   jogador decide o que o Dante sente.
+- **Um traço bom (carinhosa, gentil) junto do SIM excepcional** (ideia do autor; ele aceitou seguir sem
+  ela): a preferência gravada diz "sem tratar aparência como prova do caráter", e o traço junto do corpo
+  confirmaria a crença que a ficha nega. Ela também viraria pacote de prêmio. O jeito dela vem dela, pelo
+  papel NPC.
 
 ## OOC para a dante (depois da leva)
 
@@ -78,6 +94,6 @@
 
 - Uma flag `romance` com o PC e um NPC fora do `attracted_to` reprova; com um NPC dentro, passa; sem
   `profile.desire`, passa.
-- Uma NPC adulta nova do sexo do `attracted_to` ganha `desire_match` pelo dado do engine (semente fixa: 1 a
-  6 dá "SIM (excepcional)", 31 a 35 dá "NÃO, mas"); `desire_match` gravado pelo Mestre contra o dado reprova; um NPC de
+- Uma NPC adulta nova do sexo do `attracted_to` ganha `desire_match` pelo dado do engine (humana, semente fixa: 1 a
+  6 dá "SIM (excepcional)", 31 a 35 dá "NÃO, mas"; elfa, 45 dá "SIM" e 46 dá "SIM, mas"); `desire_match` gravado pelo Mestre contra o dado reprova; Halfling, Migurd ou um NPC de
   outro sexo, ou não elegível, não rola.

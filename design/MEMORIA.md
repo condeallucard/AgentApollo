@@ -80,7 +80,7 @@
    O autor: Dante só se relaciona com mulheres (cis ou trans), e a preferência que pediu ao Mestre deve ficar viva.
    Medido: `profile.preference` gravada no T055 e lida por ninguém (0 no engine); orientação sem campo em mesa
    nenhuma; 4 adultas com ficha, nenhuma com o gosto. Pede `profile.desire` (`attracted_to`, `taste`),
-   `DESIRE_ORIENTATION` no ponto de uso, o dado do engine (30%, `improvavel`) para cada adulta nova do sexo certo (o autor: "quanto menos o Mestre puder decidir… melhor") e o desejo na
+   `DESIRE_ORIENTATION` no ponto de uso, o dado do engine para cada adulta nova do sexo certo (v4: humana 30%, as outras raças 50%, aparência infantil fora; o afeto à vista nos bestiais já é cânone, SM XI-6; o traço bom junto do corpo recusado, porque a ficha nega a crença) (o autor: "quanto menos o Mestre puder decidir… melhor") e o desejo na
    linha 🔞. Lição: o engano com Gerard e Pernida veio de ler a regra pelo par, não pelo PC.
 0000000000. **Recados nº 16 e nº 17** (02/11). Medida da dante T055–T058: o OOC da
    leva 64 chegou em parte (`build` de 9 NPCs; o carregador F0018 para a escravidão; a tragédia sem ninguém); o
