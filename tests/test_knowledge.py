@@ -229,6 +229,7 @@ class KnowledgeTest(SandboxCase):
         msg = warn(self.play(npc_decisions=[dec]))
         self.assertIn("npc_bruno cita npc_carla", msg[0])
         self.assertIn("op append relationships/npc_bruno edges", msg[0])
+        self.assertIn("não grave laço falso", msg[0])  # achado dante_silbern T000089: o curtidor Otto sem ficha casava com npc_otto
         edge = {"to": "npc_carla", "bond": 3, "attitude": "friendly", "romance": False, "wants": "que ela vigie o moinho"}
         self.assertFalse(warn(self.play(npc_decisions=[dec], state_changes=[
             op("rules", "append", "relationships/npc_bruno.json", "edges", edge)])))

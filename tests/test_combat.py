@@ -281,6 +281,22 @@ class DeathSaveTest(CombatCase):
                                  op("rules", "set", PCF, "status", "dead")])
 
 
+class AsleepTest(CombatCase):
+    """combat.json#conditions.dormindo: achado dante_silbern T000089, Gerard e Pernida dormiam desde o T000045 e agiram em
+    6 turnos. Quem dorme e age, vê ou decide acorda no mesmo lote (ASLEEP_ACTS)."""
+
+    def test_sleeper_acts_only_after_waking_in_the_batch(self):
+        f = "entities/characters/npc_bruno.json"
+        ev = lambda s: [{"type": "world", "summary": s, "actors": ["npc_bruno"], "location": "loc_vila",  # noqa: E731
+                         "witnesses": [], "importance": 2}]
+        self.play(events=ev("Bruno deita no catre"), state_changes=[op("rules", "append", f, "conditions",
+                                                                       {"id": "dormindo", "source": "pouso"})])
+        self.assert_refused("ASLEEP_ACTS", events=ev("Bruno sai para a ronda"))
+        self.play(events=ev("Bruno sai para a ronda"),
+                  state_changes=[op("rules", "remove", f, "conditions", match={"id": "dormindo"})])
+        self.assertEqual(self.char("npc_bruno").get("conditions"), [])
+
+
 class DeathRiskTest(CombatCase):
     """☠️ quem avisa que há chance de morte é o Mestre, no combate (recado nº 3 do Designer, decisão do
     autor, 2026-10-31: linha do engine + OOC, uma vez por cruzamento do limiar)."""

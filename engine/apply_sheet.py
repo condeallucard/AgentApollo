@@ -47,6 +47,23 @@ def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) ->
                                     f"{expected}, está {got} (checks.json#death_saves)")
 
 
+def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Quem dorme não age, não vê nem decide: o turno que o põe em ação o acorda (rules/combat.json#conditions.dormindo).
+    Achado dante_silbern T000089: Gerard e Pernida dormiam desde o T000045 e agiram em 6 turnos; a klein nunca usou a condição."""
+    def asleep(doc):
+        return next((x for x in (doc or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "dormindo"), None)
+
+    acting = [d.get("npc") for d in turn.get("npc_decisions") or []]
+    acting += [w for e in turn.get("events") or [] for w in (e.get("actors") or []) + (e.get("witnesses") or [])]
+    for who in dict.fromkeys(filter(None, acting)):
+        rel = f"entities/characters/{who}.json"
+        was = asleep(originals.get(rel) if rel in originals else c.load(rel, {}))
+        if was and asleep(c.load(rel, {})):  # quem adormece neste turno age antes de dormir
+            rep.error("ASLEEP_ACTS", f"{who} dorme desde '{was.get('source') or '?'}' e age, vê ou decide neste turno: acorde-o no "
+                                     f"lote (op remove {who} conditions[id=dormindo] --reason \"<o que o acordou>\") ou tire-o de "
+                                     f"actors, witnesses e npc_decisions (rules/combat.json#conditions.dormindo)")
+
+
 def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> None:
     """Relógio = o de antes + as semanas roladas neste turno (engine train) − os marcos gastos com 'treino:<arte>'."""
     u = c.universe

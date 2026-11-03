@@ -80,7 +80,7 @@
     "atordoado": {"effect": "perde a próxima ação"},
     "exausto": {"effect": "desvantagem em tudo", "trigger": "mana < 25% ou Touki esgotado"},
     "medo": {"effect": "não avança; foge se piorar"},
-    "dormindo": {"effect": "não percebe nem reage; acordar gasta a ação; traço com mechanics.barrier_off_when ['dormindo'] desliga a barreira", "end": "barulho, dor ou ser sacudido", "source": "rpg_adaptation"},
+    "dormindo": {"effect": "não percebe nem reage; acordar gasta a ação; traço com mechanics.barrier_off_when ['dormindo'] desliga a barreira", "end": "barulho, dor, ser sacudido ou o sono que acaba; quem age, vê ou decide acorda no mesmo turno (ASLEEP_ACTS)", "source": "rpg_adaptation"},
     "esgotamento_severo": {"effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real", "trigger": "fim da liberação total da Herança", "blocks": ["release", "overcharge"], "source": "SM XI-5"},
     "controlado": {
       "source": "rpg_adaptation (D&D 5e/BG3: Hold Person testa no fim do turno, Dominate a cada dano; decisão do autor 2026-11-02, recado nº 10, achado dante_silbern T000040–T000042; números em dev/playtest/controle_bench.py)",

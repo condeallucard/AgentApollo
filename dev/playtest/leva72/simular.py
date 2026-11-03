@@ -1,4 +1,4 @@
-"""Leva 72: NAME_CLASH e o OOC da Vera numa cópia da dante (simular.py <repo> <cópia de campaigns/dante_silbern>)."""
+"""Leva 72: NAME_CLASH, ASLEEP_ACTS e o OOC da Vera numa cópia da dante (simular.py <repo> <cópia de campaigns/dante_silbern>)."""
 import json
 import sys
 
@@ -18,7 +18,7 @@ def add(lines, input_="", keep=False):
     except ValidationFailed as e:
         T.discard_turn(Campaign.open(path), T.next_turn_id(Campaign.open(path)))
         return "lote recusado: " + " | ".join(f"[{x['code']}] {x['message'][:300]}" for x in e.report.errors)
-    out = [f"[{w['code']}] {w['message']}" for w in res["warnings"] if w["code"] == "NAME_CLASH"] or ["(sem NAME_CLASH)"]
+    out = [f"[{w['code']}] {w['message']}" for w in res["warnings"] if w["code"] in ("NAME_CLASH", "NPC_TIE_UNRECORDED")]         or ["(sem NAME_CLASH nem NPC_TIE_UNRECORDED)"]
     if keep:
         out.append(f"apply → {apply_turn(Campaign.open(path), res['turn'])['ok']}")
     else:
@@ -59,3 +59,12 @@ rep = validate_campaign(Campaign.open(path))
 print("== 6. validate depois do OOC: avisos de raça da Vera:",
       [w["code"] for w in rep.warnings if "npc_vera_casa" in w["message"] and "RACE" in w["code"]] or "nenhum",
       "| erros:", len(rep.errors))
+
+dec = ["npc", "npc_pernida", "Leva a carapaça ao curtidor Otto junto ao rio", "--uses", "K0391",
+       "--agent-state", '{"intentions": ["mostrar a carapaça ao curtidor Otto junto ao rio"]}', "--checked"]
+print("== 7. Pernida decide, ainda com o 'dormindo' da noite 9\n  ", add(talk("Pernida pega a carapaça e vai para a porta.") + [dec]))
+wake = ["op", "remove", "npc_pernida", "conditions[id=dormindo]", "--reason", "acordou de manhã no dormitório da guilda"]
+print("== 8. a mesma decisão, acordando Pernida no lote\n  ", add(talk("Pernida pega a carapaça e vai para a porta.") + [dec, wake]))
+print("== 9. o OOC do curtidor: ficha nova 'Otto' no lote, Pernida acordada decide",
+      "\n  ", add(make("npc_otto_curtidor", sheet("npc_otto_curtidor", "Otto", background="Curtidor junto ao rio de Ars")) +
+                  talk("Pernida pega a carapaça e vai para a porta.", "npc_otto_curtidor")[1:] + [dec, wake]))

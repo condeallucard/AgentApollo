@@ -18,5 +18,3 @@
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > As levas A e B do plano (`dev/plano_motor_instituicao.md`) estão em `dev/achados_feitos.md`; falta o turno meta na cópia (plano §4.3).
-
-- [JOGO dante_silbern T000089] O aviso NPC_TIE_UNRECORDED confunde o curtidor Otto (sem ficha) mencionado por Pernida com npc_otto, o carroceiro. Não criar relação falsa para satisfazer a heurística. Fichas de Gerard/Pernida também mantêm condição dormindo da noite9 apesar do retorno ativo já aplicado em T000087; conferir em desenvolvimento sem reescrever eventos.

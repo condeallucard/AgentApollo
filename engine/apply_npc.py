@@ -144,7 +144,8 @@ def _check_ties(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
                    else f"op create relationships/{npc} '{{\"from\": \"{npc}\", \"edges\": [{edge}]}}'")
             rep.warn("NPC_TIE_UNRECORDED", f"{npc} cita {', '.join(ties)} na ficha ou no que quer, sem relação gravada: grave o "
                                            f"laço do ponto de vista dele ({how}), para o contato e a situação dramática da "
-                                           f"iniciativa e o bloco 🫂 o enxergarem")
+                                           f"iniciativa e o bloco 🫂 o enxergarem; se o nome é de outro, sem ficha, não grave "
+                                           f"laço falso: dê ficha a ele (o nome com dois donos deixa de casar)")
 
 
 def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str, d: dict, event_ids: list[str]) -> None:
