@@ -1,0 +1,9 @@
+{
+  "id": "loc_oficina_otto_rio",
+  "name": "Oficina de Otto, o curtidor, junto ao rio de Ars",
+  "kind": "oficina",
+  "parent": "loc_ars",
+  "canon_ref": null,
+  "state": "Oficina aberta pela manhã, com bancada de raspar, faca curva, água de lavagem e placas de monstro secando em suportes; trabalha limpeza, conservação e revenda, sem produzir armaduras.",
+  "changes": []
+}

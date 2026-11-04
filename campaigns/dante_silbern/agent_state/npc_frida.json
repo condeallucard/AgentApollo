@@ -1,0 +1,23 @@
+{
+  "npc": "npc_frida",
+  "goals": [],
+  "intentions": [
+    "Escolher serviço adequado no quadro"
+  ],
+  "mood": "concentrada no treino básico",
+  "trajectory": "Mantém a procura de escoltas, mas usa a manhã para praticar base e deslocamento em vez de ficar só diante do quadro",
+  "wants_checked": 162011,
+  "last_decision": {
+    "turn": "T000091",
+    "decision": "Deixa de percorrer o quadro pela manhã e passa a repetir passo e giro de quadril junto à entrada, sem sacar a faca. Faz cumprimento breve ao rei quando ele retorna com Gerard e Pernida e retoma o exercício.",
+    "uses_knowledge": [
+      "K0505",
+      "K0516"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000091",
+  "next_initiative": {
+    "day": 162014
+  }
+}

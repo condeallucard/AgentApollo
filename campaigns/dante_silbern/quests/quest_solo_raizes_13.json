@@ -1,0 +1,34 @@
+{
+  "id": "quest_solo_raizes_13",
+  "title": "Coleta de raízes medicinais fora dos muros",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Quadro do dia13, C: coletar raízes medicinais na margem fora dos muros de Ars, comparando cada peça com amostra e instrução ilustrada fornecidas com o pedido; entregar10raízes íntegras sem terra solta. Local marcado no croqui, fauna natural E–D. Prova: dez unidades conferidas contra a amostra e relato do local. Recompensa415 cobres, rolada na faixa C100–500 no T000093. Prazo: fim do dia14.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Coleta de raízes medicinais fora dos muros",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Entregar bens pedidos e relato para conferência",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 415,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": 162013,
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Sem entrega completa não recebe pagamento",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "sem_resistencia"
+}

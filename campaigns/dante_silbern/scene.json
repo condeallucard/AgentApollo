@@ -1,23 +1,32 @@
 {
   "location": "loc_guilda_ars",
-  "time_label": "manhã do dia 12",
+  "time_label": "manhã do dia 14",
   "present": [
     "pc_dante",
     "npc_gerard",
     "npc_pernida",
-    "npc_albrecht_guilda",
     "npc_aden"
   ],
-  "situation": "Manhã do dia 12 no salão da guilda de Ars: Gerard e Pernida voltaram e pegaram os trajes brancos com Albrecht (Gerard vestiu; Pernida guarda o dela até lavar as mãos). Pernida não achou armeiro de quitina em Ars, mas o curtidor Otto, junto ao rio, limpa e vende placa de monstro e quer ver a carapaça da aranha. Gerard não viu ninguém Avançado; a homem-fera de orelhas de cão do quadro é a mais promissora, abaixo da régua. Resposta do Barão Walter ainda não veio. Quadro: escoltas, esgoto, lobo, nada acima de C.",
+  "situation": "Dia14às9h15, guilda. Dante voltou sozinho por Schatten após mais tempo e desjejum gratuito com Hans e Marta. Disse que levará Gerard e Pernida na próxima visita, sem data, e que quer proteger seu futuro povo e melhorar suas condições caso conquiste terras. Pais sabem; companheiros ainda não foram informados dessa conversa. Gerard o saúda Meu rei, Pernida fica atento. Saldo11815,mana3900. Walter dia16após meio-dia continua marcado.",
   "recent": [
-    "Dante diz a Albrecht que está tudo certo: Gerard e Pernida virão buscar os trajes e o recado quando passarem, e a resposta do barão pode esperar no balcão. Depois sai da guilda.",
-    "Na manhã do dia 11, Dante conversa educadamente no salão da casa de prazer: responde a Nina que o branco não é de casamento nem de enterro, mas o primeiro dia de algo sem nome; brinca com Ilse sobre o fim do livro. Mara serve chá dos fundos sem cobrar. Elsa desce e o reconhece; Vera, de um dos povos chamados demônio, desce com ela, se apresenta, senta-se ao lado dele e pede pão. Mara diz que o quarto de cima está livre a 100 cobres a hora, que quem sobe decide junto com ele, e deixa a chave no balcão. Nada contratado nem pago.",
-    "Dante convida Vera a subir ao quarto levando o pão; ela aceita rindo. Dante paga a Mara 100 cobres pela hora de quarto com companhia; Mara entrega a chave e diz que Vera avisa se quiserem mais tempo. Elsa brinda com o chá, Nina assobia, Ilse volta ao livro.",
-    "Turno composto pedido pelo jogador: fim da hora com Vera, volta à guilda, noite e manhã do dia 12 na guilda",
-    "Fechamento da sessão S0002: revisão de vínculos e reflexões dos NPCs, sem avanço de tempo"
+    "Por pedido do jogador, o restante da hora de Dante e Vera termina em elipse, sem descrição de atos nem estabelecimento de consequências íntimas novas. Às7h30 descem ao salão; Vera devolve chave e xícara, se despede com afeto e beijo breve na face e diz para procurá-la quando voltar, conforme disponibilidade. Mara encerra a hora já paga sem cobrar novamente. Aden se levanta junto à escada, apenas visível a Dante.",
+    "Dante usa Schatten sozinho até a sombra atrás da estrebaria da taverna dos pais, depois entra pela porta para visitá-los. Uso não observado por habitantes locais; custo50mana pelo cast. Hans e Marta já estavam na própria taverna. Nenhum deslocamento de Gerard ou Pernida.",
+    "Dante pergunta pelo movimento da taverna e escuta Hans e Marta. Pelo oráculo, não houve fluxo acima do habitual; Hans descreve o movimento comum da estrada, refeições, cerveja e eventual pouso, sem informar renda numérica nova. Marta explica a conferência do estoque antes de pedir compras. Os300continuam guardados e aguardam a cotação, sem novo gasto.",
+    "Dante conta a Hans e Marta que Walter convidou os três Quincy à residência da baronia no dia16 após meio-dia para conversar sobre proteção e reconhecimento de estradas, sem serviço aceito antecipadamente. Declara que quer um dia ter um feudo ou coroa própria. Os pais reconhecem a grandeza da ambição sem ridicularizar: Hans compara com o antigo desejo de lhe passar a taverna e ambos dizem querer conhecer suas terras se vier a tê-las. Nenhum título, terra ou compromisso de visita futuro é concedido neste relato.",
+    "Dante diz aos pais que na próxima visita trará Gerard e Pernida, aprecia conhecer pessoas interessantes nas aventuras e declara que, se conquistar um feudo, fará de tudo para proteger seu povo e melhorar suas condições. Hans e Marta acolhem a intenção e o retorno dos companheiros sem marcar data. Hans relaciona proteção à segurança da estrada, Marta às necessidades da casa. Permanecem juntos durante o desjejum oferecido pela família, gratuito, depois se despedem com afeto."
   ],
-  "last_image": "OOC: sessão fechada. A cena segue na manhã do dia 12, no salão da guilda, com o mesmo menu em aberto.",
-  "pending_menu": null,
+  "last_image": "Perto da parede, Aden se acomoda num banco, de olhos fechados, a manga esquerda vazia e a mão direita pousada no joelho. A manhã continua na guilda. Gerard aguarda, pronto para ouvir o que vem a seguir.",
+  "pending_menu": {
+    "options": [
+      "Continuar fazendo missões solo até a manhã do dia16, interrompendo por algo relevante.",
+      "Escolher os próximos contratos com Gerard e Pernida.",
+      "Contar aos dois a conversa com Hans e Marta e a intenção de levá-los na próxima visita.",
+      "Conversar com os dois sobre proteger e melhorar a vida de um futuro povo.",
+      "Consultar com Albrecht o caminho para a residência de Walter antes do encontro."
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000103"
+  },
   "pending_question": null,
-  "updated_turn": "T000088"
+  "updated_turn": "T000103"
 }

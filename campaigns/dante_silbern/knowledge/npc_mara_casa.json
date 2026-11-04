@@ -235,6 +235,69 @@
         "day": 162011,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Na casa de prazer, Mara arquiva o controle encerrado da hora de Dante e Vera e organiza os horários correntes; Elsa e Vera conversam no desjejum, Vera com o roupão cruzado e amarrado. Nenhuma reserva, mensagem, cobrança ou compromisso novo de Dante. A situação é observável se os Quincy visitarem a casa; nenhuma das três sabe dos contratos solo recentes do PC.",
+      "about": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000175",
+      "confidence": "high",
+      "id": "K0574",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Dante visita a casa para rever Vera na manhã14. Ela o reconhece, levanta do desjejum, toca seu braço, beija sua face e diz que também gostou da última visita. Dante diz que veio revê-la. Mara informa quarto livre por100cobres/hora; Vera aceita por vontade própria, Dante paga100 e ambos sobem. Hora contratada das6h30às7h30.",
+      "about": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000177",
+      "confidence": "high",
+      "id": "K0585",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000097"
+      }
+    },
+    {
+      "belief": "Por pedido do jogador, o restante da hora de Dante e Vera termina em elipse, sem descrição de atos nem estabelecimento de consequências íntimas novas. Às7h30 descem ao salão; Vera devolve chave e xícara, se despede com afeto e beijo breve na face e diz para procurá-la quando voltar, conforme disponibilidade. Mara encerra a hora já paga sem cobrar novamente. Aden se levanta junto à escada, apenas visível a Dante.",
+      "about": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000180",
+      "confidence": "high",
+      "id": "K0593",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000099"
+      }
     }
   ]
 }

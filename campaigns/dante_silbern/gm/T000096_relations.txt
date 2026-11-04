@@ -1,0 +1,2 @@
+op append relationships/npc_gerard edges '{"to":"npc_barao_walter","bond":0,"attitude":"neutral","romance":false,"wants":"Acompanhar o rei à conversa proposta pelo barão; ainda não o conhece pessoalmente"}'
+op append relationships/npc_pernida edges '{"to":"npc_barao_walter","bond":0,"attitude":"neutral","romance":false,"wants":"Entender o que oferece ao rei na conversa; ainda não o conhece pessoalmente"}'

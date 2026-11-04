@@ -1,0 +1,564 @@
+{
+  "turn": "T000093",
+  "session": "S0003",
+  "base_revision": 91,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 420
+  },
+  "player_input": "Continuação do skip solo autorizado, até 2dias ou chegada de algo relevante.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        287
+      ],
+      "kept": 287,
+      "modifier": 99,
+      "total": 386,
+      "source": "engine",
+      "purpose": "Recompensa C: recuperação de carga no canal, quadro do dia13",
+      "why": "Pedido C de recuperação de carga com risco de perda no canal; faixa economy.json#quest_rewards.C=100–500. 1d401+99 cobre uniformemente a faixa, sem relação com poder ou riqueza do PC.",
+      "log_id": "D000049",
+      "id": "r1"
+    },
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        316
+      ],
+      "kept": 316,
+      "modifier": 99,
+      "total": 415,
+      "source": "engine",
+      "purpose": "Recompensa C: coleta de raízes medicinais, quadro do dia13",
+      "why": "Pedido C de coleta profissional fora dos muros; faixa economy.json#quest_rewards.C=100–500. 1d401+99 cobre uniformemente a faixa, sem relação com poder ou riqueza do PC.",
+      "log_id": "D000050",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Segunda etapa de23h encerra o skip total de42h, dentro do máximo2dias. Dois serviços solo locais no dia13 e repouso; chegada agendada SCH0001 é a interrupção relevante. Texto integral da proposta entregue e conhecido pelas testemunhas, sem decisão de Dante. Não abre novo contrato antes da resposta do jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Registra os dois cartões do dia13 para Dante sozinho, confere a carga e as raízes contra marcas e amostra e paga386+415. Na manhã14 recebe a resposta de Walter destinada à transmissão pela guilda, deixa o texto inteiro à vista de Dante, Gerard e Pernida e aguarda a decisão de Dante; não aceita o encontro por ele.",
+      "uses_knowledge": [
+        "K0542"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com quatro serviços concluídos e atento à resposta do barão",
+        "intentions": [
+          "Transmitir a Dante qualquer resposta que decidir enviar ao Barão Walter"
+        ],
+        "next_initiative": {
+          "day": 162016
+        }
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Ao chegar a resposta ao rei, deixa o pátio e se põe junto dele para ouvir. Aguarda a escolha de Dante, sem aceitar convite em nome do rei ou tratar os trabalhos solo como ganhos do grupo.",
+      "uses_knowledge": [
+        "K0538",
+        "K0546"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento ao convite de Walter",
+        "trajectory": "Interrompe a observação dos combatentes para estar ao lado do rei quando a correspondência chega"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Ao chegar a resposta, aproxima-se de Dante para ouvir o objetivo do barão. Considera que a estrada tem lugares novos para conhecer, mas espera a decisão do rei sem marcar compromisso.",
+      "uses_knowledge": [
+        "K0539",
+        "K0547"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso pelas estradas e locais da baronia",
+        "trajectory": "Depois de observar conservação de material, acompanha a oportunidade de conhecer outros lugares se o rei decidir ir"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Por rotina de recepcionista, organiza e arquiva os comprovantes dos serviços solo de Dante ao longo do dia13, deixando os números disponíveis a Albrecht e aos Quincy quando pedirem conferência; não paga de novo nem reabre a compra do lote.",
+      "uses_knowledge": [
+        "K0360"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "concentrada no arquivo",
+        "next_initiative": {
+          "day": 162016
+        },
+        "trajectory": "Mantém os pagamentos da filial rastreáveis, distinguindo o lote coletivo dos serviços solo"
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Reconhece que a conversa desejada terminou no encontro anterior e fecha esse objetivo. No dia13 prepara um recado de disponibilidade para novo acompanhamento de carga e o deixa no Candeeiro, sem obter contrato ainda. O recado pode chegar aos Quincy por Lina numa visita futura, sem chamá-los agora.",
+      "uses_knowledge": [
+        "K0376"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "à procura do próximo trabalho",
+        "intentions": [
+          "Procurar quem precisa de acompanhamento de carga em Ars"
+        ],
+        "trajectory": "Concluída a entrega e a conversa, procura o próximo frete pela rede de viajantes do Candeeiro",
+        "next_initiative": {
+          "day": 162016
+        },
+        "recado": "Disponível para acompanhar outra carga; sem contrato firmado"
+      },
+      "perceived": [
+        "@4"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_carga_13.json",
+      "value": {
+        "id": "quest_solo_carga_13",
+        "title": "Recuperar carga de carroça caída no canal",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Quadro do dia13, C: retirar a carga de uma carroça caída no canal junto aos armazéns de Ars, sem perder os caixotes lacrados, e levar à conferência da guilda. Croqui do ponto fornecido. Prova: caixotes com marcas e lacres do pedido, mais relato. Recompensa386 cobres, rolada na faixa C100–500 no T000093. Prazo: fim do dia14. Nenhuma escolta contratada.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Recuperar carga de carroça caída no canal",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar bens pedidos e relato para conferência",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 386,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162013,
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Sem entrega completa não recebe pagamento"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "objectives[1].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia: atributos efetivos30, tarefa profissional sem oposição; ameaça máxima Avançada2+ranks abaixo de espadaImperial"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_raizes_13.json",
+      "value": {
+        "id": "quest_solo_raizes_13",
+        "title": "Coleta de raízes medicinais fora dos muros",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Quadro do dia13, C: coletar raízes medicinais na margem fora dos muros de Ars, comparando cada peça com amostra e instrução ilustrada fornecidas com o pedido; entregar10raízes íntegras sem terra solta. Local marcado no croqui, fauna natural E–D. Prova: dez unidades conferidas contra a amostra e relato do local. Recompensa415 cobres, rolada na faixa C100–500 no T000093. Prazo: fim do dia14.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Coleta de raízes medicinais fora dos muros",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar bens pedidos e relato para conferência",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 415,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162013,
+        "on_ignore": "Pedido disponível a outros aventureiros",
+        "on_fail": "Sem entrega completa não recebe pagamento"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "objectives[1].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia: atributos efetivos30, tarefa profissional sem oposição; ameaça máxima Avançada2+ranks abaixo de espadaImperial"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 801,
+      "reason": "2contratos C solo do dia13: carga386, raízes415"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -19,
+      "reason": "Dia13 almoço e jantar a8, dormitório noite13 a3; economy.items"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.C",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "carta_resposta_walter_14",
+        "name": "Resposta de Walter: objetivos e convite para dia16 após meio-dia",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "text": "Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_helga_guilda.json",
+      "path": "intentions",
+      "value": [
+        "Conferir arquivo de comprovantes da filial e organizar pagamentos encerrados"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mira_candeeiro.json",
+      "path": "goals[0].status",
+      "value": "done"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_mira_candeeiro.json",
+      "path": "goals",
+      "value": {
+        "id": "G2",
+        "text": "Procurar próximo trabalho de acompanhamento de carga após a entrega concluída em Ars",
+        "priority": 2,
+        "status": "active"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_carga_13.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_raizes_13.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No dia13 Dante aceita sozinho dois cartões C: carga do canal386 e raízes medicinais415. Ergue e retira os caixotes da carroça caída sem romper lacres, e coleta10raízes comparando com amostra e instrução fornecida. Entrega os bens e relatos, Albrecht confere e paga801. Sem oposição real, ferimentos, magia adicional ou venda de saque.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga almoço e jantar do dia13 a8 cada e dormitório da noite13 a3, total19; dorme sono completo e está na guilda às6 do dia14, sem ferimentos e com mana cheia. Nenhuma refeição do dia14 foi comprada ainda.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "\"Na manhã14 chega à guilda a resposta de Walter, encerrando o skip autorizado antes de48h. Albrecht transmite o texto completo aos Quincy e deixa a carta com Dante: Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter. Nenhuma aceitação, viagem ou serviço contratado.\"",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "pc_dante"
+      ],
+      "fulfills": "SCH0001",
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Na retaguarda do balcão durante os trabalhos do dia13, Helga organiza os comprovantes dos pagamentos solo e os deixa no arquivo da filial para consulta. Albrecht conhece a localização, sem novo pagamento.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_helga_guilda"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No dia13 Mira deixa no Candeeiro um recado de disponibilidade para acompanhar outra carga. Lina vê o recado, que poderá mostrar aos Quincy se vierem perguntar; não há novo contrato nem recado dirigido a Dante.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "actors": [
+        "npc_mira_candeeiro"
+      ],
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1380,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "situation": "Guilda de Ars, dia14às6. Skip solo interrompido após42h pela resposta de Walter. Quatro contratos C concluídos: esgoto473, lobo263, carga386, raízes415, bruto1537; despesas46; líquido1491, saldo11915. PV300, mana4000. Gerard e Pernida não participaram nem receberam parte. Carta com Dante propõe conversa na residência da baronia dia16 após meio-dia sobre proteção e reconhecimento, contratos separados via guilda, sem juramento ou vínculo; nada aceito. Albrecht, Gerard, Pernida e Aden presentes."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a conversa na baronia no dia16, sem aceitar serviços por antecipação.",
+      "Pedir a Walter descrição dos serviços e valores antes de marcar a visita.",
+      "Propor que Walter venha conversar com os Quincy na guilda de Ars.",
+      "Ouvir Gerard e Pernida antes de responder ao convite.",
+      "Guardar a carta e consultar os próximos contratos disponíveis."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia14 da primavera de K450, manhã\n\nAlbrecht separa os cartões das escoltas e deixa diante de Dante os dois que permitem partir e voltar sozinho: o esgoto e o lobo da estrada norte.\n\n— Estes serviços, farei sozinho.\n\nGerard inclina a cabeça.\n\n— Como ordenar, meu rei.\n\nPernida afasta o embrulho branco para que o mapa caiba na mesa. Albrecht registra apenas o nome de Dante em cada aceite.\n\nO trabalho começa naquela tarde. Na galeria, o brilho da espada de reishi corre pela água escura; os roedores monstruosos caem sem que a lâmina abra um corte na alvenaria. Para a estrada, a sombra de Dante se alonga sob suas botas.\n\n— À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.\n\nSchatten o leva ao trecho indicado no cartão. O lobo não consegue alcançar o casaco branco. Com a prova recolhida, o mesmo canto abre o caminho de volta à guilda.\n\n🎲 Cartões C do dia12, faixa100–500: esgoto1d401+99=374+99=473; lobo1d401+99=164+99=263 cobres.\n⚙️ Espada Imperial: esses serviços estão2+ranks abaixo. Sem teste de combate. Dois Schatten: −100mana, recuperados no sono completo.\n\nNo dia13, Dante troca a caça por outros dois serviços. No canal junto aos armazéns, a carga que precisaria de vários braços sai da carroça com os caixotes lacrados. Na margem fora dos muros, a coleta segue a amostra e as instruções do cartão; as dez raízes voltam inteiras para conferência. Albrecht só abre a bolsa de pagamento depois de comparar cada entrega com o pedido.\n\n🎲 Cartões C do dia13, mesma faixa: carga1d401+99=287+99=386; raízes1d401+99=316+99=415 cobres.\n\nEntre uma saída e outra, Gerard observa os combatentes do pátio; Pernida acompanha a secagem que Otto mostrou. Os dois permanecem disponíveis ao rei. Nenhum deles participa desses quatro contratos ou toma parte nos pagamentos.\n\nNa pausa da primeira noite, Aden se senta junto ao leito, olhos fechados e manga esquerda vazia. Vira a mão direita; um calor breve alcança as mãos do filho e se desfaz sem palavra. Depois vêm o sono e outra manhã de trabalho.\n\n⚙️42horas de skip ·4contratos C solo ·ganho1.537cobres ·despesas46(duas noites e cinco refeições) ·lucro1.491.\n💰10.424 →11.915cobres ·PV300/300 ·mana4.000/4.000.\n\n🔮 Correspondência, fora da percepção de Dante durante o trajeto: a carta chega a Walter no dia13? Provável70%, d100=9 →SIM(excepcional). Recebida na primeira entrega; a resposta segue por portador montado.\n\nNa manhã do dia14, Albrecht segura uma folha ao lado do registro antes de Dante pegar outro cartão.\n\n— Silbern. Chegou a resposta.\n\nGerard deixa o que fazia e se aproxima do rei. Pernida vem pelo outro lado da mesa. Albrecht dispõe o texto inteiro à vista dos três e deixa a carta com Dante.\n\n> Aos Quincy, por intermédio da Guilda de Aventureiros de Ars.\n>\n> Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa.\n>\n> Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam.\n>\n> Barão Walter.\n\nAlbrecht mantém a pena fora do tinteiro, sem escrever aceitação. Gerard termina de ouvir com o queixo erguido; Pernida olha do nome do barão para Dante. Os próximos cartões permanecem sobre a madeira, ao lado da carta.\n\n1. Aceitar a conversa na baronia no dia16, sem aceitar serviços por antecipação.\n2. Pedir a Walter descrição dos serviços e valores antes de marcar a visita.\n3. Propor que Walter venha conversar com os Quincy na guilda de Ars.\n4. Ouvir Gerard e Pernida antes de responder ao convite.\n5. Guardar a carta e consultar os próximos contratos disponíveis.\n6. Outra ação (descreva)",
+  "skip_requested": "Trabalho solo por até2dias, interrompido por algo relevante; chegada da resposta do barão encerra após42h",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Conferir preços dos mantimentos da lista antes de comprar (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lina_candeeiro age fora de cena — lance: avança o próprio plano: Servir fregueses tardios e fechar as contas da noite (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_silas_tecidos age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Encontrar escolta confiável para uma remessa de tecidos (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 4"
+    ],
+    "events": []
+  },
+  "revision_after": 92,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 360,
+    "label": "K450 Primavera 14, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000166",
+      "E000167",
+      "E000168",
+      "E000169",
+      "E000170"
+    ],
+    "knowledge": [
+      "K0552",
+      "K0553",
+      "K0554",
+      "K0555",
+      "K0556",
+      "K0557",
+      "K0558",
+      "K0559",
+      "K0560",
+      "K0561",
+      "K0562",
+      "K0563",
+      "K0564",
+      "K0565"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T19:40:27+00:00",
+  "seal": "8e896d459ed24df7f39331252613b790a25d1a42d1d1ec633fd5b723e1d88779"
+}

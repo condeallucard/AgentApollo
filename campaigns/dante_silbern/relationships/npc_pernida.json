@@ -33,6 +33,20 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_otto_curtidor",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Aprender como limpa e conserva carapaças"
+    },
+    {
+      "to": "npc_barao_walter",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Entender o que oferece ao rei na conversa; ainda não o conhece pessoalmente"
     }
   ]
 }

@@ -2,16 +2,18 @@
   "npc": "npc_helga_guilda",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": "satisfeita com a conferência encerrada",
+  "intentions": [
+    "Conferir arquivo de comprovantes da filial e organizar pagamentos encerrados"
+  ],
+  "mood": "concentrada no arquivo",
   "next_initiative": {
-    "day": 162012
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000051",
-    "decision": "Encerra o registro do lote comprado e deixa o documento na filial para consulta",
+    "turn": "T000093",
+    "decision": "Por rotina de recepcionista, organiza e arquiva os comprovantes dos serviços solo de Dante ao longo do dia13, deixando os números disponíveis a Albrecht e aos Quincy quando pedirem conferência; não paga de novo nem reabre a compra do lote.",
     "uses_knowledge": [
-      "K0341"
+      "K0360"
     ]
   },
   "reflections": [
@@ -23,7 +25,8 @@
       ]
     }
   ],
-  "wants_checked": 162009,
+  "wants_checked": 162013,
   "static_decisions": 0,
-  "last_appearance_turn": "T000046"
+  "last_appearance_turn": "T000046",
+  "trajectory": "Mantém os pagamentos da filial rastreáveis, distinguindo o lote coletivo dos serviços solo"
 }

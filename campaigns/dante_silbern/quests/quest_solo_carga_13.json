@@ -1,0 +1,34 @@
+{
+  "id": "quest_solo_carga_13",
+  "title": "Recuperar carga de carroça caída no canal",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Quadro do dia13, C: retirar a carga de uma carroça caída no canal junto aos armazéns de Ars, sem perder os caixotes lacrados, e levar à conferência da guilda. Croqui do ponto fornecido. Prova: caixotes com marcas e lacres do pedido, mais relato. Recompensa386 cobres, rolada na faixa C100–500 no T000093. Prazo: fim do dia14. Nenhuma escolta contratada.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Recuperar carga de carroça caída no canal",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Entregar bens pedidos e relato para conferência",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 386,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": 162013,
+  "on_ignore": "Pedido disponível a outros aventureiros",
+  "on_fail": "Sem entrega completa não recebe pagamento",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "sem_resistencia"
+}

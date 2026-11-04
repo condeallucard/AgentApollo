@@ -54,7 +54,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 4000,
+      "current": 3900,
       "max": 4000,
       "category": "calamidade"
     },
@@ -576,12 +576,12 @@
       },
       {
         "id": "bolsa_teias_corredor",
-        "name": "Bolsa de saque coletivo: 112 cobres ainda não repartidos",
+        "name": "Bolsa de saque coletivo: 1 cobre de resto da partilha",
         "qty": 1,
         "weight_kg": 0.5,
-        "value_copper": 112,
+        "value_copper": 1,
         "contents": {
-          "copper": 112
+          "copper": 1
         },
         "tags": [
           "saque_coletivo"
@@ -594,6 +594,14 @@
         "qty": 1,
         "weight_kg": 1,
         "value_copper": 800
+      },
+      {
+        "id": "carta_resposta_walter_14",
+        "name": "Resposta de Walter: objetivos e convite para dia16 após meio-dia",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "text": "Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter."
       }
     ],
     "equipped": {
@@ -601,7 +609,7 @@
     }
   },
   "money": {
-    "copper": 10387
+    "copper": 11815
   },
   "location": "loc_guilda_ars",
   "conditions": [],
@@ -612,12 +620,12 @@
     "completed": {
       "F": 2,
       "E": 1,
-      "C": 4,
+      "C": 8,
       "D": 3,
       "B": 1,
       "A": 1
     },
-    "consecutive": 11,
+    "consecutive": 15,
     "alias": "Quincy",
     "party_name": "Quincy"
   },

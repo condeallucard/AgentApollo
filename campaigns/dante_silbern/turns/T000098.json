@@ -1,0 +1,110 @@
+{
+  "turn": "T000098",
+  "session": "S0003",
+  "base_revision": 96,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 390
+  },
+  "player_input": "Opção 1: Sentar-se ao lado dela e beijá-la com carinho. — Ação 1: Sentar-se ao lado dela e beijá-la com carinho. Vamos ver se você vai fazer como foi da outra vez.",
+  "intent": {
+    "type": "social.affection",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ação1 executada: sentar e beijar com carinho; reciprocidade por vontade de Vera, sem teste ou oráculo. Cena romântica não gráfica. Não replica a descrição explícita do encontro anterior; preserva voz calorosa, humor e iniciativa. Não atravessa outra decisão do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Corresponde ao beijo de Dante e toma iniciativa de novo beijo breve e carinho na mão, brincando com a resposta à sua pergunta e com o pão da visita passada. Diz que gosta quando ele vem vê-la e permanece próxima, sem decidir como Dante deve passar o restante da hora.",
+      "uses_knowledge": [
+        "K0486",
+        "K0584",
+        "K0587"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "afetuosa, à vontade com o reencontro",
+        "intentions": [
+          "Aproveitar a companhia de Dante pelo restante da hora, conforme a escolha dele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aceita a mão de Vera, senta ao lado dela e a beija com carinho. Ela corresponde, toca sua nuca e face, brinca que a resposta também serve à pergunta de como tem passado, oferece outro beijo breve, acomoda a cabeça no ombro dele e segura sua mão. Lembra com humor do pão da visita anterior e diz gostar quando ele vem vê-la. Ambos permanecem vestidos, em aproximação romântica não gráfica, sem ato sexual ou elipse neste turno.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Dia14às6h35, quarto reservado. Segundo turno do reencontro breve pedido em cerca de3turnos: Dante sentou ao lado de Vera e a beijou com carinho; ela correspondeu, ofereceu outro beijo breve e se acomodou junto dele segurando sua mão. Ambos permanecem vestidos, roupão dela cruzado e amarrado. Não houve ato sexual. A hora paga termina7h30; saldo11815, sem nova cobrança. Próximo turno pode resolver o restante da hora em elipse até a despedida, conforme pedido de brevidade do jogador."
+  },
+  "menu": {
+    "options": [
+      "Ficar com Vera pelo restante da hora, seguindo em elipse até a despedida.",
+      "Abraçá-la e continuar trocando beijos com carinho.",
+      "Deitar ao lado dela e passar o restante da hora conversando, em montagem breve.",
+      "— Também foi bom rever você. (ficar junto dela)",
+      "Perguntar do que ela sente falta do porto do leste."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Quarto reservado da casa de prazer em Ars · 🕰️ Dia 14 da primavera de K450, alvorada\n📅 Dia 16, depois do meio-dia: conversa com Walter na baronia.\n\nO colchão cede sob o peso de Dante. Vera se volta para ele, ainda com a mão estendida, e o sorriso se aquieta quando ele se aproxima para beijá-la.\n\nEla corresponde. Uma mão alcança a nuca dele; a outra fica sobre a mão que ele acaba de aceitar. A xícara vazia permanece esquecida na mesinha.\n\nQuando os dois se afastam, Vera solta um riso baixo.\n\n— Está bem. Essa resposta também serve.\n\nO polegar dela passa pela face de Dante, perto do canto da boca. Os olhos violeta acompanham o gesto antes de voltarem aos dele.\n\n— Eu perguntei como você estava. Mas gostei do bom-dia.\n\nEla se aproxima de novo e lhe dá outro beijo, breve desta vez. Depois acomoda a cabeça no ombro dele, segurando sua mão entre as duas. O roupão continua cruzado e amarrado; uma mecha branca fica presa entre os ombros dos dois, e ela a puxa para a frente com um movimento distraído.\n\nLá embaixo, uma cadeira arrasta no salão. A voz de Mara chega abafada pela porta, falando com alguém no balcão. Vera escuta por um instante, então volta o rosto para Dante.\n\n— Da outra vez você trouxe o pão. Hoje veio só você. — Ela aperta de leve os dedos dele. — Também está bom.\n\nO riso termina num sorriso pequeno. Vera ergue a mão dele e encosta os lábios nos nós dos dedos, depois a devolve ao espaço entre os dois.\n\n— Gosto quando vem me ver.\n\nEla deixa lugar para que Dante se acomode melhor ao lado, sem se afastar. A luz da janela começa a alcançar a borda da coberta; ainda há quase toda a hora diante deles.\n\n1. Ficar com Vera pelo restante da hora, seguindo em elipse até a despedida.\n2. Abraçá-la e continuar trocando beijos com carinho.\n3. Deitar ao lado dela e passar o restante da hora conversando, em montagem breve.\n4. — Também foi bom rever você. (ficar junto dela)\n5. Perguntar do que ela sente falta do porto do leste.\n6. Outra ação (descreva)",
+  "revision_after": 97,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 395,
+    "label": "K450 Primavera 14, 06:35"
+  },
+  "assigned": {
+    "events": [
+      "E000179"
+    ],
+    "knowledge": [
+      "K0588",
+      "K0589"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-04T00:24:14+00:00",
+  "seal": "aa9de48d69921b16ef19c28e1f6c5425a50fcd71d97cb0b17d99e51bf6947c5a"
+}

@@ -16,17 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Conferir preços e provisões antes de gastar"
+    "Manter a casa em ordem e receber os três quando voltarem"
   ],
-  "mood": "concentrada nas prioridades da casa",
+  "mood": "afetuosa, satisfeita com o tempo em família",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000081",
-    "decision": "Confere lista e dinheiro guardado e marca com Hans prioridades sem fazer compras; preserva a lista para mostrar ao filho quando voltar",
+    "turn": "T000103",
+    "decision": "Recebe a promessa de retorno dos três, aprecia o objetivo de dar melhores condições às pessoas e o traduz em necessidades familiares, sem exigir demonstração ou dinheiro. Compartilha o desjejum gratuito, acolhe o filho na despedida e retoma a rotina da taverna.",
     "uses_knowledge": [
-      "K0303"
+      "K0621",
+      "K0633"
     ]
   },
   "reflections": [
@@ -38,8 +39,19 @@
       ]
     }
   ],
-  "trajectory": "Cuida do orçamento da casa com Hans e mantém o filho acolhido, sem lhe impor compromisso de retorno ou contribuição.",
-  "wants_checked": 162010,
+  "trajectory": "Acolhe o desejo do filho de governar cuidando das pessoas e preserva o vínculo da família com os companheiros dele",
+  "wants_checked": 162013,
   "static_decisions": 0,
-  "last_appearance_turn": "T000029"
+  "last_appearance_turn": "T000103",
+  "stock_note": "Lista distingue reposição e estoque já guardado; sem compra ou transferência de moedas.",
+  "meal_offer": {
+    "for": "pc_dante",
+    "items": [
+      "água",
+      "pão",
+      "queijo"
+    ],
+    "free": true,
+    "consumed": true
+  }
 }

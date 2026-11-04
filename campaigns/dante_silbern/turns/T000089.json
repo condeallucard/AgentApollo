@@ -1,0 +1,254 @@
+{
+  "turn": "T000089",
+  "session": "S0003",
+  "base_revision": 87,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 450
+  },
+  "player_input": "Repartir com os dois os 112 cobres da bolsa do labirinto.",
+  "intent": {
+    "type": "trade.share",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Partilha igual sem resistência nem dado: 37 por pessoa, 1 cobre permanece no coletivo, conforme precedentes de restos coletivos. Reações e iniciativas de NPCs registradas; nenhum compromisso de Dante além da partilha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita os 37 cobres oferecidos pelo rei; disputa com Pernida a glória do abate, guarda o dinheiro e se levanta à espera de um objetivo digno.",
+      "uses_knowledge": [
+        "K0339",
+        "K0390"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso dos próprios feitos, pronto para acompanhar o rei"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita e conta os 37 cobres, observa o resto coletivo; lembra Gerard da própria participação e propõe visitar o curtidor para observar seu trabalho.",
+      "uses_knowledge": [
+        "K0490"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado no trabalho do curtidor"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Abre espaço no banco ao filho, oferecendo companhia sem interromper a partilha nem escolher o caminho dele.",
+      "uses_knowledge": [
+        "K0488"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "next_initiative": {
+          "day": 162014
+        }
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Com a carroça já revisada, prepara anotação de disponibilidade para fretes junto à entrada da guilda. Vetor aos Quincy: caderno e anotação disponíveis no próximo encontro; nenhum contrato obtido ainda.",
+      "uses_knowledge": [
+        "K0436"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "à procura de trabalho",
+        "next_initiative": {
+          "day": 162014
+        },
+        "availability_note": "Carroça revisada e disponível; anotação junto ao caderno, à entrada da guilda"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 37,
+      "reason": "partilha da bolsa coletiva: 37 para cada um e 1 no coletivo"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 37,
+      "reason": "partilha da bolsa coletiva"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 37,
+      "reason": "partilha da bolsa coletiva"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[2].contents.copper",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[2].value_copper",
+      "value": 1
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[2].name",
+      "value": "Bolsa de saque coletivo: 1 cobre de resto da partilha"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_albrecht_guilda",
+      "item": {
+        "belief": "Otto, o carroceiro, tem a carroça revisada e está disponível para fretes; a anotação pode ser transmitida aos Quincy quando perguntarem por transporte.",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante reparte a bolsa coletiva: 37 cobres para cada um dos três e 1 cobre permanece na bolsa. Gerard aceita a parte como súdito e se vangloria dos golpes na aranha; Pernida lembra que recuperou a bolsa e também abriu a aranha, guarda a parte e propõe ir ao curtidor observar o ofício.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Aden oferece silenciosamente companhia ao filho, pousando a mão direita no banco perto da lareira e deixando livre o lugar ao lado; mantém os olhos fechados e a manga esquerda vazia no colo.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "world",
+      "summary": "Fora do salão, Otto, o carroceiro, leva seu caderno de manutenção à entrada da guilda e prepara uma anotação de disponibilidade para fretes; não contratou serviço. O caderno e a anotação podem ser vistos pelos Quincy se o procurarem.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Após a partilha da bolsa no salão da guilda: cada um recebeu 37 cobres; 1 ficou no coletivo. Gerard espera objetivo digno; Pernida propõe visitar o curtidor para observar o ofício, ainda com o traje embrulhado e mãos sujas. Aden oferece lugar ao lado no banco junto à lareira. Resposta do barão segue pendente."
+  },
+  "menu": {
+    "options": [
+      "Ir com Pernida conversar com o curtidor Otto junto ao rio.",
+      "Aproximar-se da homem-fera do quadro e perguntar seu nome.",
+      "Consultar os contratos do dia com Gerard e Pernida.",
+      "Perguntar aos dois o que querem fazer enquanto a resposta do barão não chega.",
+      "Sentar-se ao lado de Aden e conversar com ele em pensamento."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 12 da primavera de K450, manhã\n\nO couro da bolsa deixa uma marca de pó na madeira. Pernida afasta o embrulho branco antes que as moedas se espalhem; Gerard continua sentado de lado, um joelho para fora do banco, o casaco novo aberto sobre o peito largo. Atrás deles, a correia do escudo do anão chia sob o pano engordurado. O cheiro de sebo se mistura ao de pão vindo do salão.\n\nDante separa três montes de trinta e sete cobres. A última moeda fica junto à boca da bolsa.\n\n— A parte de vocês.\n\nA voz baixa chega aos dois sem esforço. No quadro de contratos, o rapaz da lança interrompe a leitura para escutar; a homem-fera toca o papel que ele perdeu de vista, trazendo-o de volta à linha.\n\nPernida aproxima um dos montes com a ponta de um dedo, deixando um risco de pó cinza entre as moedas.\n\n— Trinta e sete. — Olha a moeda que sobra. — Essa continua de todos?\n\nA moeda volta à bolsa coletiva. Gerard recolhe a própria parte numa mão só; os cobres quase desaparecem entre os dedos grossos.\n\n— HA! Até o que fica nas teias vem parar nas nossas mãos! — Ele ergue o punho fechado à altura do peito, satisfeito, e inclina a cabeça para Dante. — Recebo, meu rei.\n\nPernida está olhando a mão dele.\n\n— Eu peguei a bolsa.\n\nGerard abre um sorriso largo sob o bigode loiro.\n\n— E eu abri a aranha! Uma bela divisão de trabalho!\n\n— Eu também abri a aranha.\n\nEle se inclina para a frente, apoiando o antebraço no joelho. A voz cresce; o anão do escudo ergue os olhos por cima da correia.\n\n— E teve o bom senso de deixar os golpes gloriosos para mim!\n\nPernida demora um instante no rosto dele, depois volta às moedas. Não discute a glória. Conta a própria parte uma vez e a guarda, cuidando para não encostar os pulsos sujos no tecido novo.\n\n⚙️ Bolsa coletiva: 112 → 1 cobre. Dante +37 → 10.424; Gerard +37 → 13.633; Pernida +37 → 13.633.\n\nPerto da lareira apagada, Aden põe a mão direita sobre o banco, deixando livre o lugar ao lado. Os olhos continuam fechados; a manga esquerda vazia repousa sobre o colo. Só Dante vê o gesto. O velho permanece ali, ao alcance de uma conversa, sem chamar.\n\nGerard guarda os cobres e se levanta. Com os ombros acima dos homens junto ao quadro, olha os contratos de escolta, esgoto e lobo que Albrecht acabou de anunciar. Passa por eles sem se deter. Ao voltar para Dante, a expectativa está inteira no rosto: que o rei aponte alguma coisa à altura dele.\n\nPernida segura o embrulho pelo nó, longe das mãos empoeiradas.\n\n— O curtidor fica junto ao rio. Quero ver aquela faca trabalhando outra vez. Vamos lá?\n\n1. Ir com Pernida conversar com o curtidor Otto junto ao rio.\n2. Aproximar-se da homem-fera do quadro e perguntar seu nome.\n3. Consultar os contratos do dia com Gerard e Pernida.\n4. Perguntar aos dois o que querem fazer enquanto a resposta do barão não chega.\n5. Sentar-se ao lado de Aden e conversar com ele em pensamento.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "F0018 ocorre numa casa abastada fora desta cena; não há vetor estabelecido que traga sua serviçal ao salão durante cinco minutos de partilha."
+  },
+  "revision_after": 88,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 455,
+    "label": "K450 Primavera 12, 07:35"
+  },
+  "assigned": {
+    "events": [
+      "E000151",
+      "E000152",
+      "E000153"
+    ],
+    "knowledge": [
+      "K0494",
+      "K0495",
+      "K0496",
+      "K0497",
+      "K0498",
+      "K0499",
+      "K0500",
+      "K0501"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T18:34:18+00:00",
+  "seal": "a3875d07b716c1243576b8ad0c9f2aaddbdbfbfc54b30445fc06ea66fcf7fc37"
+}

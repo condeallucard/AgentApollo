@@ -1,0 +1,218 @@
+{
+  "turn": "T000097",
+  "session": "S0003",
+  "base_revision": 95,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 370
+  },
+  "player_input": "Então vamos, bom para ele rever ela. Agora que seja rápido como foi anteriormente sem ficar muito turno, tipo uns 3 turnos já tá bom",
+  "intent": {
+    "type": "social.visit",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Reencontro solicitado como visita semelhante à anterior, em cerca de3turnos. Disponibilidade comum à rotina atual e vontade de Vera pelo perfil e conhecimento, sem oráculo nem teste; pagamento100 pela tarifa local conhecida. Primeiro turno termina na aproximação afetuosa não gráfica. Pedido de ritmo rápido preservado; desfecho íntimo será em elipse, sem prolongar em gestos sucessivos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Recebe Dante com alegria e um beijo breve na face, confirma que deseja outro encontro e sobe com ele. No quarto termina o chá, abre a cortina e oferece a mão e lugar ao lado para conversar. Não presume o que ele sente nem o força a gesto adicional.",
+      "uses_knowledge": [
+        "K0486",
+        "K0576"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "contente com o reencontro, afetuosa e brincalhona",
+        "intentions": [
+          "Passar a hora com Dante, conversar e aproximar-se conforme a reciprocidade dele"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Recebe o retorno de Dante, oferece o quarto livre pela tarifa conhecida e respeita o aceite de Vera. Registra100cobres pagos e a hora das6h30às7h30, sem cobrança adicional ou renovação automática.",
+      "uses_knowledge": [
+        "K0481",
+        "K0574"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupada com os horários da manhã",
+        "intentions": [
+          "Controlar a hora contratada de Dante e Vera até7h30 e administrar o salão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Acompanha a chegada e fica sentado no salão junto à escada, de olhos fechados, sem acompanhar o filho ao quarto nem intervir no reencontro.",
+      "uses_knowledge": [
+        "K0477"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno, preserva a privacidade do filho"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_quarto_casa_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "location",
+      "value": "loc_quarto_casa_ars"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -100,
+      "reason": "Uma hora de quarto com Vera, preço local de100 estabelecido nos turnos84–86, repetição do encontro solicitada pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "current_booking",
+      "value": {
+        "client": "pc_dante",
+        "companion": "npc_vera_casa",
+        "day": 162013,
+        "start_minute": 390,
+        "end_minute": 450,
+        "copper": 100,
+        "paid": true,
+        "status": "active"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mara_casa.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_vera_casa",
+        "bond": 0,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Manter claros os horários e pagamentos dos atendimentos que Vera aceita livremente"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante visita a casa para rever Vera na manhã14. Ela o reconhece, levanta do desjejum, toca seu braço, beija sua face e diz que também gostou da última visita. Dante diz que veio revê-la. Mara informa quarto livre por100cobres/hora; Vera aceita por vontade própria, Dante paga100 e ambos sobem. Hora contratada das6h30às7h30.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No quarto reservado, Vera termina o chá, abre um pouco a cortina, senta na beira da cama e estende a mão para Dante, perguntando como tem passado. Ambos permanecem vestidos; aproximação afetuosa não gráfica, sem ato sexual narrado nem elipse neste primeiro turno.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_vera_casa"
+    ],
+    "location": "loc_quarto_casa_ars",
+    "situation": "Dia14às6h30, quarto reservado. Primeiro de cerca de3turnos pedidos para o reencontro: Vera recebeu Dante com afeto, aceitou a hora e ambos subiram.100cobres pagos a Mara, saldo11815; término contratado7h30. Vera permanece de roupão cruzado e amarrado, sentada à beira da cama depois de terminar o chá, mão estendida e pergunta sobre como Dante tem passado. Ambos vestidos, sem ato sexual. Aden fica no salão; Gerard/Pernida na guilda. Encontro com Walter no dia16 após meio-dia permanece marcado."
+  },
+  "menu": {
+    "options": [
+      "Sentar-se ao lado dela e beijá-la com carinho.",
+      "Abraçá-la e ficar um pouco assim, sem pressa.",
+      "Contar brevemente sobre os serviços que fez sozinho.",
+      "Perguntar como foram os últimos dias dela.",
+      "Aceitar a mão de Vera e deixar que ela conduza a aproximação."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Quarto reservado da casa de prazer em Ars · 🕰️ Dia 14 da primavera de K450, alvorada\n📅 Dia 16, depois do meio-dia: conversa com Walter na baronia.\n\nVera está com uma xícara entre as mãos quando a porta do salão abre. O cabelo branco cai sobre o roupão de algodão, cruzado e amarrado; ela ergue os olhos violeta e reconhece o casaco antes de terminar o gole.\n\nA xícara encontra o pires com um pequeno toque.\n\n— Eu falei que você voltava.\n\nO sorriso cresce enquanto ela se levanta. Chega perto de Dante, pousa uma mão no braço dele e ergue o rosto para um beijo breve na face.\n\n— Bom dia, rapaz de branco.\n\n— Bom dia, Vera. Vim rever você.\n\n— Então veio ao lugar certo. — Ela ri baixo e aperta de leve o braço sob a mão. — Eu também gostei da última visita.\n\nMara deixa a chave sobre o balcão, ao lado do registro aberto.\n\n— O mesmo quarto está livre. Cem cobres pela hora.\n\nVera olha para Dante antes de responder por si:\n\n— Eu quero.\n\nO acerto é breve. Mara conta o pagamento, registra o início da hora e entrega a chave.\n\n⚙️ Uma hora de quarto com companhia, preço já estabelecido: −100 cobres · saldo **11.815 cobres**.\n\nAden se acomoda junto à escada, de olhos fechados, a mão direita sobre o joelho e a manga esquerda vazia. Fica no salão quando os dois sobem.\n\nVera leva a xícara numa mão e a chave na outra. No quarto, põe as duas sobre a mesinha e abre um pouco a cortina para aproveitar a luz da manhã. A cama está coberta; a cadeira e a bacia continuam nos mesmos lugares.\n\n— Desta vez eu termino o chá antes — diz, olhando a xícara com uma seriedade que dura pouco. — Senão esfria e depois a culpa é sua.\n\nEla toma o último gole e se senta na beira da cama. Ainda sorrindo, estende a mão para Dante, deixando lugar ao lado.\n\n— Vem. Como você tem passado?\n\n1. Sentar-se ao lado dela e beijá-la com carinho.\n2. Abraçá-la e ficar um pouco assim, sem pressa.\n3. Contar brevemente sobre os serviços que fez sozinho.\n4. Perguntar como foram os últimos dias dela.\n5. Aceitar a mão de Vera e deixar que ela conduza a aproximação.\n6. Outra ação (descreva)",
+  "revision_after": 96,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 390,
+    "label": "K450 Primavera 14, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000177",
+      "E000178"
+    ],
+    "knowledge": [
+      "K0582",
+      "K0583",
+      "K0584",
+      "K0585",
+      "K0586",
+      "K0587"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T22:54:35+00:00",
+  "seal": "e944d704e3cdf53ae046992c4888aec0aded5bb75019bbe06ee539c21bd75ab7"
+}

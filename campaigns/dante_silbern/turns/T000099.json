@@ -1,0 +1,168 @@
+{
+  "turn": "T000099",
+  "session": "S0003",
+  "base_revision": 97,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 395
+  },
+  "player_input": "Pode pular a cena com Vera. Encerrar o restante da hora em elipse.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pulo explicitamente pedido pelo jogador encerra em elipse o restante da hora, sem contradizer o interesse de Vera nem criar fatos íntimos novos. Descida e despedida até7h30; nenhuma compra extra, nenhum deslocamento posterior escolhido pelo GM. Observação OOC sobre tom da nobreza será guardada como orientação de condução sem reescrever cânone nem presumir ato específico de um NPC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Conclui a hora e desce com Dante; devolve chave e xícara e se despede com afeto preservado, dizendo que gostou do retorno e que ele pode procurá-la se voltar, conforme a disponibilidade dela. Retoma a própria manhã sem assumir compromisso novo.",
+      "uses_knowledge": [
+        "K0584",
+        "K0587"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "contente com o reencontro",
+        "intentions": [
+          "Seguir a própria manhã na casa; receber Dante se voltar e ela estiver disponível"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Recebe a chave de Vera, confere o registro e encerra a hora já paga às7h30, sem renovação automática nem cobrança extra. Retoma os horários correntes do salão.",
+      "uses_knowledge": [
+        "K0574"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupada com o atendimento da manhã",
+        "intentions": [
+          "Administrar o salão e os horários que forem combinados"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_prazer_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "location",
+      "value": "loc_casa_prazer_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "current_booking.status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mara_casa.json",
+      "path": "current_booking.completed_minute",
+      "value": 450
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Por pedido do jogador, o restante da hora de Dante e Vera termina em elipse, sem descrição de atos nem estabelecimento de consequências íntimas novas. Às7h30 descem ao salão; Vera devolve chave e xícara, se despede com afeto e beijo breve na face e diz para procurá-la quando voltar, conforme disponibilidade. Mara encerra a hora já paga sem cobrar novamente. Aden se levanta junto à escada, apenas visível a Dante.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 55
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_vera_casa",
+      "npc_mara_casa",
+      "npc_aden"
+    ],
+    "location": "loc_casa_prazer_ars",
+    "situation": "Dia14às7h30, salão da casa. A pedido do jogador, restante da hora com Vera foi encerrado em elipse, sem especificar atos ou criar consequências íntimas não estabelecidas. Vera e Dante desceram; ela devolveu chave e xícara, despediu-se com afeto e disse para procurá-la se voltar e ela estiver livre. Mara encerrou a hora paga sem nova cobrança. Saldo11815. Aden levanta junto da escada, visível só a Dante. Próxima saída ainda não decidida. Encontro com Walter confirmado para dia16 após meio-dia."
+  },
+  "menu": {
+    "options": [
+      "Voltar à guilda e continuar fazendo missões solo até a manhã do dia16, parando por algo relevante.",
+      "Voltar àguilda para passar o dia com Gerard e Pernida.",
+      "Visitar Hans e Marta antes do encontro com Walter.",
+      "Ir conhecer o caminho para a baronia de Walter.",
+      "Passear por Ars sem assumir compromisso imediato."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Salão da casa de prazer em Ars · 🕰️ Dia 14 da primavera de K450, manhã\n📅 Dia 16, depois do meio-dia: conversa com Walter na baronia.\n\nO restante da hora com Vera fica em elipse.\n\nQuando os dois descem, a luz já alcança as mesas mais próximas da porta. Vera leva a xícara vazia e a chave; o roupão está cruzado e amarrado, e ela prende uma mecha branca atrás da orelha antes de entregar as duas coisas a Mara.\n\n— Certinho — diz Mara, conferindo o registro. A chave volta ao gancho.\n\nVera se demora junto de Dante, com a mão pousada no braço dele.\n\n— Gostei que veio me ver de novo.\n\nEla se ergue para um beijo breve na face e depois recua o suficiente para olhar para ele.\n\n— Quando voltar, me procura. Se eu estiver livre, a gente conversa.\n\nMara recolhe a xícara e volta ao trabalho. Não anuncia outra hora nem abre uma cobrança nova.\n\n⚙️ Hora encerrada às7h30 · sem cobrança adicional · saldo **11.815 cobres**.\n\nJunto à escada, Aden se levanta do banco. Os olhos continuam fechados; a mão direita alisa o manto, enquanto a manga esquerda cai vazia ao lado do corpo. Só Dante acompanha sua presença.\n\nVera solta o braço dele e permanece perto do balcão, ainda sorrindo. Pela porta aberta chega o ruído de Ars começando o dia: rodas na pedra e vozes chamando mercadoria. A manhã está disponível outra vez.\n\n1. Voltar à guilda e continuar fazendo missões solo até a manhã do dia16, parando por algo relevante.\n2. Voltar à guilda para passar o dia com Gerard e Pernida.\n3. Visitar Hans e Marta antes do encontro com Walter.\n4. Ir conhecer o caminho para a baronia de Walter.\n5. Passear por Ars sem assumir compromisso imediato.\n6. Outra ação (descreva)",
+  "skip_requested": "Pode pular.",
+  "revision_after": 98,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 450,
+    "label": "K450 Primavera 14, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000180"
+    ],
+    "knowledge": [
+      "K0590",
+      "K0591",
+      "K0592",
+      "K0593"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-04T00:39:52+00:00",
+  "seal": "20441ea8550b79e04b58ff487106221dfe092ce235d2abdd3b288f53bced7276"
+}

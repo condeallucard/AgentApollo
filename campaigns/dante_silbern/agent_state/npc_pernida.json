@@ -22,18 +22,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar a carapaça da aranha ao curtidor Otto se Dante quiser",
-    "Observar possíveis candidatos adultos voluntários para informar Dante"
+    "Acompanhar Dante à conversa com Walter no dia16 após meio-dia",
+    "Conhecer os lugares e ofícios que encontrar pelo caminho"
   ],
-  "mood": "contente com o traje e curiosa sobre o ofício do curtidor",
+  "mood": "atento ao que Dante decidir para o restante da manhã",
   "next_initiative": {
-    "day": 162014
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Volta, pega o traje e o guarda até lavar as mãos; relata que não há armeiro de quitina em Ars e que o curtidor Otto quer ver a carapaça da aranha",
+    "turn": "T000103",
+    "decision": "Ergue os olhos ao retorno de Dante e permanece disponível para acompanhá-lo ou ouvir sua decisão, sem conhecer ainda a conversa com os pais.",
     "uses_knowledge": [
-      "K0391"
+      "K0581"
     ]
   },
   "reflections": [
@@ -52,8 +52,9 @@
       ]
     }
   ],
-  "trajectory": "Conhece o mundo pelos trabalhos e passa a observar quem pode querer se juntar aos Quincy",
-  "wants_checked": 162011,
+  "trajectory": "Depois de observar conservação de material, acompanha a oportunidade de conhecer outros lugares se o rei decidir ir",
+  "wants_checked": 162013,
   "static_decisions": 0,
-  "last_appearance_turn": "T000087"
+  "last_appearance_turn": "T000103",
+  "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

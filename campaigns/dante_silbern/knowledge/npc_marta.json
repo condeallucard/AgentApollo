@@ -409,6 +409,229 @@
         "day": 162010,
         "turn": "T000081"
       }
+    },
+    {
+      "belief": "Hans envia pedido de cotação dos mantimentos prioritários ao fornecedor habitual e guarda cópia junto da lista de inverno na taverna. Não faz compras, não transfere moedas e não sabe dos serviços solo recentes do filho. A cópia poderá ser vista por Dante quando visitar a família.",
+      "about": [
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000171",
+      "confidence": "high",
+      "id": "K0566",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000094"
+      }
+    },
+    {
+      "belief": "Marta separa a lista de reposição do estoque já guardado e a junta à cópia do pedido de cotação de Hans. Os dois têm o papel na taverna, disponível para Dante se visitar a casa; nenhum preço novo, compra ou transferência de moedas.",
+      "about": [
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000174",
+      "confidence": "high",
+      "id": "K0573",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Hans e Marta recebem a visita de Dante de traje branco; ele cumprimenta e diz que veio vê-los. Marta abraça o filho e oferece água, pão e queijo gratuitamente, sem consumo decidido. Hans o cumprimenta com a mão no ombro e comenta a roupa. Explicam a lista de reposição, pedido de cotação ainda sem resposta e os300cobres já separados para a casa, sem compra ou contribuição nova. Perguntam como ele está e por Gerard e Pernida, sem conhecer seus feitos ou compromissos recentes.",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000182",
+      "confidence": "high",
+      "id": "K0599",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Dante pergunta pelo movimento da taverna e escuta Hans e Marta. Pelo oráculo, não houve fluxo acima do habitual; Hans descreve o movimento comum da estrada, refeições, cerveja e eventual pouso, sem informar renda numérica nova. Marta explica a conferência do estoque antes de pedir compras. Os300continuam guardados e aguardam a cotação, sem novo gasto.",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000183",
+      "confidence": "high",
+      "id": "K0603",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Dante conta aos pais que foi promovido ao rank A e que está mais forte do que antes. Hans e Marta recebem a promoção como grande conquista: Hans interrompe o trabalho, repete a notícia com orgulho e abraça o filho; Marta expressa orgulho, toca sua face e recorda com Hans uma lembrança cotidiana da infância. Os dois se aproximam para ouvi-lo, e Hans pergunta qual feito levou à promoção. Não sabem ainda o detalhe do abate nem receberam escala numérica dos poderes.",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000184",
+      "confidence": "high",
+      "id": "K0607",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Dante contou que foi promovido ao rank A e está mais forte do que antes; ainda não explicou o feito da promoção nem demonstrou ou descreveu a escala exata dos poderes.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0609",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "Dante conta a Hans e Marta que Walter convidou os três Quincy à residência da baronia no dia16 após meio-dia para conversar sobre proteção e reconhecimento de estradas, sem serviço aceito antecipadamente. Declara que quer um dia ter um feudo ou coroa própria. Os pais reconhecem a grandeza da ambição sem ridicularizar: Hans compara com o antigo desejo de lhe passar a taverna e ambos dizem querer conhecer suas terras se vier a tê-las. Nenhum título, terra ou compromisso de visita futuro é concedido neste relato.",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000185",
+      "confidence": "high",
+      "id": "K0613",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000102"
+      }
+    },
+    {
+      "belief": "Dante relata fielmente o abate da aranhaA: Pernida controlou movimentos com nervos e impediu mordidas; Gerard matou em três golpes, preservando cabeça, presas e carapaça; Dante acompanhou sem atacar. Guilda conferiu prova e relato e promoveu os três aA. Pais aprendem também o nome Quincy e reconhecem a coordenação do grupo; Hans quer ouvi-los e recebê-los novamente, sem data marcada ou compromisso assumido por Dante.",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000186",
+      "confidence": "high",
+      "id": "K0617",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000102"
+      }
+    },
+    {
+      "belief": "Dante contou o convite de Walter para os três no dia16após meio-dia, ainda sem serviço aceito, e sua meta de um dia ter um feudo ou coroa própria. Relatou a aranhaA: Pernida controlou com nervos, Gerard matou em3golpes preservando a prova, Dante não precisou atacar; os três Quincy foram promovidos aA após entrega e conferência.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0621",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000102"
+      }
+    },
+    {
+      "belief": "Dante diz aos pais que na próxima visita trará Gerard e Pernida, aprecia conhecer pessoas interessantes nas aventuras e declara que, se conquistar um feudo, fará de tudo para proteger seu povo e melhorar suas condições. Hans e Marta acolhem a intenção e o retorno dos companheiros sem marcar data. Hans relaciona proteção à segurança da estrada, Marta às necessidades da casa. Permanecem juntos durante o desjejum oferecido pela família, gratuito, depois se despedem com afeto.",
+      "about": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K0625",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000103"
+      }
+    },
+    {
+      "belief": "Dante pretende trazer Gerard e Pernida na próxima visita, sem data marcada. Se conquistar um feudo, deseja proteger seu povo e melhorar suas condições de vida; aprecia conhecer pessoas nas aventuras.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0633",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000103"
+      }
     }
   ]
 }

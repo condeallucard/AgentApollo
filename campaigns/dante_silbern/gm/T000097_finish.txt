@@ -1,0 +1,2 @@
+op append relationships/npc_mara_casa edges '{"to":"npc_vera_casa","bond":0,"attitude":"friendly","romance":false,"wants":"Manter claros os horários e pagamentos dos atendimentos que Vera aceita livremente"}'
+set narrative --from campaigns/dante_silbern/gm/T000097_narrative.md

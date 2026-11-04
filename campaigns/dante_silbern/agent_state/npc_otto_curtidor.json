@@ -1,0 +1,22 @@
+{
+  "npc": "npc_otto_curtidor",
+  "goals": [],
+  "intentions": [
+    "Terminar a limpeza das placas na bancada e orientar Pernida sobre o ofício"
+  ],
+  "mood": "satisfeito com a atenção ao ofício",
+  "trajectory": "Limpa e conserva material de monstro para vender a compradores de fora",
+  "wants_checked": 162011,
+  "last_decision": {
+    "turn": "T000091",
+    "decision": "Avança a demonstração para secagem: coloca placas separadas no suporte, explica o risco de guardar úmido e recebe agradecimento. Permite novas visitas para observação, exigindo mãos limpas ao tocar o material; retorna ao próprio trabalho.",
+    "uses_knowledge": [
+      "K0517"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000091",
+  "next_initiative": {
+    "day": 162014
+  }
+}

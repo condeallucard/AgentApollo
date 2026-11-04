@@ -1,0 +1,12 @@
+{
+  "from": "npc_frida",
+  "edges": [
+    {
+      "to": "npc_gerard",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que avalie seu trabalho sem lhe atribuir graduação que não tem"
+    }
+  ]
+}

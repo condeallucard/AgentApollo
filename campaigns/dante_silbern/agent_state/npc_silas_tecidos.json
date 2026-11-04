@@ -9,17 +9,19 @@
     }
   ],
   "intentions": [
-    "Conversar com os Quincys pela filial antes de propor condições"
+    "Obter da guilda alternativas de escolta confiável sem fechar contrato antes de comparar condições"
   ],
-  "mood": "interessado",
-  "wants_checked": 162009,
+  "mood": "prático, ampliando a busca",
+  "wants_checked": 162013,
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000060",
-    "decision": "Procura os Quincys pelo nome para sondar uma possível escolta, sem apresentar ainda proposta fechada",
-    "uses_knowledge": []
+    "turn": "T000094",
+    "decision": "Sem resposta dos Quincy até agora, decide ampliar a busca: deixa na filial uma solicitação escrita de nomes de outros aventureiros confiáveis disponíveis para escolta. Continua disposto a ouvir os Quincy, mas não deixa a remessa depender exclusivamente deles. Não contrata ninguém ainda.",
+    "uses_knowledge": [
+      "K0380"
+    ]
   },
   "static_decisions": 0,
   "reflections": [
@@ -30,5 +32,7 @@
         "K0380"
       ]
     }
-  ]
+  ],
+  "trajectory": "Deixa de depender só do contato com os Quincy e consulta alternativas de escolta pela filial",
+  "request_note": "Solicitação de alternativas de escolta deixada na filial, sem contrato ou orçamento fechado."
 }

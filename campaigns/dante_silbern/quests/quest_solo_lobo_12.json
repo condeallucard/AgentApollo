@@ -1,0 +1,34 @@
+{
+  "id": "quest_solo_lobo_12",
+  "title": "Abate do lobo da estrada norte",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Contrato C anunciado no quadro do dia12: abater o lobo D que ronda o trecho indicado no mapa da estrada norte e ataca animais de carga. Prova: cabeça e relato do local. Pagamento 263 cobres, rolagem do T000092 na faixa C 100–500. Entregar até fim do dia13.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Contrato C anunciado no quadro do dia12: abater o lobo D que ronda o trecho indicado no mapa da estrada norte e ataca animais de carga. ",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Entregar prova e relato à guilda",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 263,
+    "paid": true,
+    "other": []
+  },
+  "deadline_day": 162012,
+  "on_ignore": "Disponível a outros aventureiros",
+  "on_fail": "Sem prova e conclusão não há pagamento",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "escala: espada Imperial contra ameaça máxima Avançada, diferença 2+; sem dado"
+}

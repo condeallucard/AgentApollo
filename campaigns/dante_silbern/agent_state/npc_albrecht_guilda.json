@@ -3,17 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Guardar a resposta do Barão Walter para os Quincys quando chegar"
+    "Encaminhar a confirmação dos Quincy ao barão e guardar novas mensagens"
   ],
-  "mood": "atento aos Quincys",
+  "mood": "satisfeito com a conversa marcada",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Entrega os trajes e o recado a Gerard e Pernida; informa que a resposta do barão não chegou e lista o quadro do dia",
+    "turn": "T000096",
+    "decision": "Redige e encaminha aceitação dos três ao encontro proposto para dia16 após meio-dia, limitando a confirmação à conversa. Distingue a escolha voluntária de Walter de obrigação universal dos nobres. Mantém serviços por negociar.",
     "uses_knowledge": [
-      "K0399"
+      "K0560"
     ]
   },
   "reflections": [
@@ -32,9 +32,9 @@
       ]
     }
   ],
-  "wants_checked": 162011,
+  "wants_checked": 162013,
   "static_decisions": 0,
-  "last_appearance_turn": "T000087",
+  "last_appearance_turn": "T000096",
   "offers": [
     {
       "id": "compra_lote_aranha",
@@ -63,5 +63,6 @@
         "npc_pernida"
       ]
     }
-  ]
+  ],
+  "trajectory": "Mantém Dante trabalhando com cartões locais e acompanha seus pagamentos solo enquanto guarda a correspondência"
 }

@@ -1,0 +1,12 @@
+{
+  "from": "npc_otto_curtidor",
+  "edges": [
+    {
+      "to": "npc_pernida",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que observe sem desperdiçar o material"
+    }
+  ]
+}

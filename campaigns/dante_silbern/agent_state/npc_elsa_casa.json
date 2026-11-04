@@ -3,17 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Seguir a manhã no salão"
+    "Conversar no salão e escolher os próprios atendimentos"
   ],
-  "mood": "bem-humorada",
+  "mood": "bem-humorada na própria rotina",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000086",
-    "decision": "Brinda com a xícara, brinca que Dante sabe pedir e fica no salão terminando o chá de Vera, sem ciúme",
+    "turn": "T000095",
+    "decision": "Na manhã corrente da casa, escolhe ficar um pouco no salão tomando chá e conversando com Vera enquanto Mara organiza horários. Não reserva atendimento a Dante nem afirma conhecer sua rotina atual.",
     "uses_knowledge": [
-      "K0467"
+      "K0482"
     ]
   },
   "reflections": [
@@ -34,6 +34,6 @@
   ],
   "static_decisions": 0,
   "last_appearance_turn": "T000087",
-  "wants_checked": 162010,
+  "wants_checked": 162013,
   "trajectory": "Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."
 }

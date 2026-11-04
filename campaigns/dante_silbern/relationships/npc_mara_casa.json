@@ -23,6 +23,13 @@
           "reason": "Revisão da sessão: cliente que paga a placa e respeita a casa; boa vontade, ainda sem laço próprio."
         }
       ]
+    },
+    {
+      "to": "npc_vera_casa",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Manter claros os horários e pagamentos dos atendimentos que Vera aceita livremente"
     }
   ]
 }

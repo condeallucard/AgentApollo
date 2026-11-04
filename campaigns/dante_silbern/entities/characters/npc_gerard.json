@@ -149,15 +149,10 @@
     "equipped": {}
   },
   "money": {
-    "copper": 13596
+    "copper": 13633
   },
   "location": "loc_guilda_ars",
-  "conditions": [
-    {
-      "id": "dormindo",
-      "source": "pouso na guilda noite9"
-    }
-  ],
+  "conditions": [],
   "injuries": [],
   "titles": [],
   "guild": {

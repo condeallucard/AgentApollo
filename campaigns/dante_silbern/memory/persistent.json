@@ -82,6 +82,46 @@
           "note": "Esclarecimento do jogador em T000064: Gerard e Pernida são súditos de Dante, o Rei Quincy; dividir os ganhos foi sua bondade, não dívida ou obrigação inerente à condição deles. Preserva-se o histórico da promessa feita."
         }
       ]
+    },
+    {
+      "id": "M0005",
+      "kind": "promise",
+      "text": "Dante disse a Hans e Marta que na próxima visita levará Gerard e Pernida; nenhuma data foi marcada.",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "events": [
+        "E000188",
+        "E000189",
+        "E000190"
+      ],
+      "created_turn": "T000103",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0006",
+      "kind": "goal",
+      "text": "Se conquistar um feudo ou vier a governar, Dante quer fazer de tudo para proteger seu povo e melhorar suas condições de vida; declarou esse propósito a Hans e Marta.",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "events": [
+        "E000188",
+        "E000189",
+        "E000190"
+      ],
+      "created_turn": "T000103",
+      "resolved_turn": null
     }
   ]
 }

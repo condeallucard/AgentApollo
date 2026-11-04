@@ -18,24 +18,25 @@
     "goal": "G1",
     "steps": [
       {
-        "text": "Conferir preços dos mantimentos da lista antes de comprar",
+        "text": "Aguardar resposta ao pedido de cotação dos mantimentos prioritários",
         "status": "pending"
       }
     ],
     "current_step": 0
   },
   "intentions": [
-    "Consultar preços dos itens prioritários antes de comprar"
+    "Aguardar cotação e receber Dante com os companheiros numa próxima visita sem data marcada"
   ],
-  "mood": "ocupado com as prioridades do inverno",
+  "mood": "contente com a visita e esperançoso pelo propósito do filho",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000081",
-    "decision": "Separa na lista os preços a conferir e combina prioridades com Marta antes de comprar, deixando a lista anotada para mostrar a Dante no retorno",
+    "turn": "T000103",
+    "decision": "Acolhe a próxima visita com os companheiros, relaciona o propósito de proteção à segurança da estrada que sustenta sua casa e aproveita a companhia do filho sem pedir recursos ou impor plano. Retoma brevemente o atendimento entre as falas e se despede com afeto.",
     "uses_knowledge": [
-      "K0302"
+      "K0620",
+      "K0632"
     ]
   },
   "reflections": [
@@ -47,8 +48,9 @@
       ]
     }
   ],
-  "trajectory": "Mantém o planejamento de inverno com Marta; a lista agora distingue prioridades sem presumir novas contribuições do filho.",
-  "wants_checked": 162010,
+  "trajectory": "Conhece o compromisso declarado do filho com um futuro povo e o associa à segurança cotidiana que deseja para sua própria casa",
+  "wants_checked": 162013,
   "static_decisions": 0,
-  "last_appearance_turn": "T000029"
+  "last_appearance_turn": "T000103",
+  "quotation_request": "Pedido de cotação enviado; cópia junto da lista de inverno. Sem compra nem preços recebidos."
 }

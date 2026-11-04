@@ -1585,6 +1585,257 @@
         "day": 162011,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Dante reparte a bolsa coletiva: 37 cobres para cada um dos três e 1 cobre permanece na bolsa. Gerard aceita a parte como súdito e se vangloria dos golpes na aranha; Pernida lembra que recuperou a bolsa e também abriu a aranha, guarda a parte e propõe ir ao curtidor observar o ofício.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000151",
+      "confidence": "high",
+      "id": "K0496",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Dante pergunta o nome e maior disciplina da homem-fera do quadro: ela se apresenta como Frida, combatente de lâminas Intermediária, sem graduação de escola, treinada em escoltas. Gerard confirma que é a lutadora que viu e comenta que tem a crescer; ela concorda e diz continuar treinando.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000154",
+      "confidence": "high",
+      "id": "K0506",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Dante decide ir com Pernida ao curtidor; Pernida responde Sim, meu rei e guia o grupo. Gerard cede passagem ao rei e acompanha. Saem da guilda e chegam à oficina junto ao rio sem transportar a carcaça, já vendida à guilda.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000155",
+      "confidence": "high",
+      "id": "K0510",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Na oficina, Pernida apresenta Dante como seu rei. Otto, o curtidor, recebe o grupo com respeito; demonstra raspagem da parte interna da placa, explica que limpa, seca, guarda e vende, mas não faz armadura. Pernida guarda o traje em ponto seco, lava as mãos e toca a borda com permissão, longe do fio. Gerard espera junto à entrada, e Otto oferece mostrar o material a Dante.",
+      "about": [
+        "npc_otto_curtidor",
+        "npc_pernida",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000156",
+      "confidence": "high",
+      "id": "K0511",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Dante permanece um pouco com Pernida na oficina. Otto mostra a disposição separada das placas para secar, explica o risco de umidade e continua a raspagem. Pernida observa, pergunta, agradece, lava e seca as mãos e recolhe o traje. Nenhuma compra, venda ou graduação de ofício ocorre.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0519",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "Frida pratica passo e giro junto à entrada da guilda, sem sacar a faca. Quando Dante e os companheiros retornam, faz cumprimento breve e retoma o treino; Gerard observa uma repetição e segue o rei para dentro.",
+      "about": [
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0525",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "Dante volta à guilda com Gerard e Pernida e aguarda até o meio-dia. Albrecht confere a correspondência e informa que não chegou resposta do Barão Walter; confirma somente que despachou a carta, sem notícia do restante do trajeto. Nenhum contrato ou gasto novo. Aden permanece presente só para Dante, junto à parede, olhos fechados e manga esquerda vazia.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0532",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "Dante comunica que fará sozinho os serviços disponíveis para ganhar dinheiro. Gerard e Pernida aceitam a decisão do rei; não acompanham nem cobram parte. Albrecht entrega os cartões completos e registra o aceite solo.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0538",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Gerard observa treino no pátio enquanto Pernida volta a observar a secagem com o curtidor; retornam à guilda no intervalo, sem participar das missões ou receber pagamentos de Dante.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000163",
+      "confidence": "high",
+      "id": "K0546",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "\"Na manhã14 chega à guilda a resposta de Walter, encerrando o skip autorizado antes de48h. Albrecht transmite o texto completo aos Quincy e deixa a carta com Dante: Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter. Nenhuma aceitação, viagem ou serviço contratado.\"",
+      "about": [
+        "npc_albrecht_guilda",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0557",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "Dante aceita a conversa de Walter para os três na residência da baronia, dia16 após meio-dia, e pede confirmação a Albrecht. Explica a Gerard e Pernida que aceitou porque nada foi pedido e os possíveis contratos terão registro pela guilda por proposta voluntária de Walter, não obrigação dos nobres; considera a proposta limpa e quer ver o que oferece. Gerard confirma que estará ao lado do rei; Pernida pergunta se Walter quer conhecer quem pode proteger a estrada. Albrecht redige a aceitação apenas da conversa e põe na correspondência de saída.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000176",
+      "confidence": "high",
+      "id": "K0580",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000096"
+      }
+    },
+    {
+      "belief": "Dante entra no salão da guilda e é recebido por Gerard com inclinação de cabeça e Meu rei; Pernida ergue os olhos e os dois ficam disponíveis. Não recebem ainda conhecimento da conversa política e da promessa feita aos pais.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000190",
+      "confidence": "high",
+      "id": "K0630",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000103"
+      }
     }
   ]
 }

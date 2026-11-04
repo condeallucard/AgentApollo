@@ -3,17 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Receber Dante de novo quando ele voltar à casa"
+    "Seguir a própria manhã na casa; receber Dante se voltar e ela estiver disponível"
   ],
-  "mood": "contente e afeiçoada a Dante",
+  "mood": "contente com o reencontro",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Encerra a hora contente, desce com Dante, devolve o prato a Mara e anuncia ao salão que ele volta",
+    "turn": "T000099",
+    "decision": "Conclui a hora e desce com Dante; devolve chave e xícara e se despede com afeto preservado, dizendo que gostou do retorno e que ele pode procurá-la se voltar, conforme a disponibilidade dela. Retoma a própria manhã sem assumir compromisso novo.",
     "uses_knowledge": [
-      "K0468"
+      "K0584",
+      "K0587"
     ]
   },
   "reflections": [
@@ -26,6 +27,6 @@
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000087",
-  "wants_checked": 162011
+  "last_appearance_turn": "T000099",
+  "wants_checked": 162013
 }

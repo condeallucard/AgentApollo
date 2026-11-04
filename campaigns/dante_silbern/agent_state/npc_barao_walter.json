@@ -15,17 +15,20 @@
     }
   ],
   "intentions": [
-    "Convidar os Quincys a uma conversa sobre a região e serviços possíveis"
+    "Aguardar a aceitação ou contraproposta dos Quincy ao encontro proposto para dia16"
   ],
-  "mood": "interessado",
-  "wants_checked": 162009,
+  "mood": "interessado em negociar serviços com os Quincy",
+  "wants_checked": 162012,
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000062",
-    "decision": "Após receber a notícia do feito regional, convida os Quincys a conversar pela guilda para conhecer possíveis serviços, sem oferecimento de título ou condições",
-    "uses_knowledge": []
+    "turn": "T000092",
+    "decision": "Após receber a carta no início do dia13, esclarece por escrito que deseja tratar de proteção e reconhecimento das estradas de suas terras, por contratos separados acertados com a guilda. Convida os três para a residência na baronia no dia16 após meio-dia, admite outra data e não exige juramento nem vínculo. Manda a resposta por portador montado, com entrega na guilda no dia14às6.",
+    "uses_knowledge": [
+      "K0392",
+      "K0551"
+    ]
   },
   "static_decisions": 0,
   "reflections": [

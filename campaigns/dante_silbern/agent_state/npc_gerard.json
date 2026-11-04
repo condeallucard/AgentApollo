@@ -22,18 +22,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Continuar missões com Dante",
-    "Observar combatentes adultos voluntários Avançados para recomendar a Dante"
+    "Acompanhar Dante à conversa com Walter no dia16 após meio-dia",
+    "Observar combatentes adultos voluntários para recomendar ao rei"
   ],
-  "mood": "animado com o traje e impaciente por uma luta que valha",
+  "mood": "atento ao retorno do rei e pronto para agir",
   "next_initiative": {
-    "day": 162014
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Volta, veste o traje branco na hora e relata que não viu ninguém Avançado; aponta a homem-fera do quadro como a única promissora, ainda abaixo da régua",
+    "turn": "T000103",
+    "decision": "Recebe o retorno de Dante com respeito ao Rei Quincy, endireita os ombros e o saúda como Meu rei; aguarda sua próxima decisão sem inferir onde esteve ou o que falou na visita.",
     "uses_knowledge": [
-      "K0390"
+      "K0580"
     ]
   },
   "reflections": [
@@ -52,8 +52,8 @@
       ]
     }
   ],
-  "trajectory": "Usa a vida de aventureiro para lutar, ganhar e procurar gente que mereça apresentar ao rei",
-  "wants_checked": 162011,
+  "trajectory": "Interrompe a observação dos combatentes para estar ao lado do rei quando a correspondência chega",
+  "wants_checked": 162013,
   "static_decisions": 0,
-  "last_appearance_turn": "T000087"
+  "last_appearance_turn": "T000103"
 }

@@ -1,0 +1,614 @@
+{
+  "turn": "T000090",
+  "session": "S0003",
+  "base_revision": 88,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 455
+  },
+  "player_input": "Perguntar o nome do homem fera e perguntar a disciplina maior dele. Ir com Pernida como ele quer.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A maior arte da homem-fera das duas facas é o Estilo do Deus do Norte, em nível Intermediário?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Gerard observou uso eficaz de duas facas contra dois oponentes, abaixo de Avançado; armas e improviso combinam com a escola do Norte, mas a escola ainda não está estabelecida.",
+      "roll": 77,
+      "answer": "NÃO",
+      "log_id": "D000043"
+    }
+  ],
+  "resolution": "Turno composto: apresentação de Frida, conversa sobre maior arte e visita autorizada ao curtidor com observação do ofício. Sem resistência nem teste de capacidade. Oráculo exclui hipótese de escola do Norte; formação sem escola respeita o nível abaixo de Avançado estabelecido. Novos nomes e perfis são criação de campanha no padrão cult_nomes, não novo cânone.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Responde nome e maior arte com honestidade, sem alegar graduação de escola; reconhece que ainda tem o que aprender quando Gerard comenta. Permanece na guilda escolhendo serviço.",
+      "uses_knowledge": [
+        "K0516"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "composta diante de Dante, orgulhosa do treino e consciente dos limites"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Confirma ao rei que Frida é a combatente do pátio e está abaixo de Avançado; cede passagem a Dante, acompanha seu deslocamento e mantém lugar ao lado da entrada da oficina.",
+      "uses_knowledge": [
+        "K0489",
+        "K0390"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "leal, impaciente por feitos maiores, acompanha a decisão do rei"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Obedece à decisão de Dante, chama-o meu rei e guia o grupo ao curtidor. Apresenta Dante, acomoda o traje num ponto seco, lava as mãos e pede para observar e tocar a borda raspada, respeitando a orientação do artesão.",
+      "uses_knowledge": [
+        "K0490",
+        "K0497"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Observar limpeza e conservação de placas com o curtidor Otto",
+          "Acompanhar Dante e informar possíveis candidatos adultos voluntários"
+        ],
+        "mood": "absorto em aprender a separação das camadas"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_otto_curtidor",
+      "decision": "Reconhece Pernida, recebe Dante com respeito, larga a faca para saudá-lo; permite a observação, indica lavagem das mãos e ponto seco para o traje. Demonstra a raspagem, autoriza tocar longe do fio e explica que limpa, seca e revende, mas não fabrica armadura.",
+      "uses_knowledge": [
+        "K0517"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "respeitoso diante de Dante, interessado em explicar o próprio trabalho"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_frida.json",
+      "value": {
+        "id": "npc_frida",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Frida",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 423,
+            "season": "outono",
+            "day": 8
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Mulher bestial adulta de orelhas de cão caídas, cabelo castanho cortado na altura do queixo, olhos castanhos, casaco de couro curtido pela chuva e duas facas curtas no cinto.",
+          "personality": "Prática, orgulhosa do trabalho bem feito; conhece os próprios limites e não inventa graduação.",
+          "voice": "Direta, fala com cuidado quando o assunto é a própria formação.",
+          "background": "Aventureira de Ars que Gerard viu derrubar dois oponentes com facas e cabo de faca; aprendeu combate em trabalhos de estrada, sem filiação a uma das três escolas.",
+          "earth_background": null,
+          "wants": "Conseguir trabalhos de combate e escolta compatíveis com a própria capacidade.",
+          "wound": "Não admite ser tratada como incapaz só por não ter mestre de escola.",
+          "topics": [
+            "serviços de escolta",
+            "combate com facas",
+            "trabalho de estrada"
+          ],
+          "build": "Adulta de 1,72 m, ombros e braços firmes de combatente, pernas musculosas, postura equilibrada.",
+          "desire_match": "SIM"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 16,
+            "VIT": 13,
+            "INT": 11,
+            "CON": 14,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "facas_frida",
+              "name": "Duas facas curtas de combate",
+              "qty": 2,
+              "weight_kg": 0.5,
+              "value_copper": 0,
+              "weapon": "adaga"
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_guilda_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_otto_curtidor.json",
+      "value": {
+        "id": "npc_otto_curtidor",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Otto, o curtidor",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 399,
+            "season": "verao",
+            "day": 12
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem humano adulto de cabelo grisalho ralo, barba curta cinzenta e antebraços grossos; mãos manchadas de curtume, avental de couro escuro sobre camisa arregaçada.",
+          "personality": "Paciente ao explicar o ofício, atento a desperdício e a danos no material; distingue o que sabe fazer do que cabe a um armeiro.",
+          "voice": "Rouca, frases práticas, aponta o material enquanto explica.",
+          "background": "Curtidor de Ars junto ao rio; limpa, seca e vende placas de monstros para compradores de fora. Pernida observou seu trabalho no dia anterior; não faz armadura de quitina.",
+          "earth_background": null,
+          "wants": "Preparar e vender bom material de monstro sem perder peças por tratamento errado.",
+          "wound": "Detesta ver placa boa estragada por quem a corta sem conhecer as camadas.",
+          "topics": [
+            "limpeza de carapaça",
+            "secagem e conservação",
+            "venda de placas"
+          ],
+          "build": "Homem de 1,68 m, tronco largo, barriga arredondada sob o avental, braços fortes de ofício."
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 12,
+            "CON": 13,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_oficina_otto_rio",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_oficina_otto_rio.json",
+      "value": {
+        "id": "loc_oficina_otto_rio",
+        "name": "Oficina de Otto, o curtidor, junto ao rio de Ars",
+        "kind": "oficina",
+        "parent": "loc_ars",
+        "canon_ref": null,
+        "state": "Oficina aberta pela manhã, com bancada de raspar, faca curva, água de lavagem e placas de monstro secando em suportes; trabalha limpeza, conservação e revenda, sem produzir armaduras.",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_frida.json",
+      "value": {
+        "npc": "npc_frida",
+        "goals": [],
+        "intentions": [
+          "Escolher serviço adequado no quadro"
+        ],
+        "mood": "atenta aos Quincy",
+        "trajectory": "Trabalha em escoltas e procura aprimorar o combate com facas"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_otto_curtidor.json",
+      "value": {
+        "npc": "npc_otto_curtidor",
+        "goals": [],
+        "intentions": [
+          "Terminar a limpeza das placas na bancada e orientar Pernida sobre o ofício"
+        ],
+        "mood": "concentrado no trabalho",
+        "trajectory": "Limpa e conserva material de monstro para vender a compradores de fora"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_otto_curtidor",
+        "bond": 0,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Aprender como limpa e conserva carapaças"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_otto_curtidor.json",
+      "value": {
+        "from": "npc_otto_curtidor",
+        "edges": [
+          {
+            "to": "npc_pernida",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que observe sem desperdiçar o material"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 1,72 m, ombros e braços firmes, pernas musculosas; seios extremamente grandes sob a camisa esticada no peito, casaco aberto e cinto de duas facas."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_oficina_otto_rio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_oficina_otto_rio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_oficina_otto_rio"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "conditions[id=dormindo]",
+      "reason": "Desperto para as atividades da manhã; levanta-se e acompanha o rei à oficina. Remove o marcador antigo do pouso da noite9."
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "conditions[id=dormindo]",
+      "reason": "Desperto para as atividades da manhã; conversa com o rei e guia o grupo ao curtidor. Remove o marcador antigo do pouso da noite9."
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_frida.json",
+      "value": {
+        "from": "npc_frida",
+        "edges": [
+          {
+            "to": "npc_gerard",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que avalie seu trabalho sem lhe atribuir graduação que não tem"
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_frida",
+      "item": {
+        "belief": "Frida conhece a própria formação: combate com lâminas em nível Intermediário, aprendido em escoltas, sem filiação nem graduação de uma das três escolas; ontem enfrentou dois oponentes no pátio.",
+        "about": [
+          "npc_frida"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "formacao_frida"
+    },
+    {
+      "holder": "npc_otto_curtidor",
+      "item": {
+        "belief": "Pernida visitou a oficina ontem, observou limpeza e separação das camadas, e demonstrou curiosidade pelo ofício; Otto limpa, conserva e revende placas a compradores de fora, mas não faz armadura de quitina.",
+        "about": [
+          "npc_pernida",
+          "npc_otto_curtidor"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "visita_pernida"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Frida é o nome da homem-fera de duas facas do quadro. Sua maior arte é combate com lâminas, nível Intermediário; aprendeu em trabalhos de escolta e não tem filiação a uma das três escolas.",
+        "about": [
+          "npc_frida"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_frida"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A maior arte da homem-fera das duas facas é o Estilo do Deus do Norte, em nível Intermediário? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A homem-fera de orelhas de cão caídas que Gerard viu lutar e que frequenta o quadro da guilda de Ars se chama Frida; tem combate com lâminas em nível Intermediário, aprendido em escoltas, sem filiação às três escolas. Desenvolvimento da resposta NÃO do oráculo à hipótese de escola do Norte em T000090, respeitando o teto abaixo de Avançado já estabelecido.",
+      "about": [
+        "npc_frida"
+      ],
+      "tags": [
+        "npc",
+        "formacao"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "A oficina do curtidor Otto fica junto ao rio de Ars, tem bancada de raspagem, faca curva, água de lavagem e suportes de secagem. O curtidor é npc_otto_curtidor, distinto de npc_otto, o carroceiro.",
+      "about": [
+        "npc_otto_curtidor",
+        "loc_oficina_otto_rio"
+      ],
+      "tags": [
+        "oficio"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta o nome e maior disciplina da homem-fera do quadro: ela se apresenta como Frida, combatente de lâminas Intermediária, sem graduação de escola, treinada em escoltas. Gerard confirma que é a lutadora que viu e comenta que tem a crescer; ela concorda e diz continuar treinando.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "travel",
+      "summary": "Dante decide ir com Pernida ao curtidor; Pernida responde Sim, meu rei e guia o grupo. Gerard cede passagem ao rei e acompanha. Saem da guilda e chegam à oficina junto ao rio sem transportar a carcaça, já vendida à guilda.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "location": "loc_oficina_otto_rio",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na oficina, Pernida apresenta Dante como seu rei. Otto, o curtidor, recebe o grupo com respeito; demonstra raspagem da parte interna da placa, explica que limpa, seca, guarda e vende, mas não faz armadura. Pernida guarda o traje em ponto seco, lava as mãos e toca a borda com permissão, longe do fio. Gerard espera junto à entrada, e Otto oferece mostrar o material a Dante.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_otto_curtidor",
+        "npc_pernida",
+        "pc_dante"
+      ],
+      "location": "loc_oficina_otto_rio",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_oficina_otto_rio",
+    "present": [
+      "pc_dante",
+      "npc_pernida",
+      "npc_gerard",
+      "npc_otto_curtidor",
+      "npc_aden"
+    ],
+    "situation": "Manhã na oficina do curtidor Otto junto ao rio de Ars. Dante já conheceu Frida: lâminas Intermediário sem escola, permanece na guilda. Pernida guiou o grupo por ordem de Dante, lavou as mãos e observa raspagem com permissão; traje embrulhado num ponto seco. Gerard espera junto à entrada, ciente de que a escolha é do rei. Otto demonstra limpeza e conservação de placas, sem fabricar armaduras. Carcaça da aranha já vendida, não foi trazida. Aden acompanha, visível só a Dante."
+  },
+  "menu": {
+    "options": [
+      "Perguntar quais materiais de monstro Otto costuma trabalhar.",
+      "Pedir que explique como conserva as placas depois da limpeza.",
+      "Observar com Pernida a raspagem e a separação das camadas.",
+      "Perguntar a Otto para onde vende as placas que prepara.",
+      "Deixar Pernida observando o ofício e voltar com Gerard à guilda."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_frida",
+    "npc_otto_curtidor",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Oficina do curtidor, junto ao rio de Ars · 🕰️ Dia 12 da primavera de K450, manhã\n\nA mulher-fera diante do quadro mantém o dedo sobre uma linha do contrato enquanto o rapaz da lança termina de lê-la. As orelhas caídas se movem na direção de Dante antes de ela virar o rosto. Quando o vê perto, baixa a mão e se endireita; o rapaz abre espaço entre o quadro e o corredor.\n\nDe frente, ela tem o cabelo castanho cortado na altura do queixo e olhos da mesma cor. O casaco gasto acompanha os ombros firmes, mas fica aberto no peito: a camisa por baixo se estica sobre seios extremamente grandes, com o tecido franzido onde entra no cinto das duas facas. As pernas musculosas se mantêm afastadas na medida de quem está acostumada a firmar o corpo antes de puxar uma lâmina.\n\n🎲 Constituição física de Frida, regra de mundo para bestiais adultas: d100 = 26, chance 50% → SIM.\n⚙️ O resultado define a aparência; interesse e vontade são dela.\n\n— Seu nome. E sua maior disciplina — pergunta Dante, grave, sem elevar a voz.\n\nEla olha rapidamente Gerard, reconhecendo o homem do pátio, e volta a atenção para Dante.\n\n— Frida, senhor.\n\n🔮 Oráculo (provável, 70%): sua maior arte é o Estilo do Deus do Norte, em nível Intermediário? d100 = 77 → NÃO.\n⚙️ Formação estabelecida: combate com lâminas em nível Intermediário, aprendido no trabalho; sem filiação a uma das três escolas.\n\n— Lâminas. Intermediário. Uso essas duas. — Ela toca uma das bainhas com dois dedos. — Não tenho graduação de escola. Aprendi fazendo escolta, com quem aceitava me ensinar.\n\nA resposta termina ali. Frida não oferece uma graduação maior para preencher o silêncio. Gerard olha de cima para as facas, depois para o rosto dela.\n\n— Foi a que eu vi no pátio, meu rei. Ainda tem muito a crescer.\n\nO maxilar de Frida se firma, mas ela não desvia a atenção de Dante.\n\n— Tenho. Por isso continuo treinando.\n\nPernida espera a um passo, com o traje embrulhado junto ao corpo. Quando Dante se volta para ele, ergue o rosto.\n\n— Vamos, Pernida.\n\n— Sim, meu rei. Eu mostro o caminho.\n\nGerard deixa Dante passar primeiro e acompanha os dois. Frida fica junto ao quadro, com a mão pousada numa bainha; o rapaz da lança espera até ela voltar ao papel para apontar a linha seguinte.\n\nO caminho até o rio troca o cheiro de pão e cera pelo de água corrente e couro molhado. Pernida reconhece a oficina pelo trabalho: placas apoiadas em suportes, uma bancada larga sob a cobertura, a faca curva avançando em raspagens curtas. O homem atrás dela tem cabelo grisalho ralo, barba cinzenta e antebraços grossos saindo da camisa arregaçada. O avental de couro está escuro de uso.\n\n— Voltou — diz Otto, ao ver Pernida. A faca para acima da bancada quando ele percebe Dante e o cavaleiro enorme atrás. — Bom dia, senhor.\n\nPernida indica Dante com a mão aberta.\n\n— Meu rei. Dante Silbern.\n\nOtto baixa a faca sobre a madeira e limpa a mão no avental antes de inclinar a cabeça. Não tenta adivinhar um título maior.\n\n— Otto. Trabalho com as placas. Foi isso que mostrei a ele ontem.\n\n— Quero ver de novo — diz Pernida. — Onde a camada solta.\n\nO curtidor olha o embrulho branco apertado contra o corpo dele.\n\n— Primeiro põe esse pano longe da bancada. E lava as mãos ali. Vai acabar levando o cheiro junto.\n\nPernida acomoda o traje num ponto seco e lava o pó dos dedos. Gerard permanece de pé, ao lado da entrada, deixando para Dante o espaço diante do artesão. O teto baixo quase encontra o cabelo loiro do cavaleiro; ele olha a bancada com muito menos entusiasmo do que olhava o pátio.\n\nOtto retoma a placa e encosta o fio curvo sob a camada aderida à parte interna.\n\n— Aqui. Raspa o que ficou por dentro. Se entra fundo, perde material bom.\n\nPernida acompanha o movimento com os olhos, depois aproxima a mão limpa, parando antes de tocar.\n\n— Posso sentir a borda?\n\n— Essa, pode. Longe do fio.\n\nO dedo percorre o ponto que a faca acabou de limpar. Otto vira a peça para Dante ver a diferença entre a superfície raspada e a camada ainda presa. O cheiro úmido sobe mais forte quando ele a aproxima.\n\n— Isto eu faço: limpo, seco, guardo para vender. Fazer armadura é outro ofício. Se o senhor quer conhecer o material, pode olhar à vontade.\n\nNum banco sob a cobertura, Aden acompanha de olhos fechados, a mão direita no joelho e a manga esquerda vazia. Só Dante vê o velho. Pernida continua junto à placa, atento ao lugar exato onde uma camada termina e a outra começa. Otto segura a peça voltada para Dante e espera o que ele quer saber.\n\n1. Perguntar quais materiais de monstro Otto costuma trabalhar.\n2. Pedir que explique como conserva as placas depois da limpeza.\n3. Observar com Pernida a raspagem e a separação das camadas.\n4. Perguntar a Otto para onde vende as placas que prepara.\n5. Deixar Pernida observando o ofício e voltar com Gerard à guilda.\n6. Outra ação (descreva)",
+  "revision_after": 89,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 495,
+    "label": "K450 Primavera 12, 08:15"
+  },
+  "assigned": {
+    "events": [
+      "E000154",
+      "E000155",
+      "E000156"
+    ],
+    "knowledge": [
+      "K0502",
+      "K0503",
+      "K0504",
+      "K0505",
+      "K0506",
+      "K0507",
+      "K0508",
+      "K0509",
+      "K0510",
+      "K0511",
+      "K0512",
+      "K0513",
+      "K0514",
+      "K0515",
+      "K0516",
+      "K0517",
+      "K0518"
+    ],
+    "facts": [
+      "F0025",
+      "F0026",
+      "F0027"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T18:41:42+00:00",
+  "seal": "facdfb7ec3cffcd7bfcebef3a4abc89af81cab071005fc7e56b0c98a33a17480"
+}

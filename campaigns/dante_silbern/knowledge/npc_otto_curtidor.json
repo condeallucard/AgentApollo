@@ -1,0 +1,67 @@
+{
+  "holder": "npc_otto_curtidor",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na oficina, Pernida apresenta Dante como seu rei. Otto, o curtidor, recebe o grupo com respeito; demonstra raspagem da parte interna da placa, explica que limpa, seca, guarda e vende, mas não faz armadura. Pernida guarda o traje em ponto seco, lava as mãos e toca a borda com permissão, longe do fio. Gerard espera junto à entrada, e Otto oferece mostrar o material a Dante.",
+      "about": [
+        "npc_otto_curtidor",
+        "npc_pernida",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000156",
+      "confidence": "high",
+      "id": "K0513",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Pernida visitou a oficina ontem, observou limpeza e separação das camadas, e demonstrou curiosidade pelo ofício; Otto limpa, conserva e revende placas a compradores de fora, mas não faz armadura de quitina.",
+      "about": [
+        "npc_pernida",
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0517",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Dante permanece um pouco com Pernida na oficina. Otto mostra a disposição separada das placas para secar, explica o risco de umidade e continua a raspagem. Pernida observa, pergunta, agradece, lava e seca as mãos e recolhe o traje. Nenhuma compra, venda ou graduação de ofício ocorre.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0523",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000091"
+      }
+    }
+  ]
+}

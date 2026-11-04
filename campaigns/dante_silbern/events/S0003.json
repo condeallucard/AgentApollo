@@ -1,0 +1,935 @@
+{
+  "session": "S0003",
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante reparte a bolsa coletiva: 37 cobres para cada um dos três e 1 cobre permanece na bolsa. Gerard aceita a parte como súdito e se vangloria dos golpes na aranha; Pernida lembra que recuperou a bolsa e também abriu a aranha, guarda a parte e propõe ir ao curtidor observar o ofício.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars",
+      "id": "E000151",
+      "turn": "T000089",
+      "day": 162011,
+      "minute": 455,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden oferece silenciosamente companhia ao filho, pousando a mão direita no banco perto da lareira e deixando livre o lugar ao lado; mantém os olhos fechados e a manga esquerda vazia no colo.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars",
+      "id": "E000152",
+      "turn": "T000089",
+      "day": 162011,
+      "minute": 455,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Fora do salão, Otto, o carroceiro, leva seu caderno de manutenção à entrada da guilda e prepara uma anotação de disponibilidade para fretes; não contratou serviço. O caderno e a anotação podem ser vistos pelos Quincy se o procurarem.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000153",
+      "turn": "T000089",
+      "day": 162011,
+      "minute": 455,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta o nome e maior disciplina da homem-fera do quadro: ela se apresenta como Frida, combatente de lâminas Intermediária, sem graduação de escola, treinada em escoltas. Gerard confirma que é a lutadora que viu e comenta que tem a crescer; ela concorda e diz continuar treinando.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000154",
+      "turn": "T000090",
+      "day": 162011,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante decide ir com Pernida ao curtidor; Pernida responde Sim, meu rei e guia o grupo. Gerard cede passagem ao rei e acompanha. Saem da guilda e chegam à oficina junto ao rio sem transportar a carcaça, já vendida à guilda.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "location": "loc_oficina_otto_rio",
+      "importance": 2,
+      "id": "E000155",
+      "turn": "T000090",
+      "day": 162011,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na oficina, Pernida apresenta Dante como seu rei. Otto, o curtidor, recebe o grupo com respeito; demonstra raspagem da parte interna da placa, explica que limpa, seca, guarda e vende, mas não faz armadura. Pernida guarda o traje em ponto seco, lava as mãos e toca a borda com permissão, longe do fio. Gerard espera junto à entrada, e Otto oferece mostrar o material a Dante.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_otto_curtidor",
+        "npc_pernida",
+        "pc_dante"
+      ],
+      "location": "loc_oficina_otto_rio",
+      "importance": 3,
+      "id": "E000156",
+      "turn": "T000090",
+      "day": 162011,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante permanece um pouco com Pernida na oficina. Otto mostra a disposição separada das placas para secar, explica o risco de umidade e continua a raspagem. Pernida observa, pergunta, agradece, lava e seca as mãos e recolhe o traje. Nenhuma compra, venda ou graduação de ofício ocorre.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_curtidor"
+      ],
+      "location": "loc_oficina_otto_rio",
+      "importance": 2,
+      "id": "E000157",
+      "turn": "T000091",
+      "day": 162011,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Frida pratica passo e giro junto à entrada da guilda, sem sacar a faca. Quando Dante e os companheiros retornam, faz cumprimento breve e retoma o treino; Gerard observa uma repetição e segue o rei para dentro.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000158",
+      "turn": "T000091",
+      "day": 162011,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante volta à guilda com Gerard e Pernida e aguarda até o meio-dia. Albrecht confere a correspondência e informa que não chegou resposta do Barão Walter; confirma somente que despachou a carta, sem notícia do restante do trajeto. Nenhum contrato ou gasto novo. Aden permanece presente só para Dante, junto à parede, olhos fechados e manga esquerda vazia.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000159",
+      "turn": "T000091",
+      "day": 162011,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante comunica que fará sozinho os serviços disponíveis para ganhar dinheiro. Gerard e Pernida aceitam a decisão do rei; não acompanham nem cobram parte. Albrecht entrega os cartões completos e registra o aceite solo.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars",
+      "id": "E000160",
+      "turn": "T000092",
+      "day": 162012,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Na tarde do dia12 Dante sozinho elimina roedores monstruosos E–D na galeria de esgoto sem destruir a estrutura e abate o lobo D da estrada norte. A espada de reishi nasce em sua mão; por escala Imperial ambos os serviços são narrativos. Usa Schatten de ida e volta para a estrada, entrega provas e relatórios, recebe473+263=736. Nenhum dano ou saque vendido à parte.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000161",
+      "turn": "T000092",
+      "day": 162012,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga3refeições de8 e uma noite de dormitório de3, total27, durante o salto até manhã13. Dorme sono completo, recupera os100mana dos dois Schatten e permanece sem ferimentos.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars",
+      "id": "E000162",
+      "turn": "T000092",
+      "day": 162012,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Gerard observa treino no pátio enquanto Pernida volta a observar a secagem com o curtidor; retornam à guilda no intervalo, sem participar das missões ou receber pagamentos de Dante.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars",
+      "id": "E000163",
+      "turn": "T000092",
+      "day": 162012,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na primeira entrega do dia13 Walter recebe a resposta de Dante e manda esclarecimento por escrito: deseja proteção e reconhecimento das estradas de suas terras, por contratos separados via guilda, sem exigir juramento ou vínculo; propõe receber os três na residência da baronia no dia16 após meio-dia, admitindo outra data. Resposta segue por portador montado à guilda, entrega dia14às6. O recebimento matinal e despacho célere concretizam o SIM excepcional do oráculo; nada disso é conhecimento de Dante ainda.",
+      "witnesses": [],
+      "actors": [
+        "npc_barao_walter"
+      ],
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000164",
+      "turn": "T000092",
+      "day": 162012,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Durante a pausa de Dante na noite12, Aden sentado junto ao leito e de olhos fechados vira a mão direita; oferece calor breve e passageiro nas mãos do filho sem palavra, custo ou bônus. Manga esquerda vazia no colo.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor passageiro nas mãos do filho, conforto sem bônus numérico ou custo"
+      },
+      "location": "loc_guilda_ars",
+      "id": "E000165",
+      "turn": "T000092",
+      "day": 162012,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "No dia13 Dante aceita sozinho dois cartões C: carga do canal386 e raízes medicinais415. Ergue e retira os caixotes da carroça caída sem romper lacres, e coleta10raízes comparando com amostra e instrução fornecida. Entrega os bens e relatos, Albrecht confere e paga801. Sem oposição real, ferimentos, magia adicional ou venda de saque.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000166",
+      "turn": "T000093",
+      "day": 162013,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga almoço e jantar do dia13 a8 cada e dormitório da noite13 a3, total19; dorme sono completo e está na guilda às6 do dia14, sem ferimentos e com mana cheia. Nenhuma refeição do dia14 foi comprada ainda.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars",
+      "id": "E000167",
+      "turn": "T000093",
+      "day": 162013,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "\"Na manhã14 chega à guilda a resposta de Walter, encerrando o skip autorizado antes de48h. Albrecht transmite o texto completo aos Quincy e deixa a carta com Dante: Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter. Nenhuma aceitação, viagem ou serviço contratado.\"",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "pc_dante"
+      ],
+      "fulfills": "SCH0001",
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000168",
+      "turn": "T000093",
+      "day": 162013,
+      "minute": 360,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na retaguarda do balcão durante os trabalhos do dia13, Helga organiza os comprovantes dos pagamentos solo e os deixa no arquivo da filial para consulta. Albrecht conhece a localização, sem novo pagamento.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_helga_guilda"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000169",
+      "turn": "T000093",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No dia13 Mira deixa no Candeeiro um recado de disponibilidade para acompanhar outra carga. Lina vê o recado, que poderá mostrar aos Quincy se vierem perguntar; não há novo contrato nem recado dirigido a Dante.",
+      "witnesses": [
+        "npc_lina_candeeiro"
+      ],
+      "actors": [
+        "npc_mira_candeeiro"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000170",
+      "turn": "T000093",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Hans envia pedido de cotação dos mantimentos prioritários ao fornecedor habitual e guarda cópia junto da lista de inverno na taverna. Não faz compras, não transfere moedas e não sabe dos serviços solo recentes do filho. A cópia poderá ser vista por Dante quando visitar a família.",
+      "witnesses": [
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000171",
+      "turn": "T000094",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Lina fecha o registro da última noite e deixa o recado de disponibilidade de Mira junto dos recados de trabalho do Candeeiro. O papel fica visível aos próximos visitantes, inclusive aos Quincy se forem à casa; sem alteração do dinheiro de Dante.",
+      "witnesses": [],
+      "actors": [
+        "npc_lina_candeeiro"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000172",
+      "turn": "T000094",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Silas deixa na filial uma solicitação escrita de alternativas de aventureiros confiáveis para escolta. Albrecht tem acesso ao pedido e pode mostrá-lo em consulta futura; Silas não fechou contrato nem retirou o interesse pelos Quincy.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_silas_tecidos"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000173",
+      "turn": "T000094",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Marta separa a lista de reposição do estoque já guardado e a junta à cópia do pedido de cotação de Hans. Os dois têm o papel na taverna, disponível para Dante se visitar a casa; nenhum preço novo, compra ou transferência de moedas.",
+      "witnesses": [
+        "npc_hans"
+      ],
+      "actors": [
+        "npc_marta"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000174",
+      "turn": "T000095",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na casa de prazer, Mara arquiva o controle encerrado da hora de Dante e Vera e organiza os horários correntes; Elsa e Vera conversam no desjejum, Vera com o roupão cruzado e amarrado. Nenhuma reserva, mensagem, cobrança ou compromisso novo de Dante. A situação é observável se os Quincy visitarem a casa; nenhuma das três sabe dos contratos solo recentes do PC.",
+      "witnesses": [],
+      "actors": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000175",
+      "turn": "T000095",
+      "day": 162013,
+      "minute": 360,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita a conversa de Walter para os três na residência da baronia, dia16 após meio-dia, e pede confirmação a Albrecht. Explica a Gerard e Pernida que aceitou porque nada foi pedido e os possíveis contratos terão registro pela guilda por proposta voluntária de Walter, não obrigação dos nobres; considera a proposta limpa e quer ver o que oferece. Gerard confirma que estará ao lado do rei; Pernida pergunta se Walter quer conhecer quem pode proteger a estrada. Albrecht redige a aceitação apenas da conversa e põe na correspondência de saída.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000176",
+      "turn": "T000096",
+      "day": 162013,
+      "minute": 370,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante visita a casa para rever Vera na manhã14. Ela o reconhece, levanta do desjejum, toca seu braço, beija sua face e diz que também gostou da última visita. Dante diz que veio revê-la. Mara informa quarto livre por100cobres/hora; Vera aceita por vontade própria, Dante paga100 e ambos sobem. Hora contratada das6h30às7h30.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3,
+      "id": "E000177",
+      "turn": "T000097",
+      "day": 162013,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto reservado, Vera termina o chá, abre um pouco a cortina, senta na beira da cama e estende a mão para Dante, perguntando como tem passado. Ambos permanecem vestidos; aproximação afetuosa não gráfica, sem ato sexual narrado nem elipse neste primeiro turno.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000178",
+      "turn": "T000097",
+      "day": 162013,
+      "minute": 390,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita a mão de Vera, senta ao lado dela e a beija com carinho. Ela corresponde, toca sua nuca e face, brinca que a resposta também serve à pergunta de como tem passado, oferece outro beijo breve, acomoda a cabeça no ombro dele e segura sua mão. Lembra com humor do pão da visita anterior e diz gostar quando ele vem vê-la. Ambos permanecem vestidos, em aproximação romântica não gráfica, sem ato sexual ou elipse neste turno.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa"
+      ],
+      "location": "loc_quarto_casa_ars",
+      "importance": 3,
+      "id": "E000179",
+      "turn": "T000098",
+      "day": 162013,
+      "minute": 395,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Por pedido do jogador, o restante da hora de Dante e Vera termina em elipse, sem descrição de atos nem estabelecimento de consequências íntimas novas. Às7h30 descem ao salão; Vera devolve chave e xícara, se despede com afeto e beijo breve na face e diz para procurá-la quando voltar, conforme disponibilidade. Mara encerra a hora já paga sem cobrar novamente. Aden se levanta junto à escada, apenas visível a Dante.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_vera_casa",
+        "npc_mara_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3,
+      "id": "E000180",
+      "turn": "T000099",
+      "day": 162013,
+      "minute": 450,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante usa Schatten sozinho até a sombra atrás da estrebaria da taverna dos pais, depois entra pela porta para visitá-los. Uso não observado por habitantes locais; custo50mana pelo cast. Hans e Marta já estavam na própria taverna. Nenhum deslocamento de Gerard ou Pernida.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 2,
+      "id": "E000181",
+      "turn": "T000100",
+      "day": 162013,
+      "minute": 460,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Hans e Marta recebem a visita de Dante de traje branco; ele cumprimenta e diz que veio vê-los. Marta abraça o filho e oferece água, pão e queijo gratuitamente, sem consumo decidido. Hans o cumprimenta com a mão no ombro e comenta a roupa. Explicam a lista de reposição, pedido de cotação ainda sem resposta e os300cobres já separados para a casa, sem compra ou contribuição nova. Perguntam como ele está e por Gerard e Pernida, sem conhecer seus feitos ou compromissos recentes.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 4,
+      "id": "E000182",
+      "turn": "T000100",
+      "day": 162013,
+      "minute": 460,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta pelo movimento da taverna e escuta Hans e Marta. Pelo oráculo, não houve fluxo acima do habitual; Hans descreve o movimento comum da estrada, refeições, cerveja e eventual pouso, sem informar renda numérica nova. Marta explica a conferência do estoque antes de pedir compras. Os300continuam guardados e aguardam a cotação, sem novo gasto.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000183",
+      "turn": "T000101",
+      "day": 162013,
+      "minute": 475,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante conta aos pais que foi promovido ao rank A e que está mais forte do que antes. Hans e Marta recebem a promoção como grande conquista: Hans interrompe o trabalho, repete a notícia com orgulho e abraça o filho; Marta expressa orgulho, toca sua face e recorda com Hans uma lembrança cotidiana da infância. Os dois se aproximam para ouvi-lo, e Hans pergunta qual feito levou à promoção. Não sabem ainda o detalhe do abate nem receberam escala numérica dos poderes.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 5,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000184",
+      "turn": "T000101",
+      "day": 162013,
+      "minute": 475,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante conta a Hans e Marta que Walter convidou os três Quincy à residência da baronia no dia16 após meio-dia para conversar sobre proteção e reconhecimento de estradas, sem serviço aceito antecipadamente. Declara que quer um dia ter um feudo ou coroa própria. Os pais reconhecem a grandeza da ambição sem ridicularizar: Hans compara com o antigo desejo de lhe passar a taverna e ambos dizem querer conhecer suas terras se vier a tê-las. Nenhum título, terra ou compromisso de visita futuro é concedido neste relato.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000185",
+      "turn": "T000102",
+      "day": 162013,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante relata fielmente o abate da aranhaA: Pernida controlou movimentos com nervos e impediu mordidas; Gerard matou em três golpes, preservando cabeça, presas e carapaça; Dante acompanhou sem atacar. Guilda conferiu prova e relato e promoveu os três aA. Pais aprendem também o nome Quincy e reconhecem a coordenação do grupo; Hans quer ouvi-los e recebê-los novamente, sem data marcada ou compromisso assumido por Dante.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta",
+      "id": "E000186",
+      "turn": "T000102",
+      "day": 162013,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aden, presente junto da lareira e visível só a Dante, oferece sem pedido calor passageiro nas mãos do filho ao ouvir sua ambição e o acolhimento dos pais. Vira a mão direita e a devolve ao joelho, olhos fechados e manga esquerda vazia; sem fala, bônus numérico, custo ou promessa de terra.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor discreto e passageiro nas mãos de Dante, conforto de pai sem efeito numérico"
+      },
+      "location": "loc_taverna_hans_marta",
+      "id": "E000187",
+      "turn": "T000102",
+      "day": 162013,
+      "minute": 495,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz aos pais que na próxima visita trará Gerard e Pernida, aprecia conhecer pessoas interessantes nas aventuras e declara que, se conquistar um feudo, fará de tudo para proteger seu povo e melhorar suas condições. Hans e Marta acolhem a intenção e o retorno dos companheiros sem marcar data. Hans relaciona proteção à segurança da estrada, Marta às necessidades da casa. Permanecem juntos durante o desjejum oferecido pela família, gratuito, depois se despedem com afeto.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 4,
+      "id": "E000188",
+      "turn": "T000103",
+      "day": 162013,
+      "minute": 555,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Após permanecer com os pais e tomar o desjejum oferecido, Dante se despede e retorna sozinho por Schatten da sombra atrás da estrebaria até a entrada da guilda. O cast custa50mana; nenhum dinheiro é transferido e nenhum acompanhante é transportado.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000189",
+      "turn": "T000103",
+      "day": 162013,
+      "minute": 555,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante entra no salão da guilda e é recebido por Gerard com inclinação de cabeça e Meu rei; Pernida ergue os olhos e os dois ficam disponíveis. Não recebem ainda conhecimento da conversa política e da promessa feita aos pais.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000190",
+      "turn": "T000103",
+      "day": 162013,
+      "minute": 555,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

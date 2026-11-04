@@ -1,0 +1,232 @@
+{
+  "turn": "T000102",
+  "session": "S0003",
+  "base_revision": 100,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 475
+  },
+  "player_input": "Contar o convite de Walter para o dia16 e dizer que a meta é um dia ter um feudo ou virar uma coroa. Contar o abate da aranha, os Quincy e os papéis deles no abate.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversas declaradas pelo jogador resolvidas em uma cena, sem resistência nem dado novo. Papéis do abate conferidos nos turnos40–42; pais aprendem por relato de Dante. Ambição não concede domínio ou título, não revela aos pais a história do patrono ou segredos além do que foi contado. Pequena bênção sem pedido de Aden conforme aviso, sem modificar poderes ou recursos.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Escuta o convite, ambição e relato. Reconhece a diferença entre a taverna que imaginava deixar ao filho e o feudo ou coroa que ele deseja; mantém orgulho sem ridicularizar ou exigir abandono da meta. Reconhece o trabalho de Pernida e Gerard e deseja ouvir os dois numa futura visita, sem marcar data.",
+      "uses_knowledge": [
+        "K0606",
+        "K0608",
+        "K0620"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, impressionado com a ambição e atento ao futuro do filho",
+        "intentions": [
+          "Ouvir como Dante imagina suas futuras terras; receber seus companheiros se voltarem; aguardar a cotação da casa"
+        ],
+        "trajectory": "Deixa de imaginar o filho apenas como sucessor da taverna e passa a acompanhar a ambição de vê-lo com terras próprias, sem perder o vínculo familiar"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Recebe a intenção de ter um feudo ou coroa como meta séria do filho, com espanto e afeto, sem sermão ou perigo inventado. Diz querer conhecer suas futuras terras se existirem, sem impor promessa. Escuta a coordenação do abate e preserva a atribuição do controle a Pernida e dos golpes a Gerard.",
+      "uses_knowledge": [
+        "K0607",
+        "K0609",
+        "K0621"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa e pensativa sobre a ambição do filho",
+        "intentions": [
+          "Ouvir o futuro que Dante deseja construir e manter a família próxima sem exigir promessa"
+        ],
+        "trajectory": "Passa a conhecer a ambição política de Dante e quer acompanhar esse futuro como mãe, sem tratar a casa atual como limite para ele"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Acompanha a ambição de Dante e a reação dos pais e oferece silenciosamente conforto passageiro sem pedido. Não anuncia futuro, dá coroa ou orienta decisão política; permanece com corpo e lugar junto da lareira.",
+      "uses_knowledge": [
+        "K0604"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno, atento à ambição do filho e ao acolhimento da família"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_hans",
+      "op": "set",
+      "file": "relationships/npc_hans.json",
+      "path": "edges[0].wants",
+      "value": "Que Dante construa o próprio futuro sem perder o vínculo com a família; conhecer as terras dele se vier a governar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Dante contou o convite de Walter para os três no dia16após meio-dia, ainda sem serviço aceito, e sua meta de um dia ter um feudo ou coroa própria. Relatou a aranhaA: Pernida controlou com nervos, Gerard matou em3golpes preservando a prova, Dante não precisou atacar; os três Quincy foram promovidos aA após entrega e conferência.",
+        "about": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida",
+          "npc_barao_walter"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "relato_hans"
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Dante contou o convite de Walter para os três no dia16após meio-dia, ainda sem serviço aceito, e sua meta de um dia ter um feudo ou coroa própria. Relatou a aranhaA: Pernida controlou com nervos, Gerard matou em3golpes preservando a prova, Dante não precisou atacar; os três Quincy foram promovidos aA após entrega e conferência.",
+        "about": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida",
+          "npc_barao_walter"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "relato_marta"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante conta a Hans e Marta que Walter convidou os três Quincy à residência da baronia no dia16 após meio-dia para conversar sobre proteção e reconhecimento de estradas, sem serviço aceito antecipadamente. Declara que quer um dia ter um feudo ou coroa própria. Os pais reconhecem a grandeza da ambição sem ridicularizar: Hans compara com o antigo desejo de lhe passar a taverna e ambos dizem querer conhecer suas terras se vier a tê-las. Nenhum título, terra ou compromisso de visita futuro é concedido neste relato.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Dante relata fielmente o abate da aranhaA: Pernida controlou movimentos com nervos e impediu mordidas; Gerard matou em três golpes, preservando cabeça, presas e carapaça; Dante acompanhou sem atacar. Guilda conferiu prova e relato e promoveu os três aA. Pais aprendem também o nome Quincy e reconhecem a coordenação do grupo; Hans quer ouvi-los e recebê-los novamente, sem data marcada ou compromisso assumido por Dante.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 4,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Aden, presente junto da lareira e visível só a Dante, oferece sem pedido calor passageiro nas mãos do filho ao ouvir sua ambição e o acolhimento dos pais. Vira a mão direita e a devolve ao joelho, olhos fechados e manga esquerda vazia; sem fala, bônus numérico, custo ou promessa de terra.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor discreto e passageiro nas mãos de Dante, conforto de pai sem efeito numérico"
+      },
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Dia14às8h15, taverna. Hans e Marta agora sabem do encontro de Walter para os três dia16após meio-dia, ainda sem serviço contratado, e da meta de Dante de ter feudo ou coroa própria. Acolheram a ambição com orgulho e espanto, sem juramento ou compromisso imposto. Conhecem o nome Quincy e o relato correto da aranha: controle de Pernida,3golpes de Gerard, Dante sem atacar, prova preservada e promoção dos três aA. Hans gostaria de receber os companheiros novamente; nada agendado. Aden ofereceu conforto passageiro sem bônus. Saldo11815,mana3950; comida ainda oferecida, sem consumo decidido."
+  },
+  "menu": {
+    "options": [
+      "Explicar que tipo de território ou reino Dante gostaria de construir.",
+      "Perguntar aos pais como Walter trata a taverna e as pessoas da estrada.",
+      "Convidar Hans e Marta a conhecer melhor Gerard e Pernida numa próxima visita.",
+      "Tomar o desjejum com os dois e aproveitar mais um pouco a companhia deles.",
+      "Voltar à guilda para conversar com Gerard e Pernida sobre esses planos."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta, estrada de Ars · 🕰️ Dia 14 da primavera de K450, manhã\n📅 Dia 16, depois do meio-dia: conversa com Walter na baronia.\n\nHans acomoda os cotovelos na mesa, esperando a história da promoção. Dante começa por outra notícia.\n\n— Walter nos convidou para conversar. Vou com Gerard e Pernida no dia dezesseis, depois do meio-dia. Ele quer tratar de proteção e reconhecimento das estradas. Ainda não aceitei serviço algum.\n\nO sorriso de Hans se firma outra vez.\n\n— O barão vai receber vocês na casa dele.\n\nMarta olha para o marido, depois para Dante. A novidade encontra lugar ao lado da anterior: o filho aventureiro A, agora esperado na residência do senhor das terras onde fica a taverna.\n\n— Um dia, quero ter um feudo — continua Dante. — Ou uma coroa minha.\n\nHans tira os cotovelos da mesa. Durante um instante, só acompanha o filho com os olhos; depois olha o balcão, os bancos e a escada para os quartos.\n\n— Eu vivia pensando em como ia ficar isto aqui quando fosse sua vez de cuidar.\n\nA mão dele se fecha devagar sobre a borda da mesa. Quando volta a olhar para Dante, há espanto no rosto, mas o orgulho não saiu dali.\n\n— Um feudo, rapaz. E você ainda põe uma coroa depois.\n\nMarta fica mais quieta que ele. Passa o polegar pela própria aliança, pensando, antes de deixar a mão pousada na madeira.\n\n— Ser rei — diz, dando nome ao que ouviu. — É isso que você quer para a sua vida.\n\nEla olha Dante de frente, sem rir da ideia.\n\n— Então quero conhecer esse lugar, se um dia ele for seu.\n\nHans solta o ar num riso curto, ainda tentando acomodar a distância entre aquela mesa e a ambição do filho.\n\n— Eu também. Vou querer ver onde foi parar o rapaz que cresceu atrás desse balcão.\n\nAden está sentado perto da lareira. Os olhos continuam fechados; a manga esquerda cai vazia. Ele vira a mão direita, e um calor discreto alcança as mãos de Dante por um momento, sem palavra ou cobrança. Depois a palma volta ao joelho.\n\nDante retoma a história que Hans pediu.\n\n— A promoção veio depois da aranha do labirinto. Somos os Quincy. Naquele abate, Pernida tomou o corpo dela com os nervos e impediu que nos mordesse. Gerard entrou com a espada.\n\nHans inclina o corpo para a frente outra vez.\n\n— O grandão.\n\n— Três golpes — diz Dante. — Pernida manteve a aranha presa enquanto Gerard cortava. Ele a matou, e preservamos a cabeça, as presas e a carapaça. Eu acompanhei os dois. Não precisei atacá-la.\n\nMarta olha para o espaço junto à porta onde já viu Gerard ocupar quase o vão inteiro, depois volta ao filho.\n\n— E o Pernida segurou aquele bicho enquanto ele batia?\n\n— Controlou os movimentos — explica Dante. — A prova e o relato foram conferidos pela guilda. O contrato era A. Depois de concluído, os três fomos promovidos.\n\nHans esfrega a barba com a palma, seguindo a ordem do que ouviu.\n\n— Um prende. O outro entra e corta. Vocês trazem o que a guilda pediu, e voltam os três inteiros.\n\nA satisfação reaparece no rosto dele, agora ligada à história completa.\n\n— Quero ouvir o Gerard contar isso também. Aposto que vai levantar do banco antes do primeiro golpe.\n\nMarta ri, lembrando a voz que já encheu aquela casa.\n\n— Então você afasta a louça antes.\n\n— A louça eu afasto. Não vou mandar o homem contar sentado se ele não consegue.\n\nHans olha para Dante e o sorriso se alarga.\n\n— Os três no A. Você precisa trazer os dois de novo.\n\nMarta aproxima sua cadeira da mesa. O convite do barão e aquela palavra — coroa — continuam ali, entre os assuntos da família; ela volta a olhar o filho com atenção nova, esperando ouvir mais do futuro que ele acabou de lhes mostrar.\n\n1. Explicar que tipo de território ou reino Dante gostaria de construir.\n2. Perguntar aos pais como Walter trata a taverna e as pessoas da estrada.\n3. Convidar Hans e Marta a conhecer melhor Gerard e Pernida numa próxima visita.\n4. Tomar o desjejum com os dois e aproveitar mais um pouco a companhia deles.\n5. Voltar à guilda para conversar com Gerard e Pernida sobre esses planos.\n6. Outra ação (descreva)",
+  "revision_after": 101,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 495,
+    "label": "K450 Primavera 14, 08:15"
+  },
+  "assigned": {
+    "events": [
+      "E000185",
+      "E000186",
+      "E000187"
+    ],
+    "knowledge": [
+      "K0610",
+      "K0611",
+      "K0612",
+      "K0613",
+      "K0614",
+      "K0615",
+      "K0616",
+      "K0617",
+      "K0618",
+      "K0619",
+      "K0620",
+      "K0621"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-04T19:49:49+00:00",
+  "seal": "5433c06be40ba78fe34fa4776ff00423992f2333aa12dc8714eb7c9dd30e0e4a"
+}

@@ -5,15 +5,15 @@
   "intentions": [
     "Manter a carroça pronta e procurar outro frete"
   ],
-  "mood": "satisfeito com a manutenção",
+  "mood": "à procura de trabalho",
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000075",
-    "decision": "Conclui limpeza e lubrificação de rotina dos eixos e anota a manutenção no caderno, disponível para mostrar quando encontrar os Quincy",
+    "turn": "T000089",
+    "decision": "Com a carroça já revisada, prepara anotação de disponibilidade para fretes junto à entrada da guilda. Vetor aos Quincy: caderno e anotação disponíveis no próximo encontro; nenhum contrato obtido ainda.",
     "uses_knowledge": [
-      "K0231"
+      "K0436"
     ]
   },
   "reflections": [
@@ -25,8 +25,9 @@
       ]
     }
   ],
-  "wants_checked": 162009,
+  "wants_checked": 162011,
   "static_decisions": 0,
   "last_appearance_turn": "T000022",
-  "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem."
+  "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem.",
+  "availability_note": "Carroça revisada e disponível; anotação junto ao caderno, à entrada da guilda"
 }

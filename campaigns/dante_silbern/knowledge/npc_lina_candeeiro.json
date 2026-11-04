@@ -178,6 +178,44 @@
         "day": 162010,
         "turn": "T000081"
       }
+    },
+    {
+      "belief": "No dia13 Mira deixa no Candeeiro um recado de disponibilidade para acompanhar outra carga. Lina vê o recado, que poderá mostrar aos Quincy se vierem perguntar; não há novo contrato nem recado dirigido a Dante.",
+      "about": [
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000170",
+      "confidence": "high",
+      "id": "K0564",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "Lina fecha o registro da última noite e deixa o recado de disponibilidade de Mira junto dos recados de trabalho do Candeeiro. O papel fica visível aos próximos visitantes, inclusive aos Quincy se forem à casa; sem alteração do dinheiro de Dante.",
+      "about": [
+        "npc_lina_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000172",
+      "confidence": "high",
+      "id": "K0568",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000094"
+      }
     }
   ]
 }

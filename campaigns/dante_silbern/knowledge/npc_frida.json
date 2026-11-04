@@ -1,0 +1,64 @@
+{
+  "holder": "npc_frida",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Dante pergunta o nome e maior disciplina da homem-fera do quadro: ela se apresenta como Frida, combatente de lâminas Intermediária, sem graduação de escola, treinada em escoltas. Gerard confirma que é a lutadora que viu e comenta que tem a crescer; ela concorda e diz continuar treinando.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000154",
+      "confidence": "high",
+      "id": "K0505",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Frida conhece a própria formação: combate com lâminas em nível Intermediário, aprendido em escoltas, sem filiação nem graduação de uma das três escolas; ontem enfrentou dois oponentes no pátio.",
+      "about": [
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0516",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Frida pratica passo e giro junto à entrada da guilda, sem sacar a faca. Quando Dante e os companheiros retornam, faz cumprimento breve e retoma o treino; Gerard observa uma repetição e segue o rei para dentro.",
+      "about": [
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0528",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000091"
+      }
+    }
+  ]
+}

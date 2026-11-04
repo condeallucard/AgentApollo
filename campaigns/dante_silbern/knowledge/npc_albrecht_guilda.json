@@ -645,6 +645,188 @@
         "day": 162011,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Otto, o carroceiro, tem a carroça revisada e está disponível para fretes; a anotação pode ser transmitida aos Quincy quando perguntarem por transporte.",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0501",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Dante volta à guilda com Gerard e Pernida e aguarda até o meio-dia. Albrecht confere a correspondência e informa que não chegou resposta do Barão Walter; confirma somente que despachou a carta, sem notícia do restante do trajeto. Nenhum contrato ou gasto novo. Aden permanece presente só para Dante, junto à parede, olhos fechados e manga esquerda vazia.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0531",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "Dante comunica que fará sozinho os serviços disponíveis para ganhar dinheiro. Gerard e Pernida aceitam a decisão do rei; não acompanham nem cobram parte. Albrecht entrega os cartões completos e registra o aceite solo.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0537",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Na tarde do dia12 Dante sozinho elimina roedores monstruosos E–D na galeria de esgoto sem destruir a estrutura e abate o lobo D da estrada norte. A espada de reishi nasce em sua mão; por escala Imperial ambos os serviços são narrativos. Usa Schatten de ida e volta para a estrada, entrega provas e relatórios, recebe473+263=736. Nenhum dano ou saque vendido à parte.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000161",
+      "confidence": "high",
+      "id": "K0542",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "No dia13 Dante aceita sozinho dois cartões C: carga do canal386 e raízes medicinais415. Ergue e retira os caixotes da carroça caída sem romper lacres, e coleta10raízes comparando com amostra e instrução fornecida. Entrega os bens e relatos, Albrecht confere e paga801. Sem oposição real, ferimentos, magia adicional ou venda de saque.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0554",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "\"Na manhã14 chega à guilda a resposta de Walter, encerrando o skip autorizado antes de48h. Albrecht transmite o texto completo aos Quincy e deixa a carta com Dante: Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter. Nenhuma aceitação, viagem ou serviço contratado.\"",
+      "about": [
+        "npc_albrecht_guilda",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0560",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "Na retaguarda do balcão durante os trabalhos do dia13, Helga organiza os comprovantes dos pagamentos solo e os deixa no arquivo da filial para consulta. Albrecht conhece a localização, sem novo pagamento.",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000169",
+      "confidence": "high",
+      "id": "K0562",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "Silas deixa na filial uma solicitação escrita de alternativas de aventureiros confiáveis para escolta. Albrecht tem acesso ao pedido e pode mostrá-lo em consulta futura; Silas não fechou contrato nem retirou o interesse pelos Quincy.",
+      "about": [
+        "npc_silas_tecidos"
+      ],
+      "source": "witnessed",
+      "event": "E000173",
+      "confidence": "high",
+      "id": "K0569",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000094"
+      }
+    },
+    {
+      "belief": "Dante aceita a conversa de Walter para os três na residência da baronia, dia16 após meio-dia, e pede confirmação a Albrecht. Explica a Gerard e Pernida que aceitou porque nada foi pedido e os possíveis contratos terão registro pela guilda por proposta voluntária de Walter, não obrigação dos nobres; considera a proposta limpa e quer ver o que oferece. Gerard confirma que estará ao lado do rei; Pernida pergunta se Walter quer conhecer quem pode proteger a estrada. Albrecht redige a aceitação apenas da conversa e põe na correspondência de saída.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000176",
+      "confidence": "high",
+      "id": "K0579",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000096"
+      }
     }
   ]
 }

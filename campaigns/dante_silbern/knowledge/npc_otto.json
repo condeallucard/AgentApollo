@@ -128,6 +128,25 @@
         "day": 162009,
         "turn": "T000075"
       }
+    },
+    {
+      "belief": "Fora do salão, Otto, o carroceiro, leva seu caderno de manutenção à entrada da guilda e prepara uma anotação de disponibilidade para fretes; não contratou serviço. O caderno e a anotação podem ser vistos pelos Quincy se o procurarem.",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0500",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000089"
+      }
     }
   ]
 }

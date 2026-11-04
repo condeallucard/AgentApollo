@@ -20,6 +20,25 @@
         "day": 162009,
         "turn": "T000060"
       }
+    },
+    {
+      "belief": "Silas deixa na filial uma solicitação escrita de alternativas de aventureiros confiáveis para escolta. Albrecht tem acesso ao pedido e pode mostrá-lo em consulta futura; Silas não fechou contrato nem retirou o interesse pelos Quincy.",
+      "about": [
+        "npc_silas_tecidos"
+      ],
+      "source": "witnessed",
+      "event": "E000173",
+      "confidence": "high",
+      "id": "K0570",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000094"
+      }
     }
   ]
 }

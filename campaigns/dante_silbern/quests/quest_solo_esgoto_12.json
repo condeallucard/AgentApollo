@@ -1,0 +1,34 @@
+{
+  "id": "quest_solo_esgoto_12",
+  "title": "Limpeza de infestação na galeria de esgoto",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Contrato C anunciado no quadro do dia12: eliminar a infestação de roedores monstruosos menores na galeria de esgoto indicada no croqui, sem danificar a alvenaria; fauna E–D, alimentada por detritos. Prova: caudas identificáveis e relato da galeria limpa. Pagamento 473 cobres, D000046/rolagem do T000092 na faixa C 100–500. Entregar até fim do dia13.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Contrato C anunciado no quadro do dia12: eliminar a infestação de roedores monstruosos menores na galeria de esgoto indicada no croqui, sem danificar a alvenaria; fauna E–D, alimentada por detritos. ",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Entregar prova e relato à guilda",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 473,
+    "paid": true,
+    "other": []
+  },
+  "deadline_day": 162012,
+  "on_ignore": "Disponível a outros aventureiros",
+  "on_fail": "Sem prova e conclusão não há pagamento",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "escala: espada Imperial contra ameaça máxima Avançada, diferença 2+; sem dado"
+}

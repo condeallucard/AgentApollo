@@ -3,17 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Controlar a hora do quarto de cima"
+    "Administrar o salão e os horários que forem combinados"
   ],
-  "mood": "satisfeita com a manhã que rendeu",
+  "mood": "ocupada com o atendimento da manhã",
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000086",
-    "decision": "Recebe os 100 cobres, entrega a chave por uma hora e diz que Vera avisa se quiserem mais",
+    "turn": "T000099",
+    "decision": "Recebe a chave de Vera, confere o registro e encerra a hora já paga às7h30, sem renovação automática nem cobrança extra. Retoma os horários correntes do salão.",
     "uses_knowledge": [
-      "K0464"
+      "K0574"
     ]
   },
   "reflections": [
@@ -33,7 +33,7 @@
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000087",
+  "last_appearance_turn": "T000099",
   "reserva_dante": {
     "total_copper": 400,
     "companhia_copper": 300,
@@ -44,5 +44,17 @@
     "quarto_contratado": true,
     "duracao_minutos": 60
   },
-  "wants_checked": 162010
+  "wants_checked": 162013,
+  "old_room_control": "Hora de Dante e Vera encerrada e registro arquivado; nenhum novo horário reservado.",
+  "current_booking": {
+    "client": "pc_dante",
+    "companion": "npc_vera_casa",
+    "day": 162013,
+    "start_minute": 390,
+    "end_minute": 450,
+    "copper": 100,
+    "paid": true,
+    "status": "completed",
+    "completed_minute": 450
+  }
 }

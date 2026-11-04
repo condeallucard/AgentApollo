@@ -18,7 +18,7 @@
   "intentions": [
     "Acompanhar o filho em silêncio"
   ],
-  "mood": "sereno",
+  "mood": "sereno, atento à ambição do filho e ao acolhimento da família",
   "reflections": [
     {
       "session": "S0001",
@@ -35,19 +35,19 @@
       ]
     }
   ],
-  "trajectory": "Acompanha o crescimento profissional de Dante e oferece conforto de pai, sem escolher o caminho dele",
-  "last_appearance_turn": "T000087",
+  "trajectory": "Acompanha a escolha de Dante de trabalhar por si e oferece conforto de pai nas pausas",
+  "last_appearance_turn": "T000103",
   "static_decisions": 0,
-  "wants_checked": 162011,
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000087",
-    "decision": "Fica sentado perto da lareira; ergue a mão direita à altura do peito quando o coração e a mão entram, e a baixa sem falar",
+    "turn": "T000102",
+    "decision": "Acompanha a ambição de Dante e a reação dos pais e oferece silenciosamente conforto passageiro sem pedido. Não anuncia futuro, dá coroa ou orienta decisão política; permanece com corpo e lugar junto da lareira.",
     "uses_knowledge": [
-      "K0410"
+      "K0604"
     ]
   },
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
-  "last_blessing_turn": "T000080"
+  "last_blessing_turn": "T000102"
 }

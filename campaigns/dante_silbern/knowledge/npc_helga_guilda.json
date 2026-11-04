@@ -783,6 +783,25 @@
         "day": 162009,
         "turn": "T000051"
       }
+    },
+    {
+      "belief": "Na retaguarda do balcão durante os trabalhos do dia13, Helga organiza os comprovantes dos pagamentos solo e os deixa no arquivo da filial para consulta. Albrecht conhece a localização, sem novo pagamento.",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000169",
+      "confidence": "high",
+      "id": "K0563",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000093"
+      }
     }
   ]
 }

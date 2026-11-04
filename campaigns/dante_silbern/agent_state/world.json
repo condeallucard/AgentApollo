@@ -1,19 +1,70 @@
 {
   "last_tick": {
-    "day": 162011,
-    "minute": 450
+    "day": 162013,
+    "minute": 360
   },
-  "turns_since_npc_initiative": 0,
-  "scheduled": [],
-  "turns_since_offstage_event": 5,
+  "turns_since_npc_initiative": 8,
+  "scheduled": [
+    {
+      "id": "SCH0001",
+      "day": 162013,
+      "description": "Entrega na guilda da resposta escrita do Barão Walter aos Quincy: objetivos, condições da conversa e convite para dia16 após meio-dia; sem compromisso aceito por Dante",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_albrecht_guilda"
+        ],
+        "importance": 4
+      },
+      "at": "manhã",
+      "fulfilled_by": "E000168"
+    },
+    {
+      "id": "SCH0002",
+      "day": 162015,
+      "description": "Conversa aceita dos Quincy com o Barão Walter na residência dele na baronia, após meio-dia. Aceite é da conversa; serviços e valores continuam por negociar.",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_baronia_walter",
+        "actors": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida",
+          "npc_barao_walter"
+        ],
+        "importance": 4
+      },
+      "at": "tarde",
+      "agenda": true
+    },
+    {
+      "id": "SCH0003",
+      "day": 162015,
+      "description": "Entrega ao Barão Walter da confirmação escrita de Dante: os três Quincy aceitam a conversa na residência da baronia no dia16 após meio-dia, sem aceitar serviço antecipadamente.",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_baronia_walter",
+        "actors": [
+          "npc_barao_walter"
+        ],
+        "importance": 2
+      },
+      "at": "manhã"
+    }
+  ],
+  "turns_since_offstage_event": 8,
   "turns_since_theme": {
-    "slavery": 25,
-    "violence": 10,
-    "tragedy": 2
+    "slavery": 18,
+    "violence": 1,
+    "tragedy": 15
   },
   "theme_skips": {
     "violence": 0,
-    "slavery": 3,
+    "slavery": 5,
     "tragedy": 0
   }
 }

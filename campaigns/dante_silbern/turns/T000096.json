@@ -1,0 +1,248 @@
+{
+  "turn": "T000096",
+  "session": "S0003",
+  "base_revision": 94,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 360
+  },
+  "player_input": "Aceitar a conversa de Walter no dia16. Dizer a Gerard e Pernida que ele quer conversar com a gente e só aceitei porque nada foi pedido e tudo será registrado pela guilda. Achei bem limpo; nobres não precisam registrar pela guilda se não quiserem. Então vamos ver o que ele tem a oferecer.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Aceitação declarada pelo jogador, sem resistência ou teste. Confirmação enviada pela filial, recebimento previsto para manhã16 e conversa agendada para tarde16 com agenda do PC. Conhecimento de Walter ainda não inclui o aceite até a entrega. Sem gasto, deslocamento ou salto de dois dias neste turno.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Redige e encaminha aceitação dos três ao encontro proposto para dia16 após meio-dia, limitando a confirmação à conversa. Distingue a escolha voluntária de Walter de obrigação universal dos nobres. Mantém serviços por negociar.",
+      "uses_knowledge": [
+        "K0560"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com a conversa marcada",
+        "intentions": [
+          "Encaminhar a confirmação dos Quincy ao barão e guardar novas mensagens"
+        ],
+        "next_initiative": {
+          "day": 162016
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Reconhece a decisão do rei e confirma que estará ao lado dele no encontro, orgulhoso da recepção que o barão terá a honra de oferecer. Não negocia por Dante nem inventa condição adicional.",
+      "uses_knowledge": [
+        "K0557"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, pronto para acompanhar o rei à baronia",
+        "intentions": [
+          "Acompanhar Dante à conversa com Walter no dia16 após meio-dia",
+          "Observar combatentes adultos voluntários para recomendar ao rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita acompanhar o rei no dia16 e procura entender a intenção declarada de Walter: proteger a estrada e conhecer quem pode fazê-lo. Pergunta a Dante sem afirmar motivo oculto e espera as escolhas dele.",
+      "uses_knowledge": [
+        "K0558"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso pelo encontro e pelas estradas da baronia",
+        "intentions": [
+          "Acompanhar Dante à conversa com Walter no dia16 após meio-dia",
+          "Conhecer os lugares e ofícios que encontrar pelo caminho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0002",
+        "day": 162015,
+        "description": "Conversa aceita dos Quincy com o Barão Walter na residência dele na baronia, após meio-dia. Aceite é da conversa; serviços e valores continuam por negociar.",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_baronia_walter",
+          "actors": [
+            "pc_dante",
+            "npc_gerard",
+            "npc_pernida",
+            "npc_barao_walter"
+          ],
+          "importance": 4
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0003",
+        "day": 162015,
+        "description": "Entrega ao Barão Walter da confirmação escrita de Dante: os três Quincy aceitam a conversa na residência da baronia no dia16 após meio-dia, sem aceitar serviço antecipadamente.",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_baronia_walter",
+          "actors": [
+            "npc_barao_walter"
+          ],
+          "importance": 2
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_barao_walter",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Acompanhar o rei à conversa proposta pelo barão; ainda não o conhece pessoalmente"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_barao_walter",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Entender o que oferece ao rei na conversa; ainda não o conhece pessoalmente"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Neste convite Walter ofereceu voluntariamente registrar pela guilda os possíveis contratos de proteção e reconhecimento; a condição não foi apresentada como obrigação geral de nobres. Dante aceitou apenas a conversa de dia16 após meio-dia.",
+      "about": [
+        "npc_barao_walter",
+        "pc_dante"
+      ],
+      "tags": [
+        "acordo",
+        "convite"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aceita a conversa de Walter para os três na residência da baronia, dia16 após meio-dia, e pede confirmação a Albrecht. Explica a Gerard e Pernida que aceitou porque nada foi pedido e os possíveis contratos terão registro pela guilda por proposta voluntária de Walter, não obrigação dos nobres; considera a proposta limpa e quer ver o que oferece. Gerard confirma que estará ao lado do rei; Pernida pergunta se Walter quer conhecer quem pode proteger a estrada. Albrecht redige a aceitação apenas da conversa e põe na correspondência de saída.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Dia14, alvorada, guilda. Dante aceitou a conversa de Walter para os três no dia16 após meio-dia e explicou os motivos a Gerard e Pernida. Albrecht redigiu a confirmação e a pôs na correspondência de saída. O registro dos possíveis serviços na guilda é condição voluntária de Walter; não regra universal de nobres. Nenhum serviço contratado. Companheiros irão com o rei. Há dois dias até a conversa; próxima atividade de Dante ainda por decidir."
+  },
+  "menu": {
+    "options": [
+      "Continuar fazendo missões solo até a manhã do dia 16, parando se surgir algo relevante.",
+      "Fazer os próximos contratos com Gerard e Pernida.",
+      "Visitar Hans e Marta antes do encontro.",
+      "Perguntar a Albrecht sobre o caminho até a residência de Walter.",
+      "Conversar com Gerard e Pernida sobre o que desejam para os Quincy."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 14 da primavera de K450, alvorada\n📅 Dia 16, depois do meio-dia: conversa com Walter na residência da baronia.\n\nA pena de Albrecht continua suspensa sobre a folha de resposta. A carta de Walter está aberta entre os três, com o canto preso sob a mão do mestre da filial para não enrolar.\n\n— Confirme a conversa, Albrecht. Dia dezesseis, depois do meio-dia.\n\n— Para os três? — Albrecht passa os olhos pelos companheiros, e Gerard já inclina a cabeça junto ao rei. — Certo. Vou encaminhar a confirmação.\n\nA pena começa a correr. Dante se volta para Gerard e Pernida; a voz permanece baixa, perto da mesa.\n\n— Ele quer conversar conosco. Só aceitei porque nada nos foi pedido e o que for contratado será registrado pela guilda. Achei bem limpo. Um nobre não precisa fazer isso se não quiser.\n\nGerard ergue o queixo, o cabelo loiro caindo sobre a gola branca. O sorriso aparece primeiro num canto da boca e depois toma o rosto inteiro.\n\n— Então terá a honra de receber o senhor, meu rei. E nós estaremos ao seu lado.\n\nNão estende a mão para a confirmação nem acrescenta condição à escolha de Dante. Apoia os nós dos dedos na mesa e olha o nome do barão, como quem mede o lugar onde vai entrar.\n\nPernida acompanha com um dedo enluvado a linha sobre proteção e reconhecimento.\n\n— Ele quer a estrada segura. — Levanta os olhos para Dante. — E quer conhecer quem pode fazer isso?\n\nAlbrecht termina de escrever e gira a folha para deixar a confirmação à vista. O texto é curto: os Quincy aceitam a conversa proposta para o dia dezesseis, na residência do barão, depois do meio-dia.\n\n— É a proposta dele — diz, tocando a carta de Walter. — Registrar os possíveis serviços aqui. Não é obrigação de toda casa nobre. A confirmação que estou mandando aceita a conversa; os serviços ainda vão ser discutidos.\n\n— Então vamos ver o que ele tem a oferecer — diz Dante.\n\nGerard afasta a mão da mesa para Albrecht recolher o papel. Pernida deixa de seguir a linha da carta e se aproxima um pouco mais do rei.\n\nAden permanece no banco junto à parede, os olhos fechados e a manga esquerda vazia sobre o colo. A mão direita repousa no joelho. Só Dante o vê; o velho não interrompe.\n\nAlbrecht coloca a confirmação entre as correspondências que devem sair da filial. Depois torna a abrir o registro de trabalho. A manhã da guilda continua: papel sendo pregado no quadro, botas entrando com poeira da rua, o espaço diante do balcão se enchendo outra vez.\n\nGerard se volta para Dante, pronto para acompanhar a próxima decisão. Pernida guarda a data sem fazer outra pergunta. Há dois dias até a conversa, e o primeiro deles acaba de começar.\n\n1. Continuar fazendo missões solo até a manhã do dia 16, parando se surgir algo relevante.\n2. Fazer os próximos contratos com Gerard e Pernida.\n3. Visitar Hans e Marta antes do encontro.\n4. Perguntar a Albrecht sobre o caminho até a residência de Walter.\n5. Conversar com Gerard e Pernida sobre o que desejam para os Quincy.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 95,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 370,
+    "label": "K450 Primavera 14, 06:10"
+  },
+  "assigned": {
+    "events": [
+      "E000176"
+    ],
+    "knowledge": [
+      "K0577",
+      "K0578",
+      "K0579",
+      "K0580",
+      "K0581"
+    ],
+    "facts": [
+      "F0030"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T21:54:45+00:00",
+  "seal": "145601e584e985920866282bf8cfea6b35832ee125ebcbfb6f7ed96420aac981"
+}

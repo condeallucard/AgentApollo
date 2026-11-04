@@ -5,20 +5,28 @@
       "id": "G1",
       "text": "Conversar um pouco antes de encerrar a noite",
       "priority": 2,
+      "status": "done"
+    },
+    {
+      "id": "G2",
+      "text": "Procurar próximo trabalho de acompanhamento de carga após a entrega concluída em Ars",
+      "priority": 2,
       "status": "active"
     }
   ],
-  "intentions": [],
-  "mood": "satisfeita com a conversa",
-  "wants_checked": 162009,
+  "intentions": [
+    "Procurar quem precisa de acompanhamento de carga em Ars"
+  ],
+  "mood": "à procura do próximo trabalho",
+  "wants_checked": 162013,
   "next_initiative": {
-    "day": 162012
+    "day": 162016
   },
   "last_decision": {
-    "turn": "T000059",
-    "decision": "Escuta o relato, reconhece a coordenação dos companheiros e agradece a conversa antes da partida",
+    "turn": "T000093",
+    "decision": "Reconhece que a conversa desejada terminou no encontro anterior e fecha esse objetivo. No dia13 prepara um recado de disponibilidade para novo acompanhamento de carga e o deixa no Candeeiro, sem obter contrato ainda. O recado pode chegar aos Quincy por Lina numa visita futura, sem chamá-los agora.",
     "uses_knowledge": [
-      "K0370"
+      "K0376"
     ]
   },
   "static_decisions": 0,
@@ -31,5 +39,7 @@
         "K0376"
       ]
     }
-  ]
+  ],
+  "trajectory": "Concluída a entrega e a conversa, procura o próximo frete pela rede de viajantes do Candeeiro",
+  "recado": "Disponível para acompanhar outra carga; sem contrato firmado"
 }

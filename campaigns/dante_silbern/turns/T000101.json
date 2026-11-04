@@ -1,0 +1,213 @@
+{
+  "turn": "T000101",
+  "session": "S0003",
+  "base_revision": 99,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 460
+  },
+  "player_input": "Perguntar como está o movimento da taverna e ouvir os pais. Contar a promoção ao rank A e que está mais forte do que antes.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A quantidade de viajantes atendidos na taverna de Hans e Marta nos últimos dias está acima de uma semana comum?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "A taverna funciona na estrada de Ars, sem bloqueio registrado; o estado não registra aumento de caravanas, feira ou queda de tráfego. É uma variação factual do fluxo, sem dados sobre tendência, e não um teste da capacidade dos taverneiros.",
+      "roll": 87,
+      "answer": "NÃO",
+      "log_id": "D000051"
+    }
+  ],
+  "resolution": "Conversa solicitada resolvida sem teste de persuasão. Oráculo factual sobre fluxo: d10087 em50%, NÃO, sem presumir crise. PromoçãoA previamente aplicada é transmitida aos pais; reação pelo valor social da conquista e vínculos familiares, não pela diferença entre a placa e o poder Imperial de Dante. Esclarecimento OOC do jogador sobre raridade do rank S individual orienta a condução, sem criar promoção, alterar regra ou conhecimento técnico novo dos pais.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Responde integralmente sobre o movimento comum, pouso, cerveja e trabalho de ambos. Ao saber do rank A e do aumento de força, recebe a notícia com orgulho e espanto, abraça o filho e se senta para ouvir como foi conquistada a promoção. Não trata o A como mero degrau burocrático nem exige prova de poder ou contribuição financeira.",
+      "uses_knowledge": [
+        "K0598",
+        "K0572",
+        "K0608"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "radiante de orgulho, surpreso com a promoção do filho",
+        "intentions": [
+          "Ouvir de Dante como conquistou o rank A; aguardar cotação antes de comprar provisões"
+        ],
+        "trajectory": "Reconhece no filho um aventureiro de grande prestígio e quer ouvir a história por afeto, preservando a relação de pai"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Explica o cuidado com estoque e compras. Ao ouvir a promoção A, expressa grande orgulho, toca o rosto do filho e compartilha com Hans uma lembrança de quando ele era pequeno, sem diminuir a conquista ou converter a alegria em medo obrigatório. Puxa uma cadeira para ouvir.",
+      "uses_knowledge": [
+        "K0599",
+        "K0573",
+        "K0609"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "emocionada e orgulhosa da conquista de Dante",
+        "intentions": [
+          "Ouvir as novidades de Dante e aproveitar sua visita; aguardar cotação com Hans"
+        ],
+        "trajectory": "Celebra o prestígio conquistado pelo filho sem reduzi-lo ao poder bruto, dinheiro ou obrigação com a casa"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Dante contou que foi promovido ao rank A e está mais forte do que antes; ainda não explicou o feito da promoção nem demonstrou ou descreveu a escala exata dos poderes.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "noticia_hans"
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Dante contou que foi promovido ao rank A e está mais forte do que antes; ainda não explicou o feito da promoção nem demonstrou ou descreveu a escala exata dos poderes.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "noticia_marta"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A quantidade de viajantes atendidos na taverna de Hans e Marta nos últimos dias está acima de uma semana comum? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Nos dias anteriores à manhã14 a quantidade de viajantes atendidos na taverna de Hans e Marta não esteve acima do habitual. A resposta NÃO do oráculo é apresentada como fluxo comum da estrada, sem criar queda extraordinária, crise ou renda numérica nova.",
+      "about": [
+        "loc_taverna_hans_marta"
+      ],
+      "tags": [
+        "movimento",
+        "economia"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta pelo movimento da taverna e escuta Hans e Marta. Pelo oráculo, não houve fluxo acima do habitual; Hans descreve o movimento comum da estrada, refeições, cerveja e eventual pouso, sem informar renda numérica nova. Marta explica a conferência do estoque antes de pedir compras. Os300continuam guardados e aguardam a cotação, sem novo gasto.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 3,
+      "location": "loc_taverna_hans_marta"
+    },
+    {
+      "type": "social",
+      "summary": "Dante conta aos pais que foi promovido ao rank A e que está mais forte do que antes. Hans e Marta recebem a promoção como grande conquista: Hans interrompe o trabalho, repete a notícia com orgulho e abraça o filho; Marta expressa orgulho, toca sua face e recorda com Hans uma lembrança cotidiana da infância. Os dois se aproximam para ouvi-lo, e Hans pergunta qual feito levou à promoção. Não sabem ainda o detalhe do abate nem receberam escala numérica dos poderes.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "importance": 5,
+      "location": "loc_taverna_hans_marta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Dia14às7h55, taverna. Hans e Marta explicaram o movimento comum da estrada, sem aumento extraordinário, renda numérica nova ou crise.300cobres guardados e cotação pendente. Dante contou promoçãoA e que está mais forte; pais sabem agora e celebraram como grande conquista, com orgulho e afeto. Hans pergunta qual feito levou à promoção. Ainda não conhecem detalhes da aranha, escala exata de poderes ou convite de Walter. Pais se sentam para ouvir; comida oferecida antes permanece sem consumo decidido. Saldo11815, mana3950."
+  },
+  "menu": {
+    "options": [
+      "Contar o abate da aranha e o papel de Gerard e Pernida na promoção.",
+      "Explicar o que mudou em seus poderes, sem fazer uma demonstração na taverna.",
+      "Contar também sobre o convite de Walter para o dia 16.",
+      "Perguntar se gostariam de alguma melhoria concreta para a taverna.",
+      "Aproveitar a manhã conversando com os dois sobre os últimos dias."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Taverna de Hans e Marta, estrada de Ars · 🕰️ Dia 14 da primavera de K450, manhã\n📅 Dia 16, depois do meio-dia: conversa com Walter na baronia.\n\nHans deixa os papéis de lado quando Dante pergunta pelo movimento. A mão larga fica apoiada no balcão; ele olha o salão antes de responder.\n\n— O de sempre, rapaz. Para quem precisa comer, beber, dar descanso aos animais. Uns seguem viagem no mesmo dia, outros querem cama. Não tivemos nenhuma leva grande enchendo a casa.\n\n🔮 Movimento acima do habitual nos últimos dias? Incerto, 50%; d100 = 87 → NÃO.\n⚙️ Fluxo comum da estrada; sem aumento extraordinário de clientela estabelecido.\n\n— Quando sai quarto, ajuda — continua Hans. — E a cerveja anda. Mas ainda é trabalho de nós dois: abrir, servir, carregar, limpar. Você conhece.\n\nMarta recolhe uma caneca vazia de uma mesa próxima e volta para junto deles.\n\n— O cuidado é comprar para o movimento que temos, não para o que o Hans gostaria de ter. Por isso fui olhar o que já estava guardado antes de mandar pedir mais.\n\n— Eu também olhei.\n\n— Depois de mim.\n\nHans ri pelo nariz, sem disputar a ordem. Puxa o pano que estava preso no avental e passa numa marca úmida da madeira.\n\n— A casa está andando. Vamos esperar os preços para decidir a compra. Aqueles trezentos continuam guardados.\n\nDante fala quando os dois voltam a atenção para ele.\n\n— Fui promovido ao rank A. E estou mais forte do que antes.\n\nO pano para na mão de Hans.\n\n— A?\n\nEle procura o rosto de Marta, depois volta ao filho. A boca se abre num sorriso que demora um instante para encontrar voz.\n\n— Marta. Nosso filho chegou ao A.\n\n— Eu ouvi, Hans.\n\nMas ela também não se move de imediato. A caneca fica pousada no balcão; Marta se aproxima de Dante, a expressão mudando enquanto olha aquele rosto conhecido sob o cabelo comprido e o traje branco.\n\n— A — repete, mais baixo.\n\nHans larga o pano e vem até o filho. As duas mãos pousam nos ombros de Dante, apertando com uma força muito pequena para quem está ali de branco, mas inteira para o homem do avental.\n\n— Isso é coisa grande, rapaz. Grande mesmo.\n\nA voz dele sobe com o orgulho, atravessando o salão. Hans ri, balança a cabeça e o puxa para um abraço breve e apertado; quando se afasta, ainda está sorrindo.\n\nMarta espera o marido abrir espaço. Põe a mão na face de Dante, o polegar junto à maçã do rosto.\n\n— Tenho muito orgulho de você.\n\nA frase sai sem a rapidez de quando ela manda no salão. Depois Marta retoma o fôlego, olha para Hans e encontra nele o mesmo sorriso que não está conseguindo esconder.\n\n— Você lembra quando ele tinha que segurar a caneca com as duas mãos?\n\n— Lembro de quem limpava quando ele derrubava.\n\n— Era eu.\n\n— Então lembra melhor que eu.\n\nO riso de Hans volta, largo. Ele traz uma cadeira para perto da mesa, em vez de retornar ao barril. Marta continua ao lado do filho mais um momento antes de puxar a própria cadeira.\n\n— E mais forte também — diz Hans, retomando a outra parte da notícia. — Eu ouvi. Só estou tentando alcançar a primeira ainda.\n\nPerto da lareira, Aden permanece de olhos fechados, a manga esquerda vazia e a mão direita sobre o joelho. A cabeça se inclina um pouco na direção das vozes da família. Só Dante o vê.\n\nHans se senta voltado para o filho. O balcão, os papéis de inverno e o barril podem esperar aqueles minutos.\n\n— Conta para a gente. O que aconteceu para te darem o A?\n\n1. Contar o abate da aranha e o papel de Gerard e Pernida na promoção.\n2. Explicar o que mudou em seus poderes, sem fazer uma demonstração na taverna.\n3. Contar também sobre o convite de Walter para o dia 16.\n4. Perguntar se gostariam de alguma melhoria concreta para a taverna.\n5. Aproveitar a manhã conversando com os dois sobre os últimos dias.\n6. Outra ação (descreva)",
+  "revision_after": 100,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 475,
+    "label": "K450 Primavera 14, 07:55"
+  },
+  "assigned": {
+    "events": [
+      "E000183",
+      "E000184"
+    ],
+    "knowledge": [
+      "K0600",
+      "K0601",
+      "K0602",
+      "K0603",
+      "K0604",
+      "K0605",
+      "K0606",
+      "K0607",
+      "K0608",
+      "K0609"
+    ],
+    "facts": [
+      "F0031",
+      "F0032"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-04T18:06:13+00:00",
+  "seal": "548deb24d2bc6f217f2dd0edabac5f13ac3563c8efe14f90f87367235b3fe953"
+}

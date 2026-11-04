@@ -1,0 +1,227 @@
+{
+  "turn": "T000094",
+  "session": "S0003",
+  "base_revision": 92,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 360
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pendências de iniciativa do tick resolvidas fora de cena sem avançar o relógio nem ultrapassar a chegada da carta. Hans pede cotação, Lina dá visibilidade ao recado de Mira e Silas amplia busca de escolta; nenhum teste de sucesso, gasto de Dante ou novo contrato. Outras iniciativas expressamente adiadas pelo tick aguardam o próximo tick. Cena e decisão de Dante continuam na resposta de Walter.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Avança o planejamento do inverno: prepara e envia ao fornecedor habitual um pedido escrito de cotação dos mantimentos prioritários, sem comprar nem registrar preços ainda desconhecidos. Guarda cópia junto da lista para mostrar a Dante quando voltar.",
+      "uses_knowledge": [
+        "K0450"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aguardar cotação dos mantimentos antes de comprar"
+        ],
+        "mood": "aguardando preços para fechar orçamento",
+        "plan": {
+          "goal": "G1",
+          "steps": [
+            {
+              "text": "Aguardar resposta ao pedido de cotação dos mantimentos prioritários",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        },
+        "next_initiative": {
+          "day": 162016
+        },
+        "quotation_request": "Pedido de cotação enviado; cópia junto da lista de inverno. Sem compra nem preços recebidos."
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Fecha as contas da última noite de atendimento e prende o recado de disponibilidade de Mira junto aos recados de trabalho da casa para que viajantes interessados o vejam. Não firma contrato por Mira nem envia convite a Dante.",
+      "uses_knowledge": [
+        "K0452",
+        "K0564"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupada com a casa pronta para novo atendimento",
+        "intentions": [
+          "Retomar o atendimento e mostrar recados de trabalho a viajantes interessados"
+        ],
+        "trajectory": "Além das contas da noite, mantém o recado de Mira visível no Candeeiro, formando um caminho para o próximo trabalho dela",
+        "next_initiative": {
+          "day": 162016
+        }
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_silas_tecidos",
+      "decision": "Sem resposta dos Quincy até agora, decide ampliar a busca: deixa na filial uma solicitação escrita de nomes de outros aventureiros confiáveis disponíveis para escolta. Continua disposto a ouvir os Quincy, mas não deixa a remessa depender exclusivamente deles. Não contrata ninguém ainda.",
+      "uses_knowledge": [
+        "K0380"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Obter da guilda alternativas de escolta confiável sem fechar contrato antes de comparar condições"
+        ],
+        "mood": "prático, ampliando a busca",
+        "trajectory": "Deixa de depender só do contato com os Quincy e consulta alternativas de escolta pela filial",
+        "next_initiative": {
+          "day": 162016
+        },
+        "request_note": "Solicitação de alternativas de escolta deixada na filial, sem contrato ou orçamento fechado."
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mira_candeeiro",
+      "item": {
+        "belief": "Seu recado de disponibilidade foi colocado junto dos recados de trabalho do Candeeiro por Lina e pode ser visto pelos viajantes interessados; nenhum contrato está firmado.",
+        "about": [
+          "npc_lina_candeeiro"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_lina_candeeiro"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Hans envia pedido de cotação dos mantimentos prioritários ao fornecedor habitual e guarda cópia junto da lista de inverno na taverna. Não faz compras, não transfere moedas e não sabe dos serviços solo recentes do filho. A cópia poderá ser vista por Dante quando visitar a família.",
+      "witnesses": [
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Lina fecha o registro da última noite e deixa o recado de disponibilidade de Mira junto dos recados de trabalho do Candeeiro. O papel fica visível aos próximos visitantes, inclusive aos Quincy se forem à casa; sem alteração do dinheiro de Dante.",
+      "witnesses": [],
+      "actors": [
+        "npc_lina_candeeiro"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Silas deixa na filial uma solicitação escrita de alternativas de aventureiros confiáveis para escolta. Albrecht tem acesso ao pedido e pode mostrá-lo em consulta futura; Silas não fechou contrato nem retirou o interesse pelos Quincy.",
+      "witnesses": [
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_silas_tecidos"
+      ],
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Aceitar a conversa na baronia no dia16, sem aceitar serviços por antecipação.",
+      "Pedir a Walter descrição dos serviços e valores antes de marcar a visita.",
+      "Propor que Walter venha conversar com os Quincy na guilda de Ars.",
+      "Ouvir Gerard e Pernida antes de responder ao convite.",
+      "Guardar a carta e consultar os próximos contratos disponíveis."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_elsa_casa age fora de cena — lance: avança o próprio plano: Seguir a manhã no salão (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mara_casa age fora de cena — lance: avança o próprio plano: Controlar a hora do quarto de cima (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_marta age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Que o filho fique bem (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 1"
+    ],
+    "events": []
+  },
+  "revision_after": 93,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 360,
+    "label": "K450 Primavera 14, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000171",
+      "E000172",
+      "E000173"
+    ],
+    "knowledge": [
+      "K0566",
+      "K0567",
+      "K0568",
+      "K0569",
+      "K0570",
+      "K0571"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T19:42:13+00:00",
+  "seal": "15f4e082d4201ae048d2aa2a2f7a6d3fd4db70a4ec7fedbeb1bc06449c22fd38"
+}

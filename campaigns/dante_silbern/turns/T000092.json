@@ -1,0 +1,627 @@
+{
+  "turn": "T000092",
+  "session": "S0003",
+  "base_revision": 90,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 720
+  },
+  "player_input": "Dante faz missões disponíveis sozinho para ganhar dinheiro, em skip de até 2 dias, interrompido por algo relevante.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        374
+      ],
+      "kept": 374,
+      "modifier": 99,
+      "total": 473,
+      "source": "engine",
+      "purpose": "Pagamento do cartão C de desobstrução do esgoto, faixa 100–500 cobres economy.quest_rewards.C",
+      "log_id": "D000046",
+      "id": "r1"
+    },
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        164
+      ],
+      "kept": 164,
+      "modifier": 99,
+      "total": 263,
+      "source": "engine",
+      "purpose": "Pagamento do cartão C do lobo na estrada norte, faixa 100–500 cobres economy.quest_rewards.C",
+      "log_id": "D000047",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A carta de Dante chega ao Barão Walter no decorrer do dia 13?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "F0028 exclui somente entrega até meio-dia do dia 12. Esta pergunta verifica o período posterior, dia 13, com um dia adicional de correio e sem obstrução de estrada registrada.",
+      "roll": 9,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000048"
+    }
+  ],
+  "resolution": "Primeira etapa do skip autorizado: dois cartões C já existentes, cumpridos solo por escala; ganho736, custos27 e sono completo. Avança19h até manhã13. Carta entregue ao barão na primeira entrega de13 pelo SIM excepcional; resposta enviada, chegada agendada para14às6. Nenhuma decisão pendente do PC até aqui; o salto continua em outro turno.",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Após receber a carta no início do dia13, esclarece por escrito que deseja tratar de proteção e reconhecimento das estradas de suas terras, por contratos separados acertados com a guilda. Convida os três para a residência na baronia no dia16 após meio-dia, admite outra data e não exige juramento nem vínculo. Manda a resposta por portador montado, com entrega na guilda no dia14às6.",
+      "uses_knowledge": [
+        "K0392",
+        "K0551"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado em negociar serviços com os Quincy",
+        "next_initiative": {
+          "day": 162016
+        },
+        "intentions": [
+          "Aguardar a aceitação ou contraproposta dos Quincy ao encontro proposto para dia16"
+        ]
+      },
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Explica e registra os cartões de esgoto e lobo para Dante sozinho; confere provas e relatórios, paga736 cobres e mantém a correspondência dos Quincy guardada. Não recebe ainda a resposta do barão.",
+      "uses_knowledge": [
+        "K0531"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com os dois serviços concluídos",
+        "trajectory": "Mantém Dante trabalhando com cartões locais e acompanha seus pagamentos solo enquanto guarda a correspondência"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita que o rei faça os serviços sozinho, sem segui-lo nem reclamar parte de ganhos que não ajudou a obter; aproveita o intervalo para observar treino no pátio, ainda sem candidato Avançado identificado. Volta à guilda para estar disponível a Dante.",
+      "uses_knowledge": [
+        "K0506",
+        "K0390"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso do rei, pouco interessado em roedores e lobos",
+        "trajectory": "Aguarda o chamado do rei e usa o intervalo para observar combatentes, sem entrar nas missões solo",
+        "next_initiative": {
+          "day": 162015
+        }
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita ficar fora das missões solo; passa parte da tarde observando a secagem com Otto e volta à guilda com o traje preservado. Não vende material nem ganha graduação. Continua disponível ao rei.",
+      "uses_knowledge": [
+        "K0534",
+        "K0391"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado em aprender a conservação das placas",
+        "trajectory": "Observa o mesmo material em momentos diferentes da secagem e compara o que Otto mostrou, sem adquirir graduação",
+        "next_initiative": {
+          "day": 162015
+        }
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Oferece conforto passageiro sem pedido na pausa do filho, preservando a escolha dele de trabalhar sozinho e sem intervir nos pagamentos nem no correio.",
+      "uses_knowledge": [
+        "K0529"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno, acompanha o trabalho e repouso do filho",
+        "trajectory": "Acompanha a escolha de Dante de trabalhar por si e oferece conforto de pai nas pausas"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "value": {
+        "id": "quest_solo_esgoto_12",
+        "title": "Limpeza de infestação na galeria de esgoto",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Contrato C anunciado no quadro do dia12: eliminar a infestação de roedores monstruosos menores na galeria de esgoto indicada no croqui, sem danificar a alvenaria; fauna E–D, alimentada por detritos. Prova: caudas identificáveis e relato da galeria limpa. Pagamento 473 cobres, D000046/rolagem do T000092 na faixa C 100–500. Entregar até fim do dia13.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Contrato C anunciado no quadro do dia12: eliminar a infestação de roedores monstruosos menores na galeria de esgoto indicada no croqui, sem danificar a alvenaria; fauna E–D, alimentada por detritos. ",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar prova e relato à guilda",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 473,
+          "paid": false,
+          "other": []
+        },
+        "deadline_day": 162012,
+        "on_ignore": "Disponível a outros aventureiros",
+        "on_fail": "Sem prova e conclusão não há pagamento"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "objectives[1].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_esgoto_12.json",
+      "path": "resolved_by",
+      "value": "escala: espada Imperial contra ameaça máxima Avançada, diferença 2+; sem dado"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_lobo_12.json",
+      "value": {
+        "id": "quest_solo_lobo_12",
+        "title": "Abate do lobo da estrada norte",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Contrato C anunciado no quadro do dia12: abater o lobo D que ronda o trecho indicado no mapa da estrada norte e ataca animais de carga. Prova: cabeça e relato do local. Pagamento 263 cobres, rolagem do T000092 na faixa C 100–500. Entregar até fim do dia13.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Contrato C anunciado no quadro do dia12: abater o lobo D que ronda o trecho indicado no mapa da estrada norte e ataca animais de carga. ",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar prova e relato à guilda",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 263,
+          "paid": false,
+          "other": []
+        },
+        "deadline_day": 162012,
+        "on_ignore": "Disponível a outros aventureiros",
+        "on_fail": "Sem prova e conclusão não há pagamento"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "objectives[1].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_lobo_12.json",
+      "path": "resolved_by",
+      "value": "escala: espada Imperial contra ameaça máxima Avançada, diferença 2+; sem dado"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 736,
+      "reason": "2 contratos C solo: esgoto473 e lobo263, provas entregues"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -27,
+      "reason": "3 refeições a8 e uma noite de dormitório a3, economy.items"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.C",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "Sono completo após dois Schatten, custo total100 já registrado pelos casts"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0001",
+        "day": 162013,
+        "description": "Entrega na guilda da resposta escrita do Barão Walter aos Quincy: objetivos, condições da conversa e convite para dia16 após meio-dia; sem compromisso aceito por Dante",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_albrecht_guilda"
+          ],
+          "importance": 4
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_barao_walter",
+      "item": {
+        "belief": "Na primeira entrega do dia13 recebe a carta de Dante, que pede objetivos, natureza dos serviços, local e ocasião antes de aceitar uma conversa; não houve aceitação de encontro nem vínculo de serviço.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "resposta_dante"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A carta de Dante chega ao Barão Walter no decorrer do dia 13? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante comunica que fará sozinho os serviços disponíveis para ganhar dinheiro. Gerard e Pernida aceitam a decisão do rei; não acompanham nem cobram parte. Albrecht entrega os cartões completos e registra o aceite solo.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "quest",
+      "summary": "Na tarde do dia12 Dante sozinho elimina roedores monstruosos E–D na galeria de esgoto sem destruir a estrutura e abate o lobo D da estrada norte. A espada de reishi nasce em sua mão; por escala Imperial ambos os serviços são narrativos. Usa Schatten de ida e volta para a estrada, entrega provas e relatórios, recebe473+263=736. Nenhum dano ou saque vendido à parte.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga3refeições de8 e uma noite de dormitório de3, total27, durante o salto até manhã13. Dorme sono completo, recupera os100mana dos dois Schatten e permanece sem ferimentos.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard observa treino no pátio enquanto Pernida volta a observar a secagem com o curtidor; retornam à guilda no intervalo, sem participar das missões ou receber pagamentos de Dante.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Na primeira entrega do dia13 Walter recebe a resposta de Dante e manda esclarecimento por escrito: deseja proteção e reconhecimento das estradas de suas terras, por contratos separados via guilda, sem exigir juramento ou vínculo; propõe receber os três na residência da baronia no dia16 após meio-dia, admitindo outra data. Resposta segue por portador montado à guilda, entrega dia14às6. O recebimento matinal e despacho célere concretizam o SIM excepcional do oráculo; nada disso é conhecimento de Dante ainda.",
+      "witnesses": [],
+      "actors": [
+        "npc_barao_walter"
+      ],
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Durante a pausa de Dante na noite12, Aden sentado junto ao leito e de olhos fechados vira a mão direita; oferece calor breve e passageiro nas mãos do filho sem palavra, custo ou bônus. Manga esquerda vazia no colo.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "calor passageiro nas mãos do filho, conforto sem bônus numérico ou custo"
+      },
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1140,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "situation": "Manhã do dia13, guilda: Dante concluiu sozinho os contratos C de esgoto e lobo, recebeu736, gastou27 em3refeições e uma noite, dormiu e recuperou100mana. Companheiros não participaram nem receberam parte. Resposta do barão está em trânsito e chega dia14às6, ainda desconhecido para Dante."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 13 da primavera de K450, manhã\n\n— Estes serviços, farei sozinho — diz Dante.\n\nGerard inclina a cabeça.\n\n— Como ordenar, meu rei.\n\nPernida recolhe o embrulho do colo, deixando livre o espaço para Albrecht abrir os dois cartões. O mestre da filial entrega o croqui da galeria de esgoto e o mapa do trecho norte: infestação de roedores menores, depois o lobo que ronda os animais de carga. Provas e relatos devem voltar àquele balcão.\n\n🎲 Pagamento do esgoto, faixa C 100–500: 1d401+99 = 374+99 = 473 cobres.\n🎲 Pagamento do lobo, mesma faixa: 1d401+99 = 164+99 = 263 cobres.\n⚙️ Espada Imperial contra tarefas de patamar máximo Avançado: diferença de 2+ ranks; resolução narrativa, sem teste de combate.\n\nNa galeria, o brilho da espada de reishi alcança a água antes de iluminar os roedores. O espaço estreito limita o arco da lâmina, não a mão que a conduz. Dante termina o trabalho sem abrir um corte na alvenaria. As provas seguem com o relato de onde ficava a infestação.\n\nPara a estrada, a própria sombra se alonga sob suas botas.\n\n— À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.\n\nO chão escuro o recebe e o devolve no trecho indicado no mapa. O lobo cai antes que o salto alcance o casaco branco. Com a prova recolhida, o mesmo canto abre o caminho de volta. A luz da guilda encontra Dante já do outro lado.\n\n⚙️ Dois usos de Schatten: −100 mana; Coleta de Mana Pura reduz cada custo de100 para50. Pagamentos solo: +736 cobres.\n\nAlbrecht confere as provas, compara cada relato com o cartão e conta o dinheiro de Dante separado dos registros do grupo. Gerard não estende a mão para esse pagamento. Na tarde que sobra, observa o treino do pátio; Pernida volta a acompanhar a secagem das placas e regressa com as mãos limpas e o traje guardado.\n\nA noite passa no dormitório. Aden se senta junto ao leito, olhos fechados e manga esquerda vazia. Vira a mão direita; um calor breve alcança as mãos do filho e se desfaz sem palavra.\n\n⚙️ Três refeições e uma noite: −27 cobres. Saldo11.133. Sono completo: PV300/300, mana4.000/4.000.\n\n🔮 Fora da percepção de Dante — a carta chega ao barão durante o dia13? Provável70%, d100=9 → SIM (excepcional).\n⚙️ Recebida na primeira entrega; Walter manda resposta por portador montado. O trajeto de volta ainda está em curso e não é conhecimento de Dante.\n\nNa manhã do dia13, os primeiros papéis novos começam a ocupar o quadro. Albrecht ainda não tem carta para entregar. Dante continua o período de trabalho autorizado.",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: ir sozinho à sombra do trecho da estrada norte indicado no cartão do lobo",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: retornar sozinho à sombra da entrada da guilda com a prova do lobo",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c2"
+    }
+  ],
+  "skip_requested": "Dante faz missões disponíveis sozinho, em skip até algo relevante ou no máximo2dias",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_helga_guilda age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira_candeeiro age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Conversar um pouco antes de encerrar a noite (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 91,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 420,
+    "label": "K450 Primavera 13, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000160",
+      "E000161",
+      "E000162",
+      "E000163",
+      "E000164",
+      "E000165"
+    ],
+    "knowledge": [
+      "K0535",
+      "K0536",
+      "K0537",
+      "K0538",
+      "K0539",
+      "K0540",
+      "K0541",
+      "K0542",
+      "K0543",
+      "K0544",
+      "K0545",
+      "K0546",
+      "K0547",
+      "K0548",
+      "K0549",
+      "K0550",
+      "K0551"
+    ],
+    "facts": [
+      "F0029"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-03T19:37:07+00:00",
+  "seal": "464561f6868ed4f66169164bdc128ff02ec1eed36c8f0dbb85a213e619e67f83"
+}

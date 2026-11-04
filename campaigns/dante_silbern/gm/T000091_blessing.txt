@@ -1,0 +1,3 @@
+event patron "Durante a espera na guilda, Aden vira a mão direita com a palma para cima e oferece sem pedido um calor breve nas mãos do filho, conforto passageiro que se desfaz sem palavra, custo ou bônus numérico." --actors npc_aden --witnesses pc_dante --location loc_guilda_ars --importance 2 --extra '{"blessing":{"size":"pequena","what":"calor breve de conforto nas mãos de Dante durante a espera, sem custo ou bônus mecânico"}}'
+npc npc_aden "Oferece silenciosamente conforto passageiro ao filho durante a espera, com a mão direita; permanece de olhos fechados, sem antecipar a carta nem escolher por ele." --uses K0512 --checked --agent-state '{"mood":"sereno, presente ao lado do filho"}'
+set narrative --from campaigns/dante_silbern/gm/T000091_narrative.md

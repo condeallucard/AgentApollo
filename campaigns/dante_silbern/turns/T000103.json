@@ -1,0 +1,315 @@
+{
+  "turn": "T000103",
+  "session": "S0003",
+  "base_revision": 101,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 495
+  },
+  "player_input": "Hoje vim, mas na próxima trago Gerard e Pernida. O bom de aventura é conhecer pessoas interessantes. Se conquistar um feudo, farei de tudo para proteger meu povo e dar melhores condições. Ficar mais um pouco com os pais e depois voltar para a guilda.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Falas e permanência com os pais executadas em cena e montagem breve, desjejum gratuito consumido e retorno à guilda solicitado pelo jogador. Promessa de próxima visita e propósito de governo persistidos sem criar domínio, agendar visita sem data ou impor nova obrigação. Companheiros conhecem apenas o retorno. Custo do retorno por Schatten registrado pelo cast.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hans",
+      "decision": "Acolhe a próxima visita com os companheiros, relaciona o propósito de proteção à segurança da estrada que sustenta sua casa e aproveita a companhia do filho sem pedir recursos ou impor plano. Retoma brevemente o atendimento entre as falas e se despede com afeto.",
+      "uses_knowledge": [
+        "K0620",
+        "K0632"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente com a visita e esperançoso pelo propósito do filho",
+        "intentions": [
+          "Aguardar cotação e receber Dante com os companheiros numa próxima visita sem data marcada"
+        ],
+        "trajectory": "Conhece o compromisso declarado do filho com um futuro povo e o associa à segurança cotidiana que deseja para sua própria casa"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Recebe a promessa de retorno dos três, aprecia o objetivo de dar melhores condições às pessoas e o traduz em necessidades familiares, sem exigir demonstração ou dinheiro. Compartilha o desjejum gratuito, acolhe o filho na despedida e retoma a rotina da taverna.",
+      "uses_knowledge": [
+        "K0621",
+        "K0633"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "afetuosa, satisfeita com o tempo em família",
+        "intentions": [
+          "Manter a casa em ordem e receber os três quando voltarem"
+        ],
+        "trajectory": "Acolhe o desejo do filho de governar cuidando das pessoas e preserva o vínculo da família com os companheiros dele"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Recebe o retorno de Dante com respeito ao Rei Quincy, endireita os ombros e o saúda como Meu rei; aguarda sua próxima decisão sem inferir onde esteve ou o que falou na visita.",
+      "uses_knowledge": [
+        "K0580"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento ao retorno do rei e pronto para agir"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Ergue os olhos ao retorno de Dante e permanece disponível para acompanhá-lo ou ouvir sua decisão, sem conhecer ainda a conversa com os pais.",
+      "uses_knowledge": [
+        "K0581"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento ao que Dante decidir para o restante da manhã"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_marta.json",
+      "path": "meal_offer.consumed",
+      "value": true
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Dante pretende trazer Gerard e Pernida na próxima visita, sem data marcada. Se conquistar um feudo, deseja proteger seu povo e melhorar suas condições de vida; aprecia conhecer pessoas nas aventuras.",
+        "about": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "promessa_hans"
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Dante pretende trazer Gerard e Pernida na próxima visita, sem data marcada. Se conquistar um feudo, deseja proteger seu povo e melhorar suas condições de vida; aprecia conhecer pessoas nas aventuras.",
+        "about": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "promessa_marta"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz aos pais que na próxima visita trará Gerard e Pernida, aprecia conhecer pessoas interessantes nas aventuras e declara que, se conquistar um feudo, fará de tudo para proteger seu povo e melhorar suas condições. Hans e Marta acolhem a intenção e o retorno dos companheiros sem marcar data. Hans relaciona proteção à segurança da estrada, Marta às necessidades da casa. Permanecem juntos durante o desjejum oferecido pela família, gratuito, depois se despedem com afeto.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hans",
+        "npc_marta"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "importance": 4
+    },
+    {
+      "type": "travel",
+      "summary": "Após permanecer com os pais e tomar o desjejum oferecido, Dante se despede e retorna sozinho por Schatten da sombra atrás da estrebaria até a entrada da guilda. O cast custa50mana; nenhum dinheiro é transferido e nenhum acompanhante é transportado.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Dante entra no salão da guilda e é recebido por Gerard com inclinação de cabeça e Meu rei; Pernida ergue os olhos e os dois ficam disponíveis. Não recebem ainda conhecimento da conversa política e da promessa feita aos pais.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Dante disse a Hans e Marta que na próxima visita levará Gerard e Pernida; nenhuma data foi marcada.",
+        "importance": 5,
+        "related": [
+          "pc_dante",
+          "npc_hans",
+          "npc_marta",
+          "npc_gerard",
+          "npc_pernida"
+        ]
+      },
+      {
+        "kind": "goal",
+        "text": "Se conquistar um feudo ou vier a governar, Dante quer fazer de tudo para proteger seu povo e melhorar suas condições de vida; declarou esse propósito a Hans e Marta.",
+        "importance": 8,
+        "related": [
+          "pc_dante",
+          "npc_hans",
+          "npc_marta"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "location": "loc_guilda_ars",
+    "situation": "Dia14às9h15, guilda. Dante voltou sozinho por Schatten após mais tempo e desjejum gratuito com Hans e Marta. Disse que levará Gerard e Pernida na próxima visita, sem data, e que quer proteger seu futuro povo e melhorar suas condições caso conquiste terras. Pais sabem; companheiros ainda não foram informados dessa conversa. Gerard o saúda Meu rei, Pernida fica atento. Saldo11815,mana3900. Walter dia16após meio-dia continua marcado."
+  },
+  "menu": {
+    "options": [
+      "Continuar fazendo missões solo até a manhã do dia16, interrompendo por algo relevante.",
+      "Escolher os próximos contratos com Gerard e Pernida.",
+      "Contar aos dois a conversa com Hans e Marta e a intenção de levá-los na próxima visita.",
+      "Conversar com os dois sobre proteger e melhorar a vida de um futuro povo.",
+      "Consultar com Albrecht o caminho para a residência de Walter antes do encontro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 14 da primavera de K450, manhã\n📅 Dia 16, depois do meio-dia: conversa com Walter na baronia.\n\n— Hoje vim sozinho. Na próxima, trago os dois. O bom da aventura é poder conhecer pessoas interessantes.\n\nHans abre um sorriso e afasta a cadeira um pouco da mesa.\n\n— Traga. Tem lugar para eles aqui.\n\n— E eu quero ouvir o Pernida também — diz Marta. — Da outra vez ele tinha mais perguntas sobre a cerveja do que o Hans sobre o dinheiro.\n\n— A cerveja merece atenção.\n\nMarta ri e empurra o prato de pão e queijo para o centro. Dante continua, com os dois ouvindo:\n\n— Se um dia eu conquistar um feudo, farei de tudo para proteger meu povo e dar melhores condições a ele.\n\nHans acompanha a frase com um movimento lento de cabeça. A mão calejada repousa junto da caneca.\n\n— Uma estrada onde a carga chega inteira já muda a vida de muita gente, rapaz. Para quem vive dela, isso faz diferença todo dia.\n\nMarta olha para a lista que ficou no balcão, depois para o filho.\n\n— Poder comprar o que falta e saber que ainda vai sobrar para o mês seguinte. Ter a casa e a família em paz. — Ela sorri de leve. — É uma boa coisa para querer dar aos outros.\n\nA conversa continua durante o desjejum. Hans precisa levantar para atender uma mesa; Marta vai à cozinha e volta, e os dois retomam o assunto de onde pararam. Há pão repartido, o ruído de canecas sendo recolhidas e tempo para ouvir as vozes conhecidas sem que a visita vire outra tarefa.\n\nQuando chega a hora de partir, Hans se levanta com Dante.\n\n— Gostei de te ver, rapaz. E de ouvir as novidades da sua boca.\n\nMarta o abraça antes que alcance a porta.\n\n— Na próxima, então, os três.\n\nA despedida fica com o calor das mãos dos dois e o cheiro da cozinha. Atrás da estrebaria, Dante encontra a sombra que o trouxe.\n\n— À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.\n\nO pátio da taverna cede lugar à entrada da guilda de Ars. Em poucos passos, o barulho de rodas na estrada dá lugar às vozes junto do quadro de contratos.\n\n⚙️ Desjejum oferecido pela família, sem cobrança · Schatten: **−50 mana → 3.900/4.000** · saldo **11.815 cobres**.\n\nGerard está junto de uma mesa do salão. Ao ver Dante, endireita os ombros sob o casaco branco e inclina a cabeça.\n\n— Meu rei.\n\nPernida ergue os olhos do lugar ao lado. Os dois deixam livre o espaço diante de Dante; não sabem ainda o que ele conversou com os pais.\n\nPerto da parede, Aden se acomoda num banco, de olhos fechados, a manga esquerda vazia e a mão direita pousada no joelho. A manhã continua na guilda. Gerard aguarda, pronto para ouvir o que vem a seguir.\n\n1. Continuar fazendo missões solo até a manhã do dia16, interrompendo por algo relevante.\n2. Escolher os próximos contratos com Gerard e Pernida.\n3. Contar aos dois a conversa com Hans e Marta e a intenção de levá-los na próxima visita.\n4. Conversar com os dois sobre proteger e melhorar a vida de um futuro povo.\n5. Consultar com Albrecht o caminho para a residência de Walter antes do encontro.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 3950,
+      "mana_after": 3900,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: retornar sozinho da sombra atrás da estrebaria dos pais à sombra junto à entrada da guilda de Ars depois da visita",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Otto (npc_otto), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Manter a carroça pronta e procurar outro frete (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 102,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 555,
+    "label": "K450 Primavera 14, 09:15"
+  },
+  "assigned": {
+    "events": [
+      "E000188",
+      "E000189",
+      "E000190"
+    ],
+    "knowledge": [
+      "K0622",
+      "K0623",
+      "K0624",
+      "K0625",
+      "K0626",
+      "K0627",
+      "K0628",
+      "K0629",
+      "K0630",
+      "K0631",
+      "K0632",
+      "K0633"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0005",
+      "M0006"
+    ]
+  },
+  "applied_at": "2026-11-04T20:33:02+00:00",
+  "seal": "039885399eaa2c1a9b39b9f59f7631e3b7a59172857e55dd3afd15308e9b649e"
+}

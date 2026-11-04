@@ -373,6 +373,27 @@
         "day": 162011,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Na casa de prazer, Mara arquiva o controle encerrado da hora de Dante e Vera e organiza os horários correntes; Elsa e Vera conversam no desjejum, Vera com o roupão cruzado e amarrado. Nenhuma reserva, mensagem, cobrança ou compromisso novo de Dante. A situação é observável se os Quincy visitarem a casa; nenhuma das três sabe dos contratos solo recentes do PC.",
+      "about": [
+        "npc_mara_casa",
+        "npc_elsa_casa",
+        "npc_vera_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000175",
+      "confidence": "high",
+      "id": "K0575",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000095"
+      }
     }
   ]
 }
