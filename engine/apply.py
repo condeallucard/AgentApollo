@@ -516,7 +516,8 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
         told = [p for p in paras if not p.lstrip().startswith(("—", "–", '"', "“"))] or paras
         if told:
             scene["last_image"] = told[-1] if len(told[-1]) <= 300 else told[-1][:299] + "…"
-    if "recent" not in upd and relevant:  # turno de mesa (retcon, config) não vira lembrança de cena
+    table_turn = str((turn.get("intent") or {}).get("type") or "").startswith("meta.")
+    if "recent" not in upd and relevant and not table_turn:  # turno de mesa (retcon, config) não vira lembrança de cena
         line = ((turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
                 or next((e.get("summary") for e in turn.get("events") or [] if e.get("summary")), None))
         if line:

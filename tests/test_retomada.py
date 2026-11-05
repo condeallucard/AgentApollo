@@ -43,6 +43,15 @@ class SceneFallbackTest(SandboxCase):
                                                    "actors": [PC, "npc_bruno"], "witnesses": [], "importance": 3}])
         self.assertEqual(self.load("scene.json")["recent"][-1], "Ana pergunta a Bruno pelos lobos")
 
+    def test_table_turn_does_not_become_scene_memory(self):
+        """23 de 66 turnos meta das mesas (dante T000119, klein T000144…) empurravam um fato da cena para fora do
+        scene.recent com o próprio resumo; o comentário do apply já dizia que turno de mesa não vira lembrança de cena."""
+        self.play(intent={"summary": "Ana pergunta a Bruno pelos lobos"})
+        before = self.load("scene.json")["recent"]
+        self.play(intent={"type": "meta.config", "summary": "ajuste de dados da ficha"}, narrative="", menu=None,
+                  state_changes=[op("gm", "set", f"entities/characters/{PC}.json", "profile.voice", "rouca")])
+        self.assertEqual(self.load("scene.json")["recent"], before)
+
     def test_old_period_is_relabeled_without_slack_when_the_clock_moves(self):
         """'manhã do dia 56' às 12:15 passava pela folga de 1 h."""
         clock = self.load("world/clock.json")
