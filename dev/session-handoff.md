@@ -577,7 +577,15 @@ pg-testes`, pasta na exceção do Defender). Depois, pelo pop-up:
 Não feito (fica com o GM): contar a reação gasta por rodada e o "1x/combate" das técnicas (a linha ⏳ e o limite
 saem na ⚙️).
 
-## 3. Próximo trabalho: continuar o j3 do T13
+## 3. Próximo trabalho: continuar o j3 do T15 (quando o autor liberar o jogador)
+
+**2026-11-05 (levas 77–79 e j3 T13–T14).** O j3 está no `T000018` (T14 de 30). A narração `copia/gm/narr/T018.md` **não foi
+ao jogador**: o autor pausou o jogador cego. Para retomar: a sandbox nova pelo passo 1 abaixo (o snapshot já tem o
+`T000018`); um `jogador-cego` novo com o texto de `copia/gm/brief_jogador.py`, acrescido da resposta P14 e da narração
+T018; depois `tr.py` por turno e o "pronto" ao Designer (ele audita cada turno). Mundo vivo em dia (as 3 iniciativas dos
+rostos novos no T14). Os rostos: Arnold Blackboar, Edgar (Markien), o rei Lothar (Valdren); 7 instituições
+(`inst_mesa_escolas` no T14). Próximo do jogo: o conselho da tarde (`SCH0003`: a carta de Milis, as duas contas de Hilda;
+o dízimo e a escola de Milis viram instituição quando o conselho os fundar; gatilho da fase 2 no menu).
 
 **Leva 72 (achados da dante T000087–T000089).** `NAME_CLASH` (aviso: a prosa apresenta pelo ofício alguém com o nome de um NPC fora de cena; 1 em 308 turnos), `ASLEEP_ACTS` (recusa: quem dorme não age, vê nem decide; dante 6 turnos com o sono do T045), a saída do homônimo no `NPC_TIE_UNRECORDED`, Vera → `race_meio_daemon` (troca o `race_mestico` do OOC da leva 71). Simulação em `dev/playtest/leva72/transcript.md`. OOC único (levas 71 e 72) ao autor.
 
