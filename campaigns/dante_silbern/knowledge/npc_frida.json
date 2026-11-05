@@ -59,6 +59,130 @@
         "day": 162011,
         "turn": "T000091"
       }
+    },
+    {
+      "belief": "Na manhã15, fora do salão onde Dante toma o desjejum, Frida procura Gerard no pátio e pede que aponte falhas de base e deslocamento. Gerard aceita observá-la por duas horas, mantendo os golpes de demonstração sem contato. Pernida acompanha parte da instrução. Treino básico, sem luta disputada, vitória, promoção de rank ou candidato Avançado.",
+      "about": [
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K0645",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000105"
+      }
+    },
+    {
+      "belief": "Gerard procuraFrida junto ao quadro da mesma guilda e informa queDante quer conhecer adultos dispostos a crescer e ajudar,não apenas os jáAvançados. Convida para conversar,sem promessa de poder ou emprego. Frida aceita ouvir e o acompanha até a mesa. Ela não ouviu a declaraçãoLichtreich aos dois nem a conversa comAden.",
+      "about": [
+        "npc_gerard",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K0676",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Frida chega à mesa e diz saber trabalhar na estrada e lutar para proteger carga,querendo melhorar nisso; reafirma que ainda não éAvançada. A pergunta dePernida sobre contribuição fora da luta levaFrida a dizer que falará do trabalho conhecido e quer ouvir sobre o resto. Pergunta aDante o que ele procura em quem vai andar com os Quincy. Nenhum compromisso,consentimento aFragmento,concessão ou autorização de inventário ocorre.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000208",
+      "confidence": "high",
+      "id": "K0679",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Gerard me convidou a conversar comDante,que procura adultos dispostos a crescer e ajudar; o mínimoAvançado não é exigido para esta conversa. Nenhum poder,trabalho,juramento ou pagamento foi prometido.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_gerard",
+      "id": "K0684",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Dante diz aFrida: Frida,eu procuro lealdade suprema. O Gerard e Pernida são súditos altamente leais. Gerard responde Ao meu rei com a mão no peito; Pernida diz Sou seu súdito. Frida reconhece que se trata de mais que um trabalho,declara não sentir ainda a devoção dos dois,não finge juramento e permanece interessada em ouvir. Pergunta para queDante quer essa lealdade e o que pretende fazer com quem o seguir. Nenhum segredo de Fragmento,sangue,Letra ou transformação é revelado.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000210",
+      "confidence": "high",
+      "id": "K0688",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Dante diz a Frida que há segredos que não podem contar e pede que pergunte a Gerard e Pernida o que veem nele para chamá-lo de Rei. Ela pergunta a ambos. Gerard explica que já o reconhecia antes da guilda e põe sua espada a serviço dele por convicção; mantém o orgulho dos próprios feitos e cita que Dante reconhece suas vitórias sem tomá-las. Pernida diz que já sabia quem ele era quando chegou,escolhe ficar e valoriza ser ouvido e poder aprender; quer ver crescer o propósito de ajudar e melhorar. Nenhum dos dois conta origem,Rei das Almas,Fragmento,sangue,Schrift ou mecanismo oculto. Frida escuta e pede ouvir de Dante o que pretende construir e o que ela ajudaria a pôr de pé. Não jura,não é transformada nem recebe segredos.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000212",
+      "confidence": "high",
+      "id": "K0695",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000112"
+      }
     }
   ]
 }

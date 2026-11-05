@@ -1,0 +1,29 @@
+{
+  "id": "quest_solo_folhas_14",
+  "title": "Coletar folhas medicinais na margem",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Cartão C do dia14: colher doze ramos medicinais íntegros na margem fora de Ars, seguindo amostra e desenho do pedido. Croqui da área fornecido. Prova: doze ramos conferidos contra amostra e relato. Recompensa471 cobres, 1d401+99 no T000104; prazo fim do dia15. Fauna regional E–D, sem encontro obrigatório.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Entregar os doze ramos identificados",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 471,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": 162014,
+  "on_ignore": "Disponível a outros aventureiros",
+  "on_fail": "Sem entrega não recebe",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "sem_resistencia"
+}

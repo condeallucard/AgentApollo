@@ -2,22 +2,22 @@
   "npc": "npc_frida",
   "goals": [],
   "intentions": [
-    "Escolher serviço adequado no quadro"
+    "Ouvir de Dante o que pretende construir e como poderia contribuir antes de assumir lealdade"
   ],
-  "mood": "concentrada no treino básico",
-  "trajectory": "Mantém a procura de escoltas, mas usa a manhã para praticar base e deslocamento em vez de ficar só diante do quadro",
-  "wants_checked": 162011,
+  "mood": "atenta,levando a proposta mais a sério após ouvir os dois",
+  "trajectory": "Passa da pergunta sobre a devoção dos dois para o propósito concreto ao qual pode escolher servir",
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000091",
-    "decision": "Deixa de percorrer o quadro pela manhã e passa a repetir passo e giro de quadril junto à entrada, sem sacar a faca. Faz cumprimento breve ao rei quando ele retorna com Gerard e Pernida e retoma o exercício.",
+    "turn": "T000112",
+    "decision": "Faz as perguntas aos dois conforme Dante propôs,ouve cada resposta e distingue convicção antiga de promessa de hoje. O testemunho aumenta a seriedade com que considera a proposta,sem criar lealdade suprema automática. Pede ouvir do próprioDante o propósito e sua possível contribuição,aceitando que os segredos não serão contados agora.",
     "uses_knowledge": [
-      "K0505",
-      "K0516"
+      "K0688",
+      "K0684"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000091",
+  "last_appearance_turn": "T000112",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   }
 }

@@ -1873,6 +1873,213 @@
         "day": 162013,
         "turn": "T000103"
       }
+    },
+    {
+      "belief": "Dante retoma os contratos solo até manhã16. Gerard e Pernida ficam em Ars, livres para continuar observações já autorizadas; sabem que o encontro com Walter permanece. Não ouvem a conversa com Hans e Marta.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K0637",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000104"
+      }
+    },
+    {
+      "belief": "Na manhã15, fora do salão onde Dante toma o desjejum, Frida procura Gerard no pátio e pede que aponte falhas de base e deslocamento. Gerard aceita observá-la por duas horas, mantendo os golpes de demonstração sem contato. Pernida acompanha parte da instrução. Treino básico, sem luta disputada, vitória, promoção de rank ou candidato Avançado.",
+      "about": [
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K0644",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000105"
+      }
+    },
+    {
+      "belief": "Na oficina junto ao rio na manhã15, Otto, o curtidor, termina o lote de placas que já vinha secando, separa as peças secas para venda e mantém à parte as ainda úmidas. Pernida vê o resultado e pode contar a Dante quando voltar. Nenhuma venda, comprador novo, material da aranha dos Quincy ou ganho monetário é presumido.",
+      "about": [
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000196",
+      "confidence": "high",
+      "id": "K0647",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000105"
+      }
+    },
+    {
+      "belief": "Às6h do dia16 Gerard e Pernida encontram Dante no salão da guilda, disponíveis para a conversa da tarde. Gerard relata que corrigiu a base de Frida por duas horas; ela continua Intermediária, sem recomendação para dom. Pernida relata que observou essa instrução e a separação das placas secas do lote próprio do curtidor, sem material comprado dos Quincy. Ambos desconhecem a dádiva do sonho e a conversa de Dante com os pais.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K0662",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000106"
+      }
+    },
+    {
+      "belief": "Dante pergunta a Gerard e Pernida se encontraram adulto interessante com arteAvançada para se tornar Quincy e declara que, sem candidato, mudarão a forma de procurar. Gerard informa que não confirmou nenhum; Frida segueIntermediária, com disposição observada para aprender. Pernida não confirmou arteAvançada ou interesse em dom no curtidor. Gerard propõe solicitar indicações a Albrecht e procurar ativamente quem possa demonstrar habilidade, em vez de observar o mesmo pátio; Pernida propõe perguntar a vontade e pergunta se Dante quer alguém pronto ou para crescer. Nenhuma nova busca, mudança do critério, concessão ou compromisso com candidato é decidido pelo PC.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K0670",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000108"
+      }
+    },
+    {
+      "belief": "À mesa da guilda, Dante diz a Gerard e Pernida: Lichtreich, o Império da Luz. Formado por Quincys, vocês já conhecem. Podem trazer pessoas com potencial, principalmente potencial para ajudar e melhorar. Autoriza ampliar a procura além de quem já tem arteAvançada. Ambos aceitam procurar potencial, contribuição e vontade; nenhuma soberania, terra, título, juramento ou concessão de poder é criada pela declaração.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000206",
+      "confidence": "high",
+      "id": "K0674",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Frida chega à mesa e diz saber trabalhar na estrada e lutar para proteger carga,querendo melhorar nisso; reafirma que ainda não éAvançada. A pergunta dePernida sobre contribuição fora da luta levaFrida a dizer que falará do trabalho conhecido e quer ouvir sobre o resto. Pergunta aDante o que ele procura em quem vai andar com os Quincy. Nenhum compromisso,consentimento aFragmento,concessão ou autorização de inventário ocorre.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000208",
+      "confidence": "high",
+      "id": "K0681",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Dante nomeia o império que pretende construir Lichtreich,Império da Luz,formado por Quincys, e autoriza trazer adultos com potencial para ajudar e melhorar,sem exigir que já possuam arteAvançada. Consentimento e escolha final do dom seguem deDante e do possível portador.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K0683",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Dante diz aFrida: Frida,eu procuro lealdade suprema. O Gerard e Pernida são súditos altamente leais. Gerard responde Ao meu rei com a mão no peito; Pernida diz Sou seu súdito. Frida reconhece que se trata de mais que um trabalho,declara não sentir ainda a devoção dos dois,não finge juramento e permanece interessada em ouvir. Pergunta para queDante quer essa lealdade e o que pretende fazer com quem o seguir. Nenhum segredo de Fragmento,sangue,Letra ou transformação é revelado.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000210",
+      "confidence": "high",
+      "id": "K0690",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000110"
+      }
+    },
+    {
+      "belief": "Dante diz a Frida que há segredos que não podem contar e pede que pergunte a Gerard e Pernida o que veem nele para chamá-lo de Rei. Ela pergunta a ambos. Gerard explica que já o reconhecia antes da guilda e põe sua espada a serviço dele por convicção; mantém o orgulho dos próprios feitos e cita que Dante reconhece suas vitórias sem tomá-las. Pernida diz que já sabia quem ele era quando chegou,escolhe ficar e valoriza ser ouvido e poder aprender; quer ver crescer o propósito de ajudar e melhorar. Nenhum dos dois conta origem,Rei das Almas,Fragmento,sangue,Schrift ou mecanismo oculto. Frida escuta e pede ouvir de Dante o que pretende construir e o que ela ajudaria a pôr de pé. Não jura,não é transformada nem recebe segredos.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000212",
+      "confidence": "high",
+      "id": "K0697",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000112"
+      }
     }
   ]
 }

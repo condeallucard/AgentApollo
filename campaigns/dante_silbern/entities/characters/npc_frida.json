@@ -64,7 +64,11 @@
       "lingua_humana"
     ]
   },
-  "training": {},
+  "training": {
+    "espada": {
+      "hours": 2
+    }
+  },
   "inventory": {
     "carried": [
       {

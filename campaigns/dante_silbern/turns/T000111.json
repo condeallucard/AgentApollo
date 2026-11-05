@@ -1,0 +1,140 @@
+{
+  "turn": "T000111",
+  "session": "S0003",
+  "base_revision": 109,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 405
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon restrito autorizado pela correção expressa do usuário sobre O e separação entre Quincy e Schrift. Não rerrola oráculos,não reatribui O a Frida,não altera a reação dela ou lealdade de ninguém. Ajustes só nesta campanha,sem editar engine,regras globais ou cânone do universo.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0003",
+        "scope": "mundo",
+        "turn": "T000111",
+        "text": "Transposição Bleach da campanha: tornar-se Quincy pela linhagem e receber uma Schrift são concessões distintas; Fragmento não concede Letra automaticamente. Nomes e poderes de Schrifts seguem o cânone salvo decisão explícita do autor; O é The Overkill,de Driscoll Berci,fortalecimento por abates,não A Abertura. Vollständig é transformação Quincy distinta da atribuição de Letra; pode amplificar a Schrift de quem a possui,não confundir estágio da Letra com ingresso na linhagem ou acesso automático à transformação. Na recepção do Fragmento,a percepção do Rei como estrela imensa e contida é referência sensorial da mesaSilverhawk reaprovada pelo autor; o saber correspondente pode chegar pelo vínculo,em sonho ou por Wissen,sem conferir rank nem transferir automaticamente memórias desta outra campanha."
+      },
+      "reason": "retcon:correção e autorização expressas do autor nesta resposta"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "retract": "K0685",
+      "reason": "retcon:Schrift inventada corrigida pelo autor; leitura válida preservada em item compensatório"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0691",
+      "reason": "retcon:O é The Overkill,não A Abertura; nenhuma Schrift de Frida confirmada"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A leitura válida de Frida mostra lâminas Intermediárias,agilidade,experiência de estrada,disposição para aprender e orgulho ligado a reconhecimento pelo mérito. Precisa de formação continuada; ainda não tem lealdade suprema a Dante. A atribuição de O,A Abertura foi retirada por erro do mestre; nenhuma Schrift está confirmada ou concedida a ela.",
+        "about": [
+          "npc_frida"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "retract": "F0035",
+      "reason": "retcon:atribuição de Schrift inventada contrariava cânone"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Correção expressa do autor aplicada: retirada a atribuição inventada O,A Abertura de Frida; preservadas avaliação de habilidades,formação,caráter e ausência de lealdade suprema. Sangue/Fragmento e Schrift permanecem distintos. Referência sensorial e Wissen de Silverhawk registrada como transposição desta mesa,sem importar pessoas ou acontecimentos antigos. Eventos originais preservados com errata e conhecimento incorreto retraído. Não há tempo passado,dom concedido ou revelação aos NPCs.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 1,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Dia16,6h45,guilda. Frida ouviu a exigência de lealdade suprema e perguntou pelo propósito de Dante. Olhar do Rei revelou habilidades,potencial e limites atuais,mas a atribuição inventada de O,A Abertura foi corrigida: nenhuma Schrift confirmada ou concedida a Frida. Sigilo Quincy preservado. Próxima ação autorizada é pedir aos dois que expliquem o reconhecimento do Rei sem divulgar segredos. Recursos13328cobres,PV300,mana4000. Walter hoje após meio-dia."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "event": "E000209",
+      "field": "summary",
+      "value": "Dante usa Olhar do Rei silenciosamente em Frida e lê lâminas Intermediárias,agilidade acima da força,formação de estrada,necessidade de formação continuada,orgulho ligado ao mérito e disposição para aprender,sem lealdade suprema atual a Dante. A atribuição de O,A Abertura foi erro de condução retirado pela correção do autor: nenhum nome ou poder de Schrift é confirmado para Frida neste registro. Só Dante recebe a leitura; ninguém ouve segredos.",
+      "reason": "retcon:correção expressa do autor; O canônica é The Overkill,não A Abertura"
+    },
+    {
+      "turn": "T000110",
+      "field": "narrative",
+      "old": "Uma inicial se distingue nessa possibilidade: **O — A Abertura**. O potencial se organiza em torno da brecha entre dois movimentos, do instante em que uma guarda deixa passagem. Não é um escudo que recebe o golpe, nem uma sombra que elimina o caminho. É a chance de abrir passagem onde o adversário julgava ter fechado tudo. A Letra ainda dorme; Frida não a possui nem sabe que Dante a vê.",
+      "new": "A leitura revela potencial de crescimento, mas a atribuição de uma Letra O chamada A Abertura fica retirada pela correção da mesa. Nenhuma Schrift está confirmada ou concedida a Frida.",
+      "reason": "retcon:retirar Schrift inventada por erro do mestre"
+    },
+    {
+      "turn": "T000110",
+      "field": "narrative",
+      "old": "A leitura do Olhar do Rei funciona; o segundo resultado aponta para uma abertura no movimento, não para reduzir distância.",
+      "new": "A leitura do Olhar do Rei funciona; esses resultados não autorizam inventar uma Schrift nem alterar o significado canônico de uma Letra.",
+      "reason": "retcon:oráculo não redefine cânone"
+    }
+  ],
+  "revision_after": 110,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 405,
+    "label": "K450 Primavera 16, 06:45"
+  },
+  "assigned": {
+    "events": [
+      "E000211"
+    ],
+    "knowledge": [
+      "K0692"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T03:23:05+00:00",
+  "seal": "4834ab0af59a194c33b1f0e3bafde56e8267306d406adc9251a7910f5ae6e0a2"
+}

@@ -57,6 +57,45 @@
         "day": 162012,
         "turn": "T000092"
       }
+    },
+    {
+      "belief": "Na manhã16, após a entrega da confirmação pelo agendado SCH0003, Walter lê a carta dos três Quincy e a guarda com a correspondência do encontro. Mantém a recepção para esta tarde. A carta e a conversa já marcada levam a consequência até os Quincy; Dante não recebe notícia instantânea dessa leitura. Nenhum serviço, juramento, título ou alteração de tributo.",
+      "about": [
+        "npc_barao_walter"
+      ],
+      "source": "witnessed",
+      "event": "E000203",
+      "confidence": "high",
+      "id": "K0663",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000107"
+      }
+    },
+    {
+      "belief": "Na manhã16 Walter lê a confirmação escrita encaminhada por Albrecht: os três Quincy aceitam a conversa na residência da baronia hoje após meio-dia; nenhum serviço foi aceito. A carta foi entregue conforme SCH0003.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "via": "npc_albrecht_guilda",
+      "id": "K0664",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000107"
+      }
     }
   ]
 }

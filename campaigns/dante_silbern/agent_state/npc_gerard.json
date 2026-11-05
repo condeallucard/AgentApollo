@@ -15,25 +15,28 @@
     },
     {
       "id": "G3",
-      "text": "Recomendar a Dante adultos voluntários com arte ao menos Avançada, após observar suas habilidades",
+      "text": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, sem exigir arteAvançada; observar o que fazem e ouvir suas intenções",
       "priority": 4,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar Dante à conversa com Walter no dia16 após meio-dia",
-    "Observar combatentes adultos voluntários para recomendar ao rei"
+    "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+    "Procurar e apresentar adultos voluntários com potencial de contribuição,sem mínimoAvançado"
   ],
-  "mood": "atento ao retorno do rei e pronto para agir",
+  "mood": "orgulhoso da posição de súdito,seguro do rei a quem serve",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000103",
-    "decision": "Recebe o retorno de Dante com respeito ao Rei Quincy, endireita os ombros e o saúda como Meu rei; aguarda sua próxima decisão sem inferir onde esteve ou o que falou na visita.",
+    "turn": "T000112",
+    "decision": "Responde diretamente ao pedido do rei pela própria convicção,com orgulho e fidelidade. Reconhecimento anterior a status local vem de sua origem já conhecida; o que Frida ouve se limita à certeza pessoal e à experiência de servir Dante. Não se reduz a empregado pago,não explica segredos e não pressiona Frida a copiar sua história excepcional.",
     "uses_knowledge": [
-      "K0580"
+      "K0003",
+      "K0012",
+      "K0307",
+      "K0689"
     ]
   },
   "reflections": [
@@ -52,8 +55,8 @@
       ]
     }
   ],
-  "trajectory": "Interrompe a observação dos combatentes para estar ao lado do rei quando a correspondência chega",
-  "wants_checked": 162013,
+  "trajectory": "Dá testemunho pessoal da própria lealdade à candidata,com discrição sobre o que só os iniciados conhecem",
+  "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000103"
+  "last_appearance_turn": "T000112"
 }

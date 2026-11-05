@@ -2,21 +2,22 @@
   "npc": "npc_otto_curtidor",
   "goals": [],
   "intentions": [
-    "Terminar a limpeza das placas na bancada e orientar Pernida sobre o ofício"
+    "Oferecer o lote seco aos compradores habituais sem misturar peças úmidas"
   ],
-  "mood": "satisfeito com a atenção ao ofício",
-  "trajectory": "Limpa e conserva material de monstro para vender a compradores de fora",
-  "wants_checked": 162011,
+  "mood": "satisfeito com o lote conservado",
+  "trajectory": "Conclui a etapa de secagem do lote próprio e separa material pronto para venda",
+  "wants_checked": 162014,
   "last_decision": {
-    "turn": "T000091",
-    "decision": "Avança a demonstração para secagem: coloca placas separadas no suporte, explica o risco de guardar úmido e recebe agradecimento. Permite novas visitas para observação, exigindo mãos limpas ao tocar o material; retorna ao próprio trabalho.",
+    "turn": "T000105",
+    "decision": "Já conhece pelo rumorK0359 a promoção e o abate, portanto não os descobre de novo; avança o próprio ofício, separando peças secas das úmidas, e mostra a diferença a Pernida durante a visita. Nenhuma habilidade de armeiro ou compra da carcaça é inventada.",
     "uses_knowledge": [
-      "K0517"
+      "K0359",
+      "K0523"
     ]
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000091",
   "next_initiative": {
-    "day": 162014
+    "day": 162018
   }
 }

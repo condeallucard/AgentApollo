@@ -27,7 +27,15 @@
       "o que fere e o que não fere",
       "por que as pessoas fazem o que fazem"
     ],
-    "build": "1,70 m, esguio e magro, corpo e proporções de adulto, andrógino sob a capa"
+    "build": "1,70 m, esguio e magro, corpo e proporções de adulto, andrógino sob a capa",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Reconhece quem Dante é desde a origem e chegada; quer estar com ele e ver crescer o que pretende construir",
+      "private_basis": "Conhecimento de origemK0004:Dante é a alma do Yhwach e filho do Rei das Almas; Pernida é a mão esquerda que veio ficar com ele. Não atribuir memória de iniciação peloFragmento que não viveu nesta campanha",
+      "public_reason": "Dante pergunta,escuta e lhe permite aprender; Pernida escolhe ficar e contribuir para o que o rei quer fazer crescer",
+      "discretion": "Preserva os segredos diante de candidatos,sem confundir a própria história excepcional com ingresso comumQuincy",
+      "source": "Perfil vigente,K0004,K0013 e depoimentoT000112; misturaBleach autorizada pelo autor"
+    }
   },
   "stats": {
     "attributes": {

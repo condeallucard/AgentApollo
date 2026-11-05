@@ -15,25 +15,28 @@
     },
     {
       "id": "G3",
-      "text": "Recomendar a Dante adultos voluntários com arte ao menos Avançada, observando habilidades e interesse",
+      "text": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, incluindo ofícios e habilidades além do combate, sem exigir arteAvançada",
       "priority": 4,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar Dante à conversa com Walter no dia16 após meio-dia",
-    "Conhecer os lugares e ofícios que encontrar pelo caminho"
+    "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+    "Procurar adultos voluntários com potencial de ajudar e melhorar,incluindo outros ofícios"
   ],
-  "mood": "atento ao que Dante decidir para o restante da manhã",
+  "mood": "tranquilo na própria escolha de ficar",
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000103",
-    "decision": "Ergue os olhos ao retorno de Dante e permanece disponível para acompanhá-lo ou ouvir sua decisão, sem conhecer ainda a conversa com os pais.",
+    "turn": "T000112",
+    "decision": "Explica o reconhecimento com frases curtas,ligado à própria origem e vontade de ficar. Diante de Frida fala apenas de saber quem Dante é,ser ouvido,aprender e querer ver o propósito crescer; preserva qualquer origem sobrenatural e não fabrica experiência de sangue deSilverhawk.",
     "uses_knowledge": [
-      "K0581"
+      "K0004",
+      "K0013",
+      "K0674",
+      "K0690"
     ]
   },
   "reflections": [
@@ -52,9 +55,9 @@
       ]
     }
   ],
-  "trajectory": "Depois de observar conservação de material, acompanha a oportunidade de conhecer outros lugares se o rei decidir ir",
-  "wants_checked": 162013,
+  "trajectory": "Exprime a Frida a vontade pessoal de seguir Dante sem revelar o fundamento sobrenatural do vínculo",
+  "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000103",
+  "last_appearance_turn": "T000112",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

@@ -54,7 +54,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 3900,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -251,7 +251,7 @@
         "kind": "major",
         "name": "Olhar do Rei",
         "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000110"
       },
       {
         "id": "crescimento_acelerado",
@@ -289,11 +289,24 @@
         "id": "bolso_do_viajante",
         "kind": "minor",
         "name": "Bolso do Viajante",
-        "effect": "inventário dimensional pessoal",
+        "effect": "Inventário dimensional pessoal preservado. Estágio2, Tesouro Partilhado: Dante pode, por contato e consentimento, autorizar até3adultos a depositar e retirar objetos inanimados de compartimentos que ele delimita no próprio inventário dimensional. Autorizados acessam seus compartimentos a qualquer distância, sem mana; não veem nem retiram o restante. Dante revoga quando quiser; nenhum autorizado inicial. Não transporta seres vivos nem dispara ataques através do acesso.",
         "mechanics": {
-          "dimensional_storage": true
+          "dimensional_storage": true,
+          "shared_storage": {
+            "max_authorized": 3,
+            "requires_initial_contact": true,
+            "requires_adult_consent": true,
+            "compartments_controlled_by": "pc_dante",
+            "range": "qualquer distância",
+            "mana_cost": 0,
+            "living_beings": false,
+            "attacks_through_access": false,
+            "authorized": [],
+            "revocable": true
+          }
         },
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000106",
+        "stage": 2
       },
       {
         "id": "linguas_desatadas",
@@ -609,7 +622,7 @@
     }
   },
   "money": {
-    "copper": 11815
+    "copper": 13328
   },
   "location": "loc_guilda_ars",
   "conditions": [],
@@ -620,12 +633,12 @@
     "completed": {
       "F": 2,
       "E": 1,
-      "C": 8,
+      "C": 12,
       "D": 3,
       "B": 1,
       "A": 1
     },
-    "consecutive": 15,
+    "consecutive": 19,
     "alias": "Quincy",
     "party_name": "Quincy"
   },

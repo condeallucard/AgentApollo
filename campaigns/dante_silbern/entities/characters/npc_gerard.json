@@ -27,7 +27,15 @@
       "luta e quem vale a pena enfrentar",
       "o rei a quem serve"
     ],
-    "build": "colossal, 2,22 m, ombros e peito de barril, braços grossos de quem ergue escudo"
+    "build": "colossal, 2,22 m, ombros e peito de barril, braços grossos de quem ergue escudo",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Reconhece Dante como seu Rei desde a origem e chegada a esta campanha,antes da placa e feitos locais; não depende de convencimento diário",
+      "private_basis": "Conhecimento de origemK0003:Dante é a alma do Yhwach e filho do Rei das Almas; Gerard é o coração que veio servi-lo. Não recebeu Fragmento em cena nesta campanha,nem viveu as memórias dos portadores deSilverhawk",
+      "public_reason": "Conhece a própria força e a põe a serviço de Dante; preserva orgulho pelos próprios feitos,reconhecidos pelo rei,e segue a direção dele",
+      "discretion": "Não revela origem,fragmento,sangue,poderes ou mecanismos a candidata não iniciada",
+      "source": "Perfil vigente,K0003,K0012 e depoimentoT000112; misturaBleach autorizada pelo autor"
+    }
   },
   "stats": {
     "attributes": {

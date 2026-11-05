@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162013,
+    "day": 162015,
     "minute": 360
   },
-  "turns_since_npc_initiative": 8,
+  "turns_since_npc_initiative": 4,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -44,7 +44,7 @@
       "id": "SCH0003",
       "day": 162015,
       "description": "Entrega ao Barão Walter da confirmação escrita de Dante: os três Quincy aceitam a conversa na residência da baronia no dia16 após meio-dia, sem aceitar serviço antecipadamente.",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_baronia_walter",
@@ -54,17 +54,33 @@
         "importance": 2
       },
       "at": "manhã"
+    },
+    {
+      "id": "SCH0004",
+      "day": 162015,
+      "description": "Aden oferece em sonho, ao despertar da noite15, ampliação do Bolso do Viajante por graça livre, ligada ao feito conjunto da aranha; nenhuma obrigação anexa",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "actors": [
+          "npc_aden",
+          "pc_dante"
+        ],
+        "importance": 4
+      },
+      "at": "manhã",
+      "fulfilled_by": "E000200"
     }
   ],
-  "turns_since_offstage_event": 8,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 18,
+    "slavery": 24,
     "violence": 1,
     "tragedy": 15
   },
   "theme_skips": {
     "violence": 0,
     "slavery": 5,
-    "tragedy": 0
+    "tragedy": 1
   }
 }

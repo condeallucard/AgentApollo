@@ -1,0 +1,174 @@
+{
+  "turn": "T000108",
+  "session": "S0003",
+  "base_revision": 106,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 360
+  },
+  "player_input": "Perguntar a Aden sobre o Tesouro Partilhado antes de autorizar alguém. Perguntar a Gerard e Pernida se acharam alguém interessante de nível avançado para virar Quincy; se não, iremos começar a abordar de maneira diferente. OOC: Dante/Yhwach precisa compartilhar os poderes para crescer; conferir a referência e anotar no GM.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa composta sem resistência ou rolagem. Pergunta mental ao patrono preserva a visibilidade. Relatórios de recrutamento saem só de observações e conhecimento dos dois; ausência de candidato confirmado não vira inexistência deAvançados emArs. OOC de condução e pesquisa externa anotados em gm/yhwach_partilha.md e DNA; nenhuma regra, cânone ou poder retroativo mudou. Nova abordagem e critério são decisão do jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Responde à pergunta mental de Dante a partir do banco junto da parede. Esclarece integralmente a dádiva que concedeu, distinguindo armazenamento de partilha da alma; não cobra uso nem atribui consentimento a terceiros. Fala apenas ao filho.",
+      "uses_knowledge": [
+        "K0658"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno, preciso ao explicar a dádiva",
+        "trajectory": "Deixa claros os contornos da dádiva e entrega ao filho a decisão de uso, preservando a distribuição da alma como poder distinto"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Responde sem inventar resultado: nenhum Avançado confirmado; Frida continuaIntermediária. Reconhece que observou repetidamente o mesmo pátio e propõe pedir indicações de mestres e veteranos a Albrecht e ir até eles. Aguarda a orientação do rei sem baixar o requisito sozinho ou prometer dom a terceiros.",
+      "uses_knowledge": [
+        "K0332",
+        "K0646",
+        "K0661"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "direto, disposto a trocar observação por busca ativa",
+        "trajectory": "Expõe o limite da busca feita e propõe obter indicações e procurar pessoas concretas",
+        "intentions": [
+          "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+          "Receber a nova direção de busca de adultos voluntários para recomendar ao rei"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Informa honestamente que não aferiu arteAvançada ou consentimento do curtidor; conhece seu ofício observado, não uma graduação. Propõe perguntar o que a pessoa quer e questiona o rei se o foco continuará em adultos já fortes ou incluirá quem pode crescer. Não muda o critério por ele.",
+      "uses_knowledge": [
+        "K0333",
+        "K0391",
+        "K0534",
+        "K0647"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso sobre quem o rei pretende fazer crescer",
+        "trajectory": "Passa de observar habilidades para propor investigar também a vontade dos possíveis portadores",
+        "intentions": [
+          "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+          "Ouvir o critério do rei antes de abordar possíveis adultos voluntários"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta mentalmente a Aden como funciona o Tesouro Partilhado e o que recebe um autorizado. Aden explica os contornos já aplicados: contato inicial e consentimento de adulto, até3acessos, compartimentos delimitados por Dante, objetos inanimados a qualquer distância sem mana, revogação. Não transporta gente ou ataques e não concede Fragmento, linhagem ou Letra. Nenhuma pessoa é autorizada.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Gerard e Pernida se encontraram adulto interessante com arteAvançada para se tornar Quincy e declara que, sem candidato, mudarão a forma de procurar. Gerard informa que não confirmou nenhum; Frida segueIntermediária, com disposição observada para aprender. Pernida não confirmou arteAvançada ou interesse em dom no curtidor. Gerard propõe solicitar indicações a Albrecht e procurar ativamente quem possa demonstrar habilidade, em vez de observar o mesmo pátio; Pernida propõe perguntar a vontade e pergunta se Dante quer alguém pronto ou para crescer. Nenhuma nova busca, mudança do critério, concessão ou compromisso com candidato é decidido pelo PC.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "time_label": "manhã do dia16",
+    "situation": "Dia16,6h15,guilda. Aden esclareceu Tesouro Partilhado em conversa mental,sem autorizados ou revelação aos outros. Gerard/Pernida responderam que não confirmaram adultoAvançado e voluntário; Frida segueIntermediária. Propõem busca ativa por indicações e pergunta de vontade,aguardando Dante definir a abordagem. MínimoAvançado permanece até escolha explícita. Recursos inalterados13328cobres,PV300,mana4000. Walter hoje após meio-dia."
+  },
+  "menu": {
+    "options": [
+      "Manter o mínimo Avançado e pedir agora a Albrecht indicações de mestres e veteranos.",
+      "Manter o mínimo Avançado e preparar uma proposta pública para adultos interessados conhecerem os Quincy.",
+      "Ampliar a busca a adultos de outros níveis que tenham potencial e queiram receber um Fragmento.",
+      "Procurar Frida pessoalmente e considerar abrir uma exceção ao critério de Avançado.",
+      "Explicar aos dois como Dante quer construir e fortalecer os Quincy pela partilha da alma."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia16 da primavera de K450,6h15\n📅 Hoje, depois do meio-dia: conversa com Walter na baronia.\n\nO polegar direito de Aden percorre uma dobra do manto. Ele está no banco junto da parede, enquanto Gerard e Pernida permanecem à mesa. A pergunta de Dante chega a ele em pensamento, sem atravessar o salão.\n\n— Como funciona o Tesouro Partilhado? O que recebe quem eu autorizar?\n\nA mão do patrono para sobre o tecido.\n\n— Um lugar para guardar. — A voz vem do banco, baixa. — Uma abertura para alcançar. — Ele inclina a cabeça. — Você escolhe o que deixa do outro lado.\n\nAden explica sem repetir a manifestação do sonho. O primeiro contato precisa de proximidade e do consentimento do adulto; Dante delimita o compartimento a que aquela pessoa terá acesso. Depois, a distância deixa de importar para guardar ou retirar os objetos dali. Até três pessoas podem receber autorização; nenhuma alcança o restante do inventário, e Dante pode revogar o acesso.\n\n— Não leva gente. — Os dedos se fecham devagar. — Não leva golpes. — A palma volta ao joelho. — E não dá a ninguém um pedaço da sua alma.\n\nO Tesouro Partilhado permanece uma extensão do inventário. Tornar alguém Quincy e conceder uma Letra continuam sendo atos distintos, dos poderes de Dante. Nenhuma autorização nasce dessa conversa.\n\nÀ mesa, Gerard espera sem dirigir os olhos para o banco. Pernida acompanha o movimento dos fregueses junto ao balcão até ouvir Dante.\n\n— Encontraram alguém interessante, de nível Avançado, para se tornar Quincy? Se não, vamos mudar a maneira de procurar.\n\nGerard tira a mão do encosto da cadeira.\n\n— Ninguém que eu possa lhe apresentar como Avançado, meu rei. A Frida é Intermediária. Tem disposição para corrigir os próprios erros; isso eu vi. Não vou aumentar o posto dela para lhe trazer um nome.\n\nPernida se volta para os dois.\n\n— Também não confirmei ninguém. Otto conhece as placas. Mostrou como trata. Não vi uma arte Avançada, nem perguntei se quer receber um dom.\n\nGerard passa os dedos pela barba, olhando por um instante na direção do pátio.\n\n— Fiquei olhando quem vinha lutar aqui. Já vi os mesmos pés pisarem aquela terra muitas vezes. — O olhar retorna a Dante. — Podemos pedir indicações ao Albrecht. Quem ensina, quem volta de serviço, quem pode demonstrar o que sabe. Vou até essas pessoas, em vez de esperar que passem diante de mim.\n\n— E perguntar o que querem — acrescenta Pernida.\n\n— Primeiro encontro alguém capaz. Depois ouço o que ele quer.\n\nPernida olha Gerard, depois Dante.\n\n— Você quer alguém pronto? Ou alguém para crescer?\n\nA pergunta fica concreta entre os três. Até aqui, procuraram adultos voluntários que já possuíssem uma arte Avançada. Frida não alcança esse critério; nenhum outro nome foi confirmado. Gerard permanece ereto diante do rei, pronto para receber uma direção diferente, e Pernida aguarda a resposta que dará forma à busca.\n\n1. Manter o mínimo Avançado e pedir agora a Albrecht indicações de mestres e veteranos.\n2. Manter o mínimo Avançado e preparar uma proposta pública para adultos interessados conhecerem os Quincy.\n3. Ampliar a busca a adultos de outros níveis que tenham potencial e queiram receber um Fragmento.\n4. Procurar Frida pessoalmente e considerar abrir uma exceção ao critério de Avançado.\n5. Explicar aos dois como Dante quer construir e fortalecer os Quincy pela partilha da alma.\n6. Outra ação (descreva)",
+  "revision_after": 107,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 375,
+    "label": "K450 Primavera 16, 06:15"
+  },
+  "assigned": {
+    "events": [
+      "E000204",
+      "E000205"
+    ],
+    "knowledge": [
+      "K0665",
+      "K0666",
+      "K0667",
+      "K0668",
+      "K0669",
+      "K0670"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T02:10:05+00:00",
+  "seal": "5b596f7d04a5936e0e086b061b40552e82d31af118bf687712e734d428705cb0"
+}

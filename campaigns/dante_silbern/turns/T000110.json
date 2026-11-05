@@ -1,0 +1,265 @@
+{
+  "turn": "T000110",
+  "session": "S0003",
+  "base_revision": 108,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 395
+  },
+  "player_input": "Usar o Olhar do Rei para avaliar o potencial de Frida e o que falta à alma dela. Frida, eu procuro lealdade suprema. O Gerard e Pernida são súditos altamente leais. OOC: consentimento e lealdade extrema precedem ingresso Quincy; não explicar Fragmento ou segredos ao candidato, que só os aprende depois pelo sangue/alma; conferir Dante Silverhawk.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A aptidão singular latente na alma de Frida é orientada a interpor proteção entre um alvo ameaçado e o golpe que chega?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "A ficha estabelece experiência de proteger cargas e combate com duas facas, mas não define a Letra adormecida. Proteção é coerente com o ofício; deslocamento e ataque também seriam. Sem evidência que privilegie um eixo espiritual, fixa-se incerto50 antes da rolagem. Pergunta sobre aptidão latente, não sobre vontade, consentimento ou sucesso do Olhar.",
+      "roll": 90,
+      "answer": "NÃO",
+      "log_id": "D000056"
+    },
+    {
+      "question": "A aptidão singular latente de Frida é orientada a encurtar o caminho entre ela e um ponto que pretende alcançar?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O primeiro oráculo excluiu proteção por interposição. A ficha temAGI16 acima dos demais atributos, combate com duas facas e treino concreto de passo e giro. Isso favorece afinidade de deslocamento,sem garantir o eixo. Fixa-se provavel antes do dado; não é teste do Olhar nem decisão daNPC.",
+      "roll": 71,
+      "answer": "NÃO, mas",
+      "log_id": "D000057"
+    }
+  ],
+  "resolution": "Bênção de avaliação atua sem teste por ausência de resistência estabelecida. Oráculos definem apenas aptidão espiritual ainda ausente doestado,não vontade,lealdade ou sucesso da leitura. Natureza e carência psicológica derivam da ficha e história daNPC. OOC doautor registrado como regra demesa só desta campanha,não regra global ou conhecimento deFrida. Referências deSilverhawk conferidas no arquivoGit,sem importar personagens ou acontecimentos da campanha antiga. Nenhuma adesão é executada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Recebe a exigência com seriedade e atenção à presença deDante. Não tem história de devoção suficiente para alegar lealdade suprema; responde com honestidade orgulhosa,não como resistência automática ao carisma ou recusa fechada. Quer ouvir o propósito e o lugar dos seguidores antes de dar palavra. Não conhece nem reage à leitura de sua alma ou ao OOC.",
+      "uses_knowledge": [
+        "K0679",
+        "K0684"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "séria,impressionada pela devoção dos dois e interessada em compreender o propósito",
+        "intentions": [
+          "Ouvir para queDante exige lealdade suprema e como pretende tratar quem o seguir"
+        ],
+        "trajectory": "Distingue uma proposta de trabalho de uma possível adesão pessoal; prefere uma palavra verdadeira a fingir devoção"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Afirma lealdade ao próprio rei com gesto e frase curta,sem responder peloPC ou divulgar segredos. DeixaFrida responder por si e esperaDante dizer seu propósito.",
+      "uses_knowledge": [
+        "K0003",
+        "K0682"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso de ser reconhecido como súdito leal"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Afirma ser súdito deDante de modo simples e observa a resposta deFrida,sem explicar dons ou decidir que ela foi aceita.",
+      "uses_knowledge": [
+        "K0683"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento à diferença entre ouvir e querer seguir"
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0002",
+        "scope": "mundo",
+        "turn": "T000110",
+        "text": "Adesão Quincy por concessão de Dante requer adulto,consentimento e lealdade extrema prévios. Candidatos ouvem o compromisso e escolhem aderir sem divulgação antecipada de Fragmento,sangue,Letra ou mecanismo da transformação. Os segredos e o saber correspondente chegam depois do ingresso pelo vínculo de sangue/alma; apenas conteúdo definido ou transmitido é registrado emknowledge,nunca onisciência. Nascimento pela linhagem segue a transposição vigente. Orientação expressa do autor emT000110; não cria lealdade,consentimento ou dom retroativos."
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[4].last_relevant_turn",
+      "value": "T000110",
+      "reason": "Olhar do Rei usado para ler natureza e potencial de Frida"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O Olhar do Rei revelou emFrida a Letra latenteO,A Abertura,orientada à brecha entre guardas e movimentos,não a escudo ou encurtamento espacial. Sua agilidade e disposição de aprender têm potencial; faltam formação técnica continuada e integração da experiência. O orgulho busca reconhecimento pelo mérito. Há interesse e respeito,mas ainda não lealdade suprema aDante. A Letra continua adormecida; Frida não sabe dessa leitura.",
+        "about": [
+          "npc_frida"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A aptidão singular latente na alma de Frida é orientada a interpor proteção entre um alvo ameaçado e o golpe que chega? → NÃO",
+      "by": "oracle",
+      "about": [],
+      "secret": true
+    },
+    {
+      "statement": "A aptidão singular latente de Frida é orientada a encurtar o caminho entre ela e um ponto que pretende alcançar? → NÃO, mas",
+      "by": "oracle",
+      "about": [],
+      "secret": true
+    },
+    {
+      "statement": "Frida tem a Letra latenteO,A Abertura,ligada a reconhecer e criar brecha entre guardas e movimentos; não é escudo de interposição nem encurtamento espacial. Está adormecida,sem poder ativo ou rank concedido. Descoberta pelo Olhar do Rei deDante noT000110; a própriaFrida não conhece a leitura.",
+      "about": [
+        "npc_frida"
+      ],
+      "tags": [
+        "quincy",
+        "potencial",
+        "segredo"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Dante usa Olhar do Rei silenciosamente emFrida. Lê lâminasIntermediárias,agilidade acima da força,formação de estrada e necessidade de integrar a técnica com ensino continuado; orgulho ligado a mérito,disposição real para aprender e ausência de lealdade suprema atual aDante. Os oráculos excluem interposição protetora e encurtamento espacial; NÃO,mas aponta para brechas no movimento. Letra latenteO,A Abertura,ligada a reconhecer e criar passagem entre guardas e movimentos,sem despertar ou mecanismo ativo. SóDante recebe a leitura; nenhum resultado é dito emvoz alta.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz aFrida: Frida,eu procuro lealdade suprema. O Gerard e Pernida são súditos altamente leais. Gerard responde Ao meu rei com a mão no peito; Pernida diz Sou seu súdito. Frida reconhece que se trata de mais que um trabalho,declara não sentir ainda a devoção dos dois,não finge juramento e permanece interessada em ouvir. Pergunta para queDante quer essa lealdade e o que pretende fazer com quem o seguir. Nenhum segredo de Fragmento,sangue,Letra ou transformação é revelado.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Dia16,6h45,guilda. Olhar do Rei leuFrida emsegredo: lâminasIntermediárias,agilidade,formação irregular e disposição de aprender; Letra latenteO,A Abertura,sem despertar; lealdade suprema ainda ausente. Dante declarou exigir lealdade suprema. Frida não jurou nem recusou ouvir; pergunta o propósito e o que fará com seguidores. Gerard/Pernida reafirmaram lealdade. Nenhum segredo Quincy divulgado,dom concedido ou consentimento presumido. TR0002 registra orientação doautor sobre sigilo e adesão. Recursos13328cobres,PV300,mana4000. Walter hoje após meio-dia."
+  },
+  "menu": {
+    "options": [
+      "Explicar a Frida o Lichtreich e o propósito de proteger e melhorar a vida do futuro povo.",
+      "Dizer o que Dante oferece aos seus súditos e o que espera deles, preservando os segredos Quincy.",
+      "Perguntar pelo que Frida já foi leal e se alguma vez precisou sustentar essa lealdade sob pressão.",
+      "Propor que ela conheça os três e trabalhe ao lado deles antes de oferecer uma palavra definitiva.",
+      "Perguntar que compromisso Frida está disposta a assumir agora, sem pedir que finja devoção."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 16 da primavera de K450, 6h45\n📅 Hoje, depois do meio-dia: conversa com Walter na baronia.\n\nFrida mantém as mãos afastadas das facas. Quando os olhos de Dante se firmam nela, seus ombros se endireitam um pouco; a atenção que recebe já não tem a leveza de uma conversa sobre serviço.\n\nO Olhar do Rei atravessa a aparência sem acender luz diante dos outros. O que se apresenta a Dante é uma combatente Intermediária, de movimentos rápidos e formação irregular, construída na estrada. A agilidade vem antes da força; a prática corrigida por Gerard encontra espaço para crescer. Falta uma formação continuada que dê unidade ao que ela aprendeu em trabalhos diferentes.\n\nMais fundo, o orgulho aparece ligado a algo preciso: ser reconhecida pelo trabalho que faz, sem títulos emprestados nem desprezo pela falta de escola. Ela quer aprender. Aceitar correção de alguém melhor não a diminui aos próprios olhos, desde que a correção tenha valor.\n\n🔮 Natureza da aptidão latente: interpor proteção? Incerto,50%; d100=90 → NÃO. Encurtar o caminho até um ponto? Provável,70%; d100=71 → NÃO, mas.\n⚙️ Os dados estabelecem a natureza ainda não definida da aptidão, não o sucesso da bênção. A leitura do Olhar do Rei funciona; esses resultados não autorizam inventar uma Schrift nem alterar o significado canônico de uma Letra.\n\nA leitura revela potencial de crescimento, mas a atribuição de uma Letra O chamada A Abertura fica retirada pela correção da mesa. Nenhuma Schrift está confirmada ou concedida a Frida.\n\nA leitura também distingue vontade de aprender de devoção. Há interesse verdadeiro naquela mesa, respeito pela força que conheceu e orgulho pelo próprio valor. **A lealdade suprema a Dante ainda não existe nela.** O olhar não a confunde com a disposição de ouvir uma proposta.\n\n— Frida, eu procuro lealdade suprema. O Gerard e Pernida são súditos altamente leais.\n\nGerard inclina a cabeça imediatamente. A mão larga se afasta da cadeira e repousa sobre o peito.\n\n— Ao meu rei.\n\nPernida não procura uma frase maior.\n\n— Sou seu súdito.\n\nFrida acompanha os dois. A maneira como respondem faz sua atenção voltar para Dante com mais cuidado. Durante alguns instantes, o barulho do balcão ocupa o intervalo.\n\n— Então não está procurando só alguém para trabalhar ao seu lado.\n\nEla não sorri para aliviar a frase. Olha Dante de frente, embora a presença dele a mantenha imóvel sobre os próprios pés.\n\n— Não vou dizer que já sinto o que eles sentem. Conheci o senhor há poucos dias. Gerard me ensinou, eu aprendi, e vim porque quero ouvir o que pode haver aqui para mim.\n\nO polegar toca a costura do casaco, longe da arma.\n\n— Se eu lhe der minha palavra, quero que ela valha. — A voz fica mais baixa. — Para que o senhor quer essa lealdade? O que pretende fazer com as pessoas que o seguirem?\n\nGerard deixa a mão cair ao lado do corpo. Não responde pelo rei. Pernida observa Frida em silêncio; ela permanece diante da mesa, esperando a resposta de Dante, sem ter ouvido uma palavra sobre sangue ou sobre o que poderia despertar em sua alma.\n\n1. Explicar a Frida o Lichtreich e o propósito de proteger e melhorar a vida do futuro povo.\n2. Dizer o que Dante oferece aos seus súditos e o que espera deles, preservando os segredos Quincy.\n3. Perguntar pelo que Frida já foi leal e se alguma vez precisou sustentar essa lealdade sob pressão.\n4. Propor que ela conheça os três e trabalhe ao lado deles antes de oferecer uma palavra definitiva.\n5. Perguntar que compromisso Frida está disposta a assumir agora, sem pedir que finja devoção.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present' no config) não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_laplace_tecnica «1º assento. Metade-técnica da alma de Laplace, partida por Badigadi na Segunda Grande Guerra Humano-Demônio: herdou a obsessão pelo conhecimento e pelo topo em si, e segue buscando UM oponente de rank divino digno de ser derrotado.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 109,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 405,
+    "label": "K450 Primavera 16, 06:45"
+  },
+  "assigned": {
+    "events": [
+      "E000209",
+      "E000210"
+    ],
+    "knowledge": [
+      "K0685",
+      "K0686",
+      "K0687",
+      "K0688",
+      "K0689",
+      "K0690",
+      "K0691"
+    ],
+    "facts": [
+      "F0033",
+      "F0034",
+      "F0035"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T03:11:42+00:00",
+  "seal": "8abeb93ecefd206d63b9c3869b46fceb1fb1fe2312de85b1066bf7706f465aea",
+  "amended": [
+    {
+      "turn": "T000111",
+      "field": "narrative",
+      "old": "Uma inicial se distingue nessa possibilidade: **O — A Abertura**. O potencial se organiza em torno da brecha entre dois movimentos, do instante em que uma guarda deixa passagem. Não é um escudo que recebe o golpe, nem uma sombra que elimina o caminho. É a chance de abrir passagem onde o adversário julgava ter fechado tudo. A Letra ainda dorme; Frida não a possui nem sabe que Dante a vê.",
+      "new": "A leitura revela potencial de crescimento, mas a atribuição de uma Letra O chamada A Abertura fica retirada pela correção da mesa. Nenhuma Schrift está confirmada ou concedida a Frida.",
+      "reason": "retcon:retirar Schrift inventada por erro do mestre",
+      "seal_was": "cc5496f0dab9f3300d23839eb8bc92472fdb24b42a8134b61de336bca90ffe4f"
+    },
+    {
+      "turn": "T000111",
+      "field": "narrative",
+      "old": "A leitura do Olhar do Rei funciona; o segundo resultado aponta para uma abertura no movimento, não para reduzir distância.",
+      "new": "A leitura do Olhar do Rei funciona; esses resultados não autorizam inventar uma Schrift nem alterar o significado canônico de uma Letra.",
+      "reason": "retcon:oráculo não redefine cânone",
+      "seal_was": "51469390b2f04e77e6c482dd4a819b4cbf64ec79e95ce816b8fcd331a76a485a"
+    }
+  ]
+}

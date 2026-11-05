@@ -5,15 +5,16 @@
   "intentions": [
     "Encaminhar a confirmação dos Quincy ao barão e guardar novas mensagens"
   ],
-  "mood": "satisfeito com a conversa marcada",
+  "mood": "satisfeito com a regularidade das entregas",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000096",
-    "decision": "Redige e encaminha aceitação dos três ao encontro proposto para dia16 após meio-dia, limitando a confirmação à conversa. Distingue a escolha voluntária de Walter de obrigação universal dos nobres. Mantém serviços por negociar.",
+    "turn": "T000106",
+    "decision": "Fornece os pedidos completos, confere resina e pedra e paga784. Continua sem oferecer serviço por Walter ou comprometer os Quincy com a casa.",
     "uses_knowledge": [
-      "K0560"
+      "K0640",
+      "K0579"
     ]
   },
   "reflections": [
@@ -32,9 +33,9 @@
       ]
     }
   ],
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000096",
+  "last_appearance_turn": "T000106",
   "offers": [
     {
       "id": "compra_lote_aranha",
@@ -64,5 +65,5 @@
       ]
     }
   ],
-  "trajectory": "Mantém Dante trabalhando com cartões locais e acompanha seus pagamentos solo enquanto guarda a correspondência"
+  "trajectory": "Conclui mais dois registros solo antes da manhã do encontro dos Quincy com Walter"
 }

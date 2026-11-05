@@ -1,0 +1,122 @@
+{
+  "turn": "T000107",
+  "session": "S0003",
+  "base_revision": 105,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 360
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fecha a consequência de SCH0003 sem duplicar entrega já aplicada pelo tick: Walter agora lê e conhece o aceite. Fluxos do skip conferidos: finanças1567-54; sono e mana aplicados; Frida2h de prática sem semana ou marco; trajetórias de Aden/Gerard/Pernida evoluíram; Hans/Marta ainda aguardam a cotação,300guardados sem compra,nenhuma renda nova estabelecida; renomeQuincy9/reputacao60 emArs sem feito público novo que mude patamar,rumores existentes sem novo destino alcançado neste passo. Relógios políticos avançaram para3/4 e3/6 sem completar. Menu deT106 e relógio6h preservados; nenhuma decisão do PC tomada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Lê a confirmação entregue e mantém a recepção dos três para esta tarde. Guarda a carta com a correspondência do encontro, sem interpretar aceitação da conversa como juramento ou contrato. Não revela aos Quincy sua aposta política nem altera o tributo agora.",
+      "uses_knowledge": [
+        "K0664",
+        "K0548"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Receber os três Quincy hoje após meio-dia e negociar possíveis serviços separadamente"
+        ],
+        "mood": "satisfeito com a confirmação da visita",
+        "trajectory": "Passa da espera por resposta à preparação da conversa com os três, preservando sua própria ambição política"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_barao_walter",
+      "item": {
+        "belief": "Na manhã16 Walter lê a confirmação escrita encaminhada por Albrecht: os três Quincy aceitam a conversa na residência da baronia hoje após meio-dia; nenhum serviço foi aceito. A carta foi entregue conforme SCH0003.",
+        "about": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "via": "npc_albrecht_guilda"
+      },
+      "label": "aceite"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Na manhã16, após a entrega da confirmação pelo agendado SCH0003, Walter lê a carta dos três Quincy e a guarda com a correspondência do encontro. Mantém a recepção para esta tarde. A carta e a conversa já marcada levam a consequência até os Quincy; Dante não recebe notícia instantânea dessa leitura. Nenhum serviço, juramento, título ou alteração de tributo.",
+      "witnesses": [],
+      "actors": [
+        "npc_barao_walter"
+      ],
+      "location": "loc_baronia_walter",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "theme_skip": {
+    "slavery": "F0018 está numa casa abastada específica, fora dos locais visitados nesta montagem de coleta e recuperação de carga; nenhum portador do fato participou. Não transformar isso em ato de Walter nem em incidente sem causa na guilda. A realidade do fato permanece e será apresentada quando houver observação ou vetor pertinente."
+  },
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 106,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 360,
+    "label": "K450 Primavera 16, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000203"
+    ],
+    "knowledge": [
+      "K0663",
+      "K0664"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T01:47:12+00:00",
+  "seal": "0368637d044ca542a53b343c1dcad60e828844d2a39b31c113ab713a2ab40080"
+}

@@ -3,17 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Manter a carroça pronta e procurar outro frete"
+    "Consultar os pontos de carga onde deixou cópia e buscar frete"
   ],
-  "mood": "à procura de trabalho",
+  "mood": "ativo na busca de trabalho",
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000089",
-    "decision": "Com a carroça já revisada, prepara anotação de disponibilidade para fretes junto à entrada da guilda. Vetor aos Quincy: caderno e anotação disponíveis no próximo encontro; nenhum contrato obtido ainda.",
+    "turn": "T000104",
+    "decision": "Amplia a divulgação da disponibilidade aos pontos de carga dos armazéns e registra a tentativa no caderno. Não presume contratação nem recebe dinheiro.",
     "uses_knowledge": [
-      "K0436"
+      "K0500"
     ]
   },
   "reflections": [
@@ -25,9 +25,10 @@
       ]
     }
   ],
-  "wants_checked": 162011,
+  "wants_checked": 162014,
   "static_decisions": 0,
   "last_appearance_turn": "T000022",
   "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem.",
-  "availability_note": "Carroça revisada e disponível; anotação junto ao caderno, à entrada da guilda"
+  "availability_note": "Cópias da disponibilidade levadas aos pontos de carga junto aos armazéns; caderno guarda os locais consultados; sem frete fechado",
+  "trajectory": "Sai da espera na entrada da guilda e leva a disponibilidade aos pontos onde se organiza carga"
 }

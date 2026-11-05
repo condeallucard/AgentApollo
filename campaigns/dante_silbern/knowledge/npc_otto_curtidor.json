@@ -62,6 +62,25 @@
         "day": 162011,
         "turn": "T000091"
       }
+    },
+    {
+      "belief": "Na oficina junto ao rio na manhã15, Otto, o curtidor, termina o lote de placas que já vinha secando, separa as peças secas para venda e mantém à parte as ainda úmidas. Pernida vê o resultado e pode contar a Dante quando voltar. Nenhuma venda, comprador novo, material da aranha dos Quincy ou ganho monetário é presumido.",
+      "about": [
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000196",
+      "confidence": "high",
+      "id": "K0648",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000105"
+      }
     }
   ]
 }

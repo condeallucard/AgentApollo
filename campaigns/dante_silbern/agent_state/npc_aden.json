@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar o filho em silêncio"
+    "Acompanhar o filho e observar como usa a dádiva"
   ],
-  "mood": "sereno, atento à ambição do filho e ao acolhimento da família",
+  "mood": "sereno, preciso ao explicar a dádiva",
   "reflections": [
     {
       "session": "S0001",
@@ -35,19 +35,19 @@
       ]
     }
   ],
-  "trajectory": "Acompanha a escolha de Dante de trabalhar por si e oferece conforto de pai nas pausas",
-  "last_appearance_turn": "T000103",
+  "trajectory": "Deixa claros os contornos da dádiva e entrega ao filho a decisão de uso, preservando a distribuição da alma como poder distinto",
+  "last_appearance_turn": "T000112",
   "static_decisions": 0,
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000102",
-    "decision": "Acompanha a ambição de Dante e a reação dos pais e oferece silenciosamente conforto passageiro sem pedido. Não anuncia futuro, dá coroa ou orienta decisão política; permanece com corpo e lugar junto da lareira.",
+    "turn": "T000108",
+    "decision": "Responde à pergunta mental de Dante a partir do banco junto da parede. Esclarece integralmente a dádiva que concedeu, distinguindo armazenamento de partilha da alma; não cobra uso nem atribui consentimento a terceiros. Fala apenas ao filho.",
     "uses_knowledge": [
-      "K0604"
+      "K0658"
     ]
   },
   "next_initiative": {
-    "day": 162014
+    "day": 162018
   },
-  "last_blessing_turn": "T000102"
+  "last_blessing_turn": "T000106"
 }

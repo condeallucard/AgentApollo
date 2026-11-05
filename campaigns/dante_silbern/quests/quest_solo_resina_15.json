@@ -1,0 +1,29 @@
+{
+  "id": "quest_solo_resina_15",
+  "title": "Coleta de resina fora de Ars",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Cartão C do dia15: recolher resina já endurecida em seis árvores marcadas no croqui dos arredores de Ars, sem descascar árvores novas. Entregar o recipiente do pedido cheio até a marca. Amostra fornecida. Prova: recipiente conferido e relato. Recompensa428 cobres, 1d401+99 no T000106; prazo fim do dia16. Fauna regional E–D, sem encontro obrigatório.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Entregar o recipiente com resina conforme amostra",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 428,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": 162015,
+  "on_ignore": "Disponível a outros aventureiros",
+  "on_fail": "Sem entrega não recebe",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "sem_resistencia"
+}

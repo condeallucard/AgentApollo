@@ -147,6 +147,25 @@
         "day": 162011,
         "turn": "T000089"
       }
+    },
+    {
+      "belief": "Enquanto Dante trabalha fora do salão no dia14, Otto leva sua anotação de disponibilidade da entrada da guilda para os pontos de carga junto aos armazéns, deixando cópia, e retorna à guilda. Amplia o alcance da procura de frete, sem serviço fechado. Vetor: cópia e indicação dos pontos consultados em seu caderno, disponíveis no próximo encontro.",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000194",
+      "confidence": "high",
+      "id": "K0643",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000104"
+      }
     }
   ]
 }

@@ -827,6 +827,64 @@
         "day": 162013,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "Dia14: Albrecht fornece dois cartões C completos, caixas do vau312 e coleta medicinal471. Dante aceita e resolve sozinho: ergue as caixas na água rasa sem esforço e compara os ramos com a amostra. Quatro passagens Schatten, com o verso conhecido, custam200mana no total. Entrega tudo; Albrecht confere e paga783. Nenhum ferimento, encontro hostil ou saque extra.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K0640",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000104"
+      }
+    },
+    {
+      "belief": "Otto, o carroceiro, ampliou a disponibilidade para os pontos de carga junto aos armazéns; a cópia que fica na guilda e o caderno dele indicam onde procurou. Continua sem frete contratado.",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "via": "npc_otto",
+      "id": "K0651",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162014,
+        "turn": "T000105"
+      }
+    },
+    {
+      "belief": "Dia15: Dante trabalha sozinho em dois cartões C completos, coleta de resina428 e recuperação de pedra de moinho356. Recolhe a resina com amostra e croqui; ergue a pedra da vala sem esforço e entrega inteira. Usa quatro passagens Schatten com o verso conhecido, total200mana. Albrecht confere e paga784. Sem ferimento, saque extra ou resistência significativa.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000198",
+      "confidence": "high",
+      "id": "K0654",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000106"
+      }
     }
   ]
 }

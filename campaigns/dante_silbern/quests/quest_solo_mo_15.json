@@ -1,0 +1,29 @@
+{
+  "id": "quest_solo_mo_15",
+  "title": "Recuperar pedra de moinho na vala",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Cartão C do dia15: retirar pedra de moinho caída de carroça em vala rasa nos arredores de Ars e entregar inteira na área de carga da guilda. Croqui e desenho da marca fornecidos. Pedra visível, sem soterramento extraordinário ou correnteza. Prova: pedra íntegra com marca conferida e relato. Recompensa356 cobres, 1d401+99 no T000106; prazo fim do dia16. Fauna regional E–D; não é escolta.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Entregar a pedra de moinho identificada e inteira",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 356,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": 162015,
+  "on_ignore": "Disponível a outros aventureiros",
+  "on_fail": "Sem entrega não recebe",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "sem_resistencia"
+}

@@ -1,0 +1,40 @@
+op create quests/quest_solo_vau_14.json '{"id":"quest_solo_vau_14","title":"Recuperar ferramentas no vau","type":"guild","rank":"C","giver":"npc_albrecht_guilda","status":"open","briefing":"Cartão C do dia14: recuperar duas caixas de ferramentas caídas de uma carroça no vau dos arredores de Ars. Ponto raso marcado em croqui; sem correnteza extraordinária nem carga soterrada. Prova: duas caixas com as marcas do pedido, conteúdo conferido e relato. Recompensa312 cobres, 1d401+99 no T000104; prazo fim do dia15. Fauna regional E–D, sem encontro obrigatório.","objectives":[{"id":"o1","text":"Recuperar e entregar as duas caixas identificadas","done":false}],"reward":{"copper":312,"other":[],"paid":false},"deadline_day":162014,"on_ignore":"Disponível a outros aventureiros","on_fail":"Sem entrega não recebe"}'
+op set quest_solo_vau_14 status completed
+op set quest_solo_vau_14 accepted_by pc_dante
+op set quest_solo_vau_14 party '["pc_dante"]'
+op set quest_solo_vau_14 objectives[0].done true
+op set quest_solo_vau_14 reward.paid true
+op set quest_solo_vau_14 resolved_by sem_resistencia
+op create quests/quest_solo_folhas_14.json '{"id":"quest_solo_folhas_14","title":"Coletar folhas medicinais na margem","type":"guild","rank":"C","giver":"npc_albrecht_guilda","status":"open","briefing":"Cartão C do dia14: colher doze ramos medicinais íntegros na margem fora de Ars, seguindo amostra e desenho do pedido. Croqui da área fornecido. Prova: doze ramos conferidos contra amostra e relato. Recompensa471 cobres, 1d401+99 no T000104; prazo fim do dia15. Fauna regional E–D, sem encontro obrigatório.","objectives":[{"id":"o1","text":"Entregar os doze ramos identificados","done":false}],"reward":{"copper":471,"other":[],"paid":false},"deadline_day":162014,"on_ignore":"Disponível a outros aventureiros","on_fail":"Sem entrega não recebe"}'
+op set quest_solo_folhas_14 status completed
+op set quest_solo_folhas_14 accepted_by pc_dante
+op set quest_solo_folhas_14 party '["pc_dante"]'
+op set quest_solo_folhas_14 objectives[0].done true
+op set quest_solo_folhas_14 reward.paid true
+op set quest_solo_folhas_14 resolved_by sem_resistencia
+op inc pc_dante money.copper 783 --reason 'Dois cartões C solo: vau312 e folhas471'
+op inc pc_dante money.copper -27 --reason 'Almoço e jantar dia14 e desjejum dia15 a8; dormitório noite14 a3; economy.json#items'
+op inc pc_dante guild.completed.C 2
+op inc pc_dante guild.consecutive 2
+op inc pc_dante stats.mana.current -50 --by rules --reason cast:c1
+op inc pc_dante stats.mana.current -50 --by rules --reason cast:c2
+op inc pc_dante stats.mana.current -50 --by rules --reason cast:c3
+op inc pc_dante stats.mana.current -50 --by rules --reason cast:c4
+op set pc_dante stats.mana.current 4000 --by rules --reason 'Sono completo noite14: magic.json#recovery.full_sleep'
+event social 'Dante retoma os contratos solo até manhã16. Gerard e Pernida ficam em Ars, livres para continuar observações já autorizadas; sabem que o encontro com Walter permanece. Não ouvem a conversa com Hans e Marta.' --actors pc_dante,npc_gerard,npc_pernida --witnesses npc_aden --importance 2
+event quest 'Dia14: Albrecht fornece dois cartões C completos, caixas do vau312 e coleta medicinal471. Dante aceita e resolve sozinho: ergue as caixas na água rasa sem esforço e compara os ramos com a amostra. Quatro passagens Schatten, com o verso conhecido, custam200mana no total. Entrega tudo; Albrecht confere e paga783. Nenhum ferimento, encontro hostil ou saque extra.' --actors pc_dante,npc_albrecht_guilda --witnesses npc_aden --importance 3
+event rest 'Dante toma almoço e jantar comuns na guilda no dia14, dorme a noite inteira e toma o desjejum na manhã15. Três refeições de8 e pouso3 totalizam27. Recupera mana3700 para4000; PV300. Está na guilda às6h do dia15, sem interrupção que exija decisão até aqui.' --actors pc_dante --witnesses npc_aden --importance 2
+event npc_offscreen 'Enquanto Dante trabalha fora do salão no dia14, Otto leva sua anotação de disponibilidade da entrada da guilda para os pontos de carga junto aos armazéns, deixando cópia, e retorna à guilda. Amplia o alcance da procura de frete, sem serviço fechado. Vetor: cópia e indicação dos pontos consultados em seu caderno, disponíveis no próximo encontro.' --actors npc_otto --offscreen --importance 2
+npc npc_albrecht_guilda 'Fornece os dois pedidos locais completos, confere as entregas e paga783. Mantém correspondência separada dos serviços solo; não atribui a Walter conhecimento do aceite antes da entrega agendada.' --uses K0554,K0579 --checked --agent-state '{"trajectory":"Mantém os cartões locais e o registro das entregas solo, enquanto a confirmação de Walter segue pelo agendado existente","mood":"ocupado com entregas e pagamentos"}'
+npc npc_gerard 'Aceita que o rei trabalhe sozinho e retoma a observação dos combatentes locais já autorizada, sem aceitar contratos por ele ou abandonar o encontro16. Não tem candidato novo identificado neste intervalo.' --uses K0580,K0546 --checked --agent-state '{"trajectory":"Volta a observar combatentes enquanto o rei trabalha sozinho; preserva a disponibilidade para o encontro16","mood":"impaciente por feitos maiores, leal à escolha do rei"}'
+npc npc_pernida 'Retoma a observação dos ofícios e compara o que já viu de conservação das placas, sem afirmar qualificação profissional ou candidato novo. Continua disponível para acompanhar Dante no encontro16.' --uses K0581,K0547 --checked --agent-state '{"trajectory":"Compara as etapas já observadas de conservação do material, em vez de apenas aguardar Dante","mood":"curioso sobre as diferenças entre os ofícios"}'
+npc npc_otto 'Amplia a divulgação da disponibilidade aos pontos de carga dos armazéns e registra a tentativa no caderno. Não presume contratação nem recebe dinheiro.' --uses K0500 --initiative --motive i1 --checked --agent-state '{"trajectory":"Sai da espera na entrada da guilda e leva a disponibilidade aos pontos onde se organiza carga","intentions":["Consultar os pontos de carga onde deixou cópia e buscar frete"],"mood":"ativo na busca de trabalho","availability_note":"Cópias da disponibilidade levadas aos pontos de carga junto aos armazéns; caderno guarda os locais consultados; sem frete fechado"}'
+set time.advance_minutes 1245
+set time.rest full_sleep
+set scene.location loc_guilda_ars
+set scene.present pc_dante,npc_aden
+set scene.time_label 'manhã do dia15'
+set scene.situation 'Dia15,6h. Primeiro trecho do skip até manhã16: dois cartões C solo pagos783, despesas27, saldo12571; PV300,mana4000 após sono. Dante na guilda pronto para continuar. Nenhuma interrupção até aqui; encontro Walter16tarde mantido. Companheiros continuam atividades em Ars sem participação nem parcela nos ganhos.'
+set resolution 'Montagem da rotina autorizada até manhã15, para processar o tick antes de continuar até16. Trabalho sem resistência real para atributos efetivos30; sem dado de sucesso nem hostilidade inventada. Pagamentos rolados na faixa C100–500; quatro casts e sono registrados. Iniciativa fora de cena de Otto deixa vetor sem dar notícia ao PC. O restante do skip permanece autorizado.'
+set menu null
+set narrative --from campaigns/dante_silbern/gm/T000104_narrative.md

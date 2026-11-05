@@ -15,19 +15,19 @@
     }
   ],
   "intentions": [
-    "Aguardar a aceitação ou contraproposta dos Quincy ao encontro proposto para dia16"
+    "Receber os três Quincy hoje após meio-dia e negociar possíveis serviços separadamente"
   ],
-  "mood": "interessado em negociar serviços com os Quincy",
-  "wants_checked": 162012,
+  "mood": "satisfeito com a confirmação da visita",
+  "wants_checked": 162015,
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000092",
-    "decision": "Após receber a carta no início do dia13, esclarece por escrito que deseja tratar de proteção e reconhecimento das estradas de suas terras, por contratos separados acertados com a guilda. Convida os três para a residência na baronia no dia16 após meio-dia, admite outra data e não exige juramento nem vínculo. Manda a resposta por portador montado, com entrega na guilda no dia14às6.",
+    "turn": "T000107",
+    "decision": "Lê a confirmação entregue e mantém a recepção dos três para esta tarde. Guarda a carta com a correspondência do encontro, sem interpretar aceitação da conversa como juramento ou contrato. Não revela aos Quincy sua aposta política nem altera o tributo agora.",
     "uses_knowledge": [
-      "K0392",
-      "K0551"
+      "K0664",
+      "K0548"
     ]
   },
   "static_decisions": 0,
@@ -40,5 +40,6 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000087"
+  "last_appearance_turn": "T000087",
+  "trajectory": "Passa da espera por resposta à preparação da conversa com os três, preservando sua própria ambição política"
 }

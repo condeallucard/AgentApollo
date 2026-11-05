@@ -1,0 +1,286 @@
+{
+  "turn": "T000105",
+  "session": "S0003",
+  "base_revision": 103,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 360
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pendências do tick15 resolvidas: Frida avança por instrução, Gerard e Pernida evoluem suas trajetórias e o curtidor conclui secagem. Sem conhecimento do PC sobre eventos de fora. A futura dádiva do patrono fica agendada para o despertar16; o skip continua autorizado. Decisões de duração da manhã são registradas como atividades do dia15, sem avançar o relógio do PC separadamente.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Escolhe avançar o próprio preparo em vez de aceitar serviço às cegas: procura o combatente cuja força já conhece e pede correção de base para as facas. Mantém a procura de trabalho, mas dedica a manhã a uma instrução concreta.",
+      "uses_knowledge": [
+        "K0505",
+        "K0516"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Transforma a observação de Gerard em duas horas de instrução básica, antes de voltar à procura de escoltas",
+        "intentions": [
+          "Praticar as correções de base e procurar serviço compatível com lâminas Intermediárias"
+        ],
+        "mood": "orgulhosa, disposta a ouvir correção útil",
+        "next_initiative": {
+          "day": 162017
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita corrigir o deslocamento de Frida: deixa claro que ter pernas rápidas não corrige uma base aberta, mostra a posição e manda repetir. Não oferece Letra, não afirma que ela virou Avançada e não transforma a instrução em combate no seu patamar.",
+      "uses_knowledge": [
+        "K0506"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Em vez de apenas procurar lutadores prontos, começa a corrigir a base de Frida, ainda Intermediária e sem recomendação para dom",
+        "mood": "seguro da própria superioridade, exigente na instrução",
+        "next_initiative": {
+          "day": 162018
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Observa como Gerard corrige o movimento de Frida e depois vai à oficina verificar o resultado da secagem já demonstrada. Compara duas formas de aprender sem anunciar técnica nova.",
+      "uses_knowledge": [
+        "K0547"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Compara demonstração e repetição no treino com a transformação física das placas na oficina",
+        "mood": "atento ao que muda quando se repete um gesto",
+        "next_initiative": {
+          "day": 162018
+        }
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_otto_curtidor",
+      "decision": "Já conhece pelo rumorK0359 a promoção e o abate, portanto não os descobre de novo; avança o próprio ofício, separando peças secas das úmidas, e mostra a diferença a Pernida durante a visita. Nenhuma habilidade de armeiro ou compra da carcaça é inventada.",
+      "uses_knowledge": [
+        "K0359",
+        "K0523"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Conclui a etapa de secagem do lote próprio e separa material pronto para venda",
+        "intentions": [
+          "Oferecer o lote seco aos compradores habituais sem misturar peças úmidas"
+        ],
+        "mood": "satisfeito com o lote conservado",
+        "next_initiative": {
+          "day": 162018
+        }
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Respeita o trabalho solo do filho e mantém a presença silenciosa durante a manhã; escolhe oferecer em sonho na noite seguinte uma ampliação da bênção de armazenamento, ligada à vitória conjunta já testemunhada, sem cobrar serviço ou reivindicar ataques para Dante.",
+      "uses_knowledge": [
+        "K0638",
+        "K0622"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Prepara uma dádiva de partilha em sonho, reconhecendo a vitória conjunta sem resolver um obstáculo do trabalho atual",
+        "mood": "sereno, com afeto pelo filho e pelos que caminham com ele",
+        "intentions": [
+          "Oferecer em sonho a ampliação do Bolso do Viajante, sem condição"
+        ],
+        "next_initiative": {
+          "day": 162018
+        }
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "training.espada",
+      "value": {
+        "hours": 2
+      },
+      "reason": "Duas horas de prática básica com correções; não altera rank"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0004",
+        "day": 162015,
+        "description": "Aden oferece em sonho, ao despertar da noite15, ampliação do Bolso do Viajante por graça livre, ligada ao feito conjunto da aranha; nenhuma obrigação anexa",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "actors": [
+            "npc_aden",
+            "pc_dante"
+          ],
+          "importance": 4
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_albrecht_guilda",
+      "item": {
+        "belief": "Otto, o carroceiro, ampliou a disponibilidade para os pontos de carga junto aos armazéns; a cópia que fica na guilda e o caderno dele indicam onde procurou. Continua sem frete contratado.",
+        "about": [
+          "npc_otto"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "via": "npc_otto"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Na manhã15, fora do salão onde Dante toma o desjejum, Frida procura Gerard no pátio e pede que aponte falhas de base e deslocamento. Gerard aceita observá-la por duas horas, mantendo os golpes de demonstração sem contato. Pernida acompanha parte da instrução. Treino básico, sem luta disputada, vitória, promoção de rank ou candidato Avançado.",
+      "witnesses": [
+        "npc_pernida"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na oficina junto ao rio na manhã15, Otto, o curtidor, termina o lote de placas que já vinha secando, separa as peças secas para venda e mantém à parte as ainda úmidas. Pernida vê o resultado e pode contar a Dante quando voltar. Nenhuma venda, comprador novo, material da aranha dos Quincy ou ganho monetário é presumido.",
+      "witnesses": [
+        "npc_pernida"
+      ],
+      "actors": [
+        "npc_otto_curtidor"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Aden acompanha Dante durante a manhã15 sem falar, sentado junto à parede, olhos fechados, manga esquerda vazia e mão direita no joelho. Não exige mudança de trabalho nem escolhe pelo filho.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "importance": 1,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162014,
+    "to_day": 162014,
+    "report": [],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 104,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 360,
+    "label": "K450 Primavera 15, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000195",
+      "E000196",
+      "E000197"
+    ],
+    "knowledge": [
+      "K0644",
+      "K0645",
+      "K0646",
+      "K0647",
+      "K0648",
+      "K0649",
+      "K0650",
+      "K0651"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T01:43:16+00:00",
+  "seal": "74f374b4d60df53549ca32eac74a366058b770f7f1e7f89807e7e72757decfd6"
+}

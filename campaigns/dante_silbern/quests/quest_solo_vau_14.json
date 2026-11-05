@@ -1,0 +1,29 @@
+{
+  "id": "quest_solo_vau_14",
+  "title": "Recuperar ferramentas no vau",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Cartão C do dia14: recuperar duas caixas de ferramentas caídas de uma carroça no vau dos arredores de Ars. Ponto raso marcado em croqui; sem correnteza extraordinária nem carga soterrada. Prova: duas caixas com as marcas do pedido, conteúdo conferido e relato. Recompensa312 cobres, 1d401+99 no T000104; prazo fim do dia15. Fauna regional E–D, sem encontro obrigatório.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Recuperar e entregar as duas caixas identificadas",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 312,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": 162014,
+  "on_ignore": "Disponível a outros aventureiros",
+  "on_fail": "Sem entrega não recebe",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "sem_resistencia"
+}

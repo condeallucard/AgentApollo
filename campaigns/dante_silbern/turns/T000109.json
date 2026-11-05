@@ -1,0 +1,272 @@
+{
+  "turn": "T000109",
+  "session": "S0003",
+  "base_revision": 107,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 375
+  },
+  "player_input": "Lichtreich, o Império da Luz. Formado por Quincys, vocês já conhecem. Podem trazer pessoas com potencial, principalmente potencial para ajudar e melhorar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Declaração e ordem registradas; não constitui fundação de domínio soberano. NPCs executam o novo critério com candidata já estabelecida e presente no local,sem gerar candidato por conveniência ou precisar deoráculo. Convite e aceitação da conversa são decisões dosNPCs,não consentimento a ritual ou recrutamento concluído. Sem teste por ausência de resistência; para na pergunta concreta deFrida aoPC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita a orientação ampliada e atualiza o objetivo de recrutamento. Pelo desejo de aprender que viu emFrida e sua instrução real, escolhe convidá-la agora para conversar comDante; não a certifica como boa pessoa,Avançada ou Quincy,nem promete um dom. Apresenta o potencial observado e deixa contribuição e interesse serem ouvidos dela.",
+      "uses_knowledge": [
+        "K0682",
+        "K0646",
+        "K0669"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Converte a busca ampliada em uma apresentação concreta:Frida,pela disposição já observada de aprender; outras qualidades ainda serão ouvidas",
+        "intentions": [
+          "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+          "Procurar e apresentar adultos voluntários com potencial de contribuição,sem mínimoAvançado"
+        ],
+        "mood": "orgulhoso do nomeLichtreich,ativo no recrutamento"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita a orientação e reformula a busca para observar o que cada adulto sabe fazer,quer aprender e pretende ajudar,incluindo ofícios. QuandoFrida chega,pergunta o que faz fora da luta,sem tratá-la como aceita ou dar-lhe conhecimento da conversa anterior.",
+      "uses_knowledge": [
+        "K0683",
+        "K0670"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Passa a perguntar por vontade e contribuição prática,além de observar habilidades",
+        "intentions": [
+          "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+          "Procurar adultos voluntários com potencial de ajudar e melhorar,incluindo outros ofícios"
+        ],
+        "mood": "interessado no que uma pessoa pode se tornar"
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Aceita a conversa por conhecerDante e pela instrução útil queGerard lhe deu. Reconhece sua experiência em escoltas e lâminasIntermediárias,não inventa graduação e pede ouvir o queDante procura antes de assumir compromisso. Responde aPernida que pode falar do trabalho que conhece e prefere ouvir sobre o que desconhece.",
+      "uses_knowledge": [
+        "K0684",
+        "K0505",
+        "K0645"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Além de procurar contrato e treino,ouve uma possível proposta deDante,sem aceitar dom ou vínculo antecipadamente",
+        "intentions": [
+          "Ouvir o queDante procura e explicar sua própria experiência antes de decidir"
+        ],
+        "mood": "interessada,franca sobre o que sabe"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_gerard",
+      "op": "set",
+      "file": "agent_state/npc_gerard.json",
+      "path": "goals[2].text",
+      "value": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, sem exigir arteAvançada; observar o que fazem e ouvir suas intenções"
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "set",
+      "file": "agent_state/npc_pernida.json",
+      "path": "goals[2].text",
+      "value": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, incluindo ofícios e habilidades além do combate, sem exigir arteAvançada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[3].hook",
+      "value": "O império a construir é o Lichtreich, o Império da Luz, formado por Quincys. Dante autoriza buscar adultos voluntários com potencial para ajudar e melhorar, mesmo sem arteAvançada; primeira concessão a novo portador ainda por decidir."
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "Dante nomeia o império que pretende construir Lichtreich,Império da Luz,formado por Quincys, e autoriza trazer adultos com potencial para ajudar e melhorar,sem exigir que já possuam arteAvançada. Consentimento e escolha final do dom seguem deDante e do possível portador.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "direcao_gerard"
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Dante nomeia o império que pretende construir Lichtreich,Império da Luz,formado por Quincys, e autoriza trazer adultos com potencial para ajudar e melhorar,sem exigir que já possuam arteAvançada. Consentimento e escolha final do dom seguem deDante e do possível portador.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      },
+      "label": "direcao_pernida"
+    },
+    {
+      "holder": "npc_frida",
+      "item": {
+        "belief": "Gerard me convidou a conversar comDante,que procura adultos dispostos a crescer e ajudar; o mínimoAvançado não é exigido para esta conversa. Nenhum poder,trabalho,juramento ou pagamento foi prometido.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_gerard"
+      },
+      "label": "convite_frida"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, Dante diz a Gerard e Pernida: Lichtreich, o Império da Luz. Formado por Quincys, vocês já conhecem. Podem trazer pessoas com potencial, principalmente potencial para ajudar e melhorar. Autoriza ampliar a procura além de quem já tem arteAvançada. Ambos aceitam procurar potencial, contribuição e vontade; nenhuma soberania, terra, título, juramento ou concessão de poder é criada pela declaração.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard procuraFrida junto ao quadro da mesma guilda e informa queDante quer conhecer adultos dispostos a crescer e ajudar,não apenas os jáAvançados. Convida para conversar,sem promessa de poder ou emprego. Frida aceita ouvir e o acompanha até a mesa. Ela não ouviu a declaraçãoLichtreich aos dois nem a conversa comAden.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_frida"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Frida chega à mesa e diz saber trabalhar na estrada e lutar para proteger carga,querendo melhorar nisso; reafirma que ainda não éAvançada. A pergunta dePernida sobre contribuição fora da luta levaFrida a dizer que falará do trabalho conhecido e quer ouvir sobre o resto. Pergunta aDante o que ele procura em quem vai andar com os Quincy. Nenhum compromisso,consentimento aFragmento,concessão ou autorização de inventário ocorre.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0002",
+        "note": "T000109: Dante declara aos companheiros o nomeLichtreich,Império da Luz,formado porQuincys,e autoriza buscar adultos com potencial para ajudar e melhorar,sem mínimoAvançado. Ainda é objetivo,não soberania fundada."
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_frida"
+    ],
+    "location": "loc_guilda_ars",
+    "time_label": "manhã do dia16",
+    "situation": "Dia16,6h35,guilda. Dante nomeou Lichtreich,Império da Luz,deQuincys,e ampliou busca para adultos voluntários com potencial para ajudar e melhorar,sem mínimoAvançado. ObjetivosG3 atualizados. Gerard trouxeFrida,que aceita somente conversar e pergunta o queDante procura. Potencial observado:disposição de aprender,experiência de estrada,lâminasIntermediárias; vontade e caráter a conhecer. Nenhum dom concedido. Frida não ouviu nomeLichtreich,conversa comAden ou segredo doinventário. Recursos13328cobres,PV300,mana4000. Walter hoje após meio-dia."
+  },
+  "menu": {
+    "options": [
+      "Explicar a Frida o Lichtreich e perguntar que vida ela gostaria de ajudar a construir.",
+      "Usar o Olhar do Rei para avaliar o potencial de Frida e o que falta à alma dela.",
+      "Perguntar por que Frida escolhe proteger cargas e o que faria por quem não pode pagá-la.",
+      "Explicar o Fragmento, a linhagem Quincy e o consentimento antes de perguntar se ela tem interesse.",
+      "Pedir que Gerard e Pernida também procurem pessoas de ofícios diferentes, enquanto Dante conversa com Frida."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia16 da primavera de K450,6h35\n📅 Hoje, depois do meio-dia: conversa com Walter na baronia.\n\nGerard mantém a mão no encosto da cadeira. Pernida espera ao lado, com os dedos enluvados imóveis sobre a mesa. A voz de Dante chega baixa aos dois.\n\n— Lichtreich, o Império da Luz. Formado por Quincys, vocês já conhecem. Podem trazer pessoas com potencial, principalmente potencial para ajudar e melhorar.\n\nO peito de Gerard se ergue sob o branco. Ele repete o nome com cuidado, dando a cada sílaba o peso de uma proclamação.\n\n— Lichtreich.\n\nDepois inclina a cabeça para Dante.\n\n— Então procurarei quem possa crescer a seu lado, meu rei. A força que já tem será só uma parte do que vou olhar.\n\nPernida acompanha o rosto de Dante antes de falar.\n\n— O que sabe fazer. O que quer aprender. Quem quer ajudar.\n\n— E se sustenta o que diz — acrescenta Gerard. — Isso também veremos.\n\nPernida concorda com um movimento curto de cabeça.\n\n— Vou perguntar. Aos que sabem fazer coisas, também.\n\nAden permanece no banco junto da parede, olhos fechados, a manga esquerda vazia. A mão direita repousa aberta sobre o joelho enquanto os dois acolhem a ordem do filho.\n\nGerard afasta a cadeira o suficiente para passar.\n\n— A Frida já me mostrou uma coisa: quer melhorar e aceita trabalhar para isso. Vou chamá-la. O que pode oferecer além das facas, o senhor ouvirá dela.\n\nEle atravessa o salão e vai até o quadro. Frida está ali, com o casaco de couro aberto sobre a camisa e as duas facas no cinto. As orelhas caídas se movem quando Gerard fala com ela; a mulher se volta para a mesa, escuta o restante e o acompanha.\n\nAo se aproximar, ela reconhece Dante com uma inclinação de cabeça. O cabelo castanho termina na altura do queixo; seus olhos passam por Pernida antes de se firmarem no homem sentado diante dela.\n\n— Gerard disse que o senhor quer conhecer gente disposta a crescer e ajudar.\n\n— Foi o que eu disse — confirma o gigante. — Não que já lhe prometeram alguma coisa.\n\n— Eu entendi.\n\nA resposta é direta, sem hostilidade. Frida deixa as mãos longe dos cabos das facas.\n\n— Sei trabalhar na estrada e lutar para proteger uma carga. Quero ficar melhor nisso. Não vou dizer que sou Avançada, porque ainda não sou.\n\nPernida olha para ela.\n\n— E fora de uma luta?\n\nFrida pensa antes de responder.\n\n— Posso falar do trabalho que conheço. Do que não conheço, prefiro ouvir primeiro.\n\nEla volta a atenção para Dante, com os ombros firmes sob o couro.\n\n— O que o senhor procura em alguém que vai andar com vocês?\n\nGerard permanece ao lado, satisfeito por ter trazido uma pessoa que já viu aprender. Frida não estende a mão nem oferece juramento; espera conhecer o lugar que Dante pretende abrir para ela.\n\n1. Explicar a Frida o Lichtreich e perguntar que vida ela gostaria de ajudar a construir.\n2. Usar o Olhar do Rei para avaliar o potencial de Frida e o que falta à alma dela.\n3. Perguntar por que Frida escolhe proteger cargas e o que faria por quem não pode pagá-la.\n4. Explicar o Fragmento, a linhagem Quincy e o consentimento antes de perguntar se ela tem interesse.\n5. Pedir que Gerard e Pernida também procurem pessoas de ofícios diferentes, enquanto Dante conversa com Frida.\n6. Outra ação (descreva)",
+  "revision_after": 108,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 395,
+    "label": "K450 Primavera 16, 06:35"
+  },
+  "assigned": {
+    "events": [
+      "E000206",
+      "E000207",
+      "E000208"
+    ],
+    "knowledge": [
+      "K0671",
+      "K0672",
+      "K0673",
+      "K0674",
+      "K0675",
+      "K0676",
+      "K0677",
+      "K0678",
+      "K0679",
+      "K0680",
+      "K0681",
+      "K0682",
+      "K0683",
+      "K0684"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T02:24:04+00:00",
+  "seal": "122605ad0e1cb628aa69956ac53aac3bc3058f29985f9c48db67e98326b31919"
+}

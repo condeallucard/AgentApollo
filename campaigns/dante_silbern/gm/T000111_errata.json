@@ -1,0 +1,22 @@
+[
+  {
+    "event": "E000209",
+    "field": "summary",
+    "value": "Dante usa Olhar do Rei silenciosamente em Frida e lê lâminas Intermediárias,agilidade acima da força,formação de estrada,necessidade de formação continuada,orgulho ligado ao mérito e disposição para aprender,sem lealdade suprema atual a Dante. A atribuição de O,A Abertura foi erro de condução retirado pela correção do autor: nenhum nome ou poder de Schrift é confirmado para Frida neste registro. Só Dante recebe a leitura; ninguém ouve segredos.",
+    "reason": "retcon:correção expressa do autor; O canônica é The Overkill,não A Abertura"
+  },
+  {
+    "turn": "T000110",
+    "field": "narrative",
+    "old": "Uma inicial se distingue nessa possibilidade: **O — A Abertura**. O potencial se organiza em torno da brecha entre dois movimentos, do instante em que uma guarda deixa passagem. Não é um escudo que recebe o golpe, nem uma sombra que elimina o caminho. É a chance de abrir passagem onde o adversário julgava ter fechado tudo. A Letra ainda dorme; Frida não a possui nem sabe que Dante a vê.",
+    "new": "A leitura revela potencial de crescimento, mas a atribuição de uma Letra O chamada A Abertura fica retirada pela correção da mesa. Nenhuma Schrift está confirmada ou concedida a Frida.",
+    "reason": "retcon:retirar Schrift inventada por erro do mestre"
+  },
+  {
+    "turn": "T000110",
+    "field": "narrative",
+    "old": "A leitura do Olhar do Rei funciona; o segundo resultado aponta para uma abertura no movimento, não para reduzir distância.",
+    "new": "A leitura do Olhar do Rei funciona; esses resultados não autorizam inventar uma Schrift nem alterar o significado canônico de uma Letra.",
+    "reason": "retcon:oráculo não redefine cânone"
+  }
+]

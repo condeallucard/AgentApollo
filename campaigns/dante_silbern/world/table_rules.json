@@ -5,6 +5,18 @@
       "scope": "mundo",
       "turn": "T000058",
       "text": "Gerard e Pernida são companheiros de Dante, sem envolvimento romântico com ele."
+    },
+    {
+      "id": "TR0002",
+      "scope": "mundo",
+      "turn": "T000110",
+      "text": "Adesão Quincy por concessão de Dante requer adulto,consentimento e lealdade extrema prévios. Candidatos ouvem o compromisso e escolhem aderir sem divulgação antecipada de Fragmento,sangue,Letra ou mecanismo da transformação. Os segredos e o saber correspondente chegam depois do ingresso pelo vínculo de sangue/alma; apenas conteúdo definido ou transmitido é registrado emknowledge,nunca onisciência. Nascimento pela linhagem segue a transposição vigente. Orientação expressa do autor emT000110; não cria lealdade,consentimento ou dom retroativos."
+    },
+    {
+      "id": "TR0003",
+      "scope": "mundo",
+      "turn": "T000111",
+      "text": "Transposição Bleach da campanha: ingresso na linhagem Quincy pelo Fragmento é distinto da concessão de Schrift. Nomes e poderes de Schrifts seguem o cânone salvo decisão explícita do autor; O é The Overkill,de Driscoll Berci,fortalecimento por abates. Por confirmação do autor nesta mesa,Vollständig pressupõe Schrift e a concessão ritual adicional de Yhwach com mais sangue; não é concedido automaticamente pelo simples Fragmento. Na recepção do Fragmento,a referência sensorial é o Rei como estrela imensa e contida; o saber correspondente chega pelo vínculo,em sonho ou Wissen,sem conferir rank ou transferir memórias da campanha antiga. Referências: arquivo/mestre-grokbot:campaigns/dante_silverhawk/turns/T000186.json e T000202.json; a condição ritual adicional é decisão desta campanha em T000112,não conclusão independente da pesquisa externa."
     }
   ]
 }

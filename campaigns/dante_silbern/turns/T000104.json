@@ -1,0 +1,585 @@
+{
+  "turn": "T000104",
+  "session": "S0003",
+  "base_revision": 102,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 555
+  },
+  "player_input": "Opção 1: Continuar fazendo missões solo até a manhã do dia16, interrompendo por algo relevante.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        213
+      ],
+      "kept": 213,
+      "modifier": 99,
+      "total": 312,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000052",
+      "id": "r1"
+    },
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        372
+      ],
+      "kept": 372,
+      "modifier": 99,
+      "total": 471,
+      "source": "engine",
+      "purpose": "",
+      "log_id": "D000053",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Montagem da rotina autorizada até manhã15, para processar o tick antes de continuar até16. Trabalho sem resistência real para atributos efetivos30; sem dado de sucesso nem hostilidade inventada. Pagamentos rolados na faixa C100–500; quatro casts e sono registrados. Iniciativa fora de cena de Otto deixa vetor sem dar notícia ao PC. O restante do skip permanece autorizado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Fornece os dois pedidos locais completos, confere as entregas e paga783. Mantém correspondência separada dos serviços solo; não atribui a Walter conhecimento do aceite antes da entrega agendada.",
+      "uses_knowledge": [
+        "K0554",
+        "K0579"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Mantém os cartões locais e o registro das entregas solo, enquanto a confirmação de Walter segue pelo agendado existente",
+        "mood": "ocupado com entregas e pagamentos"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita que o rei trabalhe sozinho e retoma a observação dos combatentes locais já autorizada, sem aceitar contratos por ele ou abandonar o encontro16. Não tem candidato novo identificado neste intervalo.",
+      "uses_knowledge": [
+        "K0580",
+        "K0546"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Volta a observar combatentes enquanto o rei trabalha sozinho; preserva a disponibilidade para o encontro16",
+        "mood": "impaciente por feitos maiores, leal à escolha do rei"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Retoma a observação dos ofícios e compara o que já viu de conservação das placas, sem afirmar qualificação profissional ou candidato novo. Continua disponível para acompanhar Dante no encontro16.",
+      "uses_knowledge": [
+        "K0581",
+        "K0547"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Compara as etapas já observadas de conservação do material, em vez de apenas aguardar Dante",
+        "mood": "curioso sobre as diferenças entre os ofícios"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Amplia a divulgação da disponibilidade aos pontos de carga dos armazéns e registra a tentativa no caderno. Não presume contratação nem recebe dinheiro.",
+      "uses_knowledge": [
+        "K0500"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Sai da espera na entrada da guilda e leva a disponibilidade aos pontos onde se organiza carga",
+        "intentions": [
+          "Consultar os pontos de carga onde deixou cópia e buscar frete"
+        ],
+        "mood": "ativo na busca de trabalho",
+        "availability_note": "Cópias da disponibilidade levadas aos pontos de carga junto aos armazéns; caderno guarda os locais consultados; sem frete fechado"
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c4"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_vau_14.json",
+      "value": {
+        "id": "quest_solo_vau_14",
+        "title": "Recuperar ferramentas no vau",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Cartão C do dia14: recuperar duas caixas de ferramentas caídas de uma carroça no vau dos arredores de Ars. Ponto raso marcado em croqui; sem correnteza extraordinária nem carga soterrada. Prova: duas caixas com as marcas do pedido, conteúdo conferido e relato. Recompensa312 cobres, 1d401+99 no T000104; prazo fim do dia15. Fauna regional E–D, sem encontro obrigatório.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Recuperar e entregar as duas caixas identificadas",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 312,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162014,
+        "on_ignore": "Disponível a outros aventureiros",
+        "on_fail": "Sem entrega não recebe"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_vau_14.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_vau_14.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_vau_14.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_vau_14.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_vau_14.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_vau_14.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_folhas_14.json",
+      "value": {
+        "id": "quest_solo_folhas_14",
+        "title": "Coletar folhas medicinais na margem",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Cartão C do dia14: colher doze ramos medicinais íntegros na margem fora de Ars, seguindo amostra e desenho do pedido. Croqui da área fornecido. Prova: doze ramos conferidos contra amostra e relato. Recompensa471 cobres, 1d401+99 no T000104; prazo fim do dia15. Fauna regional E–D, sem encontro obrigatório.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Entregar os doze ramos identificados",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 471,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162014,
+        "on_ignore": "Disponível a outros aventureiros",
+        "on_fail": "Sem entrega não recebe"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_folhas_14.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_folhas_14.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_folhas_14.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_folhas_14.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_folhas_14.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_folhas_14.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 783,
+      "reason": "Dois cartões C solo: vau312 e folhas471"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -27,
+      "reason": "Almoço e jantar dia14 e desjejum dia15 a8; dormitório noite14 a3; economy.json#items"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.C",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 2
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c4"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "Sono completo noite14: magic.json#recovery.full_sleep"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante retoma os contratos solo até manhã16. Gerard e Pernida ficam em Ars, livres para continuar observações já autorizadas; sabem que o encontro com Walter permanece. Não ouvem a conversa com Hans e Marta.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "quest",
+      "summary": "Dia14: Albrecht fornece dois cartões C completos, caixas do vau312 e coleta medicinal471. Dante aceita e resolve sozinho: ergue as caixas na água rasa sem esforço e compara os ramos com a amostra. Quatro passagens Schatten, com o verso conhecido, custam200mana no total. Entrega tudo; Albrecht confere e paga783. Nenhum ferimento, encontro hostil ou saque extra.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "rest",
+      "summary": "Dante toma almoço e jantar comuns na guilda no dia14, dorme a noite inteira e toma o desjejum na manhã15. Três refeições de8 e pouso3 totalizam27. Recupera mana3700 para4000; PV300. Está na guilda às6h do dia15, sem interrupção que exija decisão até aqui.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Enquanto Dante trabalha fora do salão no dia14, Otto leva sua anotação de disponibilidade da entrada da guilda para os pontos de carga junto aos armazéns, deixando cópia, e retorna à guilda. Amplia o alcance da procura de frete, sem serviço fechado. Vetor: cópia e indicação dos pontos consultados em seu caderno, disponíveis no próximo encontro.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1245,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "time_label": "manhã do dia15",
+    "situation": "Dia15,6h. Primeiro trecho do skip até manhã16: dois cartões C solo pagos783, despesas27, saldo12571; PV300,mana4000 após sono. Dante na guilda pronto para continuar. Nenhuma interrupção até aqui; encontro Walter16tarde mantido. Companheiros continuam atividades em Ars sem participação nem parcela nos ganhos."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 15 da primavera de K450, 6h\n📅 Dia16, depois do meio-dia: conversa com Walter na baronia.\n\nAlbrecht abre espaço entre os comprovantes e põe dois cartões ao lado dos croquis. Um pede duas caixas de ferramentas perdidas num vau; o outro, doze ramos medicinais, com amostra para comparação.\n\n— Os dois cabem antes do encontro. Traga as caixas fechadas e os ramos inteiros.\n\n🎲 Pagamentos C, faixa100–500 cobres: 1d401+99 = [213]+99 = 312; 1d401+99 = [372]+99 = 471.\n⚙️ Fonte: economy.json#quest_rewards.C. Trabalho profissional sem resistência real para os atributos efetivos30 de Dante; não há teste de sucesso.\n\nGerard olha os papéis e depois o rei.\n\n— Estarei aqui quando precisar de mim, meu rei.\n\nPernida acompanha os desenhos com os olhos, antes de se voltar para Gerard.\n\n— Você vai olhar as espadas de novo?\n\n— Até encontrar alguma que mereça ser vista.\n\nOs dois retomam as próprias ocupações enquanto Dante trabalha sozinho. Na margem do vau, a água chega às caixas, mas não oferece resistência ao braço que as ergue: madeira encharcada, ferramentas e tudo sobem num único movimento. Na outra margem indicada pelo pedido, os ramos passam pela comparação com a amostra, separados sem quebrar os talos.\n\nO trajeto entre os pontos desaparece nas sombras. Em cada passagem, a mesma frase baixa acompanha a abertura:\n\n— À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.\n\nAlbrecht confere as marcas das caixas e conta os doze ramos sobre o balcão. Os cartões recebem a baixa;783 cobres vão para a bolsa de Dante. Gerard e Pernida não participam desses serviços nem recebem parte deles.\n\nA tarde termina entre o trabalho concluído, o jantar e o dormitório da guilda. Aden fica sentado junto da parede, de olhos fechados, a manga esquerda vazia e a mão direita no joelho. O repouso atravessa a noite sem trazer outra decisão.\n\n⚙️ Dia14: **+783** em contratos; três refeições, incluindo o desjejum15, e uma noite: **−27**. Saldo **12.571 cobres**. Quatro passagens de Schatten: **−200 mana**; sono completo: **3.700→4.000/4.000**. PV **300/300**.\n\nÀs seis do dia15, o cheiro do desjejum ocupa o salão. O balcão torna a receber papéis, e o trabalho solo continua dentro do período escolhido.",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 3900,
+      "mana_after": 3850,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: guilda até sombra da margem do vau no croqui, sozinho",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 3900,
+      "mana_after": 3850,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: vau até entrada da guilda, sozinho com carga recuperada",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c2"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 3900,
+      "mana_after": 3850,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: guilda até margem medicinal do segundo croqui, sozinho",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c3"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 3900,
+      "mana_after": 3850,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: margem medicinal até entrada da guilda, sozinho com a coleta",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c4"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162014,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_frida age fora de cena — lance: avança o próprio plano: Escolher serviço adequado no quadro (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Gerard (npc_gerard), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gerard) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto_curtidor age fora de cena — lance: descobre o que não viu: E000080 «Na entrada da guilda diante de dezenas, os Quincy apresentam cabeça e carcaça da aranha A e relatam …» (motivo: E000080); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)"
+    ],
+    "events": []
+  },
+  "revision_after": 103,
+  "clock_after": {
+    "absolute_day": 162014,
+    "minute": 360,
+    "label": "K450 Primavera 15, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000191",
+      "E000192",
+      "E000193",
+      "E000194"
+    ],
+    "knowledge": [
+      "K0634",
+      "K0635",
+      "K0636",
+      "K0637",
+      "K0638",
+      "K0639",
+      "K0640",
+      "K0641",
+      "K0642",
+      "K0643"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T01:41:15+00:00",
+  "seal": "86623b453efb7154bac333c04692c27027789481d413881088aaf53ec2c34bde"
+}

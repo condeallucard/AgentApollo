@@ -1,0 +1,191 @@
+{
+  "turn": "T000112",
+  "session": "S0003",
+  "base_revision": 110,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 405
+  },
+  "player_input": "Cena: Frida,pergunte aos dois. Há segredos que não podemos contar,mas pergunte a eles o que veem em mim para me chamar de Rei.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa autorizada resolvida integralmente,sem resistência ou teste. Origem canônica e exceções da campanha orientam os dois sem divulgar isso à candidata. A referência sensorial deSilverhawk está na regra da mesa,mas não é narrada como iniciação que Gerard ou Pernida viveram aqui. Ajustes de caderno e DNA são manutenção de material da mesa,sem evento ou tempo ficcional próprios.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Responde diretamente ao pedido do rei pela própria convicção,com orgulho e fidelidade. Reconhecimento anterior a status local vem de sua origem já conhecida; o que Frida ouve se limita à certeza pessoal e à experiência de servir Dante. Não se reduz a empregado pago,não explica segredos e não pressiona Frida a copiar sua história excepcional.",
+      "uses_knowledge": [
+        "K0003",
+        "K0012",
+        "K0307",
+        "K0689"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso da posição de súdito,seguro do rei a quem serve",
+        "trajectory": "Dá testemunho pessoal da própria lealdade à candidata,com discrição sobre o que só os iniciados conhecem"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Explica o reconhecimento com frases curtas,ligado à própria origem e vontade de ficar. Diante de Frida fala apenas de saber quem Dante é,ser ouvido,aprender e querer ver o propósito crescer; preserva qualquer origem sobrenatural e não fabrica experiência de sangue deSilverhawk.",
+      "uses_knowledge": [
+        "K0004",
+        "K0013",
+        "K0674",
+        "K0690"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "tranquilo na própria escolha de ficar",
+        "trajectory": "Exprime a Frida a vontade pessoal de seguir Dante sem revelar o fundamento sobrenatural do vínculo"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Faz as perguntas aos dois conforme Dante propôs,ouve cada resposta e distingue convicção antiga de promessa de hoje. O testemunho aumenta a seriedade com que considera a proposta,sem criar lealdade suprema automática. Pede ouvir do próprioDante o propósito e sua possível contribuição,aceitando que os segredos não serão contados agora.",
+      "uses_knowledge": [
+        "K0688",
+        "K0684"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta,levando a proposta mais a sério após ouvir os dois",
+        "intentions": [
+          "Ouvir de Dante o que pretende construir e como poderia contribuir antes de assumir lealdade"
+        ],
+        "trajectory": "Passa da pergunta sobre a devoção dos dois para o propósito concreto ao qual pode escolher servir"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[2].text",
+      "value": "Transposição Bleach da campanha: ingresso na linhagem Quincy pelo Fragmento é distinto da concessão de Schrift. Nomes e poderes de Schrifts seguem o cânone salvo decisão explícita do autor; O é The Overkill,de Driscoll Berci,fortalecimento por abates. Por confirmação do autor nesta mesa,Vollständig pressupõe Schrift e a concessão ritual adicional de Yhwach com mais sangue; não é concedido automaticamente pelo simples Fragmento. Na recepção do Fragmento,a referência sensorial é o Rei como estrela imensa e contida; o saber correspondente chega pelo vínculo,em sonho ou Wissen,sem conferir rank ou transferir memórias da campanha antiga. Referências: arquivo/mestre-grokbot:campaigns/dante_silverhawk/turns/T000186.json e T000202.json; a condição ritual adicional é decisão desta campanha em T000112,não conclusão independente da pesquisa externa.",
+      "reason": "Confirmação expressa do autor sobre Vollständig e concessão de Schrift"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Reconhece Dante como seu Rei desde a origem e chegada a esta campanha,antes da placa e feitos locais; não depende de convencimento diário",
+        "private_basis": "Conhecimento de origemK0003:Dante é a alma do Yhwach e filho do Rei das Almas; Gerard é o coração que veio servi-lo. Não recebeu Fragmento em cena nesta campanha,nem viveu as memórias dos portadores deSilverhawk",
+        "public_reason": "Conhece a própria força e a põe a serviço de Dante; preserva orgulho pelos próprios feitos,reconhecidos pelo rei,e segue a direção dele",
+        "discretion": "Não revela origem,fragmento,sangue,poderes ou mecanismos a candidata não iniciada",
+        "source": "Perfil vigente,K0003,K0012 e depoimentoT000112; misturaBleach autorizada pelo autor"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Reconhece quem Dante é desde a origem e chegada; quer estar com ele e ver crescer o que pretende construir",
+        "private_basis": "Conhecimento de origemK0004:Dante é a alma do Yhwach e filho do Rei das Almas; Pernida é a mão esquerda que veio ficar com ele. Não atribuir memória de iniciação peloFragmento que não viveu nesta campanha",
+        "public_reason": "Dante pergunta,escuta e lhe permite aprender; Pernida escolhe ficar e contribuir para o que o rei quer fazer crescer",
+        "discretion": "Preserva os segredos diante de candidatos,sem confundir a própria história excepcional com ingresso comumQuincy",
+        "source": "Perfil vigente,K0004,K0013 e depoimentoT000112; misturaBleach autorizada pelo autor"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Frida que há segredos que não podem contar e pede que pergunte a Gerard e Pernida o que veem nele para chamá-lo de Rei. Ela pergunta a ambos. Gerard explica que já o reconhecia antes da guilda e põe sua espada a serviço dele por convicção; mantém o orgulho dos próprios feitos e cita que Dante reconhece suas vitórias sem tomá-las. Pernida diz que já sabia quem ele era quando chegou,escolhe ficar e valoriza ser ouvido e poder aprender; quer ver crescer o propósito de ajudar e melhorar. Nenhum dos dois conta origem,Rei das Almas,Fragmento,sangue,Schrift ou mecanismo oculto. Frida escuta e pede ouvir de Dante o que pretende construir e o que ela ajudaria a pôr de pé. Não jura,não é transformada nem recebe segredos.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "manhã do dia16",
+    "situation": "Dia16,7h,guilda. A pedido deDante,Frida ouviu os dois sobre por que o reconhecem comoRei. Gerard declara convicção anterior à guilda e orgulho de servir; Pernida afirma reconhecimento,vontade de ficar e apreço por ser ouvido e aprender. Segredos preservados. Frida considera seriamente e pede ao próprioDante o propósito concreto e como poderia ajudar; ainda sem juramento,linhagem ou Schrift. Perfil dos dois registra as bases do vínculo sem memórias importadas. TR0003 atualizada pela confirmação doautor. Recursos13328,PV300,mana4000. Walter hoje após meio-dia."
+  },
+  "menu": {
+    "options": [
+      "Apresentar o Lichtreich e a intenção de proteger e melhorar a vida de seu povo.",
+      "Explicar que os Quincy serão o núcleo do império e perguntar como Frida gostaria de contribuir, preservando os segredos.",
+      "Dizer quais deveres e cuidados Dante assume por quem lhe dá lealdade.",
+      "Perguntar que futuro Frida deseja para si e para as pessoas que quer ajudar.",
+      "Propor que ela os acompanhe em um trabalho para conhecer suas escolhas antes de assumir lealdade definitiva."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 16 da primavera de K450, 7h\n📅 Hoje, depois do meio-dia: conversa com Walter na baronia.\n\nFrida espera diante da mesa. Gerard continua ao lado dela, grande o bastante para deixar pouco espaço entre o encosto da cadeira e seu casaco branco. Pernida acompanha a conversa com as mãos pousadas na madeira.\n\n— Pergunte aos dois — diz Dante. — Há segredos que não podemos contar. Mas pergunte o que veem em mim para me chamar de Rei.\n\nFrida se volta primeiro para Gerard.\n\n— Então diga. Por que ele é seu rei?\n\nO gigante ergue o queixo. A pergunta o faz olhar Dante antes de responder, como se a presença dele bastasse para tornar a palavra evidente.\n\n— Eu já o reconhecia quando vim procurá-lo. Antes de uma placa de aventureiro, antes dos serviços desta guilda. O senhor a quem sirvo estava naquela taverna.\n\n— E o que reconheceu?\n\nGerard abre um sorriso sob o bigode loiro.\n\n— Há coisas que você acaba de ouvir que não vou contar. Mas isto posso dizer: eu sou Gerard. Conheço minha força. Não me ponho ao lado de um homem esperando que ele me convença, todos os dias, de que merece minha espada.\n\nA mão dele pousa no peito, sem que se ajoelhe outra vez.\n\n— Minha espada está a serviço dele. A vitória que conquisto diante do meu rei continua sendo minha vitória; ele não precisa tomá-la de mim para ser maior. E quando decide aonde vamos, eu vou. É para isso que estou ao lado dele.\n\nFrida escuta até o fim, depois procura Pernida.\n\n— E você?\n\n— Sei quem ele é.\n\nPernida olha para Dante. Há uma tranquilidade inteira naquela resposta, sem a proclamação de Gerard.\n\n— Quando cheguei, já sabia. Fiquei com ele porque quero ficar.\n\n— Só isso?\n\n— Não é pouco.\n\nGerard solta um riso breve, satisfeito. Pernida continua sem disputar o volume da voz dele.\n\n— Ele pergunta o que eu vi. Escuta. Deixa que eu aprenda. — Os dedos enluvados se movem uma vez sobre a mesa. — Hoje disse que quer gente que ajude e melhore. Eu quero ver isso crescer.\n\nFrida baixa os olhos por um instante para as mãos dos dois. Uma feita para segurar a espada enorme; a outra quieta sobre a madeira. Quando volta a olhar Dante, já não parece estar comparando pagamento e duração de serviço.\n\n— Vocês já estavam com ele antes de eu conhecer qualquer um dos três.\n\n— Sim — responde Gerard.\n\n— E estão falando do homem que conhecem. Não de uma promessa que ele fez hoje para me trazer.\n\n— Estou falando do meu rei — diz Gerard, simples dessa vez.\n\nNo banco junto da parede, Aden permanece de olhos fechados. Só Dante vê a cabeça branca se inclinar levemente na direção dos dois.\n\nFrida alisa a costura do casaco com o polegar e deixa a mão cair. A resposta deles não se transforma numa devoção que ela ainda não tem, mas recebe a seriedade que pediu.\n\n— Está bem. Eu ouvi. — Ela volta a se dirigir a Dante. — Quero ouvir da sua boca o que pretende construir. Sem esses segredos. O que eu ajudaria a pôr de pé.\n\nGerard deixa livre o espaço diante da mesa. Pernida se aquieta. Frida espera por Dante, com a atenção agora voltada ao futuro que ele quer dar aos seus.\n\n1. Apresentar o Lichtreich e a intenção de proteger e melhorar a vida de seu povo.\n2. Explicar que os Quincy serão o núcleo do império e perguntar como Frida gostaria de contribuir, preservando os segredos.\n3. Dizer quais deveres e cuidados Dante assume por quem lhe dá lealdade.\n4. Perguntar que futuro Frida deseja para si e para as pessoas que quer ajudar.\n5. Propor que ela os acompanhe em um trabalho para conhecer suas escolhas antes de assumir lealdade definitiva.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "tragedy": "A cena é o depoimento solicitado aos dois e a resposta de Frida,no mesmo encontro; nenhum portador de tragédia está envolvido. O alerta apontou personagem canônico distante e não introduz vetor até esta guilda. Preservar a conversa autorizada sem inventar morte ou desgraça para preencher tema."
+  },
+  "revision_after": 111,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 420,
+    "label": "K450 Primavera 16, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000212"
+    ],
+    "knowledge": [
+      "K0693",
+      "K0694",
+      "K0695",
+      "K0696",
+      "K0697"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T03:29:56+00:00",
+  "seal": "d8cf5758142898611921cbfcc9eed5f5dddbb0f4b4708e1dcdea18462af877f8"
+}

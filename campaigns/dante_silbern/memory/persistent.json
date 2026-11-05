@@ -34,7 +34,13 @@
         "E000004"
       ],
       "created_turn": "T000003",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000109",
+          "note": "T000109: Dante declara aos companheiros o nomeLichtreich,Império da Luz,formado porQuincys,e autoriza buscar adultos com potencial para ajudar e melhorar,sem mínimoAvançado. Ainda é objetivo,não soberania fundada."
+        }
+      ]
     },
     {
       "id": "M0003",

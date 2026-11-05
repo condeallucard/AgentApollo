@@ -1,0 +1,667 @@
+{
+  "turn": "T000106",
+  "session": "S0003",
+  "base_revision": 104,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162014,
+    "minute": 360
+  },
+  "player_input": "Continuação da ação autorizada: missões solo até manhã16, interrompendo por algo relevante.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        329
+      ],
+      "kept": 329,
+      "modifier": 99,
+      "total": 428,
+      "source": "engine",
+      "purpose": "Pagamento C do cartão de coleta de resina do dia15",
+      "why": "economy.json#quest_rewards.C fixa100–500 cobres: 1d401+99 percorre uniformemente todos os valores da faixa",
+      "log_id": "D000054",
+      "id": "r1"
+    },
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        257
+      ],
+      "kept": 257,
+      "modifier": 99,
+      "total": 356,
+      "source": "engine",
+      "purpose": "Pagamento C do cartão de recuperação de pedra de moinho do dia15",
+      "why": "economy.json#quest_rewards.C fixa100–500 cobres: 1d401+99 percorre uniformemente todos os valores da faixa",
+      "log_id": "D000055",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Período autorizado encerrado na manhã16 após mais dois C sem resistência real. Quatro casts e recuperação por sono aplicados. Dádiva em sonho cumpre o agendado e a recompensaA atrasada do feito conjunto, sem atribuir a Dante os ataques dos aliados, sem obrigação e sem escolher autorizados. Nenhuma calamidade ou candidato foi fabricado para interromper a rotina. Pendências do tick16 serão resolvidas fora de cena sem atravessar o encontro da tarde.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Fornece os pedidos completos, confere resina e pedra e paga784. Continua sem oferecer serviço por Walter ou comprometer os Quincy com a casa.",
+      "uses_knowledge": [
+        "K0640",
+        "K0579"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Conclui mais dois registros solo antes da manhã do encontro dos Quincy com Walter",
+        "mood": "satisfeito com a regularidade das entregas"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "No sonho agendado oferece a ampliação de partilha por afeto e reconhecimento do feito conjunto, sem pedir fidelidade, tarefa ou uso imediato. Explica os contornos em três falas e deixa ao filho qualquer autorização; não revela sua presença aos companheiros.",
+      "uses_knowledge": [
+        "K0614",
+        "K0622"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": "Amplia uma dádiva para que o filho possa repartir suprimentos sem tomar de ninguém; o uso continua escolha dele",
+        "intentions": [
+          "Acompanhar o filho e observar como usa a dádiva"
+        ],
+        "mood": "afetuoso, sem cobrança"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Retorna ao lado do rei na manhã do compromisso e conta a instrução dada a Frida, distinguindo sua competência atual do potencial. Aguarda a decisão de Dante sobre a manhã e a ida a Walter.",
+      "uses_knowledge": [
+        "K0646",
+        "K0580"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pronto para acompanhar o rei à baronia",
+        "trajectory": "Traz o resultado concreto da instrução e encerra a observação para estar com Dante no dia do encontro"
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Conta o que viu no treino e na secagem, com curiosidade pelas mudanças produzidas pela repetição. Reúne-se ao rei para a conversa da tarde; não presume conhecer o sonho ou os planos ditos aos pais.",
+      "uses_knowledge": [
+        "K0644",
+        "K0647",
+        "K0581"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso pelo lugar que conhecerá com o rei",
+        "trajectory": "Leva a Dante observações de movimento e de ofício feitas enquanto o rei trabalhava"
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c4"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_resina_15.json",
+      "value": {
+        "id": "quest_solo_resina_15",
+        "title": "Coleta de resina fora de Ars",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Cartão C do dia15: recolher resina já endurecida em seis árvores marcadas no croqui dos arredores de Ars, sem descascar árvores novas. Entregar o recipiente do pedido cheio até a marca. Amostra fornecida. Prova: recipiente conferido e relato. Recompensa428 cobres, 1d401+99 no T000106; prazo fim do dia16. Fauna regional E–D, sem encontro obrigatório.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Entregar o recipiente com resina conforme amostra",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 428,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162015,
+        "on_ignore": "Disponível a outros aventureiros",
+        "on_fail": "Sem entrega não recebe"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_resina_15.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_resina_15.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_resina_15.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_resina_15.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_resina_15.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_resina_15.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_solo_mo_15.json",
+      "value": {
+        "id": "quest_solo_mo_15",
+        "title": "Recuperar pedra de moinho na vala",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Cartão C do dia15: retirar pedra de moinho caída de carroça em vala rasa nos arredores de Ars e entregar inteira na área de carga da guilda. Croqui e desenho da marca fornecidos. Pedra visível, sem soterramento extraordinário ou correnteza. Prova: pedra íntegra com marca conferida e relato. Recompensa356 cobres, 1d401+99 no T000106; prazo fim do dia16. Fauna regional E–D; não é escolta.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Entregar a pedra de moinho identificada e inteira",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 356,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162015,
+        "on_ignore": "Disponível a outros aventureiros",
+        "on_fail": "Sem entrega não recebe"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_mo_15.json",
+      "path": "status",
+      "value": "completed"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_mo_15.json",
+      "path": "accepted_by",
+      "value": "pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_mo_15.json",
+      "path": "party",
+      "value": [
+        "pc_dante"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_mo_15.json",
+      "path": "objectives[0].done",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_mo_15.json",
+      "path": "reward.paid",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_solo_mo_15.json",
+      "path": "resolved_by",
+      "value": "sem_resistencia"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 784,
+      "reason": "Dois cartões C solo: resina428 e pedra356"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -27,
+      "reason": "Almoço e jantar15, desjejum16 a8; dormitório noite15 a3; economy.json#items"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.C",
+      "value": 2
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 2
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c4"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "Sono completo noite15: magic.json#recovery.full_sleep"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[9].stage",
+      "value": 2,
+      "reason": "reward:E000080; ampliação em sonho pelo patrono"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[9].effect",
+      "value": "Inventário dimensional pessoal preservado. Estágio2, Tesouro Partilhado: Dante pode, por contato e consentimento, autorizar até3adultos a depositar e retirar objetos inanimados de compartimentos que ele delimita no próprio inventário dimensional. Autorizados acessam seus compartimentos a qualquer distância, sem mana; não veem nem retiram o restante. Dante revoga quando quiser; nenhum autorizado inicial. Não transporta seres vivos nem dispara ataques através do acesso.",
+      "reason": "reward:E000080"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[9].mechanics",
+      "value": {
+        "shared_storage": {
+          "max_authorized": 3,
+          "requires_initial_contact": true,
+          "requires_adult_consent": true,
+          "compartments_controlled_by": "pc_dante",
+          "range": "qualquer distância",
+          "mana_cost": 0,
+          "living_beings": false,
+          "attacks_through_access": false,
+          "authorized": [],
+          "revocable": true
+        }
+      },
+      "reason": "reward:E000080"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[9].last_relevant_turn",
+      "value": "T000106",
+      "reason": "reward:E000080"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Dia15: Dante trabalha sozinho em dois cartões C completos, coleta de resina428 e recuperação de pedra de moinho356. Recolhe a resina com amostra e croqui; ergue a pedra da vala sem esforço e entrega inteira. Usa quatro passagens Schatten com o verso conhecido, total200mana. Albrecht confere e paga784. Sem ferimento, saque extra ou resistência significativa.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "importance": 3,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga almoço e jantar no dia15, dormitório na noite15 e desjejum16, total27. Dorme sono completo; mana3800 retorna4000 e PV300 continua íntegro. O período solo encerra na guilda às6h do dia16. Soma dos dias14–15: quatro C,1567brutos,54despesas,1513líquidos; saldo13328. Companheiros não participaram nem receberam parte.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Na noite15, no sonho que antecede o despertar16, Aden aparece sentado na beira do leito, olhos fechados e manga esquerda vazia, e amplia por graça livre o Bolso do Viajante para estágio2: Tesouro Partilhado. Reconhece que o coração e a mão esquerda venceram a aranha junto do filho; não atribui ataques a Dante. Explica o acesso remoto consentido de até3adultos a compartimentos delimitados, só objetos inanimados, sem mana nem obrigação. Ninguém é autorizado automaticamente e o uso ou recusa cabe a Dante.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "fulfills": "SCH0004",
+      "importance": 5,
+      "reward_of": "E000080",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "bolso_do_viajante",
+        "uso_hoje": "Dante pode autorizar até3adultos consententes a acessar compartimentos de suprimentos à distância, mantendo controle e revogação; capacidade antes inexistente"
+      },
+      "blessing": {
+        "size": "large",
+        "kind": "bencao_melhoria",
+        "trait": "bolso_do_viajante",
+        "stage": 2,
+        "cost": "graca_livre"
+      },
+      "location": "loc_guilda_ars"
+    },
+    {
+      "type": "social",
+      "summary": "Às6h do dia16 Gerard e Pernida encontram Dante no salão da guilda, disponíveis para a conversa da tarde. Gerard relata que corrigiu a base de Frida por duas horas; ela continua Intermediária, sem recomendação para dom. Pernida relata que observou essa instrução e a separação das placas secas do lote próprio do curtidor, sem material comprado dos Quincy. Ambos desconhecem a dádiva do sonho e a conversa de Dante com os pais.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 2,
+      "location": "loc_guilda_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1440,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "location": "loc_guilda_ars",
+    "time_label": "manhã do dia16",
+    "situation": "Dia16às6h,guilda. Skip solo terminou: quatro C,1567brutos,54despesas,1513líquidos; Dante13328cobres,PV300,mana4000. Em sonho Aden ampliou Bolso do Viajante estágio2,Tesouro Partilhado,por feitoE000080; nenhum autorizado, companheiros não sabem. Gerard relata instrução básica de Frida ainda Intermediária; Pernida relata placas secas do curtidor. Encontro Walter hoje após meio-dia permanece,sem contrato aceito; confirmação SCH0003 vence nesta manhã. Próxima decisão é de Dante."
+  },
+  "menu": {
+    "options": [
+      "Perguntar a Aden sobre o Tesouro Partilhado antes de autorizar alguém.",
+      "Explicar a nova bênção a Gerard e Pernida e propor compartilhar suprimentos.",
+      "Perguntar a Gerard mais sobre a instrução de Frida.",
+      "Consultar com Albrecht o caminho e o tempo de viagem até a residência de Walter.",
+      "Conversar com os dois sobre a visita aos pais e o futuro povo que Dante quer proteger."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 16 da primavera de K450, 6h\n📅 Hoje, depois do meio-dia: conversa com Walter na baronia.\n\nOs cartões entram e saem do balcão durante os dois dias. Albrecht deixa os croquis junto de cada pedido, confere as entregas e passa os pagamentos sem misturá-los às contas dos Quincy.\n\nNo dia14, duas caixas de ferramentas saem da água rasa de um vau nos braços de Dante; a madeira encharcada não chega a fazê-lo mudar de postura. Depois vêm doze ramos medicinais, colhidos pela amostra. No dia15, a resina endurecida enche o recipiente marcado, e uma pedra de moinho sobe de uma vala como se alguém estivesse recolhendo um prato caído.\n\n🎲 Pagamentos C, faixa100–500 cobres, 1d401+99 por cartão: vau **[213]+99=312**; folhas **[372]+99=471**; resina **[329]+99=428**; pedra de moinho **[257]+99=356**.\n⚙️ Fonte: economy.json#quest_rewards.C. São trabalhos sem resistência real para os atributos efetivos30 de Dante; não exigem teste de sucesso.\n\nSchatten encurta as idas e voltas. A cada abertura, a voz baixa repete:\n\n— À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.\n\nO vau, a margem, as árvores e a vala cedem lugar à entrada da guilda. O tempo fica com o trabalho e a conferência, em vez de desaparecer na estrada. Almoço, jantar, cama no dormitório; o segundo dia repete o ritmo sem ferimento ou incidente que peça outra escolha.\n\n⚙️ **Quatro contratos C: +1.567 cobres. Refeições e duas noites: −54. Ganho líquido: +1.513 → saldo13.328.** Oito passagens de Schatten custam400mana ao longo do período; o sono de cada noite repõe a reserva. **PV300/300 · Mana4.000/4.000.** Os ganhos são de Dante.\n\nNa última noite, o dormitório permanece no sonho, mas o som dos outros leitos se afasta. Aden está sentado na beira da cama, de olhos fechados. A manga esquerda cai vazia; a mão direita repousa aberta sobre o joelho.\n\n— Meu coração e minha mão caminham com você — diz ele, baixo. — Aquela vitória foi de vocês. — Os dedos se movem uma vez. — Nem tudo precisa ficar guardado para um só.\n\nA abertura do inventário dimensional aparece diante de Dante como uma dobra sem profundidade. Dentro dela, três espaços se distinguem do restante, separados por linhas claras. A mão de Aden não atravessa a dobra; ele apenas fecha dois dedos, e as bordas deixam de oscilar.\n\n— Você escolhe quem entra. — A voz chega da beira do leito. — E o que cada um alcança. — Uma pausa. — Pode fechar quando quiser.\n\nO sentido da mudança se torna preciso: até três adultos que consintam podem receber acesso, por contato com Dante, a compartimentos delimitados por ele. Depois disso, conseguem guardar ou retirar os objetos desses espaços de onde estiverem, sem gastar mana. O restante do inventário continua privado. Seres vivos e ataques não atravessam esse acesso.\n\n— Não me deve nada. — A mão volta ao joelho. — Nem precisa usar hoje. — Aden inclina de leve a cabeça. — É seu.\n\n✨ **Bolso do Viajante, estágio2 — Tesouro Partilhado.** Acesso remoto a suprimentos para até três adultos consententes, com compartimentos e revogação sob controle de Dante. **Ninguém foi autorizado.**\n\nQuando o ruído do salão ocupa novamente o lugar do sonho, a manhã do dia16 começa com cheiro de comida quente. Gerard está diante da mesa, enorme sob o branco; Pernida ocupa o lugar ao lado. Aden permanece num banco junto da parede, visível apenas a Dante.\n\n— Meu rei. Hoje vamos conhecer a casa do barão.\n\nGerard apoia uma mão no encosto de uma cadeira e acrescenta, com satisfação:\n\n— A Frida me pediu que olhasse a base dela. Duas horas corrigindo os pés. Pelo menos sabe ouvir quando encontra alguém que tem o que ensinar.\n\n— Ela repetiu — diz Pernida. — Ficou diferente.\n\n— Ficou menos aberta. Ainda tem trabalho pela frente.\n\nPernida passa os dedos enluvados pela borda da mesa.\n\n— As placas também mudaram. As secas já podem sair do suporte. As outras ficam. Otto mostrou.\n\nGerard volta a atenção para Dante. Os dois estão prontos para acompanhá-lo; a conversa com Walter ainda pertence à tarde, e há uma manhã inteira antes dela.\n\n1. Perguntar a Aden sobre o Tesouro Partilhado antes de autorizar alguém.\n2. Explicar a nova bênção a Gerard e Pernida e propor compartilhar suprimentos.\n3. Perguntar a Gerard mais sobre a instrução de Frida.\n4. Consultar com Albrecht o caminho e o tempo de viagem até a residência de Walter.\n5. Conversar com os dois sobre a visita aos pais e o futuro povo que Dante quer proteger.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: guilda até a sombra da coleta de resina no croqui do dia15, sozinho",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: ponto de resina até entrada da guilda, sozinho com a coleta",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c2"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: guilda até a sombra junto da pedra de moinho caída na vala do croqui, sozinho",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c3"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: vala até entrada da guilda, sozinho com a pedra recuperada",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "id": "c4"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162014,
+    "to_day": 162015,
+    "report": [
+      "⏰ Baronia de Walter: 'Escolher o lado' 3/4",
+      "⏰ Coroa de Asura: 'A Sucessão' 3/6",
+      "⏰ Igreja de Milis: 'O Conclave' 3/6",
+      "📅 agendado: Entrega ao Barão Walter da confirmação escrita de Dante: os três Quincy aceitam a conversa na residência da baronia no dia16 após meio-dia, sem aceitar serviço antecipadamente."
+    ],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": [
+      "E000202"
+    ]
+  },
+  "revision_after": 105,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 360,
+    "label": "K450 Primavera 16, 06:00"
+  },
+  "assigned": {
+    "events": [
+      "E000198",
+      "E000199",
+      "E000200",
+      "E000201",
+      "E000202"
+    ],
+    "knowledge": [
+      "K0652",
+      "K0653",
+      "K0654",
+      "K0655",
+      "K0656",
+      "K0657",
+      "K0658",
+      "K0659",
+      "K0660",
+      "K0661",
+      "K0662"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T01:46:01+00:00",
+  "seal": "18b41e8b63115b90ec07e5c9363d17f386c6e3d03fc1e07829d06519e4d96aa5"
+}

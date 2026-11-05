@@ -460,6 +460,55 @@
         "day": 162013,
         "by": "event"
       }
+    },
+    {
+      "id": "F0033",
+      "statement": "A aptidão singular latente na alma de Frida é orientada a interpor proteção entre um alvo ameaçado e o golpe que chega? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000110",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0034",
+      "statement": "A aptidão singular latente de Frida é orientada a encurtar o caminho entre ela e um ponto que pretende alcançar? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000110",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0035",
+      "statement": "Frida tem a Letra latenteO,A Abertura,ligada a reconhecer e criar brecha entre guardas e movimentos; não é escudo de interposição nem encurtamento espacial. Está adormecida,sem poder ativo ou rank concedido. Descoberta pelo Olhar do Rei deDante noT000110; a própriaFrida não conhece a leitura.",
+      "about": [
+        "npc_frida"
+      ],
+      "tags": [
+        "quincy",
+        "potencial",
+        "segredo"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000110",
+        "day": 162015,
+        "by": "event"
+      },
+      "retracted": {
+        "turn": "T000111",
+        "reason": "retcon:atribuição de Schrift inventada contrariava cânone"
+      }
     }
   ]
 }
