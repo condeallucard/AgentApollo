@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar o filho e observar como usa a dádiva"
+    "Acompanhar o filho sem decidir suas ações"
   ],
-  "mood": "sereno,presente na passagem da conversa para aambição política do filho",
+  "mood": "sereno,carinho silencioso ao apoiar a cura escolhida pelo filho",
   "reflections": [
     {
       "session": "S0001",
@@ -35,19 +35,20 @@
       ]
     }
   ],
-  "trajectory": "Deixa claros os contornos da dádiva e entrega ao filho a decisão de uso, preservando a distribuição da alma como poder distinto",
-  "last_appearance_turn": "T000127",
+  "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
+  "last_appearance_turn": "T000132",
   "static_decisions": 0,
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000117",
-    "decision": "Permanece no banco,deolhos fechados,só a mão direita emmovimento,e dá ao filho conforto físico passageiro emsilêncio. Não decide política,não lê mente e não encerra a cena com comentário.",
+    "turn": "T000132",
+    "decision": "Permanece napedra,olhosfechados,mangaesquerda vazia.Seeu filho curar o vencido e oferece sempedido uma bênção pequena passageira de arlimpo e tranquilo no toque,desviando poeira enquanto ele conjura,inclinando a mãodireita.Sem fala,contrapartida,poderextra oufecho de cena.",
     "uses_knowledge": [
-      "K0725"
+      "K0853",
+      "K0860"
     ]
   },
   "next_initiative": {
     "day": 162018
   },
-  "last_blessing_turn": "T000117"
+  "last_blessing_turn": "T000132"
 }

@@ -1,0 +1,117 @@
+{
+  "turn": "T000129",
+  "session": "S0003",
+  "base_revision": 127,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1051
+  },
+  "player_input": "Responder a Hilda que pelo o que eu conheço a Luta nem tinha começado. Dizer a Gerard parabéns, o Milagre foi feito. Aproximar de Rolf e usar Kirchenlied: Healing para curá-lo. Referência expressa do jogador à Silverhawk: Cura adaptada a este mundo, com canto e manifestação sonora audível.",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hilda",
+      "npc_gerard",
+      "npc_rolf"
+    ],
+    "summary": "Turno composto explicitamente pedido:responder aHilda sobre a luta ainda não ter começado pelo conhecimento deDante;parabenizarGerard;oMilagrefoifeito;aproximar-se deRolf ecurá-lo porKirchenlied:Healing com canto e assinatura sonora indicada pelo jogador.Sem nova rodada ou deslocamento para fora docampo."
+  },
+  "relevant": true,
+  "consulted": [
+    ".agents/skills/rpg-turn/SKILL.md",
+    ".agents/skills/rpg-npc-act/SKILL.md",
+    "gm/caderno.md",
+    "gm/research/kirchenlied_healing.md",
+    "gm/research/gerard_pernida_vozes.md",
+    "entities/characters/pc_dante.json",
+    "entities/characters/npc_rolf.json",
+    "entities/characters/npc_hilda.json",
+    "entities/characters/npc_gerard.json",
+    "universes/mushoku_tensei/rules/magic.json#healing_table",
+    "universes/mushoku_tensei/policies/narration.md",
+    "memory/narration_dna.md",
+    "arquivo/mestre-grokbot:campaigns/dante_silverhawk/turns/T000014.json"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": 220,
+      "reason": "cura:c1;magic.json#healing_table.avancado:recuperação plena dos ferimentos físicos registrados,80→300;nenhuma doença ou maldição"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "gm/index.json",
+      "path": "situations",
+      "value": {
+        "when": "Kirchenlied, Healing, Extra Healing, cura, canto, coro, badalada, sinos",
+        "see": [
+          "gm/research/kirchenlied_healing.md"
+        ],
+        "note": "canto do autor no T14 da Silverhawk;forma de Cura adaptada à mesa,com som audível pedido no T129;sem links ou importação de história da outra campanha"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "avancado",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 4000,
+      "mana_after": 3960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Kirchenlied: Healing. Luz azul nasce na palma estendida sobre Rolf e fecha o talho do peito,recompõe contusões no ombro e costelas,restaura plenamente o corpo. Um coro sem cantores visíveis acompanha o canto e três badaladas graves ressoam no campo,audíveis aos presentes,conforme orientação do jogador;é a assinatura desta adaptação de Cura,não um poder de sangue ou Fragmento.",
+      "velocidade": "Canto pleno em voz baixa,efeito ao concluir o nome;sem combate ou interrupção em curso",
+      "verso": "Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Healing.",
+      "healing": "lesões graves, órgãos danificados, recuperação acelerada plena",
+      "id": "c1"
+    }
+  ]
+}

@@ -2,12 +2,17 @@
   "situations": [
     {
       "when": "Gerard, Valkyrie, Milagre, The Miracle, Hoffnung, ferimento, regeneração, crescimento",
-      "see": ["gm/research/gerard_milagre_hoffnung.md", "gm/conferencia_bleach.md"],
+      "see": [
+        "gm/research/gerard_milagre_hoffnung.md",
+        "gm/conferencia_bleach.md"
+      ],
       "note": "conferência dos caps.655,667,668,671; os poderes da ficha e a transposição aprovada emT36 prevalecem"
     },
     {
       "when": "Silbern, Lichtreich, Casa Imperial, palácio, nome da casa, nome do império",
-      "see": ["gm/research/silbern_lichtreich.md"],
+      "see": [
+        "gm/research/silbern_lichtreich.md"
+      ],
       "note": "pesquisa da obra:não confundir o palácioSilbern com oImpérioLichtreich;CasaImperialSilbern é aplicação doautor nesta campanha,registrada noestado"
     },
     {
@@ -30,8 +35,17 @@
     },
     {
       "when": "guilda, Ars, rank S, caçador, party, influência, valorização, fama, Albrecht, Rolf",
-      "see": ["gm/guilda_ars.md"],
+      "see": [
+        "gm/guilda_ars.md"
+      ],
       "note": "placa individual,party e poder são distintos; retenção e contratos nominais seguem feitos conhecidos,com agendas móveis"
+    },
+    {
+      "when": "Kirchenlied, Extra Healing, Healing, cura, canto, coro, badalada, sino",
+      "see": [
+        "gm/research/kirchenlied_healing.md"
+      ],
+      "note": "ExtraHealing:Cura comum;trilha de coro e trêsbadaladas sóDante;tilintar vítreo e zumbido contínuo no toque paraRolf eDante.Correção aprovada doDesigner,sem links."
     }
   ]
 }

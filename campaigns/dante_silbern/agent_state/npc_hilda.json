@@ -9,26 +9,26 @@
     }
   ],
   "intentions": [
-    "Aguardar a resposta da secretaria de Konrad à solicitação de audiência sobre cessão soberana",
-    "Assistir pessoalmente à demonstração de Gerard e Rolf"
+    "Aguardar resposta à audiência solicitada",
+    "Levar aKonrad testemunho de demonstração e cura"
   ],
-  "mood": "impressionada pela força concretamente vista,atenta ao restante da demonstração",
-  "trajectory": "Do quadro geral a cadastro integral,minuta de bases e rota de audiência;consulta de desafiante resolvida com aceite real",
+  "mood": "impressionada pela cura e serenidade deDante",
+  "trajectory": "Presenciou eouviu avoz dacura,sem coro,badaladas ousom local;querlevar testemunho válido aKonrad.",
   "next_initiative": {
     "day": 162016
   },
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Assiste ao impacto,reage fisicamente à pancada e acompanha o fato de o adversário ainda lutar;mantém o interesse em apresentar a capacidade Quincy como dado concreto àCoroa,sem conceder terras,decidir pelo pai ou tomar uma rodada por vitória.",
+    "turn": "T000132",
+    "decision": "Admite que ainda viu pouco do poderdeGerard.Ouve a voz deDante e vê acura deRolf;pergunta pelo ombro eavalia resultado.Querrelatar aopai força e capacidade decurar.Não ouviu coro,badaladas,tilintar ouzumbido,sem conhecerAden.Não promete aprovação,terra outermo doPC.",
     "uses_knowledge": [
-      "K0820",
-      "K0822",
-      "K0829"
+      "K0843",
+      "K0851",
+      "K0858"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000127",
+  "last_appearance_turn": "T000132",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

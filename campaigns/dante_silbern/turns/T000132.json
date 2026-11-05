@@ -1,0 +1,407 @@
+{
+  "turn": "T000132",
+  "session": "S0003",
+  "base_revision": 129,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1053
+  },
+  "player_input": "Ação refeita pela correção aprovada doDesigner:responder aHilda que pelo que conheço a luta nem tinha começado;parabenizarGerard,oMilagrefoifeito;aproximar deRolf e usarKirchenlied:Extra Healing,canto pleno com doisversos,coro e trêsbadaladas sóDante,tilintarvítreo e zumbido no toque.Bênção pequena deAden conforme aviso;salvar e commitar.",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hilda",
+      "npc_gerard",
+      "npc_rolf"
+    ],
+    "summary": "Refazer uma vez a ação solicitada após retconT131:falas aHilda eGerard distribuídas,aproximação eExtraHealing pleno com doisversos.Rolf80→300 no estado.Coro/trêsbadaladas sóDante,tilintar/zumbido no toque paraDante eRolf.Bênção pequena passageira deAden durante conjuração.Sem novo adiamento."
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/caderno.md",
+    "gm/research/kirchenlied_healing.md",
+    "gm/research/gerard_pernida_vozes.md",
+    "memory/narration_dna.md",
+    "entities/characters/pc_dante.json",
+    "entities/characters/npc_rolf.json",
+    "entities/characters/npc_hilda.json",
+    "entities/characters/npc_gerard.json",
+    "universes/mushoku_tensei/rules/magic.json#healing_table",
+    "universes/mushoku_tensei/rules/origins.json#origins.heritage.sound",
+    "arquivo/mestre-grokbot:campaigns/dante_silverhawk/turns/T000014.json",
+    "arquivo/mestre-grokbot:campaigns/dante_silverhawk/memory/narration_dna.md",
+    "gm/patron.md",
+    ".agents/skills/rpg-patron/SKILL.md",
+    "universes/mushoku_tensei/rules/combat.json#round_narration.soundtrack",
+    "universes/mushoku_tensei/rules/origins.json#patron.unasked_offer"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cena substitutiva deT130,após compensaçãoT131 aprovada.As falas são distribuídas;ExtraHealing pleno com osdoisversos exatos,40mana,cura plena Avançada,Rolf80→300 emop.Expressamente separadas trilha privada(coro e trêsbadaladas,sóDante) e somlocaldeCura(tilintar e zumbido,Rolf eDante).Outros veemluz/cura eou vema vozdeDante,sem ouvir nenhumdaqueles sons.Cura não éHerança;origins.heritage.sound não aplicado.Bênção pequena deAden entra napedra pelo gesto,arjuntoaotoque limpo duranteconjuração,sem bônusextra,ouitem,sem adiamento.Sem cura,mana outempo duplicados:relógiofica17h33 porque os2mindaação jáforamcontados emT130.Semconcessão,tratado,viagemounova rodada.GerardHoffnungcontinualascada;casacoRolfcontinua rasgado/ensanguentado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Admite que ainda viu pouco do poderdeGerard.Ouve a voz deDante e vê acura deRolf;pergunta pelo ombro eavalia resultado.Querrelatar aopai força e capacidade decurar.Não ouviu coro,badaladas,tilintar ouzumbido,sem conhecerAden.Não promete aprovação,terra outermo doPC.",
+      "uses_knowledge": [
+        "K0843",
+        "K0851",
+        "K0858"
+      ],
+      "perceived": [
+        "@0",
+        "@2",
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Objetivo vigente e fatos válidos do duelo,sem usar conhecimento retirado pelo retcon.",
+      "checked": true,
+      "agent_state": {
+        "mood": "impressionada pela cura e serenidade deDante",
+        "intentions": [
+          "Aguardar resposta à audiência solicitada",
+          "Levar aKonrad testemunho de demonstração e cura"
+        ],
+        "trajectory": "Presenciou eouviu avoz dacura,sem coro,badaladas ousom local;querlevar testemunho válido aKonrad."
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Recebe parabéns do rei com risada,punho nopeito e orgulho;exclama Um milagre digno de servisto,meu rei!Observa cura sem outra luta,crescimento oureparo deHoffnung.Nãoouve coro,badaladas ousom dotoque.",
+      "uses_knowledge": [
+        "K0848",
+        "K0855"
+      ],
+      "perceived": [
+        "@0",
+        "@2",
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Objetivo vigente e fatos válidos do duelo,sem usar conhecimento retirado pelo retcon.",
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso,satisfeito com elogio do rei",
+        "intentions": [
+          "Acompanhar próxima decisão deDante",
+          "Retomar formação e ouvirFrida ao voltar àguilda"
+        ],
+        "trajectory": "Vitória elogiada;assiste àcura.Hoffnungpermanece funcional e lascada."
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Aceita cura,afasta mãoferida eabre roupa.Ouve voz deDante e tilintar/zumbido local,sem coro oubadaladas.Depois move braço,confirma àHilda,agradece eporiniciativa recolhe bagagem eembainha espada,ainda nocampo,sem virar súdito.",
+      "uses_knowledge": [
+        "K0807",
+        "K0849",
+        "K0856"
+      ],
+      "perceived": [
+        "@2",
+        "@4",
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Objetivo vigente e fatos válidos do duelo,sem usar conhecimento retirado pelo retcon.",
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado,curado e grato,sem servidão",
+        "intentions": [
+          "Concluir preparativos e partir manhã17 aoPortoLeste conforme plano"
+        ],
+        "trajectory": "Derrota aceita ecorpo curado;ouviu apenas voz e somlocal do toque,recolhe pertences ainda nocampo.",
+        "next_initiative": {
+          "day": 162016
+        }
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Permanece napedra,olhosfechados,mangaesquerda vazia.Seeu filho curar o vencido e oferece sempedido uma bênção pequena passageira de arlimpo e tranquilo no toque,desviando poeira enquanto ele conjura,inclinando a mãodireita.Sem fala,contrapartida,poderextra oufecho de cena.",
+      "uses_knowledge": [
+        "K0853",
+        "K0860"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Carinho seco de pai e graça livre;apoia o gesto do filho sem tomar para si a cura.",
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno,carinho silencioso ao apoiar a cura escolhida pelo filho",
+        "intentions": [
+          "Acompanhar o filho sem decidir suas ações"
+        ],
+        "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado."
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": 220,
+      "reason": "cura:c1;magic.json#healing_table.avancado:recuperação plena dos ferimentos físicos,80→300;T130 compensado emT131,sem cura duplicada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "inventory.equipped.arma",
+      "value": null,
+      "reason": "Depois da cura embainha a espada,que permanece carregada."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dantediz aHilda:Pelo que conheço,a luta nem tinha começado.Hildaolha rosto dele,camposulcado eGerardintacto,responde Então ainda vi muito pouco.Dantediz Parabéns,Gerard.O Milagre foi feito.Gerardergue queixo,ri,bate punho nopeito daarmadura eexclama Um milagre digno de ser visto,meu rei!Sem outra luta ou transformação.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_gerard"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Adenna pedra,mangaesquerda vazia eolhosfechados,inclina mãodireita.Sem fala oferece aDante bênção pequena passageira:o ar junto às mãos fica limpo e tranquilo durante acura,poeira desviada antes detocar mão eferida.Sem alterar efeito,custo,rank ou dado da magia;sem item,carga ou bônus guardado.Termina quando a mão seafasta.SóDantevê o doador.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "Ar limpo e tranquilo junto ao toque durante esta conjuração:desvia poeira,termina ao concluir cura,sem bônus de poder ou efeito persistente."
+      }
+    },
+    {
+      "type": "discovery",
+      "summary": "Danteaproxima-se deRolf,estende palma;Rolfaceita,afasta mãoferida eabre casaco:Hilda eWalterdescem,Pernidase aproxima.Gerardfica próximo.Dantepronuncia literalmente os doisversos e nomeKirchenlied:ExtraHealing registrados emc1.Luz azul-branca recompõe talho,contusões,costelas eombro.Rolf80→300PV,Dante4000→3960mana.Hildaobserva ombro nivelando,Walterpeito fechando,sem reagir acoro oubadaladas.Roupa continua rasgada e ensanguentada,Hoffnungnão reparada.Nenhum dosdemais ouve somlocalizado da cura,embora ouçam a voz recitando e vejam a luz.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 5
+    },
+    {
+      "type": "discovery",
+      "summary": "Na perspectiva privada deDante,ouvida sóporele,trilha decoro:vozesgraves sustentam nota longa,vozesaltas sobrepostas crescem;trêsbadaladas espaçadas,primeira junto aotalho fechando,segunda àrecomposição doombro,terceira aofim daluz.Últimaressonância e coro secalam.Ninguém maisna cena ouve ou ganha saber sobre essatrilha.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 3
+    },
+    {
+      "type": "discovery",
+      "summary": "Som local daCura naárea dotoque:tilintarvítreo no início e zumbido contínuo ao longo doefeito,cala quando completa.Rolf eDanteouvem;osdemais presentes nãoouvem o som localizado,nem coro oubadaladas.",
+      "witnesses": [
+        "pc_dante",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Curado,Rolfpalpa peito,gira ombro eabre mão.Hildapergunta se move semdor;Rolflevanta braço,diz Consigo eagradece aDante.Pernidase inclina para ver pele fechada.Ao afastar mãoDante,poeira volta cruzar espaço.Rolfrecolhe bainha ebagagem,embainha espada eajusta pertences por iniciativa,sem sair docampo.Hildadiz queDante trouxe campeão e devolveu inteiro o homem vencido,e terámais adizer aopai queforça deespada.GerarddescansaHoffnung funcional lascada.Sem concessão ouresposta daCoroa.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_hilda"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "T000132:versão vigente daação refeita porOOC aprovado,substituiT130compensadoT131.FalasHilda eGerard,curaRolf80→300 porExtraHealing pleno doisversos,custo40mana,Dante4000→3960.Coro/badaladas sóDante;vozdeclamada audível aosdemais;tilintar/zumbido dotoque sóDante/Rolf.Adenabençoa sempedido com arlimpo juntoàsmãos enquanto conjura,sem bônusouitem,efeitojáencerrado.Rolfembainha erecolhebagagem,ainda nocampo.HildasegueesperandoKonrad.Semtempo,curaoucusto duplicados,17h33.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_campo_duelos_ars",
+    "time_label": "17h33,dia16",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_rolf",
+      "npc_pernida",
+      "npc_hilda",
+      "npc_barao_walter",
+      "npc_aden"
+    ],
+    "situation": "17h33,campo norte após cura corretaT132,substituiT130porretconT131.Dante300PV,mana3960/4000;Rolf300/300PV,ferimentoscurados,roupa rasgada/ensanguentada,espada embainhada,bagagemnamão,ainda nocampo;Gerard300PV,Hoffnungfuncional lascada.DantefalouaHilda eparabenizouGerard.ExtraHealing pleno com canto doautor:coro e trêsbadaladas sóDante;tilintar e zumbido no toque apenasRolf eDante;outros viramcura eouviram vozdeclamada.Adennapedra,olhosfechados,mangaesquerdavazia,mãodireita;deu bênção pequena de arlimpo no toque,jáencerrada,sóDanteviu doador.Nenhuma respostaKonrad,terraoutratado.Dueloencerrado,partidaRolfmanhã17mantida.",
+    "last_image": "Rolfcurado com bagagem,Hildadiante deDante,Walterobservando eGerardcomHoffnung lascada.Adennapedra,bênção passageira concluída.",
+    "pending_question": null
+  },
+  "menu": {
+    "options": [
+      "Dizer a Rolf: “Você lutou bem.”",
+      "Perguntar a Rolf como pretende seguir viagem amanhã.",
+      "Perguntar a Hilda: “O que falta para falarmos com Konrad?”",
+      "Conversar com Gerard e Pernida sobre a demonstração.",
+      "Propor a Hilda e Walter que voltem juntos à cidade."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_gerard",
+    "npc_rolf",
+    "npc_pernida",
+    "npc_hilda",
+    "npc_barao_walter",
+    "npc_aden",
+    "loc_campo_duelos_ars"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Campo ao norte de Ars · 🕰️ Dia 16 da primavera de K450, 17h33\n\n— Pelo que conheço, a luta nem tinha começado.\n\nHilda permanece voltada para Dante. Os olhos cinzentos procuram por um instante o rosto dele, depois descem para o campo marcado pelas botas de Rolf. Gerard continua inteiro, com a espada baixa e o peito aberto dentro da armadura.\n\n— Então ainda vi muito pouco — responde ela.\n\n— Parabéns, Gerard. O Milagre foi feito.\n\nO cavaleiro ergue o queixo. A risada sai larga, satisfeita; o punho bate no peito da armadura com uma pancada de metal que se espalha pelo descampado.\n\n— HA! Um milagre digno de ser visto, meu rei!\n\nDante desce até Rolf. A terra solta cede sob as passadas; de perto, o sangue escurece a abertura do casaco, e a mão do espadachim permanece espalmada sobre o talho. O ombro atingido está mais baixo que o outro. Ele acompanha a aproximação, sem recuar.\n\nQuando a palma de Dante se estende diante do peito ferido, Rolf afasta os dedos ensanguentados e abre o tecido o bastante para deixar o corte à vista.\n\n— Se vai fechar isso, agradeço.\n\nHilda e Walter acompanham a descida pelo talude. Pernida se aproxima por trás do rei; Gerard fica ao lado do espaço revolvido pelas duas trocas. A luz que começa a reunir-se na mão de Dante alcança todos eles, azul-branca, limpa sobre a poeira e o sangue.\n\nNa pedra, Aden inclina a mão direita, os olhos sempre fechados e a manga esquerda vazia junto ao corpo. A poeira que o vento arrasta se divide antes de alcançar as mãos de Dante. Durante a conjuração, o ar junto ao toque permanece limpo e tranquilo: uma dádiva breve do pai, sem palavra nem pedido. Só Dante vê de onde ela vem.\n\nA voz do rei permanece baixa. Cada palavra chega inteira.\n\n— Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Extra Healing.\n\nJunto à palma, um tilintar vítreo se desfaz num zumbido contínuo. Rolf baixa os olhos para o toque; esse som pequeno fica entre os dois.\n\nPara Dante, outras vozes se erguem por baixo da última sílaba. As graves sustentam uma nota longa; as altas entram acima delas, claras, sobrepostas, até formar um coro que parece atravessar uma distância de séculos. Só ele o ouve. Hilda e Walter continuam acompanhando o movimento da luz, enquanto o canto se abre inteiro na escuta do rei.\n\nUma badalada.\n\nGrave, espaçada, com uma ressonância funda que permanece sob o canto. O azul desce da palma para o peito de Rolf. As bordas do talho se aproximam; o vermelho vivo se estreita até virar uma linha, e a linha desaparece sob a claridade. O sangue que já manchou o casaco continua ali.\n\nA segunda badalada atravessa as vozes.\n\nRolf inspira e endireita as costas. A luz acompanha as costelas por baixo da roupa, alcança o ombro abatido e se reúne ao redor dele. Os músculos deixam de se contrair contra a dor. A mão que procurava proteger o peito baixa devagar.\n\nHilda acompanha o ombro de Rolf voltando à altura do outro. Walter mantém os olhos no peito que se recompõe. Nenhum dos dois se volta para procurar sinos ou cantores; diante deles, a luz avança sob a mão estendida.\n\nNa terceira badalada, as vozes altas se prolongam sobre a nota grave. O brilho se desprende do corpo em fios cada vez mais finos, até restar a pele fechada sob o casaco rasgado. Na escuta de Dante, o coro termina junto da última ressonância. No toque, o zumbido também cessa. O vento ocupa outra vez o primeiro plano, roçando o capim e a capa branca de Gerard.\n\n✨ **Kirchenlied: Extra Healing** — o talho e as contusões são curados; Rolf **80 → 300/300 PV**.\n⚙️ Cura Avançada: recuperação plena dos ferimentos físicos, dentro do rank Rei de Dante; canto pleno de amplificação. Coro e três badaladas: só Dante. Tilintar vítreo e zumbido no toque: Dante e Rolf.\n💧 Mana: **4000 → 3960/4000**.\n\nRolf passa os dedos pelo lugar onde o ferimento estava. Pressiona, depois gira o ombro e abre a mão duas vezes, testando o braço que mal sustentava a guarda.\n\n— Consegue movê-lo sem dor? — pergunta Hilda.\n\nEle ergue o braço até acima da cabeça. A manga repuxa o tecido ensanguentado; o movimento sai inteiro.\n\n— Consigo. — Volta-se para Dante e inclina a cabeça. — Obrigado.\n\nPernida se inclina um pouco para observar a pele fechada. Quando a mão de Dante se afasta, a pequena corrente de poeira volta a atravessar o espaço entre os dois; a bênção passageira se encerra com a cura.\n\nRolf recolhe a bainha junto da bagagem e guarda a espada. A fivela volta ao lugar com um estalo pequeno. Quando ergue os pertences, o ombro suporta o peso sem ceder; a partida que planejou para amanhã já não encontra um homem dobrado sobre a própria ferida.\n\nHilda olha o casaco rasgado, o peito recomposto e, por fim, Dante.\n\n— O senhor trouxe um campeão. E acaba de devolver inteiro o homem que ele venceu. — A voz dela baixa enquanto Rolf ajusta a bagagem. — Terei mais a dizer ao meu pai do que a força de uma espada.\n\nGerard descansa Hoffnung ao lado da perna, a pequena lasca ainda no fio. Rolf permanece perto, com os pertences na mão; Hilda espera diante de Dante, enquanto Walter acompanha os dois com os olhos.\n\n1. Dizer a Rolf: “Você lutou bem.”\n2. Perguntar a Rolf como pretende seguir viagem amanhã.\n3. Perguntar a Hilda: “O que falta para falarmos com Konrad?”\n4. Conversar com Gerard e Pernida sobre a demonstração.\n5. Propor a Hilda e Walter que voltem juntos à cidade.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "avancado",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 4000,
+      "mana_after": 3960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Luz azul-branca na palma estendida sobre o peito deRolf fecha o talho e restaura contusões,costelas e ombro integralmente.Tilintar vítreo seguido de zumbido contínuo na área do toque,ouvidos apenas porDante eRolf. Coro de vozesaltas egraves e trêsbadaladas espaçadas são trilha pela perspectiva deDante:sóeleouve;demaispresentes veem luz e cura e ouvem a voz dele recitando,sem coro,sinos ou som do toque àdistância. Não restaura roupa nemHoffnung.",
+      "velocidade": "Canto pleno,uma rodada;sem oposição ou interrupção.Completa-se na mesma cena substitutiva cujo tempo até17h33 já foi contado,não avança o relógio outra vez.",
+      "verso": "Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna. Kirchenlied: Extra Healing.",
+      "healing": "lesões graves, órgãos danificados, recuperação acelerada plena",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 130,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1053,
+    "label": "K450 Primavera 16, 17:33"
+  },
+  "assigned": {
+    "events": [
+      "E000250",
+      "E000251",
+      "E000252",
+      "E000253",
+      "E000254",
+      "E000255"
+    ],
+    "knowledge": [
+      "K0882",
+      "K0883",
+      "K0884",
+      "K0885",
+      "K0886",
+      "K0887",
+      "K0888",
+      "K0889",
+      "K0890",
+      "K0891",
+      "K0892",
+      "K0893",
+      "K0894",
+      "K0895",
+      "K0896",
+      "K0897",
+      "K0898",
+      "K0899",
+      "K0900",
+      "K0901",
+      "K0902",
+      "K0903",
+      "K0904",
+      "K0905",
+      "K0906",
+      "K0907"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T17:10:41+00:00",
+  "seal": "3f68322ff0552a852e2fe2501b9d29f8bdbaf69cd9e433d32d844b5199d8d9cb"
+}

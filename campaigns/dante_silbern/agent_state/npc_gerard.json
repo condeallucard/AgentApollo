@@ -28,19 +28,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Continuar a demonstração nãoletal contra Rolf diante do rei"
+    "Acompanhar próxima decisão deDante",
+    "Retomar formação e ouvirFrida ao voltar àguilda"
   ],
-  "mood": "exultante com a primeira troca e a resistência do adversário",
+  "mood": "orgulhoso,satisfeito com elogio do rei",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Não se deixa levar pela finta,apara quando o golpe chega e devolve uma pancada de chapa para mostrar a força Quincy conforme aceitou.Festeja a resistência do adversário e quer continuar,não dá a luta por vencida nem precisa expor segredos por explicação.Nenhum ferimento ocorreu para ativar reconstrução/crescimento do Milagre;Hoffnung não foi danificada.",
+    "turn": "T000132",
+    "decision": "Recebe parabéns do rei com risada,punho nopeito e orgulho;exclama Um milagre digno de servisto,meu rei!Observa cura sem outra luta,crescimento oureparo deHoffnung.Nãoouve coro,badaladas ousom dotoque.",
     "uses_knowledge": [
-      "K0812",
-      "K0826",
-      "K0834"
+      "K0848",
+      "K0855"
     ]
   },
   "reflections": [
@@ -59,8 +59,8 @@
       ]
     }
   ],
-  "trajectory": "Entrou em luta real na frente da corte presente e mostrou força sem matar;formação de Frida e busca de candidatos permanecem nos objetivos",
+  "trajectory": "Vitória elogiada;assiste àcura.Hoffnungpermanece funcional e lascada.",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000127"
+  "last_appearance_turn": "T000132"
 }

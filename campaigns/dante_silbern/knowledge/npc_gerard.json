@@ -2569,6 +2569,181 @@
         "day": 162015,
         "turn": "T000127"
       }
+    },
+    {
+      "belief": "Rodada2,Rolf→Gerard.Rolfdesloca-se pelo flanco,ameaça mão da arma e ataca perna deapoio de chapa:finta17contra29falha;golpe20aparado20.As espadas colidem no fio e lasca salta deHoffnung;talho abre casaco e peito deRolf sem toque da arma no corpo.Efeito56PV,200→144.Hildaaperta vestido e diz A espada não tocou nele.Gerardmostra lasca eexplicaHoffnung,esperança ferida causando desespero aoagressor.Rolfolha lasca e sangue.Gerardrevida de chapa20;defesaRolf16falha:espada passa sobguarda e bate ombro64PV,144→80.Pancada lançaRolf de lado,botas sulcam chão e joelho toca terra.Sem segundo choque de lâminas,mutilação ou dano periódico.Gerard300PV.",
+      "about": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K0848",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "Após rodada2,Rolflevanta mão livre,diz Basta.Eu me rendo.Gerardinterrompe avanço,baixa ponta deHoffnung e proclama vitória.Rolfse levanta consciente,espada emuma mão e outra no talho,sangue nos dedos.Hildase aproxima deDante parafalar sem disputar voz deGerard:diz estar impressionada eassocia homemassim à capacidade degovernante proteger;quer que pai entenda o que viu.Pernidaobserva mãoferida,Walterolha vencido e vencedor.Adenna pedra,olhosfechados,mangaesquerda vazia,mãodireita nojoelho,sóDantepercebe.GerardergueHoffnung na direção do rei.Sem nova decisão deDante,concessão,tratado ou cura.",
+      "about": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K0855",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "Dantediz aHilda:Pelo que conheço,a luta nem tinha começado.Hildaolha rosto dele,camposulcado eGerardintacto,responde Então ainda vi muito pouco.Dantediz Parabéns,Gerard.O Milagre foi feito.Gerardergue queixo,ri,bate punho nopeito da armadura eexclama Um milagre digno de ser visto,meu rei!Sem transformação,nova luta oucompromisso doPC.",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K0862",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000130"
+      },
+      "retracted": {
+        "turn": "T000131",
+        "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+      }
+    },
+    {
+      "belief": "Danteaproxima-se deRolf,estende palma diante do peito.Rolfnão recua,afasta mão ensanguentada eabre casaco,aceita dizendo Se vai fechar isso,agradeço.Hilda eWalterdescem talude,Pernidase aproxima,Gerardjunto às marcas,todos naárea iluminada.Dantepronuncia canto integral doT14Silverhawk registrado emc1.Luz azul-branca envolveRolf;coro cresce em vozesaltas egraves.Trêsbadaladas espaçadas:primeira fecha talho,segunda recompõe contusões,costelas eombro,terceira termina brilho,coro e ressonância.Som ouvido por todos presentes naárea,pela regra atual,não só peloPC.Hildaolha recuperação,Walterprocura origem do som.Rolf80→300PV;Dante4000→3960mana.Roupa rasgada e sangue nela permanecem,Hoffnungnão reparada.",
+      "about": [
+        "pc_dante",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K0869",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000130"
+      },
+      "retracted": {
+        "turn": "T000131",
+        "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+      }
+    },
+    {
+      "belief": "Rolfpassa dedos no peito,gira ombro e abre mão.Hildapergunta se move sem dor;eleergue braço acima dacabeça,diz Consigo eagradece aDante com inclinação de cabeça.Pernidaobserva pelefechada.Adenna pedra dentro daárea iluminada,olhosfechados,mangaesquerdavazia,mãodireita nojoelho,sóDantevê.Rolfpor iniciativa recolhe bainha ebagagem,embainha espada eajusta pertences,sem sair docampo.Hildadiz queDante trouxe campeão e devolveu inteiro o homem vencido,e terámais a dizer aopai que força deuma espada.GerarddescansaHoffnung ainda lascada.Sem resposta daCoroa,concessão ou tratado.",
+      "about": [
+        "npc_rolf",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000248",
+      "confidence": "high",
+      "id": "K0876",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000130"
+      },
+      "retracted": {
+        "turn": "T000131",
+        "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+      }
+    },
+    {
+      "belief": "Dantediz aHilda:Pelo que conheço,a luta nem tinha começado.Hildaolha rosto dele,camposulcado eGerardintacto,responde Então ainda vi muito pouco.Dantediz Parabéns,Gerard.O Milagre foi feito.Gerardergue queixo,ri,bate punho nopeito daarmadura eexclama Um milagre digno de ser visto,meu rei!Sem outra luta ou transformação.",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K0883",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000132"
+      }
+    },
+    {
+      "belief": "Danteaproxima-se deRolf,estende palma;Rolfaceita,afasta mãoferida eabre casaco:Hilda eWalterdescem,Pernidase aproxima.Gerardfica próximo.Dantepronuncia literalmente os doisversos e nomeKirchenlied:ExtraHealing registrados emc1.Luz azul-branca recompõe talho,contusões,costelas eombro.Rolf80→300PV,Dante4000→3960mana.Hildaobserva ombro nivelando,Walterpeito fechando,sem reagir acoro oubadaladas.Roupa continua rasgada e ensanguentada,Hoffnungnão reparada.Nenhum dosdemais ouve somlocalizado da cura,embora ouçam a voz recitando e vejam a luz.",
+      "about": [
+        "pc_dante",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K0892",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000132"
+      }
+    },
+    {
+      "belief": "Curado,Rolfpalpa peito,gira ombro eabre mão.Hildapergunta se move semdor;Rolflevanta braço,diz Consigo eagradece aDante.Pernidase inclina para ver pele fechada.Ao afastar mãoDante,poeira volta cruzar espaço.Rolfrecolhe bainha ebagagem,embainha espada eajusta pertences por iniciativa,sem sair docampo.Hildadiz queDante trouxe campeão e devolveu inteiro o homem vencido,e terámais adizer aopai queforça deespada.GerarddescansaHoffnung funcional lascada.Sem concessão ouresposta daCoroa.",
+      "about": [
+        "npc_rolf",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000255",
+      "confidence": "high",
+      "id": "K0902",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000132"
+      }
     }
   ]
 }

@@ -1,0 +1,343 @@
+{
+  "turn": "T000131",
+  "session": "S0003",
+  "base_revision": 128,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1053
+  },
+  "player_input": "OOC do Designer aprovado pelo autor:substituir execução de T000130 por cena correta,sem coro audível aos NPCs;retcon compensatório necessário porque T130 já está aplicado,não proposto. Refazer ação uma vez com HP80→300,canto pleno e bênção pequena deAden;salvar e commitar.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Substituição aprovada deT130:já estava aplicado,não se pode descartar.Restaurar recursos e conhecimento anteriores à ação para refazê-la uma vez com som correto.Sem reescrever ledger,rolagens,duelo ou outros fatos."
+  },
+  "relevant": false,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado por OOC doDesigner transmitido pelo autor;corrige premissa deT130 proposto:ele estava aplicado.Compensação de recursos,conhecimento e intençãoNPC para repetição substitutiva,sem editar evento antigo.Sem cura nova,tempo,mana ou decisão doPC neste meta.Coro coletivo e reações inválidas deT130 deixam de valer;novo turno registra versão correta.Uma bênção pequena deAden deve entrar na ação refeita,não novo adiamento.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": 80,
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "inventory.equipped.arma",
+      "value": "item_espada_rolf",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rolf.json",
+      "path": "mood",
+      "value": "ferido,aceita derrota e quer cuidar dos ferimentos",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rolf.json",
+      "path": "intentions",
+      "value": [
+        "Encerrar demonstração pela rendição declarada e cuidar dos ferimentos",
+        "Manter a partida da manhã17 se suas condições permitirem"
+      ],
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rolf.json",
+      "path": "trajectory",
+      "value": "Demonstração concluída por rendição;conhece propriedade deHoffnung pela experiência e explicação.",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rolf.json",
+      "path": "last_decision",
+      "value": {
+        "turn": "T000128",
+        "decision": "Não insiste no choque frontal de força: desloca-se pelo flanco,ameaça a mão da espada para puxar a guarda e tenta atingir de chapa a perna de apoio.Gasta bônus na finta e ação no golpe;se receber o revide tenta apará-lo.Não conhece ainda a propriedade deHoffnung e não muda de escola ou ganha técnica. Depois da reflexão e do revide,com80PV sem ter feridoGerard,ergue mão e se rende:reconhece superioridade e preserva vida e viagem.Não se torna súdito.",
+        "uses_knowledge": [
+          "K0807",
+          "K0827",
+          "K0840"
+        ]
+      },
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerard.json",
+      "path": "mood",
+      "value": "triunfante,orgulhoso da vitória diante do rei",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerard.json",
+      "path": "intentions",
+      "value": [
+        "Receber o reconhecimento do rei pela demonstração concluída",
+        "Retomar os demais objetivos após a decisão deDante"
+      ],
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerard.json",
+      "path": "trajectory",
+      "value": "Vence Rolf na rodada2 por rendição,sem ferimento próprio;Hoffnungfuncional com lasca.",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerard.json",
+      "path": "last_decision",
+      "value": {
+        "turn": "T000128",
+        "decision": "Acompanha a ameaça deRolf;se o golpe chega,apara comHoffnung e devolve uma pancada de chapa,mantendo os termos aceitos.Conhece o próprio poder;se o choque revelar ferimento refletido,explica a propriedade com orgulho para queRolf possa escolher como continuar,sem inventar que ele já sabia. Rolfse rende nofim da rodada;Gerardpara,baixa ponta e proclama vitória diante do rei,sem outra agressão ou exigir sujeição.",
+        "uses_knowledge": [
+          "K0812",
+          "K0826",
+          "K0841"
+        ]
+      },
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "mood",
+      "value": "impressionada com o poder deGerard e a vitória",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "intentions",
+      "value": [
+        "Aguardar resposta da secretaria deKonrad à audiência solicitada",
+        "Levar aKonrad testemunho pessoal da capacidade deproteção,sem prometer decisão do rei"
+      ],
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "trajectory",
+      "value": "Presenciou demonstração completa e explicação deHoffnung;tem evidência concreta para argumentar pela utilidade de um vizinho forte.",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "last_decision",
+      "value": {
+        "turn": "T000128",
+        "decision": "Responde à pergunta deDante com admiração concreta pela força que viu:um Rei doNorte foi ferido eGerard continua intacto.Avalia a utilidade de um vizinho capaz de sustentar a própria fronteira,sem prometer o assentimento deKonrad ou confundir demonstração com apoio já jurado.Continua assistindo e pode reagir ao que observar nesta rodada.",
+        "uses_knowledge": [
+          "K0820",
+          "K0822",
+          "K0829",
+          "K0836"
+        ]
+      },
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "gm/index.json",
+      "path": "situations[5].note",
+      "value": "ExtraHealing:Cura comum;trilha de coro e trêsbadaladas sóDante;tilintar vítreo e zumbido contínuo no toque paraRolf eDante.Correção aprovada doDesigner,sem links.",
+      "reason": "retcon:substituição deT130 autorizada pelo OOC doDesigner aprovado pelo autor;sem apagar histórico"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "retract": "K0867",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0874",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K0881",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_barao_walter",
+      "retract": "K0866",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_barao_walter",
+      "retract": "K0873",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_barao_walter",
+      "retract": "K0880",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K0862",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K0869",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K0876",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_hilda",
+      "retract": "K0865",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_hilda",
+      "retract": "K0872",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_hilda",
+      "retract": "K0879",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K0864",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K0871",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K0878",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_rolf",
+      "retract": "K0863",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_rolf",
+      "retract": "K0870",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "npc_rolf",
+      "retract": "K0877",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0861",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0868",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K0875",
+      "reason": "retcon:execução T130 substituída pela correção aprovada doDesigner;regravar só percepções válidas no novo turno"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Correção doDesigner aprovada pelo autor:substitui a execução deT000130 e seus eventosE246/E247/E248,pois o turno já estava aplicado embora o OOC o considerasse proposto.Ledgeroriginal preservado,sem repetir acontecimentos na ficção.Restituídos40mana aDante e80PV aRolf antes da ação refeita;conhecimento deT130 retirado para regravar percepções válidas.Coro e trêsbadaladas sóDante;som de cura local paraRolf eDante. Nenhuma alteração ao dueloT128 ou a outras decisões.Ação será refeita uma vez no turno seguinte.O relógio permanece17h33,sem somar de novo os2min já contabilizados.",
+      "witnesses": [],
+      "importance": 3,
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "T000131:retconcompensatório aprovado substituiT130;original preservado,sem valor como versão vigente da cura.RestauradosDante4000mana,Rolf80PV e postura pré-cura;21conhecimentos deT130 retirados.Novo turno refaz cena com coro/badaladas sóDante e tilintar/zumbido no toque.Audiência e dueloT128 intactos.Relógio17h33 mantido,sem tempo duplicado.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "CorreçãoOOC aprovada emcurso:estado anterior à cura restaurado,Rolf80/300PV ferido e espada na mão,Dante4000mana;duelo já encerrado por rendição após rodada2.Será refeita a ação de fala e cura uma única vez com som correto.T000130 foi substituído,conhecimento retirado.Nenhuma açãoNPC adicional ocorreu.Relógio17h33 mantido para não contar duas vezes os2min da cena."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 129,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1053,
+    "label": "K450 Primavera 16, 17:33"
+  },
+  "assigned": {
+    "events": [
+      "E000249"
+    ],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T17:08:31+00:00",
+  "seal": "b8889d19885fa143de41e7fbb45717d0ece079746b62c2a7d2271d809ea37157"
+}

@@ -139,7 +139,11 @@
         "weapon": "espada",
         "aliases": [
           "Hoffnung"
-        ]
+        ],
+        "wear": {
+          "description": "Pequena lasca no fio,funcional;choque com espada deRolf na rodada2.",
+          "source": "T000128"
+        }
       },
       {
         "id": "item_escudo_gerard",

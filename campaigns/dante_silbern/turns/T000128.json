@@ -1,0 +1,585 @@
+{
+  "turn": "T000128",
+  "session": "S0003",
+  "base_revision": 126,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1050
+  },
+  "player_input": "Cena: perguntar a Hilda o que está achando. E deixar a luta rolar mais um turno.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hilda"
+    ],
+    "summary": "Dante pergunta a Hilda o que está achando; ela responde pelo que viu e por seus interesses políticos, enquanto somente a rodada 2 é resolvida na ordem Rolf→Gerard."
+  },
+  "relevant": true,
+  "consulted": [
+    "gm/combat.md",
+    "universes/mushoku_tensei/rules/combat.json#defense",
+    "universes/mushoku_tensei/rules/swordsmanship.json#schools.deus_norte",
+    "entities/characters/npc_gerard.json#abilities.traits",
+    "entities/characters/npc_rolf.json",
+    "entities/characters/npc_hilda.json",
+    "gm/research/gerard_milagre_hoffnung.md",
+    "gm/research/gerard_pernida_vozes.md",
+    "memory/narration_dna.md",
+    "universes/mushoku_tensei/policies/gm_conduct.md"
+  ],
+  "rolls": [
+    {
+      "purpose": "Rodada 2: ameaça à mão da espada para abrir a perna de apoio; ação bônus de Deus-Norte",
+      "form": "disputa",
+      "derived": true,
+      "contest": "finta",
+      "actor": "npc_gerard",
+      "attribute": "AGI",
+      "formula": "1d20+13",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 13,
+      "total": 29,
+      "source": "engine",
+      "log_id": "D000080",
+      "id": "r1"
+    },
+    {
+      "purpose": "Rodada 2: ameaça à mão da espada para abrir a perna de apoio; ação bônus de Deus-Norte",
+      "form": "disputa",
+      "derived": true,
+      "contest": "finta",
+      "actor": "npc_rolf",
+      "attribute": "AGI",
+      "formula": "1d20+14",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 14,
+      "total": 17,
+      "source": "engine",
+      "log_id": "D000081",
+      "vs": "npc_gerard",
+      "dc": 30,
+      "dc_basis": "CD 30 = total de npc_gerard (29) + 1: precisa superar (disputa 'finta')",
+      "degree": "failure",
+      "margin": -12,
+      "id": "r2"
+    },
+    {
+      "formula": "1d20+12",
+      "mode": "dis",
+      "dice": [
+        8,
+        14
+      ],
+      "kept": 8,
+      "modifier": 12,
+      "total": 20,
+      "source": "engine",
+      "purpose": "ataque em npc_gerard",
+      "actor": "npc_rolf",
+      "log_id": "D000082",
+      "dc": 15,
+      "dc_basis": "CA de npc_gerard (ficha)",
+      "margin": 5,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 18 → mod +4 (ficha npc_rolf) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +4 + 11d8 (rei) (rules/combat.json) · não letal com espada: desvantagem (de chapa; rules/combat.json#nonlethal) · CA 15 de npc_gerard (ficha) · escala: rei vs rei → normal",
+      "band": "limpo",
+      "id": "r3"
+    },
+    {
+      "formula": "1d20+18",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 18,
+      "total": 20,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_rolf",
+      "actor": "npc_gerard",
+      "log_id": "D000083",
+      "defense": "apara",
+      "vs_total": 20,
+      "margin": 0,
+      "defended": true,
+      "provenance": "FOR 30 → +10 · espada rei → +8 (ficha npc_gerard)",
+      "id": "r4"
+    },
+    {
+      "formula": "12d8+10",
+      "mode": "normal",
+      "dice": [
+        7,
+        3,
+        3,
+        8,
+        3,
+        5,
+        3,
+        4,
+        3,
+        1,
+        5,
+        1
+      ],
+      "kept": 46,
+      "modifier": 10,
+      "total": 56,
+      "source": "engine",
+      "purpose": "Hoffnung: lasca no fio em choque de espadas; transposição operacional GM pelo dano de espada Rei de Gerard,sem folga",
+      "log_id": "D000084",
+      "id": "r5"
+    },
+    {
+      "formula": "1d20+18",
+      "mode": "dis",
+      "dice": [
+        5,
+        2
+      ],
+      "kept": 2,
+      "modifier": 18,
+      "total": 20,
+      "source": "engine",
+      "purpose": "ataque em npc_rolf",
+      "actor": "npc_gerard",
+      "log_id": "D000085",
+      "dc": 14,
+      "dc_basis": "CA de npc_rolf (ficha)",
+      "margin": 6,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 30 → mod +10 (ficha npc_gerard) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +10 + 11d8 (rei) (rules/combat.json) · não letal com espada: desvantagem (de chapa; rules/combat.json#nonlethal) · CA 14 de npc_rolf (ficha) · escala: rei vs rei → normal",
+      "band": "limpo",
+      "id": "r6"
+    },
+    {
+      "formula": "1d20+12",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 12,
+      "total": 16,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_gerard",
+      "actor": "npc_rolf",
+      "log_id": "D000086",
+      "defense": "apara",
+      "vs_total": 20,
+      "margin": -4,
+      "defended": false,
+      "provenance": "FOR 18 → +4 · espada rei → +8 (ficha npc_rolf)",
+      "id": "r7"
+    },
+    {
+      "formula": "1d8+10",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 10,
+      "total": 17,
+      "source": "engine",
+      "purpose": "dano espada",
+      "actor": "npc_gerard",
+      "log_id": "D000087",
+      "id": "r8"
+    },
+    {
+      "formula": "11d8",
+      "mode": "normal",
+      "dice": [
+        4,
+        6,
+        5,
+        8,
+        1,
+        5,
+        2,
+        4,
+        7,
+        2,
+        3
+      ],
+      "kept": 47,
+      "modifier": 0,
+      "total": 47,
+      "source": "engine",
+      "purpose": "extra espada rei",
+      "actor": "npc_gerard",
+      "log_id": "D000088",
+      "id": "r9"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Resolução em curso,antes do dado do efeito: finta17contra29falha;golpe20aparado20,contato frontal no fio deHoffnung sem folga para desviar a lâmina.O choque de armas Rei produz pequena lasca emHoffnung;isso ativa o traço passivo,não exige ataque declarado à arma ou teste adicional.A ficha não fixa fórmula de reflexão:para esta incidência,transposição operacional doGM pelas tabelas existentes,um dano de espada do portador no rankRei(1d8+10+11d8=12d8+10),sem bônus de folga,sem novo acerto ou defesa,sem custo de mana.Não é fórmula do mangá nem mudança permanente de regra;a amplificação está no pequeno dano material à espada tornando-se ferimento corporal.Nenhum dano retroativo da rodada1.Não acrescentar sangramento contínuo ou mutilação sem outra base. Resultado final:efeito56 e golpe64,Rolf200→144→80PV,Gerard300PV.AparadaRolf16contra20falha sem interceptar espada,sem segundo choque de fio.Rolfse rende após troca porreconhecer superioridade e preservar a viagem;Gerardrespeita e proclama vitória.Hildaimpressionada quer levar testemunho aKonrad,sem promessa deconcessão oucompromisso doPC.Talho no peito,sem mutilação ou condição sangrando.Hoffnungfuncional lascada.Milagre corporal não ativou.Nenhuma mana gasta.Sem retroagir rodada1.Tempo+1min. O aviso ROLL_RANGE_UNSOURCED der5 fica formalmente pois faltou --why no comando:a base da fórmula está registrada acima antes de rolar;nenhum dado editado ou rerrolado.A referência de dano do revide corrigida para r8+r9,excluindo a aparada,mesmo achado já aberto emdev/achados.md.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Não insiste no choque frontal de força: desloca-se pelo flanco,ameaça a mão da espada para puxar a guarda e tenta atingir de chapa a perna de apoio.Gasta bônus na finta e ação no golpe;se receber o revide tenta apará-lo.Não conhece ainda a propriedade deHoffnung e não muda de escola ou ganha técnica. Depois da reflexão e do revide,com80PV sem ter feridoGerard,ergue mão e se rende:reconhece superioridade e preserva vida e viagem.Não se torna súdito.",
+      "uses_knowledge": [
+        "K0807",
+        "K0827",
+        "K0840"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Continua capaz e aceitou demonstrar até rendição ou incapacidade;quer medir o adversário sem atrasar a viagem.",
+      "checked": true,
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "ferido,aceita derrota e quer cuidar dos ferimentos",
+        "intentions": [
+          "Encerrar demonstração pela rendição declarada e cuidar dos ferimentos",
+          "Manter a partida da manhã17 se suas condições permitirem"
+        ],
+        "trajectory": "Demonstração concluída por rendição;conhece propriedade deHoffnung pela experiência e explicação."
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Acompanha a ameaça deRolf;se o golpe chega,apara comHoffnung e devolve uma pancada de chapa,mantendo os termos aceitos.Conhece o próprio poder;se o choque revelar ferimento refletido,explica a propriedade com orgulho para queRolf possa escolher como continuar,sem inventar que ele já sabia. Rolfse rende nofim da rodada;Gerardpara,baixa ponta e proclama vitória diante do rei,sem outra agressão ou exigir sujeição.",
+      "uses_knowledge": [
+        "K0812",
+        "K0826",
+        "K0841"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "Quer mostrar sua força diante do rei e valoriza uma luta de verdade;continua sem intenção de matar.",
+      "checked": true,
+      "perceived": [
+        "@1",
+        "@2"
+      ],
+      "agent_state": {
+        "mood": "triunfante,orgulhoso da vitória diante do rei",
+        "intentions": [
+          "Receber o reconhecimento do rei pela demonstração concluída",
+          "Retomar os demais objetivos após a decisão deDante"
+        ],
+        "trajectory": "Vence Rolf na rodada2 por rendição,sem ferimento próprio;Hoffnungfuncional com lasca."
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Responde à pergunta deDante com admiração concreta pela força que viu:um Rei doNorte foi ferido eGerard continua intacto.Avalia a utilidade de um vizinho capaz de sustentar a própria fronteira,sem prometer o assentimento deKonrad ou confundir demonstração com apoio já jurado.Continua assistindo e pode reagir ao que observar nesta rodada.",
+      "uses_knowledge": [
+        "K0820",
+        "K0822",
+        "K0829",
+        "K0836"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "A demonstração dá evidência útil à proposta decessão;quer conhecer a capacidade real dosQuincy antes de apresentá-la ao pai.",
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ],
+      "agent_state": {
+        "mood": "impressionada com o poder deGerard e a vitória",
+        "intentions": [
+          "Aguardar resposta da secretaria deKonrad à audiência solicitada",
+          "Levar aKonrad testemunho pessoal da capacidade deproteção,sem prometer decisão do rei"
+        ],
+        "trajectory": "Presenciou demonstração completa e explicação deHoffnung;tem evidência concreta para argumentar pela utilidade de um vizinho forte."
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": -56,
+      "reason": "roll:r5"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 2
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": -64,
+      "reason": "roll:r8+r9"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "phase",
+      "value": "decisao"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "result",
+      "value": {
+        "winner": "npc_gerard",
+        "loser": "npc_rolf",
+        "reason": "rendicao",
+        "round": 2,
+        "nonlethal": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 2,
+        "order": [
+          "npc_rolf",
+          "npc_gerard"
+        ],
+        "rolf": "Finta17contra29falha;golpe20aparado20.Choque lascaHoffnung,efeito56PV;defesa16falha contrarevide20,64PV.Rende-se depois.",
+        "gerard": "Apara,explicaHoffnung,revida de chapa,respeita rendição eproclama vitória.",
+        "hp_after": {
+          "npc_rolf": 80,
+          "npc_gerard": 300
+        },
+        "hoffnung_damaged": true,
+        "hoffnung_damage": "pequena lasca,funcional",
+        "miracle_damage_received": 0,
+        "ended": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried[id=item_espada_gerard].wear",
+      "value": {
+        "description": "Pequena lasca no fio,funcional;choque com espada deRolf na rodada2.",
+        "source": "T000128"
+      }
+    },
+    {
+      "by": "world",
+      "op": "merge",
+      "file": "world/locations/loc_campo_duelos_ars.json",
+      "path": "duel_marks",
+      "value": {
+        "last_source": "T000128",
+        "additional": "Sulcos das botas e marca do joelho deRolf após pancada no ombro;espectadores ilesos."
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante pergunta aHilda o que está achando.Ela volta olhar aele,recolhe vestido contra vento,diz queWalter fez bem emtrazer osQuincy;comparaRolf atingido aGerardintacto e avalia capacidade de defenderFreixo como argumento concreto aKonrad.Ela testemunhou pessoalmente.Sem promessa deaprovação outerra.",
+      "witnesses": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4
+    },
+    {
+      "type": "combat",
+      "summary": "Rodada2,Rolf→Gerard.Rolfdesloca-se pelo flanco,ameaça mão da arma e ataca perna deapoio de chapa:finta17contra29falha;golpe20aparado20.As espadas colidem no fio e lasca salta deHoffnung;talho abre casaco e peito deRolf sem toque da arma no corpo.Efeito56PV,200→144.Hildaaperta vestido e diz A espada não tocou nele.Gerardmostra lasca eexplicaHoffnung,esperança ferida causando desespero aoagressor.Rolfolha lasca e sangue.Gerardrevida de chapa20;defesaRolf16falha:espada passa sobguarda e bate ombro64PV,144→80.Pancada lançaRolf de lado,botas sulcam chão e joelho toca terra.Sem segundo choque de lâminas,mutilação ou dano periódico.Gerard300PV.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Após rodada2,Rolflevanta mão livre,diz Basta.Eu me rendo.Gerardinterrompe avanço,baixa ponta deHoffnung e proclama vitória.Rolfse levanta consciente,espada emuma mão e outra no talho,sangue nos dedos.Hildase aproxima deDante parafalar sem disputar voz deGerard:diz estar impressionada eassocia homemassim à capacidade degovernante proteger;quer que pai entenda o que viu.Pernidaobserva mãoferida,Walterolha vencido e vencedor.Adenna pedra,olhosfechados,mangaesquerda vazia,mãodireita nojoelho,sóDantepercebe.GerardergueHoffnung na direção do rei.Sem nova decisão deDante,concessão,tratado ou cura.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_hilda"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "T000128:Dantepergunta opinião aHilda durante rodada2.Gerardapara20contra20;choque lascaHoffnung e seu efeito fereRolf56PV.Gerardexplica e revida de chapa20,defesa16falha,dano64.Rolf200→144→80PV,Gerard300PV.Rolfse rende,Gerardrespeita e vence.Hildaimpressionada querlevar testemunho aKonrad.Freixo e audiência pendentes.Sem cura,compromisso doPC ou dano retroativo.Tempo+1min,17h31.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "location": "loc_campo_duelos_ars",
+    "time_label": "17h31,dia16",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_rolf",
+      "npc_pernida",
+      "npc_hilda",
+      "npc_barao_walter",
+      "npc_aden"
+    ],
+    "situation": "17h31,campo norte.Duelo encerrado na rodada2 porrendição deRolf:80/300PV,consciente,armado,talho no peito e ombro atingido;sem condição sangrando ou cura.Gerard300/300,Hoffnungfuncional com pequena lasca e propriedade demonstrada.Danteperguntou opinião deHilda:impressionada,quer levar testemunho aKonrad.Sem terra ou compromisso doPC;pedido deaudiencia pendente.Mesmos presentes,Aden sóDantepercebe.Nenhuma saída ou rodada3.",
+    "last_image": "Hilda se volta paraDante;GerardergueHoffnung na direção do rei,enquantoRolf mantém a mão no talho do peito.",
+    "pending_question": null
+  },
+  "menu": {
+    "options": [
+      "Dizer a Gerard: “Foi uma boa demonstração.”",
+      "Aproximar-se de Rolf e oferecer curar seus ferimentos.",
+      "Perguntar a Hilda: “Como pretende apresentar o que viu a Konrad?”",
+      "Perguntar a Rolf o que achou de enfrentar Gerard.",
+      "Consultar Hilda e Walter sobre o retorno ao palácio."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_dante",
+    "npc_gerard",
+    "npc_rolf",
+    "npc_pernida",
+    "npc_hilda",
+    "npc_barao_walter",
+    "npc_aden",
+    "loc_campo_duelos_ars",
+    "loc_vale_freixo"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Campo ao norte de Ars · 🕰️ Dia 16 da primavera de K450, 17h31\n\n— E então, Hilda. O que está achando?\n\nA princesa acompanha a respiração de Rolf, ainda encurvado sobre a costela atingida. Quando Dante fala, ela se volta para ele; o olhar sobe até seu rosto e permanece ali, atento, enquanto a mão do sinete recolhe uma dobra do vestido azul contra o vento.\n\n— Que Walter fez bem em trazer os senhores. — Ela indica o campo com o queixo. — Rolf já precisou recuperar o fôlego. Gerard está rindo. Eu esperava uma demonstração de força; estou vendo quanta diferença pode existir entre dois homens chamados de Rei.\n\nWalter escuta junto dela, as botas na borda do talude. Hilda volta os olhos para os combatentes antes de continuar.\n\n— Quando levarmos a proposta do Freixo ao meu pai, poderemos falar da capacidade de defender aquela fronteira com algo concreto nas mãos. E eu poderei dizer que vi.\n\n⚔️ **Rodada 2 · Rolf → Gerard**\n\nRolf sai da linha das rachaduras. O passo lateral põe Gerard contra a luz do entardecer; a ponta da espada ameaça a mão que segura Hoffnung. O gigante acompanha o punho, sem erguer a guarda para comprar a ameaça. Então Rolf dobra os joelhos e leva a chapa da espada à perna de apoio, num golpe baixo que faz o capim se deitar sob o deslocamento de ar.\n\n🎲 Finta: Rolf, d20 **3 + 14 = 17**; Gerard, d20 **16 + 13 = 29** → falha.\n⚙️ Deus-Norte: AGI +4, espada Rei +8, finta +2; ação bônus. Gerard: AGI +5 e espada Rei +8.\n🎲 Golpe de Rolf: menor entre **8 e 14**, +12 = **20**, contra CA 15.\n🎲 Aparada de Gerard: d20 **2 + 18 = 20** → detém o golpe por empate.\n⚙️ Golpe de chapa: desvantagem. Aparar exige igualar o ataque e gasta a reação.\n\nHoffnung chega baixa. As armas se encontram com um estampido que sobe pelo talude, e Gerard firma o braço para impedir que o aço alcance sua perna. Desta vez o choque prende as lâminas por um instante. Uma lasca salta do fio de Hoffnung.\n\nO casaco de Rolf se abre no peito.\n\nA linha vermelha aparece antes que as espadas se separem. Sangue desce pelo tecido; Rolf puxa o tronco para trás, os olhos buscando a arma que não o alcançou. Hoffnung continua do outro lado da sua espada, longe do ferimento.\n\n🎵 [**1130 TYBW full orchestra choir — Shiro Sagisu**](https://www.youtube.com/watch?v=jT3lsH02drQ)\n\n🎲 Hoffnung: **12d8 + 10 = 56**.\n⚙️ Efeito passivo da lâmina ferida. Adaptação do Mestre para esta manifestação: dano de espada de Gerard no rank Rei, 1d8+10 e 11d8; sem novo teste de acerto.\n💥 Rolf: **200 → 144 PV**.\n\nHilda aperta a dobra do vestido entre os dedos.\n\n— A espada não tocou nele.\n\nGerard gira o punho para mostrar a pequena falha no fio. Seu sorriso se alarga diante do espanto de Rolf.\n\n— Hoffnung! A minha esperança! — A voz enche o descampado. — Você feriu a lâmina. E o desespero se abriu em você!\n\nO espadachim olha uma vez para a lasca, depois para o sangue no próprio peito. Ainda segura a arma com as duas mãos quando Gerard avança. Hoffnung vem de chapa, larga como uma porta; Rolf tenta alcançá-la com sua guarda, mas a ponta sobe atrasada. A espada do gigante passa por baixo dela e bate no ombro.\n\n🎲 Revide de Gerard: menor entre **5 e 2**, +18 = **20**, contra CA 14.\n🎲 Aparada de Rolf: d20 **4 + 12 = 16** → falha.\n🎲 Dano: **1d8+10 = 17**, mais **11d8 = 47** → **64**.\n⚙️ FOR +10 e espada Rei +8 no ataque de Gerard; golpe de chapa, não letal. A defesa de Rolf não intercepta a lâmina.\n💥 Rolf: **144 → 80 PV**. Gerard: **300/300 PV**.\n\nA pancada o lança de lado. As botas abrem dois sulcos na terra até um joelho bater no chão; o ombro atingido baixa, e a espada fica atravessada diante dele. Gerard interrompe o avanço quando Rolf ergue a mão livre.\n\n— Basta. Eu me rendo.\n\nO gigante sustenta Hoffnung imóvel por um momento. Depois baixa a ponta, abre o peito e solta uma gargalhada que atravessa o campo vazio.\n\n— Ouviram? A vitória é minha!\n\nRolf se levanta devagar, mantendo a mão junto ao talho do peito. Continua consciente, com a espada na outra mão; o sangue molha os dedos, e o fio lascado de Hoffnung permanece à vista. O duelo terminou na segunda rodada, pela rendição que ambos aceitaram como limite.\n\nNo talude, Pernida acompanha o movimento da mão ensanguentada. Aden permanece na pedra, olhos fechados, a manga esquerda vazia e a mão direita sobre o joelho; só Dante o percebe. Walter olha de Rolf para o cavaleiro intacto, sem acrescentar palavra à proclamação.\n\nHilda se aproxima de Dante o bastante para falar sem disputar a voz de Gerard. Os olhos cinzentos ainda seguem o vencedor.\n\n— Estou impressionada — diz, agora sem a distância de quem examina uma proposta no papel. — Um homem assim ao lado de um governante muda o que esse governante pode proteger. Quero que meu pai entenda o que acabamos de ver.\n\nEla se volta para Dante. Atrás dela, Gerard ergue Hoffnung na direção do seu rei, esperando o olhar dele; Rolf mantém a mão no ferimento.\n\n1. Dizer a Gerard: “Foi uma boa demonstração.”\n2. Aproximar-se de Rolf e oferecer curar seus ferimentos.\n3. Perguntar a Hilda: “Como pretende apresentar o que viu a Konrad?”\n4. Perguntar a Rolf o que achou de enfrentar Gerard.\n5. Consultar Hilda e Walter sobre o retorno ao palácio.\n6. Outra ação (descreva)",
+  "round": {
+    "n": 2,
+    "turns": [
+      {
+        "actor": "npc_rolf",
+        "did": "Finta falha,ataca de chapa,Gerardapara20contra20,choque lascaHoffnung e efeito fere56PV.Apara revide e falha,sofre64PV.Depois se rende.",
+        "rolls": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r7"
+        ]
+      },
+      {
+        "actor": "npc_gerard",
+        "did": "Apara20contra20,Hoffnungreage à lasca56PV;explica e revida de chapa20,defesa16falha,dano64.Respeita rendição eproclama vitória.",
+        "rolls": [
+          "r4",
+          "r5",
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ]
+      }
+    ]
+  },
+  "revision_after": 127,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1051,
+    "label": "K450 Primavera 16, 17:31"
+  },
+  "assigned": {
+    "events": [
+      "E000243",
+      "E000244",
+      "E000245"
+    ],
+    "knowledge": [
+      "K0842",
+      "K0843",
+      "K0844",
+      "K0845",
+      "K0846",
+      "K0847",
+      "K0848",
+      "K0849",
+      "K0850",
+      "K0851",
+      "K0852",
+      "K0853",
+      "K0854",
+      "K0855",
+      "K0856",
+      "K0857",
+      "K0858",
+      "K0859",
+      "K0860"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T16:31:59+00:00",
+  "seal": "97d0a59874d0e5f08461bcd1a6ae22599b9129f32fd24fbbed92b0151dba87f6"
+}

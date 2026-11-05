@@ -9,22 +9,21 @@
     }
   ],
   "intentions": [
-    "Prosseguir na demonstração nãoletal contra Gerard enquanto puder lutar,avaliando um caminho além da disputa frontal de força",
-    "Partir amanhã17 conforme o próprio plano"
+    "Concluir preparativos e partir manhã17 aoPortoLeste conforme plano"
   ],
-  "mood": "atingido com força,mais atento à diferença física,sem rendição",
-  "trajectory": "A presença foi cumprida;a primeira troca prova que enfrentar Gerard de frente custa caro,mas a luta segue aberta",
+  "mood": "aliviado,curado e grato,sem servidão",
+  "trajectory": "Derrota aceita ecorpo curado;ouviu apenas voz e somlocal do toque,recolhe pertences ainda nocampo.",
   "next_initiative": {
     "day": 162016
   },
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Usa uma finta da Escola do Norte como ação bônus e tenta golpe de chapa;escolhe aparar o revide para manter capacidade de contra-atacar.Recebido o golpe,continua porque mantém200PV e controle da espada e quer medir o adversário,sem ignorar dor ou aceitar servidão.Muda a atenção para apoio e mão da arma,sem ganhar conhecimento secreto dos poderes de Gerard.",
+    "turn": "T000132",
+    "decision": "Aceita cura,afasta mãoferida eabre roupa.Ouve voz deDante e tilintar/zumbido local,sem coro oubadaladas.Depois move braço,confirma àHilda,agradece eporiniciativa recolhe bagagem eembainha espada,ainda nocampo,sem virar súdito.",
     "uses_knowledge": [
       "K0807",
-      "K0827",
-      "K0833"
+      "K0849",
+      "K0856"
     ]
   },
   "static_decisions": 0,
@@ -36,5 +35,5 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000127"
+  "last_appearance_turn": "T000132"
 }

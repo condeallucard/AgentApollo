@@ -1,6 +1,6 @@
 {
-  "active": true,
-  "round": 1,
+  "active": false,
+  "round": 2,
   "order": [
     "npc_rolf",
     "npc_gerard"
@@ -27,7 +27,7 @@
   ],
   "id": "enc_gerard_rolf",
   "location": "loc_campo_duelos_ars",
-  "phase": "abertura",
+  "phase": "decisao",
   "terms": {
     "nonlethal": true,
     "finish": "rendição ou incapacidade",
@@ -68,6 +68,30 @@
       "hoffnung_damaged": false,
       "miracle_damage_received": 0,
       "ended": false
+    },
+    {
+      "round": 2,
+      "order": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "rolf": "Finta17contra29falha;golpe20aparado20.Choque lascaHoffnung,efeito56PV;defesa16falha contrarevide20,64PV.Rende-se depois.",
+      "gerard": "Apara,explicaHoffnung,revida de chapa,respeita rendição eproclama vitória.",
+      "hp_after": {
+        "npc_rolf": 80,
+        "npc_gerard": 300
+      },
+      "hoffnung_damaged": true,
+      "hoffnung_damage": "pequena lasca,funcional",
+      "miracle_damage_received": 0,
+      "ended": true
     }
-  ]
+  ],
+  "result": {
+    "winner": "npc_gerard",
+    "loser": "npc_rolf",
+    "reason": "rendicao",
+    "round": 2,
+    "nonlethal": true
+  }
 }
