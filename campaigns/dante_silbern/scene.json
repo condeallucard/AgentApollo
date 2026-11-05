@@ -1,6 +1,6 @@
 {
   "location": "loc_campo_duelos_ars",
-  "time_label": "17h33,dia16",
+  "time_label": "17h40,dia16",
   "present": [
     "pc_dante",
     "npc_gerard",
@@ -10,26 +10,26 @@
     "npc_barao_walter",
     "npc_aden"
   ],
-  "situation": "17h33,campo norte após cura corretaT132,substituiT130porretconT131.Dante300PV,mana3960/4000;Rolf300/300PV,ferimentoscurados,roupa rasgada/ensanguentada,espada embainhada,bagagemnamão,ainda nocampo;Gerard300PV,Hoffnungfuncional lascada.DantefalouaHilda eparabenizouGerard.ExtraHealing pleno com canto doautor:coro e trêsbadaladas sóDante;tilintar e zumbido no toque apenasRolf eDante;outros viramcura eouviram vozdeclamada.Adennapedra,olhosfechados,mangaesquerdavazia,mãodireita;deu bênção pequena de arlimpo no toque,jáencerrada,sóDanteviu doador.Nenhuma respostaKonrad,terraoutratado.Dueloencerrado,partidaRolfmanhã17mantida.",
+  "situation": "17h40, campo norte. Dante autorizou Hilda a relatar a cura com o nome dele; disse a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta é família; fez Wasser Pfeil (Água Santo) ao céu: nuvem, chuva breve sobre o extremo norte e arco-íris, visto das muralhas. Rolf pediu a noite: resposta na guilda ao amanhecer do dia 17. Hilda incluirá vitória, cura e chuva no relato da noite, com Walter. Aden na pedra, calado.",
   "recent": [
-    "Encaminhar a Konrad as bases soberanas corrigidas e o cadastro; seguir ao campo e abrir a demonstração contra o adversário já registrado,sem decidir o resultado.",
-    "Assistir à primeira rodada da demonstração autorizada;cada combatente age uma vez na ordem,sem resolver rodadas futuras ou resultado final.",
-    "T000128:Dantepergunta opinião aHilda durante rodada2.Gerardapara20contra20;choque lascaHoffnung e seu efeito fereRolf56PV.Gerardexplica e revida de chapa20,defesa16falha,dano64.Rolf200→144→80PV,Gerard300PV.Rolfse rende,Gerardrespeita e vence.Hildaimpressionada querlevar testemunho aKonrad.Freixo e audiência pendentes.Sem cura,compromisso doPC ou dano retroativo.Tempo+1min,17h31.",
     "T000130:Danteafirma aHilda que luta nem tinha começado,parabenizaGerard e curaRolf porKirchenlied:Extra Healing,canto integral doT14Silverhawk.C1CuraAvançadaplena40mana,4000→3960;Rolf80→300PV.Coro e trêsbadaladas ouvidos naárea pelaregraatual.Todos testemunham.Roupas eHoffnungnão reparadas.HildaquercontaraKonrad;Rolfagradece,testa braço,embainha e recolhebagagem por iniciativa,sem partir.Time+2min,17h33.Sem terra,tratado ou luta.",
-    "T000132:versão vigente daação refeita porOOC aprovado,substituiT130compensadoT131.FalasHilda eGerard,curaRolf80→300 porExtraHealing pleno doisversos,custo40mana,Dante4000→3960.Coro/badaladas sóDante;vozdeclamada audível aosdemais;tilintar/zumbido dotoque sóDante/Rolf.Adenabençoa sempedido com arlimpo juntoàsmãos enquanto conjura,sem bônusouitem,efeitojáencerrado.Rolfembainha erecolhebagagem,ainda nocampo.HildasegueesperandoKonrad.Semtempo,curaoucusto duplicados,17h33."
+    "T000132:versão vigente daação refeita porOOC aprovado,substituiT130compensadoT131.FalasHilda eGerard,curaRolf80→300 porExtraHealing pleno doisversos,custo40mana,Dante4000→3960.Coro/badaladas sóDante;vozdeclamada audível aosdemais;tilintar/zumbido dotoque sóDante/Rolf.Adenabençoa sempedido com arlimpo juntoàsmãos enquanto conjura,sem bônusouitem,efeitojáencerrado.Rolfembainha erecolhebagagem,ainda nocampo.HildasegueesperandoKonrad.Semtempo,curaoucusto duplicados,17h33.",
+    "Dante elogia Rolf, reconhece nele um Rei do Deus-Norte e o convida a entrar nos Quincys; depois pergunta a Hilda o que mais ela quer contar ao pai.",
+    "Dante autoriza Hilda a relatar a cura com o nome dele; diz a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta a ele é família; demonstra com Wasser Pfeil (magia de Água, rank Santo, canto curto) para o céu sobre o extremo vazio do campo, protegendo o segredo Quincy.",
+    "Quem viu o duelo decide se conta: nasce o rumor da vitória de Gerard sobre Rolf e da cura do vencido, sem fama ainda"
   ],
-  "last_image": "Rolfcurado com bagagem,Hildadiante deDante,Walterobservando eGerardcomHoffnung lascada.Adennapedra,bênção passageira concluída.",
+  "last_image": "Arco-íris sobre o capim molhado do extremo norte; Rolf com a bagagem aos pés; Hilda esperando a próxima palavra de Dante.",
   "pending_menu": {
     "options": [
-      "Dizer a Rolf: “Você lutou bem.”",
-      "Perguntar a Rolf como pretende seguir viagem amanhã.",
-      "Perguntar a Hilda: “O que falta para falarmos com Konrad?”",
-      "Conversar com Gerard e Pernida sobre a demonstração.",
-      "Propor a Hilda e Walter que voltem juntos à cidade."
+      "Responder a Rolf: \"Na guilda, ao amanhecer. Estarei lá.\"",
+      "Perguntar a Hilda quanto costuma demorar a resposta da secretaria do rei.",
+      "Conversar a sós com Gerard e Pernida sobre Rolf.",
+      "Propor a Hilda e Walter que voltem juntos à cidade.",
+      "[Antecedente: governo e corte] Dizer a Hilda a frase que Konrad precisa ler."
     ],
-    "free": "6. Outra ação (descreva)",
-    "served_turn": "T000132"
+    "free": "Outra ação (descreva)",
+    "served_turn": "T000134"
   },
   "pending_question": null,
-  "updated_turn": "T000132"
+  "updated_turn": "T000137"
 }

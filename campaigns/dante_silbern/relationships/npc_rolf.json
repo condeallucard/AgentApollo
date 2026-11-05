@@ -6,6 +6,23 @@
       "bond": 0,
       "attitude": "neutral",
       "wants": "Medir o adversário na demonstração aceita e manter a própria viagem"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Saber o que se jura e a quem se responde antes de dar lealdade",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 1,
+          "reason": "Curado pelo Dante depois de se render (T000132), ouviu o convite e pediu a noite para pensar (T000134): grato e cauteloso"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,29 @@
       "bond": 0,
       "attitude": "neutral",
       "wants": "Assistir à demonstração aceita por ele sem reter sua viagem"
+    },
+    {
+      "to": "npc_barao_walter",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "Que referende os fatos que viu e sustente o lado dela na sucessão"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o pai veja na Casa Silbern um apoio na sucessão e na fronteira; saber o que o Dante quer em troca",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 1,
+          "reason": "Onze cenas de negociação na S0003; o Dante cumpriu a demonstração sem morte, curou o vencido e liberou o relato com o nome dele (T000134)"
+        }
+      ]
     }
   ]
 }

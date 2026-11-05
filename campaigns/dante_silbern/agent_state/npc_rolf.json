@@ -9,24 +9,23 @@
     }
   ],
   "intentions": [
-    "Concluir preparativos e partir manhã17 aoPortoLeste conforme plano"
+    "Decidir durante a noite do dia 16 se dá lealdade a Dante",
+    "Dar a resposta na guilda de Ars ao amanhecer do dia 17, antes de partir ao Porto Leste"
   ],
-  "mood": "aliviado,curado e grato,sem servidão",
-  "trajectory": "Derrota aceita ecorpo curado;ouviu apenas voz e somlocal do toque,recolhe pertences ainda nocampo.",
+  "mood": "abalado pela demonstração, pesando o convite",
+  "trajectory": "Ouviu o compromisso Quincy e viu a chuva de Dante; pediu a noite.",
   "next_initiative": {
     "day": 162016
   },
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000132",
-    "decision": "Aceita cura,afasta mãoferida eabre roupa.Ouve voz deDante e tilintar/zumbido local,sem coro oubadaladas.Depois move braço,confirma àHilda,agradece eporiniciativa recolhe bagagem eembainha espada,ainda nocampo,sem virar súdito.",
+    "turn": "T000136",
+    "decision": "Não conta a ninguém a própria derrota; passa a noite pensando no convite, como pediu.",
     "uses_knowledge": [
-      "K0807",
-      "K0849",
       "K0856"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -35,5 +34,5 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000132"
+  "last_appearance_turn": "T000136"
 }

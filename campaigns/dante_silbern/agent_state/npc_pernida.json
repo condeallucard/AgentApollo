@@ -30,12 +30,11 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Observa Rolf mudar a guarda e comenta que ele procurará outro jeito;não entra na luta nem usa nervos sem pedido ou decisão própria com necessidade.",
+    "turn": "T000134",
+    "decision": "Pergunta se a chuva molha igual chuva de verdade, olhando a borda da cortina.",
     "uses_knowledge": [
-      "K0813",
-      "K0821",
-      "K0831"
+      "K0911",
+      "K0920"
     ]
   },
   "reflections": [
@@ -57,6 +56,6 @@
   "trajectory": "Observa o aprendizado concreto deFrida e passa da espera na guilda ao encontro comWalter",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000132",
+  "last_appearance_turn": "T000134",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

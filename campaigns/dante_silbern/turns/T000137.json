@@ -1,0 +1,384 @@
+{
+  "turn": "T000137",
+  "session": "S0003",
+  "base_revision": 134,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1060
+  },
+  "player_input": "Revisão de vínculo da S0003 (recado nº 22, lado dos NPCs)",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Revisão de vínculo da S0003, lado dos NPCs (recado nº 22): sobe, fica ou nasce a aresta, cada um com a linha em history"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Revisão de vínculo da sessão S0003 (session review: 19 NPCs com cena e vínculo parado), lado dos NPCs; o lado do PC é do jogador. Regra: sobe por cena, ±1, serviço pago não sobe (rules/social.json#bond_rules). Sobem: Gerard e Pernida a 5 (casa/família: entraram na Casa Silbern nesta sessão, e no T000134 Dante disse que quem se junta a ele é família); Walter a 1 (viu o duelo e a cura de perto e assina o relato da princesa). Arestas novas: Hilda 1, Frida 1, Rolf 1 (grato pela cura, cauteloso com o juramento), Otto, o curtidor, 0 (só o serviço). Os outros ficam.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_gerard",
+      "op": "inc",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "Na S0003 entrou na Casa Imperial Silbern e venceu o Rei do Norte em nome do rei; no T000134 Dante disse que quem se junta a ele é família"
+    },
+    {
+      "by": "npc:npc_gerard",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 1,
+        "reason": "Na S0003 entrou na Casa Imperial Silbern e venceu o Rei do Norte em nome do rei; no T000134 Dante disse que quem se junta a ele é família"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "inc",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "Na S0003 entrou na Casa Imperial Silbern e esteve ao lado do rei em toda a negociação e no duelo; no T000134 Dante disse que quem se junta a ele é família"
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 1,
+        "reason": "Na S0003 entrou na Casa Imperial Silbern e esteve ao lado do rei em toda a negociação e no duelo; no T000134 Dante disse que quem se junta a ele é família"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "inc",
+      "file": "relationships/npc_barao_walter.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "Viu de perto o duelo e a cura (T000128, T000132) e assina o relato da princesa ao rei: a aposta dele na sucessão passa pela Casa Silbern"
+    },
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "append",
+      "file": "relationships/npc_barao_walter.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 1,
+        "reason": "Viu de perto o duelo e a cura (T000128, T000132) e assina o relato da princesa ao rei: a aposta dele na sucessão passa pela Casa Silbern"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "append",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que o pai veja na Casa Silbern um apoio na sucessão e na fronteira; saber o que o Dante quer em troca",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000137",
+            "change": 1,
+            "reason": "Onze cenas de negociação na S0003; o Dante cumpriu a demonstração sem morte, curou o vencido e liberou o relato com o nome dele (T000134)"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; Onze cenas de negociação na S0003; o Dante cumpriu a demonstração sem morte, curou o vencido e liberou o relato com o nome dele (T000134)"
+    },
+    {
+      "by": "npc:npc_frida",
+      "op": "append",
+      "file": "relationships/npc_frida.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Contribuir para o futuro Lichtreich pelo próprio trabalho, sem graduação que não tem",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000137",
+            "change": 1,
+            "reason": "Nove cenas na S0003; escolheu trabalhar pelo Lichtreich e treina com Gerard"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; Nove cenas na S0003; escolheu trabalhar pelo Lichtreich e treina com Gerard"
+    },
+    {
+      "by": "npc:npc_rolf",
+      "op": "append",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Saber o que se jura e a quem se responde antes de dar lealdade",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000137",
+            "change": 1,
+            "reason": "Curado pelo Dante depois de se render (T000132), ouviu o convite e pediu a noite para pensar (T000134): grato e cauteloso"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; Curado pelo Dante depois de se render (T000132), ouviu o convite e pediu a noite para pensar (T000134): grato e cauteloso"
+    },
+    {
+      "by": "npc:npc_otto_curtidor",
+      "op": "append",
+      "file": "relationships/npc_otto_curtidor.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Trabalho bem pago e material sem desperdício",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000137",
+            "change": 0,
+            "reason": "Três cenas de serviço de curtume: o serviço não sobe vínculo"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; Três cenas de serviço de curtume: o serviço não sobe vínculo"
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Patrono: o laço com o Dante segue o dial do patrono, não a revisão de cena"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Relação de guilda: pagamento e promoção são serviço; fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_hans",
+      "op": "append",
+      "file": "relationships/npc_hans.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Família; na S0003 só cartas e notícias: fica no nível de casa"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Família; na S0003 só cartas e notícias: fica no nível de casa"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_vera_casa",
+      "op": "append",
+      "file": "relationships/npc_vera_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Poucas cenas na S0003, sem promessa nem pior dia: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_mara_casa",
+      "op": "append",
+      "file": "relationships/npc_mara_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Poucas cenas na S0003, sem promessa nem pior dia: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_otto",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Duas cenas de serviço: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_helga_guilda",
+      "op": "append",
+      "file": "relationships/npc_helga_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Uma cena de guilda: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_mira_candeeiro",
+      "op": "append",
+      "file": "relationships/npc_mira_candeeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Uma cena: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_lina_candeeiro",
+      "op": "append",
+      "file": "relationships/npc_lina_candeeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Uma cena: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_silas_tecidos",
+      "op": "append",
+      "file": "relationships/npc_silas_tecidos.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Uma cena de compra: fica"
+      },
+      "reason": "revisão da S0003"
+    },
+    {
+      "by": "npc:npc_elsa_casa",
+      "op": "append",
+      "file": "relationships/npc_elsa_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000137",
+        "change": 0,
+        "reason": "Revisão da S0003: Uma cena: fica"
+      },
+      "reason": "revisão da S0003"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Helga (npc_helga_guilda), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Conferir arquivo de comprovantes da filial e organizar pagamentos encerrados (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 135,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1060,
+    "label": "K450 Primavera 16, 17:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T18:23:58+00:00",
+  "seal": "015fea0b0d2236b4a171a730a67b396cc21095885a4dbd79a03d4e3f69930a02"
+}

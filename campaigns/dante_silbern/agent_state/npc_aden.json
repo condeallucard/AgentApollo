@@ -36,15 +36,15 @@
     }
   ],
   "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
-  "last_appearance_turn": "T000132",
+  "last_appearance_turn": "T000134",
   "static_decisions": 0,
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000132",
-    "decision": "Permanece napedra,olhosfechados,mangaesquerda vazia.Seeu filho curar o vencido e oferece sempedido uma bênção pequena passageira de arlimpo e tranquilo no toque,desviando poeira enquanto ele conjura,inclinando a mãodireita.Sem fala,contrapartida,poderextra oufecho de cena.",
+    "turn": "T000134",
+    "decision": "Na pedra, ergue o rosto de olhos fechados para o lado da chuva, como quem escuta de longe; mão direita no joelho, manga esquerda vazia. Calado.",
     "uses_knowledge": [
-      "K0853",
-      "K0860"
+      "K0913",
+      "K0916"
     ]
   },
   "next_initiative": {

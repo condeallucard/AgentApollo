@@ -36,11 +36,11 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000132",
-    "decision": "Recebe parabéns do rei com risada,punho nopeito e orgulho;exclama Um milagre digno de servisto,meu rei!Observa cura sem outra luta,crescimento oureparo deHoffnung.Nãoouve coro,badaladas ousom dotoque.",
+    "turn": "T000134",
+    "decision": "Proclama o milagre feito com um dedo e que agora sabem por que o rei não precisa lutar; ergue Hoffnung para a chuva. Não nomeia técnica nenhuma.",
     "uses_knowledge": [
-      "K0848",
-      "K0855"
+      "K0910",
+      "K0919"
     ]
   },
   "reflections": [
@@ -62,5 +62,5 @@
   "trajectory": "Vitória elogiada;assiste àcura.Hoffnungpermanece funcional e lascada.",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000132"
+  "last_appearance_turn": "T000134"
 }

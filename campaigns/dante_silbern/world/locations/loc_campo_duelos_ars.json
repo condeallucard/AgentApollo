@@ -2,7 +2,7 @@
   "id": "loc_campo_duelos_ars",
   "name": "Campo de treinos ao norte de Ars",
   "kind": "campo",
-  "parent": "loc_regiao_do_rei",
+  "parent": "loc_ars",
   "canon_ref": null,
   "state": "Descampado de treinos fora dos muros deArs,sem casario no espaço de combate,usado para demonstrações e duelos;Rolf propôs encontrarGerard aqui hoje17h30",
   "source": "Local ordinário de treinos da capital,definido na proposta deRolfT125;sem arena mágica ou proteção inventada",

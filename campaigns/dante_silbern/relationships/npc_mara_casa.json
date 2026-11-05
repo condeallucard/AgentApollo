@@ -21,6 +21,12 @@
           "turn": "T000088",
           "change": 0,
           "reason": "Revisão da sessão: cliente que paga a placa e respeita a casa; boa vontade, ainda sem laço próprio."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Revisão da S0003: Poucas cenas na S0003, sem promessa nem pior dia: fica"
         }
       ]
     },

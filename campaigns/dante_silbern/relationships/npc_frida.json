@@ -7,6 +7,23 @@
       "attitude": "neutral",
       "romance": false,
       "wants": "Que avalie seu trabalho sem lhe atribuir graduação que não tem"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Contribuir para o futuro Lichtreich pelo próprio trabalho, sem graduação que não tem",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 1,
+          "reason": "Nove cenas na S0003; escolheu trabalhar pelo Lichtreich e treina com Gerard"
+        }
+      ]
     }
   ]
 }

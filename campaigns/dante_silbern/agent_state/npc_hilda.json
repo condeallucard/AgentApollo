@@ -9,26 +9,25 @@
     }
   ],
   "intentions": [
-    "Aguardar resposta à audiência solicitada",
-    "Levar aKonrad testemunho de demonstração e cura"
+    "Redigir na noite do dia 16 o relato de testemunha (vitória sem corte, cura de Rolf com o nome de Dante, chuva criada com uma palavra), com assinatura de Walter, anexo ao pedido de audiência",
+    "Aguardar resposta à audiência solicitada"
   ],
-  "mood": "impressionada pela cura e serenidade deDante",
-  "trajectory": "Presenciou eouviu avoz dacura,sem coro,badaladas ousom local;querlevar testemunho válido aKonrad.",
+  "mood": "abalada e calculando, a carta ao pai crescendo",
+  "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
     "day": 162016
   },
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000132",
-    "decision": "Admite que ainda viu pouco do poderdeGerard.Ouve a voz deDante e vê acura deRolf;pergunta pelo ombro eavalia resultado.Querrelatar aopai força e capacidade decurar.Não ouviu coro,badaladas,tilintar ouzumbido,sem conhecerAden.Não promete aprovação,terra outermo doPC.",
+    "turn": "T000136",
+    "decision": "Não leva o duelo à rua: a vitória, a cura com o nome do Dante e a chuva vão ao pai no relato escrito desta noite, com a assinatura de Walter.",
     "uses_knowledge": [
-      "K0843",
-      "K0851",
-      "K0858"
+      "K0858",
+      "K0905"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000132",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000136",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

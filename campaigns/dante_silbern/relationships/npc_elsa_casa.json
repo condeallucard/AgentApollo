@@ -21,6 +21,12 @@
           "turn": "T000088",
           "change": 1,
           "reason": "Revisão da sessão: ele voltou à casa, ela o recebeu pelo nome e com afeto e o aproximou de Vera; segundo encontro gostoso, laço de conhecido querido."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Revisão da S0003: Uma cena: fica"
         }
       ]
     }

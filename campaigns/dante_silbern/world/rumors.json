@@ -79,6 +79,69 @@
         "loc_ars"
       ],
       "as": "Quincy"
+    },
+    {
+      "id": "R0003",
+      "about_event": "E000259",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Ao entardecer do dia 16, uma flecha de água subiu do campo de treinos ao norte de Ars, fez nascer uma nuvem e choveu só sobre o capim, com arco-íris; dizem que foi o líder dos Quincy, com uma palavra.",
+      "accurate": true,
+      "origin": "loc_campo_duelos_ars",
+      "started_day": 162015,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162016
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162045
+        },
+        {
+          "to": "loc_asura",
+          "day": 162105
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162380
+        }
+      ],
+      "delivered": [],
+      "as": "Quincy"
+    },
+    {
+      "id": "R0004",
+      "about_event": "E000245",
+      "about": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "statement": "No campo ao norte de Ars, Gerard, dos Quincy, fez Rolf, o Rei do Norte, se render em duas trocas, sem corte mortal, diante da princesa Hilda e do barão Walter; depois o líder dos Quincy fechou com luz e canto as feridas do vencido",
+      "accurate": true,
+      "origin": "loc_campo_duelos_ars",
+      "started_day": 162015,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162016
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162045
+        },
+        {
+          "to": "loc_asura",
+          "day": 162105
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162380
+        }
+      ],
+      "delivered": [],
+      "as": "Quincy"
     }
   ]
 }

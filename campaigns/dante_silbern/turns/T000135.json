@@ -1,0 +1,108 @@
+{
+  "turn": "T000135",
+  "session": "S0003",
+  "base_revision": 132,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1060
+  },
+  "player_input": "Recado nº 22 do Designer, liberado pelo autor: o duelo de Gerard e Rolf (E000245) é feito da casa, rank A",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Marcar o duelo de Gerard e Rolf (E000245, a rendição) como feito da casa do Dante, rank A, sem apagar o evento",
+    "relevant": false
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado pelo autor (recado nº 22 do Designer, 2026-11-05): E000245 ganha feat true, feat_rank A (o rank de espada do Rolf, Rei; demonstração até a rendição, não luta de morte) e importância 7 (o feito pede 6 ou mais; o rank vem do feat_rank). Feito da casa: Gerard, da Casa Silbern, diante do Dante (rules/social.json#victory_echo.feat). Liga o eco (7 dias) e a recompensa do mundo no peso A (rules/rewards.json#weight). O feudo do Vale do Freixo não paga o feito (rewards.json#tests.teste_1). O campo de treinos passa a ser filho de loc_ars (dado de lugar), e o alcance do R0003 (a chuva do T000134), calculado antes disso, é refeito pelo engine (world.py#rumor_reach) e o rumor passa a correr com o nome Quincy, como as outras notícias do grupo em Ars. Nenhuma escolha do jogador é tomada; o menu do T000134 segue em aberto.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_campo_duelos_ars.json",
+      "path": "parent",
+      "value": "loc_ars",
+      "reason": "dado de lugar: o campo de treinos fica ao norte de Ars, e o grupo foi a pé na mesma tarde; o rumor dele anda na cadeia de Ars (social.json#fame.travel)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0003",
+      "reach": "refazer",
+      "as": "Quincy"
+    }
+  ],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Correção aprovada pelo autor (recado nº 22): a vitória de Gerard sobre Rolf no campo ao norte de Ars (E000245) passa a contar como feito da Casa Silbern, rank A; o evento fica, com a marca e a nota da correção",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 3,
+      "location": "loc_campo_duelos_ars"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "event": "E000245",
+      "field": "feat",
+      "value": true,
+      "reason": "recado nº 22, liberado pelo autor: o duelo é feito da casa do Dante"
+    },
+    {
+      "event": "E000245",
+      "field": "feat_rank",
+      "value": "A",
+      "reason": "decisão do autor (05/11): rank de espada do Rolf, Rei; demonstração até a rendição"
+    },
+    {
+      "event": "E000245",
+      "field": "importance",
+      "value": 7,
+      "reason": "o feito pede 6 ou mais; 7 é um Rei que se rendeu diante da princesa (veredito do Designer: a importância é peso de memória, e o rank vem do feat_rank)"
+    }
+  ],
+  "revision_after": 133,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1060,
+    "label": "K450 Primavera 16, 17:40"
+  },
+  "assigned": {
+    "events": [
+      "E000261"
+    ],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T18:20:45+00:00",
+  "seal": "ac5f675f776c5691bf838d87efb970ad4cef95b553f02c5c50f63f9dbe711b15"
+}

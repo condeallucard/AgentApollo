@@ -25,6 +25,12 @@
           "turn": "T000088",
           "change": 1,
           "reason": "Primeira hora com ele foi boa para os dois; ela anunciou ao salão que ele volta."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Revisão da S0003: Poucas cenas na S0003, sem promessa nem pior dia: fica"
         }
       ]
     }

@@ -1,0 +1,284 @@
+{
+  "turn": "T000133",
+  "session": "S0003",
+  "base_revision": 130,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1053
+  },
+  "player_input": "Você lutou bem, Rolf. Nunca imaginei ver um Rei em Deus-Norte por aqui. Tem convite para entrar nos Quincys. E dizer a Hilda o que mais a bela Princesa quer contar?",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante elogia Rolf, reconhece nele um Rei do Deus-Norte e o convida a entrar nos Quincys; depois pergunta a Hilda o que mais ela quer contar ao pai."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa sem resistência a vencer: convite e pergunta, sem dado. Rolf não consente nem jura (TR0002 exige consentimento e lealdade extrema prévios); pede os termos do compromisso e mantém a partida da manhã 17. Hilda responde o que levará a Konrad (fronteira, cura do vencido, casa que atrai homens fortes), decide redigir à noite relato de testemunha anexo ao pedido de audiência, com assinatura de Walter, e pergunta se pode incluir a cura com o nome de Dante. Nenhum ingresso, tratado ou concessão.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Recebe elogio e convite sem consentir: Rei é papel da escola, hoje não pareceu; não entra onde não sabe o que se jura; pergunta o que é entrar, o que se faz e a quem se responde. Mantém partida ao amanhecer ao Porto Leste e responderá se valer a estrada. A Pernida: paga o combinado.",
+      "uses_knowledge": [
+        "K0807",
+        "K0856",
+        "K0903"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Prático e zeloso pelos compromissos de viagem; gratidão pela cura não vira juramento sem termos.",
+      "checked": true,
+      "agent_state": {
+        "mood": "grato e cauteloso diante do convite",
+        "intentions": [
+          "Ouvir os termos do convite Quincy antes de decidir",
+          "Partir manhã17 ao Porto Leste salvo resposta que valha a mudança"
+        ],
+        "trajectory": "Convidado por Dante aos Quincys; pediu os termos, sem consentir nem recusar."
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Sorri ao bela sem se desviar; diz que bela não convence o pai. Contará a Konrad a vitória sem corte (fronteira), a cura do vencido (o que o povo do Freixo quer saber do senhor novo) e o convite ao homem mais forte de Ars. Decide redigir à noite relato de testemunha para seguir com o pedido de audiência, pede assinatura de Walter e pergunta a Dante se pode escrever a cura com o nome dele.",
+      "uses_knowledge": [
+        "K0905",
+        "K0895",
+        "K0858",
+        "K0814",
+        "K0820"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Prática e ambiciosa: quer testemunho concreto para Konrad e respeita o que Dante prefira guardar.",
+      "checked": true,
+      "agent_state": {
+        "mood": "decidida, com o relato ao pai já em mente",
+        "intentions": [
+          "Redigir na noite do dia 16 relato de testemunha da demonstração, anexo ao pedido de audiência, com assinatura de Walter",
+          "Incluir ou não a cura com o nome de Dante conforme a resposta dele",
+          "Aguardar resposta à audiência solicitada"
+        ],
+        "trajectory": "Respondeu o que levará a Konrad e pediu a Dante licença para escrever a cura."
+      }
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Aceita assinar com Hilda o relato do que viu: vi tudo.",
+      "uses_knowledge": [
+        "K0551"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Apoia o lado de Hilda e quer recuperar a posição da casa; o testemunho do que presenciou serve a esse fim.",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Assinar com Hilda na noite do dia 16 o relato de testemunha da demonstração"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Ri do convite e da cautela de Rolf; aprova a espinha do vencido e proclama que o rei não erra o olho.",
+      "uses_knowledge": [
+        "K0636"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Orgulho do coração: quem ele venceu e o rei escolhe engrandece a vitória.",
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta a Rolf se o Porto Leste paga melhor que um rei e guarda a resposta.",
+      "uses_knowledge": [
+        "K0644"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Curiosidade e a busca autorizada por adultos com potencial.",
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Na pedra, olhos fechados, manga esquerda vazia; ergue o indicador da mão direita um dedo acima do joelho quando Dante diz Quincys e volta a pousá-lo. Calado.",
+      "uses_knowledge": [
+        "K0604"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Acompanha o filho sem decidir; o convite é escolha de Dante e de Rolf.",
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_barao_walter",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "Que referende os fatos que viu e sustente o lado dela na sucessão"
+      },
+      "reason": "laço já estabelecido: Walter apoia o lado de Hilda (K0763)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_barao_walter.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_hilda",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "Recuperar a posição perdida da casa apoiando a sucessão dela"
+      },
+      "reason": "laço já estabelecido: Walter apoia o lado de Hilda (K0763)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0007",
+        "day": 162015,
+        "description": "Hilda redige relato de testemunha da demonstração e da cura de Rolf (a cura só com o nome de Dante se ele permitir), assinado também por Walter, para seguir com o pedido de audiência a Konrad.",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_sala_hilda",
+          "actors": [
+            "npc_hilda",
+            "npc_barao_walter"
+          ],
+          "importance": 5
+        },
+        "at": "noite"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Rolf: Você lutou bem, Rolf. Nunca imaginei ver um Rei do Deus-Norte por aqui. Tem convite para entrar nos Quincys. Depois pergunta a Hilda: E o que mais a bela princesa quer contar?",
+      "witnesses": [
+        "npc_rolf",
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Rolf agradece, diz que Rei é o que a escola escreve no papel e que hoje não pareceu; não entra onde não sabe o que se jura e pergunta o que é entrar, o que se faz e a quem se responde; mantém a partida ao amanhecer para o Porto Leste e responderá se a resposta valer a estrada. Gerard ri e aprova a espinha de Rolf. Pernida pergunta se o Porto Leste paga melhor que um rei; Rolf: paga o combinado. Hilda, sorrindo ao bela, diz que bela não convence o pai e que contará a Konrad: o campeão venceu um Rei da espada sem corte (fronteira); Dante devolveu o vencido inteiro sem pedido (o povo do Freixo, 4500 pessoas, quer saber o que acontece com quem cai diante do senhor novo); e Dante convidou o homem mais forte de Ars para a casa dele. Decide escrever esta noite relato de testemunha para seguir com o pedido de audiência; Walter aceita assinar o que viu. Hilda pergunta a Dante se pode escrever a cura com o nome dele ou só a espada.",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4
+  },
+  "scene": {
+    "time_label": "17h37,dia16",
+    "situation": "17h37, campo norte. Dante elogiou Rolf, reconheceu o Rei do Deus-Norte e o convidou aos Quincys; Rolf pediu os termos (o que se faz, a quem se responde), sem consentir, e mantém partida manhã17. Hilda dirá a Konrad: vitória sem corte, cura do vencido, convite ao mais forte de Ars; redige à noite relato com Walter e pergunta se pode escrever a cura com o nome de Dante. Aden na pedra, calado.",
+    "last_image": "Rolf com a bagagem no ombro esperando os termos; Hilda diante de Dante esperando a resposta sobre a cura; carroceiro seguindo pela estrada."
+  },
+  "menu": {
+    "options": [
+      "Dizer a Rolf o compromisso: lealdade ao rei, e o rei responde por ele.",
+      "Deixar o convite aberto: “Vá ao Porto Leste. Quando quiser, procure a Casa Silbern.”",
+      "Permitir que Hilda escreva ao pai sobre a cura, com o seu nome.",
+      "[Antecedente: governo e corte] Dizer a Hilda a frase que Konrad precisa ler.",
+      "Propor a Hilda e Walter que voltem juntos à cidade."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Campo de treinos ao norte de Ars · 🕰️ Dia 16 da primavera de K450, entardecer\n\nO sol desce atrás das muralhas de Ars e alonga a sombra do talude sobre os sulcos que a luta abriu no capim. Na estrada do norte, um carroceiro segura a junta de bois na beira do campo. Olha o chão rachado em linhas retas, depois o homem de casaco rasgado e manchado de sangue seco, e fica sem saber qual dos dois merece mais o espanto.\n\nDante se volta para Rolf.\n\n— Você lutou bem, Rolf. — A voz sai baixa e mesmo assim atravessa o vento sem esforço. — Nunca imaginei ver um Rei do Deus-Norte por aqui. Tem convite para entrar nos Quincys.\n\nGerard vira a cabeça de uma vez, e a capa branca estala atrás dele. Pernida ergue o rosto e passa os olhos de Dante a Rolf, devagar, como quem compara duas coisas na mesma balança. No talude, Walter cruza as mãos às costas. Hilda não diz nada; olha Rolf como olhou o cadastro do Freixo, linha por linha.\n\nRolf para com a correia da bagagem a meio caminho do ombro. Fica assim um momento, o peso ainda na mão, e depois termina o gesto.\n\n— Rei é o que a escola escreve no papel — diz, rouco. — Hoje não pareceu. — Os olhos dele vão à lasca no fio de Hoffnung e voltam a Dante. — Agradeço o convite. Mas não entro onde não sei o que se jura. O que é entrar? O que se faz, e a quem se responde?\n\nAjusta a fivela no peito, onde a pele fechou sob o tecido rasgado.\n\n— Parto ao amanhecer para o Porto Leste. Se a resposta valer a estrada, eu digo.\n\nGerard solta uma risada que espanta dois pardais do capim.\n\n— Ouviu isso, Pernida? O homem caiu de joelho diante de mim e ainda quer saber o preço antes de jurar! — Bate o punho na couraça. — Isso é espinha. O rei não erra o olho!\n\n— Porto Leste paga melhor que um rei? — pergunta Pernida a Rolf.\n\n— Paga o combinado.\n\nPernida inclina a cabeça e continua olhando para ele, como quem guarda a resposta para depois.\n\nDante leva o olhar a Hilda.\n\n— E o que mais a bela princesa quer contar?\n\nO vento solta uma mecha da trança castanho-escura e a joga contra o rosto dela; Hilda a prende atrás da orelha com a mão do anel de sinete. A palavra *bela* arranca dela um sorriso curto, de canto, que não chega a desviar os olhos cinzentos.\n\n— Bela não convence meu pai, senhor Silbern. Preciso convencer. — Ela endireita os ombros sob a gola quadrada do vestido azul-escuro. — Vou contar a ele que vi o seu campeão vencer um Rei da espada sem levar um corte. Isso ele entende depressa: é fronteira.\n\nOlha o casaco rasgado de Rolf, o sangue que ficou no tecido quando a carne já não tem mais nada.\n\n— E vou contar que o homem que trouxe o campeão desceu ao campo e devolveu o vencido inteiro, antes que alguém pedisse. Isso ele vai entender devagar. O Freixo tem quatro mil e quinhentas pessoas. Antes de aceitar um senhor novo, elas vão querer saber o que acontece com quem cai diante dele.\n\nOs olhos dela passam por Rolf e voltam a Dante.\n\n— E agora vou contar que o senhor convidou o homem mais forte de Ars para a sua casa, no mesmo campo em que ele perdeu. Uma casa que atrai gente assim não pede terra para ficar parada nela.\n\nEla se volta para o talude.\n\n— Escrevo esta noite. Um relato de testemunha, para seguir junto do pedido de audiência que já está na secretaria. Barão, o senhor assina comigo?\n\n— Assino o que vi — diz Walter, com um aceno curto. — E vi tudo.\n\nHilda volta a Dante. A voz dela baixa um tom, a pergunta posta diante dele e deixada ali, aberta.\n\n— Uma coisa antes, então. A cura. Posso escrevê-la com o seu nome? Ou o senhor prefere que meu pai saiba só da espada?\n\nNa pedra, Aden continua de olhos fechados, a manga esquerda vazia caída sobre a perna. Quando Dante disse *Quincys*, o indicador da mão direita se ergueu um dedo acima do joelho e voltou a pousar. Ele não diz nada.\n\nNa estrada, o carroceiro estala a língua e a junta de bois volta a andar. Rolf espera com a bagagem no ombro; Hilda espera diante de Dante, a mecha presa outra vez atrás da orelha.\n\n1. Dizer a Rolf o compromisso: lealdade ao rei, e o rei responde por ele.\n2. Deixar o convite aberto: “Vá ao Porto Leste. Quando quiser, procure a Casa Silbern.”\n3. Permitir que Hilda escreva ao pai sobre a cura, com o seu nome.\n4. [Antecedente: governo e corte] Dizer a Hilda a frase que Konrad precisa ler.\n5. Propor a Hilda e Walter que voltem juntos à cidade.\n6. Outra ação (descreva)",
+  "revision_after": 131,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1057,
+    "label": "K450 Primavera 16, 17:37"
+  },
+  "assigned": {
+    "events": [
+      "E000256",
+      "E000257"
+    ],
+    "knowledge": [
+      "K0908",
+      "K0909",
+      "K0910",
+      "K0911",
+      "K0912",
+      "K0913",
+      "K0914",
+      "K0915",
+      "K0916",
+      "K0917",
+      "K0918",
+      "K0919",
+      "K0920",
+      "K0921"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T17:47:08+00:00",
+  "seal": "acba0aa5172e0f0d7ba0f8ff2f7f545e8df3fc359115c91a8b9a75f79825d216"
+}

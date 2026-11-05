@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "",
@@ -15,8 +15,20 @@
           "turn": "T000082",
           "change": 0,
           "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 1,
+          "reason": "Viu de perto o duelo e a cura (T000128, T000132) e assina o relato da princesa ao rei: a aposta dele na sucessão passa pela Casa Silbern"
         }
       ]
+    },
+    {
+      "to": "npc_hilda",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "Recuperar a posição perdida da casa apoiando a sucessão dela"
     }
   ]
 }

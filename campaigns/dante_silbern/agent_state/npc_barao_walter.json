@@ -15,7 +15,7 @@
     }
   ],
   "intentions": [
-    "Assistir à demonstração e avaliar o peso dos Quincy na negociação que apoiou"
+    "Assinar com Hilda na noite do dia 16 o relato de testemunha da demonstração"
   ],
   "mood": "impressionado com a diferença física demonstrada no primeiro golpe",
   "wants_checked": 162015,
@@ -23,15 +23,14 @@
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000127",
-    "decision": "Constata que a pancada foi de chapa e olha o dano no terreno;isso torna o apoio que deseja menos abstrato,mas ele não declara vitória nem promete voto ou concessão deKonrad.",
+    "turn": "T000136",
+    "decision": "Conta o que viu a quem o cerca, como testemunha: o homem dos Quincy fez o Rei do Norte se render em duas trocas, diante da princesa, e o líder deles fechou as feridas do vencido com luz e canto.",
     "uses_knowledge": [
-      "K0792",
-      "K0815",
-      "K0830"
+      "K0859",
+      "K0906"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "reflections": [
     {
       "session": "S0001",
@@ -41,7 +40,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000132",
+  "last_appearance_turn": "T000136",
   "trajectory": "Cumpre apresentação pessoal aHilda,sem prender osQuincy acontratos laterais",
   "offers": [
     {

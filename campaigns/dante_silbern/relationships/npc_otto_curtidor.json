@@ -7,6 +7,23 @@
       "attitude": "friendly",
       "romance": false,
       "wants": "Que observe sem desperdiçar o material"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Trabalho bem pago e material sem desperdício",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Três cenas de serviço de curtume: o serviço não sobe vínculo"
+        }
+      ]
     }
   ]
 }

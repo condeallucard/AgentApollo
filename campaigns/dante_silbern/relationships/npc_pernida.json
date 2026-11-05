@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 4,
+      "bond": 5,
       "attitude": "friendly",
       "romance": false,
       "wants": "Entender o que ele vai fazer",
@@ -21,6 +21,12 @@
           "turn": "T000088",
           "change": 0,
           "reason": "Revisão da sessão: um único encontro de relato; laço segue no nível estabelecido."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 1,
+          "reason": "Na S0003 entrou na Casa Imperial Silbern e esteve ao lado do rei em toda a negociação e no duelo; no T000134 Dante disse que quem se junta a ele é família"
         }
       ]
     },

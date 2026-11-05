@@ -1,7 +1,7 @@
 {
   "last_tick": {
     "day": 162015,
-    "minute": 360
+    "minute": 1060
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -102,13 +102,46 @@
         "importance": 2
       },
       "at": "manhã"
+    },
+    {
+      "id": "SCH0007",
+      "day": 162015,
+      "description": "Hilda redige relato de testemunha da demonstração e da cura de Rolf (a cura só com o nome de Dante se ele permitir), assinado também por Walter, para seguir com o pedido de audiência a Konrad.",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_sala_hilda",
+        "actors": [
+          "npc_hilda",
+          "npc_barao_walter"
+        ],
+        "importance": 5
+      },
+      "at": "noite"
+    },
+    {
+      "id": "SCH0008",
+      "day": 162016,
+      "description": "Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade).",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_rolf",
+          "pc_dante"
+        ],
+        "importance": 6
+      },
+      "at": "amanhecer",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 5,
+  "turns_since_offstage_event": 8,
   "turns_since_theme": {
-    "slavery": 10,
-    "violence": 0,
-    "tragedy": 0
+    "slavery": 12,
+    "violence": 1,
+    "tragedy": 1
   },
   "theme_skips": {
     "violence": 0,

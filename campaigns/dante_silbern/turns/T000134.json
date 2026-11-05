@@ -1,0 +1,328 @@
+{
+  "turn": "T000134",
+  "session": "S0003",
+  "base_revision": 131,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1057
+  },
+  "player_input": "Pode falar Princesa Hilda, não tem problema em relatar. Rolf, a única coisa que eu peço é lealdade, e eu bem, consigo te deixar mais forte. E quem se junta a mim é família. O grande segredo de eu não lutar é porque não preciso. Se me permitem dar um exemplo. Usar magia de Água para demonstrar: materializar a flecha de água do dedo, estilo Heilig Pfeil, com magia do mundo para proteger o segredo. Fliege!, Wasser Pfeil!",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante autoriza Hilda a relatar a cura com o nome dele; diz a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta a ele é família; demonstra com Wasser Pfeil (magia de Água, rank Santo, canto curto) para o céu sobre o extremo vazio do campo, protegendo o segredo Quincy."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: autorização, fala e conjuração de exibição para o céu vazio. Cast pelo engine: água Rei na ficha, feitiço Santo ×1, canto curto com o verso do jogador, 100 mana (3960→3860); escala Santo narrada como clima local alterado: nuvem criada e chuva breve sobre o extremo norte do campo, arco-íris; ninguém atingido. Magia do mundo, sem Reishi: nada de Quincy revelado. Visível das muralhas: rumor. Rolf ouve o compromisso (lealdade; ficar mais forte; família) sem divulgação de Fragmento, sangue ou mecanismo (TR0002) e pede a noite: responderá na guilda ao amanhecer do dia 17, antes de partir. Hilda incluirá a cura com o nome de Dante e a chuva no relato.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Ouve os termos (lealdade, ficar mais forte, família) e vê a chuva criada. Desce a bagagem; não consente nem recusa: lealdade não se dá num campo no fim da tarde, se der é para valer. Pede a noite e responderá na guilda ao amanhecer do dia 17, antes de partir.",
+      "uses_knowledge": [
+        "K0908",
+        "K0917",
+        "K0903"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Prático e de palavra: juramento só depois de pesado; mantém a partida até decidir.",
+      "checked": true,
+      "agent_state": {
+        "mood": "abalado pela demonstração, pesando o convite",
+        "intentions": [
+          "Decidir durante a noite do dia 16 se dá lealdade a Dante",
+          "Dar a resposta na guilda de Ars ao amanhecer do dia 17, antes de partir ao Porto Leste"
+        ],
+        "trajectory": "Ouviu o compromisso Quincy e viu a chuva de Dante; pediu a noite."
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Recebe a autorização: o pai lerá as duas coisas. Diante da chuva, diz que vai precisar de mais papel e que não lembra de mestre da Escola de Água de Ars que fizesse chover com uma palavra. Incluirá no relato a vitória, a cura com o nome de Dante e a chuva.",
+      "uses_knowledge": [
+        "K0909",
+        "K0918",
+        "K0756"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Quer testemunho concreto e verificável para Konrad.",
+      "checked": true,
+      "agent_state": {
+        "mood": "abalada e calculando, a carta ao pai crescendo",
+        "intentions": [
+          "Redigir na noite do dia 16 o relato de testemunha (vitória sem corte, cura de Rolf com o nome de Dante, chuva criada com uma palavra), com assinatura de Walter, anexo ao pedido de audiência",
+          "Aguardar resposta à audiência solicitada"
+        ],
+        "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo."
+      }
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Sente o frio da conjuração a cinco passos e recua meio palmo; diz a Hilda que a guarda das muralhas e a cidade viram.",
+      "uses_knowledge": [
+        "K0912",
+        "K0921"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Avalia o peso dos Quincy na negociação que apoia.",
+      "checked": true
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Proclama o milagre feito com um dedo e que agora sabem por que o rei não precisa lutar; ergue Hoffnung para a chuva. Não nomeia técnica nenhuma.",
+      "uses_knowledge": [
+        "K0910",
+        "K0919"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Orgulho do coração e lealdade ao segredo do rei.",
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta se a chuva molha igual chuva de verdade, olhando a borda da cortina.",
+      "uses_knowledge": [
+        "K0911",
+        "K0920"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Curiosidade de quem aprende o mundo.",
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Na pedra, ergue o rosto de olhos fechados para o lado da chuva, como quem escuta de longe; mão direita no joelho, manga esquerda vazia. Calado.",
+      "uses_knowledge": [
+        "K0913",
+        "K0916"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "keeps": "Acompanha o filho sem decidir; a escolha é de Rolf.",
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -100,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0008",
+        "day": 162016,
+        "description": "Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade).",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_rolf",
+            "pc_dante"
+          ],
+          "importance": 6
+        },
+        "at": "amanhecer",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Ao entardecer do dia 16, uma flecha de água subiu do campo de treinos ao norte de Ars, fez nascer uma nuvem e choveu só sobre o capim, com arco-íris; dizem que foi o líder dos Quincy, com uma palavra.",
+      "origin": "loc_campo_duelos_ars",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Hilda: Pode falar, princesa Hilda. Não tem problema em relatar (autoriza escrever a cura com o nome dele). Diz a Rolf: A única coisa que eu peço é lealdade. E eu, bem, consigo te deixar mais forte. E quem se junta a mim é família. O grande segredo de eu não lutar é porque não preciso. Se me permitem dar um exemplo.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante estende o indicador e conjura em voz: Fliege! Wasser Pfeil! Flecha de água nasce no dedo e dispara ao céu sobre o extremo vazio do campo; estoura no alto, cria uma nuvem e chuva fina por alguns minutos a cem passos, com borda nítida e arco-íris no sol baixo. Magia de Água rank Santo, canto curto, 100 mana; ninguém atingido. Visível das muralhas de Ars.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "public_summary": "Uma flecha de água subiu do campo norte de Ars ao entardecer, fez nascer uma nuvem e choveu só sobre o capim, com arco-íris.",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Gerard proclama que agora sabem por que o rei não precisa lutar, um milagre feito com um dedo. Pernida pergunta se molha igual chuva de verdade. Walter diz a Hilda que a guarda das muralhas e a cidade viram. Hilda diz que vai precisar de mais papel e que não lembra de nenhum mestre da Escola de Água de Ars fazer chover com uma palavra. Rolf desce a bagagem e diz que lealdade não se dá num campo no fim da tarde; se der, é para valer; pede a noite e dará a resposta na guilda ao amanhecer, antes da estrada.",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter",
+        "npc_hilda",
+        "npc_rolf"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 3
+  },
+  "scene": {
+    "time_label": "17h40,dia16",
+    "situation": "17h40, campo norte. Dante autorizou Hilda a relatar a cura com o nome dele; disse a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta é família; fez Wasser Pfeil (Água Santo) ao céu: nuvem, chuva breve sobre o extremo norte e arco-íris, visto das muralhas. Rolf pediu a noite: resposta na guilda ao amanhecer do dia 17. Hilda incluirá vitória, cura e chuva no relato da noite, com Walter. Aden na pedra, calado.",
+    "last_image": "Arco-íris sobre o capim molhado do extremo norte; Rolf com a bagagem aos pés; Hilda esperando a próxima palavra de Dante."
+  },
+  "menu": {
+    "options": [
+      "Responder a Rolf: \"Na guilda, ao amanhecer. Estarei lá.\"",
+      "Perguntar a Hilda quanto costuma demorar a resposta da secretaria do rei.",
+      "Conversar a sós com Gerard e Pernida sobre Rolf.",
+      "Propor a Hilda e Walter que voltem juntos à cidade.",
+      "[Antecedente: governo e corte] Dizer a Hilda a frase que Konrad precisa ler."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Campo de treinos ao norte de Ars · 🕰️ Dia 16 da primavera de K450, entardecer\n\nO vento vira e traz das muralhas o cheiro de fumaça das primeiras cozinhas acesas. A sombra do talude já cobre metade do campo; o resto do capim ainda segura a luz, cor de cobre, até o extremo norte, onde não há ninguém.\n\n— Pode falar, princesa Hilda — diz Dante. — Não tem problema em relatar.\n\nHilda inclina a cabeça uma vez, devagar, e a mão do anel se fecha sobre a outra, à frente do vestido.\n\n— Então meu pai vai ler as duas coisas.\n\nDante se volta para Rolf. A bagagem continua no ombro do espadachim; ele não a desceu.\n\n— Rolf. A única coisa que eu peço é lealdade. — Uma pausa curta, do tamanho de um passo. — E eu… bem, consigo te deixar mais forte. E quem se junta a mim é família.\n\nRolf não responde. Os olhos dele ficam no rosto de Dante, e a mão livre aperta a correia.\n\n— O grande segredo de eu não lutar é porque não preciso. — Dante olha para o extremo vazio do campo. — Se me permitem dar um exemplo.\n\nEle ergue a mão direita e estende o indicador para o céu, acima do capim deserto. Gerard dá um passo à frente sem perceber que deu. Pernida para de respirar por um instante.\n\n— *Fliege! Wasser Pfeil!*\n\nA água nasce na ponta do dedo como se alguém a puxasse de dentro dele: um fio claro, depois uma haste, depois uma flecha inteira, tensa como corda de arco no último instante antes de soltar. O ar em volta da mão esfria de uma vez; Walter sente no rosto, a cinco passos, e recua meio palmo.\n\nA flecha parte.\n\nNão há estalo de corda. Há um assobio fino, que sobe tão depressa que os olhos de Hilda chegam atrasados ao céu. O risco branco atravessa a luz do poente e some no alto, muito acima do que uma flecha de verdade alcançaria. Por um batimento, nada.\n\nEntão o céu sobre o extremo norte do campo se abre num estrondo surdo, como uma onda batendo em rocha lá em cima. Uma nuvem nasce do nada onde a flecha estourou, larga, cinzenta por baixo, crescendo para os lados como tinta na água. O vento a empurra meio palmo, e ela começa a chover.\n\n✨ **Wasser Pfeil** — magia de Água, rank Santo, canto curto: a flecha estoura no alto e cria uma nuvem de chuva sobre o extremo norte do campo, longe de todos.\n⚙️ Água rank Rei na ficha de Dante · feitiço Santo, sobrecarga ×1 · escala de campo de batalha: o clima do lugar muda por alguns minutos.\n💧 Mana: **3960 → 3860/4000**.\n\nA chuva cai fina e reta sobre o capim vazio, a cem passos deles, e para numa borda nítida, como cortina. O sol baixo bate de lado na água que desce, e um arco-íris se ergue sobre o campo, inteiro, de uma ponta à outra do capim molhado. Na estrada, o carroceiro que já ia longe para a junta outra vez e fica olhando para trás.\n\nNinguém fala. O cheiro de terra molhada chega até eles com o vento.\n\nGerard é o primeiro a encontrar a voz, e encontra inteira.\n\n— Viram? *Viram?* O rei disse que não precisa lutar, e agora vocês sabem por quê! — Ergue Hoffnung na direção da chuva, com a lasca brilhando no fio. — Um milagre feito com um dedo!\n\n— Molha igual a chuva de verdade? — pergunta Pernida, olhando a borda da cortina d'água.\n\nWalter passa a mão pelo rosto ainda frio e a olha, como se esperasse encontrá-la molhada.\n\n— A guarda das muralhas viu isso — diz, baixo, mais para Hilda que para os outros. — A cidade inteira viu.\n\nHilda não tira os olhos do arco-íris.\n\n— Vou precisar de mais papel — diz. A voz sai precisa como sempre, mas mais lenta. — Meu pai tem uma Escola de Água inteira em Ars, senhor Silbern. Não lembro de ver nenhum mestre dela fazer chover com uma palavra.\n\nRolf desce, enfim, a bagagem do ombro. Põe no chão, aos pés, e fica olhando a chuva que cai onde nenhum deles está. Quando fala, a voz vem mais rouca que antes.\n\n— Lealdade não se dá num campo, no fim da tarde, diante de um arco-íris. — Volta os olhos a Dante. — Se eu der, é para valer. Então me dê a noite. Passo pela guilda ao amanhecer, antes da estrada. Lá o senhor tem a resposta.\n\nNa pedra, Aden ergue o rosto de olhos fechados para o lado da chuva, como quem escuta um som que vem de longe. A mão direita continua no joelho. Ele não diz nada.\n\nA cortina d'água vai afinando. O arco-íris continua de pé sobre o capim, e Hilda espera, com a mão do anel apertando a outra, a próxima palavra do homem que fez chover.\n\n1. Responder a Rolf: \"Na guilda, ao amanhecer. Estarei lá.\"\n2. Perguntar a Hilda quanto costuma demorar a resposta da secretaria do rei.\n3. Conversar a sós com Gerard e Pernida sobre Rolf.\n4. Propor a Hilda e Walter que voltem juntos à cidade.\n5. [Antecedente: governo e corte] Dizer a Hilda a frase que Konrad precisa ler.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "agua",
+      "spell_rank": "santo",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "curto",
+      "silent": false,
+      "amplifies": true,
+      "cost": 100,
+      "mana_before": 3960,
+      "mana_after": 3860,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (curto)",
+      "forma": "Flecha de água condensada que nasce na ponta do indicador estendido, como corda puxada do dedo, e dispara para o céu sobre o extremo vazio do campo, longe de todos",
+      "velocidade": "dispara de uma vez, rápida como flecha de arco",
+      "verso": "Fliege! Wasser Pfeil!",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 132,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1060,
+    "label": "K450 Primavera 16, 17:40"
+  },
+  "assigned": {
+    "events": [
+      "E000258",
+      "E000259",
+      "E000260"
+    ],
+    "knowledge": [
+      "K0922",
+      "K0923",
+      "K0924",
+      "K0925",
+      "K0926",
+      "K0927",
+      "K0928",
+      "K0929",
+      "K0930",
+      "K0931",
+      "K0932",
+      "K0933",
+      "K0934",
+      "K0935",
+      "K0936",
+      "K0937",
+      "K0938",
+      "K0939",
+      "K0940",
+      "K0941",
+      "K0942"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0003"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T18:14:12+00:00",
+  "seal": "7ef96e39e02a7ddc7b378e8f572eafb831f3ce9363853ca1fb76ed7c237ffe03"
+}

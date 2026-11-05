@@ -21,6 +21,12 @@
           "turn": "T000088",
           "change": 0,
           "reason": "Revisão da sessão: acompanha o filho em silêncio; nada nesta sessão muda o laço já alto."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Revisão da S0003: Patrono: o laço com o Dante segue o dial do patrono, não a revisão de cena"
         }
       ]
     },

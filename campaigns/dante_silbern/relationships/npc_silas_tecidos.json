@@ -15,6 +15,12 @@
           "turn": "T000082",
           "change": 0,
           "reason": "Revisão da sessão: mantém nível estabelecido; trabalho pago, rumores e convivência não justificam aumento automático."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Revisão da S0003: Uma cena de compra: fica"
         }
       ]
     }

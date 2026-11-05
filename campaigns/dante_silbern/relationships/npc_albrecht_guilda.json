@@ -21,6 +21,12 @@
           "turn": "T000088",
           "change": 0,
           "reason": "Revisão da sessão: relação de balcão, cumprida com correção dos dois lados."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000137",
+          "change": 0,
+          "reason": "Revisão da S0003: Relação de guilda: pagamento e promoção são serviço; fica"
         }
       ]
     },

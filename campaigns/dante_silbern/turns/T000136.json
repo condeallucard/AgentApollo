@@ -1,0 +1,119 @@
+{
+  "turn": "T000136",
+  "session": "S0003",
+  "base_revision": 133,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1060
+  },
+  "player_input": "Recado nº 22 do Designer, liberado pelo autor: quem viu o duelo decide se conta",
+  "intent": {
+    "type": "world.npc",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Quem viu o duelo decide se conta: nasce o rumor da vitória de Gerard sobre Rolf e da cura do vencido, sem fama ainda",
+    "relevant": false
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Turno do mundo no dia 16, sem avançar o relógio (recado nº 22 do Designer, liberado pelo autor). Decisões de NPC pelo estado de cada um (rpg-npc-act): Walter conta o que viu, o duelo e a cura, porque testemunhar a força da casa que a princesa corteja serve à aposta dele na sucessão (G1), e o Dante liberou o relato no T000134; Hilda não espalha em público: a vitória, a cura com o nome do Dante e a chuva vão ao pai no relato escrito desta noite (T000134); Rolf não espalha a própria derrota (prático, não disputa prestígio por passatempo) e passa a noite pensando no convite. A chuva já tem rumor (R0003, T000134). A fama sobe quando os rumores forem entregues em Ars, pelo tick; nenhuma fama neste turno.",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Conta o que viu a quem o cerca, como testemunha: o homem dos Quincy fez o Rei do Norte se render em duas trocas, diante da princesa, e o líder deles fechou as feridas do vencido com luz e canto.",
+      "uses_knowledge": [
+        "K0859",
+        "K0906"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Não leva o duelo à rua: a vitória, a cura com o nome do Dante e a chuva vão ao pai no relato escrito desta noite, com a assinatura de Walter.",
+      "uses_knowledge": [
+        "K0858",
+        "K0905"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Não conta a ninguém a própria derrota; passa a noite pensando no convite, como pediu.",
+      "uses_knowledge": [
+        "K0856"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "No campo ao norte de Ars, Gerard, dos Quincy, fez Rolf, o Rei do Norte, se render em duas trocas, sem corte mortal, diante da princesa Hilda e do barão Walter; depois o líder dos Quincy fechou com luz e canto as feridas do vencido",
+      "origin": "loc_campo_duelos_ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "accurate": true,
+      "about_event": "E000245",
+      "as": "Quincy"
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Helga (npc_helga_guilda), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Conferir arquivo de comprovantes da filial e organizar pagamentos encerrados (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 134,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1060,
+    "label": "K450 Primavera 16, 17:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [
+      "R0004"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T18:20:47+00:00",
+  "seal": "cf9815e7f8d28dd037bb3c936be45e07b9a8be6e8180efac0a6743edb76a2270"
+}
