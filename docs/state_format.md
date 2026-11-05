@@ -435,6 +435,9 @@ reconhecível na narração: `{"animal", "color", "secondary", "blazon",
 libré que a cena descreve saem daqui, nunca da hora (persistir antes de
 narrar).
 
+`leader` (opcional): o id de quem manda. A casa que o PC lidera fica fora do
+mundo em camadas (`WORLD_LAYERS`): rosto, ferida e relógio dela são do jogador.
+
 `sovereignty.kind` (SM §29, conferido): `vassala` (+ `of`), `mercante_sem_titulo`,
 `soberana` (+ `justification`) ou `subordinada` (+ `of`: dentro de que poder opera).
 

@@ -221,6 +221,19 @@ class WorldLayersTest(SandboxCase):
         self.assert_refused("SCHEMA", state_changes=[op("world", "set", "world/political_map.json", "powers",
                                                         [power("fac_guarda", "vila")])])
 
+    def test_pc_house_is_exempt(self):
+        """[DEV] do Designer liberado pelo autor (05/11, dante T000119): a casa que o PC lidera não pede rosto, ferida nem
+        relógio; o 'se ninguém impedir' nela decidiria pelo PC (AGENTS.md §13.6)."""
+        house = {"id": "fac_casa_pc", "name": "Casa do PC", "kind": "casa", "agenda": "o império", "members": [PC], "clocks": [],
+                 "sovereignty": {"kind": "soberana", "justification": "fundada pelo PC"}, "leader": "npc_outro"}
+        self.c.write_now("entities/factions/fac_casa_pc.json", house)
+        self.c.write_now("world/political_map.json", {"powers": [power("pot_asura", "reino"), power("pot_milis", "mundo"), {
+            "id": "fac_casa_pc", "name": "Casa do PC", "scale": "cidade", "relation_to_pc": "devoted", "agenda": "o império"}]})
+        warns = {w["code"]: w["message"] for w in validate_campaign(self.reopen()).warnings}
+        self.assertIn("fac_casa_pc sem face, wound, clock", warns["WORLD_LAYERS"])  # liderada por outro: é mundo
+        self.c.write_now("entities/factions/fac_casa_pc.json", dict(house, leader=PC))
+        self.assertNotIn("WORLD_LAYERS", validate_campaign(self.reopen()).warning_codes())
+
     def test_power_clock_moves_offstage(self):
         self.play(**self.world([power("fac_casa", "feudo"), power("pot_asura", "reino"), power("pot_milis", "mundo")]))
         res = turns_mod.advance_time(self.reopen(), 14 * 1440, kind="world.tick", note="duas semanas")

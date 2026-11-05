@@ -436,12 +436,16 @@ def _validate_factions(c: Campaign, rep: Report, chars: dict) -> None:
 def world_layer_gaps(c: Campaign) -> list[str]:
     """O que falta ao mundo em camadas (rules/domain.json#political_discipline): a camada exigida sem poder e a ficha de
     poder incompleta (rosto, ferida, relógio com o 'se ninguém impedir' no on_complete). O poder que é facção usa o relógio
-    dela (entities/factions), que o tick já anda: duas fichas do mesmo relógio andariam em dobro."""
+    dela (entities/factions), que o tick já anda: duas fichas do mesmo relógio andariam em dobro. A casa que o PC lidera
+    (leader da facção) fica de fora: rosto, ferida e 'se ninguém impedir' dela decidiriam pelo PC (AGENTS.md §13.6)."""
     rule = c.universe.rules("domain").get("political_discipline", {})
     powers = c.load("world/political_map.json", {"powers": []}).get("powers", [])
     gaps = [f"nenhum poder de {s}" for s in rule.get("layers_required", []) if not any(p.get("scale") == s for p in powers)]
+    pc = c.meta.get("player_character")
     for p in powers:
-        clk = p.get("clock") or next((k for k in (c.faction(p.get("id") or "") or {}).get("clocks", []) if k.get("status") != "complete"), None)
+        if pc and (c.faction(p.get("id") or "") or {}).get("leader") == pc:
+            continue
+        clk =p.get("clock") or next((k for k in (c.faction(p.get("id") or "") or {}).get("clocks", []) if k.get("status") != "complete"), None)
         miss = [k for k in ("face", "wound") if not p.get(k)] + (["clock"] if not clk else
                [f"clock.{k}" for k in ("name", "segments", "filled", "cadence_days", "next_tick_day", "on_complete") if clk.get(k) in (None, "")])
         if miss:
