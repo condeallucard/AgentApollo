@@ -95,3 +95,5 @@
 {"id": "D000095", "kind": "desire", "npc": "npc_sena_lirio", "expr": "1d100", "likelihood": "incerto", "chance": 50, "total": 56, "answer": "NÃO", "at": "2026-11-05T19:54:11+00:00"}
 {"id": "D000096", "kind": "race", "npc": "npc_irma_lirio", "expr": "1d267", "where": "loc_continente_central", "filters": ["adulta", "nao_humana"], "total": 38, "answer": "race_bestial", "at": "2026-11-05T19:54:11+00:00"}
 {"id": "D000097", "kind": "desire", "npc": "npc_irma_lirio", "expr": "1d100", "likelihood": "incerto", "chance": 50, "total": 38, "answer": "SIM", "at": "2026-11-05T19:54:11+00:00"}
+{"id": "D000098", "mode": "normal", "dice": [1, 6, 4], "kept": 11, "modifier": 0, "total": 11, "source": "engine", "purpose": "aposta de dados: jogada de Irma", "expr": "3d6", "turn": "T000143", "at": "2026-11-05T23:53:39+00:00"}
+{"id": "D000099", "mode": "normal", "dice": [2, 3, 1], "kept": 6, "modifier": 0, "total": 6, "source": "engine", "purpose": "aposta de dados: jogada de Dante", "expr": "3d6", "turn": "T000143", "at": "2026-11-05T23:53:39+00:00"}

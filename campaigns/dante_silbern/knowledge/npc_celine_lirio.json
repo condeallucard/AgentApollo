@@ -105,6 +105,27 @@
         "day": 162015,
         "turn": "T000142"
       }
+    },
+    {
+      "belief": "Dante aceita a aposta de Irma: três dados, maior soma. Irma tira 11, Dante tira 6; Dante paga a hora dela, 400 cobres. Irma guarda as moedas e diz que decide quando sobe; Talia ri da fogueira que tira seis.",
+      "about": [
+        "pc_dante",
+        "npc_irma_lirio",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000274",
+      "confidence": "high",
+      "id": "K1008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000143"
+      }
     }
   ]
 }

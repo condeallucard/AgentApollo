@@ -1,0 +1,215 @@
+{
+  "turn": "T000143",
+  "session": "S0003",
+  "base_revision": 140,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1142
+  },
+  "player_input": "Dizer a Talia, baixo: Alguém que você não precisa temer. Aceitar a aposta da raposa e jogar.",
+  "intent": {
+    "type": "social.jogo",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Talia, baixo, que é alguém que ela não precisa temer; aceita a aposta de Irma e joga: três dados, maior soma."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "3d6",
+      "mode": "normal",
+      "dice": [
+        1,
+        6,
+        4
+      ],
+      "kept": 11,
+      "modifier": 0,
+      "total": 11,
+      "source": "engine",
+      "purpose": "aposta de dados: jogada de Irma",
+      "why": "três dados, maior soma; Irma joga primeiro",
+      "log_id": "D000098",
+      "id": "r1"
+    },
+    {
+      "formula": "3d6",
+      "mode": "normal",
+      "dice": [
+        2,
+        3,
+        1
+      ],
+      "kept": 6,
+      "modifier": 0,
+      "total": 6,
+      "source": "engine",
+      "purpose": "aposta de dados: jogada de Dante",
+      "why": "três dados, maior soma; jogo de sorte, Dante não usa poder",
+      "log_id": "D000099",
+      "id": "r2"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Ouve a resposta, diz que não foi o que perguntou, mas tira a mão do diadema e fica; ri quando ele tira seis nos dados.",
+      "uses_knowledge": [
+        "K1013"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Vive escondida e desconfia, mas a resposta tocou no medo que ela nunca disse; vaidosa, segue querendo ser a escolhida.",
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada pela metade, mais atraída que antes",
+        "intentions": [
+          "Saber o que Dante Silbern é",
+          "Ser a escolhida dele antes da raposa"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_irma_lirio",
+      "decision": "Ganha a aposta, 11 contra 6, guarda os 400 cobres no colete e diz que a hora é dela, paga, e que ela decide quando sobe; provoca Talia.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Escolhe os próprios clientes: ganhou o direito de decidir e vai usar.",
+      "checked": true,
+      "agent_state": {
+        "mood": "vitoriosa e provocadora",
+        "intentions": [
+          "Decidir quando sobe com Dante, na hora dela",
+          "Não deixar Talia levar o cliente"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -400,
+      "reason": "Dante perde a aposta de dados para Irma (11 contra 6) e paga a hora dela, 400 cobres, como combinado"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_talia_lirio",
+      "item": {
+        "belief": "Dante Silbern disse que ela não precisa temê-lo, quando ela perguntou o que ele é; não negou ser algo grande.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde a Talia, baixo: alguém que ela não precisa temer. Talia diz que não foi o que perguntou, mas a mão sai do diadema e ela fica.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita a aposta de Irma: três dados, maior soma. Irma tira 11, Dante tira 6; Dante paga a hora dela, 400 cobres. Irma guarda as moedas e diz que decide quando sobe; Talia ri da fogueira que tira seis.",
+      "witnesses": [
+        "npc_celine_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_irma_lirio",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "situation": "Começo da noite do dia 16, Lírio de Prata. Dante à mesa diante do estrado com Talia e Irma. Dante disse a Talia que ela não precisa temê-lo; ela ficou. Dante perdeu a aposta (6 contra 11) e pagou a hora de Irma, 400 cobres; Irma decide quando sobe. Celine na coluna; Aden na primeira coluna.",
+    "last_image": "Irma guardando as moedas no colete; Talia rindo, encostada no ombro de Dante."
+  },
+  "menu": {
+    "options": [
+      "Rir junto e servir mais vinho às duas.",
+      "Propor a Irma a revanche: o dobro, ou nada.",
+      "Perguntar a Irma, então, quando ela decide.",
+      "Pedir a Talia uma canção de longe, só para a mesa.",
+      "Pedir a Celine uma hora com Talia, se ela quiser."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Salão do Lírio de Prata, em Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\n— Alguém que você não precisa temer — diz Dante, no mesmo tom baixo.\n\nTalia fica olhando para ele. As lanternas acendem um ponto de ouro em cada olho dela.\n\n— Não foi isso que eu perguntei.\n\nMas a mão desce do diadema. Pousa no colo, na seda carmesim, e fica lá. Os ombros, que estavam retos desde que ele entrou, cedem um dedo. Ela não se afasta. Ao contrário: deixa o braço nu encostar no dele e solta o ar devagar pelo nariz. Parece ter guardado esse fôlego por muito mais tempo que uma canção.\n\nDante se volta para a raposa.\n\n— Joguemos.\n\nIrma solta um gritinho curto que faz o nobre da mesa vizinha erguer a cabeça. Empurra a garrafa para o lado com o cotovelo, abre espaço no meio da mesa e põe o copo de couro na frente dela.\n\n— Eu primeiro, que fui eu que desafiei. — Sacode o copo três vezes perto da orelha de raposa, como quem escuta os dados, e vira com um estalo seco.\n\n🎲 Irma · 3d6 = [1, 6, 4] = **11**\n\n— Onze! — Ela bate as duas mãos na mesa, e os sininhos do tornozelo respondem. — Bom número. Onze é número de quem ganha.\n\nRecolhe os dados, põe no copo e o empurra para Dante pela madeira escura. Talia se inclina para ver, com o queixo quase no ombro dele.\n\nDante sacode uma vez e vira.\n\n🎲 Dante · 3d6 = [2, 3, 1] = **6**\n⚙️ jogo de sorte, três dados, maior soma: 11 contra 6, Irma vence. Dante paga a hora dela, como combinado · 💰 **13288 → 12888 cobres**.\n\nUm silêncio pequeno cai sobre a mesa. Os três dados estão parados diante dele: um dois, um três, um um.\n\nEntão Talia ri. É o riso do estrado, alto e musical, mas desta vez não é teatro. Ela cobre a boca com a mão, e não adianta.\n\n— Seis. — Mal consegue falar. — A fogueira na porta tira seis.\n\n— Seis! — Irma joga a cabeça para trás e ri junto, com a cauda cor de cobre batendo nas almofadas. — Senhor Silbern, o senhor tem cara de quem nunca perdeu nada na vida, e perdeu pra mim!\n\nDante conta os quatrocentos cobres e põe na mesa. Irma recolhe tudo com as duas mãos, como recolheu as moedas do mercador, e enfia no bolso do colete curto. O veludo verde, abotoado só no meio, estica sobre os seios extremamente grandes e pesados, e o botão do meio parece não ter muita esperança. Ela bate no bolso cheio.\n\n— Pronto. A hora é minha, e tá paga. — Apoia os cotovelos na mesa e o queixo nas mãos, e os olhos amarelos ficam meio fechados de satisfação. — Agora eu decido quando subo. E ainda não decidi.\n\n— Ela vai te deixar esperando a noite inteira só para dizer que pôde — diz Talia, ainda rindo, com a cabeça encostada no ombro dele.\n\n— E você ia fazer diferente? — retruca Irma.\n\nTalia não responde. Sorri para a taça.\n\nLá na coluna, Celine assiste a tudo de mãos cruzadas e não deixa o rosto mostrar o que pensa. Na primeira coluna, Aden continua de pé, de olhos fechados, com a cabeça um pouco inclinada para a mesa diante do estrado, como quem escuta um riso.\n\nA garrafa está pela metade. Os três dados de Dante continuam onde caíram: dois, três, um.\n\n1. Rir junto e servir mais vinho às duas.\n2. Propor a Irma a revanche: o dobro, ou nada.\n3. Perguntar a Irma, então, quando ela decide.\n4. Pedir a Talia uma canção de longe, só para a mesa.\n5. Pedir a Celine uma hora com Talia, se ela quiser.\n6. Outra ação (descreva)",
+  "revision_after": 141,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1150,
+    "label": "K450 Primavera 16, 19:10"
+  },
+  "assigned": {
+    "events": [
+      "E000273",
+      "E000274"
+    ],
+    "knowledge": [
+      "K1005",
+      "K1006",
+      "K1007",
+      "K1008",
+      "K1009",
+      "K1010",
+      "K1011",
+      "K1012",
+      "K1013"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T23:54:32+00:00",
+  "seal": "3f5bb0ba43c233737fa1d463d0e131754e70c9654f764339ebb48a321a2781f7"
+}

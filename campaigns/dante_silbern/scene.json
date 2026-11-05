@@ -9,26 +9,26 @@
     "npc_sena_lirio",
     "npc_irma_lirio"
   ],
-  "situation": "Começo da noite do dia 16, Lírio de Prata. Dante à mesa diante do estrado com Talia e Irma dividindo a garrafa. Dante disse o nome. Talia confessou, baixo, que sente as pessoas como calor desde menina e que ele pareceu grande demais para um homem; não disse superd; perguntou o que ele é. Irma joga dados sozinha, com a aposta ainda de pé (três dados; se ela ganhar, 400 e ela decide; se ele ganhar, ela sobe com ele por conta dela). Celine sabe o nome, na coluna; Aden na primeira coluna.",
+  "situation": "Começo da noite do dia 16, Lírio de Prata. Dante à mesa diante do estrado com Talia e Irma. Dante disse a Talia que ela não precisa temê-lo; ela ficou. Dante perdeu a aposta (6 contra 11) e pagou a hora de Irma, 400 cobres; Irma decide quando sobe. Celine na coluna; Aden na primeira coluna.",
   "recent": [
-    "Dante responde a Rolf que estará na guilda ao amanhecer e segue sozinho para dentro de Ars, ainda no entardecer.",
     "Dante vai sozinho à casa de prazer mais próxima da guilda, a que já conhece.",
     "Dante agradece a Mara, deixa um olá para Elsa e Vera e vai a outra casa de prazer de Ars, mais luxuosa e de moças de povos de longe, sem demorar.",
     "Dante responde a Irma que aceita se a aposta for boa, compra uma garrafa de vinho, senta diante do estrado para ouvir Talia e espera quem se aproxima.",
-    "Dante diz o nome a Talia, convida Talia e Irma a dividir a garrafa enquanto a raposa joga, e pergunta a Talia, baixo, por que a voz dela quebrou quando ele entrou."
+    "Dante diz o nome a Talia, convida Talia e Irma a dividir a garrafa enquanto a raposa joga, e pergunta a Talia, baixo, por que a voz dela quebrou quando ele entrou.",
+    "Dante responde a Talia, baixo, que é alguém que ela não precisa temer; aceita a aposta de Irma e joga: três dados, maior soma."
   ],
-  "last_image": "Talia, perto de Dante, esperando a resposta sobre o que ele é; os dados de Irma rolando na mesa.",
+  "last_image": "Irma guardando as moedas no colete; Talia rindo, encostada no ombro de Dante.",
   "pending_menu": {
     "options": [
-      "Dizer a Talia, baixo, que viu a raiz verde e a joia, e que o segredo dela fica com ele.",
-      "Responder só: \"Alguém que você não precisa temer.\"",
-      "Aceitar enfim a aposta da raposa.",
-      "Perguntar a Talia o que mais ela sente nas pessoas do salão.",
+      "Rir junto e servir mais vinho às duas.",
+      "Propor a Irma a revanche: o dobro, ou nada.",
+      "Perguntar a Irma, então, quando ela decide.",
+      "Pedir a Talia uma canção de longe, só para a mesa.",
       "Pedir a Celine uma hora com Talia, se ela quiser."
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000142"
+    "served_turn": "T000143"
   },
   "pending_question": null,
-  "updated_turn": "T000142"
+  "updated_turn": "T000143"
 }

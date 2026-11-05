@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Fazer Dante aceitar a aposta",
+    "Decidir quando sobe com Dante, na hora dela",
     "Não deixar Talia levar o cliente"
   ],
-  "mood": "impaciente, com a aposta ainda de pé",
+  "mood": "vitoriosa e provocadora",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Senta, serve-se da garrafa e segue jogando os dados sozinha, contando as somas em voz alta; deixa a aposta de pé e reclama que a cantora roubou a conversa.",
+    "turn": "T000143",
+    "decision": "Ganha a aposta, 11 contra 6, guarda os 400 cobres no colete e diz que a hora é dela, paga, e que ela decide quando sobe; provoca Talia.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000142"
+  "last_appearance_turn": "T000143"
 }

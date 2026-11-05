@@ -6,18 +6,18 @@
     "Saber o que Dante Silbern é",
     "Ser a escolhida dele antes da raposa"
   ],
-  "mood": "exposta e atraída pelo homem que a fez falar demais",
+  "mood": "aliviada pela metade, mais atraída que antes",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Ouve o nome, senta ao lado de Dante e, à pergunta baixa, responde mais do que queria, porque a leitura dele a desarma: sente as pessoas como calor desde menina e ele pareceu grande demais para um homem. Não diz superd nem terceiro olho; devolve a pergunta: o que ele é.",
+    "turn": "T000143",
+    "decision": "Ouve a resposta, diz que não foi o que perguntou, mas tira a mão do diadema e fica; ri quando ele tira seis nos dados.",
     "uses_knowledge": [
-      "K0979"
+      "K1013"
     ]
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000142"
+  "last_appearance_turn": "T000143"
 }
