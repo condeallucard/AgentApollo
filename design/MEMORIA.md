@@ -79,9 +79,9 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-00. **Recado nº 21** (`design/recado-dev.md`, rascunho, 05/11): o NÃO do dado do corpo não é o contrário do gosto
+00. **Recado nº 21** (`design/recado-dev.md`, 05/11, liberado pelo autor e enviado ao DEV, com §B, §C e §D, o retcon da Hilda): o NÃO do dado do corpo não é o contrário do gosto
    (pedido do autor; 4 de 5 NÃO na dante saíram pequenos ou médios, porque a faixa diz "o corpo da gente do lugar"). Troca
-   de 2 faixas no `social.json#pc_desire.bands`. Espera o OK do autor.
+   de 2 faixas no `social.json#pc_desire.bands`. Ao retomar: conferir o "pronto".
 0. **Recado nº 20** (`design/recado-dev.md`, 05/11): **aplicado na leva 75 (`ab5c7c1e`) e conferido** (suíte do
    tema OK; replay da dante: 8 recusas em 15 skips; simulação: recusa → oráculo SIM → frase de fundo). Aceito o
    acréscimo do Dev: o oráculo NÃO, citado no skip, libera aquele lugar. **Ajuste do `theme_clear` (expira ao
