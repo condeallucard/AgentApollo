@@ -470,7 +470,9 @@ def session_review(c: Campaign) -> dict:
             scenes[d.get("npc")] = scenes.get(d.get("npc"), 0) + 1
         for s in t.get("state_changes") or []:
             f = str(s.get("file", ""))
-            if f.startswith("relationships/") and re.search(r"bond|history", str(s.get("path", ""))):  # "fica" = history com change 0
+            # "fica" = history com change 0; a aresta nova para o PC também é revisão (recado nº 22: Hilda, Frida e Rolf)
+            if f.startswith("relationships/") and (re.search(r"bond|history", str(s.get("path", ""))) or (
+                    s.get("path") == "edges" and (s.get("value") or {}).get("to") == pc)):
                 moved.add(f.rsplit("/", 1)[-1][:-5])
             fame_moved = fame_moved or f == "world/fame.json"
         born.update((t.get("assigned") or {}).get("events", []) + (t.get("assigned") or {}).get("rumors", []))

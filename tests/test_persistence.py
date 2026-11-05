@@ -249,6 +249,16 @@ class SessionTest(SandboxCase):
         self.play(state_changes=[op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", {"turn": "T", "change": 0, "why": "uma noite só"})])
         rev = memory.session_review(self.reopen())
         self.assertEqual((rev["bonds"], rev["fame"]), ([], []))
+        # a aresta nova para o PC também é revisão (recado nº 22: Hilda, Frida e Rolf, sem aresta, seguiam listados)
+        from support import create
+
+        self.play(npc_decisions=[{"npc": "npc_carla", "decision": "vigia a estrada com Ana", "uses_knowledge": [], "perceived": []}],
+                  state_changes=[create("npc:npc_carla", "relationships/npc_carla.json", {"from": "npc_carla", "edges": []})])
+        self.assertEqual([b["npc"] for b in memory.session_review(self.reopen())["bonds"]], ["npc_carla"])
+        edge = {"to": PC, "bond": 0, "attitude": "neutral", "romance": False, "wants": "estrada segura", "wound": "", "last_scene": None,
+                "history": [{"turn": "T", "change": 0, "why": "uma vigia só"}]}
+        self.play(state_changes=[op("npc:npc_carla", "append", "relationships/npc_carla.json", "edges", edge)])
+        self.assertEqual(memory.session_review(self.reopen())["bonds"], [])
 
     def test_session_review_lists_hooks_of_threads_played(self):
         """O gancho do fio da sucessão ainda dizia "esconde a tosse" depois da
