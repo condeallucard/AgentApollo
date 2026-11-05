@@ -17,6 +17,12 @@
           "reason": "Curiosa sobre o homem de branco; cliente educado, sem laço."
         }
       ]
+    },
+    {
+      "to": "npc_vera_casa",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "dividir a casa e implicar com os clientes dela"
     }
   ]
 }

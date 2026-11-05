@@ -673,6 +673,55 @@
         "day": 162015,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0047",
+      "statement": "Sob o balcão da guilda de Ars há uma pasta com os comprovantes dos Quincy (lote coletivo e serviços solo), separada por Helga para conferência.",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "tags": [
+        "guilda",
+        "documento"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162015,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0048",
+      "statement": "Vera está livre no salão, sem atendimento, quando Dante chega ao anoitecer? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0049",
+      "statement": "A casa de prazer mais próxima da guilda de Ars chama-se Lanterna Vermelha (placa com uma lanterna acesa sobre fundo escuro, duas lanternas de vidro vermelho na porta); é uma entre várias casas da cidade.",
+      "about": [
+        "loc_casa_prazer_ars"
+      ],
+      "tags": [
+        "ars",
+        "casa_de_prazer"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162015,
+        "by": "event"
+      }
     }
   ]
 }

@@ -1,0 +1,343 @@
+{
+  "turn": "T000138",
+  "session": "S0003",
+  "base_revision": 135,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1060
+  },
+  "player_input": "Opção 1: Responder a Rolf: \"Na guilda, ao amanhecer. Estarei lá.\" — Responder a Rolf: Na guilda, ao amanhecer. Estarei lá. Depois Dante segue sozinho para a cidade, ainda no entardecer.",
+  "intent": {
+    "type": "travel.local",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Rolf que estará na guilda ao amanhecer e segue sozinho para dentro de Ars, ainda no entardecer."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Dante confirma o encontro com Rolf (SCH0008). Despede-se e entra sozinho na cidade, a pé, cerca de 20 minutos. Gerard e Pernida, vendo o rei querer andar só, vão à guilda (Gerard quer ouvir Frida). Hilda e Walter voltam ao Palácio de Prata para o relato da noite (SCH0007). Rolf recolhe a bagagem e entra na cidade por conta própria. Na cidade, gente comum comenta a nuvem que choveu só sobre o campo norte, vista das muralhas, sem saber quem a fez. Iniciativa fora de cena de Helga (pedida pelo engine no T000136): rotina sem desfecho incerto, sem dado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Por rotina, termina o arquivo de comprovantes e separa a pasta dos Quincy sob o balcão, para conferência quando pedirem; não paga nem reabre nada.",
+      "uses_knowledge": [
+        "K0563",
+        "K0713"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Mantém os pagamentos da filial rastreáveis; é o trabalho dela.",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Entregar a pasta de comprovantes dos Quincy quando algum deles passar pelo balcão"
+        ],
+        "mood": "satisfeita com o arquivo em dia",
+        "trajectory": "Arquivo da filial fechado; pasta dos Quincy pronta sob o balcão."
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Confirma: Ao amanhecer. Recolhe a bagagem e entra na cidade por conta própria, pensando no convite.",
+      "uses_knowledge": [
+        "K0922",
+        "K0942"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Pediu a noite e mantém a palavra dada.",
+      "checked": true,
+      "agent_state": {
+        "location_note": "na cidade, por conta própria"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Percebe que o rei quer andar só e diz a Gerard; vai com ele à guilda.",
+      "uses_knowledge": [
+        "K0925"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Acompanha Dante sem estorvar; aprende o que ele quer pelo gesto.",
+      "checked": true
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita deixar o rei andar só e vai à guilda ouvir Frida, com Hoffnung lascada ao ombro.",
+      "uses_knowledge": [
+        "K0924"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Retomar formação e ouvir Frida ao voltar à guilda.",
+      "checked": true
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Despede-se de Dante e volta ao Palácio de Prata com Walter para redigir o relato desta noite.",
+      "uses_knowledge": [
+        "K0923"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "O relato a Konrad é a prioridade da noite.",
+      "checked": true
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Despede-se e acompanha Hilda ao palácio para assinar o relato.",
+      "uses_knowledge": [
+        "K0926"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "Assinar o relato do que viu.",
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_ruas_guilda_ars",
+      "reason": "Dante entra sozinho em Ars a pé"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda ouvir Frida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda com Gerard"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "location",
+      "value": "loc_sala_hilda",
+      "reason": "volta ao palácio para o relato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "location",
+      "value": "loc_sala_hilda",
+      "reason": "acompanha Hilda para assinar o relato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_ruas_guilda_ars",
+      "reason": "entra na cidade por conta própria"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "Ao chegar à guilda na noite do dia 16, Helga avisa Gerard e Pernida no balcão que a pasta com os comprovantes dos Quincy (lote coletivo e serviços solo) está separada sob o balcão para conferência quando o rei quiser.",
+        "about": [
+          "npc_helga_guilda"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_helga_guilda"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Ao chegar à guilda na noite do dia 16, Helga avisa Gerard e Pernida no balcão que a pasta com os comprovantes dos Quincy (lote coletivo e serviços solo) está separada sob o balcão para conferência quando o rei quiser.",
+        "about": [
+          "npc_helga_guilda"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_helga_guilda"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Sob o balcão da guilda de Ars há uma pasta com os comprovantes dos Quincy (lote coletivo e serviços solo), separada por Helga para conferência.",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "tags": [
+        "guilda",
+        "documento"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde a Rolf: Na guilda, ao amanhecer. Estarei lá. Despede-se dos presentes e segue sozinho a pé para dentro de Ars.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Rolf acena e diz: Ao amanhecer; recolhe a bagagem e toma o caminho da cidade sozinho. Pernida percebe que o rei quer andar só e diz a Gerard; os dois seguem para a guilda, Gerard querendo ouvir Frida. Hilda e Walter voltam ao Palácio de Prata para redigir e assinar o relato da noite.",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 3
+    },
+    {
+      "type": "world",
+      "summary": "Helga, na retaguarda do balcão da guilda de Ars, termina de conferir o arquivo de comprovantes da filial e fecha os pagamentos encerrados do mês; separa numa pasta própria os comprovantes dos Quincy (lote coletivo e serviços solo) e a deixa sob o balcão para quando pedirem conferência.",
+      "witnesses": [],
+      "actors": [
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ruas_guilda_ars",
+    "time_label": "18h00,dia16",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "situation": "Anoitecer do dia 16, ruas de Ars junto à guilda. Dante entrou sozinho pela porta norte; confirmou a Rolf a guilda ao amanhecer. Gerard e Pernida foram à guilda (Frida); Hilda e Walter ao Palácio de Prata para o relato; Rolf na cidade por conta própria. Lavadeiras no poço comentam a nuvem que choveu só no campo norte, sem saber quem fez. Aden encostado no poço, calado. Candeeiro à esquerda, lanternas da casa de prazer acesas ao fundo.",
+    "last_image": "Lampiões se acendendo; Aden encostado no poço lendo os sulcos da pedra; a guilda iluminada à frente."
+  },
+  "menu": {
+    "options": [
+      "Ir jantar na Taverna do Candeeiro.",
+      "Ir à casa de prazer de Ars.",
+      "Ir à guilda encontrar Gerard e Pernida.",
+      "Falar com Aden, junto ao poço.",
+      "Recolher-se cedo ao dormitório da guilda para estar lá ao amanhecer."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Ruas de Ars próximas à guilda · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\n— Na guilda, ao amanhecer — diz Dante. — Estarei lá.\n\nRolf acena uma vez, curto.\n\n— Ao amanhecer.\n\nEle põe a bagagem no ombro e toma o caminho da cidade sozinho, a passadas largas, sem olhar para trás. Hilda faz uma reverência breve, a trança balançando, e desce o talude com Walter ao lado; o barão já fala de papel e de selo antes de chegarem à estrada. Pernida olha Dante, depois a estrada vazia à frente dele, e puxa Gerard pela manga da capa.\n\n— Ele quer andar só. Vamos à guilda?\n\nGerard abre a boca, fecha, e põe Hoffnung ao ombro.\n\n— A Frida deve estar esperando para saber da luta. — Bate o punho no peito na direção do rei e segue a irmã de armas pela estrada, a voz ainda alta, contando a Pernida o golpe de ombro pela terceira vez.\n\nDante entra em Ars pela porta norte quando a última faixa de cobre desce das telhas.\n\nLá dentro, a cidade já cheira a noite: pão do fim do dia, gordura de espeto, fumaça de lenha úmida. Um halfling de colete remendado sobe numa escadinha de três degraus em cada esquina e acende os lampiões com uma vara de pavio, assobiando a mesma frase de música, sempre errando a última nota. Diante de uma taverna, dois carregadores do povo-fera, orelhas de lobo saindo do cabelo grosso, descem barris de uma carroça e os rolam porta adentro sem conversa, num ritmo que já fizeram mil vezes. Mais adiante, uma anã de avental de couro baixa a portinhola de ferro da ferraria e briga com o aprendiz humano por causa de um martelo largado no chão; o rapaz ouve de cabeça baixa e não pega o martelo enquanto ela não termina.\n\nNa esquina do poço, três mulheres com cestos de roupa lavada falam alto o bastante para a rua inteira ouvir.\n\n— Uma nuvem só, estou dizendo. Em cima do campo do norte. Choveu ali e em mais lugar nenhum, e depois veio um arco-íris por cima do muro.\n\n— Coisa da Escola de Água, então. Treinando.\n\n— Treinando o quê, a chuva? A Escola nunca fez isso.\n\nNinguém olha para o homem alto que passa por elas. Ali, no meio dos cestos e dos lampiões que se acendem um a um, ele é só mais um viajante voltando para dentro dos muros.\n\nEncostado no parapeito de pedra do poço, Aden está de pé, de olhos fechados, a manga esquerda vazia pendendo junto ao corpo. A mão direita repousa no rebordo gasto da pedra, onde séculos de cordas cavaram sulcos lisos, e os dedos acompanham um desses sulcos, devagar, como quem lê. As lavadeiras falam a um palmo dele e não o veem.\n\nA rua segue em frente, em direção ao telhado da guilda, que já tem luz em todas as janelas. À esquerda, a placa do Candeeiro balança no vento e range na corrente. Mais para o fundo, onde a rua desce, as lanternas vermelhas da casa de prazer acabam de ser acesas.\n\n1. Ir jantar na Taverna do Candeeiro.\n2. Ir à casa de prazer de Ars.\n3. Ir à guilda encontrar Gerard e Pernida.\n4. Falar com Aden, junto ao poço.\n5. Recolher-se cedo ao dormitório da guilda para estar lá ao amanhecer.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [
+      "📅 agendado: Hilda redige relato de testemunha da demonstração e da cura de Rolf (a cura só com o nome de Dante se ele permitir), assinado também por Walter, para seguir com o pedido de audiência a Konrad."
+    ],
+    "pending": [],
+    "events": [
+      "E000265"
+    ]
+  },
+  "revision_after": 136,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1080,
+    "label": "K450 Primavera 16, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000262",
+      "E000263",
+      "E000264",
+      "E000265"
+    ],
+    "knowledge": [
+      "K0943",
+      "K0944",
+      "K0945",
+      "K0946",
+      "K0947",
+      "K0948",
+      "K0949",
+      "K0950",
+      "K0951",
+      "K0952",
+      "K0953",
+      "K0954",
+      "K0955",
+      "K0956",
+      "K0957",
+      "K0958",
+      "K0959"
+    ],
+    "facts": [
+      "F0047"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T18:40:11+00:00",
+  "seal": "cac0131aec7b9740248c07aafaed6f0f78ffacf91e8b66473adc0ad935529e47"
+}

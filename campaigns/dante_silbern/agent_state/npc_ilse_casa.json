@@ -2,15 +2,21 @@
   "npc": "npc_ilse_casa",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": null,
+  "intentions": [
+    "Ler até que alguém a chame"
+  ],
+  "mood": "absorta no livro",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000085",
-    "decision": "Aceita a brincadeira sobre o livro, sorri e fecha o livro quando a manhã enche",
-    "uses_knowledge": []
+    "turn": "T000139",
+    "decision": "Ergue os olhos do livro para Dante, demora um instante e volta à leitura.",
+    "uses_knowledge": [
+      "K0466",
+      "K0484"
+    ]
   },
   "reflections": [],
-  "static_decisions": 2,
-  "last_appearance_turn": "T000087"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000139",
+  "wants_checked": 162015
 }

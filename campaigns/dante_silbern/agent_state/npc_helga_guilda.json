@@ -3,17 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Conferir arquivo de comprovantes da filial e organizar pagamentos encerrados"
+    "Entregar a pasta de comprovantes dos Quincy quando algum deles passar pelo balcão"
   ],
-  "mood": "concentrada no arquivo",
+  "mood": "satisfeita com o arquivo em dia",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000093",
-    "decision": "Por rotina de recepcionista, organiza e arquiva os comprovantes dos serviços solo de Dante ao longo do dia13, deixando os números disponíveis a Albrecht e aos Quincy quando pedirem conferência; não paga de novo nem reabre a compra do lote.",
+    "turn": "T000138",
+    "decision": "Por rotina, termina o arquivo de comprovantes e separa a pasta dos Quincy sob o balcão, para conferência quando pedirem; não paga nem reabre nada.",
     "uses_knowledge": [
-      "K0360"
+      "K0563",
+      "K0713"
     ]
   },
   "reflections": [
@@ -25,8 +26,8 @@
       ]
     }
   ],
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "static_decisions": 0,
   "last_appearance_turn": "T000046",
-  "trajectory": "Mantém os pagamentos da filial rastreáveis, distinguindo o lote coletivo dos serviços solo"
+  "trajectory": "Arquivo da filial fechado; pasta dos Quincy pronta sob o balcão."
 }

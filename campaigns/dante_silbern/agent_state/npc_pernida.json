@@ -30,11 +30,10 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000134",
-    "decision": "Pergunta se a chuva molha igual chuva de verdade, olhando a borda da cortina.",
+    "turn": "T000138",
+    "decision": "Percebe que o rei quer andar só e diz a Gerard; vai com ele à guilda.",
     "uses_knowledge": [
-      "K0911",
-      "K0920"
+      "K0925"
     ]
   },
   "reflections": [
@@ -56,6 +55,6 @@
   "trajectory": "Observa o aprendizado concreto deFrida e passa da espera na guilda ao encontro comWalter",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000134",
+  "last_appearance_turn": "T000138",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

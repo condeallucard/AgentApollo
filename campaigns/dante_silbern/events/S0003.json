@@ -2716,6 +2716,127 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde a Rolf: Na guilda, ao amanhecer. Estarei lá. Despede-se dos presentes e segue sozinho a pé para dentro de Ars.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4,
+      "id": "E000262",
+      "turn": "T000138",
+      "day": 162015,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Rolf acena e diz: Ao amanhecer; recolhe a bagagem e toma o caminho da cidade sozinho. Pernida percebe que o rei quer andar só e diz a Gerard; os dois seguem para a guilda, Gerard querendo ouvir Frida. Hilda e Walter voltam ao Palácio de Prata para redigir e assinar o relato da noite.",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 3,
+      "id": "E000263",
+      "turn": "T000138",
+      "day": 162015,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Helga, na retaguarda do balcão da guilda de Ars, termina de conferir o arquivo de comprovantes da filial e fecha os pagamentos encerrados do mês; separa numa pasta própria os comprovantes dos Quincy (lote coletivo e serviços solo) e a deixa sob o balcão para quando pedirem conferência.",
+      "witnesses": [],
+      "actors": [
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000264",
+      "turn": "T000138",
+      "day": 162015,
+      "minute": 1080,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_sala_hilda",
+      "actors": [
+        "npc_hilda",
+        "npc_barao_walter"
+      ],
+      "importance": 5,
+      "summary": "Hilda redige relato de testemunha da demonstração e da cura de Rolf (a cura só com o nome de Dante se ele permitir), assinado também por Walter, para seguir com o pedido de audiência a Konrad.",
+      "offscreen": true,
+      "day": 162015,
+      "id": "E000265",
+      "turn": "T000138",
+      "minute": 1080,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega sozinho à Lanterna Vermelha ao anoitecer. Elsa, com um comerciante humano, ergue a caneca para ele; Ilse olha do livro e volta a ler; Nina, no banco da escada, implica com um carregador do povo-fera, que sai, e diz a Dante: Veio atrás da Vera, não foi? Mara informa que Vera subiu há pouco com um cliente que pagou a noite inteira, até o amanhecer; quarto a 100 cobres a hora, com companhia se a moça aceitar; salão livre, comida e vinho pelo pedido. Nina: Que azar o seu.",
+      "witnesses": [
+        "npc_elsa_casa",
+        "npc_ilse_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3,
+      "id": "E000266",
+      "turn": "T000139",
+      "day": 162015,
+      "minute": 1092,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

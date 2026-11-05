@@ -36,11 +36,10 @@
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000134",
-    "decision": "Proclama o milagre feito com um dedo e que agora sabem por que o rei não precisa lutar; ergue Hoffnung para a chuva. Não nomeia técnica nenhuma.",
+    "turn": "T000138",
+    "decision": "Aceita deixar o rei andar só e vai à guilda ouvir Frida, com Hoffnung lascada ao ombro.",
     "uses_knowledge": [
-      "K0910",
-      "K0919"
+      "K0924"
     ]
   },
   "reflections": [
@@ -62,5 +61,5 @@
   "trajectory": "Vitória elogiada;assiste àcura.Hoffnungpermanece funcional e lascada.",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000134"
+  "last_appearance_turn": "T000138"
 }

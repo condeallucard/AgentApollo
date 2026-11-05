@@ -821,6 +821,25 @@
         "day": 162015,
         "turn": "T000115"
       }
+    },
+    {
+      "belief": "Helga, na retaguarda do balcão da guilda de Ars, termina de conferir o arquivo de comprovantes da filial e fecha os pagamentos encerrados do mês; separa numa pasta própria os comprovantes dos Quincy (lote coletivo e serviços solo) e a deixa sob o balcão para quando pedirem conferência.",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000264",
+      "confidence": "high",
+      "id": "K0957",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000138"
+      }
     }
   ]
 }

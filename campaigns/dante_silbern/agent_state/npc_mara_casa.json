@@ -3,17 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Administrar o salão e os horários que forem combinados"
+    "Administrar o salão e os horários da noite"
   ],
-  "mood": "ocupada com o atendimento da manhã",
+  "mood": "atenta ao começo da noite",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Recebe a chave de Vera, confere o registro e encerra a hora já paga às7h30, sem renovação automática nem cobrança extra. Retoma os horários correntes do salão.",
+    "turn": "T000139",
+    "decision": "Reconhece Dante, informa que Vera está com cliente a noite inteira até o amanhecer, sem nomear o cliente, e repete o preço da hora e o salão livre.",
     "uses_knowledge": [
-      "K0574"
+      "K0585",
+      "K0593"
     ]
   },
   "reflections": [
@@ -33,7 +34,7 @@
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000099",
+  "last_appearance_turn": "T000139",
   "reserva_dante": {
     "total_copper": 400,
     "companhia_copper": 300,
@@ -44,7 +45,7 @@
     "quarto_contratado": true,
     "duracao_minutos": 60
   },
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "old_room_control": "Hora de Dante e Vera encerrada e registro arquivado; nenhum novo horário reservado.",
   "current_booking": {
     "client": "pc_dante",

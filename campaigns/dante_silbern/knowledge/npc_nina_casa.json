@@ -88,6 +88,27 @@
         "day": 162011,
         "turn": "T000087"
       }
+    },
+    {
+      "belief": "Dante chega sozinho à Lanterna Vermelha ao anoitecer. Elsa, com um comerciante humano, ergue a caneca para ele; Ilse olha do livro e volta a ler; Nina, no banco da escada, implica com um carregador do povo-fera, que sai, e diz a Dante: Veio atrás da Vera, não foi? Mara informa que Vera subiu há pouco com um cliente que pagou a noite inteira, até o amanhecer; quarto a 100 cobres a hora, com companhia se a moça aceitar; salão livre, comida e vinho pelo pedido. Nina: Que azar o seu.",
+      "about": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000266",
+      "confidence": "high",
+      "id": "K0965",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000139"
+      }
     }
   ]
 }

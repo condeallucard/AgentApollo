@@ -19,13 +19,14 @@
   },
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000136",
-    "decision": "Não conta a ninguém a própria derrota; passa a noite pensando no convite, como pediu.",
+    "turn": "T000138",
+    "decision": "Confirma: Ao amanhecer. Recolhe a bagagem e entra na cidade por conta própria, pensando no convite.",
     "uses_knowledge": [
-      "K0856"
+      "K0922",
+      "K0942"
     ]
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -34,5 +35,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000136"
+  "last_appearance_turn": "T000138",
+  "location_note": "na cidade, por conta própria"
 }

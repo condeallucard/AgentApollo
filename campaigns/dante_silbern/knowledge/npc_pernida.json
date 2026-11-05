@@ -2903,6 +2903,66 @@
         "day": 162015,
         "turn": "T000134"
       }
+    },
+    {
+      "belief": "Dante responde a Rolf: Na guilda, ao amanhecer. Estarei lá. Despede-se dos presentes e segue sozinho a pé para dentro de Ars.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000262",
+      "confidence": "high",
+      "id": "K0946",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "Rolf acena e diz: Ao amanhecer; recolhe a bagagem e toma o caminho da cidade sozinho. Pernida percebe que o rei quer andar só e diz a Gerard; os dois seguem para a guilda, Gerard querendo ouvir Frida. Hilda e Walter voltam ao Palácio de Prata para redigir e assinar o relato da noite.",
+      "about": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter"
+      ],
+      "source": "witnessed",
+      "event": "E000263",
+      "confidence": "high",
+      "id": "K0954",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "Ao chegar à guilda na noite do dia 16, Helga avisa Gerard e Pernida no balcão que a pasta com os comprovantes dos Quincy (lote coletivo e serviços solo) está separada sob o balcão para conferência quando o rei quiser.",
+      "about": [
+        "npc_helga_guilda"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_helga_guilda",
+      "id": "K0959",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000138"
+      }
     }
   ]
 }

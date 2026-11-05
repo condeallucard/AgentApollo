@@ -2,15 +2,22 @@
   "npc": "npc_nina_casa",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": null,
+  "intentions": [
+    "Ver o que o Quincy faz sem a Vera"
+  ],
+  "mood": "desperta e curiosa com o Quincy",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000085",
-    "decision": "Conversa à vontade sobre o casaco e a roupa branca, sem pedir hora paga",
-    "uses_knowledge": []
+    "turn": "T000139",
+    "decision": "Acordada à noite, implica com o carregador e o deixa ir; reconhece Dante como o Quincy cliente da Vera, provoca: veio atrás da Vera; ao saber da noite paga, diz que azar o seu, sem sentir muito. Curiosa por ele.",
+    "uses_knowledge": [
+      "K0465",
+      "K0483",
+      "K0212"
+    ]
   },
   "reflections": [],
-  "static_decisions": 2,
-  "last_appearance_turn": "T000087"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000139",
+  "wants_checked": 162015
 }

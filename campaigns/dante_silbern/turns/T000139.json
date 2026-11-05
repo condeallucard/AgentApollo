@@ -1,0 +1,265 @@
+{
+  "turn": "T000139",
+  "session": "S0003",
+  "base_revision": 136,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1080
+  },
+  "player_input": "Opção 2: Ir à casa de prazer de Ars. — Ir à algum bordel, Casa de Prazer de Ars parece que o bordel é de Ars literalmente e não tem nenhum outro.",
+  "intent": {
+    "type": "social.visita",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante vai sozinho à casa de prazer mais próxima da guilda, a que já conhece."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Vera está livre no salão, sem atendimento, quando Dante chega ao anoitecer?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Começo da noite: a casa abre o movimento agora; Vera atende por escolha própria e não há reserva gravada para ela; o pico de clientes vem mais tarde",
+      "roll": 100,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000089"
+    }
+  ],
+  "resolution": "Caminhada de três ruas, sem resistência. A casa recebe nome próprio, a Lanterna Vermelha (o local já a dava como a mais próxima da guilda, uma entre outras de Ars). Oráculo provável 70%: d100=100, NÃO excepcional; o pior no escopo da pergunta é que Vera não está livre a noite toda: subiu com um cliente que pagou a noite inteira, até o amanhecer. Salão vivo: Elsa com um comerciante, Ilse lendo, Nina implicando com um carregador do povo-fera; Mara informa a ausência de Vera e o preço de sempre (100 cobres a hora; companhia se a moça aceitar). Nenhum pagamento nem escolha de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Reconhece Dante, informa que Vera está com cliente a noite inteira até o amanhecer, sem nomear o cliente, e repete o preço da hora e o salão livre.",
+      "uses_knowledge": [
+        "K0585",
+        "K0593"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Administra o salão e os horários; discrição sobre clientes.",
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta ao começo da noite",
+        "intentions": [
+          "Administrar o salão e os horários da noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nina_casa",
+      "decision": "Acordada à noite, implica com o carregador e o deixa ir; reconhece Dante como o Quincy cliente da Vera, provoca: veio atrás da Vera; ao saber da noite paga, diz que azar o seu, sem sentir muito. Curiosa por ele.",
+      "uses_knowledge": [
+        "K0465",
+        "K0483",
+        "K0212"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Curiosa e provocadora; o interesse é dela e não se oferece por ninguém.",
+      "checked": true,
+      "agent_state": {
+        "mood": "desperta e curiosa com o Quincy",
+        "intentions": [
+          "Ver o que o Quincy faz sem a Vera"
+        ]
+      }
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Ocupada com o comerciante que escolheu atender, cumprimenta Dante erguendo a caneca e segue a conversa.",
+      "uses_knowledge": [
+        "K0575",
+        "K0422"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Escolhe os próprios atendimentos; está no meio de um.",
+      "checked": true
+    },
+    {
+      "npc": "npc_ilse_casa",
+      "decision": "Ergue os olhos do livro para Dante, demora um instante e volta à leitura.",
+      "uses_knowledge": [
+        "K0466",
+        "K0484"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Calma; lê nas horas vagas.",
+      "checked": true,
+      "agent_state": {
+        "mood": "absorta no livro",
+        "intentions": [
+          "Ler até que alguém a chame"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_casa_prazer_ars.json",
+      "path": "name",
+      "value": "Salão da Lanterna Vermelha, em Ars",
+      "reason": "nome próprio da casa: o local era genérico e Ars tem outras casas"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_quarto_casa_ars.json",
+      "path": "name",
+      "value": "Quarto reservado da Lanterna Vermelha",
+      "reason": "nome próprio da casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vera_casa.json",
+      "path": "intentions",
+      "value": [
+        "Atender até o amanhecer o cliente que pagou a noite inteira"
+      ],
+      "reason": "oráculo T000139: NÃO excepcional, Vera tomada a noite toda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vera_casa.json",
+      "path": "mood",
+      "value": "ocupada com o atendimento da noite",
+      "reason": "oráculo T000139"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_prazer_ars",
+      "reason": "Dante entra na Lanterna Vermelha"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nina_casa.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_vera_casa",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "dividir a casa e implicar com os clientes dela"
+      },
+      "reason": "colegas da mesma casa desde a S0001"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Vera está livre no salão, sem atendimento, quando Dante chega ao anoitecer? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A casa de prazer mais próxima da guilda de Ars chama-se Lanterna Vermelha (placa com uma lanterna acesa sobre fundo escuro, duas lanternas de vidro vermelho na porta); é uma entre várias casas da cidade.",
+      "about": [
+        "loc_casa_prazer_ars"
+      ],
+      "tags": [
+        "ars",
+        "casa_de_prazer"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante chega sozinho à Lanterna Vermelha ao anoitecer. Elsa, com um comerciante humano, ergue a caneca para ele; Ilse olha do livro e volta a ler; Nina, no banco da escada, implica com um carregador do povo-fera, que sai, e diz a Dante: Veio atrás da Vera, não foi? Mara informa que Vera subiu há pouco com um cliente que pagou a noite inteira, até o amanhecer; quarto a 100 cobres a hora, com companhia se a moça aceitar; salão livre, comida e vinho pelo pedido. Nina: Que azar o seu.",
+      "witnesses": [
+        "npc_elsa_casa",
+        "npc_ilse_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {
+    "location": "loc_casa_prazer_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_mara_casa",
+      "npc_nina_casa",
+      "npc_elsa_casa",
+      "npc_ilse_casa"
+    ],
+    "time_label": "18h12,dia16",
+    "situation": "Anoitecer do dia 16, salão da Lanterna Vermelha. Vera está num quarto com cliente que pagou a noite inteira, até o amanhecer. Mara no balcão: quarto 100 cobres a hora, companhia se a moça aceitar; salão livre. Elsa com um comerciante; Ilse lendo; Nina no banco da escada, curiosa com Dante. Aden no último degrau, calado.",
+    "last_image": "Nina sentada direito no banco da escada, cauda parada; Mara reabrindo o livro de horários; Elsa rindo no canto."
+  },
+  "menu": {
+    "options": [
+      "Pedir a Mara uma hora com Nina, se ela quiser.",
+      "Sentar perto de Ilse e perguntar o que ela está lendo.",
+      "Esperar Elsa terminar a conversa e chamá-la à sua mesa.",
+      "Pedir a Mara jantar e vinho no salão, sem pressa.",
+      "Deixar um recado para Vera com Mara e sair."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Salão da Lanterna Vermelha, em Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\nSão três ruas até lá, e cada uma desce um pouco mais que a anterior. Na porta, duas lanternas de vidro vermelho pendem de ganchos de ferro, e entre elas a placa de madeira pintada que a cidade inteira conhece pelo desenho antes do nome: uma lanterna acesa sobre fundo escuro. A **Lanterna Vermelha** não é a única casa de Ars, longe disso; é a mais perto da guilda, e a que Dante já conhece.\n\nLá dentro, o salão está acordando para a noite. O cheiro é de cera de vela, vinho temperado e lavanda queimada num pratinho sobre o balcão. As mesas estão afastadas umas das outras, cada uma com o próprio lampião, e as conversas ficam baixas o bastante para não atravessar de uma mesa à outra.\n\nNum canto, Elsa divide uma jarra com um comerciante humano de barba aparada e gibão de lã boa. Ela está rindo de alguma coisa que ele disse, a cabeça um pouco jogada para trás, os cabelos escuros ondulados roçando os ombros do vestido verde. Quando vê Dante na porta, ergue a caneca um dedo na direção dele, sem interromper o homem, e volta à conversa.\n\nJunto ao lampião maior, Ilse lê, sentada de lado numa poltrona baixa, as pernas longas cruzadas, a trança verde-clara caída por cima do ombro magro. Levanta os olhos cinzentos do livro, demora neles um instante, como quem marca uma página, e desce de novo à leitura.\n\nNo banco ao pé da escada, Nina está esparramada, acordada agora que a noite chegou. A cauda ruiva balança devagar de um lado para o outro, a ponta escura batendo no assoalho. Ela está implicando com um rapaz do povo-fera, um carregador de orelhas de cão que veio entregar uma caixa de vinho e não sabe onde pôr as mãos. Ela pergunta se ele quer ficar para beber; ele gagueja que tem mais duas entregas. Ela ri, rouca, e o deixa ir.\n\nEntão os olhos âmbar dela encontram Dante.\n\n— Olha só. O Quincy. — Ela se senta direito no banco, devagar, as orelhas de gato voltadas para ele. — Veio atrás da Vera, não foi?\n\nNo balcão, Mara fecha o livro de horários sobre o dedo para marcar a página. O traje escuro de bom tecido está impecável, e os ombros largos ficam retos como sempre.\n\n🔮 Oráculo (provável, 70%): Vera está livre no salão quando Dante chega? → d100 = 100 → **NÃO (excepcional)**: a noite inteira dela já foi tomada.\n\n— Boa noite, senhor Silbern. — A voz sai clara e sem pressa. — A Vera subiu faz pouco. O cliente pagou a noite inteira, até o amanhecer. Não desce antes disso.\n\nNina inclina a cabeça, a cauda parada no meio do movimento.\n\n— Que azar o seu — diz, e o sorriso diz que não sente muito.\n\nMara reabre o livro.\n\n— O quarto continua cem cobres a hora, com companhia se a moça aceitar. O salão é livre. Vinho e comida, pelo que pedir.\n\nAo pé da escada, no último degrau, Aden está sentado de olhos fechados, a manga esquerda vazia dobrada sobre o joelho. A mão direita repousa no corrimão, onde a madeira escureceu de tantas mãos subindo. Ninguém desvia dele, porque ninguém o vê.\n\nElsa ri de novo no canto. Ilse vira uma página. O carregador sai pela porta com a caixa vazia debaixo do braço, e o ar frio da rua entra um instante e se mistura com a lavanda.\n\n1. Pedir a Mara uma hora com Nina, se ela quiser.\n2. Sentar perto de Ilse e perguntar o que ela está lendo.\n3. Esperar Elsa terminar a conversa e chamá-la à sua mesa.\n4. Pedir a Mara jantar e vinho no salão, sem pressa.\n5. Deixar um recado para Vera com Mara e sair.\n6. Outra ação (descreva)",
+  "revision_after": 137,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1092,
+    "label": "K450 Primavera 16, 18:12"
+  },
+  "assigned": {
+    "events": [
+      "E000266"
+    ],
+    "knowledge": [
+      "K0960",
+      "K0961",
+      "K0962",
+      "K0963",
+      "K0964",
+      "K0965"
+    ],
+    "facts": [
+      "F0048",
+      "F0049"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T18:51:09+00:00",
+  "seal": "194737ab23f3076524570910ad6ee8654858d331f66cffb2f3ef2be945816219"
+}

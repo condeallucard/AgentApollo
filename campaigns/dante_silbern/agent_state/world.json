@@ -3,7 +3,7 @@
     "day": 162015,
     "minute": 1060
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -107,7 +107,7 @@
       "id": "SCH0007",
       "day": 162015,
       "description": "Hilda redige relato de testemunha da demonstração e da cura de Rolf (a cura só com o nome de Dante se ele permitir), assinado também por Walter, para seguir com o pedido de audiência a Konrad.",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_sala_hilda",
@@ -137,11 +137,11 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 8,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 12,
-    "violence": 1,
-    "tragedy": 1
+    "slavery": 14,
+    "violence": 3,
+    "tragedy": 3
   },
   "theme_skips": {
     "violence": 0,

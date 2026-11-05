@@ -19,15 +19,14 @@
   },
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000136",
-    "decision": "Não leva o duelo à rua: a vitória, a cura com o nome do Dante e a chuva vão ao pai no relato escrito desta noite, com a assinatura de Walter.",
+    "turn": "T000138",
+    "decision": "Despede-se de Dante e volta ao Palácio de Prata com Walter para redigir o relato desta noite.",
     "uses_knowledge": [
-      "K0858",
-      "K0905"
+      "K0923"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000136",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000138",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

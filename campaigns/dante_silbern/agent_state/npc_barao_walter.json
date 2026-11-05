@@ -23,14 +23,13 @@
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000136",
-    "decision": "Conta o que viu a quem o cerca, como testemunha: o homem dos Quincy fez o Rei do Norte se render em duas trocas, diante da princesa, e o líder deles fechou as feridas do vencido com luz e canto.",
+    "turn": "T000138",
+    "decision": "Despede-se e acompanha Hilda ao palácio para assinar o relato.",
     "uses_knowledge": [
-      "K0859",
-      "K0906"
+      "K0926"
     ]
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "reflections": [
     {
       "session": "S0001",
@@ -40,7 +39,7 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000136",
+  "last_appearance_turn": "T000138",
   "trajectory": "Cumpre apresentação pessoal aHilda,sem prender osQuincy acontratos laterais",
   "offers": [
     {

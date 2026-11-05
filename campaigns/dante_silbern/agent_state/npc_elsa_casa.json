@@ -10,10 +10,11 @@
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000095",
-    "decision": "Na manhã corrente da casa, escolhe ficar um pouco no salão tomando chá e conversando com Vera enquanto Mara organiza horários. Não reserva atendimento a Dante nem afirma conhecer sua rotina atual.",
+    "turn": "T000139",
+    "decision": "Ocupada com o comerciante que escolheu atender, cumprimenta Dante erguendo a caneca e segue a conversa.",
     "uses_knowledge": [
-      "K0482"
+      "K0575",
+      "K0422"
     ]
   },
   "reflections": [
@@ -33,7 +34,7 @@
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000087",
-  "wants_checked": 162013,
+  "last_appearance_turn": "T000139",
+  "wants_checked": 162015,
   "trajectory": "Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."
 }

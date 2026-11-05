@@ -1,35 +1,34 @@
 {
-  "location": "loc_campo_duelos_ars",
-  "time_label": "17h40,dia16",
+  "location": "loc_casa_prazer_ars",
+  "time_label": "18h12,dia16",
   "present": [
     "pc_dante",
-    "npc_gerard",
-    "npc_rolf",
-    "npc_pernida",
-    "npc_hilda",
-    "npc_barao_walter",
-    "npc_aden"
+    "npc_aden",
+    "npc_mara_casa",
+    "npc_nina_casa",
+    "npc_elsa_casa",
+    "npc_ilse_casa"
   ],
-  "situation": "17h40, campo norte. Dante autorizou Hilda a relatar a cura com o nome dele; disse a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta é família; fez Wasser Pfeil (Água Santo) ao céu: nuvem, chuva breve sobre o extremo norte e arco-íris, visto das muralhas. Rolf pediu a noite: resposta na guilda ao amanhecer do dia 17. Hilda incluirá vitória, cura e chuva no relato da noite, com Walter. Aden na pedra, calado.",
+  "situation": "Anoitecer do dia 16, salão da Lanterna Vermelha. Vera está num quarto com cliente que pagou a noite inteira, até o amanhecer. Mara no balcão: quarto 100 cobres a hora, companhia se a moça aceitar; salão livre. Elsa com um comerciante; Ilse lendo; Nina no banco da escada, curiosa com Dante. Aden no último degrau, calado.",
   "recent": [
-    "T000130:Danteafirma aHilda que luta nem tinha começado,parabenizaGerard e curaRolf porKirchenlied:Extra Healing,canto integral doT14Silverhawk.C1CuraAvançadaplena40mana,4000→3960;Rolf80→300PV.Coro e trêsbadaladas ouvidos naárea pelaregraatual.Todos testemunham.Roupas eHoffnungnão reparadas.HildaquercontaraKonrad;Rolfagradece,testa braço,embainha e recolhebagagem por iniciativa,sem partir.Time+2min,17h33.Sem terra,tratado ou luta.",
-    "T000132:versão vigente daação refeita porOOC aprovado,substituiT130compensadoT131.FalasHilda eGerard,curaRolf80→300 porExtraHealing pleno doisversos,custo40mana,Dante4000→3960.Coro/badaladas sóDante;vozdeclamada audível aosdemais;tilintar/zumbido dotoque sóDante/Rolf.Adenabençoa sempedido com arlimpo juntoàsmãos enquanto conjura,sem bônusouitem,efeitojáencerrado.Rolfembainha erecolhebagagem,ainda nocampo.HildasegueesperandoKonrad.Semtempo,curaoucusto duplicados,17h33.",
     "Dante elogia Rolf, reconhece nele um Rei do Deus-Norte e o convida a entrar nos Quincys; depois pergunta a Hilda o que mais ela quer contar ao pai.",
     "Dante autoriza Hilda a relatar a cura com o nome dele; diz a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta a ele é família; demonstra com Wasser Pfeil (magia de Água, rank Santo, canto curto) para o céu sobre o extremo vazio do campo, protegendo o segredo Quincy.",
-    "Quem viu o duelo decide se conta: nasce o rumor da vitória de Gerard sobre Rolf e da cura do vencido, sem fama ainda"
+    "Quem viu o duelo decide se conta: nasce o rumor da vitória de Gerard sobre Rolf e da cura do vencido, sem fama ainda",
+    "Dante responde a Rolf que estará na guilda ao amanhecer e segue sozinho para dentro de Ars, ainda no entardecer.",
+    "Dante vai sozinho à casa de prazer mais próxima da guilda, a que já conhece."
   ],
-  "last_image": "Arco-íris sobre o capim molhado do extremo norte; Rolf com a bagagem aos pés; Hilda esperando a próxima palavra de Dante.",
+  "last_image": "Nina sentada direito no banco da escada, cauda parada; Mara reabrindo o livro de horários; Elsa rindo no canto.",
   "pending_menu": {
     "options": [
-      "Responder a Rolf: \"Na guilda, ao amanhecer. Estarei lá.\"",
-      "Perguntar a Hilda quanto costuma demorar a resposta da secretaria do rei.",
-      "Conversar a sós com Gerard e Pernida sobre Rolf.",
-      "Propor a Hilda e Walter que voltem juntos à cidade.",
-      "[Antecedente: governo e corte] Dizer a Hilda a frase que Konrad precisa ler."
+      "Pedir a Mara uma hora com Nina, se ela quiser.",
+      "Sentar perto de Ilse e perguntar o que ela está lendo.",
+      "Esperar Elsa terminar a conversa e chamá-la à sua mesa.",
+      "Pedir a Mara jantar e vinho no salão, sem pressa.",
+      "Deixar um recado para Vera com Mara e sair."
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000134"
+    "served_turn": "T000139"
   },
   "pending_question": null,
-  "updated_turn": "T000137"
+  "updated_turn": "T000139"
 }
