@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 77-79 feitas, conferidas pelo Designer (77-78) e no GitHub: 77 (5e2ffa89) casa com leader = PC fora do WORLD_LAYERS; 78 (a18aeabf) turno meta.* fora do scene.recent; 79 (d71625aa) recado nº 21 com o texto do Dev (o NÃO do corpo não é o contrário do gosto; excepcional do oráculo no margin_meaning; rpg-turn: correção muda só o que cita). j3: turno meta T000016, T13 (T000017) e T14 (T000018) jogados; o autor pausou o jogador cego, e o T14 não foi enviado (dev/session-handoff.md §3). OOC das levas 77-79 (com o retcon só da Hilda) foi ao Designer, que monta o OOC único da dante: perguntar ao autor se colou (e o da leva 75). Próximo: os 2 [DEV] de dev/achados.md (📅 narrado sem estado; 🧭 do turn add sem o agendado do lote, engine/turns.py#header_line); depois o j3, só quando o autor liberar. A dante está no Codex: engine por worktree + ff-only, nunca campaigns/. Testes: python3 tests/paralelo.py (706).
-- **Escrito em:** 2026-11-05 14:38 UTC
+- **Próximo passo:** Leva 80 feita (e2b02358): attack --apara cita só os dados de dano no reason (dante T000127); o 🧭 do turn add conta o schedule --agenda e o agenda do lote (j3 T000018). Avaliadas com o autor as 6 sugestões do ChatGPT (1 e 4 eram achados já abertos, feitos aqui; 3 já é [DEV] aberto; 5 já existe: checkpoint_line + /salvar, e o achado diz que a falha é de condução; 2 e 6 de baixo retorno, esperam o autor). Baratos que sobram em dev/achados.md: URL na narrative (aviso no turn add) e a contradição de som (heritage.sound x round_narration.soundtrack, mexe em regra: pedir o OK do autor). Médios: cura sem inc hp (cast), ROLL_RANGE_UNSOURCED vira recusa no dano, 📅 narrado sem estado (medir nas três mesas). j3 só quando o autor liberar. A dante está no Codex: engine por worktree + ff-only, nunca campaigns/. Testes: python3 tests/paralelo.py (707).
+- **Escrito em:** 2026-11-05 17:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
