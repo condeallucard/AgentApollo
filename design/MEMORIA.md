@@ -85,9 +85,8 @@
    do mundo, primeira magia). Medido na dante: 1 feito em 257 eventos, 2 rumores, 3 mudanças de fama, 0 recompensa do mundo;
    a cadeia (eco, recompensa, fama) só liga com a marca do Mestre, e o `_is_feat` exige o PC em `actors` (o rei que delega
    nunca faz feito). Engine: A–F (FEAT_UNMARKED pelo encontro fechado, feito da casa, FEAT_NO_RUMOR, review no `/salvar`,
-   ⏳ por KB, `event_amend` com `feat`). Campanha (o autor liberou o Dev nela): o duelo vira feito (A recomendado), rumor e
-   fama, vínculos da Hilda/Frida/Rolf; o feudo NÃO paga o feito (teste 1). **Ao retomar:** o autor libera e envia; decide
-   o rank do duelo (A ou S) e o B (feito da casa); depois conferir a leva e a campanha. A sessão da dante roda agora neste
+   ⏳ por KB, `event_amend` com `feat`). Campanha (o autor liberou o Dev nela): o duelo vira feito de rank A, rumor e
+   fama, vínculos da Hilda/Frida/Rolf; o feudo NÃO paga o feito (teste 1). **Ao retomar:** o autor libera e envia; o rank do duelo é A (decidido 05/11); falta decidir o B (feito da casa); depois conferir a leva e a campanha. A sessão da dante roda agora neste
    host (Claude), não no Codex; o T000133 foi aplicado aqui. Os 6 [Design] T113–T132 foram respondidos (`ec80818d`).
 00. **Recado nº 21** (`design/recado-dev.md`): **aplicado na leva 79 (`d71625aa`) e conferido** (faixas NÃO e NÃO, mas com o
    texto do Dev, escolhido pelo autor; §B no `checks.json#oracle.margin_meaning`; §C na rpg-turn, passo 1; simulação: grande,

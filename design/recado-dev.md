@@ -67,9 +67,9 @@ retcon a fazer na magia**; ela entra no rumor do duelo, se o mundo decidir cont�
 > depois dele, por turno novo, sem tocar evento aplicado. Os itens 1, 2 e 5 (só o lado dos NPCs) são do Dev. O item 3
 > fica para o Mestre em jogo, porque corre no tempo da história.
 
-1. **O duelo vira feito:** `meta.retcon` com `event_amend` no E000245 (a rendição), `feat: true` e `feat_rank`. O
-   rank é decisão do autor: **A** pelo rank de espada (Rei) ou **S** pela placa do Rolf. A recomendação é A, porque foi
-   uma demonstração até a rendição, não um combate de vida ou morte.
+1. **O duelo vira feito:** `meta.retcon` com `event_amend` no E000245 (a rendição), `feat: true` e `feat_rank: "A"`
+   (**decisão do autor, 05/11**: o rank de espada do Rolf, Rei; foi demonstração até a rendição, não luta de morte). A
+   recompensa, então, é do peso A (`rewards.json#weight.by_rank.A`).
 2. **Rumor e fama** (num turno `world.*` no mesmo dia 16, sem avançar o relógio): quem viu decide se conta (Walter na baronia, Rolf a caminho de Porto Leste, Hilda ao rei), por
    `rpg-npc-act`. O rumor nasce no campo ao norte de Ars, e a fama "Quincy" em Ars sobe na faixa "poucos". As regiões de
    fora só sobem quando o rumor chega lá, pelo tick.
