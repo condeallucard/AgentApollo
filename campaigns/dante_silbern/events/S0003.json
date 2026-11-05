@@ -2837,6 +2837,58 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante agradece a Mara e pede que deixe um olá a Elsa e a Vera. Mara anota e diz que passa: a Elsa ainda hoje, a Vera quando descer, de manhã. Nina, do banco: Vai procurar coisa mais cara, Quincy? Dante sai da Lanterna Vermelha.",
+      "witnesses": [
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 2,
+      "id": "E000267",
+      "turn": "T000140",
+      "day": 162015,
+      "minute": 1110,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega ao Lírio de Prata, casa de luxo da rua alta. Celine, a dona humana, recebe-o, avalia a roupa branca e explica: cada moça vem de longe e escolhe com quem sobe; a hora custa 400 cobres; vinho do salão por conta da casa para quem sobe e na primeira taça para quem só senta. No estrado, Talia canta com dois músicos; ao Dante entrar, a voz dela quebra uma nota e os olhos dela o encontram; só o alaudista percebe. Irma, do povo-fera raposa, ganha nos dados do mercador de especiarias e chama Dante para jogar: aposta que ganha dele também. Sena, elfa, serve chá a um velho nobre e olha Dante uma vez, demorada.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio",
+        "npc_irma_lirio",
+        "npc_sena_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3,
+      "id": "E000268",
+      "turn": "T000140",
+      "day": 162015,
+      "minute": 1110,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -4,5 +4,6 @@
   "kind": "edificio",
   "parent": "loc_ars",
   "state": "Salão cuidado de mesas afastadas, balcão com funcionária adulta e escada para os quartos reservados; a casa mais próxima da guilda, a poucas ruas, onde Dante já esteve.",
-  "changes": []
+  "changes": [],
+  "adult_venue": true
 }

@@ -1,0 +1,21 @@
+{
+  "npc": "npc_sena_lirio",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Atender o velho nobre",
+    "Observar o cliente de branco"
+  ],
+  "mood": "serena no atendimento",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000140",
+    "decision": "Serve chá ao velho nobre que escolheu atender; olha Dante uma vez, demorada, e volta ao bule.",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162015,
+  "trajectory": "não definida",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000140"
+}

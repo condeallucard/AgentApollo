@@ -109,6 +109,27 @@
         "day": 162015,
         "turn": "T000139"
       }
+    },
+    {
+      "belief": "Dante agradece a Mara e pede que deixe um olá a Elsa e a Vera. Mara anota e diz que passa: a Elsa ainda hoje, a Vera quando descer, de manhã. Nina, do banco: Vai procurar coisa mais cara, Quincy? Dante sai da Lanterna Vermelha.",
+      "about": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000267",
+      "confidence": "high",
+      "id": "K0966",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000140"
+      }
     }
   ]
 }

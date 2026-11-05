@@ -1,0 +1,886 @@
+{
+  "turn": "T000140",
+  "session": "S0003",
+  "base_revision": 137,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1092
+  },
+  "player_input": "Agradecer e deixar um recado para Elsa e Vera de olá. E ir para outro bordel, um mais luxuoso, exótico. Não passar muito o tempo.",
+  "intent": {
+    "type": "social.visita",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante agradece a Mara, deixa um olá para Elsa e Vera e vai a outra casa de prazer de Ars, mais luxuosa e de moças de povos de longe, sem demorar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Na Lanterna, Dante agradece a Mara e deixa um olá para Elsa e Vera; Mara aceita passar o recado (Elsa ainda hoje; Vera ao descer, de manhã). Nina provoca na saída. Caminhada curta, cerca de 15 minutos, até a rua alta perto das avenidas do Palácio. A casa de luxo existe sem dado (capital, o genérico que o PC procura); nome Lírio de Prata e especialidade (moças de povos de longe) criados pelo GM. Fichas novas pelo engine: raça pela demografia do Continente Central com filtro adulta (Celine) e adulta+nao_humana (as três moças, pela especialidade da casa): Celine humana, Talia superd, Sena elfa, Irma do povo-fera; desire_match pelo dado: Talia SIM, Irma SIM, Sena NÃO, Celine NÃO. Talia superd é escondida (cabelo tingido, joia da testa no diadema), coerente com o tabu do cabelo verde e o medo dos superd em todo lugar (race_superd, cult_tabus, MT-CAN-09); Celine sabe. O terceiro olho de Talia sente vida e mana: ela sente a presença enorme de Dante ao entrar e erra uma nota (race_superd special). Dante, INT 30, nota a raiz verde e a joia que cresce da pele: reconhece uma superd. Preço da casa: 400 cobres a hora (quatro vezes a Lanterna; a régua: 100 cobres ≈ semana modesta), vinho do salão incluso para quem sobe. Nenhum pagamento nem escolha de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_celine_lirio",
+      "decision": "Recebe o cliente de branco antes que ele dê três passos, avalia a roupa e explica a casa, o preço de 400 a hora e o vinho; espera ao lado dele a escolha.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Manter a casa cheia de clientes de peso; a roupa e o porte dele dizem dinheiro.",
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta ao cliente novo de roupa cara",
+        "intentions": [
+          "Acomodar o cliente de branco e saber o nome dele"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Sente pelo terceiro olho a presença enorme de Dante ao entrar, erra uma nota, retoma o verso e volta a olhá-lo duas vezes até o fim da estrofe.",
+      "uses_knowledge": [
+        "K0979"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Vaidosa e teatral no estrado, mas vive escondida: o que o terceiro olho sente ela não diz em voz alta.",
+      "checked": true,
+      "agent_state": {
+        "mood": "abalada e curiosa com o homem de branco",
+        "intentions": [
+          "Terminar a canção sem se trair",
+          "Saber quem é o homem de branco"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_irma_lirio",
+      "decision": "Ganha nos dados do mercador; vê o cliente novo de branco e o desafia para uma rodada, apostando que ganha dele também.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Competitiva, aposta em tudo e escolhe os próprios clientes.",
+      "checked": true,
+      "agent_state": {
+        "mood": "animada com a sorte da noite",
+        "intentions": [
+          "Ganhar a aposta de dados da noite",
+          "Atrair o cliente de branco para a mesa"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_sena_lirio",
+      "decision": "Serve chá ao velho nobre que escolheu atender; olha Dante uma vez, demorada, e volta ao bule.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Quieta e paciente; escolhe bem com quem passa a noite.",
+      "checked": true,
+      "agent_state": {
+        "mood": "serena no atendimento",
+        "intentions": [
+          "Atender o velho nobre",
+          "Observar o cliente de branco"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_casa_prazer_ars.json",
+      "path": "adult_venue",
+      "value": true,
+      "reason": "casa de adultos: o campo faltava no local (docs/state_format.md)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_quarto_casa_ars.json",
+      "path": "adult_venue",
+      "value": true,
+      "reason": "quarto da casa de adultos, parent na cidade (docs/state_format.md)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_lirio_prata_ars.json",
+      "value": {
+        "id": "loc_lirio_prata_ars",
+        "canon_ref": null,
+        "name": "Salão do Lírio de Prata, em Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "adult_venue": true,
+        "state": "Casa de prazer de luxo na rua alta, perto das avenidas que sobem ao Palácio de Prata: salão de colunas claras, cortinas de seda, almofadas e tapetes de longe, cordas tocando num estrado; recebe nobres e mercadores ricos; a especialidade é a companhia de moças de povos de longe.",
+        "changes": []
+      },
+      "reason": "casa de luxo de Ars que o PC procura: certa na capital, sem dado (checks.json#oracle.no_dice); nome e especialidade criados pelo GM"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "value": {
+        "id": "npc_celine_lirio",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Celine",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 412,
+            "season": "inverno",
+            "day": 9
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "personality": "Elegante, calculista e gentil com quem paga; conhece o nome de cada cliente de peso",
+          "voice": "Macia e baixa, cada palavra no lugar",
+          "background": "Dona do Lírio de Prata; montou a casa reunindo moças de povos de longe para a clientela rica da rua alta",
+          "wants": "Manter a casa cheia de clientes de peso e as moças bem pagas",
+          "social_category": "profissional",
+          "appearance": "Mulher adulta (retrato após o dado da raça)",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 11,
+            "CAR": 15
+          },
+          "mana": {
+            "current": 20,
+            "max": 20
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "dona do Lírio de Prata, criada em cena"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "value": {
+        "id": "npc_talia_lirio",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Talia",
+          "race": "race_superd",
+          "sex": "f",
+          "birth": {
+            "year": 423,
+            "season": "verao",
+            "day": 4
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "personality": "Vaidosa, alegre e teatral; gosta de ser olhada",
+          "voice": "Alta e musical, ri no meio da frase",
+          "background": "Trabalha no Lírio de Prata; veio de longe com uma trupe de músicos e ficou",
+          "wants": "Ser a mais pedida da noite",
+          "social_category": "profissional",
+          "appearance": "Mulher adulta (retrato após o dado da raça)",
+          "desire_match": "SIM"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 11,
+            "CAR": 15
+          },
+          "mana": {
+            "current": 20,
+            "max": 20
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "moça do Lírio de Prata, criada em cena; casa de povos de longe: filtro nao_humana"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "value": {
+        "id": "npc_sena_lirio",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Sena",
+          "race": "race_elfo",
+          "sex": "f",
+          "birth": {
+            "year": 421,
+            "season": "outono",
+            "day": 17
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "personality": "Quieta, observadora e paciente; fala pouco e escolhe bem",
+          "voice": "Baixa e lenta, quase um sussurro",
+          "background": "Trabalha no Lírio de Prata; chegou a Ars por contrato com Celine",
+          "wants": "Juntar dinheiro e escolher com quem passa a noite",
+          "social_category": "profissional",
+          "appearance": "Mulher adulta (retrato após o dado da raça)",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 11,
+            "CAR": 15
+          },
+          "mana": {
+            "current": 20,
+            "max": 20
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "moça do Lírio de Prata, criada em cena; filtro nao_humana"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "value": {
+        "id": "npc_irma_lirio",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Irma",
+          "race": "race_bestial",
+          "sex": "f",
+          "birth": {
+            "year": 425,
+            "season": "primavera",
+            "day": 2
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "personality": "Direta, brincalhona e competitiva; aposta em tudo",
+          "voice": "Rápida, com sotaque forte",
+          "background": "Trabalha no Lírio de Prata; a mais nova da casa",
+          "wants": "Ganhar a aposta de dados da noite com as outras e escolher os próprios clientes",
+          "social_category": "profissional",
+          "appearance": "Mulher adulta (retrato após o dado da raça)",
+          "desire_match": "SIM"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 11,
+            "CAR": 15
+          },
+          "mana": {
+            "current": 20,
+            "max": 20
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 300
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "moça do Lírio de Prata, criada em cena; filtro nao_humana"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_talia_lirio.json",
+      "value": {
+        "from": "npc_talia_lirio",
+        "edges": [
+          {
+            "to": "npc_celine_lirio",
+            "bond": 2,
+            "attitude": "friendly",
+            "wants": "ser a mais pedida e bem paga da casa dela"
+          }
+        ]
+      },
+      "reason": "laço de trabalho com a dona"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_sena_lirio.json",
+      "value": {
+        "from": "npc_sena_lirio",
+        "edges": [
+          {
+            "to": "npc_celine_lirio",
+            "bond": 1,
+            "attitude": "neutral",
+            "wants": "cumprir o contrato e juntar dinheiro"
+          }
+        ]
+      },
+      "reason": "laço de trabalho com a dona"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_irma_lirio.json",
+      "value": {
+        "from": "npc_irma_lirio",
+        "edges": [
+          {
+            "to": "npc_celine_lirio",
+            "bond": 2,
+            "attitude": "friendly",
+            "wants": "escolher os próprios clientes na casa dela"
+          }
+        ]
+      },
+      "reason": "laço de trabalho com a dona"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.birth",
+      "value": {
+        "year": 310,
+        "season": "verao",
+        "day": 4
+      },
+      "reason": "superd vive 500+ anos: adulta de 140 anos, corpo adulto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta superd de pele muito pálida; cabelo longo tingido de castanho-escuro quase preto, com a raiz verde-esmeralda aparecendo na risca; joia vermelha no meio da testa, emoldurada por um diadema de prata para passar por enfeite; olhos dourados, rosto de maçãs altas e boca larga",
+      "reason": "retrato pela raça rolada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.build",
+      "value": "Alta, de curvas cheias: ombros macios, cintura fina, quadris largos e coxas cheias; seios extremamente grandes e firmes, que o corpete de seda mal segura e que a sala inteira nota",
+      "reason": "desire_match SIM (T000140)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.current_clothing",
+      "value": "Corpete de seda carmesim de decote fundo, saia longa da mesma seda com fenda até o quadril, véu fino sobre os ombros; braceletes de prata e pés descalços",
+      "reason": "roupa da noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.background",
+      "value": "Superd; trabalha no Lírio de Prata há anos. Esconde o povo com tintura escura no cabelo e o diadema que faz a joia da testa parecer enfeite; Celine sabe e cobra caro pela discrição. Canta com os músicos da casa",
+      "reason": "coerência com o cânone: o povo mais temido do mundo, cabelo verde é tabu em Ars (race_superd, cult_tabus)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.fixed",
+      "value": [
+        "superd escondida: cabelo tingido, joia vermelha da testa no diadema; só Celine sabe na casa"
+      ],
+      "reason": "segredo que a narração não contradiz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "profile.birth",
+      "value": {
+        "year": 330,
+        "season": "outono",
+        "day": 17
+      },
+      "reason": "elfa envelhece devagar: adulta de 119 anos, corpo adulto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta elfa de cabelo louro-prateado liso até a cintura, orelhas longas e finas, olhos verdes claros, rosto estreito e sério",
+      "reason": "retrato pela raça rolada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "profile.build",
+      "value": "Alta e esguia: ombros estreitos, braços longos, cintura fina, quadris estreitos, seios pequenos e altos; pernas longas",
+      "reason": "desire_match NÃO (T000140)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "profile.current_clothing",
+      "value": "Túnica longa de seda azul-clara, mangas largas quase transparentes, cinto de cordão de prata; sandálias finas",
+      "reason": "roupa da noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta do povo-fera de orelhas e cauda de raposa, pelo cor de cobre nas orelhas e na cauda, cabelo da mesma cor curto e repicado, olhos amarelos e sardas no nariz",
+      "reason": "retrato pela raça rolada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.build",
+      "value": "Baixa e robusta, de corpo cheio: ombros redondos, cintura marcada, quadris largos e coxas fortes; seios extremamente grandes e pesados, que o colete curto não consegue esconder",
+      "reason": "desire_match SIM (T000140)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.current_clothing",
+      "value": "Colete curto de veludo verde-escuro abotoado só no meio, calça larga de seda dourada presa nos tornozelos, sininhos de prata no tornozelo esquerdo; descalça",
+      "reason": "roupa da noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.languages_note",
+      "value": "fala humana com sotaque forte do sul",
+      "reason": "voz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta humana de cabelo negro com fios de prata, preso alto com pentes de marfim; olhos escuros, rosto anguloso, pintura discreta nos lábios",
+      "reason": "retrato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "path": "profile.build",
+      "value": "Alta e magra: ombros retos, cintura fina, quadris estreitos, seios pequenos; postura de quem nunca se curva",
+      "reason": "desire_match NÃO (T000140)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "path": "profile.current_clothing",
+      "value": "Vestido negro de gola alta bordado de fios de prata, mangas justas até os pulsos, um anel de safira",
+      "reason": "roupa da noite"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0009",
+        "day": 162016,
+        "description": "Mara passa a Vera, quando ela descer de manhã, o olá que Dante deixou para ela e Elsa na noite do dia 16.",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_casa_prazer_ars",
+          "actors": [
+            "npc_mara_casa",
+            "npc_vera_casa"
+          ],
+          "importance": 2
+        },
+        "at": "amanhecer"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "hora_casa_de_prazer",
+        "region": "loc_ars",
+        "price_copper": 100,
+        "turn": "T000139",
+        "basis": "Lanterna Vermelha, casa comum perto da guilda; praticado desde T000075"
+      },
+      "reason": "preço praticado registrado (SM §24)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "hora_casa_de_prazer_luxo",
+        "region": "loc_ars",
+        "price_copper": 400,
+        "turn": "T000140",
+        "basis": "Lírio de Prata, casa de luxo da rua alta; quatro vezes a casa comum, vinho do salão incluso para quem sobe"
+      },
+      "reason": "preço da casa de luxo ancorado pela régua (SM §24)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "path": "location",
+      "value": "loc_lirio_prata_ars",
+      "reason": "dona, na própria casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "location",
+      "value": "loc_lirio_prata_ars",
+      "reason": "na casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "location",
+      "value": "loc_lirio_prata_ars",
+      "reason": "na casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "location",
+      "value": "loc_lirio_prata_ars",
+      "reason": "na casa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_lirio_prata_ars",
+      "reason": "Dante entra no Lírio de Prata"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_elsa_casa",
+      "item": {
+        "belief": "Mara passa a Elsa, depois do comerciante, o olá que Dante deixou para ela e para Vera ao sair da Lanterna na noite do dia 16.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mara_casa"
+      }
+    },
+    {
+      "holder": "npc_talia_lirio",
+      "item": {
+        "belief": "Ao anoitecer do dia 16, o homem de branco que entra no Lírio de Prata carrega vida e mana maiores do que qualquer coisa que o terceiro olho dela já sentiu, como uma fogueira acesa na porta.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "A cantora do Lírio de Prata é uma superd escondida: raiz verde-esmeralda na risca do cabelo tingido de escuro; a pedra vermelha da testa nasce da pele e o diadema de prata foi feito em volta dela.",
+        "about": [
+          "npc_talia_lirio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante agradece a Mara e pede que deixe um olá a Elsa e a Vera. Mara anota e diz que passa: a Elsa ainda hoje, a Vera quando descer, de manhã. Nina, do banco: Vai procurar coisa mais cara, Quincy? Dante sai da Lanterna Vermelha.",
+      "witnesses": [
+        "npc_ilse_casa",
+        "npc_elsa_casa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_mara_casa",
+        "npc_nina_casa"
+      ],
+      "location": "loc_casa_prazer_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega ao Lírio de Prata, casa de luxo da rua alta. Celine, a dona humana, recebe-o, avalia a roupa branca e explica: cada moça vem de longe e escolhe com quem sobe; a hora custa 400 cobres; vinho do salão por conta da casa para quem sobe e na primeira taça para quem só senta. No estrado, Talia canta com dois músicos; ao Dante entrar, a voz dela quebra uma nota e os olhos dela o encontram; só o alaudista percebe. Irma, do povo-fera raposa, ganha nos dados do mercador de especiarias e chama Dante para jogar: aposta que ganha dele também. Sena, elfa, serve chá a um velho nobre e olha Dante uma vez, demorada.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio",
+        "npc_irma_lirio",
+        "npc_sena_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 18
+  },
+  "scene": {
+    "location": "loc_lirio_prata_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_celine_lirio",
+      "npc_talia_lirio",
+      "npc_sena_lirio",
+      "npc_irma_lirio"
+    ],
+    "time_label": "18h30,dia16",
+    "situation": "Anoitecer do dia 16, salão do Lírio de Prata, rua alta de Ars. Celine, dona humana, ao lado de Dante: cada moça escolhe; 400 cobres a hora; vinho para quem sobe. Talia, superd escondida, canta no estrado e sentiu Dante pelo terceiro olho; Dante a reconheceu como superd. Irma, raposa do povo-fera, desafia Dante aos dados. Sena, elfa, serve chá a um velho nobre. Aden na primeira coluna, calado.",
+    "last_image": "Fim da canção de Talia; Celine de mãos cruzadas ao lado de Dante; Irma sacudindo o copo de dados."
+  },
+  "menu": {
+    "options": [
+      "Sentar diante do estrado e ouvir a cantora até o fim da canção.",
+      "Aceitar a rodada de dados da raposa.",
+      "Pedir chá e sentar perto da elfa.",
+      "Perguntar a Celine, em voz baixa, desde quando a casa tem uma superd.",
+      "Pedir a Celine uma hora com a cantora, se ela quiser."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Salão do Lírio de Prata, em Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\n— Obrigado, Mara. Deixe um olá para a Elsa e para a Vera.\n\nMara anota na margem do livro, com letra pequena.\n\n— A Elsa ainda hoje, quando ela terminar. A Vera, quando descer de manhã.\n\nDo banco da escada, Nina deixa a cauda voltar a balançar.\n\n— Vai procurar coisa mais cara, Quincy?\n\nA rua alta fica a quinze minutos dali, e a cidade muda no caminho. O calçamento passa de pedra gasta a pedra clara, assentada sem fresta. Os lampiões das esquinas têm vidro limpo. Guardas da cidade fazem a ronda em pares, de lanterna na mão, e uma carruagem com brasão pintado na porta passa devagar, os cavalos de crina trançada. No fim de uma avenida que sobe para o Palácio de Prata, um portão de ferro forjado em forma de lírios se abre para um pátio pequeno, com duas lanternas de vidro branco. Um porteiro de libré cinza abre a porta antes que Dante chegue a ela.\n\nO **Lírio de Prata** cheira a sândalo. O incenso sobe de queimadores de bronze entre colunas claras, e as cortinas de seda creme e azul descem do teto até os tapetes, que vieram de longe: lã grossa, desenhos de pássaros que não existem em Asura. As mesas são baixas e cercadas de almofadas. Numa delas, um nobre de meia-idade fala baixo com dois criados de pé atrás dele; noutra, um mercador de especiarias de anéis em todos os dedos ri alto demais.\n\nUma mulher alta vem ao encontro de Dante antes que ele dê três passos. É humana, de cabelo negro com fios de prata, preso alto com pentes de marfim, e vestido negro de gola alta bordado de prata, as mangas justas até os pulsos. É magra e reta, e anda como quem nunca se curvou para ninguém. Os olhos escuros descem uma vez pela roupa branca de Dante, pelo tecido, pelo corte, e voltam ao rosto dele com um sorriso medido.\n\n— Bem-vindo ao Lírio de Prata, senhor. Sou Celine, a casa é minha. — A voz é macia e baixa, cada palavra no lugar. — Aqui cada moça vem de longe, e cada uma escolhe com quem sobe. A hora custa quatrocentos cobres. O vinho do salão é por conta da casa para quem sobe; para quem só quer sentar e olhar, também, na primeira taça.\n\nEncostado na primeira coluna, logo depois da porta, Aden está de pé, de olhos fechados, com a manga esquerda vazia caída junto ao corpo. A fumaça do sândalo passa por ele como passa por todo o resto. Ninguém olha para lá.\n\nNo estrado do fundo, dois músicos humanos tocam alaúde e cítara, e uma mulher canta.\n\nÉ alta, de pele muito pálida, quase branca sob a luz quente. O cabelo desce longo e liso até a cintura, tingido de um castanho tão escuro que parece preto. Um diadema de prata cinge a testa dela, e no meio dele brilha uma pedra vermelha do tamanho de uma unha. O corpete de seda carmesim tem decote fundo e mal segura os seios, extremamente grandes e firmes, que sobem e descem com a respiração de quem canta. A cintura é fina; os quadris são largos e as coxas cheias, e a saia da mesma seda se abre numa fenda até o quadril a cada passo que ela dá no estrado. Os pés estão descalços, e braceletes de prata tilintam nos pulsos quando ela abre os braços para o salão.\n\nQuando Dante passa da porta, a voz dela quebra.\n\nÉ uma nota só. O alaudista ergue os olhos para ela por um instante. Os olhos dela, dourados, atravessam o salão e encontram Dante como se ele tivesse acendido uma fogueira na entrada. Ela fica parada meio batimento, com a boca entreaberta. Depois retoma o verso como se nada tivesse acontecido, e só o alaudista percebeu. O olhar dela volta duas vezes a ele antes do fim da estrofe.\n\nDante vê o que o salão não vê. Na risca do cabelo, onde a tinta não chegou, a raiz é verde, de um verde-esmeralda vivo. E a pedra vermelha não está presa no diadema: o diadema é que foi feito em volta dela, porque ela nasce da pele da testa. É uma superd. O povo mais temido do mundo está cantando para nobres na rua alta de Ars, escondido debaixo de tinta e prata.\n\nNuma mesa baixa perto do estrado, uma mulher do povo-fera joga dados com o mercador de especiarias e está ganhando. Tem orelhas e cauda de raposa cor de cobre, o cabelo da mesma cor curto e repicado, sardas no nariz e olhos amarelos. É baixa e robusta, de corpo cheio. O colete curto de veludo verde-escuro, abotoado só no meio, não consegue esconder os seios extremamente grandes e pesados. A calça larga de seda dourada se prende nos tornozelos, e sininhos de prata tocam no esquerdo quando ela bate o copo de dados na mesa. O mercador geme; ela recolhe as moedas com as duas mãos, ri, e vê Dante.\n\n— Senhor de branco! — O sotaque é forte, do sul, rápido. — Joga uma? Aposto que ganho do senhor também.\n\nPerto da janela, uma elfa serve chá a um homem velho de capa de veludo. É alta e esguia, de cabelo louro-prateado liso até a cintura, orelhas longas e finas, olhos verdes claros num rosto estreito e sério. A túnica de seda azul-clara tem mangas largas, quase transparentes, e um cordão de prata marca a cintura fina. Ela enche a xícara do velho sem derramar uma gota, ouve o que ele diz com a cabeça um pouco inclinada, e ergue os olhos para Dante uma única vez, demorada. Depois volta ao bule.\n\nA canção chega ao último verso. Celine espera ao lado de Dante, com as mãos cruzadas na frente do vestido. Na mesa baixa, a raposa sacode o copo de dados e fica olhando para ele.\n\n1. Sentar diante do estrado e ouvir a cantora até o fim da canção.\n2. Aceitar a rodada de dados da raposa.\n3. Pedir chá e sentar perto da elfa.\n4. Perguntar a Celine, em voz baixa, desde quando a casa tem uma superd.\n5. Pedir a Celine uma hora com a cantora, se ela quiser.\n6. Outra ação (descreva)",
+  "revision_after": 138,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1110,
+    "label": "K450 Primavera 16, 18:30"
+  },
+  "assigned": {
+    "events": [
+      "E000267",
+      "E000268"
+    ],
+    "knowledge": [
+      "K0966",
+      "K0967",
+      "K0968",
+      "K0969",
+      "K0970",
+      "K0971",
+      "K0972",
+      "K0973",
+      "K0974",
+      "K0975",
+      "K0976",
+      "K0977",
+      "K0978",
+      "K0979",
+      "K0980"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T19:57:18+00:00",
+  "seal": "58f59b7f430fa489517a58b8f275ea2d8e4522a88267fb52e331bd58104dd4a9"
+}

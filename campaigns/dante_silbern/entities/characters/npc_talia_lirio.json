@@ -1,0 +1,80 @@
+{
+  "id": "npc_talia_lirio",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Talia",
+    "race": "race_superd",
+    "sex": "f",
+    "birth": {
+      "year": 310,
+      "season": "verao",
+      "day": 4
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "personality": "Vaidosa, alegre e teatral; gosta de ser olhada",
+    "voice": "Alta e musical, ri no meio da frase",
+    "background": "Superd; trabalha no Lírio de Prata há anos. Esconde o povo com tintura escura no cabelo e o diadema que faz a joia da testa parecer enfeite; Celine sabe e cobra caro pela discrição. Canta com os músicos da casa",
+    "wants": "Ser a mais pedida da noite",
+    "social_category": "profissional",
+    "appearance": "Mulher adulta superd de pele muito pálida; cabelo longo tingido de castanho-escuro quase preto, com a raiz verde-esmeralda aparecendo na risca; joia vermelha no meio da testa, emoldurada por um diadema de prata para passar por enfeite; olhos dourados, rosto de maçãs altas e boca larga",
+    "desire_match": "SIM",
+    "build": "Alta, de curvas cheias: ombros macios, cintura fina, quadris largos e coxas cheias; seios extremamente grandes e firmes, que o corpete de seda mal segura e que a sala inteira nota",
+    "current_clothing": "Corpete de seda carmesim de decote fundo, saia longa da mesma seda com fenda até o quadril, véu fino sobre os ombros; braceletes de prata e pés descalços",
+    "fixed": [
+      "superd escondida: cabelo tingido, joia vermelha da testa no diadema; só Celine sabe na casa"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 11,
+      "CAR": 15
+    },
+    "mana": {
+      "current": 20,
+      "max": 20
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_lirio_prata_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

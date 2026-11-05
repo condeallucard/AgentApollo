@@ -1,0 +1,77 @@
+{
+  "id": "npc_celine_lirio",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Celine",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 412,
+      "season": "inverno",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "personality": "Elegante, calculista e gentil com quem paga; conhece o nome de cada cliente de peso",
+    "voice": "Macia e baixa, cada palavra no lugar",
+    "background": "Dona do Lírio de Prata; montou a casa reunindo moças de povos de longe para a clientela rica da rua alta",
+    "wants": "Manter a casa cheia de clientes de peso e as moças bem pagas",
+    "social_category": "profissional",
+    "appearance": "Mulher adulta humana de cabelo negro com fios de prata, preso alto com pentes de marfim; olhos escuros, rosto anguloso, pintura discreta nos lábios",
+    "desire_match": "NÃO",
+    "build": "Alta e magra: ombros retos, cintura fina, quadris estreitos, seios pequenos; postura de quem nunca se curva",
+    "current_clothing": "Vestido negro de gola alta bordado de fios de prata, mangas justas até os pulsos, um anel de safira"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 11,
+      "CAR": 15
+    },
+    "mana": {
+      "current": 20,
+      "max": 20
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_lirio_prata_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

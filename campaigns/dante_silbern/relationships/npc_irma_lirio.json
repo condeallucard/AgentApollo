@@ -1,0 +1,11 @@
+{
+  "from": "npc_irma_lirio",
+  "edges": [
+    {
+      "to": "npc_celine_lirio",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "escolher os próprios clientes na casa dela"
+    }
+  ]
+}

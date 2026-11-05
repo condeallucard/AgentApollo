@@ -1,34 +1,34 @@
 {
-  "location": "loc_casa_prazer_ars",
-  "time_label": "18h12,dia16",
+  "location": "loc_lirio_prata_ars",
+  "time_label": "18h30,dia16",
   "present": [
     "pc_dante",
     "npc_aden",
-    "npc_mara_casa",
-    "npc_nina_casa",
-    "npc_elsa_casa",
-    "npc_ilse_casa"
+    "npc_celine_lirio",
+    "npc_talia_lirio",
+    "npc_sena_lirio",
+    "npc_irma_lirio"
   ],
-  "situation": "Anoitecer do dia 16, salão da Lanterna Vermelha. Vera está num quarto com cliente que pagou a noite inteira, até o amanhecer. Mara no balcão: quarto 100 cobres a hora, companhia se a moça aceitar; salão livre. Elsa com um comerciante; Ilse lendo; Nina no banco da escada, curiosa com Dante. Aden no último degrau, calado.",
+  "situation": "Anoitecer do dia 16, salão do Lírio de Prata, rua alta de Ars. Celine, dona humana, ao lado de Dante: cada moça escolhe; 400 cobres a hora; vinho para quem sobe. Talia, superd escondida, canta no estrado e sentiu Dante pelo terceiro olho; Dante a reconheceu como superd. Irma, raposa do povo-fera, desafia Dante aos dados. Sena, elfa, serve chá a um velho nobre. Aden na primeira coluna, calado.",
   "recent": [
-    "Dante elogia Rolf, reconhece nele um Rei do Deus-Norte e o convida a entrar nos Quincys; depois pergunta a Hilda o que mais ela quer contar ao pai.",
     "Dante autoriza Hilda a relatar a cura com o nome dele; diz a Rolf que só pede lealdade, que pode deixá-lo mais forte e que quem se junta a ele é família; demonstra com Wasser Pfeil (magia de Água, rank Santo, canto curto) para o céu sobre o extremo vazio do campo, protegendo o segredo Quincy.",
     "Quem viu o duelo decide se conta: nasce o rumor da vitória de Gerard sobre Rolf e da cura do vencido, sem fama ainda",
     "Dante responde a Rolf que estará na guilda ao amanhecer e segue sozinho para dentro de Ars, ainda no entardecer.",
-    "Dante vai sozinho à casa de prazer mais próxima da guilda, a que já conhece."
+    "Dante vai sozinho à casa de prazer mais próxima da guilda, a que já conhece.",
+    "Dante agradece a Mara, deixa um olá para Elsa e Vera e vai a outra casa de prazer de Ars, mais luxuosa e de moças de povos de longe, sem demorar."
   ],
-  "last_image": "Nina sentada direito no banco da escada, cauda parada; Mara reabrindo o livro de horários; Elsa rindo no canto.",
+  "last_image": "Fim da canção de Talia; Celine de mãos cruzadas ao lado de Dante; Irma sacudindo o copo de dados.",
   "pending_menu": {
     "options": [
-      "Pedir a Mara uma hora com Nina, se ela quiser.",
-      "Sentar perto de Ilse e perguntar o que ela está lendo.",
-      "Esperar Elsa terminar a conversa e chamá-la à sua mesa.",
-      "Pedir a Mara jantar e vinho no salão, sem pressa.",
-      "Deixar um recado para Vera com Mara e sair."
+      "Sentar diante do estrado e ouvir a cantora até o fim da canção.",
+      "Aceitar a rodada de dados da raposa.",
+      "Pedir chá e sentar perto da elfa.",
+      "Perguntar a Celine, em voz baixa, desde quando a casa tem uma superd.",
+      "Pedir a Celine uma hora com a cantora, se ela quiser."
     ],
     "free": "Outra ação (descreva)",
-    "served_turn": "T000139"
+    "served_turn": "T000140"
   },
   "pending_question": null,
-  "updated_turn": "T000139"
+  "updated_turn": "T000140"
 }

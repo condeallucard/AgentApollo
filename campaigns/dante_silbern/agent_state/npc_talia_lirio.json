@@ -1,0 +1,23 @@
+{
+  "npc": "npc_talia_lirio",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Terminar a canção sem se trair",
+    "Saber quem é o homem de branco"
+  ],
+  "mood": "abalada e curiosa com o homem de branco",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000140",
+    "decision": "Sente pelo terceiro olho a presença enorme de Dante ao entrar, erra uma nota, retoma o verso e volta a olhá-lo duas vezes até o fim da estrofe.",
+    "uses_knowledge": [
+      "K0979"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162015,
+  "trajectory": "não definida",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000140"
+}

@@ -3,7 +3,7 @@
     "day": 162015,
     "minute": 1060
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -135,13 +135,29 @@
       },
       "at": "amanhecer",
       "agenda": true
+    },
+    {
+      "id": "SCH0009",
+      "day": 162016,
+      "description": "Mara passa a Vera, quando ela descer de manhã, o olá que Dante deixou para ela e Elsa na noite do dia 16.",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_casa_prazer_ars",
+        "actors": [
+          "npc_mara_casa",
+          "npc_vera_casa"
+        ],
+        "importance": 2
+      },
+      "at": "amanhecer"
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 14,
-    "violence": 3,
-    "tragedy": 3
+    "slavery": 15,
+    "violence": 4,
+    "tragedy": 4
   },
   "theme_skips": {
     "violence": 0,

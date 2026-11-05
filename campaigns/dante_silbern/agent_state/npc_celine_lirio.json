@@ -1,0 +1,20 @@
+{
+  "npc": "npc_celine_lirio",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Acomodar o cliente de branco e saber o nome dele"
+  ],
+  "mood": "atenta ao cliente novo de roupa cara",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000140",
+    "decision": "Recebe o cliente de branco antes que ele dê três passos, avalia a roupa e explica a casa, o preço de 400 a hora e o vinho; espera ao lado dele a escolha.",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162015,
+  "trajectory": "não definida",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000140"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "loc_lirio_prata_ars",
+  "canon_ref": null,
+  "name": "Salão do Lírio de Prata, em Ars",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "adult_venue": true,
+  "state": "Casa de prazer de luxo na rua alta, perto das avenidas que sobem ao Palácio de Prata: salão de colunas claras, cortinas de seda, almofadas e tapetes de longe, cordas tocando num estrado; recebe nobres e mercadores ricos; a especialidade é a companhia de moças de povos de longe.",
+  "changes": []
+}

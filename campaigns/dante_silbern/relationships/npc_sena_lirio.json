@@ -1,0 +1,11 @@
+{
+  "from": "npc_sena_lirio",
+  "edges": [
+    {
+      "to": "npc_celine_lirio",
+      "bond": 1,
+      "attitude": "neutral",
+      "wants": "cumprir o contrato e juntar dinheiro"
+    }
+  ]
+}

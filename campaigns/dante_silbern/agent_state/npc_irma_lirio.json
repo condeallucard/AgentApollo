@@ -1,0 +1,21 @@
+{
+  "npc": "npc_irma_lirio",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Ganhar a aposta de dados da noite",
+    "Atrair o cliente de branco para a mesa"
+  ],
+  "mood": "animada com a sorte da noite",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000140",
+    "decision": "Ganha nos dados do mercador; vê o cliente novo de branco e o desafia para uma rodada, apostando que ganha dele também.",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162015,
+  "trajectory": "não definida",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000140"
+}

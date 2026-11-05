@@ -31,6 +31,20 @@
       "turn": "T000044",
       "basis": "avaliação de Albrecht por equipamento usado; referência economy.json#items.equipamento_inicial_usado",
       "status": "offered"
+    },
+    {
+      "item": "hora_casa_de_prazer",
+      "region": "loc_ars",
+      "price_copper": 100,
+      "turn": "T000139",
+      "basis": "Lanterna Vermelha, casa comum perto da guilda; praticado desde T000075"
+    },
+    {
+      "item": "hora_casa_de_prazer_luxo",
+      "region": "loc_ars",
+      "price_copper": 400,
+      "turn": "T000140",
+      "basis": "Lírio de Prata, casa de luxo da rua alta; quatro vezes a casa comum, vinho do salão incluso para quem sobe"
     }
   ]
 }

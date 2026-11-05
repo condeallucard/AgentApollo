@@ -1,0 +1,77 @@
+{
+  "id": "npc_sena_lirio",
+  "kind": "npc",
+  "status": "alive",
+  "profile": {
+    "name": "Sena",
+    "race": "race_elfo",
+    "sex": "f",
+    "birth": {
+      "year": 330,
+      "season": "outono",
+      "day": 17
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "personality": "Quieta, observadora e paciente; fala pouco e escolhe bem",
+    "voice": "Baixa e lenta, quase um sussurro",
+    "background": "Trabalha no Lírio de Prata; chegou a Ars por contrato com Celine",
+    "wants": "Juntar dinheiro e escolher com quem passa a noite",
+    "social_category": "profissional",
+    "appearance": "Mulher adulta elfa de cabelo louro-prateado liso até a cintura, orelhas longas e finas, olhos verdes claros, rosto estreito e sério",
+    "desire_match": "NÃO",
+    "build": "Alta e esguia: ombros estreitos, braços longos, cintura fina, quadris estreitos, seios pequenos e altos; pernas longas",
+    "current_clothing": "Túnica longa de seda azul-clara, mangas largas quase transparentes, cinto de cordão de prata; sandálias finas"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 11,
+      "CAR": 15
+    },
+    "mana": {
+      "current": 20,
+      "max": 20
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 300
+  },
+  "location": "loc_lirio_prata_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}
