@@ -42,6 +42,12 @@
       "scope": "dominio:dom_reino",
       "turn": "T000012",
       "text": "Lei do custo da guerra (Livro das Petições): ninguém chama a leva nem manda um homem de Thalmark para uma campanha sem que antes a Fazenda leia em voz alta, no conselho, quanto aquela guerra vai custar à Caixa da Guarda em viúvas e aleijados e de onde sai o dinheiro; vale para o Marechal e para o rei. Se a guerra não cabe na conta, o reino não a paga. Atacado, o reino defende primeiro, e a conta vem em três dias, por escrito, no mesmo livro"
+    },
+    {
+      "id": "TR0008",
+      "scope": "dominio:dom_reino",
+      "turn": "T000018",
+      "text": "Mesa das escolas (Livro das Petições): toda escola que ensinar crianças de Thalmark, seja de quem for, tem uma mesa: um nome do paço e dois pais escolhidos pelos pais dos alunos, de mão levantada (sem alunos, pelos pais da vila onde fica); nenhum mestre ensina antes de a mesa conhecê-lo; a mesa entra nas salas quando quiser, sem avisar, e manda embora o mestre que ensinar o que não deve, com o porquê no Livro, e quem mantém a escola manda outro; toda escola ensina o mínimo do reino (contar e escrever com os algarismos novos, pesar e medir pelo alqueire, pela vara e pelo peso do reino), que a rainha escreve; na primeira escola de Brennvald, o nome do paço é a rainha Adelheid; quem mantém a escola paga o mestre, e quem decide quem ensina os filhos do reino é o reino"
     }
   ]
 }

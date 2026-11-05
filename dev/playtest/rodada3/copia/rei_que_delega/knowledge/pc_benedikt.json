@@ -459,6 +459,26 @@
         "day": 162000,
         "turn": "T000017"
       }
+    },
+    {
+      "belief": "No corredor do tear, o rei dita ao arauto a mesa das escolas para toda escola do reino, seja de quem for, e o Livro a recebe com a assinatura do rei e, embaixo, a da rainha; Adelheid diz que no conselho responde pela escola e pelo príncipe, e que o dízimo e a unção são do rei e da Hilda",
+      "about": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0134",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000018"
+      }
     }
   ]
 }

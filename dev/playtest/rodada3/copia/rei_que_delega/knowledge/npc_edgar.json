@@ -20,6 +20,25 @@
         "day": 162000,
         "turn": "T000016"
       }
+    },
+    {
+      "belief": "Edgar manda um cavaleiro a Valdren com a proposta de Markien ao rei Lothar: a companhia cruza o Vau de Kessel se Valdren pagar metade, e as casas antigas a outra metade",
+      "about": [
+        "npc_edgar"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0137",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000018"
+      }
     }
   ]
 }

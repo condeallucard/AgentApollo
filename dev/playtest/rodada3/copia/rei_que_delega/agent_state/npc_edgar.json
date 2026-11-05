@@ -9,9 +9,22 @@
     }
   ],
   "plan": null,
-  "intentions": [],
+  "intentions": [
+    "fechar com Valdren a metade da paga da companhia",
+    "levar a outra metade às casas antigas"
+  ],
   "mood": "paciente",
-  "next_initiative": null,
-  "last_decision": null,
-  "reflections": []
+  "next_initiative": {
+    "day": 162014
+  },
+  "last_decision": {
+    "turn": "T000018",
+    "decision": "manda um cavaleiro a Valdren: a companhia de Markien cruza o Vau se Valdren pagar metade e as casas antigas a outra metade",
+    "uses_knowledge": [
+      "K0131"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162000,
+  "static_decisions": 0
 }

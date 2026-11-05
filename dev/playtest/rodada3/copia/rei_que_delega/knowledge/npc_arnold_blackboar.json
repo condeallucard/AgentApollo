@@ -20,6 +20,25 @@
         "day": 162000,
         "turn": "T000016"
       }
+    },
+    {
+      "belief": "Arnold Blackboar manda convidar as outras quatro casas antigas para jantar na casa de campo dos Blackboar no dia 22 da primavera, para falar de um conselho de nobres com voto sobre impostos",
+      "about": [
+        "npc_arnold_blackboar"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0136",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000018"
+      }
     }
   ]
 }

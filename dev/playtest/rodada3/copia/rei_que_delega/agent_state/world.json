@@ -1,6 +1,6 @@
 {
   "last_tick": null,
-  "turns_since_npc_initiative": 4,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -24,7 +24,8 @@
         "summary": "Fim da prova do pedágio do Vau: Ulrich e Hilda trazem os papéis da estação para o rei",
         "location": "loc_paco_brennvald",
         "importance": 5
-      }
+      },
+      "agenda": true
     },
     {
       "id": "SCH0003",
@@ -64,13 +65,57 @@
         "location": "loc_paco_brennvald",
         "importance": 3
       }
+    },
+    {
+      "id": "SCH0007",
+      "day": 162021,
+      "description": "jantar das cinco casas antigas na casa de campo dos Blackboar (convite de Arnold Blackboar): o conselho de nobres com voto sobre impostos",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_thalmark",
+        "actors": [
+          "npc_arnold_blackboar"
+        ],
+        "importance": 4
+      }
+    },
+    {
+      "id": "SCH0008",
+      "day": 162003,
+      "description": "o cavaleiro de Edgar chega a Valdren com a proposta de Markien ao rei Lothar: a companhia cruza o Vau de Kessel se Valdren pagar metade, e as casas antigas a outra metade",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_valdren",
+        "actors": [
+          "npc_lothar"
+        ],
+        "importance": 4
+      }
+    },
+    {
+      "id": "SCH0009",
+      "day": 162000,
+      "description": "eleição das chaves da Caixa da Guarda no quartel, de mão levantada, como Kurt combinou com o rei (T000011): os dois nomes vão ao Livro amanhã cedo",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_brennvald",
+        "actors": [
+          "npc_kurt"
+        ],
+        "importance": 4
+      },
+      "at": "noite",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 6,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 6,
-    "violence": 3,
-    "tragedy": 3
+    "slavery": 7,
+    "violence": 4,
+    "tragedy": 4
   },
   "theme_skips": {},
   "theme_clear": {}

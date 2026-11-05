@@ -14,7 +14,7 @@
 > - **Run de 2026-10-11 (chat Dev, sessão `d4800d1f`):** cópia em `C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\d4800d1f-2b0d-456c-8335-c50ee214b4d5\scratchpad\rpg-playtest-rodada3_rei` · campanha `rei_que_delega` ·
 >   agente jogador `ac42ef518e92ae292` (Opus 5.5), continuado por SendMessage.
 
-**Placar:** turnos 13/30 · estações fechadas 0/8 · retcons 0/2 · atritos 18 · OOCs do jogador 2
+**Placar:** turnos 14/30 · estações fechadas 0/8 · retcons 0/2 · atritos 18 · OOCs do jogador 2
 
 ---
 
@@ -940,3 +940,58 @@ A lançadeira passa de novo.
 *Bastidores (2026-11-05): turno meta `T000016` (não conta nos 30) põe na cópia o motor de instituição: trono (legitimidade 3 de 9), as 3 fontes com número (`roll 1d4` = 2 para as pedreiras), as 6 instituições do Livro (a Caixa com o fundo migrado) e os rostos Arnold Blackboar, Edgar de Markien e o rei Lothar de Valdren. O dízimo, a escola e a mesa da escola entram quando o T13 as fundar. Registro em `dev/achados_feitos.md`.*
 
 *Bastidores: pausa para a auditoria conjunta (Dev e Designer) e as correções. A resposta acima é a ação do T13: uma mesa da escola (a rainha preside, dois pais eleitos, veto e visita sem aviso, a rainha escreve a parte de contas e medidas do que se ensina), que vai ao acordo com Milis no conselho da tarde. Atrito provável: o mesmo `SEM_SISTEMA` de instituição. Nada em voo: o jogador não espera nada além da narração do T13.*
+
+---
+
+## T14 · `T000018`
+
+### Jogador
+
+> Escolho a **6**. É a 1, mas com a lei escrita para valer em mais lugares.
+>
+> Benedikt solta um riso curto pelo nariz. Ela acabou de ganhar dele usando a regra que ele mesmo inventou de manhã.
+>
+> — Caso igual, decisão igual. — Ele abre a porta do corredor só o bastante para a voz passar. — Arauto! Traz o Livro aqui, e tinta.
+>
+> Enquanto espera, fala com ela, baixo:
+>
+> — Mas se a lei falar só da escola de Milis, o cônego vai ler como porta fechada para Milis, e vai ter razão. Então ela fala de toda escola. Pode ser da Igreja, de uma guilda ou de um velho que ensina as letras num celeiro: qualquer escola que abrir em Thalmark tem a mesma mesa, e todas ensinam o mesmo mínimo. Assim ninguém pode dizer que a regra foi feita contra Milis. Milis só é a primeira a entrar numa regra que vale para todo mundo.
+>
+> Quando o arauto chega com o Livro aberto nos braços, Benedikt dita devagar, para a pena acompanhar:
+>
+> — Dia 1 da Primavera de K450. Toda escola que ensinar crianças de Thalmark, seja de quem for, tem uma mesa: um nome do paço e dois pais escolhidos pelos pais dos alunos, de mão levantada. Enquanto a escola não tiver alunos, os dois são escolhidos pelos pais da vila onde ela fica. Nenhum mestre ensina antes de a mesa conhecê-lo. A mesa entra nas salas quando quiser, sem avisar. Se um mestre ensinar o que não deve, a mesa o manda embora, com o porquê no Livro, e quem mantém a escola manda outro. Toda escola ensina o mínimo do reino: contar e escrever com os algarismos novos, e pesar e medir pelo alqueire, pela vara e pelo peso do reino. Quem escreve o mínimo é a rainha. Na primeira escola de Brennvald, o nome do paço é a rainha Adelheid. O porquê: quem ensina uma criança a ler escolhe o que ela lê primeiro. Quem mantém a escola paga o mestre, mas quem decide quem ensina os filhos do reino é o reino.
+>
+> Ele assina com a letra grande e torta de quem aprendeu a escrever duas vezes, em duas vidas. Depois estende a pena para ela.
+>
+> — A sua embaixo.
+>
+> Enquanto ela assina, ele fala da cadeira:
+>
+> — No conselho, a cadeira do meu lado é sua. E quando o cônego chegar à parte do príncipe e da escola, quem responde é você, não eu. Eu fico quieto e olho para você antes.
+
+### Mestre → jogador
+
+📍 Paço de Brennvald, corredor do tear · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · eleição das chaves da Caixa (hoje à noite, quartel) · ferro, moenda e pasto (amanhã cedo, os primeiros do Livro) · revisão do pedágio do Vau (fim da primavera)
+
+O arauto chega com o Livro aberto nos braços e o tinteiro de barro preso ao cinto. Escreve de pé, encostado na parede do corredor, com a pena correndo atrás da voz do rei. Quando o rei diz "seja de quem for", ele para, molha a pena e escreve a frase de novo na margem, maior, como fez de manhã com a lei da guerra.
+
+Adelheid lê antes de assinar. Lê com o dedo, linha por linha, e os lábios mexem sem som no "alqueire, vara e peso do reino". Então assina embaixo da letra torta do marido, com uma letra pequena, redonda e caprichada, de quem aprendeu tarde e treinou à noite.
+
+— Toda escola. — Ela sopra a tinta. — Até o velho do celeiro. O cônego não vai ter do que reclamar, e vai reclamar assim mesmo.
+
+Devolve a pena ao arauto e fica olhando o rei sentado na cadeira do corredor. Demora.
+
+— A escola e o Pax, eu respondo. — A voz é a de sempre, direta, e ela não sorri. — O dízimo e a unção são seus e da Hilda. Não me põe para responder pelo que eu não escolhi.
+
+Ela volta ao tear e passa a lançadeira uma vez, só para assentar o fio que ficou solto.
+
+O arauto fecha o Livro sobre o dedo, faz a mesura curta de quem tem mais três cópias para passar a limpo antes da tarde, e sai. Pela porta entreaberta entra o cheiro do pão das cozinhas e, mais longe, a voz dos guardas no pátio, que já falam da eleição desta noite. A luz da seteira já está quase no chão.
+
+1. "Vamos ao conselho. A mesa grande, a Hilda com as duas contas, o Kurt, o cônego, e você do meu lado."
+2. "Antes, a cozinha. A gente come com o Pax e conta da escola."
+3. "Arauto, chama a Isolde. Antes da tarde quero saber o que ela sabe desse cônego."
+4. "Hilda primeiro, a sós: quero ver as duas contas antes de o Kurt ouvir."
+5. "Arauto, leva uma cópia da lei ao cônego agora. Ele lê antes do conselho, e não na hora."
+6. Outra ação (descreva)
+
+*Bastidores: `turn new` · `turn add` · `apply` ✅ (3 comandos). Sem dado: lei do rei no Livro. `TR0008` (mesa das escolas, para toda escola do reino) e a instituição `inst_mesa_escolas` (lei, dona Adelheid; perde: Milis). Adelheid assina e responde no conselho pela escola e pelo príncipe; o dízimo e a unção ficam com o rei e a Hilda (K0122). Mundo vivo (4 turnos sem iniciativa, limite 3): as três iniciativas vencidas dos rostos novos, fora de cena e sem rastro ao PC: Arnold convida as quatro casas para jantar no dia 22 (`SCH0007`); Edgar manda um cavaleiro a Valdren com a proposta da companhia, metade de Valdren e metade das casas antigas (`SCH0008`, dia 4); Lothar manda contar os barcos do Vau por bandeira. O 📅 volta a ter a eleição das chaves (`SCH0009`, agora no estado) e a revisão do pedágio (`SCH0002` com agenda). **Narração ainda não enviada ao jogador** (o autor pausou o jogador cego em 2026-11-05). Sem atrito novo.*

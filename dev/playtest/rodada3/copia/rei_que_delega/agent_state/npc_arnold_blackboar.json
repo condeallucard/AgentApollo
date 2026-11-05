@@ -9,9 +9,19 @@
     }
   ],
   "plan": null,
-  "intentions": [],
+  "intentions": [
+    "reunir as cinco casas na casa de campo para o conselho de nobres"
+  ],
   "mood": "frio",
-  "next_initiative": null,
-  "last_decision": null,
-  "reflections": []
+  "next_initiative": {
+    "day": 162021
+  },
+  "last_decision": {
+    "turn": "T000018",
+    "decision": "manda convidar as outras quatro casas para jantar na casa de campo no dia 22 da primavera: o conselho de nobres com voto sobre impostos",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162000,
+  "static_decisions": 0
 }

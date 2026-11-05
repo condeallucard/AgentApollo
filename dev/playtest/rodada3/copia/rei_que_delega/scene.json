@@ -5,26 +5,26 @@
     "pc_benedikt",
     "npc_adelheid"
   ],
-  "situation": "corredor do tear, a sós com Adelheid: ela aceitou a mesa da escola e pede que ela entre no Livro antes de o cônego abrir a carta; o conselho é à tarde",
+  "situation": "corredor do tear, a sós com Adelheid: a mesa das escolas está no Livro; ela responde no conselho pela escola e pelo príncipe; o conselho é à tarde, e o paço cheira a pão",
   "recent": [
-    "Lei do custo da guerra no Livro (TR0007); Kurt pede também a conta de esperar Markien; Pax pergunta ao pai por que a guerra tem conta.",
     "O parafuso a mais (o tesouro garante a caixa); as duas contas de Hilda no conselho da tarde; o cônego oferece templo, escola, orfanato e hospital em troca de dízimo, príncipe na fé e unção.",
     "Resposta do rei a Milis no Livro: unção depois da primeira febre curada, príncipe na escola com o povo, dízimo gasto em Thalmark com conta pública; Theodric aceita duas e deixa o dízimo para a carta; Adelheid contrariada.",
     "Audiência encerrada (ferro, moenda e pasto amanhã cedo); a sós com Adelheid: o banco sim, a Igreja e o rei sozinho não; ela quer conhecer o padre e ver a sala.",
-    "Corredor do tear: o rei admite que devia ter olhado antes e propõe a mesa da escola; Adelheid aceita presidir, escrever algarismo e alqueire e ir ao conselho na mesa, e pede a mesa no Livro antes da carta."
+    "Corredor do tear: o rei admite que devia ter olhado antes e propõe a mesa da escola; Adelheid aceita presidir, escrever algarismo e alqueire e ir ao conselho na mesa, e pede a mesa no Livro antes da carta.",
+    "Corredor do tear: a mesa das escolas entra no Livro para toda escola do reino (TR0008), assinada pelo rei e pela rainha; Adelheid responde no conselho pela escola e pelo príncipe; o dízimo e a unção ficam com o rei e a Hilda."
   ],
-  "last_image": "Adelheid passando a lançadeira sem tirar os olhos do fio",
+  "last_image": "a luz da seteira quase no chão do corredor",
   "pending_menu": {
     "options": [
-      "\"Arauto! Traz o Livro aqui no corredor. A mesa da escola entra agora, com as duas letras.\"",
-      "\"No Livro, sim, mas depois de o cônego ler a carta. Antes disso ele pode dizer que eu fechei a porta antes de ouvir Milis.\"",
-      "\"Escreve você, Adelheid. Eu assino embaixo, e o arauto copia para o Livro antes do conselho.\"",
-      "\"Então chama o cônego aqui antes. Você queria conhecer o padre: começa por ele, e ele ouve a mesa da sua boca.\"",
-      "\"Antes do conselho, a gente conta para o Pax. Ele tem que saber da escola por nós, não pelo salão.\""
+      "\"Vamos ao conselho. A mesa grande, a Hilda com as duas contas, o Kurt, o cônego, e você do meu lado.\"",
+      "\"Antes, a cozinha. A gente come com o Pax e conta da escola.\"",
+      "\"Arauto, chama a Isolde. Antes da tarde quero saber o que ela sabe desse cônego.\"",
+      "\"Hilda primeiro, a sós: quero ver as duas contas antes de o Kurt ouvir.\"",
+      "\"Arauto, leva uma cópia da lei ao cônego agora. Ele lê antes do conselho, e não na hora.\""
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000017"
+    "served_turn": "T000018"
   },
   "pending_question": null,
-  "updated_turn": "T000017"
+  "updated_turn": "T000018"
 }

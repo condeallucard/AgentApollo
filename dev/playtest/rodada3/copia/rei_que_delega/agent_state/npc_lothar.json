@@ -9,9 +9,19 @@
     }
   ],
   "plan": null,
-  "intentions": [],
+  "intentions": [
+    "saber quanto o Vau de Kessel rende a Thalmark"
+  ],
   "mood": "frio",
-  "next_initiative": null,
-  "last_decision": null,
-  "reflections": []
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000018",
+    "decision": "manda o capitão da margem leste contar os barcos e as cargas que passam no Vau, por bandeira, até o fim da primavera",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162000,
+  "static_decisions": 0
 }

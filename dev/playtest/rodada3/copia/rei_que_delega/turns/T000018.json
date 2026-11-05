@@ -1,0 +1,349 @@
+{
+  "turn": "T000018",
+  "session": "S0001",
+  "base_revision": 17,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 624
+  },
+  "player_input": "Escolho a **6**. É a 1, mas com a lei escrita para valer em mais lugares.\n\nBenedikt solta um riso curto pelo nariz. Ela acabou de ganhar dele usando a regra que ele mesmo inventou de manhã.\n\n— Caso igual, decisão igual. — Ele abre a porta do corredor só o bastante para a voz passar. — Arauto! Traz o Livro aqui, e tinta.\n\nEnquanto espera, fala com ela, baixo:\n\n— Mas se a lei falar só da escola de Milis, o cônego vai ler como porta fechada para Milis, e vai ter razão. Então ela fala de toda escola. Pode ser da Igreja, de uma guilda ou de um velho que ensina as letras num celeiro: qualquer escola que abrir em Thalmark tem a mesma mesa, e todas ensinam o mesmo mínimo. Assim ninguém pode dizer que a regra foi feita contra Milis. Milis só é a primeira a entrar numa regra que vale para todo mundo.\n\nQuando o arauto chega com o Livro aberto nos braços, Benedikt dita devagar, para a pena acompanhar:\n\n— Dia 1 da Primavera de K450. Toda escola que ensinar crianças de Thalmark, seja de quem for, tem uma mesa: um nome do paço e dois pais escolhidos pelos pais dos alunos, de mão levantada. Enquanto a escola não tiver alunos, os dois são escolhidos pelos pais da vila onde ela fica. Nenhum mestre ensina antes de a mesa conhecê-lo. A mesa entra nas salas quando quiser, sem avisar. Se um mestre ensinar o que não deve, a mesa o manda embora, com o porquê no Livro, e quem mantém a escola manda outro. Toda escola ensina o mínimo do reino: contar e escrever com os algarismos novos, e pesar e medir pelo alqueire, pela vara e pelo peso do reino. Quem escreve o mínimo é a rainha. Na primeira escola de Brennvald, o nome do paço é a rainha Adelheid. O porquê: quem ensina uma criança a ler escolhe o que ela lê primeiro. Quem mantém a escola paga o mestre, mas quem decide quem ensina os filhos do reino é o reino.\n\nEle assina com a letra grande e torta de quem aprendeu a escrever duas vezes, em duas vidas. Depois estende a pena para ela.\n\n— A sua embaixo.\n\nEnquanto ela assina, ele fala da cadeira:\n\n— No conselho, a cadeira do meu lado é sua. E quando o cônego chegar à parte do príncipe e da escola, quem responde é você, não eu. Eu fico quieto e olho para você antes.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_benedikt",
+    "targets": [
+      "npc_adelheid"
+    ],
+    "summary": "o rei dita ao arauto a mesa das escolas para toda escola do reino (um nome do paço e dois pais eleitos; o mínimo do reino escrito pela rainha; na primeira escola de Brennvald, a rainha), assina e dá a pena a Adelheid; no conselho, ela responde pela escola e pelo príncipe"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_adelheid.json (intenções)",
+    "knowledge/npc_adelheid.json (K0122, K0133)",
+    "world/table_rules.json (TR0003, TR0004)",
+    "rules/domain.json#institutions",
+    "rules/social.json#npc_initiative",
+    "agent_state/npc_arnold_blackboar.json, npc_edgar.json, npc_lothar.json (G1)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: lei do rei no Livro, sem oposição em cena. TR0008 e a instituição dela (lei, 1 estação; dono Adelheid, que escreve o mínimo; perde Milis, que deixa de escolher sozinha quem ensina). Adelheid assina e decide pelo que escolheu: responde pela escola e pelo príncipe e devolve ao rei e à Hilda o dízimo e a unção (K0122). Mundo vivo (4 turnos sem iniciativa, limite 3): as três iniciativas vencidas, fora de cena e sem rastro que chegue ao PC agora, cada uma o próximo passo do G1 com o que o NPC sabe. Estado que faltava ao 📅: a eleição das chaves desta noite (Kurt, T000011) vira agendado com agenda; a revisão do pedágio (SCH0002) ganha agenda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_adelheid",
+      "decision": "lê a lei com o dedo e assina embaixo; no conselho responde pela escola e pelo príncipe, e devolve ao rei e à Hilda o dízimo e a unção, que ela não escolheu",
+      "uses_knowledge": [
+        "K0122",
+        "K0133"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "responder ao cônego pela escola e pelo príncipe no conselho",
+          "escrever o mínimo do reino: algarismos, alqueire, vara e peso",
+          "conhecer o padre que vai ensinar Pax antes da primeira aula"
+        ],
+        "mood": "firme"
+      }
+    },
+    {
+      "npc": "npc_arnold_blackboar",
+      "decision": "manda convidar as outras quatro casas para jantar na casa de campo no dia 22 da primavera: o conselho de nobres com voto sobre impostos",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "reunir as cinco casas na casa de campo para o conselho de nobres"
+        ],
+        "next_initiative": {
+          "day": 162021
+        }
+      }
+    },
+    {
+      "npc": "npc_edgar",
+      "decision": "manda um cavaleiro a Valdren: a companhia de Markien cruza o Vau se Valdren pagar metade e as casas antigas a outra metade",
+      "uses_knowledge": [
+        "K0131"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "fechar com Valdren a metade da paga da companhia",
+          "levar a outra metade às casas antigas"
+        ],
+        "next_initiative": {
+          "day": 162014
+        }
+      }
+    },
+    {
+      "npc": "npc_lothar",
+      "decision": "manda o capitão da margem leste contar os barcos e as cargas que passam no Vau, por bandeira, até o fim da primavera",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "saber quanto o Vau de Kessel rende a Thalmark"
+        ],
+        "next_initiative": {
+          "day": 162004
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0008",
+        "scope": "dominio:dom_reino",
+        "turn": "T000018",
+        "text": "Mesa das escolas (Livro das Petições): toda escola que ensinar crianças de Thalmark, seja de quem for, tem uma mesa: um nome do paço e dois pais escolhidos pelos pais dos alunos, de mão levantada (sem alunos, pelos pais da vila onde fica); nenhum mestre ensina antes de a mesa conhecê-lo; a mesa entra nas salas quando quiser, sem avisar, e manda embora o mestre que ensinar o que não deve, com o porquê no Livro, e quem mantém a escola manda outro; toda escola ensina o mínimo do reino (contar e escrever com os algarismos novos, pesar e medir pelo alqueire, pela vara e pelo peso do reino), que a rainha escreve; na primeira escola de Brennvald, o nome do paço é a rainha Adelheid; quem mantém a escola paga o mestre, e quem decide quem ensina os filhos do reino é o reino"
+      },
+      "reason": "lei ditada pelo rei no Livro, assinada pelo rei e pela rainha"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/domains/dom_reino.json",
+      "path": "instituicoes",
+      "value": {
+        "id": "inst_mesa_escolas",
+        "nome": "Mesa das escolas",
+        "tipo": "lei",
+        "dono": "npc_adelheid",
+        "custo_estacao_copper": 0,
+        "ganha": [],
+        "perde": [
+          "fac_igreja_milis"
+        ],
+        "eixos": [
+          "legitimidade",
+          "sentimento popular"
+        ],
+        "regra": "TR0008",
+        "maturacao": 1,
+        "estado": "nova",
+        "regioes": [
+          "loc_brennvald",
+          "loc_vale_thal",
+          "loc_vau_kessel"
+        ]
+      },
+      "reason": "instituição da TR0008 (rules/domain.json#institutions): Adelheid escreve o mínimo e é o nome do paço na primeira escola; Milis perde a escolha sozinha de quem ensina"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0007",
+        "day": 162021,
+        "description": "jantar das cinco casas antigas na casa de campo dos Blackboar (convite de Arnold Blackboar): o conselho de nobres com voto sobre impostos",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_thalmark",
+          "actors": [
+            "npc_arnold_blackboar"
+          ],
+          "importance": 4
+        }
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0008",
+        "day": 162003,
+        "description": "o cavaleiro de Edgar chega a Valdren com a proposta de Markien ao rei Lothar: a companhia cruza o Vau de Kessel se Valdren pagar metade, e as casas antigas a outra metade",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_valdren",
+          "actors": [
+            "npc_lothar"
+          ],
+          "importance": 4
+        }
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0009",
+        "day": 162000,
+        "description": "eleição das chaves da Caixa da Guarda no quartel, de mão levantada, como Kurt combinou com o rei (T000011): os dois nomes vão ao Livro amanhã cedo",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_brennvald",
+          "actors": [
+            "npc_kurt"
+          ],
+          "importance": 4
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0002].agenda",
+      "value": true,
+      "reason": "a revisão do pedágio é promessa pública do rei (T000006): compromisso do PC no 📅"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No corredor do tear, o rei dita ao arauto a mesa das escolas para toda escola do reino, seja de quem for, e o Livro a recebe com a assinatura do rei e, embaixo, a da rainha; Adelheid diz que no conselho responde pela escola e pelo príncipe, e que o dízimo e a unção são do rei e da Hilda",
+      "witnesses": [],
+      "actors": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "location": "loc_paco_brennvald",
+      "importance": 5
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Arnold Blackboar manda convidar as outras quatro casas antigas para jantar na casa de campo dos Blackboar no dia 22 da primavera, para falar de um conselho de nobres com voto sobre impostos",
+      "witnesses": [],
+      "actors": [
+        "npc_arnold_blackboar"
+      ],
+      "location": "loc_thalmark",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Edgar manda um cavaleiro a Valdren com a proposta de Markien ao rei Lothar: a companhia cruza o Vau de Kessel se Valdren pagar metade, e as casas antigas a outra metade",
+      "witnesses": [],
+      "actors": [
+        "npc_edgar"
+      ],
+      "location": "loc_thalmark",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O rei Lothar manda o capitão da margem leste do Vau contar os barcos e as cargas que passam, por bandeira, até o fim da primavera",
+      "witnesses": [],
+      "actors": [
+        "npc_lothar"
+      ],
+      "location": "loc_valdren",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Corredor do tear: a mesa das escolas entra no Livro para toda escola do reino (TR0008), assinada pelo rei e pela rainha; Adelheid responde no conselho pela escola e pelo príncipe; o dízimo e a unção ficam com o rei e a Hilda.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "corredor do tear, a sós com Adelheid: a mesa das escolas está no Livro; ela responde no conselho pela escola e pelo príncipe; o conselho é à tarde, e o paço cheira a pão",
+    "last_image": "a luz da seteira quase no chão do corredor"
+  },
+  "menu": {
+    "options": [
+      "\"Vamos ao conselho. A mesa grande, a Hilda com as duas contas, o Kurt, o cônego, e você do meu lado.\"",
+      "\"Antes, a cozinha. A gente come com o Pax e conta da escola.\"",
+      "\"Arauto, chama a Isolde. Antes da tarde quero saber o que ela sabe desse cônego.\"",
+      "\"Hilda primeiro, a sós: quero ver as duas contas antes de o Kurt ouvir.\"",
+      "\"Arauto, leva uma cópia da lei ao cônego agora. Ele lê antes do conselho, e não na hora.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_adelheid",
+    "npc_kurt",
+    "npc_theodric",
+    "npc_hilda",
+    "npc_pax",
+    "fac_igreja_milis",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, corredor do tear · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · eleição das chaves da Caixa (hoje à noite, quartel) · ferro, moenda e pasto (amanhã cedo, os primeiros do Livro) · revisão do pedágio do Vau (fim da primavera)\n\nO arauto chega com o Livro aberto nos braços e o tinteiro de barro preso ao cinto. Escreve de pé, encostado na parede do corredor, com a pena correndo atrás da voz do rei. Quando o rei diz \"seja de quem for\", ele para, molha a pena e escreve a frase de novo na margem, maior, como fez de manhã com a lei da guerra.\n\nAdelheid lê antes de assinar. Lê com o dedo, linha por linha, e os lábios mexem sem som no \"alqueire, vara e peso do reino\". Então assina embaixo da letra torta do marido, com uma letra pequena, redonda e caprichada, de quem aprendeu tarde e treinou à noite.\n\n— Toda escola. — Ela sopra a tinta. — Até o velho do celeiro. O cônego não vai ter do que reclamar, e vai reclamar assim mesmo.\n\nDevolve a pena ao arauto e fica olhando o rei sentado na cadeira do corredor. Demora.\n\n— A escola e o Pax, eu respondo. — A voz é a de sempre, direta, e ela não sorri. — O dízimo e a unção são seus e da Hilda. Não me põe para responder pelo que eu não escolhi.\n\nEla volta ao tear e passa a lançadeira uma vez, só para assentar o fio que ficou solto.\n\nO arauto fecha o Livro sobre o dedo, faz a mesura curta de quem tem mais três cópias para passar a limpo antes da tarde, e sai. Pela porta entreaberta entra o cheiro do pão das cozinhas e, mais longe, a voz dos guardas no pátio, que já falam da eleição desta noite. A luz da seteira já está quase no chão.\n\n1. \"Vamos ao conselho. A mesa grande, a Hilda com as duas contas, o Kurt, o cônego, e você do meu lado.\"\n2. \"Antes, a cozinha. A gente come com o Pax e conta da escola.\"\n3. \"Arauto, chama a Isolde. Antes da tarde quero saber o que ela sabe desse cônego.\"\n4. \"Hilda primeiro, a sós: quero ver as duas contas antes de o Kurt ouvir.\"\n5. \"Arauto, leva uma cópia da lei ao cônego agora. Ele lê antes do conselho, e não na hora.\"\n6. Outra ação (descreva)",
+  "revision_after": 18,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 644,
+    "label": "K450 Primavera 1, 10:44"
+  },
+  "assigned": {
+    "events": [
+      "E000023",
+      "E000024",
+      "E000025",
+      "E000026"
+    ],
+    "knowledge": [
+      "K0134",
+      "K0135",
+      "K0136",
+      "K0137",
+      "K0138"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T14:25:57+00:00",
+  "seal": "45e1d1688266ad46c9f153784b21c3c2facc4a20fd703de962b97a9118ec3889"
+}

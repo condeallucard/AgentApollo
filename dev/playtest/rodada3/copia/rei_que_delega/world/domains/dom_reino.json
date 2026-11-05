@@ -251,6 +251,29 @@
         "loc_vale_thal",
         "loc_vau_kessel"
       ]
+    },
+    {
+      "id": "inst_mesa_escolas",
+      "nome": "Mesa das escolas",
+      "tipo": "lei",
+      "dono": "npc_adelheid",
+      "custo_estacao_copper": 0,
+      "ganha": [],
+      "perde": [
+        "fac_igreja_milis"
+      ],
+      "eixos": [
+        "legitimidade",
+        "sentimento popular"
+      ],
+      "regra": "TR0008",
+      "maturacao": 1,
+      "estado": "nova",
+      "regioes": [
+        "loc_brennvald",
+        "loc_vale_thal",
+        "loc_vau_kessel"
+      ]
     }
   ]
 }
