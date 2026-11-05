@@ -15,7 +15,8 @@ preferência"; "o oráculo só deveria ser se é da preferência de Dante no cas
   (`rules/social.json#pc_desire`, recado nº 18) decide se a NPC nova chega ao gosto.
 - Nas 7 adultas da dante que rolaram, saíram 2 SIM, ambas com seios extremamente ou muito grandes (Frida, Vera). Nos 5
   NÃO, os seios saíram pequenos em 3 (Ilse, Nina, Mara, esta no NÃO excepcional), médios em 1 (Hilda) e volumosos
-  em 1 (Elsa). Grande sem ser extremo saiu 1 vez em 5.
+  em 1 (Elsa). Grande sem ser extremo saiu 1 vez em 5 (medida conferida pelo Dev). Na klein, de antes da regra e sem
+  dado, 5 de 9 mulheres com seios na ficha são fartas ou grandes.
 - A causa é o texto da faixa, que o `turn add` mostra ao Mestre na hora em que cria a ficha
   (`engine/turns.py`, `rules['bands']`): "NÃO" = "o corpo da gente do lugar". O Mestre lê isso como "longe do gosto",
   e o resultado é a média ou o oposto. Só o NÃO excepcional deveria ser "longe do gosto", e já é.
@@ -32,6 +33,25 @@ preferência"; "o oráculo só deveria ser se é da preferência de Dante no cas
 
 Saldo: +118 B no `social.json`, que o Mestre lê sob demanda; 0 no caminho quente. A linha que o `turn add` imprime cresce
 na mesma medida, só na criação de NPC elegível.
+
+### §B e §C — duas regras que o OOC de 05/11 deu só à dante (crítica do Dev, aceita)
+
+O OOC único de 05/11 à dante trouxe duas "regras para sempre" que não estão no projeto. Regra de condução numa mesa só
+é o que o AGENTS proíbe (agnóstico, regra no projeto), e o Mestre a copia para o DNA (a leva 74 mediu 15 "Correções da
+mesa" repetindo regra). Elas vêm para o projeto, no ponto de uso:
+
+- **§B, o excepcional do oráculo** (item 8 do OOC). O `gm/oracle.md` diz "sim, e mais do que se perguntou", mas o Mestre
+  da dante não escreveu o "mais" no T000120 (D000061, 4 contra 70%). Pedido: a saída do `engine oracle` (e a do dado do
+  `turn add`), só quando a resposta for excepcional, ganha uma linha: "excepcional: escreva na `resolution` o 'mais' (ou o
+  'pior') no escopo da pergunta, sem alargar (gm/oracle.md, item 4)". Nenhum byte a mais no caminho quente; a linha só
+  aparece em 1 de cada 5 respostas, nas pontas.
+- **§C, o OOC que corrige** (item 3 do OOC). No T000119 o Mestre reescreveu o hook do `thread_wandenreich` e apagou uma
+  decisão antiga do autor. Troca no `.agents/skills/rpg-turn/SKILL.md`, passo 1 (saldo −6 B):
+  - atual: "Comando de mesa (`/ficha`, `/skip`…, com ou sem barra) → `docs/player_guide.md`" → novo: "Comando de mesa
+    (`/ficha`, `/skip`…) → `docs/player_guide.md`" (o "sem barra" já está no `player_guide.md`);
+  - atual: "Fala fora do personagem (`/ooc`, `OOC:` ou inequívoca) → responda sem agir." → novo: "OOC (`/ooc`, `OOC:` ou
+    inequívoco) → responda sem agir; correção muda só o que cita."
+- Depois de aplicado: se o DNA ou o caderno da dante tiver copiado os itens 3 e 8, o OOC da leva manda tirar.
 
 ### Recusado
 
