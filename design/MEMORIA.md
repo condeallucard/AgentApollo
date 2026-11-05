@@ -79,6 +79,14 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+000. **Revisão da dante T113–T130 (05/11, o autor pediu crítica dura ao Codex):** o Coro do T000130 estava errado
+   (coro e badaladas são a trilha do leitor, que só o Dante ouve: `combat.json#round_narration.soundtrack`, T000014 da
+   Silverhawk, DNA da Silverhawk l. 36; o Codex usou o `heritage.sound` numa Cura comum e alargou a área). Quatro [DEV] e quatro
+   [Design] no `dev/achados.md`. OOC de reajuste entregue ao autor para um chat de jogo no Claude: descartar o T000130,
+   corrigir a seção "Luz e som" de `gm/research/kirchenlied_healing.md`, refazer a cura com Rolf 80→300 e o coro em prosa, sem
+   link, e atender o `PATRON_STINGY` do Aden. Sem retcon do T127/T128 (recomendação aceita). O autor deve largar o Codex.
+   Ao retomar: conferir o turno da cura (som, `inc hp`, sem link) e escrever os [Design] desta revisão como resposta (sair
+   do `dev/achados.md` depois de conferidos).
 00. **Recado nº 21** (`design/recado-dev.md`): **aplicado na leva 79 (`d71625aa`) e conferido** (faixas NÃO e NÃO, mas com o
    texto do Dev, escolhido pelo autor; §B no `checks.json#oracle.margin_meaning`; §C na rpg-turn, passo 1; simulação: grande,
    pequeno e médio em 3 NÃO). O OOC de 05/11 chegou à dante no T000121 (hook do `thread_wandenreich` refeito, D000061
