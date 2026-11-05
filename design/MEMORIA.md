@@ -79,9 +79,12 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-0. **Recado nº 20** (`design/recado-dev.md`, 05/11, liberado pelo autor e enviado ao DEV, na fila do chat DEV): `THEME_SKIP_LOOP`, o terceiro skip
-   seguido recusado, com o oráculo do cânone como saída. Ao retomar: conferir o "pronto" do DEV (diff, teste, simulação). O [Design] T000113–116
-   da dante fica aberto no `dev/achados.md` até o nº 20 e a decisão do rumo (abaixo).
+0. **Recado nº 20** (`design/recado-dev.md`, 05/11): **aplicado na leva 75 (`ab5c7c1e`) e conferido** (suíte do
+   tema OK; replay da dante: 8 recusas em 15 skips; simulação: recusa → oráculo SIM → frase de fundo). Aceito o
+   acréscimo do Dev: o oráculo NÃO, citado no skip, libera aquele lugar. **Ajuste pedido ao Dev (05/11):** o
+   `theme_clear` nunca expira, então voltar ao lugar libera de novo, e o lar do PC compraria skip para sempre. Ao
+   retomar: conferir o ajuste. Os dois [DEV] do Codex foram aplicados (`49352b33`). O [Design] T113–116 saiu do
+   `dev/achados.md` (`f2a5a771`).
    **Veredito do Designer sobre o [Design] do Codex (05/11):**
    - economia: a autocrítica do Codex erra. O trio ser A não sobe o preço (AGENTS §13.5; o
      `economy.json#escort.hired_by_name` paga pela fama na região, e a dos Quincy em Ars é renome 13). Os
