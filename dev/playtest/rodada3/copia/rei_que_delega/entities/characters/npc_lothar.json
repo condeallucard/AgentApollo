@@ -1,0 +1,86 @@
+{
+  "id": "npc_lothar",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lothar de Valdren",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 388,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "uns sessenta anos, cabelo branco ralo, barba curta; capa remendada de pele de lobo e uma coroa fina de ferro",
+    "personality": "teimoso, desconfiado, pobre e orgulhoso",
+    "voice": "seca, cortada por tosse",
+    "background": "rei de Valdren, o pequeno reino pobre da Zona de Conflito que sobrevive entre Markien e Shirone; o Vau de Kessel era de Valdren antes da guerra",
+    "earth_background": null,
+    "wants": "o Vau de Kessel de volta, por tratado ou pela mão de Markien",
+    "wound": "o Vau perdido na guerra antes da Muralha",
+    "build": "baixo e largo, encurvado, mãos de nós grossos",
+    "unique": "conta moedas de cobre com o polegar quando pensa",
+    "topics": [
+      "o Vau de Kessel, que era de Valdren",
+      "o equilíbrio entre Markien e Shirone"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 12,
+      "CON": 10,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 50,
+      "max": 50,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 20000
+  },
+  "location": "loc_valdren",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_valdren"
+  ]
+}

@@ -908,4 +908,6 @@ Ela solta o fio.
 >
 > — Vem ao conselho hoje à tarde e assina o acordo do lado da minha assinatura. Ninguém precisa te chamar de rainha que assiste: você vai estar lá por causa da escola. Se o cônego não aceitar a mesa, a gente fica sem escola até ele aceitar.
 
+*Bastidores (2026-11-05): turno meta `T000016` (não conta nos 30) põe na cópia o motor de instituição: trono (legitimidade 3 de 9), as 3 fontes com número (`roll 1d4` = 2 para as pedreiras), as 6 instituições do Livro (a Caixa com o fundo migrado) e os rostos Arnold Blackboar, Edgar de Markien e o rei Lothar de Valdren. O dízimo, a escola e a mesa da escola entram quando o T13 as fundar. Registro em `dev/achados_feitos.md`.*
+
 *Bastidores: pausa para a auditoria conjunta (Dev e Designer) e as correções. A resposta acima é a ação do T13: uma mesa da escola (a rainha preside, dois pais eleitos, veto e visita sem aviso, a rainha escreve a parte de contas e medidas do que se ensina), que vai ao acordo com Milis no conselho da tarde. Atrito provável: o mesmo `SEM_SISTEMA` de instituição. Nada em voo: o jogador não espera nada além da narração do T13.*

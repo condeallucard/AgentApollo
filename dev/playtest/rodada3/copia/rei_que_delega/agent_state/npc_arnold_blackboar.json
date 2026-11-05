@@ -1,0 +1,17 @@
+{
+  "npc": "npc_arnold_blackboar",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "um conselho de nobres com voto sobre impostos, ou outro rei",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "frio",
+  "next_initiative": null,
+  "last_decision": null,
+  "reflections": []
+}

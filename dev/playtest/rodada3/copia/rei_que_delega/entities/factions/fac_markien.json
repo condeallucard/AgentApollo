@@ -8,7 +8,9 @@
     "justification": "Estado-mercenário histórico da Zona de Conflito (cânone)"
   },
   "agenda": "a paz de Thalmark secou o mercado de mercenários na região: devolver a guerra armando as casas antigas e Valdren",
-  "members": [],
+  "members": [
+    "npc_edgar"
+  ],
   "clocks": [
     {
       "id": "clk_markien_guerra",

@@ -1,7 +1,7 @@
 """Helpers do GM do piloto j3: cópia fixa (nunca chama sandbox, que apagaria a cópia)."""
 import json, os, sys
 from pathlib import Path
-SP = Path(r"C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\0c398e3b-a865-446f-8cf5-04116e6f9fcc\scratchpad")
+SP = Path(r"C:\Users\Daniel\AppData\Local\Temp\claude\517ff28dc87ccd73\bceb159b-6f36-4eaf-b4a9-81b87da0f15d\scratchpad")
 ROOT = SP / "rpg-playtest-rodada3_rei"
 os.environ["RPG_ROOT"] = str(ROOT)
 sys.path.insert(0, r"C:\Users\Daniel\OneDrive\Documentos\MUSHOKU TENSEI RPG\dev\playtest")

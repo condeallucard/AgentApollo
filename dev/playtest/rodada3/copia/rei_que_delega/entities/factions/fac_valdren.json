@@ -8,6 +8,8 @@
     "justification": "pequeno reino da Zona de Conflito que sobrevive no equilíbrio entre Markien e Shirone"
   },
   "agenda": "o Vau de Kessel era deles antes da guerra: querem a rota de volta, por tratado ou pela mão de Markien",
-  "members": [],
+  "members": [
+    "npc_lothar"
+  ],
   "clocks": []
 }

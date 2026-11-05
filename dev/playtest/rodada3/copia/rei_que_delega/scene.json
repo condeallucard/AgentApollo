@@ -7,11 +7,11 @@
   ],
   "situation": "corredor do tear, a sós com Adelheid: ela quer conhecer o padre antes da sala e ver a sala, e ser olhada antes da próxima decisão sobre Pax; o conselho é à tarde",
   "recent": [
-    "Caixa da Guarda corrigida (1/50 dos homens, tesouro garantidor sem teto, chaves com dois eleitos); sobra da primavera volta a 89 Ouros.",
     "Lei do custo da guerra no Livro (TR0007); Kurt pede também a conta de esperar Markien; Pax pergunta ao pai por que a guerra tem conta.",
     "O parafuso a mais (o tesouro garante a caixa); as duas contas de Hilda no conselho da tarde; o cônego oferece templo, escola, orfanato e hospital em troca de dízimo, príncipe na fé e unção.",
     "Resposta do rei a Milis no Livro: unção depois da primeira febre curada, príncipe na escola com o povo, dízimo gasto em Thalmark com conta pública; Theodric aceita duas e deixa o dízimo para a carta; Adelheid contrariada.",
-    "Audiência encerrada (ferro, moenda e pasto amanhã cedo); a sós com Adelheid: o banco sim, a Igreja e o rei sozinho não; ela quer conhecer o padre e ver a sala."
+    "Audiência encerrada (ferro, moenda e pasto amanhã cedo); a sós com Adelheid: o banco sim, a Igreja e o rei sozinho não; ela quer conhecer o padre e ver a sala.",
+    "turno meta: as levas A e B do motor de instituição entram no estado da cópia (trono, fontes com número, as 6 instituições do Livro, a Caixa migrada de fundos)"
   ],
   "last_image": "Adelheid soltando o fio solto da peça azul",
   "pending_menu": {
@@ -26,5 +26,5 @@
     "served_turn": "T000015"
   },
   "pending_question": null,
-  "updated_turn": "T000015"
+  "updated_turn": "T000016"
 }

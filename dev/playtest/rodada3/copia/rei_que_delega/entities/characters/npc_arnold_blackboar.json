@@ -1,0 +1,87 @@
+{
+  "id": "npc_arnold_blackboar",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Arnold Blackboar",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 396,
+      "season": "outono",
+      "day": 12
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "cinquenta e poucos anos, cabelo grisalho penteado para trás, barba cheia aparada rente; anel com o javali negro no dedo; gibão de lã escura e fina com fio de ouro velho",
+    "personality": "frio, paciente, ofendido",
+    "voice": "baixa e arrastada, de quem nunca precisou erguer a voz",
+    "background": "cabeça da Casa Blackboar, a primeira das cinco casas antigas; não se ajoelhou na coroação e deixou a cadeira vazia na audiência",
+    "earth_background": null,
+    "wants": "um conselho de nobres com voto sobre impostos, ou outro rei",
+    "wound": "a primeira casa do vale abaixo de um rei filho de ferreiro",
+    "build": "alto e pesado, ombros caídos, barriga de quem come bem há trinta anos; mãos lisas, sem calo",
+    "unique": "gira o anel do javali enquanto escuta",
+    "topics": [
+      "o rei filho de ferreiro",
+      "o conselho de nobres com voto sobre impostos",
+      "a precedência das cinco casas"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 10,
+      "CAR": 14
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 50,
+      "max": 50,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 40000
+  },
+  "location": "loc_thalmark",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casas_antigas"
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "turn": "T000016",
+  "session": "S0001",
+  "base_revision": 15,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 614
+  },
+  "player_input": "",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_benedikt",
+    "targets": [],
+    "summary": "turno meta: as levas A e B do motor de instituição entram no estado da cópia (trono, fontes com número, as 6 instituições do Livro, a Caixa migrada de fundos)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "fatia das pedreiras da Muralha na renda",
+      "why": "dom_reino grava a renda (14.400.000 c/estação) e o pedágio do Vau (900 Ouros = 1.800.000, fato do T000005); o resto se divide entre trigo e moinhos do Vale e pedreiras da Muralha sem número: num reino de vale de 160 mil, o campo domina; pedreiras = 1d4 x 10% do resto",
+      "log_id": "D000002",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Ajuste de dados sem efeito na ficção. Trono pela história da sessão zero (vilas aclamaram, coroado em K448). Fontes: o pedágio é fato (900 Ouros, T000005); o resto pelo 1d4 = 2 do roll com --why (pedreiras 20%). As 6 instituições são as regras de mesa já fundadas (TR0001-TR0004, TR0006, TR0007), todas do dia 162000, novas. Dízimo, escola e mesa da escola ainda não existem: dependem da carta do arcebispo no conselho da tarde (F0012, F0013) e entram quando o T13 as fundar.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_arnold_blackboar.json",
+      "value": {
+        "id": "npc_arnold_blackboar",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Arnold Blackboar",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 396,
+            "season": "outono",
+            "day": 12
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "cinquenta e poucos anos, cabelo grisalho penteado para trás, barba cheia aparada rente; anel com o javali negro no dedo; gibão de lã escura e fina com fio de ouro velho",
+          "personality": "frio, paciente, ofendido",
+          "voice": "baixa e arrastada, de quem nunca precisou erguer a voz",
+          "background": "cabeça da Casa Blackboar, a primeira das cinco casas antigas; não se ajoelhou na coroação e deixou a cadeira vazia na audiência",
+          "earth_background": null,
+          "wants": "um conselho de nobres com voto sobre impostos, ou outro rei",
+          "wound": "a primeira casa do vale abaixo de um rei filho de ferreiro",
+          "build": "alto e pesado, ombros caídos, barriga de quem come bem há trinta anos; mãos lisas, sem calo",
+          "unique": "gira o anel do javali enquanto escuta",
+          "topics": [
+            "o rei filho de ferreiro",
+            "o conselho de nobres com voto sobre impostos",
+            "a precedência das cinco casas"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 10,
+            "CAR": 14
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 50,
+            "max": 50,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 40000
+        },
+        "location": "loc_thalmark",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casas_antigas"
+        ]
+      },
+      "reason": "rosto das casas antigas (D4 do Designer; faceless_opposition): a cabeça da Casa Blackboar, que deixou a cadeira vazia"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_arnold_blackboar.json",
+      "value": {
+        "npc": "npc_arnold_blackboar",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "um conselho de nobres com voto sobre impostos, ou outro rei",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "frio",
+        "next_initiative": null,
+        "last_decision": null,
+        "reflections": []
+      },
+      "reason": "o que ele quer, pela agenda das casas antigas no mapa"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_edgar.json",
+      "value": {
+        "id": "npc_edgar",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Edgar",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 410,
+            "season": "verao",
+            "day": 20
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "uns quarenta anos, cabelo cortado rente, cicatriz de lâmina no dorso da mão esquerda; lã de mercador boa demais para estrada e botas de montaria",
+          "personality": "afável, conta tudo em prata",
+          "voice": "macia, de vendedor",
+          "background": "capitão de contrato dos Mercenários de Markien; o homem de Markien que foi duas vezes à casa de campo dos Blackboar",
+          "earth_background": null,
+          "wants": "uma companhia de Markien, paga por Valdren e pelas casas antigas, cruzando o Vau de Kessel",
+          "wound": "a paz de Thalmark deixou metade da companhia dele sem contrato",
+          "build": "magro e duro, braços de quem segurou escudo a vida inteira",
+          "unique": "paga a conta de todo mundo à mesa antes de falar de negócio",
+          "topics": [
+            "a guerra que dava pão a Markien",
+            "a prata das casas antigas",
+            "o duelo da Noite da Muralha"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 13,
+            "VIT": 13,
+            "INT": 12,
+            "CON": 10,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 50,
+            "max": 50,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "espada_edgar",
+              "name": "espada de capitão",
+              "weapon": "espada"
+            }
+          ],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 6000
+        },
+        "location": "loc_thalmark",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_markien"
+        ]
+      },
+      "reason": "rosto de Markien: o homem de Markien visto duas vezes na casa de campo dos Blackboar (K0014 de Isolde)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_edgar.json",
+      "value": {
+        "npc": "npc_edgar",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "uma companhia de Markien, paga por Valdren e pelas casas antigas, cruzando o Vau de Kessel",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "paciente",
+        "next_initiative": null,
+        "last_decision": null,
+        "reflections": []
+      },
+      "reason": "o que ele quer, pelo on_complete do clk_markien_guerra"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lothar.json",
+      "value": {
+        "id": "npc_lothar",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lothar de Valdren",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 388,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "uns sessenta anos, cabelo branco ralo, barba curta; capa remendada de pele de lobo e uma coroa fina de ferro",
+          "personality": "teimoso, desconfiado, pobre e orgulhoso",
+          "voice": "seca, cortada por tosse",
+          "background": "rei de Valdren, o pequeno reino pobre da Zona de Conflito que sobrevive entre Markien e Shirone; o Vau de Kessel era de Valdren antes da guerra",
+          "earth_background": null,
+          "wants": "o Vau de Kessel de volta, por tratado ou pela mão de Markien",
+          "wound": "o Vau perdido na guerra antes da Muralha",
+          "build": "baixo e largo, encurvado, mãos de nós grossos",
+          "unique": "conta moedas de cobre com o polegar quando pensa",
+          "topics": [
+            "o Vau de Kessel, que era de Valdren",
+            "o equilíbrio entre Markien e Shirone"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 12,
+            "CON": 10,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 50,
+            "max": 50,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 20000
+        },
+        "location": "loc_valdren",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_valdren"
+        ]
+      },
+      "reason": "rosto de Valdren: o rei, pela agenda de Valdren no mapa (o Vau de volta)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_lothar.json",
+      "value": {
+        "npc": "npc_lothar",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "o Vau de Kessel de volta, por tratado ou pela mão de Markien",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "frio",
+        "next_initiative": null,
+        "last_decision": null,
+        "reflections": []
+      },
+      "reason": "o que ele quer, pela agenda de Valdren no mapa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casas_antigas].face",
+      "value": "npc_arnold_blackboar",
+      "reason": "rosto (rules/domain.json#political_discipline)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casas_antigas].wound",
+      "value": "as cinco casas antigas, mais velhas que o reino, abaixo de um rei filho de ferreiro",
+      "reason": "ferida, pela agenda gravada (tratam o rei como parvenu)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_markien].face",
+      "value": "npc_edgar",
+      "reason": "rosto (rules/domain.json#political_discipline)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_markien].wound",
+      "value": "a paz de Thalmark secou o mercado de mercenários do vale, e o capitão de Markien morreu no duelo da Noite da Muralha",
+      "reason": "ferida, pela agenda gravada e pela sessão zero"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_valdren].face",
+      "value": "npc_lothar",
+      "reason": "rosto (rules/domain.json#political_discipline)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_valdren].wound",
+      "value": "o Vau de Kessel era de Valdren antes da guerra e ficou com Thalmark",
+      "reason": "ferida, pela agenda da facção"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_igreja_milis].face",
+      "value": "npc_theodric",
+      "reason": "rosto: o cônego fala em nome de Milis no paço desde o T000002"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/factions/fac_casas_antigas.json",
+      "path": "members",
+      "value": "npc_arnold_blackboar",
+      "reason": "membro com ficha"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/factions/fac_markien.json",
+      "path": "members",
+      "value": "npc_edgar",
+      "reason": "membro com ficha"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/factions/fac_valdren.json",
+      "path": "members",
+      "value": "npc_lothar",
+      "reason": "membro com ficha"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/factions/fac_igreja_milis.json",
+      "path": "members",
+      "value": "npc_theodric",
+      "reason": "membro com ficha"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_reino.json",
+      "path": "leader",
+      "value": "pc_benedikt",
+      "reason": "a casa do PC (leva 77): o mundo em camadas não lhe pede rosto, ferida nem relógio"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_reino.json",
+      "path": "trono",
+      "value": {
+        "desde_ano": 448,
+        "direito": "aclamacao",
+        "milis": "neutra",
+        "dinastia": false
+      },
+      "reason": "legitimidade medida (rules/domain.json#legitimacy): as vilas o aclamaram e ele foi coroado em K448 (escolhas.json, sessão zero)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_reino.json",
+      "path": "fontes",
+      "value": [
+        {
+          "nome": "trigo e moinhos do Vale de Thal",
+          "renda_estacao_copper": 10080000,
+          "regiao": "loc_vale_thal"
+        },
+        {
+          "nome": "pedágio do Vau de Kessel",
+          "renda_estacao_copper": 1800000,
+          "regiao": "loc_vau_kessel"
+        },
+        {
+          "nome": "pedreiras da Muralha",
+          "renda_estacao_copper": 2520000,
+          "regiao": "loc_muralha"
+        }
+      ],
+      "reason": "fontes com número (rules/domain.json#sources): pedágio 900 Ouros por estação (fato do T000005); o resto pelo roll 1d4 = 2 (pedreiras 20%, trigo 80%)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_reino.json",
+      "path": "instituicoes",
+      "value": [
+        {
+          "id": "inst_arquivo_inteligencia",
+          "nome": "Arquivo da Inteligência",
+          "tipo": "arquivo",
+          "dono": "npc_isolde",
+          "custo_estacao_copper": 0,
+          "ganha": [],
+          "perde": [],
+          "eixos": [
+            "militar"
+          ],
+          "regra": "TR0001",
+          "maturacao": 2,
+          "estado": "nova",
+          "regioes": []
+        },
+        {
+          "id": "inst_pedagio_vau",
+          "nome": "Pedágio do Vau com o desconto na carga",
+          "tipo": "procedimento",
+          "dono": "npc_hilda",
+          "custo_estacao_copper": 0,
+          "ganha": [
+            "npc_ulrich"
+          ],
+          "perde": [],
+          "eixos": [
+            "economia"
+          ],
+          "regra": "TR0002",
+          "maturacao": 1,
+          "estado": "nova",
+          "regioes": [
+            "loc_vau_kessel"
+          ],
+          "fonte": "pedágio do Vau de Kessel"
+        },
+        {
+          "id": "inst_medida_unica",
+          "nome": "Medida única do reino",
+          "tipo": "lei",
+          "dono": "npc_adelheid",
+          "custo_estacao_copper": 0,
+          "ganha": [],
+          "perde": [],
+          "eixos": [
+            "economia"
+          ],
+          "regra": "TR0003",
+          "maturacao": 1,
+          "estado": "nova",
+          "regioes": [
+            "loc_brennvald",
+            "loc_vale_thal",
+            "loc_vau_kessel"
+          ]
+        },
+        {
+          "id": "inst_livro_peticoes",
+          "nome": "Livro das Petições",
+          "tipo": "arquivo",
+          "dono": "npc_hilda",
+          "custo_estacao_copper": 0,
+          "ganha": [],
+          "perde": [
+            "fac_casas_antigas"
+          ],
+          "eixos": [
+            "legitimidade",
+            "sentimento popular"
+          ],
+          "regra": "TR0004",
+          "maturacao": 2,
+          "estado": "nova",
+          "regioes": [
+            "loc_brennvald",
+            "loc_vale_thal",
+            "loc_vau_kessel"
+          ]
+        },
+        {
+          "id": "inst_caixa_guarda",
+          "nome": "Caixa da Guarda",
+          "tipo": "oficio",
+          "dono": "npc_hilda",
+          "custo_estacao_copper": 0,
+          "ganha": [
+            "npc_marthe"
+          ],
+          "perde": [],
+          "eixos": [
+            "militar"
+          ],
+          "regra": "TR0006",
+          "maturacao": 2,
+          "estado": "nova",
+          "regioes": [
+            "loc_brennvald",
+            "loc_vale_thal",
+            "loc_vau_kessel"
+          ],
+          "fundo": {
+            "saldo_copper": 0,
+            "entrada_estacao_copper": 64800,
+            "saidas": [],
+            "garantidor": "tesouro",
+            "chaves": "dois guardas eleitos pelos homens; Hilda conta o livro da caixa uma vez por estação, na frente dos dois",
+            "nota_da_fazenda": "sem teto: num ano de guerra com 100 mortos, 45 Ouros por estação contra 32 de entrada",
+            "pensionistas": [
+              {
+                "npc": "npc_marthe",
+                "copper_mes": 300,
+                "desde": "Primavera de K451 (SCH0005 põe a saída de 900 por estação)",
+                "ate": "o filho mais novo fazer 14",
+                "a_parte": "no primeiro ano o soldo inteiro (600/mês) vem do tesouro, à parte da caixa, já na despesa: promessa do rei"
+              }
+            ]
+          }
+        },
+        {
+          "id": "inst_lei_custo_guerra",
+          "nome": "Lei do custo da guerra",
+          "tipo": "lei",
+          "dono": "npc_hilda",
+          "custo_estacao_copper": 0,
+          "ganha": [],
+          "perde": [
+            "npc_kurt"
+          ],
+          "eixos": [
+            "militar",
+            "economia"
+          ],
+          "regra": "TR0007",
+          "maturacao": 1,
+          "estado": "nova",
+          "regioes": [
+            "loc_brennvald",
+            "loc_vale_thal",
+            "loc_vau_kessel"
+          ]
+        }
+      ],
+      "reason": "instituições (rules/domain.json#institutions) das regras de mesa já fundadas: TR0001-TR0004, TR0006 (a Caixa corrigida; a TR0005 fica como história), TR0007"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "world/domains/dom_reino.json",
+      "path": "fundos[id=caixa_da_guarda]",
+      "reason": "a Caixa da Guarda migra para instituicoes[inst_caixa_guarda].fundo (o campo fundos ninguém lê)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0006",
+        "day": 162360,
+        "description": "a Caixa da Guarda passa a pagar a Marthe a metade do soldo (300 por mês): na virada para a Primavera de K451, pôr a saída {para: npc_marthe, copper_estacao: 900} no fundo da inst_caixa_guarda e tirar o soldo inteiro do primeiro ano da despesa do tesouro (TR0006)",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_paco_brennvald",
+          "importance": 3
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_arnold_blackboar",
+      "item": {
+        "belief": "a Casa Blackboar aceita prata de Markien; Edgar, capitão de contrato de Markien, veio duas vezes à casa de campo",
+        "about": [
+          "fac_markien",
+          "npc_edgar"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_edgar",
+      "item": {
+        "belief": "a Casa Blackboar aceita prata de Markien",
+        "about": [
+          "fac_markien",
+          "npc_arnold_blackboar"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 16,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 614,
+    "label": "K450 Primavera 1, 10:14"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0130",
+      "K0131"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T14:09:44+00:00",
+  "seal": "5e869b71125734593fd79e9f87b3584ba4fb9100cd78e372c4b566df77cfcc5b"
+}

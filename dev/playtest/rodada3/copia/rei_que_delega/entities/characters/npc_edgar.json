@@ -1,0 +1,93 @@
+{
+  "id": "npc_edgar",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Edgar",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 410,
+      "season": "verao",
+      "day": 20
+    },
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "uns quarenta anos, cabelo cortado rente, cicatriz de lâmina no dorso da mão esquerda; lã de mercador boa demais para estrada e botas de montaria",
+    "personality": "afável, conta tudo em prata",
+    "voice": "macia, de vendedor",
+    "background": "capitão de contrato dos Mercenários de Markien; o homem de Markien que foi duas vezes à casa de campo dos Blackboar",
+    "earth_background": null,
+    "wants": "uma companhia de Markien, paga por Valdren e pelas casas antigas, cruzando o Vau de Kessel",
+    "wound": "a paz de Thalmark deixou metade da companhia dele sem contrato",
+    "build": "magro e duro, braços de quem segurou escudo a vida inteira",
+    "unique": "paga a conta de todo mundo à mesa antes de falar de negócio",
+    "topics": [
+      "a guerra que dava pão a Markien",
+      "a prata das casas antigas",
+      "o duelo da Noite da Muralha"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 13,
+      "VIT": 13,
+      "INT": 12,
+      "CON": 10,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 50,
+      "max": 50,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "espada_edgar",
+        "name": "espada de capitão",
+        "weapon": "espada"
+      }
+    ],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 6000
+  },
+  "location": "loc_thalmark",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_markien"
+  ]
+}

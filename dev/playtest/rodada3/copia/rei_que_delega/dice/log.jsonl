@@ -1,1 +1,5 @@
 {"id": "D000001", "mode": "normal", "dice": [1, 4], "kept": 5, "modifier": 0, "total": 5, "source": "engine", "purpose": "guardas mortos em serviço desde a coroação (K448–K450), base para a Caixa da Guarda", "expr": "2d4", "turn": "T000009", "at": "2026-10-11T02:43:06+00:00"}
+{"id": "D000002", "mode": "normal", "dice": [2], "kept": 2, "modifier": 0, "total": 2, "source": "engine", "purpose": "fatia das pedreiras da Muralha na renda", "expr": "1d4", "turn": "T000016", "at": "2026-11-05T14:02:12+00:00"}
+{"id": "D000003", "kind": "race", "npc": "npc_arnold_blackboar", "expr": "1d1000", "where": "loc_continente_central", "filters": [], "total": 218, "answer": "race_humano", "at": "2026-11-05T14:09:27+00:00"}
+{"id": "D000004", "kind": "race", "npc": "npc_edgar", "expr": "1d1000", "where": "loc_continente_central", "filters": [], "total": 14, "answer": "race_humano", "at": "2026-11-05T14:09:27+00:00"}
+{"id": "D000005", "kind": "race", "npc": "npc_lothar", "expr": "1d1000", "where": "loc_continente_central", "filters": [], "total": 504, "answer": "race_humano", "at": "2026-11-05T14:09:27+00:00"}

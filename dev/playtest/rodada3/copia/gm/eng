@@ -1,3 +1,3 @@
 #!/bin/sh
-ROOT="/c/Users/Daniel/AppData/Local/Temp/claude/C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG/d4800d1f-2b0d-456c-8335-c50ee214b4d5/scratchpad/rpg-playtest-rodada3_rei"
+ROOT="/c/Users/Daniel/AppData/Local/Temp/claude/517ff28dc87ccd73/bceb159b-6f36-4eaf-b4a9-81b87da0f15d/scratchpad/rpg-playtest-rodada3_rei"
 cd "$ROOT" && RPG_ROOT="$ROOT" PYTHONIOENCODING=utf-8 python3 -m engine "$@"

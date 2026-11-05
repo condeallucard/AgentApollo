@@ -17,6 +17,6 @@
 > **Piloto j3, parcial (T01–T12 de 30).** Atritos de gravidade 2 do jogador cego, agrupados. Fonte e
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
-> As levas A e B do plano (`dev/plano_motor_instituicao.md`) estão em `dev/achados_feitos.md`.
+> O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
 
-- [DEV] 2026-11-04 · j3 (`dev/playtest/rodada3/copia/rei_que_delega`) · **falta o passo 3 do `dev/plano_motor_instituicao.md` §4**: o turno meta na cópia que põe no estado o que as levas A e B criaram. As 9 instituições com dono, ganha/perde, regiões e fonte; a Caixa da Guarda migrada de `fundos` para `instituicoes[].fundo`; o trono de Thalmark; as fontes de renda com número; os rostos de Markien, Valdren e das casas antigas (o passo 2 da retomada do T13). Depois, o T13 do j3 (`dev/session-handoff.md` §3). O plano sai da árvore quando este item fechar.
+(nenhum)

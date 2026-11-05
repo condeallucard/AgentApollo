@@ -1,0 +1,17 @@
+{
+  "npc": "npc_lothar",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "o Vau de Kessel de volta, por tratado ou pela mão de Markien",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "frio",
+  "next_initiative": null,
+  "last_decision": null,
+  "reflections": []
+}

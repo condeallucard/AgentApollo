@@ -1,0 +1,25 @@
+{
+  "holder": "npc_edgar",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "a Casa Blackboar aceita prata de Markien",
+      "about": [
+        "fac_markien",
+        "npc_arnold_blackboar"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0131",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    }
+  ]
+}

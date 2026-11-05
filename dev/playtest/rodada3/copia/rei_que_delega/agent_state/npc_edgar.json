@@ -1,0 +1,17 @@
+{
+  "npc": "npc_edgar",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "uma companhia de Markien, paga por Valdren e pelas casas antigas, cruzando o Vau de Kessel",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "paciente",
+  "next_initiative": null,
+  "last_decision": null,
+  "reflections": []
+}

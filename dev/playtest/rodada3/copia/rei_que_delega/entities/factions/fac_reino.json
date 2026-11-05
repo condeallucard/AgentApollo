@@ -15,5 +15,6 @@
     "npc_kurt",
     "npc_adelheid"
   ],
-  "clocks": []
+  "clocks": [],
+  "leader": "pc_benedikt"
 }

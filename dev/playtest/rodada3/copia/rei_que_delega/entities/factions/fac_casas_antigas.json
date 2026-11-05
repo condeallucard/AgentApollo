@@ -8,7 +8,9 @@
     "of": "fac_reino"
   },
   "agenda": "um conselho de nobres com voto sobre impostos, ou outro rei",
-  "members": [],
+  "members": [
+    "npc_arnold_blackboar"
+  ],
   "clocks": [],
   "heraldry": {
     "animal": "javali",

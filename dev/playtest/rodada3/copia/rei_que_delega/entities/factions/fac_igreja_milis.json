@@ -8,6 +8,8 @@
     "justification": "a maior fé organizada do mundo (cânone)"
   },
   "agenda": "uma coroa sem unção é coroa pela metade: oferecer a bênção em troca de templos, dízimo e o príncipe educado na fé",
-  "members": [],
+  "members": [
+    "npc_theodric"
+  ],
   "clocks": []
 }

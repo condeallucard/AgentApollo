@@ -53,6 +53,17 @@
         "location": "loc_paco_brennvald",
         "importance": 4
       }
+    },
+    {
+      "id": "SCH0006",
+      "day": 162360,
+      "description": "a Caixa da Guarda passa a pagar a Marthe a metade do soldo (300 por mês): na virada para a Primavera de K451, pôr a saída {para: npc_marthe, copper_estacao: 900} no fundo da inst_caixa_guarda e tirar o soldo inteiro do primeiro ano da despesa do tesouro (TR0006)",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_paco_brennvald",
+        "importance": 3
+      }
     }
   ],
   "turns_since_offstage_event": 5,
