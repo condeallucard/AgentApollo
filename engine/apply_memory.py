@@ -334,6 +334,17 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
         if r.get("retract"):
             _retract_rumor(c, rep, f"rumors[{i}]", data, r, turn)
             continue
+        if r.get("rumor") and r.get("reach") == "refazer":  # o lugar de origem mudou de pai num retcon (recado nº 22: o campo
+            rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)  # entrou em Ars)
+            if rec is None or not str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+                rep.error("REF", f"rumors[{i}]: refazer o alcance de {r['rumor']} exige rumor ativo e turno meta.retcon")
+                continue
+            rec["reach"] = rumor_reach(c, rec["origin"], int(rec.get("started_day", end_abs)))  # o dado de lugar do lote vale
+            k, lines = deliver_rumor(rec, end_abs)
+            knowledge += k
+            report += lines
+            if "as" not in r:
+                continue
         if r.get("rumor"):  # rumor já gravado que conhece o PC por outro nome (rules/social.json#fame.names)
             rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)
             if rec is None or r.get("as") not in pc_names(c) or rec.get("as") not in (None, r.get("as")):

@@ -46,6 +46,10 @@ class FameTest(SandboxCase):
         self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
         self.play(intent={"type": "time.skip"}, time={"advance_minutes": 40 * 24 * 60})  # regional em meses: 30 dias
         self.play(state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
+        # o lugar de origem muda de pai num retcon: o alcance se refaz pelo engine (recado nº 22, o campo que entrou em Ars)
+        rid = self.reopen().load("world/rumors.json")["rumors"][0]["id"]
+        self.assert_refused("REF", rumors=[{"rumor": rid, "reach": "refazer"}])  # só no meta.retcon
+        self.play(intent={"type": "meta.retcon"}, resolution="errata", rumors=[{"rumor": rid, "reach": "refazer"}])
         # o rumor que já pagou não paga de novo (ensaio do recado nº 22: R0001 e R0002, de dias antes, liberavam o +2 do duelo)
         self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "regions.loc_fittoa.renome", 12)])
 
