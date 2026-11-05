@@ -79,9 +79,11 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-00. **Recado nº 21** (`design/recado-dev.md`, 05/11, liberado pelo autor e enviado ao DEV, com §B, §C e §D, o retcon da Hilda; na aplicação, o autor escolheu o texto do Dev para o NÃO, e o §B entrou pelo `checks.json#oracle.margin_meaning`): o NÃO do dado do corpo não é o contrário do gosto
-   (pedido do autor; 4 de 5 NÃO na dante saíram pequenos ou médios, porque a faixa diz "o corpo da gente do lugar"). Troca
-   de 2 faixas no `social.json#pc_desire.bands`. Ao retomar: conferir o "pronto".
+00. **Recado nº 21** (`design/recado-dev.md`): **aplicado na leva 79 (`d71625aa`) e conferido** (faixas NÃO e NÃO, mas com o
+   texto do Dev, escolhido pelo autor; §B no `checks.json#oracle.margin_meaning`; §C na rpg-turn, passo 1; simulação: grande,
+   pequeno e médio em 3 NÃO). O OOC de 05/11 chegou à dante no T000121 (hook do `thread_wandenreich` refeito, D000061
+   completado), sem cópia para o DNA. Falta: o OOC da leva 79 (o retcon do `profile.build` da Hilda, `meta.retcon`), entregue
+   ao autor em 05/11. Ao retomar: conferir no turno seguinte que a Hilda tem seios grandes na ficha e o menu segue igual.
 0. **Recado nº 20** (`design/recado-dev.md`, 05/11): **aplicado na leva 75 (`ab5c7c1e`) e conferido** (suíte do
    tema OK; replay da dante: 8 recusas em 15 skips; simulação: recusa → oráculo SIM → frase de fundo). Aceito o
    acréscimo do Dev: o oráculo NÃO, citado no skip, libera aquele lugar. **Ajuste do `theme_clear` (expira ao

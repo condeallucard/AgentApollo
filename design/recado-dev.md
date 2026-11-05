@@ -3,7 +3,7 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–20) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 21 — o NÃO do corpo não é o contrário do gosto (liberado pelo autor e enviado ao DEV, 2026-11-05)
+## Nº 21 — o NÃO do corpo não é o contrário do gosto (aplicado na leva 79, `d71625aa`, e conferido, 2026-11-05)
 
 **Origem:** o autor, olhando a dante: "nenhuma mulher ficou com peitos grandes, apenas se acertar o oráculo da
 preferência"; "o oráculo só deveria ser se é da preferência de Dante no caso de ser exageradamente grandes", senão

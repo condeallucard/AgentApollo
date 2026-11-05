@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 21 (design/recado-dev.md) enviado ao DEV em 05/11: conferir o 'pronto' (faixas do pc_desire, linha do excepcional, troca no rpg-turn, retcon da Hilda no OOC). Depois auditar o j3 T13–T14. Candidato a nº 22: a porta declarada. Ler design/MEMORIA.md.
-- **Escrito em:** 2026-11-05 14:31 UTC
+- **Próximo passo:** Recado nº 21 aplicado (leva 79) e conferido; o OOC da leva 79 (retcon da Hilda) foi entregue ao autor: conferir na dante quando colar. Depois auditar o j3 T13–T14. Candidato a nº 22: a porta declarada. Ler design/MEMORIA.md.
+- **Escrito em:** 2026-11-05 14:50 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
