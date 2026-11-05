@@ -124,6 +124,8 @@
     "exceptional_note": "SIM excepcional: d100 ≤ chance/5; NÃO excepcional: d100 > 100 − (100 − chance)/5",
     "margin_band": 5,
     "margin_meaning": {
+      "SIM (excepcional)": "sim, e mais do que se perguntou: escreva na resolution qual é o mais, no escopo da pergunta, sem alargar (gm/oracle.md, item 4)",
+      "NÃO (excepcional)": "não, e pior do que se temia: escreva na resolution qual é o pior, no escopo da pergunta, sem alargar (gm/oracle.md, item 4)",
       "SIM, mas": "sim, com um custo, um limite ou uma complicação que já cabe no estado",
       "NÃO, mas": "não, mas aparece algo menor ou outro caminho que já cabe no estado"
     },

@@ -32,7 +32,7 @@
     "chance_note": "regra de mundo do autor, camada projeto: humana rola com 30%, toda outra raça adulta com 50% (elfa, anã, bestial, demônio, mestiça e as demais); o cânone não fala de proporção por raça. Raça de aparência infantil não rola (romance_eligible)",
     "bands": {"SIM (excepcional)": "extraordinário: o gosto no extremo, mesmo para a raça dela, o corpo que a rua inteira nota vestida; na humana, a rara entre as humanas",
               "SIM": "tem o gosto", "SIM, mas": "tem, mas algo o encobre na hora (armadura, roupa de trabalho, capa, escuro)",
-              "NÃO, mas": "perto, sem chegar", "NÃO": "o corpo da gente do lugar", "NÃO (excepcional)": "longe do gosto"},
+              "NÃO, mas": "o traço perto do grau do gosto, sem chegar", "NÃO": "sem o gosto no grau dele: o corpo que ela tiver, pela raça e pela vida dela, e o traço pode estar nele em grau comum; o NÃO não é o contrário do gosto", "NÃO (excepcional)": "longe do gosto"},
     "line": "a ficha tem o gosto do jogador (profile.desire.taste), no grau da faixa: o build e a prosa o descrevem; é gente da cidade, nunca prêmio nem preço. O dado decide o corpo, nunca o desejo: o que ela sente e quer é dela (rpg-npc-act)"
   },
   "fame": {

@@ -144,6 +144,14 @@ class MysteryTest(SandboxCase):
         res = oracle.run_oracle(self.reopen(), "provavel", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(30))
         self.assertNotIn("fishing", res["oracle"])
 
+    def test_exceptional_answer_says_what_to_write(self):
+        """Recado nº 21 do Designer, §B: no T000120 da dante (D000061, 4 contra 70%) o Mestre não escreveu o 'mais' do SIM
+        excepcional. A resposta excepcional diz, no ponto de uso, o que gravar na resolution; a comum não ganha a linha."""
+        res = oracle.run_oracle(self.reopen(), "provavel", "Chove na vila amanhã de manhã?", why=WHY, rng=scripted(4))
+        self.assertIn("escreva na resolution qual é o mais", res["line"])
+        res = oracle.run_oracle(self.reopen(), "provavel", "Venta na vila amanhã de manhã?", why=WHY, rng=scripted(30))
+        self.assertNotIn("escreva na resolution", res["line"])
+
     def test_dead_scenes_until_the_board_moves(self):
         """P4+P6 (checks.json#mystery.dead_scenes = 2): cena do fio (oráculo --thread ou intent.thread) sem mudança no quadro
         é cena morta; duas seguidas avisam THREAD_STALE (a próxima entrega a revelação por outro caminho). Cena fora do

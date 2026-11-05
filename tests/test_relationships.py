@@ -138,21 +138,24 @@ class DesireTest(SandboxCase):
 
         self.want()
         cases = [("npc_a", "race_humano", 6, "SIM (excepcional)"), ("npc_b", "race_humano", 33, "NÃO, mas"),
-                 ("npc_c", "race_elfo", 45, "SIM"), ("npc_d", "race_elfo", 46, "SIM, mas")]
-        old = dice_mod.default_rng
+                 ("npc_c", "race_elfo", 45, "SIM"), ("npc_d", "race_elfo", 46, "SIM, mas"), ("npc_f", "race_humano", 60, "NÃO")]
+        old, lines = dice_mod.default_rng, {}
         try:
             for cid, race, value, answer in cases:
                 dice_mod.default_rng = lambda sides, v=value: v
                 turns_mod.new_turn(self.c, "", "")
                 sheet = character(cid, race=race, birth=(425, "verao", 3))
                 res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])
-                self.assertIn(answer, "\n".join(res["desire"]))
+                lines[cid] = "\n".join(res["desire"])
+                self.assertIn(answer, lines[cid])
                 self.assertTrue(self.apply_pending())
                 self.assertEqual(self.char(cid)["profile"]["desire_match"], answer)
         finally:
             dice_mod.default_rng = old
+        # recado nº 21 do Designer: na dante, 3 de 5 NÃO saíram com o contrário do gosto; o NÃO só tira o grau do gosto
+        self.assertIn("não é o contrário do gosto", lines["npc_f"])
         log = [r for r in dice_mod.read_log(self.c.root).values() if r.get("kind") == "desire"]
-        self.assertEqual([r["npc"] for r in log], ["npc_a", "npc_b", "npc_c", "npc_d"])
+        self.assertEqual([r["npc"] for r in log], ["npc_a", "npc_b", "npc_c", "npc_d", "npc_f"])
         # o Mestre não troca o dado, e quem não rola não ganha o campo
         bad = character("npc_e", birth=(425, "verao", 3))
         bad["profile"]["desire_match"] = "SIM (excepcional)"
