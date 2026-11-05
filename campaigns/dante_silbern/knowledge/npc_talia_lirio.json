@@ -42,6 +42,48 @@
         "day": 162015,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Dante responde a Irma que, se a aposta for boa, aceita; compra de Celine a garrafa do melhor vinho da casa (40 cobres) e senta à mesa baixa diante do estrado para ouvir Talia.",
+      "about": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000269",
+      "confidence": "high",
+      "id": "K0981",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Talia termina a canção e emenda uma curta e ligeira, cantando o último verso para a mesa de Dante; desce do estrado direto a ele, sem passar pelo nobre que a esperava. Irma chega com o copo de dados e propõe: três dados, uma jogada cada, maior soma; se ela ganhar, Dante paga a hora dela (400) e ela decide depois se sobe; se ele ganhar, ela sobe com ele e a hora é por conta dela. Talia provoca Irma e pergunta o nome de Dante.",
+      "about": [
+        "pc_dante",
+        "npc_talia_lirio",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000270",
+      "confidence": "high",
+      "id": "K0991",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000141"
+      }
     }
   ]
 }

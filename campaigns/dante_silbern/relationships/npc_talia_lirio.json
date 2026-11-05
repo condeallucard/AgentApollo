@@ -6,6 +6,12 @@
       "bond": 2,
       "attitude": "friendly",
       "wants": "ser a mais pedida e bem paga da casa dela"
+    },
+    {
+      "to": "npc_irma_lirio",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "rivalidade de casa: ser a mais pedida da noite, à frente da raposa"
     }
   ]
 }

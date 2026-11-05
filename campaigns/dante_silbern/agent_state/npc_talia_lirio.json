@@ -3,14 +3,14 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Terminar a canção sem se trair",
-    "Saber quem é o homem de branco"
+    "Saber o nome do homem de branco",
+    "Ser a escolhida dele antes da raposa"
   ],
-  "mood": "abalada e curiosa com o homem de branco",
+  "mood": "curiosa e decidida a ser a escolhida",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Sente pelo terceiro olho a presença enorme de Dante ao entrar, erra uma nota, retoma o verso e volta a olhá-lo duas vezes até o fim da estrofe.",
+    "turn": "T000141",
+    "decision": "Termina a canção, emenda uma curta cantando o último verso para Dante e desce direto à mesa dele, passando pelo nobre que a esperava; provoca Irma e pergunta o nome dele.",
     "uses_knowledge": [
       "K0979"
     ]
@@ -19,5 +19,5 @@
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000140"
+  "last_appearance_turn": "T000141"
 }

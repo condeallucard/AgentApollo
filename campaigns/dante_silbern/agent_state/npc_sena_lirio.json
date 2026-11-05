@@ -6,16 +6,16 @@
     "Atender o velho nobre",
     "Observar o cliente de branco"
   ],
-  "mood": "serena no atendimento",
+  "mood": "serena, observando de longe",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Serve chá ao velho nobre que escolheu atender; olha Dante uma vez, demorada, e volta ao bule.",
+    "turn": "T000141",
+    "decision": "Segue servindo o velho nobre; quando Talia passa pelo nobre que a esperava, Sena ergue os olhos para a mesa de Dante e volta ao bule.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000140"
+  "last_appearance_turn": "T000141"
 }

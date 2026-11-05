@@ -1,0 +1,250 @@
+{
+  "turn": "T000141",
+  "session": "S0003",
+  "base_revision": 138,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1110
+  },
+  "player_input": "Responder à raposa que, se a aposta for boa, aceita. Sentar diante do estrado e ouvir a cantora; esperar ver quem se aproxima; comprar uma bebida para sentar.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Irma que aceita se a aposta for boa, compra uma garrafa de vinho, senta diante do estrado para ouvir Talia e espera quem se aproxima."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_celine_lirio",
+      "decision": "Leva Dante à mesa baixa diante do estrado, serve a primeira taça e vende a garrafa do melhor vinho; recua para deixar as moças escolherem, sem perguntar o nome dele ainda.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "Cada moça escolhe; a dona não empurra cliente, observa quem ele atrai.",
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita: o cliente de branco compra do melhor",
+        "intentions": [
+          "Saber o nome do cliente de branco",
+          "Ver qual das moças ele escolhe"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_irma_lirio",
+      "decision": "Ouve que ele aceita se a aposta for boa e vai à mesa dele com o copo: três dados, maior soma; se ela ganhar, ele paga a hora dela e ela decide se sobe; se ele ganhar, ela sobe com ele de graça.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Competitiva e escolhe os próprios clientes: apostar a própria hora contra ele é escolher, não ceder.",
+      "checked": true,
+      "agent_state": {
+        "mood": "afiada, querendo ganhar do homem de branco",
+        "intentions": [
+          "Ganhar a aposta com o homem de branco",
+          "Não deixar Talia levar o cliente"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Termina a canção, emenda uma curta cantando o último verso para Dante e desce direto à mesa dele, passando pelo nobre que a esperava; provoca Irma e pergunta o nome dele.",
+      "uses_knowledge": [
+        "K0979"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "keeps": "Vaidosa, quer ser a mais pedida; o que o terceiro olho sentiu ela não diz em voz alta.",
+      "checked": true,
+      "agent_state": {
+        "mood": "curiosa e decidida a ser a escolhida",
+        "intentions": [
+          "Saber o nome do homem de branco",
+          "Ser a escolhida dele antes da raposa"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_sena_lirio",
+      "decision": "Segue servindo o velho nobre; quando Talia passa pelo nobre que a esperava, Sena ergue os olhos para a mesa de Dante e volta ao bule.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "keeps": "Quieta e paciente; atende quem escolheu e só observa.",
+      "checked": true,
+      "agent_state": {
+        "mood": "serena, observando de longe",
+        "intentions": [
+          "Atender o velho nobre",
+          "Observar o cliente de branco"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "garrafa_vinho_bom_casa_luxo",
+        "region": "loc_ars",
+        "price_copper": 40,
+        "turn": "T000141",
+        "basis": "garrafa do melhor vinho do salão do Lírio de Prata; ancorada pela régua (alguns dias de diária simples, preço de casa de luxo)"
+      },
+      "reason": "preço praticado ancorado pela régua (SM §24)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -40,
+      "reason": "Dante compra a garrafa do melhor vinho do Lírio para sentar diante do estrado"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_irma_lirio.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_talia_lirio",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "rivalidade de casa: ganhar dela a escolha dos clientes da noite, de brincadeira e a sério"
+      },
+      "reason": "rivalidade de casa entre Irma e Talia, mostrada no turno"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_talia_lirio.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_irma_lirio",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "rivalidade de casa: ser a mais pedida da noite, à frente da raposa"
+      },
+      "reason": "rivalidade de casa entre Talia e Irma, mostrada no turno"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde a Irma que, se a aposta for boa, aceita; compra de Celine a garrafa do melhor vinho da casa (40 cobres) e senta à mesa baixa diante do estrado para ouvir Talia.",
+      "witnesses": [
+        "npc_talia_lirio",
+        "npc_sena_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Talia termina a canção e emenda uma curta e ligeira, cantando o último verso para a mesa de Dante; desce do estrado direto a ele, sem passar pelo nobre que a esperava. Irma chega com o copo de dados e propõe: três dados, uma jogada cada, maior soma; se ela ganhar, Dante paga a hora dela (400) e ela decide depois se sobe; se ele ganhar, ela sobe com ele e a hora é por conta dela. Talia provoca Irma e pergunta o nome de Dante.",
+      "witnesses": [
+        "npc_celine_lirio",
+        "npc_sena_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio",
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Começo da noite do dia 16, Lírio de Prata. Dante à mesa baixa diante do estrado com a garrafa do melhor vinho. Irma propôs a aposta: três dados, maior soma; se ela ganhar, ele paga a hora (400) e ela decide se sobe; se ele ganhar, ela sobe com ele por conta dela. Talia desceu do estrado direto à mesa dele, provocou Irma e perguntou o nome dele. Celine observa de longe; Sena serve o velho nobre; Aden na primeira coluna.",
+    "last_image": "Irma com o copo de dados sobre a mesa de Dante; Talia de pé ao lado, esperando o nome dele."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a aposta da raposa como ela propôs.",
+      "Dobrar a aposta: oitocentos cobres contra a noite inteira dela.",
+      "Dizer o nome a Talia e convidá-la a dividir a garrafa enquanto a raposa joga.",
+      "Perguntar a Talia, baixo, por que a voz dela quebrou quando ele entrou.",
+      "Recusar os dados por ora e ficar ouvindo as duas brigarem por ele."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Salão do Lírio de Prata, em Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\nDante olha para a mesa dos dados por cima do ombro de Celine.\n\n— Se a aposta for boa — diz, sem levantar a voz —, eu aceito.\n\nA raposa para o copo no meio do chacoalhar. As orelhas cor de cobre se erguem retas, e o sorriso dela abre de canto a canto.\n\nCeline não perde o compasso. Leva Dante pelo meio do salão até uma mesa baixa bem diante do estrado, cercada de almofadas de veludo azul, e com dois dedos chama um criado de libré. A primeira taça chega cheia de um vinho escuro, quase negro na luz das lanternas.\n\n— Por conta da casa, senhor.\n\n— A garrafa — diz Dante. — A melhor que a senhora tiver.\n\nO criado volta com uma garrafa de vidro verde e lacre de cera vermelha. Celine diz o preço, quarenta cobres, com a mesma voz macia, e Dante paga. Ela deixa a garrafa na mesa, inclina a cabeça uma vez e recua três passos até a coluna mais próxima. Dali vê o salão inteiro sem estar em cima de ninguém.\n\n⚙️ Garrafa do melhor vinho do Lírio: 40 cobres (preço praticado, ancorado pela régua) · 💰 **13328 → 13288 cobres**.\n\nNo estrado, Talia fecha a canção. A última nota fica no ar um batimento a mais do que devia, longa e limpa, e o salão aplaude de leve. O nobre de meia-idade bate dois dedos na palma, e o mercador de anéis bate a mão inteira na mesa. Ela não agradece. Volta-se para os músicos, diz uma palavra ao alaudista, e ele troca o ritmo para uma dança ligeira do sul, de compasso saltado.\n\nEla canta essa olhando para a mesa da frente.\n\nNão esconde. Os braceletes tilintam a cada volta do pulso, e a fenda da saia carmesim se abre até o quadril a cada passo de dança no estrado. A coxa pálida aparece inteira e some de novo na seda. O corpete sobe e desce com o fôlego da música, e os seios, extremamente grandes e firmes, empurram a seda no decote fundo a cada nota mais alta. A voz é alta e musical. No meio de um verso ela ri, de verdade, e emenda o riso na melodia sem perder o tom. O último verso ela canta para Dante, de pé na beira do estrado, com a mão estendida para ele por cima das cabeças.\n\nNa primeira coluna, Aden inclina a cabeça para o lado do estrado, de olhos fechados, como quem ouve uma voz conhecida de longe. A mão direita repousa na pedra clara da coluna. Ele não diz nada.\n\nA música acaba. O nobre de meia-idade se ajeita nas almofadas, à espera de que a cantora desça até ele, como deve ter feito outras noites. Talia desce os dois degraus do estrado e passa pela mesa dele sem diminuir o passo. O nobre fica com a mão a meio caminho da taça.\n\nMas a raposa chegou primeiro.\n\nIrma se deixa cair nas almofadas do outro lado da mesa de Dante, com o copo de dados de couro numa mão e as moedas do mercador tilintando no bolso do colete. Os sininhos do tornozelo esquerdo tocam quando ela cruza as pernas. Debruça-se sobre a mesa, e o colete curto de veludo verde, abotoado só no meio, se esforça para segurar os seios extremamente grandes e pesados. As sardas do nariz ficam a um palmo do rosto dele.\n\n— Boa, o senhor quer? Então escuta. — Fala rápido, o sotaque do sul engolindo as pontas das palavras. — Três dados, uma jogada cada, ganha a soma maior. Se eu ganhar, o senhor me paga a hora, quatrocentos, e eu decido depois se subo com o senhor ou não. — Bate o copo na mesa, e os dados chacoalham lá dentro. — Se o senhor ganhar, eu subo com o senhor, e a hora é por minha conta.\n\nTalia para de pé ao lado da mesa, com uma mão na cintura fina. De perto, a pele dela é ainda mais clara, e o diadema de prata reflete a luz das lanternas em volta da pedra vermelha. Os olhos dourados descem até a raposa.\n\n— Ela aposta até a própria cauda, senhor. — A voz ri no meio da frase. — E perde a cauda uma vez por semana.\n\n— Perdi uma vez — diz Irma, sem tirar os olhos de Dante. — No inverno. E foi pra você.\n\n— Foi pra mim. — Talia sorri, e o sorriso é de quem gosta de ser lembrada disso. Depois se volta para Dante, e o sorriso muda um pouco: fica menor e mais atento. — Eu errei uma nota quando o senhor entrou. Não erro nota há trinta anos. — Inclina a cabeça, e o cabelo escuro escorrega pelo ombro nu. — Então o mínimo que o senhor me deve é o nome.\n\nPerto da janela, Sena ergue os olhos do bule para a mesa diante do estrado, onde o nobre que esperava a cantora ficou sozinho, e volta a servir o velho de capa de veludo.\n\nNa mesa de Dante, a garrafa está aberta. O copo de dados de Irma está pousado diante dele, com a boca para baixo. Talia espera o nome, de pé, com a mão na cintura.\n\n1. Aceitar a aposta da raposa como ela propôs.\n2. Dobrar a aposta: oitocentos cobres contra a noite inteira dela.\n3. Dizer o nome a Talia e convidá-la a dividir a garrafa enquanto a raposa joga.\n4. Perguntar a Talia, baixo, por que a voz dela quebrou quando ele entrou.\n5. Recusar os dados por ora e ficar ouvindo as duas brigarem por ele.\n6. Outra ação (descreva)",
+  "revision_after": 139,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1130,
+    "label": "K450 Primavera 16, 18:50"
+  },
+  "assigned": {
+    "events": [
+      "E000269",
+      "E000270"
+    ],
+    "knowledge": [
+      "K0981",
+      "K0982",
+      "K0983",
+      "K0984",
+      "K0985",
+      "K0986",
+      "K0987",
+      "K0988",
+      "K0989",
+      "K0990",
+      "K0991",
+      "K0992"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T22:37:28+00:00",
+  "seal": "7a7ad07f2d0e159d967f1b845b4c1ca5a3e06be9a11209cf8c6fb29a05504608"
+}

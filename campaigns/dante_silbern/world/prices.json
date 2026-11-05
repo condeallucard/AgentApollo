@@ -45,6 +45,13 @@
       "price_copper": 400,
       "turn": "T000140",
       "basis": "Lírio de Prata, casa de luxo da rua alta; quatro vezes a casa comum, vinho do salão incluso para quem sobe"
+    },
+    {
+      "item": "garrafa_vinho_bom_casa_luxo",
+      "region": "loc_ars",
+      "price_copper": 40,
+      "turn": "T000141",
+      "basis": "garrafa do melhor vinho do salão do Lírio de Prata; ancorada pela régua (alguns dias de diária simples, preço de casa de luxo)"
     }
   ]
 }

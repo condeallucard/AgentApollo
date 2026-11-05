@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ganhar a aposta de dados da noite",
-    "Atrair o cliente de branco para a mesa"
+    "Ganhar a aposta com o homem de branco",
+    "Não deixar Talia levar o cliente"
   ],
-  "mood": "animada com a sorte da noite",
+  "mood": "afiada, querendo ganhar do homem de branco",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000140",
-    "decision": "Ganha nos dados do mercador; vê o cliente novo de branco e o desafia para uma rodada, apostando que ganha dele também.",
+    "turn": "T000141",
+    "decision": "Ouve que ele aceita se a aposta for boa e vai à mesa dele com o copo: três dados, maior soma; se ela ganhar, ele paga a hora dela e ela decide se sobe; se ele ganhar, ela sobe com ele de graça.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000140"
+  "last_appearance_turn": "T000141"
 }

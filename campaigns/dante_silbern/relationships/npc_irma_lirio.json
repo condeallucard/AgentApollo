@@ -6,6 +6,12 @@
       "bond": 2,
       "attitude": "friendly",
       "wants": "escolher os próprios clientes na casa dela"
+    },
+    {
+      "to": "npc_talia_lirio",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "rivalidade de casa: ganhar dela a escolha dos clientes da noite, de brincadeira e a sério"
     }
   ]
 }
