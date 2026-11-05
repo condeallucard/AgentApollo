@@ -129,6 +129,8 @@ def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
     start = int((turn.get("clock_before") or c.load("world/clock.json", {})).get("minute", 0) or 0)
     next_day = bool(re.search(rule.get("next_day") or r"$^", asked.group(0), re.I))
+    if not next_day and re.search(rule.get("bounded") or r"$^", words, re.I):
+        return  # o jogador nomeou o fim (a cena, o resto da hora): o pulo parou onde ele disse (achado dante T000099)
     if (start + minutes) // int(c.universe.calendar()["minutes_per_day"]) if next_day else minutes >= int(rule.get("min_minutes", 60)):
         return
     rep.warn("SKIP_SHORT", f"o jogador pediu para avançar («{asked.group(0)}») e o turno andou {minutes} min"

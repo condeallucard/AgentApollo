@@ -37,8 +37,9 @@
     "source": "rpg_adaptation, decisão do autor (2026-10-27, pop-up; 'ir pro próximo dia' no T000184 e andou 4h30, cortado por iniciativa de NPC); The Alexandrian, 'The Art of Pacing' (cortar o que não é escolha)",
     "pattern": "\\b(?:pode[s]? (?:pular|avan[çc]ar)|pul[ae]r? (?:pra|para|at[ée])\\b|avan[çc]ar? (?:pra|para|at[ée])\\b|at[ée] algo que me|(?:pro|para o|ao) (?:pr[óo]ximo|outro) dia|passe? .{0,25}\\blogo\\b|skip\\b|deixa[r]? (?:a noite|o dia|a estrada) (?:passar|rolar))",
     "next_day": "(?:pr[óo]ximo|outro) dia",
+    "bounded": "\\bpul(?:ar|a|e|o)\\s+(?:a|essa|esta)\\s+(?:cena|conversa|parte)\\b|\\b(?:resto|restante)\\s+d[ao]\\s+(?:hora|cena|conversa|refei[çc][ãa]o)\\b",
     "min_minutes": 60,
-    "rule": "SKIP_SHORT (aviso): o jogador pediu para avançar (player_input ou skip_requested) e o turno andou menos de min_minutes, ou pediu o próximo dia e o dia não virou. O turno composto para só por decisão que só o PC toma e não espera o fim do pulo, por perigo ou pelo que o jogador nomeou; iniciativa de NPC no meio do pulo vira evento da montagem (policies/narration.md §1-A, turno composto)",
+    "rule": "SKIP_SHORT (aviso): o jogador pediu para avançar (player_input ou skip_requested) e o turno andou menos de min_minutes, ou pediu o próximo dia e o dia não virou. Pedido com o fim nomeado pelo jogador (bounded: a cena, o resto da hora) não é pulo aberto: para onde ele disse. O turno composto para só por decisão que só o PC toma e não espera o fim do pulo, por perigo ou pelo que o jogador nomeou; iniciativa de NPC no meio do pulo vira evento da montagem (policies/narration.md §1-A, turno composto)",
     "note": "Medido em 2026-10-27 com o padrão estreito: dante 9 pedidos, 2 curtos (T000165, T000184); klein 13 pedidos, 1 curto (T000195, composto que andou 40 min com o OOC 'para voltar ao skip'). O padrão largo ('pula', 'avança' soltos) pegava pulo de luta e fala"
   },
   "long_stay": {

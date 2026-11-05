@@ -1020,3 +1020,16 @@ class GmArcTest(SandboxCase):
         msg = self.warns(self.play(player_input=nxt, time={"advance_minutes": 240}), "SKIP_SHORT")
         self.assertIn("sem virar o dia", msg[0])
         self.assertEqual(self.warns(self.play(player_input=nxt, time={"advance_minutes": 1440}), "SKIP_SHORT"), [])
+
+    def test_skip_bounded_by_the_player_is_not_short(self):
+        """Achado dante_silbern T000099: 'Pode pular a cena com Vera. Encerrar o restante da hora em elipse' andou 55 min
+        e o SKIP_SHORT avisou. O jogador nomeou o fim (a cena, o resto da hora): o pulo parou onde ele disse
+        (rules/narration.json#skip_request.bounded). O pedido aberto curto segue avisando (klein T000195)."""
+        bounded = "Pode pular a cena com Vera. Encerrar o restante da hora em elipse."
+        self.assertEqual(self.warns(self.play(player_input=bounded, skip_requested="Pode pular.",
+                                              time={"advance_minutes": 55}), "SKIP_SHORT"), [])
+        self.assertEqual(self.warns(self.play(player_input="Pode pular essa conversa.", time={"advance_minutes": 20}), "SKIP_SHORT"), [])
+        self.assertEqual(len(self.warns(self.play(player_input="Pode pular até algo que me pare.",
+                                                  time={"advance_minutes": 40}), "SKIP_SHORT")), 1)
+        self.assertEqual(len(self.warns(self.play(player_input="Pula a cena e vamos pro próximo dia.",
+                                                  time={"advance_minutes": 55}), "SKIP_SHORT")), 1)

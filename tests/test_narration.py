@@ -330,6 +330,12 @@ class NarrationAuditTest(SandboxCase):
         text = "Na sala, a Viscondessa e o Barão esperam; Ana, a Maré Serena, vê pelo Vislumbre o Zorvath chegar."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
+    def test_markdown_line_start_is_sentence_start(self):
+        """Achado dante_silbern T000093: carta em citação ('> Proponho recebê-los…') pôs o verbo no NAME_UNREGISTERED.
+        Começo de linha depois da marcação (citação, lista, título) é começo de frase; nome no meio da linha segue cobrado."""
+        text = "> Proponho recebê-los no dia 16.\n> > Aguardo resposta.\n- Seguem os papéis.\n## Chegada\n> Veio o Zorvath."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
+
     def test_nicknames_of_factions_people_and_court_address_are_registered(self):
         """'Vossa Senhoria', o apelido de corte de uma casa
         ('os Cervos') e o apelido de família ('Dan') caíam no NAME_UNREGISTERED. Facção e local têm 'aliases' como a ficha

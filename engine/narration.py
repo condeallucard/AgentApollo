@@ -299,7 +299,7 @@ def unregistered_names(text: str, vocab: tuple[set[str], set[str]]) -> list[str]
         for m in NAME.finditer(ln):
             pre = ln[:m.start()].rstrip()
             w = m.group(0)
-            if not pre or pre[-1] in ".!?—“\"«:…(*":
+            if not pre.lstrip("> -*+#|") or pre[-1] in ".!?—“\"«:…(*":  # citação, lista ou título abre frase
                 continue
             low = w.lower()
             if low in known or low in lower or (low.endswith("s") and low[:-1] in known):
