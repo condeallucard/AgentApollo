@@ -105,6 +105,17 @@ class RewardTest(SandboxCase):
         marked = codes(self.play(events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
         self.assertEqual(("FEAT_UNMARKED" in marked, "FEAT_NO_RUMOR" in marked), (False, True))
 
+    def test_meta_turns_do_not_run_the_reward_clock(self):
+        """Recado nº 22: o prazo de 10 turnos é de cena; o retcon, a revisão de vínculo e o turno de mesa não contam (na dante,
+        três turnos meta depois do duelo venciam o prazo no turno de jogo seguinte)."""
+        self.play(events=[FEAT])
+        for _ in range(12):
+            self.play(intent={"type": "meta.config"}, player_input="")
+        self.assertEqual(self.due(), [])
+        for _ in range(10):
+            self.play()
+        self.assertEqual(len(self.due()), 1)
+
     def test_reward_must_change_the_sheet_in_the_same_turn(self):
         fid = self.play(events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_SHEET_UNCHANGED", events=[self.reward(fid)])

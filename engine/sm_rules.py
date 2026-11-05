@@ -711,17 +711,23 @@ def rewards_due(c: Campaign) -> list[dict]:
     rule = c.universe.rules("rewards")
     events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
     paid = rewards_paid(c)
-    today, now, out = c.today(), int(c.meta["counters"].get("turn", 1)) - 1, []
+    today, out = c.today(), []
     promised = [s for s in c.load("agent_state/world.json", {}).get("scheduled", []) if s.get("status") in ("pending", "due")]
+    played: list[int] | None = None
     for e in events:
         if not _is_feat(c, e):
             continue
+        if played is None:  # turno de cena: o meta (retcon, revisão) e a criação não contam (recado nº 22: três turnos meta
+            played = [int(t["turn"][1:]) for t in (c.load(rel) for rel in c.listdir("turns"))  # depois do duelo venciam o prazo)
+                      if t.get("status") == "applied" and str(t.get("turn") or "")[1:].isdigit()
+                      and not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation."))]
         cap = int(e.get("day", today)) + int(rule.get("defer_max_days", 30))
         if any(e.get("id") in _ids(s.get("reward_of")) and int(s.get("day", 10**9)) <= cap for s in promised):
             continue  # entrega marcada numa data (cerimônia, pacote): o alarme volta quando a data chega sem a recompensa
         need = feat_rank(c, e)
         age = today - int(e.get("day", today))
-        turns = now - int(str(e.get("turn") or f"T{now}")[1:] or now)
+        born = int(str(e.get("turn") or "T0")[1:] or 0)
+        turns = sum(1 for n in played if n > born) if e.get("turn") else 0
         late = age >= int(rule.get("days", 7)) or turns >= int(rule.get("turns", 10))  # o que vencer primeiro: dia corrido ou cena
         if late and not any(_rank_pos(c, r) >= _rank_pos(c, need) for r in paid.get(e.get("id"), [])):
             out.append({"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns})
