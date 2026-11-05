@@ -199,8 +199,27 @@ class RecapTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, player_input="")
         self.assertIsNone(memory.checkpoint_line(self.reopen()))  # 2 de jogo: no teto; o meta não conta
         self.play()
-        self.assertIn("⏳ checkpoint: 3 turnos", memory.checkpoint_line(self.reopen()) or "")
+        self.assertIn("⏳ checkpoint: 3 turnos de jogo", memory.checkpoint_line(self.reopen()) or "")
         memory.write_retomar("jogo", campaign=self.c.root.name, next_step="teste")  # o /salvar regrava o cursor
+        self.assertIsNone(memory.checkpoint_line(self.reopen()))
+
+    def test_checkpoint_also_by_weight_and_every_turn_and_the_save_shows_the_review(self):
+        """Recado nº 22: a dante de T000113 a T000127 teve 232 KB de turno e o ⏳ não disparou (12 de jogo, teto 12). O peso
+        conta com os meta, e o aviso repete a cada turno acima do teto. O /salvar mostra a revisão de vínculo e fama, que só
+        rodava no /sair (a S0003 ficou 45 turnos sem nenhuma)."""
+        meta = json.loads((self.c.root / "campaign.json").read_text(encoding="utf-8"))
+        meta["config"].update(checkpoint_turns=0, checkpoint_kb=1)
+        (self.c.root / "campaign.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        self.play(intent={"type": "meta.config"}, player_input="", resolution="x" * 1500)
+        line = memory.checkpoint_line(self.reopen()) or ""
+        self.assertIn("KB de turno (teto 1, config.checkpoint_kb)", line)
+        self.assertNotIn("turnos de jogo", line)  # checkpoint_turns 0 desliga a conta por turno
+        self.play()
+        self.assertIsNotNone(memory.checkpoint_line(self.reopen()))  # e repete
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["retomar", "--mode", "jogo", "--campaign", str(self.c.root), "--next", "teste"])
+        self.assertIn("🤝 Vínculos sem revisão", out.getvalue())
         self.assertIsNone(memory.checkpoint_line(self.reopen()))
 
 

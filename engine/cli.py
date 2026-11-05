@@ -459,7 +459,15 @@ def cmd_retomar(args) -> int:
         cursors = memory.list_cursors()
         return _out(args, True, {"cursors": cursors}, memory.cursors_text(cursors))
     text = memory.write_retomar(args.mode, campaign=args.campaign, next_step=args.next or "")
-    return _out(args, True, {"text": text}, text)
+    data: dict = {"text": text}
+    if args.mode == "jogo" and args.campaign:
+        # a revisão de vínculo, fama e ganchos também no /salvar (recado nº 22: a S0003 da dante ficou 45 turnos sem nenhuma,
+        # porque ela só rodava no /sair)
+        c = Campaign.open(args.campaign)
+        if (c.meta.get("session") or {}).get("open"):
+            data["review"] = memory.session_review(c)
+            text += "\n\n" + memory.session_review_text(data["review"])
+    return _out(args, True, data, text)
 
 
 def cmd_canon(args) -> int:

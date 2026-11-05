@@ -188,6 +188,44 @@ def _check_quest_card(c: Campaign, rep: Report, originals: dict) -> None:
                                            f"(rules/guild.json#quest_card)", rel)
 
 
+def _check_feat_marked(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Recado nº 22 do Designer: eco, recompensa e fama só ligam depois da marca 'feat', que o Mestre põe à mão; na dante,
+    1 feito em 133 turnos. FEAT_UNMARKED: o lote fecha o encontro diante de quem é de fora (nem o PC, nem a casa dele, nem
+    quem lutou) ou conclui quest A+, sem feito no lote. Medido em 2026-11-05: 2 disparos nas três mesas (dante T000128, klein
+    T000019, o duelo de honra), os dois feitos; o pulo de dia que só fecha a ficha do encontro (klein T000200) fica de fora.
+    FEAT_NO_RUMOR: feito sem rumor nascido no lote (o rumor anda em horas numa cidade grande, social.json#fame.travel)."""
+    from .sm_rules import house_of_pc
+
+    itype = str((turn.get("intent") or {}).get("type") or "")
+    if itype.startswith(("creation.", "meta.", "skip.", "world.")):
+        return
+    events = turn.get("events") or []
+    if any(e.get("feat") for e in events):
+        born = turn.get("rumors") or [op for op in turn.get("state_changes") or [] if op.get("file") == "world/rumors.json"]
+        if not born:
+            rep.warn("FEAT_NO_RUMOR", "feito no lote sem rumor: quem viu conta (rumor --origin <lugar> --about <pc> --event @n), e "
+                                      "a fama sobe pelo rumor que chega (rules/social.json#fame.travel)")
+        return
+    why = []
+    if "world/encounter.json" in originals:
+        before = originals["world/encounter.json"] or {}
+        if before.get("active") and not (c.load("world/encounter.json", {}) or {}).get("active"):
+            inside = {c.meta.get("player_character")} | house_of_pc(c) | {p.get("id") for p in before.get("participants") or []}
+            outside = sorted({w for e in events for w in e.get("witnesses") or []} - inside - {None})
+            if outside:
+                why.append(f"o encontro fecha diante de {', '.join(outside[:4])}")
+    ranks = c.universe.guild_ranks
+    for rel, before in originals.items():
+        q = c.load(rel, {}) if rel.startswith("quests/") else {}
+        if q.get("status") == "completed" and (before or {}).get("status") != "completed" and q.get("rank") in ranks \
+                and "A" in ranks and ranks.index(q["rank"]) >= ranks.index("A"):
+            why.append(f"a quest {q.get('id')} ({q['rank']}) se conclui")
+    if why:
+        rep.warn("FEAT_UNMARKED", f"{'; '.join(why)}, e nenhum evento do lote tem 'feat': se foi feito do PC ou da casa dele, "
+                                  f"--extra '{{\"feat\": true, \"feat_rank\": \"<rank>\"}}' no evento (liga eco, recompensa e fama; "
+                                  f"rules/social.json#victory_echo.feat); se não foi, siga")
+
+
 def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Quest de guilda concluída sem dado do PC só é automática pela arte que fica 2+ ranks acima do rank da quest
     (SM §34; achado klein_caelwyn T000143: "PC Santo, 2+ acima" de quest C, que é Avançado, 1 rank abaixo)."""

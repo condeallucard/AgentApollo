@@ -73,7 +73,7 @@
   "victory_echo": {
     "source": "SM §38-A ('toda vitória gera mudança visível: reações, ofertas, portas, medo, fama — vitória que o mundo ignora = recompensa roubada'); escalas e prazos = rpg_adaptation",
     "consequence_is_not_echo": "Consequência é o que o PC construiu jogando (promoção pela contagem, fama pelo rumor, aliado cultivado, contrato que ele negociou): não conta como eco. Eco é algo que alguém do mundo DÁ ou OFERECE por iniciativa própria em reação ao feito, com motivo de NPC (gratidão, cobiça, aliança, medo) decidido pelo rpg-npc-act. Nunca do patrono (isso é bênção, rpg-patron)",
-    "feat": "evento com 'feat': true, o PC em actors, testemunhas e importância ≥ min_importance",
+    "feat": "evento com 'feat': true, testemunhas e importância ≥ min_importance, com o PC em actors ou (feito da casa, decisão do autor de 2026-11-05) um membro da casa do PC (facção com leader = PC) em actors e o PC entre as testemunhas: o rei que delega também tem feito, e a fama vai para o nome que a região conhece",
     "min_importance": 6,
     "days": 7,
     "days_source": "rpg_adaptation: o prazo do rumor que chega à cidade vizinha (rumor_propagation.neighbor_settlement_days)",

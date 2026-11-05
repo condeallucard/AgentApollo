@@ -637,8 +637,7 @@ def echoes_due(c: Campaign) -> list[dict]:
             echoes.setdefault(fid, []).append(e.get("echo_kind"))
     pc, today, out = c.meta.get("player_character"), c.today(), []
     for e in events:
-        if not (e.get("feat") and pc in (e.get("actors") or []) and e.get("witnesses")
-                and int(e.get("importance", 0)) >= int(rule.get("min_importance", 6))):
+        if not _is_feat(c, e):
             continue
         kinds = echoes.get(e.get("id"), [])
         if not kinds and today - int(e.get("day", today)) >= int(rule.get("days", 7)):
@@ -670,10 +669,20 @@ def _echoes(c: Campaign, rep: Report) -> None:
 
 
 # ---------------------------------------------------------------- recompensa com impacto (rules/rewards.json)
+def house_of_pc(c: Campaign) -> set[str]:
+    """Quem é da casa do PC: membros das facções com leader = PC (o PC fora)."""
+    pc = c.meta.get("player_character")
+    return {m for f in c.factions().values() if f.get("leader") == pc for m in f.get("members") or []} - {pc}
+
+
 def _is_feat(c: Campaign, e: dict) -> bool:
+    """Feito do PC: o PC em actors, ou (feito da casa, decisão do autor de 2026-11-05, recado nº 22) um membro da casa do
+    PC em actors com o PC entre as testemunhas: o rei que delega também tem feito (dante T000128, Gerard × Rolf; j3)."""
     rule = c.universe.rules("social").get("victory_echo", {})
-    return bool(e.get("feat") and c.meta.get("player_character") in (e.get("actors") or []) and e.get("witnesses")
-                and int(e.get("importance", 0)) >= int(rule.get("min_importance", 6)))
+    pc, actors = c.meta.get("player_character"), e.get("actors") or []
+    if not (e.get("feat") and e.get("witnesses") and int(e.get("importance", 0)) >= int(rule.get("min_importance", 6))):
+        return False
+    return pc in actors or (pc in (e.get("witnesses") or []) and bool(set(actors) & house_of_pc(c)))
 
 
 def feat_rank(c: Campaign, e: dict) -> str | None:

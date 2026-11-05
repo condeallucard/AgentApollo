@@ -60,6 +60,51 @@ class RewardTest(SandboxCase):
         self.play(events=[self.reward(fid)], state_changes=self.ring())
         self.assertEqual(self.due(), [])
 
+    def test_house_feat_and_the_retcon_that_marks_it(self):
+        """Recado nº 22 (dante T000128): Gerard, da casa do Dante, vence Rolf diante do Dante, da princesa e do barão. O rei
+        que delega também tem feito (decisão do autor, 2026-11-05): membro da casa do PC (facção com leader = PC) em actors e o
+        PC nas testemunhas. E o feito que ninguém marcou se marca por meta.retcon, sem apagar o evento."""
+        from engine.sm_rules import _is_feat
+
+        self.play(state_changes=[op("gm", "set", "entities/factions/fac_guarda.json", "leader", PC)])
+        house = dict(FEAT, actors=["npc_carla"], witnesses=[PC, "npc_bruno"], summary="Carla vence o campeão diante de Ana")
+        c = self.reopen()
+        self.assertTrue(_is_feat(c, house))
+        self.assertFalse(_is_feat(c, dict(house, witnesses=["npc_bruno"])))  # o PC não viu: feito da Carla, não da casa
+        self.assertFalse(_is_feat(c, dict(house, actors=["npc_bruno"])))  # Bruno não é da casa
+        quiet = {k: v for k, v in house.items() if k not in ("feat", "feat_rank")}
+        eid = self.play(events=[dict(quiet, importance=5)])["assigned"]["events"][0]
+        fix = [{"event": eid, "field": f, "value": v, "reason": "o duelo é feito da casa (decisão do autor)"}
+               for f, v in (("feat", True), ("feat_rank", "C"), ("importance", 7))]
+        self.assert_refused("SCHEMA", intent={"type": "meta.retcon"}, resolution="errata",
+                            event_amend=[dict(fix[1], value="Z")])
+        self.play(intent={"type": "meta.retcon"}, resolution="errata", event_amend=fix)
+        ev = next(e for rel in self.reopen().listdir("events") for e in self.reopen().load(rel)["events"] if e["id"] == eid)
+        self.assertEqual((ev["feat"], ev["feat_rank"], ev["importance"], len(ev["amended"])), (True, "C", 7, 3))
+        for _ in range(11):
+            self.play()
+        self.assertEqual(len(self.due()), 1)
+
+    def test_encounter_closed_before_outsiders_asks_for_the_feat_and_the_feat_for_a_rumor(self):
+        """Recado nº 22: FEAT_UNMARKED quando o lote fecha o encontro diante de quem é de fora (dante T000128: Hilda, Walter,
+        Aden; klein T000019); FEAT_NO_RUMOR quando o feito não tem rumor no lote."""
+        enc = "world/encounter.json"
+        side = lambda i: {"id": i, "side": i, "engaged": [], "far": []}  # noqa: E731
+        from support import create
+
+        self.play(state_changes=[create("world", enc, {"active": True, "round": 1, "participants": [side(PC), side("npc_carla")]})])
+        duel = {"type": "combat", "summary": "Carla se rende a Ana diante de Bruno", "actors": [PC, "npc_carla"],
+                "witnesses": ["npc_bruno"], "location": "loc_vila", "importance": 7}
+        codes = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        closing = [op("world", "set", enc, "active", False)]
+        self.assertIn("FEAT_UNMARKED", codes(self.play(events=[dict(duel, witnesses=["npc_bruno"])], state_changes=closing)))
+        self.play(state_changes=[op("world", "set", enc, "active", True)])
+        alone = codes(self.play(events=[dict(duel, witnesses=["npc_carla"])], state_changes=closing))  # só quem lutou viu
+        self.assertNotIn("FEAT_UNMARKED", alone)
+        self.play(state_changes=[op("world", "set", enc, "active", True)])
+        marked = codes(self.play(events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
+        self.assertEqual(("FEAT_UNMARKED" in marked, "FEAT_NO_RUMOR" in marked), (False, True))
+
     def test_reward_must_change_the_sheet_in_the_same_turn(self):
         fid = self.play(events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_SHEET_UNCHANGED", events=[self.reward(fid)])

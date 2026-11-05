@@ -514,7 +514,8 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         if isinstance(a, dict) and "turn" in a:
             _amend_turn(c, turn, a, where, rep)
             continue
-        fields = ("summary", "public_summary", "actors", "witnesses")
+        # feat, feat_rank e importance: marcar o feito que ninguém marcou sem apagar o evento (recado nº 22, dante E000245)
+        fields = ("summary", "public_summary", "actors", "witnesses", "feat", "feat_rank", "importance")
         if not isinstance(a, dict) or a.get("field") not in fields or "value" not in a or not a.get("reason"):
             rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"{'|'.join(fields)}\", \"value\": \"…\", \"reason\": \"…\"}}")
             continue
@@ -522,6 +523,13 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         if a["field"] in ("actors", "witnesses") and not (isinstance(a["value"], list) and all(
                 isinstance(w, str) and (w.startswith("_") or c.entity_exists(w)) for w in a["value"])):
             rep.error("SCHEMA", f"{where}: {a['field']} é a lista de ids que fica; o saber de quem sai se retira à parte (knowledge_changes com retract)")
+            continue
+        bad = {"feat": not isinstance(a["value"], bool),
+               "feat_rank": a["value"] not in c.universe.guild_ranks,
+               "importance": not (isinstance(a["value"], int) and not isinstance(a["value"], bool) and 1 <= a["value"] <= 10)}.get(a["field"])
+        if bad:
+            rep.error("SCHEMA", f"{where}: {a['field']} = {a['value']!r} (feat: true|false; feat_rank: {'/'.join(c.universe.guild_ranks)}; "
+                                f"importance: 1–10)")
             continue
         rel = next((r for r in c.listdir("events") if any(e.get("id") == a.get("event") for e in c.load(r).get("events", []))), None)
         if rel is None:

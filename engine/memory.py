@@ -217,12 +217,16 @@ def session_long_line(c: Campaign, every: int = 0) -> str | None:
             f"é decisão dele")
 
 
-def checkpoint_line(c: Campaign, every: int = 5) -> str | None:
+def checkpoint_line(c: Campaign) -> str | None:
     """Turnos de jogo aplicados depois do cursor da mesa, acima de config.checkpoint_turns (recado nº 11 do Designer,
     dante T000046: 23 e 20 turnos por chat sem cursor nem commit; o ⏳ da sessão não vê, porque a sessão atravessa chats).
     Teto 12 sem os meta (decisão do autor, 2026-11-02): dispara na dante no T000019 e no T000044, antes da reclamação.
-    Só no 1º turno acima do teto e a cada every depois; o /salvar regrava o cursor e zera a conta."""
-    limit = int((c.meta.get("config") or {}).get("checkpoint_turns", 12))
+    E pelo peso (recado nº 22): os KB dos turnos aplicados depois do cursor, com os meta, acima de config.checkpoint_kb
+    (padrão 120). Medido em 2026-11-05: 12 turnos seguidos pesam 124–142 KB na mediana das três mesas; a dante de T000113 a
+    T000127 teve 232 KB e o ⏳ não disparou (12 de jogo, teto 12); com 120 KB, dispara no T000120. Repete a cada turno
+    acima de um dos tetos; o /salvar regrava o cursor e zera a conta."""
+    cfg = c.meta.get("config") or {}
+    limit, kb_limit = int(cfg.get("checkpoint_turns", 12)), int(cfg.get("checkpoint_kb", 120))
     path = c.root / CURSOR
     fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m) \
         if path.exists() else {}
@@ -230,14 +234,17 @@ def checkpoint_line(c: Campaign, every: int = 5) -> str | None:
         since = datetime.strptime(fields.get("Escrito em", "").strip(), "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
     except ValueError:  # sem cursor: conta desde o primeiro turno
         since = None
-    n = sum(1 for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
-            and not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation."))
-            and (since is None or bool(t.get("applied_at"))  # aplicado à mão, sem hora: não se sabe se veio depois
-                 and datetime.fromisoformat(t["applied_at"]).replace(second=0, microsecond=0) > since))
-    if not limit or n <= limit or (n - limit - 1) % every:
+    after = [(rel, t) for rel, t in ((rel, c.load(rel)) for rel in c.listdir("turns")) if t.get("status") == "applied"
+             and (since is None or bool(t.get("applied_at"))  # aplicado à mão, sem hora: não se sabe se veio depois
+                  and datetime.fromisoformat(t["applied_at"]).replace(second=0, microsecond=0) > since)]
+    n = sum(1 for _, t in after if not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")))
+    kb = round(sum(c.path(rel).stat().st_size for rel, _ in after if c.path(rel).exists()) / 1024)
+    over = [f"{n} turnos de jogo (teto {limit}, config.checkpoint_turns)"] if limit and n > limit else []
+    over += [f"{kb} KB de turno (teto {kb_limit}, config.checkpoint_kb)"] if kb_limit and kb > kb_limit else []
+    if not over:
         return None
-    return (f"⏳ checkpoint: {n} turnos de jogo desde o último cursor da mesa (teto {limit}, config.checkpoint_turns): no "
-            f"próximo menu fora de luta, /salvar sem fechar a sessão e uma linha OOC sugerindo chat novo")
+    return (f"⏳ checkpoint: {' e '.join(over)} desde o último cursor da mesa: no próximo menu fora de luta, /salvar sem "
+            f"fechar a sessão e uma linha OOC sugerindo chat novo")
 
 
 def content_tone(c: Campaign, ws: dict, near: str | None) -> dict:
