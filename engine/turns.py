@@ -735,6 +735,23 @@ def header_line(c: Campaign, turn: dict) -> str:
     return line + (" · 📅 " + " · ".join(f"{s.get('description')} ({_when(cal, today, s)})" for s in agenda) if agenda else "")
 
 
+def agenda_drift(narrative: str, head: str) -> str | None:
+    """O 📅 narrado à mão contra o do estado (j3 T09–T12: a eleição das chaves e a revisão do pedágio no texto, sem agendado
+    com agenda; no T13 o 📅 saiu do engine e os dois sumiram). Conta os itens, não o texto: a klein parafraseia todo 📅
+    ("dia 18 de manhã: revista…"), e comparar palavras daria 287 alarmes falsos em 119 turnos."""
+    said = re.search(r"📅([^\n]*)", narrative)
+    if not said:
+        return None
+    count = lambda s: len([x for x in s.split(" · ") if x.strip(" *`_")])  # noqa: E731
+    n, m = count(said.group(1)), count(head.split("📅", 1)[1]) if "📅" in head else 0
+    if n > m and m < 4:
+        return (f"o 📅 narrado tem {n} compromisso(s) e o estado tem {m}: o que o PC sabe com dia vira schedule --agenda (ou op set "
+                f"agent_state/world.json scheduled[id=SCH…].agenda true); o 📅 se copia do 🧭")
+    if n < m:
+        return f"o 📅 narrado tem {n} compromisso(s) e o estado tem {m}: copie o 📅 do 🧭"
+    return None
+
+
 def _late_defaults(c: Campaign, turn: dict, origin: list[dict]) -> None:
     """O que se deriva sai no fim do lote, para a ordem dos pedaços não mudar o turno (o replay achou eventos com o
     local velho quando o `set scene.location` vinha depois): ator do turno, local da cena (fora de cena não tem
@@ -836,6 +853,10 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         probe = dict(turn, narrative=with_menu(turn) or turn["narrative"])
         warnings = warnings + [{"code": "NARRATION", "message": f"{ch['code']}: {ch['note']} (corrija com set narrative antes do apply)",
                                 "where": rel} for ch in audit_turn(c, probe)["checks"] if not ch["ok"]]
+    head = header_line(c, turn)
+    drift = agenda_drift(turn.get("narrative") or "", head)
+    if drift:
+        warnings = warnings + [{"code": "NARRATION", "message": f"AGENDA: {drift}", "where": rel}]
     from .magic import named_signatures
 
     present = (turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present", [])
@@ -850,7 +871,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value'])} «{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
-            "header": header_line(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
+            "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,
             "desire": desire_lines(c, turn), "race": race_lines(c, turn)}
 
 

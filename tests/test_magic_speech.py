@@ -170,6 +170,32 @@ class SpeakMagicTest(SandboxCase):
         fire = magic.plan_cast(c, "npc_cura", "fogo", "avancado", forma="chama")["cast"]
         self.assertEqual((fire["damage"], "healing" in fire), ("4d8", False))
 
+    def test_healing_cast_needs_the_healing_in_the_state(self):
+        """dante T000130 proposto: Cura avançada em Rolf (80/300) só com o gasto de mana. Alvo ferido com ficha (intent.targets
+        ou o nome na forma) pede a operação com reason cura:<id>; alvo sem ficha (klein T000195) passa."""
+        from support import op
+
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_cura.json", maga({"cura": "santo"}, ["cura"], cid="npc_cura")),
+            op("rules", "inc", "entities/characters/npc_bruno.json", "stats.hp.current", -6, reason="queda")])
+        bruno = "entities/characters/npc_bruno.json"
+        for intent, forma in (({"type": "magic.cast", "targets": ["npc_bruno"]}, "luz azul"),
+                              ({"type": "magic.cast"}, "luz azul no ombro de Bruno")):
+            tid = self.propose(intent=intent, scene={"present": ["npc_cura", "npc_bruno"]})
+            magic.cast_on_turn(self.reopen(), tid, "npc_cura", "cura", "iniciante", forma=forma, silent=True)
+            with self.assertRaises(ValidationFailed) as ctx:
+                apply_turn(self.reopen(), tid)
+            self.assertIn("CAST_NO_HEAL", ctx.exception.report.codes())
+        c = self.reopen()
+        rel = f"turns/{tid}.json"
+        t = c.load_copy(rel)
+        t["state_changes"].append(op("rules", "inc", bruno, "stats.hp.current", 6, reason="cura:c1 fecha o ombro"))
+        c.write_now(rel, t)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        tid = self.propose(intent={"type": "magic.cast"})  # ninguém com ficha ferido: o guarda sem ficha
+        magic.cast_on_turn(self.reopen(), tid, "npc_cura", "cura", "iniciante", forma="mão na coxa do guarda", silent=True)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()

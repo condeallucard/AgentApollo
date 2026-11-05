@@ -288,6 +288,12 @@ class TurnBuilderTest(SandboxCase):
                                         "op set agent_state/world.json scheduled[id=SCH0003].agenda true --reason 'a feira é pública'"])
         self.assertIn("A eleição das chaves", res["header"])
         self.assertIn("A feira de outono", res["header"])
+        # o 📅 narrado à mão contra o do estado, pela contagem (j3 T09–T12; a klein parafraseia o texto)
+        agenda = lambda r: [w["message"] for w in r["warnings"] if "AGENDA" in w["message"]]  # noqa: E731
+        res = turns.add_pieces(self.c, ["set narrative '📍 Vila · 📅 o moleiro · a eleição\n\nA praça escuta.'"])
+        self.assertTrue(agenda(res) and "estado tem 3" in agenda(res)[0])
+        res = turns.add_pieces(self.c, ["set narrative '📍 Vila · 📅 o moleiro · a eleição · a feira\n\nA praça escuta.'"])
+        self.assertFalse(agenda(res))
         self.new()
         for line in ('schedule amanhã "x"', 'schedule +1 "x" --at almoço'):
             with self.assertRaises(EngineError):

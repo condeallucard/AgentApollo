@@ -76,6 +76,13 @@ class NarrationAuditTest(SandboxCase):
         scale = GOOD + "\n\n⚖️ escala: npc_bruno (espada avancado, rank da ficha) vs oponente (iniciante) → narrativo (rules/ranks.json)"
         self.assertTrue(self.audit(narrative=scale, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["NO_IDS"])
 
+    def test_link_in_the_narration_is_caught(self):
+        """dante T000126 (mangahelpers na prosa) e T000128 (🎵 com link do YouTube): livro não tem link (o autor). Medido: 2 em 373
+        turnos aplicados, os dois esses."""
+        self.assertNotIn("NO_LINKS", self.audit(narrative=GOOD, player_input="sigo o rastro"))
+        for link in ("🎵 cordas graves (https://www.youtube.com/watch?v=x)", "Fonte: www.mangahelpers.com/t/1"):
+            self.assertFalse(self.audit(narrative=GOOD + "\n\n" + link, player_input="sigo o rastro")["NO_LINKS"], link)
+
     def test_bad_narration_is_caught(self):
         checks = self.audit(narrative=BAD, player_input="pego a picada", mentions=[PC, "npc_bruno", "npc_davi"])
         for code in ("AGENCY", "NO_IDS", "NO_EARTH", "REGISTER"):

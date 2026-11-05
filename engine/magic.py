@@ -43,6 +43,7 @@ Falar a magia (SM §14, rules/magic.json#speaking; decisões do autor de 2026-10
 from __future__ import annotations
 
 import math
+import re
 
 from . import rules as R
 from .campaign import Campaign
@@ -465,3 +466,36 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
                  and op.get("op") == "inc" and op.get("reason") == f"cast:{rec.get('id')}"]
         if not spent or int(spent[0].get("value", 0)) != -int(fresh["cost"]):
             rep.error("CAST_MANA_NOT_SPENT", f"{where}: falta 'inc stats.mana.current {-fresh['cost']}' com reason cast:{rec.get('id')}")
+        if fresh.get("effective_rank") is not None:
+            _check_heal_effect(c, turn, rec, where, rep)
+
+
+def _check_heal_effect(c: Campaign, turn: dict, rec: dict, where: str, rep) -> None:
+    """A cura muda o estado de quem ela cura (dante T000130 proposto: Cura avançada em Rolf, 80/300, só com o gasto de mana).
+    Alvo = intent.targets e quem está em cena citado pelo nome na forma; conta só quem tem ficha e está ferido (a klein
+    T000195 curou um guarda e um menino sem ficha). O vínculo é o reason 'cura:<id>': o PV curado ou a condição tirada."""
+    applies = (c.universe.rules("magic").get("healing_table") or {}).get("applies_to", [])
+    if not set(str(rec.get("discipline") or "").split("+")) & set(applies):
+        return
+    cid = rec.get("id")
+    ops = turn.get("state_changes", []) or []
+    if any(str(o.get("reason") or "").startswith(f"cura:{cid}") for o in ops):
+        return
+    present = (turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present", [])
+    forma = str(rec.get("forma") or "")
+    named = [x for x in present if any(len(w) >= 3 and re.search(rf"\b{re.escape(w)}\b", forma)
+                                       for w in str(((c.character(x) or {}).get("profile") or {}).get("name") or "").split()[:1])]
+    hurt = []
+    for x in dict.fromkeys(list((turn.get("intent") or {}).get("targets") or []) + named):
+        hp = ((c.character(x) or {}).get("stats") or {}).get("hp") or {}
+        if not hp:
+            continue
+        now = int(hp.get("current", 0)) + sum(int(o.get("value", 0)) for o in ops if o.get("file") == c.character_path(x)
+                                             and o.get("path") == "stats.hp.current" and o.get("op") == "inc")
+        if now < int(hp.get("max", 0)) or ((c.character(x) or {}).get("conditions")):
+            hurt.append(f"{x} (PV {now}/{hp.get('max')})")
+    if hurt:
+        rep.error("CAST_NO_HEAL", f"{where}: cura sem efeito no estado; ferido: {', '.join(hurt)}. Grave o que ela fecha com reason "
+                                  f"cura:{cid}: op inc <alvo> stats.hp.current +N (rules/magic.json#healing_table) ou a condição "
+                                  f"tirada; se de propósito não fecha nada, op inc <alvo> stats.hp.current 0 --reason "
+                                  f"'cura:{cid} sem efeito: <porquê>'")

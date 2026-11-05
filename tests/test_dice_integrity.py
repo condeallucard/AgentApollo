@@ -54,6 +54,23 @@ class RollAuditTest(SandboxCase):
         self.assertIn("ROLL_RANGE_UNSOURCED", codes())
         self.assertNotIn("ROLL_RANGE_UNSOURCED", codes(why="1.800 guardas em dois anos de paz: poucos, nunca zero"))
 
+    def test_unsourced_roll_cannot_become_damage(self):
+        """dante T000128: "12d8+10" inventado para a Hoffnung, rolado sem --why, virou inc hp, e o aviso ficou "formalmente".
+        Medido nas mesas: o único dano assim. O dado livre que fere PV leva a fonte (--why) ou o apply recusa."""
+        def turn(**kw):
+            tid = self.propose(intent={"type": "combat.attack"})
+            checks.run_roll(self.reopen(), "1d6", purpose="lasca no fio", turn=tid, rng=scripted(3), **kw)
+            c = self.reopen()
+            t = c.load_copy(f"turns/{tid}.json")
+            t["state_changes"] = [{"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "stats.hp.current",
+                                   "value": -3, "reason": "roll:r1"}]
+            c.write_now(f"turns/{tid}.json", t)
+            return tid
+
+        tid = turn(why="armadilha de agulha: rules/x#armadilha, 1d6")
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertIn("ROLL_DAMAGE_UNSOURCED", self.refused(turn()))
+
     def test_engine_roll_is_accepted(self):
         tid = self.rolled_turn(rng=scripted(11))
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
@@ -121,7 +138,7 @@ class RollRefTest(SandboxCase):
         tid = self.propose(intent={"type": "combat.attack"})
         c = self.reopen()
         for v in values:
-            checks.run_roll(c, expr, turn=tid, purpose="dano", rng=scripted(v))
+            checks.run_roll(c, expr, turn=tid, purpose="dano", rng=scripted(v), why="rules/combat.json#weapon_damage")  # dano livre leva a fonte
         return tid
 
     def hit(self, tid, value, reason):

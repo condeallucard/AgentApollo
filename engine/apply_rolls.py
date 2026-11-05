@@ -81,10 +81,16 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
     # número do mundo que o estado não tem (quantos mortos, quantos presos): a faixa do dado também é escolha, e fica escrita
     # (laudo do Designer, j3 T07: 2d4 mortos sem o porquê do 2d4; klein, 14 vezes; decisão do autor, 2026-11-02)
     for i, roll in enumerate(turn.get("rolls", []) or []):
-        if not roll.get("actor") and roll.get("dc") is None and not roll.get("initiative") and not roll.get("why"):
+        if _unsourced(roll):
             rep.warn("ROLL_RANGE_UNSOURCED", f"rolls[{i}] {roll.get('formula')} ({roll.get('purpose') or 'sem propósito'}): "
                                              f"rolagem que decide fato do mundo sem a base da faixa; roll --why \"<o que está "
                                              f"gravado e por que esse dado>\" (AGENTS §8: o número nunca sai da imaginação)")
+
+
+def _unsourced(roll: dict) -> bool:
+    """Rolagem livre sem base: sem quem age (ficha), sem CD, fora da iniciativa e sem --why. ponytail: um --actor posto à
+    mão também passa; medido em 2026-11-05, o único dano assim nas mesas foi o da dante T000128."""
+    return not roll.get("actor") and roll.get("dc") is None and not roll.get("initiative") and not roll.get("why")
 
 
 def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
@@ -93,6 +99,7 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
     Exceção: o recurso para em 0 ("PV 0 = caído", checks.json#death_saves) — o excesso do dano se perde.
     """
     totals = {r.get("id"): r.get("total") for r in turn.get("rolls", []) or [] if r.get("id")}
+    by_id = {r.get("id"): r for r in turn.get("rolls", []) or [] if r.get("id")}
     itype = (turn.get("intent") or {}).get("type") or ""
     pc_file = f"entities/characters/{c.meta.get('player_character')}.json"
     for i, op in enumerate(turn.get("state_changes", []) or []):
@@ -115,6 +122,12 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("ROLL_REF", f"{where}: reason '{reason}' cita rolagem inexistente neste turno ({', '.join(missing) or 'formato'}; "
                                   f"use roll:<id>[+<id>][/N])")
             continue
+        loose = [x for x in ids if _unsourced(by_id.get(x) or {})]
+        hurts = op.get("op") == "inc" and isinstance(op.get("value"), (int, float)) and op["value"] < 0
+        if loose and hurts and str(op.get("path", "")).endswith("stats.hp.current"):
+            rep.error("ROLL_DAMAGE_UNSOURCED", f"{where}: dano de PV por {', '.join(loose)}, dado sem ficha, regra nem --why: a fórmula "
+                                               f"do dano sai da ficha ou da tabela (attack, cast), ou o roll leva --why com a fonte "
+                                               f"(dante T000128: 12d8+10 inventado virou dano; AGENTS §8)")
         expected = max(0, sum(int(totals[x]) for x in ids)) // (int(div) if div else 1)
         value = op.get("value")
         if op.get("op") == "inc" and isinstance(value, (int, float)) and value < 0 and abs(value) < expected \

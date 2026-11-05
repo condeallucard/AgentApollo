@@ -121,6 +121,10 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     prose_lines = "\n".join(ln for ln in text.splitlines() if not re.match(r"^`?(🎲|⚙️|⚖️)", ln.strip()))  # procedência é mostrada de propósito (também em `code`)
     leaks = sorted(set(m.group(0) for m in IDS.finditer(prose_lines)))
     add("NO_IDS", not leaks, f"expõe: {', '.join(leaks[:5])}" if leaks else "")
+    links = re.findall(r"https?://\S+|\bwww\.\S+", text)  # livro não tem link (o autor, dante T000126 e T000128: 2 em 373 turnos)
+    if links:
+        add("NO_LINKS", False, f"link na narração ({links[0][:50]}): a fonte fica no caderno; a trilha e a obra se descrevem em prosa "
+                               f"(rules/combat.json#round_narration.soundtrack)")
     # fala e opção do menu não são o narrador; linha a linha porque
     # duas falas no mesmo bloco inverteriam os trechos pares do _narration_only
     narrator = "\n".join(_narration_only(ln) for ln in text.splitlines() if not re.match(r"\s*\d\.\s", ln))
