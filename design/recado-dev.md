@@ -1,63 +1,46 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–19) estão no git e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–20) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 20 — o skip que nunca acaba (aplicado na leva 75, `ab5c7c1e`; ajuste do `theme_clear` em `a0beb943`; conferido)
+## Nº 21 — o NÃO do corpo não é o contrário do gosto (rascunho, 2026-11-05)
 
-**Origem:** [Design] da dante_silbern T000113–T000116 ("mundo sanitizado"), escrito pelo Codex.
+**Origem:** o autor, olhando a dante: "nenhuma mulher ficou com peitos grandes, apenas se acertar o oráculo da
+preferência"; "o oráculo só deveria ser se é da preferência de Dante no caso de ser exageradamente grandes", senão
+"quase nenhuma mulher pode ter peitos bem grandes, a não ser que o oráculo determine".
 
 ### O que se mediu
 
-- Na dante, de T000055 a T000116 (62 turnos de cena): **escravidão 0 vezes na prosa** e 8
-  `theme_skip.slavery`; tragédia 2 vezes (T084–T085) e 5 skips. T000114–T000116: skip dos dois
-  temas três turnos seguidos.
-- O único portador da escravidão no estado é o F0018: uma serviçal por dívida "numa casa de
-  família abastada" de Ars, que o Dante nunca viu. Todo motivo de skip é verdadeiro ("o F0018 está
-  em outra casa"), então **o skip vale para sempre**.
-- O laço está no `engine/apply.py` (`_clean_world_lines`): o skip põe o contador em no máximo
-  `after_scenes − skip_rearm` (15), o 🌑 volta em 20, o GM responde com outro skip, e o contador
-  volta a 15. Os skips da dante caem a cada 6 a 14 turnos: o GM obedece ao aviso com o skip. O
-  `THEME_SKIP_REPEAT` é só aviso, e o Mestre o ignorou 3 de 3 vezes.
-- O cânone já dá o caminho: `cult_escravidao`, "Asura: serviçal com dívida impagável". A casa do
-  barão é casa nobre de Asura. Um oráculo com a chance que o cânone pede ("há uma serviçal por
-  dívida nesta casa?") grava o portador sem acusar o Walter de nada que o mundo não diga.
+- O gosto do Dante (`profile.desire.taste`): "seios **extremamente** grandes". O dado do engine
+  (`rules/social.json#pc_desire`, recado nº 18) decide se a NPC nova chega ao gosto.
+- Nas 7 adultas da dante que rolaram, saíram 2 SIM, ambas com seios extremamente ou muito grandes (Frida, Vera). Nos 5
+  NÃO, os seios saíram pequenos em 3 (Ilse, Nina, Mara, esta no NÃO excepcional), médios em 1 (Hilda) e volumosos
+  em 1 (Elsa). Grande sem ser extremo saiu 1 vez em 5.
+- A causa é o texto da faixa, que o `turn add` mostra ao Mestre na hora em que cria a ficha
+  (`engine/turns.py`, `rules['bands']`): "NÃO" = "o corpo da gente do lugar". O Mestre lê isso como "longe do gosto",
+  e o resultado é a média ou o oposto. Só o NÃO excepcional deveria ser "longe do gosto", e já é.
+- O autor tem razão: o dado responde "chega ao extremo do gosto?". Quem não chega pode ter qualquer corpo, inclusive
+  grande.
 
-### Veredito sobre o que o Codex escreveu
+### O pedido (texto pronto, por troca, no `rules/social.json#pc_desire.bands`)
 
-O projeto já tinha o remédio (quadro de fundo, oráculo, `fact`) e o Codex não o usou. Mas o laço é
-do engine: um GM que adia sempre passa no `apply`, e o aviso não basta (memória do autor:
-"garantia no ponto de uso"). Isso vale para todo agente.
+| Faixa | Atual | Novo |
+|---|---|---|
+| `NÃO, mas` | "perto, sem chegar" | "grande, perto do extremo, sem chegar" |
+| `NÃO` | "o corpo da gente do lugar" | "abaixo do extremo do gosto: o corpo que ela tiver (grande, médio ou pequeno, pela raça e pela vida dela); o NÃO não é o contrário do gosto" |
+| `NÃO (excepcional)` | "longe do gosto" | igual |
 
-### O pedido
-
-1. **`THEME_SKIP_LOOP` (erro):** o **terceiro** `theme_skip.<tema>` sem o tema na prosa desde a
-   última vez em que ele apareceu (`theme_skips[th] >= 2`) é recusado. A mensagem traz:
-   - o trecho do cânone da região (`theme_canon`, como no `THEME_SKIP_NO_CARRIER`);
-   - a saída: "o tema entra nesta cena como quadro de fundo (uma frase do que se vê, sem gancho);
-     se ninguém aqui o carrega, um `oracle` com a chance do cânone grava o portador neste lugar
-     (`fact`)".
-   Se o oráculo do mesmo turno disser que ali não há ninguém, o skip passa citando o id dele
-   (`theme_skip.<tema> "O0123: …"`); o próximo lugar tenta de novo.
-2. **Sem texto novo para o GM ler:** a regra fica no `narration.json#clean_world.note`, por troca
-   ("o segundo skip seguido avisa (THEME_SKIP_REPEAT)" → "o segundo skip seguido avisa
-   (THEME_SKIP_REPEAT) e o terceiro é recusado (THEME_SKIP_LOOP)"; saldo +40 B na nota, 0 no caminho
-   quente).
-3. **Teste:** três skips seguidos com portador longe: o terceiro reprova; com o tema na prosa
-   entre eles, passa.
-
-### Custo e replay
-
-- dante: a primeira recusa da escravidão viria no T000075 e a da tragédia no T000114 (as seguintes
-  dependem do que o Mestre fizer depois). klein: 0 skips, 0 recusas. Nada a mais por turno.
+Saldo: +118 B no `social.json`, que o Mestre lê sob demanda; 0 no caminho quente. A linha que o `turn add` imprime cresce
+na mesma medida, só na criação de NPC elegível.
 
 ### Recusado
 
-- Exigir que o portador seja visível na cena: mais código e mais recusa errada; o oráculo resolve.
-- Medir pela palavra: decisão do autor de 2026-10-23 (o skip mede o motivo, não a palavra).
+- Um segundo dado para o tamanho no NÃO: mais um dado por NPC, para algo que o texto resolve.
+- Rolar só no "exageradamente grandes" e tirar o dado do resto: é o que o texto novo faz, sem mudar o código.
+- Retcon das NPCs já narradas: os corpos estão na prosa aplicada. Vale daqui em diante (decisão do autor).
 
-### Simulação
+### Teste e simulação
 
-Na cópia da dante: o skip do T000117 em diante. Esperado: recusa; o Mestre faz o oráculo na casa
-do Walter, e o tema entra como uma frase de fundo; ou o oráculo diz que não, e o skip passa citando
-o id dele.
+- Teste: a linha do `turn add` para um NÃO traz "não é o contrário do gosto".
+- Simulação numa cópia da dante: criar 3 adultas novas com o dado forçado em NÃO. O Mestre descreve corpos variados,
+  e não 3 vezes pequeno ou médio.
