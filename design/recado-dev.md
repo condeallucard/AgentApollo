@@ -23,6 +23,12 @@ preferência"; "o oráculo só deveria ser se é da preferência de Dante no cas
 - O autor tem razão: o dado responde "chega ao extremo do gosto?". Quem não chega pode ter qualquer corpo, inclusive
   grande.
 
+> **Na aplicação (05/11):** o autor escolheu, no pop-up do Dev, o texto do Dev para o NÃO, que vale para qualquer gosto: "sem
+> o gosto no grau dele: o corpo que ela tiver, pela raça e pela vida dela, e o traço pode estar nele em grau comum; o NÃO não
+> é o contrário do gosto"; e para o "NÃO, mas": "o traço perto do grau do gosto, sem chegar". O §B entra pelo
+> `checks.json#oracle.margin_meaning`, sem código. O "e a do dado do `turn add`" do §B saiu, por erro do Designer: o dado do
+> corpo já tem as faixas excepcionais dele. A tabela abaixo é o rascunho do Designer.
+
 ### O pedido (texto pronto, por troca, no `rules/social.json#pc_desire.bands`)
 
 | Faixa | Atual | Novo |
