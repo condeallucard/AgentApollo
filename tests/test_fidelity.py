@@ -223,6 +223,37 @@ class EconomyAnchorsTest(SandboxCase):
         self.assert_refused("QUEST_REWARD", state_changes=escort(2))
         self.play(state_changes=escort(12))
 
+    def test_hired_by_name_pays_the_fame_with_cap_and_floor(self):
+        """Achado dante_silbern T000116: "paga pela fama" sem número, e qualquer reward_reason liberava o preço do contrato
+        pelo nome. Decisão do autor (2026-11-05, com o Designer): prêmio pelo renome na região do contratante (0/25/50/100/
+        200%), piso no meio da faixa com renome 20+, reputação abaixo de 50 sem prêmio nem piso, a diária também; abaixo do
+        piso só quando o PC pede. Ratos C (100–500), contratante na vila, Ana com renome 60 ali: 300–1000."""
+        Q = "quests/quest_ratos.json"
+
+        def fame(renome, rep):
+            self.reopen().write_now("world/fame.json", {"regions": {"loc_vila": {"renome": renome, "reputacao": rep}}})
+
+        def offer(copper, reason=None, **more):
+            ops = [op("rules", "set", Q, "rank", "C"), op("rules", "set", Q, "hired_by_name", PC),
+                   op("rules", "set", Q, "reward.copper", copper)]
+            ops += [op("rules", "set", Q, k, v) for k, v in ({"reward_reason": reason} if reason else {}).items()]
+            return ops + [op("rules", "set", Q, k, v) for k, v in more.items()]
+
+        fame(60, 75)
+        self.assert_refused("QUEST_REWARD_NAME", state_changes=offer(1100, "a casa paga o nome"))  # acima do teto, mesmo com motivo
+        self.assert_refused("QUEST_REWARD_NAME", state_changes=offer(200, "o barão é pão-duro"))  # abaixo do piso
+        self.play(state_changes=offer(200, "pedido do PC: desconto à vila que o chamou"))
+        self.play(state_changes=offer(900))
+        self.assert_refused("QUEST_REWARD_NAME", state_changes=offer(2500, escort_days=12))  # diária C 100 × 12 = 1200, × 2
+        self.play(state_changes=offer(2400, escort_days=12))
+        fame(60, 40)  # falam mal: contratam apesar do nome, na faixa pura
+        self.assert_refused("QUEST_REWARD_NAME", state_changes=offer(900, escort_days=0))
+        self.play(state_changes=offer(150, escort_days=0))
+        fame(13, 60)  # o caso dos Quincy em Ars: sem prêmio nem piso
+        self.play(state_changes=offer(120))
+        self.assert_refused("QUEST_REWARD_NAME", state_changes=[op("rules", "set", Q, "rank", None),
+                                                                op("rules", "set", Q, "hired_by_name", PC)])
+
     def test_demo_economy_respects_the_sm(self):
         quest = json.loads((REPO / "campaigns/demo_roa/quests/quest_lobos_moinho.json").read_text(encoding="utf-8"))
         lo, hi = self.u.rules("economy")["quest_rewards"][quest["rank"]]

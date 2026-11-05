@@ -564,10 +564,26 @@ def _sovereignty(c: Campaign, rep: Report) -> None:
 
 
 # ---------------------------------------------------------------- recompensa de quest (SM §24)
+def _name_fame(c: Campaign, named: str, q: dict) -> tuple[int, int]:
+    """Renome e reputação do nome contratado na região do contratante (a cadeia de locais do giver; SM §28, fama é local)."""
+    data = c.load("world/fame.json", {"regions": {}})
+    regions = (data.get("regions") if named == c.meta.get("player_character")
+               else ((data.get("names") or {}).get(named) or {}).get("regions")) or {}
+    chain = c.location_chain((c.character(q.get("giver") or "") or {}).get("location") or q.get("location"))
+    rec = next((regions[x] for x in chain if x in regions), {})
+    return int(rec.get("renome", 0)), int(rec.get("reputacao", 50))
+
+
 def _quest_rewards(c: Campaign, rep: Report) -> None:
-    table = c.universe.rules("economy").get("quest_rewards", {})
+    econ = c.universe.rules("economy")
+    table, by_name = econ.get("quest_rewards", {}), econ.get("hired_by_name") or {}
     for qid, q in c.quests().items():
-        if q.get("type") != "guild" or q.get("rank") not in table:
+        named = q.get("hired_by_name")
+        if named and q.get("rank") not in table:
+            rep.error("QUEST_REWARD_NAME", f"contrato pelo nome de {named} sem 'rank' (F–S) pelo risco que o cartão mediria "
+                                           f"(guild.json#quest_types; economy.json#hired_by_name)", f"quests/{qid}.json")
+            continue
+        if (q.get("type") != "guild" and not named) or q.get("rank") not in table:
             continue
         reward = q.get("reward") or {}
         if reward.get("pending"):  # a acertar em cena (reclassificação, negociação): o valor fecha com a quest
@@ -584,6 +600,21 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
         daily = (c.universe.rules("economy").get("escort", {}).get("daily") or {}).get(q["rank"])
         if days and daily:  # escolta: diária × dias (economy.json#escort)
             hi = max(hi, daily[1] * days)
+        if named:  # o prêmio da fama tem teto e piso, e o reward_reason não abre (decisão do autor, 2026-11-05)
+            renome, rp = _name_fame(c, named, q)
+            good = rp >= int(by_name.get("reputation_min", 50))
+            prem = max((p for r, p in by_name.get("premium") or [[0, 0]] if renome >= r), default=0) if good else 0
+            top = int(hi * (1 + prem))
+            floor = (lo + hi) // 2 if good and renome >= int(by_name.get("floor_from", 20)) else lo
+            asked = str(q.get("reward_reason") or "").startswith(by_name.get("pc_discount_prefix") or "pedido do PC:")
+            if paid > top or (paid < floor and not asked):
+                rep.error("QUEST_REWARD_NAME", f"contrato pelo nome de {named}: {paid} cobres fora de {floor}–{top} (faixa {lo}–{hi} "
+                                               f"do rank {q['rank']}; renome {renome} e reputação {rp} na região do contratante: "
+                                               f"prêmio {prem:.0%}{', piso no meio da faixa' if floor > lo else ''}). O reward_reason "
+                                               f"não abre esse limite; abaixo do piso só quando o PC pede: reward_reason "
+                                               f"'{by_name.get('pc_discount_prefix', 'pedido do PC:')} …' (economy.json#hired_by_name)",
+                          f"quests/{qid}.json")
+            continue
         if not lo <= paid <= hi and not q.get("reward_reason"):
             rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
                                       f"(SM §24; justificar em 'reward_reason', ou 'reward.pending': true se o valor será acertado em cena)",

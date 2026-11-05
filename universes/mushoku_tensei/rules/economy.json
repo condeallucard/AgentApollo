@@ -389,8 +389,15 @@
       "S": [4000, 24000]
     },
     "rule": "Quest de escolta grava 'escort_days'; a recompensa pode ir até daily[rank] × dias (a faixa de quest_rewards continua valendo para a curta). Comida, pousada e lugar na carroça ou montaria são do contratante, à parte da recompensa, e não mexem no dinheiro do PC",
-    "hired_by_name": "O cartão paga pelo rank da quest, não pelo rank ou pelo poder de quem aceita (ranks medem histórico, AGENTS §13.5). Quem contrata alguém pelo nome paga pela fama dele na região (world/fame.json): contrato privado ou quest com 'reward_reason'",
     "travel": "Os dias na estrada rodam como montagem (rules/travel.json#conduct): time advance pelos dias, 2–4 eventos que mudam algo e resumo"
+  },
+  "hired_by_name": {
+    "source": "rpg_adaptation; decisão do autor (2026-11-05, pop-up), com o Designer. SM §24 (faixas), §27 (serviço nobre: salário alto), §28 (fama local). Comparação: Cyberpunk RED (Haggle do Fixer, +20%) e Shadowrun (Street Cred no teste social): a fama pesa na negociação e no acesso; aqui ganha número para o Mestre não inventar o prêmio",
+    "rule": "O cartão paga pelo rank da quest, não pelo rank ou poder de quem aceita (AGENTS §13.5). Quem contrata alguém pelo nome grava a quest com 'hired_by_name' (o id do PC ou um nome de world/fame.json#names) e 'rank' pelo risco que o cartão mediria (guild.json#quest_types). A faixa do rank (quest_rewards; escolta, escort.daily × escort_days) ganha o prêmio do renome desse nome na região do contratante (a cadeia de locais do giver). Teto = topo × (1 + prêmio); com renome floor_from ou mais, piso = meio da faixa; reputação abaixo de reputation_min: sem prêmio nem piso (contratam apesar do nome). Fora disso, QUEST_REWARD_NAME, e o reward_reason não abre o limite. Abaixo do piso só quando o PC escolhe cobrar menos: reward_reason que começa com pc_discount_prefix. A fama decide quem ouve falar; o que o contratante oferece sai da agenda dele",
+    "premium": [[0, 0], [20, 0.25], [40, 0.5], [60, 1.0], [80, 2.0]],
+    "floor_from": 20,
+    "reputation_min": 50,
+    "pc_discount_prefix": "pedido do PC:"
   },
   "acquisitions_gold": {
     "source": "SM §25 (em Ouros Asura)",

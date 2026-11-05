@@ -574,6 +574,9 @@ Sem isso, `QUEST_SCALE` (aviso); se toda arte da ficha fica 2+ acima, a escala d
 `reward_reason`, senão `QUEST_REWARD`). O dinheiro de rank baixo vem da venda de
 materiais, não da quest. Escolta grava `escort_days`: o teto passa a ser
 `economy.json#escort.daily[rank]` × dias, e comida e pousada são do contratante.
+Contrato pelo nome grava `hired_by_name` (o id do PC ou um nome de `world/fame.json#names`) e `rank` pelo risco que
+o cartão mediria: a faixa ganha o prêmio do renome na região do contratante, com piso no meio da faixa a partir de
+renome 20, e o `reward_reason` não abre esse limite (`QUEST_REWARD_NAME`; `rules/economy.json#hired_by_name`).
 Quest que revela mais que o cartão é reclassificada: `set` em `rank` com reason
 `guilda:<NPC>; <achado>`, e a recompensa segue a faixa nova (`guild.json#reclassification`).
 Valor ainda a negociar em cena (reclassificação, contrato aberto): `reward.pending: true`;
