@@ -18,7 +18,7 @@ BRANCH = next((r for r in ("arquivo/mestre-grokbot", "origin/mestre-grokbot")
               "origin/mestre-grokbot")
 MESAS = {"klein": ("campaigns/klein_caelwyn/", None, "Apeiron"),
          "dante": ("campaigns/dante_silverhawk/", BRANCH, "Aden")}
-TIQUES = {  # tiques de LLM vistos nas duas mesas (design/DIAGNOSTICO.md §3); contagem, não lista de proibição
+TIQUES = {  # tiques de LLM vistos nas duas mesas (diagnóstico F2 §3, no git); contagem, não lista de proibição
     "sem saber por quê": r"sem saber por qu[eê]",
     "gesto congelado": r"\b(para|parou|pára) (a meio caminho|no meio do caminho|no copo|de mastigar)|colher[^.]{0,40}\bpar(a|ou)\b",
     "olhar a mais": r"um instante a mais|um pouco mais do que",

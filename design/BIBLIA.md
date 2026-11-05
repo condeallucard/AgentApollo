@@ -3,7 +3,7 @@
 > F3, em construção. O "porquê" e o "como" do storytelling deste RPG, para o GM em jogo
 > (o GM de cada mesa, em qualquer host) e para o DEV. Não é regra ainda: na F5 o Designer entrega
 > o texto pronto por troca, e o DEV aplica nas `policies/`, com simulação jogada antes.
-> Base: `design/DIAGNOSTICO.md`.
+> Base: o diagnóstico F2 (no git: `git show 486a7876:design/DIAGNOSTICO.md`).
 >
 > Capítulos: **1. O mundo em camadas e o curador** · **2. O menu de ação** · **3. A
 > página-mangá** · **4. Personagem com assinatura** · **5. Lugar com tema**.
@@ -385,7 +385,7 @@ Apeiron não, e a diferença é de propósito.)
 
 ### 3.7 Tiques
 
-Os tiques de LLM existem e são raros nesta amostra (`DIAGNOSTICO.md` F-e).
+Os tiques de LLM existem e são raros nesta amostra (diagnóstico F2, F-e).
 `design/medir.py` conta; não há lista de proibição (a leva 43 recusou).
 
 Um deles nasce da regra: a "Presença pública" (`narration.md` §5: beleza ou CAR acima de 20
@@ -458,7 +458,7 @@ Quem completa é a mesa, no jogo, nunca o Designer.
 
 Para manter a consistência entre imagens, a prática é: travar o rosto, depois a folha de
 modelo (frente, três-quartos, perfil, costas), e usar o retrato aprovado como referência nas
-imagens seguintes (`DIAGNOSTICO.md` §5). O retrato salvo pode voltar à narração, no host que lê
+imagens seguintes (diagnóstico F2, §5). O retrato salvo pode voltar à narração, no host que lê
 imagem.
 
 ### 4.5 O PC

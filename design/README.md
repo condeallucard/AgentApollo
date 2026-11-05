@@ -87,14 +87,12 @@ número.
 |---|---|
 | `README.md` | este contrato |
 | `MEMORIA.md` | estado, decisões e próximo passo; é o cursor do Designer |
-| `PLANO.md` | as fases (F0–F5) e as respostas do autor |
-| `DIAGNOSTICO.md` | a F2: a página e o mundo vivo, medidos, com fontes |
-| `BIBLIA.md` | a F3: o porquê e o como do storytelling, caps. 1–5 |
+| `BIBLIA.md` | a F3 (base: o diagnóstico F2, no git `486a7876:design/DIAGNOSTICO.md`; fases e respostas de 27/10 em `486a7876:design/PLANO.md`): o porquê e o como do storytelling, caps. 1–5 |
 | `REFERENCIAS.md` | o catálogo de obras, por eixo, com o filtro de conteúdo |
 | `medir.py` | as medidas, para comparar antes e depois de cada leva |
 | `APRENDIZADO.md` | o que cada mesa ensinou e vale para todo Mestre |
-| `recado-dev-N.md` | pedidos ao DEV: rascunho até o autor liberar; o DEV apaga quando aplicar (nº 0, nº 4 e nº 6 enviados em 01/11) |
-| `pesquisa/<tema>.md` | pesquisa aberta, quando houver |
+| `recado-dev.md` | **o único** recado ao DEV: o Designer edita o mesmo arquivo, rascunho até o autor liberar; depois de aplicado e conferido, o texto dá lugar ao próximo recado (o histórico fica no git e no `dev/achados_feitos.md`) |
+| `pesquisa/<tema>.md` | pesquisa aberta, quando houver; sai da árvore quando o que se buscava foi extraído |
 
 ## Fluxo de trabalho
 
@@ -117,7 +115,7 @@ número.
   não entra (AGENTS.md, topo: "Nada aqui depende de um produto"); conferir antes de propor;
 - escrever fora de `design/`, salvo o registro dos [Design] respondidos (`dev/achados.md` e
   `dev/achados_feitos.md`, num commit só deles);
-- mandar recado ao DEV sem o OK do autor;
+- mandar recado ao DEV sem o OK do autor, ou abrir um segundo arquivo de recado (é sempre o `recado-dev.md`);
 - commitar `design/` junto com arquivo de fora dela (o commit do Designer é só de `design/`);
 - fechar a conversa sem commit e push de `design/` (passo 8);
 - apresentar exemplo de design como fato de campanha.

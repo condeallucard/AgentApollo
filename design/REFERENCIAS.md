@@ -6,7 +6,7 @@
 > fontes e acrescenta.
 >
 > A pesquisa com fontes (Ryan, RimWorld, Dwarf Fortress, Generative Agents, Nêmesis,
-> Antislop, a técnica de página do mangá) está em `design/DIAGNOSTICO.md` §5.
+> Antislop, a técnica de página do mangá) está no diagnóstico F2, §5 (`git show 486a7876:design/DIAGNOSTICO.md`).
 >
 > **Filtro inviolável** (`policies/content.md`): só adultos e corpo adulto; nada de
 > menor, corpo infantil, raça de aparência infantil ou reencarnado em corpo de criança.
