@@ -79,6 +79,9 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+00. **Recado nº 21** (`design/recado-dev.md`, rascunho, 05/11): o NÃO do dado do corpo não é o contrário do gosto
+   (pedido do autor; 4 de 5 NÃO na dante saíram pequenos ou médios, porque a faixa diz "o corpo da gente do lugar"). Troca
+   de 2 faixas no `social.json#pc_desire.bands`. Espera o OK do autor.
 0. **Recado nº 20** (`design/recado-dev.md`, 05/11): **aplicado na leva 75 (`ab5c7c1e`) e conferido** (suíte do
    tema OK; replay da dante: 8 recusas em 15 skips; simulação: recusa → oráculo SIM → frase de fundo). Aceito o
    acréscimo do Dev: o oráculo NÃO, citado no skip, libera aquele lugar. **Ajuste do `theme_clear` (expira ao
@@ -95,12 +98,12 @@
      3.000 do levantamento estão na faixa B do serviço. Buraco real: o `hired_by_name` não tem número. O Dev propôs ao autor
      (05/11) a opção A (prêmio pelo renome, até 0/25/50/100/200%, sem prêmio com reputação abaixo de 50). O Designer opinou
      A + piso no meio da faixa com renome 20 ou mais + a diária + o rank do contrato privado pelo critério do cartão. O
-     acesso (quem chama) fica no nº 21. **Aplicado na leva 76 (`fdc04fd7`) e conferido**, com os três ajustes. Para o nº 21:
+     acesso (quem chama) fica no nº 22. **Aplicado na leva 76 (`fdc04fd7`) e conferido**, com os três ajustes. Para o nº 22 (porta declarada):
      a baronia do Walter está fora da cadeia de Ars (renome 0 lá), e o rumor do feito ainda não chegou à baronia.
    - rumo da campanha: a queixa do autor é justa, mas a causa não é o preço. O `thread_wandenreich` é
      `pessoal`, sem relógio, e nenhum ator do mundo tem interesse gravado no Lichtreich; a aposta do
      Walter na sucessão (gancho do `thread_tributo`) nunca chegou ao Dante. É a "porta declarada" do
-     recado nº 1 §5 (fila, item 3.5): o candidato a nº 21, com o OK do autor;
+     recado nº 1 §5 (fila, item 3.5): o candidato a nº 22, com o OK do autor;
    - mundo sanitizado: medido e real (o nº 20);
    - "limites reais": é o limite do modelo, que fica no chat (AGENTS §13). Nada a fazer no projeto.
    **Os dois [DEV] do Codex (05/11), para o DEV:** o `travel` para um local criado no mesmo lote é bug real
