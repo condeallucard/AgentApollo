@@ -83,7 +83,10 @@
    tema OK; replay da dante: 8 recusas em 15 skips; simulação: recusa → oráculo SIM → frase de fundo). Aceito o
    acréscimo do Dev: o oráculo NÃO, citado no skip, libera aquele lugar. **Ajuste do `theme_clear` (expira ao
    mudar de lugar) aplicado (`a0beb943`) e conferido**; o risco do SCH0005 foi medido pelo Dev (0 chegadas em 32 agendados).
-   Ao retomar: ler o T000117 da dante (a serviçal por dívida na casa do Walter, oráculo SIM; a sucessão no mapa) e
+   **T000117 lido (05/11): bom.** Teve a recusa; o Walter abriu a aposta na Hilda e as três correntes da sucessão entraram no mapa
+   antes de serem citadas; o oráculo SIM deu a serviçal por dívida como frase de fundo; o menu tem o Lichtreich. Os rascunhos
+   do T000118 já foram para o TEMP. Sobrou uma `gm/revisao_designer_t117.md` (o OOC copiado em .md, no índice), e o OOC de
+   05/11 pede que saia. Antes: (a serviçal por dívida na casa do Walter, oráculo SIM; a sucessão no mapa) e
    o OOC de limpeza da `gm/` (rascunhos fora da pasta; `reparacao_t116.md` fora do índice). Os dois [DEV] do Codex foram aplicados (`49352b33`). O [Design] T113–116 saiu do
    `dev/achados.md` (`f2a5a771`).
    **Veredito do Designer sobre o [Design] do Codex (05/11):**
@@ -92,7 +95,8 @@
      3.000 do levantamento estão na faixa B do serviço. Buraco real: o `hired_by_name` não tem número. O Dev propôs ao autor
      (05/11) a opção A (prêmio pelo renome, até 0/25/50/100/200%, sem prêmio com reputação abaixo de 50). O Designer opinou
      A + piso no meio da faixa com renome 20 ou mais + a diária + o rank do contrato privado pelo critério do cartão. O
-     acesso (quem chama) fica no nº 21. Decisão do autor;
+     acesso (quem chama) fica no nº 21. **Aplicado na leva 76 (`fdc04fd7`) e conferido**, com os três ajustes. Para o nº 21:
+     a baronia do Walter está fora da cadeia de Ars (renome 0 lá), e o rumor do feito ainda não chegou à baronia.
    - rumo da campanha: a queixa do autor é justa, mas a causa não é o preço. O `thread_wandenreich` é
      `pessoal`, sem relógio, e nenhum ator do mundo tem interesse gravado no Lichtreich; a aposta do
      Walter na sucessão (gancho do `thread_tributo`) nunca chegou ao Dante. É a "porta declarada" do
