@@ -98,10 +98,14 @@
    data, e "depois que o Gerard voltar" é uma intenção de NPC (`agent_state`), que o Codex já tinha. No
    máximo, um aviso barato quando um ator do agendado está noutro local na hora do disparo (medir antes).
 1. **Medir na dante** (o Mestre voltou a ser o Codex, GPT-6.1 Sol, em 04/11):
-   - o OOC de 05/11 (entregue ao autor): a recusa das duas ofertas do Walter sem retcon nem castigo; no menu, uma
-     opção que avança o Lichtreich pelo que está no estado (o relógio do Walter, 3/4, tick em 162020; a Sucessão; o
-     Conclave); a fundação pela skill `rpg-domain`, com a soberania escolhida pelo jogador; e, até o nº 20, nada de terceiro
-     skip (o oráculo de `cult_escravidao` na casa do Walter). Medir nos próximos 10 turnos;
+   - o OOC de 05/11, v2 (entregue ao autor): a reparação do Codex (`gm/reparacao_t116.md`, retcon das duas
+     ofertas) foi recusada, porque a recusa do jogador já desfaz as ofertas sem retcon; o jogador recusa e faz a opção 4
+     do T000116 (a ascensão da casa). A resposta do Walter sai da agenda dele no `political_map.json`, e a facção da
+     sucessão entra no mapa antes de ter rosto (o mapa tem 3 poderes; a rpg-domain pede 4–8). A fundação do Lichtreich
+     vai pela `rpg-domain`, com a soberania escolhida pelo jogador; até o nº 20, nada de terceiro skip. Os achados novos:
+     a distância T083 × T115 fica sem retcon (vale o local gravado); o E000220 fica como está, e o relato da Frida
+     acontece quando o Gerard voltar (pela intenção dela); a "prevenção" do Codex já está no nº 20, e o resto é
+     prosa que o engine não mede. Medir nos próximos 10 turnos;
    - o OOC da Vera (`race_meio_daemon`, CON 12) e o `adult_venue` da casa e do quarto, se o autor colou;
    - o desejo (nº 18): as primeiras adultas novas rolam o 💗? A brecha: ficha sem `sex`/`birth` não rola;
    - o ⏳ checkpoint (nº 11) e o recap da regra de mesa (nº 15–16).
