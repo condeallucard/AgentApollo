@@ -538,6 +538,9 @@ tick o marca `"status": "due"` com `"reminder": true` e lembra "📅 venceu, com
 recap até o evento ou a decisão de NPC que joga a cena levar `fulfills: "SCH…"` (`turn add event|npc … --fulfills
 SCH…`), que o fecha (`done`, `fulfilled_by`); o mesmo vale para um pendente que um NPC cumpre antes do dia. Se o dia
 vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19).
+NPC de `event.actors` com a ficha fora do local do evento (nem dentro dele, nem num local que o contém) também o segura
+em `due`: o ledger não grava quem não estava lá; se o dia vira com ele longe, não aconteceu (`missed`, sem evento), e o que ele
+queria segue no `agent_state`. Condição ("quando Gerard voltar") não é agendado: é intenção do NPC.
 Num salto de dias, o agendado que passou vira evento, como sempre.
 Disputa entre NPCs com prazo leva `"contest": "<caso>"` (`rules/checks.json#contests`) e os dois lados em `event.actors`
 (`turn add schedule … --contest <caso> --actors a,b`; senão `CONTEST_SCHEDULE`). Com o PC no lugar no dia, é cena como

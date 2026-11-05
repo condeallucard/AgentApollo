@@ -569,17 +569,37 @@ def _contest(c: Campaign, s: dict, report: list, pending: list) -> None:
 def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: list, report: list, pending: list) -> bool:
     """Agendado vencido dispara. Com ``at`` (período de ``calendar.json#day_periods``), só quando o relógio chega ao
     começo do período; sem ``at``, na virada do dia. Vencido hoje onde o PC está (ficha, ou cena com ele presente) é
-    cena: vira lembrete e o evento sai do turno que a joga (achado klein_caelwyn T000125: o conselho "de manhã" fechado à meia-noite)."""
+    cena: vira lembrete e o evento sai do turno que a joga (achado klein_caelwyn T000125: o conselho "de manhã" fechado à meia-noite).
+    NPC de ``event.actors`` com a ficha noutro lugar também segura o agendado: o ledger não grava quem não estava lá
+    (achado dante_silbern T000115: o relato de Frida a Gerard na guilda, com Gerard na residência de Walter)."""
     periods = c.universe.calendar().get("day_periods", {})
     paid = rewards_paid(c)
     pc = c.meta.get("player_character")
     scene = c.load("scene.json", {})
     here = {(c.character(pc) or {}).get("location")} | ({scene.get("location")} if pc in scene.get("present", []) else set())
     fired = False
+
+    def away(s: dict) -> list:  # NPC do agendado com a ficha fora do local do evento (nem dentro dele, nem num local maior)
+        ev = s.get("event") or {}
+        loc = ev.get("location")
+        if not loc or ev.get("type") == "travel":  # a chegada de viagem é o próprio deslocamento
+            return []
+        out = []
+        for a in ev.get("actors") or []:
+            where = (c.character(a) or {}).get("location") if a != pc else None
+            if where and loc not in c.location_chain(where) and where not in c.location_chain(loc):
+                out.append(f"{a} em {where}")
+        return out
+
     for s in ws.get("scheduled", []):
         day = int(s.get("day", 10**9))
         if s.get("status") == "due" and s.get("contest") and s.get("stake"):
             continue  # espera o PC até a cena que a joga (--fulfills)
+        if s.get("status") == "due" and day < end_abs and away(s):  # o dia virou e quem faz segue longe: não aconteceu
+            s["status"], s["missed"], fired = "done", True, True
+            report.append(f"📅 não aconteceu ({'; '.join(away(s))}, longe de {(s.get('event') or {}).get('location')}): "
+                          f"{s.get('description')} ({s.get('id')}); o que cada um quer segue no agent_state dele")
+            continue
         if s.get("status") == "due" and day < end_abs:  # o dia virou sem a cena: acontece sem o PC (mundo vivo)
             s["status"], s["missed"], fired = "done", True, True
             report.append(f"📅 passou sem cena (aconteceu sem o PC): {s.get('description')} ({s.get('id')})")
@@ -604,6 +624,12 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
                           f"decisão que a joga leva --fulfills {s.get('id')} (fica no recap até lá; o dia virando, acontece sem o PC)"
                           + (f"; a disputa: check --disputa {s['contest']} --actor {ev['actors'][0]} --vs {ev['actors'][1]}"
                              if s.get("contest") and len(ev.get("actors") or []) == 2 else ""))
+            continue
+        if away(s):
+            s["status"], s["reminder"] = "due", True
+            report.append(f"📅 venceu sem quem o faz no lugar ({'; '.join(away(s))}, longe de {ev.get('location')}): "
+                          f"{s.get('description')} — espera a volta: o evento ou a decisão que o joga leva --fulfills {s.get('id')}; "
+                          f"o dia virando com ele longe, não aconteceu")
             continue
         if s.get("contest") and s.get("stake"):
             # o PC tem palavra ou interesse nela: não se rola sem ele (decisão do autor, 2026-10-23)

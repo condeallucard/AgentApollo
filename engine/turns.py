@@ -587,11 +587,15 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
     da rota no ritmo do PC (rules/travel.json#pc_travel_dial) e grava a rota nova; a cena é montagem (travel.json#conduct)."""
     pc = c.meta["player_character"]
     origin = (c.character(pc) or {}).get("location")
-    if c.location(a.to) is None or a.to == origin:
+    # o destino ou a ficha criados num pedaço anterior do mesmo lote valem (T000115 da dante: op create + travel, BAD_PIECE)
+    made = {o["file"]: o.get("value") for o in turn.get("state_changes") or [] if o.get("op") == "create"}
+    dest = c.location(a.to) or made.get(f"world/locations/{a.to}.json")
+    if dest is None or a.to == origin:
         raise EngineError("BAD_PIECE", f"travel: destino registrado e diferente de onde o PC está ({origin}), não '{a.to}'")
     party = list(dict.fromkeys([pc, *_ids(a.party)]))
-    if [x for x in party if c.character(x) is None]:
-        raise EngineError("BAD_PIECE", f"travel --party: sem ficha: {', '.join(x for x in party if c.character(x) is None)}")
+    missing = [x for x in party if c.character(x) is None and c.character_path(x) not in made]
+    if missing:
+        raise EngineError("BAD_PIECE", f"travel --party: sem ficha: {', '.join(missing)}")
     route = _route(c, origin, a.to)
     if a.days is None and route is None:
         raise EngineError("BAD_PIECE", f"travel: sem rota gravada de {origin} a {a.to}; --days N no ritmo do mundo (a distância "
@@ -603,11 +607,12 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
     for x in party:
         turn.setdefault("state_changes", []).append({"by": "world", "op": "set", "file": c.character_path(x), "path": "location", "value": a.to})
     home = next((x for x in (origin, a.to) if c.exists(f"world/locations/{x}.json")), None)
+    leg = {"days": int(days) if days.is_integer() else days, **({"mode": a.mode} if a.mode else {})}
     if route is None and home:  # shortcut: entre dois locais só do cânone a rota não se grava; o --days volta a ser pedido
-        other = a.to if home == origin else origin
-        leg = {"to": other, "days": int(days) if days.is_integer() else days, **({"mode": a.mode} if a.mode else {})}
         turn["state_changes"].append({"by": "world", "op": "set", "file": f"world/locations/{home}.json", "path": "routes",
-                                      "value": list(c.location(home).get("routes") or []) + [leg]})
+                                      "value": list(c.location(home).get("routes") or []) + [{"to": a.to if home == origin else origin, **leg}]})
+    elif route is None and isinstance(made.get(f"world/locations/{a.to}.json"), dict):  # origem só do cânone: a rota vai no local novo
+        dest["routes"] = list(dest.get("routes") or []) + [{"to": origin, **leg}]
     tm = turn.setdefault("time", {})
     # --hours: a hora da chegada (saiu ao meio-dia, chega ao fim da tarde), fora do dial; o set time.advance_minutes trocaria os dias
     tm["advance_minutes"] = int(tm.get("advance_minutes") or 0) + round(days * float(dial) * int(c.universe.calendar()["minutes_per_day"]))         + round(float(a.hours or 0) * 60)

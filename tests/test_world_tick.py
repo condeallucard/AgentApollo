@@ -714,6 +714,26 @@ class ScheduledHourTest(SandboxCase):
         self.assertTrue(any("passou sem cena" in r for r in res["world_tick"]["report"]))
         self.assertEqual(len(self.council_events()), 1)
 
+    def test_npc_actor_elsewhere_holds_the_scheduled(self):
+        """Achado dante_silbern T000115: o relato de Frida a Gerard "na guilda, à tarde" virou evento com Gerard na
+        residência de Walter. NPC do agendado com a ficha fora do local espera (due); o dia virando com ele longe, não
+        aconteceu (sem evento). Dentro do local (a vila em Roa) dispara como sempre."""
+        council = {"type": "social", "summary": "O conselho da vila se reúne", "location": "loc_mata", "importance": 4,
+                   "actors": ["npc_bruno"]}  # Bruno está na vila
+        self.schedule(event=council)
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertEqual((self.sched()["status"], self.council_events()), ("due", []))
+        self.assertTrue(any("sem quem o faz no lugar" in r and "npc_bruno em loc_vila" in r for r in res["world_tick"]["report"]))
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertEqual((self.sched()["status"], self.sched().get("missed"), self.council_events()), ("done", True, []))
+        self.assertTrue(any("não aconteceu" in r for r in res["world_tick"]["report"]))
+        ws = self.load("agent_state/world.json")
+        ws["scheduled"] = [dict(x, id="SCH0010", day=self.reopen().today() + 1, status="pending", missed=False,
+                                event=dict(council, location="loc_roa")) for x in ws["scheduled"] if x["id"] == "SCH0009"]
+        self.reopen().write_now("agent_state/world.json", ws)
+        self.play(time={"advance_minutes": DAY})  # a vila fica em Roa: Bruno está lá
+        self.assertEqual(len(self.council_events()), 1)
+
     def test_period_in_text_without_at_warns_and_bad_at_is_refused(self):
         self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
                                                         {"id": "SCH0009", "day": START_DAY + 1, "status": "pending",

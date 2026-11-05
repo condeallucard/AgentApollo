@@ -624,6 +624,25 @@ class NarrationRequiredTest(SandboxCase):
                 turns.add_pieces(c, [line])
             self.assertIn(why, ctx.exception.message)
 
+    def test_travel_to_a_place_created_in_the_same_batch(self):
+        """T000115 da dante: op create do destino e travel no mesmo lote davam BAD_PIECE (o travel lia o estado de antes)."""
+        loc = json.dumps({"id": "loc_casa_nova", "name": "Casa Nova", "kind": "edificio", "parent": "loc_roa", "description": "casa"})
+        npc = json.dumps(character("npc_eva", name="Eva"))
+        tid, _ = turns.new_turn(self.c, "vou à casa nova com Eva", "travel.go")
+        turns.add_pieces(self.c, [f"op create loc_casa_nova '{loc}'", f"op create npc_eva '{npc}'",
+                                  "travel loc_casa_nova --party npc_eva --days 0 --hours 1", "set narrative 'A casa.'"])
+        apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        self.assertEqual((c.character(PC)["location"], c.character("npc_eva")["location"]), ("loc_casa_nova", "loc_casa_nova"))
+        self.assertEqual(c.location("loc_vila")["routes"], [{"to": "loc_casa_nova", "days": 0}])
+        # saindo de um local só do cânone, a rota fica gravada no local novo
+        self.play(state_changes=[{"by": "world", "op": "set", "file": f"entities/characters/{PC}.json", "path": "location", "value": "loc_roa"}])
+        tid, _ = turns.new_turn(self.reopen(), "vou ao sítio", "travel.go")
+        turns.add_pieces(self.c, ["op create loc_sitio '" + loc.replace("casa_nova", "sitio") + "'", "travel loc_sitio --days 1",
+                                  "set narrative 'O sítio.'"])
+        apply_turn(self.reopen(), tid)
+        self.assertEqual(self.reopen().location("loc_sitio")["routes"], [{"to": "loc_roa", "days": 1}])
+
     def test_check_reminds_that_the_pc_can_read_too(self):
         """T000142: Mila rolou para ler Ansgar e o PC, ao lado, não teve a chance (rules/checks.json#shared_reading)."""
         def run(actor):
