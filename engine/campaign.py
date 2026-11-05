@@ -109,6 +109,10 @@ class Campaign:
     def staged_files(self) -> list[str]:
         return sorted(set(self._staged) | set(self._staged_text))
 
+    def unstage(self, rel: str) -> None:
+        """Tira um arquivo encenado, sem mexer nos outros."""
+        self._staged.pop(safe_rel(rel), None)
+
     def discard(self) -> None:
         self._staged.clear()
         self._staged_text.clear()

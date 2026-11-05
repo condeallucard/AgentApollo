@@ -204,7 +204,17 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     pname = re.split(r"[,(]", patron.get("name") or "")[0].strip() if isinstance(patron, dict) else ""
     if pname and patron.get("presence") in (closing.get("presences") or []):
         tail = int(closing.get("paragraphs", 2))
-        closes = lambda t: any(re.search(rf"\b{re.escape(pname)}\b", p) for p in _prose(t.get("narrative") or "")[-tail:])  # noqa: E731
+
+        def closes(t: dict) -> bool:
+            """O fecho é o último parágrafo de prosa; os anteriores (até `tail`) só contam enquanto o seguinte é fala sem
+            sujeito ("— Olha só."), que o leitor dá a quem agiu antes. Calado antes de uma linha do mundo não fecha
+            (dante T000138–T000139: 10 falsos na klein e 10 na dante, todos assim)."""
+            paras = _prose(t.get("narrative") or "")
+            block = paras[-1:]
+            while block and len(block) < min(tail, len(paras)) and block[0].lstrip().startswith("—"):
+                block = paras[-len(block) - 1:]
+            return any(re.search(rf"\b{re.escape(pname)}\b", p) for p in block)
+
         if closes(turn):  # presença calada não conta: só o fecho (leva 45; klein 25 de 28 turnos, dante 7 de 29)
             prev = _game_turns_before(c, turn.get("turn"), int(closing["window"]) - 1)
             n = 1 + sum(map(closes, prev))

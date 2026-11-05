@@ -127,6 +127,41 @@ class RaceTest(SandboxCase):
         self.assert_refused("CHILDLIKE_IN_ADULT_VENUE", **self.born("npc_men", birth=(440, "verao", 3), location="loc_casa"))
         self.play(**move("loc_ars"))
 
+    def test_the_house_created_in_the_same_batch_carries_the_draw_and_the_portrait_comes_after_the_dice(self):
+        """Achado dante_silbern T000140: `op create loc_lirio…` e depois `op create npc_*` com location nele davam
+        RACE_NO_DEMOGRAPHY (a cadeia do local do lote não existia para o dado), o 🧭 mostrava `📍 ?`, e o create exigia
+        profile.appearance antes de a raça sair do dado. O local do lote entra na cadeia (e o adult_venue dele no filtro
+        'adulta'); o retrato que falta na ficha que o dado acabou de rolar fica pendente para o lote seguinte."""
+        _, rows = race_table(self.reopen(), "loc_vila", [])
+        halfling = sum(w for r, w in rows[:[r for r, _ in rows].index("race_halfling") + 1])  # a face do halfling na rua
+        doc = character("npc_lirio", location="loc_casa")
+        del doc["profile"]["race"], doc["profile"]["appearance"]
+        old = dice_mod.default_rng
+        dice_mod.default_rng = lambda sides: halfling
+        try:
+            turns_mod.new_turn(self.reopen(), "", "")
+            res = turns_mod.add_pieces(self.reopen(), [["op", "create", "loc_casa", json.dumps(CASA)],
+                                                       ["op", "create", "npc_lirio", json.dumps(doc)],
+                                                       ["set", "scene.location", "loc_casa"],
+                                                       ["set", "intent.type", "creation.npc"]])
+        finally:
+            dice_mod.default_rng = old
+        race = self.reopen().load(f"turns/{res['turn']}.json")["state_changes"][1]["value"]["profile"]["race"]
+        self.assertNotIn(race, ("race_halfling", "race_migurd"))  # a casa do lote é adult_venue: o filtro 'adulta' entrou
+        self.assertIn("🎲 npc_lirio: raça pela demografia de loc_continente_central (adulta)", "\n".join(res["race"]))
+        self.assertTrue(res["header"].startswith(f"📍 {CASA['name']} ·"), res["header"])
+        self.assertTrue(any("profile.appearance" in e["message"] for e in res["pending"]), res["pending"])
+        portrait = turns_mod.add_pieces(self.reopen(), [["op", "set", "npc_lirio", "profile.appearance", "Alta, de cabelo curto."]])
+        self.assertEqual(portrait["pending"], [])
+        self.assertTrue(self.apply_pending())
+        self.assertEqual(self.char("npc_lirio")["profile"]["race"], race)  # o retrato não rola a raça de novo
+        # o retrato que falta em ficha de raça escolhida à mão continua recusando no lote
+        hand = character("npc_mao2")
+        del hand["profile"]["appearance"]
+        turns_mod.new_turn(self.reopen(), "", "")
+        with self.assertRaises(ValidationFailed):
+            turns_mod.add_pieces(self.reopen(), [["op", "create", "npc_mao2", json.dumps(hand)], ["set", "intent.type", "creation.npc"]])
+
     def apply_pending(self):
         from engine.apply import apply_turn
         from engine.turns import next_turn_id

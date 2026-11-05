@@ -8,6 +8,7 @@ estas funções; o agente sem Python segue o mesmo formato à mão
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import json
 import re
@@ -297,6 +298,24 @@ def _derive_hp(c: Campaign, sheet) -> None:
         hp.setdefault("current", hp["max"])
 
 
+@contextlib.contextmanager
+def batch_locations(c: Campaign, turn: dict):
+    """Os locais que o lote cria (`op create world/locations/…`) valem na cadeia enquanto o lote se monta: o dado da raça
+    e o 🧭 liam só o disco, e a ficha da casa nova dava RACE_NO_DEMOGRAPHY e `📍 ?` (achado dante T000140). Só os que
+    nem existem nem estão encenados; saem ao fim, e o resto do que estava encenado fica."""
+    added = []
+    for o in turn.get("state_changes") or []:
+        rel = str(o.get("file") or "")
+        if o.get("op") == "create" and rel.startswith("world/locations/") and isinstance(o.get("value"), dict) and not c.exists(rel):
+            c.stage(rel, o["value"])
+            added.append(rel)
+    try:
+        yield
+    finally:
+        for rel in added:
+            c.unstage(rel)
+
+
 def _race_of(c: Campaign, turn: dict, rel: str, sheet) -> None:
     """O NPC novo sem raça concreta ganha a do dado pela demografia do lugar (rules/races.json#demography; recado nº 19 do
     Designer): o Mestre passa só o filtro em profile.race; 'adulta' entra sozinha em cena íntima e em local adult_venue."""
@@ -312,9 +331,10 @@ def _race_of(c: Campaign, turn: dict, rel: str, sheet) -> None:
     if c.universe.race(asked) is not None or not set(filters) <= known:
         return  # à mão: o ⚙️ do turn add a mostra; fora da tabela, o apply recusa (RACE_NOT_CONCRETE)
     lid = sheet.get("location") or (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
-    if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"} or adult_venue(c, lid):
-        filters.append("adulta")
-    prof["race"] = race_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"), lid, sorted(set(filters)))["answer"]
+    with batch_locations(c, turn):  # a casa criada num pedaço anterior do lote (achado dante T000140)
+        if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"} or adult_venue(c, lid):
+            filters.append("adulta")
+        prof["race"] = race_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"), lid, sorted(set(filters)))["answer"]
 
 
 def race_lines(c: Campaign, turn: dict) -> list[str]:
@@ -717,7 +737,8 @@ def header_line(c: Campaign, turn: dict) -> str:
     cal = c.universe.calendar()
     clock = cal_mod.advance(cal, c.clock, int((turn.get("time") or {}).get("advance_minutes") or 0))
     loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
-    place = ((c.location(loc) if loc else None) or {}).get("name") or "?"
+    with batch_locations(c, turn):  # o local que o próprio lote cria (achado dante T000140: `📍 ?`)
+        place = ((c.location(loc) if loc else None) or {}).get("name") or "?"
     period = cal_mod.period_of(cal, clock)
     labels = cal.get("season_labels", {})
     season = labels.get(clock["season"], clock["season"]).lower()
@@ -796,10 +817,24 @@ def _blame(err: dict, origin: list[dict]) -> dict:
     return dict(err, message=f"linha {hit['line']} ({hit['text']}): {err['message']}") if hit else err
 
 
+def _portrait_after_dice(c: Campaign, turn: dict, errors: list[dict]) -> list[dict]:
+    """Os erros de profile.appearance das fichas que este turno cria com a raça pelo dado: o retrato depende da raça, que
+    só sai do dado dentro do create, e o Mestre o escreve no lote seguinte (achado dante T000140, o placeholder trocado)."""
+    from .dice import read_log
+
+    rolled = {r.get("npc") for r in read_log(c.root).values() if r.get("kind") == "race"}
+    born = {str(o.get("file")) for o in turn.get("state_changes") or [] if o.get("op") == "create"
+            and str(o.get("file") or "").startswith("entities/characters/")
+            and str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") in rolled}
+    return [e for e in errors if e.get("code") == "SCHEMA" and e.get("where") in born
+            and "profile.appearance obrigatório" in (e.get("message") or "")]
+
+
 def add_pieces(c: Campaign, lines: list) -> dict:
     """Acrescenta pedaços ao turno proposto. Cada linha é um pedaço (str no formato da CLI, ou lista de argumentos).
     O lote é validado pelo próprio apply sem gravar: erro novo recusa o lote inteiro, nada é gravado
-    (decisão do autor, 2026-10-18); erro que já estava no turno sai como pendente."""
+    (decisão do autor, 2026-10-18); erro que já estava no turno sai como pendente, e o retrato da ficha que o dado
+    acabou de rolar também (_portrait_after_dice)."""
     tid = next_turn_id(c)
     rel = f"turns/{tid}.json"
     before = c.load_copy(rel) if c.exists(rel) else None
@@ -841,6 +876,9 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     if errors:  # o turno de antes só roda de novo quando há erro: o lote limpo custa um apply sem gravar
         old = {_key(e) for e in _dry_run(c, rel, before)[0]}
         new = [e for e in errors if _key(e) not in old]
+        later = _portrait_after_dice(c, turn, new)
+        if later and all(e in later or e["code"] == "POST_STATE_INVALID" for e in new):
+            new = []  # só falta o retrato da ficha que o dado acabou de rolar: fica pendente, e o apply final ainda o cobra
         if new:
             rep = Report()
             rep.errors = [_blame(e, origin) for e in new if e["code"] != "POST_STATE_INVALID"] or new

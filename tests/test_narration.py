@@ -53,6 +53,22 @@ class NarrationAuditTest(SandboxCase):
                 for n in (closing, closing, mute, closing, closing)]
         self.assertEqual(seen, [True, True, None, False, False])  # 3 de 5 fecha; a cena com ele mudo não conta nem avisa
 
+    def test_patron_in_the_penultimate_paragraph_does_not_close_when_the_world_does(self):
+        """Achado dante_silbern T000138–T000139: Aden calado no penúltimo parágrafo e a rua no último; o PATRON_CLOSING
+        acusava "Aden fecha a cena". O fecho é o último parágrafo de prosa; o anterior só conta quando o último é a fala
+        dele (o "No arco, Apeiron se debruça." + "— Olha só." da klein, leva 45). Medido: 10 falsos na klein e 10 na
+        dante, todos com o patrono calado antes de uma linha do mundo ou do tempo."""
+        meta = self.c.path("campaign.json")
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["patron"] = {"id": "npc_davi", "name": "Davi, o Vazio", "presence": "presente"}
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        prose = GOOD.split("\n\n" + MENU_TXT)[0]
+        world = prose + "\n\nNa cerca, Davi está de olhos fechados.\n\nA rua segue até a guilda, e as lanternas se acendem.\n\n" + MENU_TXT
+        quip = prose + "\n\nNo alto da cerca, Davi se debruça.\n\n— Rastro de bêbado.\n\n" + MENU_TXT
+        seen = [self.audit(narrative=n, player_input="sigo o rastro", mentions=[PC, "npc_bruno", "npc_davi"]).get("PATRON_CLOSING")
+                for n in (world, world, world, quip, quip, quip)]
+        self.assertEqual(seen, [None, None, None, True, True, False])  # a rua fecha; a fala dele depois do gesto é dele
+
     def test_earth_is_the_planet_not_the_discipline_nor_the_soil(self):
         """Achado klein_caelwyn T000055: NO_EARTH acusou 'Terra' na linha ⚙️ ('rank terra=santo', com travessão).
         Linha de mecânica (começa com símbolo) e opção de menu não são fala; 'terra' minúscula é chão; 'Terra' como

@@ -106,7 +106,9 @@ Tempo no `--since` e no `schedule`: dias (`-40`, `+3`) ou `semanas`/`estações`
 **Validação:** o lote entra no turno em memória e roda o `apply` com `dry_run` (staging descartado). Erro que não
 existia antes do lote recusa o lote inteiro (nada gravado; a mensagem diz a linha); erro que já estava no turno
 (JSON à mão) sai como pendente; sem pendente, "o turno já passa no apply". Nenhuma regra é copiada: o pedaço
-passa pelas mesmas checagens do `apply`.
+passa pelas mesmas checagens do `apply`. A ficha que o dado da raça acabou de rolar pode chegar sem
+`profile.appearance` (pendente: o retrato vem no lote seguinte, com a raça do 🎲); o local que o lote cria vale na
+cadeia do dado da raça (demografia, `adult_venue`) e no 🧭.
 
 **Vazio:** turno relevante sem nenhum pedaço, resolução, narração, memória nem tempo (fora de `world.*`) → `TURN_EMPTY`: quase sempre o lote foi recusado e a saída do `turn add` (código 1) se perdeu num pipe. Turno de jogo (com `player_input`, fora de `meta.*`, `creation.*` e `world.*`) sem `narrative` → `NARRATIVE_MISSING`: a auditoria (🎲, menu, agência) lê o texto do turno. O dia que vira sem `scene.time_label` e `scene.situation` novos avisa `SCENE_STALE`; rótulo que o turno não regravou e que o relógio desmente (`TIME_LABEL_CLOCK`) o apply refaz como "<período> do dia N". `event_amend` vazio recusa (`SCHEMA`). NPC em `scene.present` com a ficha em outro lugar vai para `scene.location` (`SCENE_MOVED`; o patrono fica). No turno de um evento só, no lugar da cena e sem o PC viajar, ator ou testemunha que não estava na cena antes nem depois avisa `EVENT_OUTSIDE_SCENE`; K com chegada ou compromisso no futuro (`language_register.<língua>.arrival`) sem agendado no lote nem pendente que divida 2+ palavras com ele avisa `ARRIVAL_UNSCHEDULED`. O lance `avanco` da iniciativa cita o passo do plano, senão o objetivo ativo parado há mais tempo (a última decisão que o citou em `motive`), senão a 1ª intenção. `--fulfills SCH…` fecha o agendado que a cena jogou (`done`, `fulfilled_by`). `set config` mescla fundo (JSON Merge Patch: `null` apaga).
 

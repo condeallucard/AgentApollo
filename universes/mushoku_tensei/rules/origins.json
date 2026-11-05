@@ -513,7 +513,7 @@
       "window": 5,
       "limit": 3,
       "paragraphs": 2,
-      "rule": "PATRON_CLOSING (auditoria da narração, no turn add e no engine narration): o nome do patrono num dos 'paragraphs' últimos parágrafos de prosa em 'limit' dos 'window' turnos de jogo até este. Presença calada no meio da cena não conta. Aviso, não recusa"
+      "rule": "PATRON_CLOSING (auditoria da narração, no turn add e no engine narration): o nome do patrono no fecho em 'limit' dos 'window' turnos de jogo até este. O fecho é o último parágrafo de prosa; o anterior entra (até 'paragraphs') só quando o último é fala sem sujeito, a dele. Calado antes da linha do mundo não fecha (achado dante T000138–T000139). Aviso, não recusa"
     }
   },
   "existing_character_paths": {
