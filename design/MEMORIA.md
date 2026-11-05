@@ -81,12 +81,12 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-000. **Recado nº 22 (`design/recado-dev.md`, RASCUNHO, 05/11): o feito que ninguém marcou.** Pedido do autor (fama, recompensa
+000. **Recado nº 22 (`design/recado-dev.md`, LIBERADO em 05/11): o feito que ninguém marcou.** Pedido do autor (fama, recompensa
    do mundo, primeira magia). Medido na dante: 1 feito em 257 eventos, 2 rumores, 3 mudanças de fama, 0 recompensa do mundo;
    a cadeia (eco, recompensa, fama) só liga com a marca do Mestre, e o `_is_feat` exige o PC em `actors` (o rei que delega
    nunca faz feito). Engine: A–F (FEAT_UNMARKED pelo encontro fechado, feito da casa, FEAT_NO_RUMOR, review no `/salvar`,
    ⏳ por KB, `event_amend` com `feat`). Campanha (o autor liberou o Dev nela): o duelo vira feito de rank A, rumor e
-   fama, vínculos da Hilda/Frida/Rolf; o feudo NÃO paga o feito (teste 1). **Ao retomar:** o autor libera e envia; o rank do duelo é A (decidido 05/11); falta decidir o B (feito da casa); depois conferir a leva e a campanha. A sessão da dante roda agora neste
+   fama, vínculos da Hilda/Frida/Rolf; o feudo NÃO paga o feito (teste 1). **Ao retomar:** liberado pelo autor (duelo rank A; o B, feito da casa, aprovado); o autor envia ao Dev; depois conferir a leva e a campanha. A sessão da dante roda agora neste
    host (Claude), não no Codex; o T000133 foi aplicado aqui. Os 6 [Design] T113–T132 foram respondidos (`ec80818d`).
 00. **Recado nº 21** (`design/recado-dev.md`): **aplicado na leva 79 (`d71625aa`) e conferido** (faixas NÃO e NÃO, mas com o
    texto do Dev, escolhido pelo autor; §B no `checks.json#oracle.margin_meaning`; §C na rpg-turn, passo 1; simulação: grande,

@@ -3,7 +3,7 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–21) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 22 — o feito que ninguém marcou (RASCUNHO, 2026-11-05)
+## Nº 22 — o feito que ninguém marcou (LIBERADO pelo autor, 2026-11-05)
 
 **Origem:** o autor, olhando a dante: "a fama mal foi usada. Dante nunca teve uma recompensa do mundo (...) Também usou
 magia pela primeira vez e não teve consequência em fama". Ele pediu uma auditoria dos turnos da mesa e quer saber o que
@@ -46,7 +46,8 @@ retcon a fazer na magia**; ela entra no rumor do duelo, se o mundo decidir cont�
   gatilho é o encontro fechado, não o tipo `combat.end`: o duelo acabou num `combat.round` (T000128). Medido na dante:
   dispara 1 vez (T000128) e acerta 1. O T000042 (a aranha) fechou sem ninguém de fora, e o T000044 já tinha a marca.
   Medir na klein e no j3 antes de aplicar.
-- **B. O feito da casa** (decisão do autor). O ato de um membro da party ou da casa do PC (facção com `leader` = PC),
+- **B. O feito da casa** (**aprovado pelo autor, 05/11**; sem ele, a marca do item 1 da campanha não liga eco nem
+  recompensa, porque o Dante não está em `actors` no E000245). O ato de um membro da party ou da casa do PC (facção com `leader` = PC),
   feito com o PC presente nas testemunhas, conta como feito do PC, e a fama vai para o nome que a região conhece.
   Mudança no `_is_feat` e no texto de `social.json#victory_echo.feat`.
 - **C. `FEAT_NO_RUMOR` (aviso).** Um feito sem rumor nascido no lote. Dentro de uma cidade grande o rumor anda em horas
