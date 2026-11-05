@@ -89,8 +89,10 @@
    **Veredito do Designer sobre o [Design] do Codex (05/11):**
    - economia: a autocrítica do Codex erra. O trio ser A não sobe o preço (AGENTS §13.5; o
      `economy.json#escort.hired_by_name` paga pela fama na região, e a dos Quincy em Ars é renome 13). Os
-     3.000 do levantamento estão na faixa B do serviço. Buraco real: o `hired_by_name` não tem número
-     (cada GM inventa o prêmio da fama). Fica como pergunta ao autor, sem recado ainda;
+     3.000 do levantamento estão na faixa B do serviço. Buraco real: o `hired_by_name` não tem número. O Dev propôs ao autor
+     (05/11) a opção A (prêmio pelo renome, até 0/25/50/100/200%, sem prêmio com reputação abaixo de 50). O Designer opinou
+     A + piso no meio da faixa com renome 20 ou mais + a diária + o rank do contrato privado pelo critério do cartão. O
+     acesso (quem chama) fica no nº 21. Decisão do autor;
    - rumo da campanha: a queixa do autor é justa, mas a causa não é o preço. O `thread_wandenreich` é
      `pessoal`, sem relógio, e nenhum ator do mundo tem interesse gravado no Lichtreich; a aposta do
      Walter na sucessão (gancho do `thread_tributo`) nunca chegou ao Dante. É a "porta declarada" do
