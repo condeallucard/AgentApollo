@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from . import rules as R
 from .campaign import Campaign
 from .errors import Report
@@ -85,10 +87,12 @@ def _in_place(c: Campaign, region: str | None, loc: str | None) -> bool:
     return bool(region and loc) and (region in c.location_chain(loc) or loc in c.location_chain(region) or region == loc)
 
 
-def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, name: str | None = None) -> bool:
+def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, name: str | None = None, fame: bool = False) -> bool:
     """Algo aconteceu ali neste turno (evento; com testemunhas se ``public``) ou a notícia chegou (rumor nascido neste
     turno na cadeia da região ou já entregue a ela) — SM §28: fama viaja por boca, nunca por decreto. O rumor só conta
-    para o nome por que conhece o PC ('as'; None é o nome verdadeiro): o do Wyn não sobe a fama do herdeiro."""
+    para o nome por que conhece o PC ('as'; None é o nome verdadeiro): o do Wyn não sobe a fama do herdeiro. Na fama
+    (``fame``), o rumor entregue conta só se chegou no dia da última mudança de fama desse nome ali ou depois
+    (social.json#fame.gain.lock): o que chegou antes já pagou."""
     for e in turn.get("events", []) or []:
         if (e.get("witnesses") or not public) and _in_place(c, region, e.get("location")):
             return True
@@ -96,8 +100,41 @@ def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, n
         return True
     chain = set(c.location_chain(region)) | {region}
     renamed = {r["rumor"]: r.get("as") for r in turn.get("rumors", []) or [] if r.get("rumor")}  # marcados neste turno
-    return any(chain & set(r.get("delivered") or []) for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", [])
-               if not r.get("retracted") and renamed.get(r.get("id"), r.get("as")) == name)
+    since = _last_fame_day(c).get((name, region), -1) if fame else -1
+    for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
+        if r.get("retracted") or renamed.get(r.get("id"), r.get("as")) != name:
+            continue
+        arrived = {x.get("to"): int(x.get("day", 0)) for x in r.get("reach") or []}
+        arrived.setdefault(r.get("origin"), int(r.get("started_day", 0) or 0))
+        if any(arrived.get(loc, since) >= since for loc in chain & set(r.get("delivered") or [])):
+            return True
+    return False
+
+
+def _last_fame_day(c: Campaign) -> dict:
+    """(nome, região) → dia da última mudança de fama aplicada ali (None é o nome verdadeiro). Ensaio do recado nº 22: R0001
+    e R0002, entregues em Ars nos dias 8 e 9 e já pagos, liberavam qualquer subida do renome Quincy em Ars (o T000115 do dia
+    16, e o +2 do duelo). O entregue que ainda não pagou segue valendo num turno depois (klein T000105, T000112, T000145:
+    'rumor:R… chegou a Ars', medido em 2026-11-05)."""
+    last: dict = {}
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") != "applied":
+            continue
+        day = int((t.get("clock_before") or {}).get("absolute_day", 0) or 0)
+        for o in t.get("state_changes") or []:
+            if o.get("file") != "world/fame.json":
+                continue
+            tree = o.get("value")
+            for key in reversed([k for k in re.split(r"\.", str(o.get("path") or "")) if k]):
+                tree = {key: tree}
+            if not isinstance(tree, dict):
+                continue
+            pairs = [(None, loc) for loc in (tree.get("regions") or {})]
+            pairs += [(n, loc) for n, v in (tree.get("names") or {}).items() if isinstance(v, dict) for loc in (v.get("regions") or {})]
+            for p in pairs:
+                last[p] = max(last.get(p, -1), day)
+    return last
 
 
 def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
@@ -110,7 +147,7 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
         for name, region, rec in fame_records(c.load("world/fame.json", {})):
             b = before.get((name, region)) or {"renome": 0, "reputacao": 50}
             grew = int(rec.get("renome", 0) or 0) > int(b.get("renome", 0) or 0)
-            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region, name=name):
+            if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region, name=name, fame=True):
                 rep.error("FAME_UNSOURCED", f"fama em {region}{f' (como {name})' if name else ''} muda sem feito ali nem rumor que tenha "
                                             f"chegado: fama viaja por boca, local em dias, regional em meses (SM §28; exceção: reason "
                                             f"sete_potencias:<assento>)")

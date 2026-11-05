@@ -46,6 +46,8 @@ class FameTest(SandboxCase):
         self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
         self.play(intent={"type": "time.skip"}, time={"advance_minutes": 40 * 24 * 60})  # regional em meses: 30 dias
         self.play(state_changes=[op("world", "set", FAME, "regions.loc_fittoa", {"renome": 10, "reputacao": 60})])
+        # o rumor que já pagou não paga de novo (ensaio do recado nº 22: R0001 e R0002, de dias antes, liberavam o +2 do duelo)
+        self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "regions.loc_fittoa.renome", 12)])
 
     def test_rumor_about_the_pc_without_fame_line_warns(self):
         # achado klein_caelwyn T000027: 26 turnos de rumor entregue em Ars sem fama registrada ali
