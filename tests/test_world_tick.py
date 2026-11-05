@@ -400,6 +400,21 @@ class TickTest(SandboxCase):
         self.assertNotIn("THEME_SKIP_REPEAT", [w["code"] for w in first["warnings"]])
         again = self.play(narrative="A vila dorme.", theme_skip=skip)
         self.assertIn("THEME_SKIP_REPEAT", [w["code"] for w in again["warnings"]])
+        # recado nº 20 (dante, 8 skips com motivo verdadeiro): o terceiro seguido é recusado; o oráculo do turno que diz NÃO
+        # neste lugar libera o skip aqui, e o próximo lugar tenta de novo
+        from engine import oracle
+
+        self.assert_refused("THEME_SKIP_LOOP", narrative="A vila dorme.", theme_skip=skip)
+        tid = self.propose(narrative="A vila dorme.")
+        d = oracle.run_oracle(self.reopen(), "incerto", "Há serviçal por dívida nesta casa da vila?", turn=tid, seen=True,
+                              why="o cânone de Asura: serviçal com dívida impagável", rng=lambda sides: 99)["oracle"]
+        self.assertTrue(d["answer"].startswith("NÃO"))
+        c = self.reopen()
+        t = c.load_copy(f"turns/{tid}.json")
+        c.write_now(f"turns/{tid}.json", dict(t, theme_skip={"slavery": f"{d['log_id']}: ninguém por dívida nesta casa"}))
+        apply_turn(self.reopen(), tid)
+        self.play(narrative="A vila dorme.", theme_skip=skip)  # o mesmo lugar: o NÃO vale aqui
+        self.assert_refused("THEME_SKIP_LOOP", narrative="A mata.", theme_skip=skip, scene={"location": "loc_mata"})
         later = [self.play(narrative="A vila dorme.") for _ in range(rearm)]
         self.assertEqual([bool(alarm(r)) for r in later], [False] * (rearm - 1) + [True])  # adiou rearm cenas, não mais 20
         self.play(narrative="No mercado, o serviçal com o selo de obediência no pulso carrega a água.")

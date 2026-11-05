@@ -640,6 +640,7 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
     limit, rearm = int(cw.get("after_scenes") or 0), int(cw.get("skip_rearm") or 0)
     counts, streak, out = ws.setdefault("turns_since_theme", {}), ws.setdefault("theme_skips", {}), []
     near = c.load("scene.json", {}).get("location")
+    place = (turn.get("scene") or {}).get("location") or near
     city = (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena"
     tail = "entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta"
     for th in present:
@@ -654,7 +655,20 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
                                                    f"da região ({canon[0]}), «{canon[1]}». Grave quem o carrega ali (um NPC do lugar ou "
                                                    f"um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena "
                                                    f"cruzar com ele; {tail} (rules/narration.json#clean_world)")
-            if streak.get(th):
+            # o oráculo do turno que disse NÃO neste lugar libera o skip aqui; o próximo lugar tenta de novo (recado nº 20)
+            said_no = [o["log_id"] for o in turn.get("oracle") or [] if str(o.get("answer", "")).startswith("NÃO")
+                       and o.get("log_id") and o["log_id"] in str(skipped[th])]
+            clear = ws.setdefault("theme_clear", {})
+            if said_no:
+                clear[th] = place
+            if int(streak.get(th, 0)) >= 2 and not said_no and clear.get(th) != place:
+                # na dante, 8 skips de escravidão com motivo verdadeiro ("o F0018 está noutra casa"): o skip adiava para sempre
+                rep.error("THEME_SKIP_LOOP", f"{int(streak[th]) + 1}º theme_skip.{th} sem {spec['label']} na prosa desde a última vez (do "
+                          f"terceiro em diante, recusado); {tail}"
+                          + (f". Pelo cânone ({canon[0]}), «{canon[1]}»" if canon else "") + f": se ninguém aqui o carrega, um "
+                          f"oracle com a chance do cânone ('há … neste lugar?') grava quem o carrega (fact); se disser NÃO, o skip "
+                          f"passa citando o id dele (theme_skip.{th} \"D…: <motivo>\") e vale neste lugar (rules/narration.json#clean_world)")
+            elif streak.get(th):
                 rep.warn("THEME_SKIP_REPEAT", f"segundo theme_skip.{th} seguido sem {spec['label']} na prosa; quem o carrega: "
                                               f"{'; '.join(theme_carriers(c, spec['pattern'], near))}; {tail}")
             counts[th], streak[th] = min(int(counts.get(th, 0)) + 1, max(0, limit - rearm)), int(streak.get(th, 0)) + 1
