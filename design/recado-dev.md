@@ -3,7 +3,15 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–21) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 22 — o feito que ninguém marcou (LIBERADO pelo autor, 2026-11-05)
+## Nº 22 — o feito que ninguém marcou (aplicado nas levas 82–86 e na campanha `5e60ab4c`, e conferido, 2026-11-05)
+
+> **Conferido pelo Designer:** `_is_feat` conta o E000245 (Gerard, da `fac_casa_silbern`, nos atores; o Dante nas
+> testemunhas); feat A, importância 7; o campo agora é filho de `loc_ars`; R0003 (a chuva do T000134) e R0004 (o duelo)
+> chegam a Ars no dia 162016, e a fama sobe na entrega; Walter conta o duelo e a cura, a Hilda leva só ao pai, o Rolf
+> cala; vínculos revistos (Gerard e Pernida 5, Walter 1, arestas novas da Hilda, da Frida e do Rolf); `validate` limpo;
+> eco e recompensa vencem no dia 162022 (a recompensa também em 10 turnos de cena). Acréscimos do Dev: rumor que já pagou
+> fama não paga de novo (83), refazer o alcance do rumor no retcon (84), aresta nova conta na revisão (85), o prazo da
+> recompensa só conta turnos de cena (86). Ficou de fora: a raridade por rank (com pesquisa, depois).
 
 **Origem:** o autor, olhando a dante: "a fama mal foi usada. Dante nunca teve uma recompensa do mundo (...) Também usou
 magia pela primeira vez e não teve consequência em fama". Ele pediu uma auditoria dos turnos da mesa e quer saber o que

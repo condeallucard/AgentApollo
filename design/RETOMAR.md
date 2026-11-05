@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 22 (design/recado-dev.md) LIBERADO: duelo feito rank A, feito da casa aprovado; o autor envia ao Dev, que também mexe na campanha. Ao receber o pronto: conferir o diff e a campanha (validate, ECHO_MISSING e REWARD_DUE do duelo, fama e rumor, vínculos da Hilda/Frida/Rolf, menu do T000133 igual). A dante roda neste host. Ler design/MEMORIA.md.
-- **Escrito em:** 2026-11-05 17:57 UTC
+- **Próximo passo:** Recado nº 22 aplicado (levas 82-86, campanha 5e60ab4c) e conferido. Próximo: medir na dante o eco (Konrad) e a recompensa A do mundo até o dia 162022 e a fama na entrega de R0003/R0004; depois a raridade por rank (pesquisa) e a fila do design/MEMORIA.md.
+- **Escrito em:** 2026-11-05 18:27 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
