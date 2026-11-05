@@ -41,14 +41,14 @@ um só, siga-o; com vários ou nenhum, **pergunte**.
 ## 3. Ordem de leitura
 
 - **Jogo:** este arquivo → cursor da mesa → skill `rpg-resume` (ou
-  `rpg-start-campaign` para campanha nova) → `gm/turn.md`. Regras,
+  `rpg-start-campaign` para campanha nova) → skill `rpg-turn`. Regras,
   cânone e fichas, **sob demanda**.
 - **Desenvolvimento:** este arquivo → `docs/architecture.md` →
   `docs/state_format.md` → `engine/README.md`.
 
-Nunca dependa do histórico da conversa: se não está nos arquivos, não
-aconteceu. Achado de engenharia feito durante o jogo vai para
-`dev/achados.md` **na mesma resposta** (anotar não é editar regra).
+Lembre pelos arquivos: se não está neles, não aconteceu. Achado de
+engenharia feito durante o jogo vai para `dev/achados.md` **na mesma
+resposta** (anotar não é editar regra).
 
 ## 4. Princípio fundamental
 
@@ -94,76 +94,69 @@ Para toda **ação relevante**:
 
 Relevante = muda estado, rola dado/oráculo, estabelece fato referenciável,
 consome tempo, envolve decisão de NPC com consequência, ou muda local,
-relação ou conhecimento. Detalhes: `gm/turn.md` e skill `rpg-turn`.
+relação ou conhecimento. Passo a passo: skill `rpg-turn` (sem Python:
+`gm/turn.md`).
 
 ## 7. Engine (o escritor padrão)
 
 ```bash
-python3 -m engine status   <c>            # estado atual
 python3 -m engine recap    <c>            # bloco de retomada (cena, menu em aberto)
-python3 -m engine turn new <c>            # cria turns/T*.json com id/revisão/relógio
-python3 -m engine turn add <c> <<'FIM'    # monta o turno por pedaços, validados sem gravar (gm/turn.md §4)
+python3 -m engine status   <c>            # estado atual
+python3 -m engine turn new <c> --input "<texto>" --type <cat.sub>   # abre turns/T*.json com id/revisão/relógio
+python3 -m engine turn add <c> <<'FIM'    # o turno por pedaços, validados sem gravar (gramática: turn add --help)
 python3 -m engine apply    <c> <turno>    # valida e aplica atomicamente
-python3 -m engine scale    <c> --actor <id> --rank-of espada --vs-rank B   # escala sem dado: narrado, vantagem, pleno (SM §34)
-python3 -m engine check    <c> --actor <id> --skill furtividade --dc vs:<quem>   # ninguém resiste: mundo:C; disputa: --disputa <caso> --vs <id>; antecedente: --domain; Estilo: --tecnica
-python3 -m engine cast     <c> --caster <id> --discipline agua --forma "…" --escala santo [--mana N] [--silent] [--release total] [--metodo "…"]   # ou --rank; mista: agua+vento
-python3 -m engine attack   <c> --attacker <id> --target <id> [--weapon espada] [--discipline terra] [--tecnica <t>] [--nonlethal] --turn <T>
-                          # defesa depois do acerto: [--apara | --esquiva] [--tecnica-alvo <t>] [--defesa-total] [--protetor <id>]; [--oportunidade]
-python3 -m engine train    <c> --actor <id> --art espada --weeks 4 --turn <T> [--tutor <id>]   # relógio de treino (marco pendente)
-python3 -m engine initiative <c> --actors <id>,<id> --turn <T>
-python3 -m engine roll     2d8+3          # dado do sistema
-python3 -m engine oracle   <c> --likelihood provavel --question "há…?" --why "…"
-python3 -m engine time advance <c> --days 3   # tick determinístico do mundo
-python3 -m engine knows    <c> <holder> [--about X|--last N]
-python3 -m engine rules    [<assunto>]    # onde está a regra (ou CÓDIGO, arq#chave); sem nada: o índice
-python3 -m engine domain   <c> <domínio> [--season --turn <T>]  # PIB e alertas; --season fecha a estação (SM §30)
-python3 -m engine fame     <c>            # fama por região (SM §28)
+python3 -m engine check    <c> --actor <id> --skill <perícia> --dc mundo:<rank>|vs:<quem>   # teste pela ficha
+python3 -m engine rules    [<assunto>|<CÓDIGO>]   # onde está a regra; sem nada: o índice
 python3 -m engine validate <c>            # auditoria completa
-python3 -m engine narration <c> --last 5  # medir a narração (gm/narration_review.md)
 ```
 
-`--json` em qualquer comando devolve `{"ok","errors","warnings","data"}`.
-**Com Python disponível, nunca edite JSON de estado à mão.** Sem Python:
-siga `gm/state_changes.md`, marque o turno `applied: manual` e rode
-`validate` quando houver Python.
+Os demais (`roll`, `oracle`, `cast`, `scale`, `train`, `attack`,
+`initiative`, `time advance`, `knows`, `domain`, `fame`, `narration`) estão
+na skill do assunto e em `python3 -m engine --help`. `--json` em qualquer
+comando devolve `{"ok","errors","warnings","data"}`. Com Python disponível,
+o estado muda só pelo engine, sem JSON editado à mão. Sem Python: siga
+`gm/state_changes.md`, marque o turno `applied: manual` e rode `validate`
+quando houver Python.
 
 ## 8. Dados e oráculo
 
-Os dados **nunca** saem da sua imaginação. Ordem: `python3 -m engine
+Todo dado sai de uma ferramenta, nesta ordem: `python3 -m engine
 check|roll` → `tools/roll 1d20+3` (shell) → pool `dice/pool.txt` da
 campanha (sem Python nem shell). O `check` lê atributo e rank **da ficha** e a CD **da tabela**;
 mostre ao jogador as linhas `🎲` e `⚙️` (procedência). Pergunta factual
 que o estado não responde → **oráculo** com probabilidade fixada antes e o
 porquê gravado (`--why`); a resposta vira fato. O oráculo responde **fato do
-mundo**, nunca se alguém **consegue** algo (isso é `check` com a ficha de
-quem age, com a regra de escala) nem o que um NPC quer ou aceita (papel
-NPC). Investigação: o oráculo diz se a pista **existe**, o teste diz se
-alguém a **acha**; pista de que o fio precisa nunca morre num dado.
-Mistério nasce com a verdade e o quadro, antes das pistas (§3-A do
-protocolo). Entre inventar e pular tempo, pule; entre inventar e
-perguntar, pergunte. Protocolo: `gm/dice.md` e `gm/oracle.md`.
+mundo**. Se alguém **consegue** algo é `check` com a ficha de quem age (com
+a regra de escala); o que um NPC quer ou aceita é do papel NPC.
+Investigação: o oráculo diz se a pista **existe**, o teste diz se alguém a
+**acha**; o dado falho muda o caminho ou o custo da pista de que o fio
+precisa, sem apagá-la. Mistério nasce com a verdade e o quadro, antes das
+pistas (§3-A do protocolo). Entre inventar e pular tempo, pule; entre
+inventar e perguntar, pergunte. Protocolo: `gm/dice.md` e `gm/oracle.md`.
 
 ## 9. Papéis (sistema de agentes)
 
-| Papel | Faz | Nunca |
-|---|---|---|
-| **GM/Orquestrador** (`agents/gm_orchestrator.md`) | coordena, interpreta, aplica via engine, mantém a memória | decidir pelo jogador; gravar sem validar |
-| **Rules** (`agents/rules.md`) | testes, CDs, combate, recursos | usar poder/riqueza do PC para fixar CD ou preço; rolar de cabeça |
-| **World** (`agents/world.md`) | tempo, relógios, eventos, rumores, fora de cena | mover facção fora do mapa político; fauna fora da faixa sem causa |
-| **NPC** (`agents/npc.md`) | decisões de UM NPC com o conhecimento dele | usar conhecimento que ele não tem; conceitos da Terra |
-| **Narrator** (`agents/narrator.md`) | narrativa a partir do resultado aplicado | alterar estado; inventar fato; falar ou decidir pelo PC |
+| Papel | Faz |
+|---|---|
+| **GM/Orquestrador** (`agents/gm_orchestrator.md`) | coordena, interpreta, aplica via engine, mantém a memória |
+| **Rules** (`agents/rules.md`) | testes, CDs, combate, recursos |
+| **World** (`agents/world.md`) | tempo, relógios, eventos, rumores, fora de cena |
+| **NPC** (`agents/npc.md`) | decisões de UM NPC com o conhecimento dele |
+| **Narrator** (`agents/narrator.md`) | narrativa a partir do resultado aplicado |
 
-Sem subagentes, execute os papéis em sequência respeitando cada contrato.
-Com subagentes, delegue entregando **só** os arquivos que o contrato
-permite (preferível para NPC). Quem grava é sempre o agente principal, pelo
-engine, e uma mesa tem um GM por vez. Cada operação declara `by`;
-permissões em `agents/permissions.json`.
+Os limites de cada papel estão no arquivo dele (seção "Nunca"); os de todos,
+no §13. Sem subagentes, execute os papéis em sequência respeitando cada
+contrato. Com subagentes, delegue entregando **só** os arquivos que o
+contrato permite (preferível para NPC). Quem grava é sempre o agente
+principal, pelo engine, e uma mesa tem um GM por vez. Cada operação declara
+`by`; permissões em `agents/permissions.json`.
 
 ## 10. O mundo: hierarquia de fontes
 
 O mundo é o que o **autor** construiu em torno de Mushoku Tensei:
 `universes/mushoku_tensei/source/` (`MUSHOKU_TENSEI_*` — o Sistema Mestre e
-as lores). A camada de cima sempre vence:
+as lores), transposto para `canon/` e `rules/`, que são o que o jogo lê
+(`source/` é matéria-prima do Dev). A camada de cima sempre vence:
 
 1. **Projeto** — os arquivos do autor, registrados em `canon/` (camada
    `project`) e nas regras. Sem Hitogami; Deus Exterior; Deus Dragão sem nome
@@ -176,7 +169,7 @@ as lores). A camada de cima sempre vence:
 
 - `canon/` é **imutável durante o jogo**; todo registro tem `source` e
   camada. Ao afirmar algo do mundo, cite o registro ou o invariante
-  (`MT-CAN-NN`). Nunca apresente invenção como fato do mundo.
+  (`MT-CAN-NN`); o que você criou se apresenta como criado.
 - A campanha diverge do mundo pelo que o jogo causa (é legítimo e não se
   "corrige"). PV, mana e atributos de personagens do topo são números
   **do RPG**. Protocolo: `gm/canon_and_sources.md`.
@@ -186,6 +179,8 @@ as lores). A camada de cima sempre vence:
 - Memória: `scene.json` (imediata, com o menu em aberto), episódica por
   sessão, ledger imutável, persistente (importância 1–10), crônica,
   resumos de sessão. Lembre **buscando nos arquivos** (id, local, tag).
+  Material da mesa que não é estado (caderno do Mestre) vai em
+  `campaigns/<id>/gm/`.
 - O tempo só avança jogando. Tick do mundo (`time advance` ou skill
   `rpg-world-tick`) ao passar de 1 dia e a cada
   `config.npc_initiative_every_turns` turnos de cena: relógios de facção,
@@ -235,22 +230,13 @@ adaptação. 6. Estilo (`policies/narration.md`).
 
 ## 15. Skills
 
-Fonte única: `.agents/skills/` (padrão aberto `SKILL.md`); `.claude/skills`
-é link simbólico. Sem descoberta automática, abra o `SKILL.md`.
-
-| Skill | Quando |
-|---|---|
-| `fechar` | `/fechar`: deixa o cursor da mesa pronto antes de fechar ou dar `/clear` (qualquer modo) |
-| `retomar` | `/retomar [id\|dev\|design]`: continua do cursor da mesa, no modo que ele indica |
-| `rpg-start-campaign` | `/novo`: sessão zero, criação de personagem, primeira cena |
-| `rpg-resume` | `/continuar`, início de sessão |
-| `rpg-turn` | toda ação relevante |
-| `rpg-combat` | combate estruturado |
-| `rpg-npc-act` | decisão/reação de um NPC |
-| `rpg-world-tick` | passagem de tempo, mundo vivo, `/skip` |
-| `rpg-end-session` | `/salvar` e `/sair` |
-| `rpg-patron` | o Deus Exterior em cena: presença, bênção pedida, milagre |
-| `rpg-domain` | casa, título, mapa político, governo, ciclo da estação |
+Fonte única: `.agents/skills/<nome>/SKILL.md` (padrão aberto; `.claude/skills`
+é link simbólico); a `description` de cada uma diz quando usar. Sem
+descoberta automática, abra o `SKILL.md`. Jogo: `rpg-start-campaign`
+(`/novo`), `rpg-resume` (`/continuar`), `rpg-turn` (toda ação relevante),
+`rpg-combat`, `rpg-npc-act`, `rpg-world-tick` (tempo, `/skip`),
+`rpg-patron` (o Deus Exterior), `rpg-domain` (casa, título, governo),
+`rpg-end-session` (`/salvar`, `/sair`). Qualquer modo: `retomar`, `fechar`.
 
 Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
 `policies/narration.md`, `policies/content.md`, `policies/erros_canonicos.md`
@@ -258,23 +244,5 @@ Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
 
 ## 16. Desenvolvimento
 
-- Estrutura: `docs/architecture.md`; estado: `docs/state_format.md`;
-  engine: `engine/README.md`; auditoria: `docs/system_audit.md`.
-- **Regras:** `universes/<u>/rules/*.json` é a fonte única dos números;
-  todo bloco tem `source` (seção do SM ou `rpg_adaptation` com `note`).
-  Não duplique tabela em Python.
-- **Cânone:** só em desenvolvimento, com `source` e `confidence`; depois
-  `python3 -m engine canon lint` e `canon index`.
-- **Novo papel:** `agents/_template.md` + `agents/permissions.json` +
-  ponto no `gm/turn.md` + teste de limite.
-- **Novo universo:** `universes/<novo>/` (sem alterar `engine/`).
-- **Nova skill:** `.agents/skills/<nome>/SKILL.md` (`name`, `description`)
-  + linha em §15.
-- **Testes:** `python3 tests/paralelo.py` (biblioteca padrão). Todo teste
-  cita a regra ou invariante que protege, e toda checagem nova nasce com um caso que reprova e um que passa.
-- Os arquivos do autor (`universes/mushoku_tensei/source/`) são
-  **matéria-prima**: o conteúdo é transposto para os módulos e o jogo nunca
-  os carrega. Não se editam; saem do projeto quando o mapa
-  `docs/source_coverage.md` estiver completo e o autor aprovar. Commits de
-  campanha e de desenvolvimento são separados; material de campanha (não
-  estado) vai em `campaigns/<id>/gm/`.
+Regras do Dev (estrutura, regras e cânone, testes, commits, arquivos do
+autor): `docs/architecture.md` §0.

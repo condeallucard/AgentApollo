@@ -115,7 +115,7 @@ na hora.
 ## 5. A criação em etapas (registra tudo antes de narrar)
 
 Três turnos `creation.*` (`intent.actor: null`), cada um montado pelo `turn add`
-(`gm/turn.md` §4), uma ficha por lote (`op create <id> --from <id>.json`), até
+(`gm/turn.md`, montagem), uma ficha por lote (`op create <id> --from <id>.json`), até
 32 KB (`TURN_LARGE`) e aplicado: a sessão zero pode parar entre eles.
 
 1. **`creation.setup`**: o PC (template `universes/<u>/templates/character.json`;

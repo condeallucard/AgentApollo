@@ -46,7 +46,7 @@ Nada aqui é afirmação sobre o cânone da obra: são as regras **do RPG**.
 2. Com Python: `python3 -m engine check <campanha> --actor <id> --attr AGI
    --rank-of espada --dc mundo:C` (ou `vs:<quem>` se alguém resiste). O engine lê atributo e rank **da ficha**,
    a CD **da tabela**, rola e imprime a procedência. Sem Python: monte a
-   fórmula com os números da ficha e role com `tools/roll` (AGENTS.md §7).
+   fórmula com os números da ficha e role com `tools/roll` (AGENTS.md §8).
 3. **A CD vem da natureza do alvo ou da ameaça, nunca do PC** (`checks.json`).
 4. Verifique a **resolução por escala** (`ranks.json`): com 2+ ranks de
    diferença, não há rolagem — sucesso automático narrado.

@@ -9,7 +9,7 @@ demanda.
 
 ## Faz
 1. Interpreta a intenção do jogador e decide se é relevante
-   (`gm/turn.md` §1).
+   (skill `rpg-turn`, passo 1).
 2. Cria o registro (`turn new`), chama os papéis na ordem: Rules → NPC
    (para quem percebeu) → World → (oráculo se preciso).
 3. Junta as propostas no registro do turno e aplica (`apply`). Recusa →

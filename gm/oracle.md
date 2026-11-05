@@ -64,7 +64,7 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
    `truth.statement`, tirada por dado sobre candidatos já no estado
    (`engine roll 1dN` numa lista declarada) ou de fato gravado, com o id em
    `truth.source` (`MYSTERY_NO_TRUTH`). Sem verdade não é mistério: é cor da
-   cena, e se diz assim. Nunca se monta a resposta aos pedaços pelo oráculo.
+   cena, e se diz assim. A resposta sai da verdade gravada, não de pedaços de oráculo.
 2. **Revelações com três caminhos.** De 3 a 5 em `revelations` (`id` R1…,
    `text`, `paths` com 3+ caminhos — pessoa, lugar, documento — ou
    `anywhere: true`; `REVELATION_PATHS`). Quem vai por um caminho com a
@@ -85,8 +85,8 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
    com `--thread`; sem mudança no quadro, é cena morta. Depois de 2 seguidas
    (`#mystery.dead_scenes`, `THREAD_STALE`), a **próxima** cena do fio entrega
    a próxima revelação por outro caminho, **com custo**: quem escondeu nota a
-   busca, quem traz a pista cobra, o tempo passou. Nunca a verdade inteira;
-   a investigação não termina em nada.
+   busca, quem traz a pista cobra, o tempo passou. Uma revelação de cada vez
+   (a verdade inteira, não), e a investigação sempre anda.
 6. **Retirar** (só a pedido do jogador, na mesa): `dormant`, com verdade e
    quadro guardados e o relógio parado; volta se o jogador puxar. O PC que só
    deixa o fio de lado na ficção mantém o fio ativo, e o relógio anda (AGENTS §11).

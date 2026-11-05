@@ -47,14 +47,14 @@ class PointerTest(unittest.TestCase):
         self.assertEqual(bad, {})
 
     def test_broken_pointer_is_caught(self):
-        bad = self.broken("Ver `gm/turn.md` §99, `rules/origins.json#patron.visibility` e `gm/estilo_mesa.md`.\n"
+        bad = self.broken("Ver `gm/oracle.md` §99, `rules/origins.json#patron.visibility` e `gm/estilo_mesa.md`.\n"
                           "Menu (`gm/narration_review.md` §8).")
         self.assertEqual([b[2] for b in bad], ["seção §99 não existe", "chave #patron.visibility não existe",
                                                "arquivo não existe", "seção §8 não existe"], bad)
 
     def test_good_pointer_passes(self):
         self.assertEqual(self.broken(
-            "`gm/turn.md` §4 · `origins.json#patron.dials.visibility` · `policies/narration.md` §6 · "
+            "`gm/oracle.md` §4 · `origins.json#patron.dials.visibility` · `policies/narration.md` §6 · "
             "`policies/npc_conduct.md`, \"Marca, não bordão\" · `engine/apply.py#apply_turn` · `gm/patron.md`\n"
             "fonte de fora: `dm/TEMPO.md` 49-1 e `88334ff:dev/plano.md` §4 · prosa: SKILL.md"), [])
 

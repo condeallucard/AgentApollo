@@ -40,5 +40,4 @@ Contrato: `agents/npc.md`. Isolamento de conhecimento: `gm/knowledge.md`.
 4. **Aplicar** com `python3 -m engine apply`. `NPC_UNKNOWN_KNOWLEDGE` →
    refaça a decisão sem o que ele não sabe.
 
-Nunca: conhecimento indevido; conceitos da Terra; imunidade a atributo do
-PC sem motivo de ficha; traição por capricho.
+Limites do papel: `agents/npc.md` (Nunca).

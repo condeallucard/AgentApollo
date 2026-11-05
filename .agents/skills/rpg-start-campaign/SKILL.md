@@ -47,5 +47,5 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
 4. **Narrar a abertura**: descrição concreta do PC, a cena, o mundo
    chegando, e o menu 5 + 1. Preencha `memory/narration_dna.md`.
 
-Nunca: mais de um reencarnado; conhecimento da Terra em NPC; importar da
-obra o que o projeto removeu (`adaptation/obra_original.json`).
+O reencarnado é um só, o PC; NPC não sabe da Terra; o que o projeto removeu
+(`adaptation/obra_original.json`) não volta pela obra.

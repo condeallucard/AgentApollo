@@ -30,6 +30,6 @@ de terminal. Cada contrato define o que o papel **lê**, o que **produz**
 1. Copie `_template.md` → `agents/<papel>.md`.
 2. Declare em `permissions.json` → `roles.<papel>.write` (globs relativos
    à campanha).
-3. Encaixe a chamada em `gm/turn.md` (em que passo ele entra).
+3. Encaixe a chamada na skill `rpg-turn` (em que passo ele entra).
 4. Escreva testes de limite em `tests/` (uma escrita permitida passa, uma
    proibida é recusada).

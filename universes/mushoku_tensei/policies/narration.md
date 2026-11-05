@@ -227,14 +227,12 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
      outra obra só com `config.background.soul` (`gm/character_creation.md`).
      A voz e o jeito do PC entram nas falas, sem etiqueta.
 
-## 7. Nunca
+## 7. Antes de entregar
 
-- Narrar o que não está no registro do turno ou no estado; expor nomes de
-  arquivo, IDs ou ferramentas dentro da prosa.
-- Inventar traço físico, nome ou detalhe que a ficha não tem: se a cena
-  precisa distinguir dois NPCs iguais, registre a diferença antes de
-  narrá-la.
-- Atravessar o clímax; resumir um marco ("você lança o feitiço e o inimigo
-  morre"); pular o corte de reação.
-- Conselho de moderação não pedido ("talvez seja demais") ou "apesar de todo
-  o seu poder…" como muleta (SM §6).
+- Prosa só do registro e do estado, sem arquivo, ID ou ferramenta (`agents/narrator.md`).
+- Traço físico, nome e detalhe vêm da ficha: se a cena precisa distinguir
+  dois NPCs iguais, registre a diferença antes de narrá-la.
+- O marco se narra inteiro, com o corte de reação, e para antes do clímax
+  que é do jogador (resumo como "você lança o feitiço e o inimigo morre", não).
+- O poder do PC entra sem ressalva: sem conselho de moderação não pedido
+  ("talvez seja demais") nem "apesar de todo o seu poder…" (SM §6).

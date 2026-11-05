@@ -14,8 +14,8 @@
    `dice/pool.txt` (`source: "pool#0042"`; `3d6` consome 3 linhas), e avance
    o cursor. O engine confere contra o pool.
 
-Nunca "role de cabeça", nunca re-role porque não gostou, nunca ajuste um
-resultado impresso. Ferramenta fora do ar e sem pool → peça o número ao
+Vale o resultado impresso pela ferramenta, como saiu: sem rolar de cabeça,
+sem re-rolar porque não gostou, sem ajustar. Ferramenta fora do ar e sem pool → peça o número ao
 jogador (`source: "player"`).
 
 ## Teste (check)

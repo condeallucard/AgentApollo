@@ -217,7 +217,7 @@ class SandboxCase(unittest.TestCase):
         if self.with_campaign not in _GOLDEN:
             root = Path(tempfile.mkdtemp(prefix="rpg-golden-", dir=SANDBOXES))
             atexit.register(shutil.rmtree, root, True)
-            # source/ é matéria-prima do autor: o jogo nunca a carrega (AGENTS §16), e copiá-la era ~38% da cópia
+            # source/ é matéria-prima do autor: o jogo nunca a carrega (AGENTS §10), e copiá-la era ~38% da cópia
             shutil.copytree(REPO / "universes", root / "universes", ignore=shutil.ignore_patterns("source"))
             shutil.copytree(REPO / "agents", root / "agents")
             (root / "campaigns").mkdir()

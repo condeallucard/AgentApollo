@@ -18,6 +18,33 @@ de arquiteturas de RPG (D&D, PF2e, GURPS, Blades, Ironsworn, Mythic).
 
 ---
 
+## 0. Regras do Dev (o `AGENTS.md` §16 aponta para cá)
+
+- Estrutura: este arquivo; estado: `docs/state_format.md`; engine:
+  `engine/README.md`; auditoria: `docs/system_audit.md`.
+- **Regras:** `universes/<u>/rules/*.json` é a fonte única dos números;
+  todo bloco tem `source` (seção do SM ou `rpg_adaptation` com `note`).
+  Não duplique tabela em Python.
+- **Cânone:** só em desenvolvimento, com `source` e `confidence`; depois
+  `python3 -m engine canon lint` e `canon index`.
+- **Novo papel, universo ou skill:** §16 (a skill nova entra pelo nome no
+  `AGENTS.md` §15).
+- **O que o Mestre lê tem orçamento** (`tests/test_project.py#RULE_BUDGET`,
+  `#HOT_PATH`): regra nova substitui ou muda de lugar; cada regra vive num
+  arquivo só; diga o que fazer, e guarde o "nunca" para os limites do
+  `AGENTS.md` §13 e dos papéis.
+- **Testes:** `python3 tests/paralelo.py` (biblioteca padrão). Todo teste
+  cita a regra ou invariante que protege, e toda checagem nova nasce com um
+  caso que reprova e um que passa.
+- Os arquivos do autor (`universes/mushoku_tensei/source/`) são
+  **matéria-prima**: o conteúdo é transposto para os módulos e o jogo nunca
+  os carrega. Não se editam; saem do projeto quando o mapa
+  `docs/source_coverage.md` estiver completo e o autor aprovar. Commits de
+  campanha e de desenvolvimento são separados; material de campanha (não
+  estado) vai em `campaigns/<id>/gm/`.
+
+---
+
 ## 1. Princípio fundamental
 
 ```
@@ -407,7 +434,7 @@ nenhum, pergunta-se.
   `engine/README.md`.
 - **Novo papel:** `agents/_template.md` + `agents/permissions.json` + ponto
   no protocolo + teste de limite.
-- **Nova skill:** `.agents/skills/<nome>/SKILL.md` + listagem no AGENTS.md.
+- **Nova skill:** `.agents/skills/<nome>/SKILL.md` (`name`, `description`) + nome no AGENTS.md §15.
 - **Adaptador futuro** (MCP, web): lê e escreve os mesmos JSON pelo mesmo
   engine; nunca vira verdade paralela.
 

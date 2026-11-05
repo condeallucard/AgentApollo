@@ -44,7 +44,7 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 
 - **Presença contínua:** a cada `config.npc_initiative_every_turns` (2–3)
   turnos, pelo menos um NPC estabelecido age por iniciativa própria.
-- **Rotação de elenco:** NPC de vínculo nunca some sem razão narrada.
+- **Rotação de elenco:** NPC de vínculo que sai de cena sai com razão narrada.
 - **Relógios de facção:** cada facção ativa tem uma agenda que avança com ou
   sem o PC olhando; o jogador fica sabendo pelos efeitos.
 - **Segmento é progresso concreto:** o relógio enche quando a facção acha,
@@ -89,10 +89,10 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
 ## 7. Ritmo (SM §13, §37)
 
 - Alternar aventura e vida; a alternância É a obra.
-- Side quest nunca cresce mais que o fio principal escolhido pelo jogador.
+- Side quest fica menor que o fio principal escolhido pelo jogador.
 - Viagem e espera: montagem com 2–4 eventos que mudam algo, sem linguiça.
-- Time skip com o protocolo completo (`gm/time_and_world.md`); o skip nunca
-  decide pelo jogador nem pula recompensas.
+- Time skip com o protocolo completo (`gm/time_and_world.md`); no skip as
+  decisões ficam com o jogador e as recompensas chegam.
 - **Turno composto** (SM §34) só a pedido do jogador (ou opção do menu),
   parando em decisão real, revelação ou cena de vínculo; pulo: `SKIP_SHORT`.
   Consulta pedida ("vê com eles") acaba em decisão: unânime, executa-se;
@@ -112,7 +112,7 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
 - **Proibido puxar para trás:** o build acordado é contrato. NPC "imune"
   sem motivo de ficha, multidão indiferente a feito público, conselho de
   moderação não pedido e "apesar de todo o seu poder…" são violações. Os
-  sentidos e a escala do PC nunca viram cara ou coroa na investigação
+  sentidos e a escala do PC valem pela ficha na investigação, sem cara ou coroa
   (`gm/oracle.md` §2).
 - **Uso obrigatório:** bênção registrada que passa um arco sem importar é
   violação do GM (o engine audita `last_relevant_turn`). Bênção passiva

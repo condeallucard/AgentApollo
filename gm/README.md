@@ -6,7 +6,7 @@ Python, o mesmo protocolo é executado à mão sobre os mesmos JSON.
 
 | Protocolo | Quando |
 |---|---|
-| `turn.md` | toda ação relevante do jogador (o loop principal) |
+| `turn.md` | montagem do turno, turno sem Python e categorias (o passo a passo é a skill `rpg-turn`) |
 | `state_changes.md` | ao escrever `state_changes` e ao aplicar sem Python (checklist de validação) |
 | `dice.md` | toda rolagem: fontes do dado, teste, graus, quando não rolar |
 | `oracle.md` | toda pergunta que o estado não responde: quem age, investigação, mistério |
