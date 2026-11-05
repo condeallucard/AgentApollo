@@ -1,0 +1,94 @@
+{
+  "turn": "T000121",
+  "session": "S0003",
+  "base_revision": 119,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 915
+  },
+  "player_input": "OOC aprovado:preservar integralmente o hook atual e acrescentar a autorização de buscar adultos voluntários com potencial,mesmo sem arteavançada,e primeira concessão pendente. Complementar D000061 apenas com Hilda presente e tarde livre,recebendo hoje semespera,sem alterar narraçãoT120,terras,aliança oupromessa. Soberania e nomes preservados;sem relógio paraCasaPC,sem compartilharLichtreich comNPCs,tempozero,menuinalterado.",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Restaurar recrutamento por acréscimo e registrar o mais aprovado deD000061,sem reescrever decisões ou narração"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção mínima aprovada peloautor:acrescenta autorização de recrutamento e primeira concessão pendente ao hook sem retirar seu texto anterior.D000061 ganha como fato do oráculo o mais:Hilda no palácio com a tarde livre,recebendo hoje sem espera,dentro do escopo da pergunta.Dado e narraçãoT120 intactos.Nomes,Casa soberana e sigiloLichtreich preservados.Nenhum relógio paraCasaPC,nenhum conhecimento deNPC ou compromisso acrescentado.Tempozero e menuigual.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[3].hook",
+      "value": "A Casa Imperial Silbern é o núcleo soberano e independente dosQuincys,dirigido porDante. Lichtreich é oImpério daLuz a construir;Silbern também será o nome do palácio. A casa busca reunir seu povo e obter terras sem vassalagem. Recrutamento segue consentimento e regras jávigentes;nenhum novo portador foi concedido aqui. Dante autoriza buscar adultos voluntários com potencial para ajudar e melhorar, mesmo sem arte avançada; a primeira concessão a novo portador ainda está por decidir.",
+      "reason": "Acrescentar a decisão explícita preservando integralmente o hook existente"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Complemento aprovado do SIM excepcional D000061,probabilidade70%,d1004,emT000120:Hilda está no Palácio de Prata e tem a tarde livre,recebendo hoje sem espera.Este é o mais,restrito àpresença e disponibilidade nesta tarde;nenhuma terra,aliança,promessa ou decisão política decorre do dado.",
+      "about": [
+        "npc_hilda",
+        "loc_palacio_prata"
+      ],
+      "tags": [
+        "D000061",
+        "excepcional",
+        "disponibilidade"
+      ],
+      "secret": false,
+      "by": "oracle"
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Apresentar a Casa Imperial Silbern como soberana, reunindo os Quincys, e o Lichtreich como o Império que Dante pretende construir.",
+      "Perguntar que espaço Hilda vê para uma casa independente entre seus possíveis aliados.",
+      "Pedir que Hilda explique o que pretende mudar em Asura e como trataria o povo sob seu governo.",
+      "Perguntar que terras e direitos Hilda poderia negociar e quais compromissos esperaria em troca.",
+      "Pedir a Gerard e Pernida que falem sobre o povo Quincy que querem ajudar a reunir, preservando os segredos da linhagem."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 120,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 915,
+    "label": "K450 Primavera 16, 15:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0041"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T14:29:58+00:00",
+  "seal": "9d59a141449ab6728c440a6744c38f3345b61659a0a658aae9ac8ae7e1cb9376"
+}

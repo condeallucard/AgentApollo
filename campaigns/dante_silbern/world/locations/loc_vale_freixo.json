@@ -1,0 +1,103 @@
+{
+  "id": "loc_vale_freixo",
+  "name": "Vale do Freixo",
+  "kind": "territorio",
+  "parent": "loc_asura",
+  "canon_ref": null,
+  "state": "Território contínuo na periferia ocidental deAsura,sobadministração direta daCoroa,sem concessão vigente acasa vassala;campos,aldeias e caminhos. Limites exatos e cadastro ainda não apresentados. Não pertence aDante nem foi cedido.",
+  "source": "Desenvolvimento doSIMD000063T123,não doexcepcionalD61;loc_asura como âncora de escala e administração",
+  "cadastro": {
+    "area_km2": 350,
+    "extensao_vale_km": 35,
+    "largura_media_km": 10,
+    "populacao": 4500,
+    "limites": {
+      "norte": "linha dos cumes da serra",
+      "leste": "rio do vale e marcos da margem",
+      "sul": "antiga estrada real",
+      "oeste": "marcos dos campos e sopés ocidentais"
+    },
+    "assentamentos": [
+      {
+        "id": "loc_vila_freixo",
+        "nome": "Freixo",
+        "size": "vila_grande",
+        "pop": 2100
+      },
+      {
+        "id": "loc_vila_salgueiro",
+        "nome": "Salgueiro",
+        "size": "vila_grande",
+        "pop": 900
+      },
+      {
+        "id": "loc_vila_ponte_alta",
+        "nome": "Ponte Alta",
+        "size": "vila_grande",
+        "pop": 800
+      },
+      {
+        "id": "loc_aldeia_moinho",
+        "nome": "Moinho",
+        "size": "aldeia",
+        "pop": 350
+      },
+      {
+        "id": "loc_aldeia_pedreira",
+        "nome": "Pedreira",
+        "size": "aldeia",
+        "pop": 350
+      }
+    ],
+    "economia": {
+      "prosperidade": "mediano",
+      "per_capita_gold_year": 1.5,
+      "producao_anual_copper": 13500000,
+      "imposto_atual": 0.15,
+      "receita_estacao_copper": 506250,
+      "despesa_estacao_copper": 350000,
+      "saldo_estacao_copper": 156250,
+      "fontes": [
+        {
+          "nome": "campos e produção rural",
+          "renda_estacao_copper": 405000
+        },
+        {
+          "nome": "passagem e circulação de cargas",
+          "renda_estacao_copper": 67500
+        },
+        {
+          "nome": "moinhos e oficinas",
+          "renda_estacao_copper": 33750
+        }
+      ],
+      "despesas": [
+        {
+          "nome": "guarda e abastecimento",
+          "copper": 200000
+        },
+        {
+          "nome": "estradas,ponte e manutenção",
+          "copper": 65000
+        },
+        {
+          "nome": "administração e justiça",
+          "copper": 40000
+        },
+        {
+          "nome": "celeiros e reserva",
+          "copper": 45000
+        }
+      ]
+    },
+    "encargos": {
+      "ponte_reparo_estimado_copper": 28000,
+      "atrasados_tributarios_moradores_copper": 64000,
+      "guarda_coroa": 40,
+      "cessao_de_pessoas_ou_caixa_automatica": false,
+      "concessao_vassala_vigente": false
+    },
+    "source": "Cadastro daCoroa revelado integralmente emT125,desenvolvimento do territórioD63;escala e contas porrules/domain.json#gdp e#population_floor. Ainda propriedade administrada pelaCoroa,não ficha de domínio doPC nem receita creditada."
+  },
+  "planned_name": "Lichtreich"
+}

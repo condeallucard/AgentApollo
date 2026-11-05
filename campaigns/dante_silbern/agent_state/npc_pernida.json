@@ -22,20 +22,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar Dante à conversa com Walter hoje após meio-dia",
+    "Acompanhar Dante durante a demonstração e negociação política",
     "Procurar adultos voluntários com potencial de ajudar e melhorar,incluindo outros ofícios"
   ],
-  "mood": "interessado no que Frida escolhe aprender e fazer",
+  "mood": "curioso para ver outra resposta além de força contra força",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Pergunta se Frida quer continuar o treino ao ouvir a oferta de formação do rei e a troca com Gerard. Ouve a vontade dela de trabalhar também,sem decidir ingresso,ordem ou concessão em lugar de Dante.",
+    "turn": "T000127",
+    "decision": "Observa Rolf mudar a guarda e comenta que ele procurará outro jeito;não entra na luta nem usa nervos sem pedido ou decisão própria com necessidade.",
     "uses_knowledge": [
-      "K0644",
-      "K0674",
-      "K0697"
+      "K0813",
+      "K0821",
+      "K0831"
     ]
   },
   "reflections": [
@@ -54,9 +54,9 @@
       ]
     }
   ],
-  "trajectory": "Exprime a Frida a vontade pessoal de seguir Dante sem revelar o fundamento sobrenatural do vínculo",
+  "trajectory": "Observa o aprendizado concreto deFrida e passa da espera na guilda ao encontro comWalter",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000113",
+  "last_appearance_turn": "T000127",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

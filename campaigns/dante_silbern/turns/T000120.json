@@ -1,0 +1,450 @@
+{
+  "turn": "T000120",
+  "session": "S0003",
+  "base_revision": 118,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 805
+  },
+  "player_input": "Opção 1: Aceitar a apresentação a Hilda para discutir a formação de uma casa Quincy e a obtenção de terras, sem prometer apoio político.",
+  "intent": {
+    "type": "social.politics",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Executar opção1 para avançar objetivo imperial pela apresentação aHilda,sem apoio político prometido.Interpretar intenção emfalas breves distribuídas pelas reações,conformeT29/T31 eDNA."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Nesta tarde a princesa Hilda está em Ars,no Palácio de Prata,onde mantém seus aposentos e recebe assuntos da sucessão?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Hilda é rosto de facção da sucessão com capital emArs,precisa reunir apoios na corte,e oPalácio dePrata é a sede real canônica. Presença nesta tarde é provável70%,não garantida;fato de localização,não decisão de receber osQuincy.",
+      "roll": 4,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000061"
+    }
+  ],
+  "resolution": "Apresentação e viagem autorizadas pelojogador.Walter acompanha por sua agenda,Hilda recebe por sua própria decisão.D61SIMexcepcional de localização eD62NÃO deaparência preservados.Novos destino e ficha usados portravel conformeLeva75.Sem nova etapa de aceite ou compromisso assumido peloPC.Parar na primeira pergunta que exige decisão nova deDante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Executa a apresentação aceita,indo pessoalmente aoPalácio,sem serviço preparatório ou nova espera.Aponta os feitos conhecidos e desejo de casa/terras,sem inventar apoio aHilda ou divulgar definições internas que não ouviu.Interessa-lhe aproximar possíveis aliados dafacção.",
+      "uses_knowledge": [
+        "K0742",
+        "K0745"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com acesso real de possíveis aliados àcandidata",
+        "intentions": [
+          "Acompanhar a conversa inicial sem falar pelos termos dosQuincy"
+        ],
+        "trajectory": "Cumpre apresentação pessoal aHilda,sem prender osQuincy acontratos laterais"
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Lê apresentação deWalter e recebe os três por sua agenda de novosapoios.A presença deDante interrompe sua leitura e concentra sua atenção,sem rendição ou confiançaautomática.Acolhe conversa semjuramento e pergunta ao líder o que querconstruir e qual lugarbusca.Não conhece ainda aCasa soberana ouLichtreich,nem promete terras embranco.",
+      "uses_knowledge": [
+        "K0763"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta e interessada no novo interlocutor",
+        "intentions": [
+          "Ouvir deDante qual casa pretende construir,qual posição busca e que relação procura"
+        ],
+        "trajectory": "Da correspondência àrecepção de possíveis aliados trazidos porWalter;condições seguem pornegociar"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Acompanha o rei,mostra satisfação pelo caminho político,brinca comPernida e permanece próximo aDante.Não jura por ele ou exibe técnica sem sua escolha.",
+      "uses_knowledge": [
+        "K0746",
+        "K0749"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso com a entrada na conversa sucessória"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Comenta o caminho emresposta aGerard,acompanhaDante e observa carta/apresentação.Sem revelar segredos ou escolher terras emnome doRei.",
+      "uses_knowledge": [
+        "K0747",
+        "K0750"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso pelo encontro com a candidata"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_palacio_prata.json",
+      "value": {
+        "id": "loc_palacio_prata",
+        "name": "Palácio de Prata",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "canon_ref": null,
+        "state": "Palácio real no alto da colina deArs,conforme loc_ars;recepções,circulação da corte e aposentos dos herdeiros",
+        "source": "loc_ars,L-GEO1.2;localização deHilda confirmada no oráculoT120"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_sala_hilda.json",
+      "value": {
+        "id": "loc_sala_hilda",
+        "name": "Sala de recepção de Hilda no Palácio de Prata",
+        "kind": "sala",
+        "parent": "loc_palacio_prata",
+        "canon_ref": null,
+        "state": "Sala contígua aos aposentos deHilda,mesa com correspondência,selo de cera,janela alta e cadeiras para receber aliados e visitantes",
+        "source": "Desenvolvimento doSIM excepcionalD000061 emT120,sem criar território novo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hilda.json",
+      "value": {
+        "id": "npc_hilda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Princesa Hilda",
+          "aliases": [
+            "Hilda"
+          ],
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 420,
+            "season": "outono",
+            "day": 12
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Mulher adulta de cabelo castanho-escuro preso em trança,olhos cinzentos,rosto oval e vestido azul-escuro de gola quadrada com mangas ajustadas;um anel de sinete na mão direita",
+          "build": "Mulher adulta de1,72m,ombros retos,cintura marcada e postura firme",
+          "personality": "Atenta,ambiciosa e prática;prefere conhecer interesses explícitos a ouvir fórmulas de lealdade",
+          "voice": "Clara e precisa,frases que deixam espaço para resposta;dirige perguntas à pessoa que vai decidir",
+          "background": "Filha adulta deKonrad,candidata à sucessão,rosto de fac_partido_hilda já no mapa;reúne casas menores,oficiais preteridos e novos apoios fora do círculo das grandes casas deErich",
+          "wants": "Formar uma maioria que a leve ao trono e distinguir aliados capazes de clientes interessados apenas em promessa",
+          "wound": "A preferência das grandes casas pela precedência deErich restringe seu acesso à sucessão",
+          "topics": [
+            "apoios da sucessão",
+            "condições de alianças",
+            "capacidade de manter compromissos"
+          ],
+          "social_category": "elite",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 12,
+            "VIT": 12,
+            "INT": 17,
+            "CON": 16,
+            "CAR": 18
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 80,
+            "max": 80,
+            "category": "media"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_sala_hilda",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "Dar ficha ao rosto já registrado no mapa antes de sua decisão e aparição;sem atribuir poderes pela força doPC"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_hilda.json",
+      "value": {
+        "npc": "npc_hilda",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Reunir casas menores,oficiais preteridos e novos apoios para vencer a disputa sucessória",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Conhecer possíveis aliados e o que cada um quer obter antes de negociar compromisso"
+        ],
+        "mood": "ocupada com a correspondência e a composição de apoios",
+        "trajectory": "Busca aliados fora do círculo deErich,com condições que consiga avaliar e cumprir",
+        "next_initiative": {
+          "day": 162016
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.build",
+      "value": "Mulher humana adulta de1,72m,ombros retos,cintura marcada,seios de volume médio e quadris proporcionais;postura firme sob vestido azul-escuro de gola quadrada e mangas ajustadas",
+      "reason": "FaixaNÃO do dado automático75 contra30%,sem rerrolar"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_sala_hilda"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_sala_hilda"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_sala_hilda"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_sala_hilda"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "location",
+      "value": "loc_sala_hilda"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_residencia_walter.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_sala_hilda",
+          "days": 0.0625,
+          "mode": "pe"
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Sou candidata à sucessão deKonrad e procuro casas menores,oficiais preteridos e novos apoios fora do círculo deErich;Rudolf busca casas de grandes rotas comerciais. Walter apoia meu lado e quer recuperar a posição perdida de sua casa. Conheço isso pela correspondência e articulação política de minha facção;não conheço osQuincy antes da apresentação.",
+        "about": [
+          "npc_hilda",
+          "npc_barao_walter",
+          "fac_partido_hilda"
+        ],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "politica_hilda"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Nesta tarde a princesa Hilda está em Ars,no Palácio de Prata,onde mantém seus aposentos e recebe assuntos da sucessão? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante aceita a apresentação:Apresente-nos àprincesa.Depois da reação deWalter esclarece:Para conversar sobre nossa casa e as terras.Sem prometer apoio à sucessão.Walter decide ir pessoalmente,redige apresentação com nomes dos três,feitoA conhecido e propósito casa/terras,semjuramento.Gerard aprecia o caminho político,Pernida comenta a estrada.Nenhum contrato recusado é reaberto.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_residencia_walter",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Hilda lê a apresentação assinada porWalter sobreDanteSilbern,Gerard ePernida,osQuincy,feitoA confirmado pela guilda e desejo de conversar sobre casa/terras,sem apoio prometido.Pela agenda de reunir novos apoios,decide recebê-los nesta tarde.Não conhece ainda soberania daCasaSilbern,nomeLichtreich ou poderes secretos.",
+      "witnesses": [],
+      "actors": [
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Walter entra com osQuincy na sala deHilda e apresenta os três pelos nomes,casa/terras como propósito e ausência de apoio prometido.Hilda interrompe leitura diante da presença deDante,levanta e oferece lugares.Quer conhecer o que pretende construir e pergunta que casa e lugar deseja.Dante não responde ainda.Nenhuma cadeira é tomada peloPC por decisão doGM,não há juramento,aliança,terra ou segredo concedido.Aden junto àjanela,deolhos fechados,manga esquerda vazia,mão direita nojoelho,sóDante o percebe.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 110
+  },
+  "scene": {
+    "location": "loc_sala_hilda",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_barao_walter",
+      "npc_hilda"
+    ],
+    "time_label": "15h15,dia16",
+    "situation": "15h15,Palácio dePrata,salaHilda.Apresentação aceita e cumprida pessoalmente porWalter.Sem nova espera ou serviço.Hilda recebeu referência de feitoA e desejo casa/terras,sem apoio prometido;pergunta que casaDante constrói e que lugar quer.CasaImperialSilbern já existe soberana porT119,masHilda/Walter não conhecem definição interna ouLichtreich.Nenhuma aliança,juramento ou concessão.Frida aguarda retorno àguilda.Viagem90min mais20depreparo/recepção,total110.RecursosDante inalterados."
+  },
+  "menu": {
+    "options": [
+      "Apresentar a Casa Imperial Silbern como soberana, reunindo os Quincys, e o Lichtreich como o Império que Dante pretende construir.",
+      "Perguntar que espaço Hilda vê para uma casa independente entre seus possíveis aliados.",
+      "Pedir que Hilda explique o que pretende mudar em Asura e como trataria o povo sob seu governo.",
+      "Perguntar que terras e direitos Hilda poderia negociar e quais compromissos esperaria em troca.",
+      "Pedir a Gerard e Pernida que falem sobre o povo Quincy que querem ajudar a reunir, preservando os segredos da linhagem."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala de recepção de Hilda · 🕰️ Dia 16 da primavera de K450, 15h15\n📅 Depois do retorno à guilda: Frida procura Gerard para relatar seu trabalho.\n\n— Apresente-nos à princesa.\n\nWalter recolhe a correspondência e deixa os contratos recusados sobre a mesa.\n\n— Irei com os senhores. A apresentação será minha, e prefiro estar presente quando ela ouvir por que os trouxe.\n\n— Para conversar sobre nossa casa e as terras — diz Dante. — Sem prometer apoio à sucessão.\n\n— É assim que vou apresentá-los.\n\nA pena corre sobre uma folha curta. Walter registra os nomes dos três, o feito confirmado pela guilda e o propósito da visita; dobra o papel, sela-o e prepara a saída. Gerard acompanha o movimento com um sorriso satisfeito.\n\n— Isso merece mais a caminhada que outra estrada para vigiar.\n\nPernida olha do papel para o cavaleiro.\n\n— Ainda é uma estrada.\n\n— Esta leva a algum lugar que me interessa!\n\nO portão da residência fica para trás. O trajeto de volta a Ars e a subida da colina passam em montagem: carroças cedem lugar aos bulevares, o ruído do mercado se espalha sob os aquedutos, e o Palácio de Prata cresce acima dos telhados. Walter acompanha os três até a entrada e entrega a apresentação em seu próprio nome.\n\n🔮 Hilda está nesta tarde no Palácio de Prata: provável, 70%; d100 = 4 → SIM excepcional.\n⚙️ Localização resolvida pelo oráculo; receber os Quincy é decisão de Hilda, pela agenda de reunir novos apoios.\n\nA resposta vem antes de a espera virar outra conversa no vestíbulo. Hilda leu a apresentação e manda receber os quatro. Walter segue com os Quincy até uma sala onde a correspondência ainda ocupa metade da mesa.\n\n💗 Aparência de Hilda: d100 = 75 contra 30%, improvável → NÃO; corpo fora do gosto específico de Dante. O dado não decide interesse ou sentimento.\n\nA princesa é uma mulher humana adulta de olhos cinzentos e cabelo castanho-escuro preso em trança. O vestido azul-escuro tem gola quadrada, mangas ajustadas e cintura marcada; o tecido acompanha seios de volume médio e quadris proporcionais ao corpo de ombros retos. Um anel de sinete repousa sobre o papel que ela está lendo.\n\nAo ver Dante, Hilda interrompe a leitura. Os olhos permanecem nele um instante antes de passarem pelo porte de Gerard e pelas luvas de Pernida. Ela pousa a folha, levanta-se e deixa a cadeira para trás.\n\n— Barão Walter.\n\n— Alteza. Dante Silbern, Gerard e Pernida. Os Quincy de quem lhe escrevi. Vieram tratar de uma casa própria e de terras. Não prometeram apoio a ninguém nesta conversa.\n\nHilda volta a olhar Dante.\n\n— Então será uma conversa útil para os dois lados descobrir o que realmente querem.\n\nEla indica as cadeiras com a mão do sinete. Gerard permanece próximo ao rei, sem esconder o sorriso sob o bigode. Pernida acompanha o papel dobrado que Walter põe sobre a mesa. Junto à janela, Aden se acomoda de olhos fechados, a manga esquerda vazia e a mão direita sobre o joelho; só Dante o percebe.\n\n— Walter trouxe o que conhece dos seus feitos — diz Hilda. — Quero ouvir agora o que pretende fazer com a força que tem, senhor Silbern. Que casa está construindo e que lugar deseja para ela?\n\n1. Apresentar a Casa Imperial Silbern como soberana, reunindo os Quincys, e o Lichtreich como o Império que Dante pretende construir.\n2. Perguntar que espaço Hilda vê para uma casa independente entre seus possíveis aliados.\n3. Pedir que Hilda explique o que pretende mudar em Asura e como trataria o povo sob seu governo.\n4. Perguntar que terras e direitos Hilda poderia negociar e quais compromissos esperaria em troca.\n5. Pedir a Gerard e Pernida que falem sobre o povo Quincy que querem ajudar a reunir, preservando os segredos da linhagem.\n6. Outra ação (descreva)",
+  "revision_after": 119,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 915,
+    "label": "K450 Primavera 16, 15:15"
+  },
+  "assigned": {
+    "events": [
+      "E000227",
+      "E000228",
+      "E000229"
+    ],
+    "knowledge": [
+      "K0751",
+      "K0752",
+      "K0753",
+      "K0754",
+      "K0755",
+      "K0756",
+      "K0757",
+      "K0758",
+      "K0759",
+      "K0760",
+      "K0761",
+      "K0762",
+      "K0763"
+    ],
+    "facts": [
+      "F0040"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T14:06:30+00:00",
+  "seal": "2f63d67b439de6771a2d9cd992a469f7eacd6bb5a4b7c76f42f80033bf4f5a0d"
+}

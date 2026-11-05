@@ -1,0 +1,10 @@
+{
+  "id": "loc_vila_freixo",
+  "name": "Freixo",
+  "kind": "vila",
+  "size": "vila_grande",
+  "population": 2100,
+  "parent": "loc_vale_freixo",
+  "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+  "canon_ref": null
+}

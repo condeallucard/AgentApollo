@@ -1,0 +1,17 @@
+{
+  "from": "npc_hilda",
+  "edges": [
+    {
+      "to": "npc_gerard",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Ver sua demonstração antes de avaliar o alcance político da força Quincy"
+    },
+    {
+      "to": "npc_rolf",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Assistir à demonstração aceita por ele sem reter sua viagem"
+    }
+  ]
+}

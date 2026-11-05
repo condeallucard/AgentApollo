@@ -20,7 +20,7 @@
     "background": "Barão vassalo da Coroa, com terras na estrada de Ars",
     "earth_background": null,
     "wants": "Fortalecer sua posição na sucessão e conhecer gente capaz que atua na região",
-    "wound": "",
+    "wound": "A casa perdeu um título na sucessão passada;quer recuperar o viscondado e as terras correspondentes",
     "build": "Ombros largos, corpo robusto sob vestes nobres.",
     "social_category": "profissional"
   },
@@ -67,7 +67,7 @@
   "money": {
     "copper": 0
   },
-  "location": "loc_baronia_walter",
+  "location": "loc_campo_duelos_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

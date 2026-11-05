@@ -1,0 +1,545 @@
+{
+  "turn": "T000126",
+  "session": "S0003",
+  "base_revision": 124,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1025
+  },
+  "player_input": "OOC: retirar não agressão automática da minuta preservando soberania e liberdade de ação se Ars sair do rumo; sem novo adversário criado por escala. Conferir Gerard em Bleach preservando transposição da mesa. Dante pede a Hilda encaminhar a Konrad solicitação de audiência com bases soberanas e cadastro do Vale do Freixo; segue com Gerard ao campo norte, quer ver os presentes e a demonstração rodada por rodada.",
+  "intent": {
+    "type": "combat.start",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Encaminhar a Konrad as bases soberanas corrigidas e o cadastro; seguir ao campo e abrir a demonstração contra o adversário já registrado,sem decidir o resultado."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 5,
+      "total": 12,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_gerard",
+      "log_id": "D000067",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_gerard)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        12
+      ],
+      "kept": 12,
+      "modifier": 4,
+      "total": 16,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_rolf",
+      "log_id": "D000068",
+      "initiative": true,
+      "provenance": "AGI 18 → mod +4 (ficha npc_rolf)",
+      "id": "r2"
+    },
+    {
+      "purpose": "Leitura inicial do duelo Rei contra Rei: observar postura e distância; não revela poderes secretos nem decide vitória",
+      "form": "disputa",
+      "derived": true,
+      "contest": "leitura_duelo",
+      "actor": "npc_rolf",
+      "attribute": "CON",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 3,
+      "total": 23,
+      "source": "engine",
+      "log_id": "D000069",
+      "id": "r3"
+    },
+    {
+      "purpose": "Leitura inicial do duelo Rei contra Rei: observar postura e distância; não revela poderes secretos nem decide vitória",
+      "form": "disputa",
+      "derived": true,
+      "contest": "leitura_duelo",
+      "actor": "npc_gerard",
+      "attribute": "CON",
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 4,
+      "total": 21,
+      "source": "engine",
+      "log_id": "D000070",
+      "vs": "npc_rolf",
+      "dc": 24,
+      "dc_basis": "CD 24 = total de npc_rolf (23) + 1: precisa superar (disputa 'leitura_duelo')",
+      "degree": "failure",
+      "margin": -2,
+      "id": "r4"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Além de Hilda e Walter, comparecem à demonstração observadores do comando da guarda e da Escola Deusa Água já consultados nesta tarde?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Hilda consultou ambos às16h e informou o desafio; há cerca de90min até17h30,um Rei doNorte já emArs aceitou e a princesa acompanhará.Não é convite público amplo nem presença doReiKonrad:70% para interessados desses dois meios locais,sem criar combatente ou fixar rank.",
+      "roll": 80,
+      "answer": "NÃO",
+      "log_id": "D000066"
+    }
+  ],
+  "resolution": "Correção prospectiva da minuta preserva as demais decisões.Hilda encaminha o pedido por decisão própria alinhada ao pedido de Dante.Travel transporta o grupo e registra a rota sem mover suas fichas à mão.Nenhum novo adversário ou rank de conveniência.D66NÃO fixa ausência dos observadores consultados.Iniciativa e leitura saem do engine;abertura continua imediatamente em rodada própria.O Milagre/Hoffnung obedecem à ficha e à transposiçãoT36,não a uma fraqueza importada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Corrige a minuta segundo o alcance declarado por Dante e encaminha imediatamente a solicitação com os anexos,por querer tornar a negociação um assunto de Estado concreto;segue pessoalmente para ver a capacidade do possível vizinho.",
+      "uses_knowledge": [
+        "K0803",
+        "K0814",
+        "K0810"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aguardar a resposta da secretaria de Konrad à solicitação de audiência sobre cessão soberana",
+          "Assistir pessoalmente à demonstração de Gerard e Rolf"
+        ],
+        "mood": "interessada na prova concreta de força e na negociação entre soberanos"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "territorial_proposal.preliminary_bases.principios[3]",
+      "value": "passagem comercial recíproca e cooperação de defesa por acordos específicos; boa vizinhança sem pacto perpétuo de não agressão,sem renúncia à liberdade soberana de agir inclusive pela força se Ars sair do rumo",
+      "reason": "correçãoOOC do jogador na minuta não assinada:preservar independência e não converter boa vizinhança em obrigação não declarada"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "territorial_proposal.audience_request",
+      "value": {
+        "status": "dispatched",
+        "addressee": "Rei Konrad",
+        "day": 162015,
+        "minute": 1030,
+        "attachments": [
+          "bases soberanas com ressalva de liberdade de ação",
+          "cadastro integral e mapa do Vale do Freixo"
+        ],
+        "via": "secretaria do rei no Palácio de Prata",
+        "decision_pending": true
+      },
+      "reason": "solicitação expressa de Dante e decisão de Hilda de encaminhar"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "create",
+      "file": "relationships/npc_hilda.json",
+      "value": {
+        "from": "npc_hilda",
+        "edges": [
+          {
+            "to": "npc_gerard",
+            "bond": 0,
+            "attitude": "neutral",
+            "wants": "Ver sua demonstração antes de avaliar o alcance político da força Quincy"
+          },
+          {
+            "to": "npc_rolf",
+            "bond": 0,
+            "attitude": "neutral",
+            "wants": "Assistir à demonstração aceita por ele sem reter sua viagem"
+          }
+        ]
+      },
+      "reason": "contato direto com os combatentes e intenção própria de assistir"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_sala_hilda.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_campo_duelos_ars",
+          "days": 0.0138888889,
+          "mode": "carruagem"
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars",
+      "reason": "Rolf cumpre o encontro aceito e se desloca de Ars ao campo antes de17h30,pelo próprio plano"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_espada_rolf",
+        "name": "Espada longa comum de Rolf",
+        "qty": 1,
+        "weight_kg": 3,
+        "value_copper": 1200,
+        "tags": [
+          "arma"
+        ],
+        "weapon": "espada"
+      },
+      "reason": "equipamento ordinário do espadachim de carreira,revelado ao apresentar-se para o duelo;sem propriedade mágica,bônus ou alteração do rank"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "inventory.equipped.arma",
+      "value": "item_espada_rolf",
+      "reason": "Rolf toma sua espada comum para a demonstração que aceitou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.equipped.arma",
+      "value": "item_espada_gerard",
+      "reason": "Gerard apresenta Hoffnung já carregada na ficha"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.equipped.escudo",
+      "value": "item_escudo_gerard",
+      "reason": "Gerard traz o escudo que já carrega,sem somar CA não prevista"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "id",
+      "value": "enc_gerard_rolf",
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": true,
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "location",
+      "value": "loc_campo_duelos_ars",
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 0,
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "phase",
+      "value": "abertura",
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "order",
+      "value": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "participants",
+      "value": [
+        {
+          "id": "npc_rolf",
+          "side": "rolf",
+          "initiative": 16,
+          "engaged": [
+            "npc_gerard"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_gerard",
+          "side": "quincy",
+          "initiative": 12,
+          "engaged": [
+            "npc_rolf"
+          ],
+          "far": []
+        }
+      ],
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "terms",
+      "value": {
+        "nonlethal": true,
+        "finish": "rendição ou incapacidade",
+        "territorial_stake": false
+      },
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "spectators",
+      "value": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter"
+      ],
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": [
+        {
+          "phase": "leitura",
+          "winner": "npc_rolf",
+          "totals": {
+            "npc_rolf": 23,
+            "npc_gerard": 21
+          },
+          "rolls": [
+            "T000126:r3",
+            "T000126:r4"
+          ],
+          "effect": "Rolf escolhe chão firme e distância inicial;sem bônus inventado,conhecimento secreto ou vitória antecipada"
+        }
+      ],
+      "reason": "novo duelo consensual entre combatentes Rei já existentes;encontro anterior estava inativo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Além de Hilda e Walter, comparecem à demonstração observadores do comando da guarda e da Escola Deusa Água já consultados nesta tarde? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante esclarece que boa vizinhança não retira liberdade de agir,inclusive pela força se Ars sair do rumo.A minuta não assinada perde a cláusula automática de não agressão,preservando as demais bases.Dante pede o encaminhamento a Konrad com cadastro/mapa e bases soberanas.Hilda sela e despacha a solicitação à secretaria do rei;nenhuma audiência,cessão ou tratado é aprovado neste ato.",
+      "witnesses": [
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 5
+    },
+    {
+      "type": "travel",
+      "summary": "Às17h30 os Quincy,Hilda eWalter chegam ao campo ao norte.Rolf já está lá com espada comum e bagagem de viagem.Os dois combatentes confirmam demonstração sem matar,até rendição/incapacidade.Presentes assistindo:Dante,Pernida,Hilda,Walter;Aden só visível para Dante.Não compareceram observadores da guarda e da Escola consultadas,D000066NÃO;não há enviado régio independente ou Konrad entre os presentes.Hilda eWalter ficam no talude lateral fora do eixo de combate.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4
+    },
+    {
+      "type": "encounter",
+      "summary": "Inicia-se duelo nãoletal de Gerard e Rolf.Rei contra Rei,sem aposta territorial.Iniciativa Rolf16,Gerard12.Leituraduelo Rolf23 contraGerard21:Rolf escolhe chão firme para abertura,sem descobrir poderes secretos ou ganhar modificador inventado.Só estes dois estão na ordem,Dante assiste;nenhuma rodada de ataques foi omitida.",
+      "witnesses": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_campo_duelos_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_rolf",
+      "npc_pernida",
+      "npc_hilda",
+      "npc_barao_walter",
+      "npc_aden"
+    ],
+    "situation": "17h30,campo norte.Minuta corrigida sem não agressão perpétua;pedido de audiência a Konrad despachado com bases soberanas e cadastro,aguarda resposta.Nenhuma terra concedida.Duelo aberto Rolf contra Gerard,nãoletal;Rolf16 precedeGerard12 e venceu leitura23x21.Os ataques começam na próxima rodada,sem elipse.Dante,Pernida,Hilda,Walter assistem;sem delegados da guarda/escola,D66NÃO.Rolf preserva partida amanhã."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Campo ao norte de Ars · 🕰️ Dia 16 da primavera de K450, 17h30\n\nOOC: A minuta passa a preservar sua liberdade de ação, sem não agressão perpétua. Rolf permanece o adversário; ninguém mais forte é criado para esta luta. Conferi o Milagre e Hoffnung nos [caps. 655, 667–668 e 671](https://mangahelpers.com/t/badkarma/releases/42408), mantendo a transposição aprovada da mesa.\n\nO sinete de Hilda está ao lado do cadastro quando Dante aponta a cláusula que ultrapassa o que ofereceu.\n\n— Boa vizinhança não é renunciar ao direito de agir. Se Ars sair do rumo, continuaremos livres.\n\nHilda risca a expressão da minuta.\n\n— Então isso não seguirá como obrigação sua.\n\nA pena registra a ressalva. Permanecem a soberania, a passagem comercial recíproca e a cooperação por acordos específicos.\n\n— Encaminhe a solicitação a Konrad — diz Dante. — Com estas bases e o cadastro do Vale do Freixo.\n\nHilda reúne a minuta corrigida, o mapa e os anexos fiscais, sela a solicitação e a entrega para ser levada à secretaria do rei.\n\n— Pedirei uma audiência para tratar de cessão soberana. A resposta virá dele.\n\nA carruagem deixa o palácio pouco depois. Do lado de fora dos muros, o cheiro de cavalo cede ao de terra seca. Quando o grupo alcança o campo, Rolf já espera com o casaco de viagem aberto e uma espada longa na mão. O cabelo preto grisalho, a barba curta e a cicatriz no queixo dão rosto ao nome da resposta. A bainha repousa junto da bagagem que seguirá com ele amanhã.\n\n🔮 Presença de observadores da guarda e da Escola Deusa Água comparecem: 70%; d100 = 80 → NÃO.\n⚙️ Consultados às 16h, não estão presentes na hora combinada. Hilda acompanha pessoalmente; Konrad não está entre os presentes.\n\nA princesa e Walter ficam no talude lateral, fora do eixo das lâminas. Pernida permanece junto de Dante. Aden está sentado numa pedra, olhos fechados, a mão direita sobre o joelho e a manga esquerda vazia; só Dante o vê. A presença do rei Quincy atrai o olhar de Rolf antes de Gerard avançar para o centro.\n\n— Rolf. Rei do Norte — apresenta-se o espadachim. — Sem matar. Rendição ou incapacidade.\n\n— Gerard Valkyrie! — A voz atravessa o descampado. Ele ergue Hoffnung, e o metal recebe o brilho branco de seu reishi. — Vim mostrar ao seu reino o que um Quincy pode fazer. Venha!\n\nRolf deixa a ponta da espada baixar. Seus olhos acompanham a passada do gigante, não a lâmina luminosa.\n\n🎲 Iniciativa: Rolf, d20 12 + 4 = 16; Gerard, d20 7 + 5 = 12.\n⚙️ Modificadores de AGI das fichas. Ordem: Rolf → Gerard.\n🎲 Leitura do duelo: Rolf, d20 20 + CON 3 = 23; Gerard, d20 17 + CON 4 = 21.\n⚙️ Disputa de leitura entre combatentes de rank Rei. Rolf lê melhor a postura inicial e escolhe o chão firme para a abertura; isso não revela o Milagre.\n\nO espadachim se desloca até a terra batida, deixando o capim solto às costas de Gerard. O Quincy acompanha com um sorriso largo. As espadas entram no alcance uma da outra.",
+  "revision_after": 125,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1050,
+    "label": "K450 Primavera 16, 17:30"
+  },
+  "assigned": {
+    "events": [
+      "E000239",
+      "E000240",
+      "E000241"
+    ],
+    "knowledge": [
+      "K0815",
+      "K0816",
+      "K0817",
+      "K0818",
+      "K0819",
+      "K0820",
+      "K0821",
+      "K0822",
+      "K0823",
+      "K0824",
+      "K0825",
+      "K0826",
+      "K0827",
+      "K0828",
+      "K0829",
+      "K0830",
+      "K0831",
+      "K0832",
+      "K0833",
+      "K0834"
+    ],
+    "facts": [
+      "F0046"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T15:53:39+00:00",
+  "seal": "de6873c6cb7475e808691f970f978aa34c4d9966e3cb28b442ac85f705092308"
+}

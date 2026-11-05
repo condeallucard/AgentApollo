@@ -1,0 +1,158 @@
+{
+  "turn": "T000118",
+  "session": "S0003",
+  "base_revision": 116,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 795
+  },
+  "player_input": "Falar que pretendemos começar como uma casa como qualquer um e depois ter uma Terra. E que infelizmente não temos tanto renome mas somos extremamente fortes mesmo não parecendo. OOC: casa no sentido político,familiar e territorial,sem literalismo de moradia.",
+  "intent": {
+    "type": "social.politics",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante apresenta intenção de começar por casa própria e depois terras,e afirma grande força apesar do pouco renome. Casa é entendida politicamente,sem literalismo de moradia."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa franca,sem resistência ou teste necessário. A fala expressa uma intenção futura;nenhuma casa,família política ou organização é criada neste turno. A escolha de soberania só será perguntada ao jogador quando ele decidir fundar,com opções e recomendação conforme rpg-domain. Walter pode oferecer apresentação e sua própria avaliação,sem decidir pela princesa ou peloPC. Renome não aumenta por conversa privada,nem se alteram valores de propostasrecusadas. Nenhuma viagem ou agendado condicional;relatoFrida continua por intenção.",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Ouve intenção de casa própria e terras como projeto político,toma a força afirmada a sério e distingue limite burocrático de capacidade. Vê alinhamento possível com a necessidade deHilda de apoios novos e permanentes. Reafirma uma apresentação com os objetivos reais doPC,sem contrato lateral como pedágio de acesso,sem prometer título por terceiros nem decidir subordinação. Não conhece ranks secretos ou o projeto de império além doqueDante disse;confiança é suficiente para apresentar,não onisciência ou aliançaautomática.",
+      "uses_knowledge": [
+        "K0732",
+        "K0742"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado no valor de uma futura casa aliada,levando a ambição e a força afirmada a sério",
+        "intentions": [
+          "Ouvir seDante quer apresentação aHilda como futuro fundador de casa com interesse emterras",
+          "Não comprometer osQuincy com juramento ou termos deHilda antes de conversarem"
+        ],
+        "trajectory": "Reconhece que osQuincy buscam posição duradoura própria,possível aliado político emvez de mão deobra de rotina"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Reage com orgulho à distinção entre força e renome:afirma que a força não nasceu do registro da guilda e que o nome ainda pode viajar. Não exibe poder sem escolha do rei nem usa sua fala para fundar ou nomear casa por ele.",
+      "uses_knowledge": [
+        "K0733"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso da força real dosQuincy e satisfeito com a ambição expressa do rei"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta por quem já vive nas terras que uma casa venha a obter,para entender a mudança que alcança essas pessoas. Ouve a resposta geral deWalter,sem compromisso territorial nem critério degoverno decidido peloPC.",
+      "uses_knowledge": [
+        "K0734"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso pelo destino dos habitantes de um futuro domínio"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "set",
+      "file": "agent_state/npc_barao_walter.json",
+      "path": "known_quincy_ambition",
+      "value": {
+        "source": "fala deDante emT118",
+        "house": "pretendem começar como uma casa própria",
+        "territory": "querem obter terras depois",
+        "strength": "Dante afirma força extrema apesar de pouco renome;Walter leva a sério sem ter presenciado o limite",
+        "not_known": "nomeLichtreich e objetivo deimpério não foram ditos aWalter neste turno"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante declara:Pretendemos começar como uma casa,como qualquer outra.Depois,ter nossas terras.Ainda temos pouco renome.Mas somos extremamente fortes,mesmo que não pareça.Walter entende casa no sentido político e familiar,com projeto de domínio,não moradia. Leva a afirmação de força a sério sem confundir placa com limite de poder;Gerard afirma que o nome ainda viajou pouco e a força precede o registro. Walter vê possível interesse mútuo entre casa nova que deseja terra e Hilda que busca apoios independentes do círculo deErich. Pernida pergunta por quem já vive na terra;Walter inclui tributo,justiça,proteção e subordinação como assuntos da negociação,sem estabelecer cláusulas para domínio específico. Oferece apresentar osQuincy com sua ambição real de casa e terras,sem falar peloPC nos termos de troca nem tratar apresentação comojuramento. Nenhuma casa foi fundada,nome oficial escolhido,aliança aceita,terra prometida porHilda ou soberania decidida. O serviçal da água recolhe a bandeja com chapa de dívida jáestabelecida,não pede intervenção.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_residencia_walter"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "13h25,dia16",
+    "situation": "13h25,residênciaWalter. Dante declara pretender começar como casa própria e obter terras depois,com pouco renome e forçaextrema. Walter reconhece sentido político e leva a força a sério;oferece apresentar aHilda a ambição real de casa e terra,semjuramento,serviço lateral obrigatório ou promessa deconcessão. Gerard distingue força/registro,Pernida pergunta pelos habitantes. Walter pergunta implicitamente se querem aapresentação. Nenhuma casa fundada,nome oficial ou soberania escolhidos. Luz/Lichtreich ainda objetivo doPC,não revelado aWalter nominalmente neste turno. PropostasT116declined. Recursos inalterados;Frida aguarda retorno."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a apresentação a Hilda para discutir a formação de uma casa Quincy e a obtenção de terras, sem prometer apoio político.",
+      "Perguntar a Walter que obrigações uma casa nova costuma assumir ao receber terras da Coroa.",
+      "Dizer que a futura casa se chamará Lichtreich e perguntar o que Walter esperaria dessa relação entre casas.",
+      "Perguntar como os Quincy poderiam demonstrar sua força a Hilda sem assumir antes um serviço ou juramento.",
+      "Encerrar a audiência e voltar a Ars para decidir com Gerard e Pernida como fundar a casa que dará início ao Lichtreich."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Residência do Barão Walter · 🕰️ Dia 16 da primavera de K450, 13h25\n📅 Depois do retorno a Ars: Frida procura Gerard para relatar seu trabalho.\n\n— Pretendemos começar como uma casa, como qualquer outra. Depois, ter nossas terras. Ainda temos pouco renome. Mas somos extremamente fortes, mesmo que não pareça.\n\nWalter escuta a afirmação sem sorrir da ambição. Os olhos voltam por um instante ao rosto de Dante, depois passam pelo cavaleiro enorme e pelas mãos enluvadas de Pernida. Ele afasta o mapa da estrada; a mesa fica livre entre os dois.\n\n— Uma casa nova, com terra para sustentá-la — diz. — Então querem entrar na sucessão tendo algo próprio a ganhar.\n\nGerard abre um sorriso sob o bigode loiro.\n\n— Nosso nome ainda viajou pouco. Isso se resolve. Minha força não começou quando o escrivão resolveu anotá-la.\n\nO barão recebe a proclamação com um breve movimento da cabeça.\n\n— A placa me diz o que a guilda reconheceu, senhor Gerard. Não me diz até onde os três podem ir. Tomei a liberdade de procurá-los pelo que já fizeram; levo a sério o que estão me dizendo agora.\n\nWalter torna a se dirigir a Dante. A voz continua controlada, mas ele já não consulta as folhas das propostas recusadas.\n\n— Para Hilda, uma casa nova pode valer mais que três espadas contratadas por alguns dias. Ela precisa de gente que queira permanecer depois da disputa. Os senhores querem um lugar próprio; ela quer apoios que não dependam das grandes casas de Erich. Há um interesse possível dos dois lados.\n\nPernida olha para o mapa afastado.\n\n— E quem já vive nessa terra?\n\n— Precisa fazer parte da conversa. Tributos, justiça, proteção e a quem essas pessoas respondem. Quando se negocia terra, não se negocia apenas o que ela produz.\n\nO serviçal recolhe a bandeja do aparador, com a chapa de dívida ainda presa ao cinto. Walter acompanha a passagem por um instante e volta a apoiar os antebraços na mesa.\n\n— Eu pretendo recuperar uma posição antiga. Os senhores pretendem criar uma. Posso apresentar essa ambição à princesa com o meu nome junto. Será mais honesto do que apresentá-los como homens procurando outra paga de escolta.\n\nEle junta as mãos, sem estendê-las para um aperto que Dante não ofereceu.\n\n— Se quiserem a apresentação, é isso que direi: os Quincy pretendem formar sua própria casa, obter terras e discutir o que sua força pode valer nessa construção. O que dariam em troca, e o que aceitariam receber, os senhores dizem a ela. Minha apresentação não será um juramento dos três.\n\nGerard permanece ao lado de Dante, o peito largo sob o branco, satisfeito por ouvir a ambição do rei colocada nesses termos. Pernida deixa o mapa e volta a atenção para ele. Walter espera a resposta sem tornar a empurrar os contratos pela mesa.\n\n1. Aceitar a apresentação a Hilda para discutir a formação de uma casa Quincy e a obtenção de terras, sem prometer apoio político.\n2. Perguntar a Walter que obrigações uma casa nova costuma assumir ao receber terras da Coroa.\n3. Dizer que a futura casa se chamará Lichtreich e perguntar o que Walter esperaria dessa relação entre casas.\n4. Perguntar como os Quincy poderiam demonstrar sua força a Hilda sem assumir antes um serviço ou juramento.\n5. Encerrar a audiência e voltar a Ars para decidir com Gerard e Pernida como fundar a casa que dará início ao Lichtreich.\n6. Outra ação (descreva)",
+  "revision_after": 117,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 805,
+    "label": "K450 Primavera 16, 13:25"
+  },
+  "assigned": {
+    "events": [
+      "E000225"
+    ],
+    "knowledge": [
+      "K0743",
+      "K0744",
+      "K0745",
+      "K0746",
+      "K0747"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T13:36:29+00:00",
+  "seal": "1e89dc46ec44a21f0b37217482125c11aaec1cd43be1747da865a5813dd902e8"
+}

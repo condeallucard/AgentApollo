@@ -1,0 +1,121 @@
+{
+  "npc": "npc_hilda",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Reunir casas menores,oficiais preteridos e novos apoios para vencer a disputa sucessória",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "intentions": [
+    "Aguardar a resposta da secretaria de Konrad à solicitação de audiência sobre cessão soberana",
+    "Assistir pessoalmente à demonstração de Gerard e Rolf"
+  ],
+  "mood": "impressionada pela força concretamente vista,atenta ao restante da demonstração",
+  "trajectory": "Do quadro geral a cadastro integral,minuta de bases e rota de audiência;consulta de desafiante resolvida com aceite real",
+  "next_initiative": {
+    "day": 162016
+  },
+  "wants_checked": 162015,
+  "last_decision": {
+    "turn": "T000127",
+    "decision": "Assiste ao impacto,reage fisicamente à pancada e acompanha o fato de o adversário ainda lutar;mantém o interesse em apresentar a capacidade Quincy como dado concreto àCoroa,sem conceder terras,decidir pelo pai ou tomar uma rodada por vitória.",
+    "uses_knowledge": [
+      "K0820",
+      "K0822",
+      "K0829"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000127",
+  "territorial_proposal": {
+    "status": "negotiating",
+    "territory": "loc_vale_freixo",
+    "route": "Proposta decessão e reconhecimento apoiada porHilda peranteKonrad",
+    "rights_proposed": [
+      "governo interno",
+      "justiça",
+      "tributos próprios",
+      "guarda",
+      "assentamento do povo"
+    ],
+    "asks": [
+      "fronteira segura",
+      "caminhos abertos",
+      "apoio sucessório a negociar"
+    ],
+    "not_granted": true,
+    "not_accepted_by_pc": true,
+    "source": "pergunta deDante,documentos daCoroa eSIMD63T123",
+    "talks_basis": {
+      "pc_statement": "boa vizinhança e disposição de apoio,independência e direito de discordar;vínculo pessoal comArs",
+      "hilda_proposes": [
+        "fronteira respeitada",
+        "caminhos abertos",
+        "cooperação com objeto e limites"
+      ],
+      "presentation_to_konrad": "cessão soberana e relação entre vizinhos,não concessão vassálica",
+      "new_terms_accepted_by_pc": false,
+      "formal_treaty": false
+    },
+    "preliminary_bases": {
+      "status": "bases_propostas",
+      "territorio": "loc_vale_freixo",
+      "nome_planejado": "Lichtreich",
+      "principios": [
+        "cessão territorial com fronteiras anexadas e reconhecimento da soberania daCasaImperialSilbern",
+        "governo,justiça,tributos,guarda e assentamento internos autônomos",
+        "sem homenagem vassálica,tributo de suserania ou comando automático deAsura",
+        "passagem comercial recíproca e cooperação de defesa por acordos específicos; boa vizinhança sem pacto perpétuo de não agressão,sem renúncia à liberdade soberana de agir inclusive pela força se Ars sair do rumo",
+        "reconhecimento e obrigações vinculados àCoroa e sucessores,não dependentes apenas da candidatura deHilda"
+      ],
+      "precisa_decisao_konrad": true,
+      "assinatura_pc": false,
+      "apoio_sucessorio_incondicional": false
+    },
+    "audience_request": {
+      "status": "dispatched",
+      "addressee": "Rei Konrad",
+      "day": 162015,
+      "minute": 1030,
+      "attachments": [
+        "bases soberanas com ressalva de liberdade de ação",
+        "cadastro integral e mapa do Vale do Freixo"
+      ],
+      "via": "secretaria do rei no Palácio de Prata",
+      "decision_pending": true
+    }
+  },
+  "duel_proposal": {
+    "status": "opponent_accepted",
+    "requested_by": "pc_dante",
+    "quincy_fighter": "npc_gerard",
+    "opponent_criterion": "homem maisforte presente emArs,fora dosQuincy,não rank deburocracia",
+    "consult": [
+      "EscolaDeusaÁgua",
+      "comando daguarda"
+    ],
+    "opponent": "npc_rolf",
+    "stake": null,
+    "date": {
+      "day": 162015,
+      "minute": 1050,
+      "location": "loc_campo_duelos_ars",
+      "status": "proposta deRolf comunicada aoPC;ida doPC ainda por decidir"
+    },
+    "accepted_by_opponent": true,
+    "attendance_intent": "Hilda quer assistir com quem estiver consigo;sem marcar horário peloPC",
+    "no_territorial_stake": true,
+    "consultation_sent": {
+      "day": 162015,
+      "minute": 960,
+      "recipients": [
+        "EscolaDeusaÁgua",
+        "comando daguarda noPalácio"
+      ],
+      "request": "Indicar o homem maisforte presente emArs,fora dosQuincy,e transmitir-lhe o desafio deGerard",
+      "responses_pending": false
+    }
+  }
+}

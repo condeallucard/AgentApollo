@@ -3,18 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Encaminhar a confirmação dos Quincy ao barão e guardar novas mensagens"
+    "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação"
   ],
-  "mood": "satisfeito com a regularidade das entregas",
+  "mood": "empenhado em reter os Quincy como referências de serviço confiável",
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000106",
-    "decision": "Fornece os pedidos completos, confere resina e pedra e paga784. Continua sem oferecer serviço por Walter ou comprometer os Quincy com a casa.",
+    "turn": "T000115",
+    "decision": "Pelo histórico real da aranha e entregas,age para reter os três: divulga extrato a novo público comercial,oferece sala sem custo e prioridade no encaminhamento de propostas nominais. Trata-os como ativos importantes da filial,sem simular que a placaS de viajante tornaA irrelevante ou que faltar cartãoS implica falta de S em toda capital. Informa Rolf e seu itinerário pela conferência presencial do registro,e fornece o croqui. Não contrata em nome doPC nem promete promoção sem sede.",
     "uses_knowledge": [
-      "K0640",
-      "K0579"
+      "K0305",
+      "K0315",
+      "K0387",
+      "K0579",
+      "K0654"
     ]
   },
   "reflections": [
@@ -35,7 +38,7 @@
   ],
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000106",
+  "last_appearance_turn": "T000115",
   "offers": [
     {
       "id": "compra_lote_aranha",
@@ -63,7 +66,21 @@
         "npc_gerard",
         "npc_pernida"
       ]
+    },
+    {
+      "id": "apoio_quincy_T115",
+      "status": "offered",
+      "beneficiaries": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "includes": [
+        "sala de negociação sem custo",
+        "encaminhamento prioritário de propostas dirigidas aos Quincy"
+      ],
+      "exclusive": false
     }
   ],
-  "trajectory": "Conclui mais dois registros solo antes da manhã do encontro dos Quincy com Walter"
+  "trajectory": "Transforma reconhecimento dos relatórios em retenção concreta e divulgação comercial a novo público"
 }

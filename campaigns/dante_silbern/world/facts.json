@@ -509,6 +509,170 @@
         "turn": "T000111",
         "reason": "retcon:atribuição de Schrift inventada contrariava cânone"
       }
+    },
+    {
+      "id": "F0036",
+      "statement": "Há neste dia ao menos um aventureiro com placa individual de rank S fisicamente em Ars,independentemente do rank de qualquer party? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000115",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0037",
+      "statement": "A residência de Walter fica no trecho da baronia situado a menos de dez quilômetros da saída de Ars pela estrada já conhecida? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000115",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0038",
+      "statement": "Nesta residência abastada do Barão Walter há atualmente ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000117",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0039",
+      "statement": "Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serviçal humano adulto de cabelos grisalhos serve água,com chapa de servidão por dívida no cinto;no livro decontas junto àbandeja os juros mensais ultrapassam a paga anual. É quadro local criado como desenvolvimento doSIM,conforme cult_escravidao,sem atribuir abuso sexual ou outro delito não estabelecido,nem equiparar automaticamente esta pessoa àserviçalF0018 deoutra casa.",
+      "about": [
+        "loc_residencia_walter",
+        "npc_barao_walter"
+      ],
+      "tags": [
+        "escravidao",
+        "servidao",
+        "asura"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000117",
+        "day": 162015,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0040",
+      "statement": "Nesta tarde a princesa Hilda está em Ars,no Palácio de Prata,onde mantém seus aposentos e recebe assuntos da sucessão? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000120",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0041",
+      "statement": "Complemento aprovado do SIM excepcional D000061,probabilidade70%,d1004,emT000120:Hilda está no Palácio de Prata e tem a tarde livre,recebendo hoje sem espera.Este é o mais,restrito àpresença e disponibilidade nesta tarde;nenhuma terra,aliança,promessa ou decisão política decorre do dado.",
+      "about": [
+        "npc_hilda",
+        "loc_palacio_prata"
+      ],
+      "tags": [
+        "D000061",
+        "excepcional",
+        "disponibilidade"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000121",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0042",
+      "statement": "Há na faixa periférica ocidental deAsura um território contínuo administrado diretamente pelaCoroa,sem concessão vigente a uma casa vassala,que possa ser objeto de cessão territorial em tratado? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000123",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0043",
+      "statement": "Nesta tarde há emArs,fora do grupoQuincy,algum homem com grauImperial ou superior emartecombativa? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000125",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0044",
+      "statement": "Rolf,Rei doNorte já presente emArs,é hoje o homem de maior força de combate na cidade,fora dosQuincy? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000125",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0045",
+      "statement": "Desenvolvimento doNÃO excepcionalD000064 dentro da presença nesta tarde:nenhum homemImperial ou superior,fora dosQuincy,está emArs;PIOR:também não há chegada ou convocação desse patamar que possa repor a ausência antes dofim desta tarde.Um desafio desse patamar não pode ser suprido hoje,não se altera outrodia nem a força deGerard. D000065confirmaRolf,Rei doNorte jápresente,como o homem maisforte atual deArs fora dosQuincy,sem usar sua placaS como prova.",
+      "about": [
+        "npc_rolf",
+        "loc_ars"
+      ],
+      "tags": [
+        "D000064",
+        "D000065",
+        "excepcional"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000125",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0046",
+      "statement": "Além de Hilda e Walter, comparecem à demonstração observadores do comando da guarda e da Escola Deusa Água já consultados nesta tarde? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000126",
+        "day": 162015,
+        "by": "oracle"
+      }
     }
   ]
 }

@@ -1,0 +1,253 @@
+{
+  "turn": "T000124",
+  "session": "S0003",
+  "base_revision": 122,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 940
+  },
+  "player_input": "Não precisa de condição,a não ser que seja de vossa vontade.Acredito que só a demonstração pode ser vantajosa para vocês e para nós.E a promessa de ser um vizinho que oferece apoio é natural.Somos independentes por natureza,quer dizer que se Ars sair do rumo,não seremos obrigatoriamente a concordar,algo que eu não desejo para Ars porque eu fui nascido e criado aqui.",
+  "intent": {
+    "type": "social.politics",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante prefere demonstração sem condição de aposta,oferece apoio natural entrevizinhos e afirma independência para discordar deArs,que não deseja ver sair dorumo por ser sua terra natal."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fala repartida em intenção jádeclarada e reações ao longo da cena,sem novas falas ou compromissos doPC.Negociação voluntária,sem resistência ou dado necessário.Hilda escolhe não apostar terra,despacha consultas e compreende o apoio sem transformá-lo emlealdadeincondicional.Ausência de condição na demonstração não aceita automaticamente cláusulas de cessão ou apoio àsucessão.Ocritério de homem maisforte não recebe nome ou resposta inventados;consulta enviada é avanço concreto.RelatoFrida permanece intenção apósretorno,sem schedule condicional.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Aceita a preferência por demonstração sem aposta condicionante e efetivamente despacha consultas,emvez de repetir intenção.Lê a declaração deDante como boa vizinhança com independência e vínculo real aArs,responde pessoalmente e admite cooperação por compromissos delimitados.Sem converter apoio natural em apoio sucessório incondicional ou soberania emvassalagem.Compromete sua apresentação aKonrad com esse enquadramento,não a decisão futura doRei.",
+      "uses_knowledge": [
+        "K0766",
+        "K0772",
+        "K0778"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "mais próxima e interessada na disposição de apoio com independência explícita",
+        "intentions": [
+          "Receber e conferir respostas daEscolaDeusaÁgua e do comando da guarda sobre o desafiante",
+          "Negociar fronteira,caminhos e cooperação delimitada para uma proposta decessão soberana aKonrad"
+        ],
+        "trajectory": "Despacha consultas reais e aceita boa vizinhança sem obediência automática como base de negociação"
+      }
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Distingue emvoz alta a proposta decessão soberana de uma concessão vassálica ao preparar o enquadramento peranteKonrad.Não promete aprovação doRei nem fala peloPC emobrigações.",
+      "uses_knowledge": [
+        "K0773",
+        "K0779"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "concentrado em como apresentar o projeto soberano àCoroa"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Recebe com entusiasmo o despacho do desafio e comenta que deseja adversário que sustente o próprio orgulho.Ri àobservação dePernida.Não decide derrota alheia nem condições porDante.",
+      "uses_knowledge": [
+        "K0774",
+        "K0780"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "impaciente e confiante,animado por o desafio ter sido enviado"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Comenta a confiança constante deGerard e depois volta ao que precisa entender:saber os limites da terra emnegociação.Sem assumir compromisso porDante ou inventar informação cadastral que não foi mostrada.",
+      "uses_knowledge": [
+        "K0775",
+        "K0781"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso pelos limites e pela relação concreta entre vizinhos"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.status",
+      "value": "consultation_sent"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.stake",
+      "value": null
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.no_territorial_stake",
+      "value": true
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.consultation_sent",
+      "value": {
+        "day": 162015,
+        "minute": 960,
+        "recipients": [
+          "EscolaDeusaÁgua",
+          "comando daguarda noPalácio"
+        ],
+        "request": "Indicar o homem maisforte presente emArs,fora dosQuincy,e transmitir-lhe o desafio deGerard",
+        "responses_pending": true
+      }
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "territorial_proposal.talks_basis",
+      "value": {
+        "pc_statement": "boa vizinhança e disposição de apoio,independência e direito de discordar;vínculo pessoal comArs",
+        "hilda_proposes": [
+          "fronteira respeitada",
+          "caminhos abertos",
+          "cooperação com objeto e limites"
+        ],
+        "presentation_to_konrad": "cessão soberana e relação entre vizinhos,não concessão vassálica",
+        "new_terms_accepted_by_pc": false,
+        "formal_treaty": false
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[3].hook",
+      "value": "A Casa Imperial Silbern é o núcleo soberano e independente dosQuincys,dirigido porDante. Lichtreich é oImpério daLuz a construir;Silbern também será o nome do palácio. A casa busca reunir seu povo e obter terras sem vassalagem. Recrutamento segue consentimento e regras jávigentes;nenhum novo portador foi concedido aqui. Dante autoriza buscar adultos voluntários com potencial para ajudar e melhorar, mesmo sem arte avançada; a primeira concessão a novo portador ainda está por decidir. EmT123,Dante revela àHilda eWalter o projeto soberano e discute oVale doFreixo por possível cessão daCoroa;Hilda ainda não concedeu terras nemDante aceitou compromisso. Proposta de demonstrar força porGerard contra o homem maisforte atual deArs aguarda identificação,aceite e condições. EmT124,Dante dispensa aposta condicionante para a demonstração e declara boa vizinhança e disposição de apoio,sem obediência automática àCoroa;Hilda aceita essa base de negociação e despacha consultas para o desafiante.Nenhum tratado formal ou cessão foi concluído.",
+      "reason": "Acrescenta desenvolvimento sem retirar decisões jágravadas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante dispensa condição para a luta,a menos queHilda a queira,e considera a demonstração vantajosa para ambos.Hilda decide mantê-la sem aposta territorial e separar a negociação de terras. Conclui,sela e despacha duas consultas àEscolaDeusaÁgua e ao comando daguarda para identificar o homem maisforte presente emArs,fora dosQuincy,e transmitir o desafio. Funcionário apenas transporta correspondência,sem decidir o duelo.Gerard exulta,Pernida brinca com sua constância na confiança.Nenhum adversário,resultado,aposta monetária,hora ou local da luta é presumido.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_sala_hilda"
+    },
+    {
+      "type": "social",
+      "summary": "Ao longo da conversa,Dante declara natural a promessa de boa vizinhança e apoio,afirma independência e direito de não concordar seArs sair dorumo,e diz não desejar isso por ter nascido e crescido aqui.Hilda compreende vínculo pessoal ao lugar e independência,e aceita negociar cooperação delimitada sem incorporar aCasaSilbern àsua.Walter ressalta queKonrad precisa receber proposta decessão e relação entrevizinhos,não feudo;Hilda aceita apresentá-la assim. Hilda propõe fronteira respeitada,caminhos abertos e cooperação com objeto/limites,sem queDante aceite cláusulas novas ou apoio sucessório automático.Pernida quer conhecer limites,Hilda deixa o mapa àvista.Sem cessão,tratado formal ou submissão concluídos.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "time_label": "16h,dia16",
+    "situation": "16h,salaHilda.DemonstraçãoGerardsem aposta territorial,escola/guardareceberão consultas jádespachadas;aguardam resposta e aceite.Hilda ouviu queDante quer boa vizinhança e apoio,sem obediência automática,porque tem vínculo comArs;aceita isso como base de negociação e enquadrará peranteKonrad como cessão soberana/relação de vizinhos,não feudo.Novos termos ainda não aceitos,nenhum tratado ou terra concedidos.MapaFreixoaberto,limites ainda por examinar.Fridaaguarda retorno àguilda.Recursos inalterados."
+  },
+  "menu": {
+    "options": [
+      "Examinar o Vale do Freixo e pedir os limites, povoações, receitas e encargos que constam do cadastro da Coroa.",
+      "Propor as bases de um tratado de boa vizinhança entre Asura e a Casa Imperial Silbern, preservando a soberania dos dois lados.",
+      "Perguntar a Hilda como levar a proposta de cessão soberana a Konrad e quem precisaria participar dessa conversa.",
+      "Conversar com Gerard sobre as condições práticas da demonstração enquanto as consultas seguem para a escola e a guarda.",
+      "Encerrar a audiência por enquanto e voltar à guilda para ouvir Frida, mantendo abertos os contatos sobre o duelo e o território."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala de Hilda · 🕰️ Dia 16 da primavera de K450, 16h\n📅 Depois do retorno à guilda: Frida procura Gerard para relatar seu trabalho.\n\n— Não precisa de condição, a não ser que seja de vossa vontade.\n\nHilda deixa a pena suspensa sobre a folha que separou para a consulta. O olhar permanece em Dante.\n\n— Acredito que só a demonstração pode ser vantajosa para vocês e para nós — continua ele.\n\n— Então não farei do vale uma aposta — responde a princesa. — A luta mostrará o que Gerard pode fazer. As terras e o acordo entre nossas casas terão seus próprios termos.\n\nEla risca uma linha curta, termina os dois pedidos e os sela. Um segue para a Escola Deusa-Água; o outro, para o comando da guarda no palácio. Ambos pedem a indicação do homem mais forte presente em Ars, fora dos Quincy, e a transmissão do desafio. Os papéis saem da sala nas mãos de um funcionário.\n\nGerard acompanha a porta até ela fechar.\n\n— Que tragam alguém que goste de ser chamado de forte. Quero ver se continua gostando depois!\n\nPernida olha para ele.\n\n— Você continua.\n\nO gigante solta uma risada satisfeita.\n\n— Naturalmente!\n\n— E a promessa de ser um vizinho que oferece apoio é natural — diz Dante, retomando a conversa com Hilda. — Somos independentes por natureza.\n\nWalter ergue os olhos do mapa. Hilda pousa a pena e passa a ouvir sem anotar.\n\n— Quer dizer que, se Ars sair do rumo, não seremos obrigatoriamente a concordar — prossegue Dante. — Não desejo isso para Ars. Nasci e fui criado aqui.\n\nA atenção de Hilda se demora no rosto dele. Quando responde, o tom tem menos da apresentação formal com que recebeu os quatro.\n\n— Está falando do lugar de onde veio, não apenas de uma terra que deseja receber.\n\nEla aproxima o mapa do vale, deixando-o entre os dois.\n\n— Não vou pedir que assine concordância com decisões que ainda nem tomei. Quero negociar aquilo com que podemos contar: uma fronteira respeitada, caminhos abertos, cooperação que tenha objeto e limites. Podemos discutir cada compromisso sem transformar a sua casa em parte da minha.\n\nWalter apoia um dedo ao lado da marca do vale.\n\n— Isso precisa ficar claro também quando a proposta chegar ao rei. Ele deve saber que está avaliando uma cessão e uma relação entre vizinhos, não mais uma concessão de feudo.\n\n— E eu a apresentarei nesses termos — diz Hilda.\n\nA princesa volta a Dante. O sorriso é pequeno, mas já não está reservado à cortesia de receber um visitante.\n\n— Podemos querer coisas diferentes para o futuro e ainda encontrar razões para nos ajudar, senhor Silbern. Sua independência está compreendida. O que falta é decidirmos quais compromissos fazem sentido para os dois lados.\n\nPernida se inclina sobre a borda livre do mapa.\n\n— Então precisamos conhecer os limites dessa terra.\n\nHilda vira a carta para que os Quincy possam examiná-la. A correspondência do duelo já está a caminho; o mapa permanece aberto diante de Dante.\n\n1. Examinar o Vale do Freixo e pedir os limites, povoações, receitas e encargos que constam do cadastro da Coroa.\n2. Propor as bases de um tratado de boa vizinhança entre Asura e a Casa Imperial Silbern, preservando a soberania dos dois lados.\n3. Perguntar a Hilda como levar a proposta de cessão soberana a Konrad e quem precisaria participar dessa conversa.\n4. Conversar com Gerard sobre as condições práticas da demonstração enquanto as consultas seguem para a escola e a guarda.\n5. Encerrar a audiência por enquanto e voltar à guilda para ouvir Frida, mantendo abertos os contatos sobre o duelo e o território.\n6. Outra ação (descreva)",
+  "revision_after": 123,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 960,
+    "label": "K450 Primavera 16, 16:00"
+  },
+  "assigned": {
+    "events": [
+      "E000233",
+      "E000234"
+    ],
+    "knowledge": [
+      "K0783",
+      "K0784",
+      "K0785",
+      "K0786",
+      "K0787",
+      "K0788",
+      "K0789",
+      "K0790",
+      "K0791",
+      "K0792",
+      "K0793",
+      "K0794"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T15:09:32+00:00",
+  "seal": "ebfc0bf914215d153ee19f57811da43c69de7ebc9f8c1c98bd52c3766010ae13"
+}

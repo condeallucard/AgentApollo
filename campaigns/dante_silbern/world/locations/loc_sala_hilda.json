@@ -1,0 +1,16 @@
+{
+  "id": "loc_sala_hilda",
+  "name": "Sala de recepção de Hilda no Palácio de Prata",
+  "kind": "sala",
+  "parent": "loc_palacio_prata",
+  "canon_ref": null,
+  "state": "Sala contígua aos aposentos deHilda,mesa com correspondência,selo de cera,janela alta e cadeiras para receber aliados e visitantes",
+  "source": "Desenvolvimento doSIM excepcionalD000061 emT120,sem criar território novo",
+  "routes": [
+    {
+      "to": "loc_campo_duelos_ars",
+      "days": 0.0138888889,
+      "mode": "carruagem"
+    }
+  ]
+}

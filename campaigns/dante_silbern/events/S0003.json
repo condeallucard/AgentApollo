@@ -1470,6 +1470,720 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante oferece a Frida a companhia dele,Gerard e Pernida,e prevê outros no futuro. Orienta continuar a formação com Gerard,fazer missões compatíveis com sua capacidade com outros aventureiros,e relatar a Gerard o que fez após o retorno da conversa com o Barão. Elogia Gerard como grande campeão,The Miracle Valkyrie,que reconheceu potencial sem mentir. Gerard recebe o elogio com orgulho e riso,aceita continuar formando Frida e pede relato de acertos e erros. Pernida pede ouvir tanto o feito quanto o aprendizado. Frida aceita as orientações,agradece pela companhia dos três e vai ao quadro procurar grupo e serviço compatível. Nenhum contrato específico,resultado de missão,treino consumado,juramento,ingresso Quincy ou poder novo é criado.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_guilda_ars",
+      "id": "E000214",
+      "turn": "T000114",
+      "day": 162015,
+      "minute": 430,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na manhã16 Albrecht confere a placa individual S do viajante Rolf na filial de Ars. Presença pessoal confirmada,independente de party. Rolf está em trânsito,repondo provisões,e informa partida prevista para a manhã17 rumo ao Porto Leste,onde procura escoltas. Não é reforço permanente de Ars,nem rival dos Quincy. O resultadoSIM excepcional ganha presença verificável e itinerário definido; não estabelece que ele seja o únicoS da cidade.",
+      "witnesses": [],
+      "actors": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000215",
+      "turn": "T000115",
+      "day": 162015,
+      "minute": 765,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Durante a manhã Gerard continua por duas horas o treino de base,passo e guarda de Frida,no pátio da guilda. Pernida acompanha parte,observando diferença entre execução corrigida e anterior. Frida aceita as correções e depois retoma procura de serviço e companheiros. Nenhum grupo ou missão é confirmado antes da partida dos Quincy; nada é resolvido como vitória sem teste. Sem aumento de rank,técnica ou vínculo.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000216",
+      "turn": "T000115",
+      "day": 162015,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Albrecht prepara e faz circular entre dezenas de representantes comerciais dos armazéns de Ars,ainda não atingidos pelo atendimento anterior,um extrato dos feitos comprovados dos Quincy:abateA da aranha com carcaça intacta e entregas confiáveis. Apresenta-os como nomes prioritários da filial para pedidos compatíveis de risco alto e contratação nominal. É difusão nova a público novo,sem nova vitória,sem contrato aceito,sem fama global e sem repetir o ganho pelo mesmo salão.",
+      "witnesses": [
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "A filial recomenda os Quincy por seus resultados comprovados e encaminha propostas de risco alto e pedidos pelo nome.",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000217",
+      "turn": "T000115",
+      "day": 162015,
+      "minute": 765,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes da partida Albrecht informa aos três a presença de Rolf,placa individualS,veterano em trânsito com saída amanhã,e distingue isso de partyS. Explica que os Quincy,com placas individuaisA e serviço regular,estão entre os nomes procurados primeiro pela filial para risco alto. Põe sala de negociação à disposição dos três sem custo,registra prioridade para encaminhar propostas dirigidas ao nomeQuincy e informa circulação do extrato comercial. Nenhum contrato é aceito pelos três,não há exclusividade compulsória nem promoçãoS. Entrega croqui da residência de Walter,acesso direto pela estrada conhecida a3km da saída da capital. Gerard recebe a oferta com orgulho; Pernida examina o croqui antes da saída.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000218",
+      "turn": "T000115",
+      "day": 162015,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Às12h os três Quincy deixam a guilda para a visita já aceita. Caminham pelo acesso conhecido e chegam à residência de Walter às12h45,sem incidente ou custo. Walter recebe os três pessoalmente na sala com quatro lugares preparados,agradece a presença e pergunta como preferem trabalhar antes de apresentar propostas. Somente a conversa começa,não há serviço,juramento ou condição aceitos. Frida fica emArs; seu relato espera o retorno deGerard,não a simples chegada da tarde.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter"
+      ],
+      "location": "loc_residencia_walter",
+      "fulfills": "SCH0002",
+      "importance": 4,
+      "id": "E000219",
+      "turn": "T000115",
+      "day": 162015,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_guilda_ars",
+      "actors": [
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "importance": 3,
+      "summary": "Após o retorno de Gerard da conversa com Walter,Frida deve procurá-lo na guilda para relatar missão,acertos,erros e aprendizado; sem hora fixa e sem pressupor contrato ou conclusão.",
+      "offscreen": true,
+      "day": 162015,
+      "id": "E000220",
+      "turn": "T000115",
+      "minute": 765,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante declara preferência por verdade,conhecimento do envolvimento,objetivos claros,proteção,reconhecimento e recompensa,com alívio pela intermediação da guilda. Walter concorda em enviar condições aAlbrecht antes de iniciar trabalhos e apresenta duas ofertas privadas completas. Levantamento da estrada e acessosVau/Brejo:percorrer,ouvir trabalhadores,mapear pontes,travessias,vulnerabilidades e recomendar emprego de guardas;3000cobres pelo trio,relatório aqui e cópia na guilda,até3dias apósaceite,preço fixo mesmo concluído antes,alimentação e pouso da casa à parte,sem conserto ou combate obrigatório. Proteção do trânsito de cargas no mesmo trecho:600cobres/dia pelo trio,até3dias no primeiro contrato,total máximo1800,alimentação e pouso à parte,início por negociar,sem cobrança de tributo. Pela pergunta deGerard,Walter define preservar viajantes,carga e estrada; pela dePernida,separa diagnóstico de reparo e esclarece que não precisa haver inimigo para o levantamento ser útil. Expõe interesse em circulação,menores perdas,receita e nome da casa,e promete declaração nominal dos feitos concluídos dos três. Nenhuma oferta é aceita,nenhum pagamento,depósito,gasto,título,exclusividade ou dever é aplicado,e a guilda ausente não é vinculada a cláusula nova.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_residencia_walter",
+      "id": "E000221",
+      "turn": "T000116",
+      "day": 162015,
+      "minute": 780,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz:Agradeço a confiança, Barão, mas recusamos as duas propostas. Não viemos para fazer ronda nem levantamento. Quero entender outra coisa: o que a sua casa realmente busca na sucessão, e onde três Quincy fariam diferença nisso? Walter recolhe as ofertas sem hostilidade,explica a perda do viscondado e sua aposta emHilda. Apresenta o quadro que conhece:Erich comprecedência e grandes casas,Hilda comcasas menores e apoios novos,Rudolf comcasas ligadas arotas comerciais. Quer recuperar título e terras e vê nos três proteção para pessoas,passagens e comunicações em pressão política. São exemplos de utilidade,não relatos de ataques ou contratos já existentes. Oferece apresentação aHilda para conversa semjuramento,não promete concessão dela,e preserva nomes deapoiadores reservados. Pergunta qual é aambição dosQuincy. Gerard comenta o valor de não poder ser retirado do caminho;Pernida pergunta pelo depois da vitória. Nenhum lado político,serviço,casa ou soberania é assumido porDante.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_residencia_walter",
+      "id": "E000222",
+      "turn": "T000117",
+      "day": 162015,
+      "minute": 795,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na mesma sala,durante a conversa,um serviçal adulto de cabelos grisalhos repõe a água com chapa de servidão por dívida no cinto;um livro decontas aberto junto àbandeja mostra jurosmensais maiores que sua paga anual. Quadro de fundo da casa,porD000060 e cult_escravidao,sem pedido deajuda,gancho,acusação deabuso sexual ou opção demenu.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 2,
+      "location": "loc_residencia_walter",
+      "id": "E000223",
+      "turn": "T000117",
+      "day": 162015,
+      "minute": 795,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Aden,apenas visível ao filho,ergue dois dedos da mão direita deonde está sentado,deolhos fechados,e concede frescor passageiro ànuca e ao redor deDante,o calor da tarde deixando de alcançá-lo durante a conversa. Bênção pequena deconforto físico,não altera sentimento,vontade,atributo,recurso ou resultado político,não revela mente nem impõe conselho.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "Frescor e conforto físico durante esta conversa,sem bônus armazenado ou alteração de decisão"
+      },
+      "location": "loc_residencia_walter",
+      "id": "E000224",
+      "turn": "T000117",
+      "day": 162015,
+      "minute": 795,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante declara:Pretendemos começar como uma casa,como qualquer outra.Depois,ter nossas terras.Ainda temos pouco renome.Mas somos extremamente fortes,mesmo que não pareça.Walter entende casa no sentido político e familiar,com projeto de domínio,não moradia. Leva a afirmação de força a sério sem confundir placa com limite de poder;Gerard afirma que o nome ainda viajou pouco e a força precede o registro. Walter vê possível interesse mútuo entre casa nova que deseja terra e Hilda que busca apoios independentes do círculo deErich. Pernida pergunta por quem já vive na terra;Walter inclui tributo,justiça,proteção e subordinação como assuntos da negociação,sem estabelecer cláusulas para domínio específico. Oferece apresentar osQuincy com sua ambição real de casa e terras,sem falar peloPC nos termos de troca nem tratar apresentação comojuramento. Nenhuma casa foi fundada,nome oficial escolhido,aliança aceita,terra prometida porHilda ou soberania decidida. O serviçal da água recolhe a bandeja com chapa de dívida jáestabelecida,não pede intervenção.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_residencia_walter",
+      "id": "E000225",
+      "turn": "T000118",
+      "day": 162015,
+      "minute": 805,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "creation",
+      "summary": "Por decisão expressa dojogador é fundada aCasaImperialSilbern,organização própria,soberana e independente dosQuincys,sobDante,oReiQuincy,comGerard ePernida no núcleo. Lichtreich é o nome doImpério a construir,não daCasa;Silbern é o nome dinástico e do futuro palácio. Nenhuma terra,palácio físico,título concedido por terceiro,imposto,vassalagem ou compromisso comHilda é criado. Registro de escolha de fundação e nomes sem fala nova na audiência;Walter não é testemunha desta definição interna.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 5,
+      "location": "loc_residencia_walter",
+      "id": "E000226",
+      "turn": "T000119",
+      "day": 162015,
+      "minute": 805,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita a apresentação:Apresente-nos àprincesa.Depois da reação deWalter esclarece:Para conversar sobre nossa casa e as terras.Sem prometer apoio à sucessão.Walter decide ir pessoalmente,redige apresentação com nomes dos três,feitoA conhecido e propósito casa/terras,semjuramento.Gerard aprecia o caminho político,Pernida comenta a estrada.Nenhum contrato recusado é reaberto.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_residencia_walter",
+      "importance": 3,
+      "id": "E000227",
+      "turn": "T000120",
+      "day": 162015,
+      "minute": 915,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Hilda lê a apresentação assinada porWalter sobreDanteSilbern,Gerard ePernida,osQuincy,feitoA confirmado pela guilda e desejo de conversar sobre casa/terras,sem apoio prometido.Pela agenda de reunir novos apoios,decide recebê-los nesta tarde.Não conhece ainda soberania daCasaSilbern,nomeLichtreich ou poderes secretos.",
+      "witnesses": [],
+      "actors": [
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000228",
+      "turn": "T000120",
+      "day": 162015,
+      "minute": 915,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Walter entra com osQuincy na sala deHilda e apresenta os três pelos nomes,casa/terras como propósito e ausência de apoio prometido.Hilda interrompe leitura diante da presença deDante,levanta e oferece lugares.Quer conhecer o que pretende construir e pergunta que casa e lugar deseja.Dante não responde ainda.Nenhuma cadeira é tomada peloPC por decisão doGM,não há juramento,aliança,terra ou segredo concedido.Aden junto àjanela,deolhos fechados,manga esquerda vazia,mão direita nojoelho,sóDante o percebe.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 4,
+      "id": "E000229",
+      "turn": "T000120",
+      "day": 162015,
+      "minute": 915,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante faz leve flerte cortês:É um prazer conhecê-la,alteza.Maior agora que estou diante da senhora.Hilda sorri e devolve que espera continuar sendo companhia agradável depois de negociarem.Embatidas da conversa,Dante apresenta osQuincys e aCasaImperialSilbern,declara pretender construir oLichtreich e esclarece reino imperial soberano.Hilda entende independência e passa a falar de reconhecimento/fronteira;nenhuma submissão ou aliança é presumida.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda",
+      "id": "E000230",
+      "turn": "T000123",
+      "day": 162015,
+      "minute": 940,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta que terras e direitos Hilda poderia negociar.Ela mostra mapa doVale doFreixo,território direto daCoroa na periferiaocidental confirmado peloSIMD63,e oferece negociar apoio seu a cessão/reconhecimento peranteKonrad:governointerno,justiça,tributospróprios,guarda e assentamento do povo,limites por definir.ACoroa ainda precisa decidir.Emresposta aPernida,quer fronteira segura,caminhos abertos e apoio sucessório com termos a negociar.Não há concessão,domínio,aliança,juramento ou contrapartida aceitos peloPC.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda",
+      "id": "E000231",
+      "turn": "T000123",
+      "day": 162015,
+      "minute": 940,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante oferece uma luta do homem maisforte atual deArs contraGerardValkyrie e aposta verbalmente queGerardganha.Gerard se entusiasma e aceita a ideia de enfrentar adversário digno.Hilda quer assistir e decide consultar mestres daEscolaDeusaÁgua e comandantes daguarda para apontar o maisforte homem presente na cidade,fora dogrupoQuincy,e levar o desafio aele.Nenhum nome ou rank é falsamente certificado como o maisforte;RolfS não é tratado automaticamente como tal.Aceite do adversário,condições,hora,local e aposta material permanecem abertos.Hilda pergunta seDante quer demonstração antes da negociação ou condição ligada aoresultado.Sem dinheiro debitado,vitória decidida ou compromisso doPC inventado.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda",
+      "id": "E000232",
+      "turn": "T000123",
+      "day": 162015,
+      "minute": 940,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante dispensa condição para a luta,a menos queHilda a queira,e considera a demonstração vantajosa para ambos.Hilda decide mantê-la sem aposta territorial e separar a negociação de terras. Conclui,sela e despacha duas consultas àEscolaDeusaÁgua e ao comando daguarda para identificar o homem maisforte presente emArs,fora dosQuincy,e transmitir o desafio. Funcionário apenas transporta correspondência,sem decidir o duelo.Gerard exulta,Pernida brinca com sua constância na confiança.Nenhum adversário,resultado,aposta monetária,hora ou local da luta é presumido.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_sala_hilda",
+      "id": "E000233",
+      "turn": "T000124",
+      "day": 162015,
+      "minute": 960,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao longo da conversa,Dante declara natural a promessa de boa vizinhança e apoio,afirma independência e direito de não concordar seArs sair dorumo,e diz não desejar isso por ter nascido e crescido aqui.Hilda compreende vínculo pessoal ao lugar e independência,e aceita negociar cooperação delimitada sem incorporar aCasaSilbern àsua.Walter ressalta queKonrad precisa receber proposta decessão e relação entrevizinhos,não feudo;Hilda aceita apresentá-la assim. Hilda propõe fronteira respeitada,caminhos abertos e cooperação com objeto/limites,sem queDante aceite cláusulas novas ou apoio sucessório automático.Pernida quer conhecer limites,Hilda deixa o mapa àvista.Sem cessão,tratado formal ou submissão concluídos.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda",
+      "id": "E000234",
+      "turn": "T000124",
+      "day": 162015,
+      "minute": 960,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante toma assento com postura deRei e examina integralmente o cadastro/mapa doFreixo,projetando oLichtreich.A presença dele concentra os interlocutores sem alterar suas vontades.Hilda abre cadastro completo e explica receitas/despesas,limites,população,guarda eencargos. INT30 e governoecorte dão sucesso automático comsobra:maisfundo,Dante separa receita bruta e saldo efetivo,identifica guardas/atrasados como itens de transição que precisam de cláusula,não presume herdá-los. Nenhuma receita,guarda outerra foi recebida.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda",
+      "id": "E000235",
+      "turn": "T000125",
+      "day": 162015,
+      "minute": 1025,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No curso do exame,Dante propõe cessão com limites anexados,reconhecimento doLichtreich soberano e autonomia interna,sem homenagem/tributo vassálico,boa vizinhança,nãoagressão,passagem recíproca e cooperação de defesa por acordo específico.Analisa a via aKonrad:interesse deEstado em fronteira segura,benefício fiscal comparado e obrigações vinculadas àCoroa,sucessores eAsura,não apenas ao destino eleitoral deHilda.Hilda acolhe como bases de minuta e decide preparar solicitação de audiência ao pai,Konrad,rei deAsura,sem prometer sua aprovação.Walter concorda em referendar seus fatos conhecidos.Nenhum tratado assinado,cessão concedida ou apoio sucessório incondicional aceito.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda",
+      "id": "E000236",
+      "turn": "T000125",
+      "day": 162015,
+      "minute": 1025,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Enquanto o exame ocupa a tarde,as consultas daEscola e daGuarda convergem sobreRolf como o homem maisforte presente emArs fora dosQuincy,Rei doNorte,não mera placaS.O desafio chega aRolf,que conhece pelo rumor osQuincy e o feitoA.Ele decide aceitar demonstração sem morte,até rendição ou incapacidade,desde que seja hoje e não atrase a partida da manhã17.Propõe17h30 no campo de treinos ao norte deArs.Sem encontro presencial comDante,nem vitória presumida.",
+      "witnesses": [],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000237",
+      "turn": "T000125",
+      "day": 162015,
+      "minute": 1025,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Às17h05 a resposta escrita deRolf é entregue aHilda diante dosQuincy:eleaceita para hoje,propõe17h30,campo ao norte,sem matar,até rendição/incapacidade e mantendo partida amanhã.Hilda confirma querer assistir e providenciar ida seDante quiser;Gerard aceita os termos de demonstração para si e quer partir.Nenhuma aposta material surge.O deslocamento doPC e início do combate aguardam sua decisão;Rolf não aparece magicamente na sala.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_sala_hilda",
+      "id": "E000238",
+      "turn": "T000125",
+      "day": 162015,
+      "minute": 1025,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante esclarece que boa vizinhança não retira liberdade de agir,inclusive pela força se Ars sair do rumo.A minuta não assinada perde a cláusula automática de não agressão,preservando as demais bases.Dante pede o encaminhamento a Konrad com cadastro/mapa e bases soberanas.Hilda sela e despacha a solicitação à secretaria do rei;nenhuma audiência,cessão ou tratado é aprovado neste ato.",
+      "witnesses": [
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 5,
+      "id": "E000239",
+      "turn": "T000126",
+      "day": 162015,
+      "minute": 1050,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Às17h30 os Quincy,Hilda eWalter chegam ao campo ao norte.Rolf já está lá com espada comum e bagagem de viagem.Os dois combatentes confirmam demonstração sem matar,até rendição/incapacidade.Presentes assistindo:Dante,Pernida,Hilda,Walter;Aden só visível para Dante.Não compareceram observadores da guarda e da Escola consultadas,D000066NÃO;não há enviado régio independente ou Konrad entre os presentes.Hilda eWalter ficam no talude lateral fora do eixo de combate.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4,
+      "id": "E000240",
+      "turn": "T000126",
+      "day": 162015,
+      "minute": 1050,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Inicia-se duelo nãoletal de Gerard e Rolf.Rei contra Rei,sem aposta territorial.Iniciativa Rolf16,Gerard12.Leituraduelo Rolf23 contraGerard21:Rolf escolhe chão firme para abertura,sem descobrir poderes secretos ou ganhar modificador inventado.Só estes dois estão na ordem,Dante assiste;nenhuma rodada de ataques foi omitida.",
+      "witnesses": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 4,
+      "id": "E000241",
+      "turn": "T000126",
+      "day": 162015,
+      "minute": 1050,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rodada1,Rolfprimeiro:finta falha(rolagem17,mais2daEscola=19contra27),ataque de chapa18 aparado porGerard38.Gerard revida de chapa26;Rolfapara17 e não detém.Dano17+53+30=100,Rolf300para200PV.Gerardintacto300PV,nenhum dano àHoffnung,oMilagre não precisou reconstruí-lo.O choque abre rachaduras no campo e levanta poeira,sem atingir espectadores.Rolf continua armado,de pé e não se rende.Não há vencedor ou rodada seguinte resolvida.",
+      "witnesses": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "location": "loc_campo_duelos_ars",
+      "importance": 5,
+      "id": "E000242",
+      "turn": "T000127",
+      "day": 162015,
+      "minute": 1050,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

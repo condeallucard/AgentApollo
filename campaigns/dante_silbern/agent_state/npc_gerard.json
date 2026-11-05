@@ -18,24 +18,29 @@
       "text": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, sem exigir arteAvançada; observar o que fazem e ouvir suas intenções",
       "priority": 4,
       "status": "active"
+    },
+    {
+      "id": "G4",
+      "text": "Continuar formando Frida e ouvir seu relato de missão após retornar da conversa com Walter",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar Dante à conversa com Walter hoje após meio-dia",
-    "Procurar e apresentar adultos voluntários com potencial de contribuição,sem mínimoAvançado"
+    "Continuar a demonstração nãoletal contra Rolf diante do rei"
   ],
-  "mood": "satisfeito com a disposição de trabalho da candidata",
+  "mood": "exultante com a primeira troca e a resistência do adversário",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Afirma que uma futura Quincy terá pertencimento pleno conforme o rei declarou. Reconhece o empenho de Frida nas repetições do treino,com orgulho de quem a instruiu,sem prometer aula nova ou admissão em nome de Dante.",
+    "turn": "T000127",
+    "decision": "Não se deixa levar pela finta,apara quando o golpe chega e devolve uma pancada de chapa para mostrar a força Quincy conforme aceitou.Festeja a resistência do adversário e quer continuar,não dá a luta por vencida nem precisa expor segredos por explicação.Nenhum ferimento ocorreu para ativar reconstrução/crescimento do Milagre;Hoffnung não foi danificada.",
     "uses_knowledge": [
-      "K0646",
-      "K0673",
-      "K0696"
+      "K0812",
+      "K0826",
+      "K0834"
     ]
   },
   "reflections": [
@@ -54,8 +59,8 @@
       ]
     }
   ],
-  "trajectory": "Dá testemunho pessoal da própria lealdade à candidata,com discrição sobre o que só os iniciados conhecem",
+  "trajectory": "Entrou em luta real na frente da corte presente e mostrou força sem matar;formação de Frida e busca de candidatos permanecem nos objetivos",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000113"
+  "last_appearance_turn": "T000127"
 }

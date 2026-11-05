@@ -18,7 +18,7 @@
   "intentions": [
     "Acompanhar o filho e observar como usa a dádiva"
   ],
-  "mood": "sereno, preciso ao explicar a dádiva",
+  "mood": "sereno,presente na passagem da conversa para aambição política do filho",
   "reflections": [
     {
       "session": "S0001",
@@ -36,18 +36,18 @@
     }
   ],
   "trajectory": "Deixa claros os contornos da dádiva e entrega ao filho a decisão de uso, preservando a distribuição da alma como poder distinto",
-  "last_appearance_turn": "T000113",
+  "last_appearance_turn": "T000127",
   "static_decisions": 0,
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000108",
-    "decision": "Responde à pergunta mental de Dante a partir do banco junto da parede. Esclarece integralmente a dádiva que concedeu, distinguindo armazenamento de partilha da alma; não cobra uso nem atribui consentimento a terceiros. Fala apenas ao filho.",
+    "turn": "T000117",
+    "decision": "Permanece no banco,deolhos fechados,só a mão direita emmovimento,e dá ao filho conforto físico passageiro emsilêncio. Não decide política,não lê mente e não encerra a cena com comentário.",
     "uses_knowledge": [
-      "K0658"
+      "K0725"
     ]
   },
   "next_initiative": {
     "day": 162018
   },
-  "last_blessing_turn": "T000106"
+  "last_blessing_turn": "T000117"
 }

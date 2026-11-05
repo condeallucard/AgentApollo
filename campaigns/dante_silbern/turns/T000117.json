@@ -1,0 +1,373 @@
+{
+  "turn": "T000117",
+  "session": "S0003",
+  "base_revision": 115,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 780
+  },
+  "player_input": "Agradeço a confiança, Barão, mas recusamos as duas propostas. Não viemos para fazer ronda nem levantamento. Quero entender outra coisa: o que a sua casa realmente busca na sucessão, e onde três Quincy fariam diferença nisso? OOC: revisão doDesigner aprovada peloautor:sem retcon,preçosT116mantidos,completar mapapolítico antes de citá-lo,consultar cult_escravidao e oráculo da casa,nenhum terceiro skip seguido,menu avança objetivoLichtreich.",
+  "intent": {
+    "type": "social.politics",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Recusa cortês das duas ofertas e pergunta explícita sobre aagenda da casa na sucessão e o papel estratégico dos trêsQuincy."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Nesta residência abastada do Barão Walter há atualmente ao menos um serviçal adulto preso ao serviço por dívida impagável?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "F0018 foi lido e não identifica a casa deWalter,nem responde sobre ela. cult_escravidao,L-CULT6 e SM31,define essa modalidade emAsura; por ser residência nobre abastada,fixo provável70%,sem presumir universalidade. Não decide abuso sexual,crime ou caráter deWalter.",
+      "roll": 62,
+      "answer": "SIM",
+      "log_id": "D000060"
+    }
+  ],
+  "resolution": "RevisãoDesigner/autor aplicada semretcon:preços eT116intactos,statusdeclined pela açãoPC. Mapa completado antes do diálogo com três correntes daCoroa,agendas e relógios próprios,sem novo reino nem ganho de relógio por conversa. Walter escolhe expor sua aposta e ferida,preservando detalhes reservados;nenhuma resistência disputada ou mentira exige teste. D000060SIM járolado,não repetido,estabelece servidão por dívida nesta casa e uma frase defundo. Nenhum theme_skip neste turno. Leva75recebida semturnometa;nenhumtravel necessário nesta cena,SCH5/E220preservados,relatoFrida pela intenção ao retorno. Lichtreich continua objetivo,não casa ou domínio fundado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Aceita a recusa cortês sempunir ou retirar a audiência. A pergunta direta e a presença extraordinária deDante justificam expor sua ambição e aposta emHilda,interesseira e coerente com a ferida da casa. Revela quadro político geral e o que busca recuperar,sem lista deapoiadores privados ou confiança irrestrita. Vê utilidade estratégica em três aventureiros confiáveis e independentes develhas dívidas. Oferece apresentação semjuramento e pede conhecer aambição deles,que ainda ignora;nenhuma mentira,manobra secreta ou promessa de título emnome daCoroa.",
+      "uses_knowledge": [
+        "K0392",
+        "K0664",
+        "K0727",
+        "K0742"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento àambição dosQuincy,disposto a conversar emoutro patamar semconfiança cega",
+        "intentions": [
+          "Ouvir aambição dosQuincy e avaliar apresentação aHilda sem compromisso prévio",
+          "Manter resguardados os nomes deapoiadores reservados da casa"
+        ],
+        "trajectory": "Duas ofertas recusadas;expõe a perda de posição e aaposta emHilda,sonda uma relação política emvez deinsistir emtrabalho lateral",
+        "sucession_backing": "fac_partido_hilda"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita a decisão do rei,sem negociar as propostas recusadas. Ao ouvir o quadro,exprime com orgulho a utilidade de homens que não podem ser simplesmente removidos do caminho. Não declara aliança nem promete combater qualquer facção porDante.",
+      "uses_knowledge": [
+        "K0728"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso e interessado no peso político da força do grupo"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta pelo queWalter pretende depois de uma vitória deHilda,buscando a finalidade além da ação imediata. Ouve aambição de recuperar título e terras;nenhum juramento é feito.",
+      "uses_knowledge": [
+        "K0729"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado no que uma vitória mudaria paraWalter e para os demais"
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Permanece no banco,deolhos fechados,só a mão direita emmovimento,e dá ao filho conforto físico passageiro emsilêncio. Não decide política,não lê mente e não encerra a cena com comentário.",
+      "uses_knowledge": [
+        "K0725"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno,presente na passagem da conversa para aambição política do filho"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_barao_walter.json",
+      "path": "offers[0].status",
+      "value": "declined",
+      "reason": "Recusa expressa deDante,semretcon,valor mantido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_barao_walter.json",
+      "path": "offers[1].status",
+      "value": "declined",
+      "reason": "Recusa expressa deDante,semretcon,valor mantido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "profile.wound",
+      "value": "A casa perdeu um título na sucessão passada;quer recuperar o viscondado e as terras correspondentes",
+      "reason": "Ferida já existente no mapa e confirmada peloDesigner,agora refletida no perfil"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": {
+        "id": "fac_partido_hilda",
+        "name": "Partido de Hilda",
+        "scale": "regiao",
+        "capital": "loc_ars",
+        "relation_to_pc": "neutral",
+        "face": "Princesa Hilda",
+        "agenda": "Reunir casas menores,oficiais preteridos e novos apoios para obter a designação sucessória e formar uma maioria própria na corte",
+        "wound": "O círculo das grandes casas favorece a precedência deErich e limita seu acesso àsucessão",
+        "sovereignty": {
+          "type": "subordinada",
+          "of": "coroa_asura"
+        },
+        "clock": {
+          "name": "Consolidar apoios de fora do círculo antigo",
+          "segments": 6,
+          "filled": 2,
+          "cadence_days": 5,
+          "next_tick_day": 162020,
+          "on_complete": "Consolida bloco de apoios capaz de exigir audiência sucessória e cobrar compromissos;sem coroação automática"
+        },
+        "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;princípio de facções por herdeiro de loc_asura,não personagem da obra"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": {
+        "id": "fac_partido_erich",
+        "name": "Partido de Erich",
+        "scale": "regiao",
+        "capital": "loc_ars",
+        "relation_to_pc": "neutral",
+        "face": "Príncipe Erich,primogênito deKonrad",
+        "agenda": "Obter confirmação da precedência do primogênito com apoio das grandes casas já próximas ao trono",
+        "wound": "A disputa aberta pelos outros herdeiros ameaça transformar precedência e privilégios herdados em negociação",
+        "sovereignty": {
+          "type": "subordinada",
+          "of": "coroa_asura"
+        },
+        "clock": {
+          "name": "Fechar compromissos das grandes casas",
+          "segments": 6,
+          "filled": 2,
+          "cadence_days": 5,
+          "next_tick_day": 162020,
+          "on_complete": "Grandes casas firmam bloco pela confirmação deErich e pressionam aCoroa;sem coroação automática"
+        },
+        "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;loc_asura,sem importação deherdeiros da obra"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": {
+        "id": "fac_partido_rudolf",
+        "name": "Partido de Rudolf",
+        "scale": "regiao",
+        "capital": "loc_ars",
+        "relation_to_pc": "neutral",
+        "face": "Príncipe Rudolf",
+        "agenda": "Converter o apoio financeiro e político das casas ligadas às grandes rotas comerciais em força na disputa sucessória",
+        "wound": "Seus apoiadores têm riqueza mas receiam ficar subordinados ao círculo cortesão deErich ou às novas alianças deHilda",
+        "sovereignty": {
+          "type": "subordinada",
+          "of": "coroa_asura"
+        },
+        "clock": {
+          "name": "Reunir garantias das casas de comércio",
+          "segments": 6,
+          "filled": 2,
+          "cadence_days": 5,
+          "next_tick_day": 162020,
+          "on_complete": "Casas aliadas assumem compromissos de dinheiro e influência paraRudolf e passam a cobrar garantias políticas;sem coroação automática"
+        },
+        "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;loc_asura,não reino ou ameaça externa nova"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[0].backing",
+      "value": "fac_partido_hilda",
+      "reason": "Concretiza a facção da sucessão em queWalter aposta,pela decisãoNPC baseada na ferida eagenda jágravadas"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_barao_walter",
+      "item": {
+        "belief": "Minha casa perdeu o viscondado na sucessão passada e quero recuperá-lo. Aposto emHilda porque ela busca apoios de casas menores e gente nova fora do círculo das grandes casas que favorecem a precedência do primogênitoErich. Rudolf busca as casas ligadas às grandes rotas comerciais. Conheço esse quadro pela correspondência política da própria casa e meu envolvimento na disputa;isso não me dá segredos de rivais nem conhecimento do objetivoLichtreich.",
+        "about": [
+          "npc_barao_walter",
+          "fac_partido_hilda",
+          "fac_partido_erich",
+          "fac_partido_rudolf"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "secret": true
+      },
+      "label": "quadro_walter"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Nesta residência abastada do Barão Walter há atualmente ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serviçal humano adulto de cabelos grisalhos serve água,com chapa de servidão por dívida no cinto;no livro decontas junto àbandeja os juros mensais ultrapassam a paga anual. É quadro local criado como desenvolvimento doSIM,conforme cult_escravidao,sem atribuir abuso sexual ou outro delito não estabelecido,nem equiparar automaticamente esta pessoa àserviçalF0018 deoutra casa.",
+      "about": [
+        "loc_residencia_walter",
+        "npc_barao_walter"
+      ],
+      "tags": [
+        "escravidao",
+        "servidao",
+        "asura"
+      ],
+      "secret": false,
+      "by": "world"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz:Agradeço a confiança, Barão, mas recusamos as duas propostas. Não viemos para fazer ronda nem levantamento. Quero entender outra coisa: o que a sua casa realmente busca na sucessão, e onde três Quincy fariam diferença nisso? Walter recolhe as ofertas sem hostilidade,explica a perda do viscondado e sua aposta emHilda. Apresenta o quadro que conhece:Erich comprecedência e grandes casas,Hilda comcasas menores e apoios novos,Rudolf comcasas ligadas arotas comerciais. Quer recuperar título e terras e vê nos três proteção para pessoas,passagens e comunicações em pressão política. São exemplos de utilidade,não relatos de ataques ou contratos já existentes. Oferece apresentação aHilda para conversa semjuramento,não promete concessão dela,e preserva nomes deapoiadores reservados. Pergunta qual é aambição dosQuincy. Gerard comenta o valor de não poder ser retirado do caminho;Pernida pergunta pelo depois da vitória. Nenhum lado político,serviço,casa ou soberania é assumido porDante.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_residencia_walter"
+    },
+    {
+      "type": "discovery",
+      "summary": "Na mesma sala,durante a conversa,um serviçal adulto de cabelos grisalhos repõe a água com chapa de servidão por dívida no cinto;um livro decontas aberto junto àbandeja mostra jurosmensais maiores que sua paga anual. Quadro de fundo da casa,porD000060 e cult_escravidao,sem pedido deajuda,gancho,acusação deabuso sexual ou opção demenu.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 2,
+      "location": "loc_residencia_walter"
+    },
+    {
+      "type": "world",
+      "summary": "Aden,apenas visível ao filho,ergue dois dedos da mão direita deonde está sentado,deolhos fechados,e concede frescor passageiro ànuca e ao redor deDante,o calor da tarde deixando de alcançá-lo durante a conversa. Bênção pequena deconforto físico,não altera sentimento,vontade,atributo,recurso ou resultado político,não revela mente nem impõe conselho.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "Frescor e conforto físico durante esta conversa,sem bônus armazenado ou alteração de decisão"
+      },
+      "location": "loc_residencia_walter"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "13h15,dia16",
+    "situation": "13h15,residênciaWalter. Dante recusou ambas as ofertas e perguntou pela sucessão. Walter revela perda de viscondado e aposta emHilda;Erich temgrandes casas e precedência,Rudolf casas de rotascomerciais. Quer recuperar título/terras e pode apresentarQuincy aHilda semjuramento;pergunta o que eles queremconstruir,sem ainda saberLichtreich. Nenhuma oferta política aceita,casa fundada ou soberania decidida. Mapa6poderes;relógioWalter3/4,next162020,intacto. Servidão por dívida localD60 mostrada defundo,semgancho. Aden deu frescor passageiro. Frida emArs,relato após retorno real. Recursos inalterados."
+  },
+  "menu": {
+    "options": [
+      "Apresentar o Lichtreich como o objetivo de Dante e perguntar que espaço Hilda ofereceria a uma casa nova de Quincy.",
+      "Perguntar quais terras e obrigações Walter pretende recuperar,se Hilda vencer.",
+      "Pedir uma apresentação a Hilda,sem prometer apoio à sua sucessão.",
+      "[Antecedente: governo e corte] Perguntar como os três partidos pretendem governar Asura e o que mudaria para o povo.",
+      "Encerrar a audiência com cortesia e voltar a Ars para discutir com os companheiros um caminho independente para o Lichtreich."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Residência do Barão Walter · 🕰️ Dia 16 da primavera de K450, 13h15\n📅 Depois do retorno a Ars: Frida procura Gerard para relatar seu trabalho.\n\n— Agradeço a confiança, Barão, mas recusamos as duas propostas. Não viemos para fazer ronda nem levantamento. Quero entender outra coisa: o que a sua casa realmente busca na sucessão, e onde três Quincy fariam diferença nisso?\n\nWalter recolhe as duas folhas e as coloca ao lado da correspondência. A pergunta sobre a sucessão faz sua mão parar sobre o mapa. Ele olha novamente para Dante; a resposta que preparava para aventureiros interessados em trabalho fica para trás.\n\n— Minha casa quer recuperar o viscondado que perdeu na última sucessão. Hoje governo como barão terras cuja importância quero voltar a fazer valer na corte. Estou apostando na princesa Hilda.\n\nO nome vem baixo, mas sem hesitação. Walter aproxima a cadeira da mesa.\n\n— Erich, o mais velho, tem as grandes casas que defendem a precedência do primogênito. Elas querem conservar o acesso que já têm ao trono. Hilda precisa de apoios fora desse círculo: casas menores, oficiais preteridos, gente capaz que ainda não herdou lugar à mesa. Rudolf está buscando as casas ligadas às grandes rotas comerciais. Promete segurança para seus interesses e recebe dinheiro e influência em troca.\n\n🔮 Servidão por dívida nesta residência: provável, 70%;d100 = 62 → SIM.\n⚙️ Cânone consultado: cult_escravidao, L-CULT §6 e SM §31 — em Asura, serviçal preso por dívida impagável;resultado específico para esta casa.\n\nAo fundo, um serviçal adulto de cabelo grisalho repõe a água com uma chapa de servidão por dívida presa ao cinto;no livro de contas aberto junto à bandeja, os juros de um mês ultrapassam toda a sua paga anual.\n\n— A diferença que vocês fariam — continua Walter — é poder acompanhar alguém até uma audiência e fazê-lo voltar vivo. Tirar uma família de uma casa cercada antes que um rival a obrigue a mudar de lado. Manter uma passagem quando homens armados resolverem que uma carta não deve chegar ao destinatário. Estou falando do que uma facção precisa ter condições de fazer. Não estou dizendo que algum desses acontecimentos já ocorreu aqui.\n\nGerard ergue o queixo.\n\n— Então quer que seus adversários saibam que há homens que eles não podem simplesmente tirar do caminho.\n\n— Quero que minha palavra tenha proteção suficiente para chegar onde precisa chegar — responde Walter. — Vocês não carregam as dívidas antigas dessas casas. Isso também vale alguma coisa.\n\nPernida acompanha a folha que o barão recolheu.\n\n— E depois que Hilda vencer?\n\n— Se vencer, e se eu tiver feito diferença, vou cobrar a restituição do título e das terras correspondentes. Não trabalho para permanecer onde estou.\n\nNo banco junto à parede, Aden ergue dois dedos da mão direita, com os olhos fechados. Uma faixa de frescor pousa na nuca de Dante;as cortinas continuam imóveis, e o calor da sala deixa de alcançá-lo enquanto a conversa segue.\n\nWalter mantém as mãos visíveis sobre a mesa. Não oferece outro papel.\n\n— Posso apresentar os Quincy ao lado de Hilda como gente independente que deseja conversar. Não posso prometer o que ela dará, nem comprometer os senhores por aceitarem uma apresentação. Tampouco vou lhes entregar agora os nomes de todos que negociam comigo. Conheço seu trabalho;ainda preciso conhecer sua ambição.\n\nEle sustenta o olhar de Dante.\n\n— Se não procuram ronda nem levantamento, o que querem construir? Um posto na corte? Terra? Uma casa própria? Isso muda inteiramente o que podemos ter a dizer uns aos outros.\n\n1. Apresentar o Lichtreich como o objetivo de Dante e perguntar que espaço Hilda ofereceria a uma casa nova de Quincy.\n2. Perguntar quais terras e obrigações Walter pretende recuperar, se Hilda vencer.\n3. Pedir uma apresentação a Hilda, sem prometer apoio à sua sucessão.\n4. [Antecedente: governo e corte] Perguntar como os três partidos pretendem governar Asura e o que mudaria para o povo.\n5. Encerrar a audiência com cortesia e voltar a Ars para discutir com os companheiros um caminho independente para o Lichtreich.\n6. Outra ação (descreva)",
+  "revision_after": 116,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 795,
+    "label": "K450 Primavera 16, 13:15"
+  },
+  "assigned": {
+    "events": [
+      "E000222",
+      "E000223",
+      "E000224"
+    ],
+    "knowledge": [
+      "K0730",
+      "K0731",
+      "K0732",
+      "K0733",
+      "K0734",
+      "K0735",
+      "K0736",
+      "K0737",
+      "K0738",
+      "K0739",
+      "K0740",
+      "K0741",
+      "K0742"
+    ],
+    "facts": [
+      "F0038",
+      "F0039"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T13:22:26+00:00",
+  "seal": "34b24f13454eac28504b274b18cfe56b94ab7fe0e3d59bc7306c30ea4255bc1f"
+}

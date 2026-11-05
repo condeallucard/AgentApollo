@@ -802,6 +802,25 @@
         "day": 162013,
         "turn": "T000093"
       }
+    },
+    {
+      "belief": "A filial recomenda os Quincy por seus resultados comprovados e encaminha propostas de risco alto e pedidos pelo nome.",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K0713",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000115"
+      }
     }
   ]
 }

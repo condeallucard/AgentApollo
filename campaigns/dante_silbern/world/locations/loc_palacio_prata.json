@@ -1,0 +1,9 @@
+{
+  "id": "loc_palacio_prata",
+  "name": "Palácio de Prata",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "canon_ref": null,
+  "state": "Palácio real no alto da colina deArs,conforme loc_ars;recepções,circulação da corte e aposentos dos herdeiros",
+  "source": "loc_ars,L-GEO1.2;localização deHilda confirmada no oráculoT120"
+}

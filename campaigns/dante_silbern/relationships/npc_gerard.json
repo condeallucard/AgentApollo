@@ -40,6 +40,18 @@
       "attitude": "neutral",
       "romance": false,
       "wants": "Acompanhar o rei à conversa proposta pelo barão; ainda não o conhece pessoalmente"
+    },
+    {
+      "to": "npc_frida",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "Continuar sua formação,com exigência e orgulho,e avaliar o aprendizado pelos acertos e erros do trabalho"
+    },
+    {
+      "to": "npc_rolf",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Vencê-lo em demonstração nãoletal e mostrar a força dos Quincy diante do rei"
     }
   ]
 }

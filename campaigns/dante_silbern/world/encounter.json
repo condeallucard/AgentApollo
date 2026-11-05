@@ -1,33 +1,73 @@
 {
-  "active": false,
-  "round": 3,
+  "active": true,
+  "round": 1,
   "order": [
-    "npc_pernida",
-    "npc_gerard",
-    "npc_aranha_labirinto"
+    "npc_rolf",
+    "npc_gerard"
   ],
   "participants": [
     {
-      "id": "npc_pernida",
-      "side": "quincy",
-      "engaged": [],
+      "id": "npc_rolf",
+      "side": "rolf",
+      "initiative": 16,
+      "engaged": [
+        "npc_gerard"
+      ],
       "far": []
     },
     {
       "id": "npc_gerard",
       "side": "quincy",
+      "initiative": 12,
       "engaged": [
-        "npc_aranha_labirinto"
+        "npc_rolf"
       ],
       "far": []
+    }
+  ],
+  "id": "enc_gerard_rolf",
+  "location": "loc_campo_duelos_ars",
+  "phase": "abertura",
+  "terms": {
+    "nonlethal": true,
+    "finish": "rendição ou incapacidade",
+    "territorial_stake": false
+  },
+  "spectators": [
+    "pc_dante",
+    "npc_pernida",
+    "npc_hilda",
+    "npc_barao_walter"
+  ],
+  "log": [
+    {
+      "phase": "leitura",
+      "winner": "npc_rolf",
+      "totals": {
+        "npc_rolf": 23,
+        "npc_gerard": 21
+      },
+      "rolls": [
+        "T000126:r3",
+        "T000126:r4"
+      ],
+      "effect": "Rolf escolhe chão firme e distância inicial;sem bônus inventado,conhecimento secreto ou vitória antecipada"
     },
     {
-      "id": "npc_aranha_labirinto",
-      "side": "monstros",
-      "engaged": [
+      "round": 1,
+      "order": [
+        "npc_rolf",
         "npc_gerard"
       ],
-      "far": []
+      "rolf": "Finta falha,17+2Escola=19 contra27;ataque18 aparado38",
+      "gerard": "Apara e revida de chapa,26 contraCA14;aparadaRolf17 falha;dano100",
+      "hp_after": {
+        "npc_rolf": 200,
+        "npc_gerard": 300
+      },
+      "hoffnung_damaged": false,
+      "miracle_damage_received": 0,
+      "ended": false
     }
   ]
 }

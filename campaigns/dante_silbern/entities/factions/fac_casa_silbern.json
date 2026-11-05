@@ -1,0 +1,30 @@
+{
+  "id": "fac_casa_silbern",
+  "canon_ref": null,
+  "name": "Casa Imperial Silbern",
+  "kind": "casa",
+  "sovereignty": {
+    "kind": "soberana",
+    "justification": "Escolha expressa doautor:organização Quincy própria e independente sobDante,sem vassalagem ou subordinação. Núcleo ainda sem território governado a anexar,defendido porDante,Gerard ePernida nos poderes já registrados. Sua formação não depende de concessão de senhor nem implica reconhecimento universal já recebido."
+  },
+  "leader": "pc_dante",
+  "agenda": "Reunir osQuincys como povo e organização independente,obter terras e construir oLichtreich,Império daLuz",
+  "resources": [
+    "Dante,Gerard ePernida com os poderes individuais já registrados"
+  ],
+  "members": [
+    "pc_dante",
+    "npc_gerard",
+    "npc_pernida"
+  ],
+  "clocks": [],
+  "imperial_project": {
+    "name": "Lichtreich",
+    "status": "objetivo a construir"
+  },
+  "palace_project": {
+    "name": "Silbern",
+    "status": "nome definido,palácio ainda não construído ou adquirido"
+  },
+  "source": "Fundação e soberania expressamente escolhidas peloautor emT119;Silbern é sobrenome deDante e nome dinástico daCasa,sem alterar seu nome pessoal"
+}

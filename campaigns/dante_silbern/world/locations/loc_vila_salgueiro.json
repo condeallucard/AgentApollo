@@ -1,0 +1,10 @@
+{
+  "id": "loc_vila_salgueiro",
+  "name": "Salgueiro",
+  "kind": "vila",
+  "size": "vila_grande",
+  "population": 900,
+  "parent": "loc_vale_freixo",
+  "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+  "canon_ref": null
+}

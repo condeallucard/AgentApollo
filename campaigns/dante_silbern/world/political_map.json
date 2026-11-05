@@ -16,7 +16,8 @@
         "cadence_days": 5,
         "next_tick_day": 162020,
         "on_complete": "se ninguém impedir: o herdeiro dele vence, ele sobe e a estrada (com a taverna) paga mais tributo"
-      }
+      },
+      "backing": "fac_partido_hilda"
     },
     {
       "id": "coroa_asura",
@@ -52,6 +53,90 @@
         "next_tick_day": 162020,
         "on_complete": "se ninguém impedir: o Papa morre ou abdica, a Expulsão sobe e a Inquisição ganha mão livre contra toda anomalia"
       }
+    },
+    {
+      "id": "fac_partido_hilda",
+      "name": "Partido de Hilda",
+      "scale": "regiao",
+      "capital": "loc_ars",
+      "relation_to_pc": "neutral",
+      "face": "Princesa Hilda",
+      "agenda": "Reunir casas menores,oficiais preteridos e novos apoios para obter a designação sucessória e formar uma maioria própria na corte",
+      "wound": "O círculo das grandes casas favorece a precedência deErich e limita seu acesso àsucessão",
+      "sovereignty": {
+        "type": "subordinada",
+        "of": "coroa_asura"
+      },
+      "clock": {
+        "name": "Consolidar apoios de fora do círculo antigo",
+        "segments": 6,
+        "filled": 2,
+        "cadence_days": 5,
+        "next_tick_day": 162020,
+        "on_complete": "Consolida bloco de apoios capaz de exigir audiência sucessória e cobrar compromissos;sem coroação automática"
+      },
+      "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;princípio de facções por herdeiro de loc_asura,não personagem da obra"
+    },
+    {
+      "id": "fac_partido_erich",
+      "name": "Partido de Erich",
+      "scale": "regiao",
+      "capital": "loc_ars",
+      "relation_to_pc": "neutral",
+      "face": "Príncipe Erich,primogênito deKonrad",
+      "agenda": "Obter confirmação da precedência do primogênito com apoio das grandes casas já próximas ao trono",
+      "wound": "A disputa aberta pelos outros herdeiros ameaça transformar precedência e privilégios herdados em negociação",
+      "sovereignty": {
+        "type": "subordinada",
+        "of": "coroa_asura"
+      },
+      "clock": {
+        "name": "Fechar compromissos das grandes casas",
+        "segments": 6,
+        "filled": 2,
+        "cadence_days": 5,
+        "next_tick_day": 162020,
+        "on_complete": "Grandes casas firmam bloco pela confirmação deErich e pressionam aCoroa;sem coroação automática"
+      },
+      "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;loc_asura,sem importação deherdeiros da obra"
+    },
+    {
+      "id": "fac_partido_rudolf",
+      "name": "Partido de Rudolf",
+      "scale": "regiao",
+      "capital": "loc_ars",
+      "relation_to_pc": "neutral",
+      "face": "Príncipe Rudolf",
+      "agenda": "Converter o apoio financeiro e político das casas ligadas às grandes rotas comerciais em força na disputa sucessória",
+      "wound": "Seus apoiadores têm riqueza mas receiam ficar subordinados ao círculo cortesão deErich ou às novas alianças deHilda",
+      "sovereignty": {
+        "type": "subordinada",
+        "of": "coroa_asura"
+      },
+      "clock": {
+        "name": "Reunir garantias das casas de comércio",
+        "segments": 6,
+        "filled": 2,
+        "cadence_days": 5,
+        "next_tick_day": 162020,
+        "on_complete": "Casas aliadas assumem compromissos de dinheiro e influência paraRudolf e passam a cobrar garantias políticas;sem coroação automática"
+      },
+      "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;loc_asura,não reino ou ameaça externa nova"
+    },
+    {
+      "id": "fac_casa_silbern",
+      "name": "Casa Imperial Silbern",
+      "scale": "cidade",
+      "relation_to_pc": "devoted",
+      "face": "Dante Silbern,oReiQuincy",
+      "agenda": "Reunir osQuincys e construir oLichtreich a partir de casa soberana própria",
+      "wound": "Dante quer dar povo e futuro aosseus,preservando a independência e ojuramento de não tomar deles semconsentimento",
+      "sovereignty": {
+        "kind": "soberana",
+        "justification": "Núcleo independente deDante,Gerard ePernida,sem vassalagem e ainda sem território governado;força dos membros já estabelecida protege sua autonomia"
+      },
+      "territories": [],
+      "source": "Decisão expressa doautorT119;escala indica presença política inicial emArs,não posse da cidade ou reconhecimento pelaCoroa"
     }
   ]
 }

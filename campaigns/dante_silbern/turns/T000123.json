@@ -1,0 +1,330 @@
+{
+  "turn": "T000123",
+  "session": "S0003",
+  "base_revision": 121,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 915
+  },
+  "player_input": "Dar um leve flerte educadíssimo emHilda comCAR30;apresentar osQuincys e intenção deconstruirReino imperial soberano;perguntar que terras e direitosHilda poderia negociar;oferecer luta do homem maisforte atual deArs contraGerardValkyrie e apostar queGerard ganharia.Interpretar emfalas distribuídas e reações ao longo da cena,sem novos compromissos.",
+  "intent": {
+    "type": "social.politics",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Executar em batidas o flerte leve,apresentação Quincy e projeto imperial soberano,pergunta sobre terras/direitos,oferta de luta do maisforte deArs contraGerard e aposta verbal emsuavitória."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há na faixa periférica ocidental deAsura um território contínuo administrado diretamente pelaCoroa,sem concessão vigente a uma casa vassala,que possa ser objeto de cessão territorial em tratado?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "loc_asura descreve domínio extenso sobre oOeste e aCoroa mais rica do mundo;terra diretamente administrada é coerente com essa escala,e cessões são matéria de governo,não direito já dado aoPC. Fixado provável70% para existência do território;Hilda aceitar negociar ou conseguir aprovação é decisão política separada.",
+      "roll": 40,
+      "answer": "SIM",
+      "log_id": "D000063"
+    }
+  ],
+  "resolution": "RetconHilda jáaplicado emT122,sóbuild;NÃO preservado,T120intacto.Sem teste paraflertar ou receber resposta voluntária,não há resistência disputada;oCAR30 se mostra na atenção e prazer,sem remover agência.Nova informação soberana eLichtreich é dita peloPC emcena e só então compartilhada.D63SIM comum estabelece território,sem usarD61como concessão.Maisforte deArs não é confundido complacaS;Hilda assumiu aconsulta e oconvite,nenhum vencedor,desafiante ou condição é inventado.Não há aposta monetária por mera declaração de confiança,sem valor indicado. Nenhum agendado de condição ou obrigação futura doPC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Recebe o leve flerte com prazer e uma resposta pessoal,afetada pela presençaCAR30 sem perder vontade ou agenda.Interpreta reino soberano como objetivo de outro poder,não vassalagem;por buscar aliados novos e fronteira segura,abre proposta concreta para levar cessão da terra direta daCoroa aKonrad.Não mente sobre autoridade atual nem promete reconhecimento automático.Aceita organizar a consulta ao homem maisforte e assistir a uma luta se houver aceite,pois prova pública lhe interessa.Pergunta pelos termos da aposta e da relação política,não decide porDante.",
+      "uses_knowledge": [
+        "K0756",
+        "K0762",
+        "K0763",
+        "K0782"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pessoalmente tocada pelo charme e politicamente interessada,animada pela proposta de demonstração",
+        "intentions": [
+          "Consultar EscolaDeusaÁgua e comando daguarda para identificar o homem maisforte atual deArs e transmitir o desafio aGerard",
+          "Ouvir seDante deseja ligar condições àvitória ou negociar separadamente oVale doFreixo e o apoio sucessório"
+        ],
+        "trajectory": "Reconhece projeto soberano dosQuincy e discute possível cessão/fronteira emvez devassalagem;quer demonstração real de força e condições explícitas"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Recebe a proposta deDante com entusiasmo orgulhoso e aceita enfrentar homem àaltura;ri da confiança dorei e quer um adversário digno,sem escolher derrota alheia,limite detécnicas ou aposta deDante.A prova ainda não começou.",
+      "uses_knowledge": [
+        "K0749",
+        "K0760"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "exultante e confiante por ser escolhido pelo rei para o desafio",
+        "intentions": [
+          "Enfrentar o desafiante que for identificado e aceitar o combate,com condições ainda a definir"
+        ],
+        "trajectory": "Do orgulho na corte àdisposição para demonstrar a força daCasa emluta real"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Ao ouvir terra e direitos pergunta pela contrapartida deHilda,porque quer entender o que a mudança implica.Ouve a exigência de fronteira/caminhos e apoio emnegociação,sem aceitar esses compromissos peloPC.",
+      "uses_knowledge": [
+        "K0750",
+        "K0761"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento ao que cada lado quer obter e ao desafio deGerard"
+      }
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Ouve a revelação deCasaSilbern eLichtreich soberano sem tomar posse da negociação;acompanha o mapa e a proposta de duelo com interesse na força dos possíveis aliados que apresentou.Não dá por concluída uma aliança,concessão ou definição deapoio.",
+      "uses_knowledge": [
+        "K0742",
+        "K0759"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado no alcance maior da ambição dosQuincy e na demonstração proposta"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.social_category",
+      "value": "elite_mortal",
+      "reason": "Correção de categoria inválida elite para categoria existente da natureza cortesã da candidata,sem mudar atributos"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_vale_freixo.json",
+      "value": {
+        "id": "loc_vale_freixo",
+        "name": "Vale do Freixo",
+        "kind": "territorio",
+        "parent": "loc_asura",
+        "canon_ref": null,
+        "state": "Território contínuo na periferia ocidental deAsura,sobadministração direta daCoroa,sem concessão vigente acasa vassala;campos,aldeias e caminhos. Limites exatos e cadastro ainda não apresentados. Não pertence aDante nem foi cedido.",
+        "source": "Desenvolvimento doSIMD000063T123,não doexcepcionalD61;loc_asura como âncora de escala e administração"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "territorial_proposal",
+      "value": {
+        "status": "negotiating",
+        "territory": "loc_vale_freixo",
+        "route": "Proposta decessão e reconhecimento apoiada porHilda peranteKonrad",
+        "rights_proposed": [
+          "governo interno",
+          "justiça",
+          "tributos próprios",
+          "guarda",
+          "assentamento do povo"
+        ],
+        "asks": [
+          "fronteira segura",
+          "caminhos abertos",
+          "apoio sucessório a negociar"
+        ],
+        "not_granted": true,
+        "not_accepted_by_pc": true,
+        "source": "pergunta deDante,documentos daCoroa eSIMD63T123"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal",
+      "value": {
+        "status": "identifying_opponent",
+        "requested_by": "pc_dante",
+        "quincy_fighter": "npc_gerard",
+        "opponent_criterion": "homem maisforte presente emArs,fora dosQuincy,não rank deburocracia",
+        "consult": [
+          "EscolaDeusaÁgua",
+          "comando daguarda"
+        ],
+        "opponent": null,
+        "stake": null,
+        "date": null,
+        "accepted_by_opponent": false,
+        "attendance_intent": "Hilda quer assistir com quem estiver consigo;sem marcar horário peloPC"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[3].hook",
+      "value": "A Casa Imperial Silbern é o núcleo soberano e independente dosQuincys,dirigido porDante. Lichtreich é oImpério daLuz a construir;Silbern também será o nome do palácio. A casa busca reunir seu povo e obter terras sem vassalagem. Recrutamento segue consentimento e regras jávigentes;nenhum novo portador foi concedido aqui. Dante autoriza buscar adultos voluntários com potencial para ajudar e melhorar, mesmo sem arte avançada; a primeira concessão a novo portador ainda está por decidir. EmT123,Dante revela àHilda eWalter o projeto soberano e discute oVale doFreixo por possível cessão daCoroa;Hilda ainda não concedeu terras nemDante aceitou compromisso. Proposta de demonstrar força porGerard contra o homem maisforte atual deArs aguarda identificação,aceite e condições.",
+      "reason": "Acrescenta desenvolvimento da cena mantendo integralmente o hook e a decisão de recrutamento restaurada"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "O mapa e o cadastro daCoroa disponíveis nos assuntos da minha casa identificam oVale doFreixo na periferia ocidental deAsura,administrado diretamente pelaCoroa,sem concessão vigente acasa vassala. Posso discutir apoio meu a uma proposta decessão,reconhecimento e direitos;não sou ainda aCoroa nem concedi oterritório.",
+        "about": [
+          "loc_vale_freixo"
+        ],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "cadastro_freixo"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há na faixa periférica ocidental deAsura um território contínuo administrado diretamente pelaCoroa,sem concessão vigente a uma casa vassala,que possa ser objeto de cessão territorial em tratado? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante faz leve flerte cortês:É um prazer conhecê-la,alteza.Maior agora que estou diante da senhora.Hilda sorri e devolve que espera continuar sendo companhia agradável depois de negociarem.Embatidas da conversa,Dante apresenta osQuincys e aCasaImperialSilbern,declara pretender construir oLichtreich e esclarece reino imperial soberano.Hilda entende independência e passa a falar de reconhecimento/fronteira;nenhuma submissão ou aliança é presumida.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda"
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta que terras e direitos Hilda poderia negociar.Ela mostra mapa doVale doFreixo,território direto daCoroa na periferiaocidental confirmado peloSIMD63,e oferece negociar apoio seu a cessão/reconhecimento peranteKonrad:governointerno,justiça,tributospróprios,guarda e assentamento do povo,limites por definir.ACoroa ainda precisa decidir.Emresposta aPernida,quer fronteira segura,caminhos abertos e apoio sucessório com termos a negociar.Não há concessão,domínio,aliança,juramento ou contrapartida aceitos peloPC.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda"
+    },
+    {
+      "type": "social",
+      "summary": "Dante oferece uma luta do homem maisforte atual deArs contraGerardValkyrie e aposta verbalmente queGerardganha.Gerard se entusiasma e aceita a ideia de enfrentar adversário digno.Hilda quer assistir e decide consultar mestres daEscolaDeusaÁgua e comandantes daguarda para apontar o maisforte homem presente na cidade,fora dogrupoQuincy,e levar o desafio aele.Nenhum nome ou rank é falsamente certificado como o maisforte;RolfS não é tratado automaticamente como tal.Aceite do adversário,condições,hora,local e aposta material permanecem abertos.Hilda pergunta seDante quer demonstração antes da negociação ou condição ligada aoresultado.Sem dinheiro debitado,vitória decidida ou compromisso doPC inventado.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "time_label": "15h40,dia16",
+    "situation": "15h40,salaHilda.PC flerta comcortesia,Hilda devolve;Quincys eCasaImperialSilbern apresentados,objetivoLichtreich reino imperial soberano agora sabido porHilda/Walter.Ela oferece negociar apoio àcessão doValeFreixo,direto daCoroa,D63SIM,com direitos internos degoverno/justiça/tributos/guarda/assentamento,masKonradprecisa decidir.Emtroca quer fronteira/caminhos eapoio sucessório pornegociar.PC ofereceuGerard vs homem maisforte atual deArs e apostou verbalmente emGerard.Hilda vai consultar Escola/guarda paraidentificar e desafiar,sem equipararS a força;pergunta sePC quer condição de aposta ligada ao resultado ou demonstração seguida denegociação.Nenhum ganho territorial,aliança,quantia apostada ou termos aceitos.Recursos inalterados."
+  },
+  "menu": {
+    "options": [
+      "Propor que, se Gerard vencer, Hilda assuma por escrito o compromisso de defender a cessão soberana do Vale do Freixo perante Konrad.",
+      "Manter a luta como demonstração e negociar separadamente terras, reconhecimento e obrigações entre Asura e o Lichtreich.",
+      "Pedir que Hilda apresente os limites, habitantes e receitas do Vale do Freixo antes de discutir uma contrapartida.",
+      "Perguntar quais compromissos de apoio à sucessão Hilda deseja e por quanto tempo.",
+      "Pedir a Gerard que diga como quer enfrentar o desafiante, antes de acertar as condições da luta."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala de Hilda · 🕰️ Dia 16 da primavera de K450, 15h40\n📅 Depois do retorno à guilda: Frida procura Gerard para relatar seu trabalho.\n\n— É um prazer conhecê-la, alteza. Maior agora que estou diante da senhora.\n\nDante fala baixo. Hilda demora um instante a voltar os olhos para a correspondência; quando o faz, já está sorrindo. A mão do sinete deixa o papel e repousa na borda da mesa.\n\n— E ainda nem começamos a negociar — responde. — Espero que continue achando a companhia agradável depois.\n\nWalter conserva o silêncio. O sorriso de Gerard aparece sob o bigode, mas ele deixa a palavra com seu rei.\n\n— Somos os Quincys. A Casa Imperial Silbern é nossa — continua Dante. — Pretendo construir o Lichtreich.\n\nHilda deixa de procurar uma folha entre as outras.\n\n— Um lugar para uma casa nova dentro de Asura?\n\n— Um reino imperial e soberano.\n\nO sorriso dela se aquieta. Os olhos cinzentos permanecem em Dante; a palavra muda a maneira como ela dispõe os documentos entre os dois.\n\n— Então precisamos falar de reconhecimento e de fronteira. De um acordo entre poderes que possam decidir por si.\n\nDante lhe dá espaço para terminar antes de perguntar:\n\n— Que terras e direitos a senhora poderia negociar?\n\n🔮 Existe na periferia ocidental de Asura território contínuo da Coroa, sem concessão vigente a casa vassala: provável, 70%; d100 = 40 → SIM.\n⚙️ Existência territorial, conforme a escala de Asura; o dado não concede a terra nem decide a negociação.\n\nHilda busca um mapa dobrado e o abre sobre a mesa. O dedo do sinete acompanha um vale marcado na borda ocidental.\n\n— O Vale do Freixo. Está sob administração direta da Coroa, não na concessão de outro senhor. Campos, aldeias e caminhos de ligação. Não precisaria arrancá-lo de uma casa para começar a discutir sua cessão.\n\nWalter se aproxima para ver a marca. Hilda continua olhando Dante.\n\n— Posso levar ao meu pai uma proposta de cessão e reconhecimento com meu apoio. O que estou disposta a negociar é governo interno, justiça, tributos próprios, guarda e assentamento de seu povo. As fronteiras e esses direitos precisam constar do acordo. A decisão da Coroa ainda precisa ser obtida.\n\nPernida acompanha o contorno do vale.\n\n— E o que quer em troca?\n\n— Um vizinho que mantenha aquela fronteira segura e os caminhos abertos. E apoio para minha sucessão, em termos que vamos discutir. Quero saber com quem conto e com o que essa pessoa se compromete. Ainda não recebi uma promessa dos senhores.\n\nEla se recosta o suficiente para deixar o mapa inteiro à vista. O vestido azul-escuro acompanha a cintura marcada e os seios grandes; o rosto atento mantém a conversa em Dante.\n\n— Antes dos termos — diz ele —, ofereço-lhe uma luta.\n\nGerard se endireita.\n\n— O homem mais forte que estiver hoje em Ars contra Gerard Valkyrie.\n\nO cavaleiro abre um sorriso largo, mostrando os dentes.\n\n— Agora, sim! Um nome que valha a pena pôr diante do meu!\n\nHilda olha para Gerard, depois volta a Dante.\n\n— Está oferecendo uma demonstração do peso da sua casa?\n\n— Eu aposto que Gerard ganha.\n\nA risada do gigante enche a sala.\n\n— Ouviu, alteza? Meu rei não escolhe um milagre pela metade!\n\nWalter olha a carta de apresentação que trouxe e torna a encarar o cavaleiro. Hilda já puxa uma folha limpa.\n\n— Vou consultar os mestres da Escola Deusa-Água e o comando da guarda. Quero que apontem o melhor homem presente em Ars e levem o desafio até ele. Não vou escolher o adversário pela placa de aventureiro.\n\nEla anota a consulta e deixa o papel junto do sinete. Sua voz ganha uma animação que não tinha quando examinava a correspondência.\n\n— Quero assistir. Se a luta acontecer, quem estiver comigo verá os mesmos feitos que eu. Uma vitória pode dar peso ao que disserem à corte.\n\nO dedo dela permanece sobre o mapa do vale.\n\n— Quanto à aposta, ainda não escolhemos o que estará em jogo. Quer fazer dessa luta uma demonstração antes de negociar o território, ou quer propor alguma condição ligada ao resultado?\n\n1. Propor que, se Gerard vencer, Hilda assuma por escrito o compromisso de defender a cessão soberana do Vale do Freixo perante Konrad.\n2. Manter a luta como demonstração e negociar separadamente terras, reconhecimento e obrigações entre Asura e o Lichtreich.\n3. Pedir que Hilda apresente os limites, habitantes e receitas do Vale do Freixo antes de discutir uma contrapartida.\n4. Perguntar quais compromissos de apoio à sucessão Hilda deseja e por quanto tempo.\n5. Pedir a Gerard que diga como quer enfrentar o desafiante, antes de acertar as condições da luta.\n6. Outra ação (descreva)",
+  "revision_after": 122,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 940,
+    "label": "K450 Primavera 16, 15:40"
+  },
+  "assigned": {
+    "events": [
+      "E000230",
+      "E000231",
+      "E000232"
+    ],
+    "knowledge": [
+      "K0764",
+      "K0765",
+      "K0766",
+      "K0767",
+      "K0768",
+      "K0769",
+      "K0770",
+      "K0771",
+      "K0772",
+      "K0773",
+      "K0774",
+      "K0775",
+      "K0776",
+      "K0777",
+      "K0778",
+      "K0779",
+      "K0780",
+      "K0781",
+      "K0782"
+    ],
+    "facts": [
+      "F0042"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T14:50:28+00:00",
+  "seal": "15c842960a81b68061fbed32cdae7777d2700bccdc4f7bcffc04af92528a9836"
+}

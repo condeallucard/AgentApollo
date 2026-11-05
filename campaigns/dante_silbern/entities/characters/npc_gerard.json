@@ -35,7 +35,12 @@
       "public_reason": "Conhece a própria força e a põe a serviço de Dante; preserva orgulho pelos próprios feitos,reconhecidos pelo rei,e segue a direção dele",
       "discretion": "Não revela origem,fragmento,sangue,poderes ou mecanismos a candidata não iniciada",
       "source": "Perfil vigente,K0003,K0012 e depoimentoT000112; misturaBleach autorizada pelo autor"
-    }
+    },
+    "aliases": [
+      "Gerard Valkyrie",
+      "Valkyrie",
+      "The Miracle"
+    ]
   },
   "stats": {
     "attributes": {
@@ -154,12 +159,15 @@
         "value_copper": 0
       }
     ],
-    "equipped": {}
+    "equipped": {
+      "arma": "item_espada_gerard",
+      "escudo": "item_escudo_gerard"
+    }
   },
   "money": {
     "copper": 13633
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_campo_duelos_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],
@@ -177,5 +185,7 @@
     "alias": "Quincy",
     "party_name": "Quincy"
   },
-  "faction_ids": []
+  "faction_ids": [
+    "fac_casa_silbern"
+  ]
 }

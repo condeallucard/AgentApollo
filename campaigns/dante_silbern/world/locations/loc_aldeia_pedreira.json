@@ -1,0 +1,10 @@
+{
+  "id": "loc_aldeia_pedreira",
+  "name": "Pedreira",
+  "kind": "aldeia",
+  "size": "aldeia",
+  "population": 350,
+  "parent": "loc_vale_freixo",
+  "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+  "canon_ref": null
+}

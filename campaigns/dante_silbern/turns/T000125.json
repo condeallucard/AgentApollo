@@ -1,0 +1,608 @@
+{
+  "turn": "T000125",
+  "session": "S0003",
+  "base_revision": 123,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 960
+  },
+  "player_input": "Dante se senta comoRei e examina todo o cadastro doValeFreixo,futuroLichtreich;usa domínio governoecorte para analisar e propor bases deboa vizinhança entreLichtreichsoberano/autônomo eAsura,e a melhor forma de levar aKonrad.OOC pergunta se a luta ocorre logo ou será marcada:resolver avanço das consultas sem pular aceite/decisãoPC.",
+  "intent": {
+    "type": "social.politics",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Sentar-se comoRei,examinar cadastrointegral,fundamentar tratado deboa vizinhança/autonomia e melhor via aKonrad;resolver avanço da consulta ao desafiante durante a conversa."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Interpretar cadastro e encargos daCoroa e estruturar cessão soberana/tratado paraKonrad;contra complexidade documental,não contra vontade doRei",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "conhecimento",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Conhecimento → INT (rules/checks.json#skills) · INT 30 → mod +10 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · faixa: INT 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'teto mortal (lendário humano)' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Nesta tarde há emArs,fora do grupoQuincy,algum homem com grauImperial ou superior emartecombativa?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Imperial está um patamar abaixo deDeus e é excepcional mesmo emreinos;Ars concentra corte e escolaDeusaÁgua e torna presença plausível,mas não comum.Rolf jáfixadoRei garante patamar alto abaixo disso.Reida é mulher e não responde àpergunta.A chance30% mede raridade/presença no mundo,não o poder deGerard ou a necessidade de desafiá-lo.",
+      "roll": 93,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000064"
+    },
+    {
+      "question": "Rolf,Rei doNorte já presente emArs,é hoje o homem de maior força de combate na cidade,fora dosQuincy?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Rolf jáestá fixado comoRei doNorte eS individual.O oráculo anterior excluiu grausImperial/Deus nesta tarde,sem alterar sua força.Rei é patamar muito alto,e o candidato forte já existe;outroRei pode superá-lo,porisso70% e não certeza.É identidade/régua do mundo,não resultado de luta contraGerard.",
+      "roll": 50,
+      "answer": "SIM",
+      "log_id": "D000065"
+    }
+  ],
+  "resolution": "Análise pela especialidade governoecorte:check conhecimento/INT30 contra mundo:C CD15 reconheceu vantagem e resolveu por escala como sucesso automático comsobra.Oextra é maisfundo:separação de receita bruta/saldo e dos encargos de transição,no âmbito pedido,não persuasão automática deKonrad.D000064NÃOex:PIOR dentro da presença nesta tarde,não há homemImperial+presente nem chegada/convocação desse patamar atempoantes dofim datarde,logo um desafioImperial não se supre hoje;sem alterar outrosdias,rankdeGerard,território ou diplomacia.D000065SIM resolve identidade atual deRolf por força,não placaS.Rolf aceita pelo próprioperfil/rumores,sem resolver vitória.Cadastro nasce inteiro pela geração de mundo D63 e escalasdomain;sem ficha de domínioPC atécessão.Bases de tratado são propostas segundo intençãoPC,sem obrigações extras ou assinatura.Solicitação aKonrad é decisãoHilda,não audiência ou aprovação obtida.Sem agenda imposta aoPC;Rolf oferecehorário,próxima ação podeir diretoàluta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Recebe odesafio e aceita:é profissional seguro do próprio grau e conhece a notícia do feitoA,deseja avaliar osQuincy pessoalmente e pode fazê-lo hoje sem descumprir seu plano de partida.Propõe demonstração sem morte,até rendição/incapacidade,hoje17h30 no campo ao norte.Não se torna servo doPC,não adia viagem nem aceita duelo letal por fama.Sem resultado escolhido.",
+      "uses_knowledge": [
+        "K0709",
+        "K0359"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado em medir a força dosQuincy,zeloso pela viagem",
+        "intentions": [
+          "Comparecer ao campo ao norte hoje17h30 para enfrentarGerard em demonstração nãoletal",
+          "Partir amanhã17 conforme o próprio plano"
+        ],
+        "trajectory": "Aceita um confronto que cabe em sua passagem porArs,sem abandonar a agenda de viagem",
+        "duel": {
+          "opponent": "npc_gerard",
+          "day": 162015,
+          "minute": 1050,
+          "location": "loc_campo_duelos_ars",
+          "nonlethal": true,
+          "finish": "rendição ou incapacidade"
+        }
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Expõe o cadastro completo porquerer interlocutor político informado.Acolhe as bases propostas sem converter autonomia em vassalagem,e escolhe preparar audiência comKonrad pelo interesse deEstado,não só apoio eleitoral.Ao receber resposta deRolf,cumpre seu papel de organizadora sem forçar a agenda doPC,não promete a cessão como prêmio de duelo nem aprovação dopai.",
+      "uses_knowledge": [
+        "K0785",
+        "K0791",
+        "K0814"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@3"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "impressionada com a leitura rápida e profunda do cadastro,concentrada na via política concreta",
+        "intentions": [
+          "Preparar solicitação de audiência comKonrad para a cessão soberana como interesse deEstado",
+          "Assistir à demonstração deGerard eRolf hoje,se osQuincy seguirem para o campo"
+        ],
+        "trajectory": "Do quadro geral a cadastro integral,minuta de bases e rota de audiência;consulta de desafiante resolvida com aceite real"
+      }
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Acompanha a análise e aceita apoiar peranteKonrad apenas os feitos e a confiabilidade que conhece,não prometer futuro doPC ou aprovação régia.Percebe que vínculo do acordo àCoroa/sucessores exige documento além de trato pessoal comHilda.",
+      "uses_knowledge": [
+        "K0786",
+        "K0792"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@3"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Ao receber a resposta deRolf,aceita para si a demonstração sem morte,até rendição ou incapacidade;tem orgulho de enfrentar o Rei doNorte e querir ao campo.Não aceita terras,tratado ou compromisso emnome deDante.",
+      "uses_knowledge": [
+        "K0787",
+        "K0793"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "entusiasmado com o adversário identificado e a luta iminente",
+        "intentions": [
+          "EnfrentarRolf em demonstração nãoletal hoje,quando o rei decidir seguir para o campo"
+        ],
+        "trajectory": "Consulta encerrada,Rolf aceitou eGerard aceita os termos de demonstração para si"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Acompanha a população e a conta da receita,pergunta pelos habitantes e guardas que não podem ser tratados como números de propriedade.Ouve a distinção de transição e o aceite deRolf,sem decidir a política do futuroLichtreich ou iniciar a luta.",
+      "uses_knowledge": [
+        "K0788",
+        "K0794"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@3"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_vale_freixo.json",
+      "path": "cadastro",
+      "value": {
+        "area_km2": 350,
+        "extensao_vale_km": 35,
+        "largura_media_km": 10,
+        "populacao": 4500,
+        "limites": {
+          "norte": "linha dos cumes da serra",
+          "leste": "rio do vale e marcos da margem",
+          "sul": "antiga estrada real",
+          "oeste": "marcos dos campos e sopés ocidentais"
+        },
+        "assentamentos": [
+          {
+            "id": "loc_vila_freixo",
+            "nome": "Freixo",
+            "size": "vila_grande",
+            "pop": 2100
+          },
+          {
+            "id": "loc_vila_salgueiro",
+            "nome": "Salgueiro",
+            "size": "vila_grande",
+            "pop": 900
+          },
+          {
+            "id": "loc_vila_ponte_alta",
+            "nome": "Ponte Alta",
+            "size": "vila_grande",
+            "pop": 800
+          },
+          {
+            "id": "loc_aldeia_moinho",
+            "nome": "Moinho",
+            "size": "aldeia",
+            "pop": 350
+          },
+          {
+            "id": "loc_aldeia_pedreira",
+            "nome": "Pedreira",
+            "size": "aldeia",
+            "pop": 350
+          }
+        ],
+        "economia": {
+          "prosperidade": "mediano",
+          "per_capita_gold_year": 1.5,
+          "producao_anual_copper": 13500000,
+          "imposto_atual": 0.15,
+          "receita_estacao_copper": 506250,
+          "despesa_estacao_copper": 350000,
+          "saldo_estacao_copper": 156250,
+          "fontes": [
+            {
+              "nome": "campos e produção rural",
+              "renda_estacao_copper": 405000
+            },
+            {
+              "nome": "passagem e circulação de cargas",
+              "renda_estacao_copper": 67500
+            },
+            {
+              "nome": "moinhos e oficinas",
+              "renda_estacao_copper": 33750
+            }
+          ],
+          "despesas": [
+            {
+              "nome": "guarda e abastecimento",
+              "copper": 200000
+            },
+            {
+              "nome": "estradas,ponte e manutenção",
+              "copper": 65000
+            },
+            {
+              "nome": "administração e justiça",
+              "copper": 40000
+            },
+            {
+              "nome": "celeiros e reserva",
+              "copper": 45000
+            }
+          ]
+        },
+        "encargos": {
+          "ponte_reparo_estimado_copper": 28000,
+          "atrasados_tributarios_moradores_copper": 64000,
+          "guarda_coroa": 40,
+          "cessao_de_pessoas_ou_caixa_automatica": false,
+          "concessao_vassala_vigente": false
+        },
+        "source": "Cadastro daCoroa revelado integralmente emT125,desenvolvimento do territórioD63;escala e contas porrules/domain.json#gdp e#population_floor. Ainda propriedade administrada pelaCoroa,não ficha de domínio doPC nem receita creditada."
+      },
+      "reason": "Cadastro materializado de uma vez conforme pedido;economia calculada pelas regras,sem posse ou receita concedida aoPC"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_vale_freixo.json",
+      "path": "planned_name",
+      "value": "Lichtreich",
+      "reason": "Intenção explícita doPC para quando a cessão for obtida;nome cadastral atual preservado"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_vila_freixo.json",
+      "value": {
+        "id": "loc_vila_freixo",
+        "name": "Freixo",
+        "kind": "vila",
+        "size": "vila_grande",
+        "population": 2100,
+        "parent": "loc_vale_freixo",
+        "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+        "canon_ref": null
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_vila_salgueiro.json",
+      "value": {
+        "id": "loc_vila_salgueiro",
+        "name": "Salgueiro",
+        "kind": "vila",
+        "size": "vila_grande",
+        "population": 900,
+        "parent": "loc_vale_freixo",
+        "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+        "canon_ref": null
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_vila_ponte_alta.json",
+      "value": {
+        "id": "loc_vila_ponte_alta",
+        "name": "Ponte Alta",
+        "kind": "vila",
+        "size": "vila_grande",
+        "population": 800,
+        "parent": "loc_vale_freixo",
+        "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+        "canon_ref": null
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_aldeia_moinho.json",
+      "value": {
+        "id": "loc_aldeia_moinho",
+        "name": "Moinho",
+        "kind": "aldeia",
+        "size": "aldeia",
+        "population": 350,
+        "parent": "loc_vale_freixo",
+        "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+        "canon_ref": null
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_aldeia_pedreira.json",
+      "value": {
+        "id": "loc_aldeia_pedreira",
+        "name": "Pedreira",
+        "kind": "aldeia",
+        "size": "aldeia",
+        "population": 350,
+        "parent": "loc_vale_freixo",
+        "state": "Assentamento do cadastro daCoroa noVale doFreixo,ainda não concedido aDante",
+        "canon_ref": null
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_campo_duelos_ars.json",
+      "value": {
+        "id": "loc_campo_duelos_ars",
+        "name": "Campo de treinos ao norte de Ars",
+        "kind": "campo",
+        "parent": "loc_regiao_do_rei",
+        "canon_ref": null,
+        "state": "Descampado de treinos fora dos muros deArs,sem casario no espaço de combate,usado para demonstrações e duelos;Rolf propôs encontrarGerard aqui hoje17h30",
+        "source": "Local ordinário de treinos da capital,definido na proposta deRolfT125;sem arena mágica ou proteção inventada"
+      }
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "territorial_proposal.preliminary_bases",
+      "value": {
+        "status": "bases_propostas",
+        "territorio": "loc_vale_freixo",
+        "nome_planejado": "Lichtreich",
+        "principios": [
+          "cessão territorial com fronteiras anexadas e reconhecimento da soberania daCasaImperialSilbern",
+          "governo,justiça,tributos,guarda e assentamento internos autônomos",
+          "sem homenagem vassálica,tributo de suserania ou comando automático deAsura",
+          "não agressão,passagem comercial recíproca e cooperação de defesa por acordos específicos",
+          "reconhecimento e obrigações vinculados àCoroa e sucessores,não dependentes apenas da candidatura deHilda"
+        ],
+        "precisa_decisao_konrad": true,
+        "assinatura_pc": false,
+        "apoio_sucessorio_incondicional": false
+      }
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.status",
+      "value": "opponent_accepted"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.opponent",
+      "value": "npc_rolf"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.accepted_by_opponent",
+      "value": true
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.date",
+      "value": {
+        "day": 162015,
+        "minute": 1050,
+        "location": "loc_campo_duelos_ars",
+        "status": "proposta deRolf comunicada aoPC;ida doPC ainda por decidir"
+      }
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "duel_proposal.consultation_sent.responses_pending",
+      "value": false
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[3].hook",
+      "value": "A Casa Imperial Silbern é o núcleo soberano e independente dosQuincys,dirigido porDante. Lichtreich é oImpério daLuz a construir;Silbern também será o nome do palácio. A casa busca reunir seu povo e obter terras sem vassalagem. Recrutamento segue consentimento e regras jávigentes;nenhum novo portador foi concedido aqui. Dante autoriza buscar adultos voluntários com potencial para ajudar e melhorar, mesmo sem arte avançada; a primeira concessão a novo portador ainda está por decidir. EmT123,Dante revela àHilda eWalter o projeto soberano e discute oVale doFreixo por possível cessão daCoroa;Hilda ainda não concedeu terras nemDante aceitou compromisso. Proposta de demonstrar força porGerard contra o homem maisforte atual deArs aguarda identificação,aceite e condições. EmT124,Dante dispensa aposta condicionante para a demonstração e declara boa vizinhança e disposição de apoio,sem obediência automática àCoroa;Hilda aceita essa base de negociação e despacha consultas para o desafiante.Nenhum tratado formal ou cessão foi concluído. EmT125,Dante examinou cadastrointegral doFreixo e propôs bases decessão soberana e boavizinhança,Hilda prepara solicitação aKonrad,sem concessão ou tratadoassinado.Rolf foi identificado porD65 como homem maisforte atual deArs foraQuincy e aceitou demonstraçãohoje17h30,sem morte,até rendição/incapacidade.Gerardaceita para si;ida deDante ainda a decidir.",
+      "reason": "Acrescentar avanço da cena preservando todas as decisões anteriores e autorização de recrutamento"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Tenho o cadastro daCoroa doValeFreixo:350km2,4500habitantes emFreixo2100,Salgueiro900,PonteAlta800,Moinho350,Pedreira350;produção anual13500000cobres a1,5Ouro/hab/ano,imposto15%,receitaestação506250,despesa350000,saldo156250. Atrasados dos moradores64000,reparo deponte28000,40guardas daCoroa cuja destinação precisa ser tratada. Não é caixa nem receita deDante.",
+        "about": [
+          "loc_vale_freixo"
+        ],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "cadastro_integral"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Nesta tarde há emArs,fora do grupoQuincy,algum homem com grauImperial ou superior emartecombativa? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Rolf,Rei doNorte já presente emArs,é hoje o homem de maior força de combate na cidade,fora dosQuincy? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Desenvolvimento doNÃO excepcionalD000064 dentro da presença nesta tarde:nenhum homemImperial ou superior,fora dosQuincy,está emArs;PIOR:também não há chegada ou convocação desse patamar que possa repor a ausência antes dofim desta tarde.Um desafio desse patamar não pode ser suprido hoje,não se altera outrodia nem a força deGerard. D000065confirmaRolf,Rei doNorte jápresente,como o homem maisforte atual deArs fora dosQuincy,sem usar sua placaS como prova.",
+      "about": [
+        "npc_rolf",
+        "loc_ars"
+      ],
+      "tags": [
+        "D000064",
+        "D000065",
+        "excepcional"
+      ],
+      "secret": false,
+      "by": "oracle"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante toma assento com postura deRei e examina integralmente o cadastro/mapa doFreixo,projetando oLichtreich.A presença dele concentra os interlocutores sem alterar suas vontades.Hilda abre cadastro completo e explica receitas/despesas,limites,população,guarda eencargos. INT30 e governoecorte dão sucesso automático comsobra:maisfundo,Dante separa receita bruta e saldo efetivo,identifica guardas/atrasados como itens de transição que precisam de cláusula,não presume herdá-los. Nenhuma receita,guarda outerra foi recebida.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda"
+    },
+    {
+      "type": "social",
+      "summary": "No curso do exame,Dante propõe cessão com limites anexados,reconhecimento doLichtreich soberano e autonomia interna,sem homenagem/tributo vassálico,boa vizinhança,nãoagressão,passagem recíproca e cooperação de defesa por acordo específico.Analisa a via aKonrad:interesse deEstado em fronteira segura,benefício fiscal comparado e obrigações vinculadas àCoroa,sucessores eAsura,não apenas ao destino eleitoral deHilda.Hilda acolhe como bases de minuta e decide preparar solicitação de audiência ao pai,Konrad,rei deAsura,sem prometer sua aprovação.Walter concorda em referendar seus fatos conhecidos.Nenhum tratado assinado,cessão concedida ou apoio sucessório incondicional aceito.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 4,
+      "location": "loc_sala_hilda"
+    },
+    {
+      "type": "social",
+      "summary": "Enquanto o exame ocupa a tarde,as consultas daEscola e daGuarda convergem sobreRolf como o homem maisforte presente emArs fora dosQuincy,Rei doNorte,não mera placaS.O desafio chega aRolf,que conhece pelo rumor osQuincy e o feitoA.Ele decide aceitar demonstração sem morte,até rendição ou incapacidade,desde que seja hoje e não atrase a partida da manhã17.Propõe17h30 no campo de treinos ao norte deArs.Sem encontro presencial comDante,nem vitória presumida.",
+      "witnesses": [],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Às17h05 a resposta escrita deRolf é entregue aHilda diante dosQuincy:eleaceita para hoje,propõe17h30,campo ao norte,sem matar,até rendição/incapacidade e mantendo partida amanhã.Hilda confirma querer assistir e providenciar ida seDante quiser;Gerard aceita os termos de demonstração para si e quer partir.Nenhuma aposta material surge.O deslocamento doPC e início do combate aguardam sua decisão;Rolf não aparece magicamente na sala.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_barao_walter",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "importance": 3,
+      "location": "loc_sala_hilda"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 65
+  },
+  "scene": {
+    "time_label": "17h05,dia16",
+    "situation": "17h05,salaHilda.Dante sentou comoRei,examinou cadastrointegralFreixo e propôs bases de tratado soberano;análisegovernoecorte INT30auto comsobra CD15.Povo4500,350km2,receita506250/despesa350000/saldo156250 por estação na situaçãoatual,encargos separados.Hilda prepara solicitação de audiência aoReiKonrad,sem concessão/assinatura.D64NÃOex:nenhum homemImperial+foraQuincyemArs,nem chegada/convocaçãoatempoantes dofim datarde;D65SIM:RolfReidoNorteé maisforte atual foraQuincy.Eleaceitou hoje17h30,campo ao norte,sem matar até rendição/incapacidade,semadiasuamnhã17.Gerardaceita para si;PC decide seguir.Próxima cena pode ser duelo,sem outra consulta.Recursos/terrasDante inalterados."
+  },
+  "menu": {
+    "options": [
+      "Seguir agora com Gerard para o campo ao norte e assistir à demonstração contra Rolf.",
+      "Pedir a Hilda que encaminhe a solicitação de audiência com Konrad, anexando as bases soberanas e o cadastro do Vale do Freixo.",
+      "Ajustar na minuta como cessão, guardas, atrasados e reparos serão tratados antes da transição do vale.",
+      "Pedir a Gerard que diga quais condições práticas ainda quer esclarecer antes do confronto.",
+      "Continuar com Hilda a negociação do Lichtreich e propor outro horário a Rolf, preservando o plano de viagem dele."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala de Hilda · 🕰️ Dia 16 da primavera de K450, 17h05\n📅 Rolf propõe a demonstração hoje, às 17h30, no campo ao norte de Ars. Depois do retorno à guilda:relato de Frida.\n\nDante toma a cadeira diante do mapa. O encosto recebe suas costas; a quietude com que ocupa o lugar faz Walter afastar a própria pasta para lhe dar espaço. Hilda aproxima o cadastro e se senta ao lado da mesa, deixando a carta aberta entre os dois.\n\n🎲 Conhecimento · INT 30:sucesso automático por escala contra CD 15, com sobra.\n⚙️ Antecedente: governo e corte → vantagem; INT 30 está duas faixas acima da tarefa documental. A folga aprofunda a análise, não decide a vontade do rei.\n\nAs páginas passam sob os olhos de Dante sem que ele precise voltar à primeira para reconciliar as últimas. O cadastro descreve um vale de 350 km², com 35 quilômetros de extensão e cerca de 10 de largura média:cumes ao norte, rio e marcos de margem a leste, antiga estrada real ao sul e campos demarcados a oeste.\n\n| Cadastro da Coroa | Situação atual |\n|---|---|\n| Povoações | Freixo: 2.100; Salgueiro: 900; Ponte Alta: 800; Moinho: 350; Pedreira: 350 |\n| População | 4.500 habitantes |\n| Base produtiva | Campos, moinhos, oficinas e circulação de cargas; prosperidade mediana |\n| Cobrança atual | 15% |\n| Receita por estação | 506.250 cobres |\n| Despesa por estação | 350.000 cobres |\n| Saldo por estação | 156.250 cobres |\n| Encargos destacados | Ponte: 28.000 em reparos estimados; 64.000 de tributos atrasados dos moradores |\n| Guarda atual | 40 homens da Coroa; destinação a tratar na transição |\n| Titularidade | Administração direta da Coroa; sem concessão vassálica vigente |\n\n— A receita vem principalmente dos campos — explica Hilda. — A passagem e os moinhos completam a conta. As despesas mantêm guarda, estradas, administração e celeiros.\n\n— O saldo é outra coisa — diz Dante. — E uma cessão precisa dizer o que acontece com os atrasados e com os homens que hoje respondem àCoroa.\n\nWalter acompanha a coluna que ele indica. Hilda põe uma folha limpa ao lado do cadastro.\n\n— Concordo. O documento precisa separar cada parte.\n\n— O nome será Lichtreich — continua Dante. — A cessão deve trazer os limites e o reconhecimento da nossa soberania. Governo, justiça, tributos e guarda próprios.\n\nHilda escreve os pontos, sem pedir uma fórmula de homenagem.\n\n— E a vizinhança?\n\n— Não agressão, passagem recíproca e cooperação por acordo. A autonomia permanece.\n\nPernida deixa o olhar correr pela linha da população.\n\n— Os quatro mil e quinhentos jámoram lá.\n\n— Sim — responde Hilda. — O cadastro mostra como vivem e o que pagam hoje. A forma de governá-los será parte do que os senhores querem construir.\n\nDante volta à folha da minuta.\n\n— A proposta precisa servir a Asura além da sua candidatura. É assim que deve chegar a Konrad. Um acordo da Coroa, que continue valendo com seus sucessores.\n\nHilda pousa a pena. Por um instante, olha a estrutura já formada no papel antes de responder.\n\n— Meu pai, o rei Konrad, quer impedir que a disputa desfaça o que ainda mantém junto. Fronteira segura e um acordo que sobreviva àsucessão são argumentos que ele pode ouvir. Vou preparar a solicitação de audiência nesses termos.\n\n— Posso confirmar os serviços que conheço — acrescenta Walter. — E por que trouxe os Quincy até a senhora.\n\nA análise avança atéo fim dos anexos. Quando os primeiros papéis de resposta chegam, a minuta jádistingue a cessão soberana dos compromissos de boa vizinhança, sem assinatura ou terra concedida.\n\n🔮 Homem Imperial ou superior em Ars nesta tarde, fora dos Quincy:improvável, 30%; d100 = 93 → NÃO excepcional.\n⚙️ O pior:além da ausência, não há chegada ou convocação desse patamar a tempo nesta tarde. Um confronto Imperial exigiria outra ocasião; isso não altera a força de Gerard.\n\n🔮 Rolf é o homem mais forte hoje em Ars, fora dos Quincy:provável, 70%; d100 = 50 → SIM.\n⚙️ A identidade foi resolvida pela força de combate, sem equiparar automaticamente placaS ao posto de mais forte.\n\nHilda lê as duas indicações e depois a resposta do próprio Rolf.\n\n— Rolf. Rei do Norte. Ele recebeu o desafio e aceita hoje. Propõe o campo de treinos ao norte, àsdezessete e meia. Sem matar, até rendição ou incapacidade. Amanhã parte, como já planejava.\n\nGerard abre um sorriso que estica o bigode.\n\n— Um Rei do Norte. Muito bem! Que venha com tudo o que aprendeu.\n\n— Aceita esses termos? — pergunta Hilda ao cavaleiro.\n\n— Aceito. Não preciso matá-lo para vencer.\n\nA princesa dobra a resposta e se volta para Dante.\n\n— Podemos seguir para o campo agora. Eu quero ver essa demonstração.\n\nO cadastro fica aberto ao lado da minuta. Gerard já está de pé, olhando para o rei; Pernida acompanha o movimento, as mãos enluvadas quietas junto do corpo. A luta agora tem um adversário que aceitou e um horário proposto para esta mesma tarde.\n\n1. Seguir agora com Gerard para o campo ao norte e assistir à demonstração contra Rolf.\n2. Pedir a Hilda que encaminhe a solicitação de audiência com Konrad, anexando as bases soberanas e o cadastro do Vale do Freixo.\n3. Ajustar na minuta como cessão, guardas, atrasados e reparos serão tratados antes da transição do vale.\n4. Pedir a Gerard que diga quais condições práticas ainda quer esclarecer antes do confronto.\n5. Continuar com Hilda a negociação do Lichtreich e propor outro horário a Rolf, preservando o plano de viagem dele.\n6. Outra ação (descreva)",
+  "revision_after": 124,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1025,
+    "label": "K450 Primavera 16, 17:05"
+  },
+  "assigned": {
+    "events": [
+      "E000235",
+      "E000236",
+      "E000237",
+      "E000238"
+    ],
+    "knowledge": [
+      "K0795",
+      "K0796",
+      "K0797",
+      "K0798",
+      "K0799",
+      "K0800",
+      "K0801",
+      "K0802",
+      "K0803",
+      "K0804",
+      "K0805",
+      "K0806",
+      "K0807",
+      "K0808",
+      "K0809",
+      "K0810",
+      "K0811",
+      "K0812",
+      "K0813",
+      "K0814"
+    ],
+    "facts": [
+      "F0043",
+      "F0044",
+      "F0045"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T15:26:52+00:00",
+  "seal": "3ea9dcf7070d43446a07655b2cd5a98fb0da4fe3cb4447306fc8b77a7c0a0cfc"
+}

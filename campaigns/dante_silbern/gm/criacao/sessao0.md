@@ -58,7 +58,7 @@ sombra e as mãos do Aden caídas pelo mundo. Motivo: inventado, inviável de jo
 ## Passo 3 · Berço, nome e ficha
 
 ### Decidido
-- **Nome:** Dante **Silbern** (Silbern, no cânone, é a cidade de prata do Wandenreich).
+- **Nome:** Dante **Silbern** (Silbern, no cânone, é o 銀架城 (castelo forjado em prata), sede do Lichtreich e depois base do Wandenreich; nesta campanha, também o nome da Casa Imperial (T000119)).
 - **Berço:** plebeu em Asura, sem casa nem título.
 - **Rank:** Imperial no topo (Barreira, Luz/Terra, Estilo do Rei); o total chega a Deus.
 - **Atributos efetivos:** faixa monstro vivo (26–30), o nível das Sete Potências.

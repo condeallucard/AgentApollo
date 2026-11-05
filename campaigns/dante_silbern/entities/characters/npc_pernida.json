@@ -139,7 +139,7 @@
   "money": {
     "copper": 13633
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_campo_duelos_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],
@@ -157,5 +157,7 @@
     "alias": "Quincy",
     "party_name": "Quincy"
   },
-  "faction_ids": []
+  "faction_ids": [
+    "fac_casa_silbern"
+  ]
 }

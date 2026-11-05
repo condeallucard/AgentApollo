@@ -885,6 +885,67 @@
         "day": 162015,
         "turn": "T000106"
       }
+    },
+    {
+      "belief": "Na manhã16 Albrecht confere a placa individual S do viajante Rolf na filial de Ars. Presença pessoal confirmada,independente de party. Rolf está em trânsito,repondo provisões,e informa partida prevista para a manhã17 rumo ao Porto Leste,onde procura escoltas. Não é reforço permanente de Ars,nem rival dos Quincy. O resultadoSIM excepcional ganha presença verificável e itinerário definido; não estabelece que ele seja o únicoS da cidade.",
+      "about": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000215",
+      "confidence": "high",
+      "id": "K0708",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000115"
+      }
+    },
+    {
+      "belief": "A filial recomenda os Quincy por seus resultados comprovados e encaminha propostas de risco alto e pedidos pelo nome.",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K0714",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000115"
+      }
+    },
+    {
+      "belief": "Antes da partida Albrecht informa aos três a presença de Rolf,placa individualS,veterano em trânsito com saída amanhã,e distingue isso de partyS. Explica que os Quincy,com placas individuaisA e serviço regular,estão entre os nomes procurados primeiro pela filial para risco alto. Põe sala de negociação à disposição dos três sem custo,registra prioridade para encaminhar propostas dirigidas ao nomeQuincy e informa circulação do extrato comercial. Nenhum contrato é aceito pelos três,não há exclusividade compulsória nem promoçãoS. Entrega croqui da residência de Walter,acesso direto pela estrada conhecida a3km da saída da capital. Gerard recebe a oferta com orgulho; Pernida examina o croqui antes da saída.",
+      "about": [
+        "npc_albrecht_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K0716",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000115"
+      }
     }
   ]
 }

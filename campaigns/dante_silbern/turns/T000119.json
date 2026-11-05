@@ -1,0 +1,198 @@
+{
+  "turn": "T000119",
+  "session": "S0003",
+  "base_revision": 117,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 805
+  },
+  "player_input": "Escolha doautor:Casa Imperial Silbern,soberana e independente,sem vassalagem,para reunir osQuincys sobDante,oReiQuincy. Lichtreich é oImpério,não o nome daCasa;Silbern é o sobrenome deDante e nome doPalácio,aqui também daCasaImperial. Registrar soberania e nomenclatura sem inventar submissão,território ou palácio construído e sem fala nova aoBarão.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Registrar a escolha expressa de soberania e fundação daCasaImperialSilbern,com nomes distintos paraCasa,Império ePalácio,sem inventar submissão ou fala doPC."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Meta.config a pedido doautor,sem passagem de tempo e sem retcon. Soberania escolhida:soberana,não mercante,vassala ou subordinada;justificativa baseada no núcleo independente ainda semterras e naforça jáexistente. Pesquisa da obra por capítulo484 e referências secundárias guardada emgm/research com índice;uso deSilbern como nome deCasa é decisão doautor,não sobrenome inventado paraYhwach. Nenhum novo conhecimento doBarão,ninguém recebe poderes,nenhuma terra ou construção é criada. Menu da audiência mantido,com a opção que confundiaCasaLichtreich corrigida prospectivamente.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_casa_silbern.json",
+      "value": {
+        "id": "fac_casa_silbern",
+        "canon_ref": null,
+        "name": "Casa Imperial Silbern",
+        "kind": "casa",
+        "sovereignty": {
+          "kind": "soberana",
+          "justification": "Escolha expressa doautor:organização Quincy própria e independente sobDante,sem vassalagem ou subordinação. Núcleo ainda sem território governado a anexar,defendido porDante,Gerard ePernida nos poderes já registrados. Sua formação não depende de concessão de senhor nem implica reconhecimento universal já recebido."
+        },
+        "leader": "pc_dante",
+        "agenda": "Reunir osQuincys como povo e organização independente,obter terras e construir oLichtreich,Império daLuz",
+        "resources": [
+          "Dante,Gerard ePernida com os poderes individuais já registrados"
+        ],
+        "members": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "clocks": [],
+        "imperial_project": {
+          "name": "Lichtreich",
+          "status": "objetivo a construir"
+        },
+        "palace_project": {
+          "name": "Silbern",
+          "status": "nome definido,palácio ainda não construído ou adquirido"
+        },
+        "source": "Fundação e soberania expressamente escolhidas peloautor emT119;Silbern é sobrenome deDante e nome dinástico daCasa,sem alterar seu nome pessoal"
+      },
+      "reason": "Escolha expressa dojogador pela casa soberana sem amarras e nomenclatura distinta deImpério"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "faction_ids",
+      "value": "fac_casa_silbern",
+      "reason": "Fundador e dirigente daCasaImperialSilbern,conforme escolha doautor"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "faction_ids",
+      "value": "fac_casa_silbern",
+      "reason": "Companheiro Quincy já leal aoRei,integra o núcleo fundador sem alteração de vínculo ou poderes"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "faction_ids",
+      "value": "fac_casa_silbern",
+      "reason": "Companheiro Quincy já leal aoRei,integra o núcleo fundador sem alteração de vínculo ou poderes"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": {
+        "id": "fac_casa_silbern",
+        "name": "Casa Imperial Silbern",
+        "scale": "cidade",
+        "relation_to_pc": "devoted",
+        "face": "Dante Silbern,oReiQuincy",
+        "agenda": "Reunir osQuincys e construir oLichtreich a partir de casa soberana própria",
+        "wound": "Dante quer dar povo e futuro aosseus,preservando a independência e ojuramento de não tomar deles semconsentimento",
+        "sovereignty": {
+          "kind": "soberana",
+          "justification": "Núcleo independente deDante,Gerard ePernida,sem vassalagem e ainda sem território governado;força dos membros já estabelecida protege sua autonomia"
+        },
+        "territories": [],
+        "source": "Decisão expressa doautorT119;escala indica presença política inicial emArs,não posse da cidade ou reconhecimento pelaCoroa"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[3].hook",
+      "value": "A Casa Imperial Silbern é o núcleo soberano e independente dosQuincys,dirigido porDante. Lichtreich é oImpério daLuz a construir;Silbern também será o nome do palácio. A casa busca reunir seu povo e obter terras sem vassalagem. Recrutamento segue consentimento e regras jávigentes;nenhum novo portador foi concedido aqui.",
+      "reason": "Escolha expressa de soberania e separação dos nomes Casa/Império/Palácio"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "A casa doRei e do núcleo Quincy é aCasaImperialSilbern,soberana e independente. Lichtreich é oImpério daLuz a construir;Silbern também nomeará o palácio. A definição não concede terras nem impõe juramento aoutro poder.",
+        "about": [
+          "fac_casa_silbern"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Integro o núcleo daCasaImperialSilbern,soberana e independente sobDante. Lichtreich é oImpério a construir,eSilbern também será o nome do palácio;novosQuincys poderão se reunir conforme consentimento e lealdade jáexigidos.",
+        "about": [
+          "fac_casa_silbern"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "creation",
+      "summary": "Por decisão expressa dojogador é fundada aCasaImperialSilbern,organização própria,soberana e independente dosQuincys,sobDante,oReiQuincy,comGerard ePernida no núcleo. Lichtreich é o nome doImpério a construir,não daCasa;Silbern é o nome dinástico e do futuro palácio. Nenhuma terra,palácio físico,título concedido por terceiro,imposto,vassalagem ou compromisso comHilda é criado. Registro de escolha de fundação e nomes sem fala nova na audiência;Walter não é testemunha desta definição interna.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante"
+      ],
+      "importance": 5,
+      "location": "loc_residencia_walter"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Aceitar a apresentação a Hilda para discutir a formação de uma casa Quincy e a obtenção de terras, sem prometer apoio político.",
+      "Perguntar a Walter que obrigações uma casa nova costuma assumir ao receber terras da Coroa.",
+      "Dizer a Walter que a Casa Imperial Silbern é soberana e que Lichtreich será o Império, perguntando o que ele esperaria dessa relação entre casas.",
+      "Perguntar como os Quincy poderiam demonstrar sua força a Hilda sem assumir antes um serviço ou juramento.",
+      "Encerrar a audiência e voltar a Ars para discutir com Gerard e Pernida os próximos passos da Casa Imperial Silbern rumo ao Lichtreich."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 118,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 805,
+    "label": "K450 Primavera 16, 13:25"
+  },
+  "assigned": {
+    "events": [
+      "E000226"
+    ],
+    "knowledge": [
+      "K0748",
+      "K0749",
+      "K0750"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T13:51:08+00:00",
+  "seal": "e7567a02455fea330f64a4f00db036b4b936edf83971494a147ad557e8f9e3d8"
+}

@@ -3,36 +3,40 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Contribuir para a construção do Lichtreich com trabalho de escolta e proteção,se Dante aceitar sua oferta",
+      "text": "Contribuir para o futuro Lichtreich por trabalho de escolta e proteção",
       "priority": 4,
       "status": "active"
     },
     {
       "id": "G2",
-      "text": "Continuar a formação de lâminas e aprender a servir entre os companheiros de Dante",
-      "priority": 3,
+      "text": "Continuar a formação de lâminas com Gerard",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G3",
+      "text": "Realizar missão compatível com outros aventureiros e relatar feitos,erros e aprendizado a Gerard após o retorno da baronia",
+      "priority": 4,
       "status": "active"
     }
   ],
   "intentions": [
-    "Receber de Dante uma resposta à oferta de começar a servir e a indicação do primeiro dever"
+    "Encontrar companhia e pedido compatível sem abandonar a formação",
+    "Relatar trabalho e aprendizado aGerard após seu retorno da baronia"
   ],
-  "mood": "animada e decidida a começar a contribuir",
-  "trajectory": "Oferece serviço concreto de escolta e proteção para participar da construção do Lichtreich e desenvolver vínculo pela convivência",
+  "mood": "concentrada em aplicar as correções",
+  "trajectory": "Duas horas adicionais de prática em cena de rotina; procura de missão segue emArs enquanto o grupo visitaWalter",
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000113",
-    "decision": "O propósito e a oferta de pertencimento,poder,ensino,cuidados e deveres respondem à pergunta anterior. Escolhe avançar de ouvinte a voluntária: oferece sua capacidade de escolta e proteção para começar a servir e conhecer o grupo,pendente da aceitação e da definição do primeiro dever por Dante. Não finge a devoção extrema dos companheiros nem exige transformação imediata. A presença e a grandeza de Dante dão peso real à proposta,sem suprimir sua vontade.",
+    "turn": "T000115",
+    "decision": "Aceita a formação continuada por2h,pratica as correções e depois retoma a busca de missão compatível e companheiros,sem fingir trabalho já fechado. Permanece emArs quando os Quincy partem e mantém o compromisso de relato após o retorno,não a uma hora que se sobreponha à audiência.",
     "uses_knowledge": [
-      "K0516",
-      "K0645",
-      "K0679",
-      "K0688",
-      "K0695"
+      "K0705",
+      "K0645"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000113",
+  "last_appearance_turn": "T000115",
   "next_initiative": {
     "day": 162017
   }

@@ -1,0 +1,106 @@
+{
+  "holder": "npc_rolf",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na manhã16 Albrecht confere a placa individual S do viajante Rolf na filial de Ars. Presença pessoal confirmada,independente de party. Rolf está em trânsito,repondo provisões,e informa partida prevista para a manhã17 rumo ao Porto Leste,onde procura escoltas. Não é reforço permanente de Ars,nem rival dos Quincy. O resultadoSIM excepcional ganha presença verificável e itinerário definido; não estabelece que ele seja o únicoS da cidade.",
+      "about": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000215",
+      "confidence": "high",
+      "id": "K0709",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000115"
+      }
+    },
+    {
+      "belief": "Enquanto o exame ocupa a tarde,as consultas daEscola e daGuarda convergem sobreRolf como o homem maisforte presente emArs fora dosQuincy,Rei doNorte,não mera placaS.O desafio chega aRolf,que conhece pelo rumor osQuincy e o feitoA.Ele decide aceitar demonstração sem morte,até rendição ou incapacidade,desde que seja hoje e não atrase a partida da manhã17.Propõe17h30 no campo de treinos ao norte deArs.Sem encontro presencial comDante,nem vitória presumida.",
+      "about": [
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000237",
+      "confidence": "high",
+      "id": "K0807",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000125"
+      }
+    },
+    {
+      "belief": "Às17h30 os Quincy,Hilda eWalter chegam ao campo ao norte.Rolf já está lá com espada comum e bagagem de viagem.Os dois combatentes confirmam demonstração sem matar,até rendição/incapacidade.Presentes assistindo:Dante,Pernida,Hilda,Walter;Aden só visível para Dante.Não compareceram observadores da guarda e da Escola consultadas,D000066NÃO;não há enviado régio independente ou Konrad entre os presentes.Hilda eWalter ficam no talude lateral fora do eixo de combate.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000240",
+      "confidence": "high",
+      "id": "K0827",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000126"
+      }
+    },
+    {
+      "belief": "Inicia-se duelo nãoletal de Gerard e Rolf.Rei contra Rei,sem aposta territorial.Iniciativa Rolf16,Gerard12.Leituraduelo Rolf23 contraGerard21:Rolf escolhe chão firme para abertura,sem descobrir poderes secretos ou ganhar modificador inventado.Só estes dois estão na ordem,Dante assiste;nenhuma rodada de ataques foi omitida.",
+      "about": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000241",
+      "confidence": "high",
+      "id": "K0833",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000126"
+      }
+    },
+    {
+      "belief": "Rodada1,Rolfprimeiro:finta falha(rolagem17,mais2daEscola=19contra27),ataque de chapa18 aparado porGerard38.Gerard revida de chapa26;Rolfapara17 e não detém.Dano17+53+30=100,Rolf300para200PV.Gerardintacto300PV,nenhum dano àHoffnung,oMilagre não precisou reconstruí-lo.O choque abre rachaduras no campo e levanta poeira,sem atingir espectadores.Rolf continua armado,de pé e não se rende.Não há vencedor ou rodada seguinte resolvida.",
+      "about": [
+        "npc_rolf",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K0840",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000127"
+      }
+    }
+  ]
+}

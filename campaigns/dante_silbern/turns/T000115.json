@@ -1,0 +1,565 @@
+{
+  "turn": "T000115",
+  "session": "S0003",
+  "base_revision": 113,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 430
+  },
+  "player_input": "Pular até irmos pro Barão. OOC: conferir aventureiro individual S em Ars,distinto de party S,agendas móveis e valorização/influência dos Quincy conforme as regras.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Pular a rotina até ir ao encontro doBarão,com agendas autônomas e conferênciaOOC da presença individualS e da valorização local."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há neste dia ao menos um aventureiro com placa individual de rank S fisicamente em Ars,independentemente do rank de qualquer party?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Rank S exige feito excepcional e sede mundial e os pedidos S são raríssimos(guild.json); por outro lado Ars é capital e maior cidade do mundo(loc_ars),centro de comércio,corte e trânsito. Os fatores se equilibram; não deduzir ausência de S só da falta de fichas,nem contar uma party S como indivíduo S.",
+      "roll": 3,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000058"
+    },
+    {
+      "question": "A residência de Walter fica no trecho da baronia situado a menos de dez quilômetros da saída de Ars pela estrada já conhecida?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "A baronia está na estrada imediata de Ars,contém a taverna e os pontos da escolta já visitados,e Walter convidou os três para uma tarde; proximidade da sede é plausível mas não foi fixada. É distância geográfica,não capacidade de deslocamento de personagem.",
+      "roll": 11,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000059"
+    }
+  ],
+  "resolution": "S individual resolvido pelo oráculo separado de qualquer party:SIM excepcional; capital não é considerada vazia de veteranos. Proximidade da sede também confirmada por oráculo,SIM excepcional,desenvolvida em acesso direto a3km. Treino de rotina2h soma horas sem rank; sem testes de capacidade onde não há resistência. Espera290min e percurso45min,total335. Nenhuma aceitação de contrato nem gasto inventados. Renome+4 por nova divulgação a dezenas,sem inflar reputação ou promoção. Fama e reconhecimento distintos de soberania e de força máxima da capital.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Pelo histórico real da aranha e entregas,age para reter os três: divulga extrato a novo público comercial,oferece sala sem custo e prioridade no encaminhamento de propostas nominais. Trata-os como ativos importantes da filial,sem simular que a placaS de viajante tornaA irrelevante ou que faltar cartãoS implica falta de S em toda capital. Informa Rolf e seu itinerário pela conferência presencial do registro,e fornece o croqui. Não contrata em nome doPC nem promete promoção sem sede.",
+      "uses_knowledge": [
+        "K0305",
+        "K0315",
+        "K0387",
+        "K0579",
+        "K0654"
+      ],
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ],
+      "initiative": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "empenhado em reter os Quincy como referências de serviço confiável",
+        "intentions": [
+          "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação"
+        ],
+        "trajectory": "Transforma reconhecimento dos relatórios em retenção concreta e divulgação comercial a novo público"
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Após confirmar a própria placa e presença,comunica a Albrecht o roteiro de abastecimento e saída amanhã. Mantém o plano de buscar trabalho noPorto Leste; não espera Dante,não entra em rivalidade e não fica subordinado à agenda dos Quincy.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "prático,concentrado nas provisões e na viagem",
+        "intentions": [
+          "Concluir provisões e deixar Ars na manhã17 rumo ao Porto Leste"
+        ],
+        "trajectory": "Sua presença emArs é uma passagem entre trabalhos,com saída própria"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Cumpre continuidade da formação por2h,com exigência orgulhosa e correções concretas de passos. Mantém o futuro relato após retorno. Recebe com satisfação a valorização da guilda,sem medo de outro aventureiroS,acompanha o rei à visita e entra com ele para ouvirWalter.",
+      "uses_knowledge": [
+        "K0706",
+        "K0646"
+      ],
+      "perceived": [
+        "@1",
+        "@3",
+        "@4"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com o treino e com o reconhecimento da filial",
+        "trajectory": "Da apresentação de candidata à prática de formação; mantém audiência comWalter e cobrança do relato ao voltar"
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Aceita a formação continuada por2h,pratica as correções e depois retoma a busca de missão compatível e companheiros,sem fingir trabalho já fechado. Permanece emArs quando os Quincy partem e mantém o compromisso de relato após o retorno,não a uma hora que se sobreponha à audiência.",
+      "uses_knowledge": [
+        "K0705",
+        "K0645"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "concentrada em aplicar as correções",
+        "intentions": [
+          "Encontrar companhia e pedido compatível sem abandonar a formação",
+          "Relatar trabalho e aprendizado aGerard após seu retorno da baronia"
+        ],
+        "trajectory": "Duas horas adicionais de prática em cena de rotina; procura de missão segue emArs enquanto o grupo visitaWalter"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Acompanha parte do treino observando o que muda com a correção,estuda o croqui de acesso entregue porAlbrecht e acompanhaDante ao encontro. Não vira rival deRolf nem adquire habilidade de arte por só observar.",
+      "uses_knowledge": [
+        "K0707",
+        "K0644"
+      ],
+      "perceived": [
+        "@1",
+        "@3",
+        "@4"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento às mudanças do treino e ao caminho para a residência",
+        "trajectory": "Observa o aprendizado concreto deFrida e passa da espera na guilda ao encontro comWalter"
+      }
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Prepara sala e recebe pessoalmente os três conforme o convite confirmado. Valoriza a presença dos aventureiros pelo feito conhecido,pergunta como preferem trabalhar antes de expor propostas,e não trata o sim à conversa como contrato ou submissão. Sua ambição de casa permanece própria e não é revelada por narração de pensamento.",
+      "uses_knowledge": [
+        "K0392",
+        "K0548",
+        "K0664"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento e cortês diante dos convidados que procurou",
+        "intentions": [
+          "Ouvir como os Quincy trabalham e apresentar necessidades de proteção e reconhecimento por contratos separados"
+        ],
+        "trajectory": "O convite se torna recepção pessoal; busca conhecer capacidade e interesses dos convidados antes de negociar"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_rolf.json",
+      "value": {
+        "id": "npc_rolf",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rolf",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 406,
+            "season": "verao",
+            "day": 21
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem adulto de cabelo preto com grisalho,barba curta e cicatriz no queixo; veste casaco reforçado de viagem.",
+          "build": "Alto,ombros largos,corpo seco e mãos calejadas.",
+          "personality": "Prático,experiente e zeloso pelos compromissos de viagem; não disputa prestígio por passatempo.",
+          "voice": "Poucas palavras,tom rouco e preciso.",
+          "background": "Aventureiro com placa individual S,em trânsito em Ars após anos de escoltas e expedições fora da capital. Presença criada nesta campanha a partir do oráculoT000115,não personagem canônico.",
+          "wants": "Repor provisões em Ars e seguir para procurar contratos de escolta no Porto Leste.",
+          "topics": [
+            "estradas",
+            "provisões",
+            "prazos de viagem"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 18,
+            "AGI": 18,
+            "VIT": 18,
+            "INT": 13,
+            "CON": 16,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 300,
+            "max": 300
+          },
+          "mana": {
+            "current": 200,
+            "max": 200,
+            "category": "grande"
+          },
+          "ac": 14,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "norte",
+            "rank": "rei"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 0
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "S",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "Desenvolvimento do SIM excepcional do oráculo de presença de S individual em Ars,sem escala contra o PC"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_rolf.json",
+      "value": {
+        "npc": "npc_rolf",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Repor provisões em Ars e seguir ao Porto Leste em busca de contratos de escolta",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Deixar Ars na manhã17"
+        ],
+        "mood": "ocupado com a própria viagem",
+        "trajectory": "Veterano em trânsito,com interesses e destino próprios",
+        "next_initiative": {
+          "day": 162016
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_residencia_walter.json",
+      "value": {
+        "id": "loc_residencia_walter",
+        "name": "Residência do Barão Walter",
+        "kind": "edificio",
+        "parent": "loc_baronia_walter",
+        "canon_ref": null,
+        "state": "Casa de pedra com pátio murado e sala de recepção,na estrada conhecida da baronia,a três quilômetros da saída de Ars. Acesso próximo e direto conforme oráculoT000115; sede já mencionada no convite.",
+        "changes": []
+      },
+      "reason": "Materialização da residência já convidada,proximidade confirmada por oráculo"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_frida.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "Duas horas de formação supervisionada nesta manhã; sem rank ou marco automático"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 4,
+      "reason": "Novo público de dezenas de representantes comerciais recebe extrato por iniciativa de Albrecht; social.json fame.gain.by_audience.dezenas; não repetir o público do salão"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_albrecht_guilda.json",
+      "path": "offers",
+      "value": {
+        "id": "apoio_quincy_T115",
+        "status": "offered",
+        "beneficiaries": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "includes": [
+          "sala de negociação sem custo",
+          "encaminhamento prioritário de propostas dirigidas aos Quincy"
+        ],
+        "exclusive": false
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "location",
+      "value": "loc_residencia_walter",
+      "reason": "Preparação da recepção na própria residência já marcada emSCH0002"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0006",
+        "day": 162016,
+        "description": "Rolf deixa Ars na própria viagem rumo ao Porto Leste; partida,sem presumir chegada ou contrato fechado.",
+        "status": "pending",
+        "event": {
+          "type": "travel",
+          "location": "loc_ars",
+          "actors": [
+            "npc_rolf"
+          ],
+          "importance": 2
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_residencia_walter",
+      "reason": "Viagem autorizada:45min a pé após espera até12h,destino criado neste mesmo turno"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_residencia_walter",
+      "reason": "AcompanhaDante à audiência já aceita"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_residencia_walter",
+      "reason": "AcompanhaDante à audiência já aceita"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_aden.json",
+      "path": "location",
+      "value": "loc_residencia_walter",
+      "reason": "Patrono presente acompanha o filho,visível só aDante"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há neste dia ao menos um aventureiro com placa individual de rank S fisicamente em Ars,independentemente do rank de qualquer party? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A residência de Walter fica no trecho da baronia situado a menos de dez quilômetros da saída de Ars pela estrada já conhecida? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Na manhã16 Albrecht confere a placa individual S do viajante Rolf na filial de Ars. Presença pessoal confirmada,independente de party. Rolf está em trânsito,repondo provisões,e informa partida prevista para a manhã17 rumo ao Porto Leste,onde procura escoltas. Não é reforço permanente de Ars,nem rival dos Quincy. O resultadoSIM excepcional ganha presença verificável e itinerário definido; não estabelece que ele seja o únicoS da cidade.",
+      "witnesses": [],
+      "actors": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "training",
+      "summary": "Durante a manhã Gerard continua por duas horas o treino de base,passo e guarda de Frida,no pátio da guilda. Pernida acompanha parte,observando diferença entre execução corrigida e anterior. Frida aceita as correções e depois retoma procura de serviço e companheiros. Nenhum grupo ou missão é confirmado antes da partida dos Quincy; nada é resolvido como vitória sem teste. Sem aumento de rank,técnica ou vínculo.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Albrecht prepara e faz circular entre dezenas de representantes comerciais dos armazéns de Ars,ainda não atingidos pelo atendimento anterior,um extrato dos feitos comprovados dos Quincy:abateA da aranha com carcaça intacta e entregas confiáveis. Apresenta-os como nomes prioritários da filial para pedidos compatíveis de risco alto e contratação nominal. É difusão nova a público novo,sem nova vitória,sem contrato aceito,sem fama global e sem repetir o ganho pelo mesmo salão.",
+      "witnesses": [
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "A filial recomenda os Quincy por seus resultados comprovados e encaminha propostas de risco alto e pedidos pelo nome.",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Antes da partida Albrecht informa aos três a presença de Rolf,placa individualS,veterano em trânsito com saída amanhã,e distingue isso de partyS. Explica que os Quincy,com placas individuaisA e serviço regular,estão entre os nomes procurados primeiro pela filial para risco alto. Põe sala de negociação à disposição dos três sem custo,registra prioridade para encaminhar propostas dirigidas ao nomeQuincy e informa circulação do extrato comercial. Nenhum contrato é aceito pelos três,não há exclusividade compulsória nem promoçãoS. Entrega croqui da residência de Walter,acesso direto pela estrada conhecida a3km da saída da capital. Gerard recebe a oferta com orgulho; Pernida examina o croqui antes da saída.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Às12h os três Quincy deixam a guilda para a visita já aceita. Caminham pelo acesso conhecido e chegam à residência de Walter às12h45,sem incidente ou custo. Walter recebe os três pessoalmente na sala com quatro lugares preparados,agradece a presença e pergunta como preferem trabalhar antes de apresentar propostas. Somente a conversa começa,não há serviço,juramento ou condição aceitos. Frida fica emArs; seu relato espera o retorno deGerard,não a simples chegada da tarde.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_barao_walter"
+      ],
+      "location": "loc_residencia_walter",
+      "fulfills": "SCH0002",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 335
+  },
+  "scene": {
+    "location": "loc_residencia_walter",
+    "time_label": "início da tarde do dia16,12h45",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_barao_walter"
+    ],
+    "situation": "12h45,dia16,residência deWalter. Skip até audiência cumprido: manhã com treino adicional2h deFrida,Albrecht concretiza retenção e divulga extrato a público comercial novo. RenomeQuincyArs13,reputação60. RolfSindividual presente emArs e de partida amanhã,sem encontro ou rivalidade comPC. Walter recebe pessoalmente os três,agradece e pergunta como preferem trabalhar antes de apresentar necessidades. Nenhum contrato ou juramento aceito;Frida permaneceArs,relato após retorno. RecursosDante13328,PV300,mana4000."
+  },
+  "menu": {
+    "options": [
+      "— Trabalhamos com objetivos claros. Diga o que precisa ser feito.",
+      "— Proteção e reconhecimento. Quais problemas o levaram a procurar os Quincy?",
+      "Pedir que Gerard e Pernida apresentem suas preferências de trabalho.",
+      "[Antecedente: governo e corte] Perguntar que interesses da baronia dependem dessas estradas.",
+      "— Primeiro,quero ouvir o que o senhor espera desta relação."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Residência do Barão Walter, baronia · 🕰️ Dia 16 da primavera de K450, 12h45\n📅 Agora: conversa com Walter. Depois do retorno: relato de Frida a Gerard.\n\nA manhã passa entre o pátio e o movimento do balcão. Gerard dedica duas horas aos passos e à guarda de Frida; quando ela abre demais a base, a ponta da bota enorme dele marca o lugar onde o pé deve voltar. Pernida acompanha parte da prática e depois examina o croqui do caminho para a baronia. Frida retoma a procura de serviço e companheiros; a missão ainda não está fechada quando os três se preparam para sair.\n\nAlbrecht vem até Dante com o registro da filial aberto. Entre as páginas há uma placa copiada a tinta e uma anotação de partida.\n\n🔮 Presença de aventureiro com placa individual S em Ars: incerto, 50%; d100 = 3 → SIM (excepcional).\n⚙️ S é raro; Ars é a capital e a maior cidade do mundo. A pergunta distingue indivíduo de party.\n\n— Rolf. Rank S individual — diz Albrecht. — Está de passagem. Amanhã segue para o Porto Leste,atrás de trabalho de escolta. Um homem desses não fica preso ao nosso quadro esperando aparecer outro pedido S.\n\nEle vira a página. Os três nomes dos Quincy estão juntos,acompanhados dos comprovantes de serviço.\n\n— Os senhores,por outro lado,têm trabalhado aqui. Trouxeram a aranha inteira. O cliente recebe a carga,a prova vem certa,e eu não preciso procurar substitutos depois. Quando entra proposta de risco alto,vocês são dos primeiros nomes que considero.\n\nO mestre pousa o indicador junto dos registros.\n\n— A sala de negociação da filial fica à disposição dos três,sem custo. Proposta dirigida aos Quincy vai para os Quincy; não vou enterrá-la no quadro de recados. Também estou fazendo chegar um extrato dos seus resultados aos representantes comerciais que procuram proteção. Se querem contratar os senhores pelo nome,que saibam o que esse nome já entregou.\n\nGerard abre um sorriso largo.\n\n— Finalmente uma sala onde possam ouvir nossas condições sem alguém pedir que eu saia da frente do balcão!\n\n— É justamente para conversar sobre condições — responde Albrecht. — Nada será aceito por vocês.\n\nA oferta fica registrada. O novo extrato circula entre dezenas de representantes comerciais que ainda não receberam o relato diretamente; a reputação de trabalho limpo começa a abrir mais portas fora do salão.\n\nAo meio-dia,o grupo deixa a guilda. Frida permanece em Ars,com o compromisso de procurar Gerard depois do retorno. O caminho da residência vem marcado no croqui: a sede da baronia está próxima da capital,ligada à estrada que os três já conhecem.\n\n🔮 Residência no trecho a menos de dez quilômetros da saída de Ars: provável, 70%; d100 = 11 → SIM (excepcional).\n⚙️ A baronia acompanha a estrada de Ars; a distância da sede ainda não estava fixada. O resultado estabelece acesso próximo e direto.\n\nO ruído das rodas e dos vendedores cede ao vento nos campos. A caminhada tranquila termina diante de um pátio murado e uma casa de pedra com a entrada voltada para a estrada. Na sombra junto ao muro,Aden espera com os olhos fechados,a mão direita pousada no joelho e a manga esquerda vazia. Só Dante o vê.\n\nWalter recebe os três à entrada da sala. É um homem robusto,de ombros largos,cabelo castanho grisalho nas têmporas e roupas nobres bem ajustadas. Em vez de permanecer atrás da mesa,aproxima-se para cumprimentá-los. Há quatro lugares preparados.\n\n— Senhores Quincy. Obrigado por virem.\n\nO olhar passa pelo porte colossal de Gerard,pelas luvas de Pernida e se detém em Dante. Walter mantém a voz controlada; deixa livre a cabeceira da mesa e indica os lugares ao redor.\n\n— A estrada já me trouxe relatos dos seus serviços. Gostaria de ouvir como preferem trabalhar antes de apresentar o que tenho em mente.\n\n1. — Trabalhamos com objetivos claros. Diga o que precisa ser feito.\n2. — Proteção e reconhecimento. Quais problemas o levaram a procurar os Quincy?\n3. Pedir que Gerard e Pernida apresentem suas preferências de trabalho.\n4. [Antecedente: governo e corte] Perguntar que interesses da baronia dependem dessas estradas.\n5. — Primeiro,quero ouvir o que o senhor espera desta relação.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "Montagem de espera e deslocamento direto para audiência; F0018 fica em casa abastada distinta e não foi ligada à casa deWalter. Não atribuir escravidão aWalter por classe social ou inventar incidente na estrada.",
+    "tragedy": "Intervalo curto sem portador concreto de tragédia no caminho ou no encontro; não introduzir desgraça solta para interromper audiência solicitada."
+  },
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [
+      "📅 agendado: Após o retorno de Gerard da conversa com Walter,Frida deve procurá-lo na guilda para relatar missão,acertos,erros e aprendizado; sem hora fixa e sem pressupor contrato ou conclusão."
+    ],
+    "pending": [],
+    "events": [
+      "E000220"
+    ]
+  },
+  "revision_after": 114,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 765,
+    "label": "K450 Primavera 16, 12:45"
+  },
+  "assigned": {
+    "events": [
+      "E000215",
+      "E000216",
+      "E000217",
+      "E000218",
+      "E000219",
+      "E000220"
+    ],
+    "knowledge": [
+      "K0708",
+      "K0709",
+      "K0710",
+      "K0711",
+      "K0712",
+      "K0713",
+      "K0714",
+      "K0715",
+      "K0716",
+      "K0717",
+      "K0718",
+      "K0719",
+      "K0720",
+      "K0721",
+      "K0722",
+      "K0723",
+      "K0724"
+    ],
+    "facts": [
+      "F0036",
+      "F0037"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T04:32:48+00:00",
+  "seal": "c77c2eca694eb6a90c29e32573bca1d8e3da794c0fccbddf563d182e46a3feee"
+}

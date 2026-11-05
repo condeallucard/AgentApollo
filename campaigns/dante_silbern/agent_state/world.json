@@ -3,7 +3,7 @@
     "day": 162015,
     "minute": 360
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -25,7 +25,7 @@
       "id": "SCH0002",
       "day": 162015,
       "description": "Conversa aceita dos Quincy com o Barão Walter na residência dele na baronia, após meio-dia. Aceite é da conversa; serviços e valores continuam por negociar.",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_baronia_walter",
@@ -38,7 +38,8 @@
         "importance": 4
       },
       "at": "tarde",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000219"
     },
     {
       "id": "SCH0003",
@@ -70,17 +71,49 @@
       },
       "at": "manhã",
       "fulfilled_by": "E000200"
+    },
+    {
+      "id": "SCH0005",
+      "day": 162015,
+      "description": "Após o retorno de Gerard da conversa com Walter,Frida deve procurá-lo na guilda para relatar missão,acertos,erros e aprendizado; sem hora fixa e sem pressupor contrato ou conclusão.",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_frida",
+          "npc_gerard"
+        ],
+        "importance": 3
+      },
+      "at": "tarde"
+    },
+    {
+      "id": "SCH0006",
+      "day": 162016,
+      "description": "Rolf deixa Ars na própria viagem rumo ao Porto Leste; partida,sem presumir chegada ou contrato fechado.",
+      "status": "pending",
+      "event": {
+        "type": "travel",
+        "location": "loc_ars",
+        "actors": [
+          "npc_rolf"
+        ],
+        "importance": 2
+      },
+      "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 25,
-    "violence": 2,
-    "tragedy": 15
+    "slavery": 7,
+    "violence": 0,
+    "tragedy": 9
   },
   "theme_skips": {
     "violence": 0,
-    "slavery": 5,
-    "tragedy": 2
-  }
+    "slavery": 0,
+    "tragedy": 1
+  },
+  "theme_clear": {}
 }

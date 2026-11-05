@@ -15,19 +15,20 @@
     }
   ],
   "intentions": [
-    "Receber os três Quincy hoje após meio-dia e negociar possíveis serviços separadamente"
+    "Assistir à demonstração e avaliar o peso dos Quincy na negociação que apoiou"
   ],
-  "mood": "satisfeito com a confirmação da visita",
+  "mood": "impressionado com a diferença física demonstrada no primeiro golpe",
   "wants_checked": 162015,
   "next_initiative": {
     "day": 162016
   },
   "last_decision": {
-    "turn": "T000107",
-    "decision": "Lê a confirmação entregue e mantém a recepção dos três para esta tarde. Guarda a carta com a correspondência do encontro, sem interpretar aceitação da conversa como juramento ou contrato. Não revela aos Quincy sua aposta política nem altera o tributo agora.",
+    "turn": "T000127",
+    "decision": "Constata que a pancada foi de chapa e olha o dano no terreno;isso torna o apoio que deseja menos abstrato,mas ele não declara vitória nem promete voto ou concessão deKonrad.",
     "uses_knowledge": [
-      "K0664",
-      "K0548"
+      "K0792",
+      "K0815",
+      "K0830"
     ]
   },
   "static_decisions": 0,
@@ -40,6 +41,59 @@
       ]
     }
   ],
-  "last_appearance_turn": "T000087",
-  "trajectory": "Passa da espera por resposta à preparação da conversa com os três, preservando sua própria ambição política"
+  "last_appearance_turn": "T000127",
+  "trajectory": "Cumpre apresentação pessoal aHilda,sem prender osQuincy acontratos laterais",
+  "offers": [
+    {
+      "id": "levantamento_estradas_T116",
+      "status": "declined",
+      "type": "private_contract",
+      "beneficiaries": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "scope": "Percorrer estrada e acessos doVau eBrejo,ouvir trabalhadores,mapear pontes,travessias,vulnerabilidades e recomendar guarda;sem reparo ou combate obrigatório",
+      "reward_copper": 3000,
+      "reward_reason": "Preço privado pelo julgamento documentado e responsabilidade nominal dos três Quincy,cuja confiabilidade e feitoA chegaram ao contratante; não é cartão da guilda nem escalado pela riqueza ou poder doPC",
+      "deadline": "até3dias após eventualaceite;conclusão antecipada preserva preçofixo",
+      "proof": "mapa anotado e relatório à casa,cópia àguilda",
+      "provides": [
+        "alimentação",
+        "pouso nas paradas da casa",
+        "declaração nominal de serviços efetivamente concluídos"
+      ],
+      "requires": "termos enviados aAlbrecht antes do início;nenhum aceite dado"
+    },
+    {
+      "id": "protecao_estradas_T116",
+      "status": "declined",
+      "type": "private_contract",
+      "beneficiaries": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "scope": "Proteger viajantes e cargas no trechoVau/Brejo,preservando estrada;sem cobrança de tributos",
+      "daily_copper_group": 600,
+      "max_days": 3,
+      "max_total_copper": 1800,
+      "reward_reason": "Contratação nominal de trio confiável para disponibilidade e responsabilidade de proteção da estrada;preço oferecido peloNPC,não cartão nem função do poder ou riqueza doPC",
+      "start": "por negociar,sem agenda imposta aoPC",
+      "provides": [
+        "alimentação",
+        "pouso",
+        "declaração nominal de serviços efetivamente concluídos"
+      ],
+      "requires": "condições e período registrados viaAlbrecht antes do início;nenhum aceite dado"
+    }
+  ],
+  "sucession_backing": "fac_partido_hilda",
+  "known_quincy_ambition": {
+    "source": "fala deDante emT118",
+    "house": "pretendem começar como uma casa própria",
+    "territory": "querem obter terras depois",
+    "strength": "Dante afirma força extrema apesar de pouco renome;Walter leva a sério sem ter presenciado o limite",
+    "not_known": "nomeLichtreich e objetivo deimpério não foram ditos aWalter neste turno"
+  }
 }

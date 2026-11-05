@@ -1,0 +1,11 @@
+{
+  "from": "npc_rolf",
+  "edges": [
+    {
+      "to": "npc_gerard",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "Medir o adversário na demonstração aceita e manter a própria viagem"
+    }
+  ]
+}

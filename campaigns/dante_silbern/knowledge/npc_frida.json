@@ -205,6 +205,49 @@
         "day": 162015,
         "turn": "T000113"
       }
+    },
+    {
+      "belief": "Dante oferece a Frida a companhia dele,Gerard e Pernida,e prevê outros no futuro. Orienta continuar a formação com Gerard,fazer missões compatíveis com sua capacidade com outros aventureiros,e relatar a Gerard o que fez após o retorno da conversa com o Barão. Elogia Gerard como grande campeão,The Miracle Valkyrie,que reconheceu potencial sem mentir. Gerard recebe o elogio com orgulho e riso,aceita continuar formando Frida e pede relato de acertos e erros. Pernida pede ouvir tanto o feito quanto o aprendizado. Frida aceita as orientações,agradece pela companhia dos três e vai ao quadro procurar grupo e serviço compatível. Nenhum contrato específico,resultado de missão,treino consumado,juramento,ingresso Quincy ou poder novo é criado.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000214",
+      "confidence": "high",
+      "id": "K0705",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000114"
+      }
+    },
+    {
+      "belief": "Durante a manhã Gerard continua por duas horas o treino de base,passo e guarda de Frida,no pátio da guilda. Pernida acompanha parte,observando diferença entre execução corrigida e anterior. Frida aceita as correções e depois retoma procura de serviço e companheiros. Nenhum grupo ou missão é confirmado antes da partida dos Quincy; nada é resolvido como vitória sem teste. Sem aumento de rank,técnica ou vínculo.",
+      "about": [
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000216",
+      "confidence": "high",
+      "id": "K0711",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000115"
+      }
     }
   ]
 }

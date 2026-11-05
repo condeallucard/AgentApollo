@@ -1,0 +1,16 @@
+{
+  "id": "loc_residencia_walter",
+  "name": "Residência do Barão Walter",
+  "kind": "edificio",
+  "parent": "loc_baronia_walter",
+  "canon_ref": null,
+  "state": "Casa de pedra com pátio murado e sala de recepção,na estrada conhecida da baronia,a três quilômetros da saída de Ars. Acesso próximo e direto conforme oráculoT000115; sede já mencionada no convite.",
+  "changes": [],
+  "routes": [
+    {
+      "to": "loc_sala_hilda",
+      "days": 0.0625,
+      "mode": "pe"
+    }
+  ]
+}
