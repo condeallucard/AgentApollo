@@ -1,0 +1,250 @@
+{
+  "turn": "T000142",
+  "session": "S0003",
+  "base_revision": 139,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1130
+  },
+  "player_input": "Opção 3: Dizer o nome a Talia e convidá-la a dividir a garrafa enquanto a raposa joga. — Dizer o nome a Talia e convidar as duas a dividir a garrafa enquanto a raposa joga. Perguntar a Talia, baixo, por que a voz dela quebrou quando ele entrou.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz o nome a Talia, convida Talia e Irma a dividir a garrafa enquanto a raposa joga, e pergunta a Talia, baixo, por que a voz dela quebrou quando ele entrou."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "CON",
+      "dc": 14,
+      "dc_basis": "CD 14 = passiva de quem resiste: npc_talia_lirio Enganação 14 (CAR 15, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intuicao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Intuição → CON (rules/checks.json#skills) · CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · CD 14 = passiva de quem resiste: npc_talia_lirio Enganação 14 (CAR 15, treino profissional +2) (rules/checks.json#forms) · faixa: CON 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'profissional treinado' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Ouve o nome, senta ao lado de Dante e, à pergunta baixa, responde mais do que queria, porque a leitura dele a desarma: sente as pessoas como calor desde menina e ele pareceu grande demais para um homem. Não diz superd nem terceiro olho; devolve a pergunta: o que ele é.",
+      "uses_knowledge": [
+        "K0979"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Vive escondida: confia o sentir, nunca o povo; vaidosa, quer ser a escolhida dele.",
+      "checked": true,
+      "agent_state": {
+        "mood": "exposta e atraída pelo homem que a fez falar demais",
+        "intentions": [
+          "Saber o que Dante Silbern é",
+          "Ser a escolhida dele antes da raposa"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_irma_lirio",
+      "decision": "Senta, serve-se da garrafa e segue jogando os dados sozinha, contando as somas em voz alta; deixa a aposta de pé e reclama que a cantora roubou a conversa.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Competitiva: não larga a aposta nem o cliente por causa da Talia.",
+      "checked": true,
+      "agent_state": {
+        "mood": "impaciente, com a aposta ainda de pé",
+        "intentions": [
+          "Fazer Dante aceitar a aposta",
+          "Não deixar Talia levar o cliente"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_celine_lirio",
+      "decision": "Ouve da coluna o nome Dante Silbern e o guarda; manda o criado deixar mais uma taça na mesa e não se aproxima.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Dona discreta: conhece o nome de cada cliente de peso e não pressiona.",
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita: tem o nome do cliente de branco",
+        "intentions": [
+          "Ver qual das moças Dante Silbern escolhe"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_talia_lirio",
+      "item": {
+        "belief": "O homem de branco que sentiu pelo terceiro olho se chama Dante Silbern.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_irma_lirio",
+      "item": {
+        "belief": "O cliente de branco se chama Dante Silbern.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_celine_lirio",
+      "item": {
+        "belief": "O cliente de branco que comprou a melhor garrafa se chama Dante Silbern.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Talia sente as pessoas pelo terceiro olho como calor; sentiu Dante como algo grande demais para um homem, e por isso a voz quebrou; não disse a palavra superd.",
+        "about": [
+          "npc_talia_lirio"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz o nome, Dante Silbern, e convida Talia e Irma a dividir a garrafa; as duas sentam à mesa dele. Irma serve-se, segue jogando os dados sozinha na mesa e deixa a aposta de pé, sem que Dante a aceite.",
+      "witnesses": [
+        "npc_celine_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio",
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta baixo a Talia por que a voz dela quebrou. Lida por ele sem esforço, Talia responde mais do que queria: desde menina sente as pessoas como calor, sem precisar olhar; quando ele entrou, sentiu algo grande demais para um homem, como uma fogueira acesa na porta, e a nota escapou. Para antes de dizer como sente e pergunta, baixo, o que ele é.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {
+    "situation": "Começo da noite do dia 16, Lírio de Prata. Dante à mesa diante do estrado com Talia e Irma dividindo a garrafa. Dante disse o nome. Talia confessou, baixo, que sente as pessoas como calor desde menina e que ele pareceu grande demais para um homem; não disse superd; perguntou o que ele é. Irma joga dados sozinha, com a aposta ainda de pé (três dados; se ela ganhar, 400 e ela decide; se ele ganhar, ela sobe com ele por conta dela). Celine sabe o nome, na coluna; Aden na primeira coluna.",
+    "last_image": "Talia, perto de Dante, esperando a resposta sobre o que ele é; os dados de Irma rolando na mesa."
+  },
+  "menu": {
+    "options": [
+      "Dizer a Talia, baixo, que viu a raiz verde e a joia, e que o segredo dela fica com ele.",
+      "Responder só: \"Alguém que você não precisa temer.\"",
+      "Aceitar enfim a aposta da raposa.",
+      "Perguntar a Talia o que mais ela sente nas pessoas do salão.",
+      "Pedir a Celine uma hora com Talia, se ela quiser."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Salão do Lírio de Prata, em Ars · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\n— Dante Silbern — diz ele, e aponta as almofadas vazias com a mão aberta. — Sentem-se. As duas. A garrafa dá para três.\n\nTalia repete o nome baixinho, *Silbern*, como quem prova uma nota nova, e se senta à direita dele, perto o bastante para a seda carmesim da saia encostar no joelho dele. A fenda cai aberta sobre a coxa pálida, e ela não a ajeita.\n\nIrma já está servida antes que alguém lhe passe a garrafa. Bebe metade da taça de uma vez, estala a língua e vira o copo de dados de couro na mesa, só para ela.\n\n— Onze. — Recolhe os dados, sacode de novo, vira. — Quatorze. Tá vendo, senhor Silbern? Hoje eu não perco. — Aponta o copo para ele. — A aposta continua de pé. Não vou tirar da mesa só porque a cantora sentou.\n\n— A cantora sentou porque foi convidada — diz Talia, sem olhar para ela.\n\n— A raposa também foi.\n\n— A raposa se convidou antes.\n\nLá na coluna, Celine ouviu o nome. Não se aproxima. Faz um gesto curto para o criado, e uma terceira taça aparece na mesa sem que ninguém peça.\n\nDante se inclina um pouco para Talia, e a voz dele desce até ficar só entre os dois.\n\n— A sua voz quebrou quando eu entrei. Por quê?\n\nEla abre a boca para dizer alguma coisa leve, e a coisa leve não sai.\n\n🎲 Intuição de Dante contra a Enganação de Talia: sem rolagem, **SUCESSO AUTOMÁTICO (escala)**.\n⚙️ Intuição → CON 30 (+10) contra a CD 14, que é a passiva de Talia (Enganação 14, CAR 15, treino profissional). São 3 faixas acima: um feito casual, sem dado.\n\nEle a lê como se lê uma página aberta. Ela percebe que está sendo lida, e isso a desarma mais do que a pergunta. O sorriso de estrado some. Por um momento ela é só uma mulher muito velha num rosto muito jovem, com as mãos quietas no colo.\n\n— Eu sinto as pessoas — diz, tão baixo que Irma, a um braço de distância, não ouve por cima dos dados. — Desde menina. Não preciso olhar. Cada um é um calor, maior ou menor, num lugar do salão. O nobre ali é uma brasa morna. A Celine é uma vela bem aparada. — Os olhos dourados não saem do rosto dele. — O senhor entrou e foi como se alguém acendesse uma fogueira na porta. Grande demais para um homem. A nota escapou antes que eu desse por ela.\n\nEla para aí. Dá para ver o lugar exato onde para: a boca fecha sobre a próxima palavra, e a mão sobe sozinha até o diadema e o toca de leve, como quem confere se ele ainda está no lugar. Não diz como sente, nem com quê.\n\nDepois, mais baixo ainda:\n\n— O que o senhor é, Dante Silbern?\n\nNa primeira coluna, Aden vira o rosto de olhos fechados para a mesa diante do estrado. A mão direita deixa a pedra e fica pendendo junto ao corpo, ao lado da manga vazia. Ele não diz nada.\n\nIrma vira o copo de novo.\n\n— Nove. Ah, droga. — Recolhe os dados, emburrada, e olha as duas cabeças inclinadas uma para a outra. — Vocês tão falando de quê aí, de segredo? Joga comigo, senhor Silbern, e depois cochicha o que quiser.\n\nTalia não responde à raposa. Fica esperando a resposta dele, com os dedos ainda encostados na prata do diadema.\n\n1. Dizer a Talia, baixo, que viu a raiz verde e a joia, e que o segredo dela fica com ele.\n2. Responder só: \"Alguém que você não precisa temer.\"\n3. Aceitar enfim a aposta da raposa.\n4. Perguntar a Talia o que mais ela sente nas pessoas do salão.\n5. Pedir a Celine uma hora com Talia, se ela quiser.\n6. Outra ação (descreva)",
+  "revision_after": 140,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1142,
+    "label": "K450 Primavera 16, 19:02"
+  },
+  "assigned": {
+    "events": [
+      "E000271",
+      "E000272"
+    ],
+    "knowledge": [
+      "K0993",
+      "K0994",
+      "K0995",
+      "K0996",
+      "K0997",
+      "K0998",
+      "K0999",
+      "K1000",
+      "K1001",
+      "K1002",
+      "K1003",
+      "K1004"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-05T22:58:38+00:00",
+  "seal": "9f27376506a4f3611cf166152af54df07567bf4aa968a2c0f4a9c8d239e90e87"
+}

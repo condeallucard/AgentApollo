@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ganhar a aposta com o homem de branco",
+    "Fazer Dante aceitar a aposta",
     "Não deixar Talia levar o cliente"
   ],
-  "mood": "afiada, querendo ganhar do homem de branco",
+  "mood": "impaciente, com a aposta ainda de pé",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000141",
-    "decision": "Ouve que ele aceita se a aposta for boa e vai à mesa dele com o copo: três dados, maior soma; se ela ganhar, ele paga a hora dela e ela decide se sobe; se ele ganhar, ela sobe com ele de graça.",
+    "turn": "T000142",
+    "decision": "Senta, serve-se da garrafa e segue jogando os dados sozinha, contando as somas em voz alta; deixa a aposta de pé e reclama que a cantora roubou a conversa.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000141"
+  "last_appearance_turn": "T000142"
 }

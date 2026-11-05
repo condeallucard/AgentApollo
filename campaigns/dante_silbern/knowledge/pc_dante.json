@@ -4796,6 +4796,65 @@
         "day": 162015,
         "turn": "T000141"
       }
+    },
+    {
+      "belief": "Dante diz o nome, Dante Silbern, e convida Talia e Irma a dividir a garrafa; as duas sentam à mesa dele. Irma serve-se, segue jogando os dados sozinha na mesa e deixa a aposta de pé, sem que Dante a aceite.",
+      "about": [
+        "pc_dante",
+        "npc_talia_lirio",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K0995",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Dante pergunta baixo a Talia por que a voz dela quebrou. Lida por ele sem esforço, Talia responde mais do que queria: desde menina sente as pessoas como calor, sem precisar olhar; quando ele entrou, sentiu algo grande demais para um homem, como uma fogueira acesa na porta, e a nota escapou. Para antes de dizer como sente e pergunta, baixo, o que ele é.",
+      "about": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000272",
+      "confidence": "high",
+      "id": "K0999",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "Talia sente as pessoas pelo terceiro olho como calor; sentiu Dante como algo grande demais para um homem, e por isso a voz quebrou; não disse a palavra superd.",
+      "about": [
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000142"
+      }
     }
   ]
 }

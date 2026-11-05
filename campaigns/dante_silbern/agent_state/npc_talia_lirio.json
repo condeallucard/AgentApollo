@@ -3,14 +3,14 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber o nome do homem de branco",
+    "Saber o que Dante Silbern é",
     "Ser a escolhida dele antes da raposa"
   ],
-  "mood": "curiosa e decidida a ser a escolhida",
+  "mood": "exposta e atraída pelo homem que a fez falar demais",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000141",
-    "decision": "Termina a canção, emenda uma curta cantando o último verso para Dante e desce direto à mesa dele, passando pelo nobre que a esperava; provoca Irma e pergunta o nome dele.",
+    "turn": "T000142",
+    "decision": "Ouve o nome, senta ao lado de Dante e, à pergunta baixa, responde mais do que queria, porque a leitura dele a desarma: sente as pessoas como calor desde menina e ele pareceu grande demais para um homem. Não diz superd nem terceiro olho; devolve a pergunta: o que ele é.",
     "uses_knowledge": [
       "K0979"
     ]
@@ -19,5 +19,5 @@
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000141"
+  "last_appearance_turn": "T000142"
 }

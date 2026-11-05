@@ -3,19 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber o nome do cliente de branco",
-    "Ver qual das moças ele escolhe"
+    "Ver qual das moças Dante Silbern escolhe"
   ],
-  "mood": "satisfeita: o cliente de branco compra do melhor",
+  "mood": "satisfeita: tem o nome do cliente de branco",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000141",
-    "decision": "Leva Dante à mesa baixa diante do estrado, serve a primeira taça e vende a garrafa do melhor vinho; recua para deixar as moças escolherem, sem perguntar o nome dele ainda.",
+    "turn": "T000142",
+    "decision": "Ouve da coluna o nome Dante Silbern e o guarda; manda o criado deixar mais uma taça na mesa e não se aproxima.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000141"
+  "last_appearance_turn": "T000142"
 }

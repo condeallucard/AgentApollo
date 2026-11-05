@@ -66,6 +66,45 @@
         "day": 162015,
         "turn": "T000141"
       }
+    },
+    {
+      "belief": "Dante diz o nome, Dante Silbern, e convida Talia e Irma a dividir a garrafa; as duas sentam à mesa dele. Irma serve-se, segue jogando os dados sozinha na mesa e deixa a aposta de pé, sem que Dante a aceite.",
+      "about": [
+        "pc_dante",
+        "npc_talia_lirio",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K0997",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000142"
+      }
+    },
+    {
+      "belief": "O cliente de branco se chama Dante Silbern.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000142"
+      }
     }
   ]
 }
