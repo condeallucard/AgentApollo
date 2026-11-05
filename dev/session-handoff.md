@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-05 (levas 80–86):** os 7 [DEV] da dante e do j3 e o recado nº 22 do Designer feitos (ver o topo de `dev/achados_feitos.md`); o nº 22 também aplicado na dante (T000135–T000137, commit `5e60ab4c`). O OOC único das levas está em `dev/ooc-pendente.md`: perguntar ao autor se colou no SESSÃO e apagar o arquivo quando ele confirmar. Esperando: a conferência do Designer do nº 22; raridade por rank (só com pesquisa); o j3 quando o autor liberar.
+
 1. ~~OOC geral pendente~~: mandado e aplicado pelo SESSÃO em 2026-10-11 (o `validate` da `klein_caelwyn`
    não mostra mais os três avisos; `dev/ooc-pendente.md` apagado). Depois, cinco achados do jogo resolvidos
    (`96a11a2`, `29dadf5`, `6d820ec`, `d7a3288`, `9902854`; ver `dev/achados_feitos.md`).
