@@ -108,6 +108,11 @@
    data, e "depois que o Gerard voltar" é uma intenção de NPC (`agent_state`), que o Codex já tinha. No
    máximo, um aviso barato quando um ator do agendado está noutro local na hora do disparo (medir antes).
 1. **Medir na dante** (o Mestre voltou a ser o Codex, GPT-6.1 Sol, em 04/11):
+   - T000118–T000119 conferidos (05/11): Casa Imperial Silbern, soberana, `fac_casa_silbern`; Lichtreich = o império;
+     Silbern = 銀架城, castelo da Lichtreich e depois do Wandenreich (a sessao0 dizia "cidade de prata": impreciso, do
+     Designer). Falhas: o hook do `thread_wandenreich` perdeu a autorização de recrutar adultos sem arte avançada (reescrita
+     literal), e o `WORLD_LAYERS` pede relógio à casa do PC. OOC v3 ao autor. **[DEV] proposto, espera o OK do autor:** o
+     `world_layer_gaps` isenta o poder cujo líder é o PC (relógio "se ninguém impedir" na casa do PC tira a agência, §13.6);
    - o OOC de 05/11, v2 (entregue ao autor): a reparação do Codex (`gm/reparacao_t116.md`, retcon das duas
      ofertas) foi recusada, porque a recusa do jogador já desfaz as ofertas sem retcon; o jogador recusa e faz a opção 4
      do T000116 (a ascensão da casa). A resposta do Walter sai da agenda dele no `political_map.json`, e a facção da
