@@ -643,9 +643,12 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
     place = (turn.get("scene") or {}).get("location") or near
     city = (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena"
     tail = "entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta"
+    clear = ws.setdefault("theme_clear", {})
     for th in present:
         spec = cw["themes"][th]
         rx = re.compile(spec["pattern"], re.I)
+        if clear.get(th) not in (None, place):  # o NÃO vale enquanto a cena fica no lugar; a volta pede de novo
+            clear.pop(th)
         if rx.search(turn["narrative"]):  # narrar o tema é a única coisa que zera
             counts[th], streak[th] = 0, 0
         elif str(skipped.get(th) or "").strip():
@@ -658,7 +661,6 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
             # o oráculo do turno que disse NÃO neste lugar libera o skip aqui; o próximo lugar tenta de novo (recado nº 20)
             said_no = [o["log_id"] for o in turn.get("oracle") or [] if str(o.get("answer", "")).startswith("NÃO")
                        and o.get("log_id") and o["log_id"] in str(skipped[th])]
-            clear = ws.setdefault("theme_clear", {})
             if said_no:
                 clear[th] = place
             if int(streak.get(th, 0)) >= 2 and not said_no and clear.get(th) != place:

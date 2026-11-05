@@ -414,9 +414,12 @@ class TickTest(SandboxCase):
         c.write_now(f"turns/{tid}.json", dict(t, theme_skip={"slavery": f"{d['log_id']}: ninguém por dívida nesta casa"}))
         apply_turn(self.reopen(), tid)
         self.play(narrative="A vila dorme.", theme_skip=skip)  # o mesmo lugar: o NÃO vale aqui
-        self.assert_refused("THEME_SKIP_LOOP", narrative="A mata.", theme_skip=skip, scene={"location": "loc_mata"})
         later = [self.play(narrative="A vila dorme.") for _ in range(rearm)]
         self.assertEqual([bool(alarm(r)) for r in later], [False] * (rearm - 1) + [True])  # adiou rearm cenas, não mais 20
+        self.assert_refused("THEME_SKIP_LOOP", narrative="A mata.", theme_skip=skip, scene={"location": "loc_mata"})  # outro lugar
+        self.play(narrative="A mata.", scene={"location": "loc_mata"})  # a cena sai da vila e volta
+        self.play(narrative="A vila de novo.", scene={"location": "loc_vila"})
+        self.assert_refused("THEME_SKIP_LOOP", narrative="A vila dorme.", theme_skip=skip)  # na volta, o NÃO não vale mais
         self.play(narrative="No mercado, o serviçal com o selo de obediência no pulso carrega a água.")
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 0)
 
