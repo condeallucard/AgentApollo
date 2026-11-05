@@ -14,7 +14,7 @@
 > - **Run de 2026-10-11 (chat Dev, sessão `d4800d1f`):** cópia em `C:\Users\Daniel\AppData\Local\Temp\claude\C--Users-Daniel-OneDrive-Documentos-MUSHOKU-TENSEI-RPG\d4800d1f-2b0d-456c-8335-c50ee214b4d5\scratchpad\rpg-playtest-rodada3_rei` · campanha `rei_que_delega` ·
 >   agente jogador `ac42ef518e92ae292` (Opus 5.5), continuado por SendMessage.
 
-**Placar:** turnos 12/30 · estações fechadas 0/8 · retcons 0/2 · atritos 18 · OOCs do jogador 2
+**Placar:** turnos 13/30 · estações fechadas 0/8 · retcons 0/2 · atritos 18 · OOCs do jogador 2
 
 ---
 
@@ -886,9 +886,9 @@ Ela solta o fio.
 
 ---
 
-## T13 · pausado aqui (2026-11-02, fim da rodada de 5 turnos pedida pelo autor)
+## T13 · `T000017`
 
-### Jogador (resposta ao T12, **ainda não processada pelo GM**)
+### Jogador
 
 > Escolho a **6**.
 >
@@ -907,6 +907,35 @@ Ela solta o fio.
 > Ele se afasta do batente.
 >
 > — Vem ao conselho hoje à tarde e assina o acordo do lado da minha assinatura. Ninguém precisa te chamar de rainha que assiste: você vai estar lá por causa da escola. Se o cônego não aceitar a mesa, a gente fica sem escola até ele aceitar.
+
+### Mestre → jogador
+
+📍 Paço de Brennvald, corredor do tear · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · ferro, moenda e pasto (amanhã cedo, os primeiros do Livro)
+
+Adelheid escuta com a lançadeira parada na mão. Quando ele fala da mesa, ela não se mexe. Quando chega aos dois pais de mão levantada, os olhos dela vão para a porta do salão, onde o arauto ainda chama os do Vau pelo nome. Quando ele fala do alqueire de Thal, ela baixa a cabeça um instante, e é a primeira vez na manhã que ele a vê sem saber o que fazer com a boca.
+
+Ela é baixa e firme, com os braços fortes de quem ergueu saco de farinha no moinho do pai e passou sete anos no tear; o corpo cheio, sob o vestido de lã do vale, tem a cintura marcada pelo cinto de couro, e ela usa esse vestido e não os da corte. Quando ela levanta a cabeça, as sardas estão mais escuras no rosto vermelho.
+
+Então passa a lançadeira pela peça azul, de um lado ao outro. E outra vez.
+
+— Algarismo e alqueire eu escrevo hoje. — A voz ainda é direta, mas o sotaque do vale ficou mais grosso, como fica quando ela está contente e não quer que se veja. — Com as contas que você me ensinou e o peso que meu pai usava. Criança que sair de lá sabendo isso, nenhum moleiro engana.
+
+Ela bate o pente do tear duas vezes, assentando o fio.
+
+— Mas a mesa não vai para o acordo como pedido. — Agora ela olha para ele. — Se a mesa entrar no papel do cônego, ela vira coisa que Milis deu. E o que Milis dá, Milis tira na próxima carta do arcebispo. Põe no Livro antes do conselho, com a sua letra e a minha embaixo. Caso igual, decisão igual: foi você que disse isso hoje. Aí, quando o cônego abrir a carta, a mesa já é lei do reino, e quem tem que dizer se a escola cabe nela é ele.
+
+A lançadeira passa de novo.
+
+— E eu vou ao conselho. — Ela não tira os olhos do fio. — Sento do seu lado, na mesa. Não no banco de trás.
+
+1. "Arauto! Traz o Livro aqui no corredor. A mesa da escola entra agora, com as duas letras."
+2. "No Livro, sim, mas depois de o cônego ler a carta. Antes disso ele pode dizer que eu fechei a porta antes de ouvir Milis."
+3. "Escreve você, Adelheid. Eu assino embaixo, e o arauto copia para o Livro antes do conselho."
+4. "Então chama o cônego aqui antes. Você queria conhecer o padre: começa por ele, e ele ouve a mesa da sua boca."
+5. "Antes do conselho, a gente conta para o Pax. Ele tem que saber da escola por nós, não pelo salão."
+6. Outra ação (descreva)
+
+*Bastidores: `turn new` · `turn add` · `apply` ✅ (3 comandos). Sem dado: conversa de casal sem oposição. Adelheid decide pelo que sabe do Livro (K0068, caso igual, decisão igual) e da resposta a Milis (K0122, o acordo só vale depois da carta): aceita presidir, escrever algarismo e alqueire e sentar à mesa do conselho, e pede a mesa no Livro antes da carta. A mesa ainda não é instituição: como ela entra é decisão do rei (o menu). O `profile.build` da Adelheid entrou (`BUILD_MISSING`), e a prosa o usa uma vez. O cabeçalho saiu do 📅 do engine e perdeu a eleição das chaves e a revisão do pedágio, que os cabeçalhos antigos punham à mão e o estado nunca agendou como compromisso; o T14 as agenda. Jogador: um `jogador-cego` novo, com o histórico do que ele viu e disse (sessão zero, anteriormente, T07–T12 e as respostas), sem bastidores. Sem atrito novo.*
 
 *Bastidores (2026-11-05): turno meta `T000016` (não conta nos 30) põe na cópia o motor de instituição: trono (legitimidade 3 de 9), as 3 fontes com número (`roll 1d4` = 2 para as pedreiras), as 6 instituições do Livro (a Caixa com o fundo migrado) e os rostos Arnold Blackboar, Edgar de Markien e o rei Lothar de Valdren. O dízimo, a escola e a mesa da escola entram quando o T13 as fundar. Registro em `dev/achados_feitos.md`.*
 

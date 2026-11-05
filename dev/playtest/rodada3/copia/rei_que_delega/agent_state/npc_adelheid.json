@@ -10,23 +10,25 @@
   ],
   "plan": null,
   "intentions": [
-    "conhecer o padre que vai ensinar Pax antes da primeira aula",
-    "ver a sala da escola de Milis"
+    "pôr a mesa da escola no Livro antes do conselho",
+    "escrever o que a escola ensina de algarismos e do alqueire de Thal",
+    "conhecer o padre que vai ensinar Pax antes da primeira aula"
   ],
-  "mood": "firme",
+  "mood": "contente, sem deixar ver",
   "next_initiative": {
     "day": 162005
   },
   "last_decision": {
-    "turn": "T000015",
-    "decision": "aprova o banco da escola; diz que pesaram a Igreja e o rei sozinho; quer saber quem é o padre antes de Pax entrar na sala, ver a sala, e ser olhada antes da próxima decisão sobre o filho",
+    "turn": "T000017",
+    "decision": "aceita presidir a mesa da escola e escrever a parte de algarismos e do alqueire; vai ao conselho sentada à mesa, ao lado do rei; pede que a mesa entre no Livro antes de o cônego abrir a carta, como lei do reino e não pedido a Milis",
     "uses_knowledge": [
-      "K0068"
+      "K0068",
+      "K0122"
     ]
   },
   "reflections": [],
   "trajectory": "ama o marido; não perdoa ausência longa sem aviso",
-  "last_appearance_turn": "T000015",
+  "last_appearance_turn": "T000017",
   "wants_checked": 162000,
   "static_decisions": 0
 }

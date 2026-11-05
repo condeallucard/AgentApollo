@@ -1,0 +1,166 @@
+{
+  "turn": "T000017",
+  "session": "S0001",
+  "base_revision": 16,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 614
+  },
+  "player_input": "Escolho a **6**.\n\nBenedikt não discute. Ele faz que sim com a cabeça, devagar, como quem confere um número e acha o erro na própria coluna.\n\n— Você tem razão. Eu devia ter olhado para você antes. Da próxima vez eu olho.\n\nEle encosta o ombro no batente do outro lado do tear, de frente para ela.\n\n— E o que você disse do padre é verdade para todas as crianças, não só para o Pax. Então eu não quero resolver só o Pax. — Fala mais devagar agora, porque está montando a coisa enquanto fala. — A escola é de Milis, mas as crianças são de Thalmark. Hoje à tarde vai para o acordo uma mesa da escola. Você preside. Junto com você ficam dois pais escolhidos pelos pais dos alunos, de mão levantada, como os guardas vão fazer hoje à noite. Nenhum mestre entra numa sala sem a mesa ter conhecido ele antes. A mesa entra na sala na hora que quiser, sem avisar. E se um mestre ensinar o que não deve, a mesa manda embora e Milis manda outro. A Igreja paga os padres. Quem ensina os filhos do reino, o reino escolhe.\n\nEle aponta com o queixo para a peça azul no tear.\n\n— E tem uma coisa que você sabe melhor do que eu e do que qualquer padre. Toda criança que sair dessa escola tem que saber fazer conta com os algarismos novos e pesar o alqueire de Thal. Assim nenhum moleiro engana mais nenhuma delas na medida. Quem escreve essa parte do que se ensina é você.\n\nEle se afasta do batente.\n\n— Vem ao conselho hoje à tarde e assina o acordo do lado da minha assinatura. Ninguém precisa te chamar de rainha que assiste: você vai estar lá por causa da escola. Se o cônego não aceitar a mesa, a gente fica sem escola até ele aceitar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_benedikt",
+    "targets": [
+      "npc_adelheid"
+    ],
+    "summary": "o rei admite que devia ter olhado para Adelheid antes e propõe a mesa da escola (ela preside, dois pais eleitos de mão levantada, veto e visita sem aviso, ela escreve a parte de algarismos e do alqueire de Thal) para o acordo com Milis à tarde, e a chama ao conselho para assinar"
+  },
+  "relevant": true,
+  "consulted": [
+    "agent_state/npc_adelheid.json (G1, intenções)",
+    "knowledge/npc_adelheid.json (K0068, K0122, K0129)",
+    "world/facts.json (F0012, F0013)",
+    "world/table_rules.json (TR0004)"
+  ],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa de casal, sem oposição; o que ela quer (conhecer o padre, ver a sala, ser olhada antes) cabe na proposta. Adelheid decide pelo que sabe do Livro (K0068: caso igual, decisão igual) e da resposta a Milis (K0122: o acordo só vale depois da carta): aceita presidir e escrever algarismo e alqueire, vai ao conselho sentada à mesa, e pede que a mesa entre no Livro antes da carta, como lei do reino e não concessão de Milis. A mesa ainda não é instituição nem regra de mesa: como ela entra é a decisão do rei (o menu). Correção do Dev no fundo da Caixa (SCH0005 → SCH0006).",
+  "npc_decisions": [
+    {
+      "npc": "npc_adelheid",
+      "decision": "aceita presidir a mesa da escola e escrever a parte de algarismos e do alqueire; vai ao conselho sentada à mesa, ao lado do rei; pede que a mesa entre no Livro antes de o cônego abrir a carta, como lei do reino e não pedido a Milis",
+      "uses_knowledge": [
+        "K0068",
+        "K0122"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "pôr a mesa da escola no Livro antes do conselho",
+          "escrever o que a escola ensina de algarismos e do alqueire de Thal",
+          "conhecer o padre que vai ensinar Pax antes da primeira aula"
+        ],
+        "mood": "contente, sem deixar ver"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_adelheid.json",
+      "path": "profile.build",
+      "value": "baixa e firme, braços fortes de quem ergueu saco de farinha no moinho do pai e passou anos no tear; corpo cheio sob o vestido de lã do vale, a cintura marcada pelo cinto de couro",
+      "reason": "BUILD_MISSING (policies/content.md §2), pela aparência gravada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_reino.json",
+      "path": "instituicoes[id=inst_caixa_guarda].fundo.pensionistas[0].desde",
+      "value": "Primavera de K451 (SCH0006 põe a saída de 900 por estação)",
+      "reason": "correção do Dev: o T000016 citou SCH0005; o agendado é o SCH0006"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No corredor do tear, o rei admite a Adelheid que devia ter olhado para ela antes e propõe a mesa da escola para o acordo com Milis (ela preside, dois pais eleitos, veto e visita sem aviso, ela escreve a parte de algarismos e do alqueire de Thal); Adelheid aceita presidir e escrever, vai ao conselho sentada à mesa, e pede que a mesa entre no Livro antes de o cônego abrir a carta do arcebispo",
+      "witnesses": [],
+      "actors": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "location": "loc_paco_brennvald",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Corredor do tear: o rei admite que devia ter olhado antes e propõe a mesa da escola; Adelheid aceita presidir, escrever algarismo e alqueire e ir ao conselho na mesa, e pede a mesa no Livro antes da carta.",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "O rei prometeu a Adelheid olhar para ela antes da próxima decisão sobre Pax",
+        "importance": 5,
+        "related": [
+          "pc_benedikt",
+          "npc_adelheid",
+          "npc_pax"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "corredor do tear, a sós com Adelheid: ela aceitou a mesa da escola e pede que ela entre no Livro antes de o cônego abrir a carta; o conselho é à tarde",
+    "last_image": "Adelheid passando a lançadeira sem tirar os olhos do fio",
+    "recent": [
+      "Lei do custo da guerra no Livro (TR0007); Kurt pede também a conta de esperar Markien; Pax pergunta ao pai por que a guerra tem conta.",
+      "O parafuso a mais (o tesouro garante a caixa); as duas contas de Hilda no conselho da tarde; o cônego oferece templo, escola, orfanato e hospital em troca de dízimo, príncipe na fé e unção.",
+      "Resposta do rei a Milis no Livro: unção depois da primeira febre curada, príncipe na escola com o povo, dízimo gasto em Thalmark com conta pública; Theodric aceita duas e deixa o dízimo para a carta; Adelheid contrariada.",
+      "Audiência encerrada (ferro, moenda e pasto amanhã cedo); a sós com Adelheid: o banco sim, a Igreja e o rei sozinho não; ela quer conhecer o padre e ver a sala.",
+      "Corredor do tear: o rei admite que devia ter olhado antes e propõe a mesa da escola; Adelheid aceita presidir, escrever algarismo e alqueire e ir ao conselho na mesa, e pede a mesa no Livro antes da carta."
+    ]
+  },
+  "menu": {
+    "options": [
+      "\"Arauto! Traz o Livro aqui no corredor. A mesa da escola entra agora, com as duas letras.\"",
+      "\"No Livro, sim, mas depois de o cônego ler a carta. Antes disso ele pode dizer que eu fechei a porta antes de ouvir Milis.\"",
+      "\"Escreve você, Adelheid. Eu assino embaixo, e o arauto copia para o Livro antes do conselho.\"",
+      "\"Então chama o cônego aqui antes. Você queria conhecer o padre: começa por ele, e ele ouve a mesa da sua boca.\"",
+      "\"Antes do conselho, a gente conta para o Pax. Ele tem que saber da escola por nós, não pelo salão.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_benedikt",
+    "npc_adelheid",
+    "npc_theodric",
+    "npc_pax",
+    "npc_hilda",
+    "fac_igreja_milis",
+    "loc_vale_thal",
+    "loc_vau_kessel",
+    "loc_paco_brennvald"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Paço de Brennvald, corredor do tear · 🕰️ Dia 1 da Primavera de K450, manhã · 📅 conselho (hoje à tarde: as duas contas de Hilda e a carta de Milis) · ferro, moenda e pasto (amanhã cedo, os primeiros do Livro)\n\nAdelheid escuta com a lançadeira parada na mão. Quando ele fala da mesa, ela não se mexe. Quando chega aos dois pais de mão levantada, os olhos dela vão para a porta do salão, onde o arauto ainda chama os do Vau pelo nome. Quando ele fala do alqueire de Thal, ela baixa a cabeça um instante, e é a primeira vez na manhã que ele a vê sem saber o que fazer com a boca.\n\nEla é baixa e firme, com os braços fortes de quem ergueu saco de farinha no moinho do pai e passou sete anos no tear; o corpo cheio, sob o vestido de lã do vale, tem a cintura marcada pelo cinto de couro, e ela usa esse vestido e não os da corte. Quando ela levanta a cabeça, as sardas estão mais escuras no rosto vermelho.\n\nEntão passa a lançadeira pela peça azul, de um lado ao outro. E outra vez.\n\n— Algarismo e alqueire eu escrevo hoje. — A voz ainda é direta, mas o sotaque do vale ficou mais grosso, como fica quando ela está contente e não quer que se veja. — Com as contas que você me ensinou e o peso que meu pai usava. Criança que sair de lá sabendo isso, nenhum moleiro engana.\n\nEla bate o pente do tear duas vezes, assentando o fio.\n\n— Mas a mesa não vai para o acordo como pedido. — Agora ela olha para ele. — Se a mesa entrar no papel do cônego, ela vira coisa que Milis deu. E o que Milis dá, Milis tira na próxima carta do arcebispo. Põe no Livro antes do conselho, com a sua letra e a minha embaixo. Caso igual, decisão igual: foi você que disse isso hoje. Aí, quando o cônego abrir a carta, a mesa já é lei do reino, e quem tem que dizer se a escola cabe nela é ele.\n\nA lançadeira passa de novo.\n\n— E eu vou ao conselho. — Ela não tira os olhos do fio. — Sento do seu lado, na mesa. Não no banco de trás.\n\n1. \"Arauto! Traz o Livro aqui no corredor. A mesa da escola entra agora, com as duas letras.\"\n2. \"No Livro, sim, mas depois de o cônego ler a carta. Antes disso ele pode dizer que eu fechei a porta antes de ouvir Milis.\"\n3. \"Escreve você, Adelheid. Eu assino embaixo, e o arauto copia para o Livro antes do conselho.\"\n4. \"Então chama o cônego aqui antes. Você queria conhecer o padre: começa por ele, e ele ouve a mesa da sua boca.\"\n5. \"Antes do conselho, a gente conta para o Pax. Ele tem que saber da escola por nós, não pelo salão.\"\n6. Outra ação (descreva)",
+  "revision_after": 17,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 624,
+    "label": "K450 Primavera 1, 10:24"
+  },
+  "assigned": {
+    "events": [
+      "E000022"
+    ],
+    "knowledge": [
+      "K0132",
+      "K0133"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0008"
+    ]
+  },
+  "applied_at": "2026-11-05T14:18:43+00:00",
+  "seal": "24005f4343fbf78196bbab6e00337eaee3a8ef7f0ab098f87bb119993f43fc6e"
+}

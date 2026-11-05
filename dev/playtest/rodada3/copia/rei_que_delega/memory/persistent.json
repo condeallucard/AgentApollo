@@ -121,6 +121,23 @@
       ],
       "created_turn": "T000014",
       "resolved_turn": null
+    },
+    {
+      "id": "M0008",
+      "kind": "promise",
+      "text": "O rei prometeu a Adelheid olhar para ela antes da próxima decisão sobre Pax",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "pc_benedikt",
+        "npc_adelheid",
+        "npc_pax"
+      ],
+      "events": [
+        "E000022"
+      ],
+      "created_turn": "T000017",
+      "resolved_turn": null
     }
   ]
 }

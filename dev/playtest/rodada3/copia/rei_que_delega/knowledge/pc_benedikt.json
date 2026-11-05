@@ -439,6 +439,26 @@
         "day": 162000,
         "turn": "T000015"
       }
+    },
+    {
+      "belief": "No corredor do tear, o rei admite a Adelheid que devia ter olhado para ela antes e propõe a mesa da escola para o acordo com Milis (ela preside, dois pais eleitos, veto e visita sem aviso, ela escreve a parte de algarismos e do alqueire de Thal); Adelheid aceita presidir e escrever, vai ao conselho sentada à mesa, e pede que a mesa entre no Livro antes de o cônego abrir a carta do arcebispo",
+      "about": [
+        "pc_benedikt",
+        "npc_adelheid"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0132",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000017"
+      }
     }
   ]
 }
