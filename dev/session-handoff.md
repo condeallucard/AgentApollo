@@ -8,6 +8,7 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-05 (leva 87, `13227b8a`):** os 2 [DEV] do T138–T140 da dante feitos (PATRON_CLOSING só no fecho de verdade; local do lote na raça e no 🧭, retrato depois do dado). OOC no topo de `dev/ooc-pendente.md`: perguntar se colou. Abertos: o `LOC_GENERIC_NAME` ([DEV][Design], espera o Designer decidir se entra na condução) e a casa curada ([Design]).
 0. **2026-11-05 (levas 80–86):** os 7 [DEV] da dante e do j3 e o recado nº 22 do Designer feitos (ver o topo de `dev/achados_feitos.md`); o nº 22 também aplicado na dante (T000135–T000137, commit `5e60ab4c`). O OOC único das levas está em `dev/ooc-pendente.md`: perguntar ao autor se colou no SESSÃO e apagar o arquivo quando ele confirmar. Esperando: a conferência do Designer do nº 22; raridade por rank (só com pesquisa); o j3 quando o autor liberar.
 
 1. ~~OOC geral pendente~~: mandado e aplicado pelo SESSÃO em 2026-10-11 (o `validate` da `klein_caelwyn`

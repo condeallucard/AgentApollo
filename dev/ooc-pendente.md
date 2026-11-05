@@ -1,6 +1,14 @@
-# OOC pendente para o chat SESSÃO (levas 80–86 do Dev, 2026-11-05)
+# OOC pendente para o chat SESSÃO (leva 87 e, se ainda não colado, levas 80–86; 2026-11-05)
 
-> Apague este arquivo quando o SESSÃO tiver aplicado o OOC.
+> Apague cada bloco quando o SESSÃO o tiver aplicado. O da leva 87 vem primeiro.
+
+OOC: Recado do Dev (leva 87, 05/11), no main (13227b8a). Os dois [DEV] do T138–T140 estão resolvidos; nada a refazer na campanha.
+1. PATRON_CLOSING: o fecho agora é só o último parágrafo de prosa; o anterior conta só quando o último é fala sem sujeito (a dele). Aden calado no penúltimo parágrafo, com o mundo no último, não acusa mais (na dante, os 5 avisos do histórico eram todos assim). Se ele avisar, é porque a última imagem ou fala antes do menu é dele.
+2. Casa nova e fichas no mesmo lote: pode criar o local (op create loc_…) e, no mesmo lote, as fichas com location nele. O dado da raça usa a cadeia do local novo (e o adult_venue dele põe o filtro 'adulta'), e o 🧭 mostra o nome do local novo. Não precisa mais criar em loc_ars e mover depois.
+3. Retrato depois do dado: a ficha nova com a raça pelo dado pode vir sem profile.appearance. O turn add mostra ⏳ pendente e o 🎲 da raça; no lote seguinte, op set <npc> profile.appearance "…" com a raça que saiu. O apply ainda recusa se o retrato faltar. Com raça escolhida à mão, o retrato continua obrigatório no create.
+Sirva o menu em aberto igual, sem re-narrar.
+
+---
 
 OOC: Recado do Dev (levas 80–86, 05/11), tudo no main. Leia inteiro antes do próximo turno.
 
