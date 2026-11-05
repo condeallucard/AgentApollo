@@ -3,7 +3,7 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–20) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 21 — o NÃO do corpo não é o contrário do gosto (rascunho, 2026-11-05)
+## Nº 21 — o NÃO do corpo não é o contrário do gosto (liberado pelo autor e enviado ao DEV, 2026-11-05)
 
 **Origem:** o autor, olhando a dante: "nenhuma mulher ficou com peitos grandes, apenas se acertar o oráculo da
 preferência"; "o oráculo só deveria ser se é da preferência de Dante no caso de ser exageradamente grandes", senão
@@ -57,7 +57,15 @@ mesa" repetindo regra). Elas vêm para o projeto, no ponto de uso:
 
 - Um segundo dado para o tamanho no NÃO: mais um dado por NPC, para algo que o texto resolve.
 - Rolar só no "exageradamente grandes" e tirar o dado do resto: é o que o texto novo faz, sem mudar o código.
-- Retcon das NPCs já narradas: os corpos estão na prosa aplicada. Vale daqui em diante (recomendação do Designer; o autor decide).
+- Retcon de todas as NPCs já narradas: os corpos estão na prosa aplicada, e as de passagem ficam como estão.
+
+### §D — a Hilda (decisão do autor: "Hilda eu acharia bom ter um fix, porque pode aparecer mais")
+
+A Hilda é rosto de facção da sucessão e vai voltar; o corpo dela saiu da leitura errada do NÃO (`npc_hilda`, NÃO no dado do
+T000120, "seios de volume médio"). O OOC da leva leva o retcon aprovado pelo autor, só dela: o NÃO do dado fica (não é o
+extremo do gosto); o `profile.build` se refaz pela faixa nova, com seios grandes, sem chegar ao extremo; o resto do corpo
+(1,72 m, ombros retos, cintura marcada) fica. Pelo `meta.retcon`, com o motivo; o T000120 aplicado não se edita. Na
+próxima cena com ela, a prosa mostra o corpo da ficha.
 
 ### Teste e simulação
 
