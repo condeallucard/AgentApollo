@@ -79,8 +79,8 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-0. **Recado nº 20** (`design/recado-dev.md`, rascunho, 05/11): `THEME_SKIP_LOOP`, o terceiro skip
-   seguido recusado, com o oráculo do cânone como saída. Espera o OK do autor. O [Design] T000113–116
+0. **Recado nº 20** (`design/recado-dev.md`, 05/11, liberado pelo autor e enviado ao DEV, na fila do chat DEV): `THEME_SKIP_LOOP`, o terceiro skip
+   seguido recusado, com o oráculo do cânone como saída. Ao retomar: conferir o "pronto" do DEV (diff, teste, simulação). O [Design] T000113–116
    da dante fica aberto no `dev/achados.md` até o nº 20 e a decisão do rumo (abaixo).
    **Veredito do Designer sobre o [Design] do Codex (05/11):**
    - economia: a autocrítica do Codex erra. O trio ser A não sobe o preço (AGENTS §13.5; o

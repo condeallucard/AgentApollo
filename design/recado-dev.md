@@ -3,7 +3,7 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–19) estão no git e no `dev/achados_feitos.md`.
 
-## Nº 20 — o skip que nunca acaba (rascunho, 2026-11-05)
+## Nº 20 — o skip que nunca acaba (liberado pelo autor e enviado ao DEV, 2026-11-05)
 
 **Origem:** [Design] da dante_silbern T000113–T000116 ("mundo sanitizado"), escrito pelo Codex.
 

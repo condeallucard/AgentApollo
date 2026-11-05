@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 20 (design/recado-dev.md, rascunho): THEME_SKIP_LOOP, o 3º skip seguido recusado; espera o OK do autor. Veredito dos achados do Codex de 05/11 em design/MEMORIA.md 'Próximo passo' item 0; candidato a nº 21: a porta declarada (rumo do Lichtreich). Ler design/MEMORIA.md.
-- **Escrito em:** 2026-11-05 13:01 UTC
+- **Próximo passo:** Recado nº 20 (design/recado-dev.md) liberado e enviado ao DEV em 05/11 (na fila do chat DEV): conferir o 'pronto' (diff, teste, simulação) quando chegar. Candidato a nº 21: a porta declarada (rumo do Lichtreich), com o OK do autor. Ler design/MEMORIA.md 'Próximo passo'.
+- **Escrito em:** 2026-11-05 13:04 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
