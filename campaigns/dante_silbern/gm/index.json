@@ -1,0 +1,14 @@
+{
+  "situations": [
+    {
+      "when": "Quincy, virar Quincy, ingresso, recrutar, candidato, Fragmento, sangue, Letra, Schrift, Sternritter, Vollständig, Auswählen, linhagem, Echt, Gemischt, Rei Quincy, distribuição da alma, Schutzstaffel, Lichtreich, Wandenreich, súdito, segredo",
+      "see": [
+        "gm/research/quincy_canone.md §1",
+        "gm/yhwach_partilha.md",
+        "gm/conferencia_bleach.md",
+        "gm/criacao/sessao0.md"
+      ],
+      "note": "cânone de Bleach com capítulo; vencem as decisões desta mesa (sessao0.md e TR0002/TR0003 em world/table_rules.json)"
+    }
+  ]
+}

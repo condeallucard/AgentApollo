@@ -1,5 +1,9 @@
 # Conferência solicitada pelo jogador — 2026-11-02
 
+## Consulta e pesquisa — orientação do autor, leva 74
+
+Antes de resolver e narrar, ler o material apontado pela linha 📎 do `turn new` quando a fala tocar um assunto de `gm/index.json`. Toda pesquisa nova da obra de origem fica em `gm/research/`, com entrada correspondente no índice. Fato de poder de Bleach ausente da pesquisa não entra no estado: pesquisar com capítulo ou perguntar ao autor. A pesquisa canônica importada da Silverhawk não importa decisões daquela mesa; prevalecem `gm/criacao/sessao0.md` e TR0002/TR0003 de `world/table_rules.json`.
+
 ## Transposição aplicada — T000036
 
 Leva 56, commit 71456aa; decisão do autor, 2026-11-02 (recado nº 8). Aplicação em um único `meta.config`, sem narrativa e com menu null; validate passou. O Milagre, Hoffnung (traço de Gerard, sem mudar o item), Os Nervos e O Progresso foram completados com os efeitos e campos `canon` aprovados. A configuração da mesa determina que apenas o Auswählen do Rei mata Gerard; os demais podem contê-lo. Preservados ranks Rei, forma humanoide, catalisador comum, sombras autorizadas e regra de sangue. Não usar a morte de Pernida pela regeneração de Nemu sem conferir a página: fontes em conflito. A transposição substitui as lacunas e ressalvas de autorização do levantamento preliminar abaixo; não acrescentar limites novos por prudência.

@@ -2044,6 +2044,28 @@
         "day": 162015,
         "turn": "T000112"
       }
+    },
+    {
+      "belief": "Dante declara a Frida que terá um lugar e depois o Lichtreich,Império da Luz,com prioridade em melhorar a vida do povo. Oferece pertencimento pleno aos Quincy caso ingresse,contribuição para seus iguais,Rei e Império,poder,treinamento,cuidados e deveres. Frida entende a proposta como povo e lugar de retorno,quer ajudar a construir e oferece começar pelo trabalho que conhece: escolta,vigilância da estrada e proteção próxima. Pede para começar a servir e conhecer os demais se Dante aceitar sua presença,sem exigir dom antes disso,e pergunta seu primeiro dever. Gerard reconhece seu esforço no treino; Pernida pergunta se quer continuar e ela confirma. Nenhum aceite ou ordem de Dante adicional é presumido; não há juramento supremo,ingresso Quincy,concessão de poder,segredo,território ou soberania.",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000213",
+      "confidence": "high",
+      "id": "K0701",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000113"
+      }
     }
   ]
 }

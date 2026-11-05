@@ -1,22 +1,38 @@
 {
   "npc": "npc_frida",
-  "goals": [],
-  "intentions": [
-    "Ouvir de Dante o que pretende construir e como poderia contribuir antes de assumir lealdade"
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Contribuir para a construção do Lichtreich com trabalho de escolta e proteção,se Dante aceitar sua oferta",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Continuar a formação de lâminas e aprender a servir entre os companheiros de Dante",
+      "priority": 3,
+      "status": "active"
+    }
   ],
-  "mood": "atenta,levando a proposta mais a sério após ouvir os dois",
-  "trajectory": "Passa da pergunta sobre a devoção dos dois para o propósito concreto ao qual pode escolher servir",
+  "intentions": [
+    "Receber de Dante uma resposta à oferta de começar a servir e a indicação do primeiro dever"
+  ],
+  "mood": "animada e decidida a começar a contribuir",
+  "trajectory": "Oferece serviço concreto de escolta e proteção para participar da construção do Lichtreich e desenvolver vínculo pela convivência",
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000112",
-    "decision": "Faz as perguntas aos dois conforme Dante propôs,ouve cada resposta e distingue convicção antiga de promessa de hoje. O testemunho aumenta a seriedade com que considera a proposta,sem criar lealdade suprema automática. Pede ouvir do próprioDante o propósito e sua possível contribuição,aceitando que os segredos não serão contados agora.",
+    "turn": "T000113",
+    "decision": "O propósito e a oferta de pertencimento,poder,ensino,cuidados e deveres respondem à pergunta anterior. Escolhe avançar de ouvinte a voluntária: oferece sua capacidade de escolta e proteção para começar a servir e conhecer o grupo,pendente da aceitação e da definição do primeiro dever por Dante. Não finge a devoção extrema dos companheiros nem exige transformação imediata. A presença e a grandeza de Dante dão peso real à proposta,sem suprimir sua vontade.",
     "uses_knowledge": [
+      "K0516",
+      "K0645",
+      "K0679",
       "K0688",
-      "K0684"
+      "K0695"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000112",
+  "last_appearance_turn": "T000113",
   "next_initiative": {
     "day": 162017
   }

@@ -8,26 +8,26 @@
     "npc_aden",
     "npc_frida"
   ],
-  "situation": "Dia16,7h,guilda. A pedido deDante,Frida ouviu os dois sobre por que o reconhecem comoRei. Gerard declara convicção anterior à guilda e orgulho de servir; Pernida afirma reconhecimento,vontade de ficar e apreço por ser ouvido e aprender. Segredos preservados. Frida considera seriamente e pede ao próprioDante o propósito concreto e como poderia ajudar; ainda sem juramento,linhagem ou Schrift. Perfil dos dois registra as bases do vínculo sem memórias importadas. TR0003 atualizada pela confirmação doautor. Recursos13328,PV300,mana4000. Walter hoje após meio-dia.",
+  "situation": "Manhã16,guilda. Dante apresenta o Lichtreich como futuro império voltado a melhorar a vida do povo e oferece pertencimento Quincy,poder,treinamento,cuidados e deveres. Frida quer ajudar a construir e oferece começar a servir por escolta,vigilância e proteção,conhecendo os companheiros pela convivência. Pergunta seu primeiro dever,pendente de Dante aceitar e definir. Ainda sem lealdade extrema,juramento,linhagem,Schrift,segredos ou concessão. Walter hoje após meio-dia. Recursos inalterados.",
   "recent": [
-    "Na manhã16, após a entrega da confirmação pelo agendado SCH0003, Walter lê a carta dos três Quincy e a guarda com a correspondência do encontro. Mantém a recepção para esta tarde. A carta e a conversa já marcada levam a consequência até os Quincy; Dante não recebe notícia instantânea dessa leitura. Nenhum serviço, juramento, título ou alteração de tributo.",
     "Dante pergunta mentalmente a Aden como funciona o Tesouro Partilhado e o que recebe um autorizado. Aden explica os contornos já aplicados: contato inicial e consentimento de adulto, até3acessos, compartimentos delimitados por Dante, objetos inanimados a qualquer distância sem mana, revogação. Não transporta gente ou ataques e não concede Fragmento, linhagem ou Letra. Nenhuma pessoa é autorizada.",
     "À mesa da guilda, Dante diz a Gerard e Pernida: Lichtreich, o Império da Luz. Formado por Quincys, vocês já conhecem. Podem trazer pessoas com potencial, principalmente potencial para ajudar e melhorar. Autoriza ampliar a procura além de quem já tem arteAvançada. Ambos aceitam procurar potencial, contribuição e vontade; nenhuma soberania, terra, título, juramento ou concessão de poder é criada pela declaração.",
     "Dante usa Olhar do Rei silenciosamente emFrida. Lê lâminasIntermediárias,agilidade acima da força,formação de estrada e necessidade de integrar a técnica com ensino continuado; orgulho ligado a mérito,disposição real para aprender e ausência de lealdade suprema atual aDante. Os oráculos excluem interposição protetora e encurtamento espacial; NÃO,mas aponta para brechas no movimento. Letra latenteO,A Abertura,ligada a reconhecer e criar passagem entre guardas e movimentos,sem despertar ou mecanismo ativo. SóDante recebe a leitura; nenhum resultado é dito emvoz alta.",
-    "Dante diz a Frida que há segredos que não podem contar e pede que pergunte a Gerard e Pernida o que veem nele para chamá-lo de Rei. Ela pergunta a ambos. Gerard explica que já o reconhecia antes da guilda e põe sua espada a serviço dele por convicção; mantém o orgulho dos próprios feitos e cita que Dante reconhece suas vitórias sem tomá-las. Pernida diz que já sabia quem ele era quando chegou,escolhe ficar e valoriza ser ouvido e poder aprender; quer ver crescer o propósito de ajudar e melhorar. Nenhum dos dois conta origem,Rei das Almas,Fragmento,sangue,Schrift ou mecanismo oculto. Frida escuta e pede ouvir de Dante o que pretende construir e o que ela ajudaria a pôr de pé. Não jura,não é transformada nem recebe segredos."
+    "Dante diz a Frida que há segredos que não podem contar e pede que pergunte a Gerard e Pernida o que veem nele para chamá-lo de Rei. Ela pergunta a ambos. Gerard explica que já o reconhecia antes da guilda e põe sua espada a serviço dele por convicção; mantém o orgulho dos próprios feitos e cita que Dante reconhece suas vitórias sem tomá-las. Pernida diz que já sabia quem ele era quando chegou,escolhe ficar e valoriza ser ouvido e poder aprender; quer ver crescer o propósito de ajudar e melhorar. Nenhum dos dois conta origem,Rei das Almas,Fragmento,sangue,Schrift ou mecanismo oculto. Frida escuta e pede ouvir de Dante o que pretende construir e o que ela ajudaria a pôr de pé. Não jura,não é transformada nem recebe segredos.",
+    "Dante apresenta a Frida o propósito do Lichtreich,pertencimento Quincy e a reciprocidade entre poder,formação,cuidados e deveres."
   ],
-  "last_image": "Gerard deixa livre o espaço diante da mesa. Pernida se aquieta. Frida espera por Dante, com a atenção agora voltada ao futuro que ele quer dar aos seus.",
+  "last_image": "Ela afasta a mão da mesa e fica ereta diante dele. Gerard observa Dante, com um princípio de sorriso sob o bigode; Pernida espera a resposta sem tirar a atenção de Frida.",
   "pending_menu": {
     "options": [
-      "Apresentar o Lichtreich e a intenção de proteger e melhorar a vida de seu povo.",
-      "Explicar que os Quincy serão o núcleo do império e perguntar como Frida gostaria de contribuir, preservando os segredos.",
-      "Dizer quais deveres e cuidados Dante assume por quem lhe dá lealdade.",
-      "Perguntar que futuro Frida deseja para si e para as pessoas que quer ajudar.",
-      "Propor que ela os acompanhe em um trabalho para conhecer suas escolhas antes de assumir lealdade definitiva."
+      "Explicar os deveres de lealdade ao Rei, proteção dos Quincy e serviço ao futuro povo do Lichtreich.",
+      "Aceitar Frida como colaboradora e propor um trabalho juntos antes de qualquer ingresso Quincy.",
+      "Pedir a Gerard que continue a formação de Frida e ouvir se os dois aceitam esse primeiro trabalho.",
+      "Perguntar a Frida o que significa, para ela, servir a um rei.",
+      "Encerrar a conversa por enquanto e consultar os trabalhos disponíveis na guilda."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000112"
+    "served_turn": "T000113"
   },
   "pending_question": null,
-  "updated_turn": "T000112"
+  "updated_turn": "T000113"
 }

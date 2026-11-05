@@ -25,18 +25,17 @@
     "Acompanhar Dante à conversa com Walter hoje após meio-dia",
     "Procurar adultos voluntários com potencial de ajudar e melhorar,incluindo outros ofícios"
   ],
-  "mood": "tranquilo na própria escolha de ficar",
+  "mood": "interessado no que Frida escolhe aprender e fazer",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000112",
-    "decision": "Explica o reconhecimento com frases curtas,ligado à própria origem e vontade de ficar. Diante de Frida fala apenas de saber quem Dante é,ser ouvido,aprender e querer ver o propósito crescer; preserva qualquer origem sobrenatural e não fabrica experiência de sangue deSilverhawk.",
+    "turn": "T000113",
+    "decision": "Pergunta se Frida quer continuar o treino ao ouvir a oferta de formação do rei e a troca com Gerard. Ouve a vontade dela de trabalhar também,sem decidir ingresso,ordem ou concessão em lugar de Dante.",
     "uses_knowledge": [
-      "K0004",
-      "K0013",
+      "K0644",
       "K0674",
-      "K0690"
+      "K0697"
     ]
   },
   "reflections": [
@@ -58,6 +57,6 @@
   "trajectory": "Exprime a Frida a vontade pessoal de seguir Dante sem revelar o fundamento sobrenatural do vínculo",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000112",
+  "last_appearance_turn": "T000113",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

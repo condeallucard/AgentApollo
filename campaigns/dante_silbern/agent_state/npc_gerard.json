@@ -25,18 +25,17 @@
     "Acompanhar Dante à conversa com Walter hoje após meio-dia",
     "Procurar e apresentar adultos voluntários com potencial de contribuição,sem mínimoAvançado"
   ],
-  "mood": "orgulhoso da posição de súdito,seguro do rei a quem serve",
+  "mood": "satisfeito com a disposição de trabalho da candidata",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000112",
-    "decision": "Responde diretamente ao pedido do rei pela própria convicção,com orgulho e fidelidade. Reconhecimento anterior a status local vem de sua origem já conhecida; o que Frida ouve se limita à certeza pessoal e à experiência de servir Dante. Não se reduz a empregado pago,não explica segredos e não pressiona Frida a copiar sua história excepcional.",
+    "turn": "T000113",
+    "decision": "Afirma que uma futura Quincy terá pertencimento pleno conforme o rei declarou. Reconhece o empenho de Frida nas repetições do treino,com orgulho de quem a instruiu,sem prometer aula nova ou admissão em nome de Dante.",
     "uses_knowledge": [
-      "K0003",
-      "K0012",
-      "K0307",
-      "K0689"
+      "K0646",
+      "K0673",
+      "K0696"
     ]
   },
   "reflections": [
@@ -58,5 +57,5 @@
   "trajectory": "Dá testemunho pessoal da própria lealdade à candidata,com discrição sobre o que só os iniciados conhecem",
   "wants_checked": 162015,
   "static_decisions": 0,
-  "last_appearance_turn": "T000112"
+  "last_appearance_turn": "T000113"
 }
