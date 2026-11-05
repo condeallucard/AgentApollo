@@ -808,6 +808,14 @@ turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra emba
   `gm/save_and_resume.md`). Os ponteiros dele para regra (arquivo e seção, arquivo e chave) são conferidos pelo
   `validate` (`POINTER_BROKEN`), como os de `campaigns/<c>/gm/*.md`.
 
+### `campaigns/<c>/gm/index.json` (o índice do material da mesa)
+
+Material da mesa que não é estado (pesquisa da obra de origem, conferência de cânone, decisões da sessão zero) fica
+em `campaigns/<c>/gm/`. Para o Mestre ler na hora do assunto, cada peça ganha uma entrada no índice, na forma do
+`rules/index.json`: `{"situations": [{"when": "<palavras do assunto>", "see": ["gm/<arquivo>.md §N"], "note": "…"}]}`.
+O `turn new` mostra 📎 com o ponteiro quando a fala do jogador tem 2+ palavras do `when` (até 2 entradas); o
+`validate` confere os ponteiros (`POINTER_BROKEN`). O `see` é relativo à pasta da campanha.
+
 ## `dice/`
 
 `pool.txt`: `0001 d4=3 d6=5 d8=2 d10=7 d12=11 d20=14 d100=63` — cada linha

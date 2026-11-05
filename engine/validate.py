@@ -91,9 +91,13 @@ def _validate_pointers(c: Campaign, rep: Report) -> None:
     narration_review, que não existe, e nenhum teste lia arquivo de mesa)."""
     from .lookup import broken_pointers
 
-    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").glob("*.md"))]:
+    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").glob("*.md")), c.path("gm") / "index.json"]:
         if p.is_file():
-            for line, ptr, why in broken_pointers(p):
+            try:
+                bad = broken_pointers(p)
+            except ValueError:
+                bad = [("—", p.name, "JSON inválido")]
+            for line, ptr, why in bad:
                 rep.warn("POINTER_BROKEN", f"{ptr} → {why} (engine rules <assunto> acha onde está)",
                          f"{p.relative_to(c.root).as_posix()}:{line}")
 

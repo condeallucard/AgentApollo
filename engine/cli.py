@@ -111,6 +111,11 @@ def cmd_turn_new(args) -> int:
         text += f"\n🎭 {soul}"
     if c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo
         text += "\n🎬 Estilo e correções desta mesa: memory/narration_dna.md (o recap o mostra inteiro; releia se a conversa foi resumida)"
+    material = lookup.table_hits(c, args.input or "")
+    for e in material:  # o material da mesa chega na hora do assunto, não por "leia X" (achado dante_silbern T000110)
+        text += (f"\n📎 Material desta mesa sobre o assunto (o índice da mesa, campaigns/<c>/gm/index.json): "
+                 + ", ".join(f"campaigns/{c.root.name}/{s}" for s in e.get("see", []))
+                 + (f" · {e['note']}" if e.get("note") else "") + " — leia antes de resolver e narrar")
     every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)
     streak = turns.rollless_streak(c) if every else 0
     if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)
@@ -157,7 +162,7 @@ def cmd_turn_new(args) -> int:
     if due:  # a dívida chega ao turno, não só ao recap: em 93 turnos os feitos foram pagos só com eco (achado klein_caelwyn T000093)
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
-    return _out(args, True, {"turn": tid, "file": str(path), "header": header, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
+    return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
                              "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "roll_streak": streak,
                              "initiative_load": loads[0] if loads else 0, "stay": stayed}, text)
 

@@ -342,6 +342,19 @@ def index_entries(uid: str | None = None) -> list[dict]:
     return out
 
 
+def table_hits(c, text: str, n: int = 2) -> list[dict]:
+    """O material desta mesa que o assunto toca (`campaigns/<c>/gm/index.json#situations`, a forma do rules/index.json):
+    2+ palavras do `when` no texto. Na dante, o material de gm/ foi aberto 3 vezes em 31 sessões, com o caderno listando."""
+    p = c.path("gm") / "index.json"
+    try:
+        entries = json.loads(p.read_text(encoding="utf-8")).get("situations", []) if p.is_file() else []
+    except ValueError:
+        return []  # o validate acusa o JSON quebrado; o turn new não para por ele
+    q = set(_terms(text))
+    hits = [(len(q & set(_terms(e.get("when", "")))), e) for e in entries]
+    return [e for k, e in sorted(hits, key=lambda x: -x[0]) if k >= 2][:n]
+
+
 def search(query: str, uid: str | None = None, n: int = 5) -> dict:
     """Índice primeiro (exato, escrito a partir dos casos medidos), depois BM25 nos blocos e seções (7 de 15 sozinho)."""
     q = set(_terms(query))

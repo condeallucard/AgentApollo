@@ -179,8 +179,9 @@ as lores), transposto para `canon/` e `rules/`, que são o que o jogo lê
 - Memória: `scene.json` (imediata, com o menu em aberto), episódica por
   sessão, ledger imutável, persistente (importância 1–10), crônica,
   resumos de sessão. Lembre **buscando nos arquivos** (id, local, tag).
-  Material da mesa que não é estado (caderno do Mestre) vai em
-  `campaigns/<id>/gm/`.
+  Material da mesa que não é estado (caderno, pesquisa da obra de origem)
+  vai em `campaigns/<id>/gm/`, com uma entrada no índice da mesa
+  (`docs/state_format.md`) para o `turn new` o apontar (📎) quando o assunto vier.
 - O tempo só avança jogando. Tick do mundo (`time advance` ou skill
   `rpg-world-tick`) ao passar de 1 dia e a cada
   `config.npc_initiative_every_turns` turnos de cena: relógios de facção,

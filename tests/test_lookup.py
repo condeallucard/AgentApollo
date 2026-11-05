@@ -188,6 +188,33 @@ class TablePointerTest(SandboxCase):
         self.assertIn("gm/narration_review.md §8", bad[0]["message"])
         self.assertTrue(bad[0]["where"].startswith("memory/narration_dna.md:"))
 
+    def test_table_material_is_pointed_when_the_subject_comes_up(self):
+        """Achado dante_silbern T000110: o Mestre inventou a Schrift O e misturou virar Quincy com ganhar Letra; a
+        pesquisa com capítulo existia, e o material de gm/ foi aberto 3 vezes em 31 sessões (o caderno o listava).
+        O gm/index.json da mesa (a forma do rules/index.json) faz o turn new apontar o material na hora."""
+        camp = self.root / "campaigns/demo_roa"
+        (camp / "gm").mkdir(exist_ok=True)
+        (camp / "gm/pesquisa_moinho.md").write_text("# Moinho\n\n## 1. O moleiro, com fonte\n\nTexto.\n", encoding="utf-8")
+        (camp / "gm/index.json").write_text(json.dumps({"situations": [
+            {"when": "moleiro, celeiro, moinho velho, matilha", "see": ["gm/pesquisa_moinho.md §1"],
+             "note": "o §1 tem a fonte"}]}), encoding="utf-8")
+        out = cli("turn", "new", "demo_roa", "--input", "Perguntar a Hanna sobre o moleiro e o celeiro", root=self.root).stdout
+        self.assertIn("📎", out)
+        self.assertIn("campaigns/demo_roa/gm/pesquisa_moinho.md §1", out)
+        self.assertIn("o §1 tem a fonte", out)
+        from engine.campaign import Campaign
+
+        with mock.patch.dict(os.environ, {"RPG_ROOT": str(self.root)}):
+            c = Campaign.open("demo_roa")
+            self.assertEqual(lookup.table_hits(c, "Olho a praça e peço uma cerveja."), [])  # uma palavra solta não basta
+            self.assertEqual(lookup.table_hits(c, "Vou ao moinho."), [])
+            self.assertEqual(len(lookup.table_hits(c, "O moleiro guardava algo no celeiro?")), 1)
+        self.assertEqual(self.warnings(), [])
+        (camp / "gm/index.json").write_text(json.dumps({"situations": [
+            {"when": "moleiro celeiro", "see": ["gm/pesquisa_moinho.md §9"]}]}), encoding="utf-8")
+        bad = self.warnings()
+        self.assertEqual([b["where"].split(":")[0] for b in bad], ["gm/index.json"], bad)
+
 
 if __name__ == "__main__":
     unittest.main()
