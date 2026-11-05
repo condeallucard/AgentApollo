@@ -282,6 +282,12 @@ class TurnBuilderTest(SandboxCase):
         head = turns.header_line(c, {"time": {"advance_minutes": 30}})
         self.assertRegex(head, r"^📍 Vila de Teste · 🕰️ Dia \d+ da \w+ de K\d+, [\w -]+ · 📅 O moleiro paga a dívida \(dia \d+ da \w+, manhã\)$")
         self.assertNotIn("feira", head.lower())
+        # o 🧭 do turn add conta o agendado do próprio lote (j3 T000018): o novo com --agenda e o agenda posto num antigo
+        tid, _ = self.new()
+        res = turns.add_pieces(self.c, ['schedule +1 "A eleição das chaves" --at noite --agenda',
+                                        "op set agent_state/world.json scheduled[id=SCH0003].agenda true --reason 'a feira é pública'"])
+        self.assertIn("A eleição das chaves", res["header"])
+        self.assertIn("A feira de outono", res["header"])
         self.new()
         for line in ('schedule amanhã "x"', 'schedule +1 "x" --at almoço'):
             with self.assertRaises(EngineError):

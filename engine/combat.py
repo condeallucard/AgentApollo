@@ -523,7 +523,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                     attach_roll(c, turn, rec)
             return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
         lines.append(f"🛡️ {bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
-    damage = 0
+    damage = n_dmg = 0  # n_dmg: os últimos registros são os dados de dano, os únicos que o reason do PV cita
     santo = u.rank_index("santo")
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
     if elite:
@@ -555,6 +555,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             rec = _engine_roll(c, expr, purpose, turn, attacker, rng)
             rec.pop("_natural")
             records.append(rec)
+            n_dmg += 1
             damage += max(0, rec["total"])
             lines.append(f"🎲 {purpose}: {rec['formula']} = [{', '.join(map(str, rec['dice']))}]{rec['modifier']:+d} = {rec['total']}")
     out = {"line": "\n".join(lines), "degree": degree, "damage": damage, "rolls": records}
@@ -565,6 +566,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         for rec in records:
             attach_roll(c, turn, rec)
             ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
+        ids = ids[len(ids) - n_dmg:] if n_dmg else []  # acerto e defesa rolada ficam fora (dante T000127: r6 da aparada)
         if damage:
             rel = turn_rel(c, turn)
             data = c.load_copy(rel)
@@ -574,7 +576,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 if o.get("file") == file and o.get("path") == "stats.hp.current" and o.get("op") == "inc")
             value = -min(damage, max(0, hp_now))
             if value:
-                reason = "roll:" + "+".join(ids[1:]) if len(ids) > 1 else f"fixo:{weapon}"
+                reason = "roll:" + "+".join(ids) if ids else f"fixo:{weapon}"
                 data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current",
                                                              "value": value, "reason": reason})
                 c.write_now(rel, data)

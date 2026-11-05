@@ -722,7 +722,14 @@ def header_line(c: Campaign, turn: dict) -> str:
     labels = cal.get("season_labels", {})
     season = labels.get(clock["season"], clock["season"]).lower()
     today = int(clock["absolute_day"])
-    agenda = sorted((s for s in c.load("agent_state/world.json", {}).get("scheduled", []) or []
+    world = c.load("agent_state/world.json", {})
+    for op in turn.get("state_changes") or []:  # o agendado do lote entra no 🧭 (j3 T000018: SCH0009 e o agenda do SCH0002 sumiram)
+        if op.get("file") == "agent_state/world.json" and str(op.get("path") or "").startswith("scheduled"):
+            try:
+                world = apply_op(world, op)[0]
+            except (EngineError, ValueError, TypeError, KeyError, StopIteration):
+                pass  # op que não se aplica: o dry run do lote já a recusa
+    agenda = sorted((s for s in world.get("scheduled", []) or []
                      if s.get("agenda") and s.get("status") in ("pending", "due") and int(s.get("day", -1)) >= today), key=lambda s: int(s["day"]))[:4]
     line = f"📍 {place} · 🕰️ Dia {clock['day']} da {season} de K{clock['year']}, {period}"
     return line + (" · 📅 " + " · ".join(f"{s.get('description')} ({_when(cal, today, s)})" for s in agenda) if agenda else "")

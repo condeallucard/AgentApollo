@@ -59,6 +59,20 @@ class DefenseTest(SandboxCase):
         self.assertFalse(res.get("defended"))
         self.assertEqual(res["damage"], 6)  # 1d8 (4) + FOR 2
 
+    def test_failed_parry_stays_out_of_the_damage_reason(self):
+        """dante T000127: o acerto foi r5, a aparada falha r6 e o dano r7+r8+r9; o attack citou r6+r7+r8+r9, e o próprio apply recusou
+        (ROLL_REF). O reason do PV cita só os dados de dano."""
+        from engine.apply import apply_turn
+
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", turn=tid, rng=scripted(15, 5, 4), weapon="espada", apara=True)
+        self.assertEqual(res["damage"], 6)  # golpe 17; aparar 5+2 = 7 falha; 1d8 (4) + FOR 2
+        turn = self.reopen().load(f"turns/{tid}.json")
+        self.assertEqual([r["id"] for r in turn["rolls"]], ["r1", "r2", "r3"])
+        hp = [o for o in turn["state_changes"] if o["path"] == "stats.hp.current"]
+        self.assertEqual([(o["value"], o["reason"]) for o in hp], [(-6, "roll:r3")])
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
     def test_natural_20_cannot_be_parried(self):
         """GURPS: o crítico tira a defesa ativa (combat.json#defense.no_defense)."""
         res = self.hit("npc_bruno", "npc_carla", 20, apara=True)
