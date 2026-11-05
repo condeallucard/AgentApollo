@@ -37,7 +37,7 @@ na mesma medida, só na criação de NPC elegível.
 
 - Um segundo dado para o tamanho no NÃO: mais um dado por NPC, para algo que o texto resolve.
 - Rolar só no "exageradamente grandes" e tirar o dado do resto: é o que o texto novo faz, sem mudar o código.
-- Retcon das NPCs já narradas: os corpos estão na prosa aplicada. Vale daqui em diante (decisão do autor).
+- Retcon das NPCs já narradas: os corpos estão na prosa aplicada. Vale daqui em diante (recomendação do Designer; o autor decide).
 
 ### Teste e simulação
 
