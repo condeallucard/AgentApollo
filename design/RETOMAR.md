@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** 1) Conferir na dante o turno da cura do Rolf feito pelo OOC de 05/11 (T000130 descartado; coro e badaladas só o Dante ouve, a cena ouve tilintar e zumbido; inc hp 80→300; sem link; kirchenlied_healing.md corrigido; PATRON_STINGY do Aden). 2) Responder os 4 [Design] da revisão T113–T130 no dev/achados.md. 3) Os 4 [DEV] novos esperam o Dev (som, cura sem hp, ROLL_RANGE_UNSOURCED, link na narração). 4) Auditar o j3 T13–T14; candidato a nº 22 (porta declarada). Ler design/MEMORIA.md.
-- **Escrito em:** 2026-11-05 17:04 UTC
+- **Próximo passo:** Recado nº 22 (design/recado-dev.md) em RASCUNHO: o feito que ninguém marcou (fama, eco, recompensa na dante). O autor libera e envia ao Dev, que também mexe na campanha; decidir o rank do duelo (A recomendado) e o feito da casa (B). Depois: conferir a leva e a campanha (validate, ECHO_MISSING e REWARD_DUE do duelo, menu do T000133 igual). A dante roda agora neste host. Ler design/MEMORIA.md.
+- **Escrito em:** 2026-11-05 17:52 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

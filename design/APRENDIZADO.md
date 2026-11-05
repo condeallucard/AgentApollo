@@ -82,6 +82,22 @@ guardas do engine, pelo DEV. O Designer não tem o que somar ali.
 4. **Conferir antes de afirmar:** o recado nº 3 disse que o procedimento da mesa tinha o turno
    composto, e não tinha. Recomendação ao Mestre cita a linha exata de onde a regra já está.
 
+## 4. O que a dante ensinou de T000113 a T000132 (2026-11-05, Mestre do Codex)
+
+1. **Citar o trecho inteiro que decide.** A pesquisa do Kirchenlied citou metade da linha 36 do
+   DNA da Silverhawk e virou coro para a cena toda. Quando a fonte e a nota da própria mesa
+   discordam da conclusão, a conclusão cai.
+2. **O NPC decide vontade, o Rules decide o corpo e o aço.** "Hoffnung não foi danificada" saiu
+   da decisão do Gerard, sem dado e contra a ficha. O que acontece à lâmina se resolve antes da
+   decisão do NPC.
+3. **Medir antes de aceitar o mea-culpa do Mestre.** Pela segunda vez a autocrítica errou a
+   causa: na economia (o preço não subia pelo rank) e no checkpoint (o ⏳ nunca disparou: 12
+   turnos, teto 12). Aviso que chega depois do dano não guarda nada.
+4. **O Designer confere o `status` do turno antes de prescrever.** O OOC mandou "descartar o
+   T000130", que já estava aplicado; o Mestre fez certo o retcon compensatório (T000131).
+5. **Quem chega por uma via diz em cena por que veio.** Um Rei do Norte respondeu ao desafio
+   pedido à escola Deusa-Água sem explicação, e o jogador teve de perguntar (BIBLIA §0).
+
 ## Fontes
 
 - Leva 45 do DEV, o ponytail: `git show fddb460`
