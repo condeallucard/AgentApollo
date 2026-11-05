@@ -129,7 +129,8 @@
    - o OOC da Vera (`race_meio_daemon`, CON 12) e o `adult_venue` da casa e do quarto, se o autor colou;
    - o desejo (nº 18): as primeiras adultas novas rolam o 💗? A brecha: ficha sem `sex`/`birth` não rola;
    - o ⏳ checkpoint (nº 11) e o recap da regra de mesa (nº 15–16).
-2. **j3:** auditar do T13 em diante quando o DEV mandar o "pronto" (blocos 🏛️ = 0, opção de leitura em
+2. **j3:** o T13 e o T14 já estão prontos (`eef6d394`, `d0605446`; o autor pausou o jogador cego), e há dois [DEV] novos no
+   `dev/achados.md`. Auditar do T13 em diante quando o DEV mandar o "pronto" (blocos 🏛️ = 0, opção de leitura em
    corte, veredito = 0; nº 14).
 3. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
    1. Regras do Mestre (o DEV aplica):
