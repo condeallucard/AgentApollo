@@ -8,6 +8,12 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-06 (leva 91, `0083f2d8`):** o achado T000159 da dante ("ninguém quer e ninguém vai atrás") está fechado pelo recado nº 26 do Designer. Antes de implementar, o Dev criticou o recado em 7 pontos e o Designer aceitou.
+   - O dia longo (`long_stay.same_day`), a iniciativa em cena com objetivo e `goals[].seeks`, o lugar privado (`private_to`, `SCENE_PRIVATE`), a ausência contada em dias, `fame.draw` (janela + ×2, escolha do autor) e `recruitment_call` ("centenas" = 1000, escolha do autor).
+   - Simulações: `dev/playtest/leva91_sim.py` e `leva91_fama_sim.py`. Os 4 casos do recado foram jogados numa cópia da dante; o chamado ficou só como regra.
+   - O "pronto" foi mandado ao Designer, que confere o diff. O OOC da dante (quartos na casa da Berta e seeks no G3) foi entregue ao autor no fechamento: perguntar se colou.
+   - Sobram o j3, quando o autor liberar, e a raridade por rank, só com pesquisa.
+
 0. **2026-11-06 (leva 90):** os recados nº 24 e 25 do Designer estão feitos, e ele os conferiu e aceitou.
    - Nº 24: só o grupo tem saldo (`economy.json#npc_money`). Crédito em NPC sem money dá `NPC_NO_PURSE`, e entrar na bolsa exige a reason `bolsa:`. A mesada a quem está fora da bolsa é só despesa.
    - Nº 25: casas pequenas e `economy.json#rent`. O `engine price` mostra o aluguel, e o item `aluguel_<imóvel>` tem faixa.
