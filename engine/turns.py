@@ -164,6 +164,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
+                                   --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
@@ -213,7 +214,7 @@ def piece_parser() -> argparse.ArgumentParser:
     k.add_argument("holder")
     k.add_argument("belief")
     k.add_argument("--source", required=True)
-    for flag in ("--about", "--via", "--fact"):
+    for flag in ("--about", "--via", "--fact", "--event", "--limit"):  # --limit <portador>:<traço>:<limite> (combat.json#outside_powers.limits)
         k.add_argument(flag)
     k.add_argument("--confidence", default="high")
     k.add_argument("--label")
@@ -502,7 +503,8 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
 
 def _know(c: Campaign, turn: dict, a) -> tuple:
     item = {"belief": a.belief, "about": _ids(a.about), "source": a.source, "confidence": a.confidence}
-    for key, value in (("via", a.via), ("fact", a.fact), ("secret", a.secret or None), ("accurate", False if a.inaccurate else None)):
+    for key, value in (("via", a.via), ("fact", a.fact), ("event", a.event), ("limit", a.limit), ("secret", a.secret or None),
+                       ("accurate", False if a.inaccurate else None)):
         if value is not None:
             item[key] = value
     kc = {"holder": a.holder, "item": item}

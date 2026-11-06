@@ -8,6 +8,12 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-06 (leva 92):** o achado T000161 da dante (o Milagre sem número) está fechado pelo recado nº 27 do Designer.
+   - O Dev criticou dois pontos (Hoffnung pelo golpe de quem toca; todo traço novo com número), e o Designer e o autor aceitaram. Escolhas do autor por pop-up: os degraus zeram no fim do encontro; o Progresso fere à metade, sem acumular.
+   - O autor pediu sem regra nova de "ninguém entende" (o SM XI-5 já diz): só a garantia no ponto de uso, em `combat.json#outside_powers.limits`.
+   - O OOC da dante (números no Milagre, em Hoffnung e no Progresso; narrative_only nos outros 12) e o da klein (5 narrative_only) foram entregues no fechamento: perguntar se colaram.
+   - O "pronto" foi mandado ao Designer, que confere o diff. Sobram o j3, quando o autor liberar, e a raridade por rank, só com pesquisa.
+
 0. **2026-11-06 (leva 91, `0083f2d8`):** o achado T000159 da dante ("ninguém quer e ninguém vai atrás") está fechado pelo recado nº 26 do Designer. Antes de implementar, o Dev criticou o recado em 7 pontos e o Designer aceitou.
    - O dia longo (`long_stay.same_day`), a iniciativa em cena com objetivo e `goals[].seeks`, o lugar privado (`private_to`, `SCENE_PRIVATE`), a ausência contada em dias, `fame.draw` (janela + ×2, escolha do autor) e `recruitment_call` ("centenas" = 1000, escolha do autor).
    - Simulações: `dev/playtest/leva91_sim.py` e `leva91_fama_sim.py`. Os 4 casos do recado foram jogados numa cópia da dante; o chamado ficou só como regra.

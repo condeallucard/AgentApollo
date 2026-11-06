@@ -6,6 +6,7 @@ import re
 
 from . import dice as dice_mod
 from . import rules as R
+from .outside_powers import parse_roll_reason, roll_expected
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .apply_base import _staged_value
@@ -114,13 +115,12 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
                     and isinstance(op.get("value"), (int, float)) and op["value"] < 0 and not reason):
                 rep.warn("DAMAGE_UNSOURCED", f"{where}: dano sem rolagem citada (reason 'roll:<id>' liga o PV ao dado)")
             continue
-        spec = reason[len("roll:"):]
-        spec, _, div = spec.partition("/")
-        ids = [x for x in spec.split("+") if x]
+        parsed = parse_roll_reason(reason)  # roll:<ids>[*M][/N] — *M/N: fator para cima (Hoffnung ×3/2; combat.json#outside_powers)
+        ids, mul, div, ceil = parsed or ([], 1, 1, False)
         missing = [x for x in ids if totals.get(x) is None]
-        if not ids or missing or (div and not div.isdigit()) or div == "0":
+        if not parsed or missing:
             rep.error("ROLL_REF", f"{where}: reason '{reason}' cita rolagem inexistente neste turno ({', '.join(missing) or 'formato'}; "
-                                  f"use roll:<id>[+<id>][/N])")
+                                  f"use roll:<id>[+<id>][*M][/N])")
             continue
         loose = [x for x in ids if _unsourced(by_id.get(x) or {})]
         hurts = op.get("op") == "inc" and isinstance(op.get("value"), (int, float)) and op["value"] < 0
@@ -128,11 +128,11 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("ROLL_DAMAGE_UNSOURCED", f"{where}: dano de PV por {', '.join(loose)}, dado sem ficha, regra nem --why: a fórmula "
                                                f"do dano sai da ficha ou da tabela (attack, cast), ou o roll leva --why com a fonte "
                                                f"(dante T000128: 12d8+10 inventado virou dano; AGENTS §8)")
-        expected = max(0, sum(int(totals[x]) for x in ids)) // (int(div) if div else 1)
+        expected = roll_expected(totals, ids, mul, div, ceil)
         value = op.get("value")
         if op.get("op") == "inc" and isinstance(value, (int, float)) and value < 0 and abs(value) < expected \
-                and _staged_value(c, op) == 0:
-            continue  # parou em 0: o excesso se perde
+                and (_staged_value(c, op) == 0 or _revived_after(turn, i, op)):
+            continue  # parou em 0: o excesso se perde (no Milagre, o PV volta ao máximo logo depois)
         if op.get("op") != "inc" or not isinstance(value, (int, float)) or abs(value) != expected:
             rep.error("ROLL_REF", f"{where}: grava {value!r}, mas '{reason}' rolou {expected} (o dado nunca sai da imaginação; "
                                   f"só um recurso que para em 0 grava menos)")
@@ -152,3 +152,9 @@ def _rolled_elsewhere(c: Campaign, turn: dict, pc: str, how, crew=()) -> bool:
     ids = [t.strip() for t in how[5:].split(",") if t.strip()]
     olds = [c.load(f"turns/{t}.json", {}) if re.fullmatch(r"T\d{6}", t) else {} for t in ids]
     return bool(ids) and all(o.get("status") == "applied" and by(o) for o in olds)
+
+
+def _revived_after(turn: dict, i: int, op: dict) -> bool:
+    """A perda que parou em 0 e o PV de volta ao máximo no mesmo turno (renasce:<traço>; combat.json#outside_powers.revives_at_zero)."""
+    nxt = next((o for o in (turn.get("state_changes") or [])[i + 1:] if o.get("file") == op.get("file") and o.get("path") == op.get("path")), None)
+    return bool(nxt) and str(nxt.get("reason") or "").startswith("renasce:")

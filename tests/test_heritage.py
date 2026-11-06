@@ -88,7 +88,7 @@ class HeritageTest(SandboxCase):
         """traits[].locked_until (a trava num campo que o engine
         ignorava acusava UNUSED_TRAIT): travado não acusa; a trava sai pelo marco do nível ou acima,
         como o estágio da Herança (RELEASE_UNLOCK)."""
-        lock = {"id": "usurpacao", "name": "Usurpação", "kind": "supreme", "locked_until": "marco:medio"}
+        lock = {"id": "usurpacao", "name": "Usurpação", "kind": "supreme", "locked_until": "marco:medio", "narrative_only": True}
         self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", PCF, "abilities.traits", lock)])
         unused = [w["message"] for w in validate_campaign(self.reopen()).warnings if w["code"] == "UNUSED_TRAIT"]
         self.assertFalse([m for m in unused if "usurpacao" in m], unused)
@@ -394,7 +394,7 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertEqual(before, self.reopen().load(f"turns/{tid}.json"))
 
 
-ANCHOR ={"id": "todo_poderoso", "name": "Todo-Poderoso", "mechanics": {}}
+ANCHOR ={"id": "todo_poderoso", "name": "Todo-Poderoso", "mechanics": {}, "narrative_only": True}
 ANCHORED = {"name": "Visão do Futuro", "effect": "vê os futuros possíveis (sem disciplina natural)", "discipline": "heranca",
             "anchor": "todo_poderoso", "stage": "contida"}
 GIFT = {"id": "letra_a", "name": "Letra A", "source": f"dom:{PC}", "mechanics": {"FOR": 2}}

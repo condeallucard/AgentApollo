@@ -346,7 +346,7 @@ def cmd_attack(args) -> int:
     res = combat.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
-                           defesa_total=args.defesa_total, oportunidade=args.oportunidade)
+                           defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir)
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
@@ -711,6 +711,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--protetor", help="aliado no mesmo local que apara pelo alvo (com --apara)")
     sp.add_argument("--defesa-total", action="store_true", help="quem defende gastou a ação principal em defesa: vantagem")
     sp.add_argument("--oportunidade", action="store_true", help="ataque de oportunidade: o alvo sai do corpo a corpo (reação)")
+    sp.add_argument("--sem-ferir", metavar="K####", help="quem toca a lâmina de wounds_on_touch a para sem feri-la, sabendo o "
+                    "limite (o fato no knowledge dele; rules/combat.json#outside_powers.limits)")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 
     sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "

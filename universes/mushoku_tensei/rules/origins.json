@@ -185,6 +185,22 @@
     ],
     "generous_interpretation": "zona cinzenta dentro do contorno de um poder resolve a favor do jogador; limite novo se negocia fora da cena"
   },
+  "trait_mechanics": {
+    "source": "recado nº 27 do Designer, decisão do autor 2026-11-06 (achado dante T000161: 15 de 22 traços da dante sem número; o Milagre só na prosa). Igual à técnica (swordsmanship.json#technique_mechanics)",
+    "rule": "traço NOVO (criado ou anexado num turno) entra com mechanics só deste vocabulário ou com narrative_only: true, a confirmação de que não tem número que o engine leia (TRAIT_INCOMPLETE; chave fora: TRAIT_MECHANICS). Os traços antigos só avisam no validate e migram por OOC",
+    "vocabulary": {
+      "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo", "ac": "n: soma na CA", "ac_max": "n: teto de CA (vale o maior)",
+      "speed_band": "n: sobe faixas de deslocamento", "touki_nato": "true: Touki sem espada Avançado+",
+      "always_on_barrier": "<disciplina>: barreira sempre ligada (heritage.body_and_barrier)", "barrier_off_when": "[condições]: desliga a barreira",
+      "heritage_strike": "[disciplinas]: golpe carregado", "conjured_weapon": "<arma>|[armas]: arma conjurada", "parry_with": "<disciplina>: apara com ela",
+      "heritage_cost_multiplier": "fração: custo da Herança", "mana_absorb": "true: absorção", "lend_free": "true: dom emprestado sem reserva",
+      "blood_link": "{…}: elo do sangue", "dimensional_storage": "true: contêiner dimensional", "shared_storage": "{…}: tesouro partilhado",
+      "self_taught": "true: autodidata", "alcance": "texto: alcance da percepção", "assinatura_conhecida": "texto: o que a percepção acha sem dado",
+      "grows_when_hurt": "true: combat.json#outside_powers.grows_when_hurt", "revives_at_zero": "true: combat.json#outside_powers.revives_at_zero",
+      "wounds_on_touch": "<id do item-lâmina>: combat.json#outside_powers.wounds_on_touch", "adapts_to_sources": "true: combat.json#outside_powers.adapts_to_sources",
+      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits"
+    }
+  },
   "traits": {
     "birth_blessings": {
       "source": "SM §7 (Miko — criança abençoada)",

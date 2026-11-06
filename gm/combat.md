@@ -61,6 +61,8 @@ Para cada ação:
      `attack` barra o golpe que pousa, e só o que entra (o portador bate, agarra e
      conjura com ela ligada); feitiço contra ele, o GM aplica a mesma
      régua à mão (`rules/origins.json#heritage.body_and_barrier`).
+   - **Poder de outra obra** (Milagre, Hoffnung, Progresso): o `attack` lê o
+     traço; no feitiço, o GM aplica à mão (`combat.json#outside_powers`).
    - **Não letal** (`--nonlethal`, quando o jogador quer derrubar sem
      matar): no PV 0 o engine põe `estabilizado` (inconsciente, acorda com
      1 PV em 1d4 horas), não `morrendo`; com lâmina, ataque de chapa com

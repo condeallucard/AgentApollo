@@ -392,6 +392,18 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 - Traço com `mechanics.parry_with: "<disciplina>"` apara com o rank dela
   (`combat.json#defense.parry_with`). `ac_max` de traço não soma entre
   traços: vale o maior.
+- **Traço novo** (criado ou anexado num turno) entra com `mechanics` do vocabulário
+  `origins.json#trait_mechanics` (fora dele: `TRAIT_MECHANICS`) ou com `narrative_only: true`
+  (`TRAIT_INCOMPLETE`); o antigo só avisa no validate. Poder de outra obra
+  (`combat.json#outside_powers`): `grows_when_hurt` (degraus pelo dano levado no encontro, contado
+  dos turnos), `revives_at_zero` (PV 0 → máximo com `renasce:<traço>`; sem `injuries`:
+  `MIRACLE_REVIVES`, `MIRACLE_REGROWS`), `wounds_on_touch: "<item>"` (reason `roll:<ids>*3/2`),
+  `adapts_to_sources` (`abilities.traits[id=…].adapted[] = {source, turn}`, reason `adapta:<traço>`;
+  dano `roll:<ids>/2`), `copies_on_touch` (reason `copia:<id>`, `COPY_ABOVE`, `COPY_UNKNOWN`) e
+  `limits[] = {id, means, condition|kills|touch, only?}`: a condição `contido` ou a morte só com reason
+  `limite:<quem>:<traço>:<limite>`, e quem age tem o knowledge item com `limit:
+  "<portador>:<traço>:<limite>"` (só `witnessed` com event, `told` de quem sabe ou `canon` no portador e
+  no PC: `LIMIT_FACT_SOURCE`, `LIMIT_UNKNOWN`, `LIMIT_ONLY`).
 - `abilities.traits[].stage` (bênção que cresce): sobe 1 por recompensa
   `bencao_melhoria` com `item` = id do traço (`BLESSING_STAGE`).
 - `config.patron.revealed_to = [{id, marco: "<medio|…>:<o que aconteceu>"}]`:

@@ -338,7 +338,7 @@ class NarrationAuditTest(SandboxCase):
             op("rules", "set", f"entities/characters/{PC}.json", "abilities.heritage", [power]),
             op("rules", "append", f"entities/characters/{PC}.json", "abilities.techniques",
                {"name": "Kyoshiki: Murasaki", "mechanics": {"initiative": 1}, "source": "criada:teste"}),
-            op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits", {"id": "olhos", "name": "Olhos de Rikugan"})])
+            op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits", {"id": "olhos", "name": "Olhos de Rikugan", "narrative_only": True})])
         text = "Ela solta, sem esforço, o Jutsushiki Hanten, depois o Murasaki e os olhos de Rikugan; atrás, o Zorvath."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
@@ -349,7 +349,7 @@ class NarrationAuditTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, state_changes=[
             op("rules", "append", f"entities/characters/{PC}.json", "titles", "Maré Serena", reason="concedido:npc_bruno"),
             op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits",
-               {"id": "previsao", "name": "Olho da Previsão", "aliases": ["Vislumbre"]})])
+               {"id": "previsao", "name": "Olho da Previsão", "aliases": ["Vislumbre"], "narrative_only": True})])
         text = "Na sala, a Viscondessa e o Barão esperam; Ana, a Maré Serena, vê pelo Vislumbre o Zorvath chegar."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 

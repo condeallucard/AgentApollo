@@ -119,8 +119,8 @@ class BlessingStageTest(SandboxCase):
         self.play(intent={"type": "creation.patron"}, config=patron_cfg,
                   state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
                                  op("rules", "set", PCF, "profile.origin", "reincarnated"),
-                                 op("rules", "set", PCF, "abilities.traits", [{"id": "olhos_do_pai", "name": "Olhos do Pai", "stage": 1}])])
-        grown = [op("rules", "set", PCF, "abilities.traits", [{"id": "olhos_do_pai", "name": "Olhos do Pai", "stage": 2}])]
+                                 op("rules", "set", PCF, "abilities.traits", [{"id": "olhos_do_pai", "name": "Olhos do Pai", "stage": 1, "narrative_only": True}])])
+        grown = [op("rules", "set", PCF, "abilities.traits", [{"id": "olhos_do_pai", "name": "Olhos do Pai", "stage": 2, "narrative_only": True}])]
         self.assert_refused("BLESSING_STAGE", state_changes=grown)
         fid = self.play(events=[dict(FEAT, feat_rank="A")])["assigned"]["events"][0]
         reward = {"type": "social", "summary": "P aprofunda os Olhos do Pai", "actors": ["npc_patrono", PC], "location": "loc_vila",

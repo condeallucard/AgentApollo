@@ -53,7 +53,7 @@ class ManaMaturationTest(SandboxCase):
 
     def test_registered_trait_can_justify_growth(self):
         self.play(state_changes=[op("rules", "append", PCF, "abilities.traits",
-                                    {"id": "trait_reservatorio", "name": "Reservatório desperto", "last_relevant_turn": None})])
+                                    {"id": "trait_reservatorio", "name": "Reservatório desperto", "last_relevant_turn": None, "narrative_only": True})])
         self.play(state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_reservatorio")])
         self.assertEqual(self.char()["stats"]["mana"]["max"], 150)
         self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_falso")])
@@ -289,7 +289,8 @@ class DerivedSheetTest(SandboxCase):
         história para dispará-la. O UNUSED_TRAIT (SM XI-4) fica para a bênção ativa."""
         def unused():
             return {w["message"].split("'")[1] for w in validate_campaign(self.reopen()).warnings if w["code"] == "UNUSED_TRAIT"}
-        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits", {"id": i, "name": i, "last_relevant_turn": None})
+        self.play(state_changes=[op("rules", "append", PCF, "abilities.traits", {"id": i, "name": i, "last_relevant_turn": None,
+                                                                            "narrative_only": True})
                                  for i in ("sorte_discreta", "protecao_do_patrono", "auge_eterno")])
         self.assertIn("sorte_discreta", unused())
         self.assertNotIn("protecao_do_patrono", unused())  # passiva no catálogo (origins.json)

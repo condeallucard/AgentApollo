@@ -157,6 +157,9 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         if item.get("source") not in SOURCES:
             rep.error("SCHEMA", f"{where}: source inválida {item.get('source')} (vale: {', '.join(SOURCES)})")
             continue
+        if item.get("limit"):  # o limite de um poder de outra obra só se vê ou se ouve de quem sabe (combat.json#outside_powers.limits)
+            from .outside_powers import check_limit_fact
+            check_limit_fact(c, rep, where, holder, item)
         via = str(item.get("via") or "")
         if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
             rep.error("REF", f"{where}: 'told' exige 'via' com quem contou (id com ficha, ou 'fora:<quem>' para quem não tem ficha)")

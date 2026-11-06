@@ -16,6 +16,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
+from .outside_powers import trait_issues
 from .sm_rules import validate_sm
 
 CHAR_STATUS = ("alive", "dead", "missing", "captive")
@@ -248,6 +249,10 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
                 rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
                 continue
+            tbad, tmissing = trait_issues(u, trait)  # traço novo já é recusado no apply; o antigo avisa e migra por OOC (recado nº 27)
+            if tbad or tmissing:
+                rep.warn("TRAIT_INCOMPLETE", f"traço '{trait['id']}': " + "; ".join(([f"{', '.join(tbad)} fora do vocabulário"] if tbad else [])
+                                                                              + tmissing) + " (rules/origins.json#trait_mechanics)", where)
             off_when = R.trait_mechanics(u, trait).get("barrier_off_when")
             if off_when is not None and (not isinstance(off_when, list) or not all(isinstance(x, str) for x in off_when)
                                          or set(off_when) - set(u.rules("combat").get("conditions", {}))):

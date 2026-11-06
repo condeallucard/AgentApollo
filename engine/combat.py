@@ -14,6 +14,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError
 from .magic import heritage_cost_multiplier, heritage_power
+from . import outside_powers as outside
 from .checks import (BOSS_ROUNDS, DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _school, _style, _who, _with_adv, _with_dis,
                      actor_rank, attach_roll, is_boss, target_rank)
 
@@ -340,7 +341,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
                nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None, apara: bool = False,
                esquiva: bool = False, tecnica_alvo: str | None = None, protetor: str | None = None, defesa_total: bool = False,
-               oportunidade: bool = False) -> dict:
+               oportunidade: bool = False, sem_ferir: str | None = None) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
     Defesa ativa (rules/combat.json#defense): ``apara`` (rank de espada) ou ``esquiva`` (AGI) depois do acerto, com o Estilo de
@@ -448,6 +449,18 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if nonlethal and weapon not in BLUNT_WEAPONS:
             mode = _with_dis(mode)
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")
+    gtrait, steps = outside.growth(c, turn, attacker, att)
+    if steps:  # o dano levado no encontro vira tamanho e força (rules/combat.json#outside_powers.grows_when_hurt)
+        gcfg = outside.rules(u).get("grows_when_hurt") or {}
+        plus = steps * int(gcfg.get("attack_per_step", 1))
+        hit_mod += plus
+        groups = [(int(n), int(z)) for e, _ in dmg_parts for n, z in re.findall(r"(\d+)d(\d+)", e)]
+        k = int(sum(n for n, _ in groups) * float(gcfg.get("dice_fraction_per_step", 0.25)) * steps) if groups else 0
+        if k:
+            dmg_parts.append((f"{k}d{max(groups)[1]}", f"{gtrait.get('name')}: {steps} degrau(s)"))
+        prov.append(f"{gtrait.get('name')}: {steps} degrau(s) pelo dano levado no encontro → acerto +{plus}"
+                    + (f", +{k}d{max(groups)[1]} de dano" if k else "") + " (rules/combat.json#outside_powers.grows_when_hurt)")
+    base_parts = list(dmg_parts)  # o golpe sem a folga: o contato de quem golpeia a lâmina (Hoffnung)
     trank = target_rank(c, tgt, "espada", None)
     # barreira sempre ligada do alvo (opt-in da ficha): golpe até o rank dela para sem custo; acima custa a mana do rank do golpe
     bid, bdisc = _trait_mechanic(u, tgt, "always_on_barrier")
@@ -491,6 +504,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     if degree == "auto_success" and is_boss(tgt):  # achado dante_silbern T000150: chefe 2+ abaixo não cai num lance só
         lines.append(f"🔁 {BOSS_ROUNDS}")
     defended = False
+    touch = None  # (quem toca, ficha, traço, portador): toda apara do portador e toda apara contra a lâmina dele
     if (apara or esquiva) and degree in ("success", "critical_success"):
         d = _defend(c, turn, rng, how="apara" if apara else "esquiva", attacker=attacker, att=att, att_rank=rank, tmech=tmech,
                     defender=defender, de=de, target=target, hit_total=hit["total"], natural=hit["kept"],
@@ -499,6 +513,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             records.append(d["record"])
         lines += d["lines"]
         defended = d["defended"]
+        if apara and (d["record"] is not None or defended):
+            touch = _hoffnung_touch(c, attacker, att, defender, de, weapon, sem_ferir, lines)
     elif (apara or esquiva) and degree == "auto_success":
         lines.append(f"🛡️ golpe {rank} 2+ ranks acima: {defender} não se defende, a escala decide (SM §34)")
     if defended:
@@ -506,6 +522,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if turn:
             for rec in records:
                 attach_roll(c, turn, rec)
+        if touch:  # aparado: o contato é o golpe de quem tocou, rolado agora (rules/combat.json#outside_powers.wounds_on_touch)
+            _hoffnung_wound(c, turn, rng, touch, base_parts if touch[0] == attacker else _own_blow(c, touch[1]), None, lines, out)
+        out["line"] = "\n".join(lines)
         return out
     if brank and degree in ("success", "critical_success", "auto_success"):
         # a barreira só age no que pousa: escala → acerto → reação → barreira (
@@ -561,39 +580,159 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             damage += max(0, rec["total"])
             lines.append(f"🎲 {purpose}: {rec['formula']} = [{', '.join(map(str, rec['dice']))}]{rec['modifier']:+d} = {rec['total']}")
     out = {"line": "\n".join(lines), "degree": degree, "damage": damage, "rolls": records}
+    adapt_t, _ = outside.trait_with(u, tgt, "adapts_to_sources")
+    source = f"{attacker}:{discipline or ('monstro' if monster else weapon)}"
+    halved = bool(adapt_t) and source in {a.get("source") for a in adapt_t.get("adapted") or [] if isinstance(a, dict)}
+    taken = damage // int((outside.rules(u).get("adapts_to_sources") or {}).get("factor_den", 2)) if halved else damage
+    if halved and damage:
+        lines.append(f"🧬 {adapt_t.get('name')}: {source} já feriu {target} → metade, {damage} → {taken} "
+                     f"(rules/combat.json#outside_powers.adapts_to_sources)")
+    out["taken"] = taken
+    ids: list[str] = []
     if turn:
         from .apply import turn_rel
 
-        ids = []
         for rec in records:
             attach_roll(c, turn, rec)
             ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
         ids = ids[len(ids) - n_dmg:] if n_dmg else []  # acerto e defesa rolada ficam fora (dante T000127: r6 da aparada)
-        if damage:
+        if taken:
             rel = turn_rel(c, turn)
-            data = c.load_copy(rel)
-            file = f"entities/characters/{target}.json"
-            hp_now = int(tgt["stats"]["hp"]["current"]) + sum(
-                int(o.get("value", 0)) for o in data.get("state_changes", []) or []
-                if o.get("file") == file and o.get("path") == "stats.hp.current" and o.get("op") == "inc")
-            value = -min(damage, max(0, hp_now))
-            if value:
-                reason = "roll:" + "+".join(ids) if ids else f"fixo:{weapon}"
-                data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current",
-                                                             "value": value, "reason": reason})
-                c.write_now(rel, data)
-            out["hp_after"] = hp_now + value
-            down = hp_now + value == 0
-            if down and nonlethal and value:
+            reason = ("roll:" + "+".join(ids) + ("/2" if halved else "")) if ids else f"fixo:{weapon}"
+            hp_now, after = _hp_loss(c, turn, target, tgt, taken, reason, lines, attacker=attacker, nonlethal=nonlethal)
+            out["hp_after"] = after
+            if adapt_t and not halved:  # a fonte fica gravada no traço: dela em diante fere à metade, para sempre
                 data = c.load_copy(rel)
-                data["state_changes"].append({"by": "rules", "op": "append", "file": file, "path": "conditions",
-                                              "value": {"id": "estabilizado", "cause": "nao_letal"}, "reason": "nao_letal:" + attacker})
-                c.write_now(rel, data)
-            lines.append(f"💥 {target}: PV {hp_now} → {hp_now + value}"
-                         + ((" — nocauteado (não letal): 'estabilizado', acorda com 1 PV em 1d4 horas (rules/combat.json#nonlethal)" if nonlethal
-                             else " — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)") if down else ""))
-            death = _death_line(c, turn, attacker, target, hp_now, hp_now + value)
+                file = f"entities/characters/{target}.json"
+                path = f"abilities.traits[id={adapt_t.get('id')}].adapted"
+                if not any(o.get("file") == file and o.get("path") == path and (o.get("value") or {}).get("source") == source
+                           for o in data.get("state_changes", []) or []):
+                    entry = {"source": source, "turn": turn}
+                    first = "adapted" not in adapt_t and not any(o.get("file") == file and o.get("path") == path
+                                                                for o in data.get("state_changes", []) or [])
+                    data.setdefault("state_changes", []).append({"by": "rules", "op": "set" if first else "append", "file": file,
+                                                                 "path": path, "value": [entry] if first else entry,
+                                                                 "reason": f"adapta:{adapt_t.get('id')}"})
+                    c.write_now(rel, data)
+                lines.append(f"🧬 {adapt_t.get('name')}: {source} gravada em {target}; da próxima vez fere à metade")
+            death = _death_line(c, turn, attacker, target, hp_now, after)
             if death:
                 lines.append(death)
-            out["line"] = "\n".join(lines)
+    if touch:  # apara que não segurou: o contato é o golpe que passou (de quem golpeia) ou o golpe da arma de quem aparou
+        given = (damage, ids) if touch[0] == attacker else None
+        _hoffnung_wound(c, turn, rng, touch, base_parts if touch[0] == attacker else _own_blow(c, touch[1]), given, lines, out)
+    out["line"] = "\n".join(lines)
     return out
+
+
+def _hp_loss(c: Campaign, turn: str, cid: str, ch: dict, amount: int, reason: str, lines: list[str], *, attacker: str | None = None,
+             nonlethal: bool = False) -> tuple[int, int]:
+    """Grava a perda de PV (para em 0) e, no portador do revives_at_zero, o PV de volta ao máximo no mesmo turno.
+    Devolve (PV antes, PV depois)."""
+    from .apply import turn_rel
+
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    file = f"entities/characters/{cid}.json"
+    hp_now = int(ch["stats"]["hp"]["current"]) + sum(
+        int(o.get("value", 0)) for o in data.get("state_changes", []) or []
+        if o.get("file") == file and o.get("path") == "stats.hp.current" and o.get("op") == "inc")
+    value = -min(amount, max(0, hp_now))
+    if value:
+        data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current",
+                                                     "value": value, "reason": reason})
+    after = hp_now + value
+    revive, _ = outside.trait_with(c.universe, ch, "revives_at_zero")
+    if after == 0 and revive and ch.get("status", "alive") == "alive":
+        top = int(ch["stats"]["hp"]["max"])
+        data.setdefault("state_changes", []).append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current",
+                                                     "value": top, "reason": f"renasce:{revive.get('id')}"})
+        c.write_now(rel, data)
+        lines.append(f"💥 {cid}: PV {hp_now} → 0\n✨ {revive.get('name')}: PV 0 → {top} — o dano não derruba; o que perdeu se refaz "
+                     f"e os degraus ficam (rules/combat.json#outside_powers.revives_at_zero)")
+        return hp_now, top
+    down = after == 0
+    if down and nonlethal and value:
+        data["state_changes"].append({"by": "rules", "op": "append", "file": file, "path": "conditions",
+                                      "value": {"id": "estabilizado", "cause": "nao_letal"}, "reason": "nao_letal:" + str(attacker)})
+    c.write_now(rel, data)
+    lines.append(f"💥 {cid}: PV {hp_now} → {after}"
+                 + ((" — nocauteado (não letal): 'estabilizado', acorda com 1 PV em 1d4 horas (rules/combat.json#nonlethal)" if nonlethal
+                     else " — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)") if down else ""))
+    return hp_now, after
+
+
+def _hoffnung_touch(c: Campaign, attacker: str, att: dict, defender: str, de: dict, weapon: str | None, sem_ferir: str | None,
+                    lines: list[str]) -> tuple | None:
+    """Quem toca a lâmina do wounds_on_touch nesta apara: o atacante (o portador aparou) ou quem aparou (o portador golpeou com
+    ela). None se ninguém toca, o portador está contido ou quem toca para a lâmina sem feri-la sabendo o limite."""
+    u = c.universe
+    for bearer, bch, toucher, tch, mine in ((defender, de, attacker, att, True), (attacker, att, defender, de, False)):
+        t, item = outside.trait_with(u, bch, "wounds_on_touch")
+        if not t:
+            continue
+        blade = next((i for i in (bch.get("inventory") or {}).get("carried", []) or [] if isinstance(i, dict) and i.get("id") == item), None)
+        if blade is None or (not mine and weapon != blade.get("weapon")):
+            continue
+        held = outside.contained(bch)
+        if held:
+            lines.append(f"🧊 {t.get('name')} de {bearer} contida ({held}): o toque não fere")
+            return None
+        if sem_ferir:
+            lim = next((lim for tt, lim in outside.limits_of(u, bch) if tt.get("id") == t.get("id") and lim.get("touch")), None)
+            fact = f"{bearer}:{t.get('id')}:{(lim or {}).get('id')}"
+            got = outside.knows_limit(c, toucher, fact) if lim else None
+            if not got or (got != "PC" and got != sem_ferir):
+                raise EngineError("LIMIT_UNKNOWN", f"--sem-ferir {sem_ferir}: {toucher} não tem o fato do limite {fact} "
+                                                   f"(rules/combat.json#outside_powers.limits)")
+            lines.append(f"🫳 {toucher} para {t.get('name')} sem feri-la ({lim.get('means')}; sabe: {got}): o toque não fere")
+            return None
+        return toucher, tch, t, bearer
+    return None
+
+
+def _own_blow(c: Campaign, ch: dict) -> list[tuple[str, str]]:
+    """O golpe comum de ``ch`` (o contato de quem apara): monstro pela tabela; os outros pela arma empunhada, ou a melhor que
+    carregam, ou desarmados (rules/combat.json#weapon_damage)."""
+    u, combat = c.universe, c.universe.rules("combat")
+    monster = ch.get("monster")
+    if monster:
+        return [(monster.get("damage", combat["monster_by_rank"][monster["guild_rank"]]["damage"]), "dano do monstro")]
+    eq = ((ch.get("inventory") or {}).get("equipped") or {}).get("arma")
+    carried = (ch.get("inventory") or {}).get("carried", []) or []
+    weapon = next((i.get("weapon") for i in carried if isinstance(i, dict) and i.get("id") == eq and i.get("weapon")), None)
+    weapon = weapon or (max_blow(c, ch) or (0, "desarmado"))[1]
+    base, touki = _effective_attr(u, ch, u.attribute("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
+    school, mech = _school(u, ch)
+    parts, fixed, _, _ = _weapon_damage(u, combat, weapon, R.modifier(u, base + touki), int(mech.get("damage", 0)),
+                                        actor_rank(ch, "espada"), "espada", school, mech, weapon == "improvisada", None)
+    return parts or [(f"{max(1, fixed)}d1", f"{weapon} (fixo)")]
+
+
+def _hoffnung_wound(c: Campaign, turn: str | None, rng, touch: tuple, parts: list, given: tuple | None, lines: list[str],
+                    out: dict) -> None:
+    """Quem tocou leva ⌈1,5 × o dano do próprio contato⌉, sem dado de resistência (rules/combat.json#outside_powers.wounds_on_touch)."""
+    toucher, tch, t, bearer = touch
+    cfg = outside.rules(c.universe).get("wounds_on_touch") or {}
+    num, den = int(cfg.get("factor_num", 3)), int(cfg.get("factor_den", 2))
+    if given and given[1]:
+        base, ids = given
+    else:
+        ids, base = [], 0
+        for expr, purpose in parts:
+            rec = _engine_roll(c, expr, f"{t.get('name')}: o golpe de {toucher} na lâmina ({purpose})", turn, toucher, rng)
+            rec.pop("_natural")
+            base += max(0, rec["total"])
+            if turn:
+                from .apply import turn_rel
+
+                attach_roll(c, turn, rec)
+                ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
+            out["rolls"].append(rec)
+            lines.append(f"🎲 {rec['purpose']}: {rec['formula']} = [{', '.join(map(str, rec['dice']))}]{rec['modifier']:+d} = {rec['total']}")
+    wound = -(-base * num // den)
+    lines.append(f"🗡️ {t.get('name')} de {bearer}: {toucher} tocou a lâmina e leva ⌈{num}/{den} × {base}⌉ = {wound} no próprio corpo "
+                 f"(rules/combat.json#outside_powers.wounds_on_touch)")
+    out["touch"] = {"toucher": toucher, "contact": base, "wound": wound}
+    if turn and wound and ids:
+        _hp_loss(c, turn, toucher, tch, wound, "roll:" + "+".join(ids) + f"*{num}/{den}", lines)

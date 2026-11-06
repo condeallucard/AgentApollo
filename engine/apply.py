@@ -20,6 +20,7 @@ from .errors import EngineError, Report
 from .domain import check_seasons
 from .sm_rules import check_rewards
 from .magic import check_casts
+from . import outside_powers as outside
 from .narration import _prose, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
@@ -475,8 +476,12 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             by_retcon = intent_type.startswith("meta.retcon") and any(r.startswith("retcon:") for r in reasons)
             for disc, rank, old in promotions:
                 new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
-                if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0) and not by_retcon:
+                if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0) and not by_retcon \
+                        and not outside.copy_reasons(reasons):  # a cópia pelo toque tem o teto dela (COPY_ABOVE)
                     _check_promotion(c, rep, rel, reasons, disc, rank)
+            # traço novo entra com número ou com narrative_only (rules/origins.json#trait_mechanics; recado nº 27)
+            if not intent_type.startswith("meta.retcon"):
+                outside.check_new_traits(c, rep, rel, before, after)
             # rank de guilda: contagem do SM §22 ou decisão de um NPC da guilda (guild.json#promotion.fast_track)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
                 _check_guild_promotion(c, rep, rel, b.get("guild") or {}, after.get("guild") or {}, reasons)
@@ -506,6 +511,10 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     if missing:
                         rep.error("TECHNIQUE_INCOMPLETE", f"{rel}: técnica nova '{t.get('name')}': {'; '.join(missing)} "
                                                           f"(rules/swordsmanship.json#technique_mechanics)")
+            # poder de outra obra com número: Milagre, limites e cópia (rules/combat.json#outside_powers; recado nº 27)
+            if not intent_type.startswith("creation."):
+                outside.check_sheet(c, rep, rel, b if before is not None else None, after,
+                                    [o for o in turn.get("state_changes", []) or [] if o.get("file") == rel], turn, intent_type)
             # morte é permanente (SM §1, §15)
             if b.get("status") == "dead" and after.get("status") != "dead":
                 if not any(r.startswith(("ressurreicao:", "retcon:")) for r in reasons):
