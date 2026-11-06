@@ -122,22 +122,28 @@ def cmd_turn_new(args) -> int:
         text += (f"\n🎲 {streak} turnos de jogo seguidos sem dado, oráculo nem ⚖️: cena com resistência ou incerteza pede check "
                  f"(--vs quem resiste); o que a ficha passa sem dado mostra a ⚖️ do scale (rules/checks.json#roll_streak)")
     # reagir não é escolher (decisão do autor, 2026-10-27)
-    ceil = c.universe.rules("social").get("initiative_ceiling") or {}
-    window, every_n = int(ceil.get("window") or 0), int((c.meta.get("config") or {}).get("npc_initiative_every_turns", 3) or 0)
-    top = int(ceil.get("factor") or 0) * -(-window // every_n) if window and every_n else 0
-    loads = turns.initiative_load(c, window) if top else []
-    over = next((i for i, k in enumerate(loads) if k < top), len(loads))  # janelas seguidas no teto, até o último turno
+    from .world import ceiling_over
+    window = int((c.universe.rules("social").get("initiative_ceiling") or {}).get("window") or 0)
+    every_n = int((c.meta.get("config") or {}).get("npc_initiative_every_turns", 3) or 0)
+    loads, top, over = ceiling_over(c)  # over: janelas seguidas no teto, até o último turno
     if over and (over - 1) % window == 0:
         text += (f"\n🏠 Teto de iniciativa: {loads[0]} dos últimos {window} turnos de jogo com iniciativa de NPC (o piso é 1 a cada "
                  f"{every_n}): a casa empurra mais que o mundo. Iniciativa nova em cena só de quem tem prazo que vence agora; o resto "
                  f"espera ou vira montagem, e o menu traz uma saída. Responder ao que um NPC trouxe não é escolher o arco "
                  f"(gm_conduct.md §3; rules/social.json#initiative_ceiling)")
     stay = c.universe.rules("narration").get("long_stay") or {}
+    same = stay.get("same_day") or {}
     stayed, here = turns.stay_streak(c) if stay.get("turns") else (0, "")
-    if stay.get("turns") and stayed >= int(stay["turns"]) and (stayed - int(stay["turns"])) % int(stay.get("every") or 1) == 0:
-        text += (f"\n🚪 {stayed} turnos de jogo seguidos em {(c.location(here) or {}).get('name') or here}: o menu traz uma saída "
-                 f"(outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele; "
-                 f"ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
+    sameday = turns.day_streak(c) if same.get("turns") else 0
+    hit = lambda n, r: bool(r.get("turns")) and n >= int(r["turns"]) and (n - int(r["turns"])) % int(r.get("every") or 1) == 0  # noqa: E731
+    why = ([f"{stayed} turnos de jogo seguidos em {(c.location(here) or {}).get('name') or here}"] if hit(stayed, stay) else []) + (
+        [f"{sameday} turnos de jogo no mesmo dia"] if hit(sameday, same) else [])
+    if why and not (c.load("world/encounter.json", {}) or {}).get("active"):  # uma linha só, fora de combate (recado nº 26)
+        nxt = turns.next_clock(c)
+        text += (f"\n🚪 {' e '.join(why)}: o menu traz uma saída que caiba no lugar (outro lugar, dormir, a semana de treino, "
+                 f"pular até o próximo compromisso, um fio parado; na masmorra, voltar à superfície), dizendo o que espera o PC e "
+                 f"o que anda sem ele" + (f"; o que vence enquanto isso: {nxt}" if nxt else "")
+                 + "; ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
     from .domain import faceless_opposition
     faceless = faceless_opposition(c) if int(tid[1:]) % 10 == 0 else []
     if faceless:
@@ -164,7 +170,7 @@ def cmd_turn_new(args) -> int:
                  + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
                              "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "roll_streak": streak,
-                             "initiative_load": loads[0] if loads else 0, "stay": stayed}, text)
+                             "initiative_load": loads[0] if loads else 0, "stay": stayed, "same_day": sameday}, text)
 
 
 def cmd_turn_add(args) -> int:

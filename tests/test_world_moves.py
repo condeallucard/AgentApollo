@@ -1,0 +1,167 @@
+"""O mundo anda sem o PC empurrar: tempo, elenco, privacidade e fama.
+
+Recado nº 26 do Designer (2026-11-06), achado dante_silbern T000159 ("ninguém quer e ninguém vai atrás"): 51 turnos em
+3 dias; Gerard e Pernida em cena quase sempre, e o G3 deles (recomendar candidatos) nunca virava lance; o Dante sozinho em
+12% das cenas; renome 21 em Ars e nenhuma regra fazendo a fama atrair alguém. Regras: rules/narration.json#long_stay
+(same_day), rules/social.json#npc_initiative (in_scene, seeks), #scene_cast, #cast_rotation (absent_days) e #fame.draw.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+
+from support import PC, START_DAY, SandboxCase, create, op
+
+from engine import cli, memory
+from engine import turns as turns_mod
+
+DAY = 1440
+
+
+class WorldMovesTest(SandboxCase):
+    def turn_new(self) -> str:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.reopen().root), "--input", "ação de teste"])  # o play seguinte reusa o proposto
+        return buf.getvalue()
+
+    def advance(self, days):
+        return turns_mod.advance_time(self.reopen(), days * DAY, kind="world.tick", note=f"{days} dias passam")
+
+    def warns(self, res, code):
+        return [w["message"] for w in res["warnings"] if w["code"] == code]
+
+    # ------------------------------------------------------------ A) o dia longo (long_stay.same_day)
+    def test_long_day_asks_for_a_cut_with_the_next_clock(self):
+        """15 turnos de jogo no mesmo dia: o 🚪 pede no menu uma saída que faça o tempo andar e diz o próximo relógio do
+        mundo (o fio dos lobos, dia +3). Antes, só o lugar contava (20 turnos)."""
+        for i in range(14):  # lugares alternados: o 🚪 do lugar não dispara
+            self.play(scene={"location": "loc_mata" if i % 2 else "loc_vila"})
+        self.assertNotIn("🚪", self.turn_new())
+        self.play(scene={"location": "loc_vila"})
+        out = self.turn_new()
+        self.assertIn("🚪 15 turnos de jogo no mesmo dia", out)
+        self.assertIn("o que vence enquanto isso: relógio: Lobos na mata (K450 Primavera 4)", out)
+        self.assertEqual(turns_mod.day_streak(self.reopen()), 15)
+
+    def test_long_day_stays_quiet_in_combat_and_resets_with_the_day(self):
+        """Fora de combate (a saída não cabe na luta); o dia que vira zera a conta."""
+        for _ in range(15):
+            self.play()
+        self.play(state_changes=[create("rules", "world/encounter.json", {"active": True, "round": 1, "order": [], "participants": []})])
+        self.assertNotIn("🚪", self.turn_new())
+        self.play(state_changes=[op("rules", "set", "world/encounter.json", "active", False)], time={"advance_minutes": DAY})
+        self.assertEqual(turns_mod.day_streak(self.reopen()), 1)
+
+    # ------------------------------------------------------------ B) a iniciativa em cena traz o objetivo
+    def test_in_scene_initiative_carries_the_goal_and_the_search(self):
+        """A iniciativa em cena dizia só 'age em cena (está presente)': o NPC reagia ao PC e o objetivo dele nunca andava.
+        Agora traz o avanço (o objetivo parado há mais tempo) e, com goals[].seeks, o oráculo e o check da busca."""
+        self.play(state_changes=[op("world", "set", "agent_state/npc_bruno.json", "goals[0].seeks",
+                                    {"what": "um ferreiro adulto que queira aprender", "where": "loc_vila"})])
+        pending = self.advance(5)["world_tick"]["pending"]
+        line = next(p for p in pending if p.startswith("Iniciativa vencida: npc_bruno age em cena"))
+        self.assertIn("pelo que quer: proteger a vila (motivo: G1)", line)
+        self.assertIn("procura um ferreiro adulto que queira aprender em Vila de Teste: o oráculo diz se existe", line)
+        self.assertIn("o consentimento é dela, em cena", line)
+        recap = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn("npc_bruno — lance: em cena — pelo que quer: proteger a vila", recap)
+
+    def test_in_scene_advance_waits_for_the_scene_in_combat(self):
+        """Em combate, ele reage à luta e o avanço roda fora de cena quando a cena acabar (social.json#npc_initiative.in_scene)."""
+        self.play(state_changes=[create("rules", "world/encounter.json", {"active": True, "round": 1, "order": [], "participants": []})])
+        pending = self.advance(5)["world_tick"]["pending"]
+        line = next(p for p in pending if p.startswith("Iniciativa vencida: npc_bruno age em cena"))
+        self.assertIn("a luta está aberta: reage à cena, e o avanço (proteger a vila (motivo: G1)) roda fora de cena", line)
+
+    def test_seeks_needs_what_and_an_existing_place(self):
+        """seeks sem 'what' ou com lugar que não existe é recusado: a busca precisa de onde rolar (rules/domain.json#population_floor)."""
+        self.assert_refused("SCHEMA", state_changes=[op("world", "set", "agent_state/npc_bruno.json", "goals[0].seeks",
+                                                        {"what": "ferreiro", "where": "loc_nao_existe"})])
+        self.play(state_changes=[op("world", "set", "agent_state/npc_bruno.json", "goals[0].seeks", {"what": "ferreiro"})])
+
+    # ------------------------------------------------------------ C) privacidade e elenco
+    def room(self, private_to):
+        return create("world", "world/locations/loc_quarto_ana.json",
+                      {"id": "loc_quarto_ana", "name": "Quarto de Ana", "kind": "edificio", "parent": "loc_vila",
+                       "private_to": private_to})
+
+    def test_private_room_warns_who_enters_without_a_motive(self):
+        """O quarto do PC: sozinho por padrão. Quem entra sem decisão com motivo no turno leva SCENE_PRIVATE; quem tem
+        motivo gravado (bate na porta) ou está em private_to (o cônjuge) entra sem aviso (social.json#scene_cast.private)."""
+        self.play(state_changes=[self.room([])])
+        res = self.play(scene={"location": "loc_quarto_ana", "present": [PC, "npc_bruno"]})
+        self.assertIn("npc_bruno", self.warns(res, "SCENE_PRIVATE")[0])
+        self.play(scene={"location": "loc_vila", "present": [PC]})
+        knock = {"npc": "npc_bruno", "decision": "bate na porta do quarto para avisar da patrulha", "uses_knowledge": [],
+                 "perceived": [], "motive": ["G1"]}
+        res = self.play(scene={"location": "loc_quarto_ana", "present": [PC, "npc_bruno"]}, npc_decisions=[knock])
+        self.assertEqual(self.warns(res, "SCENE_PRIVATE"), [])
+        res = self.play(scene={"location": "loc_quarto_ana", "present": [PC]})
+        self.assertEqual(self.warns(res, "SCENE_PRIVATE"), [])
+
+    def test_private_to_lets_the_spouse_in(self):
+        self.play(state_changes=[self.room(["npc_bruno"])])
+        res = self.play(scene={"location": "loc_quarto_ana", "present": [PC, "npc_bruno"]})
+        self.assertEqual(self.warns(res, "SCENE_PRIVATE"), [])
+
+    def test_private_to_lists_characters(self):
+        self.assert_refused("SCHEMA", state_changes=[self.room(["npc_ninguem"])])
+
+    def test_cast_rotation_counts_days_and_trusts_recorded_reasons(self):
+        """O aviso contava turnos (10): o companheiro que ia dormir em casa já disparava. Agora conta dias de jogo (3) e
+        se cala se o NPC tem local na ficha e intenção no agent_state (cast_rotation.absent_days)."""
+        tid = turns_mod.next_turn_id(self.reopen())
+        bond = [op("npc:npc_bruno", "set", "relationships/npc_bruno.json", f"edges[to={PC}].bond", 2),
+                op("npc:npc_bruno", "append", "relationships/npc_bruno.json", f"edges[to={PC}].history",
+                   {"turn": tid, "change": 1, "why": "ela o ajudou com a cerca"})]
+        self.play(state_changes=bond, events=[{"type": "social", "summary": "Bruno conversa com Ana", "actors": [PC, "npc_bruno"],
+                                               "location": "loc_vila", "importance": 2}])
+        for _ in range(12):  # 12 turnos no mesmo dia, sem o Bruno: antes era aviso
+            self.play(scene={"present": [PC]})
+        self.assertEqual(memory.recap(self.reopen())["absent_bond_npcs"], [])
+        self.advance(4)
+        absent = memory.recap(self.reopen())["absent_bond_npcs"]
+        self.assertEqual([a["npc"] for a in absent], ["npc_bruno"])
+        self.assertGreater(absent[0]["days"], 3)
+        self.play(state_changes=[op("world", "set", "agent_state/npc_bruno.json", "intentions", ["consertar a cerca em casa"]),
+                                 op("rules", "set", "entities/characters/npc_bruno.json", "location", "loc_vila")])
+        self.assertEqual(memory.recap(self.reopen())["absent_bond_npcs"], [])
+
+    # ------------------------------------------------------------ D) a fama atrai gente
+    def fame(self, renome=21, rumor=True):
+        changes = [op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": renome, "reputacao": 60, "epithets": []}})]
+        news = [{"about": [PC], "statement": "Ana venceu o urso da mata sozinha", "accurate": True, "origin": "loc_vila",
+                 "reach": [{"to": "loc_vila", "day": START_DAY + 1}]}] if rumor else []
+        self.play(state_changes=changes, rumors=news,
+                  events=[{"type": "combat", "summary": "Ana vence o urso na praça", "actors": [PC], "location": "loc_vila",
+                           "witnesses": ["npc_bruno"], "importance": 5}])
+
+    def test_fame_draw_weekly_with_fresh_news(self):
+        """Renome 21 e um rumor entregue na região nos últimos 30 dias: a cada 7 dias, o tick lista FAME_DRAW com a faixa do
+        oráculo (21 × 2 = 42% → incerto) e a tabela de quem vem; a semana contada não se conta de novo."""
+        self.fame()
+        pending = self.advance(7)["world_tick"]["pending"]
+        draw = [p for p in pending if p.startswith("FAME_DRAW loc_vila")]
+        self.assertEqual(len(draw), 1, pending)
+        self.assertIn("1 semana(s) com notícia nova (R0001)", draw[0])
+        self.assertIn("--likelihood incerto", draw[0])
+        self.assertIn("rules/social.json#fame.draw.who", draw[0])
+        self.assertEqual(self.load("agent_state/world.json")["fame_draw_last"]["loc_vila"], START_DAY + 7)
+        self.assertFalse(any(p.startswith("FAME_DRAW") for p in self.advance(3)["world_tick"]["pending"]))
+
+    def test_fame_draw_needs_fresh_news_and_the_threshold(self):
+        """Sem rumor novo na região a janela fica fechada (a klein só recebe visita quando volta a ser assunto); abaixo de
+        renome 20, nada."""
+        self.fame(rumor=False)
+        self.assertFalse(any(p.startswith("FAME_DRAW") for p in self.advance(7)["world_tick"]["pending"]))
+        self.fame(renome=12)
+        self.assertFalse(any(p.startswith("FAME_DRAW") for p in self.advance(7)["world_tick"]["pending"]))
+
+    def test_fame_draw_window_closes_after_the_news_gets_old(self):
+        """O rumor do dia +1 abre a janela até o dia +31: a semana do dia +35 já não tira (npc_initiative.discovery_days)."""
+        self.fame()
+        res = self.advance(35)["world_tick"]["pending"]
+        draw = next(p for p in res if p.startswith("FAME_DRAW loc_vila"))
+        self.assertIn("4 semana(s) com notícia nova", draw)  # dias +7, +14, +21, +28

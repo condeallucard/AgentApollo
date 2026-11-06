@@ -197,6 +197,29 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
                                         f"longe vai num know com o que soube)")
 
 
+def _check_private_scene(c: Campaign, turn: dict, rep: Report) -> None:
+    """Lugar privado (local com 'private_to'; vazio = só o PC): quem não está na lista e entra no scene.present sem decisão
+    com motivo no turno (--motive ou --uses) recebe SCENE_PRIVATE (rules/social.json#scene_cast.private; recado nº 26 do
+    Designer). Entrar = não estava na cena de antes no mesmo lugar; o patrono, que só o PC vê, não conta."""
+    old, new = c.load("scene.json", {}), turn.get("scene") or {}
+    where = new.get("location") or old.get("location")
+    loc = c.location(where) if where else None
+    if not loc or "private_to" not in loc:
+        return
+    pc = c.meta.get("player_character")
+    allowed = set(loc.get("private_to") or []) | {pc, _patron_id(c)}
+    before = set(old.get("present") or []) if old.get("location") == where else set()
+    why = {d.get("npc") for d in turn.get("npc_decisions") or [] if d.get("motive") or d.get("uses_knowledge")}
+    out = sorted(n for n in (new.get("present") or old.get("present") or []) if n not in allowed | before | why
+                 and (c.character(n) or {}).get("kind") == "npc")
+    if out:
+        rep.warn("SCENE_PRIVATE", f"{', '.join(out)} na cena de {loc.get('name') or where}, lugar privado (private_to: "
+                                  f"{', '.join(loc.get('private_to') or [pc])}), sem decisão com motivo neste turno: quem entra "
+                                  f"precisa de motivo gravado (chamado, agenda ou decisão com --motive ou --uses) e bate na "
+                                  f"porta, e quem abre é o jogador; se não entrou, tire do scene.present "
+                                  f"(rules/social.json#scene_cast.private)")
+
+
 def _check_arrivals(c: Campaign, turn: dict, rep: Report) -> None:
     """Chegada ou compromisso com prazo que vive só no saber nunca vem: o mundo traz o que tem schedule.
     As palavras são da língua da campanha

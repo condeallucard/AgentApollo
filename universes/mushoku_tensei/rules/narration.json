@@ -46,7 +46,8 @@
     "source": "rpg_adaptation, decisão do autor (2026-10-27, pop-up); menu de policies/narration.md §6.4 ('o que o lugar oferece, o que vem')",
     "turns": 20,
     "every": 10,
-    "rule": "🚪 no turn new: com 'turns' turnos de jogo seguidos no mesmo lugar (e de novo a cada 'every'), o menu traz uma saída (outro lugar, pular até o próximo compromisso, um fio parado), dizendo o que espera o PC e o que anda sem ele. Não é recusa nem empurrão: ficar é escolha do jogador quando havia saída",
+    "same_day": {"turns": 15, "every": 10, "source": "rpg_adaptation, recado nº 26 do Designer (2026-11-06; achado dante_silbern T000159: 51 turnos em 3 dias, o dia 16 com 41, e os relógios andam a cada 5 dias)", "note": "o mesmo 🚪, contado em turnos de jogo seguidos no mesmo dia de jogo: o mundo só anda com tempo. Replay da leva 91 (turnos de jogo seguidos no mesmo dia, sem meta, criação nem mundo): 15 dispara 5 vezes na dante (T000047, T000069, T000079, T000125, T000140; os dias 9, 10 e 16 de 17, 25 e 32 turnos) e 1 na klein (T000025, o dia 2 com 22); o recado contava 6 e 6, com outra contagem"},
+    "rule": "🚪 no turn new, fora de combate: com 'turns' turnos de jogo seguidos no mesmo lugar, ou 'same_day.turns' no mesmo dia de jogo (e de novo a cada 'every'), o menu traz uma saída que caiba no lugar (outro lugar, dormir, a semana de treino, pular até o próximo compromisso, um fio parado; na masmorra, voltar à superfície) e diz o próximo relógio do mundo que vence. Não é recusa nem empurrão: ficar é escolha do jogador quando havia saída.",
     "note": "Medido em 2026-10-27, replay do turn new no histórico (lugar da cena ou do evento de cada turno de jogo): dante 6 vezes em 2 corridas no solar (T000038, T000054, T000067, T000068; T000185, T000199); klein 1 (T000136, 20 turnos no solar, a leitura dos livros de K439)"
   },
   "agency_patterns": {

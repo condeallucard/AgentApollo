@@ -86,6 +86,50 @@ def anomaly_reaction_due(c: Campaign) -> list[str]:
             for org in rule.get("reactors", []) if not any(org in (t.get("related") or []) for t in threads)]
 
 
+def fame_draw_due(c: Campaign, rumors: list[dict], ws: dict, start_abs: int, end_abs: int) -> list[str]:
+    """A fama atrai gente (rules/social.json#fame.draw; recado nº 26 do Designer, decisão do autor de 2026-11-06): uma tirada
+    por semana de jogo, por região com renome ≥ renome_from, só com rumor sobre o PC por esse nome entregue ali nos últimos
+    npc_initiative.discovery_days dias. Muda ``ws`` (fame_draw_last, o dia da última semana contada: um salto não conta a
+    mesma semana duas vezes; a primeira vez conta do começo do tick, sem semanas retroativas)."""
+    social = c.universe.rules("social")
+    rule = (social.get("fame") or {}).get("draw") or {}
+    if not rule:
+        return []
+    every, window = int(rule.get("every_days", 7)), int((social.get("npc_initiative") or {}).get("discovery_days", 30))
+    bands = (c.universe.rules("checks").get("oracle") or {}).get("likelihoods") or {}
+    pc, last, out = c.meta.get("player_character"), ws.setdefault("fame_draw_last", {}), []
+    for name, region, rec in fame_records(c.load("world/fame.json", {"regions": {}})):
+        renome = int(rec.get("renome", 0) or 0)
+        if renome < int(rule.get("renome_from", 20)):
+            continue
+        key = f"{name}@{region}" if name else region
+        marks = list(range(int(last.get(key, start_abs)) + every, end_abs + 1, every))
+        last.setdefault(key, start_abs)
+        if not marks:
+            continue
+        last[key] = marks[-1]
+        fresh = {m: sorted(r["id"] for r in rumors if not r.get("retracted") and r.get("as") == name and pc in (r.get("about") or [])
+                           and any(x.get("to") == region and m - window <= int(x.get("day", -1)) <= m for x in r.get("reach") or []))
+                 for m in marks}
+        weeks = [m for m in marks if fresh[m]]
+        if not weeks:
+            continue
+        chance = min(int(rule.get("chance_cap", 90)), renome * int(rule.get("chance_per_renome", 2)))
+        band = min(bands, key=lambda b: (abs(int(bands[b]) - chance), -int(bands[b]))) if bands else "incerto"
+        rep = int(rec.get("reputacao", 50) or 50)
+        low = rule.get("low_reputation") or {}
+        swap = (f"; reputação {rep}: o 1 vira {low.get('1')} e o 2, {low.get('2')}" if rep < int(low.get("below", 0)) else "")
+        who = name or ((c.character(pc) or {}).get("profile") or {}).get("name") or pc
+        ids = ", ".join(sorted({i for m in weeks for i in fresh[m]}))
+        place = (c.location(region) or {}).get("name") or region
+        out.append(f"FAME_DRAW {region}{f' (como {name})' if name else ''}: {len(weeks)} semana(s) com notícia nova ({ids}). "
+                   f"Por semana: oracle --likelihood {band} --question \"alguém em {place} procura {who} pelo que ouviu?\" "
+                   f"--why \"fame.draw: renome {renome} × {rule.get('chance_per_renome', 2)} = {chance}%, faixa {band}\"; com SIM, "
+                   f"roll 1d6 em rules/social.json#fame.draw.who{swap}. A linha cabe num rumor citado, senão a próxima; a pessoa "
+                   f"nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita")
+    return out
+
+
 def monopoly_reaction_due(c: Campaign) -> list[str]:
     """Domínio com banco: os vizinhos do mapa político notam e reagem (SM §30-A-2) até existir fio ativo ligando os dois."""
     powers = {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
@@ -330,6 +374,29 @@ def theme_carriers(c: Campaign, pattern: str, near: str | None, cap: int = 3) ->
         else ["ninguém no estado nem no cânone: estabeleça quem, pela região"]
 
 
+def scene_turns(c: Campaign) -> list[dict]:
+    """Turnos de jogo aplicados, do mais novo ao mais velho (fora de meta, criação e mundo, como no rollless_streak)."""
+    return [t for t in (c.load(rel) for rel in reversed(c.listdir("turns"))) if t.get("status") == "applied"
+            and not ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world."))]
+
+
+def initiative_load(c: Campaign, window: int) -> list[int]:
+    """Por turno de jogo, do mais novo ao mais velho: quantos dos 'window' turnos até ele tiveram decisão de NPC com
+    initiative (rules/social.json#initiative_ceiling)."""
+    flags = [any(d.get("initiative") for d in t.get("npc_decisions") or []) for t in scene_turns(c)]
+    return [sum(flags[i:i + window]) for i in range(max(0, len(flags) - window + 1))]
+
+
+def ceiling_over(c: Campaign) -> tuple[list[int], int, int]:
+    """O teto de iniciativa (rules/social.json#initiative_ceiling): (cargas por janela, do turno mais novo ao mais velho; o
+    teto; quantas janelas seguidas, até o último turno, estão no teto). Ativo = a última > 0."""
+    ceil = c.universe.rules("social").get("initiative_ceiling") or {}
+    window, every_n = int(ceil.get("window") or 0), int((c.meta.get("config") or {}).get("npc_initiative_every_turns", 3) or 0)
+    top = int(ceil.get("factor") or 0) * -(-window // every_n) if window and every_n else 0
+    loads = initiative_load(c, window) if top else []
+    return loads, top, next((i for i, k in enumerate(loads) if k < top), len(loads))
+
+
 NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agora")
 
 
@@ -352,6 +419,40 @@ def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str
                      + (f" (depois: {', '.join(m for m, _ in rest[1:])})" if rest[1:] else ""))
 
 
+def stalest_want(c: Campaign, npc: str, st: dict) -> tuple[str | None, str | None, dict | None]:
+    """O que anda dele: o passo do plano; sem plano, o objetivo ativo parado há mais tempo (o último turno em que uma decisão
+    dele o citou em motive; desempate: priority); só sem objetivo, a 1ª intenção, que é do momento (decisão do autor,
+    2026-10-26: ordem aceita em G2/G3 nunca virava lance, porque a 1ª intenção 'Guardar o Rei' vencia sempre).
+    (motivo, o que quer, o objetivo)."""
+    _, step = npc_wants(st)
+    goals = [g for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id") and g.get("status", "active") == "active"]
+    cited = {str(m): t["turn"] for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
+             for d in t.get("npc_decisions") or [] if d.get("npc") == npc for m in d.get("motive") or []} if goals else {}
+    goal = min(goals, key=lambda g: (cited.get(g["id"], ""), -int(g.get("priority") or 0)), default=None)
+    if step:
+        ref = live_plan(st).get("goal") or "plano"
+        return ref, step, next((g for g in goals if g["id"] == ref), None)
+    if goal:
+        return goal["id"], goal.get("text"), goal
+    if st.get("intentions"):
+        return "i1", st["intentions"][0], None
+    return None, None, None
+
+
+def advance_text(c: Campaign, npc: str, st: dict | None = None) -> str | None:
+    """O lance de avanço, com a busca do objetivo que procura (rules/social.json#npc_initiative.seeks; AGENTS §8)."""
+    ref, want, goal = stalest_want(c, npc, c.load(f"agent_state/{npc}.json", {}) if st is None else st)
+    if not ref:
+        return None
+    seeks = (goal or {}).get("seeks") or {}
+    where = seeks.get("where")
+    place = ((c.location(where) or {}).get("name") or where) if where else "onde ele está"
+    return (f"{want} (motivo: {ref})" + (
+        f"; procura {seeks.get('what') or 'o que o objetivo diz'} em {place}: o oráculo diz se existe (faixa pelo tamanho do "
+        f"lugar, rules/domain.json#population_floor, e pelo que se procura), o check de quem procura diz se acha; o achado vem "
+        f"com nome, ofício, rank observado e o que a pessoa quer, e o consentimento é dela, em cena" if seeks else ""))
+
+
 def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[str, str]]:
     """Os lances que o estado do NPC sustenta, cada um com o motivo a citar (decisão do autor, 2026-10-22). O engine nunca
     inventa motivo: o impulso da ameaça limita os lances (Apocalypse World), e justificativa escrita depois sai plausível e
@@ -363,24 +464,9 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     name = lambda n: ((c.character(n) or {}).get("profile") or {}).get("name") or n  # noqa: E731
     ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
     eligible: list[tuple[str, str]] = []
-    _, step = npc_wants(st)
-    # o objetivo parado há mais tempo (o último turno em que uma decisão dele o citou em motive), depois a prioridade; a
-    # intenção é do momento e só vale sem objetivo (decisão do autor, 2026-10-26
-    # ordem aceita em G2/G3 nunca virava lance, porque a 1ª intenção 'Guardar o Rei' vencia sempre)
-    goals = [g for g in st.get("goals") or [] if isinstance(g, dict) and g.get("id") and g.get("status", "active") == "active"]
-    cited = {str(m): t["turn"] for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
-             for d in t.get("npc_decisions") or [] if d.get("npc") == npc for m in d.get("motive") or []} if goals else {}
-    goal = min(goals, key=lambda g: (cited.get(g["id"], ""), -int(g.get("priority") or 0)), default=None)
-    ref = want = None
-    if step:
-        ref, want = live_plan(st).get("goal") or "plano", step
-    elif goal:
-        ref, want = goal["id"], goal.get("text")
-    elif st.get("intentions"):
-        ref, want = "i1", st["intentions"][0]
-    if ref:
-        eligible.append(("avanco", f"avança o próprio plano: {want} (motivo: {ref}); desfecho incerto = check com a ficha dele, e "
-                                   f"a falha é revés"))
+    adv = advance_text(c, npc, st)
+    if adv:
+        eligible.append(("avanco", f"avança o próprio plano: {adv}; desfecho incerto = check com a ficha dele, e a falha é revés"))
     linked = linked_npcs(c, npc)
     if linked:  # quem agiu por último no mundo: o assunto que está andando
         last = {a: e.get("id") or "" for e in ledger for a in e.get("actors") or [] if a in linked}
@@ -463,9 +549,23 @@ def initiative_pick(c: Campaign, pairs: list[tuple[str, bool]], since: int | Non
     return [p for p in pairs if p[1] or p[0] in overdue or p[0] in keep], len(queue) - len(keep)
 
 
+def scene_advance(c: Campaign, npc: str) -> str:
+    """Em cena, o que anda dele (rules/social.json#npc_initiative.in_scene): o mesmo avanço de fora de cena; com o teto de
+    iniciativa ou em combate, o avanço roda fora de cena quando a cena acabar (recado nº 26 do Designer)."""
+    adv = advance_text(c, npc)
+    if not adv:
+        return ""
+    later = "a luta está aberta" if (c.load("world/encounter.json", {}) or {}).get("active") else (
+        "o 🏠 do teto de iniciativa está ativo" if ceiling_over(c)[2] else "")
+    if later:
+        return f" — {later}: reage à cena, e o avanço ({adv}) roda fora de cena quando a cena acabar"
+    return (f" — pelo que quer: {adv}; se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a "
+            f"cena acabar")
+
+
 def initiative_lines(c: Campaign, pairs: list[tuple[str, bool]], since: int | None = None) -> list[str]:
     shown, waiting = initiative_pick(c, pairs, since)
-    lines = [f"Iniciativa vencida: {npc} age em cena (está presente) (skill rpg-npc-act)" if in_scene else
+    lines = [f"Iniciativa vencida: {npc} age em cena (está presente){scene_advance(c, npc)} (skill rpg-npc-act)" if in_scene else
              f"Iniciativa vencida: {npc} age fora de cena — lance: {initiative_move(c, npc)[1]}; cite o motivo (--motive ou "
              f"--uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)" for npc, in_scene in shown]
     if waiting:
@@ -773,6 +873,8 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         report += lines
     if rchanged:
         c.stage("world/rumors.json", rumors)
+    pending += fame_draw_due(c, rumors.get("rumors", []), ws, start_abs, end_abs)  # depois da entrega: o rumor de hoje abre a janela
+    c.stage("agent_state/world.json", ws)
 
     # pendências que pedem decisão do agente
     pending += initiative_lines(c, initiative_due(c, end_abs, int(end_clock.get("minute", 0))), start_abs)

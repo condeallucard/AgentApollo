@@ -613,6 +613,11 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
         at = (data.get("next_initiative") or {}).get("at")
         if at is not None and at not in cal.get("day_periods", {}):
             rep.error("SCHEMA", f"{stem}: next_initiative.at {at!r} não é período de calendar.json#day_periods", rel)
+        for g in data.get("goals") or []:  # rules/social.json#npc_initiative.seeks (recado nº 26)
+            seeks = g.get("seeks") if isinstance(g, dict) else None
+            if seeks is not None and not (isinstance(seeks, dict) and seeks.get("what") and (not seeks.get("where") or c.location(seeks["where"]))):
+                rep.error("SCHEMA", f"{stem}: goals[{g.get('id')}].seeks é {{\"what\": \"…\", \"where\": \"<local existente>\"}}, não "
+                                    f"{json.dumps(seeks, ensure_ascii=False)} (rules/social.json#npc_initiative.seeks)", rel)
         plan = data.get("plan")  # o plan em texto quebrava o tick (achado dante_silbern T000080)
         if plan is not None and not (isinstance(plan, dict) and isinstance(plan.get("steps", []), list)
                                      and all(isinstance(s, dict) and s.get("text") for s in plan.get("steps", []))):
@@ -769,6 +774,10 @@ def _validate_events(c: Campaign, rep: Report) -> None:
 
 def _validate_locations(c: Campaign, rep: Report) -> None:
     for rel in c.listdir("world/locations"):
+        priv = (c.load(rel, {}) or {}).get("private_to", [])  # rules/social.json#scene_cast.private (recado nº 26)
+        if not isinstance(priv, list) or any(not c.character(str(x)) for x in priv):
+            rep.error("SCHEMA", f"private_to é lista de ids de personagem (vazia = só o PC), não {json.dumps(priv, ensure_ascii=False)} "
+                                f"(rules/social.json#scene_cast.private)", rel)
         band = (c.load(rel, {}) or {}).get("fauna_band")
         if band is not None and R.band_pair(c.universe, band) is None:
             rep.error("FAUNA_BAND_FORMAT", f"fauna_band {json.dumps(band, ensure_ascii=False)} não é faixa: [\"D\", \"S\"] ou "

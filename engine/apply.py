@@ -31,7 +31,8 @@ from .apply_domain import (_check_fame_and_devotion, _check_feat_marked, _check_
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
 from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_desire
-from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_ties, _last_unmarked_npc,
+from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
+                        _last_unmarked_npc,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
 from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_bond_steps, _check_death_saves, _check_guild_promotion,
@@ -182,6 +183,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
     _check_event_scene(c, turn, rep)  # antes do _apply_scene: compara com a cena de antes do turno
     _check_arrivals(c, turn, rep)
+    _check_private_scene(c, turn, rep)  # antes do _apply_scene: quem entra é o que não estava na cena de antes
     relabeled = _apply_scene(c, turn, relevant, rep)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
     if end_abs > start_abs and relevant and stale:  # a retomada lê a cena

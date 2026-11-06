@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .sm_rules import echoes_due, rewards_due
-from .world import (anomaly_reaction_due, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
+from .world import (anomaly_reaction_due, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
                     theme_holders, wants_review)
 from .errors import EngineError
 from .jsonio import write_atomic
@@ -302,7 +302,6 @@ def recap(c: Campaign) -> dict:
     ws = c.load("agent_state/world.json", {})
     # rotação de elenco (SM §38): NPC de vínculo ausente há muitos turnos
     rot = u.rules("social").get("cast_rotation", {})
-    now = int(meta["counters"].get("turn", 1)) - 1
     absent = []
     for rel in c.listdir("relationships"):
         data = c.load(rel)
@@ -310,10 +309,14 @@ def recap(c: Campaign) -> dict:
         edge = next((e for e in data.get("edges", []) if e.get("to") == pc_id), None)
         if not edge or src == pc_id or int(edge.get("bond", 0)) < int(rot.get("bond_at_least", 2)):
             continue
-        last = c.load(f"agent_state/{src}.json", {}).get("last_appearance_turn")
-        gap = c.play_gap(last, now)
-        if gap > int(rot.get("absent_turns_warning", 10)):
-            absent.append({"npc": src, "turns": gap})
+        st = c.load(f"agent_state/{src}.json", {})
+        if (c.character(src) or {}).get("location") and st.get("intentions"):
+            continue  # a razão da ausência já está no estado (rules/social.json#cast_rotation, recado nº 26)
+        last = st.get("last_appearance_turn")
+        seen = int((c.load(f"turns/{last}.json", {}).get("clock_after") or {}).get("absolute_day", -1)) if last else -1
+        gap = c.today() - seen if seen >= 0 else None
+        if gap is None or gap > int(rot.get("absent_days", 3)):
+            absent.append({"npc": src, "days": gap})
     cfg = meta.get("config") or {}
     patron = cfg.get("patron") if isinstance(cfg.get("patron"), dict) else None
     dna = c.load_text("memory/narration_dna.md", "")
@@ -338,7 +341,8 @@ def recap(c: Campaign) -> dict:
         "npc_initiative_due": due,
         "npc_initiative_in_scene": [npc for npc, in_scene in due_pairs if in_scene],
         "npc_initiative_waiting": waiting,
-        "npc_initiative_moves": {npc: initiative_move(c, npc)[1] for npc, in_scene in due_pairs if not in_scene},
+        "npc_initiative_moves": {npc: initiative_move(c, npc)[1] if not in_scene else "em cena" + scene_advance(c, npc)
+                                 for npc, in_scene in due_pairs},
         "turns_since_npc_initiative": ws.get("turns_since_npc_initiative", 0),
         "npc_initiative_every_turns": meta["config"].get("npc_initiative_every_turns", 3),
         "pending_turns": pending_turns,
@@ -442,7 +446,8 @@ def recap_text(data: dict) -> str:
         p = data["patron"]
         lines.append(f"🌌 Patrono: {p.get('name')} ({p.get('domain')}) · presença {p.get('presence')} · contrapartida {p.get('counterpart')} — é NPC do mundo vivo")
     if data.get("absent_bond_npcs"):
-        lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} ({a['turns']} turnos)" for a in data["absent_bond_npcs"]))
+        lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} (" + (f"{a['days']} dias" if a["days"] is not None else "nunca apareceu")
+                                                                                + ")" for a in data["absent_bond_npcs"]))
     if data.get("narration_dna"):  # o estilo da mesa volta com a retomada, não só quando alguém lembra de abrir o arquivo
         # (decisão do autor, 2026-10-26)
         lines.append("🎬 DNA da narração (memory/narration_dna.md; estilo e correções desta mesa, leia antes de narrar):")

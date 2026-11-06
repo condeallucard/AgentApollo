@@ -139,7 +139,9 @@ class TickTest(SandboxCase):
     def test_initiative_says_whether_the_npc_is_in_scene(self):
         """agents/world.md: NPC presente reage em cena; o tick não o manda agir 'fora de cena'."""
         res = self.advance(5)  # setup: npc_bruno está na cena, iniciativa no dia +4
-        self.assertIn("Iniciativa vencida: npc_bruno age em cena (está presente) (skill rpg-npc-act)", res["world_tick"]["pending"])
+        here = [p for p in res["world_tick"]["pending"] if p.startswith("Iniciativa vencida: npc_bruno age em cena (está presente)")]
+        self.assertEqual(len(here), 1, res["world_tick"]["pending"])
+        self.assertNotIn("age fora de cena", here[0])
         self.play(scene={"present": [PC]})
         res = self.advance(1)
         away = [p for p in res["world_tick"]["pending"] if p.startswith("Iniciativa vencida: npc_bruno age fora de cena — lance:")]
@@ -259,7 +261,7 @@ class TickTest(SandboxCase):
             "id": "SCH0099", "day": START_DAY + 1, "description": "extra0 cobra a dívida", "status": "pending",
             "event": {"type": "world", "summary": "extra0 cobra a dívida", "actors": ["npc_extra0"]}})])
         pending = self.advance(5)["world_tick"]["pending"]  # npc_bruno, na cena, vence no dia +4
-        away = [p.split(":")[1].split(" age")[0].strip() for p in pending if p.startswith("Iniciativa vencida") and "fora de cena" in p]
+        away = [p.split(":")[1].split(" age")[0].strip() for p in pending if p.startswith("Iniciativa vencida") and "age fora de cena" in p]
         self.assertIn("npc_extra0", away)  # agenda vencida: fora da conta
         self.assertIn("npc_extra5", away)  # plano: primeiro da fila
         self.assertEqual(len([n for n in away if n != "npc_extra0"]), 3)

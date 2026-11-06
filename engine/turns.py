@@ -22,7 +22,7 @@ from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, _step, apply_op, parse_path
 from .validate import hp_max, turn_seal
-from .world import contest_issue
+from .world import contest_issue, initiative_load, scene_turns as _scene_turns  # noqa: F401 (o cli lê turns.initiative_load)
 
 
 def next_turn_id(c: Campaign) -> str:
@@ -78,19 +78,6 @@ def rollless_streak(c: Campaign) -> int:
     return n
 
 
-def _scene_turns(c: Campaign) -> list[dict]:
-    """Turnos de jogo aplicados, do mais novo ao mais velho (fora de meta, criação e mundo, como no rollless_streak)."""
-    return [t for t in (c.load(rel) for rel in reversed(c.listdir("turns"))) if t.get("status") == "applied"
-            and not ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world."))]
-
-
-def initiative_load(c: Campaign, window: int) -> list[int]:
-    """Por turno de jogo, do mais novo ao mais velho: quantos dos 'window' turnos até ele tiveram decisão de NPC com
-    initiative (rules/social.json#initiative_ceiling)."""
-    flags = [any(d.get("initiative") for d in t.get("npc_decisions") or []) for t in _scene_turns(c)]
-    return [sum(flags[i:i + window]) for i in range(max(0, len(flags) - window + 1))]
-
-
 def stay_streak(c: Campaign) -> tuple[int, str]:
     """Turnos de jogo seguidos no lugar da cena atual, até o último (o lugar do turno é scene.location ou o do evento
     em cena; turno sem lugar fica no anterior)."""
@@ -103,6 +90,40 @@ def stay_streak(c: Campaign) -> tuple[int, str]:
             break
         n += 1
     return n, here
+
+
+def day_streak(c: Campaign) -> int:
+    """Turnos de jogo seguidos, até o último, que terminam no dia de hoje (rules/narration.json#long_stay.same_day)."""
+    today, n = c.today(), 0
+    for t in _scene_turns(c):
+        if int((t.get("clock_after") or {}).get("absolute_day", -1)) != today:
+            break
+        n += 1
+    return n
+
+
+def next_clock(c: Campaign) -> str | None:
+    """O que vence enquanto o PC deixa o tempo passar (rules/narration.json#long_stay): o próximo relógio do mundo (facção,
+    poder do mapa político, fio) e o próximo compromisso que o PC conhece (agendado com agenda), cada um com o dia."""
+    cal = c.universe.calendar()
+    clocks = [(f.get("name") or fid, k) for fid, f in c.factions().items() for k in f.get("clocks") or []]
+    clocks += [(p.get("name") or p.get("id"), p.get("clock") or {}) for p in c.load("world/political_map.json", {}).get("powers") or []]
+    clocks += [(t.get("title"), t.get("clock") or {}) for t in c.load("threads.json", {}).get("threads") or [] if t.get("status") == "active"]
+    found = [(int(k["next_tick_day"]), k.get("name") or who if (k.get("name") or who) == who else f"{k['name']} ({who})")
+             for who, k in clocks if k.get("status") != "complete" and k.get("cadence_days") and k.get("next_tick_day") is not None]
+    agenda = [(int(s["day"]), s.get("description") or s.get("id")) for s in c.load("agent_state/world.json", {}).get("scheduled") or []
+              if s.get("status") == "pending" and s.get("agenda") and s.get("day") is not None]
+
+    def first(items: list[tuple[int, str]]) -> str | None:
+        if not items:
+            return None
+        day = min(d for d, _ in items)
+        year, season, d = cal_mod.from_absolute(cal, day)
+        when = cal_mod.label(cal, {"year": year, "season": season, "day": d}).rsplit(",", 1)[0]
+        names = {w.split(" (")[0]: w for k, w in reversed(items) if k == day}  # o fio com o nome do relógio da facção: um só
+        return f"{', '.join(reversed(names.values()))} ({when})"
+    parts = [f"relógio: {x}" for x in [first(found)] if x] + [f"compromisso: {x}" for x in [first(agenda)] if x]
+    return "; ".join(parts) or None
 
 
 def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tuple[str, bool]:

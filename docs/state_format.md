@@ -152,6 +152,9 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // com o filtro adulta, e a ficha de aparência infantil ou de corpo não adulto que o turno cria, põe ou move para lá é recusada
 // (CHILDLIKE_IN_ADULT_VENUE; policies/content.md). O quarto com parent na cidade, não na casa, leva o campo também
 {"id": "loc_casa_prazer_ars", "name": "…", "kind": "edificio", "parent": "loc_ars", "adult_venue": true}
+// lugar privado (o quarto, o banho, o gabinete): "private_to" é a lista de quem entra como em casa (vazia = só o PC). Os
+// outros entram com motivo gravado e batem; sem decisão com motivo no turno, SCENE_PRIVATE (rules/social.json#scene_cast)
+{"id": "loc_quarto_ana", "name": "…", "kind": "edificio", "parent": "loc_casa_ana", "private_to": ["npc_bruno"]}
 // assentamento com população: "size" ∈ rules/domain.json#population_floor e "population" acima do piso (SM §24-A)
 {"id": "loc_vila_nova", "name": "…", "kind": "vila", "parent": "loc_fittoa", "size": "aldeia", "population": 320}
 
@@ -526,11 +529,14 @@ O passo atual é o `active` ou o primeiro `pending`; objetivo que a história cu
 `wants_checked` é do engine: o dia em que o GM conferiu o que o NPC quer com a história (`npc … --checked`); sem ele ou
 com `rules/social.json#npc_in_scene.review_days` dias, a decisão do NPC recusa (`NPC_WANTS_UNCHECKED`) e o 🫂 o marca 🔎.
 O lance `avanco` da iniciativa cita o objetivo ativo parado há mais tempo (o último turno em que uma decisão do NPC o
-citou em `motive`; desempate: `priority`). Ordem do PC que o NPC aceita é objetivo,
+citou em `motive`; desempate: `priority`). Em cena, a linha da iniciativa traz o mesmo avanço. Objetivo de procurar leva
+`"seeks": {"what": "…", "where": "<local>"}` (a linha lembra o oráculo e o check da busca; `rules/social.json#npc_initiative.seeks`). Ordem do PC que o NPC aceita é objetivo,
 não intenção: a intenção é do momento e a próxima decisão a troca.
 `turns_since_theme` é do engine: por tema `present` do config, turnos de cena narrados sem ele; a cada
 `rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo"); `theme_skips`
 conta os `theme_skip` seguidos de cada tema sem ele na prosa (o segundo avisa `THEME_SKIP_REPEAT`).
+`fame_draw_last` é do engine: por região (ou `<nome>@<região>`), o dia da última semana em que o tick contou a fama que
+atrai gente (a linha da pendência do tick; `rules/social.json#fame.draw`).
 `turns_since_offstage_event` é do engine: turnos de cena sem evento longe do PC; a cada
 `rules/social.json#npc_initiative.offstage_after_turns` o `apply` nomeia quem age fora de cena ("Mundo fora de cena").
 `static_decisions` é do engine: quantas decisões seguidas sem mudar humor, intenção, plano, objetivo ou trajetória
