@@ -88,10 +88,11 @@
 00000. **Recados nº 24 e 25:** aplicados na leva 90 (`46c63279`, `56cbb8a8`, `07c85c23`, `da13b04b`) e **conferidos** (06/11),
    com 727 testes OK rodados pelo Designer e a simulação lida (Vera recusada, Marta com a decisão, a casa saindo da bolsa
    dos cinco). Os três pontos que o DEV acrescentou estão aceitos: a mesada fora da bolsa sai do tesouro; entrar na bolsa
-   pede `reason` começando com `bolsa:`; a `demo_roa` migrou os 4. Um ajuste pequeno: o `economy.json#rent.source` aponta
-   para `design/pesquisa/casas-e-aluguel.md`, que sai da árvore; trocar pelas fontes (Goucher e C14 price list). Falta:
-   a migração da dante (o OOC da leva 90, pelo autor no SESSÃO) e o OK do autor à klein (44 saem). O veredito foi ao DEV [33afae]
-   com o OK do autor (06/11). A fonte do `rent` foi trocada (`2ae822c3`) e a klein migrou (T000227–T000228, 44 NPCs). A pesquisa saiu da árvore (`git show 3efda3b5:design/pesquisa/casas-e-aluguel.md`). Falta só o OOC da leva 90 no SESSÃO (dante). **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
+   pede `reason` começando com `bolsa:`; a `demo_roa` migrou os 4. O veredito foi ao DEV [33afae] com o OK do autor;
+   a fonte do `rent` virou as páginas do Goucher (`2ae822c3`) e a klein migrou (T000227–T000228, 44 NPCs). A pesquisa saiu
+   da árvore (`git show 3efda3b5:design/pesquisa/casas-e-aluguel.md`). **Falta só** a dante: o OOC da leva 90, que o
+   autor cola no SESSÃO. **Ao retomar:** conferir que a dante ficou só com Gerard, Pernida, Rolf e Frida com saldo.
+   **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
 0000. **Recado nº 23:** aplicado na leva 89 (`620a59ea`) e **conferido** (06/11): os três achados estão no topo do
    `dev/achados_feitos.md`, há `boss_rounds` no `ranks.json` e `place_names` no `narration.json`. Falta medir na dante a
    primeira luta de chefe em rodadas.
