@@ -90,7 +90,11 @@
    sempre que algo a toca; O Progresso é permanente; os limites só valem para quem os sabe (não existem em MT); traço
    novo passivo entra com `mechanics` ou `narrative_only`. **Lição do autor:** o Designer pôs três furos para o Gerard
    perder (o 0 PV derrubado, Hoffnung só na apara, teto e "nesta luta"); nenhum limite novo entra por prudência, só os
-   da ficha aprovada. **Falta:** conferir a leva do Dev e o OOC da dante.
+   da ficha aprovada. **Aplicado na leva 92 (`646c9f19`) e conferido (06/11):** 750 testes OK rodados pelo Designer, o
+   diff das regras (`combat.json#outside_powers`, `origins.json#trait_mechanics`) e o transcript lidos, sem nerf achado.
+   O autor tirou o campo novo da Herança: o SM XI-5 já cobre ("jamais replicam"). **Falta:** o OOC da dante e da klein
+   chegar às mesas; medir a primeira luta da dante com os números. Fora do recado, sem número: o "regenera dano pesado"
+   da Pernida e o Grimório da Alma do Dante (`narrative_only`, nunca usado em jogo: `last_relevant_turn` nulo).
 000000. **Recado nº 26** (tempo, elenco, privacidade e fama; achado da dante no T000159): medido, liberado pelo autor
    (06/11, "pode mandar pro Dev"), commit `4b182321` e **enviado ao DEV [33afae]**. As três causas medidas: 51 turnos em
    3 dias; os companheiros sempre em cena, com o `cast_rotation` contando turnos; nenhuma regra faz a fama atrair gente.
