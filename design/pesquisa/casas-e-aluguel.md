@@ -31,7 +31,11 @@
   - o Rudeus estima 1 ouro Asura em cerca de 100.000 ienes, e se espanta de os pais terem comprado um livro de 7 ouros
     ([TV Tropes][tv]);
   - o preço da casa de Sharia não apareceu: o wiki recusou o acesso (HTTP 402), e as resenhas só dizem que ele baixou o
-    preço pela fama e pelos fiadores ([Light Novel Volume 8][lv8]).
+    preço pela fama e pelos fiadores ([Light Novel Volume 8][lv8]);
+  - o autor diz (06/11, "pelo que dizem") que a casa saiu por menos de 1.500 ouros Asura. Não achei a fonte em duas
+    buscas. Se o número estiver certo, ele cai na faixa da mansão urbana com terreno (400–900) até o solar (1.000–3.000)
+    do SM §25. Era uma "mansão assombrada", vendida com desconto, em Sharia. Isso confirma a escala do SM, em que casa é
+    dinheiro grande, e não a contradiz.
 
 ## As contas
 
