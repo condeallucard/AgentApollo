@@ -52,11 +52,20 @@ saíram 3 humanas e 6 de outras raças, com 3 SIM. **Recusada também** a demogr
 os pesos, e um peso puxado para a raça do gosto do PC vira prêmio por outro caminho. Volta se houver um segundo caso com
 causa de mundo (forja anã, bairro bestial). Sem trabalho de engine.
 
-### §3 — T000139, `LOC_GENERIC_NAME`: recusado (autor)
+### §3 — T000139, `LOC_GENERIC_NAME`: recusado, revisto e **aceito** (autor, 06/11)
 
-1 caso em 47 locais das duas mesas, e o Mestre já tinha corrigido o nome no mesmo turno. O padrão "tipo + cidade" exige
-uma lista de tipos por idioma e acusaria lugares únicos de fato (Guilda de Ars, Palácio de Prata). Volta se aparecer de
-novo. **Observação, não achado:** na dante, `loc_quarto_casa_ars` e `loc_quarto_lirio_ars` têm `loc_ars` como pai, e não a
+A primeira recusa partiu de uma premissa errada do Designer: supus o padrão "tipo + cidade" sem lista, que acusaria a
+Guilda de Ars e o Palácio de Prata. O desenho do DEV só dispara com um tipo de estabelecimento comum (lista no
+`narration.json` do universo) e sem palavra própria no nome, depois de tirar a cadeia de locais e as palavras de ligação.
+**Medida do DEV:** 53 nomes das duas mesas, 1 aviso (o "Salão da casa de prazer em Ars" do T000084), 0 falso positivo. O
+aviso não pesa na leitura de turno e pega o erro na criação do local, antes de o jogador ter de estranhar o nome. Pedidos ao
+DEV: o texto sugere o formato (o dono, uma marca da fachada) sem que o Mestre invente o nome por regra; a lista fica no
+universo. Lição: medir o desenho de quem propõe antes do veredito, não o que eu imagino dele.
+
+**Marcador do chefe (resposta ao DEV):** fica "pessoa com ficha conta como nomeado". Se aparecer um capanga com ficha, a
+saída é um marcador que tira a pessoa da regra, não `monster.boss` para pessoas; hoje são 0 em 67.
+
+**Observação, não achado:** na dante, `loc_quarto_casa_ars` e `loc_quarto_lirio_ars` têm `loc_ars` como pai, e não a
 casa; os dois têm `adult_venue` próprio, então nada quebra hoje.
 
 ### Registro

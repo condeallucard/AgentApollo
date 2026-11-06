@@ -89,9 +89,10 @@
    [Design] abertos foram respondidos: T000150, chefe ou nomeado em rodadas, vira **regra geral** (o DEV já aplicava:
    `boss_rounds`, `monster.boss`, `scale --chefe`; o Designer mandou três ajustes: sem armadura de roteiro, a troca da
    `narration.md` com saldo −4, e o "não fere" só para quem está 2+ acima); T000140, casa curada, **fica como está**;
-   T000139, `LOC_GENERIC_NAME`, **recusado**. **Ao retomar:** conferir o diff da leva do DEV contra os três ajustes do §1 e
-   ver se os três achados saíram do `dev/achados.md` (pedido ao DEV; se ele respondeu "move", mover o T000139 e o T000140
-   num commit só desses dois arquivos). Depois, medir na dante a primeira luta de chefe em rodadas.
+   T000139, `LOC_GENERIC_NAME`: recusado por uma premissa errada do Designer, contestado pelo DEV com medida (53 nomes, 1
+   aviso, 0 falso positivo) e **aceito pelo autor**. O DEV aceitou os três ajustes, reaplica o aviso e move os três achados
+   na leva dele. **Ao retomar:** conferir a leva do DEV (o §1 e o §3 do recado) e ver se os achados saíram do
+   `dev/achados.md`. Depois, medir na dante a primeira luta de chefe em rodadas.
 000. **Recado nº 22** (`design/recado-dev.md`): **aplicado nas levas 82–86 e na campanha (`5e60ab4c`, T135–T137) e conferido
    (05/11).** O duelo é feito A da casa; rumores R0003/R0004 chegam a Ars no dia 16; eco e recompensa do mundo vencem no dia
    162022. **Ao retomar:** medir na dante se o Mestre (agora o Claude, neste app) entrega o eco (a resposta do Konrad) e a
