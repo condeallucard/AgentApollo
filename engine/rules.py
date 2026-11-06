@@ -250,6 +250,20 @@ def fold(text: str) -> str:
     return unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode().lower().strip()
 
 
+def generic_place_name(u: Universe, name: str, around: list[str]) -> str | None:
+    """O tipo comum (casa de prazer, taverna…) quando o nome do local é só esse tipo + os nomes da cadeia acima dele
+    (rules/narration.json#place_names). Achado dante_silbern T000139: 'Salão da casa de prazer em Ars' soava como a única."""
+    rule = u.rules("narration").get("place_names") or {}
+    text = " ".join(re.findall(r"[a-z]+", fold(name)))
+    venue = next((v for v in sorted(rule.get("common_venues") or [], key=len, reverse=True)
+                  if re.search(rf"\b{re.escape(v)}\b", text)), None)
+    if venue is None:
+        return None
+    rest = set(re.sub(rf"\b{re.escape(venue)}\b", " ", text).split())
+    rest -= set(rule.get("filler") or []) | {w for a in around for w in re.findall(r"[a-z]+", fold(a))}
+    return venue if not rest else None
+
+
 def skill(u: Universe, name: str) -> tuple[str, dict]:
     """Perícia da tabela rules/checks.json#skills, pelo id ou pelo nome."""
     table = {k: v for k, v in (u.rules("checks").get("skills") or {}).items() if isinstance(v, dict)}

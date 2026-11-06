@@ -250,7 +250,7 @@ def knowledge_by_holder(c: Campaign, ids: list[str]) -> str:
 
 def cmd_scale(args) -> int:
     res = checks.run_scale(Campaign.open(args.campaign), args.actor, args.rank_of, vs=args.vs, vs_rank=args.vs_rank,
-                           potency=args.potencia)
+                           potency=args.potencia, boss=args.chefe)
     return _out(args, True, res, res["line"])
 
 
@@ -606,6 +606,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--vs", help="oponente com ficha")
     sp.add_argument("--vs-rank", help="rank do oponente sem ficha (avancado) ou letra da guilda (B)")
     sp.add_argument("--potencia", help="rank efetivo do cast, só no choque de potência pura (barreira, aura, muro, armadura)")
+    sp.add_argument("--chefe", action="store_true", help="alvo sem ficha é chefe, guardião ou nomeado: 2+ acima vai em rodadas")
 
     sp = add("check", cmd_check, "teste com números da ficha e CD da tabela")
     sp.add_argument("campaign")

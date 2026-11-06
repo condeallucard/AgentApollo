@@ -396,6 +396,8 @@ def _validate_monster(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         rep.error("SCHEMA", f"monster exige species e guild_rank ∈ {u.guild_ranks} (SM §45)", where)
         return
     rank = m["guild_rank"]
+    if "boss" in m and not isinstance(m["boss"], bool):
+        rep.error("SCHEMA", f"monster.boss é true ou false, não {m['boss']!r} (rules/ranks.json#scale_resolution.boss_rounds)", where)
     if str(m["species"]).startswith("creature_"):
         entry = u.canon_get(m["species"])
         if entry is None:

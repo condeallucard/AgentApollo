@@ -226,6 +226,37 @@ class CheckProvenanceTest(SandboxCase):
             checks.run_scale(self.c, PC, "agua")
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
+    def test_boss_two_ranks_below_goes_in_rounds(self):
+        """Achado dante_silbern T000150: a mantícora guardiã A caiu num lance só, porque o narrativo dizia 'sem combate
+        estruturado'. Decisão do jogador (2026-11-06), geral: fauna e capanga de passagem; chefe, guardião ou nomeado vai em
+        rodadas com menu, sem dado (ranks.json#scale_resolution.boss_rounds). Monstro: monster.boss; pessoa com ficha já conta;
+        sem ficha: --chefe. A dica aparece no narrativo de fauna, para o GM marcar o chefe que não marcou."""
+        from support import character, create
+        fauna = character("npc_lobo", name="Lobo", hp=30, mana=(0, 0), location="loc_vila")
+        fauna["profile"]["race"], fauna["monster"] = None, {"guild_rank": "F", "species": "lobo_teste", "stats_reason": "teste"}
+        chefe = json.loads(json.dumps(fauna))
+        chefe["id"], chefe["monster"]["boss"] = "npc_alfa", True
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "abilities.disciplines.agua", "avancado",
+                                    reason="marco:teste"),
+                                 create("world", "entities/characters/npc_lobo.json", fauna),
+                                 create("world", "entities/characters/npc_alfa.json", chefe)])
+        c = self.reopen()
+        lobo = checks.run_scale(c, PC, "agua", vs="npc_lobo")
+        self.assertEqual((lobo["scale"], lobo["boss"]), ("auto_success", False))
+        self.assertIn("fauna e capanga caem de passagem", lobo["line"])
+        self.assertIn("--chefe", lobo["line"])
+        for res in (checks.run_scale(c, PC, "agua", vs="npc_alfa"), checks.run_scale(c, PC, "agua", vs_rank="F", boss=True),
+                    checks.run_scale(c, PC, "agua", vs="npc_bruno")):  # Bruno: pessoa com ficha, nomeado
+            self.assertEqual((res["scale"], res["boss"]), ("auto_success", True), res["line"])
+            self.assertIn("EM RODADAS", res["line"])
+            self.assertIn("boss_rounds", res["line"])
+        near = checks.run_scale(c, PC, "agua", vs_rank="intermediario", boss=True)
+        self.assertEqual((near["scale"], near["boss"]), ("advantage", False), "1 rank: combate estruturado, nada muda")
+        self.assertIn("boss_rounds", self.u.rules("ranks")["scale_resolution"])
+        bad = json.loads(json.dumps(chefe))
+        bad["id"], bad["monster"]["boss"] = "npc_ruim", "sim"
+        self.assert_refused("SCHEMA", state_changes=[create("world", "entities/characters/npc_ruim.json", bad)])
+
     def test_overcharge_potency_climbs_one_step_up_to_advantage(self):
         """O cast dizia 'rank efetivo rei' e o scale usava a ficha (santo).
         Decisão do autor (2026-10-20): a escala é da ficha; no choque de potência pura, o rank efetivo acima dela sobe um

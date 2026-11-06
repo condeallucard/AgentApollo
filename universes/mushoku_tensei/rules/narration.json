@@ -82,5 +82,11 @@
     "source": "rpg_adaptation (decisão do autor 2026-11-02, recado nº 10)",
     "default": "Mushoku Tensei (anime): orquestra de Yoshiaki Fujisawa, cordas e sopros de tom folclórico; percussão grave na luta; silêncio antes do golpe que decide",
     "rule": "a mesa que importa poder de outra obra põe a trilha dela no `## Trilha` do DNA, com fonte"
+  },
+  "place_names": {
+    "source": "rpg_adaptation (achado dante_silbern T000139, 2026-11-06)",
+    "rule": "local que é um de muitos na cidade (casa de prazer, taverna, ferraria, templo) nasce com nome próprio (Lanterna Vermelha, Taverna do Candeeiro); só tipo + cidade soa como o único da cidade. Aviso LOC_GENERIC_NAME na criação ou troca do nome",
+    "common_venues": ["casa de prazer", "casa de banhos", "bordel", "prostibulo", "taverna", "estalagem", "hospedaria", "pousada", "ferraria", "oficina", "loja", "templo", "capela", "padaria", "cervejaria", "confeitaria", "botica", "armazem", "banhos"],
+    "filler": ["a", "o", "as", "os", "da", "do", "das", "dos", "de", "em", "no", "na", "nos", "nas", "salao", "sala", "casa", "cidade", "vila"]
   }
 }

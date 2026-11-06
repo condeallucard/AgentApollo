@@ -42,7 +42,7 @@ serve igual, depois de um parágrafo de "anteriormente".
      o silêncio; `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
      grava a mana e diz na 📐 o tamanho a narrar
    - dano/outros dados: `engine roll <expr> … --turn T…`
-   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar); o jogador pediu 3–5
+   - 2+ ranks acima do alvo: narrativo, sem dado (`engine scale` diz a escala sem rolar; chefe ou nomeado: em rodadas); o jogador pediu 3–5
      ações: **turno composto** (`gm_conduct.md` §7)
    - lacuna factual (fato do mundo; "fulano consegue?" é `check`), decidida pelo oráculo e não pelo mais dramático: `python3 -m engine oracle <c> --likelihood <…> --question "há…?" --why "…" --turn T…`;
      investigação = oráculo para "existe?" e `check` de quem procura para "acha?" (`gm/oracle.md`);

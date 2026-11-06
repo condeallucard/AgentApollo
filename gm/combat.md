@@ -27,7 +27,8 @@ Turno `combat.start` com:
   `combat.json#monster_by_rank` e PV máximo na faixa de
   `checks.json#threat_dc` — o engine confere (`MONSTER_STATS`; espécie do
   bestiário mantém o rank dela, `MONSTER_RANK`). Chefe ou guardião:
-  `monster.stats_reason`;
+  `monster.boss: true` (2+ ranks abaixo vai em rodadas,
+  `ranks.json#scale_resolution.boss_rounds`) e `monster.stats_reason`;
 - evento `encounter` com `creature_rank` e `location` (o engine confere a
   **faixa de fauna**; acima dela exige `cause`).
 

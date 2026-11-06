@@ -14,8 +14,8 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError
 from .magic import heritage_cost_multiplier, heritage_power
-from .checks import (DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _school, _style, _who, _with_adv, _with_dis, actor_rank,
-                     attach_roll, target_rank)
+from .checks import (BOSS_ROUNDS, DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _school, _style, _who, _with_adv, _with_dis,
+                     actor_rank, attach_roll, is_boss, target_rank)
 
 
 def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | None, oportunidade: bool) -> None:
@@ -488,6 +488,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         hit["band"] = mband["name"]
         lines.append(f"📐 {mband['name']}: {mband['means']}" + (f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
                                                                 if degree == "auto_success" else ""))
+    if degree == "auto_success" and is_boss(tgt):  # achado dante_silbern T000150: chefe 2+ abaixo não cai num lance só
+        lines.append(f"🔁 {BOSS_ROUNDS}")
     defended = False
     if (apara or esquiva) and degree in ("success", "critical_success"):
         d = _defend(c, turn, rng, how="apara" if apara else "esquiva", attacker=attacker, att=att, att_rank=rank, tmech=tmech,

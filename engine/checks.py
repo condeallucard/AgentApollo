@@ -79,13 +79,27 @@ SCALE_PT = {"auto_success": "2+ ranks acima: narrativo, sem combate estruturado 
             "normal": "mesmo rank: combate pleno",
             "disadvantage": "abaixo: desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
             "auto_failure": "3+ ranks abaixo: o golpe não chega, narrado e sem dado; vencer só por plano, terreno, sacrifício ou milagre"}
+BOSS_ROUNDS = ("2+ ranks acima, chefe ou nomeado: narrativo EM RODADAS, um turno por rodada com menu, sem dado; o alvo não fere "
+               "quem está 2+ acima e age a cada rodada com tática própria: na primeira, ela o tira do golpe (nunca aguentá-lo); da "
+               "segunda em diante o menu traz o golpe que fecha (rules/ranks.json#scale_resolution.boss_rounds)")
+BOSS_HINT = "fauna e capanga caem de passagem; chefe, guardião ou nomeado vai em rodadas com menu (--chefe; #scale_resolution.boss_rounds)"
+
+
+def is_boss(target: dict | None) -> bool:
+    """Chefe ou nomeado (ranks.json#scale_resolution.boss_rounds): monstro com monster.boss ou pessoa com ficha (NPC sem monster)."""
+    if not target:
+        return False
+    monster = target.get("monster")
+    return bool(monster.get("boss")) if isinstance(monster, dict) else target.get("kind") == "npc"
 
 
 def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_rank: str | None = None,
-              potency: str | None = None) -> dict:
+              potency: str | None = None, boss: bool = False) -> dict:
     """Escala sem dado (SM §34; ranks.json#scale_resolution): só compara os ranks, não rola nem grava.
     Achado klein_caelwyn T000189: para saber se a luta era narrada, o GM rolou um check de atletismo contra mundo:B.
-    ``potency``: rank efetivo do cast no choque de potência pura (decisão do autor, 2026-10-20; #scale_resolution.potency)."""
+    ``potency``: rank efetivo do cast no choque de potência pura (decisão do autor, 2026-10-20; #scale_resolution.potency).
+    ``boss`` (--chefe): o alvo sem ficha é chefe, guardião ou nomeado. Achado dante_silbern T000150: a mantícora guardiã A
+    caiu num lance só porque o narrativo dizia 'sem combate estruturado'; com 2+ ranks, chefe vai em rodadas com menu."""
     if not vs and not vs_rank:
         raise EngineError("BAD_ARGS", "diga contra quem: --vs <id> ou --vs-rank <rank|letra da guilda>")
     ch, target = _who(c, actor), _who(c, vs) if vs else {}
@@ -101,9 +115,11 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     if potency and rank and c.universe.rank_index(potency) > c.universe.rank_index(rank) and scale not in ("advantage", "auto_success"):
         steps = ["auto_failure", "disadvantage", "normal", "advantage"]
         scale, climb = steps[steps.index(scale) + 1], f"; potência {potency} sobe um degrau, no máximo até vantagem"
+    boss = boss or is_boss(target)
+    said = SCALE_PT[scale] if scale != "auto_success" else BOSS_ROUNDS if boss else f"{SCALE_PT[scale]}; {BOSS_HINT}"
     line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}) → "
-            f"{SCALE_PT[scale]} (rules/ranks.json#scale_resolution; sem dado)")
-    return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank}
+            f"{said} (rules/ranks.json#scale_resolution; sem dado)")
+    return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank, "boss": boss and scale == "auto_success"}
 
 
 def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:

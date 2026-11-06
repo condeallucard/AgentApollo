@@ -1,6 +1,6 @@
 ---
 name: rpg-combat
-description: Conduz combate estruturado no RPG (iniciativa, ataques, feitiços, dano, condições, morte) com números das tabelas e dados do engine. Use quando uma luta começar e o oponente não estiver 2+ ranks abaixo do PC.
+description: Conduz combate estruturado no RPG (iniciativa, ataques, feitiços, dano, condições, morte) com números das tabelas e dados do engine. Use quando uma luta começar e o oponente não estiver 2+ ranks abaixo do PC, ou for chefe, guardião ou nomeado.
 ---
 
 # Combate
@@ -9,7 +9,10 @@ Protocolo completo: `gm/combat.md`.
 
 1. **Escala primeiro**: `scale <c> --actor <id> --rank-of <arte> --vs <alvo>`
    (sem ficha: `--vs-rank avancado` ou a letra da guilda); não rola dado. 2+
-   ranks acima → sucesso automático, narrativo, sem combate estruturado.
+   ranks acima → sucesso automático, sem dado: fauna e capanga de passagem;
+   chefe, guardião ou nomeado (`monster.boss`, pessoa com ficha, `--chefe`) em
+   rodadas, um turno por rodada com menu e tática própria dele
+   (`ranks.json#scale_resolution.boss_rounds`).
 2. **Abrir** (turno `combat.start`): `create world/encounter.json`
    (`by: world`), inimigos em `entities/characters/` (monstros com
    `monster.{guild_rank, species}` e números da tabela do rank), evento `encounter` com `creature_rank` e

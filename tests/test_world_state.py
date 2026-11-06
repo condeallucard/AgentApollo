@@ -187,6 +187,27 @@ class PoliticsAndFaunaTest(SandboxCase):
                                                                        "fauna_band", bad)], events=[spider])
 
 
+    def test_common_venue_needs_a_proper_name(self):
+        """Achado dante_silbern T000139: 'Salão da casa de prazer em Ars' soou como a única casa da cidade. Um local que é um de
+        muitos (rules/narration.json#place_names.common_venues) só com tipo + nomes da cadeia avisa LOC_GENERIC_NAME na
+        criação ou troca do nome. Medido em 2026-11-06: 1 aviso em 53 nomes das duas mesas, 0 falso positivo; o lugar único
+        (guilda, palácio) e o nome próprio passam."""
+        warns = lambda res: [w for w in res["warnings"] if w["code"] == "LOC_GENERIC_NAME"]  # noqa: E731
+        base = {"kind": "edificio", "parent": "loc_vila", "fauna_band": None}
+        res = self.play(intent={"type": "creation.world"}, state_changes=[
+            create("world", "world/locations/loc_casa_v.json", dict(base, id="loc_casa_v", name="Salão da casa de prazer na Vila de Teste")),
+            create("world", "world/locations/loc_guilda_v.json", dict(base, id="loc_guilda_v", name="Guilda de Aventureiros da Vila de Teste")),
+            create("world", "world/locations/loc_tav_v.json", dict(base, id="loc_tav_v", name="Taverna do Candeeiro"))])
+        self.assertEqual([w["message"].split(":")[0] for w in warns(res)], ["loc_casa_v"])
+        self.assertIn("nome próprio", warns(res)[0]["message"])
+        res = self.play(state_changes=[op("world", "set", "world/locations/loc_casa_v.json", "name", "Lanterna Vermelha")])
+        self.assertEqual(warns(res), [])
+        res = self.play(state_changes=[op("world", "set", "world/locations/loc_tav_v.json", "name", "Taverna da Vila de Teste")])
+        self.assertEqual(len(warns(res)), 1, "a troca de nome também confere")
+        res = self.play(state_changes=[op("world", "set", "world/locations/loc_tav_v.json", "fauna_band", None)])
+        self.assertEqual(warns(res), [], "só na criação ou troca do nome: o aviso não se repete a cada turno")
+
+
 def power(pid: str, scale: str, **extra) -> dict:
     """Poder do mapa político com a ficha inteira (rosto, ferida, relógio com o 'se ninguém impedir')."""
     return {"id": pid, "name": pid, "scale": scale, "capital": "loc_asura", "population": None, "relation_to_pc": "unaware",

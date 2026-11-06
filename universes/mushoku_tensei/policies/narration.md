@@ -59,11 +59,11 @@ pode reagir ao que não viu acontecer.
   - **Exceção, só a pedido:** se o jogador pedir a cena resolvida ("pula
     para a manhã", "faz direto"), grave as palavras dele em
     `skip_requested` e entregue a cena inteira.
-- **Combate no patamar de quem luta roda em beats.** Oponente a menos de
-  2 ranks do PC ou de um companheiro que luta é `rpg-combat`: uma rodada
-  por turno, com menu, e o golpe que chega perto tem corpo (onde pegou, o
-  que doeu, o que se vê). Só oponente 2+ ranks abaixo de todos que lutam
-  cabe num parágrafo.
+- **Combate roda em beats.** Oponente a menos de 2 ranks de quem luta (PC
+  ou companheiro) é `rpg-combat`: uma rodada por turno, com menu, e o golpe
+  que chega perto tem corpo (onde pegou, o que doeu). Chefe ou nomeado 2+
+  abaixo: rodadas com menu, sem dado, com tática dele. Fauna e capanga: um
+  parágrafo.
 - Também descem a beat: negociação sob pressão, revelação em curso, o
   limiar de um clímax. Rotina e viagem sobem para montagem.
 

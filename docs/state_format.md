@@ -413,7 +413,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `stats.ac`, `attack` e `damage` são os de `combat.json#monster_by_rank`
   (`MONSTER_STATS`). Chefe, guardião ou espécime fora do comum declara
   `monster.stats_reason`, e os números ficam a critério do GM com a
-  justificativa registrada.
+  justificativa registrada. `monster.boss: true` marca chefe ou guardião:
+  com 2+ ranks abaixo de quem luta, vai em rodadas com menu
+  (`ranks.json#scale_resolution.boss_rounds`); pessoa com ficha já conta.
 
 ## `entities/factions/<id>.json`
 

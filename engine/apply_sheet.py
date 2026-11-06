@@ -339,6 +339,27 @@ def _check_promotion(c: Campaign, rep: Report, rel: str, reasons: list[str], dis
             rep.error("TUTOR_RANK", f"{rel}: {p} não tem {discipline} acima de {rank} — tutor ensina o rank que já tem")
 
 
+def _check_place_names(c: Campaign, rep: Report) -> None:
+    """LOC_GENERIC_NAME (rules/narration.json#place_names): o local que o lote cria ou renomeia, quando é um de muitos na
+    cidade, tem nome próprio. Medido em 2026-11-06: 1 aviso em 53 nomes das mesas, o 'Salão da casa de prazer em Ars'."""
+    from .jsonio import load_json
+
+    for rel in c.staged_files():
+        if not rel.startswith("world/locations/") or not rel.endswith(".json"):
+            continue
+        after = c.load(rel)
+        before = load_json(c.path(rel)) if c.path(rel).exists() else {}
+        name = after.get("name") if isinstance(after, dict) else None
+        if not name or name == (before or {}).get("name"):
+            continue
+        around = [(c.location(lid) or {}).get("name") or "" for lid in c.location_chain(after.get("parent"))]
+        venue = R.generic_place_name(c.universe, name, around)
+        if venue:
+            rep.warn("LOC_GENERIC_NAME", f"{after.get('id')}: \"{name}\" é só {venue} + o lugar: soa como o único da cidade. "
+                                         f"Dê um nome próprio, como o do dono ou uma marca da fachada (Lanterna Vermelha, "
+                                         f"Taverna do Candeeiro): set name (rules/narration.json#place_names)", rel)
+
+
 def _check_race_and_venue(c: Campaign, rep: Report) -> None:
     """Recado nº 19 do Designer (decisões do autor, 2026-11-03): a ficha que o turno cria ou muda tem povo concreto
     (RACE_NOT_CONCRETE; o legado só avisa no validate), e corpo de aparência infantil ou não adulto não entra em local
