@@ -106,8 +106,8 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
         st = c.load(f"agent_state/{cid}.json", {})
         wants, step = npc_wants(st)
         age = c.age_of(ch)  # a idade de hoje pelo birth: o texto da aparência envelhece
-        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''}) · "
-                f"{st.get('mood') or 'humor não gravado'} · quer: "
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''})"
+                f"{treatment(ch.get('profile') or {})} · {st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
                 + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
         review = wants_review(c, cid, st, c.today())
@@ -133,6 +133,17 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
         out.insert(0, "🫂 NPCs em cena (decida pelo que cada um quer e lembra: o K vai em --uses; humor, intenção ou plano novo "
                       "em --agent-state; agents/npc.md):")
     return out
+
+
+def treatment(p: dict) -> str:
+    """Sexo que não é m nem f, com o gênero gramatical da prosa (achado dante_silbern T000138/T000146: Pernida, andrógino
+    e sem sexo, saiu no feminino; o 🫂 não dizia o sexo, e o GM de conversa resumida chutou pelo nome). m e f: nada."""
+    sex = p.get("sex")
+    if not sex or sex in ("m", "f"):
+        return ""
+    g = {"m": "masculino", "f": "feminino"}.get(p.get("grammatical_gender"))
+    return (f" · {sex}, tratar no {g} gramatical" if g else
+            f" · {sex}, sem gênero gramatical gravado: pergunte ao jogador e grave profile.grammatical_gender (m|f)")
 
 
 def place_lines(c: Campaign, cap: int = 8) -> list[str]:
@@ -185,7 +196,8 @@ def cited_lines(c: Campaign, text: str, cap: int = 3) -> list[str]:
         ch = c.character(cid) or {}
         wants, step = npc_wants(c.load(f"agent_state/{cid}.json", {}))
         loc = (c.location(ch.get("location") or "") or {}).get("name") or ch.get("location") or "lugar não gravado"
-        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}) · {'morto · ' if ch.get('status') == 'dead' else ''}"
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}){treatment(ch.get('profile') or {})} · "
+                f"{'morto · ' if ch.get('status') == 'dead' else ''}"
                 f"em {loc} · quer: {'; '.join(wants) or step or 'nada gravado'}")
         mem = [i for i in own_items(c, cid) if pc in (i.get("about") or [])]
         if mem:

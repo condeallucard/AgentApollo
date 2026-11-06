@@ -200,7 +200,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   "profile": {
     "name": "Rudi",
     "race": "race_humano",  // povo concreto de rules/races.json (RACE_NOT_CONCRETE); no NPC novo, sem raça ou só o filtro ("nao_humana", "adulta"), o turn add rola pela demografia do lugar (rules/races.json#demography) e a prosa que o apresenta diz a raça (RACE_NOT_NARRATED), salvo a mais comum do lugar; o lugar pode ser criado no mesmo lote, e o appearance pode vir no lote seguinte, depois do 🎲
-    "sex": "m",
+    "sex": "m",  // m ou f; outro (andrógino, sem sexo) pede "grammatical_gender": "m"|"f", o gênero da prosa (o 🫂 o mostra; SEX_TREATMENT_UNSET)
     "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador"},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add
     "birth": {"year": 433, "season": "inverno", "day": 3},
     "physically_adult": null,

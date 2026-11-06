@@ -814,6 +814,10 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
                                                 f"mova a ficha no turno que o leva, op set {who} location {scene['location']} (o PC "
                                                 f"que viaja: travel), ou tire-o de scene.present (achado klein_caelwyn T000127)", "scene.json")
         prof = ch.get("profile") or {}
+        if prof.get("sex") not in (None, "", "m", "f") and prof.get("grammatical_gender") not in ("m", "f"):
+            # sem o gênero da prosa, o GM chuta pelo nome (achado dante_silbern T000138/T000146: Pernida no feminino)
+            rep.warn("SEX_TREATMENT_UNSET", f"{who} está em cena com sex \"{prof['sex']}\" e sem profile.grammatical_gender: "
+                                            f"pergunte ao jogador e grave m ou f (como a prosa o trata)", "scene.json")
         topics = prof.get("topics")
         if (ch.get("kind") == "npc" and prof.get("unique") and who != (patron.get("id") if isinstance(patron, dict) else None)
                 and not (isinstance(topics, list) and len([t for t in topics if isinstance(t, str) and t.strip()]) >= 2)):

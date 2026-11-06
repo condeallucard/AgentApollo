@@ -163,6 +163,22 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("\n      voz: fala devagar e conta nos dedos", next(ln for ln in lines if "(npc_bruno" in ln))
         self.assertNotIn("voz:", next(ln for ln in lines if "(npc_carla" in ln))
 
+    def test_npc_in_scene_neither_m_nor_f_shows_how_to_treat(self):
+        """Achado dante_silbern T000138/T000146: Pernida (sex 'andrógino') saiu no feminino; o 🫂 não dizia o sexo, e o GM
+        chutou. Sexo fora de m/f sai no 🫂 com o gênero gramatical gravado, ou o pedido de gravá-lo (e o aviso do validate)."""
+        from engine.memory import npc_lines
+        from engine.validate import validate_campaign
+
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.sex", "andrógino")])
+        line = next(ln for ln in npc_lines(self.reopen()) if "(npc_bruno" in ln)
+        self.assertIn("andrógino, sem gênero gramatical gravado", line)
+        self.assertIn("SEX_TREATMENT_UNSET", {w["code"] for w in validate_campaign(self.reopen()).warnings})
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.grammatical_gender", "m")])
+        lines = npc_lines(self.reopen())
+        self.assertIn("(npc_bruno, 20 anos) · andrógino, tratar no masculino gramatical · calmo", next(ln for ln in lines if "(npc_bruno" in ln))
+        self.assertNotIn("gramatical", next(ln for ln in lines if "(npc_carla" in ln))  # m e f: nada
+        self.assertNotIn("SEX_TREATMENT_UNSET", {w["code"] for w in validate_campaign(self.reopen()).warnings})
+
     def test_npc_in_scene_deciding_without_what_he_remembers_is_warned(self):
         """Recomendação 4 da pesquisa, decisões do autor (2026-10-22): o NPC
         em cena que decide sem citar a lembrança que o bloco 🫂 mostrou dele sobre quem está ali ganha aviso com os K

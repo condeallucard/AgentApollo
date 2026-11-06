@@ -370,6 +370,15 @@ class NarrationAuditTest(SandboxCase):
             op("rules", "set", f"entities/characters/{PC}.json", "profile.aliases", ["Dan"])])
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
+    def test_name_of_a_faction_project_is_registered(self):
+        """Achado dante_silbern T000146: 'Lichtreich' estava em fac_casa_silbern.imperial_project.name e saiu no
+        NAME_UNREGISTERED; o checador lia só name e aliases do topo. Bloco dentro da facção ou do local com nome conta."""
+        text = "Ela sorri: o Lichtreich começa aqui, perto do Zorvath."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Lichtreich", "Zorvath"])
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("world", "set", "entities/factions/fac_guarda.json", "imperial_project", {"name": "Lichtreich", "stage": "plano"})])
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
+
     def test_persist_first_ignores_loose_words(self):
         """Achado klein_caelwyn S0001: 33 turnos acusados porque 3 palavras soltas ("olhos", "cabelo", "veludo") de uma ficha
         futura apareciam em qualquer narração longa. Só a sequência descreve alguém, e não atravessa pontuação."""

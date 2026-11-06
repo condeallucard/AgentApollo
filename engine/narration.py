@@ -284,7 +284,7 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
         known |= _words(" ".join(" ".join([str(x.get("name"))] + [str(a) for a in x.get("aliases") or []]) if isinstance(x, dict) else str(x)
                                  for k in ("heritage", "techniques", "traits") for x in ab.get(k) or []))
     for rec in list(c.factions().values()) + [c.load(rel) for rel in c.listdir("world/locations")]:  # apelido de corte, nome popular
-        known |= _words(rec.get("name")) | _words(" ".join(rec.get("aliases") or []))
+        known |= _words(" ".join(_record_names(rec)))  # e o nome de um projeto dela (achado dante_silbern T000146: o império a construir)
     for rec in c.universe.canon().values():
         known |= _words(rec.get("name")) | _words(" ".join(rec.get("aliases") or []))
     known |= _words(" ".join(c.universe.rules("narration").get("honorifics", {}).get("terms", [])))
@@ -300,6 +300,17 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     for rel in c.listdir("turns"):
         lower |= set(LOWER.findall(c.load(rel).get("narrative") or ""))
     return known, lower
+
+
+def _record_names(rec) -> list[str]:
+    """name e aliases do registro e dos blocos dentro dele (projeto, palácio, sala): tudo que o estado já nomeou."""
+    if isinstance(rec, list):
+        return [n for v in rec for n in _record_names(v)]
+    if not isinstance(rec, dict):
+        return []
+    own = [str(rec["name"])] if isinstance(rec.get("name"), str) else []
+    own += [str(a) for a in rec.get("aliases") or [] if isinstance(a, str)] if isinstance(rec.get("aliases"), list) else []
+    return own + [n for k, v in rec.items() if k not in ("name", "aliases") for n in _record_names(v)]
 
 
 def unregistered_names(text: str, vocab: tuple[set[str], set[str]]) -> list[str]:
