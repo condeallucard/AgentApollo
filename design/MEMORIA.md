@@ -90,8 +90,8 @@
    dos cinco). Os três pontos que o DEV acrescentou estão aceitos: a mesada fora da bolsa sai do tesouro; entrar na bolsa
    pede `reason` começando com `bolsa:`; a `demo_roa` migrou os 4. Um ajuste pequeno: o `economy.json#rent.source` aponta
    para `design/pesquisa/casas-e-aluguel.md`, que sai da árvore; trocar pelas fontes (Goucher e C14 price list). Falta:
-   a migração da dante (o OOC da leva 90, pelo autor no SESSÃO) e o OK do autor à klein (44 saem). Ainda não respondi ao
-   DEV. **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
+   a migração da dante (o OOC da leva 90, pelo autor no SESSÃO) e o OK do autor à klein (44 saem). O veredito foi ao DEV [33afae]
+   com o OK do autor (06/11). **Ao retomar:** ver se a fonte do `rent` foi trocada e então tirar a `pesquisa/casas-e-aluguel.md`. **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
 0000. **Recado nº 23:** aplicado na leva 89 (`620a59ea`) e **conferido** (06/11): os três achados estão no topo do
    `dev/achados_feitos.md`, há `boss_rounds` no `ranks.json` e `place_names` no `narration.json`. Falta medir na dante a
    primeira luta de chefe em rodadas.
