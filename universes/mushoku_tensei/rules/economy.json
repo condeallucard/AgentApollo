@@ -449,7 +449,7 @@
     "note": "Palácio real não está à venda: adquirir é evento político. Mago de Terra Avançado+ corta custo de construção pela metade ou mais"
   },
   "rent": {
-    "source": "história (Inglaterra, séc. XIV: casa de artesão 240 d/ano sobre ~£12,5; choupana 60 d sobre £2); design/pesquisa/casas-e-aluguel.md; recado nº 25 do Designer, autor 2026-11-06",
+    "source": "história (Inglaterra, séc. XIV: casa de artesão 240 d/ano sobre ~£12,5; choupana 60 d sobre £2; faculty.goucher.edu/eng240/medieval_prices.html e faculty.goucher.edu/eng211/c14_price_list.htm); recado nº 25 do Designer, autor 2026-11-06",
     "per_year": 0.08,
     "per_year_small": 0.12,
     "small": ["casebre", "casa_de_fileira"],
