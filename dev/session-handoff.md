@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-06 (leva 94):** Designer confere a leva 94 (recado nº 29). O engine avisa sobre 🎵 e 🎶 em qualquer ponto da narração e confere os ponteiros nas subpastas de `gm/`. Na dante, só Dante ouve o coro e as badaladas. O OOC da Trilha e do ponteiro do Kirchenlied foi aplicado na mesa. Os dois arquivos entram no próximo `/salvar`.
+
 0. **2026-11-06 (leva 93):** recado nº 28 aplicado. A regra de som vive em `rules/narration.json#soundtrack`; a linha 🎵 avisa no montador, no apply e na auditoria. A suíte passou com 751 testes. A abertura, a decisão e o Kirchenlied estão em `dev/playtest/leva93/transcript.md`, para conferência pelo Designer. O OOC do DNA e dos ponteiros do Kirchenlied foi preparado para o DM da dante; confirmar a aplicação na mesa. O OOC da leva 92 na klein continua pendente.
 
 0. **2026-11-06 (leva 92):** o achado T000161 da dante (o Milagre sem número) está fechado pelo recado nº 27 do Designer.

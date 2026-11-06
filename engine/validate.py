@@ -92,7 +92,7 @@ def _validate_pointers(c: Campaign, rep: Report) -> None:
     narration_review, que não existe, e nenhum teste lia arquivo de mesa)."""
     from .lookup import broken_pointers
 
-    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").glob("*.md")), c.path("gm") / "index.json"]:
+    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").rglob("*.md")), c.path("gm") / "index.json"]:
         if p.is_file():
             try:
                 bad = broken_pointers(p)

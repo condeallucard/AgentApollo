@@ -103,6 +103,7 @@ class NarrationAuditTest(SandboxCase):
         """Recado nº 28: a margem avisa antes do selo e no apply; o som do golpe e a badalada na prosa passam."""
         for line, expected in [
             ("  🎵 Cordas graves e percussão: o ferro acorda.", 1),
+            ("O ferro acorda 🎵 cordas graves.", 1),
             ("O ferro estala sob a lâmina. A primeira badalada acompanha o talho que se fecha.", 0),
         ]:
             with self.subTest(line=line):

@@ -20,7 +20,7 @@ WORD = re.compile(r"[A-Za-zÀ-ÿ]{5,}")
 
 
 def soundtrack_line_warning(text: str) -> str | None:
-    if re.search(r"^[^\S\n]*`?🎵", text, re.M):
+    if re.search("[🎵🎶]", text):  # nenhum uso legítimo do emoji na prosa (3 em 390 turnos, todos trilha)
         return "leve o som para a prosa, junto da ação (rules/narration.json#soundtrack)"
     return None
 

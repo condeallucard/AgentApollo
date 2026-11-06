@@ -188,6 +188,16 @@ class TablePointerTest(SandboxCase):
         self.assertIn("gm/narration_review.md §8", bad[0]["message"])
         self.assertTrue(bad[0]["where"].startswith("memory/narration_dna.md:"))
 
+    def test_broken_pointer_in_a_gm_subfolder_warns(self):
+        """Recado nº 29: o caderno da dante em gm/research/ apontava a chave que a leva 93 apagou, e o validate só lia gm/*.md."""
+        notes = self.root / "campaigns/demo_roa/gm/research"
+        notes.mkdir(parents=True, exist_ok=True)
+        (notes / "cura.md").write_text("# Cura\n\nSeguir `universes/mushoku_tensei/rules/combat.json#round_narration.soundtrack`.\n",
+                                       encoding="utf-8")
+        bad = self.warnings()
+        self.assertEqual(len(bad), 1, bad)
+        self.assertEqual(bad[0]["where"], "gm/research/cura.md:3")
+
     def test_table_material_is_pointed_when_the_subject_comes_up(self):
         """Achado dante_silbern T000110: o Mestre inventou a Schrift O e misturou virar Quincy com ganhar Letra; a
         pesquisa com capítulo existia, e o material de gm/ foi aberto 3 vezes em 31 sessões (o caderno o listava).
