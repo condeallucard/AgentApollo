@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recados nº 24 (só o grupo tem saldo) e nº 25 (casas pequenas e aluguel) aplicados na leva 90 e conferidos (06/11); dante (T000155), klein e demo_roa migradas e conferidas. Ao retomar: medir na dante a primeira luta de chefe em rodadas e o eco/recompensa/fama do nº 22; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-06 14:28 UTC
+- **Próximo passo:** Recado nº 26 (tempo, elenco, privacidade e fama; achado dante T000159) aplicado na leva 91 (0083f2d8) e conferido (06/11). Ao retomar: conferir se o OOC da leva 91 chegou à dante (quartos na casa da Berta com private_to, seeks no G3 do Gerard e da Pernida) e medir nos próximos turnos o 🚪 do dia longo, a busca da Pernida e a primeira tirada de FAME_DRAW; ainda medir o chefe em rodadas e o eco/recompensa/fama do nº 22; depois a fila do design/MEMORIA.md. Anéis de acesso do domínio: direção para a rpg-domain quando a dante fundar o Lichtreich. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-06 19:11 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
