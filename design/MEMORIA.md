@@ -85,6 +85,12 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+0000000. **Recado nº 27** (dom de obra com número; achado da dante no T000161): medido e liberado pelo autor (06/11,
+   "Envie pro Dev"). O Milagre cresce sem teto, volta ao máximo no 0 PV e só o Auswählen do Dante o mata; Hoffnung vale
+   sempre que algo a toca; O Progresso é permanente; os limites só valem para quem os sabe (não existem em MT); traço
+   novo passivo entra com `mechanics` ou `narrative_only`. **Lição do autor:** o Designer pôs três furos para o Gerard
+   perder (o 0 PV derrubado, Hoffnung só na apara, teto e "nesta luta"); nenhum limite novo entra por prudência, só os
+   da ficha aprovada. **Falta:** conferir a leva do Dev e o OOC da dante.
 000000. **Recado nº 26** (tempo, elenco, privacidade e fama; achado da dante no T000159): medido, liberado pelo autor
    (06/11, "pode mandar pro Dev"), commit `4b182321` e **enviado ao DEV [33afae]**. As três causas medidas: 51 turnos em
    3 dias; os companheiros sempre em cena, com o `cast_rotation` contando turnos; nenhuma regra faz a fama atrair gente.
