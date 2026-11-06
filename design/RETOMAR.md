@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 23 (06/11): chefe ou nomeado em rodadas virou regra geral, com os três ajustes do Designer aceitos pelo DEV; casa curada fica como está; LOC_GENERIC_NAME aceito pelo autor depois da contestação do DEV (a premissa da recusa estava errada). Ao retomar: conferir a leva do DEV contra o §1 e o §3 do design/recado-dev.md e ver se os três achados saíram do dev/achados.md; depois medir na dante a primeira luta de chefe em rodadas e o eco/recompensa/fama do nº 22; a fila do design/MEMORIA.md.
-- **Escrito em:** 2026-11-06 13:43 UTC
+- **Próximo passo:** Recados nº 24 (só o grupo tem saldo) e nº 25 (casas pequenas e aluguel) aplicados na leva 90 e conferidos (06/11); klein e demo_roa migradas. Ao retomar: ver se o autor colou o OOC da leva 90 no SESSÃO e conferir que a dante ficou só com Gerard, Pernida, Rolf e Frida com saldo; depois medir na dante a primeira luta de chefe em rodadas e o eco/recompensa/fama do nº 22; a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-06 14:28 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
