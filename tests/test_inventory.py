@@ -173,6 +173,20 @@ class PracticedPriceTest(SandboxCase):
         self.assert_refused("PRICE_RANGE", state_changes=[practiced("mansao_nobre_solar", 10)])
         self.play(state_changes=[practiced("loja_urbana", 100 * 2000)])
 
+    def test_small_houses_and_rent(self):
+        """economy.json#rent e as casas pequenas (recado nº 25, autor 2026-11-06; achado dante_silbern T000154: o GM inventou
+        7% porque a tabela não tinha aluguel): o price mostra o aluguel por mês, e o praticado se confere pela faixa."""
+        code, env = self.price("casa_de_artesao")
+        self.assertEqual((code, env["data"]["price_copper"]), (0, 23000))  # [8, 15] Ouros, meio da faixa
+        code, env = self.price("aluguel_casa_de_artesao")
+        self.assertEqual((code, env["data"]["price_copper"]), (0, round(23000 * 0.08 / 12)))
+        code, env = self.price("aluguel_casebre")  # casa pequena: 12% ao ano
+        self.assertEqual(env["data"]["price_copper"], round(4000 * 0.12 / 12))
+        code, env = self.price("maintenance_per_year")  # mora no nó dos imóveis e não é imóvel
+        self.assertEqual(env["errors"][0]["code"], "UNKNOWN_ITEM")
+        self.assert_refused("PRICE_RANGE", state_changes=[practiced("aluguel_casa_de_artesao", 2000)])
+        self.play(state_changes=[practiced("aluguel_casa_de_artesao", 150)])
+
     def test_practiced_region_must_exist(self):
         self.assert_refused("REF", state_changes=[practiced("adaga", 35, region="loc_atlantida")])
 

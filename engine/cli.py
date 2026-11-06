@@ -503,6 +503,24 @@ def cmd_dicepool(args) -> int:
     return _out(args, True, {"lines": args.lines}, f"🎲 pool regenerado ({args.lines} linhas)")
 
 
+def _home_lines(u, item: str, table: int) -> list[str]:
+    """Imóvel: a faixa e o aluguel por mês pela regra (economy.json#rent), para o GM não inventar a taxa (achado T000154)."""
+    entry = R.price_entry(u, item) or {}
+    if entry.get("category") != "imoveis":
+        return []
+    lo, hi = entry["range"]
+    if entry.get("per_month"):
+        return [f"🏠 por mês ({entry['rate']:.0%} ao ano do imóvel; faixa {lo}–{hi}), {entry['advance_months']} mês adiantado; "
+                f"o que o dono pede vai em world/prices.json como {item} (economy.json#rent)"]
+    rate = R.rent_rate(u, item)
+    out = [f"   faixa {lo}–{hi} cobres ({entry['table']})"]
+    if rate is not None:
+        rent = R.price_entry(u, f"aluguel_{item}")
+        out.append(f"🏠 aluguel: {round(table * rate / 12)} cobres/mês ({rate:.0%} ao ano; faixa {rent['range'][0]}–{rent['range'][1]}), "
+                   f"{rent['advance_months']} mês adiantado; registre como aluguel_{item} (economy.json#rent)")
+    return out
+
+
 def cmd_price(args) -> int:
     """Tabela (item, região, condições) e, com --campaign, o preço já praticado (SM §24: registrado se mantém)."""
     c = Campaign.open(args.campaign) if args.campaign else None
@@ -527,6 +545,7 @@ def cmd_price(args) -> int:
     if table is not None:
         why = ([f"região {k}" for k in kinds] + [f"condição {x.get('id')}" for x in conds])
         lines.append(f"💰 {args.item}: {table} cobres (rules/economy.json" + (f"; {', '.join(why)}" if why else "") + ")")
+        lines += _home_lines(u, args.item, table)
     for p in practiced:
         lines.append(f"📒 praticado em {p['region']}: {p['price_copper']} cobres ({p.get('turn')}; {p.get('basis')})"
                      + (f" · variação {p['variation'].get('kind')}" if isinstance(p.get("variation"), dict) else ""))

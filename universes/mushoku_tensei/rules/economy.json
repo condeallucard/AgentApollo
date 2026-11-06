@@ -402,6 +402,10 @@
   "acquisitions_gold": {
     "source": "SM §25 (em Ouros Asura)",
     "not_for_sale": ["palacio_real"],
+    "casebre": [1, 3],
+    "casa_de_fileira": [3, 6],
+    "casa_de_artesao": [8, 15],
+    "history_tiers": "casebre, casa_de_fileira e casa_de_artesao: degraus da história (Inglaterra, séc. XIV; braçal = leva do soldo), abaixo do SM §25; a casa_urbana_simples do SM é casa de burguês ou mercador, vários cômodos",
     "casa_urbana_simples": [
       30,
       80
@@ -443,6 +447,14 @@
       0.1
     ],
     "note": "Palácio real não está à venda: adquirir é evento político. Mago de Terra Avançado+ corta custo de construção pela metade ou mais"
+  },
+  "rent": {
+    "source": "história (Inglaterra, séc. XIV: casa de artesão 240 d/ano sobre ~£12,5; choupana 60 d sobre £2); design/pesquisa/casas-e-aluguel.md; recado nº 25 do Designer, autor 2026-11-06",
+    "per_year": 0.08,
+    "per_year_small": 0.12,
+    "small": ["casebre", "casa_de_fileira"],
+    "advance_months": 1,
+    "rule": "aluguel por mês = valor do imóvel × taxa ao ano / 12; o preço que o dono pede fica no world/prices.json como item aluguel_<imóvel> (aluguel_casa_de_artesao), por mês, conferido pela faixa do imóvel (engine price aluguel_<imóvel>)"
   },
   "business": {
     "source": "SM §26",

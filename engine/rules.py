@@ -458,19 +458,36 @@ def price_entry(u: Universe, item: str) -> dict | None:
     entry = econ["items"].get(item)
     if entry is not None and "base" in entry:
         return {**entry, "table": f"items.{item}"}
+    if item.startswith("aluguel_"):  # por mês, pela regra do economy.json#rent (recado nº 25, autor 2026-11-06)
+        home = price_entry(u, item[len("aluguel_"):])
+        rate = rent_rate(u, item[len("aluguel_"):]) if home and home.get("category") == "imoveis" else None
+        if rate is None:
+            return None
+        lo, hi = (round(v * rate / 12) if v is not None else None for v in home["range"])
+        return {"category": "imoveis", "range": [lo, hi], "base": round(home["base"] * rate / 12), "table": f"rent ({home['table']})",
+                "per_month": True, "rate": rate, "advance_months": int((econ.get("rent") or {}).get("advance_months", 1))}
     gold = int(econ["coins"]["ouro_asura"]["copper"])
     for path, category, source in GOLD_TABLES:
         node = econ
         for key in path.split("."):
             node = node.get(key, {})
         rng = node.get(item)
-        if isinstance(rng, list) and len(rng) == 2:
+        # só faixa em Ouros inteiros é bem: o maintenance_per_year ([0.05, 0.1]) mora no mesmo nó
+        if isinstance(rng, list) and len(rng) == 2 and all(isinstance(v, int) or v is None for v in rng):
             lo = int(rng[0]) * gold
             hi = int(rng[1]) * gold if rng[1] is not None else None
             if item in (node.get("not_for_sale") or []):
                 raise EngineError("NOT_FOR_SALE", f"{item} não está à venda: {node.get('note', 'adquirir é evento político')} ({source})")
             return {"category": category, "range": [lo, hi], "base": (lo + hi) // 2 if hi else lo, "table": f"{path}.{item}"}
     return None
+
+
+def rent_rate(u: Universe, home: str) -> float | None:
+    """Taxa ao ano do aluguel de um imóvel (economy.json#rent): maior nas casas pequenas."""
+    rent = u.rules("economy").get("rent") or {}
+    if not rent:
+        return None
+    return float(rent["per_year_small"] if home in (rent.get("small") or []) else rent["per_year"])
 
 
 def price(u: Universe, item: str, region_kinds: list[str] | None = None, conditions: list[dict] | None = None) -> int:
