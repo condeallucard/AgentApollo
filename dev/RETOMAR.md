@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 92 feita (646c9f19, 750 testes): recado nº 27 do Designer (achado dante T000161, o Milagre sem número), com duas críticas do Dev aceitas. Pronto mandado ao Designer, que confere o diff. OOC da dante (números no Milagre, Hoffnung e Progresso; narrative_only em 11 traços) e da klein (5 narrative_only) entregue ao autor: perguntar se colaram. Depois: raridade por rank (só com pesquisa); j3 quando o autor liberar. Ler dev/session-handoff.md §0 item 0. Testes: python3 tests/paralelo.py (750).
-- **Escrito em:** 2026-11-06 20:40 UTC
+- **Próximo passo:** Leva 92 feita (646c9f19, 750 testes): recado nº 27 do Designer (achado dante T000161). OOC da dante colado e aplicado (validate sem TRAIT_INCOMPLETE). O da klein (5 traços narrative_only: auge_eterno, protecao_do_patrono, bencao_olho_de_milis, bencao_mentira_de_walter, bencao_rastro_carrocas) espera a mesa voltar. Designer confere o diff. Depois: raridade por rank (só com pesquisa); j3 quando o autor liberar. Ler dev/session-handoff.md §0 item 0. Testes: python3 tests/paralelo.py (750).
+- **Escrito em:** 2026-11-06 20:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
