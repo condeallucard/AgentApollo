@@ -5,8 +5,8 @@
 
 ## Nº 24 — só o grupo tem saldo (2026-11-06)
 
-> **Rascunho.** A regra foi escolhida pelo autor (pop-up de 06/11, "Só o grupo tem saldo"). **Não enviar ao DEV**
-> sem avisar o autor antes: o chat do DEV não está aberto (autor, 06/11).
+> **Liberado pelo autor** (06/11, "pode enviar pro Dev") e **enviado ao DEV [33afae]** por mensagem. A regra foi escolhida
+> pelo autor no pop-up ("Só o grupo tem saldo").
 
 ### Medido
 
