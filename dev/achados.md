@@ -18,5 +18,3 @@
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
-
-- **[DEV]** 2026-11-06 · dante_silbern/T000154 · Gerard e Pernida trouxeram casas para alugar em Ars, e `economy.json` não tem aluguel: só valor de compra (`acquisitions_gold.casa_urbana_simples` 30–80, `casa_boa_capital` 100–250 ouros) e hospedagem por noite. O GM rolou o valor na faixa e fixou o aluguel mensal = 7% do valor ao ano / 12 (1552 e 922 cobres/mês), gravado em `world/prices.json` com essa base. Esperado: uma linha de aluguel na tabela (por mês, por tipo de casa e região, com o adiantamento costumeiro), pesquisada e medida contra a régua (`purchasing_power_anchor`). Suspeito: `universes/mushoku_tensei/rules/economy.json#items` / `#acquisitions_gold`.
