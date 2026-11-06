@@ -61,3 +61,18 @@
   fere quem a apara e quem ela toca; a fonte do Progresso fica gravada e fere menos na luta seguinte.
 - A simulação jogada da rodada (`dev/playtest/leva92/transcript.md`, ou o nome que o Dev usar).
 - O OOC para a dante: os números na ficha do Gerard e da Pernida, sem retcon do T000161 (o dano daquela rodada fica).
+
+### Adendo (06/11, resposta do Dev, com o OK do autor)
+
+- **Hoffnung (contestação A do Dev, aceita):** quem toca leva ⌈1,5 × o dano do próprio contato⌉. Quem ataca leva o
+  próprio golpe; quem apara ou agarra leva o dano da própria arma, rolado como se atacasse. Vale com qualquer resultado
+  do dado, em toda apara do Gerard e em toda apara contra ele. A leitura do Designer (1,5 × o golpe do Gerard) fazia
+  aparar valer sempre menos que levar o golpe; a ficha diz "maior que o dano à lâmina" (cap. 668).
+- **Traço novo (contestação B do Dev, aceita):** todo traço novo, sem detecção de "combate", entra com `mechanics` de
+  uma lista fechada (`TRAIT_MECHANICS`) ou com `narrative_only: true`.
+- **Limites:** o `sabe:K####` cita um fato sobre aquele limite, não um fato qualquer sobre o portador.
+- **Decisão nova do autor, geral (Herança de outra obra, XI-5):** os poderes de outra obra são espirituais e de fora, e
+  este mundo não tem tecnologia nem conhecimento para entendê-los ("o que vem de fora não pode ser entendido aqui. É uma
+  vantagem"). Nenhum nativo deduz o mecanismo ou o limite (nem por check, nem pelo oráculo). O fato sobre um limite só se
+  adquire vendo aquele limite funcionar ou ouvindo de quem sabe. Por acaso não conta: o limite só vale como alvo
+  declarado de quem sabe, com o meio no rank.
