@@ -97,7 +97,12 @@
      essa versão contra a curva baixa dele;
    - item 8, do autor ("60 por ano seria pouco?"): o volume vem da busca dos companheiros, do chamado do PC pelo tamanho
      da cidade (AD&D DMG) e, com domínio, do `population_attraction`.
-   **Ao retomar:** esperar o "pronto" do DEV, conferir o diff e a simulação, medir na dante e tirar o [Design] da lista.
+   **Aplicado na leva 91 (`0083f2d8`) e conferido (06/11):** 739 testes OK rodados pelo Designer, o diff das regras e o
+   transcript lidos (`dev/playtest/leva91/transcript.md`). O autor escolheu a janela + curva ×2 e "centenas" = 1000. O
+   oráculo não tem faixa de 90, então a klein cai em provável (70): aceito. O chamado na guilda dá 50 respostas por semana para
+   pedido incomum (o volume do recrutamento). O Gerard mostra o G4 antes do G3, pela regra (objetivo mais parado). O achado
+   saiu da lista (o DEV o fechou). **Falta:** o OOC da dante (quartos, `seeks`) chegar à mesa; medir nos próximos turnos da
+   dante o 🚪 do dia longo, a busca da Pernida e a primeira tirada de FAME_DRAW.
 00000. **Recados nº 24 e 25:** aplicados na leva 90 (`46c63279`, `56cbb8a8`, `07c85c23`, `da13b04b`) e **conferidos** (06/11),
    com 727 testes OK rodados pelo Designer e a simulação lida (Vera recusada, Marta com a decisão, a casa saindo da bolsa
    dos cinco). Os três pontos que o DEV acrescentou estão aceitos: a mesada fora da bolsa sai do tesouro; entrar na bolsa
