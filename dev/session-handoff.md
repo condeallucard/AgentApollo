@@ -8,6 +8,12 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-06 (leva 90):** os recados nº 24 e 25 do Designer estão feitos, e ele os conferiu e aceitou.
+   - Nº 24: só o grupo tem saldo (`economy.json#npc_money`). Crédito em NPC sem money dá `NPC_NO_PURSE`, e entrar na bolsa exige a reason `bolsa:`. A mesada a quem está fora da bolsa é só despesa.
+   - Nº 25: casas pequenas e `economy.json#rent`. O `engine price` mostra o aluguel, e o item `aluguel_<imóvel>` tem faixa.
+   - As três mesas migraram por turno meta: a demo_roa no T000004, a klein no T000227–T000228 e a dante no T000155 (o SESSÃO aplicou). O autor colou os OOCs das levas 89 e 90, e o `dev/ooc-pendente.md` foi apagado.
+   - Simulação em `dev/playtest/leva90_sim.py`. O `dev/achados.md` está sem abertos da dante; sobram o j3, quando o autor liberar, e a raridade por rank, só com pesquisa.
+
 0. **2026-11-06 (leva 89):** os 3 achados abertos da dante fechados. T000150 chefe em rodadas (`ranks.json#scale_resolution.boss_rounds`, `scale --chefe`, `monster.boss`, 🔁 no attack; regra geral aprovada pelo autor com 3 ajustes do Designer). T000139 `LOC_GENERIC_NAME`: o Designer o recusou por premissa errada; a medida do Dev (1 em 53, 0 falso positivo) o fez rever, e o autor aceitou. T000140 casa curada fica como está. Simulação em `dev/playtest/leva89_sim.py`. OOC no topo de `dev/ooc-pendente.md`: perguntar se colou (os das levas 80–88 o autor confirmou colados em 06/11). `dev/achados.md` sem abertos da dante; sobra o j3, quando o autor liberar, e a raridade por rank, só com pesquisa.
 0. **2026-11-06 (leva 88, `f1b13e94`):** os 2 [DEV] do T138/T146 da dante feitos (nome de projeto da facção conta como registrado; `profile.grammatical_gender` e o sexo fora de m/f no 🫂, aviso `SEX_TREATMENT_UNSET`). OOC no topo de `dev/ooc-pendente.md` (a Pernida ganha grammatical_gender "m" no próximo lote em que estiver): perguntar se colou, junto com os da leva 87 e 80–86.
 0. **2026-11-05 (leva 87, `13227b8a`):** os 2 [DEV] do T138–T140 da dante feitos (PATRON_CLOSING só no fecho de verdade; local do lote na raça e no 🧭, retrato depois do dado). OOC no topo de `dev/ooc-pendente.md`: perguntar se colou. Abertos: o `LOC_GENERIC_NAME` ([DEV][Design], espera o Designer decidir se entra na condução) e a casa curada ([Design]).
