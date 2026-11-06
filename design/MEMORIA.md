@@ -91,11 +91,11 @@
    pede `reason` começando com `bolsa:`; a `demo_roa` migrou os 4. Um ajuste pequeno: o `economy.json#rent.source` aponta
    para `design/pesquisa/casas-e-aluguel.md`, que sai da árvore; trocar pelas fontes (Goucher e C14 price list). Falta:
    a migração da dante (o OOC da leva 90, pelo autor no SESSÃO) e o OK do autor à klein (44 saem). O veredito foi ao DEV [33afae]
-   com o OK do autor (06/11). **Ao retomar:** ver se a fonte do `rent` foi trocada e então tirar a `pesquisa/casas-e-aluguel.md`. **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
+   com o OK do autor (06/11). A fonte do `rent` foi trocada (`2ae822c3`) e a klein migrou (T000227–T000228, 44 NPCs). A pesquisa saiu da árvore (`git show 3efda3b5:design/pesquisa/casas-e-aluguel.md`). Falta só o OOC da leva 90 no SESSÃO (dante). **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
 0000. **Recado nº 23:** aplicado na leva 89 (`620a59ea`) e **conferido** (06/11): os três achados estão no topo do
    `dev/achados_feitos.md`, há `boss_rounds` no `ranks.json` e `place_names` no `narration.json`. Falta medir na dante a
    primeira luta de chefe em rodadas.
-000a. **Casas e aluguel** (`design/pesquisa/casas-e-aluguel.md`, 06/11): pesquisado com fontes. A "casa urbana simples"
+000a. **Casas e aluguel** (pesquisa no git, `3efda3b5:design/pesquisa/casas-e-aluguel.md`, 06/11): pesquisado com fontes. A "casa urbana simples"
    do SM (30–80 ouros) bate com a casa de mercador da história. Faltam os degraus de baixo (casebre, casa de fileira, casa
    de artesão) e uma regra de aluguel (8% ao ano; 12% nas casas pequenas). Os 7% do Mestre no T000154 ficam como estão.
    Virou o **recado nº 25**, aplicado na leva 90 (veja acima).

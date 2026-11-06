@@ -5,7 +5,7 @@
 
 ## Nº 24 — só o grupo tem saldo (2026-11-06)
 
-> **Liberado pelo autor** (06/11, "pode enviar pro Dev") e **enviado ao DEV [33afae]** por mensagem. A regra foi escolhida
+> **Liberado pelo autor** (06/11, "pode enviar pro Dev"), enviado ao DEV [33afae], **aplicado na leva 90 e conferido**. A regra foi escolhida
 > pelo autor no pop-up ("Só o grupo tem saldo").
 
 ### Medido
@@ -72,8 +72,8 @@ f) **Teste e simulação jogada:** um teste que recusa o crédito fora da bolsa 
 
 ## Nº 25 — casas pequenas e aluguel (2026-11-06)
 
-> **Liberado pelo autor** (06/11, "pode mandar para o Dev"): as casas pequenas e a regra de aluguel. Fontes e contas em
-> `design/pesquisa/casas-e-aluguel.md`. O nº 24 segue de pé; os dois são independentes.
+> **Liberado pelo autor** (06/11, "pode mandar para o Dev"): as casas pequenas e a regra de aluguel. Fontes e contas no git
+> (`3efda3b5:design/pesquisa/casas-e-aluguel.md`). **Aplicado na leva 90 e conferido.** O nº 24 segue de pé; os dois são independentes.
 
 ### Medido
 
