@@ -91,7 +91,10 @@
    (2) o aviso só pega o 🎵 no começo da linha; (3) ponteiro morto para regra: 844 ponteiros, 1 morto, o da chave que a
    leva 93 apagou; teste na suíte e aviso no `validate`; (4) o OOC do nº 28 não chegou à dante, e a mesa está em jogo
    com estado sem commit. **Lição:** ao renomear chave, o recado pede a busca dos ponteiros, inclusive nas mesas.
-   O Grimório e a Pernida passam a ser o nº 30.
+   O Grimório e a Pernida passam a ser o nº 30. **Reescrito para o Codex** (autor: "o Codex tende a ser mais
+   literal"): passos numerados com o texto exato antes/depois, o patch testado numa worktree (os 2 testes novos
+   reprovam e passam), comandos de conferência, o que não fazer e o commit sem `campaigns/`. O item 3 encolheu: o
+   `POINTER_BROKEN` já existia e só lia `gm/*.md`; a correção é `glob` → `rglob`.
 00000000. **Recado nº 28** (a trilha sai da margem). **Aplicado na leva 93 (`07887e8a`) e conferido (06/11):** 36 testes
    da narração OK rodados pelo Designer, o diff e `dev/playtest/leva93/transcript.md` lidos; sem 🎵, som do golpe na
    prosa, Kirchenlied com as badaladas presas à cura e o coro só para o Dante. As brechas viraram o nº 29. Texto original:: o autor achou a linha 🎵 do T000161 ("Cordas graves e percussão: o
