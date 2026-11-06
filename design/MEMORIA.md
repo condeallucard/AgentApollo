@@ -90,8 +90,8 @@
    dos cinco). Os três pontos que o DEV acrescentou estão aceitos: a mesada fora da bolsa sai do tesouro; entrar na bolsa
    pede `reason` começando com `bolsa:`; a `demo_roa` migrou os 4. O veredito foi ao DEV [33afae] com o OK do autor;
    a fonte do `rent` virou as páginas do Goucher (`2ae822c3`) e a klein migrou (T000227–T000228, 44 NPCs). A pesquisa saiu
-   da árvore (`git show 3efda3b5:design/pesquisa/casas-e-aluguel.md`). **Falta só** a dante: o OOC da leva 90, que o
-   autor cola no SESSÃO. **Ao retomar:** conferir que a dante ficou só com Gerard, Pernida, Rolf e Frida com saldo.
+   da árvore (`git show 3efda3b5:design/pesquisa/casas-e-aluguel.md`). A dante migrou no T000155 (`7f4c74a0`): conferido,
+   só Gerard, Pernida, Rolf e Frida têm saldo. **Fechado.**
    **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
 0000. **Recado nº 23:** aplicado na leva 89 (`620a59ea`) e **conferido** (06/11): os três achados estão no topo do
    `dev/achados_feitos.md`, há `boss_rounds` no `ranks.json` e `place_names` no `narration.json`. Falta medir na dante a
