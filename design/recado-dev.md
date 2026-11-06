@@ -1,75 +1,71 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–22) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–23) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 23 — chefe em rodadas e os dois [Design] da casa de prazer (2026-11-06)
+## Nº 24 — só o grupo tem saldo (2026-11-06)
 
-> **Liberado pelo autor** (pop-up de 06/11) e **enviado ao DEV [33afae] por mensagem**, a pedido do autor ("envia pro
-> DEV logo"). O DEV já aplicava o T000150 no checkout (`boss_rounds`, `monster.boss`, `scale --chefe`, BOSS_HINT) quando
-> o recado saiu. Falta: conferir o diff da leva dele contra os três ajustes do §1.
+> **Rascunho.** A regra foi escolhida pelo autor (pop-up de 06/11, "Só o grupo tem saldo"). **Não enviar ao DEV**
+> sem avisar o autor antes: o chat do DEV não está aberto (autor, 06/11).
 
-### §1 — T000150: chefe ou nomeado em rodadas, regra geral (aceito, com ajustes)
+### Medido
 
-**Medido:** a mantícora (guardiã A do 2º andar) nem tinha ficha e caiu num parágrafo do T000150, um turno que foi da
-alvorada à tarde. Nas duas mesas há 0 capangas com ficha entre 67 NPCs (25 na dante, 42 na klein), então "pessoa com ficha
-conta como nomeado" não estica luta de capanga hoje.
+- **dante (153 turnos):** 26 créditos em saldo de NPC e **0 gastos**. Em 4 pagamentos do PC (T097, T141, T143 e T144)
+  quem recebeu não foi creditado, então o saldo da Mara (500) e o da Celine (300) já estão errados. O Gerard e a Pernida
+  têm 13.633 cada, cerca de 45 meses de vida simples (a diária simples é de 10 cobres). O Rolf e a Frida têm 10.000 cada,
+  o soldo de 16 meses de um guarda.
+- **klein:** 44 NPCs com saldo, 31 acima de zero, 0 créditos e 2 gastos. Um é a sentença do Gerhardt (22.000, T000172),
+  que foi para o tesouro da Casa Caelwyn; o outro é 1 cobre de suco (T000198).
+- **O caso em que o saldo pesa** está chegando agora: a casa do grupo. O Rolf tem a intenção "Pagar a própria parte da
+  casa do grupo", e o Gerard e a Pernida saíram atrás de casas (o menu do T000150). Quanto cada um põe na casa sai do
+  que cada um ganhou, sem inventar.
+- **O custo de vida diário não mexe no número:** 11 cobres por dia (refeição e dormitório) contra 13.633. Um engine de
+  gasto para todos sairia caro e não mudaria nada.
 
-**O que o diff do DEV já tem e fica:** a linha do `scale` em todo narrativo diz o ritmo (é a garantia no ponto de uso,
-porque o Mestre sempre passa pela escala); o `--chefe` cobre o monstro sem ficha; `monster.boss` na ficha.
+### A regra (decisão do autor)
 
-**Ajustes do Designer:**
+1. **Saldo só no PC e em quem divide a bolsa com ele**: quem reparte recompensa e despesa com o PC (hoje, na dante: Gerard,
+   Pernida, Rolf e Frida). O NPC entra na bolsa com um `set money` no turno em que passa a dividir, e sai dela da mesma
+   forma.
+2. **Os outros NPCs não têm o campo.** Quando o PC paga a um deles, só o lado do PC é gravado, como já acontece, com uma
+   `reason` que diz a quem foi.
+3. **Presente ou paga fora do preço, de 300 cobres ou mais** (um mês de vida simples, a leva do `economy.json#soldo`), vira
+   uma decisão do NPC. O que ele faz com o dinheiro vai para o `agent_state` (objetivo ou intenção) e aparece no mundo como
+   consequência: a espada nova, a dívida paga, o telhado consertado. É assim que "o NPC gasta" sem um engine de gasto.
+   Comércio pelo preço da tabela (a hora no Lírio, o vinho) é só receita da casa, e não há decisão a tomar.
+4. **Se um NPC sem saldo consegue pagar algo**, a resposta vem da ficha (ofício, casa, fortuna) contra o `economy.json`.
+   Quem chefia uma casa paga do tesouro do domínio (`domain.json#money_trail`, como a sentença do Gerhardt). Se ainda houver
+   dúvida, vai ao oráculo, com a probabilidade fixada pela ficha.
 
-a) **Sem armadura de roteiro.** "A abertura não encerra a luta" pode virar o chefe que aguenta um golpe que devia
-   matá-lo, e isso é drama sem causa (BIBLIA §0). O que segura a luta na primeira rodada é a tática dele, pela ficha e pelo
-   que ele sabe (voa, foge, usa a cria, usa o terreno), nunca aguentar o golpe. O golpe que chega tem o tamanho do rank e
-   deixa marca. Da segunda rodada em diante, o menu traz o golpe que fecha a luta, e ela acaba quando o jogador o escolhe.
-   - atual (`ranks.json#scale_resolution.boss_rounds`, o trecho): "a abertura não encerra a luta, e ele cai quando a
-     escolha do jogador a fecha"
-   - novo: "na primeira, é essa tática que o tira do golpe, nunca resistir a ele; da segunda em diante o menu traz o
-     golpe que fecha, e a luta acaba quando o jogador o escolhe"
-b) **`narration.md` §1, saldo −4 bytes** (o diff do DEV aumenta o bullet em cerca de 70 bytes):
-   - atual: o bullet "**Combate no patamar de quem luta roda em beats.** … cabe num parágrafo."
+### O que o DEV faz (o como é dele)
+
+a) **`economy.json#npc_money`** com os itens 1 a 4 acima, em JSON, mais `weighs_copper: 300`. Fonte: decisão do autor
+   (dante_silbern, 2026-11-06).
+b) **`validate`:** a ficha de NPC deixa de exigir `money` (`engine/validate.py`, na lista de campos da linha 146). O PC
+   continua exigindo.
+c) **Garantia no ponto de uso:** um `inc`/`set` em `money.copper` de um NPC que não tem `money` é **recusado** com um código
+   (sugestão: `NPC_NO_PURSE`). A mensagem já diz o que fazer: "fora da bolsa do PC: grave só o lado do PC; presente ou paga
+   fora do preço de 300 ou mais é decisão dele no agent_state (economy.json#npc_money)". Essa recusa pega o Mestre no exato
+   momento em que ele pensa em quem recebeu. Na dante, ele tentou creditar em 6 dos 10 pagamentos do PC a alguém; os 4
+   esquecidos eram comércio pelo preço, que não pede decisão. Não precisa de outro aviso.
+d) **`docs/state_format.md`, o parágrafo do Dinheiro, saldo −6 bytes:**
+   - atual:
+     ```
+     - **Dinheiro** (`money`): o que a pessoa pode gastar, sem lugar. Onde está (bolsa, arca, com quem
+       guarda) é ficção; quando importa (roubo, acesso, "pega com o Otto"), vira fato com `about`
+       (decisão do autor, 2026-10-25).
+     ```
    - novo:
      ```
-     - **Combate roda em beats.** Oponente a menos de 2 ranks de quem luta (PC
-       ou companheiro) é `rpg-combat`: uma rodada por turno, com menu, e o golpe
-       que chega perto tem corpo (onde pegou, o que doeu). Chefe ou nomeado 2+
-       abaixo: rodadas com menu, sem dado, com tática dele. Fauna e capanga: um
-       parágrafo.
+     - **Dinheiro** (`money`): só do PC e de quem divide a bolsa com ele
+       (`economy.json#npc_money`). Onde está é ficção; quando importa (roubo, "pega com o
+       Otto"), vira fato com `about` (autor, 2026-10-25 e 2026-11-06).
      ```
-   - sai: "o que se vê" e a repetição de "2+ ranks abaixo de todos que lutam".
-c) **Quem o chefe fere.** O companheiro de rank baixo na mesma luta (Frida, Rolf) pode ser ferido; o "não fere" vale só
-   para quem está 2+ acima. O `ranks.json` do DEV já diz isso; a linha do `scale` e a 🔁 do `attack` não podem dizer só "o
-   alvo não fere".
-
-### §2 — T000140, casa curada: fica como está (autor)
-
-Exótica = filtro `nao_humana`; casa de um povo só = raça escolhida à mão, com causa e o ⚙️; luxo = preço e serviço, não
-corpo. O `desire_match` não muda: uma casa "do gosto do PC" vira prêmio (`social.json#pc_desire.line`). A dona que conhece
-o gosto do PC escolhe entre as NPCs que já existem, sem rolar até achar. **Medido:** as 9 NPCs das duas casas da dante
-saíram 3 humanas e 6 de outras raças, com 3 SIM. **Recusada também** a demografia por local: o Mestre passaria a escrever
-os pesos, e um peso puxado para a raça do gosto do PC vira prêmio por outro caminho. Volta se houver um segundo caso com
-causa de mundo (forja anã, bairro bestial). Sem trabalho de engine.
-
-### §3 — T000139, `LOC_GENERIC_NAME`: recusado, revisto e **aceito** (autor, 06/11)
-
-A primeira recusa partiu de uma premissa errada do Designer: supus o padrão "tipo + cidade" sem lista, que acusaria a
-Guilda de Ars e o Palácio de Prata. O desenho do DEV só dispara com um tipo de estabelecimento comum (lista no
-`narration.json` do universo) e sem palavra própria no nome, depois de tirar a cadeia de locais e as palavras de ligação.
-**Medida do DEV:** 53 nomes das duas mesas, 1 aviso (o "Salão da casa de prazer em Ars" do T000084), 0 falso positivo. O
-aviso não pesa na leitura de turno e pega o erro na criação do local, antes de o jogador ter de estranhar o nome. Pedidos ao
-DEV: o texto sugere o formato (o dono, uma marca da fachada) sem que o Mestre invente o nome por regra; a lista fica no
-universo. Lição: medir o desenho de quem propõe antes do veredito, não o que eu imagino dele.
-
-**Marcador do chefe (resposta ao DEV):** fica "pessoa com ficha conta como nomeado". Se aparecer um capanga com ficha, a
-saída é um marcador que tira a pessoa da regra, não `monster.boss` para pessoas; hoje são 0 em 67.
-
-**Observação, não achado:** na dante, `loc_quarto_casa_ars` e `loc_quarto_lirio_ars` têm `loc_ars` como pai, e não a
-casa; os dois têm `adult_venue` próprio, então nada quebra hoje.
-
-### Registro
-
-Pedido ao DEV: mover os três achados para o `dev/achados_feitos.md` na leva dele (ele estava com o `dev/achados.md`
-aberto), com o T000139 e o T000140 fechados sem mudança pelo veredito acima. Se ele responder "move", o Designer move os
-dois num commit só desses dois arquivos.
+   - sai: "o que a pessoa pode gastar, sem lugar", "bolsa, arca, com quem guarda" e "acesso".
+e) **Migração, com o OK do autor junto com este recado:** a migração tira `money` de quem está fora da bolsa por um turno
+   `meta.` na própria mesa, sem editar evento. Na dante saem 22 NPCs e ficam Gerard, Pernida, Rolf e Frida. Na klein, o
+   ledger não tem nenhuma partilha, então os 44 saem; o tesouro da casa continua no domínio. Na `demo_roa` (4 NPCs), conferir
+   quem divide a bolsa com o Rudi. Na `_template`, nada a fazer.
+f) **Teste e simulação jogada:** um teste que recusa o crédito fora da bolsa e passa o crédito dentro dela. Na simulação,
+   numa cópia da dante: o Dante paga a hora da Vera (comércio, só o lado do PC); dá 500 à Marta (a decisão dela vai ao
+   `agent_state`); e o grupo compra a casa (sai do saldo dos quatro).

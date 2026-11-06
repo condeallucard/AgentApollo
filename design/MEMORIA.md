@@ -5,7 +5,7 @@
 
 ## Estado (2026-11-06)
 
-- **06/11:** os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
+- **06/11:** recado nº 24 (dinheiro de NPC) em rascunho; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
   quando o Designer chegou, e o veredito foi por mensagem. O eco (Konrad), a recompensa A do mundo e a fama do nº 22 ainda
   não foram medidos na dante.
 
@@ -85,14 +85,14 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-0000. **Recado nº 23** (`design/recado-dev.md`, 06/11): **liberado pelo autor e enviado ao DEV [33afae] por mensagem.** Os três
-   [Design] abertos foram respondidos: T000150, chefe ou nomeado em rodadas, vira **regra geral** (o DEV já aplicava:
-   `boss_rounds`, `monster.boss`, `scale --chefe`; o Designer mandou três ajustes: sem armadura de roteiro, a troca da
-   `narration.md` com saldo −4, e o "não fere" só para quem está 2+ acima); T000140, casa curada, **fica como está**;
-   T000139, `LOC_GENERIC_NAME`: recusado por uma premissa errada do Designer, contestado pelo DEV com medida (53 nomes, 1
-   aviso, 0 falso positivo) e **aceito pelo autor**. O DEV aceitou os três ajustes, reaplica o aviso e move os três achados
-   na leva dele. **Ao retomar:** conferir a leva do DEV (o §1 e o §3 do recado) e ver se os achados saíram do
-   `dev/achados.md`. Depois, medir na dante a primeira luta de chefe em rodadas.
+00000. **Recado nº 24** (`design/recado-dev.md`, 06/11): **rascunho, não enviado.** Só o grupo tem saldo (escolha do autor
+   no pop-up): `money` só no PC e em quem divide a bolsa com ele; os outros NPCs ficam sem o campo; presente ou paga fora do
+   preço de 300 ou mais vira decisão do NPC no `agent_state`; crédito fora da bolsa é recusado (`NPC_NO_PURSE`). Medido na
+   dante: 26 créditos e 0 gastos; 4 créditos esquecidos. **Ao retomar:** perguntar ao autor se pode enviar. **Nunca mandar
+   mensagem ao DEV sem avisar o autor antes** (06/11: o chat do DEV pode não estar aberto).
+0000. **Recado nº 23:** aplicado na leva 89 (`620a59ea`) e **conferido** (06/11): os três achados estão no topo do
+   `dev/achados_feitos.md`, há `boss_rounds` no `ranks.json` e `place_names` no `narration.json`. Falta medir na dante a
+   primeira luta de chefe em rodadas.
 000. **Recado nº 22** (`design/recado-dev.md`): **aplicado nas levas 82–86 e na campanha (`5e60ab4c`, T135–T137) e conferido
    (05/11).** O duelo é feito A da casa; rumores R0003/R0004 chegam a Ars no dia 16; eco e recompensa do mundo vencem no dia
    162022. **Ao retomar:** medir na dante se o Mestre (agora o Claude, neste app) entrega o eco (a resposta do Konrad) e a
