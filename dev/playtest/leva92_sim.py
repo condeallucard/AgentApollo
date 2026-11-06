@@ -42,7 +42,7 @@ HOFFNUNG = {"wounds_on_touch": "item_espada_gerard", "limits": [
 PROGRESSO = {"adapts_to_sources": True, "copies_on_touch": True, "limits": [
     {"id": "corte_em_camadas", "condition": "contido", "means": "os nervos cortados em camadas cortam o controle (Mayuri)"}]}
 NARRATIVE_ONLY = {"npc_gerard": ["luz_quincy", "a_sombra_do_rei"], "npc_pernida": ["os_nervos", "luz_quincy", "a_sombra_do_rei"],
-                  "pc_dante": ["mestre_de_todas_as_artes", "avaliacao", "crescimento_acelerado", "grimorio_da_alma",
+                  "pc_dante": ["avaliacao", "crescimento_acelerado", "grimorio_da_alma",
                                "protecao_do_patrono", "auge_eterno", "linguas_desatadas"]}
 
 
