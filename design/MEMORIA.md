@@ -3,7 +3,11 @@
 > O cursor do chat DESIGNER: estado, decisões e próximo passo. Leia `design/README.md`
 > antes (o contrato e o fluxo). Vence a memória da conversa.
 
-## Estado (2026-11-05)
+## Estado (2026-11-06)
+
+- **06/11:** os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
+  quando o Designer chegou, e o veredito foi por mensagem. O eco (Konrad), a recompensa A do mundo e a fama do nº 22 ainda
+  não foram medidos na dante.
 
 - **A dante voltou para cá** (autor, 05/11): a sessão de jogo roda neste host; o Codex saiu. O Dev pode mexer na campanha pelo recado nº 22.
 
@@ -81,6 +85,13 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+0000. **Recado nº 23** (`design/recado-dev.md`, 06/11): **liberado pelo autor e enviado ao DEV [33afae] por mensagem.** Os três
+   [Design] abertos foram respondidos: T000150, chefe ou nomeado em rodadas, vira **regra geral** (o DEV já aplicava:
+   `boss_rounds`, `monster.boss`, `scale --chefe`; o Designer mandou três ajustes: sem armadura de roteiro, a troca da
+   `narration.md` com saldo −4, e o "não fere" só para quem está 2+ acima); T000140, casa curada, **fica como está**;
+   T000139, `LOC_GENERIC_NAME`, **recusado**. **Ao retomar:** conferir o diff da leva do DEV contra os três ajustes do §1 e
+   ver se os três achados saíram do `dev/achados.md` (pedido ao DEV; se ele respondeu "move", mover o T000139 e o T000140
+   num commit só desses dois arquivos). Depois, medir na dante a primeira luta de chefe em rodadas.
 000. **Recado nº 22** (`design/recado-dev.md`): **aplicado nas levas 82–86 e na campanha (`5e60ab4c`, T135–T137) e conferido
    (05/11).** O duelo é feito A da casa; rumores R0003/R0004 chegam a Ars no dia 16; eco e recompensa do mundo vencem no dia
    162022. **Ao retomar:** medir na dante se o Mestre (agora o Claude, neste app) entrega o eco (a resposta do Konrad) e a
