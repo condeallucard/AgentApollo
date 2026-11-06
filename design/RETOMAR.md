@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 27 (dom de obra com número; achado dante T000161) aplicado na leva 92 (646c9f19) e conferido (06/11, 750 testes). Ao retomar: conferir se o OOC da leva 92 chegou à dante e à klein (números de Gerard e Pernida, narrative_only nos antigos) e medir a primeira luta da dante com o Milagre, Hoffnung e o Progresso; decisão pendente do autor: Grimório da Alma do Dante e o 'regenera dano pesado' da Pernida (recado nº 28 agora ou esperar o primeiro uso; o Designer recomenda esperar); responder ao Dev a conferência da leva 92 com o OK do autor. Ainda: OOC da leva 91 na dante, chefe em rodadas, eco/recompensa/fama do nº 22; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-06 20:47 UTC
+- **Próximo passo:** Recado nº 28 (a trilha sai da margem: sem linha 🎵; som da cena em prosa; coro e badaladas só no momento grande, dentro da prosa, como o Kirchenlied da Silverhawk) escrito em design/recado-dev.md e liberado pelo autor (06/11); não enviado: o autor abre o DEV e ele aplica. Ao retomar: conferir a leva do nº 28 (diff, teste do aviso, luta jogada numa cópia da dante sem 🎵) e o OOC do ## Trilha da dante. Pendentes: OOC da leva 92 na dante e na klein, primeira luta da dante com Milagre/Hoffnung/Progresso; Grimório e Pernida viram nº 29 só com o OK do autor (o Designer recomenda esperar o primeiro uso); OOC da leva 91, chefe em rodadas, eco/recompensa/fama do nº 22; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-06 21:04 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

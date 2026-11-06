@@ -85,6 +85,15 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+00000000. **Recado nº 28** (a trilha sai da margem): o autor achou a linha 🎵 do T000161 ("Cordas graves e percussão: o
+   ferro acorda") ridícula e pediu as badaladas e o cântico da Silverhawk (T000014) ou só os sons da cena. **Erro do
+   Designer:** o recado nº 10 pôs a trilha numa linha à margem "como o 🎲"; sem espaço para prosa, ela vira rótulo de
+   instrumento mais slogan (3 em 373 turnos, todas na dante). Livro e mangá não tocam música. **Regra:** acaba a linha
+   🎵; a cena comum leva só o som da cena em prosa (`heritage.sound`); o momento sagrado e grande leva coro e badaladas
+   dentro da prosa, presos ao que acontece; aviso no apply contra a linha 🎵. Liberado pelo autor (06/11, "Sim, escreva
+   para o Dev. Quando eu abrir ele, ele aplica"); **não enviado**: o autor abre o DEV e ele aplica pelo `recado-dev.md`.
+   **Lição:** coisa estética não vai em linha de procedência; a música só existe narrada como acontecimento. O antigo
+   "nº 28" (Grimório, Pernida) vira o nº 29, se o autor o liberar.
 0000000. **Recado nº 27** (dom de obra com número; achado da dante no T000161): medido e liberado pelo autor (06/11,
    "Envie pro Dev"). O Milagre cresce sem teto, volta ao máximo no 0 PV e só o Auswählen do Dante o mata; Hoffnung vale
    sempre que algo a toca; O Progresso é permanente; os limites só valem para quem os sabe (não existem em MT); traço
