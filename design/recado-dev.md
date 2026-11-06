@@ -1,118 +1,93 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–23) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–25) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 24 — só o grupo tem saldo (2026-11-06)
+## Nº 26 — o mundo anda sem o PC empurrar: tempo, elenco, privacidade e fama (2026-11-06)
 
-> **Liberado pelo autor** (06/11, "pode enviar pro Dev"), enviado ao DEV [33afae], **aplicado na leva 90 e conferido**. A regra foi escolhida
-> pelo autor no pop-up ("Só o grupo tem saldo").
-
-### Medido
-
-- **dante (153 turnos):** 26 créditos em saldo de NPC e **0 gastos**. Em 4 pagamentos do PC (T097, T141, T143 e T144)
-  quem recebeu não foi creditado, então o saldo da Mara (500) e o da Celine (300) já estão errados. O Gerard e a Pernida
-  têm 13.633 cada, cerca de 45 meses de vida simples (a diária simples é de 10 cobres). O Rolf e a Frida têm 10.000 cada,
-  o soldo de 16 meses de um guarda.
-- **klein:** 44 NPCs com saldo, 31 acima de zero, 0 créditos e 2 gastos. Um é a sentença do Gerhardt (22.000, T000172),
-  que foi para o tesouro da Casa Caelwyn; o outro é 1 cobre de suco (T000198).
-- **O caso em que o saldo pesa** está chegando agora: a casa do grupo. O Rolf tem a intenção "Pagar a própria parte da
-  casa do grupo", e o Gerard e a Pernida saíram atrás de casas (o menu do T000150). Quanto cada um põe na casa sai do
-  que cada um ganhou, sem inventar.
-- **O custo de vida diário não mexe no número:** 11 cobres por dia (refeição e dormitório) contra 13.633. Um engine de
-  gasto para todos sairia caro e não mudaria nada.
-
-### A regra (decisão do autor)
-
-1. **Saldo só no PC e em quem divide a bolsa com ele**: quem reparte recompensa e despesa com o PC (hoje, na dante: Gerard,
-   Pernida, Rolf e Frida). O NPC entra na bolsa com um `set money` no turno em que passa a dividir, e sai dela da mesma
-   forma.
-2. **Os outros NPCs não têm o campo.** Quando o PC paga a um deles, só o lado do PC é gravado, como já acontece, com uma
-   `reason` que diz a quem foi.
-3. **Presente ou paga fora do preço, de 300 cobres ou mais** (um mês de vida simples, a leva do `economy.json#soldo`), vira
-   uma decisão do NPC. O que ele faz com o dinheiro vai para o `agent_state` (objetivo ou intenção) e aparece no mundo como
-   consequência: a espada nova, a dívida paga, o telhado consertado. É assim que "o NPC gasta" sem um engine de gasto.
-   Comércio pelo preço da tabela (a hora no Lírio, o vinho) é só receita da casa, e não há decisão a tomar.
-4. **Se um NPC sem saldo consegue pagar algo**, a resposta vem da ficha (ofício, casa, fortuna) contra o `economy.json`.
-   Quem chefia uma casa paga do tesouro do domínio (`domain.json#money_trail`, como a sentença do Gerhardt). Se ainda houver
-   dúvida, vai ao oráculo, com a probabilidade fixada pela ficha.
-
-### O que o DEV faz (o como é dele)
-
-a) **`economy.json#npc_money`** com os itens 1 a 4 acima, em JSON, mais `weighs_copper: 300`. Fonte: decisão do autor
-   (dante_silbern, 2026-11-06).
-b) **`validate`:** a ficha de NPC deixa de exigir `money` (`engine/validate.py`, na lista de campos da linha 146). O PC
-   continua exigindo.
-c) **Garantia no ponto de uso:** um `inc`/`set` em `money.copper` de um NPC que não tem `money` é **recusado** com um código
-   (sugestão: `NPC_NO_PURSE`). A mensagem já diz o que fazer: "fora da bolsa do PC: grave só o lado do PC; presente ou paga
-   fora do preço de 300 ou mais é decisão dele no agent_state (economy.json#npc_money)". Essa recusa pega o Mestre no exato
-   momento em que ele pensa em quem recebeu. Na dante, ele tentou creditar em 6 dos 10 pagamentos do PC a alguém; os 4
-   esquecidos eram comércio pelo preço, que não pede decisão. Não precisa de outro aviso.
-d) **`docs/state_format.md`, o parágrafo do Dinheiro, saldo −6 bytes:**
-   - atual:
-     ```
-     - **Dinheiro** (`money`): o que a pessoa pode gastar, sem lugar. Onde está (bolsa, arca, com quem
-       guarda) é ficção; quando importa (roubo, acesso, "pega com o Otto"), vira fato com `about`
-       (decisão do autor, 2026-10-25).
-     ```
-   - novo:
-     ```
-     - **Dinheiro** (`money`): só do PC e de quem divide a bolsa com ele
-       (`economy.json#npc_money`). Onde está é ficção; quando importa (roubo, "pega com o
-       Otto"), vira fato com `about` (autor, 2026-10-25 e 2026-11-06).
-     ```
-   - sai: "o que a pessoa pode gastar, sem lugar", "bolsa, arca, com quem guarda" e "acesso".
-e) **Migração, com o OK do autor junto com este recado:** a migração tira `money` de quem está fora da bolsa por um turno
-   `meta.` na própria mesa, sem editar evento. Na dante saem 22 NPCs e ficam Gerard, Pernida, Rolf e Frida. Na klein, o
-   ledger não tem nenhuma partilha, então os 44 saem; o tesouro da casa continua no domínio. Na `demo_roa` (4 NPCs), conferir
-   quem divide a bolsa com o Rudi. Na `_template`, nada a fazer.
-f) **Teste e simulação jogada:** um teste que recusa o crédito fora da bolsa e passa o crédito dentro dela. Na simulação,
-   numa cópia da dante: o Dante paga a hora da Vera (comércio, só o lado do PC); dá 500 à Marta (a decisão dela vai ao
-   `agent_state`); e o grupo compra a casa (sai do saldo dos quatro).
-
-## Nº 25 — casas pequenas e aluguel (2026-11-06)
-
-> **Liberado pelo autor** (06/11, "pode mandar para o Dev"): as casas pequenas e a regra de aluguel. Fontes e contas no git
-> (`3efda3b5:design/pesquisa/casas-e-aluguel.md`). **Aplicado na leva 90 e conferido.** O nº 24 segue de pé; os dois são independentes.
+> **Rascunho.** O autor escolheu as três causas juntas (06/11, "pode fazer os 3 juntos") e somou a privacidade do PC e a
+> escala ("imagine quando eu tiver 2000 Quincys"). Responde ao achado [Design] [DEV] da dante (T000159). A regra é do
+> sistema; a dante é só o exemplo.
 
 ### Medido
 
-- **T000154 (dante):** o valor das duas casas saiu da tabela, rolado (79 e 133 ouros). O aluguel foi "criação do GM, a
-  tabela não tem aluguel": 7% ao ano, ou 922 e 1.552 cobres por mês. Há aluguel em 3 turnos da dante e 1 da klein.
-- **História** (Inglaterra, século XIV), com o braçal de £2 por ano igual à leva do projeto (3.600 cobres por ano):
-  - choupana: ~2 ouros;
-  - casa de fileira: ~4–5;
-  - casa de artesão: ~9–14;
-  - casa de mercador: ~30–60, que é a "casa urbana simples" do SM (30–80).
-  - Aluguel bruto: 8% ao ano na casa de artesão e 12,5% na choupana.
-- **Cânone:** pelo autor, a mansão do Rudeus em Sharia saiu por menos de 1.500 ouros (sem fonte achada). Isso confirma a
-  escala do SM.
+- **Tempo.** A dante tem 157 turnos em 19 dias de jogo; do T000108 ao T000159 foram 51 turnos em 3 dias, e só o dia 16
+  teve 41. Na klein são 223 turnos em 18 dias. Os relógios da realeza andam a cada 5 dias e estão em 2/6 a 3/6. O próximo
+  avanço cai no dia 20, amanhã no jogo. Nesse ritmo, um segmento leva de 40 a 85 turnos: os fios não estão esquecidos,
+  o mundo é que não recebe tempo.
+- **Companheiros.** Gerard e Pernida estão em 33 das 57 trocas de cena gravadas. Desde o T000108 ficaram fora de cena
+  em 7 de 51 turnos, e não têm nenhuma iniciativa fora de cena desde o T000105. Em cena, o recap escreve só "age em cena
+  (está presente)", sem o objetivo, e o G3 (recomendar candidatos) nunca aparece. Fora de cena o sorteio já está certo:
+  o lance de avanço da Pernida hoje é o G3. O objetivo de prioridade 5 dos dois é "estar com o Dante".
+- **Privacidade.** Sem contar o patrono (que só o Dante vê), o Dante fica sozinho em 7 das 57 cenas (12%); na klein,
+  6 de 172 (3,5%). O `social.json#cast_rotation.absent_turns_warning` conta **turnos** (10). No ritmo das duas mesas
+  (8 a 17 turnos por dia), um companheiro que vai dormir em casa já dispara o aviso, e o aviso puxa o NPC de volta.
+- **Fama.** Os Quincy têm renome 21 e reputação 60 em Ars; o Klein tem 60 e 75. O `social.json#fame` só tem a reação
+  da Igreja (a partir de 60). Ninguém procura o nome, mas o SM §28 diz que a fama positiva "abre portas/descontos/
+  pretendentes".
 
-**O que falta:** a tabela não tem os degraus onde mora quase toda a cidade, e não há regra de aluguel. Os valores do SM
-ficam todos como estão.
+### Pesquisa (fontes)
 
-### O que o DEV faz (o como é dele)
+- **AD&D, DMG ("Finding the Right People"):** o número de candidatos depende do tamanho da cidade, e especialista é
+  raro (1% da população ou menos). **OSE (Retainers):** a reputação muda a resposta de quem se quer contratar.
+  **AD&D 2e:** o senhor com fortaleza atrai seguidores sem procurá-los.
+- **A câmara privada dos Tudor (Privy Chamber, 1494):** o acesso ao rei era em anéis, com um guarda em cada porta, e
+  quem controlava a porta tinha poder. Quanto mais gente forçava a entrada, mais o rei recuava para dentro (Borman,
+  *Private Lives of the Tudors*; Historic Royal Palaces, Hampton Court).
 
-a) **`economy.json#acquisitions_gold`, três entradas novas**, que o `price_entry` já lê sem código:
-   - novo: `"casebre": [1, 3]`, `"casa_de_fileira": [3, 6]` e `"casa_de_artesao": [8, 15]`;
-   - novo: `"history_tiers": "casebre, casa_de_fileira e casa_de_artesao: degraus da história (Inglaterra, séc. XIV;
-     braçal = leva do soldo), abaixo do SM §25; a casa_urbana_simples do SM é casa de burguês ou mercador, vários
-     cômodos"`.
-   - Cuidado: o `maintenance_per_year` (`[0.05, 0.1]`) está no mesmo nó e o `price_entry` o leria como imóvel. Talvez
-     valha conferir isso na mesma leva.
-b) **`economy.json#rent`, novo:**
-   ```json
-   "rent": {
-     "source": "história (Inglaterra, séc. XIV: casa de artesão 240 d/ano sobre ~£12,5; choupana 60 d sobre £2); design/pesquisa/casas-e-aluguel.md",
-     "per_year": 0.08,
-     "per_year_small": 0.12,
-     "small": ["casebre", "casa_de_fileira"],
-     "advance_months": 1,
-     "rule": "aluguel por mês = valor do imóvel × taxa ao ano / 12; o preço que o dono pede fica no world/prices.json"
-   }
-   ```
-c) **Garantia no ponto de uso:** onde o engine mostra a faixa de um imóvel (o `price_entry`/`price`), mostrar também o
-   aluguel por mês pela regra. Assim o Mestre do T000154 teria visto o número sem precisar inventá-lo. Se o preço praticado
-   de aluguel no `prices.json` puder ser conferido contra a regra pelo `price_bounds`, melhor.
-d) **O T000154 fica como está:** o preço que a dona pediu já está aplicado.
-e) **Teste:** o preço de `casa_de_artesao` sai em cobres, e o aluguel por mês de um imóvel bate com a regra.
+### A regra (o como é do DEV)
+
+**A) Dia longo (o tempo).** `narration.json#long_day` fica ao lado do `long_stay`. Com 15 turnos no mesmo dia de jogo
+(e de novo a cada 10), o 🚪 do `turn new` pede no menu uma opção de corte que faz o tempo andar: dormir, a semana de
+treino, até o próximo compromisso. A opção diz o que vence no mundo enquanto isso, ou seja, o próximo relógio com dia
+(na dante, a Sucessão e o Conclave no dia 20). Não é recusa nem empurrão: ficar é escolha do jogador. No replay, o
+aviso dispara 6 vezes na dante e 6 na klein; com 12 turnos seriam 10 e 13, e com 20 seriam 6 e 2.
+
+**B) A iniciativa em cena traz o objetivo.** Hoje a linha é "Iniciativa vencida: X age em cena (está presente)". Ela
+passa a trazer também o que anda dele: o mesmo lance de avanço que a linha de fora de cena já monta (o objetivo parado
+há mais tempo). Assim o NPC age na cena pelo que quer, e não só reage ao PC.
+- **Objetivo de procurar** (gente, objeto, lugar): a linha lembra o AGENTS §8. O oráculo diz se existe, com a
+  probabilidade fixada pelo tamanho do lugar (`domain.json#population_floor`) e pelo que se procura; o `check` de quem
+  procura diz se ele acha. O achado vem concreto: nome, ofício, rank observado e o que a pessoa quer. O consentimento
+  nunca vem pronto: a pessoa decide em cena.
+
+**C) Privacidade e escala do elenco.** Um nó novo, `social.json#scene_cast`:
+1. **Três anéis.** *Em cena* (`scene.present`): quem age ou fala, sempre nomeado. *Em volta*: uma linha de gente no
+   texto, sem ficha ("trinta Quincys treinam no pátio"). *Longe*: a população e o sentimento do domínio, em números
+   (`rpg-domain`). Quem está em volta ganha ficha só quando o PC fala com ele ou quando age por motivo próprio.
+2. **Estar com o PC não é estar na sala.** O NPC de vínculo tem lugar e ritmo próprios (casa, ofício, treino). Quando
+   a cena acaba, ele vai para onde a intenção dele manda, e a iniciativa seguinte dele roda fora de cena.
+3. **Lugar privado.** Local com `private: true` (o quarto do PC, o banho, o gabinete): o PC está sozinho por padrão.
+   Quem entra precisa de motivo gravado (chamado, agenda ou decisão de iniciativa) e bate na porta; quem abre é o
+   jogador. Garantia no ponto de uso: um NPC que entra no `scene.present` de lugar privado sem decisão com `--motive`
+   recebe um aviso (sugestão: `SCENE_PRIVATE`).
+4. **Em escala de domínio, o acesso é em anéis** (pátio, antessala, gabinete), com guarda na porta. Quem passa é
+   decisão política de um NPC (o camareiro, o ministro) e custa favor. Isso já dá história: quem controla a porta do
+   rei tem poder.
+5. **`cast_rotation` passa a contar dias:** `absent_days` = 3 (o `default_interval_days`) no lugar de
+   `absent_turns_warning`, e o aviso se cala se o NPC tem local e intenção gravados, porque aí a razão da ausência já
+   está no estado.
+
+**D) A fama atrai gente.** `social.json#fame.draw`:
+- **Quando:** no tick, uma vez por semana de jogo, em cada região onde um nome do PC tem renome 20 ou mais.
+- **Chance:** o oráculo com probabilidade de renome × 2, no máximo 90 (dante 42% por semana; klein 90%). Esses números
+  são o ponto de partida: o DEV mede no replay antes de fixar.
+- **Quem vem**, numa lista fixa de 1d6: 1 voluntário ou aprendiz; 2 contratante; 3 desesperado que pede ajuda;
+  4 rival curioso ou desafiante; 5 pretendente ou proposta de casa (SM §28 e §29; só adultos); 6 mercador ou
+  oportunista. Com reputação abaixo de 50, o 1 e o 2 viram denunciante e cobrador.
+- **A pessoa nasce com ficha mínima.** O motivo dela é o rumor que ouviu (cita o `R…`), e ela decide por si. Isso
+  segue a regra de causa antes de drama: a fama é a causa, e está gravada. O renome não sobe com a visita.
+- **Garantia:** o tick lista a linha (sugestão: `FAME_DRAW`) com a chance já calculada, e o GM rola o oráculo.
+
+**E) Na dante (OOC, com o OK do autor):** o quarto do Dante na casa nova recebe `private: true`. Gerard e Pernida
+já têm casas desde o T000150: o lugar e o ritmo deles saem daí. O G1 dos dois ("estar com o Dante") fica como está,
+porque é a alma do Rei na mesa, e se cumpre pelo Elo, sem precisar estar na sala.
+
+**F) Teste e simulação jogada, numa cópia da dante:**
+- 16 turnos no dia 19 fazem o menu trazer o corte, com a Sucessão no dia 20;
+- o Gerard com iniciativa vencida em cena recebe a linha com o objetivo dele;
+- o Dante vai ao quarto e fica sozinho; o Gerard só entra por decisão com motivo, e bate;
+- um skip de 7 dias faz o tick listar o `FAME_DRAW` em Ars; no SIM, chega uma pessoa com ficha mínima e o rumor citado.
+
+Em texto `.md` que o jogo lê, saldo de bytes ≤ 0 (orçamento por troca). O DEV decide se alguma linha da `rpg-turn` ou
+da `rpg-world-tick` precisa mudar; o resto vive em JSON e nos avisos do engine.
