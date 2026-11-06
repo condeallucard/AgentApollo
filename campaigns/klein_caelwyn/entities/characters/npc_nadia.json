@@ -66,9 +66,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 2000
-  },
   "location": "loc_rua_das_lanternas",
   "conditions": [],
   "injuries": [],

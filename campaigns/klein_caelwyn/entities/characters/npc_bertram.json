@@ -64,9 +64,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 15000
-  },
   "location": "loc_solar_caelwyn",
   "conditions": [],
   "injuries": [],

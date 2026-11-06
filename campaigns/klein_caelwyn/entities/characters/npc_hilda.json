@@ -62,9 +62,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 800
-  },
   "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],

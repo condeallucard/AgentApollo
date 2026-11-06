@@ -36,9 +36,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_rua_cordoeiros",
   "conditions": [],
   "injuries": [],

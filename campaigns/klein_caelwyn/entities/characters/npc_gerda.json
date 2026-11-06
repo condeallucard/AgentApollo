@@ -61,9 +61,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 2000
-  },
   "location": "loc_taverna_lanterna_velha",
   "conditions": [],
   "injuries": [],

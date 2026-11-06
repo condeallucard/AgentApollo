@@ -78,9 +78,6 @@
     ],
     "equipped": {}
   },
-  "money": {
-    "copper": 3000
-  },
   "location": "loc_casa_valdric_ars",
   "conditions": [],
   "injuries": [],

@@ -62,9 +62,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 20
-  },
   "location": "loc_rua_do_malte",
   "conditions": [],
   "injuries": [],

@@ -62,9 +62,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 300000
-  },
   "location": "loc_ars",
   "conditions": [],
   "injuries": [],

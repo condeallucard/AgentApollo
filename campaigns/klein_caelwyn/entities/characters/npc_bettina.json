@@ -65,9 +65,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_casa_jardim_ambar",
   "conditions": [],
   "injuries": [],

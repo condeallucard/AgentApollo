@@ -62,9 +62,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 350
-  },
   "location": "loc_cervejaria_tres_barris",
   "conditions": [],
   "injuries": [],

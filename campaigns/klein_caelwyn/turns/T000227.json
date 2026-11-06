@@ -1,0 +1,361 @@
+{
+  "turn": "T000227",
+  "session": "S0009",
+  "base_revision": 221,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 360
+  },
+  "player_input": "OOC: migração do recado nº 24 (só o grupo tem saldo)",
+  "intent": {
+    "type": "meta.migracao",
+    "actor": "pc_klein",
+    "targets": [],
+    "summary": "Migração: só o grupo tem saldo; ninguém divide a bolsa com o Klein; o tesouro da Casa Caelwyn fica no domínio"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_apeiron.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_ariel.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_aurel.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_benedikt_arnholt.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_bertram.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_bettina.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_bodo.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_cobra_do_veio.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_cordelia.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_elsa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_emil.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_gerda.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_gerhardt.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_greta.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hagen_brask.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hans.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hilde_orsen.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_ilse.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_ithriel.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_jost_ammer.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_kira.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_konrad.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_lene.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_liese.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_lorenz.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_margit.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_marta.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_matthias.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_mirabel.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_nadia.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_nayra.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_odilia.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_osric.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_ossian.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_rata_mae.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_rosa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_seraphine.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_suri.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_thomas.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_tobi.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_ulrich.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Klein"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 222,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 360,
+    "label": "K450 Primavera 18, 06:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T14:20:01+00:00",
+  "seal": "d7125d33b7e48d698b048c17b42a1456942c05ad9e93cca69c01d03a72333705"
+}

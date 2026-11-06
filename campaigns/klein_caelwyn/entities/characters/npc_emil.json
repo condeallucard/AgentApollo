@@ -66,9 +66,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 200
-  },
   "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],

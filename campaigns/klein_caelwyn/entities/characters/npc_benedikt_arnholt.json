@@ -36,9 +36,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_casa_dos_tecidos",
   "conditions": [],
   "injuries": [],

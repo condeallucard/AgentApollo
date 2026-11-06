@@ -64,9 +64,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 98000
-  },
   "location": "loc_feudo_caelwyn",
   "conditions": [],
   "injuries": [],

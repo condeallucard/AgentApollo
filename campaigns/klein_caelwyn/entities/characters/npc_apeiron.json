@@ -59,9 +59,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_mundo_seis_faces",
   "conditions": [],
   "injuries": [],

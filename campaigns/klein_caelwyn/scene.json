@@ -1,6 +1,6 @@
 {
   "location": "loc_solar_caelwyn",
-  "time_label": "entardecer do dia 17, pátio da casa Valdric",
+  "time_label": "alvorada do dia 18",
   "present": [
     "pc_klein",
     "npc_apeiron",
@@ -27,5 +27,5 @@
     "served_turn": "T000226"
   },
   "pending_question": null,
-  "updated_turn": "T000226"
+  "updated_turn": "T000228"
 }
