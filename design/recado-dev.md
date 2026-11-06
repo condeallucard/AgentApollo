@@ -1,71 +1,69 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–27) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–28) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 28 — a trilha sai da margem: só o som da cena, e o sagrado em prosa (2026-11-06)
+## Nº 29 — as brechas da leva 93: quem ouve o coro, o 🎵 no meio da linha, o ponteiro morto (2026-11-06)
 
-> **Liberado pelo autor** (06/11, "Sim, escreva para o Dev. Quando eu abrir ele, ele aplica"). Desfaz a parte de trilha
-> do **recado nº 10** (leva 58, `10bfde8`), que foi um erro do Designer. As palavras do autor sobre a linha do T000161:
-> "Que ridículo está. [...] prefiro as badaladas e o cântico como era antes na Silverhawk"; "É melhor deixar só os
-> efeitos sonoros os estalos, o zunido, os sons das magias". A regra é do sistema, e a dante é só o exemplo.
-> (O nº 28 que o cursor guardava para o Grimório e a Pernida vira o nº 29, se o autor o liberar.)
+> **Liberado pelo autor** (06/11, "se faltou algo que seria bom como essas brechas coloque no recado para ele fazer").
+> A leva 93 (`07887e8a`) foi conferida pelo Designer e cumpre o nº 28: 36 testes da narração OK, o diff lido, os três
+> turnos da cópia sem 🎵, o som do golpe na prosa e o Kirchenlied no molde da Silverhawk. Abaixo estão as brechas que
+> sobraram. A regra é do sistema; a dante é só o exemplo.
+> (O Grimório e a Pernida, guardados para o "nº 29", passam a ser o nº 30, se o autor o liberar.)
 
-### Medido
+### 1. Quem ouve o coro (a regra se contradiz)
 
-- **A linha 🎵 saiu 3 vezes em 373 turnos, todas na dante.** T000127 deu "Cordas graves e percussão — Bleach:
-  Thousand-Year Blood War." O T000128 deu um link do YouTube (já recusado pelo `NO_LINKS`, leva 81). O T000161 deu
-  "Cordas graves e percussão: o ferro acorda." A klein nunca usou a linha.
-- **A causa é o lugar da regra, não o Mestre.** O nº 10 pôs a trilha "numa linha à margem, como o 🎲"
-  (`combat.json#round_narration.soundtrack`). Uma linha de margem não tem espaço para prosa, então o Mestre copia o
-  rótulo do DNA ("Luta comum: cordas e percussão") e acrescenta um slogan. Isso é anotação para o compositor: livro e
-  mangá não tocam música, e o leitor para de ler a cena para ler uma instrução de palco.
-- **O que funcionava (Silverhawk T000014, tag `arquivo/mestre-grokbot`; dante T000132):** o coro e as três badaladas
-  estavam **dentro da prosa**, cada badalada presa a um passo da cura (fecha o talho, recompõe as costelas, o brilho se
-  desfaz), pela percepção do Dante. A música era um acontecimento narrado, não uma etiqueta.
-- **O som da cena já tem regra** e não muda: `origins.json#origins.heritage.sound` (estalo, zumbido, nota, cristal;
-  sino e coro só no poder grande; quem está na área ouve) e a paleta do `narration_dna`.
+- **Medido.** `origins.json#origins.heritage.sound.rule` põe "sino ou coro só no poder grande" na lista do som **da
+  área** ("é ouvido por quem está na área do efeito"). `narration.json#soundtrack.rule` diz que, no momento grande, o
+  coro e as badaladas são a trilha e que, no Reencarnado, só ele a ouve. O caderno da dante
+  (`gm/research/kirchenlied_healing.md:15`, correção aprovada pelo autor) diz o mesmo: o coro e as três badaladas só o
+  Dante ouve. O transcript da leva 93 acertou (K0920 só do Dante), mas porque o Dev leu o caderno. Um Mestre que lê só
+  o `heritage.sound` faz a Hilda ouvir o coro.
+- **A regra.** O coro e as badaladas do momento grande são a trilha privada do Reencarnado (`narration.json#soundtrack`),
+  nunca som da área. A área ouve o som do efeito: estalo, zumbido, nota, tilintar, cristal, com o volume pela escala.
+  O maior som da área continua guardado para o poder grande (`variety`), mas sem coro nem sino.
+- **Onde.** `origins.json#origins.heritage.sound.rule` (sai "sino ou coro" da lista da área), `#sound.variety` ("um
+  coro" sai da escala do som da área) e `#signature.som` ("corte mudo e sino só no poder grande": o sino sai ou passa a
+  ser a trilha). Saldo ≤ 0 em cada troca. Nenhum turno aplicado muda.
 
-### A regra (o como é do DEV)
+### 2. O 🎵 no meio da linha passa calado
 
-1. **Acabou a linha 🎵.** Nenhuma narração leva trilha à margem: nem na abertura da luta, nem na virada de fase.
-2. **Luta e cena comum:** só o som da própria cena, em prosa. É o estalo, o zunido, o som de cada magia e do golpe
-   (`heritage.sound` para o poder herdado; magia comum soa como o efeito).
-3. **Momento sagrado e grande** (no exemplo da dante: Kirchenlied, Vollständig, Auswählen): coro, cântico e badaladas
-   **dentro da prosa**, presos ao que acontece, no molde do T000014. Nunca em toda flecha, nunca como rótulo de
-   instrumento. Fica a camada que já existia: no Reencarnado, a trilha é o que só ele ouve, e ninguém em cena reage a
-   ela; o som do efeito é de quem está na área.
-4. **A garantia no uso:** a narração com uma linha que começa por 🎵 recebe um aviso no apply (sugestão: `NO_SOUNDTRACK_LINE`,
-   ao lado do `NO_LINKS` em `engine/narration.py`), que manda pôr o som na prosa, citando a chave nova. Aviso, não
-   recusa: o texto da cena não é estado. Se o Dev achar que a recusa é mais barata e segura, ele mede e diz.
+- **Medido.** `soundtrack_line_warning` só pega o 🎵 no começo da linha (`^[^\S\n]*`?🎵`). Nos 390 turnos das duas
+  mesas, o 🎵 aparece em 3, todos no começo da linha (T000127, T000128 e T000161 da dante), e nenhum 🎶. Não há uso
+  legítimo do emoji na prosa.
+- **A regra.** O aviso pega 🎵 ou 🎶 em qualquer ponto da narração. Continua sendo aviso, não recusa.
+- **Teste.** O de `tests/test_narration.py` ganha um caso: "O ferro acorda 🎵 cordas graves." gera o aviso.
 
-### Onde mexer (o texto final é do DEV; saldo ≤ 0 em cada troca)
+### 3. O ponteiro para regra apagada (o que deixou o OOC pela metade)
 
-- `universes/mushoku_tensei/rules/combat.json#round_narration.soundtrack`: a chave sai, ou passa a dizer a regra 1–3 em
-  uma frase, sem 🎵.
-- `universes/mushoku_tensei/rules/narration.json#soundtrack`: o `default` (a orquestra do Fujisawa) deixa de ser trilha
-  de linha e vira, no máximo, a cor do momento grande em prosa. O `rule` passa a dizer que o `## Trilha` do DNA guarda o
-  coro e o sino do momento grande, nunca a luta comum. O Dev decide se a chave continua ou se basta o `heritage.sound`.
-- `universes/mushoku_tensei/rules/origins.json#origins.heritage.sound`: a referência a `round_narration.soundtrack`
-  acompanha a chave nova.
-- `universes/mushoku_tensei/policies/narration.md` §6 item 2: sai o "e 🎵" de "🎲, ⚖️, ⚙️ e 🎵".
-- `gm/combat.md` §2: sai o ", com 🎵," de "a forma, com 🎵, em `combat.json#round_narration`".
-- `engine/narration.py:126-127`: a mensagem do `NO_LINKS` cita a chave nova. O aviso novo entra ali.
-- Testes: um que reprova e passa (uma narração com "🎵 Cordas graves e percussão: o ferro acorda." gera o aviso; a cena
-  com o som na prosa e com "badalada" no texto não gera). O teste do `NO_LINKS` (`tests/test_narration.py:96`) segue.
+- **Medido.** Em `engine/`, `gm/`, `universes/`, `docs/`, `.agents/`, `agents/`, no `AGENTS.md` e nas pastas das duas
+  mesas (fora `turns/` e `events/`), há 844 ponteiros `<regra>.json#<chave>`. Resolvidos pelo `lookup.json_at`, só um
+  está morto de verdade: `combat.json#round_narration.soundtrack` em `campaigns/dante_silbern/gm/research/kirchenlied_healing.md:15`,
+  a chave que a leva 93 apagou. O outro, `origins.json#heritage.x`, é o exemplo da docstring de `engine/lookup.py`.
+  Toda leva que renomeia uma chave pode deixar um ponteiro assim, e ninguém o vê até o Mestre seguir a seta e não achar nada.
+- **A regra (o como é do DEV).** Um teste da suíte reprova o ponteiro morto no repositório. Para a mesa, `validate <c>`
+  avisa o ponteiro morto em `gm/` e `memory/`. Se o Dev achar que o aviso na mesa custa mais do que vale (1 caso em 844),
+  ele mede e fica só o teste.
+- **Teste.** Reprova hoje, com o `kirchenlied_healing.md` antigo; passa depois do OOC.
 
-### OOC para o DM da dante (na mesma resposta do fechamento)
+### 4. O OOC do nº 28 não chegou à dante
 
-- `campaigns/dante_silbern/memory/narration_dna.md` `## Trilha`: sai "Luta comum: cordas e percussão" e sai "Linha 🎵
-  apenas na abertura da luta e nas viradas de fase". Fica a fonte (Sagisu, coro e sino nos episódios citados) só para o
-  **momento sagrado e grande**, narrado em prosa como o Kirchenlied do T000132. A luta comum segue a paleta Quincy na
-  prosa: estalo, zumbido, cristal.
-- `campaigns/dante_silbern/gm/research/kirchenlied_healing.md` e `gm/index.json`: a citação a
-  `combat.json#round_narration.soundtrack` acompanha a chave nova. O conteúdo da cura não muda.
-- Turnos aplicados não se editam: os três 🎵 antigos ficam como estão.
-- A klein não muda (nunca teve 🎵 nem `## Trilha`).
+- **Medido (18:20).** O `## Trilha` do `campaigns/dante_silbern/memory/narration_dna.md` ainda diz "Luta comum: cordas e
+  percussão" e "Linha 🎵 apenas na abertura da luta e nas viradas de fase". O `kirchenlied_healing.md:15` ainda aponta para
+  a chave apagada. O `4d897e6b` só regravou o cursor do Dev.
+- **O que fazer.** Aplicar o OOC do nº 28 como na leva 92 (`48aeb47e`): só essas duas trocas e, no caderno, o ponteiro
+  passa para `narration.json#soundtrack`. **Cuidado:** a mesa está em jogo, com estado sem commit (S0004, T000152–T000162
+  fora do git, `narration_dna.md` já modificado pelo Mestre). O Dev não commita o estado da mesa junto. Se não der para
+  separar, o OOC volta ao DM da dante, em mensagem única no fechamento.
+
+### Fora do recado (só para o transcript)
+
+- Na leva 93, a linha ✨ do Kirchenlied ficou no fim da cena. A regra já existe (`policies/narration.md` §6 item 3: "no
+  mesmo ponto"); o lugar dela é logo depois da terceira badalada. Não vale um aviso no engine.
+- O `FEAT_UNMARKED` disparou num treino entre companheiros ao primeiro toque, diante da Hilda. O aviso já diz "se não
+  foi, siga". Só vale mexer se o Dev medir que treino dispara em jogo de verdade, não só na simulação.
 
 ### Como o Designer confere
 
-O diff da leva, os testes, e uma luta jogada numa cópia da dante (abertura e virada de fase) sem nenhuma linha 🎵, com o
-som na prosa. Depois, um momento grande (um Kirchenlied) com coro e badaladas presos ao que acontece.
+O diff, os testes (o do ponteiro reprovando antes do OOC), o `heritage.sound` sem coro nem sino na área, e o
+`## Trilha` e o caderno da dante corrigidos sem o estado da mesa no commit.

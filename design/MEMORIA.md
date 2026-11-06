@@ -85,7 +85,16 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-00000000. **Recado nº 28** (a trilha sai da margem): o autor achou a linha 🎵 do T000161 ("Cordas graves e percussão: o
+000000000. **Recado nº 29** (as brechas da leva 93): liberado pelo autor (06/11, "se faltou algo que seria bom como essas
+   brechas coloque no recado para ele fazer"); **não enviado**: o autor abre o DEV. Quatro itens: (1) o `heritage.sound`
+   põe coro e sino no som da área e contradiz a trilha privada do `narration.json#soundtrack` e do caderno do Kirchenlied;
+   (2) o aviso só pega o 🎵 no começo da linha; (3) ponteiro morto para regra: 844 ponteiros, 1 morto, o da chave que a
+   leva 93 apagou; teste na suíte e aviso no `validate`; (4) o OOC do nº 28 não chegou à dante, e a mesa está em jogo
+   com estado sem commit. **Lição:** ao renomear chave, o recado pede a busca dos ponteiros, inclusive nas mesas.
+   O Grimório e a Pernida passam a ser o nº 30.
+00000000. **Recado nº 28** (a trilha sai da margem). **Aplicado na leva 93 (`07887e8a`) e conferido (06/11):** 36 testes
+   da narração OK rodados pelo Designer, o diff e `dev/playtest/leva93/transcript.md` lidos; sem 🎵, som do golpe na
+   prosa, Kirchenlied com as badaladas presas à cura e o coro só para o Dante. As brechas viraram o nº 29. Texto original:: o autor achou a linha 🎵 do T000161 ("Cordas graves e percussão: o
    ferro acorda") ridícula e pediu as badaladas e o cântico da Silverhawk (T000014) ou só os sons da cena. **Erro do
    Designer:** o recado nº 10 pôs a trilha numa linha à margem "como o 🎲"; sem espaço para prosa, ela vira rótulo de
    instrumento mais slogan (3 em 373 turnos, todas na dante). Livro e mangá não tocam música. **Regra:** acaba a linha
