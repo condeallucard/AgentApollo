@@ -85,6 +85,11 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+000000. **Recado nº 26** (tempo, elenco, privacidade e fama; achado da dante no T000159): medido, liberado pelo autor
+   (06/11, "pode mandar pro Dev"), commit `4b182321` e **enviado ao DEV [33afae]**. As três causas medidas: 51 turnos em
+   3 dias; os companheiros sempre em cena, com o `cast_rotation` contando turnos; nenhuma regra faz a fama atrair gente.
+   O autor somou a privacidade e a escala (2000 Quincys): três anéis de cena e o acesso em anéis (Privy Chamber).
+   **Ao retomar:** esperar o "pronto" do DEV, conferir o diff e a simulação, medir na dante e tirar o [Design] da lista.
 00000. **Recados nº 24 e 25:** aplicados na leva 90 (`46c63279`, `56cbb8a8`, `07c85c23`, `da13b04b`) e **conferidos** (06/11),
    com 727 testes OK rodados pelo Designer e a simulação lida (Vera recusada, Marta com a decisão, a casa saindo da bolsa
    dos cinco). Os três pontos que o DEV acrescentou estão aceitos: a mesada fora da bolsa sai do tesouro; entrar na bolsa
