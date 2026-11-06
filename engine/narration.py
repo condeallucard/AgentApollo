@@ -19,6 +19,12 @@ IDS = re.compile(r"\b(?:pc|npc|loc|fac|quest|item|creature|char|dom|cult|org|th|
 WORD = re.compile(r"[A-Za-zÀ-ÿ]{5,}")
 
 
+def soundtrack_line_warning(text: str) -> str | None:
+    if re.search(r"^[^\S\n]*`?🎵", text, re.M):
+        return "leve o som para a prosa, junto da ação (rules/narration.json#soundtrack)"
+    return None
+
+
 def _prose(narrative: str) -> list[str]:
     paras = []
     for block in re.split(r"\n\s*\n", narrative or ""):
@@ -123,8 +129,10 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     add("NO_IDS", not leaks, f"expõe: {', '.join(leaks[:5])}" if leaks else "")
     links = re.findall(r"https?://\S+|\bwww\.\S+", text)  # livro não tem link (o autor, dante T000126 e T000128: 2 em 373 turnos)
     if links:
-        add("NO_LINKS", False, f"link na narração ({links[0][:50]}): a fonte fica no caderno; a trilha e a obra se descrevem em prosa "
-                               f"(rules/combat.json#round_narration.soundtrack)")
+        add("NO_LINKS", False, f"link na narração ({links[0][:50]}): a fonte fica no caderno; descreva o som na prosa "
+                               f"(rules/narration.json#soundtrack)")
+    if note := soundtrack_line_warning(text):
+        add("NO_SOUNDTRACK_LINE", False, note)
     # fala e opção do menu não são o narrador; linha a linha porque
     # duas falas no mesmo bloco inverteriam os trechos pares do _narration_only
     narrator = "\n".join(_narration_only(ln) for ln in text.splitlines() if not re.match(r"\s*\d\.\s", ln))

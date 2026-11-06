@@ -17,7 +17,7 @@ import unittest
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import checks, cli, memory, narration, oracle
+from engine import checks, cli, memory, narration, oracle, turns
 from engine.apply import apply_turn
 
 MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
@@ -98,6 +98,24 @@ class NarrationAuditTest(SandboxCase):
         self.assertNotIn("NO_LINKS", self.audit(narrative=GOOD, player_input="sigo o rastro"))
         for link in ("🎵 cordas graves (https://www.youtube.com/watch?v=x)", "Fonte: www.mangahelpers.com/t/1"):
             self.assertFalse(self.audit(narrative=GOOD + "\n\n" + link, player_input="sigo o rastro")["NO_LINKS"], link)
+
+    def test_soundtrack_line_warns_without_blocking_the_turn(self):
+        """Recado nº 28: a margem avisa antes do selo e no apply; o som do golpe e a badalada na prosa passam."""
+        for line, expected in [
+            ("  🎵 Cordas graves e percussão: o ferro acorda.", 1),
+            ("O ferro estala sob a lâmina. A primeira badalada acompanha o talho que se fecha.", 0),
+        ]:
+            with self.subTest(line=line):
+                tid = self.propose(menu=MENU)
+                draft = turns.add_pieces(self.c, [f"set narrative '{line}'"])
+                self.assertEqual(sum("NO_SOUNDTRACK_LINE" in w["message"] for w in draft["warnings"]), expected)
+                applied = apply_turn(self.c, tid)
+                self.assertEqual(sum(w["code"] == "NO_SOUNDTRACK_LINE" for w in applied["warnings"]), expected)
+                turn = self.reopen().load(f"turns/{tid}.json")
+                self.assertEqual(turn["status"], "applied")
+                self.assertIn(line.strip(), turn["narrative"])
+                failed = {ch["code"] for ch in narration.audit_turn(self.c, turn)["checks"] if not ch["ok"]}
+                self.assertEqual("NO_SOUNDTRACK_LINE" in failed, bool(expected))
 
     def test_bad_narration_is_caught(self):
         checks = self.audit(narrative=BAD, player_input="pego a picada", mentions=[PC, "npc_bruno", "npc_davi"])

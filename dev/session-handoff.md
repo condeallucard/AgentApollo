@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-06 (leva 93):** recado nº 28 aplicado. A regra de som vive em `rules/narration.json#soundtrack`; a linha 🎵 avisa no montador, no apply e na auditoria. A suíte passou com 751 testes. A abertura, a decisão e o Kirchenlied estão em `dev/playtest/leva93/transcript.md`, para conferência pelo Designer. O OOC do DNA e dos ponteiros do Kirchenlied foi preparado para o DM da dante; confirmar a aplicação na mesa. O OOC da leva 92 na klein continua pendente.
+
 0. **2026-11-06 (leva 92):** o achado T000161 da dante (o Milagre sem número) está fechado pelo recado nº 27 do Designer.
    - O Dev criticou dois pontos (Hoffnung pelo golpe de quem toca; todo traço novo com número), e o Designer e o autor aceitaram. Escolhas do autor por pop-up: os degraus zeram no fim do encontro; o Progresso fere à metade, sem acumular.
    - O autor pediu sem regra nova de "ninguém entende" (o SM XI-5 já diz): só a garantia no ponto de uso, em `combat.json#outside_powers.limits`.

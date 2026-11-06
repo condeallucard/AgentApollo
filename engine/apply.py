@@ -21,7 +21,7 @@ from .domain import check_seasons
 from .sm_rules import check_rewards
 from .magic import check_casts
 from . import outside_powers as outside
-from .narration import _prose, unseen_rolls
+from .narration import _prose, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import seal_issue, technique_issues, turn_seal, validate_campaign
@@ -114,6 +114,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
             and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
         rep.error("NARRATIVE_MISSING", "turno de jogo sem a narração que o jogador lê: set narrative --from <arquivo> (o texto inteiro, "
                                        "com 🎲/⚙️ e o menu) antes do apply; se o lote do `turn add` foi recusado, monte de novo")
+    if not dry_run:  # o montador já entrega este aviso pela auditoria completa da narração
+        if note := soundtrack_line_warning(turn.get("narrative") or ""):
+            rep.warn("NO_SOUNDTRACK_LINE", note, rel)
     # o dado nunca sai da imaginação e o jogador o vê no ponto da história: rolagem sem a linha não sela (decisão do autor,
     # 2026-10-25; medido klein 11 de 179 turnos, dante 5 de 88)
     if relevant and turn.get("narrative") and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):

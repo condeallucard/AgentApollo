@@ -80,9 +80,8 @@
     }
   },
   "soundtrack": {
-    "source": "rpg_adaptation (decisão do autor 2026-11-02, recado nº 10)",
-    "default": "Mushoku Tensei (anime): orquestra de Yoshiaki Fujisawa, cordas e sopros de tom folclórico; percussão grave na luta; silêncio antes do golpe que decide",
-    "rule": "a mesa que importa poder de outra obra põe a trilha dela no `## Trilha` do DNA, com fonte"
+    "source": "rpg_adaptation (autor, recado nº 28, 2026-11-06)",
+    "rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No Reencarnado, só ele ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
   },
   "place_names": {
     "source": "rpg_adaptation (achado dante_silbern T000139, 2026-11-06)",

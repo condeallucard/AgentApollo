@@ -117,7 +117,7 @@ Para cada ação:
    `world/encounter.json`.
 
 Uma rodada por turno, narrada e com menu, nunca resumo de várias; a
-forma, com 🎵, em `combat.json#round_narration`.
+forma em `combat.json#round_narration`.
 
 ## 3. Morte e ferimento
 
