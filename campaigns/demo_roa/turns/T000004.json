@@ -1,0 +1,88 @@
+{
+  "turn": "T000004",
+  "session": "S0001",
+  "base_revision": 3,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1095
+  },
+  "player_input": "OOC: migração do recado nº 24 (só o grupo tem saldo)",
+  "intent": {
+    "type": "meta.migracao",
+    "actor": "pc_rudi",
+    "targets": [],
+    "summary": "Migração: só o grupo tem saldo; ninguém divide a bolsa com o Rudi"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_corvo.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Rudi"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_gorm.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Rudi"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hanna.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Rudi"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_lilia.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money; recado nº 24, autor 2026-11-06); ninguém divide a bolsa com o Rudi"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 4,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1095,
+    "label": "K450 Primavera 1, 18:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T14:10:56+00:00",
+  "seal": "d3660f0b3b6869bdb7a7b7e7aa1bd6dbe3c9e9adac2880845b2d7f5c6387e3c5"
+}

@@ -87,9 +87,6 @@
       "body": "item_cota_couro"
     }
   },
-  "money": {
-    "copper": 90
-  },
   "location": "loc_roa_guilda",
   "conditions": [],
   "injuries": [],

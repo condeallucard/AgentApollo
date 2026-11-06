@@ -76,9 +76,6 @@
       "body": "item_avental_forja"
     }
   },
-  "money": {
-    "copper": 900
-  },
   "location": "loc_roa_forja_gorm",
   "conditions": [],
   "injuries": [],

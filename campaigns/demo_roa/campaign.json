@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 3,
+  "revision": 4,
   "player_character": "pc_rudi",
   "config": {
     "origin": "native",
@@ -34,15 +34,16 @@
     "open": true
   },
   "current": {
-    "turn": "T000003"
+    "turn": "T000004"
   },
   "counters": {
-    "turn": 4,
+    "turn": 5,
     "event": 3,
     "knowledge": 12,
     "fact": 2,
     "rumor": 1,
     "memory": 3
   },
-  "last_checkpoint": null
+  "last_checkpoint": null,
+  "sealed_from": "T000004"
 }

@@ -76,9 +76,6 @@
       "body": "item_gibao_couro"
     }
   },
-  "money": {
-    "copper": 5000
-  },
   "location": "loc_esconderijo_corvo",
   "conditions": [],
   "injuries": [],

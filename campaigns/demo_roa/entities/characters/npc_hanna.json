@@ -62,9 +62,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 400
-  },
   "location": "loc_roa_guilda",
   "conditions": [],
   "injuries": [],
