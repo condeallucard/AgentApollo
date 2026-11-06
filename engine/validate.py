@@ -143,7 +143,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if not (ch.get("profile") or {}).get("name"):
                 rep.error("SCHEMA", "profile.name obrigatório mesmo no esboço", where)
             continue
-        for key in ("id", "kind", "status", "profile", "stats", "abilities", "inventory", "money", "location"):
+        # money só no PC e em quem divide a bolsa com ele (economy.json#npc_money)
+        for key in ("id", "kind", "status", "profile", "stats", "abilities", "inventory", "location") + (("money",) if ch.get("kind") == "pc" else ()):
             if key not in ch:
                 rep.error("SCHEMA", f"personagem sem '{key}'", where)
         if ch.get("id") != stem:
@@ -206,7 +207,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if isinstance(cond, dict) and "owner" in cond and not (owner and (c.character(owner) or c.faction(owner))):
                 rep.error("REF", f"condição {cond.get('id')}: owner inexistente ({owner}) — quem detém o selo é personagem ou facção "
                                  f"(rules/laws.json#transfer)", where)
-        money = ch.get("money", {}).get("copper")
+        money = (ch.get("money") or {}).get("copper") if "money" in ch or ch.get("kind") == "pc" else 0
         if not isinstance(money, int):
             rep.error("SCHEMA", "money.copper deve ser inteiro (cobres)", where)
         elif money < 0:

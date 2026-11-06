@@ -43,7 +43,7 @@ _GOLDEN: dict[bool, Path] = {}  # workspace pronto por processo, com e sem a cam
 def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str = "race_humano",
               birth: tuple[int, str, int] = (430, "primavera", 1), attrs: dict | None = None, hp: int = 10,
               mana: tuple[int, int] = (50, 50), location: str = "loc_vila", disciplines: dict | None = None,
-              sword_rank: str | None = None, guild_rank: str | None = None, money: int = 100,
+              sword_rank: str | None = None, guild_rank: str | None = None, money: int | None = None,
               origin: str = "native", carried: list | None = None, traits: list | None = None,
               faction_ids: list | None = None, status: str = "alive", canon_ref: str | None = None,
               physically_adult: bool | None = None) -> dict:
@@ -73,7 +73,9 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
                   "mana": {"current": mana[0], "max": mana[1], "category": "media"}, "ac": 10, "physical_milestones": 0},
         "abilities": {"disciplines": disciplines or {}, "silent_casting": [], "sword": {"school": None, "rank": sword_rank},
                       "touki": None, "techniques": [], "traits": traits or [], "languages": ["lingua_humana"]},
-        "training": {}, "inventory": {"carried": carried or [], "equipped": {}}, "money": {"copper": money},
+        "training": {}, "inventory": {"carried": carried or [], "equipped": {}},
+        # money só no PC e em quem divide a bolsa com ele (economy.json#npc_money)
+        **({"money": {"copper": 100 if money is None else money}} if kind == "pc" or money is not None else {}),
         "location": location, "conditions": [], "injuries": [], "titles": [],
         "guild": {"rank": guild_rank, "completed": {}, "consecutive": 0}, "faction_ids": faction_ids or [],
     }

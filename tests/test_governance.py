@@ -119,6 +119,18 @@ class SeasonCloseTest(GovernanceCase):
         self.assertEqual(self.char()["money"]["copper"], before + 400)
         self.assertEqual(self.load(DOM)["tesouro_copper"], 100000 + 250000 - (180000 + 40000 + 400))
 
+    def test_allowance_outside_the_purse_is_expense_only(self):
+        """economy.json#npc_money.household (recado nº 24, 2026-11-06): a mesada a quem está fora da bolsa do PC sai do tesouro
+        e não credita saldo; de 300 ou mais, o fechamento lembra que o que ele faz com ela é decisão dele."""
+        self.found(mesadas=[{"para": "npc_bruno", "copper": 400, "decidido": "T0 pela Ana: o ministro mora no castelo"}])
+        plan = dom_mod.season_plan(self.reopen(), "dom_vale")
+        self.assertFalse(any(o.get("file", "").endswith("npc_bruno.json") for o in plan["ops"]))
+        self.assertTrue(any("mesada de npc_bruno" in p and "agent_state" in p for p in plan["pending"]), plan["pending"])
+        tid = self.season_turn()
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertNotIn("money", self.char("npc_bruno"))
+        self.assertEqual(self.load(DOM)["tesouro_copper"], 100000 + 250000 - (180000 + 40000 + 400))
+
     def test_debt_interest_enters_the_season(self):
         """SM §30-A-2: tesouro negativo só com dívida registrada; juros por estação são despesa."""
         self.assert_refused("DEBT_UNREGISTERED", intent={"type": "world.domain"}, state_changes=[create("rules", DOM, sheet(tesouro_copper=-50000))])

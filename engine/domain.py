@@ -271,14 +271,19 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
         ops.append({"by": "rules", "op": "set", "file": rel, "path": "projetos", "value": projetos, "reason": reason})
     if instituicoes:
         ops.append({"by": "rules", "op": "set", "file": rel, "path": "instituicoes", "value": instituicoes, "reason": reason})
+    # mesada a quem está fora da bolsa do PC sai do tesouro e não credita saldo (economy.json#npc_money.household)
+    purse = {who for who, _ in mesadas if "money" in (c.character(who) or {})}
     ops += [{"by": "rules", "op": "inc", "file": c.character_path(who), "path": "money.copper", "value": v, "reason": reason}
-            for who, v in mesadas]
+            for who, v in mesadas if who in purse]
     if "historico" not in d:
         ops.insert(2, {"by": "rules", "op": "set", "file": rel, "path": "historico", "value": [], "reason": reason})
     pending = [f"≥ 1 evento de domínio com \"domain\": \"{domain_id}\" (colheita, disputa, vizinho, bandidos, oportunidade — SM §30)"]
     pending += [f"relatório da pasta {x['pasta']} ({x['ministro']}, verba {x['verba_copper']} c, {x['modo']}) em domain_reports — o que fez sozinha"
                 for x in delegados]
     pending += [f"projeto concluído: {n} → evento e consequência" for n in concluidos]
+    weighs = int(((c.universe.rules("economy") or {}).get("npc_money") or {}).get("weighs_copper", 300))
+    pending += [f"mesada de {who} ({v} c), fora da bolsa: o que faz com ela é decisão dele no agent_state (economy.json#npc_money)"
+                for who, v in mesadas if who not in purse and v >= weighs]
     pending += [f"instituição {i.get('nome')} ({i.get('dono')}, {i['estado']}"
                 + (f", vale em {i['maturacao']} estação(ões)" if i["maturacao"] else "")
                 + f"): produziu, falhou ou nada? domain_reports {{domain, instituicao: {i.get('id')}, dono, resultado, relatorio}};"

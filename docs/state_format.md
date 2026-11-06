@@ -247,16 +247,16 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 }
 ```
 
-- **Dinheiro** (`money`): o que a pessoa pode gastar, sem lugar. Onde está (bolsa, arca, com quem
-  guarda) é ficção; quando importa (roubo, acesso, "pega com o Otto"), vira fato com `about`
-  (decisão do autor, 2026-10-25).
+- **Dinheiro** (`money`): só do PC e de quem divide a bolsa com ele
+  (`economy.json#npc_money`). Onde está é ficção; quando importa (roubo, "pega com o
+  Otto"), vira fato com `about` (autor, 2026-10-25 e 2026-11-06).
 - **Esboço** (`"stub": true`): NPC citado e nunca visto em cena. Exige só
   `id`, `kind: "npc"`, `status` e `profile.name`; nada de aparência ou
   números inventados (`null` ou ausentes). Não rola, não é alvo e não
   conjura (`STUB_SHEET`); entrar em `scene.present` como esboço é recusado
   (`STUB_IN_SCENE`). Na primeira aparição, o mesmo turno completa a ficha
   com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
-  `money`, `location`) e `stub: false`.
+  `location`) e `stub: false`.
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso

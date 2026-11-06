@@ -29,6 +29,7 @@ essa pasta, nunca o `%TEMP%` inteiro.
 | Regras × JSON | `test_rules.py` | modificador, bônus/custo por rank, CDs, graus, escala, rank de quest, preço sem o PC, romance, procedência do `check`, oráculo vira fato |
 | Dados verificáveis | `test_dice_integrity.py` | `ROLL_UNVERIFIED`, `ROLL_MATH`, `ROLL_DEGREE`, pool conferido, `tools/roll` |
 | Inventário e dinheiro | `test_inventory.py` | compra atômica, quantidade, equipar, remover, sobrecarga, dinheiro ≥ 0 |
+| Só o grupo tem saldo | `test_npc_purse.py` | money só no PC e em quem divide a bolsa (`economy.json#npc_money`); crédito em NPC sem money recusado (`NPC_NO_PURSE`); entrar e sair da bolsa por `bolsa:` |
 | Relações | `test_relationships.py` | vínculo 0–5, `BOND_IN_SKIP`, NPC só nas próprias relações, política de romance |
 | Raça pela demografia | `test_races.py` | raça concreta (`RACE_NOT_CONCRETE`), dita na prosa da apresentação (`RACE_NOT_NARRATED`), o dado da demografia do lugar com filtros, `adult_venue` (`CHILDLIKE_IN_ADULT_VENUE`) |
 | Conhecimento individual | `test_knowledge.py` | próprio ∪ região ∪ facção; segue o local; testemunhas aprendem; `NPC_UNKNOWN_KNOWLEDGE`, `NPC_DID_NOT_PERCEIVE`, `EARTH_KNOWLEDGE`, `RETRACT_RETCON_ONLY`, 1 reencarnado |

@@ -366,6 +366,10 @@ def _apply_ops(c: Campaign, turn: dict, rep: Report, perms: dict) -> dict[str, o
             rep.error("PERMISSION", f"{where}: {reason}")
             continue
         try:
+            purse = _purse_issue(rel, op, c.load(rel) if rel.startswith("entities/characters/") and op.get("op") != "create" else None)
+            if purse:
+                rep.error("NPC_NO_PURSE", f"{where}: {purse}")
+                continue
             if op.get("op") == "create":
                 if c.exists(rel):
                     rep.error("EXISTS", f"{where}: {rel} já existe")
@@ -383,6 +387,29 @@ def _apply_ops(c: Campaign, turn: dict, rep: Report, perms: dict) -> dict[str, o
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
     return originals
+
+
+PURSE_HINT = ("fora da bolsa do PC: grave só o lado do PC; presente ou paga fora do preço de 300 ou mais é decisão dele "
+              "no agent_state (economy.json#npc_money). Quem passa a dividir a bolsa entra com set money {\"copper\": N} e "
+              "reason 'bolsa: <por quê>'")
+
+
+def _purse_issue(rel: str, op: dict, doc) -> str | None:
+    """Saldo só no PC e em quem divide a bolsa com ele (economy.json#npc_money): NPC sem money não recebe crédito."""
+    if not rel.startswith("entities/characters/"):
+        return None
+    entering = str(op.get("reason") or "").startswith("bolsa:")
+    if op.get("op") == "create":
+        value = op.get("value") if isinstance(op.get("value"), dict) else {}
+        if value.get("kind") == "npc" and "money" in value and not value.get("stub") and not entering:
+            return f"ficha de NPC criada com money: {PURSE_HINT}"
+        return None
+    path = str(op.get("path") or "")
+    if not isinstance(doc, dict) or doc.get("kind") != "npc" or "money" in doc or path.split(".")[0].split("[")[0] != "money":
+        return None
+    if path == "money" and op.get("op") == "set" and entering:
+        return None
+    return f"{doc.get('id')} não tem money ({op.get('op')} {path}): {PURSE_HINT}"
 
 
 def _pc_promises_with(c: Campaign, actors) -> list[str]:

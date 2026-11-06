@@ -489,6 +489,16 @@
     "rule": "soldo de quem serve ao domínio, a pagar pela despesa da estação (× 3 meses): leva só enquanto convocada; guarda e cavaleiro permanentes. Cavaleiro de casa alta e mago de corte negociam acima (servico_nobre)",
     "note": "o SM não dá soldo. Âncora do SM §24: 10 cobres = diária simples. Proporção dos soldos da Inglaterra do séc. XIV (arqueiro a pé 2–3 d/dia, como o artesão de 3–5 d; homem de armas 12 d; cavaleiro 24 d; medievalsoldier.org, The National Archives): leva = 1 diária simples, guarda = 2, cavaleiro = 8. No j3, a guarda a 600/mês é o número do GM (a Caixa: 64.800 = 1/50 de 1.800 guardas por estação), e 1.800 guardas + 120 cavaleiros custam ~4,1 milhões por estação, dentro da verba de 6 milhões do marechal"
   },
+  "npc_money": {
+    "source": "decisão do autor (dante_silbern, 2026-11-06; recado nº 24 do Designer). Medido: na dante, 26 créditos em saldo de NPC e 0 gastos; na klein, 44 saldos e 2 gastos",
+    "purse": "saldo (money) só no PC e em quem divide a bolsa com ele: quem reparte recompensa e despesa com o PC. Entra na bolsa com set money {copper: N} e reason 'bolsa: <por quê>' no turno em que passa a dividir; sai com remove money e a mesma reason",
+    "outside": "NPC fora da bolsa não tem o campo. Quando o PC paga a ele, só o lado do PC é gravado, com reason que diz a quem foi; crédito em NPC sem money é recusado (NPC_NO_PURSE)",
+    "weighs_copper": 300,
+    "weighs_note": "um mês de vida simples (#soldo.copper_per_month.leva)",
+    "gift": "presente ou paga fora do preço de weighs_copper ou mais vira decisão do NPC: o que ele faz com o dinheiro vai ao agent_state (objetivo ou intenção) e aparece no mundo como consequência (a espada nova, a dívida paga, o telhado consertado). Comércio pelo preço da tabela é só receita da casa, sem decisão",
+    "can_pay": "se um NPC sem saldo consegue pagar algo, a resposta vem da ficha (ofício, casa, fortuna) contra esta tabela; quem chefia uma casa paga do tesouro do domínio (domain.json#money_trail). Se ainda houver dúvida, oráculo com a probabilidade fixada pela ficha",
+    "household": "mesada da casa (domain.json#household) a quem está fora da bolsa sai do tesouro como despesa e não credita saldo; de weighs_copper ou mais, o que ele faz com ela é decisão dele (gift)"
+  },
   "income_sources": {
     "source": "SM §27, §26",
     "quests_e_materiais": "o arroz-com-feijão; venda de materiais frequentemente vale mais que a recompensa",
