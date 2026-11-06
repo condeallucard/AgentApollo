@@ -1,0 +1,245 @@
+{
+  "turn": "T000144",
+  "session": "S0003",
+  "base_revision": 141,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1150
+  },
+  "player_input": "Dizer a Irma que não precisa subir, o dinheiro é dela, ele perdeu. Pedir a Celine a noite com Talia; se a noite custar 600 ou mais, fica com a hora.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante libera Irma da hora: o dinheiro é dela, ele perdeu. Pede a Celine a noite com Talia; se a noite custar 600 ou mais, fica com a hora de 400."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_irma_lirio",
+      "decision": "Estranha ser liberada, ri, diz que nunca um cliente perdeu e ainda devolveu a escolha a ela; guarda os 400 e diz que a decisão fica para outra noite.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Escolhe os próprios clientes: a decisão continua dela, só muda de noite.",
+      "checked": true,
+      "agent_state": {
+        "mood": "intrigada com o cliente que perde e não cobra",
+        "intentions": [
+          "Decidir em outra noite se sobe com Dante",
+          "Contar às outras a aposta do senhor de branco"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_celine_lirio",
+      "decision": "Diz o preço da noite, 1600, e oferece 1200 por ser a primeira vez dele na casa; pergunta a Talia, que aceita; recebe os 400 da hora sem mostrar desagrado e manda preparar o quarto de seda.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Calculista e gentil com quem paga; o desconto é para fazer voltar o cliente de peso, não para perder.",
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita: o cliente de branco subiu e vai voltar",
+        "intentions": [
+          "Fazer Dante Silbern voltar à casa"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Quando Celine pergunta, aceita subir com Dante antes de terminar a pergunta; olha a raposa ao se levantar, leva-o pela mão ao quarto de seda e, já lá, ainda com o diadema, pergunta se ele quer a hora de conversa, de canção ou dela.",
+      "uses_knowledge": [
+        "K1007"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "keeps": "Vaidosa, quer ser a escolhida; escolhe com quem sobe, e escolheu; o diadema fica até ela decidir confiar.",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "vitoriosa sobre a raposa e atraída por Dante",
+        "intentions": [
+          "Passar a hora com Dante",
+          "Saber o que Dante Silbern é"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_quarto_lirio_ars.json",
+      "value": {
+        "id": "loc_quarto_lirio_ars",
+        "canon_ref": null,
+        "name": "Quarto de seda do Lírio de Prata",
+        "kind": "quarto",
+        "parent": "loc_ars",
+        "adult_venue": true,
+        "state": "Quarto do andar de cima do Lírio de Prata: cama larga de dossel com cortinas de seda creme, lençóis de linho fino, almofadas bordadas; braseiro de bronze com sândalo, jarra de água de rosas e bacia de cobre; janela alta para a rua alta, com treliça de madeira.",
+        "changes": []
+      },
+      "reason": "quarto da casa de luxo para onde Dante sobe com Talia"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "noite_casa_de_prazer_luxo",
+        "region": "loc_ars",
+        "price_copper": 1600,
+        "turn": "T000144",
+        "basis": "Lírio de Prata: a noite inteira, até o amanhecer, vale quatro horas da casa (4 × 400); ancorada pela régua (SM §24)"
+      },
+      "reason": "preço da noite da casa de luxo, ancorado pela régua (SM §24)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -400,
+      "reason": "Dante paga a Celine uma hora com Talia (400), porque a noite, mesmo com desconto, passa de 600"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_quarto_lirio_ars",
+      "reason": "Dante sobe com Talia ao quarto de seda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "location",
+      "value": "loc_quarto_lirio_ars",
+      "reason": "Talia sobe com Dante, por escolha dela"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Irma que não precisa subir: os 400 são dela, ele perdeu. Irma estranha, ri, guarda o dinheiro e diz que então a decisão fica para outra noite.",
+      "witnesses": [
+        "npc_talia_lirio",
+        "npc_celine_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3
+    },
+    {
+      "type": "trade",
+      "summary": "Dante pede a Celine a noite com Talia. Celine diz que a noite vale 1600 e, por ser a primeira vez dele na casa, faz por 1200; Talia aceita subir com ele. Como passa de 600, Dante fica com a hora: paga 400. Talia sobe com ele ao quarto de seda.",
+      "witnesses": [
+        "npc_irma_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_quarto_lirio_ars",
+    "present": [
+      "pc_dante",
+      "npc_talia_lirio"
+    ],
+    "situation": "Começo da noite do dia 16, quarto de seda do Lírio de Prata. Dante pagou uma hora com Talia (400; a noite custava 1200 com desconto). Talia subiu por escolha dela, ainda de diadema, e perguntou se ele quer a hora de conversa, de canção ou dela. Irma ficou com os 400 da aposta e a decisão para outra noite. Celine, Irma, Sena e Aden no salão.",
+    "last_image": "Talia de costas para o braseiro, descalça sobre o tapete, esperando a resposta de Dante."
+  },
+  "menu": {
+    "options": [
+      "Atravessar o quarto e puxá-la para um beijo.",
+      "Dizer que a hora é dela: que ela escolha por onde começar.",
+      "Pedir, baixo, que ela tire o diadema, se quiser.",
+      "Pedir uma canção só para ele, antes de tudo.",
+      "Sentar na beira da cama e perguntar há quanto tempo ela se esconde em Ars."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Quarto de seda do Lírio de Prata · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\n— Não precisa subir comigo — diz Dante a Irma. — O dinheiro é seu. Eu perdi.\n\nA raposa para com a mão no bolso do colete. As orelhas cor de cobre giram para ele, devagar, como quem ouviu um som que não entendeu.\n\n— O senhor perdeu e não quer a hora?\n\n— A hora é sua. Faça dela o que quiser.\n\nIrma olha para ele, depois para Talia, depois para ele outra vez. Então ri, curto, pelo nariz.\n\n— Nunca um cliente me perdeu e ainda me deu a escolha de volta. — Bate no bolso cheio. — Tá bom, senhor Silbern. Fico com os quatrocentos, e a decisão fica guardada. Pra outra noite. — Aponta o copo de dados para ele. — E nessa outra noite o senhor me deve uma revanche.\n\nDante ergue dois dedos para a coluna. Celine vem sem pressa, com as mãos cruzadas na frente do vestido negro.\n\n— A noite com Talia — diz ele.\n\nCeline não olha para a cantora antes de responder. Primeiro olha para ele.\n\n— A noite, até o amanhecer, vale mil e seiscentos cobres nesta casa, senhor Silbern. — A voz continua macia, cada palavra no lugar. — É a sua primeira vez no Lírio. Faço por mil e duzentos. — Só então se volta para Talia. — Se ela quiser.\n\nTalia já está de pé antes de Celine terminar a frase.\n\n— Quero.\n\n— Então a hora — diz Dante. — Quatrocentos.\n\nCeline inclina a cabeça uma vez, sem que o rosto mostre nada além do sorriso medido.\n\n— A hora, então. O quarto de seda, Talia.\n\n⚙️ Noite no Lírio de Prata: 1600 cobres (quatro horas da casa, ancorada pela régua); Celine oferece 1200 pela primeira visita. Passa de 600, então fica a hora · 💰 **12888 → 12488 cobres**.\n\nAo sair da mesa, Talia passa a mão de leve pelo ombro de Irma. A raposa mostra a língua para ela e volta a sacudir os dados sozinha. Perto da janela, Sena acompanha os dois com os olhos até a escada.\n\nAden continua na primeira coluna, de olhos fechados, com a mão direita de volta à pedra clara. Fica no salão quando Dante sobe.\n\nA escada é de madeira escura e encerada, com um tapete estreito de lã vermelha preso por varetas de latão. Talia sobe na frente, segurando a mão dele, descalça. A saia carmesim se abre na fenda a cada degrau, e a coxa pálida aparece inteira até o quadril e some de novo. No alto, um corredor de portas pintadas com lírios brancos. Ela abre a última.\n\nO quarto de seda é quente. Um braseiro de bronze queima sândalo num canto, e a fumaça sobe fina até a treliça da janela alta, por onde entra o barulho baixo da rua: rodas na pedra clara, um guarda chamando a hora. A cama é larga, de dossel, com cortinas de seda creme presas nas colunas e lençóis de linho tão finos que brilham à luz da lamparina. Há almofadas bordadas, uma jarra de água de rosas e uma bacia de cobre.\n\nTalia fecha a porta e encosta as costas nela um instante. Depois atravessa o quarto até o braseiro. Ali tira os braceletes de prata, um por um, e os deixa enfileirados na mesinha, onde tilintam uma última vez. O diadema ela não tira. A pedra vermelha brilha na testa à luz das brasas.\n\nEla se vira para ele, de costas para o fogo. A luz do braseiro atravessa a borda da seda carmesim e desenha o contorno dos quadris largos e da cintura fina. O corpete sobe e desce com a respiração, um pouco mais depressa do que no estrado, e os seios, extremamente grandes e firmes, pesam contra o decote fundo, quase saindo dele. Ela não esconde que sabe disso.\n\n— Uma hora, Dante Silbern. — A voz baixou. Não é a do estrado; é mais grave e mais perto. Ela ri uma vez, no meio da frase, como sempre, mas o riso sai curto. — Pode ser de conversa, se o senhor quiser saber mais do que eu já disse. Pode ser de canção, só para o senhor. — Dá um passo no tapete, e a fenda da saia se abre. — Ou pode ser minha.\n\nEla fica esperando, descalça no tapete, com as mãos soltas ao lado do corpo e os olhos dourados nele.\n\n1. Atravessar o quarto e puxá-la para um beijo.\n2. Dizer que a hora é dela: que ela escolha por onde começar.\n3. Pedir, baixo, que ela tire o diadema, se quiser.\n4. Pedir uma canção só para ele, antes de tudo.\n5. Sentar na beira da cama e perguntar há quanto tempo ela se esconde em Ars.\n6. Outra ação (descreva)",
+  "blessing_deferred": "Aden fica no salão: a cena seguinte é íntima, no quarto de Talia; a bênção pequena entra quando ele voltar à cena com Dante",
+  "revision_after": 142,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1160,
+    "label": "K450 Primavera 16, 19:20"
+  },
+  "assigned": {
+    "events": [
+      "E000275",
+      "E000276"
+    ],
+    "knowledge": [
+      "K1014",
+      "K1015",
+      "K1016",
+      "K1017",
+      "K1018",
+      "K1019",
+      "K1020",
+      "K1021",
+      "K1022",
+      "K1023"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T00:23:28+00:00",
+  "seal": "6d988125e7216589628545296141156fbadd6b4cc4def9c11551ccee1e3c51e5"
+}

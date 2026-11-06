@@ -22,19 +22,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar Dante durante a demonstração e negociação política",
-    "Procurar adultos voluntários com potencial de ajudar e melhorar,incluindo outros ofícios"
+    "Procurar com Gerard uma casa para alugar em Ars, olhando preço, quartos, poço e distância da guilda",
+    "Voltar à noite e contar ao rei"
   ],
-  "mood": "curioso para ver outra resposta além de força contra força",
+  "mood": "curioso com as casas da cidade",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Percebe que o rei quer andar só e diz a Gerard; vai com ele à guilda.",
-    "uses_knowledge": [
-      "K0925"
-    ]
+    "turn": "T000150",
+    "decision": "Aceita e pergunta quantos quartos, se o rei quer poço e se a casa pode ficar perto da guilda; vai com Gerard para cuidar das contas e do contrato.",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -52,9 +50,9 @@
       ]
     }
   ],
-  "trajectory": "Observa o aprendizado concreto deFrida e passa da espera na guilda ao encontro comWalter",
-  "wants_checked": 162015,
+  "trajectory": "A mão cuida das contas da casa nova.",
+  "wants_checked": 162016,
   "static_decisions": 0,
-  "last_appearance_turn": "T000138",
+  "last_appearance_turn": "T000150",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

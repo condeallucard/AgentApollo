@@ -1,0 +1,30 @@
+{
+  "id": "quest_labirinto_oeste_andar2",
+  "title": "O andar abaixo do covil, labirinto oeste",
+  "type": "guild",
+  "rank": "A",
+  "giver": "npc_albrecht_guilda",
+  "status": "completed",
+  "briefing": "Cartão A da filial de Ars, preso no quadro na manhã17: depois do abate da aranha, a guilda quer o mapa do andar abaixo do covil no labirinto a oeste de Ars e o abate do que guardar a descida para o andar seguinte. Fauna do labirinto D–S, sobe por andar; o que guarda a descida não é conhecido. Prova: mapa do andar e prova do guardião abatido. Recompensa 49560 cobres (rolagem do T000149, faixa A 10000–60000); materiais do abate vendáveis à parte. Sem prazo.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Mapear o andar abaixo do covil",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Abater o guardião da descida e trazer prova",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 49560,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": null,
+  "on_ignore": "Disponível a outros aventureiros A",
+  "on_fail": "Sem prova não há pagamento",
+  "resolved_by": "espada"
+}

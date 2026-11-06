@@ -3037,6 +3037,677 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Irma que não precisa subir: os 400 são dela, ele perdeu. Irma estranha, ri, guarda o dinheiro e diz que então a decisão fica para outra noite.",
+      "witnesses": [
+        "npc_talia_lirio",
+        "npc_celine_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3,
+      "id": "E000275",
+      "turn": "T000144",
+      "day": 162015,
+      "minute": 1160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante pede a Celine a noite com Talia. Celine diz que a noite vale 1600 e, por ser a primeira vez dele na casa, faz por 1200; Talia aceita subir com ele. Como passa de 600, Dante fica com a hora: paga 400. Talia sobe com ele ao quarto de seda.",
+      "witnesses": [
+        "npc_irma_lirio",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 4,
+      "id": "E000276",
+      "turn": "T000144",
+      "day": 162015,
+      "minute": 1160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante senta na beira da cama e pergunta há quanto tempo ela se esconde em Ars. Talia responde: doze anos, desde que Celine abriu a casa; antes, outras cidades, saindo antes que notassem que não envelhece. Quando ele diz que ela parece ter vivido muito mais do que aparenta, ela fica imóvel e pergunta se ele sabe, desde a porta.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_quarto_lirio_ars",
+      "importance": 5,
+      "id": "E000277",
+      "turn": "T000145",
+      "day": 162015,
+      "minute": 1168,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz a Talia que sabe, que ela pode ficar tranquila, e que pagou a hora só para dizer isto: se um dia quiser refúgio, se Ars der errado, procure pelos Quincy, pelo Lichtreich. Despede-se: foi um prazer. Talia, aliviada, repete as duas palavras para guardá-las e o acompanha até a porta do quarto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_quarto_lirio_ars",
+      "importance": 6,
+      "id": "E000278",
+      "turn": "T000146",
+      "day": 162015,
+      "minute": 1203,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce ao salão, despede-se de Celine com um aceno e sai do Lírio pela rua alta.",
+      "witnesses": [
+        "npc_celine_lirio",
+        "npc_irma_lirio",
+        "npc_sena_lirio"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 2,
+      "id": "E000279",
+      "turn": "T000146",
+      "day": 162015,
+      "minute": 1203,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No portão de lírios, Aden pousa a mão direita no ombro de Dante, sem falar: por alguns instantes, Dante sente o fluxo da alma de Talia à janela do andar de cima, olhando-o ir, leve de alívio. A sensação some no fim da rua alta.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "Percepção passageira do fluxo da alma de Talia à janela, alívio sem medo; dura até o fim da rua alta, sem bônus nem efeito guardado."
+      },
+      "id": "E000280",
+      "turn": "T000146",
+      "day": 162015,
+      "minute": 1203,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega à guilda de Ars à noite. Gerard conta a Frida, alto, a luta contra Rolf, numa mesa do salão; Pernida vê o rei entrar primeiro. Helga, no balcão, ergue a pasta de comprovantes dos Quincy e chama Dante para entregá-la.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000281",
+      "turn": "T000146",
+      "day": 162015,
+      "minute": 1203,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante recebe de Helga, no balcão, a pasta de comprovantes dos Quincy (contratos, pagamentos, venda da aranha) e agradece; Helga diz que a guilda guarda as cópias.",
+      "witnesses": [
+        "npc_aden",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000282",
+      "turn": "T000147",
+      "day": 162015,
+      "minute": 1228,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante senta com Gerard, Frida e Pernida. Gerard termina o relato: o rei desceu ao campo e devolveu Rolf inteiro antes que alguém pedisse. Frida conta que passou a tarde no pátio pondo o pé antes, como ele corrigiu, e pede que Gerard a veja ao amanhecer; Gerard aceita. Pernida pergunta a Dante se a cidade fala da chuva; as lavadeiras do poço falavam.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000283",
+      "turn": "T000147",
+      "day": 162015,
+      "minute": 1228,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Candeeiro, à noite, Mira tenta ser contratada por um mercador de sal que precisa de escolta para fora de Ars; ele prefere um trio de escoltas com placa de grupo e a dispensa. Mira decide procurar no quadro da guilda pela manhã.",
+      "witnesses": [],
+      "actors": [
+        "npc_mira_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000284",
+      "turn": "T000147",
+      "day": 162015,
+      "minute": 1228,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante conta a Gerard, Pernida e Frida o que três lavadeiras diziam no poço ao anoitecer: uma nuvem só sobre o campo do norte, chuva só ali e arco-íris por cima do muro; uma achou que era a Escola de Água treinando, outra disse que a Escola nunca fez isso. Ninguém na rua o reconheceu. Frida fica sabendo assim que a chuva foi do rei.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000285",
+      "turn": "T000148",
+      "day": 162016,
+      "minute": 300,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante abre a pasta de comprovantes na mesa e confere com os três: contrato e recompensa da aranha (3333 a cada um), venda do lote por 18500 (6166 a cada um), os três pedidos B (3000 a cada um), as escoltas e cargas do começo, a partilha da bolsa coletiva; e, à parte, os oito cartões C solo de Dante (3104). Pernida soma em voz alta: Gerard 13633, Pernida 13633, o rei 12488, porque o rei pagou as roupas dos três (2400), o presente à casa dos pais (300) e a noite na cidade. Gerard proclama que a bolsa magra do rei é prova da mão aberta dele; Dante diz que amanhã, depois do Rolf, pega serviço no quadro.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000286",
+      "turn": "T000148",
+      "day": 162016,
+      "minute": 300,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga o dormitório da guilda (3 cobres) e dorme a noite inteira; Gerard, Pernida e Frida também se recolhem.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 1,
+      "id": "E000287",
+      "turn": "T000148",
+      "day": 162016,
+      "minute": 300,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_casa_prazer_ars",
+      "actors": [
+        "npc_mara_casa",
+        "npc_vera_casa"
+      ],
+      "importance": 2,
+      "summary": "Mara passa a Vera, quando ela descer de manhã, o olá que Dante deixou para ela e Elsa na noite do dia 16.",
+      "offscreen": true,
+      "day": 162016,
+      "id": "E000288",
+      "turn": "T000148",
+      "minute": 300,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio da guilda ao amanhecer, Gerard pressiona Frida de leve, de espada de treino; ela segura a base na segunda troca e na terceira, pondo o pé antes, e devolve a pressão com o ombro. Gerard para e diz, alto, que ela não caiu. Dante assiste.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000289",
+      "turn": "T000149",
+      "day": 162016,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No canto do pátio, junto ao poço, Aden aparece de pé para Dante, olhos fechados, manga esquerda vazia. Diz que o coração venceu à vista da Coroa e devolveu o vencido inteiro, e que agora o filho os ouve de longe. Amplia por graça livre a Distribuição da Alma ao estágio 2, Elo do Sangue: Dante sente a qualquer distância onde estão e como estão os portadores do sangue dele e o coração e a mão do Aden (Gerard e Pernida) e troca palavras com eles em pensamento, sem mana; cada um pode calar o próprio lado; não lê pensamento nem comanda. Ninguém mais vê ou ouve.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 6,
+      "reward_of": "E000245",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "distribuicao_da_alma",
+        "uso_hoje": "Dante pode dividir os Quincy entre cartões diferentes do quadro e falar com Gerard e Pernida à distância, sabendo na hora se algum está ferido ou em perigo; antes não havia elo"
+      },
+      "blessing": {
+        "size": "large",
+        "kind": "bencao_melhoria",
+        "trait": "distribuicao_da_alma",
+        "stage": 2,
+        "cost": "graca_livre"
+      },
+      "id": "E000290",
+      "turn": "T000149",
+      "day": 162016,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Silas, comerciante de tecidos, deixa na filial um cartão de escolta para uma remessa de tecidos: escolta curta de carroça, rota e valor a tratar com ele no balcão; prefere aventureiros com nome na guilda.",
+      "witnesses": [],
+      "actors": [
+        "npc_silas_tecidos"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "Há no quadro da guilda de Ars um cartão de escolta de tecidos do comerciante Silas.",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000291",
+      "turn": "T000149",
+      "day": 162016,
+      "minute": 350,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pernida desce ao pátio e conta a Dante os cartões novos do quadro: um A da filial, o andar abaixo do covil do labirinto oeste, mapa e abate do guardião da descida, 49560 cobres; e a escolta curta de tecidos de Silas, valor a tratar.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000292",
+      "turn": "T000149",
+      "day": 162016,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Rolf chega ao pátio ao amanhecer, olha a lasca de Hoffnung e diz a Gerard que fica bem nela. Responde a Dante que não jura hoje, porque lealdade de um dia é de um dia; mas, se o rei aceitar, deixa o Porto Leste: anda com os Quincy até o fim desta primavera, trabalhando, comendo e dormindo com eles, e ao fim dá a resposta para valer.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "fulfills": "SCH0008",
+      "importance": 6,
+      "id": "E000293",
+      "turn": "T000149",
+      "day": 162016,
+      "minute": 350,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No pátio da guilda, Dante aceita a proposta de Rolf de andar com os Quincy até o fim da primavera e aceita Frida; diz que o cartão A ele faz sozinho, que os dois podem acompanhar e que Rolf pode ajudar; pede a Gerard e Pernida que procurem em Ars uma casa para alugar, porque o grupo vai crescer, e deixa a escolha com eles.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 6,
+      "id": "E000294",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Rolf e Frida saem de Ars pela estrada oeste e pelo desvio marcado até a ruína; duas horas a pé até a entrada do labirinto. Descem pelo corredor das teias e pelo covil vazio da aranha até a descida para o segundo andar.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 3,
+      "id": "E000295",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "No segundo andar, galerias de pedra úmida, Dante percorre e mapeia o andar inteiro em quatro horas; fauna viva do andar sai ao encontro: Dante a abate de passagem com a espada larga de Reishi e o indicador; um bicho que vai sobre Frida, Rolf corta antes de chegar. Frida carrega a lanterna e marca as galerias a giz.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4,
+      "id": "E000296",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Na câmara da descida para o terceiro andar, uma mantícora de rank A do topo da faixa guarda a passagem, entre restos de um grupo de aventureiros que desceu antes e morreu ali. Dante entra sozinho; o Vislumbre vê o ferrão antes de ele sair; a palma em Blut Vene apara, a mão prende a cauda e a espada larga de Reishi corta o pescoço da criatura. Rolf e Frida assistem da entrada da câmara.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 7,
+      "feat": true,
+      "feat_rank": "A",
+      "id": "E000297",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Entre os ossos do grupo morto na câmara, Dante recolhe três placas de aventureiro da guilda, para entregar a Helga; o resto fica.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4,
+      "id": "E000298",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Rolf e Frida voltam a pé a Ars, duas horas, e entram na guilda à tarde.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000299",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "No balcão, Dante entrega a Helga o mapa do segundo andar e a cabeça da mantícora tirada do Bolso; Helga confere mapa e prova e dá o cartão A por concluído.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "Dante, dos Quincy, mapeou sozinho o segundo andar do labirinto oeste e trouxe a cabeça da mantícora que guardava a descida.",
+      "importance": 6,
+      "id": "E000300",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Na sala dela, Hilda segue esperando a resposta da Coroa ao pedido de audiência com o relato de testemunha anexo; nada chega hoje.",
+      "witnesses": [],
+      "actors": [
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000301",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Mira vai ao quadro da guilda pela manhã, vê a escolta de tecidos de Silas e pergunta a Helga as condições.",
+      "witnesses": [],
+      "actors": [
+        "npc_mira_candeeiro"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "fulfills": "SCH0010",
+      "importance": 2,
+      "id": "E000302",
+      "turn": "T000150",
+      "day": 162016,
+      "minute": 900,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

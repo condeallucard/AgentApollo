@@ -1,0 +1,494 @@
+{
+  "turn": "T000149",
+  "session": "S0003",
+  "base_revision": 146,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 300
+  },
+  "player_input": "Opção 1: Descer ao pátio para ver a base de Frida com Gerard.",
+  "intent": {
+    "type": "social.treino",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante desce ao pátio ao amanhecer para ver a base de Frida com Gerard; Pernida traz os cartões do quadro; Rolf chega com a resposta ao convite."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_frida",
+      "purpose": "Frida segura a base na segunda troca, com Gerard pressionando de leve no pátio",
+      "attribute": "FOR",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "atletismo",
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 2,
+      "total": 22,
+      "margin": 10,
+      "degree": "critical_success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000103",
+      "provenance": "Atletismo → FOR (rules/checks.json#skills) · FOR 14 → mod +2 (ficha npc_frida) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d50001+9999",
+      "mode": "normal",
+      "dice": [
+        39561
+      ],
+      "kept": 39561,
+      "modifier": 9999,
+      "total": 49560,
+      "source": "engine",
+      "purpose": "recompensa do cartão A do labirinto oeste (andar seguinte ao covil)",
+      "why": "economy.json#quest_rewards.A: 10000–60000 cobres",
+      "log_id": "D000104",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há, entre os cartões que Helga prende no quadro de Ars nesta manhã, um pedido de rank A em aberto?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ars é capital de Asura e a filial já teve um A (a aranha) neste mês; A é raro no quadro de uma cidade do centro: incerto",
+      "roll": 28,
+      "answer": "SIM",
+      "log_id": "D000102"
+    }
+  ],
+  "resolution": "Frida: Atletismo FOR 14 (+2) contra CD 12 (ameaça D), [20]+2 = 22, sucesso crítico: segura a base em duas trocas. Oráculo incerto 50%, d100 28: SIM, há um A no quadro; recompensa 1d50001+9999 = 49560. Recompensa devida do feito E000245 (A) paga por bênção que cresce (distribuicao_da_alma, estágio 2). Rolf decide pela ficha e pelo que sabe (K0922, K0942, K0903): prático, zeloso dos compromissos, não jura em um dia, troca a estrada por uma estação ao lado dos Quincy se Dante aceitar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Para a troca e proclama que ela não caiu, nem na segunda nem na terceira; que é a base de quem vai ao trabalho, e manda repetir amanhã com o dobro de pressão.",
+      "uses_knowledge": [
+        "K1062"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "satisfeito com a base da aluna",
+        "intentions": [
+          "Repetir amanhã a pressão em Frida com o dobro de força",
+          "Ir com o rei ao serviço que ele pegar hoje"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Respira fundo, guarda a espada de treino e, com a base aprovada, pede ao rei para ir junto no serviço que ele pegar hoje, para trabalhar pelo Lichtreich e relatar a Gerard o que errar.",
+      "uses_knowledge": [
+        "K1060"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aprovada e ansiosa por trabalho",
+        "intentions": [
+          "Ir com o rei no serviço de hoje, se ele aceitar",
+          "Relatar a Gerard o que errar no trabalho"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Abre o balcão ao amanhecer e prende no quadro os cartões novos do dia, entre eles um pedido A da filial sobre o labirinto oeste e a solicitação de escolta do comerciante Silas.",
+      "uses_knowledge": [
+        "K0304",
+        "K1047"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_silas_tecidos",
+      "decision": "Sem resposta dos Quincy e sem contrato fechado, passa a solicitação escrita a cartão aberto no quadro, para comparar quem aparecer.",
+      "uses_knowledge": [
+        "K0380"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Acorda cedo, lê o quadro antes de todos e desce ao pátio com os dois cartões novos de cabeça: lê para o rei o A do labirinto e a escolta de Silas.",
+      "uses_knowledge": [
+        "K1059"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "curioso com os cartões novos",
+        "intentions": [
+          "Saber qual cartão o rei escolhe",
+          "Acompanhar Dante no serviço"
+        ]
+      },
+      "perceived": [
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Chega ao pátio com a bagagem ao ombro; vai primeiro a Gerard e olha a lasca de Hoffnung, diz que é da espada dele e que fica bem nela; depois responde a Dante: não jura hoje, lealdade de um dia é de um dia; mas, se o rei aceitar, o Porto Leste fica: anda com os Quincy até o fim desta primavera, trabalha, come e dorme com eles, e ao fim dá a resposta, que então é para valer.",
+      "uses_knowledge": [
+        "K0922",
+        "K0942",
+        "K0903"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Esperar a resposta de Dante à proposta de andar com os Quincy até o fim da primavera",
+          "Se Dante recusar, partir ao Porto Leste ainda pela manhã"
+        ],
+        "mood": "decidido, de bagagem ao ombro",
+        "trajectory": "Trocou o juramento imediato por uma estação ao lado dos Quincy, se o rei aceitar."
+      },
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Segue esperando a resposta ao pedido de cotação dos mantimentos; nada chega à guilda.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Fecha as contas da noite no Candeeiro e serve o último freguês.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Administra o salão e os horários do amanhecer na casa de prazer.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Acorda cedo no Candeeiro decidida a ir ao quadro da guilda pela manhã, como planejou.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "repouso de uma noite inteira (magic.json#recovery): 3860 → 4000"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[1].stage",
+      "value": 2,
+      "reason": "reward:E000245; ampliação pelo patrono no pátio ao amanhecer"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[1].effect",
+      "value": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4. Estágio 2, Elo do Sangue: Dante sente a qualquer distância onde está e como está (vivo, ferido, em perigo, inconsciente) cada portador do sangue dele e o coração e a mão do Aden (Gerard e Pernida), e troca com eles palavras em pensamento, nos dois sentidos, sem mana. Cada um pode calar o próprio lado quando quiser; o elo não lê pensamento nem comanda.",
+      "reason": "reward:E000245"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[1].mechanics",
+      "value": {
+        "blood_link": {
+          "members": "portadores de Fragmento ou Letra de Dante; Gerard e Pernida, por graça do Aden",
+          "senses": "onde está e como está: vivo, ferido, em perigo, inconsciente",
+          "speech": "palavras em pensamento nos dois sentidos",
+          "range": "qualquer distância",
+          "mana_cost": 0,
+          "member_can_mute": true,
+          "reads_thoughts": false,
+          "commands": false
+        }
+      },
+      "reason": "reward:E000245"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[1].last_relevant_turn",
+      "value": "T000149",
+      "reason": "reward:E000245"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "value": {
+        "id": "quest_labirinto_oeste_andar2",
+        "title": "O andar abaixo do covil, labirinto oeste",
+        "type": "guild",
+        "rank": "A",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Cartão A da filial de Ars, preso no quadro na manhã17: depois do abate da aranha, a guilda quer o mapa do andar abaixo do covil no labirinto a oeste de Ars e o abate do que guardar a descida para o andar seguinte. Fauna do labirinto D–S, sobe por andar; o que guarda a descida não é conhecido. Prova: mapa do andar e prova do guardião abatido. Recompensa 49560 cobres (rolagem do T000149, faixa A 10000–60000); materiais do abate vendáveis à parte. Sem prazo.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Mapear o andar abaixo do covil",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Abater o guardião da descida e trazer prova",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 49560,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": null,
+        "on_ignore": "Disponível a outros aventureiros A",
+        "on_fail": "Sem prova não há pagamento"
+      },
+      "reason": "cartão A do quadro, oráculo T000149 SIM; recompensa 1d50001+9999 = 49560"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há, entre os cartões que Helga prende no quadro de Ars nesta manhã, um pedido de rank A em aberto? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio da guilda ao amanhecer, Gerard pressiona Frida de leve, de espada de treino; ela segura a base na segunda troca e na terceira, pondo o pé antes, e devolve a pressão com o ombro. Gerard para e diz, alto, que ela não caiu. Dante assiste.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No canto do pátio, junto ao poço, Aden aparece de pé para Dante, olhos fechados, manga esquerda vazia. Diz que o coração venceu à vista da Coroa e devolveu o vencido inteiro, e que agora o filho os ouve de longe. Amplia por graça livre a Distribuição da Alma ao estágio 2, Elo do Sangue: Dante sente a qualquer distância onde estão e como estão os portadores do sangue dele e o coração e a mão do Aden (Gerard e Pernida) e troca palavras com eles em pensamento, sem mana; cada um pode calar o próprio lado; não lê pensamento nem comanda. Ninguém mais vê ou ouve.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 6,
+      "reward_of": "E000245",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "distribuicao_da_alma",
+        "uso_hoje": "Dante pode dividir os Quincy entre cartões diferentes do quadro e falar com Gerard e Pernida à distância, sabendo na hora se algum está ferido ou em perigo; antes não havia elo"
+      },
+      "blessing": {
+        "size": "large",
+        "kind": "bencao_melhoria",
+        "trait": "distribuicao_da_alma",
+        "stage": 2,
+        "cost": "graca_livre"
+      }
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Silas, comerciante de tecidos, deixa na filial um cartão de escolta para uma remessa de tecidos: escolta curta de carroça, rota e valor a tratar com ele no balcão; prefere aventureiros com nome na guilda.",
+      "witnesses": [],
+      "actors": [
+        "npc_silas_tecidos"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "Há no quadro da guilda de Ars um cartão de escolta de tecidos do comerciante Silas.",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Pernida desce ao pátio e conta a Dante os cartões novos do quadro: um A da filial, o andar abaixo do covil do labirinto oeste, mapa e abate do guardião da descida, 49560 cobres; e a escolta curta de tecidos de Silas, valor a tratar.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Rolf chega ao pátio ao amanhecer, olha a lasca de Hoffnung e diz a Gerard que fica bem nela. Responde a Dante que não jura hoje, porque lealdade de um dia é de um dia; mas, se o rei aceitar, deixa o Porto Leste: anda com os Quincy até o fim desta primavera, trabalhando, comendo e dormindo com eles, e ao fim dá a resposta para valer.",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "fulfills": "SCH0008",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Amanhecer do dia 17: Frida segura a base (crítico); Aden dá o Elo do Sangue (Distribuição da Alma estágio 2, recompensa do duelo); cartão A do labirinto oeste 49560 e escolta de Silas no quadro; Rolf propõe uma estação com os Quincy antes de jurar; Frida pede para ir junto.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_frida",
+      "npc_helga_guilda",
+      "npc_rolf"
+    ],
+    "time_label": "amanhecer,dia17",
+    "situation": "Pátio da guilda de Ars, amanhecer do dia 17. Frida segurou a base (crítico) e pediu para ir junto no serviço do rei. Pernida trouxe os cartões: A do labirinto oeste (andar abaixo do covil, 49560) e a escolta de tecidos de Silas. Rolf, de bagagem ao ombro, propõe andar com os Quincy até o fim da primavera antes de jurar, se Dante aceitar; senão parte ao Porto Leste. Aden ampliou o elo do sangue."
+  },
+  "menu": {
+    "options": [
+      "Aceitar Rolf até o fim da primavera e levar todos ao cartão A do labirinto.",
+      "Aceitar Rolf e dividir: o A com Gerard, Pernida e Rolf; Frida na escolta de Silas.",
+      "Responder a Frida que vem ao labirinto, ao lado de Gerard.",
+      "[Olhar do Rei] Ler Rolf antes de responder.",
+      "Pedir a Helga o cartão A e o croqui do labirinto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Guilda de Aventureiros de Ars · 🕰️ Dia 17 da primavera de K450, alvorada · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (hoje, amanhecer)\n\nO pátio dos fundos da guilda é de terra batida, com um cocho de pedra e um poço de manivela num canto. O céu ainda está cinzento sobre os telhados, e o frio da noite sobe do chão. Um cavalariço halfling puxa água para os cavalos de um grupo que vai sair cedo e boceja sem tapar a boca.\n\nGerard está no meio do pátio, sem a capa, de espada de treino na mão, uma lâmina de madeira pesada que nas mãos dele parece um graveto. Frida está diante dele, com as duas facas de treino, as orelhas caídas para trás e os pés afastados na largura dos ombros.\n\n— Primeira troca! — troveja Gerard, e o cavalariço derruba o balde.\n\nEle vem de leve, de ombro, como contou três vezes ontem. Frida recebe, recua meio passo e fica de pé. Na segunda troca, que é onde ela caía, Gerard põe mais peso. Frida põe o pé antes: o calcanhar crava na terra um instante antes de o ombro dele chegar.\n\n🎲 Frida · Atletismo (FOR 14, +2) contra CD 12 · [20]+2 = **22** → **SUCESSO CRÍTICO**\n⚙️ Perícia Atletismo → FOR (rules/checks.json#skills), FOR 14 → +2 (ficha de Frida); CD 12 = ameaça D (rules/checks.json#threat_dc)\n\nEla não cai. Na terceira troca, que Gerard não tinha anunciado, ela não só fica, mas devolve: gira o quadril e empurra de volta com o ombro, e por um instante o Rei da espada dos Quincy tem de firmar o pé dele.\n\nGerard para. Baixa a espada de treino. O bigode loiro se abre num sorriso que mostra todos os dentes.\n\n— Não caiu! — Bate o punho no peito. — Nem na segunda, nem na terceira! Essa é a base de quem vai ao trabalho, Frida! — Aponta a espada de madeira para ela. — Amanhã, o dobro de pressão.\n\nFrida respira fundo, com as costas suadas apesar do frio. Guarda as facas de treino na bainha velha, devagar, e só então olha para Dante, encostado na porta do pátio.\n\n— Meu senhor. — A voz vem direta, como quando fala do próprio ofício. — O senhor disse ontem que pega serviço hoje. Deixe eu ir junto. Trabalho pelo Lichtreich e conto a Gerard cada coisa que eu errar.\n\nNo canto do pátio, junto ao poço, alguém que ninguém mais vê está de pé.\n\nAden tem a mão direita apoiada na manivela, sem girá-la. A manga esquerda pende vazia, e os olhos estão fechados, voltados para o meio do pátio, onde Gerard ainda ri.\n\n— O meu coração venceu à vista da Coroa — diz ele, baixo, e a voz chega a Dante do poço, sem atravessar o pátio. — E você devolveu o vencido inteiro. — Uma pausa do tamanho de um batimento. — Agora você os ouve de longe.\n\nNão há luz nem som. Há só uma mudança no fundo do peito de Dante, como uma corda que alguém afina. De repente ele *sabe* onde Gerard está sem olhar: ali, a quatro passos, quente, inteiro, cheio de riso. E sabe onde está Pernida: lá dentro, quieto, curioso, atravessando o salão na direção do pátio. As duas presenças ficam no peito dele como duas brasas, e ele pode falar com elas sem abrir a boca.\n\n🌌 *Aden amplia, de graça livre, a Distribuição da Alma ao estágio 2, o **Elo do Sangue**.* Dante sente a qualquer distância onde estão e como estão os portadores do sangue dele, e também o coração e a mão do Aden, Gerard e Pernida: se estão vivos, feridos, em perigo ou inconscientes. Fala com eles em pensamento, e eles respondem, sem mana. Cada um pode calar o próprio lado do elo. Ele não lê pensamentos nem dá ordens.\n⚙️ Recompensa do feito A do duelo de Gerard contra Rolf (E000245): categoria bênção que cresce, rank A (rules/rewards.json).\n\nAden tira a mão da manivela e volta a ficar só de pé, de olhos fechados, como quem espera o resto da manhã.\n\nPernida aparece na porta do pátio meio sem fôlego, coisa rara nele. Traz o cabelo branco curto amassado de um lado, de quem acabou de acordar, e as luvas longas já postas.\n\n— Helga abriu o quadro. — Para diante de Dante. — Tem um A.\n\n🔮 Oráculo (incerto, 50%): há entre os cartões desta manhã um pedido de rank A em aberto? → d100 = 28 → **SIM**\n⚙️ faixa incerto: Ars é capital de Asura, e a filial já teve um A neste mês (a aranha); A é raro no quadro de uma cidade do centro.\n\nEle recita como quem leu duas vezes para não esquecer:\n\n— O cartão é da própria filial. O labirinto do oeste, o andar de baixo do covil da aranha. A guilda quer o mapa do andar e o abate do que guarda a descida para o andar seguinte. — Inclina a cabeça. — Não dizem o que guarda. Ninguém desceu. Prova: o mapa e o guardião.\n\n🎲 Recompensa do cartão A · 1d50001+9999 = [39561]+9999 = **49560 cobres**\n⚙️ economy.json#quest_rewards.A: 10000 a 60000 cobres; os materiais do abate se vendem à parte.\n\n— Quarenta e nove mil, quinhentos e sessenta. — Pernida olha para Dante. — É quatro vezes a bolsa do rei.\n\nGerard solta um rugido que faz o cavalariço derrubar o balde pela segunda vez.\n\n— Um A! O andar de baixo! — Já está procurando a capa com os olhos. — Meu rei, o quadro tremeu!\n\n— E o outro cartão? — pergunta Frida, baixo, a Pernida.\n\n— Silas, o dos tecidos. — Pernida responde sem tirar os olhos do rei. — Escolta curta de carroça. Rota e valor no balcão, com ele. Quer gente com nome na guilda.\n\nA porta da rua range do lado da cocheira.\n\nRolf entra no pátio com a bagagem ao ombro e o casaco de viagem remendado no peito, onde Hoffnung o abriu. A barba curta com fios grisalhos está molhada do orvalho, e as botas têm a poeira de quem andou pela cidade antes de o sol nascer. Ele não vai primeiro a Dante. Vai a Gerard.\n\nPara diante do Rei da espada dos Quincy e olha a espada encostada no cocho, Hoffnung, com a pequena lasca no fio.\n\n— A lasca. — A voz é rouca, e as palavras são poucas. — É da minha espada.\n\nGerard ergue o queixo.\n\n— É! Hoffnung guarda a lembrança. Um milagre de Rei contra Rei!\n\nRolf fica olhando a lasca mais um instante. Depois faz um aceno curto, quase um respeito.\n\n— Fica bem nela.\n\nSó então se vira para Dante e larga a bagagem no chão de terra.\n\n— Pensei a noite inteira. — Não procura palavras; parece trazê-las prontas. — Lealdade de um dia é de um dia, e eu não juro hoje. — Os olhos escuros não se desviam. — Mas o Porto Leste pode esperar. Se o senhor aceitar, ando com os Quincy até o fim desta primavera. Trabalho com vocês, como com vocês, durmo onde vocês dormem. Vejo a quem se responde e o que se faz. — Uma pausa. — No fim da estação dou a resposta. E aí é para valer.\n\nO pátio fica quieto. Frida olha de Rolf para Dante, com as orelhas erguidas. Pernida inclina a cabeça. Gerard, pela primeira vez na manhã, não diz nada. No canto, junto ao poço, Aden continua de pé, de olhos fechados.\n\nRolf espera, com a bagagem aos pés, os dois cartões do quadro pendurados no ar e o sol começando a dourar a borda dos telhados.\n\n1. Aceitar Rolf até o fim da primavera e levar todos ao cartão A do labirinto.\n2. Aceitar Rolf e dividir: o A com Gerard, Pernida e Rolf; Frida na escolta de Silas.\n3. Responder a Frida que vem ao labirinto, ao lado de Gerard.\n4. [Olhar do Rei] Ler Rolf antes de responder.\n5. Pedir a Helga o cartão A e o croqui do labirinto.\n6. Outra ação (descreva)",
+  "revision_after": 147,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 350,
+    "label": "K450 Primavera 17, 05:50"
+  },
+  "assigned": {
+    "events": [
+      "E000289",
+      "E000290",
+      "E000291",
+      "E000292",
+      "E000293"
+    ],
+    "knowledge": [
+      "K1068",
+      "K1069",
+      "K1070",
+      "K1071",
+      "K1072",
+      "K1073",
+      "K1074",
+      "K1075",
+      "K1076",
+      "K1077",
+      "K1078",
+      "K1079",
+      "K1080",
+      "K1081",
+      "K1082"
+    ],
+    "facts": [
+      "F0052"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T04:17:32+00:00",
+  "seal": "2ea945605b3b34a65c9c238855fdd783d6cf5f395c8ad24a0c9efc2d6d6ea7a8"
+}

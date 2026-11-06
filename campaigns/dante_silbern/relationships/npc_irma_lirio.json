@@ -12,6 +12,23 @@
       "bond": 2,
       "attitude": "friendly",
       "wants": "rivalidade de casa: ganhar dela a escolha dos clientes da noite, de brincadeira e a sério"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Outra partida com o homem de branco que perde bem",
+      "wound": "",
+      "last_scene": "T000145",
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000151",
+          "change": 1,
+          "reason": "Cinco cenas na S0003; ganhou dele nos dados, 11 contra 6, e ele disse que o dinheiro era dela, sem exigir a subida (T000143–T000145)"
+        }
+      ]
     }
   ]
 }

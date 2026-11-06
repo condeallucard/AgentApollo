@@ -704,6 +704,25 @@
         "day": 162015,
         "turn": "T000138"
       }
+    },
+    {
+      "belief": "Na sala dela, Hilda segue esperando a resposta da Coroa ao pedido de audiência com o relato de testemunha anexo; nada chega hoje.",
+      "about": [
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000301",
+      "confidence": "high",
+      "id": "K1111",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
     }
   ]
 }

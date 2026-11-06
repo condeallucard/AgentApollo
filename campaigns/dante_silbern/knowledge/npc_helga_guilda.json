@@ -840,6 +840,69 @@
         "day": 162015,
         "turn": "T000138"
       }
+    },
+    {
+      "belief": "Dante chega à guilda de Ars à noite. Gerard conta a Frida, alto, a luta contra Rolf, numa mesa do salão; Pernida vê o rei entrar primeiro. Helga, no balcão, ergue a pasta de comprovantes dos Quincy e chama Dante para entregá-la.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1041",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Dante recebe de Helga, no balcão, a pasta de comprovantes dos Quincy (contratos, pagamentos, venda da aranha) e agradece; Helga diz que a guilda guarda as cópias.",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1047",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Dante, dos Quincy, mapeou sozinho o segundo andar do labirinto oeste e trouxe a cabeça da mantícora que guardava a descida.",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1110",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
     }
   ]
 }

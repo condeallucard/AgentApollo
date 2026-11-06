@@ -39,6 +39,25 @@
         "day": 162013,
         "turn": "T000094"
       }
+    },
+    {
+      "belief": "Há no quadro da guilda de Ars um cartão de escolta de tecidos do comerciante Silas.",
+      "about": [
+        "npc_silas_tecidos"
+      ],
+      "source": "witnessed",
+      "event": "E000291",
+      "confidence": "high",
+      "id": "K1073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000149"
+      }
     }
   ]
 }

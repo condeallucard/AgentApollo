@@ -722,6 +722,89 @@
         "day": 162015,
         "by": "event"
       }
+    },
+    {
+      "id": "F0050",
+      "statement": "Talia está em Ars há doze anos, desde que Celine abriu o Lírio de Prata; antes cantou em outras cidades, mudando a cada vinte anos ou menos, antes que notassem que ela não envelhece.",
+      "about": [
+        "npc_talia_lirio"
+      ],
+      "tags": [
+        "superd",
+        "lirio_prata"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000145",
+        "day": 162015,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0051",
+      "statement": "Há no Candeeiro, esta noite, um mercador que precise de escolta de carga saindo de Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000147",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0052",
+      "statement": "Há, entre os cartões que Helga prende no quadro de Ars nesta manhã, um pedido de rank A em aberto? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000149",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0053",
+      "statement": "A entrada do labirinto oeste fica a até duas horas a pé de Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0054",
+      "statement": "O guardião da descida do segundo andar é de rank S? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0055",
+      "statement": "Há fauna viva no segundo andar além do guardião da descida? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000150",
+        "day": 162016,
+        "by": "oracle"
+      }
     }
   ]
 }

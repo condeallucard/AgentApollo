@@ -3,18 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ver qual das moças Dante Silbern escolhe"
+    "Fazer Dante Silbern voltar à casa"
   ],
-  "mood": "satisfeita: tem o nome do cliente de branco",
+  "mood": "satisfeita: o cliente de branco subiu e vai voltar",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000142",
-    "decision": "Ouve da coluna o nome Dante Silbern e o guarda; manda o criado deixar mais uma taça na mesa e não se aproxima.",
+    "turn": "T000144",
+    "decision": "Diz o preço da noite, 1600, e oferece 1200 por ser a primeira vez dele na casa; pergunta a Talia, que aceita; recebe os 400 da hora sem mostrar desagrado e manda preparar o quarto de seda.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000143"
+  "last_appearance_turn": "T000146"
 }

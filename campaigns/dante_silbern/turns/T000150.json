@@ -1,0 +1,682 @@
+{
+  "turn": "T000150",
+  "session": "S0003",
+  "base_revision": 147,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 350
+  },
+  "player_input": "Aceitar Rolf e Frida mas dessa vez eu preciso fazer sozinho. Se quiserem vim me acompanhando. Pernidas e Gerard se puderem ver uma casa para alugar. Já que vamos ter mais gente, seria bom ter um lugar. Vocês resolvem. Hoje eu levo os novatos para verem, eles querem ver. E o Rolf pode me ajudar. Se estiverem de acordo.",
+  "intent": {
+    "type": "quest.dungeon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aceita Rolf (até o fim da primavera) e Frida; faz sozinho o cartão A do segundo andar do labirinto oeste, com Rolf e Frida acompanhando e Rolf ajudando; Gerard e Pernida procuram casa para alugar em Ars."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 0,
+      "total": 4,
+      "source": "engine",
+      "purpose": "criatura que guarda a descida",
+      "why": "lista fixada antes: 1 golem de pedra antigo, 2 lagarto de ferro, 3 armadura oca, 4 mantícora",
+      "log_id": "D000107",
+      "id": "r1"
+    },
+    {
+      "formula": "1d4+2",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 2,
+      "total": 4,
+      "source": "engine",
+      "purpose": "horas para percorrer e mapear o andar",
+      "why": "galerias desconhecidas, a passo dos novatos",
+      "log_id": "D000108",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A entrada do labirinto oeste fica a até duas horas a pé de Ars?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Albrecht indicou a estrada oeste e um desvio marcado até a ruína; a guilda de Ars trata o labirinto como serviço da própria filial e trouxe a carcaça para a cidade",
+      "roll": 27,
+      "answer": "SIM",
+      "log_id": "D000105"
+    },
+    {
+      "question": "O guardião da descida do segundo andar é de rank S?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "fauna do labirinto D–S sobe por andar e o guardião do fundo é S; este é só o andar logo abaixo do covil A, não o fundo",
+      "roll": 88,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000106"
+    },
+    {
+      "question": "Há fauna viva no segundo andar além do guardião da descida?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "labirinto é ecossistema com fauna D–S que sobe por andar; o covil da aranha acima tinha só a aranha, mas o andar de baixo nunca foi visitado",
+      "roll": 57,
+      "answer": "SIM",
+      "log_id": "D000109"
+    }
+  ],
+  "resolution": "Aceites por decisão de cada NPC pela ficha e pelo que quer. Oráculo provável 70%, d100 27: SIM, a entrada fica a até duas horas a pé. Oráculo improvável 30%, d100 88: NÃO (excepcional): o guardião não é S; é um A do topo da faixa e, pior, a descida já matou um grupo que desceu antes (restos na câmara). 1d4 = 4 na lista fixada: mantícora. 1d4+2 = 4 horas de mapa. Oráculo provável 70%, d100 57: SIM, há fauna viva no andar. Escala: espada imperial de Dante contra A (santo) = 2+ ranks acima, narrativo, sem dado (ranks.json#scale_resolution); fauna do andar idem para Dante e para Rolf. Cartão A concluído: 49560 a Dante. Carcaça da mantícora sem avaliação. Resposta da Coroa marcada pelo Mundo para daqui a 3 dias.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Aceita: pega a bagagem do chão, deixa-a com Helga no balcão e diz que ajuda no que o rei mandar, de espada na mão; vai de retaguarda, perto de Frida.",
+      "uses_knowledge": [
+        "K0952"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Andar com os Quincy até o fim da primavera, trabalhando, comendo e dormindo com eles, e ao fim dar a resposta de lealdade",
+          "Ver a quem os Quincy respondem e o que fazem"
+        ],
+        "mood": "atento, sem pressa de julgar",
+        "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante."
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3",
+        "@4",
+        "@5",
+        "@6"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Aceita ir só para ver; pede para levar a lanterna e marcar a giz as galerias para o mapa do rei, e fica onde Rolf manda.",
+      "uses_knowledge": [
+        "K0705"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender vendo o rei trabalhar e contar a Gerard o que errar",
+          "Repetir com Gerard o treino de base com o dobro de pressão"
+        ],
+        "mood": "assustada e decidida, de lanterna na mão",
+        "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei."
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3",
+        "@4",
+        "@5",
+        "@6"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita a missão da casa com o peito estufado: diz que vai achar uma casa digna do Lichtreich, com pátio para treinar e mesa para todos; parte para a cidade com Pernida.",
+      "uses_knowledge": [],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Achar em Ars uma casa para alugar, com pátio de treino e quartos para o grupo",
+          "Voltar à guilda à noite e contar ao rei o que achou",
+          "Repetir amanhã a pressão em Frida com o dobro de força"
+        ],
+        "mood": "orgulhoso da missão",
+        "trajectory": "O rei confiou ao coração a casa dos Quincy."
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita e pergunta quantos quartos, se o rei quer poço e se a casa pode ficar perto da guilda; vai com Gerard para cuidar das contas e do contrato.",
+      "uses_knowledge": [],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Procurar com Gerard uma casa para alugar em Ars, olhando preço, quartos, poço e distância da guilda",
+          "Voltar à noite e contar ao rei"
+        ],
+        "mood": "curioso com as casas da cidade",
+        "trajectory": "A mão cuida das contas da casa nova."
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Corta a criatura que vem sobre Frida num golpe só, sem esperar ordem, e volta à retaguarda sem comentar.",
+      "uses_knowledge": [],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3",
+        "@4",
+        "@5",
+        "@6"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Confere o mapa folha por folha e a cabeça, registra o cartão A como concluído e paga a recompensa inteira a Dante; recebe as três placas e diz que vai procurar no arquivo de quem eram; deixa a avaliação da carcaça para Albrecht.",
+      "uses_knowledge": [
+        "K1047"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Procurar no arquivo de quem eram as três placas achadas no labirinto",
+          "Manter em dia os registros dos Quincy"
+        ],
+        "mood": "impressionada e trabalhando",
+        "trajectory": "Fechou o segundo A dos Quincy e abriu um arquivo de mortos."
+      },
+      "perceived": [
+        "@6"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Espera a resposta do pai à audiência; não manda nada aos Quincy enquanto ela não vier.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@7"
+      ]
+    },
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "Pergunta no balcão pelo cartão de Silas e deixa o nome para a escolta.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@8"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.grammatical_gender",
+      "value": "m",
+      "reason": "jogador T000145: Pernida é andrógino e sem sexo, tratado no masculino gramatical"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0006].status",
+      "value": "cancelled",
+      "reason": "Rolf aceita andar com os Quincy até o fim da primavera (T000150); não parte ao Porto Leste"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0011",
+        "day": 162016,
+        "description": "Gerard e Pernida voltam à guilda de Ars com as casas para alugar que acharem na cidade, preço e condições, para contar a Dante; nada assinado sem o que eles decidirem",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_gerard",
+            "npc_pernida"
+          ],
+          "importance": 4
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "carcaca_manticora_andar2",
+        "name": "Carcaça inteira da mantícora guardiã do segundo andar, no Bolso do Viajante",
+        "value_copper": null,
+        "appraisal_pending": true,
+        "source": "T000150"
+      },
+      "reason": "abate do guardião da descida, prova do cartão A"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "placas_grupo_morto_andar2",
+        "name": "Três placas de aventureiro achadas com os ossos de um grupo na câmara da descida",
+        "value_copper": 0,
+        "source": "T000150"
+      },
+      "reason": "achadas na câmara do guardião"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "state",
+      "value": "Aranha morta no covil do primeiro andar. Segundo andar mapeado inteiro por Dante (T000150); mantícora guardiã da descida abatida; restos de um grupo morto ficam na câmara. Descida ao terceiro andar aberta e não explorada.",
+      "reason": "mapa e abate do T000150"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "objectives[id=o1].done",
+      "value": true,
+      "reason": "mapa do andar entregue e conferido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "cabeça da mantícora entregue e conferida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "guilda:npc_helga_guilda; mapa e prova conferidos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "reward.paid",
+      "value": true,
+      "reason": "pagamento inteiro a Dante, serviço feito sozinho"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 49560,
+      "reason": "recompensa:quest_labirinto_oeste_andar2; cartão A feito sozinho"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.completed.A",
+      "value": 1,
+      "reason": "contrato A concluído"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "contrato A sem falha"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0012",
+        "day": 162019,
+        "description": "Chega a Hilda a resposta da Coroa ao pedido de audiência com Konrad (o relato de testemunha anexo); o teor se decide no dia, pelo que a corte quer",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_sala_hilda",
+          "actors": [
+            "npc_hilda"
+          ],
+          "importance": 5
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "resolved_by",
+      "value": "escala:espada imperial contra A (santo), 2+ ranks acima",
+      "reason": "rules/ranks.json#scale_resolution"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "resolved_by",
+      "value": "espada imperial",
+      "reason": "rules/ranks.json#scale_resolution: espada imperial contra A (santo), 2+ ranks acima"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar2.json",
+      "path": "resolved_by",
+      "value": "espada",
+      "reason": "rules/ranks.json#scale_resolution: espada imperial contra A (santo), 2+ ranks acima"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A entrada do labirinto oeste fica a até duas horas a pé de Ars? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O guardião da descida do segundo andar é de rank S? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há fauna viva no segundo andar além do guardião da descida? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O rei dos Quincy desceu sozinho ao segundo andar do labirinto oeste, mapeou tudo numa manhã e trouxe a cabeça da mantícora que tinha matado um grupo inteiro.",
+      "origin": "loc_guilda_ars",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": false,
+      "about_event": "@6"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio da guilda, Dante aceita a proposta de Rolf de andar com os Quincy até o fim da primavera e aceita Frida; diz que o cartão A ele faz sozinho, que os dois podem acompanhar e que Rolf pode ajudar; pede a Gerard e Pernida que procurem em Ars uma casa para alugar, porque o grupo vai crescer, e deixa a escolha com eles.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 6
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Rolf e Frida saem de Ars pela estrada oeste e pelo desvio marcado até a ruína; duas horas a pé até a entrada do labirinto. Descem pelo corredor das teias e pelo covil vazio da aranha até a descida para o segundo andar.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 3
+    },
+    {
+      "type": "encounter",
+      "summary": "No segundo andar, galerias de pedra úmida, Dante percorre e mapeia o andar inteiro em quatro horas; fauna viva do andar sai ao encontro: Dante a abate de passagem com a espada larga de Reishi e o indicador; um bicho que vai sobre Frida, Rolf corta antes de chegar. Frida carrega a lanterna e marca as galerias a giz.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4
+    },
+    {
+      "type": "combat",
+      "summary": "Na câmara da descida para o terceiro andar, uma mantícora de rank A do topo da faixa guarda a passagem, entre restos de um grupo de aventureiros que desceu antes e morreu ali. Dante entra sozinho; o Vislumbre vê o ferrão antes de ele sair; a palma em Blut Vene apara, a mão prende a cauda e a espada larga de Reishi corta o pescoço da criatura. Rolf e Frida assistem da entrada da câmara.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 7,
+      "feat": true,
+      "feat_rank": "A"
+    },
+    {
+      "type": "discovery",
+      "summary": "Entre os ossos do grupo morto na câmara, Dante recolhe três placas de aventureiro da guilda, para entregar a Helga; o resto fica.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Rolf e Frida voltam a pé a Ars, duas horas, e entram na guilda à tarde.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "quest",
+      "summary": "No balcão, Dante entrega a Helga o mapa do segundo andar e a cabeça da mantícora tirada do Bolso; Helga confere mapa e prova e dá o cartão A por concluído.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "Dante, dos Quincy, mapeou sozinho o segundo andar do labirinto oeste e trouxe a cabeça da mantícora que guardava a descida.",
+      "importance": 6
+    },
+    {
+      "type": "world",
+      "summary": "Na sala dela, Hilda segue esperando a resposta da Coroa ao pedido de audiência com o relato de testemunha anexo; nada chega hoje.",
+      "witnesses": [],
+      "actors": [
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Mira vai ao quadro da guilda pela manhã, vê a escolta de tecidos de Silas e pergunta a Helga as condições.",
+      "witnesses": [],
+      "actors": [
+        "npc_mira_candeeiro"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "fulfills": "SCH0010",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 17: Dante aceita Rolf e Frida; sozinho, mapeia o segundo andar do labirinto oeste e mata a mantícora A da descida, entre ossos de um grupo morto; Rolf corta um bicho que ia sobre Frida; 49560 pagos; Gerard e Pernida procuram casa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 550
+  },
+  "scene": {
+    "time_label": "tarde,dia17",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_frida",
+      "npc_helga_guilda",
+      "npc_rolf"
+    ],
+    "situation": "Guilda de Ars, tarde do dia 17. Dante fez sozinho o cartão A do segundo andar do labirinto oeste: mapa e cabeça da mantícora entregues, 49560 pagos. Carcaça no Bolso, sem avaliação; três placas de um grupo morto com Helga. Rolf (até o fim da primavera) e Frida viram tudo. Gerard e Pernida procuram casa para alugar e voltam à noite."
+  },
+  "menu": {
+    "options": [
+      "Esperar Gerard e Pernida para ouvir as casas que acharam.",
+      "Pedir a Albrecht a avaliação da carcaça da mantícora.",
+      "Perguntar a Helga de quem eram as três placas.",
+      "Perguntar a Rolf e a Frida o que viram no andar.",
+      "Dar a Rolf uma parte pela ajuda no labirinto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Guilda de Aventureiros de Ars → labirinto oeste → Guilda · 🕰️ Dia 17 da primavera de K450, alvorada até a tarde · 📅 Gerard e Pernida voltam à guilda à noite com as casas que acharem\n\n— Fique, Rolf. Até o fim da primavera. — Dante olha a bagagem no chão de terra e depois o homem. — E você também, Frida. — Ela se endireita de uma vez. — Mas desta vez eu preciso fazer sozinho. Se quiserem vir, venham me acompanhando. Hoje vocês dois veem. Rolf, se precisar, você me ajuda.\n\nRolf não responde com palavras. Pega a bagagem do chão, atravessa o pátio, deixa-a com Helga atrás do balcão e volta com a mão no cabo da espada.\n\n— No que o senhor mandar. — Para ao lado de Frida. — Eu fico atrás.\n\nFrida engole em seco. As orelhas caídas tremem uma vez.\n\n— Posso levar a lanterna? — pergunta. — E marcar as galerias a giz. Para o mapa do senhor.\n\n— Gerard. Pernida. — Dante se vira para os dois. — Vamos ter mais gente. Seria bom ter um lugar. Vejam em Ars uma casa para alugar. Vocês resolvem.\n\nGerard enche o peito até a armadura ranger.\n\n— Uma casa! — O cavalariço, que tinha acabado de pegar o balde, larga o balde de novo. — Meu rei, eu vou achar uma casa digna do Lichtreich! Pátio para treinar, mesa para todos, e uma porta que a cidade inteira aprenda a respeitar!\n\n— Quantos quartos? — Pernida já está contando nos dedos de luva. — O rei quer poço? Perto da guilda ou longe? — Inclina a cabeça para Gerard. — E quem fala do preço?\n\n— Eu falo da casa. Você fala do preço.\n\n— Então eu falo do preço.\n\nOs dois saem pela porta da rua discutindo quartos. No poço, Aden desencosta da manivela e fica de pé atrás de Dante, de olhos fechados, pronto para ir junto.\n\n---\n\n🔮 Oráculo (provável, 70%): a entrada do labirinto fica a até duas horas a pé de Ars? → d100 = 27 → **SIM**\n⚙️ Faixa \"provável\" porque a guilda de Ars trata o labirinto como serviço da filial e trouxe a carcaça da aranha para a cidade.\n\nA estrada oeste sai de Ars entre hortas e muros baixos. Depois do marco de pedra vem o desvio, e depois do desvio a ruína: arcos caídos cobertos de hera e uma boca de escada que desce para o escuro. Na primeira vez os Quincy vieram pela sombra. Hoje vêm a pé, porque Rolf e Frida não têm sombra que os leve, e as duas horas passam com o sol subindo nas costas.\n\nFrida acende a lanterna na boca da escada e a ergue com as duas mãos.\n\nO corredor das teias está do jeito que Gerard deixou: fios cortados pendurados como cortina rasgada. O covil da aranha, vazio, ainda cheira a seda e a coisa morta. No fundo do covil, atrás de uma laje que a aranha cobria com o corpo, há uma escada estreita de degraus gastos, descendo.\n\nO segundo andar é de pedra úmida, sem nada do primeiro: galerias largas como ruas, salões de teto baixo e poços que respiram ar frio de baixo.\n\n🔮 Oráculo (provável, 70%): há fauna viva no segundo andar além do guardião? → d100 = 57 → **SIM**\n⚙️ Faixa \"provável\": o labirinto é um ecossistema com fauna D–S que sobe por andar, e este andar nunca foi visitado.\n\n🎲 Horas para percorrer e mapear o andar · 1d4+2 = [2]+2 = **4 horas**\n\nDante anda sem pressa, e o andar inteiro vai entrando na cabeça dele como um papel que se desdobra. A cada bifurcação ele diz uma palavra, e Frida risca uma seta a giz na pedra. Atrás dela, Rolf conta os passos em voz baixa.\n\nA fauna vem na primeira hora. São lagartos cegos do tamanho de cães, de pele cinza e úmida, que saem das fendas em bando quando sentem o calor da lanterna. O primeiro que pula em Dante para no ar, contra a pele dele, como se tivesse batido num muro, e a espada larga de Reishi, que não estava na mão dele um instante antes, o parte em dois. Os outros caem um a um, de passagem, enquanto ele continua andando: o indicador aponta e uma flecha de luz sai sem som.\n\nUm deles dá a volta pelo teto e se solta sobre Frida.\n\nRolf já está ali. A espada sai da bainha e volta para ela num só movimento, e o lagarto cai aos pés de Frida em duas metades. Rolf volta à retaguarda sem dizer nada. Frida fica olhando as metades, e a lanterna treme na mão dela por três batidas de coração. Depois ela firma a lanterna e risca a seta seguinte.\n\n⚖️ Escala: a espada imperial de Dante, e a de Rolf, contra a fauna do andar: 2 ou mais ranks acima, narrativo, sem dado (rules/ranks.json#scale_resolution).\n\nNa quarta hora, o mapa termina numa porta.\n\n---\n\n🔮 Oráculo (improvável, 30%): o guardião da descida é de rank S? → d100 = 88 → **NÃO (excepcional)**\n⚙️ Faixa \"improvável\": a fauna sobe por andar e o guardião S é o do fundo; este é só o andar logo abaixo do covil. \"Excepcional\" quer dizer pior do que se temia: um A do topo da faixa, e a descida já matou quem tentou antes.\n\n🎲 Criatura da descida (lista fixada antes: golem, lagarto de ferro, armadura oca, mantícora) · 1d4 = [4] → **mantícora**\n\nA câmara da descida é redonda e alta, com a boca escura da escada seguinte no centro do chão. Em volta da boca há ossos: um escudo amassado, uma bota com o pé ainda dentro, uma mochila rasgada de onde rolaram moedas verdes de mofo e três placas de metal no meio do pó. Eram aventureiros. Desceram antes de qualquer um e não subiram.\n\nA mantícora está deitada entre os ossos, como um gato numa cama.\n\nÉ do tamanho de um cavalo de carroça. O corpo é de leão, de pelo cor de ferrugem; as asas de couro, dobradas nas costas, encostam no teto quando ela se levanta. A cara é chata, quase de homem, com três fileiras de dentes que não cabem na boca. A cauda se ergue por cima do corpo e termina num ferrão do tamanho de um antebraço, que brilha úmido sob a lanterna.\n\n— Fiquem na porta — diz Dante, e entra sozinho.\n\nRolf para Frida com o braço, sem tirar os olhos da câmara.\n\nAtrás de Dante, Aden também para na porta, de olhos fechados, com a manga esquerda vazia.\n\nA mantícora ruge, e o rugido enche a câmara até a pedra vibrar. A cauda vem por cima do ombro dela como um chicote.\n\nO Vislumbre já viu o ferrão um segundo antes de ele sair. A palma esquerda de Dante, nua, sobe e encontra o ferrão em Blut Vene. A ponta para na pele dele e não entra. A mão fecha em volta da cauda e prende. A criatura puxa com o corpo inteiro de leão e não arranca um dedo.\n\nA espada larga de Reishi nasce na mão direita, desce na diagonal e corta o pescoço da mantícora.\n\nA cabeça cai entre os ossos dos mortos. O corpo fica de pé mais um instante, as asas se abrem pela metade, e então ele desaba.\n\n⚖️ Escala: espada imperial contra A (santo) = 2 ou mais ranks acima, narrativo, sem dado (rules/ranks.json#scale_resolution).\n\nO silêncio volta à câmara. Na porta, a lanterna de Frida não treme. Ela está parada de boca aberta, com a luz firme, como se tivesse esquecido as mãos. Rolf solta o braço com que a segurava e fica olhando a cauda ainda presa na mão de Dante.\n\n— Uma mão — diz, rouco, quase só para si. — Ele segurou com uma mão.\n\nDante solta a cauda e se abaixa entre os ossos. Recolhe as três placas do pó; o resto fica. Depois a carcaça inteira some no Bolso do Viajante, e a cabeça vai junto.\n\n---\n\nAs duas horas de volta passam com o sol já descendo. Frida fala pela primeira vez no marco de pedra.\n\n— Rolf. — Baixo, para não ser ouvida à frente. — O bicho que veio em mim. O senhor viu antes de cair?\n\n— Vi quando soltou. — Rolf não olha para ela. — Na próxima, você vê também.\n\nNa guilda, Helga ergue os olhos do livro quando os três entram. Dante põe no balcão o mapa: as folhas que ele mesmo desenhou, com as setas de Frida anotadas na margem. Depois tira do Bolso a cabeça da mantícora, que mal cabe no balcão. As três fileiras de dentes ficam viradas para o salão, e duas mesas param de beber.\n\nHelga confere o mapa folha por folha. Confere a cabeça. Depois pega as três placas que Dante deixa ao lado, e o rosto dela muda.\n\n— Estas eu procuro no arquivo. — Guarda as placas numa caixa à parte, com cuidado. — Alguém deve saber quem eram. — Fecha a caixa e abre o livro. — O cartão A está concluído, senhor Silbern. Mapa e guardião. A carcaça, quem avalia é o Albrecht.\n\nEla conta as moedas em pilhas de ouro e prata, devagar, duas vezes.\n\n⚙️ Recompensa do cartão A (quest_labirinto_oeste_andar2): 49560 cobres, inteira para Dante, que fez o serviço sozinho · 💰 **12485 → 62045 cobres**\n\nPelo salão, o boato já corre de mesa em mesa antes de Helga terminar a segunda contagem: o rei dos Quincy desceu sozinho, mapeou o andar inteiro numa manhã e trouxe a cabeça da coisa que tinha matado um grupo inteiro.\n\nFrida pousa a lanterna apagada no balcão. A mão dela ainda tem giz. Rolf está de pé ao lado, com a bagagem de volta ao ombro, olhando a caixa das placas. Na porta, Aden fica de pé, de olhos fechados, voltado para a rua por onde Gerard e Pernida vão voltar quando a noite chegar.\n\n1. Esperar Gerard e Pernida para ouvir as casas que acharam.\n2. Pedir a Albrecht a avaliação da carcaça da mantícora.\n3. Perguntar a Helga de quem eram as três placas.\n4. Perguntar a Rolf e a Frida o que viram no andar.\n5. Dar a Rolf uma parte pela ajuda no labirinto.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 25 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…»; fato F0038 «… ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM…»; fato F0039 «…Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serv…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 148,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 900,
+    "label": "K450 Primavera 17, 15:00"
+  },
+  "assigned": {
+    "events": [
+      "E000294",
+      "E000295",
+      "E000296",
+      "E000297",
+      "E000298",
+      "E000299",
+      "E000300",
+      "E000301",
+      "E000302"
+    ],
+    "knowledge": [
+      "K1083",
+      "K1084",
+      "K1085",
+      "K1086",
+      "K1087",
+      "K1088",
+      "K1089",
+      "K1090",
+      "K1091",
+      "K1092",
+      "K1093",
+      "K1094",
+      "K1095",
+      "K1096",
+      "K1097",
+      "K1098",
+      "K1099",
+      "K1100",
+      "K1101",
+      "K1102",
+      "K1103",
+      "K1104",
+      "K1105",
+      "K1106",
+      "K1107",
+      "K1108",
+      "K1109",
+      "K1110",
+      "K1111",
+      "K1112"
+    ],
+    "facts": [
+      "F0053",
+      "F0054",
+      "F0055"
+    ],
+    "rumors": [
+      "R0005"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T05:35:25+00:00",
+  "seal": "2f98a49b064e1d04d1152f532c58817c0eaa5bd8d04160d7ecfaa7aad4212fed"
+}

@@ -3,19 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Decidir quando sobe com Dante, na hora dela",
-    "Não deixar Talia levar o cliente"
+    "Decidir em outra noite se sobe com Dante",
+    "Contar às outras a aposta do senhor de branco"
   ],
-  "mood": "vitoriosa e provocadora",
+  "mood": "intrigada com o cliente que perde e não cobra",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Ganha a aposta, 11 contra 6, guarda os 400 cobres no colete e diz que a hora é dela, paga, e que ela decide quando sobe; provoca Talia.",
+    "turn": "T000144",
+    "decision": "Estranha ser liberada, ri, diz que nunca um cliente perdeu e ainda devolveu a escolha a ela; guarda os 400 e diz que a decisão fica para outra noite.",
     "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000143"
+  "last_appearance_turn": "T000146"
 }

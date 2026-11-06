@@ -9,24 +9,21 @@
     }
   ],
   "intentions": [
-    "Decidir durante a noite do dia 16 se dá lealdade a Dante",
-    "Dar a resposta na guilda de Ars ao amanhecer do dia 17, antes de partir ao Porto Leste"
+    "Andar com os Quincy até o fim da primavera, trabalhando, comendo e dormindo com eles, e ao fim dar a resposta de lealdade",
+    "Ver a quem os Quincy respondem e o que fazem"
   ],
-  "mood": "abalado pela demonstração, pesando o convite",
-  "trajectory": "Ouviu o compromisso Quincy e viu a chuva de Dante; pediu a noite.",
+  "mood": "atento, sem pressa de julgar",
+  "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante.",
   "next_initiative": {
     "day": 162016
   },
-  "wants_checked": 162015,
+  "wants_checked": 162016,
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Confirma: Ao amanhecer. Recolhe a bagagem e entra na cidade por conta própria, pensando no convite.",
-    "uses_knowledge": [
-      "K0922",
-      "K0942"
-    ]
+    "turn": "T000150",
+    "decision": "Corta a criatura que vem sobre Frida num golpe só, sem esperar ordem, e volta à retaguarda sem comentar.",
+    "uses_knowledge": []
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -35,6 +32,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000138",
+  "last_appearance_turn": "T000150",
   "location_note": "na cidade, por conta própria"
 }

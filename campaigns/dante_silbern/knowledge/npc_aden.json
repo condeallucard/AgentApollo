@@ -2291,6 +2291,231 @@
         "day": 162015,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "Dante diz a Irma que não precisa subir: os 400 são dela, ele perdeu. Irma estranha, ri, guarda o dinheiro e diz que então a decisão fica para outra noite.",
+      "about": [
+        "pc_dante",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Dante pede a Celine a noite com Talia. Celine diz que a noite vale 1600 e, por ser a primeira vez dele na casa, faz por 1200; Talia aceita subir com ele. Como passa de 600, Dante fica com a hora: paga 400. Talia sobe com ele ao quarto de seda.",
+      "about": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1020",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "No portão de lírios, Aden pousa a mão direita no ombro de Dante, sem falar: por alguns instantes, Dante sente o fluxo da alma de Talia à janela do andar de cima, olhando-o ir, leve de alívio. A sensação some no fim da rua alta.",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000280",
+      "confidence": "high",
+      "id": "K1035",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Dante chega à guilda de Ars à noite. Gerard conta a Frida, alto, a luta contra Rolf, numa mesa do salão; Pernida vê o rei entrar primeiro. Helga, no balcão, ergue a pasta de comprovantes dos Quincy e chama Dante para entregá-la.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1036",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Dante recebe de Helga, no balcão, a pasta de comprovantes dos Quincy (contratos, pagamentos, venda da aranha) e agradece; Helga diz que a guilda guarda as cópias.",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1044",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Dante senta com Gerard, Frida e Pernida. Gerard termina o relato: o rei desceu ao campo e devolveu Rolf inteiro antes que alguém pedisse. Frida conta que passou a tarde no pátio pondo o pé antes, como ele corrigiu, e pede que Gerard a veja ao amanhecer; Gerard aceita. Pernida pergunta a Dante se a cidade fala da chuva; as lavadeiras do poço falavam.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000283",
+      "confidence": "high",
+      "id": "K1048",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "No canto do pátio, junto ao poço, Aden aparece de pé para Dante, olhos fechados, manga esquerda vazia. Diz que o coração venceu à vista da Coroa e devolveu o vencido inteiro, e que agora o filho os ouve de longe. Amplia por graça livre a Distribuição da Alma ao estágio 2, Elo do Sangue: Dante sente a qualquer distância onde estão e como estão os portadores do sangue dele e o coração e a mão do Aden (Gerard e Pernida) e troca palavras com eles em pensamento, sem mana; cada um pode calar o próprio lado; não lê pensamento nem comanda. Ninguém mais vê ou ouve.",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000290",
+      "confidence": "high",
+      "id": "K1072",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000149"
+      }
+    },
+    {
+      "belief": "Dante, Rolf e Frida saem de Ars pela estrada oeste e pelo desvio marcado até a ruína; duas horas a pé até a entrada do labirinto. Descem pelo corredor das teias e pelo covil vazio da aranha até a descida para o segundo andar.",
+      "about": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000295",
+      "confidence": "high",
+      "id": "K1088",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "No segundo andar, galerias de pedra úmida, Dante percorre e mapeia o andar inteiro em quatro horas; fauna viva do andar sai ao encontro: Dante a abate de passagem com a espada larga de Reishi e o indicador; um bicho que vai sobre Frida, Rolf corta antes de chegar. Frida carrega a lanterna e marca as galerias a giz.",
+      "about": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1092",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "Na câmara da descida para o terceiro andar, uma mantícora de rank A do topo da faixa guarda a passagem, entre restos de um grupo de aventureiros que desceu antes e morreu ali. Dante entra sozinho; o Vislumbre vê o ferrão antes de ele sair; a palma em Blut Vene apara, a mão prende a cauda e a espada larga de Reishi corta o pescoço da criatura. Rolf e Frida assistem da entrada da câmara.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1098",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
+    },
+    {
+      "belief": "Dante, dos Quincy, mapeou sozinho o segundo andar do labirinto oeste e trouxe a cabeça da mantícora que guardava a descida.",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1108",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
     }
   ]
 }

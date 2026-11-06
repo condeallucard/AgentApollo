@@ -12,6 +12,23 @@
       "bond": 2,
       "attitude": "friendly",
       "wants": "rivalidade de casa: ser a mais pedida da noite, à frente da raposa"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Saber se a saída que o Quincy ofereceu é de verdade, caso Ars dê errado",
+      "wound": "",
+      "last_scene": "T000146",
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000151",
+          "change": 1,
+          "reason": "Sete cenas na S0003; Dante pagou uma hora só para lhe oferecer refúgio no Lichtreich, sem tocar nela (T000146): ninguém nunca lhe deu uma saída"
+        }
+      ]
     }
   ]
 }

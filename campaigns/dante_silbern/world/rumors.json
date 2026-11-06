@@ -108,7 +108,9 @@
           "day": 162380
         }
       ],
-      "delivered": [],
+      "delivered": [
+        "loc_ars"
+      ],
       "as": "Quincy"
     },
     {
@@ -140,8 +142,44 @@
           "day": 162380
         }
       ],
-      "delivered": [],
+      "delivered": [
+        "loc_ars"
+      ],
       "as": "Quincy"
+    },
+    {
+      "id": "R0005",
+      "about_event": "E000300",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "O rei dos Quincy desceu sozinho ao segundo andar do labirinto oeste, mapeou tudo numa manhã e trouxe a cabeça da mantícora que tinha matado um grupo inteiro.",
+      "accurate": false,
+      "origin": "loc_guilda_ars",
+      "started_day": 162016,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162017
+        },
+        {
+          "to": "loc_ars",
+          "day": 162017
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162046
+        },
+        {
+          "to": "loc_asura",
+          "day": 162106
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162381
+        }
+      ],
+      "delivered": []
     }
   ]
 }

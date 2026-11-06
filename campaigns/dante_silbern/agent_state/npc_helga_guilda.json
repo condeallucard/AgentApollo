@@ -3,18 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Entregar a pasta de comprovantes dos Quincy quando algum deles passar pelo balcão"
+    "Procurar no arquivo de quem eram as três placas achadas no labirinto",
+    "Manter em dia os registros dos Quincy"
   ],
-  "mood": "satisfeita com o arquivo em dia",
+  "mood": "impressionada e trabalhando",
   "next_initiative": {
-    "day": 162016
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Por rotina, termina o arquivo de comprovantes e separa a pasta dos Quincy sob o balcão, para conferência quando pedirem; não paga nem reabre nada.",
+    "turn": "T000150",
+    "decision": "Confere o mapa folha por folha e a cabeça, registra o cartão A como concluído e paga a recompensa inteira a Dante; recebe as três placas e diz que vai procurar no arquivo de quem eram; deixa a avaliação da carcaça para Albrecht.",
     "uses_knowledge": [
-      "K0563",
-      "K0713"
+      "K1047"
     ]
   },
   "reflections": [
@@ -26,8 +26,8 @@
       ]
     }
   ],
-  "wants_checked": 162015,
+  "wants_checked": 162016,
   "static_decisions": 0,
-  "last_appearance_turn": "T000046",
-  "trajectory": "Arquivo da filial fechado; pasta dos Quincy pronta sob o balcão."
+  "last_appearance_turn": "T000150",
+  "trajectory": "Fechou o segundo A dos Quincy e abriu um arquivo de mortos."
 }

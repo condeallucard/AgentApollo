@@ -140,6 +140,44 @@
         "day": 162013,
         "turn": "T000094"
       }
+    },
+    {
+      "belief": "No Candeeiro, à noite, Mira tenta ser contratada por um mercador de sal que precisa de escolta para fora de Ars; ele prefere um trio de escoltas com placa de grupo e a dispensa. Mira decide procurar no quadro da guilda pela manhã.",
+      "about": [
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1053",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Mira vai ao quadro da guilda pela manhã, vê a escolta de tecidos de Silas e pergunta a Helga as condições.",
+      "about": [
+        "npc_mira_candeeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1112",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
     }
   ]
 }

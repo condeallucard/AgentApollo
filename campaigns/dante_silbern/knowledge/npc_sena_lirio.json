@@ -66,6 +66,25 @@
         "day": 162015,
         "turn": "T000141"
       }
+    },
+    {
+      "belief": "Dante desce ao salão, despede-se de Celine com um aceno e sai do Lírio pela rua alta.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1032",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
     }
   ]
 }

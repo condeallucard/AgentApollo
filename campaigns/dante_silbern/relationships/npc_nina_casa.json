@@ -15,6 +15,12 @@
           "turn": "T000088",
           "change": 0,
           "reason": "Curiosa sobre o homem de branco; cliente educado, sem laço."
+        },
+        {
+          "session": "S0003",
+          "turn": "T000151",
+          "change": 0,
+          "reason": "Uma cena na casa na S0003; cliente educado, sem laço novo"
         }
       ]
     },

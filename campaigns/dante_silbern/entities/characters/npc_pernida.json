@@ -35,7 +35,11 @@
       "public_reason": "Dante pergunta,escuta e lhe permite aprender; Pernida escolhe ficar e contribuir para o que o rei quer fazer crescer",
       "discretion": "Preserva os segredos diante de candidatos,sem confundir a própria história excepcional com ingresso comumQuincy",
       "source": "Perfil vigente,K0004,K0013 e depoimentoT000112; misturaBleach autorizada pelo autor"
-    }
+    },
+    "fixed": [
+      "andrógino e sem sexo: a mão esquerda do Rei das Almas; tratar no masculino gramatical, como a ficha (adulto, curioso)"
+    ],
+    "grammatical_gender": "m"
   },
   "stats": {
     "attributes": {

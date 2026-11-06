@@ -21,22 +21,21 @@
     }
   ],
   "intentions": [
-    "Encontrar companhia e pedido compatível sem abandonar a formação",
-    "Relatar trabalho e aprendizado aGerard após seu retorno da baronia"
+    "Aprender vendo o rei trabalhar e contar a Gerard o que errar",
+    "Repetir com Gerard o treino de base com o dobro de pressão"
   ],
-  "mood": "concentrada em aplicar as correções",
-  "trajectory": "Duas horas adicionais de prática em cena de rotina; procura de missão segue emArs enquanto o grupo visitaWalter",
-  "wants_checked": 162015,
+  "mood": "assustada e decidida, de lanterna na mão",
+  "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
+  "wants_checked": 162016,
   "last_decision": {
-    "turn": "T000115",
-    "decision": "Aceita a formação continuada por2h,pratica as correções e depois retoma a busca de missão compatível e companheiros,sem fingir trabalho já fechado. Permanece emArs quando os Quincy partem e mantém o compromisso de relato após o retorno,não a uma hora que se sobreponha à audiência.",
+    "turn": "T000150",
+    "decision": "Aceita ir só para ver; pede para levar a lanterna e marcar a giz as galerias para o mapa do rei, e fica onde Rolf manda.",
     "uses_knowledge": [
-      "K0705",
-      "K0645"
+      "K0705"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000115",
+  "last_appearance_turn": "T000150",
   "next_initiative": {
     "day": 162017
   }

@@ -2963,6 +2963,185 @@
         "day": 162015,
         "turn": "T000138"
       }
+    },
+    {
+      "belief": "Dante chega à guilda de Ars à noite. Gerard conta a Frida, alto, a luta contra Rolf, numa mesa do salão; Pernida vê o rei entrar primeiro. Helga, no balcão, ergue a pasta de comprovantes dos Quincy e chama Dante para entregá-la.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1039",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Dante recebe de Helga, no balcão, a pasta de comprovantes dos Quincy (contratos, pagamentos, venda da aranha) e agradece; Helga diz que a guilda guarda as cópias.",
+      "about": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1045",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Dante senta com Gerard, Frida e Pernida. Gerard termina o relato: o rei desceu ao campo e devolveu Rolf inteiro antes que alguém pedisse. Frida conta que passou a tarde no pátio pondo o pé antes, como ele corrigiu, e pede que Gerard a veja ao amanhecer; Gerard aceita. Pernida pergunta a Dante se a cidade fala da chuva; as lavadeiras do poço falavam.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000283",
+      "confidence": "high",
+      "id": "K1052",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Dante conta a Gerard, Pernida e Frida o que três lavadeiras diziam no poço ao anoitecer: uma nuvem só sobre o campo do norte, chuva só ali e arco-íris por cima do muro; uma achou que era a Escola de Água treinando, outra disse que a Escola nunca fez isso. Ninguém na rua o reconheceu. Frida fica sabendo assim que a chuva foi do rei.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1055",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Dante abre a pasta de comprovantes na mesa e confere com os três: contrato e recompensa da aranha (3333 a cada um), venda do lote por 18500 (6166 a cada um), os três pedidos B (3000 a cada um), as escoltas e cargas do começo, a partilha da bolsa coletiva; e, à parte, os oito cartões C solo de Dante (3104). Pernida soma em voz alta: Gerard 13633, Pernida 13633, o rei 12488, porque o rei pagou as roupas dos três (2400), o presente à casa dos pais (300) e a noite na cidade. Gerard proclama que a bolsa magra do rei é prova da mão aberta dele; Dante diz que amanhã, depois do Rolf, pega serviço no quadro.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000286",
+      "confidence": "high",
+      "id": "K1059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Dante paga o dormitório da guilda (3 cobres) e dorme a noite inteira; Gerard, Pernida e Frida também se recolhem.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000287",
+      "confidence": "high",
+      "id": "K1063",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Pernida desce ao pátio e conta a Dante os cartões novos do quadro: um A da filial, o andar abaixo do covil do labirinto oeste, mapa e abate do guardião da descida, 49560 cobres; e a escolta curta de tecidos de Silas, valor a tratar.",
+      "about": [
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000292",
+      "confidence": "high",
+      "id": "K1077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000149"
+      }
+    },
+    {
+      "belief": "Rolf chega ao pátio ao amanhecer, olha a lasca de Hoffnung e diz a Gerard que fica bem nela. Responde a Dante que não jura hoje, porque lealdade de um dia é de um dia; mas, se o rei aceitar, deixa o Porto Leste: anda com os Quincy até o fim desta primavera, trabalhando, comendo e dormindo com eles, e ao fim dá a resposta para valer.",
+      "about": [
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000293",
+      "confidence": "high",
+      "id": "K1080",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000149"
+      }
+    },
+    {
+      "belief": "No pátio da guilda, Dante aceita a proposta de Rolf de andar com os Quincy até o fim da primavera e aceita Frida; diz que o cartão A ele faz sozinho, que os dois podem acompanhar e que Rolf pode ajudar; pede a Gerard e Pernida que procurem em Ars uma casa para alugar, porque o grupo vai crescer, e deixa a escolha com eles.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1084",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000150"
+      }
     }
   ]
 }

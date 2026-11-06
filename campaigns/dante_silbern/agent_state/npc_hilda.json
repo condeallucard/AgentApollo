@@ -15,17 +15,15 @@
   "mood": "abalada e calculando, a carta ao pai crescendo",
   "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
-  "wants_checked": 162015,
+  "wants_checked": 162016,
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Despede-se de Dante e volta ao Palácio de Prata com Walter para redigir o relato desta noite.",
-    "uses_knowledge": [
-      "K0923"
-    ]
+    "turn": "T000150",
+    "decision": "Espera a resposta do pai à audiência; não manda nada aos Quincy enquanto ela não vier.",
+    "uses_knowledge": []
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000138",
   "territorial_proposal": {
     "status": "negotiating",

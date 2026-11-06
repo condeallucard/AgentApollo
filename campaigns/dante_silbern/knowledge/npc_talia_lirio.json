@@ -202,6 +202,123 @@
         "day": 162015,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "Dante diz a Irma que não precisa subir: os 400 são dela, ele perdeu. Irma estranha, ri, guarda o dinheiro e diz que então a decisão fica para outra noite.",
+      "about": [
+        "pc_dante",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1014",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Dante pede a Celine a noite com Talia. Celine diz que a noite vale 1600 e, por ser a primeira vez dele na casa, faz por 1200; Talia aceita subir com ele. Como passa de 600, Dante fica com a hora: paga 400. Talia sobe com ele ao quarto de seda.",
+      "about": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1023",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Dante senta na beira da cama e pergunta há quanto tempo ela se esconde em Ars. Talia responde: doze anos, desde que Celine abriu a casa; antes, outras cidades, saindo antes que notassem que não envelhece. Quando ele diz que ela parece ter vivido muito mais do que aparenta, ela fica imóvel e pergunta se ele sabe, desde a porta.",
+      "about": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000277",
+      "confidence": "high",
+      "id": "K1025",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Dante Silbern percebeu que ela viveu muito mais do que aparenta; ela suspeita que ele sabe o que ela é desde que entrou no salão.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K1027",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "Dante diz a Talia que sabe, que ela pode ficar tranquila, e que pagou a hora só para dizer isto: se um dia quiser refúgio, se Ars der errado, procure pelos Quincy, pelo Lichtreich. Despede-se: foi um prazer. Talia, aliviada, repete as duas palavras para guardá-las e o acompanha até a porta do quarto.",
+      "about": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000278",
+      "confidence": "high",
+      "id": "K1029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Dante Silbern sabe que ela é superd desde a porta e disse que ela pode ficar tranquila; ofereceu refúgio: se Ars der errado, procurar pelos Quincy, pelo Lichtreich.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1042",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
     }
   ]
 }

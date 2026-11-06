@@ -1,0 +1,22 @@
+{
+  "from": "npc_celine_lirio",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Cliente que paga e não dá problema na casa",
+      "wound": "",
+      "last_scene": "T000146",
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000151",
+          "change": 0,
+          "reason": "Quatro cenas na S0003, de negócio: vendeu a hora de Talia; serviço não sobe vínculo"
+        }
+      ]
+    }
+  ]
+}

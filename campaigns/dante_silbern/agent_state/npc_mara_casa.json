@@ -7,15 +7,12 @@
   ],
   "mood": "atenta ao começo da noite",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Reconhece Dante, informa que Vera está com cliente a noite inteira até o amanhecer, sem nomear o cliente, e repete o preço da hora e o salão livre.",
-    "uses_knowledge": [
-      "K0585",
-      "K0593"
-    ]
+    "turn": "T000149",
+    "decision": "Administra o salão e os horários do amanhecer na casa de prazer.",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -33,7 +30,7 @@
       ]
     }
   ],
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000140",
   "reserva_dante": {
     "total_copper": 400,

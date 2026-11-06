@@ -1,0 +1,308 @@
+{
+  "turn": "T000147",
+  "session": "S0003",
+  "base_revision": 144,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1203
+  },
+  "player_input": "Ir ao balcão receber a pasta de Helga e agradecer. Sentar com Gerard, Frida e Pernida e ouvir o fim do relato.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante recebe de Helga a pasta de comprovantes dos Quincy e agradece; senta com Gerard, Frida e Pernida e ouve o fim do relato da luta."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_mira_candeeiro",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 9,
+      "dc_basis": "CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+1",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 1,
+      "total": 3,
+      "margin": -6,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000101",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_mira_candeeiro) · CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há no Candeeiro, esta noite, um mercador que precise de escolta de carga saindo de Ars?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ars é capital e o Candeeiro recebe carroceiros e viajantes; escolta é pedido comum",
+      "roll": 54,
+      "answer": "SIM",
+      "log_id": "D000100"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Entrega a pasta com as duas mãos, conta o que há nela e diz que a guilda guarda as cópias.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Prática e em dia: o arquivo é dela, a pasta é deles.",
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita com o arquivo entregue",
+        "intentions": [
+          "Manter em dia os registros dos Quincy"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Termina o relato pelo gesto do rei, que desceu e curou Rolf; aceita ver Frida ao amanhecer, antes de Rolf chegar.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "keeps": "Orgulhoso e teatral, serve o rei; exigente com quem pede formação.",
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, de relato cumprido",
+        "intentions": [
+          "Ver Frida no pátio ao amanhecer",
+          "Estar com o rei quando Rolf vier"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Conta que passou a tarde no pátio pondo o pé antes, como Gerard corrigiu, e pede que ele a veja ao amanhecer.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Prática: quer a correção de quem sabe, sem graduação que não tem.",
+      "checked": true,
+      "agent_state": {
+        "mood": "decidida a mostrar a correção",
+        "intentions": [
+          "Mostrar a Gerard a base corrigida ao amanhecer",
+          "Encontrar companhia e pedido compatível sem abandonar a formação"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta a Dante se a cidade fala da chuva do campo.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Curioso: quer saber o que o mundo viu.",
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso com o eco da chuva",
+        "intentions": [
+          "Acompanhar Dante",
+          "Procurar adultos voluntários com potencial de ajudar e melhorar, incluindo outros ofícios"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_silbern.json",
+      "path": "aliases",
+      "value": [
+        "Lichtreich"
+      ],
+      "reason": "Lichtreich, nome do império a construir pela Casa, conta como nome registrado na narração"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile",
+      "value": {
+        "fixed": [
+          "andrógino e sem sexo: a mão esquerda do Rei das Almas; tratar no masculino gramatical, como a ficha (adulto, curioso)"
+        ]
+      },
+      "reason": "correção do jogador em T000147: Pernida não tem sexo; o GM o tratou no feminino em T000138 e T000146"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "pasta_comprovantes_quincy",
+        "name": "Pasta de couro com os comprovantes dos Quincy na guilda de Ars (contratos, pagamentos, venda da aranha)",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 0,
+        "source": "T000147"
+      },
+      "reason": "Helga entrega a Dante a pasta guardada sob o balcão"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0010",
+        "day": 162016,
+        "description": "Mira procura trabalho de escolta no quadro da guilda de Ars pela manhã, depois de perder o mercador de sal no Candeeiro",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_mira_candeeiro"
+          ],
+          "importance": 2
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante recebe de Helga, no balcão, a pasta de comprovantes dos Quincy (contratos, pagamentos, venda da aranha) e agradece; Helga diz que a guilda guarda as cópias.",
+      "witnesses": [
+        "npc_aden",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Dante senta com Gerard, Frida e Pernida. Gerard termina o relato: o rei desceu ao campo e devolveu Rolf inteiro antes que alguém pedisse. Frida conta que passou a tarde no pátio pondo o pé antes, como ele corrigiu, e pede que Gerard a veja ao amanhecer; Gerard aceita. Pernida pergunta a Dante se a cidade fala da chuva; as lavadeiras do poço falavam.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Candeeiro, à noite, Mira tenta ser contratada por um mercador de sal que precisa de escolta para fora de Ars; ele prefere um trio de escoltas com placa de grupo e a dispensa. Mira decide procurar no quadro da guilda pela manhã.",
+      "witnesses": [],
+      "actors": [
+        "npc_mira_candeeiro"
+      ],
+      "location": "loc_taverna_candeeiro",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "situation": "Noite do dia 16, salão da guilda de Ars. Dante recebeu de Helga a pasta de comprovantes dos Quincy e senta com Gerard, Frida e Pernida. Gerard terminou o relato; Frida pediu que ele a veja no pátio ao amanhecer, e ele aceitou. Pernida perguntou se a cidade fala da chuva. Aden junto à porta. Rolf vem ao amanhecer.",
+    "last_image": "A pasta de couro sobre a mesa; Pernida esperando a resposta sobre a chuva."
+  },
+  "menu": {
+    "options": [
+      "Contar o que as lavadeiras diziam no poço sobre a nuvem.",
+      "Abrir a pasta e conferir as contas dos Quincy com os três.",
+      "Perguntar a Frida se quer acompanhar os Quincy em algum serviço.",
+      "Pedir jantar e comer com os três.",
+      "Recolher-se ao dormitório para estar de pé ao amanhecer."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Guilda de Aventureiros de Ars · 🕰️ Dia 16 da primavera de K450, noite · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\nDante vai ao balcão. Helga põe a pasta nas mãos dele com as duas mãos. É de couro grosso, amarrada com cordão encerado, e pesa o que pesa papel de verdade.\n\n— Está tudo aí. — Ela conta nos dedos. — O contrato da aranha, com o selo do Albrecht. O pagamento da guilda. A venda do lote, os dezoito mil e quinhentos. E os recibos de cada um, assinados. — Bate de leve na capa. — A guilda guarda as cópias. Se alguém perguntar alguma coisa sobre os Quincy, o arquivo responde antes do senhor.\n\n— Obrigado, Helga. Bom trabalho.\n\nEla sorri, curta, e volta ao livro de registros como quem acabou de fechar uma conta que estava aberta havia dias.\n\nNa mesa, Gerard abre espaço com o braço inteiro, e o banco range quando Dante se senta. Pernida empurra a caneca intocada meio palmo para o lado, sem dizer nada.\n\n— Chegou na hora, meu rei! A melhor parte! — Gerard volta a encher o peito. — Frida, escuta. O Rei da espada está no chão, a perna aberta, o sangue no capim. E o que faz o rei? Não manda ninguém. *Desce.* Desce o talude, põe a mão no homem que acabou de perder, e o devolve inteiro! — Bate a mão na mesa, e as canecas pulam. — Antes que alguém pedisse! Isso, Frida, isso é que é um rei. Vencer, qualquer um vence. Devolver o vencido inteiro é milagre!\n\nFrida olha para Dante. As orelhas caídas de cão se erguem um pouco, e ela fica um instante calada. Ainda está medindo o rei pelo relato.\n\n— O senhor curou o homem que o seu campeão derrubou. — Não é pergunta. Ela só repete, devagar, para entender.\n\nDepois volta para Gerard, e a voz endurece no jeito de quem fala do próprio trabalho.\n\n— Passei a tarde no pátio. Pondo o pé antes, como o senhor disse ontem. — Abre e fecha a mão direita, onde a faca curta costuma ficar. — Na primeira hora eu caía para trás na segunda troca. Na última, não. Quero que o senhor veja. Amanhã cedo, antes do seu Rei da espada chegar.\n\nGerard a olha de cima, como olha tudo, e o bigode loiro se mexe com o que poderia ser um sorriso.\n\n— Ao amanhecer, no pátio. Se você cair, eu digo. Se não cair, eu digo também.\n\n— É o que eu quero.\n\nPernida está olhando para Dante desde que ele se sentou. Quando os outros dois se calam, fala.\n\n— A chuva no campo. — Inclina a cabeça de cabelo branco curto, com as mãos de luvas longas cruzadas na mesa. — A cidade fala dela?\n\nDo lado da porta, Aden continua de pé, de olhos fechados, com a cabeça voltada para a mesa onde o coração e a mão dele estão sentados juntos.\n\nA pasta de couro está sobre a mesa, entre as canecas. Lá fora, um guarda da cidade passa chamando a hora da noite.\n\n1. Contar o que as lavadeiras diziam no poço sobre a nuvem.\n2. Abrir a pasta e conferir as contas dos Quincy com os três.\n3. Perguntar a Frida se quer acompanhar os Quincy em algum serviço.\n4. Pedir jantar e comer com os três.\n5. Recolher-se ao dormitório para estar de pé ao amanhecer.\n6. Outra ação (descreva)\n\n---\n\n🌍 *Fora de cena (Dante não sabe):* no Candeeiro, Mira procura trabalho.\n🔮 Oráculo (provável, 70%): há esta noite no Candeeiro um mercador que precise de escolta saindo de Ars? → d100 = 54 → **SIM**.\n🎲 Persuasão de Mira (CAR 12, +1) contra CD 9 (passiva comum) → [2]+1 = 3 → **FALHA**. O mercador de sal prefere um trio de escoltas com placa de grupo. Mira decide procurar no quadro da guilda pela manhã.",
+  "revision_after": 145,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1228,
+    "label": "K450 Primavera 16, 20:28"
+  },
+  "assigned": {
+    "events": [
+      "E000282",
+      "E000283",
+      "E000284"
+    ],
+    "knowledge": [
+      "K1044",
+      "K1045",
+      "K1046",
+      "K1047",
+      "K1048",
+      "K1049",
+      "K1050",
+      "K1051",
+      "K1052",
+      "K1053"
+    ],
+    "facts": [
+      "F0051"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T02:46:30+00:00",
+  "seal": "f04a0494949897d339f9649dc8f733a346aafbe54120b312ddc0d59d9f1eaf37"
+}

@@ -1,0 +1,161 @@
+{
+  "turn": "T000145",
+  "session": "S0003",
+  "base_revision": 142,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1160
+  },
+  "player_input": "Opção 5: Sentar na beira da cama e perguntar há quanto tempo ela se esconde em Ars. — Sentar na beira da cama e perguntar há quanto tempo ela se esconde em Ars; dizer que ela parece quem já viveu muito mais do que a idade aparenta.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante senta na beira da cama, pergunta a Talia há quanto tempo ela se esconde em Ars e diz que ela parece ter vivido muito mais do que a idade aparenta."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Responde a verdade sobre os doze anos em Ars e as cidades de antes, porque a pergunta dele, sozinhos, soa a quem já sabe; diante da frase sobre a idade, fica imóvel, leva a mão ao diadema e pergunta se ele sabe, desde a porta.",
+      "uses_knowledge": [
+        "K1007"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "keeps": "Vive escondida há mais de cem anos: não diz a palavra, mas não mente para quem a leu sem esforço e disse que ela não precisa temê-lo.",
+      "checked": true,
+      "agent_state": {
+        "mood": "exposta, entre o medo antigo e o alívio",
+        "intentions": [
+          "Saber se Dante sabe o que ela é",
+          "Saber o que Dante Silbern é"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Talia está em Ars há doze anos, desde que Celine abriu o Lírio; antes cantou em outras cidades e saía antes que notassem que ela não envelhece.",
+        "about": [
+          "npc_talia_lirio"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_talia_lirio"
+      }
+    },
+    {
+      "holder": "npc_talia_lirio",
+      "item": {
+        "belief": "Dante Silbern percebeu que ela viveu muito mais do que aparenta; ela suspeita que ele sabe o que ela é desde que entrou no salão.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Talia está em Ars há doze anos, desde que Celine abriu o Lírio de Prata; antes cantou em outras cidades, mudando a cada vinte anos ou menos, antes que notassem que ela não envelhece.",
+      "about": [
+        "npc_talia_lirio"
+      ],
+      "tags": [
+        "superd",
+        "lirio_prata"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante senta na beira da cama e pergunta há quanto tempo ela se esconde em Ars. Talia responde: doze anos, desde que Celine abriu a casa; antes, outras cidades, saindo antes que notassem que não envelhece. Quando ele diz que ela parece ter vivido muito mais do que aparenta, ela fica imóvel e pergunta se ele sabe, desde a porta.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_quarto_lirio_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "situation": "Começo da noite do dia 16, quarto de seda do Lírio. Hora paga de Dante com Talia. Dante sentado na beira da cama. Talia contou: doze anos em Ars, desde que Celine abriu a casa; antes outras cidades, saindo antes que notassem que não envelhece. Ouviu que parece ter vivido mais do que aparenta, ficou imóvel e perguntou se ele sabe, desde a porta. Ainda de diadema.",
+    "last_image": "Talia de pé diante da cama, com a mão no diadema, esperando a resposta."
+  },
+  "menu": {
+    "options": [
+      "Dizer que sim: viu a raiz verde e a joia desde a porta, e o segredo dela fica com ele.",
+      "Responder com outra pergunta: \"E se eu soubesse, você fugiria de Ars também?\"",
+      "Estender a mão para ela e dizer que aqui ela pode tirar o diadema.",
+      "Dizer que ele também vive escondido, e que reconhece quem vive assim.",
+      "Deixar o assunto e puxá-la para sentar ao lado dele."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Quarto de seda do Lírio de Prata · 🕰️ Dia 16 da primavera de K450, anoitecer · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\nDante se senta na beira da cama. O colchão cede devagar sob o peso dele, e o linho fino estala de leve. Ele apoia os antebraços nos joelhos e olha para ela do outro lado do tapete.\n\n— Há quanto tempo você se esconde em Ars?\n\nTalia não se mexe. Atrás dela, uma brasa estala no braseiro, e uma faísca sobe pela fumaça do sândalo e se apaga antes da treliça.\n\nEla podia rir. Ele vê que ela pensa nisso: o canto da boca começa a subir e para no meio. Ela podia perguntar *esconder do quê, senhor?* com a voz do estrado. Mas está sozinha num quarto fechado com o homem que a leu na mesa sem esforço, e a pergunta dele não é a de quem tateia.\n\n— Doze anos — diz, por fim. — Desde que a Celine abriu a casa. Ela tinha vinte e cinco anos e uma ideia, e eu precisava de uma porta que não fizesse perguntas. — Passa a mão pela seda carmesim do quadril, alisando um vinco que não existe. — Antes de Ars, outras cidades. Fico enquanto ninguém repara. Quando a vizinha da frente começa a ter cabelo branco e eu não, vou embora. Vinte anos, às vezes menos.\n\nEla tenta um sorriso.\n\n— É bom para quem canta. Cada cidade acha que a voz é nova.\n\n— Você parece quem já viveu muito mais do que a idade aparenta — diz Dante.\n\nO sorriso morre no meio.\n\nTalia fica imóvel como ficou no estrado quando ele entrou, só que agora não há verso para retomar. O corpete para de subir e descer; ela segura o fôlego. A mão sobe sozinha, como na mesa, e encontra o diadema de prata. Os dedos se fecham sobre o metal em volta da pedra vermelha, não para tirar, mas para segurar.\n\nO quarto fica tão quieto que se ouve, lá embaixo, através do assoalho, a corda do alaúde e o riso de Irma, abafado.\n\nQuando ela fala, a voz é quase nada.\n\n— O senhor sabe. — Não é bem uma pergunta. Os olhos dourados estão fixos nele, muito abertos. — Não sabe? Desde a porta.\n\nEla não recua um passo. Também não chega mais perto. Fica de pé no tapete, descalça, com o fogo às costas e a mão fechada no diadema, esperando o que ele vai dizer.\n\n1. Dizer que sim: viu a raiz verde e a joia desde a porta, e o segredo dela fica com ele.\n2. Responder com outra pergunta: \"E se eu soubesse, você fugiria de Ars também?\"\n3. Estender a mão para ela e dizer que aqui ela pode tirar o diadema.\n4. Dizer que ele também vive escondido, e que reconhece quem vive assim.\n5. Deixar o assunto e puxá-la para sentar ao lado dele.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…»; fato F0038 «… ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM…»; fato F0039 «…Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serv…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 143,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1168,
+    "label": "K450 Primavera 16, 19:28"
+  },
+  "assigned": {
+    "events": [
+      "E000277"
+    ],
+    "knowledge": [
+      "K1024",
+      "K1025",
+      "K1026",
+      "K1027"
+    ],
+    "facts": [
+      "F0050"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T00:45:45+00:00",
+  "seal": "acef1a99e5a26777b3d1bcd1efb8d61fe5cb443a17973374c2bc48b337b3d847"
+}

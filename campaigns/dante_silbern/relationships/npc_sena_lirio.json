@@ -6,6 +6,23 @@
       "bond": 1,
       "attitude": "neutral",
       "wants": "cumprir o contrato e juntar dinheiro"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": "T000146",
+      "history": [
+        {
+          "session": "S0003",
+          "turn": "T000151",
+          "change": 0,
+          "reason": "Duas cenas de serviço de chá no salão; sem laço"
+        }
+      ]
     }
   ]
 }

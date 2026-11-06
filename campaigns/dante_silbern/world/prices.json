@@ -52,6 +52,13 @@
       "price_copper": 40,
       "turn": "T000141",
       "basis": "garrafa do melhor vinho do salão do Lírio de Prata; ancorada pela régua (alguns dias de diária simples, preço de casa de luxo)"
+    },
+    {
+      "item": "noite_casa_de_prazer_luxo",
+      "region": "loc_ars",
+      "price_copper": 1600,
+      "turn": "T000144",
+      "basis": "Lírio de Prata: a noite inteira, até o amanhecer, vale quatro horas da casa (4 × 400); ancorada pela régua (SM §24)"
     }
   ]
 }

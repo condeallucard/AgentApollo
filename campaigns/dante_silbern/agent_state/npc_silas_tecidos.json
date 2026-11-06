@@ -12,18 +12,18 @@
     "Obter da guilda alternativas de escolta confiável sem fechar contrato antes de comparar condições"
   ],
   "mood": "prático, ampliando a busca",
-  "wants_checked": 162013,
+  "wants_checked": 162016,
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000094",
-    "decision": "Sem resposta dos Quincy até agora, decide ampliar a busca: deixa na filial uma solicitação escrita de nomes de outros aventureiros confiáveis disponíveis para escolta. Continua disposto a ouvir os Quincy, mas não deixa a remessa depender exclusivamente deles. Não contrata ninguém ainda.",
+    "turn": "T000149",
+    "decision": "Sem resposta dos Quincy e sem contrato fechado, passa a solicitação escrita a cartão aberto no quadro, para comparar quem aparecer.",
     "uses_knowledge": [
       "K0380"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "reflections": [
     {
       "session": "S0001",

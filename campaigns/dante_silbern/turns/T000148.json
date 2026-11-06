@@ -1,0 +1,257 @@
+{
+  "turn": "T000148",
+  "session": "S0003",
+  "base_revision": 145,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1228
+  },
+  "player_input": "Contar o que as lavadeiras diziam no poço sobre a nuvem. E abrir a pasta e conferir as contas dos Quincy com os três. Pode fazer turno composto até algo me parar. Se tiver como Dante faz missões para juntar dinheiro, ele tá mais pobre que os súditos.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante conta aos três o que as lavadeiras diziam no poço sobre a nuvem, abre a pasta e confere com eles as contas dos Quincy; diz que amanhã, depois do Rolf, pega serviço no quadro; dorme no dormitório."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa sem teste. Contas pela pasta e pelo estado: Gerard e Pernida 13633 cada (só ganhos do grupo, sem gasto), Dante 12488 (ganhos do grupo 13633 + oito cartões C solo 3104, menos roupas dos três 2400, presente à casa dos pais 300, Lírio de Prata 840 e despesas comuns). Dormitório 3 cobres (economy.items.dormitorio_guilda_noite). Sono pleno até o amanhecer do dia 17.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Ri alto e se ofende pela Escola ao mesmo tempo: que a Escola de Água tente fazer chover de novo amanhã, diante do muro; a cidade que fique com a dúvida, o milagre foi do rei.",
+      "uses_knowledge": [
+        "K0931",
+        "K0938"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta a Gerard se a Escola de Água vai querer saber como se faz; depois olha para o dedo de Dante, curioso.",
+      "uses_knowledge": [
+        "K0932",
+        "K0939"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Ergue as orelhas, olha para a mão de Dante e não diz nada por um instante; depois diz, baixo, que pensou que a chuva fosse conversa de mesa.",
+      "uses_knowledge": [
+        "K1051"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Faz a soma em voz alta, devagar, com o dedo de luva nas linhas, e pergunta se o rei tem menos que a mão dele.",
+      "uses_knowledge": [
+        "K0340"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Bate o punho na mesa: a bolsa magra do rei é a prova da mão aberta dele, vestiu os três com a própria bolsa; e se o rei vai ao quadro, o quadro que trema, ele quer ir junto.",
+      "uses_knowledge": [
+        "K0339"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Ouve a palavra serviço e as orelhas se erguem; guarda para o amanhecer, depois da base, o pedido de ir junto.",
+      "uses_knowledge": [
+        "K1051"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda por uma noite, economy.items.dormitorio_guilda_noite.base"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante conta a Gerard, Pernida e Frida o que três lavadeiras diziam no poço ao anoitecer: uma nuvem só sobre o campo do norte, chuva só ali e arco-íris por cima do muro; uma achou que era a Escola de Água treinando, outra disse que a Escola nunca fez isso. Ninguém na rua o reconheceu. Frida fica sabendo assim que a chuva foi do rei.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante abre a pasta de comprovantes na mesa e confere com os três: contrato e recompensa da aranha (3333 a cada um), venda do lote por 18500 (6166 a cada um), os três pedidos B (3000 a cada um), as escoltas e cargas do começo, a partilha da bolsa coletiva; e, à parte, os oito cartões C solo de Dante (3104). Pernida soma em voz alta: Gerard 13633, Pernida 13633, o rei 12488, porque o rei pagou as roupas dos três (2400), o presente à casa dos pais (300) e a noite na cidade. Gerard proclama que a bolsa magra do rei é prova da mão aberta dele; Dante diz que amanhã, depois do Rolf, pega serviço no quadro.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "rest",
+      "summary": "Dante paga o dormitório da guilda (3 cobres) e dorme a noite inteira; Gerard, Pernida e Frida também se recolhem.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "Noite do dia 16 na guilda: Dante conta das lavadeiras (a cidade acha que pode ter sido a Escola de Água), confere a pasta: Gerard e Pernida 13633 cada, Dante 12488; diz que pega serviço no quadro amanhã. Dorme.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 512,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "time_label": "amanhecer,dia17",
+    "situation": "Amanhecer do dia 17 na guilda de Ars. Dante acordou no dormitório; Gerard e Frida descem ao pátio para a base dela, Pernida acorda. Ontem à noite Dante conferiu a pasta (Gerard e Pernida 13633, Dante 12488) e disse que pega serviço no quadro depois do Rolf. Rolf vem ao amanhecer."
+  },
+  "menu": {
+    "options": [
+      "Descer ao pátio para ver a base de Frida com Gerard.",
+      "Ir ao quadro de pedidos ver os cartões do dia.",
+      "Esperar Rolf na porta da guilda.",
+      "Tomar o desjejum no salão com os três.",
+      "Falar com Aden antes de todos acordarem."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Guilda de Aventureiros de Ars · 🕰️ Dia 17 da primavera de K450, alvorada · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (hoje, amanhecer)\n\n— Fala — diz Dante a Pernida. — No poço, três lavadeiras com os cestos. Uma nuvem só, em cima do campo do norte. Choveu ali e em mais lugar nenhum, e depois o arco-íris por cima do muro. — Uma pausa curta. — Uma achou que era a Escola de Água treinando. A outra disse que a Escola nunca fez isso.\n\nGerard joga a cabeça para trás e ri, tão alto que o homem da mesa ao lado derrama a cerveja.\n\n— A Escola de Água! — Bate na mesa com a palma aberta. — Que a Escola tente amanhã, então! Diante do muro, com a cidade inteira olhando! Uma nuvem! — Abre os braços. — Que a cidade fique com a dúvida, meu rei. O milagre sabe de quem é.\n\n— A Escola vai querer saber como se faz? — pergunta Pernida a Gerard. Depois baixa os olhos para a mão de Dante pousada na mesa, para o indicador, e fica olhando como quem procura a nuvem nele.\n\nFrida ergue as orelhas caídas. Fica um instante calada, com os olhos na mesma mão.\n\n— Pensei que a chuva fosse conversa de mesa — diz, baixo. — Desde a tarde, três mesas contaram três chuvas diferentes.\n\nDante desamarra o cordão encerado e abre a pasta entre as canecas.\n\nO papel de Helga é limpo e em ordem: cada folha tem data, selo e assinatura. Pernida puxa a lamparina para perto, e os quatro se inclinam sobre a mesa. O contrato da aranha, com o selo de Albrecht: três mil, trezentos e trinta e três cobres para cada um. A venda do lote: dezoito mil e quinhentos, seis mil, cento e sessenta e seis para cada um. Os três pedidos B, três mil para cada. As escoltas de mantimentos e as cargas do começo, que já parecem de outro ano, com os nove pagamentos de trinta e os nove de trezentos. A partilha da bolsa coletiva, trinta e sete por cabeça e um cobre que sobrou. E, numa folha à parte, presa com alfinete, os oito cartões C que Dante fez sozinho em dois dias: três mil, cento e quatro cobres.\n\nPernida corre o dedo de luva pelas linhas, devagar, mexendo os lábios.\n\n— Gerard, treze mil, seiscentos e trinta e três. — O dedo desce. — Pernida, treze mil, seiscentos e trinta e três. — O dedo para. — O rei, doze mil, quatrocentos e oitenta e oito. — Ergue o rosto. — O rei tem menos que a mão?\n\nEle mesmo responde, apontando três linhas que não estão na pasta, mas que estão na memória:\n\n— As roupas dos três. Dois mil e quatrocentos. O presente na casa dos pais, trezentos. — Inclina a cabeça. — E a noite na cidade.\n\nGerard bate o punho na mesa, e a pasta pula.\n\n— É a prova! — A voz atravessa o salão. — Frida, olha isso! O rei vestiu o coração e a mão com a própria bolsa e ficou com a bolsa magra! — Põe a mão no peito da armadura. — Isto, Frida, é a mão aberta de um rei!\n\n— Amanhã, depois do Rolf — diz Dante, e fecha a pasta —, eu pego serviço no quadro.\n\nGerard fica de pé de uma vez.\n\n— Então o quadro que trema! Eu vou junto, meu rei.\n\nFrida ouve a palavra *serviço*, e as orelhas se erguem de novo. Abre a boca, olha para Gerard, para a base que ainda tem de mostrar ao amanhecer, e fecha a boca. Guarda o pedido para depois.\n\n⚙️ Dormitório da guilda, uma noite: 3 cobres (economy.items.dormitorio_guilda_noite) · 💰 **12488 → 12485 cobres**.\n\nO dormitório cheira a lã velha e a sabão de cinza. Gerard ronca duas camas adiante, alto como fala. Pernida dorme de costas, imóvel, com as mãos de luva cruzadas sobre o peito. Frida desce para os leitos do fundo, com as facas debaixo do travesseiro.\n\nJunto da janela estreita, Aden fica de pé a noite inteira, de olhos fechados, com a mão direita no parapeito, voltado para a cidade que dorme.\n\nA noite passa inteira. Quando a primeira luz cinzenta entra pela janela, o pátio lá embaixo já tem um barulho: o raspar de botas na terra batida e um pé que se firma antes do outro.\n\n1. Descer ao pátio para ver a base de Frida com Gerard.\n2. Ir ao quadro de pedidos ver os cartões do dia.\n3. Esperar Rolf na porta da guilda.\n4. Tomar o desjejum no salão com os três.\n5. Falar com Aden antes de todos acordarem.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162016,
+    "report": [
+      "📅 venceu, com o PC no lugar: Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0008 (fica no recap até lá; o dia virando, acontece sem o PC)",
+      "📅 agendado: Mara passa a Vera, quando ela descer de manhã, o olá que Dante deixou para ela e Elsa na noite do dia 16.",
+      "🗣️ rumor R0003 chegou a loc_ars",
+      "🗣️ rumor R0004 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Aguardar resposta ao pedido de cotação dos mantimentos prioritários (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_helga_guilda age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lina_candeeiro age fora de cena — lance: avança o próprio plano: Servir fregueses tardios e fechar as contas da noite (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mara_casa age fora de cena — lance: avança o próprio plano: Administrar o salão e os horários da noite (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Vera (npc_vera_casa), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_vera_casa) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira_candeeiro age fora de cena — lance: avança o próprio plano: Procurar próximo trabalho de acompanhamento de carga após a entrega concluída em Ars (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rolf age fora de cena — lance: mexe com Gerard (npc_gerard), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gerard) — se contraria o que ele quer, o próximo: descobre o que não viu: E000080 «Na entrada da guilda diante de dezenas, os Quincy apresentam cabeça e carcaça da aranha A e relatam …» (motivo: E000080); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_silas_tecidos age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Encontrar escolta confiável para uma remessa de tecidos (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_vera_casa age fora de cena — lance: descobre o que não viu: E000127 «Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; rela…» (motivo: E000127); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 11",
+      "Recuperação em 8h de descanso: pc_dante mana 3860/4000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)"
+    ],
+    "events": [
+      "E000288"
+    ]
+  },
+  "revision_after": 146,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 300,
+    "label": "K450 Primavera 17, 05:00"
+  },
+  "assigned": {
+    "events": [
+      "E000285",
+      "E000286",
+      "E000287",
+      "E000288"
+    ],
+    "knowledge": [
+      "K1054",
+      "K1055",
+      "K1056",
+      "K1057",
+      "K1058",
+      "K1059",
+      "K1060",
+      "K1061",
+      "K1062",
+      "K1063",
+      "K1064",
+      "K1065",
+      "K1066",
+      "K1067"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T04:12:20+00:00",
+  "seal": "52beeeb74c75487615f73d5216c837502e96569636b662e0a8822bbfd9c8375e"
+}

@@ -12,19 +12,16 @@
     "Retomar o atendimento e mostrar recados de trabalho a viajantes interessados"
   ],
   "mood": "ocupada com a casa pronta para novo atendimento",
-  "wants_checked": 162013,
+  "wants_checked": 162016,
   "last_decision": {
-    "turn": "T000094",
-    "decision": "Fecha as contas da última noite de atendimento e prende o recado de disponibilidade de Mira junto aos recados de trabalho da casa para que viajantes interessados o vejam. Não firma contrato por Mira nem envia convite a Dante.",
-    "uses_knowledge": [
-      "K0452",
-      "K0564"
-    ]
+    "turn": "T000149",
+    "decision": "Fecha as contas da noite no Candeeiro e serve o último freguês.",
+    "uses_knowledge": []
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000059",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "trajectory": "Além das contas da noite, mantém o recado de Mira visível no Candeeiro, formando um caminho para o próximo trabalho dela",
   "reflections": [

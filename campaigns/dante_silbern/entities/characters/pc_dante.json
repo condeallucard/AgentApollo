@@ -54,7 +54,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 3860,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -221,12 +221,23 @@
         "id": "distribuicao_da_alma",
         "kind": "supreme",
         "name": "Distribuição da Alma (Schrift e Auswählen)",
-        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4",
+        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4. Estágio 2, Elo do Sangue: Dante sente a qualquer distância onde está e como está (vivo, ferido, em perigo, inconsciente) cada portador do sangue dele e o coração e a mão do Aden (Gerard e Pernida), e troca com eles palavras em pensamento, nos dois sentidos, sem mana. Cada um pode calar o próprio lado quando quiser; o elo não lê pensamento nem comanda.",
         "mechanics": {
           "CAR": 4,
-          "lend_free": true
+          "lend_free": true,
+          "blood_link": {
+            "members": "portadores de Fragmento ou Letra de Dante; Gerard e Pernida, por graça do Aden",
+            "senses": "onde está e como está: vivo, ferido, em perigo, inconsciente",
+            "speech": "palavras em pensamento nos dois sentidos",
+            "range": "qualquer distância",
+            "mana_cost": 0,
+            "member_can_mute": true,
+            "reads_thoughts": false,
+            "commands": false
+          }
         },
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000149",
+        "stage": 2
       },
       {
         "id": "mestre_de_todas_as_artes",
@@ -615,6 +626,27 @@
         "weight_kg": 0,
         "value_copper": 0,
         "text": "Aos Quincy, por intermédio da Guilda de Aventureiros de Ars. Desejo tratar de proteção e reconhecimento nas estradas de minhas terras. Qualquer serviço será acertado separadamente, com escopo e pagamento registrados pela guilda; esta conversa não exige juramento nem vínculo com minha casa. Proponho recebê-los em minha residência na baronia no dia16 da primavera, após o meio-dia. Se a ocasião não servir, indiquem outra por esta filial. Não há compromisso até que respondam. Barão Walter."
+      },
+      {
+        "id": "pasta_comprovantes_quincy",
+        "name": "Pasta de couro com os comprovantes dos Quincy na guilda de Ars (contratos, pagamentos, venda da aranha)",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 0,
+        "source": "T000147"
+      },
+      {
+        "id": "carcaca_manticora_andar2",
+        "name": "Carcaça inteira da mantícora guardiã do segundo andar, no Bolso do Viajante",
+        "value_copper": null,
+        "appraisal_pending": true,
+        "source": "T000150"
+      },
+      {
+        "id": "placas_grupo_morto_andar2",
+        "name": "Três placas de aventureiro achadas com os ossos de um grupo na câmara da descida",
+        "value_copper": 0,
+        "source": "T000150"
       }
     ],
     "equipped": {
@@ -622,9 +654,9 @@
     }
   },
   "money": {
-    "copper": 12888
+    "copper": 62045
   },
-  "location": "loc_lirio_prata_ars",
+  "location": "loc_guilda_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],
@@ -636,9 +668,9 @@
       "C": 12,
       "D": 3,
       "B": 1,
-      "A": 1
+      "A": 2
     },
-    "consecutive": 19,
+    "consecutive": 20,
     "alias": "Quincy",
     "party_name": "Quincy"
   },

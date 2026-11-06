@@ -29,15 +29,12 @@
   ],
   "mood": "contente com a visita e esperançoso pelo propósito do filho",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000103",
-    "decision": "Acolhe a próxima visita com os companheiros, relaciona o propósito de proteção à segurança da estrada que sustenta sua casa e aproveita a companhia do filho sem pedir recursos ou impor plano. Retoma brevemente o atendimento entre as falas e se despede com afeto.",
-    "uses_knowledge": [
-      "K0620",
-      "K0632"
-    ]
+    "turn": "T000149",
+    "decision": "Segue esperando a resposta ao pedido de cotação dos mantimentos; nada chega à guilda.",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -49,8 +46,8 @@
     }
   ],
   "trajectory": "Conhece o compromisso declarado do filho com um futuro povo e o associa à segurança cotidiana que deseja para sua própria casa",
-  "wants_checked": 162013,
-  "static_decisions": 0,
+  "wants_checked": 162016,
+  "static_decisions": 1,
   "last_appearance_turn": "T000103",
   "quotation_request": "Pedido de cotação enviado; cópia junto da lista de inverno. Sem compra nem preços recebidos."
 }

@@ -28,19 +28,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Acompanhar próxima decisão deDante",
-    "Retomar formação e ouvirFrida ao voltar àguilda"
+    "Achar em Ars uma casa para alugar, com pátio de treino e quartos para o grupo",
+    "Voltar à guilda à noite e contar ao rei o que achou",
+    "Repetir amanhã a pressão em Frida com o dobro de força"
   ],
-  "mood": "orgulhoso,satisfeito com elogio do rei",
+  "mood": "orgulhoso da missão",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Aceita deixar o rei andar só e vai à guilda ouvir Frida, com Hoffnung lascada ao ombro.",
-    "uses_knowledge": [
-      "K0924"
-    ]
+    "turn": "T000150",
+    "decision": "Aceita a missão da casa com o peito estufado: diz que vai achar uma casa digna do Lichtreich, com pátio para treinar e mesa para todos; parte para a cidade com Pernida.",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -58,8 +57,8 @@
       ]
     }
   ],
-  "trajectory": "Vitória elogiada;assiste àcura.Hoffnungpermanece funcional e lascada.",
-  "wants_checked": 162015,
+  "trajectory": "O rei confiou ao coração a casa dos Quincy.",
+  "wants_checked": 162016,
   "static_decisions": 0,
-  "last_appearance_turn": "T000138"
+  "last_appearance_turn": "T000150"
 }

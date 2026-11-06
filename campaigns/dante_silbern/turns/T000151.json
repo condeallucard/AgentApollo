@@ -1,0 +1,194 @@
+{
+  "turn": "T000151",
+  "session": "S0003",
+  "base_revision": 148,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 900
+  },
+  "player_input": "Revisão de vínculo da S0003 (fechamento), lado dos NPCs",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Revisão de vínculo do fechamento da S0003, lado dos NPCs: arestas novas das moças do Lírio de Prata, Nina e Ilse ficam; gancho do Wandenreich atualizado"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_talia_lirio",
+      "op": "append",
+      "file": "relationships/npc_talia_lirio.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Saber se a saída que o Quincy ofereceu é de verdade, caso Ars dê errado",
+        "wound": "",
+        "last_scene": "T000146",
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000151",
+            "change": 1,
+            "reason": "Sete cenas na S0003; Dante pagou uma hora só para lhe oferecer refúgio no Lichtreich, sem tocar nela (T000146): ninguém nunca lhe deu uma saída"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; refúgio oferecido no T000146"
+    },
+    {
+      "by": "npc:npc_irma_lirio",
+      "op": "append",
+      "file": "relationships/npc_irma_lirio.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Outra partida com o homem de branco que perde bem",
+        "wound": "",
+        "last_scene": "T000145",
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000151",
+            "change": 1,
+            "reason": "Cinco cenas na S0003; ganhou dele nos dados, 11 contra 6, e ele disse que o dinheiro era dela, sem exigir a subida (T000143–T000145)"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; dados e aposta honrada"
+    },
+    {
+      "by": "npc:npc_celine_lirio",
+      "op": "create",
+      "file": "relationships/npc_celine_lirio.json",
+      "value": {
+        "from": "npc_celine_lirio",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Cliente que paga e não dá problema na casa",
+            "wound": "",
+            "last_scene": "T000146",
+            "history": [
+              {
+                "session": "S0003",
+                "turn": "T000151",
+                "change": 0,
+                "reason": "Quatro cenas na S0003, de negócio: vendeu a hora de Talia; serviço não sobe vínculo"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; negócio não sobe vínculo"
+    },
+    {
+      "by": "npc:npc_sena_lirio",
+      "op": "append",
+      "file": "relationships/npc_sena_lirio.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 0,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "",
+        "wound": "",
+        "last_scene": "T000146",
+        "history": [
+          {
+            "session": "S0003",
+            "turn": "T000151",
+            "change": 0,
+            "reason": "Duas cenas de serviço de chá no salão; sem laço"
+          }
+        ]
+      },
+      "reason": "revisão da S0003: aresta nova; sem laço"
+    },
+    {
+      "by": "npc:npc_nina_casa",
+      "op": "append",
+      "file": "relationships/npc_nina_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000151",
+        "change": 0,
+        "reason": "Uma cena na casa na S0003; cliente educado, sem laço novo"
+      },
+      "reason": "revisão da S0003: fica"
+    },
+    {
+      "by": "npc:npc_ilse_casa",
+      "op": "append",
+      "file": "relationships/npc_ilse_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0003",
+        "turn": "T000151",
+        "change": 0,
+        "reason": "Uma cena na casa na S0003; sem laço novo"
+      },
+      "reason": "revisão da S0003: fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_wandenreich].hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. Hilda pediu a Konrad uma audiência sobre a cessão soberana do Vale do Freixo, com o relato de testemunha do duelo (Gerard venceu Rolf; Dante curou o vencido e fez chover); a resposta da Coroa chega no dia 20 (SCH0012). Rolf anda com os Quincy até o fim da primavera antes de jurar; Frida trabalha pelo Lichtreich; Gerard e Pernida procuram casa para alugar em Ars. Nenhum tratado, terra ou novo portador concedido.",
+      "reason": "revisão da S0003: o gancho velho falava do duelo como futuro"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 149,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 900,
+    "label": "K450 Primavera 17, 15:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T05:36:34+00:00",
+  "seal": "7cdc0424c07fb3f3e656501b98492f6a31112f65d38b59eed4a75cddf60d2592"
+}

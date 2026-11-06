@@ -126,6 +126,66 @@
         "day": 162015,
         "turn": "T000143"
       }
+    },
+    {
+      "belief": "Dante diz a Irma que não precisa subir: os 400 são dela, ele perdeu. Irma estranha, ri, guarda o dinheiro e diz que então a decisão fica para outra noite.",
+      "about": [
+        "pc_dante",
+        "npc_irma_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1018",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Dante pede a Celine a noite com Talia. Celine diz que a noite vale 1600 e, por ser a primeira vez dele na casa, faz por 1200; Talia aceita subir com ele. Como passa de 600, Dante fica com a hora: paga 400. Talia sobe com ele ao quarto de seda.",
+      "about": [
+        "pc_dante",
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1019",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000144"
+      }
+    },
+    {
+      "belief": "Dante desce ao salão, despede-se de Celine com um aceno e sai do Lírio pela rua alta.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1031",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000146"
+      }
     }
   ]
 }

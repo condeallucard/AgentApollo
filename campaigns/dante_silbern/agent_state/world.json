@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162015,
-    "minute": 1060
+    "day": 162016,
+    "minute": 300
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -92,7 +92,7 @@
       "id": "SCH0006",
       "day": 162016,
       "description": "Rolf deixa Ars na própria viagem rumo ao Porto Leste; partida,sem presumir chegada ou contrato fechado.",
-      "status": "pending",
+      "status": "cancelled",
       "event": {
         "type": "travel",
         "location": "loc_ars",
@@ -123,7 +123,7 @@
       "id": "SCH0008",
       "day": 162016,
       "description": "Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade).",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_guilda_ars",
@@ -134,13 +134,15 @@
         "importance": 6
       },
       "at": "amanhecer",
-      "agenda": true
+      "agenda": true,
+      "reminder": true,
+      "fulfilled_by": "E000293"
     },
     {
       "id": "SCH0009",
       "day": 162016,
       "description": "Mara passa a Vera, quando ela descer de manhã, o olá que Dante deixou para ela e Elsa na noite do dia 16.",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_casa_prazer_ars",
@@ -151,13 +153,61 @@
         "importance": 2
       },
       "at": "amanhecer"
+    },
+    {
+      "id": "SCH0010",
+      "day": 162016,
+      "description": "Mira procura trabalho de escolta no quadro da guilda de Ars pela manhã, depois de perder o mercador de sal no Candeeiro",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_mira_candeeiro"
+        ],
+        "importance": 2
+      },
+      "at": "manhã",
+      "fulfilled_by": "E000302"
+    },
+    {
+      "id": "SCH0011",
+      "day": 162016,
+      "description": "Gerard e Pernida voltam à guilda de Ars com as casas para alugar que acharem na cidade, preço e condições, para contar a Dante; nada assinado sem o que eles decidirem",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_gerard",
+          "npc_pernida"
+        ],
+        "importance": 4
+      },
+      "at": "noite",
+      "agenda": true
+    },
+    {
+      "id": "SCH0012",
+      "day": 162019,
+      "description": "Chega a Hilda a resposta da Coroa ao pedido de audiência com Konrad (o relato de testemunha anexo); o teor se decide no dia, pelo que a corte quer",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_sala_hilda",
+        "actors": [
+          "npc_hilda"
+        ],
+        "importance": 5
+      },
+      "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 5,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 18,
-    "violence": 7,
-    "tragedy": 7
+    "slavery": 25,
+    "violence": 0,
+    "tragedy": 14
   },
   "theme_skips": {
     "violence": 0,

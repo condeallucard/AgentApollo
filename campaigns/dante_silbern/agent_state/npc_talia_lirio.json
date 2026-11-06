@@ -3,21 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Saber o que Dante Silbern é",
-    "Ser a escolhida dele antes da raposa"
+    "Guardar os nomes Quincy e Lichtreich",
+    "Saber mais do que Dante Silbern é, se ele voltar"
   ],
-  "mood": "aliviada pela metade, mais atraída que antes",
+  "mood": "aliviada como não se sentia há décadas",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000143",
-    "decision": "Ouve a resposta, diz que não foi o que perguntou, mas tira a mão do diadema e fica; ri quando ele tira seis nos dados.",
+    "turn": "T000146",
+    "decision": "Solta o fôlego guardado, ri e chora ao mesmo tempo, repete Quincy e Lichtreich em voz baixa para guardar, e o leva até a porta; diz que nunca um homem pagou uma hora para lhe dar uma saída.",
     "uses_knowledge": [
-      "K1013"
+      "K1042"
     ]
   },
   "reflections": [],
   "wants_checked": 162015,
   "trajectory": "não definida",
   "static_decisions": 0,
-  "last_appearance_turn": "T000143"
+  "last_appearance_turn": "T000146"
 }

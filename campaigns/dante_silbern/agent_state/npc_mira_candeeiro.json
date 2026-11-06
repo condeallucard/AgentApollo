@@ -18,18 +18,16 @@
     "Procurar quem precisa de acompanhamento de carga em Ars"
   ],
   "mood": "à procura do próximo trabalho",
-  "wants_checked": 162013,
+  "wants_checked": 162016,
   "next_initiative": {
-    "day": 162016
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000093",
-    "decision": "Reconhece que a conversa desejada terminou no encontro anterior e fecha esse objetivo. No dia13 prepara um recado de disponibilidade para novo acompanhamento de carga e o deixa no Candeeiro, sem obter contrato ainda. O recado pode chegar aos Quincy por Lina numa visita futura, sem chamá-los agora.",
-    "uses_knowledge": [
-      "K0376"
-    ]
+    "turn": "T000150",
+    "decision": "Pergunta no balcão pelo cartão de Silas e deixa o nome para a escolta.",
+    "uses_knowledge": []
   },
-  "static_decisions": 0,
+  "static_decisions": 2,
   "last_appearance_turn": "T000059",
   "reflections": [
     {

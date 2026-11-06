@@ -41,6 +41,43 @@
         "day": 162009,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "Ao entardecer do dia 16, uma flecha de água subiu do campo de treinos ao norte de Ars, fez nascer uma nuvem e choveu só sobre o capim, com arco-íris; dizem que foi o líder dos Quincy, com uma palavra.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0003",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1066",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "No campo ao norte de Ars, Gerard, dos Quincy, fez Rolf, o Rei do Norte, se render em duas trocas, sem corte mortal, diante da princesa Hilda e do barão Walter; depois o líder dos Quincy fechou com luz e canto as feridas do vencido",
+      "about": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "source": "rumor",
+      "via": "R0004",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1067",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000148"
+      }
     }
   ]
 }

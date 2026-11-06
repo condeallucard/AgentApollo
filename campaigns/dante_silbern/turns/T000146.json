@@ -1,0 +1,318 @@
+{
+  "turn": "T000146",
+  "session": "S0003",
+  "base_revision": 143,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 1168
+  },
+  "player_input": "Sei sim, mas pode ficar tranquila. Só paguei para te dizer que se quiser um dia refúgio, procure por Quincy, ou Lichtreich, se um dia isso daqui der errado. Tenho que ir, minha hora está acabando. Foi um prazer. Parar o turno já na guilda.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante confirma a Talia que sabe, diz que ela pode ficar tranquila, oferece refúgio entre os Quincy, o Lichtreich, se um dia der errado, e se despede; volta à guilda de Ars."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Solta o fôlego guardado, ri e chora ao mesmo tempo, repete Quincy e Lichtreich em voz baixa para guardar, e o leva até a porta; diz que nunca um homem pagou uma hora para lhe dar uma saída.",
+      "uses_knowledge": [
+        "K1042"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Vive escondida: o segredo, guardado por ele, vira dívida de gratidão, não exposição.",
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada como não se sentia há décadas",
+        "intentions": [
+          "Guardar os nomes Quincy e Lichtreich",
+          "Saber mais do que Dante Silbern é, se ele voltar"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Está contando a Frida, pela quarta vez, o golpe de ombro contra Rolf; ao ver o rei, levanta-se, bate o punho no peito e anuncia a entrada dele ao salão.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "keeps": "Orgulhoso e teatral: a vitória é do rei e ele a proclama.",
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, cheio da luta do dia",
+        "intentions": [
+          "Acompanhar a próxima decisão de Dante",
+          "Estar com o rei ao amanhecer, quando Rolf vier"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Vê o rei entrar antes de todos e pergunta, curta, se a cidade foi boa com ele.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Curiosa, pergunta em vez de afirmar.",
+      "checked": true,
+      "agent_state": {
+        "mood": "curiosa com a noite do rei",
+        "intentions": [
+          "Acompanhar Dante",
+          "Procurar adultos voluntários com potencial de ajudar e melhorar, incluindo outros ofícios"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Ouve o relato de Gerard com atenção de quem estuda o golpe; quando Dante entra, levanta-se e o cumprimenta com a cabeça, sem interromper Gerard.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "keeps": "Direta e cuidadosa com a própria formação: escuta para aprender.",
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta ao relato da luta",
+        "intentions": [
+          "Relatar trabalho e aprendizado a Gerard",
+          "Encontrar companhia e pedido compatível sem abandonar a formação"
+        ],
+        "trajectory": "não definida"
+      }
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Vê Dante, pega debaixo do balcão a pasta de comprovantes dos Quincy e o chama para entregá-la.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "keeps": "Cordial e em dia: entrega o arquivo ao primeiro Quincy que passar, e o rei é o melhor.",
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita: o rei passou pelo balcão",
+        "intentions": [
+          "Entregar a pasta de comprovantes dos Quincy a Dante"
+        ],
+        "trajectory": "não definida"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "Dante volta à guilda de Ars"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "location",
+      "value": "loc_lirio_prata_ars",
+      "reason": "Talia volta ao Lírio de Prata depois da hora"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_talia_lirio",
+      "item": {
+        "belief": "Dante Silbern sabe que ela é superd desde a porta e disse que ela pode ficar tranquila; ofereceu refúgio: se Ars der errado, procurar pelos Quincy, pelo Lichtreich.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Talia ficou à janela do quarto olhando Dante sair, leve de alívio; Aden deixou-o sentir isso no portão.",
+        "about": [
+          "npc_talia_lirio"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Talia que sabe, que ela pode ficar tranquila, e que pagou a hora só para dizer isto: se um dia quiser refúgio, se Ars der errado, procure pelos Quincy, pelo Lichtreich. Despede-se: foi um prazer. Talia, aliviada, repete as duas palavras para guardá-las e o acompanha até a porta do quarto.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_quarto_lirio_ars",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce ao salão, despede-se de Celine com um aceno e sai do Lírio pela rua alta.",
+      "witnesses": [
+        "npc_celine_lirio",
+        "npc_irma_lirio",
+        "npc_sena_lirio"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No portão de lírios, Aden pousa a mão direita no ombro de Dante, sem falar: por alguns instantes, Dante sente o fluxo da alma de Talia à janela do andar de cima, olhando-o ir, leve de alívio. A sensação some no fim da rua alta.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "Percepção passageira do fluxo da alma de Talia à janela, alívio sem medo; dura até o fim da rua alta, sem bônus nem efeito guardado."
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Dante chega à guilda de Ars à noite. Gerard conta a Frida, alto, a luta contra Rolf, numa mesa do salão; Pernida vê o rei entrar primeiro. Helga, no balcão, ergue a pasta de comprovantes dos Quincy e chama Dante para entregá-la.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 35
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_frida",
+      "npc_helga_guilda"
+    ],
+    "situation": "Noite do dia 16, salão da guilda de Ars. Dante voltou do Lírio de Prata. Gerard conta a Frida a luta contra Rolf; Pernida perguntou se a cidade foi boa com ele; Helga, no balcão, ergue a pasta de comprovantes dos Quincy e o chama. Aden junto de Dante. Rolf vem ao amanhecer.",
+    "last_image": "Helga com a pasta erguida no balcão; Gerard de pé na mesa, de punho no peito."
+  },
+  "menu": {
+    "options": [
+      "Ir ao balcão receber a pasta de Helga.",
+      "Sentar com Gerard, Frida e Pernida e ouvir o fim do relato.",
+      "Responder a Pernida como foi a noite na cidade.",
+      "Pedir jantar no salão e comer com os três.",
+      "Recolher-se ao dormitório para estar de pé ao amanhecer."
+    ],
+    "free": "Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🧭 📍 Guilda de Aventureiros de Ars · 🕰️ Dia 16 da primavera de K450, noite · 📅 Rolf passa pela guilda de Ars ao amanhecer, antes de partir ao Porto Leste, para dar a Dante a resposta ao convite Quincy (lealdade). (amanhã, amanhecer)\n\n— Sei, sim — diz Dante. — Mas pode ficar tranquila.\n\nTalia solta o ar. Sai de uma vez, como se tivesse sido guardado por muito mais tempo do que esta noite, e os ombros dela descem com ele.\n\n— Só paguei para te dizer uma coisa. — Dante se levanta da beira da cama. — Se um dia quiser refúgio, se um dia isto aqui der errado, procure pelos Quincy. Pelo Lichtreich.\n\n— Quincy — ela repete, baixo. — Lichtreich. — Diz as duas palavras de novo, devagar, como quem aprende o verso de uma canção que não pode esquecer. A mão larga o diadema. — Lichtreich.\n\n— Tenho que ir. A minha hora está acabando. — Ele para junto à porta. — Foi um prazer.\n\nEla ri. O riso sai molhado, e uma lágrima desce pela face pálida até o canto da boca larga. Talia não a enxuga.\n\n— Cento e tantos anos, Dante Silbern. Já me pagaram para cantar, para calar e para muita coisa. — Atravessa o tapete e abre a porta para ele. — Ninguém nunca pagou uma hora para me dar uma saída.\n\nEla o acompanha até o alto da escada e fica ali, descalça, com a mão no corrimão.\n\nNo salão, Irma ergue o copo de dados quando ele passa, e Sena ergue os olhos do bule. Celine inclina a cabeça na coluna, sem perguntar nada. Na primeira coluna, Aden desencosta da pedra e sai com ele.\n\nNo portão de lírios, sob as duas lanternas de vidro branco, Aden pousa a mão direita no ombro de Dante, sem falar. Por alguns instantes, Dante sente uma alma atrás dele, no andar de cima, à janela de treliça. É a de Talia, olhando-o ir, e não há medo nela. Há um alívio leve, quase tonto, como o de quem desce de um muro alto depois de muito tempo. A sensação acompanha Dante pela rua alta e some na última esquina, quando a pedra clara volta a ser pedra gasta.\n\n🌌 *Bênção pequena de Aden, sem pedido:* percepção passageira da alma de Talia à janela. Dura até o fim da rua alta, sem bônus nem efeito guardado.\n\nNa descida, diante de uma casa de pedra clara, uma carruagem para. Uma serviçal adulta de mãos rachadas segura a lanterna para a senhora descer e depois anda dois passos atrás dela até a porta, de cabeça baixa, como anda quem deve a uma casa uma dívida que não acaba.\n\nA guilda tem luz em todas as janelas. Lá dentro, o salão cheira a cerveja, sopa de cevada e couro molhado. Há meia dúzia de mesas ocupadas por aventureiros que voltam de serviço ou ainda nem saíram para o da noite.\n\nNuma delas, Gerard está de pé. A capa branca pende dos ombros e Hoffnung está encostada na cadeira, com a lasca no fio. Ele mostra a Frida, com o braço inteiro, um movimento de ombro.\n\n— …e aí, Frida, aí! O Rei da espada vem com tudo, e eu não recuo, entro no golpe! Ombro com ombro! O homem vai ao chão como uma torre que perde a base. Um milagre de técnica!\n\n— O senhor já contou isso três vezes — diz Frida, sem tirar os olhos do ombro dele. As orelhas caídas de cão se erguem um pouco. — Mas agora entendi onde estava o peso. Na terceira o senhor pôs o pé antes.\n\n— Na terceira eu contei melhor!\n\nPernida vê o rei primeiro. Está sentada na ponta do banco, com uma caneca intocada diante dela, e ergue o rosto quando a porta abre.\n\n— A cidade foi boa com o senhor?\n\nGerard se vira de uma vez, e a capa estala.\n\n— O Rei! — Bate o punho no peito com força, e o barulho atravessa o salão. Duas mesas olham. — Frida, de pé! O rei voltou!\n\nFrida já está de pé. Ela inclina a cabeça para Dante, curta, e espera.\n\nNo balcão, Helga ergue os olhos do livro de registros. Abaixa-se e volta com uma pasta grossa de couro, amarrada com cordão, e a levanta acima do balcão para ele ver.\n\n— Senhor Silbern! — A voz é direta e cordial, do jeito de sempre. — Que bom que passou. Os comprovantes dos Quincy estão aqui, todos em dia: contratos, pagamentos e a venda da aranha. Estava esperando um de vocês aparecer no balcão.\n\nAden fica de pé junto da porta, de olhos fechados, com a manga esquerda vazia. A cabeça está voltada para a mesa onde Gerard ainda tem o punho no peito.\n\nRolf vem ao amanhecer. Até lá, a noite é de Dante.\n\n1. Ir ao balcão receber a pasta de Helga.\n2. Sentar com Gerard, Frida e Pernida e ouvir o fim do relato.\n3. Responder a Pernida como foi a noite na cidade.\n4. Pedir jantar no salão e comer com os três.\n5. Recolher-se ao dormitório para estar de pé ao amanhecer.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Mira (npc_mira_candeeiro), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Procurar próximo trabalho de acompanhamento de carga após a entrega concluída em Ars (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 144,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 1203,
+    "label": "K450 Primavera 16, 20:03"
+  },
+  "assigned": {
+    "events": [
+      "E000278",
+      "E000279",
+      "E000280",
+      "E000281"
+    ],
+    "knowledge": [
+      "K1028",
+      "K1029",
+      "K1030",
+      "K1031",
+      "K1032",
+      "K1033",
+      "K1034",
+      "K1035",
+      "K1036",
+      "K1037",
+      "K1038",
+      "K1039",
+      "K1040",
+      "K1041",
+      "K1042",
+      "K1043"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T02:27:52+00:00",
+  "seal": "1806af6460dc413bbdd30ef42cc0bcb06155f89ef3ab7ef498ac0cfd404caaf5"
+}

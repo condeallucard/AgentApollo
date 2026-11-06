@@ -1,34 +1,33 @@
 {
-  "location": "loc_lirio_prata_ars",
-  "time_label": "18h30,dia16",
+  "location": "loc_guilda_ars",
+  "time_label": "tarde,dia17",
   "present": [
     "pc_dante",
     "npc_aden",
-    "npc_celine_lirio",
-    "npc_talia_lirio",
-    "npc_sena_lirio",
-    "npc_irma_lirio"
+    "npc_frida",
+    "npc_helga_guilda",
+    "npc_rolf"
   ],
-  "situation": "Começo da noite do dia 16, Lírio de Prata. Dante à mesa diante do estrado com Talia e Irma. Dante disse a Talia que ela não precisa temê-lo; ela ficou. Dante perdeu a aposta (6 contra 11) e pagou a hora de Irma, 400 cobres; Irma decide quando sobe. Celine na coluna; Aden na primeira coluna.",
+  "situation": "Guilda de Ars, tarde do dia 17. Dante fez sozinho o cartão A do segundo andar do labirinto oeste: mapa e cabeça da mantícora entregues, 49560 pagos. Carcaça no Bolso, sem avaliação; três placas de um grupo morto com Helga. Rolf (até o fim da primavera) e Frida viram tudo. Gerard e Pernida procuram casa para alugar e voltam à noite.",
   "recent": [
-    "Dante vai sozinho à casa de prazer mais próxima da guilda, a que já conhece.",
-    "Dante agradece a Mara, deixa um olá para Elsa e Vera e vai a outra casa de prazer de Ars, mais luxuosa e de moças de povos de longe, sem demorar.",
-    "Dante responde a Irma que aceita se a aposta for boa, compra uma garrafa de vinho, senta diante do estrado para ouvir Talia e espera quem se aproxima.",
-    "Dante diz o nome a Talia, convida Talia e Irma a dividir a garrafa enquanto a raposa joga, e pergunta a Talia, baixo, por que a voz dela quebrou quando ele entrou.",
-    "Dante responde a Talia, baixo, que é alguém que ela não precisa temer; aceita a aposta de Irma e joga: três dados, maior soma."
+    "Dante confirma a Talia que sabe, diz que ela pode ficar tranquila, oferece refúgio entre os Quincy, o Lichtreich, se um dia der errado, e se despede; volta à guilda de Ars.",
+    "Dante recebe de Helga a pasta de comprovantes dos Quincy e agradece; senta com Gerard, Frida e Pernida e ouve o fim do relato da luta.",
+    "Noite do dia 16 na guilda: Dante conta das lavadeiras (a cidade acha que pode ter sido a Escola de Água), confere a pasta: Gerard e Pernida 13633 cada, Dante 12488; diz que pega serviço no quadro amanhã. Dorme.",
+    "Amanhecer do dia 17: Frida segura a base (crítico); Aden dá o Elo do Sangue (Distribuição da Alma estágio 2, recompensa do duelo); cartão A do labirinto oeste 49560 e escolta de Silas no quadro; Rolf propõe uma estação com os Quincy antes de jurar; Frida pede para ir junto.",
+    "Dia 17: Dante aceita Rolf e Frida; sozinho, mapeia o segundo andar do labirinto oeste e mata a mantícora A da descida, entre ossos de um grupo morto; Rolf corta um bicho que ia sobre Frida; 49560 pagos; Gerard e Pernida procuram casa."
   ],
-  "last_image": "Irma guardando as moedas no colete; Talia rindo, encostada no ombro de Dante.",
+  "last_image": "Frida pousa a lanterna apagada no balcão. A mão dela ainda tem giz. Rolf está de pé ao lado, com a bagagem de volta ao ombro, olhando a caixa das placas. Na porta, Aden fica de pé, de olhos fechados, voltado para a rua por onde Gerard e Pernida vão voltar quando a noite chegar.",
   "pending_menu": {
     "options": [
-      "Rir junto e servir mais vinho às duas.",
-      "Propor a Irma a revanche: o dobro, ou nada.",
-      "Perguntar a Irma, então, quando ela decide.",
-      "Pedir a Talia uma canção de longe, só para a mesa.",
-      "Pedir a Celine uma hora com Talia, se ela quiser."
+      "Esperar Gerard e Pernida para ouvir as casas que acharam.",
+      "Pedir a Albrecht a avaliação da carcaça da mantícora.",
+      "Perguntar a Helga de quem eram as três placas.",
+      "Perguntar a Rolf e a Frida o que viram no andar.",
+      "Dar a Rolf uma parte pela ajuda no labirinto."
     ],
-    "free": "Outra ação (descreva)",
-    "served_turn": "T000143"
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000150"
   },
   "pending_question": null,
-  "updated_turn": "T000143"
+  "updated_turn": "T000151"
 }
