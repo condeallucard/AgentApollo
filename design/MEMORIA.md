@@ -5,7 +5,7 @@
 
 ## Estado (2026-11-06)
 
-- **06/11:** recado nº 24 (dinheiro de NPC) enviado ao DEV; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
+- **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
   quando o Designer chegou, e o veredito foi por mensagem. O eco (Konrad), a recompensa A do mundo e a fama do nº 22 ainda
   não foram medidos na dante.
 
@@ -85,18 +85,20 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-00000. **Recado nº 24** (`design/recado-dev.md`, 06/11): **liberado pelo autor e enviado ao DEV [33afae] (06/11).** Só o grupo tem saldo (escolha do autor
-   no pop-up): `money` só no PC e em quem divide a bolsa com ele; os outros NPCs ficam sem o campo; presente ou paga fora do
-   preço de 300 ou mais vira decisão do NPC no `agent_state`; crédito fora da bolsa é recusado (`NPC_NO_PURSE`). Medido na
-   dante: 26 créditos e 0 gastos; 4 créditos esquecidos. **Ao retomar:** conferir a leva do DEV contra os §a–§f. **Nunca mandar
-   mensagem ao DEV sem avisar o autor antes** (06/11: o chat do DEV pode não estar aberto).
+00000. **Recados nº 24 e 25:** aplicados na leva 90 (`46c63279`, `56cbb8a8`, `07c85c23`, `da13b04b`) e **conferidos** (06/11),
+   com 727 testes OK rodados pelo Designer e a simulação lida (Vera recusada, Marta com a decisão, a casa saindo da bolsa
+   dos cinco). Os três pontos que o DEV acrescentou estão aceitos: a mesada fora da bolsa sai do tesouro; entrar na bolsa
+   pede `reason` começando com `bolsa:`; a `demo_roa` migrou os 4. Um ajuste pequeno: o `economy.json#rent.source` aponta
+   para `design/pesquisa/casas-e-aluguel.md`, que sai da árvore; trocar pelas fontes (Goucher e C14 price list). Falta:
+   a migração da dante (o OOC da leva 90, pelo autor no SESSÃO) e o OK do autor à klein (44 saem). Ainda não respondi ao
+   DEV. **Nunca mandar mensagem ao DEV sem avisar o autor antes** (06/11).
 0000. **Recado nº 23:** aplicado na leva 89 (`620a59ea`) e **conferido** (06/11): os três achados estão no topo do
    `dev/achados_feitos.md`, há `boss_rounds` no `ranks.json` e `place_names` no `narration.json`. Falta medir na dante a
    primeira luta de chefe em rodadas.
 000a. **Casas e aluguel** (`design/pesquisa/casas-e-aluguel.md`, 06/11): pesquisado com fontes. A "casa urbana simples"
    do SM (30–80 ouros) bate com a casa de mercador da história. Faltam os degraus de baixo (casebre, casa de fileira, casa
    de artesão) e uma regra de aluguel (8% ao ano; 12% nas casas pequenas). Os 7% do Mestre no T000154 ficam como estão.
-   Virou o **recado nº 25**, liberado pelo autor e enviado ao DEV [33afae] (06/11). **Ao retomar:** conferir a leva do DEV.
+   Virou o **recado nº 25**, aplicado na leva 90 (veja acima).
 000. **Recado nº 22** (`design/recado-dev.md`): **aplicado nas levas 82–86 e na campanha (`5e60ab4c`, T135–T137) e conferido
    (05/11).** O duelo é feito A da casa; rumores R0003/R0004 chegam a Ars no dia 16; eco e recompensa do mundo vencem no dia
    162022. **Ao retomar:** medir na dante se o Mestre (agora o Claude, neste app) entrega o eco (a resposta do Konrad) e a
