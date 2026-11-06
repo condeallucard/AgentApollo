@@ -89,6 +89,14 @@
    (06/11, "pode mandar pro Dev"), commit `4b182321` e **enviado ao DEV [33afae]**. As três causas medidas: 51 turnos em
    3 dias; os companheiros sempre em cena, com o `cast_rotation` contando turnos; nenhuma regra faz a fama atrair gente.
    O autor somou a privacidade e a escala (2000 Quincys): três anéis de cena e o acesso em anéis (Privy Chamber).
+   O DEV respondeu com 7 pontos; o veredito do Designer foi enviado com o OK do autor. Os pontos:
+   - erro do Designer: a casa da Berta é do grupo; o quarto do Dante fica privado (`private_to`) e cada um ganha um quarto;
+   - `goals[].seeks`; o dia longo dentro do `long_stay.same_day`;
+   - os anéis de acesso adiados até haver domínio: **direção para a rpg-domain** quando a dante fundar o Lichtreich;
+   - fama: o Designer pediu a janela de notícia (o sorteio só roda com rumor entregue há 30 dias ou menos), e o DEV mede
+     essa versão contra a curva baixa dele;
+   - item 8, do autor ("60 por ano seria pouco?"): o volume vem da busca dos companheiros, do chamado do PC pelo tamanho
+     da cidade (AD&D DMG) e, com domínio, do `population_attraction`.
    **Ao retomar:** esperar o "pronto" do DEV, conferir o diff e a simulação, medir na dante e tirar o [Design] da lista.
 00000. **Recados nº 24 e 25:** aplicados na leva 90 (`46c63279`, `56cbb8a8`, `07c85c23`, `da13b04b`) e **conferidos** (06/11),
    com 727 testes OK rodados pelo Designer e a simulação lida (Vera recusada, Marta com a decisão, a casa saindo da bolsa
