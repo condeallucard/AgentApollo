@@ -805,6 +805,179 @@
         "day": 162016,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0056",
+      "statement": "Em Ars, a viúva Berta, de um mercador de lã, aluga (não vende) uma casa de pedra na rua dos Tanoeiros, junto do muro leste: 8 quartos, pátio murado de terra batida, valor 133 ouros, 1552 cobres por mês com um mês adiantado.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "moradia",
+        "aluguel"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000154",
+        "day": 162016,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0057",
+      "statement": "Em Ars, o ferreiro Kurt mudou a oficina para o rio e aluga a casa da rua da Guilda, duas portas depois da ferraria: 5 quartos, poço no quintal, valor 79 ouros, 922 cobres por mês com um mês adiantado.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "moradia",
+        "aluguel"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000154",
+        "day": 162016,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0058",
+      "statement": "Há hoje no quadro da guilda de Ars um cartão B ou mais, ou uma proposta pelo nome dos Quincy? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000158",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0059",
+      "statement": "Há em Ars, hoje, frete aberto para uma carroça de um homem só nos pontos de carga dos armazéns? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000158",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0060",
+      "statement": "Em Ars, na rua alta perto do palácio, um mercador que vai para o sul vende a casa dele: pedra e telhado de ardósia, 5 quartos grandes, jardim de muro, 154 ouros (casa boa da capital).",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "moradia",
+        "venda"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000158",
+        "day": 162017,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0061",
+      "statement": "Há fauna viva no terceiro andar além do guardião? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000159",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0062",
+      "statement": "O guardião da descida do terceiro andar é de rank S? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000159",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0063",
+      "statement": "O terceiro andar do labirinto oeste de Ars é guardado por um golem de ferro antigo, rank S, que anda pelo andar e mata a fauna; a câmara da descida é de pedra lisa, feita por mão antiga.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "labirinto",
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000159",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0064",
+      "statement": "O golem de ferro antigo do terceiro andar é oco; o que o move é uma brasa presa por correntes de ferro no meio do peito, cujo brilho sobe por um cano até o elmo.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "tags": [
+        "labirinto",
+        "guardiao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000164",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0065",
+      "statement": "A brasa presa no peito do golem segue inteira e acesa depois que ele cai? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000165",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0066",
+      "statement": "A descida do terceiro para o quarto andar do labirinto oeste de Ars está aberta e sem guardião, atrás da carcaça ajoelhada do golem de ferro antigo; o quarto andar é escuro e não foi visitado.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "labirinto",
+        "descida"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000165",
+        "day": 162018,
+        "by": "event"
+      }
     }
   ]
 }

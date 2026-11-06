@@ -99,7 +99,8 @@
         "kind": "dom",
         "name": "Os nervos (C)",
         "effect": "os nervos entram no corpo do outro e o movem à força; o controle só acaba quando a parte tomada é arrancada. Entram também em matéria sem vida (chão, prédio) e a moldam, até em braços gigantes; correm pela flecha de luz e a desviam no ar; quando quer, viram a mão gigante do Rei das Almas",
-        "canon": "Bleach, Schrift C, caps. 635–644"
+        "canon": "Bleach, Schrift C, caps. 635–644",
+        "narrative_only": true
       },
       {
         "id": "o_progresso",
@@ -107,20 +108,33 @@
         "name": "O Progresso",
         "passive": true,
         "effect": "passivo: aprende pelo que o nervo toca e evolui até o nível do que tocou, inclusive copiando a técnica; dedo cortado cresce como cópia própria; regenera dano pesado; o que o feriu uma vez fere menos da próxima. Limite da obra: cortar os nervos em camadas, como fez o Bankai do Mayuri, corta o controle",
-        "canon": "Bleach caps. 635–644 (copiou a técnica do Mayuri)"
+        "canon": "Bleach caps. 635–644 (copiou a técnica do Mayuri)",
+        "mechanics": {
+          "adapts_to_sources": true,
+          "copies_on_touch": true,
+          "limits": [
+            {
+              "id": "corte_em_camadas",
+              "condition": "contido",
+              "means": "os nervos cortados em camadas cortam o controle (Mayuri)"
+            }
+          ]
+        }
       },
       {
         "id": "luz_quincy",
         "kind": "dom",
         "name": "A luz Quincy",
-        "effect": "flechas de luz, veias de prata que endurecem a pele e o passo de luz dos Quincy, pelo rank dele em Terra, Barreira e Vento"
+        "effect": "flechas de luz, veias de prata que endurecem a pele e o passo de luz dos Quincy, pelo rank dele em Terra, Barreira e Vento",
+        "narrative_only": true
       },
       {
         "id": "a_sombra_do_rei",
         "kind": "dom",
         "name": "A sombra do Rei",
         "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; autorizada pelo Dante, que revoga quando quer; sem reserva (decisão do autor, 2026-11-02)",
-        "source": "dom:pc_dante"
+        "source": "dom:pc_dante",
+        "narrative_only": true
       }
     ],
     "languages": [
@@ -136,14 +150,27 @@
         "qty": 1,
         "weight_kg": 0,
         "value_copper": 0
+      },
+      {
+        "id": "item_nucleo_golem_ferro",
+        "name": "Núcleo do golem de ferro antigo: brasa acesa, laranja e vermelha, na gaiola das próprias correntes de ferro escuro, do tamanho de uma cabeça",
+        "qty": 1,
+        "weight_kg": 8,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "monstro_S",
+          "a_avaliar"
+        ],
+        "source": "T000165: tirado intacto por Pernida do golem S do terceiro andar"
       }
     ],
     "equipped": {}
   },
   "money": {
-    "copper": 13633
+    "copper": 12078
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_labirinto_oeste",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -1,0 +1,68 @@
+{
+  "id": "npc_golem_labirinto",
+  "kind": "npc",
+  "status": "dead",
+  "profile": {
+    "name": "Golem de ferro antigo do labirinto oeste",
+    "race": null,
+    "appearance": "Figura de ferro do tamanho de dois homens, coberta de ferrugem cor de sangue seco; cabeça de elmo sem rosto com uma brasa que acende dentro; braços em massas de ferro; pés quadrados que afundam a pedra",
+    "personality": "Guardião sem mente: anda o andar e esmaga tudo o que se mexe; desperta com luz na câmara da descida",
+    "voice": "Sem fala; ferro que range",
+    "wants": "Guardar a descida do terceiro andar"
+  },
+  "monster": {
+    "guild_rank": "S",
+    "species": "golem_ferro_antigo",
+    "boss": true,
+    "attack": 17,
+    "damage": "8d10+8",
+    "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000161, 1d301+299 = 549); atributos de construto de ferro: força e corpo no topo, lento, sem mente"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 30,
+      "AGI": 10,
+      "VIT": 30,
+      "INT": 1,
+      "CON": 10,
+      "CAR": 1
+    },
+    "hp": {
+      "current": 0,
+      "max": 549
+    },
+    "mana": {
+      "current": 0,
+      "max": 0
+    },
+    "ac": 22,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": []
+  },
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_labirinto_oeste",
+  "conditions": [],
+  "injuries": [],
+  "training": {},
+  "titles": [],
+  "faction_ids": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  }
+}

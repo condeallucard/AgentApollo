@@ -207,6 +207,24 @@
         "day": 162013,
         "turn": "T000099"
       }
+    },
+    {
+      "belief": "Dizem na Lanterna Vermelha que o rei dos Quincy não lutou contra a aranha do labirinto: deixou-a para os dele, porque entre os Quincy o rei luta quando é a hora.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K1195",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
     }
   ]
 }

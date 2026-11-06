@@ -23,6 +23,12 @@
           "reason": "Curado pelo Dante depois de se render (T000132), ouviu o convite e pediu a noite para pensar (T000134): grato e cauteloso"
         }
       ]
+    },
+    {
+      "to": "npc_frida",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "que ela saia viva de cada andar e aprenda a olhar o teto sozinha; protetor seco, treina com pedra"
     }
   ]
 }

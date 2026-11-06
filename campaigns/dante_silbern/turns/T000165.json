@@ -1,0 +1,465 @@
+{
+  "turn": "T000165",
+  "session": "S0004",
+  "base_revision": 162,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 913
+  },
+  "player_input": "Pernida fique de olho no combate. E tente trazer o núcleo do Golem, essa bola intacta. Isso vale bastante dinheiro. Tudo bem se não for possível.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante pede a Pernida que fique de olho no combate e tente trazer intacto o núcleo do golem, que vale dinheiro; tudo bem se não der"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        19
+      ],
+      "kept": 19,
+      "modifier": 17,
+      "total": 36,
+      "source": "engine",
+      "purpose": "ataque em npc_gerard",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000159",
+      "dc": 15,
+      "dc_basis": "CA de npc_gerard (ficha)",
+      "margin": 21,
+      "degree": "success",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 15 de npc_gerard (ficha) · escala: rei vs rei → normal",
+      "band": "escala",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+18",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 18,
+      "total": 38,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_golem_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000160",
+      "defense": "apara",
+      "vs_total": 36,
+      "margin": 2,
+      "defended": true,
+      "provenance": "FOR 30 → +10 · espada rei → +8 (ficha npc_gerard)",
+      "id": "r2"
+    },
+    {
+      "formula": "8d10+8",
+      "mode": "normal",
+      "dice": [
+        8,
+        9,
+        10,
+        9,
+        6,
+        7,
+        1,
+        5
+      ],
+      "kept": 55,
+      "modifier": 8,
+      "total": 63,
+      "source": "engine",
+      "purpose": "Hoffnung: o golpe de npc_golem_labirinto na lâmina (dano do monstro)",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000161",
+      "id": "r3"
+    },
+    {
+      "actor": "npc_pernida",
+      "purpose": "Pernida passa os nervos pelo corte do peito, solta as correntes e tira a brasa inteira",
+      "attribute": "CON",
+      "dc": 25,
+      "dc_basis": "CD 25 = ameaça S padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: a brasa é o coração de um construto S feito por mão antiga, presa por correntes que vêm das paredes do próprio corpo; soltar sem partir nem apagar exige precisão no rank de quem a fez",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+18",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 18,
+      "total": 36,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000163",
+      "provenance": "CON 30 → mod +10 (ficha npc_pernida) · rank terra=rei → +8 (ficha; rules/ranks.json#attack_bonus) · CD 25 = ameaça S padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: a brasa é o coração de um construto S feito por mão antiga, presa por correntes que vêm das paredes do próprio corpo; soltar sem partir nem apagar exige precisão no rank de quem a fez · escala: rei vs rei → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)",
+      "id": "r4"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A brasa presa no peito do golem segue inteira e acesa depois que ele cai?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O retorno da Hoffnung fere quem toca a lâmina no corpo que golpeou: o braço esquerdo. O peito já estava aberto, mas nenhum golpe acertou a brasa (F0064 diz onde ela está, não se sobrevive à queda). Um construto que cai costuma deixar o coração inteiro.",
+      "roll": 55,
+      "answer": "SIM",
+      "log_id": "D000162"
+    }
+  ],
+  "resolution": "Rodada 4. Gerard, ouvindo o rei, desvia Hoffnung do peito do golem. O golem dá o golpe mais forte da luta; Gerard apara com Hoffnung e o retorno (95) destrói o golem. A brasa segue inteira e acesa (oráculo). Pernida solta as correntes e tira o núcleo inteiro, com as correntes como gaiola (CON 36 vs 25, com sobra). Fim do combate: o Milagre se desfaz; Gerard 146/300. Objetivos do cartão cumpridos; descida do quarto andar aberta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Fica de olho e, como o rei pediu, tira o núcleo inteiro com nervos finos, trazendo as correntes como gaiola; avisa o rei da descida aberta.",
+      "uses_knowledge": [
+        "K1189"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito, com o núcleo nas mãos",
+        "intentions": [
+          "Levar o núcleo inteiro ao rei",
+          "Entender o que é a brasa e quem a fez"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Desvia Hoffnung do peito para não tocar o coração, como o rei pediu; apara o último golpe e o golem cai; avisa o rei que fechou a conta.",
+      "uses_knowledge": [
+        "K1188"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cansado, ferido e satisfeito",
+        "intentions": [
+          "Voltar ao rei com a vitória",
+          "Levar a parte do Rei para casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Vê o golem cair na lâmina que ele próprio enfrentou no campo; embainha a espada e reconhece que teve sorte de bater em Gerard de chapa.",
+      "uses_knowledge": [
+        "K1190"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "respeito seco, refazendo as contas sobre os Quincy",
+        "intentions": [
+          "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Sai de trás de Rolf sem pedir, toca o golem morto com a bota e diz que mataram um rei.",
+      "uses_knowledge": [
+        "K1191"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "assombrada e viva, com coragem nova",
+        "intentions": [
+          "Contar a todo mundo que mataram um rei",
+          "Comprar lanterna de latão e botas que não deixem entrar água",
+          "Ser útil como Gerard e Pernida"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_golem_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -76,
+      "reason": "roll:r3*3/2"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 4,
+      "reason": "rodada 4"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "phase",
+      "value": "decisao",
+      "reason": "o golem cai no retorno da Hoffnung"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false,
+      "reason": "fim do combate: guardião destruído"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 4,
+        "order": [
+          "npc_golem_labirinto",
+          "npc_pernida",
+          "npc_rolf",
+          "npc_frida",
+          "npc_gerard"
+        ],
+        "summary": "Gerard apara o golpe mais forte do golem (r1–r2); Hoffnung devolve 95 e o golem cai (r3); a brasa segue inteira (oráculo); Pernida tira o núcleo intacto (r4). Fim.",
+        "rolls": [
+          "T000165:r1",
+          "T000165:r3",
+          "T000165:r4"
+        ]
+      },
+      "reason": "registro da rodada 4"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_golem_labirinto.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "destruído pelo retorno da Hoffnung (roll:r3*3/2)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_nucleo_golem_ferro",
+        "name": "Núcleo do golem de ferro antigo: brasa acesa, laranja e vermelha, na gaiola das próprias correntes de ferro escuro, do tamanho de uma cabeça",
+        "qty": 1,
+        "weight_kg": 8,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "monstro_S",
+          "a_avaliar"
+        ],
+        "source": "T000165: tirado intacto por Pernida do golem S do terceiro andar"
+      },
+      "reason": "Pernida tira o núcleo inteiro (r4); valor pela avaliação de Albrecht"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "objectives[id=o1].done",
+      "value": true,
+      "reason": "andar mapeado em 6 horas (T000159)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "guardião abatido; prova: o núcleo e a carcaça (T000165)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pelo Elo: o golem caiu pelo próprio golpe na Hoffnung; Pernida tem o núcleo inteiro e aceso, pesado como pedra de rio; a descida do quarto andar está aberta e escura.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A brasa presa no peito do golem segue inteira e acesa depois que ele cai? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A descida do terceiro para o quarto andar do labirinto oeste de Ars está aberta e sem guardião, atrás da carcaça ajoelhada do golem de ferro antigo; o quarto andar é escuro e não foi visitado.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "labirinto",
+        "descida"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais forte da luta, Gerard o apara com Hoffnung e o golem se desfaz pelo próprio golpe, ajoelhado diante da descida. Pernida tira do peito aberto o núcleo, uma brasa acesa presa na gaiola das próprias correntes, inteiro. O Milagre de Gerard se desfaz; Frida diz que mataram um rei.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_golem_labirinto"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 7,
+      "creature_rank": "S"
+    },
+    {
+      "type": "world",
+      "summary": "Por uma respiração, Dante sente na própria palma o peso e o calor do núcleo que Pernida segura a três andares dali; Aden, no pátio, tem a mão direita aberta sobre o joelho enquanto dura.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "por uma respiração, o Elo dá a Dante o tato do que Pernida segura: o peso e o calor do núcleo, passageiro"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 19, tarde: o golem S cai pelo próprio golpe na Hoffnung (rodada 4); Pernida tira o núcleo inteiro, na gaiola das correntes; fim do combate; descida do quarto andar aberta.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Cozinha da casa da Berta, tarde do dia 19: o jantar está pronto e a garrafa do ritual fechada na mesa. Pelo Elo: o golem S caiu; Gerard 146/300, de volta ao tamanho; Pernida tem o núcleo inteiro; Rolf e Frida sem dano; a descida do quarto andar está aberta. A volta leva umas duas horas."
+  },
+  "menu": {
+    "options": [
+      "\"Voltem. A mesa está posta, e o vinho espera.\"",
+      "\"Antes de voltar, olhem a descida do quarto andar. Só olhem.\"",
+      "\"Gerard. Traga o elmo dele também. A guilda gosta de ver o rosto do que morreu.\"",
+      "Deixar a panela no canto do fogão e ir pela sombra até a câmara ver o núcleo.",
+      "Pôr a mesa para cinco e esperar."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "*Pernida, fique de olho no combate.* A voz de Dante desce pelo Elo como se falasse do tempo. *E tente trazer o núcleo. A bola, intacta. Vale bastante.* Uma batida. *Tudo bem se não for possível.*\n\nA brasa pequena se acende de curiosidade, quase de alegria.\n\n*Inteira,* repete Pernida. *Sim.*\n\nA grande também ouviu. Na câmara, Gerard baixa a ponta de Hoffnung, que estava apontada para o peito aberto do golem, e a desvia para o lado, para longe da brasa.\n\n— Ouviu o rei! — troveja, sem tirar os olhos do ferro. — Ninguém toca no coração dele!\n\n---\n\n⚔️ Rodada 4 · Golem → Pernida → Rolf → Frida → Gerard\n\nO golem não sabe o que é um rei, nem um coração, nem uma ordem. Sabe que a coisa grande na frente dele ainda se mexe. Joga o tronco para a frente, apoiado no quadril cortado, e o braço que sobrou, o esquerdo, o rachado, vem com tudo o que resta no ferro: de lado, por baixo, para arrancar Gerard do chão.\n\nÉ o golpe mais forte que ele deu na luta.\n\nGerard vê o golpe e põe Hoffnung de lado, rente ao corpo, de fio para fora e longe do peito do golem, como o rei pediu.\n\n🎲 🗡️ Golem → Gerard · 1d20+17 = **36** vs CA 15 → acerta, em escala\n🎲 🛡️ Gerard apara com Hoffnung · 1d20+18 = [20] = **38** vs 36 → **aparado** (margem +2)\n\nFerro e esperança se encontram com um estalo de cristal tão limpo que a câmara inteira tine, como taça batida com faca. Gerard não recua nem um dedo. O braço do golem para no fio.\n\nE tudo o que aquele golpe tinha volta para dentro dele.\n\n🎲 Hoffnung: o golpe na lâmina volta ao golem · 8d10+8 = **63** · ⌈3/2 × 63⌉ = **95** · golem **76 → 0**\n⚙️ combat.json#outside_powers.wounds_on_touch: o golem paga o próprio golpe, uma vez e meia\n\nO braço esquerdo se desfaz em lascas do punho ao ombro, como pão velho apertado na mão. A rachadura não para no ombro. Desce pelo flanco, pela cintura, pelas duas pernas, e o golem se ajoelha devagar, do mesmo jeito que estava ajoelhado quando entraram, diante da boca escura da descida.\n\nA luz do elmo apaga.\n\nNo peito aberto, a brasa continua acesa.\n\n🔮 Oráculo (provável, 70%): a brasa do peito segue inteira e acesa depois da queda? → d100 = 55 → **SIM**\n⚙️ Faixa \"provável\": o retorno da Hoffnung fere o braço que golpeou, e nenhum golpe tocou a brasa.\n\n---\n\nPernida já está andando antes do pó assentar.\n\nPara diante do golem ajoelhado e tira a luva de novo. Desta vez sai só um punhado de fios de prata, finos como cabelo de criança, e eles entram pelo corte do peito sem tocar nas bordas, e envolvem a brasa sem tocar na brasa. Seguem cada corrente até a parede de ferro onde ela nasce, desatando, elo por elo, o que alguém prendeu ali há muito tempo.\n\n🎲 Pernida tira o núcleo sem partir nem apagar (CON + Terra rei) · 1d20+18 = [18]+18 = **36** vs CD 25 → **sucesso, com sobra**\n⚙️ CD 25 = ameaça S (checks.json#threat_dc): a brasa é o coração de um construto feito por mão antiga · com sobra: uma coisa a mais\n\nAs correntes soltam das paredes do peito, mas não da brasa. Pernida as traz junto, enroladas em volta dela pelos próprios nervos, fechando uma gaiola de elos de ferro escuro do tamanho de uma cabeça. Lá dentro, a brasa pulsa devagar, laranja e vermelha, quente como pedra de forno, sem soltar fumaça.\n\nPernida a ergue na mão enluvada e inclina a cabeça para ela.\n\n— Inteira — diz. — E com a casa dela.\n\nNa cozinha, por uma respiração, Dante sente na palma da própria mão o peso e o calor da brasa, como se fosse ele quem a segurasse: pedra de rio aquecida no forno, um pulso lento por dentro. No pátio, pela janela, Aden não se mexeu, mas a mão direita dele está aberta sobre o joelho, de palma para cima. Depois o peso some da mão de Dante, e a mão de Aden volta a fechar.\n\n---\n\nNa porta, Rolf abaixa a espada pela primeira vez desde que entraram no andar. Olha o golem ajoelhado, depois Gerard, que ainda está do tamanho de uma porta de celeiro, sangrando pelo nariz e sorrindo.\n\n— Eu bati nele — diz Rolf, devagar, como quem faz uma conta. — No campo. Com chapa. — Embainha a espada. — Ainda bem que foi com chapa.\n\nFrida passa por baixo do braço dele sem pedir e entra na câmara com a lanterna erguida. Para diante do golem. Encosta a ponta da bota no joelho de ferro, de leve, e puxa o pé de volta.\n\n— Morreu — diz. E depois, mais alto, para ninguém: — A gente matou um rei.\n\nNinguém a corrige.\n\n---\n\nGerard respira fundo, uma vez, e o Milagre vai embora devagar, como maré baixando. Os ombros descem. A capa volta a arrastar no chão. A armadura, rasgada nas costuras, fica larga no corpo que voltou ao tamanho de antes. O sangue continua no nariz e nos dentes; os buracos no peito continuam abertos.\n\nEle olha para o teto, para onde fica a cidade.\n\n— Meu rei! — A voz enche a câmara, e depois, mais baixo, pelo Elo, sem som: *Fechou a conta.*\n\n---\n\nPela janela, Aden continua no banco de pedra do pátio, de olhos fechados, com o rosto voltado para oeste.\n\nNa cozinha, a colher de pau para sozinha na mão de Dante.\n\nAs duas brasas do Elo assentam no peito dele ao mesmo tempo, quentes e quietas: a grande, cansada e satisfeita; a pequena, segurando uma coisa redonda e quente com cuidado.\n\n*Está comigo,* chega a voz de Pernida. *Inteira. Acesa. Pesa como pedra de rio.* Uma pausa. *A descida para o quarto andar está aberta atrás dele. Escura.*\n\nO carneiro está pronto.\n\n⚙️ Golem de ferro antigo S destruído pela Hoffnung na rodada 4. Fim do combate. Gerard 146/300; o Milagre se desfez e ele voltou ao tamanho da ficha. Pernida, Rolf e Frida sem dano. O núcleo do golem, a brasa acesa na gaiola das próprias correntes, está com Pernida, para a avaliação de Albrecht. A carcaça de ferro ficou na câmara. Os dois objetivos do cartão estão cumpridos: andar mapeado e guardião abatido, com prova. A volta leva umas duas horas.\n\n1. \"Voltem. A mesa está posta, e o vinho espera.\"\n2. \"Antes de voltar, olhem a descida do quarto andar. Só olhem.\"\n3. \"Gerard. Traga o elmo dele também. A guilda gosta de ver o rosto do que morreu.\"\n4. Deixar a panela no canto do fogão e ir pela sombra até a câmara ver o núcleo.\n5. Pôr a mesa para cinco e esperar.\n6. Outra ação (descreva)",
+  "round": {
+    "n": 4,
+    "turns": [
+      {
+        "actor": "npc_golem_labirinto",
+        "did": "Dá o golpe mais forte da luta com o braço esquerdo; Gerard apara com Hoffnung e o golem cai pelo próprio golpe (95)",
+        "rolls": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "actor": "npc_pernida",
+        "did": "Solta as correntes da brasa com nervos finos e tira o núcleo inteiro, com as correntes como gaiola",
+        "rolls": [
+          "r4"
+        ]
+      },
+      {
+        "actor": "npc_rolf",
+        "did": "Abaixa e embainha a espada; diz que ainda bem que bateu em Gerard de chapa"
+      },
+      {
+        "actor": "npc_frida",
+        "did": "Entra na câmara, toca o joelho do golem com a bota e diz que mataram um rei"
+      },
+      {
+        "actor": "npc_gerard",
+        "did": "Sem inimigo de pé; o Milagre se desfaz e ele avisa o rei que fechou a conta"
+      }
+    ]
+  },
+  "revision_after": 163,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 918,
+    "label": "K450 Primavera 19, 15:18"
+  },
+  "assigned": {
+    "events": [
+      "E000328",
+      "E000329"
+    ],
+    "knowledge": [
+      "K1242",
+      "K1243",
+      "K1244",
+      "K1245",
+      "K1246",
+      "K1247",
+      "K1248",
+      "K1249"
+    ],
+    "facts": [
+      "F0065",
+      "F0066"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T22:10:59+00:00",
+  "seal": "274fc67a4bee6759369d46a9eed65d85f40f341945b4b02fc62d7465b4e854dc"
+}

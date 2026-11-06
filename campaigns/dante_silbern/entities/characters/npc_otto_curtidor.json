@@ -68,9 +68,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_oficina_otto_rio",
   "conditions": [],
   "injuries": [],

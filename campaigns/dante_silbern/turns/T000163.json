@@ -1,0 +1,497 @@
+{
+  "turn": "T000163",
+  "session": "S0004",
+  "base_revision": 160,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 911
+  },
+  "player_input": "Opção 5: Mexer a panela e seguir a luta pelo Elo, em silêncio. — Mexer a panela e seguir a luta pelo Elo, em silêncio.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante mexe a panela e segue a rodada 2 pelo Elo, em silêncio; Gerard e Pernida agem por conta própria"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 17,
+      "total": 33,
+      "source": "engine",
+      "purpose": "ataque em npc_gerard",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000143",
+      "dc": 15,
+      "dc_basis": "CA de npc_gerard (ficha)",
+      "margin": 18,
+      "degree": "success",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 15 de npc_gerard (ficha) · escala: rei vs rei → normal",
+      "band": "com sobra",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+18",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 18,
+      "total": 20,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_golem_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000144",
+      "defense": "apara",
+      "vs_total": 33,
+      "margin": -13,
+      "defended": false,
+      "provenance": "FOR 30 → +10 · espada rei → +8 (ficha npc_gerard)",
+      "id": "r2"
+    },
+    {
+      "formula": "8d10+8",
+      "mode": "normal",
+      "dice": [
+        4,
+        9,
+        6,
+        10,
+        5,
+        1,
+        8,
+        9
+      ],
+      "kept": 52,
+      "modifier": 8,
+      "total": 60,
+      "source": "engine",
+      "purpose": "dano do monstro",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000145",
+      "id": "r3"
+    },
+    {
+      "formula": "4d10",
+      "mode": "normal",
+      "dice": [
+        5,
+        6,
+        5,
+        3
+      ],
+      "kept": 19,
+      "modifier": 0,
+      "total": 19,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000146",
+      "id": "r4"
+    },
+    {
+      "actor": "npc_golem_labirinto",
+      "purpose": "Pernida prende o golem de novo, longe do corte do ombro, nas juntas dos joelhos e do quadril",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 17,
+      "total": 32,
+      "margin": 4,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000147",
+      "provenance": "VIT 30 → mod +10 (ficha npc_golem_labirinto) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r5"
+    },
+    {
+      "formula": "1d20+20",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 20,
+      "total": 24,
+      "source": "engine",
+      "purpose": "ataque em npc_golem_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000148",
+      "dc": 22,
+      "dc_basis": "CA de npc_golem_labirinto (ficha)",
+      "margin": 2,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 30 → mod +10 (ficha npc_gerard) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +10 + 11d8 (rei) (rules/combat.json) · O Milagre (M): 2 degrau(s) pelo dano levado no encontro → acerto +2, +6d8 de dano (rules/combat.json#outside_powers.grows_when_hurt) · CA 22 de npc_golem_labirinto (ficha) · escala: rei vs rei → normal",
+      "band": "limpo",
+      "id": "r6"
+    },
+    {
+      "formula": "1d8+10",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 10,
+      "total": 14,
+      "source": "engine",
+      "purpose": "dano espada",
+      "actor": "npc_gerard",
+      "log_id": "D000149",
+      "id": "r7"
+    },
+    {
+      "formula": "11d8",
+      "mode": "normal",
+      "dice": [
+        5,
+        7,
+        5,
+        8,
+        4,
+        4,
+        8,
+        8,
+        1,
+        5,
+        8
+      ],
+      "kept": 63,
+      "modifier": 0,
+      "total": 63,
+      "source": "engine",
+      "purpose": "extra espada rei",
+      "actor": "npc_gerard",
+      "log_id": "D000150",
+      "id": "r8"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        1,
+        5,
+        4,
+        8,
+        2,
+        8
+      ],
+      "kept": 28,
+      "modifier": 0,
+      "total": 28,
+      "source": "engine",
+      "purpose": "O Milagre (M): 2 degrau(s)",
+      "actor": "npc_gerard",
+      "log_id": "D000151",
+      "id": "r9"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Rodada 2. O golem acerta Gerard com o braço esquerdo através da aparada com Hoffnung (79); a lâmina tocada devolve 119 ao golem (antebraço rachado). Pernida tenta prender as juntas longe do corte e o golem resiste andando: os nervos não seguram peso. Rolf e Frida seguem na porta. Gerard, com 2 degraus do Milagre, corta o quadril do golem (105). Gerard 146/300; golem 230/549, livre. Fase de escalada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Apara de propósito com o fio de Hoffnung para o golem pagar no corpo; cresce e corta o quadril; quer que o golem bata mais uma vez.",
+      "uses_knowledge": [
+        "K1188"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "enorme e feliz, sangrando",
+        "intentions": [
+          "Terminar o golem diante do rei",
+          "Levar a parte do Rei para casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Prende longe do corte como disse; vê os nervos rebentarem e entende que o golem anda pelo peso; propõe ao rei a mão grande ou o golpe de Gerard.",
+      "uses_knowledge": [
+        "K1189"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso, pensando no peso",
+        "intentions": [
+          "Segurar o golem pelo peso se o rei mandar",
+          "Não perder Frida"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Fica no batente guardando Frida e lê o golem: ele não desvia.",
+      "uses_knowledge": [
+        "K1190"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Firma a lanterna nos pés do golem atrás de Rolf.",
+      "uses_knowledge": [
+        "K1191"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "stats.hp.current",
+      "value": -79,
+      "reason": "roll:r3+r4"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_golem_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -119,
+      "reason": "roll:r3+r4*3/2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_golem_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -105,
+      "reason": "roll:r7+r8+r9"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 2,
+      "reason": "rodada 2"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "phase",
+      "value": "escalada",
+      "reason": "o golem perdeu mais da metade; Gerard com 2 degraus do Milagre"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 2,
+        "order": [
+          "npc_golem_labirinto",
+          "npc_pernida",
+          "npc_rolf",
+          "npc_frida",
+          "npc_gerard"
+        ],
+        "summary": "golem acerta Gerard (79, r1–r4) e leva 119 da Hoffnung; nervos de Pernida falham (r5); Gerard com 2 degraus do Milagre corta o quadril (105, r6–r9)",
+        "rolls": [
+          "T000163:r1",
+          "T000163:r5",
+          "T000163:r6"
+        ]
+      },
+      "reason": "registro da rodada 2"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pelo Elo, na rodada 2: Gerard foi ferido de novo e cresceu; Pernida diz que os nervos não seguram o golem porque ele anda pelo peso, e que a mão grande seguraria, ou a lâmina de Gerard termina.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Os nervos não seguram o golem de ferro antigo: ele não se move por nervos, move-se pelo peso.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_rolf",
+      "item": {
+        "belief": "O golem de ferro antigo não desvia: leva todo golpe de frente.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Rodada 2 contra o golem de ferro antigo: o golem acerta Gerard e o lança contra a parede, mas o punho toca o fio de Hoffnung e o antebraço racha por dentro; os nervos de Pernida rebentam nas juntas, que o golem move pelo peso; Gerard, maior pelo Milagre, abre o quadril do golem.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 19, tarde: rodada 2 contra o golem; Hoffnung devolve 119; os nervos de Pernida não seguram o peso; Gerard com 2 degraus abre o quadril (golem 230/549).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "situation": "Cozinha da casa da Berta, tarde do dia 19: Dante mexe a panela e segue pelo Elo. Rodada 2 feita, fase de escalada: Gerard 146/300 com 2 degraus do Milagre; golem 230/549, livre, de ombro aberto, antebraço rachado e quadril cortado; nervos de Pernida não o seguram (anda pelo peso); Rolf e Frida na porta."
+  },
+  "menu": {
+    "options": [
+      "\"Gerard. Termine.\"",
+      "\"Pernida. A mão do Rei. Segure-o inteiro, pelo peso.\"",
+      "\"Pernida, diga a Rolf: agora, pelo quadril que sangra ferro.\"",
+      "Deixar a panela no fogo e ir pela sombra até a câmara.",
+      "Mexer a panela e seguir a luta pelo Elo, em silêncio."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Dante não diz nada.\n\nMexe a panela. O carneiro está começando a soltar do osso, e a cebola já desmanchou no caldo escuro. O cheiro enche a cozinha de pedra. A colher de pau raspa o fundo de ferro, devagar, uma volta inteira, depois outra.\n\nAs duas brasas seguem no peito dele, a três andares e duas horas dali.\n\n---\n\n⚔️ Rodada 2 · Golem → Pernida → Rolf → Frida → Gerard\n\nNa câmara, o golem não olha o ombro aberto. Não tem com que olhar. Vira o tronco inteiro com um rangido de dobradiça velha, e agora quem vem é o braço esquerdo, o inteiro, de lado, em arco, à altura da cabeça de Gerard.\n\nGerard vê o golpe chegar e não sai da frente. Põe Hoffnung de pé diante do rosto, de fio para fora, e espera.\n\n🎲 🗡️ Golem → Gerard · 1d20+17 = **33** vs CA 15 → acerta, com sobra\n🎲 🛡️ Gerard apara com Hoffnung · 1d20+18 = [2] = **20** vs 33 → não segura (margem −13)\n🎲 Dano · 8d10+8 = **60** · com sobra +4d10 = **19** · Gerard **225 → 146**\n\nO punho de ferro bate no fio de Hoffnung com um som que não é de metal contra metal. É um estalo seco, de cristal partido, e a luz azul-branca da lâmina pisca. O braço não para: empurra a lâmina, o escudo e Gerard juntos contra o próprio peito dele, e Gerard é arrancado do chão e vai de costas contra a parede de pedra lisa. A parede racha.\n\nUm instante depois, o punho do golem se abre em fendas.\n\nNão onde tocou a lâmina, mas *por dentro*: rachaduras correm do nó dos dedos até o cotovelo, como se o ferro tivesse batido em si mesmo com o triplo da força. Um pedaço do antebraço cai no chão com um baque surdo. Uma lasca minúscula saltou do fio de Hoffnung. É só isso. E o golem paga por ela no próprio corpo.\n\n🎲 Hoffnung: quem fere a lâmina leva no corpo · ⌈3/2 × 79⌉ = **119** · golem **454 → 335**\n⚙️ combat.json#outside_powers.wounds_on_touch (recado nº 27): o golpe tocou o fio, e o dano volta maior ao golem\n\nGerard desce da parede. Está maior outra vez. A capa branca, que antes arrastava no chão, agora chega só às panturrilhas. A armadura estala nas costuras, abrindo onde não cabe mais. Ele cospe sangue e limpa a boca com as costas da manopla.\n\n— Mais! — A voz já não cabe na câmara; sai pela porta e desce a escada. — Bata mais, ferro velho! Cada golpe teu é um milagre meu!\n\n---\n\nPernida deixa o ombro em paz.\n\nOs fios de prata saem de novo da mão sem luva, mais grossos agora, e correm baixo pelo chão. Entram pelos joelhos do golem, pela articulação do quadril, pelas frestas dos tornozelos, longe do corte, onde o ferro está inteiro.\n\n🎲 Golem resiste aos nervos · 1d20+17 = [15]+17 = **32** vs CD 28 → **resiste** (limpo)\n\nDesta vez o golem não para. Dá um passo mesmo assim, e os nervos esticados nas juntas cantam como cordas de alaúde puxadas até o limite e rebentam um a um, *tim, tim, tim*, finos e agudos. Os fios que sobram voltam para a mão de Pernida como água para um ralo.\n\nPernida olha a mão. Inclina a cabeça.\n\n— Ele não se mexe com os nervos — diz, devagar. — Se mexe com o peso. Nervo não segura peso.\n\nE fica olhando o golem andar, do jeito que olhou o colar de ferro na rua alta.\n\n---\n\nNa porta, Rolf não se mexeu. A espada está baixa, o corpo inteiro no batente, e os olhos seguem o golem de perto.\n\n— Ele não desvia — diz, rouco, para Frida ou para ninguém. — Leva tudo de frente.\n\nAtrás dele, Frida engole em seco. A lanterna treme uma vez na mão dela e depois firma. A luz continua nos pés quadrados do golem.\n\n---\n\nGerard vem pela terceira vez, e agora a câmara é pequena para ele.\n\nNão ergue Hoffnung por cima da cabeça, porque o teto não deixa. Golpeia de lado, à altura da cintura, num arco que obriga Pernida a se abaixar. A lâmina acende no meio do caminho, a luz subindo pelo fio como água num cano, e entra no quadril do golem com um zumbido grave que faz o pó do chão tremer.\n\n🎲 🗡️ Gerard → golem · 1d20+20 = **24** vs CA 22 → acerta, limpo\n🎲 Dano · 1d8+10 = **14** · espada rei 11d8 = **63** · O Milagre, 2 degraus, 6d8 = **28** · golem **335 → 230**\n⚙️ FOR 30 (+10) · espada rei (+8) · O Milagre: 2 degraus pelo dano levado no encontro → acerto +2, +6d8 de dano (combat.json#outside_powers.grows_when_hurt)\n\nO ferro do quadril se abre num talho do tamanho de um braço. O golem cambaleia de lado, o pé quadrado de trás arrastando pela pedra, e por um instante a brasa dentro do elmo sem rosto fica fraca, como lamparina no vento. Depois acende de novo.\n\nEstá de pé. Com um ombro aberto, um antebraço rachado e o quadril cortado. De pé.\n\n---\n\nNa cozinha, a brasa grande de Gerard deu dois solavancos no peito de Dante, um atrás do outro, e agora arde mais quente que todas as vezes antes. A pequena de Pernida está fria e quieta, pensando.\n\n*Meu rei.* A voz de Pernida chega devagar. *Os nervos não o seguram. Ele não anda pelos nervos. Anda pelo peso.* Uma batida. *A mão grande seguraria. Ou a lâmina de Gerard termina.*\n\n*Termina!* troveja Gerard. *Que ele bata mais uma vez, e termina!*\n\nA colher de pau continua girando na panela.\n\n⚙️ Gerard 146/300, O Milagre com 2 degraus (cresce a cada golpe, e volta do zero). Golem 230/549, livre, de ombro aberto, antebraço esquerdo rachado e quadril cortado. Pernida, Rolf e Frida sem dano. A luta entra na escalada. Dante segue na cozinha. Pelo Elo, fala com Gerard e Pernida.\n\n1. \"Gerard. Termine.\"\n2. \"Pernida. A mão do Rei. Segure-o inteiro, pelo peso.\"\n3. \"Pernida, diga a Rolf: agora, pelo quadril que sangra ferro.\"\n4. Deixar a panela no fogo e ir pela sombra até a câmara.\n5. Mexer a panela e seguir a luta pelo Elo, em silêncio.\n6. Outra ação (descreva)",
+  "round": {
+    "n": 2,
+    "turns": [
+      {
+        "actor": "npc_golem_labirinto",
+        "did": "Vira o tronco e golpeia Gerard com o braço esquerdo; passa a aparada (79), mas toca o fio de Hoffnung e leva 119 no próprio braço",
+        "rolls": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ]
+      },
+      {
+        "actor": "npc_pernida",
+        "did": "Prende joelhos, quadril e tornozelos longe do corte; o golem resiste andando e os nervos rebentam",
+        "rolls": [
+          "r5"
+        ]
+      },
+      {
+        "actor": "npc_rolf",
+        "did": "Segue no batente entre a câmara e Frida, espada baixa; diz que o golem não desvia"
+      },
+      {
+        "actor": "npc_frida",
+        "did": "Atrás de Rolf, firma a lanterna nos pés do golem"
+      },
+      {
+        "actor": "npc_gerard",
+        "did": "Maior pelo Milagre (2 degraus), corta o quadril do golem de lado (105)",
+        "rolls": [
+          "r6",
+          "r7",
+          "r8",
+          "r9"
+        ]
+      }
+    ]
+  },
+  "revision_after": 161,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 912,
+    "label": "K450 Primavera 19, 15:12"
+  },
+  "assigned": {
+    "events": [
+      "E000326"
+    ],
+    "knowledge": [
+      "K1227",
+      "K1228",
+      "K1229",
+      "K1230",
+      "K1231",
+      "K1232",
+      "K1233",
+      "K1234"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T21:46:45+00:00",
+  "seal": "16b8d5e7092e1054b20a57782870d2521b973cd189ba103da994cffb7fcccdd4"
+}

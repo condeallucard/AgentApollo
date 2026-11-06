@@ -72,9 +72,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_sala_hilda",
   "conditions": [],
   "injuries": [],

@@ -3,18 +3,16 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Consultar os pontos de carga onde deixou cópia e buscar frete"
+    "Sair de Ars com o frete e entregar a carga inteira"
   ],
-  "mood": "ativo na busca de trabalho",
+  "mood": "aliviado com frete",
   "next_initiative": {
-    "day": 162017
+    "day": 162020
   },
   "last_decision": {
-    "turn": "T000104",
-    "decision": "Amplia a divulgação da disponibilidade aos pontos de carga dos armazéns e registra a tentativa no caderno. Não presume contratação nem recebe dinheiro.",
-    "uses_knowledge": [
-      "K0500"
-    ]
+    "turn": "T000158",
+    "decision": "Acha frete grande nos pontos de carga e se prepara para sair de Ars com a carroça cheia.",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -25,7 +23,7 @@
       ]
     }
   ],
-  "wants_checked": 162014,
+  "wants_checked": 162017,
   "static_decisions": 0,
   "last_appearance_turn": "T000022",
   "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem.",

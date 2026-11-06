@@ -1,0 +1,669 @@
+{
+  "session": "S0004",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na guilda de Ars, Dante dá 5 ouros de Asura a Rolf e 5 a Frida pela ida ao labirinto. Frida diz que só segurou a lanterna e riscou as setas; Rolf diz que as setas estão no mapa comprado, aceita como paga de serviço e diz que com isso paga a parte dele da casa que Gerard e Pernida procuram. Frida aceita, dizendo que nunca viu cinco ouros juntos.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000303",
+      "turn": "T000152",
+      "day": 162016,
+      "minute": 945,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Albrecht avalia no pátio da guilda a carcaça da mantícora A: um corte só no pescoço, couro e asas inteiros, ferrão com o saco de veneno cheio. Oferece 59412 cobres pelo lote (couro, asas, ferrão, dentes e a cabeça depois do registro), a filial compra e revende à capital; a avaliação fica por escrito. Oferta em aberto, nada vendido.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000304",
+      "turn": "T000152",
+      "day": 162016,
+      "minute": 945,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No balcão da guilda, Albrecht diz a Rolf que ouviu que ele se rendeu em duas trocas no campo norte diante da princesa; Rolf confirma: duas.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000305",
+      "turn": "T000152",
+      "day": 162016,
+      "minute": 945,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "No pátio da guilda, Dante diz a Albrecht que ele vende o veneno em gotas e que recebeu o saco inteiro. Albrecht refaz a conta: revende o saco lacrado ao alquimista da capital, com o nome dos Quincy no lacre da filial, e sobe a oferta pelo lote da mantícora de 59412 para 71294 cobres, dizendo que não sobe mais. Oferta em aberto, nada vendido.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000306",
+      "turn": "T000153",
+      "day": 162016,
+      "minute": 960,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante fecha com Albrecht a venda do lote da mantícora por 71294 cobres; carregadores levam a carcaça e a cabeça, Helga paga no balcão.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000307",
+      "turn": "T000154",
+      "day": 162016,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, ao anoitecer, Frida diz que só viu o lagarto do teto quando caía; Rolf diz que bicho que caça pelo calor vem pelo alto e manda levar a lanterna baixa e olhar o teto. Rolf diz a Dante que ele não olhou para nenhum lagarto e deixou a mantícora escolher a hora, e que homem forte costuma ter pressa. Frida pergunta se os mortos desceram sem mapa; Rolf diz que não havia giz em parede nenhuma até a câmara além do dela.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000308",
+      "turn": "T000154",
+      "day": 162016,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Gerard e Pernida voltam à guilda à noite com duas casas para alugar em Ars. A de Gerard: rua dos Tanoeiros, junto do muro leste, da viúva Berta, pedra até o segundo andar, 8 quartos e pátio murado de terra batida, meia hora a pé da guilda, 1552 cobres por mês. A de Pernida: rua da Guilda, duas portas depois da ferraria, do ferreiro Kurt, 5 quartos e poço no quintal, 922 por mês. Os donos pedem um mês adiantado; nada assinado. Gerard e Pernida discutem: oito para crescer, cinco perto. Rolf diz que paga a parte dele de qualquer uma e prefere parede grossa a poço.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "fulfills": "SCH0011",
+      "importance": 5,
+      "id": "E000309",
+      "turn": "T000154",
+      "day": 162016,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, Dante diz que teme alugar e logo ter terra para governar, pede a opinião de Pernida e diz que a casa de Gerard o agradou. Pernida diz que a terra não está assinada, que o aluguel é por mês e perder um mês custa menos que o veneno, que o vale é longe e, mesmo com terra, o rei precisa de uma porta em Ars, onde ficam a guilda, a princesa e a Coroa; pergunta se o rei quer crescer ou quer perto. Gerard proclama que a casa dele agradou ao rei; Pernida diz que o rei moraria perto da ferraria, mas não precisa.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000310",
+      "turn": "T000156",
+      "day": 162016,
+      "minute": 1150,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, Dante diz a Gerard e Pernida que aluguem, ou vejam uma casa para comprar, que comprar é melhor, e que vão atrás. Gerard oferece 5 ouros para a casa do Lichtreich; Pernida, 5, e diz que é ele quem pergunta o preço; Rolf diz que comprar é do rei, que ainda não jurou, e que paga a parte dele como aluguel mensal enquanto morar lá; Frida oferece 1 ouro e guarda 4 para lanterna de latão e botas para o próximo andar.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000311",
+      "turn": "T000157",
+      "day": 162017,
+      "minute": 370,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "rest",
+      "summary": "Os Quincy, Rolf e Frida jantam na guilda e dormem no dormitório; noite sem incidentes.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 2,
+      "id": "E000312",
+      "turn": "T000157",
+      "day": 162017,
+      "minute": 370,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "No pátio da guilda, Rolf joga pedras do muro em Frida para ela aprender a levar a lanterna baixa e olhar o teto; ao meio-dia a pedra já não a acerta.",
+      "witnesses": [],
+      "actors": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000313",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Uma mensageira adulta de casa rica, com colar de ferro fino de serviçal por dívida, traz uma carta a Albrecht e espera a resposta de pé no balcão.",
+      "witnesses": [
+        "pc_dante",
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2,
+      "id": "E000314",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Albrecht prende no quadro da guilda o cartão A do terceiro andar do labirinto oeste, 53545 cobres, mapa e guardião da descida; Helga leva a cópia a Dante e diz que o mestre reserva o cartão aos Quincy por dois dias, por causa do mapa do segundo andar.",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "Um cartão A novo, do terceiro andar do labirinto oeste, preso no quadro da guilda de Ars com quatro pregos.",
+      "importance": 5,
+      "id": "E000315",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Gerard e Pernida procuram em Ars uma casa para comprar; acham à venda, na rua alta perto do palácio, a casa de pedra e ardósia de um mercador que vai para o sul, 5 quartos grandes e jardim de muro, 154 ouros, acima da bolsa do grupo; alugam então a casa da viúva Berta, e Pernida paga o mês adiantado, 1552 cobres, do próprio dinheiro.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000316",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda, ao fim da tarde, Gerard e Pernida contam a Dante: a casa da Berta está alugada e paga, com chave; a casa à venda da rua alta custa 154 ouros, e o grupo tem 67; Pernida guarda os 5 ouros para a compra. Pernida pergunta o que é o colar de ferro; Rolf responde que é dívida, que se serve até pagar e quase nunca se paga. Gerard pergunta se desta vez o coração desce junto ao terceiro andar.",
+      "witnesses": [
+        "npc_aden",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000317",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Otto acha nos pontos de carga dos armazéns de Ars um frete grande para a carroça dele e se prepara para sair da cidade no dia seguinte.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000318",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na taverna da estrada, Marta pede a Hans que deixe o quarto de cima arrumado e livre para quando o filho levar os companheiros.",
+      "witnesses": [],
+      "actors": [
+        "npc_marta",
+        "npc_hans"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000319",
+      "turn": "T000158",
+      "day": 162017,
+      "minute": 1030,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Na guilda, Dante pega o cartão A do terceiro andar e manda Gerard e Pernida na frente, Rolf e Frida atrás, pedindo a parte dele como Rei na volta. Gerard proclama cinco partes, uma do Rei; Pernida concorda; Rolf diz que o cartão veio do mapa de Dante e parte igual é justo; Frida conta que serão dez mil de novo. Helga registra o cartão como aceito pelos Quincy.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000320",
+      "turn": "T000159",
+      "day": 162018,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Gerard, Pernida, Rolf e Frida vão à casa da viúva Berta, na rua dos Tanoeiros, e dormem ali a primeira noite: pedra, oito quartos, cozinha de laje com fogão de ferro, mesa comprida, pátio murado. Rolf toma o quarto junto da porta; Frida, o menor, com janela para o pátio.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000321",
+      "turn": "T000159",
+      "day": 162018,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na alvorada do dia 19, os quatro partem para o labirinto; Pernida entrega a chave a Dante. Dante compra no mercado de Ars uma garrafa de vinho tinto escuro de rolha encerada e mantimentos para o jantar de cinco e cozinha na casa nova; a garrafa fica fechada no meio da mesa.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000322",
+      "turn": "T000159",
+      "day": 162018,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No terceiro andar do labirinto oeste não há fauna viva: sapos de ácido do tamanho de cães jazem achatados contra a pedra, ao lado de pegadas quadradas de pé de ferro afundadas no chão, velhas e novas. Em seis horas Gerard, Pernida, Rolf e Frida mapeiam o andar; Frida risca as setas e vê uma rachadura no teto antes dos outros.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4,
+      "id": "E000323",
+      "turn": "T000159",
+      "day": 162018,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Na câmara quadrada da descida do terceiro andar, feita por mão antiga, um golem de ferro antigo do tamanho de dois homens, rank S, de joelhos diante da descida, acende dentro do elmo sem rosto com a luz da lanterna de Frida e começa a se levantar. Rolf puxa Frida para trás da porta; Gerard ergue Hoffnung e o escudo; Pernida pergunta a Dante pelo Elo o que o rei diz.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 6,
+      "creature_rank": "S",
+      "id": "E000324",
+      "turn": "T000159",
+      "day": 162018,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S se levanta andando e acerta Gerard no peito através da aparada; Gerard cresce com o Milagre e ri. Pernida prende o golem com os nervos nas juntas; Gerard abre o ombro do golem com Hoffnung, e pelo corte os nervos se rompem e o golem se solta. Rolf guarda a porta com Frida atrás.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 6,
+      "creature_rank": "S",
+      "id": "E000325",
+      "turn": "T000161",
+      "day": 162018,
+      "minute": 911,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rodada 2 contra o golem de ferro antigo: o golem acerta Gerard e o lança contra a parede, mas o punho toca o fio de Hoffnung e o antebraço racha por dentro; os nervos de Pernida rebentam nas juntas, que o golem move pelo peso; Gerard, maior pelo Milagre, abre o quadril do golem.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5,
+      "id": "E000326",
+      "turn": "T000163",
+      "day": 162018,
+      "minute": 912,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rodada 3 contra o golem: Gerard apara com Hoffnung o golpe do braço do ombro aberto, e o braço do golem racha até pender torto; Pernida, pela palavra do rei, recua para olhar; Gerard abre o peito do golem da cintura ao ombro e deixa ver a brasa que o move, presa por correntes no oco do peito.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5,
+      "id": "E000327",
+      "turn": "T000164",
+      "day": 162018,
+      "minute": 913,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais forte da luta, Gerard o apara com Hoffnung e o golem se desfaz pelo próprio golpe, ajoelhado diante da descida. Pernida tira do peito aberto o núcleo, uma brasa acesa presa na gaiola das próprias correntes, inteiro. O Milagre de Gerard se desfaz; Frida diz que mataram um rei.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_golem_labirinto"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 7,
+      "creature_rank": "S",
+      "id": "E000328",
+      "turn": "T000165",
+      "day": 162018,
+      "minute": 918,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Por uma respiração, Dante sente na própria palma o peso e o calor do núcleo que Pernida segura a três andares dali; Aden, no pátio, tem a mão direita aberta sobre o joelho enquanto dura.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "por uma respiração, o Elo dá a Dante o tato do que Pernida segura: o peso e o calor do núcleo, passageiro"
+      },
+      "id": "E000329",
+      "turn": "T000165",
+      "day": 162018,
+      "minute": 918,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

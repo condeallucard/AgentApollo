@@ -166,6 +166,25 @@
         "day": 162014,
         "turn": "T000104"
       }
+    },
+    {
+      "belief": "Otto acha nos pontos de carga dos armazéns de Ars um frete grande para a carroça dele e se prepara para sair da cidade no dia seguinte.",
+      "about": [
+        "npc_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000318",
+      "confidence": "high",
+      "id": "K1192",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
     }
   ]
 }

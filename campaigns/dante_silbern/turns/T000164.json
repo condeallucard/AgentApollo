@@ -1,0 +1,444 @@
+{
+  "turn": "T000164",
+  "session": "S0004",
+  "base_revision": 161,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 912
+  },
+  "player_input": "Dizer a Pernida que está tudo bem. Nós podemos acreditar em Gerard. O Milagre acontece.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Pernida pelo Elo que está tudo bem: podem acreditar em Gerard, o Milagre acontece"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 17,
+      "total": 20,
+      "source": "engine",
+      "purpose": "ataque em npc_gerard",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000152",
+      "dc": 15,
+      "dc_basis": "CA de npc_gerard (ficha)",
+      "margin": 5,
+      "degree": "success",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 15 de npc_gerard (ficha) · escala: rei vs rei → normal",
+      "band": "limpo",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+18",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 18,
+      "total": 24,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_golem_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000153",
+      "defense": "apara",
+      "vs_total": 20,
+      "margin": 4,
+      "defended": true,
+      "provenance": "FOR 30 → +10 · espada rei → +8 (ficha npc_gerard)",
+      "id": "r2"
+    },
+    {
+      "formula": "8d10+8",
+      "mode": "normal",
+      "dice": [
+        4,
+        3,
+        3,
+        6,
+        3,
+        4,
+        8,
+        6
+      ],
+      "kept": 37,
+      "modifier": 8,
+      "total": 45,
+      "source": "engine",
+      "purpose": "Hoffnung: o golpe de npc_golem_labirinto na lâmina (dano do monstro)",
+      "actor": "npc_golem_labirinto",
+      "log_id": "D000154",
+      "id": "r3"
+    },
+    {
+      "formula": "1d20+20",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 20,
+      "total": 24,
+      "source": "engine",
+      "purpose": "ataque em npc_golem_labirinto",
+      "actor": "npc_gerard",
+      "log_id": "D000155",
+      "dc": 22,
+      "dc_basis": "CA de npc_golem_labirinto (ficha)",
+      "margin": 2,
+      "degree": "success",
+      "attack": true,
+      "provenance": "FOR 30 → mod +10 (ficha npc_gerard) · espada=rei → +8 (rules/ranks.json#attack_bonus) · dano 1d8 + mod +10 + 11d8 (rei) (rules/combat.json) · O Milagre (M): 2 degrau(s) pelo dano levado no encontro → acerto +2, +6d8 de dano (rules/combat.json#outside_powers.grows_when_hurt) · CA 22 de npc_golem_labirinto (ficha) · escala: rei vs rei → normal",
+      "band": "limpo",
+      "id": "r4"
+    },
+    {
+      "formula": "1d8+10",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 10,
+      "total": 11,
+      "source": "engine",
+      "purpose": "dano espada",
+      "actor": "npc_gerard",
+      "log_id": "D000156",
+      "id": "r5"
+    },
+    {
+      "formula": "11d8",
+      "mode": "normal",
+      "dice": [
+        3,
+        5,
+        6,
+        8,
+        6,
+        5,
+        3,
+        8,
+        3,
+        2,
+        7
+      ],
+      "kept": 56,
+      "modifier": 0,
+      "total": 56,
+      "source": "engine",
+      "purpose": "extra espada rei",
+      "actor": "npc_gerard",
+      "log_id": "D000157",
+      "id": "r6"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        1,
+        7,
+        2,
+        1,
+        3,
+        5
+      ],
+      "kept": 19,
+      "modifier": 0,
+      "total": 19,
+      "source": "engine",
+      "purpose": "O Milagre (M): 2 degrau(s)",
+      "actor": "npc_gerard",
+      "log_id": "D000158",
+      "id": "r7"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Rodada 3. Pernida aceita a palavra do rei e recua para olhar ao lado de Rolf. O golem golpeia com o braço do ombro aberto; Gerard apara com Hoffnung e o golem leva 68 no próprio braço, que pende torto. Gerard, com 2 degraus, abre o peito do golem até a brasa presa por correntes (86). Gerard 146/300 sem dano; golem 76/549.",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita a palavra do rei de que está tudo bem e de que o Milagre acontece; recua ao batente para olhar Gerard e conta ao rei onde está a luz do golem.",
+      "uses_knowledge": [
+        "K1189"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado e curioso, olhando",
+        "intentions": [
+          "Ver o Milagre acontecer como o rei vê",
+          "Não perder Frida"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Ouve o rei confiar nele; apara o golpe com Hoffnung e abre o peito do golem até a brasa.",
+      "uses_knowledge": [
+        "K1188"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "calmo e enorme, certo da vitória",
+        "intentions": [
+          "Fechar a conta do golem diante do rei",
+          "Levar a parte do Rei para casa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Estranha que Pernida não prenda; sobe a ponta da espada, ainda guardando Frida.",
+      "uses_knowledge": [
+        "K1190"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Se levanta atrás de Rolf e Pernida, ilumina Gerard e se espanta com o tamanho dele.",
+      "uses_knowledge": [
+        "K1191"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_golem_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -68,
+      "reason": "roll:r3*3/2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_golem_labirinto.json",
+      "path": "stats.hp.current",
+      "value": -86,
+      "reason": "roll:r5+r6+r7"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 3,
+      "reason": "rodada 3"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 3,
+        "order": [
+          "npc_golem_labirinto",
+          "npc_pernida",
+          "npc_rolf",
+          "npc_frida",
+          "npc_gerard"
+        ],
+        "summary": "Gerard apara o golpe com Hoffnung (r1–r2) e o golem leva 68 (r3); Pernida recua para olhar; Gerard abre o peito do golem até a brasa (86, r4–r7)",
+        "rolls": [
+          "T000164:r1",
+          "T000164:r3",
+          "T000164:r4"
+        ]
+      },
+      "reason": "registro da rodada 3"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pelo Elo, na rodada 3: Pernida aceitou e ficou olhando; Gerard aparou e o golem quebrou o próprio braço na lâmina; Gerard abriu o peito do golem, e a luz que o move está no peito, presa por correntes.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "A luz que move o golem está no peito, presa por correntes, e não na cabeça.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O golem de ferro antigo do terceiro andar é oco; o que o move é uma brasa presa por correntes de ferro no meio do peito, cujo brilho sobe por um cano até o elmo.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "tags": [
+        "labirinto",
+        "guardiao"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Rodada 3 contra o golem: Gerard apara com Hoffnung o golpe do braço do ombro aberto, e o braço do golem racha até pender torto; Pernida, pela palavra do rei, recua para olhar; Gerard abre o peito do golem da cintura ao ombro e deixa ver a brasa que o move, presa por correntes no oco do peito.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 19, tarde: rodada 3; Dante diz a Pernida que o Milagre acontece; Gerard apara (Hoffnung devolve 68) e abre o peito do golem até a brasa (golem 76/549).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "situation": "Cozinha da casa da Berta, tarde do dia 19: Dante cozinha e segue pelo Elo. Rodada 3 feita: Gerard 146/300 com 2 degraus do Milagre; golem 76/549, de braço direito pendurado e peito aberto até a brasa presa por correntes; Pernida, Rolf e Frida no batente."
+  },
+  "menu": {
+    "options": [
+      "\"Gerard. Na brasa. Termine.\"",
+      "\"Gerard. Deixe que ele dê o último golpe. Depois termine.\"",
+      "\"Pernida, diga a Rolf que o último corte é dele, se ele quiser.\"",
+      "Deixar a panela no fogo e ir pela sombra até a câmara, para ver o fim.",
+      "Mexer a panela e seguir a luta pelo Elo, em silêncio."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "A colher para no meio da volta.\n\n*Pernida.* A voz de Dante desce pelo Elo baixa e sem pressa, como desce tudo o que ele diz. *Está tudo bem. Nós podemos acreditar em Gerard.* Uma pausa, do tamanho de uma respiração. *O Milagre acontece.*\n\nA brasa pequena fica quieta um instante. Depois esfria de um jeito diferente: não de medo, mas de quem larga uma coisa que estava segurando.\n\n*Então eu olho,* responde Pernida.\n\nA brasa grande não responde com palavras. Responde com calor, tanto que Dante sente o peito esquentar como se tivesse posto a mão perto do fogão.\n\n---\n\n⚔️ Rodada 3 · Golem → Pernida → Rolf → Frida → Gerard\n\nO golem vem de novo para a coisa maior da sala, e a coisa maior da sala está maior do que nunca. Desta vez o braço inteiro, o direito, o do ombro aberto, desce de cima como martelo de forja.\n\nGerard não espera o golpe chegar ao peito. Sobe Hoffnung de través, com as duas mãos, e recebe o martelo de ferro no meio do fio.\n\n🎲 🗡️ Golem → Gerard · 1d20+17 = **20** vs CA 15 → acerta\n🎲 🛡️ Gerard apara com Hoffnung · 1d20+18 = [6] = **24** vs 20 → **aparado** (margem +4)\n\nO choque é um único estalo de cristal, tão alto que Frida encolhe os ombros na porta. Os pés de Gerard afundam dois dedos na pedra. Mas ele não se move. O braço do golem para no fio da lâmina, a um palmo do elmo de Gerard, e fica ali, tremendo.\n\nDepois racha.\n\nAs fendas nascem no punho que tocou o fio e sobem pelo braço, até o ombro já aberto, e o ombro cede de vez. O braço direito do golem não cai, mas pende torto, preso por meia junta de ferro, como galho quebrado que não soltou da árvore.\n\n🎲 Hoffnung: o golpe na lâmina volta ao golem · 8d10+8 = **45** · ⌈3/2 × 45⌉ = **68** · golem **230 → 162**\n⚙️ combat.json#outside_powers.wounds_on_touch: quem toca o fio leva uma vez e meia o próprio golpe, sem resistência\n\nGerard ri. Não grita. Ri baixo, pela primeira vez na luta, um som grosso de dentro do peito.\n\n— Ouviu, meu rei? — diz para o teto, para a pedra, para o rei a três andares dali. — Ele bateu na esperança.\n\n---\n\nPernida dá dois passos para trás, sem pressa, até ficar ao lado do batente, junto de Rolf. Calça a luva de volta. Cruza os braços e olha a luta com a cabeça inclinada para o lado.\n\nRolf olha Pernida de lado.\n\n— Não vai prender?\n\n— O rei disse que acredita — diz Pernida. — Eu quero ver o que ele vê.\n\nRolf não responde. Mas a ponta da espada dele sobe um palmo.\n\n---\n\nFrida está de pé agora, atrás dos dois, com a lanterna na altura do peito. A luz pega Gerard de costas, enorme, a capa rasgada até os joelhos, e o golem na frente dele, torto.\n\n— Ele está maior — diz, num fio de voz. — Ele está *maior* que quando entrou.\n\n— Fica — diz Rolf, mas já não puxa o braço dela.\n\n---\n\nGerard dá um passo e a câmara treme com ele.\n\nHoffnung acende inteira, a luz correndo pelo fio de baixo para cima com um zumbido que faz as lascas de ferrugem no chão pularem. O golpe vem de baixo, em diagonal, pelo quadril que já estava aberto, e sobe até o peito.\n\n🎲 🗡️ Gerard → golem · 1d20+20 = **24** vs CA 22 → acerta, limpo\n🎲 Dano · 1d8+10 = **11** · espada rei 11d8 = **56** · O Milagre, 2 degraus, 6d8 = **19** · golem **162 → 76**\n⚙️ O Milagre: 2 degraus (154 de dano levado no encontro, 1 degrau a cada 75) → acerto +2, +6d8\n\nO ferro do peito do golem se abre da cintura até o ombro torto, num corte que deixa ver por dentro: escuro, oco, e no meio do oco, presa por correntes de ferro que vêm das paredes do próprio corpo, a brasa. Não está no elmo. Está no peito. O que acende no elmo é só o reflexo dela, subindo por um cano de ferro até a cabeça sem rosto.\n\nA brasa pulsa, fraca, no fundo do corte.\n\nO golem dá um passo para trás. É o primeiro passo para trás que ele dá na luta.\n\n---\n\nNa cozinha, as duas brasas do Elo estão claras como nunca no peito de Dante: a grande, quente e calma; a pequena, fria e atenta, olhando por cima do ombro de Rolf.\n\n*Meu rei,* chega a voz de Pernida, quase com espanto. *A luz dele não está na cabeça. Está no peito, presa por correntes. Gerard abriu o caminho até ela.*\n\n*Mais um!* A voz de Gerard. *Mais um, e o milagre fecha a conta!*\n\nO carneiro solta do osso na panela.\n\n⚙️ Gerard 146/300, sem dano nesta rodada; O Milagre com 2 degraus. Golem 76/549, de braço direito pendurado e peito aberto até a brasa. Pernida, Rolf e Frida sem dano, na porta. Dante segue na cozinha.\n\n1. \"Gerard. Na brasa. Termine.\"\n2. \"Gerard. Deixe que ele dê o último golpe. Depois termine.\"\n3. \"Pernida, diga a Rolf que o último corte é dele, se ele quiser.\"\n4. Deixar a panela no fogo e ir pela sombra até a câmara, para ver o fim.\n5. Mexer a panela e seguir a luta pelo Elo, em silêncio.\n6. Outra ação (descreva)",
+  "round": {
+    "n": 3,
+    "turns": [
+      {
+        "actor": "npc_golem_labirinto",
+        "did": "Desce o braço direito como martelo; Gerard apara com Hoffnung e o golem leva 68 no braço, que pende torto",
+        "rolls": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      {
+        "actor": "npc_pernida",
+        "did": "Aceita a palavra do rei, calça a luva e recua ao batente para olhar Gerard"
+      },
+      {
+        "actor": "npc_rolf",
+        "did": "Pergunta a Pernida se não vai prender; sobe a ponta da espada"
+      },
+      {
+        "actor": "npc_frida",
+        "did": "De pé atrás dos dois, ilumina Gerard e vê que ele está maior que quando entrou"
+      },
+      {
+        "actor": "npc_gerard",
+        "did": "Com 2 degraus do Milagre, abre o peito do golem até a brasa (86)",
+        "rolls": [
+          "r4",
+          "r5",
+          "r6",
+          "r7"
+        ]
+      }
+    ]
+  },
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 35 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…»; fato F0038 «… ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM…»; fato F0039 «…Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serv…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 162,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 913,
+    "label": "K450 Primavera 19, 15:13"
+  },
+  "assigned": {
+    "events": [
+      "E000327"
+    ],
+    "knowledge": [
+      "K1235",
+      "K1236",
+      "K1237",
+      "K1238",
+      "K1239",
+      "K1240",
+      "K1241"
+    ],
+    "facts": [
+      "F0064"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T22:02:31+00:00",
+  "seal": "bb1d779a1a2c6206c8bac3eb0a669c23172fcb27f09e4220b6697450919fd18f"
+}

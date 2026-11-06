@@ -3142,6 +3142,365 @@
         "day": 162016,
         "turn": "T000150"
       }
+    },
+    {
+      "belief": "Gerard e Pernida voltam à guilda à noite com duas casas para alugar em Ars. A de Gerard: rua dos Tanoeiros, junto do muro leste, da viúva Berta, pedra até o segundo andar, 8 quartos e pátio murado de terra batida, meia hora a pé da guilda, 1552 cobres por mês. A de Pernida: rua da Guilda, duas portas depois da ferraria, do ferreiro Kurt, 5 quartos e poço no quintal, 922 por mês. Os donos pedem um mês adiantado; nada assinado. Gerard e Pernida discutem: oito para crescer, cinco perto. Rolf diz que paga a parte dele de qualquer uma e prefere parede grossa a poço.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1151",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "À mesa da guilda, Dante diz que teme alugar e logo ter terra para governar, pede a opinião de Pernida e diz que a casa de Gerard o agradou. Pernida diz que a terra não está assinada, que o aluguel é por mês e perder um mês custa menos que o veneno, que o vale é longe e, mesmo com terra, o rei precisa de uma porta em Ars, onde ficam a guilda, a princesa e a Coroa; pergunta se o rei quer crescer ou quer perto. Gerard proclama que a casa dele agradou ao rei; Pernida diz que o rei moraria perto da ferraria, mas não precisa.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000310",
+      "confidence": "high",
+      "id": "K1157",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "À mesa da guilda, Dante diz a Gerard e Pernida que aluguem, ou vejam uma casa para comprar, que comprar é melhor, e que vão atrás. Gerard oferece 5 ouros para a casa do Lichtreich; Pernida, 5, e diz que é ele quem pergunta o preço; Rolf diz que comprar é do rei, que ainda não jurou, e que paga a parte dele como aluguel mensal enquanto morar lá; Frida oferece 1 ouro e guarda 4 para lanterna de latão e botas para o próximo andar.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000311",
+      "confidence": "high",
+      "id": "K1162",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Os Quincy, Rolf e Frida jantam na guilda e dormem no dormitório; noite sem incidentes.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000312",
+      "confidence": "high",
+      "id": "K1168",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Gerard e Pernida procuram em Ars uma casa para comprar; acham à venda, na rua alta perto do palácio, a casa de pedra e ardósia de um mercador que vai para o sul, 5 quartos grandes e jardim de muro, 154 ouros, acima da bolsa do grupo; alugam então a casa da viúva Berta, e Pernida paga o mês adiantado, 1552 cobres, do próprio dinheiro.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000316",
+      "confidence": "high",
+      "id": "K1184",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "Na guilda, ao fim da tarde, Gerard e Pernida contam a Dante: a casa da Berta está alugada e paga, com chave; a casa à venda da rua alta custa 154 ouros, e o grupo tem 67; Pernida guarda os 5 ouros para a compra. Pernida pergunta o que é o colar de ferro; Rolf responde que é dívida, que se serve até pagar e quase nunca se paga. Gerard pergunta se desta vez o coração desce junto ao terceiro andar.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000317",
+      "confidence": "high",
+      "id": "K1189",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "Na guilda, Dante pega o cartão A do terceiro andar e manda Gerard e Pernida na frente, Rolf e Frida atrás, pedindo a parte dele como Rei na volta. Gerard proclama cinco partes, uma do Rei; Pernida concorda; Rolf diz que o cartão veio do mapa de Dante e parte igual é justo; Frida conta que serão dez mil de novo. Helga registra o cartão como aceito pelos Quincy.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000320",
+      "confidence": "high",
+      "id": "K1201",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Dante, Gerard, Pernida, Rolf e Frida vão à casa da viúva Berta, na rua dos Tanoeiros, e dormem ali a primeira noite: pedra, oito quartos, cozinha de laje com fogão de ferro, mesa comprida, pátio murado. Rolf toma o quarto junto da porta; Frida, o menor, com janela para o pátio.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1207",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "No terceiro andar do labirinto oeste não há fauna viva: sapos de ácido do tamanho de cães jazem achatados contra a pedra, ao lado de pegadas quadradas de pé de ferro afundadas no chão, velhas e novas. Em seis horas Gerard, Pernida, Rolf e Frida mapeiam o andar; Frida risca as setas e vê uma rachadura no teto antes dos outros.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000323",
+      "confidence": "high",
+      "id": "K1213",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Na câmara quadrada da descida do terceiro andar, feita por mão antiga, um golem de ferro antigo do tamanho de dois homens, rank S, de joelhos diante da descida, acende dentro do elmo sem rosto com a luz da lanterna de Frida e começa a se levantar. Rolf puxa Frida para trás da porta; Gerard ergue Hoffnung e o escudo; Pernida pergunta a Dante pelo Elo o que o rei diz.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000324",
+      "confidence": "high",
+      "id": "K1217",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S se levanta andando e acerta Gerard no peito através da aparada; Gerard cresce com o Milagre e ri. Pernida prende o golem com os nervos nas juntas; Gerard abre o ombro do golem com Hoffnung, e pelo corte os nervos se rompem e o golem se solta. Rolf guarda a porta com Frida atrás.",
+      "about": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000325",
+      "confidence": "high",
+      "id": "K1224",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000161"
+      }
+    },
+    {
+      "belief": "O golem de ferro antigo não tem nada por dentro além do caminho por onde a força anda; os nervos se rompem onde o ferro é cortado, então prendê-lo longe dos cortes.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1226",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000161"
+      }
+    },
+    {
+      "belief": "Rodada 2 contra o golem de ferro antigo: o golem acerta Gerard e o lança contra a parede, mas o punho toca o fio de Hoffnung e o antebraço racha por dentro; os nervos de Pernida rebentam nas juntas, que o golem move pelo peso; Gerard, maior pelo Milagre, abre o quadril do golem.",
+      "about": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "Os nervos não seguram o golem de ferro antigo: ele não se move por nervos, move-se pelo peso.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1233",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "Rodada 3 contra o golem: Gerard apara com Hoffnung o golpe do braço do ombro aberto, e o braço do golem racha até pender torto; Pernida, pela palavra do rei, recua para olhar; Gerard abre o peito do golem da cintura ao ombro e deixa ver a brasa que o move, presa por correntes no oco do peito.",
+      "about": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000327",
+      "confidence": "high",
+      "id": "K1239",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "A luz que move o golem está no peito, presa por correntes, e não na cabeça.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1241",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais forte da luta, Gerard o apara com Hoffnung e o golem se desfaz pelo próprio golpe, ajoelhado diante da descida. Pernida tira do peito aberto o núcleo, uma brasa acesa presa na gaiola das próprias correntes, inteiro. O Milagre de Gerard se desfaz; Frida diz que mataram um rei.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_golem_labirinto"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1245",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000165"
+      }
     }
   ]
 }

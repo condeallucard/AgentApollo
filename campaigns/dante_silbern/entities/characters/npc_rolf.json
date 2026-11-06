@@ -81,9 +81,9 @@
     }
   },
   "money": {
-    "copper": 0
+    "copper": 9997
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_labirinto_oeste",
   "conditions": [],
   "injuries": [],
   "titles": [],

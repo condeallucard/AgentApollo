@@ -1,0 +1,9 @@
+{
+  "id": "loc_quarto_pernida",
+  "name": "Quarto da Pernida, casa da Berta",
+  "kind": "edificio",
+  "parent": "loc_casa_berta_ars",
+  "private_to": [
+    "npc_pernida"
+  ]
+}

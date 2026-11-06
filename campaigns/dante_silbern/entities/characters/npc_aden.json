@@ -66,9 +66,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_campo_duelos_ars",
   "conditions": [],
   "injuries": [],

@@ -26,6 +26,7 @@ Cápsula de estilo da campanha; regras gerais ficam no AGENTS.md e nas skills.
 - T000101: a promoção A é enorme para a família; o poder de Dante não banaliza esse reconhecimento.
 - T000108: dar peso à distribuição da alma e ao crescimento dos Quincy; a busca de candidatos precisa produzir ações e relatos concretos, sem inventar resultados; referência em `gm/yhwach_partilha.md`.
 - T000110–T000112: respeitar sigilo prévio e separar linhagem, Schrift e Vollständig conforme as decisões da mesa em `world/table_rules.json`; não inventar nomes de Schrifts canônicas.
+- T000150 (OOC do jogador, 2026-11-06): luta contra chefe ou inimigo nomeado (guardião de andar, chefe, quem tem nome ou já matou gente) vai em rodadas com menu a cada rodada, no ritmo do duelo de Gerard e Rolf, mesmo 2+ ranks abaixo de Dante. A escala segue (`rules/ranks.json#scale_resolution`): sem dado e o inimigo não fere Dante, mas ele age a cada rodada com tática própria (voa, foge, chama a cria, usa o terreno) e o jogador escolhe a resposta; fauna e capanga continuam de passagem, em montagem.
 
 ## Maneirismos de formatação
 - Fala em travessão, um parágrafo por fala; NPCs conversam entre si e reagem uns aos outros.
@@ -61,4 +62,4 @@ Cápsula de estilo da campanha; regras gerais ficam no AGENTS.md e nas skills.
 
 ## Trilha
 
-Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). Coro e sino só em momento sagrado e grande (Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391), nunca em toda flecha. Luta comum: cordas e percussão. O som da cena segue a paleta Quincy na prosa: estalo, zumbido, cristal. Linha 🎵 apenas na abertura da luta e nas viradas de fase, conforme round_narration.
+Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). A fonte serve só ao momento sagrado e grande (Kirchenlied, Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391): coro e badaladas dentro da prosa, presos ao que acontece, que só Dante ouve, como no Kirchenlied do T000132. Nunca em toda flecha. Luta e cena comum: só o som da cena, na prosa, pela paleta Quincy (estalo, zumbido, tilintar, cristal). Sem linha de trilha (`rules/narration.json#soundtrack`).

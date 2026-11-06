@@ -1,0 +1,127 @@
+{
+  "turn": "T000160",
+  "session": "S0004",
+  "base_revision": 157,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 910
+  },
+  "player_input": "Migração do recado nº 26 (leva 91)",
+  "intent": {
+    "type": "meta.migracao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Migração do recado nº 26: quartos na casa da Berta e a busca dos companheiros"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_quarto_dante.json",
+      "value": {
+        "id": "loc_quarto_dante",
+        "name": "Quarto do Dante, casa da Berta",
+        "kind": "edificio",
+        "parent": "loc_casa_berta_ars",
+        "private_to": [
+          "pc_dante"
+        ]
+      },
+      "reason": "recado nº 26: o quarto do PC é privado"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_quarto_gerard.json",
+      "value": {
+        "id": "loc_quarto_gerard",
+        "name": "Quarto do Gerard, casa da Berta",
+        "kind": "edificio",
+        "parent": "loc_casa_berta_ars",
+        "private_to": [
+          "npc_gerard"
+        ]
+      },
+      "reason": "recado nº 26: lugar próprio do companheiro"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_quarto_pernida.json",
+      "value": {
+        "id": "loc_quarto_pernida",
+        "name": "Quarto da Pernida, casa da Berta",
+        "kind": "edificio",
+        "parent": "loc_casa_berta_ars",
+        "private_to": [
+          "npc_pernida"
+        ]
+      },
+      "reason": "recado nº 26: lugar próprio do companheiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_gerard.json",
+      "path": "goals[id=G3].seeks",
+      "value": {
+        "what": "adultos voluntários com potencial para crescer, ajudar e melhorar",
+        "where": "loc_ars"
+      },
+      "reason": "recado nº 26: a busca do G3"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_pernida.json",
+      "path": "goals[id=G3].seeks",
+      "value": {
+        "what": "adultos voluntários com potencial, incluindo ofícios e habilidades além do combate",
+        "where": "loc_ars"
+      },
+      "reason": "recado nº 26: a busca do G3"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 158,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 910,
+    "label": "K450 Primavera 19, 15:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T19:15:38+00:00",
+  "seal": "52e5b523686fe2453d82bab1bf01fdd0441655c5faf6ae8e33ec09a8ec490f21"
+}

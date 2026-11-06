@@ -9,21 +9,23 @@
     }
   ],
   "intentions": [
-    "Andar com os Quincy até o fim da primavera, trabalhando, comendo e dormindo com eles, e ao fim dar a resposta de lealdade",
-    "Ver a quem os Quincy respondem e o que fazem"
+    "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+    "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade"
   ],
-  "mood": "atento, sem pressa de julgar",
+  "mood": "respeito seco, refazendo as contas sobre os Quincy",
   "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante.",
   "next_initiative": {
-    "day": 162016
+    "day": 162021
   },
-  "wants_checked": 162016,
+  "wants_checked": 162018,
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Corta a criatura que vem sobre Frida num golpe só, sem esperar ordem, e volta à retaguarda sem comentar.",
-    "uses_knowledge": []
+    "turn": "T000165",
+    "decision": "Vê o golem cair na lâmina que ele próprio enfrentou no campo; embainha a espada e reconhece que teve sorte de bater em Gerard de chapa.",
+    "uses_knowledge": [
+      "K1190"
+    ]
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -32,6 +34,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000150",
+  "last_appearance_turn": "T000165",
   "location_note": "na cidade, por conta própria"
 }

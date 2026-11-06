@@ -1,0 +1,300 @@
+{
+  "turn": "T000152",
+  "session": "S0004",
+  "base_revision": 149,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 900
+  },
+  "player_input": "Dar 5 Ouros para cada. Rolf e Frida. Pedir a Albrecht a avaliação da carcaça da mantícora.",
+  "intent": {
+    "type": "economy.trade",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante paga 5 ouros a Rolf e a Frida pela ida ao labirinto e pede a Albrecht a avaliação da carcaça da mantícora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d50001+9999",
+      "mode": "normal",
+      "dice": [
+        49413
+      ],
+      "kept": 49413,
+      "modifier": 9999,
+      "total": 59412,
+      "source": "engine",
+      "purpose": "oferta de compra de Albrecht pela carcaça da mantícora A (corpo inteiro, ferrão, asas; cabeça fica como prova)",
+      "why": "material de criatura A vale na faixa A de economy.json#quest_rewards (10000–60000), como a aranha A (18000, T000044); preço pelo item e região, nunca pela riqueza do PC",
+      "log_id": "D000110",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Paga entregue e aceita pelos dois; Albrecht avalia no pátio e oferece 59412 cobres pelo lote (rolagem na faixa A); oferta em aberto. Albrecht confirma com Rolf o duelo do campo norte.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Aceita os 5 ouros como paga de serviço, diz que as setas de Frida estão no mapa comprado e que com isso paga a parte dele da casa; confirma a Albrecht, em uma palavra, que se rendeu em duas trocas.",
+      "uses_knowledge": [
+        "K0943"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, satisfeito com a paga certa",
+        "intentions": [
+          "Andar com os Quincy até o fim da primavera, trabalhando, comendo e dormindo com eles, e ao fim dar a resposta de lealdade",
+          "Ver a quem os Quincy respondem e o que fazem",
+          "Pagar a própria parte da casa do grupo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Hesita porque só segurou a lanterna e riscou as setas; aceita depois de Rolf lembrar que as setas estão no mapa, apertando a bolsa contra o peito.",
+      "uses_knowledge": [
+        "K0705"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atordoada e orgulhosa, com cinco ouros na mão",
+        "intentions": [
+          "Aprender vendo o rei trabalhar e contar a Gerard o que errar",
+          "Repetir com Gerard o treino de base com o dobro de pressão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Vem à chamada de Helga; pergunta a Rolf pelo duelo do campo norte que ouviu contar; avalia a carcaça no pátio e oferece 59412 pelo lote, por escrito, aberta a venda a outro.",
+      "uses_knowledge": [
+        "K1067",
+        "K0716"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1",
+        "E000245"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "metódico, impressionado com o abate limpo",
+        "intentions": [
+          "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação",
+          "Comprar o lote da mantícora e revendê-lo à capital"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -20000,
+      "reason": "paga a Rolf e Frida: 5 ouros de Asura a cada um (10000 cobres cada)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "money.copper",
+      "value": 10000,
+      "reason": "paga de Dante pela ida ao labirinto: 5 ouros"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_frida.json",
+      "path": "money.copper",
+      "value": 10000,
+      "reason": "paga de Dante pela ida ao labirinto: 5 ouros"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=carcaca_manticora_andar2].appraisal_pending",
+      "value": false,
+      "reason": "avaliada por Albrecht no T000152"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=carcaca_manticora_andar2].value_copper",
+      "value": 59412,
+      "reason": "oferta de compra da filial de Ars, rolada na faixa A"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "carcaca_manticora_a_preservada",
+        "region": "loc_ars",
+        "price_copper": 59412,
+        "turn": "T000152",
+        "basis": "oferta de Albrecht pelo lote da mantícora A: um corte só, couro e asas inteiros, ferrão com o saco de veneno cheio, dentes e a cabeça após o registro; faixa A de economy.json#quest_rewards, rolada",
+        "status": "offered"
+      },
+      "reason": "avaliação de Albrecht"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_albrecht_guilda",
+      "item": {
+        "belief": "No dia 16, no campo norte de Ars, Rolf se rendeu a Gerard dos Quincy em duas trocas, diante da princesa Hilda; o próprio Rolf confirmou",
+        "about": [
+          "npc_rolf"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_rolf"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na guilda de Ars, Dante dá 5 ouros de Asura a Rolf e 5 a Frida pela ida ao labirinto. Frida diz que só segurou a lanterna e riscou as setas; Rolf diz que as setas estão no mapa comprado, aceita como paga de serviço e diz que com isso paga a parte dele da casa que Gerard e Pernida procuram. Frida aceita, dizendo que nunca viu cinco ouros juntos.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "summary": "Albrecht avalia no pátio da guilda a carcaça da mantícora A: um corte só no pescoço, couro e asas inteiros, ferrão com o saco de veneno cheio. Oferece 59412 cobres pelo lote (couro, asas, ferrão, dentes e a cabeça depois do registro), a filial compra e revende à capital; a avaliação fica por escrito. Oferta em aberto, nada vendido.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No balcão da guilda, Albrecht diz a Rolf que ouviu que ele se rendeu em duas trocas no campo norte diante da princesa; Rolf confirma: duas.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 17, tarde: Dante paga 5 ouros a Rolf e a Frida; Rolf diz que paga a parte dele da casa. Albrecht confirma com Rolf o duelo e oferece 59412 pela carcaça da mantícora (em aberto).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "time_label": "tarde,dia17",
+    "situation": "Pátio da guilda de Ars, tarde do dia 17. Dante pagou 5 ouros a Rolf e 5 a Frida pela ida ao labirinto. Albrecht avaliou a carcaça da mantícora e ofereceu 59412 cobres pelo lote, por escrito; nada vendido. Três placas de um grupo morto com Helga. Gerard e Pernida voltam à noite com as casas."
+  },
+  "menu": {
+    "options": [
+      "Aceitar os 59.412 cobres e fechar a venda com a filial.",
+      "[Persuasão · CAR] Pedir mais pelo veneno e pelo saco inteiro.",
+      "Perguntar a Helga de quem eram as três placas.",
+      "Perguntar a Rolf e a Frida o que viram no andar.",
+      "Esperar Gerard e Pernida para ouvir as casas que acharam."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "O salão da guilda está no meio da tarde. Um grupo de anões discute a partilha de um saque numa mesa do canto, apontando cada moeda com o dedo grosso. Perto da janela, uma elfa de capa verde lê o quadro devagar, com o dedo correndo cartão por cartão, e um rapaz humano de placa de ferro novinha espera atrás dela sem coragem de pedir passagem. O cheiro é de cerveja e de couro molhado. As duas mesas que pararam de beber por causa da cabeça da mantícora ainda não voltaram ao próprio assunto.\n\nDante tira do Bolso duas bolsas pequenas e põe uma diante de Rolf e outra diante de Frida, no balcão.\n\n— Cinco ouros — diz. — Para cada um.\n\nO som é o de metal pesado sobre madeira: dez moedas de ouro de Asura, que não se ouvem muito naquele salão. Um dos anões do canto se cala no meio da conta.\n\nFrida olha a bolsa e não a toca. As orelhas caídas se erguem de uma vez, depois descem.\n\n— Eu só segurei a lanterna. — A voz sai direta, mas baixa. — E risquei as setas.\n\n— As setas estão no mapa que a guilda comprou — diz Rolf, sem olhar para ela. Pega a própria bolsa, sente o peso na palma calejada e não abre. — É paga de serviço. Aceito. — Os olhos escuros vão até Dante. — Com isto pago a minha parte da casa que os dois estão procurando.\n\nFrida respira fundo. Pega a bolsa com as duas mãos, como pegou a lanterna de manhã, e a aperta contra o peito largo, por cima da camisa esticada.\n\n— Cinco ouros. — Repete como quem confere uma conta. — Eu nunca vi cinco ouros juntos.\n\n⚙️ Paga de Dante a Rolf e a Frida pela ida ao labirinto: 5 ouros de Asura a cada um (1 ouro = 2.000 cobres, economy.json#coins) · 💰 Dante **62.045 → 42.045 cobres** · Rolf **0 → 10.000** · Frida **0 → 10.000**\n\nNa porta, Aden continua de pé, de olhos fechados. A mão direita se fecha devagar, como quem guarda uma coisa pequena.\n\nHelga já tinha mandado o garoto da cozinha chamar o mestre. Albrecht sai da sala dos fundos com as mangas arregaçadas e um caderno debaixo do braço. É um homem robusto, de ombros largos e cabelo castanho curto com fios grisalhos. Para diante do balcão e olha primeiro a cabeça da mantícora, depois Rolf.\n\n— Ouvi dizer que o senhor se rendeu em duas trocas — diz, baixo e direto. — No campo norte, diante da princesa.\n\n— Duas — responde Rolf. — Ouviu certo.\n\nAlbrecht guarda isso com um aceno curto e não pergunta mais. Abre o caderno na página em branco.\n\n— A carcaça, senhor Silbern. Aqui dentro não cabe. No pátio.\n\nNo pátio dos fundos o cavalariço halfling vê o que sai do ar ao lado do cocho e larga o balde pela terceira vez no dia. A mantícora fica estendida na terra batida, do tamanho de um cavalo de carroça. O pelo de leão cor de ferrugem ainda brilha. As asas de couro estão dobradas e inteiras, e a cauda se estende atrás dela com o ferrão do tamanho de um antebraço, ainda úmido na ponta. No pescoço há um único corte, reto, que não rasgou nada além do que separou.\n\nAlbrecht dá a volta no corpo duas vezes, sem pressa. Abre uma asa até onde ela vai e conta as nervuras com o dedo. Passa a mão pelo couro do flanco no sentido do pelo, depois contra. Agacha-se junto da cauda e não toca no ferrão: aproxima o caderno, olha a gota que pende da ponta e se levanta.\n\n— Um corte. — Não é pergunta. — Nenhum furo no couro, nenhuma queimadura, a asa inteira. — Aponta a cauda com a pena. — E o ferrão cheio. Os alquimistas da capital pagam o veneno de mantícora em gotas, e esta guardou o saco inteiro.\n\nFrida, na porta do pátio com a bolsa ainda apertada, estica o pescoço para ver. Rolf fica atrás dela, de braços cruzados.\n\nAlbrecht escreve, risca, escreve de novo. Depois vira o caderno para Dante.\n\n🎲 Oferta de Albrecht pela carcaça da mantícora A · 1d50001+9999 = [49413]+9999 = **59412 cobres**\n⚙️ Material de criatura A na faixa A de economy.json#quest_rewards (10.000 a 60.000); referência praticada em Ars: a aranha A, 18.000 (T000044). O preço vem do item e da região, nunca da bolsa do PC.\n\n— Cinquenta e nove mil, quatrocentos e doze cobres pelo lote: couro, asas, ferrão com o saco, dentes, e a cabeça depois que o registro estiver fechado. — Fecha o caderno. — É mais do que o cartão pagou. Isso acontece quando o abate não estraga nada. A filial compra, e eu revendo à capital. Se o senhor quiser vender a outro, a avaliação fica por escrito do mesmo jeito.\n\nO cavalariço, de balde vazio na mão, olha os dentes da mantícora e dá um passo para trás.\n\nHelga, encostada no batente do pátio, anota a oferta no livro. Rolf olha o corte no pescoço do bicho, depois a mão direita de Dante, e não diz nada. O sol da tarde já bate oblíquo no muro do pátio. Faltam umas horas até a noite e a volta de Gerard e Pernida.\n\n⚙️ Oferta em aberto: 59.412 cobres pelo lote da mantícora. Nada vendido ainda; a carcaça segue de Dante. Três quartos de hora entre a paga e a avaliação.\n\n1. Aceitar os 59.412 cobres e fechar a venda com a filial.\n2. [Persuasão · CAR] Pedir mais pelo veneno e pelo saco inteiro.\n3. Perguntar a Helga de quem eram as três placas.\n4. Perguntar a Rolf e a Frida o que viram no andar.\n5. Esperar Gerard e Pernida para ouvir as casas que acharam.\n6. Outra ação (descreva)",
+  "revision_after": 150,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 945,
+    "label": "K450 Primavera 17, 15:45"
+  },
+  "assigned": {
+    "events": [
+      "E000303",
+      "E000304",
+      "E000305"
+    ],
+    "knowledge": [
+      "K1113",
+      "K1114",
+      "K1115",
+      "K1116",
+      "K1117",
+      "K1118",
+      "K1119",
+      "K1120",
+      "K1121",
+      "K1122",
+      "K1123",
+      "K1124",
+      "K1125",
+      "K1126",
+      "K1127",
+      "K1128",
+      "K1129",
+      "K1130"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T13:37:06+00:00",
+  "seal": "45da5cdb92a715cf664bca01fee0e3ae119169d5ba4815888b99f5ddaefc65fa"
+}

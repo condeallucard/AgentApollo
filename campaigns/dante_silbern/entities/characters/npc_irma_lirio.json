@@ -62,9 +62,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 300
-  },
   "location": "loc_lirio_prata_ars",
   "conditions": [],
   "injuries": [],

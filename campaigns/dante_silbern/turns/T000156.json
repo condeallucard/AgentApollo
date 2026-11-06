@@ -1,0 +1,141 @@
+{
+  "turn": "T000156",
+  "session": "S0004",
+  "base_revision": 153,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1140
+  },
+  "player_input": "Meu medo é alugar e jaja termos uma concessão de terras o que acha Pernidas? Eu gostei da casa do Gerard.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz que teme alugar e logo ter concessão de terras, pede a opinião de Pernida e diz que gostou da casa de Gerard"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa sem teste. Pernida responde: a terra não está assinada; o aluguel é por mês e perder um mês custa pouco; o vale é longe e, com terra, o rei ainda precisa de uma porta em Ars; pergunta se o rei quer crescer ou perto. Gerard proclama que a casa dele agradou. Nada assinado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Responde que a terra não está assinada, que um mês de aluguel é pouco a perder e que o rei precisa de uma porta em Ars mesmo com terra; cede a própria casa sem brigar e pergunta se o rei quer crescer ou perto.",
+      "uses_knowledge": [
+        "K0806",
+        "K1151"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pensativo, convencido de que a casa em Ars serve com ou sem terra",
+        "intentions": [
+          "Saber qual casa o rei quer e acertar o preço com o dono",
+          "Entender este mundo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Segura a fala quando Pernida levanta a mão; depois proclama que a casa dele agradou ao rei.",
+      "uses_knowledge": [
+        "K1150"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "triunfante, a casa dele agradou ao rei",
+        "intentions": [
+          "Que o rei feche a casa da viúva Berta, com pátio de treino",
+          "Continuar formando Frida com o dobro de pressão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, Dante diz que teme alugar e logo ter terra para governar, pede a opinião de Pernida e diz que a casa de Gerard o agradou. Pernida diz que a terra não está assinada, que o aluguel é por mês e perder um mês custa menos que o veneno, que o vale é longe e, mesmo com terra, o rei precisa de uma porta em Ars, onde ficam a guilda, a princesa e a Coroa; pergunta se o rei quer crescer ou quer perto. Gerard proclama que a casa dele agradou ao rei; Pernida diz que o rei moraria perto da ferraria, mas não precisa.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 17, noite: Dante teme alugar antes da terra; Pernida diz que um mês é pouco a perder e que o rei precisa de uma porta em Ars; Gerard proclama que a casa dele agradou.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "noite,dia17",
+    "situation": "Salão da guilda de Ars, noite do dia 17. Dante disse que temia alugar antes de uma concessão de terras e que gostou da casa de Gerard; Pernida respondeu que o aluguel é por mês e que, com terra, o rei ainda precisa de uma porta em Ars. Casas: viúva Berta (8 quartos, pátio, 1552/mês) e ferreiro Kurt (5 quartos, poço, 922/mês); um mês adiantado, nada assinado. Três placas com Helga."
+  },
+  "menu": {
+    "options": [
+      "Alugar a casa da viúva Berta e pagar o mês adiantado.",
+      "Ir amanhã cedo com Gerard e Pernida ver a casa da Berta antes de fechar.",
+      "Perguntar a Helga se o arquivo já disse de quem eram as três placas.",
+      "Pedir a Albrecht o próximo cartão de risco alto para os Quincy.",
+      "Jantar com os quatro no salão e encerrar a noite na guilda."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "A cozinha manda a primeira panela de cebola para a mesa dos anões, e o cheiro chega antes do prato. Na mesa ao lado, dois carroceiros humanos discutem o preço do feno como quem discute uma guerra. A elfa de capa verde ainda está no quadro, agora com um cartão na mão, decidindo.\n\nDante olha as duas folhas alinhadas na mesa. Depois olha Pernida.\n\n— Temo alugar hoje — diz, baixo — e amanhã ter terra para governar. — Uma pausa. — O que acha, Pernida? — Os dedos tocam a folha do pátio, de leve. — A casa de Gerard me agradou.\n\nGerard abre a boca. Pernida levanta a mão de luva, sem olhar para ele, e Gerard, por milagre, fecha a boca.\n\nPernida fica um tempo quieto, olhando a folha de Gerard como olhou a carapaça da aranha uma vez: procurando por onde dobra.\n\n— A terra não está assinada. — Diz devagar, uma coisa de cada vez. — A princesa pediu. A Coroa não respondeu.\n\nVira a folha para o lado de Dante.\n\n— O aluguel é por mês. — Bate o dedo na linha do adiantamento. — Se a terra vier, a gente perde um mês. Mil quinhentos e cinquenta e dois. — Ergue os olhos. — É menos que o veneno.\n\nGerard solta um riso curto pelo nariz, mas não interrompe.\n\n— E o vale é longe. — Pernida inclina a cabeça. — Eu vi o papel com a princesa. Três dias? Mais? — Não espera resposta. — A guilda fica aqui. A princesa fica aqui. A Coroa fica aqui. — Põe a mão espalmada em cima da folha do pátio, ao lado da de Frida, que tira a dela depressa. — Com terra, o rei ainda precisa de uma porta em Ars.\n\nFica um instante calado. Depois, a pergunta que guardou para o fim:\n\n— A minha é perto. A dele é grande. — Olha Dante direto, sem malícia. — O rei quer crescer ou quer perto?\n\nGerard não aguenta mais.\n\n— Meu rei já disse! — A voz enche o canto do salão, e um dos carroceiros perde o fio do feno. — Agradou! A casa de Gerard agradou ao rei! — Bate as duas mãos na mesa. — Pernida, admita! Até a mão sabe que um rei não mora ao lado de uma ferraria!\n\n— Moraria — diz Pernida. — Mas não precisa.\n\nRolf, de costas para a parede, desvia os olhos da folha para Dante e fica esperando, como esperou com a bagagem aos pés no pátio de manhã. Frida segura a caneca com as duas mãos e não bebe.\n\nNa porta, Aden continua de pé, de olhos fechados. Não diz nada. A mão direita se abre devagar, como quem solta uma coisa que já não precisa segurar.\n\n⚙️ Nada assinado. A casa da viúva Berta pede 1.552 cobres por mês, com um mês adiantado; a do ferreiro Kurt, 922. Dez minutos de conversa.\n\n1. Alugar a casa da viúva Berta e pagar o mês adiantado.\n2. Ir amanhã cedo com Gerard e Pernida ver a casa da Berta antes de fechar.\n3. Perguntar a Helga se o arquivo já disse de quem eram as três placas.\n4. Pedir a Albrecht o próximo cartão de risco alto para os Quincy.\n5. Jantar com os quatro no salão e encerrar a noite na guilda.\n6. Outra ação (descreva)",
+  "revision_after": 154,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1150,
+    "label": "K450 Primavera 17, 19:10"
+  },
+  "assigned": {
+    "events": [
+      "E000310"
+    ],
+    "knowledge": [
+      "K1153",
+      "K1154",
+      "K1155",
+      "K1156",
+      "K1157",
+      "K1158"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T14:29:04+00:00",
+  "seal": "13a0188b64d625e49c5487e32e58718f32e170abe1b722e6379bfc6e768de45f"
+}

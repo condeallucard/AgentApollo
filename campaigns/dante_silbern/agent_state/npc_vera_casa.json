@@ -7,14 +7,13 @@
   ],
   "mood": "ocupada com o atendimento da noite",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000099",
-    "decision": "Conclui a hora e desce com Dante; devolve chave e xícara e se despede com afeto preservado, dizendo que gostou do retorno e que ele pode procurá-la se voltar, conforme a disponibilidade dela. Retoma a própria manhã sem assumir compromisso novo.",
+    "turn": "T000158",
+    "decision": "Ouve de um cliente da guilda que o rei dos Quincy deixou a aranha para os dele; guarda a história para contar a quem chegar.",
     "uses_knowledge": [
-      "K0584",
-      "K0587"
+      "K1195"
     ]
   },
   "reflections": [
@@ -26,7 +25,7 @@
       ]
     }
   ],
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000099",
-  "wants_checked": 162013
+  "wants_checked": 162017
 }

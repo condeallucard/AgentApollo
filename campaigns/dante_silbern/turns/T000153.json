@@ -1,0 +1,178 @@
+{
+  "turn": "T000153",
+  "session": "S0004",
+  "base_revision": 150,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 945
+  },
+  "player_input": "Opção 2: [Persuasão · CAR] Pedir mais pelo veneno e pelo saco inteiro.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante pede a Albrecht mais pelo veneno e pelo saco inteiro da mantícora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "pedir mais pelo veneno e pelo saco inteiro; fixado antes: falha = Albrecht mantém 59412; raspando +5%, limpo +10%, com sobra +15%, escala +20% sobre a oferta (criação do GM, variação 'negociacao' de economy.json#price_rules)",
+      "attribute": "CAR",
+      "dc": 10,
+      "dc_basis": "CD 10 = passiva de quem resiste: npc_albrecht_guilda Carisma 10 (CAR 10) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 26 +4 distribuicao_da_alma → mod +10 (ficha pc_dante) · CD 10 = passiva de quem resiste: npc_albrecht_guilda Carisma 10 (CAR 10) (rules/checks.json#forms) · faixa: CAR 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'gente comum' → 4 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão de Dante contra a passiva de Albrecht: sucesso automático, escala. Fixado antes: escala = +20%. Albrecht sobe a oferta de 59412 para 71294, com o saco do veneno lacrado pela filial com o nome dos Quincy; oferta em aberto.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Refaz a conta pelo saco inteiro e pelo nome dos Quincy no lacre; sobe a oferta para 71294 e diz que é o teto.",
+      "uses_knowledge": [
+        "K1123"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "metódico, convencido sem que lhe pedissem um número",
+        "intentions": [
+          "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação",
+          "Comprar o lote da mantícora e revender o saco de veneno lacrado à capital com o nome dos Quincy"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried[id=carcaca_manticora_andar2].value_copper",
+      "value": 71294,
+      "reason": "oferta negociada por Albrecht, +20% pela escala da Persuasão"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "carcaca_manticora_a_preservada",
+        "region": "loc_ars",
+        "price_copper": 71294,
+        "turn": "T000153",
+        "basis": "oferta de Albrecht renegociada: saco de veneno revendido lacrado, com o nome dos Quincy no lacre",
+        "status": "offered",
+        "variation": {
+          "kind": "negociacao",
+          "note": "Persuasão de Dante, sucesso automático na faixa escala; +20% fixado antes do teste sobre 59412 (T000152)"
+        }
+      },
+      "reason": "renegociação"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "No pátio da guilda, Dante diz a Albrecht que ele vende o veneno em gotas e que recebeu o saco inteiro. Albrecht refaz a conta: revende o saco lacrado ao alquimista da capital, com o nome dos Quincy no lacre da filial, e sobe a oferta pelo lote da mantícora de 59412 para 71294 cobres, dizendo que não sobe mais. Oferta em aberto, nada vendido.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 17, fim da tarde: Dante pede mais pelo veneno; Albrecht sobe a oferta da mantícora para 71294, com o nome dos Quincy no lacre (em aberto).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_frida",
+      "npc_helga_guilda",
+      "npc_rolf",
+      "npc_albrecht_guilda"
+    ],
+    "time_label": "tarde,dia17",
+    "situation": "Pátio da guilda de Ars, fim da tarde do dia 17. Albrecht subiu a oferta pela carcaça da mantícora para 71294 cobres, com o saco de veneno lacrado com o nome dos Quincy; nada vendido. Rolf e Frida com 5 ouros cada. Três placas de um grupo morto com Helga. Gerard e Pernida voltam à noite com as casas."
+  },
+  "menu": {
+    "options": [
+      "Aceitar os 71.294 cobres e fechar a venda com a filial.",
+      "Perguntar a Helga de quem eram as três placas.",
+      "Perguntar a Rolf e a Frida o que viram no andar.",
+      "Esperar Gerard e Pernida para ouvir as casas que acharam.",
+      "Pedir a Albrecht o próximo cartão de risco alto para os Quincy."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "O cavalariço desistiu do balde e ficou sentado na borda do cocho, olhando os dentes da mantícora de longe. Do outro lado do muro, a rua da guilda tem o barulho do fim da tarde: uma carroça de barris passando, um vendedor de castanhas assadas apregoando, o latido curto de um cão. No pátio só se ouve a pena de Helga no livro.\n\nDante não olha o caderno que Albrecht estendeu. Olha a cauda.\n\n— O veneno, o senhor vende em gotas — diz, baixo. — Eu lhe trouxe o saco inteiro.\n\nNão diz mais nada. Deixa a frase ficar no pátio.\n\n🎲 Dante · Persuasão (CAR 30) contra Albrecht · sem rolagem: **SUCESSO AUTOMÁTICO, escala** (4 faixas acima)\n⚙️ Persuasão → CAR (rules/checks.json#skills); CD 10 = passiva de Carisma de Albrecht (CAR 10); CAR 30 contra gente comum = feito casual (rules/attributes.json#task_bands). Fixado antes do teste: falha = a oferta fica em 59.412; raspando +5%, limpo +10%, com sobra +15%, escala +20%.\n\nAlbrecht fica um instante parado, com o caderno ainda virado para Dante. Depois o recolhe devagar, como quem percebe que a conta que fez estava pela metade. Olha o ferrão. Olha a gota que não caiu.\n\n— Em gotas — repete. — Sim.\n\nAgacha-se outra vez junto da cauda, mais perto do que da primeira vez, e mede o inchaço da base do ferrão com dois dedos no ar, sem tocar.\n\n— Se eu revendo o saco lacrado em vez de tirar as gotas aqui, o alquimista da capital paga o saco e paga o lacre. — Fala mais para o caderno que para alguém. Risca a linha de antes. — E o comprador abre o lote vendo de quem foi o abate. Um corte só, assinado pelos Quincy. — Ergue os olhos para Dante. — Isso também vende.\n\nEscreve. Desta vez não risca.\n\n— Setenta e um mil, duzentos e noventa e quatro cobres. — Vira o caderno. — O couro, as asas, os dentes, a cabeça depois do registro, e o veneno no saco, lacrado pela filial com o nome dos Quincy no lacre. Não subo mais do que isso, senhor Silbern, e é a primeira vez que digo isso a alguém neste pátio sem que tenham me pedido um número.\n\nHelga para a pena no meio de uma palavra. Frida, na porta, aperta mais a bolsa de cinco ouros contra o peito e olha de Albrecht para Dante como quem assistiu de novo a alguém segurar uma cauda com uma mão. Rolf continua de braços cruzados, mas o canto da boca dele se mexe, quase nada.\n\n⚙️ Nova oferta da filial pelo lote da mantícora: **59.412 → 71.294 cobres** (+20%, variação \"negociacao\", economy.json#price_rules.variation_kinds). Lacre com o nome dos Quincy no saco do veneno. Oferta em aberto; nada vendido, a carcaça continua de Dante. Um quarto de hora no pátio.\n\nO sol já desceu do muro. A sombra do cocho cobre metade da mantícora, e o cavalariço, sem perguntar a ninguém, vai acender a lanterna do pátio.\n\n1. Aceitar os 71.294 cobres e fechar a venda com a filial.\n2. Perguntar a Helga de quem eram as três placas.\n3. Perguntar a Rolf e a Frida o que viram no andar.\n4. Esperar Gerard e Pernida para ouvir as casas que acharam.\n5. Pedir a Albrecht o próximo cartão de risco alto para os Quincy.\n6. Outra ação (descreva)",
+  "revision_after": 151,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 960,
+    "label": "K450 Primavera 17, 16:00"
+  },
+  "assigned": {
+    "events": [
+      "E000306"
+    ],
+    "knowledge": [
+      "K1131",
+      "K1132",
+      "K1133",
+      "K1134",
+      "K1135",
+      "K1136"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T13:49:18+00:00",
+  "seal": "95b0dbdd60424b6829c7b5bd2266c906084f28cda1de6233b50fd1e6093ff96e"
+}

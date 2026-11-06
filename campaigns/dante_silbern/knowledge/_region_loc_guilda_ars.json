@@ -41,6 +41,24 @@
         "day": 162009,
         "turn": "T000050"
       }
+    },
+    {
+      "belief": "O rei dos Quincy desceu sozinho ao segundo andar do labirinto oeste, mapeou tudo numa manhã e trouxe a cabeça da mantícora que tinha matado um grupo inteiro.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0005",
+      "accurate": false,
+      "confidence": "low",
+      "id": "K1171",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000157"
+      }
     }
   ]
 }

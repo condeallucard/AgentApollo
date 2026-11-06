@@ -1,90 +1,136 @@
 {
   "active": false,
-  "round": 2,
+  "round": 4,
   "order": [
+    "npc_golem_labirinto",
+    "npc_pernida",
     "npc_rolf",
+    "npc_frida",
     "npc_gerard"
   ],
   "participants": [
     {
-      "id": "npc_rolf",
-      "side": "rolf",
-      "initiative": 16,
+      "id": "npc_golem_labirinto",
+      "side": "guardiao",
+      "initiative": 20,
       "engaged": [
         "npc_gerard"
       ],
+      "far": [
+        "npc_rolf",
+        "npc_frida"
+      ]
+    },
+    {
+      "id": "npc_pernida",
+      "side": "quincy",
+      "initiative": 17,
+      "engaged": [],
       "far": []
+    },
+    {
+      "id": "npc_rolf",
+      "side": "quincy",
+      "initiative": 9,
+      "engaged": [],
+      "far": [
+        "npc_golem_labirinto"
+      ]
+    },
+    {
+      "id": "npc_frida",
+      "side": "quincy",
+      "initiative": 9,
+      "engaged": [],
+      "far": [
+        "npc_golem_labirinto"
+      ]
     },
     {
       "id": "npc_gerard",
       "side": "quincy",
-      "initiative": 12,
+      "initiative": 7,
       "engaged": [
-        "npc_rolf"
+        "npc_golem_labirinto"
       ],
       "far": []
     }
   ],
-  "id": "enc_gerard_rolf",
-  "location": "loc_campo_duelos_ars",
+  "id": "enc_golem_labirinto3",
+  "location": "loc_labirinto_oeste",
   "phase": "decisao",
   "terms": {
-    "nonlethal": true,
-    "finish": "rendição ou incapacidade",
-    "territorial_stake": false
+    "nonlethal": false,
+    "finish": "destruição do guardião ou retirada",
+    "territorial_stake": false,
+    "pc_condition": "Dante vem pela sombra se Gerard e Pernida acharem que vão perder (T000161)"
   },
-  "spectators": [
-    "pc_dante",
-    "npc_pernida",
-    "npc_hilda",
-    "npc_barao_walter"
-  ],
+  "spectators": [],
   "log": [
-    {
-      "phase": "leitura",
-      "winner": "npc_rolf",
-      "totals": {
-        "npc_rolf": 23,
-        "npc_gerard": 21
-      },
-      "rolls": [
-        "T000126:r3",
-        "T000126:r4"
-      ],
-      "effect": "Rolf escolhe chão firme e distância inicial;sem bônus inventado,conhecimento secreto ou vitória antecipada"
-    },
     {
       "round": 1,
       "order": [
+        "npc_golem_labirinto",
+        "npc_pernida",
         "npc_rolf",
+        "npc_frida",
         "npc_gerard"
       ],
-      "rolf": "Finta falha,17+2Escola=19 contra27;ataque18 aparado38",
-      "gerard": "Apara e revida de chapa,26 contraCA14;aparadaRolf17 falha;dano100",
-      "hp_after": {
-        "npc_rolf": 200,
-        "npc_gerard": 300
-      },
-      "hoffnung_damaged": false,
-      "miracle_damage_received": 0,
-      "ended": false
+      "summary": "golem acerta Gerard (75, r7–r10); Pernida prende o golem (r11, falha crítica); Gerard abre o ombro (95, r12–r15); o golem se solta pelo corte (r16)",
+      "rolls": [
+        "T000161:r7",
+        "T000161:r11",
+        "T000161:r12",
+        "T000161:r16"
+      ]
     },
     {
       "round": 2,
       "order": [
+        "npc_golem_labirinto",
+        "npc_pernida",
         "npc_rolf",
+        "npc_frida",
         "npc_gerard"
       ],
-      "rolf": "Finta17contra29falha;golpe20aparado20.Choque lascaHoffnung,efeito56PV;defesa16falha contrarevide20,64PV.Rende-se depois.",
-      "gerard": "Apara,explicaHoffnung,revida de chapa,respeita rendição eproclama vitória.",
-      "hp_after": {
-        "npc_rolf": 80,
-        "npc_gerard": 300
-      },
-      "hoffnung_damaged": true,
-      "hoffnung_damage": "pequena lasca,funcional",
-      "miracle_damage_received": 0,
-      "ended": true
+      "summary": "golem acerta Gerard (79, r1–r4) e leva 119 da Hoffnung; nervos de Pernida falham (r5); Gerard com 2 degraus do Milagre corta o quadril (105, r6–r9)",
+      "rolls": [
+        "T000163:r1",
+        "T000163:r5",
+        "T000163:r6"
+      ]
+    },
+    {
+      "round": 3,
+      "order": [
+        "npc_golem_labirinto",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "summary": "Gerard apara o golpe com Hoffnung (r1–r2) e o golem leva 68 (r3); Pernida recua para olhar; Gerard abre o peito do golem até a brasa (86, r4–r7)",
+      "rolls": [
+        "T000164:r1",
+        "T000164:r3",
+        "T000164:r4"
+      ]
+    },
+    {
+      "round": 4,
+      "order": [
+        "npc_golem_labirinto",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_gerard"
+      ],
+      "summary": "Gerard apara o golpe mais forte do golem (r1–r2); Hoffnung devolve 95 e o golem cai (r3); a brasa segue inteira (oráculo); Pernida tira o núcleo intacto (r4). Fim.",
+      "rolls": [
+        "T000165:r1",
+        "T000165:r3",
+        "T000165:r4"
+      ]
     }
   ],
   "result": {

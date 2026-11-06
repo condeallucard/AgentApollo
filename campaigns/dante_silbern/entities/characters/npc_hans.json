@@ -69,9 +69,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 0
-  },
   "location": "loc_taverna_hans_marta",
   "conditions": [],
   "injuries": [],

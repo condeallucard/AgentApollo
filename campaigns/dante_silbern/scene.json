@@ -1,33 +1,30 @@
 {
-  "location": "loc_guilda_ars",
-  "time_label": "tarde,dia17",
+  "location": "loc_casa_berta_ars",
+  "time_label": "tarde,dia19",
   "present": [
     "pc_dante",
-    "npc_aden",
-    "npc_frida",
-    "npc_helga_guilda",
-    "npc_rolf"
+    "npc_aden"
   ],
-  "situation": "Guilda de Ars, tarde do dia 17. Dante fez sozinho o cartão A do segundo andar do labirinto oeste: mapa e cabeça da mantícora entregues, 49560 pagos. Carcaça no Bolso, sem avaliação; três placas de um grupo morto com Helga. Rolf (até o fim da primavera) e Frida viram tudo. Gerard e Pernida procuram casa para alugar e voltam à noite.",
+  "situation": "Cozinha da casa da Berta, tarde do dia 19: o jantar está pronto e a garrafa do ritual fechada na mesa. Pelo Elo: o golem S caiu; Gerard 146/300, de volta ao tamanho; Pernida tem o núcleo inteiro; Rolf e Frida sem dano; a descida do quarto andar está aberta. A volta leva umas duas horas.",
   "recent": [
-    "Dante confirma a Talia que sabe, diz que ela pode ficar tranquila, oferece refúgio entre os Quincy, o Lichtreich, se um dia der errado, e se despede; volta à guilda de Ars.",
-    "Dante recebe de Helga a pasta de comprovantes dos Quincy e agradece; senta com Gerard, Frida e Pernida e ouve o fim do relato da luta.",
-    "Noite do dia 16 na guilda: Dante conta das lavadeiras (a cidade acha que pode ter sido a Escola de Água), confere a pasta: Gerard e Pernida 13633 cada, Dante 12488; diz que pega serviço no quadro amanhã. Dorme.",
-    "Amanhecer do dia 17: Frida segura a base (crítico); Aden dá o Elo do Sangue (Distribuição da Alma estágio 2, recompensa do duelo); cartão A do labirinto oeste 49560 e escolta de Silas no quadro; Rolf propõe uma estação com os Quincy antes de jurar; Frida pede para ir junto.",
-    "Dia 17: Dante aceita Rolf e Frida; sozinho, mapeia o segundo andar do labirinto oeste e mata a mantícora A da descida, entre ossos de um grupo morto; Rolf corta um bicho que ia sobre Frida; 49560 pagos; Gerard e Pernida procuram casa."
+    "Dias 18–19: Dante manda os quatro ao terceiro andar (cinco partes iguais, uma do Rei); dormem na casa da Berta; Dante compra vinho para o ritual e cozinha; no terceiro andar, sem fauna viva, um golem de ferro antigo S guarda a descida e desperta.",
+    "Dia 19, tarde: rodada 1 contra o golem S; Gerard leva 75 e cresce; Pernida prende o golem, que se solta pelo corte de Hoffnung (95).",
+    "Dia 19, tarde: rodada 2 contra o golem; Hoffnung devolve 119; os nervos de Pernida não seguram o peso; Gerard com 2 degraus abre o quadril (golem 230/549).",
+    "Dia 19, tarde: rodada 3; Dante diz a Pernida que o Milagre acontece; Gerard apara (Hoffnung devolve 68) e abre o peito do golem até a brasa (golem 76/549).",
+    "Dia 19, tarde: o golem S cai pelo próprio golpe na Hoffnung (rodada 4); Pernida tira o núcleo inteiro, na gaiola das correntes; fim do combate; descida do quarto andar aberta."
   ],
-  "last_image": "Frida pousa a lanterna apagada no balcão. A mão dela ainda tem giz. Rolf está de pé ao lado, com a bagagem de volta ao ombro, olhando a caixa das placas. Na porta, Aden fica de pé, de olhos fechados, voltado para a rua por onde Gerard e Pernida vão voltar quando a noite chegar.",
+  "last_image": "O carneiro está pronto.",
   "pending_menu": {
     "options": [
-      "Esperar Gerard e Pernida para ouvir as casas que acharam.",
-      "Pedir a Albrecht a avaliação da carcaça da mantícora.",
-      "Perguntar a Helga de quem eram as três placas.",
-      "Perguntar a Rolf e a Frida o que viram no andar.",
-      "Dar a Rolf uma parte pela ajuda no labirinto."
+      "\"Voltem. A mesa está posta, e o vinho espera.\"",
+      "\"Antes de voltar, olhem a descida do quarto andar. Só olhem.\"",
+      "\"Gerard. Traga o elmo dele também. A guilda gosta de ver o rosto do que morreu.\"",
+      "Deixar a panela no canto do fogão e ir pela sombra até a câmara ver o núcleo.",
+      "Pôr a mesa para cinco e esperar."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000150"
+    "served_turn": "T000165"
   },
   "pending_question": null,
-  "updated_turn": "T000151"
+  "updated_turn": "T000166"
 }

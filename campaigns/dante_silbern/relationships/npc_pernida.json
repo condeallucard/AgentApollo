@@ -53,6 +53,12 @@
       "attitude": "neutral",
       "romance": false,
       "wants": "Entender o que oferece ao rei na conversa; ainda não o conhece pessoalmente"
+    },
+    {
+      "to": "npc_frida",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "entender por que ela tem medo e vai mesmo assim; não perdê-la no labirinto"
     }
   ]
 }

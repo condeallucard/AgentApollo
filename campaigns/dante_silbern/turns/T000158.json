@@ -1,0 +1,622 @@
+{
+  "turn": "T000158",
+  "session": "S0004",
+  "base_revision": 155,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 370
+  },
+  "player_input": "Skip: dia 18 em Ars, enquanto Dante espera na guilda",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Skip do dia 18: Dante espera na guilda; Gerard e Pernida procuram casa; o mundo anda até algo chamar Dante"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 0,
+      "total": 6,
+      "source": "engine",
+      "purpose": "o que Gerard e Pernida acham à venda (lista fixada antes: 1–3 casa urbana simples com quintal; 4–5 casa urbana simples com pátio murado; 6 casa boa da capital, acima da bolsa)",
+      "why": "Ars é capital: casa à venda existe (lugar comum); o dado diz qual eles acham num dia de procura",
+      "log_id": "D000116",
+      "id": "r1"
+    },
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "quem pede (lista fixada antes: 1–2 cartão do quadro da filial; 3–4 pedido pelo nome vindo dos armazéns, pelo extrato comercial que Albrecht circulou; 5 pedido pelo nome do Barão Walter; 6 pedido pelo nome de uma casa nobre da capital, pelo rumor da mantícora)",
+      "why": "SIM excepcional do oráculo: um pedido de risco alto (B ou mais) existe, e pelo nome; o dado diz de onde veio, entre as fontes que o estado já tem",
+      "log_id": "D000117",
+      "id": "r2"
+    },
+    {
+      "formula": "1d151+99",
+      "mode": "normal",
+      "dice": [
+        55
+      ],
+      "kept": 55,
+      "modifier": 99,
+      "total": 154,
+      "source": "engine",
+      "purpose": "valor em ouros da casa boa da capital à venda que Gerard e Pernida acharam",
+      "why": "economy.json#acquisitions_gold.casa_boa_capital 100–250 ouros",
+      "log_id": "D000118",
+      "id": "r3"
+    },
+    {
+      "formula": "1d4+4",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 4,
+      "total": 5,
+      "source": "engine",
+      "purpose": "quartos da casa boa à venda",
+      "why": "casa boa da capital: 5 a 8 quartos",
+      "log_id": "D000119",
+      "id": "r4"
+    },
+    {
+      "formula": "1d50001+9999",
+      "mode": "normal",
+      "dice": [
+        43546
+      ],
+      "kept": 43546,
+      "modifier": 9999,
+      "total": 53545,
+      "source": "engine",
+      "purpose": "recompensa do cartão A do terceiro andar do labirinto oeste",
+      "why": "economy.json#quest_rewards.A: 10000 a 60000 cobres",
+      "log_id": "D000121",
+      "id": "r5"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há hoje no quadro da guilda de Ars um cartão B ou mais, ou uma proposta pelo nome dos Quincy?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "o A do labirinto saiu ontem e A é raro numa cidade do centro; Albrecht encaminha pedidos de risco alto pelo nome aos Quincy (K0716), mas nenhum chegou desde então",
+      "roll": 5,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000115"
+    },
+    {
+      "question": "Há em Ars, hoje, frete aberto para uma carroça de um homem só nos pontos de carga dos armazéns?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "capital com armazéns e muito movimento; Otto deixou cópia da disponibilidade lá",
+      "roll": 6,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000120"
+    }
+  ],
+  "resolution": "Gerard e Pernida acham à venda só uma casa boa da capital de 154 ouros (fora da bolsa de 67) e alugam a da viúva Berta, como Dante autorizou, com Pernida pagando o mês (1552). Rolf treina Frida no pátio. Albrecht prende no quadro o cartão A do terceiro andar (53545), reservado aos Quincy por dois dias: o skip para. Fora de cena: Otto acha frete grande; Marta pede a Hans o quarto de cima; Vera ouve da aranha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rolf",
+      "decision": "Treina Frida no pátio jogando pedras do muro; responde a Pernida o que é o colar de ferro.",
+      "uses_knowledge": [
+        "K1153"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Passa o dia treinando com Rolf a lanterna baixa e o olho no teto; deixa a compra da lanterna e das botas para depois.",
+      "uses_knowledge": [
+        "K1154"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Com o mapa de Dante, escreve o cartão A do terceiro andar e o reserva aos Quincy por dois dias.",
+      "uses_knowledge": [
+        "K1123"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Procura com Pernida; sem compra ao alcance, aluga a casa da Berta como o rei autorizou e traz a chave; pergunta se desce junto ao terceiro andar.",
+      "uses_knowledge": [
+        "K1158"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "triunfante com a chave, com fome de andar novo",
+        "intentions": [
+          "Descer com o rei ao terceiro andar",
+          "Mudar o grupo para a casa da Berta",
+          "Comprar depois a casa da rua alta ou outra",
+          "Continuar formando Frida com o dobro de pressão"
+        ]
+      },
+      "perceived": [
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Acha a casa à venda, conclui que falta mais que o dobro, paga do próprio o mês da Berta e guarda os 5 ouros para a compra; pergunta o que é o colar de ferro.",
+      "uses_knowledge": [
+        "K1157"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pensativo com o colar de ferro",
+        "intentions": [
+          "Guardar os 5 ouros para quando for comprar a casa",
+          "Entender o que é servir por dívida",
+          "Entender este mundo"
+        ]
+      },
+      "perceived": [
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Acha frete grande nos pontos de carga e se prepara para sair de Ars com a carroça cheia.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviado com frete",
+        "intentions": [
+          "Sair de Ars com o frete e entregar a carga inteira"
+        ]
+      },
+      "perceived": [
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Pede a Hans o quarto de cima arrumado para quando Dante levar os companheiros, como ele prometeu.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "npc_hans"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "afetuosa, preparando a casa",
+        "intentions": [
+          "Manter o quarto de cima pronto para o filho e os companheiros"
+        ]
+      },
+      "perceived": [
+        "@6"
+      ]
+    },
+    {
+      "npc": "npc_vera_casa",
+      "decision": "Ouve de um cliente da guilda que o rei dos Quincy deixou a aranha para os dele; guarda a história para contar a quem chegar.",
+      "uses_knowledge": [
+        "K1195"
+      ],
+      "initiative": true,
+      "motive": [
+        "E000127"
+      ],
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "desce do dormitório ao salão"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": -1552,
+      "reason": "aluguel adiantado de um mês da casa da viúva Berta, rua dos Tanoeiros, pago por Pernida como a parte dele"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "aluguel_casa_boa_capital",
+        "region": "loc_ars",
+        "price_copper": 1552,
+        "turn": "T000158",
+        "basis": "casa da viúva Berta, rua dos Tanoeiros (133 ouros, T000154), aluguel fechado por Gerard e Pernida, um mês adiantado; economy.json#rent",
+        "status": "paid"
+      },
+      "reason": "aluguel fechado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_casa_berta_ars.json",
+      "path": "state",
+      "value": "Casa de pedra até o segundo andar junto do muro leste de Ars, da viúva Berta: 8 quartos e pátio murado de terra batida, meia hora a pé da guilda. Alugada pelos Quincy desde o dia 18 da primavera de K450, 1552 cobres por mês, primeiro mês pago por Pernida; chave com Gerard.",
+      "reason": "aluguel fechado"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "value": {
+        "id": "quest_labirinto_oeste_andar3",
+        "title": "O terceiro andar do labirinto oeste",
+        "type": "guild",
+        "rank": "A",
+        "giver": "npc_albrecht_guilda",
+        "status": "open",
+        "briefing": "Cartão A da filial de Ars, preso no quadro na tarde do dia 18, depois que Dante abriu a descida do segundo andar: mapa do terceiro andar do labirinto oeste e abate do que guarda a descida seguinte. Ninguém desceu; o guardião não é conhecido. Prova: mapa do andar e prova do guardião. Recompensa 53545 cobres (rolagem do T000158, faixa A); materiais vendáveis à parte. Reservado aos Quincy até o dia 20; depois aberto a outros grupos A.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Mapear o terceiro andar",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Abater o guardião da descida e trazer prova",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 53545,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": null,
+        "on_ignore": "Depois do dia 20, disponível a outros aventureiros A",
+        "on_fail": "Sem prova não há pagamento"
+      },
+      "reason": "cartão novo da filial"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 8,
+      "reason": "rumor R0005 entregue em Ars (a cidade, centenas; social.json#fame.gain): o rei dos Quincy desceu sozinho e trouxe a cabeça da mantícora"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0013",
+        "day": 162019,
+        "description": "O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A",
+        "status": "pending",
+        "event": {
+          "type": "quest",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_albrecht_guilda"
+          ],
+          "importance": 3
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0014",
+        "day": 162047,
+        "description": "Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres",
+        "status": "pending",
+        "event": {
+          "type": "trade",
+          "location": "loc_casa_berta_ars",
+          "importance": 3
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_vera_casa",
+      "item": {
+        "belief": "Dizem na Lanterna Vermelha que o rei dos Quincy não lutou contra a aranha do labirinto: deixou-a para os dele, porque entre os Quincy o rei luta quando é a hora.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há hoje no quadro da guilda de Ars um cartão B ou mais, ou uma proposta pelo nome dos Quincy? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há em Ars, hoje, frete aberto para uma carroça de um homem só nos pontos de carga dos armazéns? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Em Ars, na rua alta perto do palácio, um mercador que vai para o sul vende a casa dele: pedra e telhado de ardósia, 5 quartos grandes, jardim de muro, 154 ouros (casa boa da capital).",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "moradia",
+        "venda"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "No pátio da guilda, Rolf joga pedras do muro em Frida para ela aprender a levar a lanterna baixa e olhar o teto; ao meio-dia a pedra já não a acerta.",
+      "witnesses": [],
+      "actors": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "world",
+      "summary": "Uma mensageira adulta de casa rica, com colar de ferro fino de serviçal por dívida, traz uma carta a Albrecht e espera a resposta de pé no balcão.",
+      "witnesses": [
+        "pc_dante",
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 2
+    },
+    {
+      "type": "quest",
+      "summary": "Albrecht prende no quadro da guilda o cartão A do terceiro andar do labirinto oeste, 53545 cobres, mapa e guardião da descida; Helga leva a cópia a Dante e diz que o mestre reserva o cartão aos Quincy por dois dias, por causa do mapa do segundo andar.",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "Um cartão A novo, do terceiro andar do labirinto oeste, preso no quadro da guilda de Ars com quatro pregos.",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "summary": "Gerard e Pernida procuram em Ars uma casa para comprar; acham à venda, na rua alta perto do palácio, a casa de pedra e ardósia de um mercador que vai para o sul, 5 quartos grandes e jardim de muro, 154 ouros, acima da bolsa do grupo; alugam então a casa da viúva Berta, e Pernida paga o mês adiantado, 1552 cobres, do próprio dinheiro.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda, ao fim da tarde, Gerard e Pernida contam a Dante: a casa da Berta está alugada e paga, com chave; a casa à venda da rua alta custa 154 ouros, e o grupo tem 67; Pernida guarda os 5 ouros para a compra. Pernida pergunta o que é o colar de ferro; Rolf responde que é dívida, que se serve até pagar e quase nunca se paga. Gerard pergunta se desta vez o coração desce junto ao terceiro andar.",
+      "witnesses": [
+        "npc_aden",
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "summary": "Otto acha nos pontos de carga dos armazéns de Ars um frete grande para a carroça dele e se prepara para sair da cidade no dia seguinte.",
+      "witnesses": [],
+      "actors": [
+        "npc_otto"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na taverna da estrada, Marta pede a Hans que deixe o quarto de cima arrumado e livre para quando o filho levar os companheiros.",
+      "witnesses": [],
+      "actors": [
+        "npc_marta",
+        "npc_hans"
+      ],
+      "location": "loc_taverna_hans_marta",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 18: Gerard e Pernida alugam a casa da Berta (casa à venda da rua alta custa 154 ouros); Rolf treina Frida; Albrecht prende o cartão A do terceiro andar, reservado aos Quincy por dois dias; Pernida pergunta pelo colar de ferro da dívida.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 660
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_helga_guilda",
+      "npc_albrecht_guilda",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_frida"
+    ],
+    "time_label": "tarde,dia18",
+    "situation": "Salão da guilda de Ars, fim da tarde do dia 18. Cartão A do terceiro andar do labirinto oeste (53545) no quadro, reservado aos Quincy até o dia 20. Casa da viúva Berta alugada (Pernida pagou o mês; chave com Gerard); casa à venda na rua alta por 154 ouros, acima da bolsa. Gerard quer descer junto. Três placas com Helga."
+  },
+  "menu": {
+    "options": [
+      "Pegar o cartão A do terceiro andar e descer amanhã cedo.",
+      "Pegar o cartão e levar Gerard e Pernida desta vez, com Rolf e Frida atrás.",
+      "Ir agora com todos ver a casa da Berta e dormir nela esta noite.",
+      "Perguntar a Albrecht o que ele sabe do terceiro andar antes de aceitar.",
+      "Perguntar a Helga se o arquivo já disse de quem eram as três placas."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "O dia 18 começa sem Dante.\n\nGerard e Pernida saem do dormitório antes do sino da segunda hora. Gerard já está falando na escada; Pernida leva um toco de carvão e uma folha dobrada. Rolf desce ao pátio com Frida, pega uma pedra do tamanho de um punho e a põe na mão dela.\n\n— Lanterna baixa — diz. — Eu jogo do muro. Você olha o teto.\n\nDurante a manhã, o cavalariço halfling perde a conta de quantas vezes Frida se abaixa. Na primeira hora a pedra bate no ombro dela três vezes. Na segunda, uma. Ao meio-dia, Frida está suada, com a orelha esquerda suja de pó de cal, e a pedra cai na terra ao lado dela, não nela.\n\n— Melhor — diz Rolf, e é tudo o que diz.\n\nDante passa a manhã no salão da guilda, na mesa do canto, e a guilda vive em volta dele. Um grupo de anões volta de uma escolta com uma roda de carroça a menos e uma história a mais. Um mensageiro chega de casa rica com uma carta para Albrecht, e quem traz a carta é uma mulher adulta, de cabelo preso, com um colar de ferro fino no pescoço. Ela entrega a carta, espera a resposta de pé junto do balcão, sem sentar, e vai embora sem que ninguém olhe para ela duas vezes.\n\nLá pela metade da tarde, Albrecht sai da sala dos fundos com um cartão novo na mão e o mapa do segundo andar debaixo do braço, o mapa que Dante desenhou, com as setas de giz de Frida na margem. Prende o cartão no quadro com quatro pregos em vez de dois. O salão inteiro vê, e o salão inteiro lê.\n\n🔮 Oráculo (improvável, 30%): há hoje no quadro um cartão B ou mais, ou uma proposta pelo nome dos Quincy? → d100 = 5 → **SIM (excepcional)**\n⚙️ Faixa \"improvável\": o A do labirinto saiu ontem, e A é raro numa cidade do centro. Excepcional: não um B, mas outro A.\n🎲 De onde vem (lista fixada antes: 1–2 cartão da filial; 3–4 armazéns pelo nome; 5 Barão Walter; 6 casa nobre da capital) · 1d6 = [2] → **cartão da filial**\n\nHelga desce do balcão com o cartão copiado numa folha e o põe na mesa de Dante.\n\n— O andar de baixo do de baixo — diz. — O senhor abriu a descida ontem, e o mestre não perdeu tempo. — Lê sem precisar ler. — Terceiro andar do labirinto oeste. Mapa do andar e abate do que guarda a descida seguinte. Ninguém desceu. — Põe o dedo no valor. — Cinquenta e três mil, quinhentos e quarenta e cinco.\n\n🎲 Recompensa do cartão A · 1d50001+9999 = [43546]+9999 = **53545 cobres**\n⚙️ economy.json#quest_rewards.A: 10.000 a 60.000 cobres; os materiais do abate se vendem à parte.\n\n— O mestre disse uma coisa — acrescenta Helga, mais baixo. — Que o cartão fica dois dias reservado aos Quincy antes de ir para outro grupo. Por causa do mapa.\n\n---\n\nGerard e Pernida voltam com o sol já laranja nas janelas. As duas brasas do Elo do Sangue chegam no peito de Dante antes do barulho da porta: a grande, satisfeita; a pequena, com uma pergunta.\n\nGerard põe na mesa uma chave de ferro do tamanho de uma mão.\n\n— A casa da viúva Berta! — Não grita; quase. — Alugada, meu rei! Paga e com chave! Amanhã o Lichtreich tem uma porta em Ars!\n\n— Comprar, não deu. — Pernida senta e desdobra a folha. — Achamos uma à venda. Rua alta, perto do palácio. Pedra, telhado de ardósia, cinco quartos grandes, um jardim de muro. Um mercador que vai para o sul.\n\n🎲 O que acharam à venda (lista fixada antes: 1–3 casa urbana simples com quintal; 4–5 casa urbana simples com pátio murado; 6 casa boa da capital) · 1d6 = [6] → **casa boa da capital**\n🎲 Valor · 1d151+99 = [55]+99 = **154 ouros** (308.000 cobres) · quartos 1d4+4 = [1]+4 = **5**\n⚙️ economy.json#acquisitions_gold.casa_boa_capital (100 a 250 ouros).\n\n— Cento e cinquenta e quatro ouros. — Pernida bate o dedo no número. — O rei tem cinquenta e seis. Com os nossos onze, sessenta e sete. — Ergue os olhos. — Falta mais que o dobro.\n\n— Então alugamos a do pátio, como o rei mandou! — Gerard bate a mão na chave. — E quando o terceiro andar pagar, e o quarto, compramos a do palácio, ou outra!\n\n— Paguei o mês adiantado da Berta. — Pernida desliza um recibo de papel grosso pela mesa. — Do meu. Mil quinhentos e cinquenta e dois. É a minha parte. — Inclina a cabeça. — Os cinco ouros ainda estão comigo. Para quando for comprar.\n\n💰 Aluguel da casa da viúva Berta, rua dos Tanoeiros, pago adiantado por Pernida: **1.552 cobres** (um mês) · Pernida **13.630 → 12.078** · a casa passa a ser a casa do grupo em Ars a partir de amanhã.\n\nRolf e Frida entram do pátio. Frida tem pó de cal até o cotovelo e o rosto vermelho de sol; vê a chave, vê o cartão, e abre a boca, mas Pernida fala primeiro, olhando Rolf.\n\n— Na rua alta, uma mulher carregava água com um colar de ferro. — Não é queixa, é pergunta. — Hoje outra veio aqui com um. O que é o colar?\n\nRolf demora a responder.\n\n— Dívida. — Senta, de costas para a parede. — Serve até pagar. — Pega a caneca de alguém que foi embora e não bebe. — Quase nunca paga.\n\nPernida fica olhando a mesa, guardando aquilo como guardou o resto.\n\nGerard já está de pé diante do cartão do quadro, lendo de novo, com os punhos na cintura.\n\n— O terceiro andar! — Vira-se para Dante. — Meu rei, desta vez o coração desce junto?\n\n⚙️ O skip para aqui: há um cartão A no quadro, reservado aos Quincy por dois dias, e a casa da viúva Berta está alugada por um mês. O dia 18 passou da alvorada até o fim da tarde.\n\n1. Pegar o cartão A do terceiro andar e descer amanhã cedo.\n2. Pegar o cartão e levar Gerard e Pernida desta vez, com Rolf e Frida atrás.\n3. Ir agora com todos ver a casa da Berta e dormir nela esta noite.\n4. Perguntar a Albrecht o que ele sabe do terceiro andar antes de aceitar.\n5. Perguntar a Helga se o arquivo já disse de quem eram as três placas.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162017,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_barao_walter age fora de cena — lance: avança o próprio plano: Conhecer os Quincys após notícia do feito na região (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Princesa Hilda (npc_hilda), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hilda) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_elsa_casa age fora de cena — lance: avança o próprio plano: Conversar no salão e escolher os próprios atendimentos (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ilse_casa age fora de cena — lance: mexe com Mara (npc_mara_casa), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_mara_casa) — se contraria o que ele quer, o próximo: descobre o que não viu: E000127 «Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; rela…» (motivo: E000127); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 5"
+    ],
+    "events": []
+  },
+  "revision_after": 156,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1030,
+    "label": "K450 Primavera 18, 17:10"
+  },
+  "assigned": {
+    "events": [
+      "E000313",
+      "E000314",
+      "E000315",
+      "E000316",
+      "E000317",
+      "E000318",
+      "E000319"
+    ],
+    "knowledge": [
+      "K1173",
+      "K1174",
+      "K1175",
+      "K1176",
+      "K1177",
+      "K1178",
+      "K1179",
+      "K1180",
+      "K1181",
+      "K1182",
+      "K1183",
+      "K1184",
+      "K1185",
+      "K1186",
+      "K1187",
+      "K1188",
+      "K1189",
+      "K1190",
+      "K1191",
+      "K1192",
+      "K1193",
+      "K1194",
+      "K1195"
+    ],
+    "facts": [
+      "F0058",
+      "F0059",
+      "F0060"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T14:41:40+00:00",
+  "seal": "43cbbc88319572b98f66dedabb48e8eb9fed9637d0beea6efd5a7372ef7b94f4"
+}

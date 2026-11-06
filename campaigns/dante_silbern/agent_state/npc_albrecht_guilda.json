@@ -3,21 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação"
+    "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação",
+    "Comprar o lote da mantícora e revender o saco de veneno lacrado à capital com o nome dos Quincy"
   ],
-  "mood": "empenhado em reter os Quincy como referências de serviço confiável",
+  "mood": "metódico, convencido sem que lhe pedissem um número",
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "last_decision": {
-    "turn": "T000115",
-    "decision": "Pelo histórico real da aranha e entregas,age para reter os três: divulga extrato a novo público comercial,oferece sala sem custo e prioridade no encaminhamento de propostas nominais. Trata-os como ativos importantes da filial,sem simular que a placaS de viajante tornaA irrelevante ou que faltar cartãoS implica falta de S em toda capital. Informa Rolf e seu itinerário pela conferência presencial do registro,e fornece o croqui. Não contrata em nome doPC nem promete promoção sem sede.",
+    "turn": "T000158",
+    "decision": "Com o mapa de Dante, escreve o cartão A do terceiro andar e o reserva aos Quincy por dois dias.",
     "uses_knowledge": [
-      "K0305",
-      "K0315",
-      "K0387",
-      "K0579",
-      "K0654"
+      "K1123"
     ]
   },
   "reflections": [
@@ -36,9 +33,9 @@
       ]
     }
   ],
-  "wants_checked": 162015,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000115",
+  "wants_checked": 162017,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000159",
   "offers": [
     {
       "id": "compra_lote_aranha",

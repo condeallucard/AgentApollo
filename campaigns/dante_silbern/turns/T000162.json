@@ -1,0 +1,217 @@
+{
+  "turn": "T000162",
+  "session": "S0004",
+  "base_revision": 159,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 911
+  },
+  "player_input": "Migração do recado nº 27 (leva 92)",
+  "intent": {
+    "type": "meta.migracao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Migração do recado nº 27: mecânica do Milagre, da Hoffnung e do Progresso; traços só narrativos marcados"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=o_milagre].mechanics",
+      "value": {
+        "grows_when_hurt": true,
+        "revives_at_zero": true,
+        "limits": [
+          {
+            "id": "congelar",
+            "condition": "contido",
+            "means": "congelado por inteiro (Hitsugaya, cap. 671)"
+          },
+          {
+            "id": "prender",
+            "condition": "contido",
+            "means": "preso por algo que ele não rompe"
+          },
+          {
+            "id": "auswahlen",
+            "kills": true,
+            "only": "pc_dante",
+            "means": "o Auswählen do Rei (cap. 680)"
+          }
+        ]
+      },
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=hoffnung].mechanics",
+      "value": {
+        "wounds_on_touch": "item_espada_gerard",
+        "limits": [
+          {
+            "id": "parar_sem_ferir",
+            "touch": true,
+            "means": "parar a lâmina sem feri-la"
+          },
+          {
+            "id": "congelar_lamina",
+            "condition": "contido",
+            "means": "a lâmina congelada por inteiro (cap. 671)"
+          }
+        ]
+      },
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=o_progresso].mechanics",
+      "value": {
+        "adapts_to_sources": true,
+        "copies_on_touch": true,
+        "limits": [
+          {
+            "id": "corte_em_camadas",
+            "condition": "contido",
+            "means": "os nervos cortados em camadas cortam o controle (Mayuri)"
+          }
+        ]
+      },
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=luz_quincy].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "abilities.traits[id=a_sombra_do_rei].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=os_nervos].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=luz_quincy].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=a_sombra_do_rei].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=avaliacao].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=crescimento_acelerado].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=grimorio_da_alma].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=protecao_do_patrono].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=auge_eterno].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=linguas_desatadas].narrative_only",
+      "value": true,
+      "reason": "recado nº 27"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 160,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 911,
+    "label": "K450 Primavera 19, 15:11"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T20:47:47+00:00",
+  "seal": "199c4b40bbba23aeb125947b390ef6ff7a092b72475ea3fcfaa372b8139d07c3"
+}

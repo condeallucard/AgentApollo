@@ -5390,6 +5390,435 @@
         "day": 162016,
         "turn": "T000150"
       }
+    },
+    {
+      "belief": "Na guilda de Ars, Dante dá 5 ouros de Asura a Rolf e 5 a Frida pela ida ao labirinto. Frida diz que só segurou a lanterna e riscou as setas; Rolf diz que as setas estão no mapa comprado, aceita como paga de serviço e diz que com isso paga a parte dele da casa que Gerard e Pernida procuram. Frida aceita, dizendo que nunca viu cinco ouros juntos.",
+      "about": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1115",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Albrecht avalia no pátio da guilda a carcaça da mantícora A: um corte só no pescoço, couro e asas inteiros, ferrão com o saco de veneno cheio. Oferece 59412 cobres pelo lote (couro, asas, ferrão, dentes e a cabeça depois do registro), a filial compra e revende à capital; a avaliação fica por escrito. Oferta em aberto, nada vendido.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000304",
+      "confidence": "high",
+      "id": "K1122",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "No balcão da guilda, Albrecht diz a Rolf que ouviu que ele se rendeu em duas trocas no campo norte diante da princesa; Rolf confirma: duas.",
+      "about": [
+        "npc_albrecht_guilda",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1124",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "No pátio da guilda, Dante diz a Albrecht que ele vende o veneno em gotas e que recebeu o saco inteiro. Albrecht refaz a conta: revende o saco lacrado ao alquimista da capital, com o nome dos Quincy no lacre da filial, e sobe a oferta pelo lote da mantícora de 59412 para 71294 cobres, dizendo que não sobe mais. Oferta em aberto, nada vendido.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000306",
+      "confidence": "high",
+      "id": "K1135",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "Dante fecha com Albrecht a venda do lote da mantícora por 71294 cobres; carregadores levam a carcaça e a cabeça, Helga paga no balcão.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000307",
+      "confidence": "high",
+      "id": "K1141",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "À mesa da guilda, ao anoitecer, Frida diz que só viu o lagarto do teto quando caía; Rolf diz que bicho que caça pelo calor vem pelo alto e manda levar a lanterna baixa e olhar o teto. Rolf diz a Dante que ele não olhou para nenhum lagarto e deixou a mantícora escolher a hora, e que homem forte costuma ter pressa. Frida pergunta se os mortos desceram sem mapa; Rolf diz que não havia giz em parede nenhuma até a câmara além do dela.",
+      "about": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000308",
+      "confidence": "high",
+      "id": "K1144",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "Gerard e Pernida voltam à guilda à noite com duas casas para alugar em Ars. A de Gerard: rua dos Tanoeiros, junto do muro leste, da viúva Berta, pedra até o segundo andar, 8 quartos e pátio murado de terra batida, meia hora a pé da guilda, 1552 cobres por mês. A de Pernida: rua da Guilda, duas portas depois da ferraria, do ferreiro Kurt, 5 quartos e poço no quintal, 922 por mês. Os donos pedem um mês adiantado; nada assinado. Gerard e Pernida discutem: oito para crescer, cinco perto. Rolf diz que paga a parte dele de qualquer uma e prefere parede grossa a poço.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1147",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "À mesa da guilda, Dante diz que teme alugar e logo ter terra para governar, pede a opinião de Pernida e diz que a casa de Gerard o agradou. Pernida diz que a terra não está assinada, que o aluguel é por mês e perder um mês custa menos que o veneno, que o vale é longe e, mesmo com terra, o rei precisa de uma porta em Ars, onde ficam a guilda, a princesa e a Coroa; pergunta se o rei quer crescer ou quer perto. Gerard proclama que a casa dele agradou ao rei; Pernida diz que o rei moraria perto da ferraria, mas não precisa.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000310",
+      "confidence": "high",
+      "id": "K1156",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "À mesa da guilda, Dante diz a Gerard e Pernida que aluguem, ou vejam uma casa para comprar, que comprar é melhor, e que vão atrás. Gerard oferece 5 ouros para a casa do Lichtreich; Pernida, 5, e diz que é ele quem pergunta o preço; Rolf diz que comprar é do rei, que ainda não jurou, e que paga a parte dele como aluguel mensal enquanto morar lá; Frida oferece 1 ouro e guarda 4 para lanterna de latão e botas para o próximo andar.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000311",
+      "confidence": "high",
+      "id": "K1160",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Os Quincy, Rolf e Frida jantam na guilda e dormem no dormitório; noite sem incidentes.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000312",
+      "confidence": "high",
+      "id": "K1166",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Uma mensageira adulta de casa rica, com colar de ferro fino de serviçal por dívida, traz uma carta a Albrecht e espera a resposta de pé no balcão.",
+      "about": [
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000314",
+      "confidence": "high",
+      "id": "K1175",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "Um cartão A novo, do terceiro andar do labirinto oeste, preso no quadro da guilda de Ars com quatro pregos.",
+      "about": [
+        "npc_albrecht_guilda",
+        "npc_helga_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1179",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "Na guilda, ao fim da tarde, Gerard e Pernida contam a Dante: a casa da Berta está alugada e paga, com chave; a casa à venda da rua alta custa 154 ouros, e o grupo tem 67; Pernida guarda os 5 ouros para a compra. Pernida pergunta o que é o colar de ferro; Rolf responde que é dívida, que se serve até pagar e quase nunca se paga. Gerard pergunta se desta vez o coração desce junto ao terceiro andar.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000317",
+      "confidence": "high",
+      "id": "K1187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "Na guilda, Dante pega o cartão A do terceiro andar e manda Gerard e Pernida na frente, Rolf e Frida atrás, pedindo a parte dele como Rei na volta. Gerard proclama cinco partes, uma do Rei; Pernida concorda; Rolf diz que o cartão veio do mapa de Dante e parte igual é justo; Frida conta que serão dez mil de novo. Helga registra o cartão como aceito pelos Quincy.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000320",
+      "confidence": "high",
+      "id": "K1199",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Dante, Gerard, Pernida, Rolf e Frida vão à casa da viúva Berta, na rua dos Tanoeiros, e dormem ali a primeira noite: pedra, oito quartos, cozinha de laje com fogão de ferro, mesa comprida, pátio murado. Rolf toma o quarto junto da porta; Frida, o menor, com janela para o pátio.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1205",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Na alvorada do dia 19, os quatro partem para o labirinto; Pernida entrega a chave a Dante. Dante compra no mercado de Ars uma garrafa de vinho tinto escuro de rolha encerada e mantimentos para o jantar de cinco e cozinha na casa nova; a garrafa fica fechada no meio da mesa.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000322",
+      "confidence": "high",
+      "id": "K1211",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Pelo Elo, na rodada 1 contra o golem: Gerard foi ferido no peito e cresceu rindo; Pernida prendeu o golem com os nervos, e o golem se soltou pelo corte que Hoffnung abriu no ombro; Pernida diz que da próxima vez prende longe do corte.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K1225",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000161"
+      }
+    },
+    {
+      "belief": "Pelo Elo, na rodada 2: Gerard foi ferido de novo e cresceu; Pernida diz que os nervos não seguram o golem porque ele anda pelo peso, e que a mão grande seguraria, ou a lâmina de Gerard termina.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K1232",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "Pelo Elo, na rodada 3: Pernida aceitou e ficou olhando; Gerard aparou e o golem quebrou o próprio braço na lâmina; Gerard abriu o peito do golem, e a luz que o move está no peito, presa por correntes.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K1240",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Por uma respiração, Dante sente na própria palma o peso e o calor do núcleo que Pernida segura a três andares dali; Aden, no pátio, tem a mão direita aberta sobre o joelho enquanto dura.",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1248",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000165"
+      }
+    },
+    {
+      "belief": "Pelo Elo: o golem caiu pelo próprio golpe na Hoffnung; Pernida tem o núcleo inteiro e aceso, pesado como pedra de rio; a descida do quarto andar está aberta e escura.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "id": "K1249",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000165"
+      }
     }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "id": "loc_quarto_dante",
+  "name": "Quarto do Dante, casa da Berta",
+  "kind": "edificio",
+  "parent": "loc_casa_berta_ars",
+  "private_to": [
+    "pc_dante"
+  ]
+}

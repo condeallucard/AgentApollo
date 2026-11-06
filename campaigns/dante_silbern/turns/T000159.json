@@ -1,0 +1,468 @@
+{
+  "turn": "T000159",
+  "session": "S0004",
+  "base_revision": 156,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1030
+  },
+  "player_input": "Pegar o cartão e deixar irem Gerard e Pernida, com Rolf e Frida atrás. Dante recebe sua parte como Rei. Dante vai para a casa nova preparar a janta e comprar vinho para fazer o ritual Quincy.",
+  "intent": {
+    "type": "travel.local",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante pega o cartão A do terceiro andar e manda Gerard, Pernida, Rolf e Frida; pede a parte do Rei; vai para a casa nova, compra vinho e prepara o jantar do ritual"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d4+2",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 2,
+      "total": 6,
+      "source": "engine",
+      "purpose": "horas para percorrer e mapear o terceiro andar",
+      "why": "mesma faixa do segundo andar (T000150): 3 a 6 horas",
+      "log_id": "D000123",
+      "id": "r1"
+    },
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "fauna do terceiro andar (lista fixada antes: 1 morcegos de pedra, 2 centopeias de caverna, 3 sapos de ácido, 4 lagartos cegos maiores)",
+      "why": "fauna sobe por andar; lista do GM, uma por andar",
+      "log_id": "D000124",
+      "id": "r2"
+    },
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 0,
+      "total": 4,
+      "source": "engine",
+      "purpose": "criatura da descida do terceiro andar (lista fixada antes: 1 basilisco, 2 quimera, 3 wyvern de caverna, 4 golem de ferro antigo)",
+      "why": "lista do GM de guardiões da faixa A–S",
+      "log_id": "D000126",
+      "id": "r3"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há fauna viva no terceiro andar além do guardião?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o labirinto é um ecossistema com fauna D–S que sobe por andar; o segundo andar tinha lagartos cegos; este nunca foi visitado",
+      "roll": 75,
+      "answer": "NÃO, mas",
+      "log_id": "D000122"
+    },
+    {
+      "question": "O guardião da descida do terceiro andar é de rank S?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a fauna sobe por andar e o guardião do segundo já era um A do topo da faixa (T000150, excepcional); o S é o do fundo, e não se sabe quantos andares há",
+      "roll": 20,
+      "answer": "SIM",
+      "log_id": "D000125"
+    }
+  ],
+  "resolution": "Os quatro aceitam e acertam cinco partes iguais, uma do Rei (decisão deles pelo vínculo). Noite na casa da Berta. Na alvorada do dia 19 descem ao labirinto; Dante compra vinho e mantimentos e cozinha. Terceiro andar sem fauna viva (sapos de ácido pisados por pés de ferro), 6 horas de mapa; na câmara da descida, um golem de ferro antigo S desperta. Dante fala pelo Elo com Gerard e Pernida.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita o cartão e proclama cinco partes iguais, uma do Rei; lidera a descida; diante do golem ergue Hoffnung e o escudo.",
+      "uses_knowledge": [
+        "K1188"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "em combate de rei contra rei, feliz",
+        "intentions": [
+          "Vencer o guardião do terceiro andar diante do rei",
+          "Levar a parte do Rei para casa"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Concorda com cinco partes iguais; conta a Dante pelo Elo o andar e a câmara e pergunta o que o rei diz; vigia Frida.",
+      "uses_knowledge": [
+        "K1189"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, frio, esperando a palavra do rei",
+        "intentions": [
+          "Vencer o guardião com Gerard sem perder Frida",
+          "Guardar os 5 ouros para a compra da casa"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Diz que parte igual é justo porque o cartão veio do mapa de Dante; na câmara puxa Frida para trás da porta e saca a espada.",
+      "uses_knowledge": [
+        "K1190"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio, de espada na mão",
+        "intentions": [
+          "Guardar Frida na porta da câmara",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@3",
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Faz a conta da parte e se espanta com dez mil de novo; risca as setas, vê a rachadura do teto antes dos outros; na câmara é puxada por Rolf para trás da porta.",
+      "uses_knowledge": [
+        "K1191"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "com medo e de lanterna firme",
+        "intentions": [
+          "Sair viva do terceiro andar",
+          "Comprar lanterna de latão e botas que não deixem entrar água"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@3",
+        "@4"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "status",
+      "value": "accepted",
+      "reason": "aceito pelos Quincy; vão Gerard, Pernida, Rolf e Frida"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -65,
+      "reason": "garrafa de vinho bom (25) e mantimentos para o jantar de cinco (40), mercado de Ars"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "garrafa_vinho_bom_mercado",
+        "region": "loc_ars",
+        "price_copper": 25,
+        "turn": "T000159",
+        "basis": "garrafa de tinto escuro de rolha encerada na banca do vinhateiro do mercado; abaixo dos 40 do salão de luxo do Lírio de Prata (T000141), régua: alguns dias de diária simples"
+      },
+      "reason": "compra no mercado"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "mantimentos_jantar_cinco",
+        "region": "loc_ars",
+        "price_copper": 40,
+        "turn": "T000159",
+        "basis": "carneiro, pão branco, cebolas, ervas, queijo duro e mel para cinco; cinco refeições de taberna (economy.json#items.refeicao_taberna, base 8)"
+      },
+      "reason": "compra no mercado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "mora na casa alugada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "desce ao terceiro andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "desce ao terceiro andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "desce ao terceiro andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "desce ao terceiro andar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há fauna viva no terceiro andar além do guardião? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O guardião da descida do terceiro andar é de rank S? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O terceiro andar do labirinto oeste de Ars é guardado por um golem de ferro antigo, rank S, que anda pelo andar e mata a fauna; a câmara da descida é de pedra lisa, feita por mão antiga.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "labirinto",
+        "guardiao"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Na guilda, Dante pega o cartão A do terceiro andar e manda Gerard e Pernida na frente, Rolf e Frida atrás, pedindo a parte dele como Rei na volta. Gerard proclama cinco partes, uma do Rei; Pernida concorda; Rolf diz que o cartão veio do mapa de Dante e parte igual é justo; Frida conta que serão dez mil de novo. Helga registra o cartão como aceito pelos Quincy.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_albrecht_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Gerard, Pernida, Rolf e Frida vão à casa da viúva Berta, na rua dos Tanoeiros, e dormem ali a primeira noite: pedra, oito quartos, cozinha de laje com fogão de ferro, mesa comprida, pátio murado. Rolf toma o quarto junto da porta; Frida, o menor, com janela para o pátio.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "summary": "Na alvorada do dia 19, os quatro partem para o labirinto; Pernida entrega a chave a Dante. Dante compra no mercado de Ars uma garrafa de vinho tinto escuro de rolha encerada e mantimentos para o jantar de cinco e cozinha na casa nova; a garrafa fica fechada no meio da mesa.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    },
+    {
+      "type": "discovery",
+      "summary": "No terceiro andar do labirinto oeste não há fauna viva: sapos de ácido do tamanho de cães jazem achatados contra a pedra, ao lado de pegadas quadradas de pé de ferro afundadas no chão, velhas e novas. Em seis horas Gerard, Pernida, Rolf e Frida mapeiam o andar; Frida risca as setas e vê uma rachadura no teto antes dos outros.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4
+    },
+    {
+      "type": "encounter",
+      "summary": "Na câmara quadrada da descida do terceiro andar, feita por mão antiga, um golem de ferro antigo do tamanho de dois homens, rank S, de joelhos diante da descida, acende dentro do elmo sem rosto com a luz da lanterna de Frida e começa a se levantar. Rolf puxa Frida para trás da porta; Gerard ergue Hoffnung e o escudo; Pernida pergunta a Dante pelo Elo o que o rei diz.",
+      "witnesses": [],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 6,
+      "creature_rank": "S"
+    }
+  ],
+  "memory": {
+    "episodic": "Dias 18–19: Dante manda os quatro ao terceiro andar (cinco partes iguais, uma do Rei); dormem na casa da Berta; Dante compra vinho para o ritual e cozinha; no terceiro andar, sem fauna viva, um golem de ferro antigo S guarda a descida e desperta.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1320,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_casa_berta_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden"
+    ],
+    "time_label": "tarde,dia19",
+    "situation": "Cozinha da casa da viúva Berta, tarde do dia 19: Dante cozinha o jantar; a garrafa de vinho do ritual está fechada no meio da mesa. Pelo Elo, Gerard e Pernida estão na câmara da descida do terceiro andar do labirinto oeste, com Rolf e Frida na porta, diante de um golem de ferro antigo S que se levanta. Combate de rank igual, com dado, rodada a rodada; Dante fala com Gerard e Pernida pelo Elo."
+  },
+  "menu": {
+    "options": [
+      "\"Frida fica na porta. Rolf guarda a porta. A luta é do coração e da mão.\"",
+      "\"Pernida, prenda os nervos dele antes que levante. Gerard, ao elmo.\"",
+      "\"Recuem até a escada e vejam como ele anda antes de entrar.\"",
+      "[Investigação · INT] Pedir a Pernida que descreva o golem junta por junta antes do primeiro golpe.",
+      "Deixar a panela no fogo e ir até eles."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Peguem o cartão — diz Dante. — Vão os quatro. Gerard e Pernida na frente. Rolf e Frida atrás. — Os olhos pousam em cada um, devagar. — E quando voltarem, a minha parte. Como Rei.\n\nGerard já está com o cartão na mão antes de Helga terminar de tirar os pregos.\n\n— A parte do Rei! — Ergue o cartão como estandarte. — E o coração faz a conta: cinco partes, uma do Rei! Ninguém diz que o milagre deixou o rei com menos que o soldado!\n\n— Cinco partes iguais — diz Pernida. — Fácil de contar.\n\nRolf olha o cartão na mão de Gerard e depois o mapa do segundo andar, ainda debaixo do braço de Albrecht.\n\n— O cartão veio do mapa dele — diz, rouco. — Parte igual é justo.\n\nFrida não diz nada por um tempo. Faz a conta com os lábios, sem som: cinquenta e três mil, cinco partes. Quando chega ao fim, põe a mão por dentro do casaco, em cima da bolsa de ontem, como quem confere se aquilo continua lá.\n\n— De novo — diz, quase só para si. — Dez mil. De novo.\n\nHelga risca o cartão do quadro e escreve no livro: *aceito pelos Quincy*.\n\n---\n\nA casa da viúva Berta fica a meia hora da guilda, no fim de uma rua de tanoeiros onde o cheiro é de madeira molhada e de piche. É de pedra até o segundo andar, com uma porta de carvalho escura e uma aldraba de ferro em forma de argola. Gerard gira a chave como quem abre um portão de cidade conquistada.\n\nDentro, cheira a casa fechada: poeira, cera velha, um resto de alfazema numa gaveta. Oito quartos, uma cozinha de chão de laje com um fogão de ferro, uma mesa comprida que já foi de uma família inteira. O pátio dos fundos é de terra batida, murado, com um banco de pedra contra a parede. Gerard sai para o pátio no escuro e fica parado no meio, de braços abertos, sem dizer nada, o que é pior do que se dissesse.\n\nAden entra por último. Senta-se no banco de pedra do pátio, de olhos fechados, com a mão direita no joelho. Fica ali.\n\nRolf escolhe o quarto junto da porta da rua. Frida, o menor, com janela para o pátio. Dormem.\n\n---\n\nOs quatro saem antes da alvorada. Rolf leva a bagagem leve; Frida, a lanterna apagada presa ao cinto e a corda de giz. Pernida fecha a porta de carvalho por fora e entrega a chave a Dante sem dizer nada. Gerard já está na esquina, falando.\n\nDante desce ao mercado com o sol nascendo.\n\nO mercado de Ars de manhã é barulho e cheiro. Uma anã vende queijos duros cortados com fio de arame. Um homem-fera de orelhas de raposa grita o preço das cebolas como quem grita insulto. Na banca do vinhateiro, um humano velho de avental roxo tira três garrafas do caixote e as alinha para o rei dos Quincy, porque já ouviu falar dele, e porque o boato chegou ao mercado antes dele.\n\nDante leva uma garrafa de vinho tinto escuro, de rolha encerada. Leva carne de carneiro, pão branco, cebolas, ervas, um queijo duro da anã e mel.\n\n💰 Garrafa de vinho bom no mercado de Ars, 25 cobres; mantimentos para o jantar de cinco, 40 cobres · Dante **113.336 → 113.271**\n\nNa cozinha da casa nova, o fogão de ferro pega fogo na segunda tentativa. A garrafa fica em cima da mesa comprida, no meio, sem abrir.\n\n---\n\nNo meio da manhã, as duas brasas do Elo descem.\n\nDante sente as duas no fundo do peito. Primeiro ficam longe, a oeste. Depois ficam embaixo, como quem pisa num degrau que ninguém mais vê: o covil vazio da aranha, a escada estreita, o segundo andar. Depois descem mais. A brasa grande de Gerard está quente e impaciente. A pequena de Pernida está fria, atenta, e toda hora se vira para trás, para alguém que não é do sangue: Frida.\n\nA voz de Pernida chega sem som, como chega o pensamento.\n\n*Terceiro andar. Escuro diferente. Não tem bicho.*\n\n🔮 Oráculo (provável, 70%): há fauna viva no terceiro andar além do guardião? → d100 = 75 → **NÃO, mas…**\n⚙️ Faixa \"provável\": a fauna sobe por andar, e este andar nunca foi visitado. \"Mas\": houve fauna, e já não há.\n🎲 Fauna do andar (lista fixada antes: morcegos de pedra, centopeias, sapos de ácido, lagartos maiores) · 1d4 = [3] → **sapos de ácido**\n\n*Tinha.* Pernida conta o que vê, uma coisa de cada vez, e as palavras chegam a Dante pelo Elo: no chão da galeria há sapos do tamanho de cães, de pele amarela que ainda fumega onde rasgou. Estão achatados contra a pedra. Não foram mordidos nem cortados: foram pisados. Ao lado de cada um, a pedra do chão está afundada num formato que não é de pata. É quadrado. É de pé de ferro.\n\n*Muitos,* diz Pernida. *Velhos e novos. Algo anda aqui e mata tudo o que se mexe.*\n\nA brasa de Gerard esquenta.\n\n*Que ande até mim!*\n\n🎲 Horas para percorrer e mapear o andar · 1d4+2 = [4]+2 = **6 horas**\n\nSão seis horas. Dante corta a cebola, põe o carneiro no fogo, deixa o pão crescer perto do fogão. A cada tanto, pelo Elo, chega uma palavra: *Direita.* *Poço.* *Mais pegadas.* Frida risca as setas; Pernida as conta. Uma vez a brasa pequena vira de repente para trás, inteira, e Dante sente o susto passar por ela como um fio esticado. Depois Pernida explica:\n\n*Frida olhou o teto antes de todos. Lanterna baixa. Era só uma rachadura. Rolf disse: \"Melhor.\"*\n\nNo pátio da casa nova, Aden continua sentado no banco de pedra, de olhos fechados, com o rosto voltado para oeste.\n\n---\n\nNo meio da tarde, a brasa de Gerard para.\n\n*Meu rei.* Desta vez a voz de Gerard não troveja. *A porta.*\n\nPernida descreve a câmara pelo Elo, devagar, como quem conta degraus. É quadrada, alta, de pedra lisa demais para ter sido cavada por bicho: alguém a fez, há muito tempo. No centro do chão está a boca escura da descida seguinte. Na frente dela, de joelhos, há uma figura de ferro do tamanho de dois homens, coberta de ferrugem cor de sangue seco. A cabeça é um elmo sem rosto, e os braços são duas massas de ferro apoiadas no chão. Em volta dos joelhos, o chão afundou em pegadas quadradas, como em todo o andar.\n\n🔮 Oráculo (incerto, 50%): o guardião da descida do terceiro andar é de rank S? → d100 = 20 → **SIM**\n⚙️ Faixa \"incerta\": o guardião do segundo andar já era um A do topo da faixa, e o S é o do fundo, mas não se sabe quantos andares há.\n🎲 Criatura da descida (lista fixada antes: basilisco, quimera, wyvern de caverna, golem de ferro antigo) · 1d4 = [4] → **golem de ferro antigo, rank S**\n\nQuando a luz da lanterna de Frida entra pela porta, alguma coisa dentro do elmo sem rosto acende, como brasa soprada. O ferro range. O golem começa a se levantar, devagar, e a pedra do chão afunda sob a primeira mão que ele apoia para isso.\n\nRolf puxa Frida para trás da porta com o braço. A espada dele já está fora da bainha.\n\nGerard tira Hoffnung das costas e ergue o escudo. A luz azul-branca corre pela lâmina como água subindo.\n\n*Rank de rei, meu rei,* diz Pernida pelo Elo, sem pressa. *Igual a nós.* E, depois de uma batida: *O que o rei diz?*\n\n⚙️ Escala: o golem é S (rei), o mesmo rank das artes de Gerard e Pernida (rei) e da espada de Rolf (rei): combate pleno, com dado, rodada a rodada. Frida é intermediária: o golem a mata com um golpe. Dante está na cozinha da casa nova, a duas horas e três andares dali, e fala com Gerard e Pernida pelo Elo. Rolf e Frida não ouvem o Elo.\n\n1. *\"Frida fica na porta. Rolf guarda a porta. A luta é do coração e da mão.\"*\n2. *\"Pernida, prenda os nervos dele antes que levante. Gerard, ao elmo.\"*\n3. *\"Recuem até a escada e vejam como ele anda antes de entrar.\"*\n4. [Investigação · INT] Pedir a Pernida que descreva o golem junta por junta antes do primeiro golpe.\n5. Deixar a panela no fogo e ir até eles.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_barao_walter age fora de cena — lance: avança o próprio plano: Conhecer os Quincys após notícia do feito na região (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Princesa Hilda (npc_hilda), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hilda) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_elsa_casa age fora de cena — lance: avança o próprio plano: Conversar no salão e escolher os próprios atendimentos (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto_curtidor age fora de cena — lance: descobre o que não viu: E000324 «Na câmara quadrada da descida do terceiro andar, feita por mão antiga, um golem de ferro antigo do t…» (motivo: E000324); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 10"
+    ],
+    "events": []
+  },
+  "revision_after": 157,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 910,
+    "label": "K450 Primavera 19, 15:10"
+  },
+  "assigned": {
+    "events": [
+      "E000320",
+      "E000321",
+      "E000322",
+      "E000323",
+      "E000324"
+    ],
+    "knowledge": [
+      "K1196",
+      "K1197",
+      "K1198",
+      "K1199",
+      "K1200",
+      "K1201",
+      "K1202",
+      "K1203",
+      "K1204",
+      "K1205",
+      "K1206",
+      "K1207",
+      "K1208",
+      "K1209",
+      "K1210",
+      "K1211",
+      "K1212",
+      "K1213",
+      "K1214",
+      "K1215",
+      "K1216",
+      "K1217",
+      "K1218",
+      "K1219"
+    ],
+    "facts": [
+      "F0061",
+      "F0062",
+      "F0063"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T15:25:39+00:00",
+  "seal": "c373415201754b7b429fd48ed289122eb33580fffd742f4bfc022ba191742cfb"
+}

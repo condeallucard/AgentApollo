@@ -1,0 +1,68 @@
+{
+  "turn": "T000166",
+  "session": "S0004",
+  "base_revision": 163,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 918
+  },
+  "player_input": "/salvar: revisão do gancho do fio",
+  "intent": {
+    "type": "meta.revisao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "/salvar: gancho do fio wandenreich atualizado"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_wandenreich].hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. Hilda pediu a Konrad uma audiência sobre a cessão soberana do Vale do Freixo, com o relato de testemunha do duelo (Gerard venceu Rolf; Dante curou o vencido e fez chover); a resposta da Coroa chega no dia 20 (SCH0012). Os Quincy alugaram a casa da viúva Berta em Ars (dia 18). Rolf anda com eles até o fim da primavera antes de jurar; Frida trabalha pelo Lichtreich; no dia 19, Gerard, Pernida, Rolf e Frida derrubaram o guardião S do terceiro andar, e Dante prepara o ritual da gota de sangue no vinho, oferecido a Rolf e feito para Frida. Gerard e Pernida buscam adultos voluntários com potencial (G3). Nenhum tratado, terra ou novo portador concedido.",
+      "reason": "/salvar: o gancho estava velho (a casa já foi alugada; golem e ritual)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 164,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 918,
+    "label": "K450 Primavera 19, 15:18"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T22:11:40+00:00",
+  "seal": "815ce2fa2ef3a3a276c828fa6df9ab74d3b1286865142f66a93f34b436e9a14f"
+}

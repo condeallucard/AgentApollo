@@ -74,7 +74,7 @@
     },
     "hp": {
       "max": 300,
-      "current": 300
+      "current": 146
     }
   },
   "abilities": {
@@ -97,27 +97,66 @@
         "name": "O Milagre (M)",
         "passive": true,
         "effect": "passivo: o dano que leva vira tamanho e força; o que perde (membro, carne) se refaz num clarão de luz; quanto mais apanha, maior fica. Imortal para todos, menos para o Rei: só o Auswählen do Rei o mata (na mesa, o do Dante); quem não é o Rei só o contém (congelar, prender, parar a lâmina sem feri-la). Não é invulnerável: sente o golpe, sangra e pode ser contido",
-        "canon": "Bleach, Schrift M; o Auswählen do Yhwach o reduz a ossos (cap. 680)"
+        "canon": "Bleach, Schrift M; o Auswählen do Yhwach o reduz a ossos (cap. 680)",
+        "mechanics": {
+          "grows_when_hurt": true,
+          "revives_at_zero": true,
+          "limits": [
+            {
+              "id": "congelar",
+              "condition": "contido",
+              "means": "congelado por inteiro (Hitsugaya, cap. 671)"
+            },
+            {
+              "id": "prender",
+              "condition": "contido",
+              "means": "preso por algo que ele não rompe"
+            },
+            {
+              "id": "auswahlen",
+              "kills": true,
+              "only": "pc_dante",
+              "means": "o Auswählen do Rei (cap. 680)"
+            }
+          ]
+        }
       },
       {
         "id": "luz_quincy",
         "kind": "dom",
         "name": "A luz Quincy",
-        "effect": "flechas e espada de luz, veias de prata que endurecem a pele e o passo de luz dos Quincy, pelo rank dele em Terra, Barreira e Vento"
+        "effect": "flechas e espada de luz, veias de prata que endurecem a pele e o passo de luz dos Quincy, pelo rank dele em Terra, Barreira e Vento",
+        "narrative_only": true
       },
       {
         "id": "a_sombra_do_rei",
         "kind": "dom",
         "name": "A sombra do Rei",
         "effect": "viaja pela sombra como o Dante: de qualquer sombra a qualquer sombra do mundo, na hora, e fica fora dela quanto quiser; autorizada pelo Dante, que revoga quando quer; sem reserva (decisão do autor, 2026-11-02)",
-        "source": "dom:pc_dante"
+        "source": "dom:pc_dante",
+        "narrative_only": true
       },
       {
         "id": "hoffnung",
         "kind": "dom",
         "name": "Hoffnung",
         "effect": "quem fere a lâmina leva o ferimento no próprio corpo, maior que o dano à lâmina. Limite da obra: parar a lâmina sem feri-la; congelada por inteiro, ela se anula",
-        "canon": "Bleach cap. 667 (Kenpachi); a lâmina congelada por Hitsugaya"
+        "canon": "Bleach cap. 667 (Kenpachi); a lâmina congelada por Hitsugaya",
+        "mechanics": {
+          "wounds_on_touch": "item_espada_gerard",
+          "limits": [
+            {
+              "id": "parar_sem_ferir",
+              "touch": true,
+              "means": "parar a lâmina sem feri-la"
+            },
+            {
+              "id": "congelar_lamina",
+              "condition": "contido",
+              "means": "a lâmina congelada por inteiro (cap. 671)"
+            }
+          ]
+        }
       }
     ],
     "languages": [
@@ -169,9 +208,9 @@
     }
   },
   "money": {
-    "copper": 13633
+    "copper": 13630
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_labirinto_oeste",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162016,
-    "minute": 300
+    "day": 162018,
+    "minute": 910
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 5,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -174,7 +174,7 @@
       "id": "SCH0011",
       "day": 162016,
       "description": "Gerard e Pernida voltam à guilda de Ars com as casas para alugar que acharem na cidade, preço e condições, para contar a Dante; nada assinado sem o que eles decidirem",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_guilda_ars",
@@ -185,7 +185,8 @@
         "importance": 4
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000309"
     },
     {
       "id": "SCH0012",
@@ -201,13 +202,42 @@
         "importance": 5
       },
       "at": "manhã"
+    },
+    {
+      "id": "SCH0013",
+      "day": 162019,
+      "description": "O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A",
+      "status": "pending",
+      "event": {
+        "type": "quest",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_albrecht_guilda"
+        ],
+        "importance": 3
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0014",
+      "day": 162047,
+      "description": "Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres",
+      "status": "pending",
+      "event": {
+        "type": "trade",
+        "location": "loc_casa_berta_ars",
+        "importance": 3
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 25,
+    "slavery": 36,
     "violence": 0,
-    "tragedy": 14
+    "tragedy": 0
   },
   "theme_skips": {
     "violence": 0,

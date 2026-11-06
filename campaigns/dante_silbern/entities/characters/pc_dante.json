@@ -262,7 +262,8 @@
         "kind": "major",
         "name": "Olhar do Rei",
         "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la",
-        "last_relevant_turn": "T000110"
+        "last_relevant_turn": "T000110",
+        "narrative_only": true
       },
       {
         "id": "crescimento_acelerado",
@@ -270,14 +271,16 @@
         "name": "Crescimento Acelerado",
         "effect": "tempos de rank pela metade; no relógio de treino, a folga em dobro",
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "narrative_only": true
       },
       {
         "id": "grimorio_da_alma",
         "kind": "major",
         "name": "Grimório da Alma",
         "effect": "memoriza todo feitiço e técnica que vê; combina com o Todo-Poderoso",
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "narrative_only": true
       },
       {
         "id": "protecao_do_patrono",
@@ -286,7 +289,8 @@
         "source": "patrono:npc_aden",
         "effect": "1x/arco anula um golpe que mataria; o Aden, de graça livre, não silencia por isso",
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "narrative_only": true
       },
       {
         "id": "auge_eterno",
@@ -294,7 +298,8 @@
         "name": "Auge Eterno",
         "effect": "envelhece até o auge e o corpo para entre 25 e 28 anos; a idade segue no calendário; aos 18 ainda não começou",
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "narrative_only": true
       },
       {
         "id": "bolso_do_viajante",
@@ -325,7 +330,8 @@
         "name": "Línguas Desatadas",
         "effect": "fala e lê todos os idiomas",
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "narrative_only": true
       },
       {
         "id": "blut_vene",
@@ -636,13 +642,6 @@
         "source": "T000147"
       },
       {
-        "id": "carcaca_manticora_andar2",
-        "name": "Carcaça inteira da mantícora guardiã do segundo andar, no Bolso do Viajante",
-        "value_copper": null,
-        "appraisal_pending": true,
-        "source": "T000150"
-      },
-      {
         "id": "placas_grupo_morto_andar2",
         "name": "Três placas de aventureiro achadas com os ossos de um grupo na câmara da descida",
         "value_copper": 0,
@@ -654,9 +653,9 @@
     }
   },
   "money": {
-    "copper": 62045
+    "copper": 113271
   },
-  "location": "loc_guilda_ars",
+  "location": "loc_casa_berta_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

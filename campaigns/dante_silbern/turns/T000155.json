@@ -1,0 +1,214 @@
+{
+  "turn": "T000155",
+  "session": "S0004",
+  "base_revision": 152,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1140
+  },
+  "player_input": "OOC: migração do recado nº 24",
+  "intent": {
+    "type": "meta.migracao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_aden.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_aranha_labirinto.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hans.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_ilse_casa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_lina_candeeiro.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_mara_casa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_marta.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_mira_candeeiro.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_nina_casa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_otto.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_otto_curtidor.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_silas_tecidos.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "money",
+      "reason": "migração: só o grupo tem saldo (economy.json#npc_money)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 153,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1140,
+    "label": "K450 Primavera 17, 19:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T14:28:00+00:00",
+  "seal": "6a4f6ef4ed5cc8412ca07ddec17554247cb6321dac78ed32c957c5f0efb94c39"
+}

@@ -1,0 +1,90 @@
+{
+  "holder": "npc_golem_labirinto",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S se levanta andando e acerta Gerard no peito através da aparada; Gerard cresce com o Milagre e ri. Pernida prende o golem com os nervos nas juntas; Gerard abre o ombro do golem com Hoffnung, e pelo corte os nervos se rompem e o golem se solta. Rolf guarda a porta com Frida atrás.",
+      "about": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000325",
+      "confidence": "high",
+      "id": "K1222",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000161"
+      }
+    },
+    {
+      "belief": "Rodada 2 contra o golem de ferro antigo: o golem acerta Gerard e o lança contra a parede, mas o punho toca o fio de Hoffnung e o antebraço racha por dentro; os nervos de Pernida rebentam nas juntas, que o golem move pelo peso; Gerard, maior pelo Milagre, abre o quadril do golem.",
+      "about": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1229",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000163"
+      }
+    },
+    {
+      "belief": "Rodada 3 contra o golem: Gerard apara com Hoffnung o golpe do braço do ombro aberto, e o braço do golem racha até pender torto; Pernida, pela palavra do rei, recua para olhar; Gerard abre o peito do golem da cintura ao ombro e deixa ver a brasa que o move, presa por correntes no oco do peito.",
+      "about": [
+        "npc_golem_labirinto",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000327",
+      "confidence": "high",
+      "id": "K1237",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais forte da luta, Gerard o apara com Hoffnung e o golem se desfaz pelo próprio golpe, ajoelhado diante da descida. Pernida tira do peito aberto o núcleo, uma brasa acesa presa na gaiola das próprias correntes, inteiro. O Milagre de Gerard se desfaz; Frida diz que mataram um rei.",
+      "about": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_golem_labirinto"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1246",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000165"
+      }
+    }
+  ]
+}

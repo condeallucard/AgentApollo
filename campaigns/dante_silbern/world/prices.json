@@ -59,6 +59,72 @@
       "price_copper": 1600,
       "turn": "T000144",
       "basis": "Lírio de Prata: a noite inteira, até o amanhecer, vale quatro horas da casa (4 × 400); ancorada pela régua (SM §24)"
+    },
+    {
+      "item": "carcaca_manticora_a_preservada",
+      "region": "loc_ars",
+      "price_copper": 59412,
+      "turn": "T000152",
+      "basis": "oferta de Albrecht pelo lote da mantícora A: um corte só, couro e asas inteiros, ferrão com o saco de veneno cheio, dentes e a cabeça após o registro; faixa A de economy.json#quest_rewards, rolada",
+      "status": "offered"
+    },
+    {
+      "item": "carcaca_manticora_a_preservada",
+      "region": "loc_ars",
+      "price_copper": 71294,
+      "turn": "T000153",
+      "basis": "oferta de Albrecht renegociada: saco de veneno revendido lacrado, com o nome dos Quincy no lacre",
+      "status": "offered",
+      "variation": {
+        "kind": "negociacao",
+        "note": "Persuasão de Dante, sucesso automático na faixa escala; +20% fixado antes do teste sobre 59412 (T000152)"
+      }
+    },
+    {
+      "item": "carcaca_manticora_a_preservada",
+      "region": "loc_ars",
+      "price_copper": 71294,
+      "turn": "T000154",
+      "basis": "venda fechada pela oferta negociada do T000153",
+      "status": "sold"
+    },
+    {
+      "item": "aluguel_casa_boa_ars_mes",
+      "region": "loc_ars",
+      "price_copper": 1552,
+      "turn": "T000154",
+      "basis": "casa da viúva Berta, rua dos Tanoeiros: valor 133 ouros (acquisitions_gold.casa_boa_capital, rolado), 8 quartos e pátio murado; aluguel mensal = 7% do valor ao ano / 12 (criação do GM, a tabela não tem aluguel)",
+      "status": "offered"
+    },
+    {
+      "item": "aluguel_casa_simples_ars_mes",
+      "region": "loc_ars",
+      "price_copper": 922,
+      "turn": "T000154",
+      "basis": "casa do ferreiro Kurt, rua da Guilda: valor 79 ouros (acquisitions_gold.casa_urbana_simples, rolado), 5 quartos e poço; aluguel mensal = 7% do valor ao ano / 12 (criação do GM, a tabela não tem aluguel)",
+      "status": "offered"
+    },
+    {
+      "item": "aluguel_casa_boa_capital",
+      "region": "loc_ars",
+      "price_copper": 1552,
+      "turn": "T000158",
+      "basis": "casa da viúva Berta, rua dos Tanoeiros (133 ouros, T000154), aluguel fechado por Gerard e Pernida, um mês adiantado; economy.json#rent",
+      "status": "paid"
+    },
+    {
+      "item": "garrafa_vinho_bom_mercado",
+      "region": "loc_ars",
+      "price_copper": 25,
+      "turn": "T000159",
+      "basis": "garrafa de tinto escuro de rolha encerada na banca do vinhateiro do mercado; abaixo dos 40 do salão de luxo do Lírio de Prata (T000141), régua: alguns dias de diária simples"
+    },
+    {
+      "item": "mantimentos_jantar_cinco",
+      "region": "loc_ars",
+      "price_copper": 40,
+      "turn": "T000159",
+      "basis": "carneiro, pão branco, cebolas, ervas, queijo duro e mel para cinco; cinco refeições de taberna (economy.json#items.refeicao_taberna, base 8)"
     }
   ]
 }

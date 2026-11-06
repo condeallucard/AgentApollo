@@ -1,0 +1,419 @@
+{
+  "turn": "T000154",
+  "session": "S0004",
+  "base_revision": 151,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 960
+  },
+  "player_input": "Aceitar os 71.294 cobres e fechar a venda com a filial. Esperar Gerard e Pernida com as casas e ouvir o que Rolf e Frida viram no andar.",
+  "intent": {
+    "type": "economy.trade",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante fecha a venda da mantícora por 71294, espera Gerard e Pernida com as casas e ouve o que Rolf e Frida viram no andar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d151+99",
+      "mode": "normal",
+      "dice": [
+        34
+      ],
+      "kept": 34,
+      "modifier": 99,
+      "total": 133,
+      "source": "engine",
+      "purpose": "valor em ouros da casa que Gerard achou (casa boa da capital, com pátio de treino)",
+      "why": "Ars é capital de Asura; economy.json#acquisitions_gold.casa_boa_capital 100–250 ouros; o aluguel mensal sai do valor",
+      "log_id": "D000111",
+      "id": "r1"
+    },
+    {
+      "formula": "1d4+4",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 4,
+      "total": 8,
+      "source": "engine",
+      "purpose": "quartos da casa de Gerard",
+      "why": "casa boa da capital: 5 a 8 quartos, lista fixada antes",
+      "log_id": "D000112",
+      "id": "r2"
+    },
+    {
+      "formula": "1d51+29",
+      "mode": "normal",
+      "dice": [
+        50
+      ],
+      "kept": 50,
+      "modifier": 29,
+      "total": 79,
+      "source": "engine",
+      "purpose": "valor em ouros da casa que Pernida achou (casa urbana simples perto da guilda, com poço)",
+      "why": "economy.json#acquisitions_gold.casa_urbana_simples 30–80 ouros; o aluguel mensal sai do valor",
+      "log_id": "D000113",
+      "id": "r3"
+    },
+    {
+      "formula": "1d3+3",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 3,
+      "total": 5,
+      "source": "engine",
+      "purpose": "quartos da casa de Pernida",
+      "why": "casa urbana simples: 4 a 6 quartos, lista fixada antes",
+      "log_id": "D000114",
+      "id": "r4"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Venda fechada: 71294 a Dante, carcaça à filial. Rolf e Frida contam o andar à mesa. Gerard e Pernida voltam à noite com duas casas para alugar (valores e quartos rolados; aluguel = 7% do valor ao ano / 12): a de Gerard, 8 quartos e pátio, 1552/mês, longe; a de Pernida, 5 quartos e poço, perto da guilda, 922/mês. Nada assinado; um mês adiantado pedido.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Conta que só viu o lagarto do teto quando caía; guarda o conselho de Rolf; pergunta dos mortos; prefere em silêncio a casa do pátio.",
+      "uses_knowledge": [
+        "K1095"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pensativa, com a bolsa de ouro por dentro do casaco",
+        "intentions": [
+          "Aprender vendo o rei trabalhar e contar a Gerard o que errar",
+          "Repetir com Gerard o treino de base com o dobro de pressão",
+          "Levar a lanterna baixa e olhar o teto"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Ensina a Frida a lanterna baixa; relata a Dante, sem elogio, que ele não teve pressa; diz que os mortos desceram sem mapa; paga a parte de qualquer casa e prefere parede grossa.",
+      "uses_knowledge": [
+        "K1094"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, começando a ver a quem os Quincy respondem",
+        "intentions": [
+          "Andar com os Quincy até o fim da primavera, trabalhando, comendo e dormindo com eles, e ao fim dar a resposta de lealdade",
+          "Ver a quem os Quincy respondem e o que fazem",
+          "Pagar a própria parte da casa do grupo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Volta proclamando a casa da rua dos Tanoeiros, oito quartos e pátio para treinar Frida; discute com Pernida que oito é para crescer.",
+      "uses_knowledge": [
+        "K1083"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "triunfante, pronto para defender o pátio",
+        "intentions": [
+          "Que o rei escolha a casa com pátio de treino",
+          "Continuar formando Frida com o dobro de pressão"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Traz a casa do ferreiro Kurt, perto da guilda e com poço, e o preço das duas; lembra que a de Gerard é longe e pergunta ao rei qual ele quer.",
+      "uses_knowledge": [
+        "K1084"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso, esperando a escolha do rei",
+        "intentions": [
+          "Saber qual casa o rei quer e acertar o preço com o dono",
+          "Entender este mundo"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 71294,
+      "reason": "venda do lote da mantícora à filial de Ars (T000153, oferta negociada)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "carcaca_manticora_andar2"
+      },
+      "reason": "carcaça vendida à filial de Ars"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "carcaca_manticora_a_preservada",
+        "region": "loc_ars",
+        "price_copper": 71294,
+        "turn": "T000154",
+        "basis": "venda fechada pela oferta negociada do T000153",
+        "status": "sold"
+      },
+      "reason": "venda fechada"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "aluguel_casa_boa_ars_mes",
+        "region": "loc_ars",
+        "price_copper": 1552,
+        "turn": "T000154",
+        "basis": "casa da viúva Berta, rua dos Tanoeiros: valor 133 ouros (acquisitions_gold.casa_boa_capital, rolado), 8 quartos e pátio murado; aluguel mensal = 7% do valor ao ano / 12 (criação do GM, a tabela não tem aluguel)",
+        "status": "offered"
+      },
+      "reason": "proposta trazida por Gerard"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "aluguel_casa_simples_ars_mes",
+        "region": "loc_ars",
+        "price_copper": 922,
+        "turn": "T000154",
+        "basis": "casa do ferreiro Kurt, rua da Guilda: valor 79 ouros (acquisitions_gold.casa_urbana_simples, rolado), 5 quartos e poço; aluguel mensal = 7% do valor ao ano / 12 (criação do GM, a tabela não tem aluguel)",
+        "status": "offered"
+      },
+      "reason": "proposta trazida por Pernida"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_casa_berta_ars.json",
+      "value": {
+        "id": "loc_casa_berta_ars",
+        "name": "Casa da viúva Berta, rua dos Tanoeiros",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "state": "Casa de pedra até o segundo andar junto do muro leste de Ars, da viúva Berta, de um mercador de lã: 8 quartos e pátio murado de terra batida; meia hora a pé da guilda; para alugar a 1552 cobres por mês, um mês adiantado.",
+        "changes": []
+      },
+      "reason": "proposta de aluguel trazida por Gerard"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_casa_kurt_ars.json",
+      "value": {
+        "id": "loc_casa_kurt_ars",
+        "name": "Casa do ferreiro Kurt, rua da Guilda",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "state": "Casa na rua da Guilda, duas portas depois da ferraria, que o ferreiro Kurt deixou ao mudar a oficina para o rio: 5 quartos e poço no quintal; o telhado se vê da guilda; para alugar a 922 cobres por mês, um mês adiantado.",
+        "changes": []
+      },
+      "reason": "proposta de aluguel trazida por Pernida"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Em Ars, a viúva Berta, de um mercador de lã, aluga (não vende) uma casa de pedra na rua dos Tanoeiros, junto do muro leste: 8 quartos, pátio murado de terra batida, valor 133 ouros, 1552 cobres por mês com um mês adiantado.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "moradia",
+        "aluguel"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Em Ars, o ferreiro Kurt mudou a oficina para o rio e aluga a casa da rua da Guilda, duas portas depois da ferraria: 5 quartos, poço no quintal, valor 79 ouros, 922 cobres por mês com um mês adiantado.",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "moradia",
+        "aluguel"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Dante fecha com Albrecht a venda do lote da mantícora por 71294 cobres; carregadores levam a carcaça e a cabeça, Helga paga no balcão.",
+      "witnesses": [
+        "npc_helga_guilda",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, ao anoitecer, Frida diz que só viu o lagarto do teto quando caía; Rolf diz que bicho que caça pelo calor vem pelo alto e manda levar a lanterna baixa e olhar o teto. Rolf diz a Dante que ele não olhou para nenhum lagarto e deixou a mantícora escolher a hora, e que homem forte costuma ter pressa. Frida pergunta se os mortos desceram sem mapa; Rolf diz que não havia giz em parede nenhuma até a câmara além do dela.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "world",
+      "summary": "Gerard e Pernida voltam à guilda à noite com duas casas para alugar em Ars. A de Gerard: rua dos Tanoeiros, junto do muro leste, da viúva Berta, pedra até o segundo andar, 8 quartos e pátio murado de terra batida, meia hora a pé da guilda, 1552 cobres por mês. A de Pernida: rua da Guilda, duas portas depois da ferraria, do ferreiro Kurt, 5 quartos e poço no quintal, 922 por mês. Os donos pedem um mês adiantado; nada assinado. Gerard e Pernida discutem: oito para crescer, cinco perto. Rolf diz que paga a parte dele de qualquer uma e prefere parede grossa a poço.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "fulfills": "SCH0011",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 17, noite: mantícora vendida por 71294. Rolf ensina Frida a olhar o teto e diz que Dante não teve pressa. Gerard traz a casa da viúva Berta (8 quartos, pátio, 1552/mês); Pernida, a do ferreiro Kurt (5 quartos, poço, 922/mês).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_frida",
+      "npc_helga_guilda",
+      "npc_rolf",
+      "npc_gerard",
+      "npc_pernida"
+    ],
+    "time_label": "noite,dia17",
+    "situation": "Salão da guilda de Ars, noite do dia 17. Mantícora vendida por 71294 (Dante com 113339). Gerard e Pernida trouxeram duas casas para alugar: a da viúva Berta (rua dos Tanoeiros, 8 quartos, pátio, 1552/mês, longe) e a do ferreiro Kurt (rua da Guilda, 5 quartos, poço, 922/mês, perto); um mês adiantado, nada assinado. Rolf paga a parte dele de qualquer uma. Três placas com Helga."
+  },
+  "menu": {
+    "options": [
+      "Ficar com a casa de Gerard: oito quartos e pátio murado, 1.552 cobres por mês.",
+      "Ficar com a casa de Pernida: cinco quartos, poço e perto da guilda, 922 cobres por mês.",
+      "Ir ver as duas casas amanhã cedo antes de escolher.",
+      "Perguntar a Helga se o arquivo já disse de quem eram as três placas.",
+      "Pedir a Albrecht o próximo cartão de risco alto para os Quincy."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Feche — diz Dante.\n\nAlbrecht não sorri, mas fecha o caderno com as duas mãos, como quem fecha um livro de contas que deu certo. Chama dois carregadores da cocheira. A mantícora sai do pátio numa padiola reforçada, com seis homens e um palavrão a cada degrau, e a cabeça vai embrulhada em lona atrás dela. Helga conta o ouro no balcão em pilhas de dez, três vezes, e a terceira vez é só para ela mesma acreditar.\n\n⚙️ Venda do lote da mantícora à filial de Ars: **71.294 cobres** · 💰 Dante **42.045 → 113.339 cobres** · a carcaça sai do Bolso para a guilda.\n\n---\n\nA tarde vira noite devagar. O salão acende as lamparinas uma a uma, e o cheiro de cerveja ganha o de cebola frita da cozinha. Dante senta à mesa do canto, perto da janela. Rolf senta de costas para a parede, como quem não sabe sentar de outro jeito. Frida senta na ponta do banco, com a bolsa de cinco ouros amarrada por dentro do casaco e uma das mãos sempre por cima dela.\n\nAden está de pé na porta, como esteve a tarde inteira, de olhos fechados e voltado para a rua.\n\nFrida fala primeiro, olhando a mesa.\n\n— O lagarto do teto. — As orelhas caídas se mexem. — Eu só vi quando ele já estava caindo. Rolf viu antes.\n\n— Vi quando soltou a parede — diz Rolf. — Bicho que caça pelo calor vem pelo alto. Você levava o calor na mão. — Bebe um gole. — Na próxima, lanterna baixa e olho no teto.\n\n— Lanterna baixa — repete Frida, como quem guarda.\n\nRolf pousa a caneca. Fica um tempo olhando a madeira da mesa, e quando fala é para Dante.\n\n— O senhor não olhou para nenhum deles. Os lagartos. — Não é elogio; é relato. — Andava e eles caíam. Na câmara, deixou o bicho escolher a hora. — Uma pausa. — Já vi muito homem forte. Homem forte tem pressa.\n\nFrida ergue os olhos.\n\n— As placas. — A voz baixa ainda mais. — Os mortos. Eles desceram antes de ter mapa?\n\n— Não tinha giz em parede nenhuma até a câmara — diz Rolf. — Só o seu. Desceram sem saber o caminho de volta. — Encolhe um ombro. — Ou sabiam e não deu tempo.\n\nFrida não pergunta mais. Põe a mão de novo sobre a bolsa por dentro do casaco.\n\n---\n\nDante sente os dois antes de ouvir.\n\nNo fundo do peito, as duas brasas do Elo do Sangue estão chegando pela rua, quentes e inteiras: uma grande e barulhenta mesmo em silêncio, outra pequena, quieta, atenta. Estão a uma esquina, depois a meia esquina. Na porta, Aden vira um pouco o rosto de olhos fechados, como quem ouve passos que só ele e o filho ouvem.\n\nA porta se abre, e o salão inteiro sabe que Gerard chegou.\n\n— MEU REI! — A armadura ressoa no batente. — Ars foi conquistada! Casa por casa!\n\nPernida entra atrás dele com duas folhas dobradas na mão de luva e poeira de cal até os joelhos. Os dois atravessam o salão; Gerard vê a mesa, vê Rolf e Frida, e bate a mão na mesa vizinha antes de puxar um banco.\n\n— Rolf! Frida! Ainda vivos depois de um dia com o rei? — Ri alto. — Então o dia foi bom!\n\n— Duas casas — diz Pernida, e põe as folhas na mesa, alinhadas. — Uma é dele. Uma é minha.\n\n— A minha é a casa! — Gerard abre os braços. — Rua dos Tanoeiros, junto do muro leste. Pertence à viúva de um mercador de lã, a senhora Berta, que não quer vender, só alugar. Pedra até o segundo andar! Oito quartos! — Bate o punho no peito. — E um pátio murado do tamanho deste salão, meu rei, chão de terra batida, onde eu posso derrubar Frida todo dia sem quebrar a janela de ninguém!\n\n🎲 Casa de Gerard · valor 1d151+99 = [34]+99 = **133** ouros · quartos 1d4+4 = [4]+4 = **8**\n⚙️ economy.json#acquisitions_gold.casa_boa_capital (100 a 250 ouros; Ars é capital). Aluguel = 7% do valor ao ano, dividido em 12 (criação do GM: a tabela não tem aluguel) → **1.552 cobres por mês**.\n\n— Longe — diz Pernida. — Meia hora a pé até aqui. — Vira a outra folha. — A minha. Rua da Guilda, duas portas depois da ferraria. Era do ferreiro Kurt; ele mudou a oficina para o rio e aluga a casa. Cinco quartos. Poço no quintal. — Ergue os olhos. — Daqui eu vejo o telhado dela.\n\n🎲 Casa de Pernida · valor 1d51+29 = [50]+29 = **79** ouros · quartos 1d3+3 = [2]+3 = **5**\n⚙️ economy.json#acquisitions_gold.casa_urbana_simples (30 a 80 ouros). Mesma conta de aluguel → **922 cobres por mês**.\n\n— Cinco quartos! — Gerard aponta para a mesa. — Rei, Gerard, Pernida, Rolf, Frida. Cinco. E no dia em que o rei trouxer mais um Quincy, ele dorme no poço?\n\n— Oito é longe.\n\n— Oito é para crescer!\n\n— Cinco é perto. — Pernida não levanta a voz. — Os dois pedem um mês adiantado. Ninguém assinou. — Olha para Dante. — Qual o rei quer?\n\nRolf olha as duas folhas sem tocá-las.\n\n— Eu pago a minha parte de qualquer uma — diz. — Prefiro parede grossa a poço.\n\nFrida olha de uma folha para a outra, depois para Gerard, e não diz qual prefere. Mas a mão dela, sem perceber, fica em cima da folha do pátio.\n\nNa porta, Aden vira o rosto de olhos fechados para a mesa e volta a ficar quieto.\n\n⚙️ Duas propostas de aluguel, nada assinado; os donos pedem um mês adiantado. Três horas entre a venda e a volta de Gerard e Pernida.\n\n1. Ficar com a casa de Gerard: oito quartos e pátio murado, 1.552 cobres por mês.\n2. Ficar com a casa de Pernida: cinco quartos, poço e perto da guilda, 922 cobres por mês.\n3. Ir ver as duas casas amanhã cedo antes de escolher.\n4. Perguntar a Helga se o arquivo já disse de quem eram as três placas.\n5. Pedir a Albrecht o próximo cartão de risco alto para os Quincy.\n6. Outra ação (descreva)",
+  "revision_after": 152,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1140,
+    "label": "K450 Primavera 17, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000307",
+      "E000308",
+      "E000309"
+    ],
+    "knowledge": [
+      "K1137",
+      "K1138",
+      "K1139",
+      "K1140",
+      "K1141",
+      "K1142",
+      "K1143",
+      "K1144",
+      "K1145",
+      "K1146",
+      "K1147",
+      "K1148",
+      "K1149",
+      "K1150",
+      "K1151",
+      "K1152"
+    ],
+    "facts": [
+      "F0056",
+      "F0057"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T13:54:03+00:00",
+  "seal": "35ebe9875cb4bb3031190ee0e4650fdbf48fb83a6390e549e36712657f70322a"
+}

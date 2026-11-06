@@ -21,22 +21,23 @@
     }
   ],
   "intentions": [
-    "Aprender vendo o rei trabalhar e contar a Gerard o que errar",
-    "Repetir com Gerard o treino de base com o dobro de pressão"
+    "Contar a todo mundo que mataram um rei",
+    "Comprar lanterna de latão e botas que não deixem entrar água",
+    "Ser útil como Gerard e Pernida"
   ],
-  "mood": "assustada e decidida, de lanterna na mão",
+  "mood": "assombrada e viva, com coragem nova",
   "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
-  "wants_checked": 162016,
+  "wants_checked": 162018,
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Aceita ir só para ver; pede para levar a lanterna e marcar a giz as galerias para o mapa do rei, e fica onde Rolf manda.",
+    "turn": "T000165",
+    "decision": "Sai de trás de Rolf sem pedir, toca o golem morto com a bota e diz que mataram um rei.",
     "uses_knowledge": [
-      "K0705"
+      "K1191"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000150",
+  "last_appearance_turn": "T000165",
   "next_initiative": {
-    "day": 162017
+    "day": 162019
   }
 }

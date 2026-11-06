@@ -59,9 +59,6 @@
     "carried": [],
     "equipped": {}
   },
-  "money": {
-    "copper": 500
-  },
   "location": "loc_casa_prazer_ars",
   "conditions": [],
   "injuries": [],

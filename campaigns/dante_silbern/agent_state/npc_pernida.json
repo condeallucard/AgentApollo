@@ -17,22 +17,28 @@
       "id": "G3",
       "text": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, incluindo ofícios e habilidades além do combate, sem exigir arteAvançada",
       "priority": 4,
-      "status": "active"
+      "status": "active",
+      "seeks": {
+        "what": "adultos voluntários com potencial, incluindo ofícios e habilidades além do combate",
+        "where": "loc_ars"
+      }
     }
   ],
   "plan": null,
   "intentions": [
-    "Procurar com Gerard uma casa para alugar em Ars, olhando preço, quartos, poço e distância da guilda",
-    "Voltar à noite e contar ao rei"
+    "Levar o núcleo inteiro ao rei",
+    "Entender o que é a brasa e quem a fez"
   ],
-  "mood": "curioso com as casas da cidade",
+  "mood": "satisfeito, com o núcleo nas mãos",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Aceita e pergunta quantos quartos, se o rei quer poço e se a casa pode ficar perto da guilda; vai com Gerard para cuidar das contas e do contrato.",
-    "uses_knowledge": []
+    "turn": "T000165",
+    "decision": "Fica de olho e, como o rei pediu, tira o núcleo inteiro com nervos finos, trazendo as correntes como gaiola; avisa o rei da descida aberta.",
+    "uses_knowledge": [
+      "K1189"
+    ]
   },
   "reflections": [
     {
@@ -51,8 +57,8 @@
     }
   ],
   "trajectory": "A mão cuida das contas da casa nova.",
-  "wants_checked": 162016,
+  "wants_checked": 162018,
   "static_decisions": 0,
-  "last_appearance_turn": "T000150",
+  "last_appearance_turn": "T000165",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

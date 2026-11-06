@@ -17,7 +17,11 @@
       "id": "G3",
       "text": "Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, sem exigir arteAvançada; observar o que fazem e ouvir suas intenções",
       "priority": 4,
-      "status": "active"
+      "status": "active",
+      "seeks": {
+        "what": "adultos voluntários com potencial para crescer, ajudar e melhorar",
+        "where": "loc_ars"
+      }
     },
     {
       "id": "G4",
@@ -28,18 +32,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Achar em Ars uma casa para alugar, com pátio de treino e quartos para o grupo",
-    "Voltar à guilda à noite e contar ao rei o que achou",
-    "Repetir amanhã a pressão em Frida com o dobro de força"
+    "Voltar ao rei com a vitória",
+    "Levar a parte do Rei para casa"
   ],
-  "mood": "orgulhoso da missão",
+  "mood": "cansado, ferido e satisfeito",
   "next_initiative": {
     "day": 162018
   },
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Aceita a missão da casa com o peito estufado: diz que vai achar uma casa digna do Lichtreich, com pátio para treinar e mesa para todos; parte para a cidade com Pernida.",
-    "uses_knowledge": []
+    "turn": "T000165",
+    "decision": "Desvia Hoffnung do peito para não tocar o coração, como o rei pediu; apara o último golpe e o golem cai; avisa o rei que fechou a conta.",
+    "uses_knowledge": [
+      "K1188"
+    ]
   },
   "reflections": [
     {
@@ -58,7 +63,7 @@
     }
   ],
   "trajectory": "O rei confiou ao coração a casa dos Quincy.",
-  "wants_checked": 162016,
+  "wants_checked": 162018,
   "static_decisions": 0,
-  "last_appearance_turn": "T000150"
+  "last_appearance_turn": "T000165"
 }

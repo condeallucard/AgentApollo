@@ -1,0 +1,268 @@
+{
+  "turn": "T000157",
+  "session": "S0004",
+  "base_revision": 154,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1150
+  },
+  "player_input": "Aluguem então, ou vejam uma casa para comprar. Que é melhor do que aluguel. Pedir para os dois irem atrás. Skip dormindo até algo parar; ajuda financeira dos NPCs na casa é bem-vinda, preferência comprar.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante encarrega Gerard e Pernida de comprar uma casa (ou alugar, se não houver) e dorme no dormitório da guilda; skip até algo o chamar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Gerard e Pernida aceitam o encargo e oferecem 5 ouros cada; Frida oferece 1 ouro e guarda 4 para lanterna e botas; Rolf paga a parte dele como aluguel mensal. Jantar e noite no dormitório da guilda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita o encargo de comprar a casa e oferece 5 ouros dele para a porta do rei.",
+      "uses_knowledge": [
+        "K1158"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "em missão: a casa do Lichtreich",
+        "intentions": [
+          "Achar com Pernida uma casa para comprar em Ars, grande e com pátio, e trazê-la ao rei; se não houver, alugar",
+          "Pôr 5 ouros na compra",
+          "Continuar formando Frida com o dobro de pressão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Aceita o encargo; oferece 5 ouros e assume perguntar o preço.",
+      "uses_knowledge": [
+        "K1157"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "fazendo contas",
+        "intentions": [
+          "Achar com Gerard uma casa para comprar em Ars e acertar o preço; se não houver, alugar",
+          "Pôr 5 ouros na compra",
+          "Entender este mundo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Não põe dinheiro na compra porque ainda não jurou; paga a parte dele como aluguel mensal enquanto morar na casa.",
+      "uses_knowledge": [
+        "K1153"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, sem pressa de julgar",
+        "intentions": [
+          "Andar com os Quincy até o fim da primavera, trabalhando, comendo e dormindo com eles, e ao fim dar a resposta de lealdade",
+          "Ver a quem os Quincy respondem e o que fazem",
+          "Pagar a Dante a parte dele como aluguel mensal enquanto morar na casa do grupo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Dos 5 ouros da paga, oferece 1 para a casa e guarda 4 para comprar lanterna de latão e botas que não deixem entrar água, para o próximo andar.",
+      "uses_knowledge": [
+        "K1154"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa de ter posto ouro na casa",
+        "intentions": [
+          "Comprar lanterna de latão e botas que não deixem entrar água",
+          "Pôr 1 ouro na compra da casa",
+          "Aprender vendo o rei trabalhar e contar a Gerard o que errar",
+          "Levar a lanterna baixa e olhar o teto"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda, uma noite (economy.json#items.dormitorio_guilda_noite)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda, uma noite"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda, uma noite"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda, uma noite"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_frida.json",
+      "path": "money.copper",
+      "value": -3,
+      "reason": "dormitório da guilda, uma noite"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À mesa da guilda, Dante diz a Gerard e Pernida que aluguem, ou vejam uma casa para comprar, que comprar é melhor, e que vão atrás. Gerard oferece 5 ouros para a casa do Lichtreich; Pernida, 5, e diz que é ele quem pergunta o preço; Rolf diz que comprar é do rei, que ainda não jurou, e que paga a parte dele como aluguel mensal enquanto morar lá; Frida oferece 1 ouro e guarda 4 para lanterna de latão e botas para o próximo andar.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "rest",
+      "summary": "Os Quincy, Rolf e Frida jantam na guilda e dormem no dormitório; noite sem incidentes.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_dormitorio_guilda_ars",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Noite do dia 17: Dante manda Gerard e Pernida comprar uma casa (ou alugar); Gerard e Pernida põem 5 ouros cada, Frida 1, Rolf paga aluguel; todos dormem na guilda.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 660,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_dormitorio_guilda_ars",
+    "time_label": "amanhecer,dia18",
+    "situation": "Dormitório da guilda de Ars, amanhecer do dia 18. Gerard e Pernida vão procurar uma casa para comprar (ou alugar, se não houver); ofertas: Gerard 5 ouros, Pernida 5, Frida 1; Rolf paga aluguel mensal. Skip em curso até algo chamar Dante."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "— Aluguem, então — diz Dante. — Ou vejam uma casa para comprar. — Os olhos passam de Gerard para Pernida. — Comprar é melhor do que alugar. Vão atrás, os dois.\n\nGerard se levanta tão depressa que o banco vai para trás.\n\n— Comprar! — A palavra sai como um grito de guerra. — Uma casa que é do Lichtreich, não de viúva nenhuma! — Mete a mão no cinto, tira a própria bolsa e a bate na mesa. — Cinco ouros de Gerard para a porta do rei! Que ninguém diga que o coração não pagou a casa onde bate!\n\nPernida olha a bolsa de Gerard, depois a dele mesmo, e põe a sua ao lado, sem barulho.\n\n— Cinco. — Inclina a cabeça para Gerard. — Você não pergunta o preço. Eu pergunto.\n\nRolf não mexe na bolsa.\n\n— Comprar é do rei — diz, rouco. — Eu ainda não jurei. — Bebe o resto da caneca. — Enquanto eu dormir lá, pago a minha parte como aluguel. Todo mês, na mão de quem o senhor disser.\n\nFrida olha as três bolsas na mesa. Depois põe a mão por dentro do casaco, desamarra a dela e tira uma moeda de ouro. Pousa ao lado da de Pernida e puxa a mão de volta depressa, como se a mesa estivesse quente.\n\n— Um ouro. — As orelhas caídas tremem. — Os outros quatro são para uma lanterna de latão e botas que não deixem entrar água. — Ergue o queixo. — Para o próximo andar.\n\nGerard bate nas costas dela com tanta força que ela quase entra na caneca.\n\n— Botas! Essa é a cabeça de quem vai ao trabalho!\n\n⚙️ Ofertas para a casa: Gerard 5 ouros, Pernida 5 ouros, Frida 1 ouro (entregam na compra; ainda com eles). Rolf paga a parte dele como aluguel mensal enquanto morar lá. Frida guarda 4 ouros para lanterna de latão e botas.\n\n---\n\nO jantar é cebola frita, pão escuro e um caldo de carneiro que a cozinha da guilda serve em tigelas lascadas. Gerard conta para a mesa inteira, e para a mesa vizinha, como a casa do Lichtreich vai ser. Pernida faz contas com o dedo na madeira. Perto da meia-noite, Helga sobe com a chave do dormitório.\n\nO dormitório da guilda é uma sala comprida de catres de palha, com uma janela alta e um cheiro de lã úmida e de botas. Rolf escolhe o catre junto da porta. Frida, o do canto, com a bolsa debaixo do travesseiro. Gerard ronca antes de terminar de tirar a armadura. Pernida fica um tempo sentado, de luvas, olhando o teto escuro, e depois deita.\n\n💰 Dormitório da guilda: 3 cobres por cabeça (economy.json#items.dormitorio_guilda_noite) · Dante **113.339 → 113.336**\n\nA noite passa sem nada. Pela janela alta entra o som de Ars dormindo: um sino de ronda, um cão, a carroça do pão antes do galo.\n\n⚙️ Dante dorme a noite inteira no dormitório da guilda. Encargo dado: Gerard e Pernida procuram uma casa para comprar e, se não houver, alugam. O skip segue até algo pedir Dante.",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162017,
+    "report": [
+      "🗣️ rumor R0005 espalhou-se em loc_guilda_ars, a origem",
+      "🗣️ rumor R0005 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_frida age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_marta age fora de cena — lance: mexe com Hans (npc_hans), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hans) — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: avança o próprio plano: Consultar os pontos de carga onde deixou cópia e buscar frete (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rolf age em cena (está presente) (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_vera_casa age fora de cena — lance: descobre o que não viu: E000127 «Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; rela…» (motivo: E000127); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 8",
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 30 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…»; fato F0038 «… ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM…»; fato F0039 «…Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serv…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 155,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 370,
+    "label": "K450 Primavera 18, 06:10"
+  },
+  "assigned": {
+    "events": [
+      "E000311",
+      "E000312"
+    ],
+    "knowledge": [
+      "K1159",
+      "K1160",
+      "K1161",
+      "K1162",
+      "K1163",
+      "K1164",
+      "K1165",
+      "K1166",
+      "K1167",
+      "K1168",
+      "K1169",
+      "K1170",
+      "K1171",
+      "K1172"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T14:37:12+00:00",
+  "seal": "a8414f5c513b356b0a93d0fce346828af1be7c365a5a301b558b4a43433450cc"
+}
