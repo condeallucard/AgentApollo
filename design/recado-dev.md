@@ -69,3 +69,50 @@ e) **Migração, com o OK do autor junto com este recado:** a migração tira `m
 f) **Teste e simulação jogada:** um teste que recusa o crédito fora da bolsa e passa o crédito dentro dela. Na simulação,
    numa cópia da dante: o Dante paga a hora da Vera (comércio, só o lado do PC); dá 500 à Marta (a decisão dela vai ao
    `agent_state`); e o grupo compra a casa (sai do saldo dos quatro).
+
+## Nº 25 — casas pequenas e aluguel (2026-11-06)
+
+> **Liberado pelo autor** (06/11, "pode mandar para o Dev"): as casas pequenas e a regra de aluguel. Fontes e contas em
+> `design/pesquisa/casas-e-aluguel.md`. O nº 24 segue de pé; os dois são independentes.
+
+### Medido
+
+- **T000154 (dante):** o valor das duas casas saiu da tabela, rolado (79 e 133 ouros). O aluguel foi "criação do GM, a
+  tabela não tem aluguel": 7% ao ano, ou 922 e 1.552 cobres por mês. Há aluguel em 3 turnos da dante e 1 da klein.
+- **História** (Inglaterra, século XIV), com o braçal de £2 por ano igual à leva do projeto (3.600 cobres por ano):
+  - choupana: ~2 ouros;
+  - casa de fileira: ~4–5;
+  - casa de artesão: ~9–14;
+  - casa de mercador: ~30–60, que é a "casa urbana simples" do SM (30–80).
+  - Aluguel bruto: 8% ao ano na casa de artesão e 12,5% na choupana.
+- **Cânone:** pelo autor, a mansão do Rudeus em Sharia saiu por menos de 1.500 ouros (sem fonte achada). Isso confirma a
+  escala do SM.
+
+**O que falta:** a tabela não tem os degraus onde mora quase toda a cidade, e não há regra de aluguel. Os valores do SM
+ficam todos como estão.
+
+### O que o DEV faz (o como é dele)
+
+a) **`economy.json#acquisitions_gold`, três entradas novas**, que o `price_entry` já lê sem código:
+   - novo: `"casebre": [1, 3]`, `"casa_de_fileira": [3, 6]` e `"casa_de_artesao": [8, 15]`;
+   - novo: `"history_tiers": "casebre, casa_de_fileira e casa_de_artesao: degraus da história (Inglaterra, séc. XIV;
+     braçal = leva do soldo), abaixo do SM §25; a casa_urbana_simples do SM é casa de burguês ou mercador, vários
+     cômodos"`.
+   - Cuidado: o `maintenance_per_year` (`[0.05, 0.1]`) está no mesmo nó e o `price_entry` o leria como imóvel. Talvez
+     valha conferir isso na mesma leva.
+b) **`economy.json#rent`, novo:**
+   ```json
+   "rent": {
+     "source": "história (Inglaterra, séc. XIV: casa de artesão 240 d/ano sobre ~£12,5; choupana 60 d sobre £2); design/pesquisa/casas-e-aluguel.md",
+     "per_year": 0.08,
+     "per_year_small": 0.12,
+     "small": ["casebre", "casa_de_fileira"],
+     "advance_months": 1,
+     "rule": "aluguel por mês = valor do imóvel × taxa ao ano / 12; o preço que o dono pede fica no world/prices.json"
+   }
+   ```
+c) **Garantia no ponto de uso:** onde o engine mostra a faixa de um imóvel (o `price_entry`/`price`), mostrar também o
+   aluguel por mês pela regra. Assim o Mestre do T000154 teria visto o número sem precisar inventá-lo. Se o preço praticado
+   de aluguel no `prices.json` puder ser conferido contra a regra pelo `price_bounds`, melhor.
+d) **O T000154 fica como está:** o preço que a dona pediu já está aplicado.
+e) **Teste:** o preço de `casa_de_artesao` sai em cobres, e o aluguel por mês de um imóvel bate com a regra.

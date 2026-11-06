@@ -96,7 +96,7 @@
 000a. **Casas e aluguel** (`design/pesquisa/casas-e-aluguel.md`, 06/11): pesquisado com fontes. A "casa urbana simples"
    do SM (30–80 ouros) bate com a casa de mercador da história. Faltam os degraus de baixo (casebre, casa de fileira, casa
    de artesão) e uma regra de aluguel (8% ao ano; 12% nas casas pequenas). Os 7% do Mestre no T000154 ficam como estão.
-   **Ao retomar:** a decisão do autor sobre virar recado nº 25.
+   Virou o **recado nº 25**, liberado pelo autor e enviado ao DEV [33afae] (06/11). **Ao retomar:** conferir a leva do DEV.
 000. **Recado nº 22** (`design/recado-dev.md`): **aplicado nas levas 82–86 e na campanha (`5e60ab4c`, T135–T137) e conferido
    (05/11).** O duelo é feito A da casa; rumores R0003/R0004 chegam a Ars no dia 16; eco e recompensa do mundo vencem no dia
    162022. **Ao retomar:** medir na dante se o Mestre (agora o Claude, neste app) entrega o eco (a resposta do Konrad) e a
