@@ -98,10 +98,10 @@ class RewardTest(SandboxCase):
         codes = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
         closing = [op("world", "set", enc, "active", False)]
         self.assertIn("FEAT_UNMARKED", codes(self.play(events=[dict(duel, witnesses=["npc_bruno"])], state_changes=closing)))
-        self.play(state_changes=[op("world", "set", enc, "active", True)])
+        self.play(state_changes=[create("world", enc, {"active": True, "round": 1, "participants": [side(PC), side("npc_carla")]})])
         alone = codes(self.play(events=[dict(duel, witnesses=["npc_carla"])], state_changes=closing))  # só quem lutou viu
         self.assertNotIn("FEAT_UNMARKED", alone)
-        self.play(state_changes=[op("world", "set", enc, "active", True)])
+        self.play(state_changes=[create("world", enc, {"active": True, "round": 1, "participants": [side(PC), side("npc_carla")]})])
         marked = codes(self.play(events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
         self.assertEqual(("FEAT_UNMARKED" in marked, "FEAT_NO_RUMOR" in marked), (False, True))
 

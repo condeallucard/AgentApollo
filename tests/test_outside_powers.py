@@ -135,6 +135,81 @@ class OutsidePowersTest(SandboxCase):
         res = combat.run_attack(self.reopen(), GER, GOLEM, weapon="espada", rng=scripted(5))
         self.assertEqual(res["rolls"][0]["formula"], "1d20+18")
 
+    def test_the_next_encounter_opens_whole_and_starts_from_zero(self):
+        """Achado dante T000185: o ninho abriu campo a campo (o create recusava o arquivo existente) e o Milagre contou os
+        154 do golem do T000161. O create troca o encontro fechado; campo a campo é recusado; o começo é o create."""
+        self.strike(GOLEM, GER, 10)
+        self.play(intent={"type": "combat.end"}, state_changes=[op("world", "set", "world/encounter.json", "active", False)])
+        self.assert_refused("ENCOUNTER_PIECEWISE", intent={"type": "combat.start"}, state_changes=[
+            op("world", "set", "world/encounter.json", "id", "enc_ninho"),
+            op("world", "set", "world/encounter.json", "active", True)])
+        self.play(intent={"type": "combat.start"}, state_changes=[
+            create("world", "world/encounter.json", dict(ENCOUNTER, id="enc_ninho"))])
+        enc = self.reopen().load("world/encounter.json")
+        self.assertEqual(enc["id"], "enc_ninho")
+        res = combat.run_attack(self.reopen(), GER, GOLEM, weapon="espada", rng=scripted(5))
+        self.assertEqual(res["rolls"][0]["formula"], "1d20+18")  # o dano do encontro anterior não conta
+        self.assert_refused("EXISTS", intent={"type": "combat.start"}, state_changes=[
+            create("world", "world/encounter.json", ENCOUNTER)])  # o aberto não se troca
+
+    def test_the_old_piecewise_opening_still_marks_the_start(self):
+        """Os turnos de antes da leva 99 (dante T000183): o set do id ou do active true é o começo do encontro."""
+        from engine import outside_powers as outside
+        self.assertTrue(outside.opens_encounter(op("world", "set", "world/encounter.json", "id", "enc_ninho_wyverns")))
+        self.assertTrue(outside.opens_encounter(op("world", "set", "world/encounter.json", "active", True)))
+        self.assertFalse(outside.opens_encounter(op("world", "set", "world/encounter.json", "active", False)))
+        self.assertFalse(outside.opens_encounter(op("world", "set", "world/encounter.json", "round", 2)))
+
+    # ── Feitiço que ataca a CA (achado dante T000185) ───────────────────────────
+    def spell(self, *dice, target=GOLEM, tid=None, **kw):
+        from engine import magic
+        tid = tid or self.propose(intent={"type": "combat.attack"})
+        if not self.reopen().load(f"turns/{tid}.json").get("casts"):
+            magic.cast_on_turn(self.reopen(), tid, PER, "terra", "rei", overcharge=2, forma="lanças de pedra")
+        return combat.run_spell_attack(self.reopen(), PER, target, "c1", turn=tid, rng=scripted(*dice), **kw), tid
+
+    def test_spell_attack_rolls_hit_band_and_potency_and_applies(self):
+        """T000185: o cast dizia 12d8 × 1.1 e o Mestre rolou o dano à mão (sem fonte, recusado). Agora o acerto é o check de
+        CON + rank vs CA, o dano é o do cast com a folga, × a potência para cima (sobrecarga ×2 → ×1.75), e o PV entra com
+        roll:<ids>*7/4."""
+        from engine.apply import apply_turn
+        before = self.hp(GOLEM)
+        res, tid = self.spell(15)
+        hit = res["rolls"][0]
+        self.assertEqual(hit["attribute"], "CON")
+        self.assertIn("(cast:c1)", hit["purpose"])
+        dmg = res["rolls"][1:]
+        self.assertTrue(dmg and all(r.get("why") and r.get("actor") == PER for r in dmg))
+        self.assertEqual(self.reopen().load(f"turns/{tid}.json")["casts"][0]["potency_multiplier"], 1.75)
+        self.assertEqual(res["taken"], -(-res["damage"] * 7 // 4))
+        apply_turn(self.reopen(), tid)
+        self.assertEqual(before - self.hp(GOLEM), min(before, res["taken"]))
+        op_ = [o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("file") == F(GOLEM)]
+        self.assertTrue(op_[0]["reason"].startswith("roll:") and op_[0]["reason"].endswith("*7/4"))
+
+    def test_spell_attack_one_target_once_and_the_same_cast_for_another(self):
+        res, tid = self.spell(15)
+        with self.assertRaises(Exception) as err:
+            self.spell(15, tid=tid)
+        self.assertEqual(getattr(err.exception, "code", None), "CAST_TARGET_REPEAT")
+        self.spell(15, target=RUI, tid=tid)  # o mesmo cast, outro alvo: a mana saiu uma vez
+        mana = [o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "stats.mana.current"]
+        self.assertEqual(len(mana), 1)
+
+    def test_a_roll_without_source_gets_it_late_and_never_rewritten(self):
+        """T000185: o roll sem --why não tinha conserto sem rolar de novo; turn add why r<n> preenche a fonte e marca."""
+        from engine import checks
+        tid = self.propose(intent={"type": "combat.attack"})
+        checks.run_roll(self.reopen(), "6d8", purpose="dano à mão", turn=tid)
+        rid = self.reopen().load(f"turns/{tid}.json")["rolls"][-1]["id"]
+        turns_mod.add_pieces(self.reopen(), [f"why {rid} 'cast c1: 6d8 de ranks.json#spell_damage'"])
+        roll = self.reopen().load(f"turns/{tid}.json")["rolls"][-1]
+        self.assertTrue(roll["why_late"])
+        self.assertIn("spell_damage", roll["why"])
+        with self.assertRaises(Exception) as err:
+            turns_mod.add_pieces(self.reopen(), [f"why {rid} 'outra fonte'"])
+        self.assertIn("não se reescreve", str(err.exception))
+
     # ── Hoffnung ─────────────────────────────────────────────────────────────────
     def test_hoffnung_wounds_who_strikes_the_parrying_blade(self):
         """O golem acerta e Gerard apara (passa ou não): o golem leva ⌈1,5 × o próprio golpe⌉."""

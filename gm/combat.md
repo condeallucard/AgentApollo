@@ -20,7 +20,7 @@
 
 Turno `combat.start` com:
 - `create` de `world/encounter.json` (`by: world`): participantes, lados,
-  ordem;
+  ordem (troca o fechado);
 - NPCs inimigos registrados (`entities/characters/*.json`, `kind: npc`).
   Para monstros, `"monster": {"guild_rank": "D", "species": "creature_pax_coyote", "attack": 4, "damage": "1d8+2"}`
   (sem raça: `profile.race` pode ser `null`), CA/ataque/dano de
@@ -101,8 +101,8 @@ Para cada ação:
      anda uma zona (AGI de 3× anda duas; 10×, qualquer). Sair do corpo a
      corpo andando: cada inimigo engajado pode `attack --oportunidade`
      (reação); **recuar** (ação principal) sai sem oportunidade.
-2. **Feitiço:** `check --attr CON --rank-of <disciplina> --dc ac:<alvo>|mundo:<rank>`; contramagia: `check --disputa contramagia --vs <id>`.
-   Só a Quebra de Feitiço apara feitiço: `check … --dc ac:<alvo> --apara`
+2. **Feitiço:** `attack --cast c<n> --target <alvo>`; `check --attr CON --rank-of <disciplina> --dc mundo:<rank>`; contramagia: `check --disputa contramagia --vs <id>`.
+   Só a Quebra de Feitiço apara feitiço: `attack --cast … --apara`
    (rank do feitiço ≤ o da espada de quem apara). Ninguém esquiva feitiço.
    Custo de mana: `ranks.json#mana_cost` × sobrecarga (`inc` em
    `stats.mana.current`, `by: rules`).

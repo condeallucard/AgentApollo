@@ -310,7 +310,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         prov.insert(3 if release is not None else 2,
                     f"{reducer_src}: custo herdado {raw_cost} × {reducer:g} → {cost} (rules/origins.json#heritage.cost_reduction)")
     if damage and damage != "narrative":
-        prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else ""))
+        prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else "")
+                    + " — no alvo que tem CA: attack --cast <id> --target <alvo> --turn (acerto, folga, potência e PV)")
     cure = healing.get(effective_rank) if heals and effective_rank else None
     if cure:
         rec["healing"] = cure

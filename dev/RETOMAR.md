@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 97 (os 3 [DEV] da dante de 07/11: REWARD_OVERDUE, FAME_OVERDUE, casa × rei na fama, RUMOR_NAME) e 98 (recado nº 31: arc_milestone, PORTRAIT_MARKS) feitas e no origin; o "pronto" do nº 31 foi ao Designer, que confere o diff e a simulação (dev/playtest/leva98/transcript.md). OOC das duas levas para a dante e a klein em dev/ooc-pendente.md: perguntar ao autor se colou e apagar quando confirmar. O parágrafo da Frida (transcript da leva 98) vai ao autor como critério de aceite (IA de imagem). Sem achado aberto em dev/achados.md. Raridade por rank só com pesquisa; j3 quando o autor liberar. Ver dev/session-handoff.md §0.
-- **Escrito em:** 2026-11-07 (leva 98)
+- **Próximo passo:** Leva 99 feita e no origin (os 2 [DEV] da dante do T000185: ENCOUNTER_PIECEWISE e create que troca o fechado, attack --cast, turn add why). OOC da leva 99 e o que sobra das 97–98 em dev/ooc-pendente.md: perguntar ao autor se colou. Próximo: recado nº 32 do Designer (design/recado-dev.md, commit 73bc400d: Grimório da Alma, Pernida, Sankt Altar), em worktree; ao terminar, "pronto" ao DESIGNER. Raridade por rank só com pesquisa; j3 quando o autor liberar. Ver dev/session-handoff.md §0.
+- **Escrito em:** 2026-11-07 (leva 99)
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

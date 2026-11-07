@@ -350,6 +350,16 @@ def cmd_initiative(args) -> int:
 def cmd_attack(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    if args.cast:  # o feitiço que ataca a CA: o acerto é o check e o dano sai do cast do turno (achado dante T000185)
+        bad = [f for f in ("weapon", "attr", "discipline", "tecnica", "esquiva", "protetor", "defesa_total", "oportunidade", "sem_ferir",
+                           "adv", "dis") if getattr(args, f)]
+        if bad or not args.turn:
+            raise EngineError("BAD_ARGS", "--cast precisa de --turn e não leva " + ", ".join("--" + b.replace("_", "-") for b in bad) +
+                              " (a escala dá vantagem pelo rank; ninguém esquiva feitiço, só a Quebra de Feitiço apara: --apara)"
+                              if bad else "--cast precisa de --turn (o cast é do turno proposto)")
+        res = combat.run_spell_attack(c, args.attacker, args.target, args.cast, turn=args.turn, nonlethal=args.nonlethal,
+                                      apara=args.apara, tecnica_alvo=args.tecnica_alvo)
+        return _out(args, True, res, res["line"], warnings=_loose(c, args))
     res = combat.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
@@ -701,7 +711,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--actors", required=True, help="ids separados por vírgula")
     sp.add_argument("--turn", help="anexar as rolagens ao turno proposto")
 
-    sp = add("attack", cmd_attack, "ataque físico ou de monstro: acerto vs CA e dano pelas tabelas (opera o PV no turno)")
+    sp = add("attack", cmd_attack, "ataque físico, de monstro ou de feitiço (--cast): acerto vs CA e dano pelas tabelas (opera o PV no turno)")
     sp.add_argument("campaign")
     sp.add_argument("--attacker", required=True)
     sp.add_argument("--target", required=True)
@@ -720,6 +730,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--oportunidade", action="store_true", help="ataque de oportunidade: o alvo sai do corpo a corpo (reação)")
     sp.add_argument("--sem-ferir", metavar="K####", help="quem toca a lâmina de wounds_on_touch a para sem feri-la, sabendo o "
                     "limite (o fato no knowledge dele; rules/combat.json#outside_powers.limits)")
+    sp.add_argument("--cast", metavar="c<n>", help="feitiço que ataca a CA: o cast c<n> do turno; o acerto é CON + rank da "
+                    "disciplina vs CA (escala, Quebra de Feitiço com --apara) e o dano é o do cast com a folga e a potência; um alvo "
+                    "por chamada, o mesmo cast para vários alvos")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
 
     sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "

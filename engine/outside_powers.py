@@ -75,9 +75,18 @@ def op_damage(turn: dict, op: dict) -> int:
     return -int(v)
 
 
+def opens_encounter(o: dict) -> bool:
+    """A operação abre um encontro: o arquivo inteiro (create, ou o set antigo do objeto com participants) ou, nos turnos
+    de antes da leva 99, o set campo a campo do id ou do active true (dante T000161, T000183; hoje o apply recusa,
+    ENCOUNTER_PIECEWISE)."""
+    if o.get("file") != ENCOUNTER or o.get("op") not in ("create", "set"):
+        return False
+    v, path = o.get("value"), o.get("path")
+    return (isinstance(v, dict) and bool(v.get("participants")) and not path) or path == "id" or (path == "active" and v is True)
+
+
 def _starts_encounter(turn: dict) -> bool:
-    return any(o.get("file") == ENCOUNTER and o.get("op") in ("create", "set") and isinstance(o.get("value"), dict)
-               and o["value"].get("participants") for o in turn.get("state_changes", []) or [])
+    return any(opens_encounter(o) for o in turn.get("state_changes", []) or [])
 
 
 def encounter_hurt(c, turn_id: str | None, cid: str) -> int:

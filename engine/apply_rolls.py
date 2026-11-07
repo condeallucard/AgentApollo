@@ -126,8 +126,9 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
         hurts = op.get("op") == "inc" and isinstance(op.get("value"), (int, float)) and op["value"] < 0
         if loose and hurts and str(op.get("path", "")).endswith("stats.hp.current"):
             rep.error("ROLL_DAMAGE_UNSOURCED", f"{where}: dano de PV por {', '.join(loose)}, dado sem ficha, regra nem --why: a fórmula "
-                                               f"do dano sai da ficha ou da tabela (attack, cast), ou o roll leva --why com a fonte "
-                                               f"(dante T000128: 12d8+10 inventado virou dano; AGENTS §8)")
+                                               f"do dano sai da ficha ou da tabela (attack; feitiço: attack --cast c<n>), ou o roll leva --why com a "
+                                               f"fonte; rolagem já feita: turn add why <id> \"<fonte>\" (dante T000128: 12d8+10 "
+                                               f"inventado virou dano; T000185; AGENTS §8)")
         expected = roll_expected(totals, ids, mul, div, ceil)
         value = op.get("value")
         if op.get("op") == "inc" and isinstance(value, (int, float)) and value < 0 and abs(value) < expected \

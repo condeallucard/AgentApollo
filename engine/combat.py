@@ -311,6 +311,8 @@ def encounter_sides(c: Campaign, turn: str | None = None) -> dict[str, str]:
         for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
             if o.get("file") == "world/encounter.json" and isinstance(o.get("value"), dict) and o["value"].get("participants"):
                 enc = o["value"]
+            elif o.get("file") == "world/encounter.json" and o.get("path") == "participants" and isinstance(o.get("value"), list):
+                enc = {"participants": o["value"]}  # o lote que troca os participantes (reforço) também diz os lados
     return {p.get("id"): p.get("side") for p in enc.get("participants") or [] if isinstance(p, dict) and p.get("id")}
 
 
@@ -462,16 +464,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                     + (f", +{k}d{max(groups)[1]} de dano" if k else "") + " (rules/combat.json#outside_powers.grows_when_hurt)")
     base_parts = list(dmg_parts)  # o golpe sem a folga: o contato de quem golpeia a lâmina (Hoffnung)
     trank = target_rank(c, tgt, "espada", None)
-    # barreira sempre ligada do alvo (opt-in da ficha): golpe até o rank dela para sem custo; acima custa a mana do rank do golpe
-    bid, bdisc = _trait_mechanic(u, tgt, "always_on_barrier")
-    brank = R.discipline_rank(u, tgt, bdisc) if bid else None
-    held = {x.get("id") for x in tgt.get("conditions", []) or [] if isinstance(x, dict)}
-    off = [(t.get("name"), sorted(held & set(R.trait_mechanics(u, t).get("barrier_off_when") or [])))
-           for t in (tgt.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)]
-    off = [(name, conds) for name, conds in off if conds]
-    if brank and off:  # a maldição escolhida desliga a barreira numa situação definida (origins.json#…always_on_barrier.off_when)
-        prov.append(f"barreira de {target} desligada: {off[0][0]} ({', '.join(off[0][1])}; mechanics.barrier_off_when)")
-        brank = None
+    bid, bdisc, brank = _barrier_of(u, target, tgt, prov)
     scale = R.attack_scale(u, rank, trank)
     prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")
     if scale == "auto_failure":  # 3+ ranks abaixo: sem dado (ranks.json#scale_resolution; decisão do autor, 2026-10-19)
@@ -526,24 +519,12 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             _hoffnung_wound(c, turn, rng, touch, base_parts if touch[0] == attacker else _own_blow(c, touch[1]), None, lines, out)
         out["line"] = "\n".join(lines)
         return out
-    if brank and degree in ("success", "critical_success", "auto_success"):
-        # a barreira só age no que pousa: escala → acerto → reação → barreira (
-        # ordem do autor). Errou ou foi esquivado, nada encosta nela, e nada se gasta.
-        bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
-        below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
-        cost, cost_note = (0, "0 mana") if below else _heritage_cost(c, tgt, bdisc, rank)
-        mana_now = _pool_now(c, turn, target, tgt, "stats.mana.current")
-        if cost <= mana_now:
-            if cost and turn:
-                _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
-            lines.append(f"🛡️ o golpe pousa e para em {bname} ({target} segue agindo: a barreira só para o que entra)\n⚙️ "
-                         f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
-                         f"(rules/origins.json#heritage.body_and_barrier)")
-            if turn:
-                for rec in records:
-                    attach_roll(c, turn, rec)
-            return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
-        lines.append(f"🛡️ {bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
+    if brank and degree in ("success", "critical_success", "auto_success") and _barrier_holds(c, turn, target, tgt, bid, bdisc,
+                                                                                               brank, rank, lines):
+        if turn:
+            for rec in records:
+                attach_roll(c, turn, rec)
+        return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
     damage = n_dmg = 0  # n_dmg: os últimos registros são os dados de dano, os únicos que o reason do PV cita
     santo = u.rank_index("santo")
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
@@ -560,13 +541,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         return out
     if degree in ("success", "critical_success", "auto_success"):
         # 20 natural ou faixa 'escala' dobram os dados; 'com sobra' soma metade; modificador nunca (rules/combat.json#critical)
-        extra = max(1.0 if degree == "critical_success" else 0.0, float((combat["critical"].get("by_band") or {}).get(hit.get("band"), 0)))
-        why = "crítico" if degree == "critical_success" else hit.get("band")
-        if extra >= 1:
-            dmg_parts = [(_double_dice(e), p + f" ({why}: dados em dobro)") for e, p in dmg_parts]
-        elif extra and dmg_parts:  # metade do total de dados, no tipo do maior grupo (por grupo, 1d8+1d8 viraria o dobro)
-            groups = [(int(n), int(s)) for e, _ in dmg_parts for n, s in re.findall(r"(\d+)d(\d+)", e)]
-            dmg_parts.append((f"{math.ceil(sum(n for n, _ in groups) * extra)}d{max(groups)[1]}", f"{why}: +{extra:g} dos dados"))
+        dmg_parts, extra, why = _band_dice(combat, degree, hit.get("band"), dmg_parts)
         if fixed and extra:
             fixed += math.ceil(int(combat["weapon_damage"][weapon]) * extra)
         damage += fixed
@@ -580,47 +555,175 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             damage += max(0, rec["total"])
             lines.append(f"🎲 {purpose}: {rec['formula']} = [{', '.join(map(str, rec['dice']))}]{rec['modifier']:+d} = {rec['total']}")
     out = {"line": "\n".join(lines), "degree": degree, "damage": damage, "rolls": records}
-    adapt_t, _ = outside.trait_with(u, tgt, "adapts_to_sources")
     source = f"{attacker}:{discipline or ('monstro' if monster else weapon)}"
+    ids = _land(c, turn, attacker, target, tgt, damage, records, n_dmg, source, lines, out, nonlethal=nonlethal,
+                fixed_reason=f"fixo:{weapon}")
+    if touch:  # apara que não segurou: o contato é o golpe que passou (de quem golpeia) ou o golpe da arma de quem aparou
+        given = (damage, ids) if touch[0] == attacker else None
+        _hoffnung_wound(c, turn, rng, touch, base_parts if touch[0] == attacker else _own_blow(c, touch[1]), given, lines, out)
+    out["line"] = "\n".join(lines)
+    return out
+
+
+def _barrier_of(u, target: str, tgt: dict, prov: list[str]) -> tuple[str | None, str | None, str | None]:
+    """Barreira sempre ligada do alvo (opt-in da ficha): (traço, disciplina, rank), ou rank None se desligada agora."""
+    bid, bdisc = _trait_mechanic(u, tgt, "always_on_barrier")
+    brank = R.discipline_rank(u, tgt, bdisc) if bid else None
+    held = {x.get("id") for x in tgt.get("conditions", []) or [] if isinstance(x, dict)}
+    off = [(t.get("name"), sorted(held & set(R.trait_mechanics(u, t).get("barrier_off_when") or [])))
+           for t in (tgt.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)]
+    off = [(name, conds) for name, conds in off if conds]
+    if brank and off:  # a maldição escolhida desliga a barreira numa situação definida (origins.json#…always_on_barrier.off_when)
+        prov.append(f"barreira de {target} desligada: {off[0][0]} ({', '.join(off[0][1])}; mechanics.barrier_off_when)")
+        brank = None
+    return bid, bdisc, brank
+
+
+def _barrier_holds(c: Campaign, turn: str | None, target: str, tgt: dict, bid: str, bdisc: str, brank: str, rank: str | None,
+                   lines: list[str]) -> bool:
+    """A barreira só age no que pousa: escala → acerto → reação → barreira (ordem do autor). Golpe até o rank dela para sem
+    custo; acima custa a mana do rank do golpe; sem a mana, cai e o golpe passa."""
+    u = c.universe
+    bname = next((t.get("name") for t in tgt["abilities"]["traits"] if isinstance(t, dict) and t.get("id") == bid), bid)
+    below = rank is None or u.rank_index(rank) <= u.rank_index(brank)
+    cost, cost_note = (0, "0 mana") if below else _heritage_cost(c, tgt, bdisc, rank)
+    mana_now = _pool_now(c, turn, target, tgt, "stats.mana.current")
+    if cost <= mana_now:
+        if cost and turn:
+            _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
+        lines.append(f"🛡️ o golpe pousa e para em {bname} ({target} segue agindo: a barreira só para o que entra)\n⚙️ "
+                     f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
+                     f"(rules/origins.json#heritage.body_and_barrier)")
+        return True
+    lines.append(f"🛡️ {bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
+    return False
+
+
+def _band_dice(combat: dict, degree: str, band: str | None, parts: list) -> tuple[list, float, str | None]:
+    """20 natural ou faixa 'escala' dobram os dados; 'com sobra' soma metade; modificador nunca (rules/combat.json#critical)."""
+    extra = max(1.0 if degree == "critical_success" else 0.0, float((combat["critical"].get("by_band") or {}).get(band, 0)))
+    why = "crítico" if degree == "critical_success" else band
+    if extra >= 1:
+        parts = [(_double_dice(e), p + f" ({why}: dados em dobro)") for e, p in parts]
+    elif extra and parts:  # metade do total de dados, no tipo do maior grupo (por grupo, 1d8+1d8 viraria o dobro)
+        groups = [(int(n), int(s)) for e, _ in parts for n, s in re.findall(r"(\d+)d(\d+)", e)]
+        parts = parts + [(f"{math.ceil(sum(n for n, _ in groups) * extra)}d{max(groups)[1]}", f"{why}: +{extra:g} dos dados")]
+    return parts, extra, why
+
+
+def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, damage: int, records: list, n_dmg: int,
+          source: str, lines: list[str], out: dict, *, nonlethal: bool, fixed_reason: str, factor: tuple[int, int] = (1, 1)) -> list[str]:
+    """O dano que pousa: O Progresso do alvo (a fonte gravada fere à metade), as rolagens no turno, o PV (para em 0; o
+    Milagre volta) e o ☠️. ``factor`` (M, N): a potência do feitiço, ⌈dano × M/N⌉, o mesmo roll:<ids>*M/N do apply.
+    Devolve os ids das rolagens de dano."""
+    u = c.universe
+    adapt_t, _ = outside.trait_with(u, tgt, "adapts_to_sources")
     halved = bool(adapt_t) and source in {a.get("source") for a in adapt_t.get("adapted") or [] if isinstance(a, dict)}
-    taken = damage // int((outside.rules(u).get("adapts_to_sources") or {}).get("factor_den", 2)) if halved else damage
+    den = int((outside.rules(u).get("adapts_to_sources") or {}).get("factor_den", 2)) if halved else 1
+    mul, div = factor[0], factor[1] * den
+    taken = -(-damage * mul // div) if mul != 1 else damage // div
+    if mul != 1 and damage:
+        lines.append(f"✨ potência ×{mul}/{factor[1]}: {damage} → {-(-damage * mul // factor[1])} (para cima; rules/magic.json#speaking)")
     if halved and damage:
         lines.append(f"🧬 {adapt_t.get('name')}: {source} já feriu {target} → metade, {damage} → {taken} "
                      f"(rules/combat.json#outside_powers.adapts_to_sources)")
     out["taken"] = taken
     ids: list[str] = []
-    if turn:
-        from .apply import turn_rel
+    if not turn:
+        return ids
+    from .apply import turn_rel
 
-        for rec in records:
-            attach_roll(c, turn, rec)
-            ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
-        ids = ids[len(ids) - n_dmg:] if n_dmg else []  # acerto e defesa rolada ficam fora (dante T000127: r6 da aparada)
-        if taken:
-            rel = turn_rel(c, turn)
-            reason = ("roll:" + "+".join(ids) + ("/2" if halved else "")) if ids else f"fixo:{weapon}"
-            hp_now, after = _hp_loss(c, turn, target, tgt, taken, reason, lines, attacker=attacker, nonlethal=nonlethal)
-            out["hp_after"] = after
-            if adapt_t and not halved:  # a fonte fica gravada no traço: dela em diante fere à metade, para sempre
-                data = c.load_copy(rel)
-                file = f"entities/characters/{target}.json"
-                path = f"abilities.traits[id={adapt_t.get('id')}].adapted"
-                if not any(o.get("file") == file and o.get("path") == path and (o.get("value") or {}).get("source") == source
-                           for o in data.get("state_changes", []) or []):
-                    entry = {"source": source, "turn": turn}
-                    first = "adapted" not in adapt_t and not any(o.get("file") == file and o.get("path") == path
-                                                                for o in data.get("state_changes", []) or [])
-                    data.setdefault("state_changes", []).append({"by": "rules", "op": "set" if first else "append", "file": file,
-                                                                 "path": path, "value": [entry] if first else entry,
-                                                                 "reason": f"adapta:{adapt_t.get('id')}"})
-                    c.write_now(rel, data)
-                lines.append(f"🧬 {adapt_t.get('name')}: {source} gravada em {target}; da próxima vez fere à metade")
-            death = _death_line(c, turn, attacker, target, hp_now, after)
-            if death:
-                lines.append(death)
-    if touch:  # apara que não segurou: o contato é o golpe que passou (de quem golpeia) ou o golpe da arma de quem aparou
-        given = (damage, ids) if touch[0] == attacker else None
-        _hoffnung_wound(c, turn, rng, touch, base_parts if touch[0] == attacker else _own_blow(c, touch[1]), given, lines, out)
+    for rec in records:
+        attach_roll(c, turn, rec)
+        ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
+    ids = ids[len(ids) - n_dmg:] if n_dmg else []  # acerto e defesa rolada ficam fora (dante T000127: r6 da aparada)
+    if not taken:
+        return ids
+    rel = turn_rel(c, turn)
+    scale_txt = (f"*{mul}" if mul != 1 else "") + (f"/{div}" if div != 1 else "")
+    reason = ("roll:" + "+".join(ids) + scale_txt) if ids else fixed_reason
+    hp_now, after = _hp_loss(c, turn, target, tgt, taken, reason, lines, attacker=attacker, nonlethal=nonlethal)
+    out["hp_after"] = after
+    if adapt_t and not halved:  # a fonte fica gravada no traço: dela em diante fere à metade, para sempre
+        data = c.load_copy(rel)
+        file = f"entities/characters/{target}.json"
+        path = f"abilities.traits[id={adapt_t.get('id')}].adapted"
+        if not any(o.get("file") == file and o.get("path") == path and (o.get("value") or {}).get("source") == source
+                   for o in data.get("state_changes", []) or []):
+            entry = {"source": source, "turn": turn}
+            first = "adapted" not in adapt_t and not any(o.get("file") == file and o.get("path") == path
+                                                        for o in data.get("state_changes", []) or [])
+            data.setdefault("state_changes", []).append({"by": "rules", "op": "set" if first else "append", "file": file,
+                                                         "path": path, "value": [entry] if first else entry,
+                                                         "reason": f"adapta:{adapt_t.get('id')}"})
+            c.write_now(rel, data)
+        lines.append(f"🧬 {adapt_t.get('name')}: {source} gravada em {target}; da próxima vez fere à metade")
+    death = _death_line(c, turn, attacker, target, hp_now, after)
+    if death:
+        lines.append(death)
+    return ids
+
+
+def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn: str, rng: Callable[[int], int] | None = None,
+                     nonlethal: bool = False, apara: bool = False, tecnica_alvo: str | None = None) -> dict:
+    """O feitiço que ataca a CA (achado dante T000185): o acerto é o check de CON + rank da disciplina contra a CA (com a escala
+    e a Quebra de Feitiço do alvo, --apara), e o dano sai do cast do turno (rules/ranks.json#spell_damage) com a folga do
+    acerto (combat.json#critical), a potência (⌈× potency_multiplier⌉), a barreira, O Progresso e o PV, como no golpe.
+    Um alvo por chamada; o mesmo cast vale para vários alvos (a mana já saiu no cast), cada alvo uma vez."""
+    from fractions import Fraction
+
+    from .apply import turn_rel
+    from .checks import run_check
+
+    u = c.universe
+    att, tgt = _who(c, attacker, turn), _who(c, target, turn)
+    if att is None or tgt is None:
+        raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
+    data = c.load(turn_rel(c, turn))
+    rec = next((x for x in data.get("casts") or [] if x.get("id") == cast), None)
+    if rec is None:
+        raise EngineError("CAST_REF", f"{cast} não é conjuração deste turno ({turn}): engine cast … --turn {turn} primeiro")
+    if rec.get("caster") != attacker:
+        raise EngineError("CAST_REF", f"{cast} é de {rec.get('caster')}, não de {attacker}")
+    if rec.get("failed"):
+        raise EngineError("CAST_FAILED", f"{cast} falhou no teste da magia mista: não sai (rules/magic.json#mixed_magic)")
+    if not rec.get("damage") or rec.get("damage") == "narrative":
+        raise EngineError("CAST_NO_DAMAGE", f"{cast} sem dano numérico (" + ("evento narrativo: a consequência é do GM, rules/ranks.json#impact_scale"
+                                            if rec.get("damage") == "narrative" else "feitiço sem dano na tabela") + ")")
+    mark = f"(cast:{cast})"
+    if any(r.get("vs") == target and mark in (r.get("purpose") or "") for r in data.get("rolls") or []):
+        raise EngineError("CAST_TARGET_REPEAT", f"{cast} já atacou {target} neste turno: cada alvo uma vez por conjuração")
+    disc = str(rec.get("discipline") or "")
+    name = rec.get("forma") or disc
+    res = run_check(c, attacker, "CON", f"ac:{target}", rank_of=disc.split("+")[0], vs=target, turn=turn, rng=rng,
+                    purpose=f"{disc} {rec.get('spell_rank')} em {target} {mark}", apara=apara, tecnica_alvo=tecnica_alvo)
+    hit = res["roll"]
+    degree = hit["degree"]
+    lines = [res["line"], res["provenance"]] + [res[k] for k in ("band", "defense") if res.get(k)]
+    out = {"line": "", "degree": degree, "damage": 0, "rolls": [hit]}
+    if hit.get("defended") or degree not in ("success", "critical_success", "auto_success"):
+        out.update(defended=bool(hit.get("defended")), line="\n".join(lines))
+        return out
+    rank = rec.get("effective_rank")
+    bid, bdisc, brank = _barrier_of(u, target, tgt, [])
+    if brank and _barrier_holds(c, turn, target, tgt, bid, bdisc, brank, rank, lines):
+        out.update(degree="blocked", blocked=True, line="\n".join(lines))
+        return out
+    parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(rec["damage"], f"dano de {cast} ({name})")])
+    records, damage = [], 0
+    for expr, purpose in parts:
+        r = _engine_roll(c, expr, purpose, turn, attacker, rng)
+        r.pop("_natural")
+        r["why"] = (f"{cast}: {disc} {rec.get('spell_rank')} → rank efetivo {rank}, {rec['damage']} (rules/ranks.json#spell_damage); "
+                    f"folga do acerto {hit.get('band') or degree} (rules/combat.json#critical)")
+        records.append(r)
+        damage += max(0, r["total"])
+        lines.append(f"🎲 {purpose}: {r['formula']} = [{', '.join(map(str, r['dice']))}]{r['modifier']:+d} = {r['total']}")
+    pot = Fraction(str(rec.get("potency_multiplier") or 1)).limit_denominator(100)
+    out["damage"] = damage
+    out["rolls"] += records
+    _land(c, turn, attacker, target, tgt, damage, records, len(records), f"{attacker}:{disc}", lines, out, nonlethal=nonlethal,
+          fixed_reason=f"cast:{cast}", factor=(pot.numerator, pot.denominator))
     out["line"] = "\n".join(lines)
     return out
 

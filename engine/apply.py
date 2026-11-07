@@ -168,6 +168,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_quest_scale(c, turn, rep, original_docs)
     _check_feat_marked(c, turn, rep, original_docs)
     _check_marriages(c, turn, rep, original_docs)
+    _check_encounter_opening(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -389,13 +390,18 @@ def _apply_ops(c: Campaign, turn: dict, rep: Report, perms: dict) -> dict[str, o
                 rep.error("NPC_NO_PURSE", f"{where}: {purse}")
                 continue
             if op.get("op") == "create":
-                if c.exists(rel):
-                    rep.error("EXISTS", f"{where}: {rel} já existe")
+                # o encontro novo troca o fechado inteiro (o fechado já está nos turnos e no ledger); campo a campo sobravam
+                # campos do anterior e o começo não se via (achado dante T000185: o Milagre contou o golem do T000161)
+                replaces = rel == outside.ENCOUNTER and c.exists(rel) and not (c.load(rel) or {}).get("active")
+                if c.exists(rel) and not replaces:
+                    rep.error("EXISTS", f"{where}: {rel} já existe" + (" e está ativo: o encontro aberto muda por set; o novo "
+                                                                       "começa depois do que fecha (set active false)"
+                                                                       if rel == outside.ENCOUNTER else ""))
                     continue
                 if not isinstance(op.get("value"), dict):
                     rep.error("BAD_OP", f"{where}: create exige objeto em 'value'")
                     continue
-                originals.setdefault(rel, None)
+                originals.setdefault(rel, copy.deepcopy(c.load(rel)) if replaces else None)
                 c.stage(rel, copy.deepcopy(op["value"]))
             else:
                 doc = c.load_copy(rel)
@@ -440,6 +446,19 @@ def _pc_promises_with(c: Campaign, actors) -> list[str]:
     pc = c.meta.get("player_character")
     return [f"{m.get('id')} «{(m.get('text') or '')[:80]}»" for m in c.load("memory/persistent.json", {}).get("items", [])
             if m.get("kind") == "promise" and m.get("status") == "open" and cited(pc, m) and any(cited(a, m) for a in actors or [])]
+
+
+def _check_encounter_opening(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """O encontro abre pelo arquivo inteiro (create troca o fechado): campo a campo, o começo some para quem conta o
+    encontro (o Milagre, outside_powers.encounter_hurt) e sobram campos do anterior (achado dante T000185)."""
+    rel = outside.ENCOUNTER
+    if rel not in originals or (turn.get("intent") or {}).get("type", "").startswith("meta.retcon"):
+        return
+    whole = any(o.get("file") == rel and o.get("op") == "create" for o in turn.get("state_changes") or [])
+    was = (originals[rel] or {}).get("active")
+    if not whole and not was and (c.load(rel) or {}).get("active"):
+        rep.error("ENCOUNTER_PIECEWISE", f"{rel}: o encontro fechado reabre campo a campo; o novo abre inteiro, "
+                                         f"create {rel} com id, active, participants, order… (troca o fechado; skill rpg-combat)")
 
 
 def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

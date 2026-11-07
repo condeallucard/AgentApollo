@@ -185,7 +185,7 @@ o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Mon
 
 def piece_parser() -> argparse.ArgumentParser:
     p = _PieceParser(prog="turn add <c>", add_help=False)
-    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|travel|thread|menu|set|drop")
+    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|travel|thread|menu|set|drop|why")
     o = sub.add_parser("op", add_help=False)
     o.add_argument("kind", choices=OPS)
     o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
@@ -267,6 +267,9 @@ def piece_parser() -> argparse.ArgumentParser:
     s.add_argument("--from", dest="src")
     s.add_argument("--append", action="store_true")
     sub.add_parser("drop", add_help=False).add_argument("item")
+    w = sub.add_parser("why", add_help=False)
+    w.add_argument("roll", help="r<n>: rolagem deste turno sem fonte")
+    w.add_argument("source", help="de onde sai a fórmula (cast c1 + tabela, ficha, regra)")
     return p
 
 
@@ -755,8 +758,24 @@ def _drop(c: Campaign, turn: dict, a) -> tuple:
     return field, i, None
 
 
+def _why(c: Campaign, turn: dict, a) -> tuple:
+    """A fonte de uma rolagem já feita sem --why (achado dante T000185: o dano do cast rolado com roll sem --why não tinha
+    conserto, e rolar de novo é escolher o resultado). Só preenche: o dado, a fórmula e quem rolou ficam; a rolagem com
+    fonte não se reescreve, e a escrita depois do dado fica marcada (why_late)."""
+    roll = next((r for r in turn.get("rolls") or [] if r.get("id") == a.roll), None)
+    if roll is None:
+        raise EngineError("BAD_PIECE", f"why {a.roll}: rolagem que não está neste turno (ids: "
+                                       f"{', '.join(r.get('id') for r in turn.get('rolls') or [] if r.get('id')) or 'nenhum'})")
+    if roll.get("why") or roll.get("dc") is not None or roll.get("initiative"):
+        raise EngineError("BAD_PIECE", f"why {a.roll}: a rolagem já tem fonte (why, CD ou iniciativa); a fonte não se reescreve")
+    if not a.source.strip():
+        raise EngineError("BAD_PIECE", f"why {a.roll}: a fonte é texto (cast c1: 12d8 de ranks.json#spell_damage, folga com sobra…)")
+    roll.update(why=a.source.strip(), why_late=True)
+    return "rolls", None, None
+
+
 PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "rumor": _rumor, "schedule": _schedule,
-          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop}
+          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why}
 
 
 def header_line(c: Campaign, turn: dict) -> str:
