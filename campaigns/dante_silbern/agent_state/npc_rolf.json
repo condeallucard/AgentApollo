@@ -24,14 +24,13 @@
   },
   "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Diz que ainda não jurou; ouve Pernida, pega a parte e a prende no cinto",
+    "turn": "T000198",
+    "decision": "Vai dormir na casa da Berta",
     "uses_knowledge": [
-      "K1473",
-      "K1480"
+      "K1500"
     ]
   },
-  "static_decisions": 2,
+  "static_decisions": 0,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -40,6 +39,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000193",
+  "last_appearance_turn": "T000198",
   "location_note": "na cidade, por conta própria"
 }

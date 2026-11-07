@@ -26,18 +26,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender de onde veio o arco"
+    "Ver quem Gerard acha na cidade"
   ],
-  "mood": "maravilhado, curioso com o arco",
+  "mood": "curioso com quem Gerard vai achar",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Faz a conta das quatro partes de cabeça, nota que cada uma é o preço de uma wyvern inteira e pergunta se foi de propósito; no palácio, segura Gerard pelo braço para ele não falar por cima da princesa",
+    "turn": "T000198",
+    "decision": "Vai atrás de Gerard para ver quem ele acha, perguntando por que ele grita",
     "uses_knowledge": [
-      "K1472",
-      "K1479"
+      "K1499"
     ]
   },
   "reflections": [
@@ -58,7 +57,7 @@
   ],
   "trajectory": "A mão cuida das contas da casa nova.",
   "wants_checked": 162020,
-  "static_decisions": 2,
-  "last_appearance_turn": "T000193",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000198",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

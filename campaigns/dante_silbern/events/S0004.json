@@ -1929,6 +1929,156 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante guarda consigo o pagamento da Coroa pelas wyverns, os seiscentos ouros (1.200.000 cobres), e diz que é para o Vale do Freixo, para quando o Vale precisar; Bruno registra o recebimento pelo senhor da casa Silbern e fecha a conta; Gerard proclama que o ouro volta à mão do rei, Pernida pergunta quanto custa um Vale, Rolf diz que contrato de rei se paga ao rei, Frida vai dizer aos outros que o ouro é do Vale, e Hilda diz que ouro guardado para o Vale não é ouro dado a herdeiro nenhum e que o pai dela vai gostar de saber",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_hilda",
+        "npc_bruno_camareiro",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5,
+      "id": "E000379",
+      "turn": "T000197",
+      "day": 162020,
+      "minute": 1266,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No salão do Palácio de Prata, Dante libera Gerard, Pernida, Rolf e Frida pela noite; Gerard vai à cidade procurar quem tem fogo, Pernida vai atrás dele, Rolf vai dormir na casa da Berta; Dante manda Frida dizer a Albrecht que o Lichtreich quer uma filial da guilda no Vale; Hilda diz que a porta continua aberta, de noite também",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_hilda",
+        "npc_bruno_camareiro",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 4,
+      "id": "E000380",
+      "turn": "T000198",
+      "day": 162020,
+      "minute": 1331,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda de Ars, Frida pede a Albrecht, em nome do rei dos Quincy, uma filial da guilda no Vale do Freixo, terra do Lichtreich; Albrecht diz que quem dá filial é o mestre regional, que fica em Ars, e que leva o pedido amanhã de manhã com a palavra dele a favor; diz que filial precisa de casa com balcão, de mestre de filial nomeado ou aceito pela sede e de pedidos que paguem, e que a filial responde à guilda, não à casa Silbern; pergunta se o Vale dá a casa",
+      "witnesses": [
+        "npc_helga_guilda"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000381",
+      "turn": "T000198",
+      "day": 162020,
+      "minute": 1331,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Otto, o curtidor, sabe pelos carregadores da guilda que os Quincy mataram as cinco wyverns de caverna do ninho do quarto andar e vem ao pátio da guilda pedir a Helga para curtir o couro antes de os carregadores levarem as carcaças de manhã; espera Albrecht e diz a Frida que conhece o rei dos Quincy",
+      "witnesses": [
+        "npc_frida",
+        "npc_helga_guilda",
+        "npc_albrecht_guilda"
+      ],
+      "actors": [
+        "npc_otto_curtidor"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000382",
+      "turn": "T000198",
+      "day": 162020,
+      "minute": 1331,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo, Frida conta a Dante a resposta de Albrecht sobre a filial no Vale (o mestre regional fica em Ars e decide; Albrecht leva o pedido amanhã com a palavra a favor; filial precisa de casa com balcão, mestre de filial e pedidos que paguem; responde à guilda, não à casa; Albrecht quer saber se o Vale dá a casa) e que Otto, o curtidor, estava no pátio pedindo o couro das wyverns",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_frida"
+      ],
+      "location": "loc_ars",
+      "importance": 4,
+      "id": "E000383",
+      "turn": "T000198",
+      "day": 162020,
+      "minute": 1331,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce a pé do palácio à cidade baixa; reconhecem nele os do arco na rua dos ricos, na praça do mercado alto e na ronda; na rua do cais vê a dívida de uma serviçal mudar de dono na porta de um agiota; para na porta do Remo Quebrado, na Ponte Velha, e o salão se cala; a anã Wanda, que acabou de vencer a queda de braço, diz alto que ele é dos do céu, e a elfa Lene continua tocando a viela, mais baixo",
+      "witnesses": [
+        "npc_aden",
+        "npc_lene_elfa",
+        "npc_wanda_ana"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_remo_quebrado_ars",
+      "importance": 3,
+      "id": "E000384",
+      "turn": "T000198",
+      "day": 162020,
+      "minute": 1331,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

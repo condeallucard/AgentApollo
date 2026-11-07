@@ -1,0 +1,240 @@
+{
+  "turn": "T000197",
+  "session": "S0004",
+  "base_revision": 193,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1261
+  },
+  "player_input": "Dante vai ficar com o Ouro da Coroa, porque vai poder usar no Vale quando for necessário. E ninguém pode achar ruim ninguém ganhou tanto dinheiro assim. E na vida passada de Yhwach era tudo dele.",
+  "intent": {
+    "type": "social.decide",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante fica com o pagamento da Coroa e o reserva para o Vale do Freixo, para quando for necessário"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o ouro já pago é de Dante; ele o guarda e declara o destino; ninguém se opõe",
+  "npc_decisions": [
+    {
+      "npc": "npc_bruno_camareiro",
+      "decision": "Escreve no livro o recebimento dos seiscentos ouros pelo senhor da casa Silbern, número por número, e fecha a conta da Coroa",
+      "uses_knowledge": [
+        "K1504"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "satisfeito, a conta fechou"
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Guarda a ordem como secretária: vai dizer aos outros que o ouro da Coroa é do Vale, antes que perguntem",
+      "uses_knowledge": [
+        "K1501",
+        "K1430"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Proclama que o ouro da Coroa voltou à mão do rei, como sempre foi",
+      "uses_knowledge": [
+        "K1498"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "exultante: o ouro voltou à mão do rei",
+        "intentions": [
+          "Proclamar o rei, agora senhor de terra e de tesouro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta quanto custa um Vale e se seiscentos ouros dão",
+      "uses_knowledge": [
+        "K1499",
+        "K1422"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "curioso com a conta do Vale",
+        "intentions": [
+          "Saber quanto custa um Vale, agora que é ministro do quartel-general"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Toca a própria parte das carcaças e diz que contrato de rei se paga ao rei",
+      "uses_knowledge": [
+        "K1500"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "segue medindo o que é servir a Dante até o fim da primavera, como aceitou; o ouro guardado para o Vale cabe no que ele já pensava"
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Lê o gesto pela neutralidade do tratado: ouro guardado para o Vale não vai a herdeiro nenhum; diz que o pai vai gostar de saber, e ela também",
+      "uses_knowledge": [
+        "K1505",
+        "K1386"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada e cuidadosa",
+        "intentions": [
+          "Contar ao pai que o ouro dos Quincy fica guardado para o Vale"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Dante guarda consigo o pagamento da Coroa pelas cinco wyverns (1.200.000 cobres) reservado ao Vale do Freixo, para usar quando o Vale precisar",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "vale",
+        "ouro",
+        "dominio"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante guarda consigo o pagamento da Coroa pelas wyverns, os seiscentos ouros (1.200.000 cobres), e diz que é para o Vale do Freixo, para quando o Vale precisar; Bruno registra o recebimento pelo senhor da casa Silbern e fecha a conta; Gerard proclama que o ouro volta à mão do rei, Pernida pergunta quanto custa um Vale, Rolf diz que contrato de rei se paga ao rei, Frida vai dizer aos outros que o ouro é do Vale, e Hilda diz que ouro guardado para o Vale não é ouro dado a herdeiro nenhum e que o pai dela vai gostar de saber",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_hilda",
+        "npc_bruno_camareiro",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Dante guarda o pagamento da Coroa pelas wyverns (1.200.000 cobres, dia 21 da primavera de K450) reservado ao Vale do Freixo, para usar quando o Vale precisar; disse isso diante dos Quincy, de Hilda e do camareiro Bruno.",
+        "importance": 6,
+        "tags": [
+          "vale",
+          "ouro",
+          "dominio"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "summary": "Salão de entrada do Palácio de Prata, noite do dia 21: Dante guardou os seiscentos ouros da Coroa para o Vale; Bruno fechou a conta e os criados levaram o cofre vazio; as cinco cabeças das wyverns ainda no mármore; Hilda, Frida, Gerard, Pernida e Rolf com Dante. A Blut Vene de Dante está no estágio 2 (cúpula sobre quem ele escolher)."
+  },
+  "menu": {
+    "options": [
+      "Agradecer a Hilda e voltar com os quatro para a casa da Berta.",
+      "[Antecedente: governo e corte] Perguntar a Hilda o que a corte está dizendo do arco e do Vale.",
+      "Mostrar aos quatro, ali no salão, a cúpula nova da Blut Vene."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, noite · 📅 Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nUma das velas do lustre de ferro chega ao fim do pavio e se apaga sozinha. O fio de fumaça sobe reto no ar parado do salão, e o pajem de libré azul não sabe se olha para ele, para as cinco cabeças no mármore ou para o ouro.\n\nDante vai até o cofre. As pilhas de cinquenta brilham amarelas na luz das tochas, doze em fila na tampa de ferro, e somem uma atrás da outra quando a mão dele passa por cima, para o mesmo nada de onde as cabeças vieram. A tampa fica vazia, com doze círculos mais claros no ferro.\n\n— Este ouro fica comigo — diz Dante, baixo. — O Vale vai precisar dele. Quando precisar, ele estará lá.\n\nBruno abre o livro de contas de novo no braço, molha a pena na boca e escreve, dizendo cada número por inteiro enquanto escreve.\n\n— Seiscentos ouros. Um milhão e duzentos mil cobres. Recebidos pelo senhor da casa Silbern, na noite do dia vinte e um da primavera. — Sopra a tinta, fecha o livro e gira a chave do cofre vazio. O estalo da fechadura soa satisfeito. — A conta da Coroa fecha.\n\n— Ouro da Coroa na mão do rei! — A voz de Gerard bate no lustre e volta, e a chama das velas que sobram se deita. — Como sempre foi! Tudo o que brilha neste mundo um dia volta para a mão dele, e este voltou cedo!\n\n— Quanto custa um Vale? — pergunta Pernida, para ninguém em especial. Depois, para Dante, com a cabeça inclinada: — Seiscentos ouros dão?\n\nRolf passa a mão no saco preso ao cinto, a parte dele das carcaças, e fica um momento calado.\n\n— Contrato de rei se paga ao rei — diz, rouco. É tudo.\n\nFrida endireita os ombros dentro do casaco branco, e as orelhas de cão, que não sabiam o que fazer desde que ela entrou no salão, ficam em pé.\n\n— Vou dizer aos outros, meu rei. — Fala depressa, como quem já guardou a frase. — O ouro da Coroa é do Vale. Antes que perguntem.\n\nHilda olha a tampa vazia do cofre, depois Dante. A boca larga fica reta um instante, do jeito que fica quando ela pensa.\n\n— Ouro guardado para o Vale não é ouro dado a herdeiro nenhum — diz, clara, e deixa o espaço da resposta aberto. — Meu pai vai gostar de saber onde ele dorme. — Uma pausa curta. — Eu também.\n\nNo terceiro degrau da escada, por onde ela desceu, Aden está sentado de olhos fechados, a manga esquerda vazia caída no colo. A mão direita alisa devagar o mármore do degrau ao lado, como quem tira um pó que não está ali. Ninguém olha para lá.\n\n⚙️ O pagamento da Coroa fica com Dante, guardado para o Vale do Freixo · 1.557.527 cobres na bolsa (já contados na entrega; nada muda).\n\nOs dois criados levantam o cofre vazio, que agora sobe fácil na mão de um só, e o levam de volta para o fundo do salão. O pajem, enfim, olha só para as cabeças.\n\n1. Agradecer a Hilda e voltar com os quatro para a casa da Berta.\n2. [Antecedente: governo e corte] Perguntar a Hilda o que a corte está dizendo do arco e do Vale.\n3. Mostrar aos quatro, ali no salão, a cúpula nova da Blut Vene.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162020,
+    "to_day": 162020,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Otto, o curtidor (npc_otto_curtidor), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: descobre o que não viu: E000367 «No ninho do quarto andar, Dante entra pelo Hirenkyaku no meio das cinco wyverns adormecidas; os nerv…» (motivo: E000367); grave como ele soube — se contraria o que ele quer, o próximo: avança o próprio plano: Oferecer o lote seco aos compradores habituais sem misturar peças úmidas (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 194,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1266,
+    "label": "K450 Primavera 21, 21:06"
+  },
+  "assigned": {
+    "events": [
+      "E000379"
+    ],
+    "knowledge": [
+      "K1506",
+      "K1507",
+      "K1508",
+      "K1509",
+      "K1510",
+      "K1511",
+      "K1512",
+      "K1513"
+    ],
+    "facts": [
+      "F0089"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0011"
+    ]
+  },
+  "applied_at": "2026-11-07T22:18:12+00:00",
+  "seal": "152ebd702d37115352516b265f895cc29eb443026018127c95b662facf5afd34"
+}

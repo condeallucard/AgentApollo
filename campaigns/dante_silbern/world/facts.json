@@ -1320,6 +1320,55 @@
         "day": 162020,
         "by": "event"
       }
+    },
+    {
+      "id": "F0089",
+      "statement": "Dante guarda consigo o pagamento da Coroa pelas cinco wyverns (1.200.000 cobres) reservado ao Vale do Freixo, para usar quando o Vale precisar",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "vale",
+        "ouro",
+        "dominio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000197",
+        "day": 162020,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0090",
+      "statement": "O mestre regional da Guilda de Aventureiros que responde pelas filiais do reino de Asura fica em Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000198",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0091",
+      "statement": "Em Ars, na rua do cais, casas de agiota vendem contratos de servidão por dívida; a serviçal vai com o contrato ao novo dono, com a chapa de latão no cinto (cult_escravidao, Asura)",
+      "about": [],
+      "tags": [
+        "escravidao",
+        "ars",
+        "cais"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000198",
+        "day": 162020,
+        "by": "event"
+      }
     }
   ]
 }

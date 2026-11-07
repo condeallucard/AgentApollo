@@ -36,14 +36,14 @@
     }
   ],
   "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
-  "last_appearance_turn": "T000193",
+  "last_appearance_turn": "T000198",
   "static_decisions": 0,
   "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Ouve o filho aceitar, para o dedo no veio da tábua e entrega a cúpula: diz que é pelos que ele escolher, e some da carroça",
+    "turn": "T000198",
+    "decision": "Sentado no parapeito da Ponte Velha, de olhos fechados, bate a mão direita na pedra no tempo da viela; calado",
     "uses_knowledge": [
-      "K1477"
+      "K1512"
     ]
   },
   "next_initiative": {

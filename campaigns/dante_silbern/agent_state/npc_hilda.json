@@ -9,25 +9,23 @@
     }
   ],
   "intentions": [
-    "Visitar Dante quando ele voltar com a primeira cabeça de wyvern",
-    "Usar o tempo que o pai ganhou para formar maioria"
+    "Contar ao pai que o ouro dos Quincy fica guardado para o Vale"
   ],
-  "mood": "lisonjeada e cuidadosa",
+  "mood": "aliviada e cuidadosa",
   "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
     "day": 162022
   },
   "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Desce do andar de cima para ver as cabeças sem esperar que a chamem, como tinha dito que viria ver a primeira cabeça; olha de perto a crista e conta a Dante que subiu ao telhado para ver o arco",
+    "turn": "T000198",
+    "decision": "Diz que a porta continua aberta, de noite também",
     "uses_knowledge": [
-      "K1334",
-      "K0858"
+      "K1386"
     ]
   },
-  "static_decisions": 2,
-  "last_appearance_turn": "T000193",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000198",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

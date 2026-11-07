@@ -1208,6 +1208,45 @@
         "day": 162020,
         "turn": "T000191"
       }
+    },
+    {
+      "belief": "Na guilda de Ars, Frida pede a Albrecht, em nome do rei dos Quincy, uma filial da guilda no Vale do Freixo, terra do Lichtreich; Albrecht diz que quem dá filial é o mestre regional, que fica em Ars, e que leva o pedido amanhã de manhã com a palavra dele a favor; diz que filial precisa de casa com balcão, de mestre de filial nomeado ou aceito pela sede e de pedidos que paguem, e que a filial responde à guilda, não à casa Silbern; pergunta se o Vale dá a casa",
+      "about": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K1524",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Otto, o curtidor, sabe pelos carregadores da guilda que os Quincy mataram as cinco wyverns de caverna do ninho do quarto andar e vem ao pátio da guilda pedir a Helga para curtir o couro antes de os carregadores levarem as carcaças de manhã; espera Albrecht e diz a Frida que conhece o rei dos Quincy",
+      "about": [
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K1527",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
     }
   ]
 }

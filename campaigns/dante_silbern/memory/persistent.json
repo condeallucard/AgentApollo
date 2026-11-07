@@ -193,6 +193,19 @@
       ],
       "created_turn": "T000191",
       "resolved_turn": null
+    },
+    {
+      "id": "M0011",
+      "kind": "goal",
+      "text": "Dante guarda o pagamento da Coroa pelas wyverns (1.200.000 cobres, dia 21 da primavera de K450) reservado ao Vale do Freixo, para usar quando o Vale precisar; disse isso diante dos Quincy, de Hilda e do camareiro Bruno.",
+      "importance": 6,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000379"
+      ],
+      "created_turn": "T000197",
+      "resolved_turn": null
     }
   ]
 }

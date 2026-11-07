@@ -2,22 +2,22 @@
   "npc": "npc_otto_curtidor",
   "goals": [],
   "intentions": [
-    "Oferecer o lote seco aos compradores habituais sem misturar peças úmidas"
+    "Curtir o couro das wyverns antes de os carregadores levarem as carcaças"
   ],
-  "mood": "satisfeito com o lote conservado",
+  "mood": "aceso com o couro de wyvern",
   "trajectory": "Conclui a etapa de secagem do lote próprio e separa material pronto para venda",
-  "wants_checked": 162014,
+  "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000105",
-    "decision": "Já conhece pelo rumorK0359 a promoção e o abate, portanto não os descobre de novo; avança o próprio ofício, separando peças secas das úmidas, e mostra a diferença a Pernida durante a visita. Nenhuma habilidade de armeiro ou compra da carcaça é inventada.",
+    "turn": "T000198",
+    "decision": "Sabe pelos carregadores das cinco wyverns e vem ao pátio pedir a Helga para curtir o couro antes da viagem; espera Albrecht",
     "uses_knowledge": [
-      "K0359",
-      "K0523"
+      "K1538",
+      "K0513"
     ]
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000091",
   "next_initiative": {
-    "day": 162018
+    "day": 162023
   }
 }

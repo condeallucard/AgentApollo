@@ -1,0 +1,79 @@
+{
+  "id": "npc_lene_elfa",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lene",
+    "race": "race_elfo",
+    "sex": "f",
+    "birth": {
+      "year": 312,
+      "season": "verao",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Elfa adulta de cento e trinta e oito anos com cara de vinte e oito; rosto comprido e estreito, maçãs altas, queixo fino; olhos verde-claros, grandes e um pouco puxados para cima nas pontas; boca pequena de lábio de baixo cheio; cabelo cor de mel, liso e fino, cortado reto na altura dos ombros; orelhas longas e pontudas que atravessam o cabelo; pele clara com um bronzeado leve de estrada no nariz e nas maçãs",
+    "personality": "Irônica, atenta ao público, generosa com quem paga e seca com quem fala durante a música",
+    "voice": "Baixa e cantada, com o sotaque arrastado da Grande Floresta",
+    "background": "Musicista de estrada que toca viela de roda nas tavernas do rio de Ars há duas estações; saiu da Grande Floresta jovem e não voltou",
+    "wants": "Tocar onde paguem bem sem ter de dividir o chapéu com ninguém",
+    "wound": "",
+    "build": "1,74 m, longilínea e de ossos finos: ombros estreitos, braços compridos de veias à mostra, cintura fina, seios pequenos e altos, quadris estreitos e pernas muito longas",
+    "outfit": "vestido de linho verde-musgo desbotado, de decote redondo e mangas arregaçadas até o cotovelo; cinto largo de couro cru com uma bolsa de moedas; xale de lã cinza amarrado no quadril; botas baixas de couro gastas na ponta; a viela de roda presa ao corpo por uma correia de couro trançado",
+    "marks": [
+      "três argolas de cobre na borda da orelha esquerda",
+      "uma cicatriz fina e branca na ponta do polegar direito, de corda arrebentada",
+      "uma trepadeira de folhas pequenas tatuada em tinta verde por dentro do pulso esquerdo"
+    ],
+    "apparent_age": 28,
+    "desire_match": "NÃO"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 14,
+      "VIT": 10,
+      "INT": 12,
+      "CON": 12,
+      "CAR": 15
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_remo_quebrado_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

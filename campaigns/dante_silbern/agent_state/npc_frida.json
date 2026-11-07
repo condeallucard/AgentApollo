@@ -21,21 +21,21 @@
     }
   ],
   "intentions": [
-    "Saber onde o rei está e o que ele mandou, e dizer aos outros antes que perguntem"
+    "Levar ao rei a pergunta de Albrecht sobre a casa da filial"
   ],
-  "mood": "orgulhosa do posto novo",
+  "mood": "orgulhosa do recado cumprido",
   "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
   "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Atende o chamado do Elo na hora, pergunta onde o rei está e o que deve dizer aos outros, chega correndo e vai meio passo atrás dele até o palácio sem perguntar mais",
+    "turn": "T000198",
+    "decision": "Guarda a palavra Lichtreich e vai à guilda na hora; fala com Albrecht e conta a resposta ao rei pelo Elo, com Otto junto",
     "uses_knowledge": [
-      "K1281",
-      "K1320"
+      "K1501",
+      "K1430"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000193",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000198",
   "next_initiative": {
     "day": 162022
   }

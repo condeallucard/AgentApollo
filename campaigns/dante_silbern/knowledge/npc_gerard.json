@@ -4157,6 +4157,44 @@
         "day": 162020,
         "turn": "T000193"
       }
+    },
+    {
+      "belief": "Dante guarda consigo o pagamento da Coroa pelas wyverns, os seiscentos ouros (1.200.000 cobres), e diz que é para o Vale do Freixo, para quando o Vale precisar; Bruno registra o recebimento pelo senhor da casa Silbern e fecha a conta; Gerard proclama que o ouro volta à mão do rei, Pernida pergunta quanto custa um Vale, Rolf diz que contrato de rei se paga ao rei, Frida vai dizer aos outros que o ouro é do Vale, e Hilda diz que ouro guardado para o Vale não é ouro dado a herdeiro nenhum e que o pai dela vai gostar de saber",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000379",
+      "confidence": "high",
+      "id": "K1506",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "No salão do Palácio de Prata, Dante libera Gerard, Pernida, Rolf e Frida pela noite; Gerard vai à cidade procurar quem tem fogo, Pernida vai atrás dele, Rolf vai dormir na casa da Berta; Dante manda Frida dizer a Albrecht que o Lichtreich quer uma filial da guilda no Vale; Hilda diz que a porta continua aberta, de noite também",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000380",
+      "confidence": "high",
+      "id": "K1514",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
     }
   ]
 }

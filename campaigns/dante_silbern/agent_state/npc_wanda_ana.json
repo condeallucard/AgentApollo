@@ -1,0 +1,18 @@
+{
+  "npc": "npc_wanda_ana",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000198",
+    "decision": "Acaba de vencer a queda de braço; vê o casaco branco e diz alto ao salão que ele é dos do céu, medindo Dante de baixo a cima",
+    "uses_knowledge": [
+      "K1536"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 1,
+  "last_appearance_turn": "T000198"
+}

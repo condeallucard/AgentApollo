@@ -1,0 +1,79 @@
+{
+  "id": "npc_wanda_ana",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Wanda",
+    "race": "race_anao",
+    "sex": "f",
+    "birth": {
+      "year": 404,
+      "season": "inverno",
+      "day": 17
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Anã adulta de quarenta e seis anos; rosto largo e quadrado, bochechas vermelhas de forja, nariz quebrado uma vez e torto para a direita; olhos castanho-escuros pequenos e risonhos debaixo de sobrancelhas ruivas e grossas; cabelo ruivo-cobre muito grosso numa trança única enrolada em volta da cabeça; sardas por todo o rosto e pelos braços",
+    "personality": "Barulhenta, competitiva, ri alto de quem perde e mais alto ainda quando perde ela",
+    "voice": "Grave e rouca, de quem grita por cima de martelo",
+    "background": "Oficial de ferreiro que veio das montanhas trabalhar nas forjas do rio de Ars; ganha a cerveja da noite na queda de braço com os carregadores do cais",
+    "wants": "Juntar o bastante para abrir forja própria",
+    "wound": "",
+    "build": "1,38 m, larga e pesada como um tonel: ombros de carregador, braços grossos e duros de martelo, mãos enormes; peito enorme e pesado até para quem não fosse anã, que estufa o corpete de couro até os cordões da frente rangerem e balança a cada risada, coisa que a rua inteira nota com ela vestida; cintura grossa, quadris largos, pernas curtas e firmes",
+    "outfit": "camisa de linho cru de mangas arregaçadas acima do cotovelo; corpete de couro curtido, amarrado na frente; avental de couro de ferreira, chamuscado na barra; calça de lã marrom e botas de bico de ferro",
+    "marks": [
+      "uma cicatriz de queimadura lisa e brilhante no antebraço esquerdo, do pulso ao cotovelo",
+      "um dente de ouro no canto esquerdo da boca",
+      "o nariz torto para a direita"
+    ],
+    "apparent_age": 42,
+    "desire_match": "SIM (excepcional)"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 10,
+      "VIT": 15,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 14,
+      "current": 14
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_remo_quebrado_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

@@ -81,6 +81,43 @@
         "day": 162014,
         "turn": "T000105"
       }
+    },
+    {
+      "belief": "Otto, o curtidor, sabe pelos carregadores da guilda que os Quincy mataram as cinco wyverns de caverna do ninho do quarto andar e vem ao pátio da guilda pedir a Helga para curtir o couro antes de os carregadores levarem as carcaças de manhã; espera Albrecht e diz a Frida que conhece o rei dos Quincy",
+      "about": [
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K1528",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Os Quincy entraram no ninho do quarto andar do labirinto oeste e mataram as cinco wyverns de caverna; as carcaças sem cabeça estão no pátio da guilda e seguem de manhã com os carregadores",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:carregadores da guilda",
+      "id": "K1538",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
     }
   ]
 }

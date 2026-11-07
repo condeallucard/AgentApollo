@@ -1,0 +1,43 @@
+{
+  "holder": "npc_wanda_ana",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Dante desce a pé do palácio à cidade baixa; reconhecem nele os do arco na rua dos ricos, na praça do mercado alto e na ronda; na rua do cais vê a dívida de uma serviçal mudar de dono na porta de um agiota; para na porta do Remo Quebrado, na Ponte Velha, e o salão se cala; a anã Wanda, que acabou de vencer a queda de braço, diz alto que ele é dos do céu, e a elfa Lene continua tocando a viela, mais baixo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000384",
+      "confidence": "high",
+      "id": "K1534",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "À tarde do dia 21 a cidade inteira viu um arco de luz acima das nuvens a oeste, sobre o labirinto; no cais dizem que foram os Quincy, os de branco",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "via": "viu o céu da beira do rio; o nome ouviu no cais",
+      "id": "K1536",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    }
+  ]
+}

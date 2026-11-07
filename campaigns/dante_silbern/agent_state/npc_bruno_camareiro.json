@@ -3,14 +3,16 @@
   "goals": [],
   "plan": null,
   "intentions": [],
-  "mood": null,
+  "mood": "satisfeito, a conta fechou",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Pede a prova, conta as cinco cabeças duas vezes, registra no livro e paga pelo contrato do rei, seiscentos ouros contados duas vezes",
-    "uses_knowledge": []
+    "turn": "T000197",
+    "decision": "Escreve no livro o recebimento dos seiscentos ouros pelo senhor da casa Silbern, número por número, e fecha a conta da Coroa",
+    "uses_knowledge": [
+      "K1504"
+    ]
   },
   "reflections": [],
-  "static_decisions": 1,
-  "last_appearance_turn": "T000193"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000198"
 }

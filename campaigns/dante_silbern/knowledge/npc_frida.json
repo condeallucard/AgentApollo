@@ -1539,6 +1539,102 @@
         "day": 162020,
         "turn": "T000193"
       }
+    },
+    {
+      "belief": "Dante guarda consigo o pagamento da Coroa pelas wyverns, os seiscentos ouros (1.200.000 cobres), e diz que é para o Vale do Freixo, para quando o Vale precisar; Bruno registra o recebimento pelo senhor da casa Silbern e fecha a conta; Gerard proclama que o ouro volta à mão do rei, Pernida pergunta quanto custa um Vale, Rolf diz que contrato de rei se paga ao rei, Frida vai dizer aos outros que o ouro é do Vale, e Hilda diz que ouro guardado para o Vale não é ouro dado a herdeiro nenhum e que o pai dela vai gostar de saber",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000379",
+      "confidence": "high",
+      "id": "K1509",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "No salão do Palácio de Prata, Dante libera Gerard, Pernida, Rolf e Frida pela noite; Gerard vai à cidade procurar quem tem fogo, Pernida vai atrás dele, Rolf vai dormir na casa da Berta; Dante manda Frida dizer a Albrecht que o Lichtreich quer uma filial da guilda no Vale; Hilda diz que a porta continua aberta, de noite também",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000380",
+      "confidence": "high",
+      "id": "K1517",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Na guilda de Ars, Frida pede a Albrecht, em nome do rei dos Quincy, uma filial da guilda no Vale do Freixo, terra do Lichtreich; Albrecht diz que quem dá filial é o mestre regional, que fica em Ars, e que leva o pedido amanhã de manhã com a palavra dele a favor; diz que filial precisa de casa com balcão, de mestre de filial nomeado ou aceito pela sede e de pedidos que paguem, e que a filial responde à guilda, não à casa Silbern; pergunta se o Vale dá a casa",
+      "about": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K1523",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Otto, o curtidor, sabe pelos carregadores da guilda que os Quincy mataram as cinco wyverns de caverna do ninho do quarto andar e vem ao pátio da guilda pedir a Helga para curtir o couro antes de os carregadores levarem as carcaças de manhã; espera Albrecht e diz a Frida que conhece o rei dos Quincy",
+      "about": [
+        "npc_otto_curtidor"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K1525",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Pelo Elo, Frida conta a Dante a resposta de Albrecht sobre a filial no Vale (o mestre regional fica em Ars e decide; Albrecht leva o pedido amanhã com a palavra a favor; filial precisa de casa com balcão, mestre de filial e pedidos que paguem; responde à guilda, não à casa; Albrecht quer saber se o Vale dá a casa) e que Otto, o curtidor, estava no pátio pedindo o couro das wyverns",
+      "about": [
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000383",
+      "confidence": "high",
+      "id": "K1531",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000198"
+      }
     }
   ]
 }

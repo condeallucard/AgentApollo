@@ -24,6 +24,12 @@
           "reason": "Nove cenas na S0003; escolheu trabalhar pelo Lichtreich e treina com Gerard"
         }
       ]
+    },
+    {
+      "to": "npc_albrecht_guilda",
+      "bond": 1,
+      "attitude": "neutral",
+      "wants": "Respeito profissional; que leve o pedido do rei ao mestre regional"
     }
   ]
 }
