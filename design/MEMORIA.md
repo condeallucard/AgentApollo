@@ -161,7 +161,17 @@
    - o autor passar na IA de imagem o parágrafo da Frida do transcript (o peito não é nomeado: ver se o grau passa);
    - o [DEV] do `scene.present`: **decidido pelo autor** (07/11, "Avisar só nos casos mais claros. Concordo com o Dev")
      e passado ao DEV: o aviso pega só ator e decisão fora do present, sem a testemunha, e se mede de novo antes de entrar
-     (a Frida do T000176–T000180 e o Konrad saem; o Elo do T000181 não dispara). Conferir o "pronto". **Lição:** meu ponto de uso parava no gravar; o DEV viu que
+     (a Frida do T000176–T000180 e o Konrad saem; o Elo do T000181 não dispara). **Aplicado na leva 102 (`0f0cf4d7`) e
+     conferido (07/11).**
+     - **Divergência do DEV, aceita pela medida:** o critério passou do papel para o lugar. Conta quem é ator ou testemunha de um
+       evento do lugar da cena e está fora do present; a decisão não conta. Os motivos: a Frida do T000177–T000180 era só
+       testemunha, e a decisão, que não tem lugar, disparava o Elo.
+     - O DEV estendeu o `EVENT_OUTSIDE_SCENE`, que já existia, aos turnos de vários eventos.
+     - Replay: dante 9 de 144 turnos de cena; klein 24 de 161.
+     - Conferi três da klein na prosa (T000174, T000014, T000036): todas as pessoas estão em corpo.
+     - Os testes `test_narration` e `test_turn_builder` passam (rodados pelo Designer).
+     - O critério que eu pus foi atendido.
+     **Lição:** o lugar separa o corpo da citação melhor que o papel; decisão sem lugar não serve de sinal. **Lição:** meu ponto de uso parava no gravar; o DEV viu que
    ninguém lia na hora de narrar.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
