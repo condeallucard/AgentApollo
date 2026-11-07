@@ -1,0 +1,86 @@
+{
+  "id": "npc_rei_konrad",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Rei Konrad",
+    "aliases": [
+      "Konrad"
+    ],
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 382,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Homem de sessenta e oito anos, alto e magro demais para o manto; barba branca aparada rente, pele amarelada e funda nas têmporas, olhos cinzentos como os de Hilda; manto azul-escuro com bordado de prata, um aro fino de prata na cabeça, mãos de veias saltadas pousadas numa bengala de freixo.",
+    "build": "Homem humano idoso de 1,84 m, ombros largos e peito ainda magro, pernas finas; desde a cura de Dante (dia 21 da primavera de K450) o coração bate firme, a cor voltou e as mãos não tremem; senta reto sem esforço.",
+    "personality": "Frio, paciente e cansado; mede quem fala pelo que não diz; quer decidir antes de morrer e sabe que cada filho já age como se ele estivesse morto.",
+    "voice": "Rouca e baixa, frases curtas cortadas pela tosse; pergunta sem rodeio e deixa o silêncio trabalhar.",
+    "background": "Rei de Asura, rosto da Coroa no mapa político; velho e doente, quer escolher o herdeiro e segurar as facções de Erich, Rudolf e Hilda antes de morrer.",
+    "wants": "Escolher o herdeiro e segurar as facções antes de morrer; fronteira segura e um reino que não se desfaça nas dívidas dos filhos.",
+    "wound": "Cada facção por herdeiro já age como se ele estivesse morto.",
+    "topics": [
+      "sucessão",
+      "fronteira e defesa",
+      "o caixa da Coroa"
+    ],
+    "social_category": "elite_mortal"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 7,
+      "AGI": 7,
+      "VIT": 6,
+      "INT": 16,
+      "CON": 17,
+      "CAR": 17
+    },
+    "hp": {
+      "current": 6,
+      "max": 6
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 8,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "Rei de Asura"
+  ],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

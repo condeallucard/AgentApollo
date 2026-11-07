@@ -1089,6 +1089,26 @@
         "day": 162018,
         "turn": "T000159"
       }
+    },
+    {
+      "belief": "No pátio da guilda de Ars, os Quincy tiraram do nada as cinco carcaças sem cabeça das wyverns da Coroa e as venderam à guilda; Gerard gritou que foi o rei dos Quincy que abriu o céu",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000374",
+      "confidence": "high",
+      "id": "K1481",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000191"
+      }
     }
   ]
 }

@@ -9,28 +9,25 @@
     }
   ],
   "intentions": [
-    "Abrir a audiência amanhã com a proposta de cessão do Vale, como relação entre vizinhos",
-    "Que o núcleo vá para a Coroa e não para as casas de comércio de Rudolf",
-    "Ter cópia do relatório das wyverns para o pai"
+    "Visitar Dante quando ele voltar com a primeira cabeça de wyvern",
+    "Usar o tempo que o pai ganhou para formar maioria"
   ],
-  "mood": "afiada, fazendo contas",
+  "mood": "lisonjeada e cuidadosa",
   "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
     "day": 162022
   },
-  "wants_checked": 162019,
+  "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Diz sem rodeio que a casa dela não cobre a oferta da guilda; confirma que abre a audiência com a proposta do Vale, como cessão entre vizinhos, porque foi o que pediu ao pai; aconselha Dante a pôr ele mesmo o núcleo e as wyverns na mesa depois que ela abrir, e faz a conta de que a oferta da guilda passa de seis estações de saldo do Vale; continua com a mão no relatório, esperando a resposta sobre a cópia.",
+    "turn": "T000193",
+    "decision": "Desce do andar de cima para ver as cabeças sem esperar que a chamem, como tinha dito que viria ver a primeira cabeça; olha de perto a crista e conta a Dante que subiu ao telhado para ver o arco",
     "uses_knowledge": [
-      "K0791",
-      "K0803",
-      "K0814",
-      "K1318"
+      "K1334",
+      "K0858"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000175",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000193",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

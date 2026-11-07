@@ -1,0 +1,882 @@
+{
+  "turn": "T000183",
+  "session": "S0004",
+  "base_revision": 179,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 975
+  },
+  "player_input": "[Antecedente: guerra e comando] Dividir o ninho: Gerard e Rolf na boca da escada, Pernida prende as asas com os nervos, Dante entra pelo meio.",
+  "intent": {
+    "type": "combat.start",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Plano de Dante: Gerard e Rolf na boca da escada, Pernida prende as asas com os nervos, Dante entra pelo meio do ninho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+14",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 14,
+      "total": 16,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "pc_dante",
+      "log_id": "D000194",
+      "initiative": true,
+      "provenance": "AGI 24 +6 efetivo → mod +10 (ficha pc_dante) · técnica Leitura do Todo-Poderoso +2 (rules/swordsmanship.json#technique_mechanics) · técnica Passo Hirenkyaku +2 (rules/swordsmanship.json#technique_mechanics)",
+      "id": "r1"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 5,
+      "total": 7,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_gerard",
+      "log_id": "D000195",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_gerard)",
+      "id": "r2"
+    },
+    {
+      "formula": "1d20+8",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 8,
+      "total": 10,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_pernida",
+      "log_id": "D000196",
+      "initiative": true,
+      "provenance": "AGI 26 → mod +8 (ficha npc_pernida)",
+      "id": "r3"
+    },
+    {
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 4,
+      "total": 8,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_rolf",
+      "log_id": "D000197",
+      "initiative": true,
+      "provenance": "AGI 18 → mod +4 (ficha npc_rolf)",
+      "id": "r4"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 5,
+      "total": 20,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_wyvern_crista",
+      "log_id": "D000198",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_wyvern_crista)",
+      "id": "r5"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 5,
+      "total": 7,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_wyvern_menor",
+      "log_id": "D000199",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_wyvern_menor)",
+      "id": "r6"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 5,
+      "total": 8,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_wyvern_ardosia",
+      "log_id": "D000200",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_wyvern_ardosia)",
+      "id": "r7"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 5,
+      "total": 20,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_wyvern_ferrao",
+      "log_id": "D000201",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_wyvern_ferrao)",
+      "id": "r8"
+    },
+    {
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        12
+      ],
+      "kept": 12,
+      "modifier": 5,
+      "total": 17,
+      "source": "engine",
+      "purpose": "iniciativa",
+      "actor": "npc_wyvern_cinza",
+      "log_id": "D000202",
+      "initiative": true,
+      "provenance": "AGI 20 → mod +5 (ficha npc_wyvern_cinza)",
+      "id": "r9"
+    },
+    {
+      "actor": "npc_wyvern_crista",
+      "purpose": "Os nervos de Pernida correm pelo monte de ossos e entram nas asas da wyvern crista para prendê-las ao chão (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 17,
+      "total": 18,
+      "margin": -10,
+      "degree": "critical_failure",
+      "source": "engine",
+      "log_id": "D000203",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_crista) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r10"
+    },
+    {
+      "actor": "npc_wyvern_ferrao",
+      "purpose": "Os nervos de Pernida correm pelo monte de ossos e entram nas asas da wyvern ferrao para prendê-las ao chão (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 17,
+      "total": 20,
+      "margin": -8,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000204",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ferrao) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r11"
+    },
+    {
+      "actor": "npc_wyvern_cinza",
+      "purpose": "Os nervos de Pernida correm pelo monte de ossos e entram nas asas da wyvern cinza para prendê-las ao chão (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 17,
+      "total": 25,
+      "margin": -3,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000205",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_cinza) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r12"
+    },
+    {
+      "actor": "npc_wyvern_ardosia",
+      "purpose": "Os nervos de Pernida correm pelo monte de ossos e entram nas asas da wyvern ardosia para prendê-las ao chão (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 17,
+      "total": 35,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000206",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ardosia) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r13"
+    },
+    {
+      "actor": "npc_wyvern_menor",
+      "purpose": "Os nervos de Pernida correm pelo monte de ossos e entram nas asas da wyvern menor para prendê-las ao chão (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 17,
+      "total": 37,
+      "margin": 9,
+      "degree": "critical_success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000207",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_menor) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r14"
+    },
+    {
+      "formula": "1d20+17",
+      "mode": "dis",
+      "dice": [
+        18,
+        15
+      ],
+      "kept": 15,
+      "modifier": 17,
+      "total": 32,
+      "source": "engine",
+      "purpose": "ataque em pc_dante",
+      "actor": "npc_wyvern_ardosia",
+      "log_id": "D000208",
+      "dc": 25,
+      "dc_basis": "CA de pc_dante (ficha)",
+      "margin": 7,
+      "degree": "success",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 25 de pc_dante (ficha) · escala: rei vs imperial → disadvantage",
+      "band": "limpo",
+      "id": "r15"
+    },
+    {
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        15,
+        14
+      ],
+      "kept": 15,
+      "modifier": 20,
+      "total": 35,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_wyvern_ardosia",
+      "actor": "pc_dante",
+      "log_id": "D000209",
+      "defense": "apara",
+      "vs_total": 32,
+      "margin": 3,
+      "defended": true,
+      "provenance": "FOR 30 → +10 · espada imperial → +10 (ficha pc_dante) · estilo Palma de Blut Vene: vantagem quando aparar com a palma (contra-jogo: magia em área, ou o que não se segura com a mão; o GM atesta a condição; rules/swordsmanship.json#technique_mechanics) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r16"
+    },
+    {
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        14
+      ],
+      "kept": 14,
+      "modifier": 17,
+      "total": 31,
+      "source": "engine",
+      "purpose": "ataque em npc_rolf",
+      "actor": "npc_wyvern_menor",
+      "log_id": "D000210",
+      "dc": 14,
+      "dc_basis": "CA de npc_rolf (ficha)",
+      "margin": 17,
+      "degree": "success",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 14 de npc_rolf (ficha) · escala: rei vs rei → normal",
+      "band": "com sobra",
+      "id": "r17"
+    },
+    {
+      "formula": "1d20+12",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 12,
+      "total": 27,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_wyvern_menor",
+      "actor": "npc_rolf",
+      "log_id": "D000211",
+      "defense": "apara",
+      "vs_total": 31,
+      "margin": -4,
+      "defended": false,
+      "provenance": "FOR 18 → +4 · espada rei → +8 (ficha npc_rolf)",
+      "id": "r18"
+    },
+    {
+      "formula": "8d10+8",
+      "mode": "normal",
+      "dice": [
+        4,
+        4,
+        8,
+        3,
+        6,
+        7,
+        8,
+        2
+      ],
+      "kept": 42,
+      "modifier": 8,
+      "total": 50,
+      "source": "engine",
+      "purpose": "dano do monstro",
+      "actor": "npc_wyvern_menor",
+      "log_id": "D000212",
+      "id": "r19"
+    },
+    {
+      "formula": "4d10",
+      "mode": "normal",
+      "dice": [
+        6,
+        10,
+        9,
+        8
+      ],
+      "kept": 33,
+      "modifier": 0,
+      "total": 33,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "npc_wyvern_menor",
+      "log_id": "D000213",
+      "id": "r20"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Combate estruturado: espada imperial vs S (rei) é só 1 rank acima, com vantagem (scale); sem rodada narrativa. Iniciativa r1–r9; as que agiam antes de Dante dormiam. Nervos: VIT de cada wyvern vs CD 28 de Pernida: três presas, duas soltas. A de escamas escuras ataca o intruso no meio (instinto de toca) e Dante apara com a Palma de Blut Vene (estilo do jogador). A menor ataca de onde vêm os fios: Rolf apara mal e leva 83. Para na rodada 2.",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Põe as mãos na pedra e manda os nervos pelo monte de ossos até as asas das cinco; prende três; pergunta se a pequena é mais forte do que parece.",
+      "uses_knowledge": [
+        "K1437"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, curioso com a pequena",
+        "intentions": [
+          "Segurar as três presas enquanto o rei luta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Guarda a boca da escada ao lado de Gerard e apara o mergulho da menor, mal; fica de pé com a espada na direita e o ombro esquerdo aberto.",
+      "uses_knowledge": [
+        "K1438"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ferido, firme",
+        "intentions": [
+          "Não sair da boca da escada"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Firma a boca da escada com Hoffnung e ri quando a luta começa de verdade.",
+      "uses_knowledge": [
+        "K1436"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "exultante",
+        "intentions": [
+          "Ter a menor para o Milagre"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": -83,
+      "reason": "roll:r19+r20"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "id",
+      "value": "enc_ninho_wyverns",
+      "reason": "novo combate: o ninho das cinco wyverns S do quarto andar; encontro anterior inativo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": true,
+      "reason": "combate aberto"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "quarto andar, o ninho"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 1,
+      "reason": "rodada 1"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "phase",
+      "value": "abertura",
+      "reason": "ninho dormindo; abre pelo plano de Dante"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "order",
+      "value": [
+        "npc_wyvern_crista",
+        "npc_wyvern_ferrao",
+        "npc_wyvern_cinza",
+        "pc_dante",
+        "npc_pernida",
+        "npc_wyvern_ardosia",
+        "npc_rolf",
+        "npc_gerard",
+        "npc_wyvern_menor"
+      ],
+      "reason": "iniciativa T000183 r1–r9"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "participants",
+      "value": [
+        {
+          "id": "npc_wyvern_crista",
+          "side": "ninho",
+          "initiative": 20,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_ferrao",
+          "side": "ninho",
+          "initiative": 20,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_cinza",
+          "side": "ninho",
+          "initiative": 17,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "pc_dante",
+          "side": "quincy",
+          "initiative": 16,
+          "engaged": [
+            "npc_wyvern_ardosia",
+            "npc_wyvern_crista",
+            "npc_wyvern_ferrao",
+            "npc_wyvern_cinza"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_pernida",
+          "side": "quincy",
+          "initiative": 10,
+          "engaged": [],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_ardosia",
+          "side": "ninho",
+          "initiative": 8,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_rolf",
+          "side": "quincy",
+          "initiative": 8,
+          "engaged": [
+            "npc_wyvern_menor"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_gerard",
+          "side": "quincy",
+          "initiative": 7,
+          "engaged": [
+            "npc_wyvern_menor"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_menor",
+          "side": "ninho",
+          "initiative": 7,
+          "engaged": [
+            "npc_rolf",
+            "npc_gerard"
+          ],
+          "far": []
+        }
+      ],
+      "reason": "posições: Dante no meio do ninho, Gerard e Rolf na boca da escada, Pernida no último degrau"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "terms",
+      "value": {
+        "nonlethal": false,
+        "finish": "morte das cinco ou retirada",
+        "territorial_stake": false,
+        "pc_condition": "contrato da Coroa: cabeças como prova"
+      },
+      "reason": "contrato da Coroa"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "spectators",
+      "value": [],
+      "reason": "sem espectadores"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": [
+        {
+          "round": 1,
+          "order": [
+            "npc_wyvern_crista",
+            "npc_wyvern_ferrao",
+            "npc_wyvern_cinza",
+            "pc_dante",
+            "npc_pernida",
+            "npc_wyvern_ardosia",
+            "npc_rolf",
+            "npc_gerard",
+            "npc_wyvern_menor"
+          ],
+          "summary": "as três primeiras dormem; Dante entra no meio pelo Hirenkyaku; os nervos de Pernida prendem crista, ferrão e cinza (r10–r12) e as escamas escuras e a menor se soltam (r13–r14); escamas escuras morde Dante e ele apara com a palma (r15–r16); a menor mergulha em Rolf, que apara mal e leva 83 (r17–r20)",
+          "rolls": [
+            "T000183:r10",
+            "T000183:r15",
+            "T000183:r17"
+          ]
+        }
+      ],
+      "reason": "registro da rodada 1"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_crista.json",
+      "path": "conditions",
+      "match": {
+        "id": "dormindo"
+      },
+      "reason": "acordou com os nervos de Pernida (T000183)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_wyvern_crista.json",
+      "path": "conditions",
+      "value": {
+        "id": "controlado",
+        "name": "Asas presas ao chão pelos nervos de Pernida",
+        "by": "npc_pernida"
+      },
+      "reason": "falhou VIT contra os nervos de Pernida (T000183 r10)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "path": "conditions",
+      "match": {
+        "id": "dormindo"
+      },
+      "reason": "acordou com os nervos de Pernida (T000183)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "path": "conditions",
+      "value": {
+        "id": "controlado",
+        "name": "Asas presas ao chão pelos nervos de Pernida",
+        "by": "npc_pernida"
+      },
+      "reason": "falhou VIT contra os nervos de Pernida (T000183 r11)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_cinza.json",
+      "path": "conditions",
+      "match": {
+        "id": "dormindo"
+      },
+      "reason": "acordou com os nervos de Pernida (T000183)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_wyvern_cinza.json",
+      "path": "conditions",
+      "value": {
+        "id": "controlado",
+        "name": "Asas presas ao chão pelos nervos de Pernida",
+        "by": "npc_pernida"
+      },
+      "reason": "falhou VIT contra os nervos de Pernida (T000183 r12)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_ardosia.json",
+      "path": "conditions",
+      "match": {
+        "id": "dormindo"
+      },
+      "reason": "acordou com os nervos de Pernida (T000183)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_menor.json",
+      "path": "conditions",
+      "match": {
+        "id": "dormindo"
+      },
+      "reason": "acordou com os nervos de Pernida (T000183)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "encounter",
+      "summary": "No ninho do quarto andar, Dante entra pelo Hirenkyaku no meio das cinco wyverns adormecidas; os nervos de Pernida correm pelo monte de ossos e prendem ao chão as asas da crista cortada, do ferrão lascado e da cinza; a de escamas escuras e a menor arrebentam os nervos. A de escamas escuras morde Dante e ele apara com a palma em Blut Vene; a menor voa, mergulha na boca da escada e rasga o ombro de Rolf até a clavícula (83). Gerard ri.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_gerard",
+        "npc_wyvern_ardosia",
+        "npc_wyvern_menor",
+        "npc_wyvern_crista",
+        "npc_wyvern_ferrao",
+        "npc_wyvern_cinza"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 7,
+      "creature_rank": "S"
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 21, tarde: começa a luta do ninho; Pernida prende três wyverns pelas asas, Dante apara a mordida da de escamas escuras no meio do monte, a menor rasga o ombro de Rolf na boca da escada.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "location": "loc_labirinto_oeste",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_wyvern_crista",
+      "npc_wyvern_ferrao",
+      "npc_wyvern_cinza",
+      "npc_wyvern_ardosia",
+      "npc_wyvern_menor"
+    ],
+    "time_label": "tarde,dia21",
+    "situation": "Ninho do quarto andar do labirinto oeste, rodada 1 feita: Dante no meio do monte de ossos com a de escamas escuras em cima dele (mordida aparada); crista cortada, ferrão lascado e cinza presas pelas asas aos nervos de Pernida, e um fio da crista estalando; a menor na boca da escada contra Gerard e Rolf (Rolf 217/300, ombro esquerdo aberto). A reação de Dante desta rodada já foi gasta. Próximo: rodada 2, escolha de Dante."
+  },
+  "menu": {
+    "options": [
+      "Mão do Rei: agarrar a de escamas escuras logo depois da aparada e quebrar-lhe o pescoço.",
+      "Corte do Adeus na da crista cortada, a maior, antes que ela arrebente os nervos.",
+      "Hirenkyaku até a boca da escada e tirar a menor de cima de Rolf.",
+      "Flecha do Indicador na menor, por cima da cabeça de Gerard.",
+      "[Antecedente: guerra e comando] Mandar Gerard soltar o Milagre na menor e Rolf recuar atrás dele."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto oeste, quarto andar, o ninho · 🕰️ Dia 21 da primavera de K450, tarde\n\n— Gerard, Rolf. A boca da escada — diz Dante, baixo. — Pernida, as asas.\n\nGerard desce o último degrau e finca os pés na pedra, Hoffnung atravessada diante do peito. Rolf para ao lado dele, um passo atrás e à esquerda, e só então tira a espada, devagar, sem raspar na bainha.\n\n🎲 Iniciativa: crista cortada 20 · ferrão lascado 20 · cinza 17 · Dante 16 · Pernida 10 · escamas escuras 8 · Rolf 8 · Gerard 7 · a menor 7\n\nAs três primeiras não se mexem. Dormem.\n\nDante some do degrau. Não há passo: há o degrau com ele e o degrau sem ele, e no mesmo instante ele está de pé no meio do monte de ossos, entre as cinco, a luz alaranjada da fenda subindo pelas costas do colete. Os ossos não estalam debaixo das botas. Uma das wyverns solta fumaça pela narina, a meio palmo do joelho dele, e continua dormindo.\n\nPernida se agacha no último degrau e põe as duas mãos espalmadas na pedra.\n\nOs nervos saem dos dedos dele como raízes brancas, finas como linha de costura, e entram no chão. Correm por baixo da poeira, entram no monte de ossos e sobem por ele, de osso em osso, sem fazer barulho, até as asas dobradas. Entram pelo couro. As asas se cravam no chão de uma vez, como lona pregada.\n\n🎲 Nervos de Pernida (CD 28 = 10 + CON + Terra rei):\n🎲 crista cortada · VIT 1d20+17 = **18** → FALHA CRÍTICA: presa\n🎲 ferrão lascado · VIT 1d20+17 = **20** → FALHA: presa\n🎲 cinza · VIT 1d20+17 = **25** → FALHA: presa\n🎲 escamas escuras · VIT 1d20+17 = **35** → SUCESSO: solta\n🎲 a menor · VIT 1d20+17 = **37** → SUCESSO CRÍTICO: solta\n\nO ninho acorda gritando.\n\nO silvo das cinco enche a caverna até o teto e volta dele. A da crista cortada ergue a cabeça do alto do monte, os olhos amarelos abertos de uma vez, e puxa as asas contra os nervos; o couro estica, as raízes brancas se esticam junto e não soltam. A do ferrão lascado bate a cauda no chão e espalha ossos. A cinza se debate de lado, presa pelas duas asas.\n\nA de escamas escuras rasga os nervos com um puxão do ombro, os fios brancos arrebentando como linha velha, e vira a cabeça para a única coisa de pé no meio do ninho.\n\nPara Dante.\n\nA boca abre do tamanho de uma porta de celeiro e desce.\n\n🎲 Escamas escuras → Dante: 1d20+17 = **32** vs CA 25 → acerta\n🎲 Dante apara com a palma (Palma de Blut Vene, vantagem): 1d20+20 = **35** vs 32 → **aparado**\n\nDante levanta a mão esquerda aberta. As veias azuis acendem só na palma, no ponto exato onde a mandíbula fecha, e fazem um baque surdo, como pedra caindo em terra molhada. Os dentes param na pele dele. Não entram. A wyvern fica um instante com a boca fechada sobre a mão de um homem, sem entender por que a mão continua ali.\n\nPernida, no degrau, olha para os fios arrebentados nas mãos dele.\n\n— Duas soltaram — diz. — A pequena é mais forte do que parece?\n\nNinguém responde, porque a pequena já está no ar.\n\nEla abre as asas de uma vez, inteiras, e a caverna fica do tamanho delas. Sobe batendo, bate a crista no teto, desce em mergulho reto para a boca da escada, para o lugar de onde vêm os fios que prendem as irmãs.\n\nRolf está na frente.\n\n🎲 A menor → Rolf: 1d20+17 = **31** vs CA 14 → acerta, com sobra\n🎲 Rolf apara (espada rei): 1d20+12 = **27** vs 31 → **passa**\n🎲 Dano: 8d10+8 = 50, +4d10 = 33 com sobra → **83**\n⚙️ Rolf 300 → 217 PV\n\nA espada de Rolf encontra a garra da asa e a desvia meio palmo, que não basta. A outra garra o pega pelo ombro esquerdo e o arranca do chão. Ele bate de costas contra a parede da escada com um som de saco de areia, e a garra rasga o casaco reforçado, a camisa e a carne até o osso da clavícula. O sangue sai escuro e quente. Rolf não grita. Fica de pé com a espada ainda na mão direita, a esquerda pendurada, respirando pelos dentes.\n\nA wyvern menor pousa nos três primeiros degraus, de frente para eles, a cauda erguida por cima da cabeça com o ferrão apontado, silvando.\n\n— Agora sim! — Gerard ri, e o riso dele sobe pela escada. — Agora sim, meu rei!\n\nLá no meio, a de escamas escuras puxa a cabeça para trás para morder de novo. Atrás dela, a da crista cortada força as asas contra os nervos, e um fio branco estala.\n\nNa escada, dois degraus acima de Pernida, Aden continua sentado de olhos fechados, a mão direita sobre o joelho.\n\n⚙️ Rodada 1: três presas pelos nervos (crista cortada, ferrão lascado, cinza); duas soltas: a de escamas escuras, que está em cima de Dante, e a menor, na boca da escada contra Rolf e Gerard. Rolf tem 217/300 PV. A reação de Dante desta rodada já foi gasta.\n\n1. Mão do Rei: agarrar a de escamas escuras logo depois da aparada e quebrar-lhe o pescoço.\n2. Corte do Adeus na da crista cortada, a maior, antes que ela arrebente os nervos.\n3. Hirenkyaku até a boca da escada e tirar a menor de cima de Rolf.\n4. Flecha do Indicador na menor, por cima da cabeça de Gerard.\n5. [Antecedente: guerra e comando] Mandar Gerard soltar o Milagre na menor e Rolf recuar atrás dele.\n6. Outra ação (descreva)",
+  "revision_after": 180,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [
+      "E000367"
+    ],
+    "knowledge": [
+      "K1439",
+      "K1440",
+      "K1441",
+      "K1442",
+      "K1443",
+      "K1444",
+      "K1445",
+      "K1446",
+      "K1447",
+      "K1448"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T13:06:09+00:00",
+  "seal": "fcee55375e9627c4f29d2d4e4edbaa8e32ee69a59d52d6658b46e2ad81fc48bd"
+}

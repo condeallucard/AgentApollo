@@ -1,0 +1,33 @@
+{
+  "npc": "npc_rei_konrad",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Escolher o herdeiro e segurar as facções antes de morrer",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Fronteira segura sem gastar o caixa da Coroa",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "intentions": [
+    "Usar o tempo que ganhou para escolher o herdeiro",
+    "Fechar com os Quincy o contrato das wyverns"
+  ],
+  "mood": "vivo, satisfeito com o vizinho amarrado ao trono",
+  "wants_checked": 162020,
+  "last_decision": {
+    "turn": "T000179",
+    "decision": "Aceita o preço de 1.200.000 cobres pelas cinco wyverns, pago na entrega das cabeças ao camareiro, carcaças para quem caça; aceita mandar o arauto ao Vale com a cessão e o perdão dos atrasados, e acrescenta no pregão a soltura de quem está preso pela dívida, para o povo lembrar que foi o rei quem perdoou.",
+    "uses_knowledge": [
+      "K1392",
+      "K1399"
+    ]
+  },
+  "static_decisions": 1,
+  "last_appearance_turn": "T000179"
+}

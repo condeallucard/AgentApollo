@@ -14,8 +14,8 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Homem adulto de cabelo preto com grisalho,barba curta e cicatriz no queixo; veste casaco reforçado de viagem.",
-    "build": "Alto,ombros largos,corpo seco e mãos calejadas.",
+    "appearance": "Homem adulto de cabelo preto com grisalho, barba curta e cicatriz no queixo; pele morena de estrada, rosto magro e anguloso, olhos castanhos fundos",
+    "build": "alto, ombros largos e cintura estreita, corpo seco de estrada: músculo de trabalho, cordoso nos antebraços, sem gordura e sem volume de exibição; mãos grossas nos nós e calejadas",
     "personality": "Prático,experiente e zeloso pelos compromissos de viagem; não disputa prestígio por passatempo.",
     "voice": "Poucas palavras,tom rouco e preciso.",
     "background": "Aventureiro com placa individual S,em trânsito em Ars após anos de escoltas e expedições fora da capital. Presença criada nesta campanha a partir do oráculoT000115,não personagem canônico.",
@@ -24,7 +24,13 @@
       "estradas",
       "provisões",
       "prazos de viagem"
-    ]
+    ],
+    "marks": [
+      "a cicatriz do queixo, uma linha branca que corta a barba ao meio",
+      "falta a ponta do dedo mínimo da mão esquerda",
+      "o grisalho só nas têmporas, em duas faixas largas"
+    ],
+    "outfit": "o uniforme do Lichtreich cortado para ele: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, largo nos ombros e justo na cintura estreita; botões com a cruz de cinco pontas; cinto preto de fivela trabalhada com a bainha da espada longa; calça branca e botas de cano; sem manto, ainda sem posto"
   },
   "stats": {
     "attributes": {
@@ -55,7 +61,20 @@
       "rank": "rei"
     },
     "touki": null,
-    "techniques": [],
+    "techniques": [
+      {
+        "name": "Roubo de Ritmo",
+        "source": "marco:formação de Rei do Deus do Norte, antes da campanha"
+      },
+      {
+        "name": "Arsenal do Mundo",
+        "source": "marco:formação de Rei do Deus do Norte, antes da campanha"
+      },
+      {
+        "name": "Xeque Sujo",
+        "source": "marco:formação de Rei do Deus do Norte, antes da campanha"
+      }
+    ],
     "traits": [],
     "languages": [
       "lingua_humana"
@@ -81,9 +100,9 @@
     }
   },
   "money": {
-    "copper": 60311
+    "copper": 254252
   },
-  "location": "loc_sala_hilda",
+  "location": "loc_palacio_prata",
   "conditions": [],
   "injuries": [],
   "titles": [],

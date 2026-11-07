@@ -14,7 +14,7 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Mulher bestial adulta de orelhas de cão caídas, cabelo castanho cortado na altura do queixo, olhos castanhos, casaco de couro curtido pela chuva e duas facas curtas no cinto.",
+    "appearance": "Mulher bestial adulta de orelhas de cão caídas, cabelo castanho cortado na altura do queixo, olhos castanhos.",
     "personality": "Prática, orgulhosa do trabalho bem feito; conhece os próprios limites e não inventa graduação.",
     "voice": "Direta, fala com cuidado quando o assunto é a própria formação.",
     "background": "Aventureira de Ars que Gerard viu derrubar dois oponentes com facas e cabo de faca; aprendeu combate em trabalhos de estrada, sem filiação a uma das três escolas.",
@@ -26,7 +26,7 @@
       "combate com facas",
       "trabalho de estrada"
     ],
-    "build": "Adulta de 1,72 m, ombros e braços firmes, pernas musculosas; seios extremamente grandes sob a camisa esticada no peito, casaco aberto e cinto de duas facas.",
+    "build": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios extremamente grandes, pesados e altos, que a fazem andar com os ombros um pouco para trás",
     "desire_match": "SIM",
     "loyalty": {
       "to": "pc_dante",
@@ -35,7 +35,13 @@
       "public_reason": "Quer construir o Lichtreich pelo próprio trabalho, como igual",
       "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
       "source": "T000170"
-    }
+    },
+    "outfit": "o uniforme do Lichtreich ajustado ao corpo dela: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, cortado largo no peito para os seios extremamente grandes e fechado na cintura; botões com a cruz de cinco pontas, no lugar dos de osso; cinto preto de fivela trabalhada logo abaixo do peito, com as duas facas curtas; calça branca justa nas pernas musculosas; botas brancas de cano, de couro engraxado; sem manto, ainda sem posto",
+    "marks": [
+      "falta a ponta da orelha esquerda, um corte antigo e rosado no meio da pelagem",
+      "sardas escuras espalhadas nos ombros e no alto do peito",
+      "calos grossos na base dos dedos, de quem aperta cabo de faca"
+    ]
   },
   "stats": {
     "attributes": {
@@ -144,10 +150,12 @@
   "money": {
     "copper": 59226
   },
-  "location": "loc_casa_berta_ars",
+  "location": "loc_palacio_prata",
   "conditions": [],
   "injuries": [],
-  "titles": [],
+  "titles": [
+    "Secretária pessoal do Rei dos Quincy"
+  ],
   "guild": {
     "rank": null,
     "completed": {},

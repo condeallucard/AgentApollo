@@ -33,5 +33,11 @@
       "segmentos rígidos das pernas"
     ],
     "offer_copper": 18000
-  }
+  },
+  "routes": [
+    {
+      "to": "loc_guilda_ars",
+      "days": 0.0834
+    }
+  ]
 }

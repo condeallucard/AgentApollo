@@ -29,6 +29,12 @@
       "bond": 2,
       "attitude": "friendly",
       "wants": "que ela saia viva de cada andar e aprenda a olhar o teto sozinha; protetor seco, treina com pedra"
+    },
+    {
+      "to": "npc_pernida",
+      "bond": 1,
+      "attitude": "neutral",
+      "wants": "Guardar as costas de quem segura as feras pelas asas"
     }
   ]
 }

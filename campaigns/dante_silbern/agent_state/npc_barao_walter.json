@@ -11,22 +11,22 @@
       "id": "G2",
       "text": "Conhecer os Quincys após notícia do feito na região",
       "priority": 3,
-      "status": "active"
+      "status": "done"
     }
   ],
   "intentions": [
     "Assinar com Hilda na noite do dia 16 o relato de testemunha da demonstração"
   ],
   "mood": "impressionado com a diferença física demonstrada no primeiro golpe",
-  "wants_checked": 162015,
+  "wants_checked": 162020,
   "next_initiative": {
-    "day": 162016
+    "day": 162022
   },
   "last_decision": {
-    "turn": "T000138",
-    "decision": "Despede-se e acompanha Hilda ao palácio para assinar o relato.",
+    "turn": "T000177",
+    "decision": "Declara por carta às casas da estrada de Ars o apoio à princesa Hilda na sucessão: o relógio de escolher o lado encheu.",
     "uses_knowledge": [
-      "K0926"
+      "K0956"
     ]
   },
   "static_decisions": 0,

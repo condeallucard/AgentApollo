@@ -1,0 +1,186 @@
+{
+  "turn": "T000192",
+  "session": "S0004",
+  "base_revision": 188,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1166
+  },
+  "player_input": "OOC do Dev (levas 103 e 104): gesto na assinatura de seis poderes, DNA da trilha, uniforme Quincy pelo cânone (fato e roupas de Dante, Rolf e Frida), quitação e troca de conta dos rumores R0001, R0002 e R0003",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC do Dev (levas 103 e 104): gesto na assinatura de seis poderes do Dante; uniforme do Lichtreich pelo cânone (fato) e roupas de Dante, Rolf e Frida; quitação de R0001 e R0002 e conta do Dante no R0003"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[12].assinatura.gesto",
+      "value": "grita o nome; cai calmo ao lado da flecha",
+      "reason": "leva 103, recado nº 34: gesto na assinatura (Sankt Bogen)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[9].assinatura.gesto",
+      "value": "diz 'Kirchenlied…' e o nome; braços abertos",
+      "reason": "leva 103, recado nº 34: gesto na assinatura (Kirchenlied: Sankt Zwinger)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[10].assinatura.gesto",
+      "value": "uma mão só; fecha os dedos como quem agarra",
+      "reason": "leva 103, recado nº 34: gesto na assinatura (Sankt Altar)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[11].assinatura.gesto",
+      "value": "um dedo aponta; sem arco",
+      "reason": "leva 103, recado nº 34: gesto na assinatura (Heilig Pfeil)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[4].assinatura.gesto",
+      "value": "diz só o nome",
+      "reason": "leva 103, recado nº 34: gesto na assinatura (Auswählen)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[8].assinatura.gesto",
+      "value": "não recua; defende e agarra na mesma batida",
+      "reason": "leva 103, recado nº 34: gesto na assinatura (Blut Vene Anhaben)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.outfit",
+      "value": "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao pescoço, preso à esquerda por um botão grande",
+      "reason": "leva 103: a roupa do Yhwach pelo cânone (decisão do autor, 07/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.appearance",
+      "value": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros normalmente, mesmo com o Vislumbre aberto; íris partidas e anel vermelho manifestam-se ao liberar o Todo-Poderoso, não permanentemente; traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
+      "reason": "leva 103: a roupa de filho de taverneiro sai do appearance; a roupa fica no profile.outfit"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.outfit",
+      "value": "o uniforme do Lichtreich cortado para ele: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, largo nos ombros e justo na cintura estreita; botões com a cruz de cinco pontas; cinto preto de fivela trabalhada com a bainha da espada longa; calça branca e botas de cano; sem manto, ainda sem posto",
+      "reason": "leva 103: uniforme pelo cânone; o casaco de couro sai (decisão do autor, 07/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.outfit",
+      "value": "o uniforme do Lichtreich ajustado ao corpo dela: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, cortado largo no peito para os seios extremamente grandes e fechado na cintura; botões com a cruz de cinco pontas, no lugar dos de osso; cinto preto de fivela trabalhada logo abaixo do peito, com as duas facas curtas; calça branca justa nas pernas musculosas; botas brancas de cano, de couro engraxado; sem manto, ainda sem posto",
+      "reason": "leva 103: uniforme pelo cânone; a túnica da simulação da leva 101 não vale; botões de osso do T000172 viram os da cruz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.appearance",
+      "value": "Mulher bestial adulta de orelhas de cão caídas, cabelo castanho cortado na altura do queixo, olhos castanhos.",
+      "reason": "leva 101/103: a roupa (casaco de couro, facas) sai do appearance para o profile.outfit"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 1,72 m, ombros e braços firmes, pernas musculosas; seios extremamente grandes.",
+      "reason": "leva 101/103: a roupa sai do build para o profile.outfit"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O uniforme do Lichtreich, pelo cânone do Wandenreich: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; os botões trazem a cruz de cinco pontas; muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e capuz, é de posto: chega quando o Dante dá um posto ou uma Letra (decisão do autor, 07/11). Sem broche nem estrela no peito.",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "uniforme",
+        "quincy",
+        "lichtreich",
+        "roupa"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "rumor": "R0001",
+      "fame_settled": "pago pelo público direto no T000024 (dezenas na guilda), antes de o reason citar o rumor"
+    },
+    {
+      "rumor": "R0002",
+      "fame_settled": "pago pelo público direto no T000044 (abate A na guilda), antes de o reason citar o rumor"
+    },
+    {
+      "rumor": "R0003",
+      "as": "Dante Silbern",
+      "as_why": "o líder dos Quincy é o Dante pelo título; pago na conta dele no T000191"
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 189,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1166,
+    "label": "K450 Primavera 21, 19:26"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0088"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T20:44:40+00:00",
+  "seal": "f1ad38809bf5f447724ab5c72e7b5e419206332df889325c6c97729deebe433c"
+}

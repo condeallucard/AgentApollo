@@ -1,0 +1,34 @@
+{
+  "id": "quest_ninho_wyverns_coroa",
+  "title": "O ninho das cinco wyverns",
+  "type": "contract",
+  "rank": "S",
+  "giver": "npc_rei_konrad",
+  "status": "completed",
+  "briefing": "Contrato da Coroa, à parte do tratado do Vale (T000178–T000179): limpar o ninho de cinco wyverns de caverna adultas, rank S, no quarto andar do labirinto oeste, a duas horas de Ars. Preço pedido por Dante e aceito pelo rei: 1.200.000 cobres (240.000 por wyvern, dentro da faixa de um cartão S por criatura), pagos pelo camareiro na entrega da prova. As carcaças ficam com quem caça. Albrecht registra o ninho como cartão S no dia 22 se os Quincy não tiverem decidido antes.",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Matar as cinco wyverns do ninho do quarto andar",
+      "done": true
+    },
+    {
+      "id": "o2",
+      "text": "Entregar a prova ao camareiro do Palácio de Prata",
+      "done": true
+    }
+  ],
+  "reward": {
+    "copper": 1200000,
+    "other": [],
+    "paid": true
+  },
+  "deadline_day": null,
+  "on_ignore": "O ninho fica a duas horas de Ars; a guilda o tirou do quadro por ser contrato da Coroa",
+  "on_fail": "A Coroa não paga e o ninho segue a duas horas de Ars",
+  "accepted_by": "pc_dante",
+  "party": [
+    "pc_dante"
+  ],
+  "resolved_by": "dado:T000189"
+}

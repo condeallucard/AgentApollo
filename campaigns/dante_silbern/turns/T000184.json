@@ -1,0 +1,80 @@
+{
+  "turn": "T000184",
+  "session": "S0004",
+  "base_revision": 180,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "OOC: migração das levas 97 e 98 (rumores na conta da casa, R0005 quitado, marco de arco do tratado do Vale)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC das levas 97 e 98: R0006 e R0008 na conta da casa Quincy, R0005 quitado (já pago em names.Quincy), E000357 marcado marco de arco (fundacao)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Migração do engine pedida pelo autor; sem efeito em cena",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0006",
+      "as": "Quincy"
+    },
+    {
+      "rumor": "R0008",
+      "as": "Quincy"
+    },
+    {
+      "rumor": "R0005",
+      "fame_settled": "pago em names.Quincy no T000158, antes da divisão entre a casa e o rei (leva 97)"
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "event": "E000357",
+      "field": "arc_milestone",
+      "value": "fundacao",
+      "reason": "o Vale do Freixo cedido em soberania é o primeiro chão do Lichtreich (recado nº 31)"
+    }
+  ],
+  "revision_after": 181,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T14:18:45+00:00",
+  "seal": "9d7453e9bc2ad4b8cde20fc582039ab053c90dcc0c4d0f06349b9e2c085f6de0"
+}

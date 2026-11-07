@@ -14,7 +14,7 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Adulto andrógino, magro, cabelo branco curto, luvas longas até o cotovelo; quando quer, a pele da mão esquerda se abre em fios de nervo prateado que viram a mão gigante do Rei das Almas",
+    "appearance": "Adulto andrógino, magro, cabelo branco curto; pele muito clara, quase sem cor; rosto liso e estreito, sem barba, boca fina; quando quer, a pele da mão esquerda se abre em fios de nervo prateado que viram a mão gigante do Rei das Almas",
     "personality": "Curioso, fala pouco e pergunta muito; quer entender o que vê; sem malícia e sem pena",
     "voice": "Frases curtas, quase sempre perguntas",
     "background": "A mão esquerda do Rei das Almas, que virou Quincy, como no anime; no cânone, Pernida Parnkgjas, Schrift \"C\". A Letra é só reconhecimento: o poder é dele, de nascença",
@@ -27,7 +27,7 @@
       "o que fere e o que não fere",
       "por que as pessoas fazem o que fazem"
     ],
-    "build": "1,70 m, esguio e magro, corpo e proporções de adulto, andrógino sob a capa",
+    "build": "1,70 m, esguio: ombros estreitos, quase da largura dos quadris, cintura reta, sem curva de homem nem de mulher; magro de osso aparente nos punhos e na clavícula, músculo longo e fino; anda sem barulho, como se pesasse pouco",
     "loyalty": {
       "to": "pc_dante",
       "recognition": "Reconhece quem Dante é desde a origem e chegada; quer estar com ele e ver crescer o que pretende construir",
@@ -39,7 +39,14 @@
     "fixed": [
       "andrógino e sem sexo: a mão esquerda do Rei das Almas; tratar no masculino gramatical, como a ficha (adulto, curioso)"
     ],
-    "grammatical_gender": "m"
+    "grammatical_gender": "m",
+    "marks": [
+      "olhos de cores diferentes: o direito cinza-claro, o esquerdo prateado como os nervos",
+      "uma linha fina prateada que sai de baixo da luva esquerda e sobe pelo braço até o pescoço, como veia acesa",
+      "o cabelo branco cortado reto na altura do queixo na frente e mais curto na nuca"
+    ],
+    "outfit": "capa branca de lã fina com capuz, até as canelas, empoeirada de pó de osso; túnica branca justa de linho dos Quincy por baixo; calça cinza-clara; luvas brancas de couro fino até o cotovelo; botas baixas de couro branco",
+    "apparent_age": 27
   },
   "stats": {
     "attributes": {
@@ -112,11 +119,19 @@
         "mechanics": {
           "adapts_to_sources": true,
           "copies_on_touch": true,
+          "revives_at_zero": true,
+          "clones_on_cut": true,
           "limits": [
             {
               "id": "corte_em_camadas",
               "condition": "contido",
               "means": "os nervos cortados em camadas cortam o controle (Mayuri)"
+            },
+            {
+              "id": "auswahlen",
+              "kills": true,
+              "only": "pc_dante",
+              "means": "o Auswählen do Rei"
             }
           ]
         }
@@ -150,27 +165,14 @@
         "qty": 1,
         "weight_kg": 0,
         "value_copper": 0
-      },
-      {
-        "id": "item_nucleo_golem_ferro",
-        "name": "Núcleo do golem de ferro antigo: brasa acesa, laranja e vermelha, na gaiola das próprias correntes de ferro escuro, do tamanho de uma cabeça",
-        "qty": 1,
-        "weight_kg": 8,
-        "value_copper": 0,
-        "tags": [
-          "material",
-          "monstro_S",
-          "a_avaliar"
-        ],
-        "source": "T000165: tirado intacto por Pernida do golem S do terceiro andar"
       }
     ],
     "equipped": {}
   },
   "money": {
-    "copper": 62392
+    "copper": 256333
   },
-  "location": "loc_sala_hilda",
+  "location": "loc_palacio_prata",
   "conditions": [],
   "injuries": [],
   "titles": [],

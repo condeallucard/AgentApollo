@@ -1,0 +1,27 @@
+{
+  "holder": "npc_bruno_camareiro",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Os Quincy entregaram no Palácio de Prata as cinco cabeças das wyverns do ninho do labirinto oeste, e o camareiro pagou o contrato do rei",
+      "about": [
+        "pc_dante",
+        "npc_bruno_camareiro",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000378",
+      "confidence": "high",
+      "id": "K1504",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000193"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "dom_vale_freixo",
+  "nome": "Vale do Freixo",
+  "escala": "baronia",
+  "populacao": 4500,
+  "capital": "loc_vila_freixo",
+  "prosperidade": "mediano",
+  "imposto": 0.15,
+  "tesouro_copper": 0,
+  "renda_estacao": 506250,
+  "despesa_estacao": 350000,
+  "fontes": [
+    {
+      "nome": "campos e produção rural",
+      "renda_estacao_copper": 405000
+    },
+    {
+      "nome": "passagem e circulação de cargas",
+      "renda_estacao_copper": 67500
+    },
+    {
+      "nome": "moinhos e oficinas",
+      "renda_estacao_copper": 33750
+    }
+  ],
+  "despesas": [
+    {
+      "nome": "guarda e abastecimento",
+      "copper": 200000
+    },
+    {
+      "nome": "estradas,ponte e manutenção",
+      "copper": 65000
+    },
+    {
+      "nome": "administração e justiça",
+      "copper": 40000
+    },
+    {
+      "nome": "celeiros e reserva",
+      "copper": 45000
+    }
+  ],
+  "militar": {
+    "guarda": 0,
+    "cavaleiros": 0,
+    "leva": 0,
+    "nota": "os 40 guardas no Vale são da Coroa e ficam no máximo uma estação pelo tratado (T000178)"
+  },
+  "faccoes_internas": [],
+  "vizinhos": {
+    "coroa_asura": "amigavel"
+  },
+  "problemas_abertos": [
+    "pôr guarda própria antes de saírem os 40 guardas da Coroa (no máximo uma estação)",
+    "ponte de Freixo à espera do conserto pela Coroa",
+    "o povo dos cinco povoados ainda não sabe que mudou de senhor",
+    "neutralidade na sucessão enquanto Konrad viver: sem armas, ouro nem voz no conselho por herdeiro"
+  ],
+  "projetos": [],
+  "ministros": [
+    {
+      "npc": "npc_pernida",
+      "pasta": "inteligencia",
+      "traco": "curioso",
+      "origem_da_confianca": "a mão esquerda do Rei das Almas, Quincy desde o reencontro; batedor do labirinto e autor do relatório das wyverns",
+      "verba_estacao_copper": 0,
+      "delegacao": "verba"
+    },
+    {
+      "npc": "npc_rolf",
+      "pasta": "defesa",
+      "traco": "prático",
+      "origem_da_confianca": "Rei do Norte vencido por Gerard e curado por Dante; anda com os Quincy até o fim da primavera; aceitou a pasta como trabalho temporário (T000180)",
+      "verba_estacao_copper": 0,
+      "delegacao": "verba"
+    }
+  ],
+  "divida": [],
+  "casa": "fac_casa_silbern",
+  "tratados": [
+    {
+      "com": "coroa_asura",
+      "dia": 162020,
+      "termos": "Cessão do Vale do Freixo à casa Silbern em soberania, como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; 40 guardas da Coroa no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo do golem fica com a Coroa; wyverns por contrato à parte; enquanto Konrad viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, sem obrigação de negar amizade; o senhor da casa Silbern tem porta aberta no Palácio de Prata"
+    }
+  ],
+  "sentimento": {
+    "loc_vila_freixo": {
+      "aprovacao": 50,
+      "devocao": 0
+    },
+    "loc_vila_salgueiro": {
+      "aprovacao": 50,
+      "devocao": 0
+    },
+    "loc_vila_ponte_alta": {
+      "aprovacao": 50,
+      "devocao": 0
+    },
+    "loc_aldeia_moinho": {
+      "aprovacao": 50,
+      "devocao": 0
+    },
+    "loc_aldeia_pedreira": {
+      "aprovacao": 50,
+      "devocao": 0
+    }
+  }
+}

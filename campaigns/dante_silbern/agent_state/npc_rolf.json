@@ -5,28 +5,33 @@
       "id": "G1",
       "text": "Repor provisões em Ars e seguir ao Porto Leste em busca de contratos de escolta",
       "priority": 4,
+      "status": "dropped"
+    },
+    {
+      "id": "G2",
+      "text": "Andar com os Quincy até o fim da primavera e então dar a resposta de lealdade",
+      "priority": 5,
       "status": "active"
     }
   ],
   "intentions": [
-    "Ver de perto o que é o rei dos Quincy, se o coração é assim",
-    "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade",
-    "Entender o que Frida virou"
+    "Saber o que é servir a isso"
   ],
-  "mood": "seco, medido por uma princesa",
+  "mood": "ferido, calado diante do que viu",
   "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante.",
   "next_initiative": {
     "day": 162021
   },
-  "wants_checked": 162019,
+  "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000174",
-    "decision": "Responde a Hilda sem enfeite: uma wyvern dessas, sozinho, talvez; cinco, não; e com eles, desce.",
+    "turn": "T000193",
+    "decision": "Diz que ainda não jurou; ouve Pernida, pega a parte e a prende no cinto",
     "uses_knowledge": [
-      "K1275"
+      "K1473",
+      "K1480"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 2,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -35,6 +40,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000175",
+  "last_appearance_turn": "T000193",
   "location_note": "na cidade, por conta própria"
 }

@@ -1,0 +1,111 @@
+{
+  "turn": "T000196",
+  "session": "S0004",
+  "base_revision": 192,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1261
+  },
+  "player_input": "OOC do jogador: recompensas aprovadas (Foro Silbern pelo rei; Guarda das Almas pelo Aden), entregas marcadas",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Recompensas escolhidas pelo jogador (pop-up, 2026-11-07) e marcadas: Foro Silbern (Konrad, pela cura, E000352) e Guarda das Almas (Aden, pelo gigante de ferro e pelas wyverns, E000338 e E000370)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0020",
+        "day": 162021,
+        "at": "madrugada",
+        "status": "pending",
+        "reward_of": [
+          "E000338",
+          "E000370"
+        ],
+        "description": "No sonho de Dante, na primeira noite depois do ninho, Aden aparece e concede por graça livre a bênção nova Guarda das Almas (bencao_nova, S): quem está no Elo do Sangue e morre não segue; Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação. Escolhida pelo jogador; entrega garantida, sem pedido nem gancho",
+        "event": {
+          "type": "social",
+          "location": "loc_casa_berta_ars",
+          "actors": [
+            "npc_aden",
+            "pc_dante"
+          ],
+          "importance": 9
+        }
+      },
+      "reason": "recompensa marcada (rules/rewards.json#defer), escolhida pelo jogador"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0021",
+        "day": 162021,
+        "at": "manhã",
+        "status": "pending",
+        "reward_of": "E000352",
+        "description": "Bruno, camareiro do rei, traz à casa da Berta a carta real selada por Konrad pela cura do coração: o Foro Silbern (poder_politico, A): todo Quincy jurado em Asura responde só à justiça da casa Silbern; a guarda e os tribunais de Asura o entregam a Dante. Escolhida pelo jogador; entrega garantida, sem pedido nem gancho",
+        "event": {
+          "type": "domain",
+          "location": "loc_casa_berta_ars",
+          "actors": [
+            "npc_bruno_camareiro",
+            "pc_dante"
+          ],
+          "importance": 8
+        }
+      },
+      "reason": "recompensa marcada (rules/rewards.json#defer), escolhida pelo jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 193,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1261,
+    "label": "K450 Primavera 21, 21:01"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T21:56:47+00:00",
+  "seal": "dd4b2bfe2a984988de9f0d2c84a3aba6e84460fde543c954f10c81f7e129138b"
+}

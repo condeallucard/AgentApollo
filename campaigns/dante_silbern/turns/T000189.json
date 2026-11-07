@@ -1,0 +1,739 @@
+{
+  "turn": "T000189",
+  "session": "S0004",
+  "base_revision": 185,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "PECADORES! Que eu mesmo de minha voz a minha Luz! (Daqui tem Badalada e coral) SANKT BOGEN - 10 Flechas 2 em cada em nível Imperial, mas pode ser Divino em outra ocasião.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante canta e solta o Sankt Bogen imperial: dez flechas, duas em cada wyvern"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+17",
+      "mode": "dis",
+      "dice": [
+        1,
+        10
+      ],
+      "kept": 1,
+      "modifier": 17,
+      "total": 18,
+      "source": "engine",
+      "purpose": "ataque em pc_dante",
+      "actor": "npc_wyvern_crista",
+      "log_id": "D000269",
+      "dc": 25,
+      "dc_basis": "CA de pc_dante (ficha)",
+      "margin": -7,
+      "degree": "critical_failure",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 25 de pc_dante (ficha) · escala: rei vs imperial → disadvantage",
+      "id": "r1"
+    },
+    {
+      "actor": "npc_wyvern_ferrao",
+      "purpose": "Fim da vez do ferrão lascado: força as asas contra os nervos (controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        11
+      ],
+      "kept": 11,
+      "modifier": 17,
+      "total": 28,
+      "margin": 0,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000270",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ferrao) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r2"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 1 na wyvern crista",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_crista (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_crista",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        17,
+        3
+      ],
+      "kept": 17,
+      "modifier": 20,
+      "total": 37,
+      "margin": 15,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000271",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_crista (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r3"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 2 na wyvern crista",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_crista (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_crista",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        10,
+        6
+      ],
+      "kept": 10,
+      "modifier": 20,
+      "total": 30,
+      "margin": 8,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000272",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_crista (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r4"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 1 na wyvern ferrao",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_ferrao (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_ferrao",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        5,
+        11
+      ],
+      "kept": 11,
+      "modifier": 20,
+      "total": 31,
+      "margin": 9,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000273",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_ferrao (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r5"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 2 na wyvern ferrao",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_ferrao (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_ferrao",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        1,
+        8
+      ],
+      "kept": 8,
+      "modifier": 20,
+      "total": 28,
+      "margin": 6,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000274",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_ferrao (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r6"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 1 na wyvern cinza",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_cinza (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_cinza",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        19,
+        10
+      ],
+      "kept": 19,
+      "modifier": 20,
+      "total": 39,
+      "margin": 17,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000275",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_cinza (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r7"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 2 na wyvern cinza",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_cinza (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_cinza",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        12,
+        15
+      ],
+      "kept": 15,
+      "modifier": 20,
+      "total": 35,
+      "margin": 13,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000276",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_cinza (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r8"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 1 na wyvern ardosia",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_ardosia (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_ardosia",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        6,
+        4
+      ],
+      "kept": 6,
+      "modifier": 20,
+      "total": 26,
+      "margin": 4,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000277",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_ardosia (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r9"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 2 na wyvern ardosia",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_ardosia (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_ardosia",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        16,
+        14
+      ],
+      "kept": 16,
+      "modifier": 20,
+      "total": 36,
+      "margin": 14,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000278",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_ardosia (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r10"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 1 na wyvern menor",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_menor (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_menor",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        11,
+        16
+      ],
+      "kept": 16,
+      "modifier": 20,
+      "total": 36,
+      "margin": 14,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000279",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_menor (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r11"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "Sankt Bogen (cast:c1), flecha 2 na wyvern menor",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_menor (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_menor",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        5,
+        6
+      ],
+      "kept": 6,
+      "modifier": 20,
+      "total": 26,
+      "margin": 4,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000280",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_menor (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r12"
+    }
+  ],
+  "oracle": [],
+  "resolution": "As dez flechas acertam (r3–r12); dano narrativo imperial: as cinco wyverns morrem, cabeças inteiras. Encontro fechado na rodada 4. Dez poços do céu até o ninho (fato). Dante 300/300, mana 3410/4000. Gerard 186/300, Rolf 217/300. Graça pequena do Aden: o entulho caiu longe dos companheiros. Rumor do arco sai de Ars (conta da casa Quincy).",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Olha os poços de luz no teto e as cinco mortas; pergunta ao rei de onde vieram as flechas.",
+      "uses_knowledge": [
+        "K1461"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "maravilhado, curioso com o arco",
+        "intentions": [
+          "Entender de onde veio o arco"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Baixa a espada devagar e fica olhando o céu pelo furo do teto; diz uma palavra só.",
+      "uses_knowledge": [
+        "K1462"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ferido, calado diante do que viu",
+        "intentions": [
+          "Saber o que é servir a isso"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Cai de joelhos no pé da escada, rindo e sangrando, e proclama o milagre do rei aos gritos.",
+      "uses_knowledge": [
+        "K1460"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "em êxtase",
+        "intentions": [
+          "Proclamar o rei"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -300,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_crista.json",
+      "path": "stats.hp.current",
+      "value": 0,
+      "reason": "dano narrativo imperial do Sankt Bogen c1, flechas r3 e r4 (rules/ranks.json#impact_scale: escala de região)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_crista.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morta pelo Sankt Bogen (c1, r3+r4)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "path": "stats.hp.current",
+      "value": 0,
+      "reason": "dano narrativo imperial do Sankt Bogen c1, flechas r5 e r6 (rules/ranks.json#impact_scale: escala de região)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morta pelo Sankt Bogen (c1, r5+r6)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_cinza.json",
+      "path": "stats.hp.current",
+      "value": 0,
+      "reason": "dano narrativo imperial do Sankt Bogen c1, flechas r7 e r8 (rules/ranks.json#impact_scale: escala de região)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_cinza.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morta pelo Sankt Bogen (c1, r7+r8)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_ardosia.json",
+      "path": "stats.hp.current",
+      "value": 0,
+      "reason": "dano narrativo imperial do Sankt Bogen c1, flechas r9 e r10 (rules/ranks.json#impact_scale: escala de região)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_ardosia.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morta pelo Sankt Bogen (c1, r9+r10)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_menor.json",
+      "path": "stats.hp.current",
+      "value": 0,
+      "reason": "dano narrativo imperial do Sankt Bogen c1, flechas r11 e r12 (rules/ranks.json#impact_scale: escala de região)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_wyvern_menor.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morta pelo Sankt Bogen (c1, r11+r12)"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "path": "conditions",
+      "match": {
+        "id": "controlado"
+      },
+      "reason": "controlado: r2 passou no fim da vez (combat.json#conditions.controlado)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 4,
+      "reason": "rodada 4"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 4,
+        "summary": "a crista morde Dante e erra feio (r1); o ferrão se solta no fim da vez (r2); a cinza desce do teto até perto; Dante canta e solta o Sankt Bogen imperial: dez flechas, duas em cada, todas acertam (r3–r12); as cinco morrem; fim do encontro",
+        "rolls": [
+          "T000189:r1",
+          "T000189:r3",
+          "T000189:r12"
+        ]
+      },
+      "reason": "rodada 4"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "result",
+      "value": {
+        "winner": "pc_dante",
+        "loser": "ninho",
+        "reason": "morte das cinco",
+        "round": 4,
+        "nonlethal": false
+      },
+      "reason": "fim do encontro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "active",
+      "value": false,
+      "reason": "as cinco wyverns mortas pelo Sankt Bogen"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "path": "objectives[id=o1].done",
+      "value": true,
+      "reason": "as cinco mortas no T000189"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Dez poços estreitos e lisos, como furos de agulha, descem do alto da colina sobre o labirinto oeste até o ninho do quarto andar, abertos pelo Sankt Bogen de Dante; o céu aparece pelo teto do ninho.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "terreno",
+        "sankt_bogen"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na tarde do dia 21, um arco de luz do tamanho de uma cidade apareceu acima das nuvens, a oeste de Ars, sobre o labirinto, e disparou flechas para dentro da terra, com um estrondo e um som de sino; dizem que foram os Quincy, que desceram atrás das wyverns da Coroa.",
+      "origin": "loc_ars",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0",
+      "as": "Quincy"
+    }
+  ],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "No ninho do quarto andar do labirinto oeste, Dante canta («Pecadores! Que eu mesmo dê, de minha voz, a minha Luz!») e solta o Sankt Bogen no rank imperial: um arco de luz do tamanho de uma cidade aparece acima das nuvens sobre o labirinto e dispara dez flechas de cristal que atravessam a colina e a rocha até o ninho, duas em cada wyvern. As cinco wyverns de caverna, rank S, morrem; as cabeças ficam inteiras. Dez poços abertos do céu até o ninho.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "public_summary": "Um arco de luz do tamanho de uma cidade apareceu acima das nuvens sobre o labirinto oeste e disparou flechas para dentro da terra, com estrondo e som de sino.",
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "S"
+    },
+    {
+      "type": "social",
+      "summary": "Graça pequena do Aden, sem pedido, no meio do Sankt Bogen: o entulho que os poços arrancam do teto cai longe de Pernida, Gerard e Rolf, e Dante percebe que não foi sorte.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "sorte muda: o entulho dos dez poços cai longe dos companheiros de Dante"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "summary": "Ninho do quarto andar, fim da luta: as cinco wyverns mortas no monte de ossos, cada uma varada por duas flechas de cristal que se desfazem, cabeças inteiras. Dez poços de luz do dia descem do teto. Gerard de joelhos no pé da escada, rindo e sangrando (186/300); Rolf com o ombro aberto (217/300); Pernida olhando o céu. Aden sentado na escada. Contrato: as cabeças vão ao camareiro."
+  },
+  "menu": {
+    "options": [
+      "Cortar as cinco cabeças para o camareiro e guardar as carcaças no Bolso do Viajante.",
+      "Fechar o ombro de Rolf e a gola de Gerard com a cura.",
+      "Solidificação: uma escada de luz por um dos poços, até o céu, com os três.",
+      "Perguntar a Aden, em pensamento, sobre o entulho que caiu longe dos seus."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto oeste, quarto andar, o ninho · 🕰️ Dia 21 da primavera de K450, tarde\n\nA da crista cortada se joga outra vez, com o resto do corpo que ainda tem. A cabeça vem torta, um olho fechado de sangue, e a boca morde o ar meio palmo ao lado do ombro de Dante. O pescoço não aguenta o próprio peso; ela tropeça nos ossos e quase cai de cara no monte.\n\n🎲 Crista cortada → Dante: 1d20+17 (desvantagem) = **18** vs CA 25 → erra feio\n\nAtrás dela, o ferrão lascado dá um tranco com as costas, e os últimos nervos que o prendiam se rasgam, raspando.\n\n🎲 ferrão lascado · VIT 1d20+17 = **28** vs CD 28 → **solta**\n\nNo teto, a cinza solta a pedra. Cai de asas fechadas e se abre a meio caminho, numa espiral que levanta a poeira do ninho inteiro, e fica pairando baixo, acima do monte, as garras penduradas, procurando onde descer.\n\nAs cinco estão de pé, soltas, sangrando, em volta dele.\n\nDante ergue a mão direita, o indicador para o teto.\n\n— Pecadores! Que eu mesmo dê, de minha voz, a minha Luz!\n\nA voz não sobe. Desce. Entra na pedra do ninho, nos ossos, na rocha dos quatro andares de cima, e chega lá fora como se a colina inteira tivesse falado.\n\nE Dante ouve o sino.\n\nUma badalada só, grave, enorme, vinda de cima de tudo, de onde não há torre nenhuma. Depois outra. E por baixo das badaladas, devagar, um coro de muitas vozes, sem palavras que se entendam, subindo como maré numa catedral que não existe. Ninguém mais no ninho escuta. Gerard continua rindo, Pernida continua com as mãos na pedra. O coro é só dele.\n\n💧 Sankt Bogen (Herança, rank imperial; canto curto): 300 de mana · 3710 → 3410\n\nLá fora, acima do labirinto oeste, a duas horas de Ars, as nuvens da tarde se abrem num círculo.\n\nNo meio delas nasce o arco.\n\nÉ azul-ciano e branco, de luz sólida, e é do tamanho de uma cidade. Uma ponta toca as nuvens do norte, a outra as do sul, e a corda passa por cima da colina inteira, esticada, zumbindo num tom tão agudo que os pássaros da estrada de Ars levantam todos de uma vez. Quem está na estrada para a carroça. Quem está nos muros de Ars se vira para o oeste. Ninguém ali sabe o que está vendo.\n\nA corda solta.\n\n🎲 crista cortada · flecha 1 · CON 1d20+20 (vantagem) = **37** vs CA 22 → acerta, com sobra\n🎲 crista cortada · flecha 2 · CON 1d20+20 (vantagem) = **30** vs CA 22 → acerta\n🎲 ferrão lascado · flecha 1 · CON 1d20+20 (vantagem) = **31** vs CA 22 → acerta\n🎲 ferrão lascado · flecha 2 · CON 1d20+20 (vantagem) = **28** vs CA 22 → acerta\n🎲 cinza · flecha 1 · CON 1d20+20 (vantagem) = **39** vs CA 22 → acerta, com sobra\n🎲 cinza · flecha 2 · CON 1d20+20 (vantagem) = **35** vs CA 22 → acerta, com sobra\n🎲 escamas escuras · flecha 1 · CON 1d20+20 (vantagem) = **26** vs CA 22 → acerta\n🎲 escamas escuras · flecha 2 · CON 1d20+20 (vantagem) = **36** vs CA 22 → acerta, com sobra\n🎲 a menor · flecha 1 · CON 1d20+20 (vantagem) = **36** vs CA 22 → acerta, com sobra\n🎲 a menor · flecha 2 · CON 1d20+20 (vantagem) = **26** vs CA 22 → acerta\n⚙️ Rank imperial: o dano é narrativo, na escala da ficha (escala de região; rules/ranks.json#impact_scale). Dez acertos: as cinco morrem.\n\nO estrondo vem antes da luz, e não vem do céu: vem da terra. Um rugido de queda, de montanha caindo, que atravessa os quatro andares de rocha em cima do ninho.\n\nDez flechas de cristal serrilhado descem pela colina como agulha por pano. Não quebram a rocha: atravessam. Cada uma abre na pedra um furo limpo, liso, do tamanho de um poço, do alto da colina até o teto do ninho, e por cada furo entra, de repente, a luz branca da tarde lá de fora.\n\nDepois o corte. Mudo.\n\nDuas flechas na da crista cortada, uma no meio das costas e outra na base do pescoço, cravando-a no monte de ossos. Duas no ferrão lascado, uma de cada lado do peito. Duas na cinza, ainda no ar, que é pregada no chão de uma vez, as asas abertas como lona estendida. Duas na de escamas escuras, ao lado de Dante, tão perto que o vento das flechas mexe o cabelo dele. Duas na menor, nos degraus, entre Pernida e Gerard, sem tocar em nenhum dos dois.\n\nNenhuma delas grita. Não há tempo.\n\nE com o corte vem o sino de verdade, o que todo mundo ouve: uma nota só, limpa, de cristal, que enche o ninho e sobe pelos dez poços até o céu.\n\nO entulho dos furos desaba atrás das flechas, pedra solta e terra arrancada do teto, e começa a cair. Um bloco do tamanho de um homem desce direto sobre a cabeça de Pernida, outro sobre o ombro aberto de Rolf.\n\nOs dois desviam no ar. Não muito: um palmo, dois. Batem nos ossos ao lado deles e rolam para longe. Nenhuma pedra, nenhuma, cai sobre os três. Dante vê cada uma desviar, e sabe que não foi o Vislumbre e não foi sorte.\n\nNa escada, Aden não se mexeu. A mão direita dele continua apoiada na pedra ao lado do corpo. Só os dedos estão abertos, um pouco, como quem afasta poeira de uma mesa.\n\nO coro termina. A última badalada demora a sumir.\n\nLá no alto, o arco se desfaz nas nuvens como gelo ao sol, e as nuvens se fecham de novo.\n\nNo ninho, as flechas de cristal começam a se desfazer também, devagar, em pó de luz azul, deixando nos corpos os furos limpos por onde passaram. As cinco ficam onde caíram, no monte de ossos e nos degraus, as cabeças inteiras, os olhos amarelos abertos e parados.\n\nO silêncio é tão grande que se ouve o vento lá fora, descendo pelos poços.\n\nRolf é o primeiro a se mexer. Baixa a espada, devagar, e olha para cima, pelo furo mais perto, para o pedaço de céu branco lá no alto.\n\n— Deuses — diz, rouco. Só isso.\n\nPernida tira as mãos da pedra. Os nervos voltam para dentro dos dedos dele como linha num carretel.\n\n— De onde vieram? — pergunta, olhando para os furos, depois para Dante. — As flechas. Não estavam aqui. Vieram de cima da montanha?\n\nGerard cai de joelhos no pé da escada. Não de ferido: de vontade. O sangue ainda escorre da gola amassada, e ele está rindo e chorando ao mesmo tempo, com Hoffnung atravessada nas coxas.\n\n— Milagre! — A voz dele sobe pelos poços até lá fora. — Vocês viram? O céu! O meu rei abriu a montanha com a voz! Milagre!\n\n⚙️ Fim da luta (rodada 4): as cinco wyverns de caverna, rank S, mortas, cabeças inteiras, carcaças furadas mas sem desmanchar. Dez poços de luz do teto do ninho até o alto da colina. Dante 300/300, mana 3410/4000; Gerard 186/300; Rolf 217/300, ombro esquerdo aberto. O arco foi visto da estrada e dos muros de Ars. Objetivo do contrato: matar as cinco, feito; falta entregar a prova ao camareiro.\n\n1. Cortar as cinco cabeças para o camareiro e guardar as carcaças no Bolso do Viajante.\n2. Fechar o ombro de Rolf e a gola de Gerard com a cura.\n3. Solidificação: uma escada de luz por um dos poços, até o céu, com os três.\n4. Perguntar a Aden, em pensamento, sobre o entulho que caiu longe dos seus.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "imperial",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "curto",
+      "silent": false,
+      "amplifies": true,
+      "cost": 300,
+      "mana_before": 3710,
+      "mana_after": 3410,
+      "effective_rank": "imperial",
+      "potency_multiplier": 1.5,
+      "damage": "narrative",
+      "narrative_event": false,
+      "mode": "canto de amplificação (curto)",
+      "forma": "um arco de luz do tamanho de uma cidade acima das nuvens, sobre o labirinto oeste; dez flechas de cristal serrilhado descem pela terra, duas em cada wyvern",
+      "velocidade": "o arco nasce e dispara no mesmo fôlego; as flechas atravessam a rocha até o quarto andar num instante",
+      "verso": "Pecadores! Que eu mesmo dê, de minha voz, a minha Luz!",
+      "id": "c1"
+    }
+  ],
+  "round": {
+    "n": 4,
+    "turns": [
+      {
+        "actor": "npc_wyvern_crista",
+        "did": "morde Dante e erra feio (r1)"
+      },
+      {
+        "actor": "npc_wyvern_ferrao",
+        "did": "presa: arrebenta os nervos no fim da vez, raspando (r2)"
+      },
+      {
+        "actor": "npc_wyvern_cinza",
+        "did": "solta a pedra do teto e desce em espiral até perto de Dante (movimento, sem alcance de mordida)"
+      },
+      {
+        "actor": "pc_dante",
+        "did": "canta e solta o Sankt Bogen imperial: dez flechas, duas em cada, todas acertam (r3–r12); as cinco morrem"
+      },
+      {
+        "actor": "npc_pernida",
+        "did": "a luta acaba antes da vez dele: olha os poços de luz e pergunta"
+      },
+      {
+        "actor": "npc_wyvern_ardosia",
+        "did": "morta antes da vez"
+      },
+      {
+        "actor": "npc_rolf",
+        "did": "a luta acaba antes da vez dele: baixa a espada"
+      },
+      {
+        "actor": "npc_gerard",
+        "did": "a luta acaba antes da vez dele: proclama o milagre"
+      },
+      {
+        "actor": "npc_wyvern_menor",
+        "did": "morta antes da vez"
+      }
+    ]
+  },
+  "revision_after": 186,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [
+      "E000370",
+      "E000371"
+    ],
+    "knowledge": [
+      "K1464",
+      "K1465",
+      "K1466",
+      "K1467",
+      "K1468",
+      "K1469",
+      "K1470"
+    ],
+    "facts": [
+      "F0087"
+    ],
+    "rumors": [
+      "R0009"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T16:24:29+00:00",
+  "seal": "91340ce43845f419cad3da34ff1711475b8b94cc3f6acc41f2d8c52c64cbb9b2"
+}

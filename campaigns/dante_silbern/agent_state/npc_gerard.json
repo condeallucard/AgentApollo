@@ -32,19 +32,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Ir à audiência de armadura ao lado do rei",
-    "Caçar as cinco wyverns, se o rei der a palavra",
-    "Ouvir o relato das compras de Frida"
+    "Proclamar o rei"
   ],
-  "mood": "glorioso e impaciente",
+  "mood": "em êxtase",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000174",
-    "decision": "Confirma em voz de praça que as cinco são dos Quincy se o rei quiser, e se cala quando Hilda olha para ele.",
+    "turn": "T000193",
+    "decision": "Recebe o saco como relíquia: proclama que o coração não aceita ouro de homem nenhum, só do rei, e guarda",
     "uses_knowledge": [
-      "K1314"
+      "K1471",
+      "K1478"
     ]
   },
   "reflections": [
@@ -64,7 +63,7 @@
     }
   ],
   "trajectory": "O rei confiou ao coração a casa dos Quincy.",
-  "wants_checked": 162019,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000175"
+  "wants_checked": 162020,
+  "static_decisions": 2,
+  "last_appearance_turn": "T000193"
 }

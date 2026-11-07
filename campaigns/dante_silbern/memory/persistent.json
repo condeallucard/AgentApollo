@@ -164,6 +164,35 @@
       ],
       "created_turn": "T000170",
       "resolved_turn": null
+    },
+    {
+      "id": "M0009",
+      "kind": "consequence",
+      "text": "Tratado de 21 da primavera de K450: o Vale do Freixo é território soberano da casa Silbern (dom_vale_freixo); neutralidade na sucessão enquanto Konrad viver (sem armas, ouro nem voz no conselho por herdeiro, amizade livre); porta aberta no Palácio de Prata; a Coroa conserta a ponte e perdoou os atrasados; 40 guardas da Coroa no máximo uma estação.",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000356",
+        "E000357"
+      ],
+      "created_turn": "T000178",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0010",
+      "kind": "promise",
+      "text": "Na escada de luz do ninho (dia 21 da primavera de K450), Aden ofereceu a Dante ampliar a Blut Vene: cúpula de veias azuis sobre quem ele escolher, mesma força imperial, sem mana. Dante ainda não respondeu; a entrega paga os feitos E000297 e E000357 (reward_deferred).",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000372",
+        "E000373",
+        "E000374"
+      ],
+      "created_turn": "T000191",
+      "resolved_turn": null
     }
   ]
 }

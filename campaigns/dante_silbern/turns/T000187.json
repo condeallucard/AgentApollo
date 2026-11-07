@@ -1,0 +1,152 @@
+{
+  "turn": "T000187",
+  "session": "S0004",
+  "base_revision": 183,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "OOC: leva 100 (recado nº 32)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=grimorio_da_alma].effect",
+      "value": "memoriza todo feitiço e técnica que vê; aprender ainda exige treino, mas nunca falta o manual. Com o Vislumbre, memoriza também o que é rápido, escondido ou ia sair; controle que ele já entendeu não o afeta mais"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=grimorio_da_alma].mechanics",
+      "value": {
+        "memorize_on_sight": true,
+        "memorize_unseen": true,
+        "understood_control_immune": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=grimorio_da_alma].narrative_only"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.grimoire",
+      "value": []
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Altar].effect",
+      "value": "cinco orbes em pentagrama sobre o alvo (no cânone, o Altar da Usurpação): toma o poder do alvo de rank igual ou menor que o dele e o faz seu, e o alvo fica sem ele (o Ichibei perde o Preto e fica de cabelo branco); o feitiço ou a técnica no ar morre, e a mana vai para ele"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Altar].mechanics",
+      "value": {
+        "steals_power": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "abilities.traits[id=o_progresso].mechanics",
+      "value": {
+        "adapts_to_sources": true,
+        "copies_on_touch": true,
+        "revives_at_zero": true,
+        "clones_on_cut": true,
+        "limits": [
+          {
+            "id": "corte_em_camadas",
+            "condition": "contido",
+            "means": "os nervos cortados em camadas cortam o controle (Mayuri)"
+          },
+          {
+            "id": "auswahlen",
+            "kills": true,
+            "only": "pc_dante",
+            "means": "o Auswählen do Rei"
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "abilities.techniques",
+      "value": [
+        {
+          "name": "Roubo de Ritmo",
+          "source": "marco:formação de Rei do Deus do Norte, antes da campanha"
+        },
+        {
+          "name": "Arsenal do Mundo",
+          "source": "marco:formação de Rei do Deus do Norte, antes da campanha"
+        },
+        {
+          "name": "Xeque Sujo",
+          "source": "marco:formação de Rei do Deus do Norte, antes da campanha"
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 184,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T15:45:37+00:00",
+  "seal": "e19670b29890e7f7296529ad85494a1d067c73285c497f476db95e3aeeccf9e8"
+}

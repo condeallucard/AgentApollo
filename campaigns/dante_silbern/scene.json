@@ -1,34 +1,35 @@
 {
-  "location": "loc_sala_hilda",
-  "time_label": "manhã,dia20",
+  "location": "loc_palacio_prata",
+  "time_label": "noite do dia 21",
   "present": [
     "pc_dante",
-    "npc_aden",
     "npc_gerard",
     "npc_pernida",
     "npc_rolf",
-    "npc_hilda"
+    "npc_aden",
+    "npc_frida",
+    "npc_hilda",
+    "npc_bruno_camareiro"
   ],
-  "situation": "Sala de Hilda no Palácio de Prata, fim da manhã do dia 20: Dante segura o núcleo até a audiência e aceita trocá-lo com a Coroa pelo Vale ou pelo apoio contra as wyverns; contou a Hilda a oferta da guilda (504 ouros pelo núcleo, 193941 cobres por wyvern). Hilda não tem caixa para comprar; abre a audiência amanhã com a proposta do Vale e quer que Dante ponha ele mesmo o núcleo e as wyverns na mesa depois. Ela ainda espera resposta sobre copiar o relatório.",
+  "situation": "Ninho do quarto andar do labirinto oeste, rodada 1 feita: Dante no meio do monte de ossos com a de escamas escuras em cima dele (mordida aparada); crista cortada, ferrão lascado e cinza presas pelas asas aos nervos de Pernida, e um fio da crista estalando; a menor na boca da escada contra Gerard e Rolf (Rolf 217/300, ombro esquerdo aberto). A reação de Dante desta rodada já foi gasta. Próximo: rodada 2, escolha de Dante.",
   "recent": [
-    "Dia 19, fim da tarde: Dante manda Pernida guardar o caminho até o ninho e escrever um relatório para a Coroa, pensando em oferecer o assunto das wyverns pelo território; o grupo volta à casa da Berta com o elmo e o núcleo, para o jantar e o ritual.",
-    "Dia 19, noite: Dante cura Gerard; no jantar, Rolf diz quanto paga um cartão S e que a Coroa paga silêncio com terra ou título; Dante lê o núcleo: mana em pedra que se enche sozinha, as correntes são freio. Rolf recusa a taça; Frida jura e bebe a gota: é a primeira portadora do sangue de Dante.",
-    "Dia 20, manhã: na guilda, Albrecht reclassifica o cartão do terceiro andar para S (231570, cinco partes de 46314), avalia o núcleo em 504 ouros com oferta à vista, oferece 10 pelo elmo e aconselha levar a terra a Hilda; segura o ninho de wyverns três dias para os Quincy.",
-    "Dia 20, manhã: Dante vende o elmo a Albrecht (10 ouros, cinco partes) e fica com o núcleo; Frida compra roupa branca Quincy, botas, lanterna e cosméticos (1085). No Palácio de Prata, Hilda dá a resposta da Coroa: audiência com o rei Konrad amanhã de manhã.",
-    "Dia 20, fim da manhã: Dante diz a Hilda que segura o núcleo e o troca com a Coroa pelo Vale ou pelo apoio contra as wyverns, e conta a oferta da guilda; Hilda não pode comprar, abre a audiência com o Vale e deixa o núcleo e as wyverns para Dante pôr na mesa."
+    "Dante solta o Qual Kreis nas cinco wyverns (rodada 2)",
+    "Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (rodada 3)",
+    "Dante canta e solta o Sankt Bogen imperial: dez flechas, duas em cada wyvern",
+    "Dante corta as cinco cabeças das wyverns para o camareiro, guarda tudo no Bolso, cura Rolf e Gerard, ergue uma escada de luz pelo poço, vai a pé com os três até a guilda de Ars e vende as carcaças sem cabeça a Albrecht, antes de ir ao Palácio de Prata",
+    "Dante aceita em pensamento a cúpula da Blut Vene que Aden ofereceu; reparte a venda das carcaças em quatro com Gerard, Pernida e Rolf; chama Frida pelo Elo e vai com os quatro ao Palácio de Prata entregar as cinco cabeças ao camareiro"
   ],
-  "last_image": "Ao lado da janela alta, Aden continua de olhos fechados, encostado na parede, com a manga esquerda vazia caída ao lado do corpo.",
+  "last_image": "Bruno fecha o livro de contas e espera, com as mãos juntas sobre a barriga, que alguém pegue o ouro.",
   "pending_menu": {
     "options": [
-      "Deixar o camareiro copiar o relatório e voltar para casa até a audiência.",
-      "Ensaiar com Hilda agora a ordem da audiência: ela abre com o Vale, Dante põe o núcleo e as wyverns na mesa.",
-      "[Antecedente: governo e corte] Fixar com Hilda o mínimo: o Vale cedido em soberania pelo núcleo; as wyverns, só por contrato à parte.",
-      "Ir ao ninho esta tarde com Gerard e Pernida e levar ao rei amanhã a cabeça de uma wyvern.",
-      "Pedir a Hilda que Frida também entre amanhã, vestida de branco."
+      "Pegar o ouro, agradecer a Hilda e voltar com os quatro para a casa da Berta.",
+      "Repartir o pagamento da Coroa em partes, com os quatro.",
+      "Mostrar aos quatro, ali no salão, a cúpula nova da Blut Vene.",
+      "[Antecedente: governo e corte] Perguntar a Hilda o que a corte está dizendo do arco e do Vale."
     ],
-    "free": "6. Outra ação (descreva)",
-    "served_turn": "T000175"
+    "free": "5. Outra ação (descreva)",
+    "served_turn": "T000193"
   },
   "pending_question": null,
-  "updated_turn": "T000175"
+  "updated_turn": "T000196"
 }

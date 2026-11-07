@@ -46,6 +46,20 @@
         "gm/research/kirchenlied_healing.md"
       ],
       "note": "ExtraHealing:Cura comum;trilha de coro e trêsbadaladas sóDante;tilintar vítreo e zumbido contínuo no toque paraRolf eDante.Correção aprovada doDesigner,sem links."
+    },
+    {
+      "when": "Sankt Bogen, Sankt Altar, Auswählen, Blut Vene, Kirchenlied, Sankt Zwinger, Heilig Pfeil, Qual Kreis, poder Quincy, gesto, som do poder",
+      "see": [
+        "gm/quincy_assinaturas.json"
+      ],
+      "note": "clipes vistos pelo Mestre da Silverhawk: antecipação, impacto, resíduo, som, cor e gesto; o que a campanha mudou vale sobre o clipe"
+    },
+    {
+      "when": "uniforme, branco dos Quincy, manto, quepe, roupa Quincy, vestir de branco, recruta",
+      "see": [
+        "world/facts.json#F0088"
+      ],
+      "note": "pelo cânone; sem broche nem estrela no peito"
     }
   ]
 }

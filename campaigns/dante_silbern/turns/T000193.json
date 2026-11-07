@@ -1,0 +1,619 @@
+{
+  "turn": "T000193",
+  "session": "S0004",
+  "base_revision": 189,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1166
+  },
+  "player_input": "Responder a Aden, em pensamento: aceitar a cúpula da Blut Vene: Anhaben. Repartir a venda das carcaças com Gerard, Pernida e Rolf. Chamar Frida e ir pro Palácio com os Três para entregar as cinco cabeças.",
+  "intent": {
+    "type": "quest.deliver",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aceita em pensamento a cúpula da Blut Vene que Aden ofereceu; reparte a venda das carcaças em quatro com Gerard, Pernida e Rolf; chama Frida pelo Elo e vai com os quatro ao Palácio de Prata entregar as cinco cabeças ao camareiro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Recebe o saco como relíquia: proclama que o coração não aceita ouro de homem nenhum, só do rei, e guarda",
+      "uses_knowledge": [
+        "K1471",
+        "K1478"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Faz a conta das quatro partes de cabeça, nota que cada uma é o preço de uma wyvern inteira e pergunta se foi de propósito; no palácio, segura Gerard pelo braço para ele não falar por cima da princesa",
+      "uses_knowledge": [
+        "K1472",
+        "K1479"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Diz que ainda não jurou; ouve Pernida, pega a parte e a prende no cinto",
+      "uses_knowledge": [
+        "K1473",
+        "K1480"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Atende o chamado do Elo na hora, pergunta onde o rei está e o que deve dizer aos outros, chega correndo e vai meio passo atrás dele até o palácio sem perguntar mais",
+      "uses_knowledge": [
+        "K1281",
+        "K1320"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Desce do andar de cima para ver as cabeças sem esperar que a chamem, como tinha dito que viria ver a primeira cabeça; olha de perto a crista e conta a Dante que subiu ao telhado para ver o arco",
+      "uses_knowledge": [
+        "K1334",
+        "K0858"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_bruno_camareiro",
+      "decision": "Pede a prova, conta as cinco cabeças duas vezes, registra no livro e paga pelo contrato do rei, seiscentos ouros contados duas vezes",
+      "uses_knowledge": [],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Ouve o filho aceitar, para o dedo no veio da tábua e entrega a cúpula: diz que é pelos que ele escolher, e some da carroça",
+      "uses_knowledge": [
+        "K1477"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "satisfeito, em paz com o que deu",
+        "intentions": [
+          "Ver o filho usar a cúpula pelos que ele escolher"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_bruno_camareiro.json",
+      "value": {
+        "id": "npc_bruno_camareiro",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bruno",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 397,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem de cinquenta e três anos, baixo e largo, careca no alto da cabeça com uma coroa de cabelo grisalho cortado rente; rosto redondo e corado, bochechas caídas, olhos castanhos pequenos e muito atentos atrás de óculos de aro de latão; mãos gordas e limpas, de unhas aparadas",
+          "personality": "Exato, cerimonioso, conta duas vezes",
+          "voice": "Baixa e medida, com números ditos por inteiro",
+          "background": "Camareiro do Palácio de Prata; guarda as chaves do tesouro pequeno e paga o que a Coroa contrata",
+          "wants": "Que a conta da Coroa feche sem um cobre de erro",
+          "wound": "",
+          "build": "1,62 m, corpo baixo e pesado, barriga redonda e ombros caídos de quem passa o dia sentado; pernas curtas e firmes",
+          "outfit": "gibão de veludo azul-escuro abotoado até o pescoço com botões de prata; corrente de prata no peito com o molho de chaves do tesouro; calça de lã escura; sapatos de couro macio de solado baixo; livro de contas encadernado em couro debaixo do braço",
+          "marks": [
+            "os óculos de aro de latão, um pouco tortos para a esquerda",
+            "uma verruga escura no lóbulo da orelha direita",
+            "o dedo médio da mão direita com o calo roxo da pena"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 11,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [
+          "camareiro do Palácio de Prata"
+        ],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "o camareiro que paga o contrato das wyverns na entrega (quest_ninho_wyverns_coroa) decide e paga: ganha ficha"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "profile.marks",
+      "value": [
+        "sardas miúdas no nariz e nas maçãs do rosto",
+        "uma cicatriz pequena e branca no queixo, de uma queda de criança",
+        "um anel de latão no polegar esquerdo, que ela gira quando conta"
+      ],
+      "reason": "duas marcas do T000191 repetiam por engano as da Hilda; ficam as sardas, já narradas"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.marks",
+      "value": [
+        "falta a ponta da orelha esquerda, um corte antigo e rosado no meio da pelagem",
+        "sardas escuras espalhadas nos ombros e no alto do peito",
+        "calos grossos na base dos dedos, de quem aperta cabo de faca"
+      ],
+      "reason": "retrato na aparição (PORTRAIT_MARKS; cursor da mesa)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios extremamente grandes, pesados e altos, que a fazem andar com os ombros um pouco para trás",
+      "reason": "silhueta em forma (cursor da mesa; idade 26 pelo birth)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.outfit",
+      "value": "vestido de lã fina azul-escuro de gola quadrada e mangas ajustadas até o pulso, corpete justo e saia até o chão; fita azul na ponta da trança; sapatos baixos de couro azul; anel de sinete na mão direita",
+      "reason": "retrato na aparição (OUTFIT_MISSING; a roupa sai do appearance e do build)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.marks",
+      "value": [
+        "sardas miúdas no dorso do nariz",
+        "a pinta pequena junto do canto esquerdo da boca",
+        "a cicatriz fina e branca atravessando os nós de dois dedos da mão esquerda",
+        "a mancha de tinta seca no dedo médio direito"
+      ],
+      "reason": "retrato na aparição (PORTRAIT_MARKS: as marcas que o appearance já tinha)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta de 29 anos, pele clara de quem vive dentro de salas; rosto oval, sobrancelhas escuras e retas, olhos cinzentos com um anel mais escuro na borda da íris (os do pai); boca larga de lábios finos, que fica reta quando pensa; cabelo castanho-escuro, quase preto na sombra, numa trança grossa até o meio das costas, fios curtos soltos na têmpora direita.",
+      "reason": "a roupa e as marcas saem do appearance para profile.outfit e profile.marks"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.build",
+      "value": "Mulher humana adulta de 1,72 m, ombros retos e postura firme, cintura marcada, seios grandes e altos, quadris largos na proporção do resto",
+      "reason": "a roupa sai do build"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_palacio_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_palacio_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_palacio_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_palacio_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_palacio_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_guilda_ars.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_palacio_prata",
+          "days": 0.0209
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=blut_vene].stage",
+      "value": 2,
+      "reason": "recompensa E000297 e E000357 (bencao_melhoria A): Aden amplia a Blut Vene por graça livre"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=blut_vene].mechanics",
+      "value": {
+        "anhaben_over_others": {
+          "what": "a barreira se abre numa cúpula de veias azuis (Blut Vene Anhaben) sobre quem Dante escolher",
+          "range": "dentro da vista",
+          "rank": "o da Barreira (imperial)",
+          "mana_cost": 0,
+          "chant": "nenhum",
+          "trigger": "quando o golpe ou o feitiço vem contra o escolhido; o Vislumbre o vê antes",
+          "devours_spells": true
+        }
+      },
+      "reason": "recompensa E000297 e E000357: estágio 2 da Blut Vene"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=blut_vene].effect",
+      "value": "barreira sempre ligada na pele: para golpe até o rank de Barreira sem custo; acima, paga a mana do rank do golpe. Estágio 2 (graça do Aden, dia 21 da primavera de K450): a barreira se abre numa cúpula de veias azuis, a Anhaben, sobre quem Dante escolher dentro da vista, com a mesma força imperial, sem mana e sem canto, e a cúpula devora o feitiço que a toca",
+      "reason": "recompensa E000297 e E000357: estágio 2 da Blut Vene"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[8].effect",
+      "value": "a casca devora o feitiço que a toca e devolve a mana do rank dele; desde o estágio 2 da Blut Vene, cai também sobre quem Dante escolher dentro da vista, sem mana nem canto",
+      "reason": "recompensa E000297 e E000357: estágio 2 da Blut Vene"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -581823,
+      "reason": "partilha da venda das carcaças (T000191) em quatro partes iguais, pedida por Dante: 193941 para Gerard, Pernida e Rolf; Dante fica com 193942"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 193941,
+      "reason": "parte da venda das carcaças das wyverns dada por Dante"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 193941,
+      "reason": "parte da venda das carcaças das wyverns dada por Dante"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "money.copper",
+      "value": 193941,
+      "reason": "parte da venda das carcaças das wyverns dada por Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "cabeças entregues ao camareiro Bruno no Palácio de Prata"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "path": "reward.paid",
+      "value": true,
+      "reason": "Bruno paga 1200000 cobres na entrega"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "as cinco mortas e a prova entregue"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 1200000,
+      "reason": "quest_ninho_wyverns_coroa: pagamento do camareiro na entrega das cabeças"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "cabecas_wyverns_ninho"
+      },
+      "reason": "cabeças entregues ao camareiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "path": "resolved_by",
+      "value": "dado:T000189",
+      "reason": "o ninho caiu na luta em rodadas do T000189 (ataques e flechas rolados)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No pátio da guilda de Ars, Aden, sentado na beira de uma carroça vazia, visível só a Dante, ouve o filho aceitar em pensamento e amplia por graça livre a Blut Vene ao estágio 2: a barreira de Dante se abre numa cúpula de veias azuis (Anhaben) sobre quem ele escolher dentro da vista, com a mesma força imperial, sem mana e sem canto. Diz que é pelos que ele escolher",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 8,
+      "reward_of": [
+        "E000297",
+        "E000357"
+      ],
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "blut_vene",
+        "uso_hoje": "abrir a cúpula sobre Gerard, Pernida, Rolf ou Frida quando um golpe vier contra eles, sem mana"
+      }
+    },
+    {
+      "type": "trade",
+      "summary": "No pátio da guilda de Ars, Dante reparte em quatro partes iguais os 775765 cobres da venda das carcaças: 193941 para Gerard, para Pernida e para Rolf, 193942 para ele; Pernida faz a conta e nota que cada parte é o preço de uma wyvern inteira; Gerard aceita do rei; Rolf diz que ainda não jurou e aceita",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo, Dante chama Frida à guilda para ir ao palácio; ela responde que está indo, chega correndo da rua dos Tanoeiros de uniforme branco, vê as asas das wyverns no pátio, ouve de Gerard que foram cinco no mesmo fôlego e diz que da rua dos Tanoeiros viu o arco; segue o rei até o Palácio de Prata",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "quest",
+      "summary": "No salão de entrada do Palácio de Prata, à noite, Dante tira do Bolso do Viajante as cinco cabeças inteiras das wyverns de caverna do ninho do quarto andar; Bruno, camareiro do rei, conta duas vezes, registra no livro e paga o contrato da Coroa, 1200000 cobres em seiscentos ouros do cofre pequeno; a princesa Hilda desce para ver as cabeças sem ser chamada e diz que subiu ao telhado para ver o arco",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_bruno_camareiro",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "public_summary": "Os Quincy entregaram no Palácio de Prata as cinco cabeças das wyverns do ninho do labirinto oeste, e o camareiro pagou o contrato do rei",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 95
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_frida",
+      "npc_hilda",
+      "npc_bruno_camareiro"
+    ],
+    "summary": "Salão de entrada do Palácio de Prata, noite do dia 21: as cinco cabeças das wyverns no chão de mármore, o contrato da Coroa pago (seiscentos ouros na tampa do cofre, esperando que alguém pegue); Hilda desceu para ver, Bruno espera com o livro fechado; Frida, Gerard, Pernida e Rolf com Dante. A Blut Vene de Dante está no estágio 2 (cúpula sobre quem ele escolher)."
+  },
+  "menu": {
+    "options": [
+      "Pegar o ouro, agradecer a Hilda e voltar com os quatro para a casa da Berta.",
+      "Repartir o pagamento da Coroa em partes, com os quatro.",
+      "Mostrar aos quatro, ali no salão, a cúpula nova da Blut Vene.",
+      "[Antecedente: governo e corte] Perguntar a Hilda o que a corte está dizendo do arco e do Vale."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, noite · 📅 Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nNo pátio da guilda, os carregadores amarram a primeira asa com corda grossa e reclamam do peso em voz baixa. Na beira de uma carroça vazia, encostada no muro, Aden está sentado com as pernas soltas, de olhos fechados, a manga esquerda pendurada. A mão direita está pousada na madeira, e o dedo indicador segue devagar o veio da tábua, de uma ponta à outra.\n\nNinguém olha para lá.\n\n*Aceito*, pensa Dante.\n\nO dedo para no meio da tábua.\n\n— Então já é tua — diz Aden, baixo, e a voz chega da carroça, sem atravessar o barulho do pátio.\n\nUma pausa do tamanho de um batimento.\n\n— Não por mim. — Ele inclina a cabeça um pouco, para o lado onde Gerard, Pernida e Rolf estão. — Pelos que você escolher.\n\nDebaixo da pele de Dante, onde a Blut Vene dorme invisível, alguma coisa se abre para fora, como uma porta que estava ali o tempo todo e só agora tem dobradiça. Um tilintar de cristal, tão fino que só ele ouve, e depois silêncio. Ele sabe, do jeito que sabe o próprio braço, que a barreira pode sair dele e cair sobre quem ele olhar.\n\n⚙️ Blut Vene, estágio 2: a barreira de Dante se abre numa cúpula de veias azuis, a Blut Vene Anhaben, sobre quem ele escolher dentro da vista, quando o golpe vem contra ela. Tem a mesma força imperial, não gasta mana nem pede canto, e a cúpula ainda devora o feitiço que a toca.\n\nQuando Dante olha de novo, a carroça está vazia. O veio da tábua continua lá.\n\nHelga volta do balcão com os quatro sacos de couro amarrados, o anel de latão girando no polegar, e põe os quatro no degrau do pátio, ao lado das pilhas de ouro.\n\n— Quatro partes — diz Dante. — Uma para cada um de vocês.\n\nPernida já está agachado, contando sem tocar, só apontando com a ponta da luva.\n\n— Setecentos e setenta e cinco mil, setecentos e sessenta e cinco. Em quatro. — Uma pausa curta. — Cento e noventa e três mil, novecentos e quarenta e um para cada um. Sobra um cobre, que é do senhor. — Ergue os olhos. — É o preço de uma wyvern inteira. Com cabeça. O senhor fez de propósito?\n\nGerard pega o saco dele com as duas mãos, como quem recebe uma relíquia, e o ergue acima da cabeça.\n\n— O coração não aceita ouro de homem nenhum! — Abaixa o saco até o peito e o aperta contra a armadura amassada. — Mas do rei, aceita! E guarda!\n\nRolf não pega o dele logo. Fica olhando o saco no degrau.\n\n— Eu ainda não jurei, majestade.\n\n— Ele não perguntou se você jurou — diz Pernida.\n\nRolf fica calado um momento. Depois se abaixa, pega o saco e o prende no cinto preto, ao lado da bainha.\n\n⚙️ Partilha da venda: 193.941 cobres para Gerard, Pernida e Rolf, cada um · Dante fica com 193.942 (939.350 → 357.527).\n\nPelo Elo, Dante chama, sem mexer a boca:\n\n*Frida. Venha à guilda. Vamos ao palácio.*\n\nA resposta chega quase antes de ele terminar, do lado da rua dos Tanoeiros:\n\n*Estou indo, meu rei. Onde o senhor está? O que mando dizer aos outros?*\n\nEla chega correndo pela rua da guilda, no meio dos curiosos que ainda não foram embora, e para no portão do pátio sem fôlego. O branco do uniforme novo brilha na luz das tochas: o casaco longo trespassado, fechado na cintura, o cinto preto logo abaixo do peito com as duas facas curtas, as botas brancas de couro engraxado. É alta, de ombros firmes e pernas de corredora, e o casaco foi cortado largo na frente para os seios extremamente grandes, que sobem e descem com a respiração ainda curta. As orelhas de cão caídas estão em pé de pressa. Falta a ponta da esquerda, um corte velho e rosado no meio da pelagem castanha.\n\nEla vê as asas cinza-ardósia no chão do pátio e para de respirar de vez.\n\n— Cinco — diz Gerard, antes que ela pergunte. — Irmã, foram cinco. No mesmo fôlego.\n\nFrida olha para Dante, depois para Rolf, inteiro, depois de novo para as asas.\n\n— O arco. — A voz dela sai baixa. — Da rua dos Tanoeiros a gente viu o arco.\n\nA subida para o alto de Ars passa em montagem: a rua dos ricos, calçada de pedra cinzenta, quieta a essa hora; uma janela que se abre no segundo andar e se fecha quando a capa branca de Gerard passa embaixo; o cheiro de pão da padaria rica, já fechada; Frida andando meio passo atrás de Dante, sem perguntar mais nada, e Pernida meio passo atrás dela, olhando as orelhas.\n\nO Palácio de Prata, de noite, não brilha. A pedra clara e polida guarda só a luz das tochas do portão, como água parada. Os guardas olham Gerard primeiro, como sempre, e um deles bate o cabo da lança no chão.\n\n— A porta é aberta para os Quincy — diz, mais para o companheiro do que para eles. — Ordem do rei.\n\nO pajem de libré azul sai correndo para dentro e volta mais rápido do que da outra vez.\n\nNo salão de entrada, debaixo do lustre de ferro com as velas meio gastas, Hilda já vem descendo a escada. Veio sem esperar que a chamassem: o vestido azul-escuro de gola quadrada, a trança grossa jogada por cima do ombro com a fita azul na ponta, os fios curtos soltos na têmpora. Para no último degrau. Os olhos cinzentos, com o anel escuro na borda, vão direto a Dante.\n\n— Eu disse que vinha ver quando o senhor voltasse com a primeira cabeça. — Uma pausa curta. — O senhor não me deu tempo de ir até a guilda.\n\nAtrás dela, mais devagar, vem um homem baixo e largo, de gibão de veludo azul-escuro abotoado até o pescoço com botões de prata. Carrega um livro de contas de couro debaixo do braço, e o molho de chaves do tesouro bate na corrente de prata no peito a cada degrau. É careca no alto da cabeça, com uma coroa de cabelo grisalho rente, e usa óculos de aro de latão um pouco tortos para a esquerda.\n\n— Bruno, camareiro do rei — diz Hilda. — É ele quem paga.\n\nBruno faz uma reverência curta e olha em volta, para o chão vazio do salão, depois para as mãos vazias dos cinco.\n\n— A prova, senhores? O contrato fala das cabeças.\n\nDante estende a mão.\n\nA cabeça da crista cortada aparece no chão de mármore, do nada, com um baque surdo que faz o pajem pular para trás. Depois a do ferrão lascado, a cinza, a de escamas escuras, a menor, em fila, cada uma do tamanho de um homem deitado, a crista de placas ósseas, a mandíbula comprida, os olhos amarelos ainda abertos e parados. O cheiro de caverna sobe com elas, frio, de pedra e de sangue velho.\n\nHilda não recua. Desce o último degrau e chega perto da primeira, a ponto de a barra do vestido quase tocar a crista.\n\nBruno ajeita os óculos com o dedo médio, o do calo roxo da pena, e conta as cinco em voz alta. Depois conta de novo.\n\n— Cinco. — Abre o livro de contas no braço e molha a pena na boca. — Cinco wyverns de caverna, do ninho do quarto andar do labirinto oeste, cabeças inteiras. Um milhão e duzentos mil cobres, pelo contrato do rei. — Escreve, sopra a tinta. — Seiscentos ouros.\n\nDois criados trazem do fundo do salão um cofre pequeno de ferro, que precisa dos dois para carregar. Bruno escolhe uma chave do molho sem olhar, abre, e conta os ouros em pilhas de cinquenta em cima da tampa, em voz alta, até seiscentos. Depois conta de novo.\n\n⚙️ Contrato da Coroa concluído: as cinco cabeças entregues ao camareiro · +1.200.000 cobres (357.527 → 1.557.527) · o ninho das cinco wyverns está fechado.\n\nHilda fica olhando a cabeça da crista cortada, os furos pequenos e redondos que a flecha não fez ali, a crista inteira.\n\n— A cidade inteira viu o céu hoje à tarde — diz, sem tirar os olhos dela. — Meus criados subiram no telhado. — Depois se vira para Dante. — Eu também subi.\n\nGerard abre a boca. Pernida põe a mão no braço dele, e Gerard, por milagre, fecha.\n\nFrida está parada ao lado de Rolf, com as mãos no cinto, olhando o salão do palácio pela primeira vez: o lustre, o mármore, os seiscentos ouros na tampa do cofre. As orelhas dela não sabem se ficam em pé ou caídas.\n\nBruno fecha o livro de contas e espera, com as mãos juntas sobre a barriga, que alguém pegue o ouro.\n\n1. Pegar o ouro, agradecer a Hilda e voltar com os quatro para a casa da Berta.\n2. Repartir o pagamento da Coroa em partes, com os quatro.\n3. Mostrar aos quatro, ali no salão, a cúpula nova da Blut Vene.\n4. [Antecedente: governo e corte] Perguntar a Hilda o que a corte está dizendo do arco e do Vale.\n5. Outra ação (descreva)",
+  "revision_after": 190,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1261,
+    "label": "K450 Primavera 21, 21:01"
+  },
+  "assigned": {
+    "events": [
+      "E000375",
+      "E000376",
+      "E000377",
+      "E000378"
+    ],
+    "knowledge": [
+      "K1485",
+      "K1486",
+      "K1487",
+      "K1488",
+      "K1489",
+      "K1490",
+      "K1491",
+      "K1492",
+      "K1493",
+      "K1494",
+      "K1495",
+      "K1496",
+      "K1497",
+      "K1498",
+      "K1499",
+      "K1500",
+      "K1501",
+      "K1502",
+      "K1503",
+      "K1504",
+      "K1505"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T20:55:17+00:00",
+  "seal": "36595fc8c3be4b093fa45dbb378f7ba869afa3145e60cc05f0effc809cb3b809"
+}

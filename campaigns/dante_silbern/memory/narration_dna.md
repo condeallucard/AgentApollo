@@ -28,6 +28,7 @@ Cápsula de estilo da campanha; regras gerais ficam no AGENTS.md e nas skills.
 - T000110–T000112: respeitar sigilo prévio e separar linhagem, Schrift e Vollständig conforme as decisões da mesa em `world/table_rules.json`; não inventar nomes de Schrifts canônicas.
 - T000150 (OOC do jogador, 2026-11-06): luta contra chefe ou inimigo nomeado (guardião de andar, chefe, quem tem nome ou já matou gente) vai em rodadas com menu a cada rodada, no ritmo do duelo de Gerard e Rolf, mesmo 2+ ranks abaixo de Dante. A escala segue (`rules/ranks.json#scale_resolution`): sem dado e o inimigo não fere Dante, mas ele age a cada rodada com tática própria (voa, foge, chama a cria, usa o terreno) e o jogador escolhe a resposta; fauna e capanga continuam de passagem, em montagem.
 - T000169 (OOC do jogador, 2026-11-06): menu e ritmo pela regra geral (policies/narration.md §6.4; rules/narration.json#pace, a mesa é acelerado_total).
+- T000188 (jogador, 2026-11-07): Gerard não recua de luta, nem por ordem de recuar "os feridos": o Milagre é dele, se ferir e ficar mais forte; ferido, ele avança e pede mais.
 
 ## Maneirismos de formatação
 - Fala em travessão, um parágrafo por fala; NPCs conversam entre si e reagem uns aos outros.
@@ -63,4 +64,4 @@ Cápsula de estilo da campanha; regras gerais ficam no AGENTS.md e nas skills.
 
 ## Trilha
 
-Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). A fonte serve só ao momento sagrado e grande (Kirchenlied, Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391): coro e badaladas dentro da prosa, presos ao que acontece, que só Dante ouve, como no Kirchenlied do T000132. Nunca em toda flecha. Luta e cena comum: só o som da cena, na prosa, pela paleta Quincy (estalo, zumbido, tilintar, cristal). Sem linha de trilha (`rules/narration.json#soundtrack`).
+Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). A fonte serve só ao momento sagrado e grande (Kirchenlied, Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391): coro e badaladas dentro da prosa, presos ao que acontece: no poder cuja assinatura traz sino, coro ou badalada (Sankt Bogen, Auswählen, Sankt Zwinger), a área ouve; na Cura (Kirchenlied: Extra Healing, T000132), só Dante. Nunca em toda flecha. Luta e cena comum: só o som da cena, na prosa, pela paleta Quincy (estalo, zumbido, tilintar, cristal). Sem linha de trilha (`rules/narration.json#soundtrack`).

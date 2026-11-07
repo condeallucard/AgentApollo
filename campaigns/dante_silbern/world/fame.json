@@ -1,12 +1,22 @@
 {
-  "regions": {},
+  "regions": {
+    "loc_ars": {
+      "renome": 26,
+      "reputacao": 60,
+      "epithets": [
+        "o que curou o rei"
+      ]
+    }
+  },
   "names": {
     "Quincy": {
       "regions": {
         "loc_ars": {
-          "renome": 21,
+          "renome": 54,
           "reputacao": 60,
-          "epithets": []
+          "epithets": [
+            "os do arco"
+          ]
         }
       }
     }

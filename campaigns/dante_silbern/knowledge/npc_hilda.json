@@ -823,6 +823,269 @@
         "day": 162019,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Na sala de Hilda, Dante fixa o mínimo: o Vale do Freixo cedido em soberania com apoio da Coroa para começar, porque o núcleo vale mais de um milhão de cobres, mais de seis estações do Vale, ou terra equivalente; as wyverns só por contrato à parte. Hilda acha honesto e alto e aconselha pedir o apoio pelo que o Vale deve (ponte, 28000; atrasados dos moradores, 64000), porque o rei cede terra e perdoa dívida mais fácil que prata, e ouvir qual terra antes de responder se o rei falar em terra equivalente. Dante diz que amanhã vem mais uma súdita, Frida; Hilda põe o nome dela na lista do camareiro e devolve o relatório das wyverns a Pernida, para os Quincy o porem na mesa.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000346",
+      "confidence": "high",
+      "id": "K1340",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 21, numa sala de trabalho do Palácio de Prata, o rei Konrad recebe os Quincy (Dante, Gerard de armadura, Pernida com o núcleo e o relatório, Frida de branco) levados pela princesa Hilda; sem outro herdeiro presente; Rolf espera no corredor. Hilda abre: propõe ceder o Vale do Freixo aos Quincy como vizinhança, não feudo, e lembra o relato do duelo, da cura e da chuva. Konrad pergunta por Gerard, que proclama a vitória em duas trocas; depois diz que o bilhete da filha fala de um núcleo e de cinco wyverns e pergunta a Dante o que os Quincy põem na mesa.",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000348",
+      "confidence": "high",
+      "id": "K1352",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na audiência, Dante oferece ao rei Konrad três coisas: o núcleo do golem, avaliado pela guilda em 504 ouros, que Pernida põe na mesa; a limpeza do ninho das cinco wyverns S, porque Gerard voltou ferido de um só guardião S, um rank S sozinho contra cinco morre e o cartão S da guilda, de 50 a 300 ouros, é pouco para quem vai morrer; e a cura do rei, de bom grado, dizendo que Hilda é uma boa princesa. Konrad diz que isso ele sabe há mais tempo e pede para ver a cura ali, diante do escriba.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000351",
+      "confidence": "high",
+      "id": "K1361",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Na audiência, o líder dos Quincy curou com canto e luz o coração doente do rei Konrad.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000352",
+      "confidence": "high",
+      "id": "K1368",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Curado, Konrad diz que Dante lhe deu tempo e manda o escriba escrever os termos: o Vale do Freixo cedido aos Quincy, casa Silbern, em soberania como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; os quarenta guardas da Coroa ficam no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo fica com a Coroa; as wyverns por contrato à parte, com o preço dito ao camareiro e a Coroa pagando o que a guilda não paga. E pede uma condição: enquanto ele viver, os Quincy não tomam lado na sucessão, nem por um filho nem pela filha, e respeitam o herdeiro que ele escolher. Hilda fica calada. A minuta espera a resposta de Dante.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000353",
+      "confidence": "high",
+      "id": "K1376",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Na audiência, Dante aceita os termos do rei Konrad e pede que ele olhe a neutralidade: não é tomar lado, mas negar que os Quincy são a favor de Hilda seria mentira, porque ela os ajudou e por ela ajudaram o rei; ganhe quem ganhar, são a favor da Coroa de Ars, sem pretensão, e apoiar uma amiga é o mínimo depois da ajuda. Konrad diz que um vizinho que mente para agradar um rei mente para o seguinte e manda corrigir: enquanto ele viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, e a amizade não se escreve; e acrescenta que o senhor da casa Silbern tem porta aberta no palácio, sem pedir audiência pela boca de ninguém. Hilda agradece baixo a Dante por dizer em voz alta.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000356",
+      "confidence": "high",
+      "id": "K1386",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "O rei Konrad cedeu o Vale do Freixo aos Quincy, da casa Silbern, por tratado selado no Palácio de Prata.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000357",
+      "confidence": "high",
+      "id": "K1393",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Na sala do rei, Dante diz ao camareiro e a Konrad o preço das cinco wyverns: 1.200.000 cobres, e que vai hoje, porque amanhã a guilda põe o ninho no quadro, há pouca gente forte no continente e aventureiros vão morrer tentando. Konrad faz a conta, 240 mil por cabeça, o alto de um cartão S por bicho, e aceita: paga na entrega das cabeças ao camareiro, as carcaças são de quem caça. Dante pede um arauto da Coroa que anuncie no Vale a cessão e o perdão dos atrasados antes de os Quincy chegarem; Konrad aceita e manda o escriba escrever o pregão, acrescentando que quem está preso por essa dívida está solto. Hilda lê no cadastro que são nove famílias em servidão por dívida e que o arauto leva vinte e dois dias até Freixo.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000358",
+      "confidence": "high",
+      "id": "K1400",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000179"
+      }
+    },
+    {
+      "belief": "No vão de janela do corredor do Palácio de Prata, a sós, Hilda diz a Dante que ele lhe deu mais do que ela pediu, um pai vivo, e que um pai vivo é tempo, o que a casa dela tinha menos entre as três que querem o trono; avisa que os irmãos vão saber da cura antes do jantar, de quem curou e de que Dante disse diante do rei ser a favor dela, e que a partir de hoje ele é o amigo da princesa para a corte inteira, o que tem preço; quis que ele soubesse por ela.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000359",
+      "confidence": "high",
+      "id": "K1409",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000179"
+      }
+    },
+    {
+      "belief": "No vão de janela do corredor do palácio, Dante diz a Hilda que o preço já estava pago no momento em que ele disse em voz alta, e que ela venha vê-lo quando quiser, porque a acha bonita. Hilda cora até a gola, quase ri, diz que ele fala isso a uma princesa num corredor do pai dela com o campeão gritando perto, e responde que vem quando ele voltar com a primeira cabeça, sem dizer mais ali porque as paredes repetem tudo.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000361",
+      "confidence": "high",
+      "id": "K1416",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "No corredor do palácio, Dante nomeia: Marta regente do Vale por ora e Hans fazenda por ora, por carta; Pernida ministro do quartel-general, a inteligência, e aceita; Rolf ministro da defesa, temporário, se aceitar: Rolf aceita até o fim da primavera como trabalho, sabendo que os 40 guardas da Coroa saem no verão, e deixa o juramento para o prazo. Gerard diz que o coração não precisa de pasta e vai na frente. Hilda oferece um pajem a cavalo para levar hoje a carta aos pais de Dante, na taverna a menos de uma hora dos portões.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000362",
+      "confidence": "high",
+      "id": "K1419",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "No corredor do palácio, Dante diz a Frida que ela é da corte do rei, o secretariado pessoal do rei; ela aceita como trabalho, saber onde o rei está e o que mandou e dizer aos outros antes que perguntem, e vai à guilda dizer a Albrecht que o ninho é contrato da Coroa de Ars. Dante escreve a carta aos pais (o Vale é dos Quincy por tratado; Marta regente e Hans na fazenda, por ora; ele volta logo) e a entrega ao pajem de Hilda, que parte a cavalo.",
+      "about": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000363",
+      "confidence": "high",
+      "id": "K1427",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Os Quincy entregaram no Palácio de Prata as cinco cabeças das wyverns do ninho do labirinto oeste, e o camareiro pagou o contrato do rei",
+      "about": [
+        "pc_dante",
+        "npc_bruno_camareiro",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000378",
+      "confidence": "high",
+      "id": "K1505",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000193"
+      }
     }
   ]
 }

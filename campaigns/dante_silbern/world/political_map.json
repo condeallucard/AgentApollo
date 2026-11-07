@@ -12,10 +12,11 @@
       "clock": {
         "name": "Escolher o lado",
         "segments": 4,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 5,
-        "next_tick_day": 162020,
-        "on_complete": "se ninguém impedir: o herdeiro dele vence, ele sobe e a estrada (com a taverna) paga mais tributo"
+        "next_tick_day": 162025,
+        "on_complete": "se ninguém impedir: o herdeiro dele vence, ele sobe e a estrada (com a taverna) paga mais tributo",
+        "status": "complete"
       },
       "backing": "fac_partido_hilda"
     },
@@ -24,16 +25,16 @@
       "name": "Coroa de Asura",
       "scale": "reino",
       "capital": "loc_ars",
-      "relation_to_pc": "neutral",
+      "relation_to_pc": "friendly",
       "agenda": "Escolher o herdeiro e segurar as facções antes de morrer",
       "face": "Rei Konrad, velho e doente",
       "wound": "Cada facção por herdeiro já age como se ele estivesse morto",
       "clock": {
         "name": "A Sucessão",
         "segments": 6,
-        "filled": 3,
+        "filled": 2,
         "cadence_days": 5,
-        "next_tick_day": 162020,
+        "next_tick_day": 162025,
         "on_complete": "se ninguém impedir: o rei morre e a facção mais forte coroa o seu herdeiro e cobra as dívidas"
       }
     },
@@ -48,9 +49,9 @@
       "clock": {
         "name": "O Conclave",
         "segments": 6,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 5,
-        "next_tick_day": 162020,
+        "next_tick_day": 162025,
         "on_complete": "se ninguém impedir: o Papa morre ou abdica, a Expulsão sobe e a Inquisição ganha mão livre contra toda anomalia"
       }
     },
@@ -70,9 +71,9 @@
       "clock": {
         "name": "Consolidar apoios de fora do círculo antigo",
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 5,
-        "next_tick_day": 162020,
+        "next_tick_day": 162025,
         "on_complete": "Consolida bloco de apoios capaz de exigir audiência sucessória e cobrar compromissos;sem coroação automática"
       },
       "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;princípio de facções por herdeiro de loc_asura,não personagem da obra"
@@ -93,9 +94,9 @@
       "clock": {
         "name": "Fechar compromissos das grandes casas",
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 5,
-        "next_tick_day": 162020,
+        "next_tick_day": 162025,
         "on_complete": "Grandes casas firmam bloco pela confirmação deErich e pressionam aCoroa;sem coroação automática"
       },
       "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;loc_asura,sem importação deherdeiros da obra"
@@ -116,9 +117,9 @@
       "clock": {
         "name": "Reunir garantias das casas de comércio",
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 5,
-        "next_tick_day": 162020,
+        "next_tick_day": 162025,
         "on_complete": "Casas aliadas assumem compromissos de dinheiro e influência paraRudolf e passam a cobrar garantias políticas;sem coroação automática"
       },
       "source": "Criação de campanha T117,peloGM conforme autorização de completar mapa;loc_asura,não reino ou ameaça externa nova"
@@ -135,7 +136,9 @@
         "kind": "soberana",
         "justification": "Núcleo independente deDante,Gerard ePernida,sem vassalagem e ainda sem território governado;força dos membros já estabelecida protege sua autonomia"
       },
-      "territories": [],
+      "territories": [
+        "loc_vale_freixo"
+      ],
       "source": "Decisão expressa doautorT119;escala indica presença política inicial emArs,não posse da cidade ou reconhecimento pelaCoroa"
     }
   ]

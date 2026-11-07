@@ -14,7 +14,7 @@
     },
     "physically_adult": true,
     "origin": "reincarnated",
-    "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros normalmente, mesmo com o Vislumbre aberto; íris partidas e anel vermelho manifestam-se ao liberar o Todo-Poderoso, não permanentemente; traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Camisa de linho clara de mangas arregaçadas, colete escuro, calça e botas de estrada de filho de taverneiro. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
+    "appearance": "18 anos, 1,95 m, longilíneo, músculo seco e denso; ombros largos, cintura fina, mãos de dedos longos. Muito bonito, no molde de Jugram Haschwalth: cabelo loiro-claro liso até a cintura, preso baixo com uma fita vermelha; olhos azul-claros normalmente, mesmo com o Vislumbre aberto; íris partidas e anel vermelho manifestam-se ao liberar o Todo-Poderoso, não permanentemente; traços finos e simétricos, maçãs altas, nariz fino, boca séria; pele clara, sem barba. Do Yhwach ficou a presença: voz grave e baixa, imobilidade de quem já viu o fim, silêncio que cai na sala quando ele ergue os olhos. Quando o Blut acende, uma rede de veias azuladas sobe pelo braço",
     "personality": "Calmo, majestoso, paciente; generoso por princípio (governa dando, não tomando); frases de duplo sentido; não se apressa; protege o que é dele; livre para divergir do Yhwach do cânone em qualquer escolha",
     "voice": "Grave e baixa; frases curtas e solenes, de duplo sentido; nunca levanta a voz; trata a todos com cortesia de rei que não precisa provar nada",
     "background": "Filho de Hans e Marta, taverneiros na estrada de Ars, na Região do Rei de Asura; plebeu, sem casa nem título. Cresceu servindo mesa no salão dos pais. A alma do Yhwach lembra o teto, mas até a noite do reencontro só parte dela estava acordada",
@@ -42,7 +42,8 @@
       "physical_affection": "Gosta de carinho físico e conversa próxima; deseja que a mulher também fique satisfeita na intimidade, conforme declaração em T000076."
     },
     "leisure": "Gosta muito da vida noturna e de pessoas carinhosas; está conhecendo Ars.",
-    "current_clothing": "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda."
+    "current_clothing": "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda.",
+    "outfit": "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao pescoço, preso à esquerda por um botão grande"
   },
   "stats": {
     "attributes": {
@@ -54,7 +55,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 4000,
+      "current": 3345,
       "max": 4000,
       "category": "calamidade"
     },
@@ -278,9 +279,13 @@
         "id": "grimorio_da_alma",
         "kind": "major",
         "name": "Grimório da Alma",
-        "effect": "memoriza todo feitiço e técnica que vê; combina com o Todo-Poderoso",
+        "effect": "memoriza todo feitiço e técnica que vê; aprender ainda exige treino, mas nunca falta o manual. Com o Vislumbre, memoriza também o que é rápido, escondido ou ia sair; controle que ele já entendeu não o afeta mais",
         "last_relevant_turn": null,
-        "narrative_only": true
+        "mechanics": {
+          "memorize_on_sight": true,
+          "memorize_unseen": true,
+          "understood_control_immune": true
+        }
       },
       {
         "id": "protecao_do_patrono",
@@ -337,12 +342,14 @@
         "id": "blut_vene",
         "kind": "heritage",
         "name": "Blut Vene",
-        "effect": "barreira sempre ligada na pele: para golpe até o rank de Barreira sem custo; acima, paga a mana do rank do golpe",
+        "effect": "barreira sempre ligada na pele: para golpe até o rank de Barreira sem custo; acima, paga a mana do rank do golpe. Estágio 2 (graça do Aden, dia 21 da primavera de K450): a barreira se abre numa cúpula de veias azuis, a Anhaben, sobre quem Dante escolher dentro da vista, com a mesma força imperial, sem mana e sem canto, e a cúpula devora o feitiço que a toca",
         "mechanics": {
-          "always_on_barrier": "barreira"
+          "always_on_barrier": "barreira",
+          "barrier_over_others": true
         },
         "passive": true,
-        "last_relevant_turn": null
+        "last_relevant_turn": null,
+        "stage": 2
       },
       {
         "id": "blut_arterie",
@@ -410,7 +417,8 @@
         "assinatura": {
           "escala": "anel do tamanho de uma cidade; pilar de luz em cada alvo",
           "cor": "azul-espaço e ciano",
-          "som": "cachoeira contínua → corte mudo → sinos de igreja"
+          "som": "cachoeira contínua → corte mudo → sinos de igreja",
+          "gesto": "diz só o nome"
         }
       },
       {
@@ -444,12 +452,13 @@
         "name": "Blut Vene Anhaben",
         "discipline": "heranca",
         "stage": "total",
-        "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele",
+        "effect": "a casca devora o feitiço que a toca e devolve a mana do rank dele; desde o estágio 2 da Blut Vene, cai também sobre quem Dante escolher dentro da vista, sem mana nem canto",
         "anchor": "blut_vene",
         "assinatura": {
           "escala": "cúpula de 3 a 4 m com padrão de veias",
           "cor": "azul sobre a cor do golpe",
-          "som": "chime cristalino → vidro quebrando → whoosh do avanço"
+          "som": "chime cristalino → vidro quebrando → whoosh do avanço",
+          "gesto": "não recua; defende e agarra na mesma batida"
         }
       },
       {
@@ -461,19 +470,24 @@
         "assinatura": {
           "escala": "círculo de 15 a 30 m; muralha curva de cruzes",
           "cor": "azul elétrico",
-          "som": "tilintar vítreo → zumbido elétrico contínuo → sino"
+          "som": "tilintar vítreo → zumbido elétrico contínuo → sino",
+          "gesto": "diz 'Kirchenlied…' e o nome; braços abertos"
         }
       },
       {
         "name": "Sankt Altar",
         "discipline": "heranca",
         "stage": "total",
-        "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, o Altar da Usurpação): o feitiço ou a técnica de rank igual ou menor que o dele morre no ar e a mana vai para ele",
+        "effect": "cinco orbes em pentagrama sobre o alvo (no cânone, o Altar da Usurpação): toma o poder do alvo de rank igual ou menor que o dele e o faz seu, e o alvo fica sem ele (o Ichibei perde o Preto e fica de cabelo branco); o feitiço ou a técnica no ar morre, e a mana vai para ele",
         "anchor": "coleta_mana_pura",
         "assinatura": {
           "escala": "cinco chamas na palma; sombra vertical engole o alvo",
           "cor": "azul com a cor do dono do poder tomado",
-          "som": "zumbido agudo → cristal se partindo → whoosh grave"
+          "som": "zumbido agudo → cristal se partindo → whoosh grave",
+          "gesto": "uma mão só; fecha os dedos como quem agarra"
+        },
+        "mechanics": {
+          "steals_power": true
         }
       },
       {
@@ -485,7 +499,8 @@
         "assinatura": {
           "escala": "um dedo, sem arco; rastro de luz sólida",
           "cor": "azul-branco",
-          "som": "assobio cresce no dedo → estalo seco → eco curto"
+          "som": "assobio cresce no dedo → estalo seco → eco curto",
+          "gesto": "um dedo aponta; sem arco"
         }
       },
       {
@@ -497,7 +512,8 @@
         "assinatura": {
           "escala": "arco do tamanho de uma cidade acima das nuvens",
           "cor": "azul-ciano e branco; flecha de cristal serrilhado",
-          "som": "zumbido agudo → estrondo, rugido de queda → corte mudo, sino"
+          "som": "zumbido agudo → estrondo, rugido de queda → corte mudo, sino",
+          "gesto": "grita o nome; cai calmo ao lado da flecha"
         }
       },
       {
@@ -585,7 +601,8 @@
     ],
     "languages": [
       "lingua_humana"
-    ]
+    ],
+    "grimoire": []
   },
   "training": {},
   "inventory": {
@@ -653,9 +670,9 @@
     }
   },
   "money": {
-    "copper": 163585
+    "copper": 1557527
   },
-  "location": "loc_sala_hilda",
+  "location": "loc_palacio_prata",
   "conditions": [],
   "injuries": [],
   "titles": [],

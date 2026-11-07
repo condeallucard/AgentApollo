@@ -2975,6 +2975,602 @@
         "day": 162019,
         "turn": "T000175"
       }
+    },
+    {
+      "belief": "Na sala de Hilda, Dante fixa o mínimo: o Vale do Freixo cedido em soberania com apoio da Coroa para começar, porque o núcleo vale mais de um milhão de cobres, mais de seis estações do Vale, ou terra equivalente; as wyverns só por contrato à parte. Hilda acha honesto e alto e aconselha pedir o apoio pelo que o Vale deve (ponte, 28000; atrasados dos moradores, 64000), porque o rei cede terra e perdoa dívida mais fácil que prata, e ouvir qual terra antes de responder se o rei falar em terra equivalente. Dante diz que amanhã vem mais uma súdita, Frida; Hilda põe o nome dela na lista do camareiro e devolve o relatório das wyverns a Pernida, para os Quincy o porem na mesa.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000346",
+      "confidence": "high",
+      "id": "K1338",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na casa da Berta, à tarde do dia 20, Dante diz a Frida que amanhã ela entra com eles no Palácio de Prata, vestida de branco; ela aceita. Na manhã do dia 21 desce com a roupa branca dos Quincy, e Gerard, já de armadura, proclama um milagre de alfaiate.",
+      "about": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000347",
+      "confidence": "high",
+      "id": "K1344",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 21, numa sala de trabalho do Palácio de Prata, o rei Konrad recebe os Quincy (Dante, Gerard de armadura, Pernida com o núcleo e o relatório, Frida de branco) levados pela princesa Hilda; sem outro herdeiro presente; Rolf espera no corredor. Hilda abre: propõe ceder o Vale do Freixo aos Quincy como vizinhança, não feudo, e lembra o relato do duelo, da cura e da chuva. Konrad pergunta por Gerard, que proclama a vitória em duas trocas; depois diz que o bilhete da filha fala de um núcleo e de cinco wyverns e pergunta a Dante o que os Quincy põem na mesa.",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000348",
+      "confidence": "high",
+      "id": "K1350",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na sala de audiências, Aden, de pé junto da coluna e visível só para Dante, apoia a mão na pedra quente; por uma respiração Dante ouve, sob o manto do rei, o coração de Konrad: lento, pesado, perdendo uma batida a cada sete. Bênção pequena sem pedido, de percepção.",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000349",
+      "confidence": "high",
+      "id": "K1354",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na audiência, Dante oferece ao rei Konrad três coisas: o núcleo do golem, avaliado pela guilda em 504 ouros, que Pernida põe na mesa; a limpeza do ninho das cinco wyverns S, porque Gerard voltou ferido de um só guardião S, um rank S sozinho contra cinco morre e o cartão S da guilda, de 50 a 300 ouros, é pouco para quem vai morrer; e a cura do rei, de bom grado, dizendo que Hilda é uma boa princesa. Konrad diz que isso ele sabe há mais tempo e pede para ver a cura ali, diante do escriba.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000351",
+      "confidence": "high",
+      "id": "K1365",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Na audiência, o líder dos Quincy curou com canto e luz o coração doente do rei Konrad.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000352",
+      "confidence": "high",
+      "id": "K1372",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Curado, Konrad diz que Dante lhe deu tempo e manda o escriba escrever os termos: o Vale do Freixo cedido aos Quincy, casa Silbern, em soberania como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; os quarenta guardas da Coroa ficam no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo fica com a Coroa; as wyverns por contrato à parte, com o preço dito ao camareiro e a Coroa pagando o que a guilda não paga. E pede uma condição: enquanto ele viver, os Quincy não tomam lado na sucessão, nem por um filho nem pela filha, e respeitam o herdeiro que ele escolher. Hilda fica calada. A minuta espera a resposta de Dante.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000353",
+      "confidence": "high",
+      "id": "K1380",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Durante a cura, Aden, junto da coluna e visível só para Dante, diz que a alma do rei estava de partida e desfez as malas, por ora.",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000354",
+      "confidence": "high",
+      "id": "K1383",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Na audiência, Dante aceita os termos do rei Konrad e pede que ele olhe a neutralidade: não é tomar lado, mas negar que os Quincy são a favor de Hilda seria mentira, porque ela os ajudou e por ela ajudaram o rei; ganhe quem ganhar, são a favor da Coroa de Ars, sem pretensão, e apoiar uma amiga é o mínimo depois da ajuda. Konrad diz que um vizinho que mente para agradar um rei mente para o seguinte e manda corrigir: enquanto ele viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, e a amizade não se escreve; e acrescenta que o senhor da casa Silbern tem porta aberta no palácio, sem pedir audiência pela boca de ninguém. Hilda agradece baixo a Dante por dizer em voz alta.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000356",
+      "confidence": "high",
+      "id": "K1390",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "O rei Konrad cedeu o Vale do Freixo aos Quincy, da casa Silbern, por tratado selado no Palácio de Prata.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000357",
+      "confidence": "high",
+      "id": "K1397",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Na sala do rei, Dante diz ao camareiro e a Konrad o preço das cinco wyverns: 1.200.000 cobres, e que vai hoje, porque amanhã a guilda põe o ninho no quadro, há pouca gente forte no continente e aventureiros vão morrer tentando. Konrad faz a conta, 240 mil por cabeça, o alto de um cartão S por bicho, e aceita: paga na entrega das cabeças ao camareiro, as carcaças são de quem caça. Dante pede um arauto da Coroa que anuncie no Vale a cessão e o perdão dos atrasados antes de os Quincy chegarem; Konrad aceita e manda o escriba escrever o pregão, acrescentando que quem está preso por essa dívida está solto. Hilda lê no cadastro que são nove famílias em servidão por dívida e que o arauto leva vinte e dois dias até Freixo.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000358",
+      "confidence": "high",
+      "id": "K1404",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000179"
+      }
+    },
+    {
+      "belief": "No vão de janela do corredor do Palácio de Prata, a sós, Hilda diz a Dante que ele lhe deu mais do que ela pediu, um pai vivo, e que um pai vivo é tempo, o que a casa dela tinha menos entre as três que querem o trono; avisa que os irmãos vão saber da cura antes do jantar, de quem curou e de que Dante disse diante do rei ser a favor dela, e que a partir de hoje ele é o amigo da princesa para a corte inteira, o que tem preço; quis que ele soubesse por ela.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000359",
+      "confidence": "high",
+      "id": "K1407",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000179"
+      }
+    },
+    {
+      "belief": "No vão de janela do corredor do palácio, Dante diz a Hilda que o preço já estava pago no momento em que ele disse em voz alta, e que ela venha vê-lo quando quiser, porque a acha bonita. Hilda cora até a gola, quase ri, diz que ele fala isso a uma princesa num corredor do pai dela com o campeão gritando perto, e responde que vem quando ele voltar com a primeira cabeça, sem dizer mais ali porque as paredes repetem tudo.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000361",
+      "confidence": "high",
+      "id": "K1414",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "No corredor do palácio, Dante nomeia: Marta regente do Vale por ora e Hans fazenda por ora, por carta; Pernida ministro do quartel-general, a inteligência, e aceita; Rolf ministro da defesa, temporário, se aceitar: Rolf aceita até o fim da primavera como trabalho, sabendo que os 40 guardas da Coroa saem no verão, e deixa o juramento para o prazo. Gerard diz que o coração não precisa de pasta e vai na frente. Hilda oferece um pajem a cavalo para levar hoje a carta aos pais de Dante, na taverna a menos de uma hora dos portões.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000362",
+      "confidence": "high",
+      "id": "K1420",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "No corredor do palácio, Dante diz a Frida que ela é da corte do rei, o secretariado pessoal do rei; ela aceita como trabalho, saber onde o rei está e o que mandou e dizer aos outros antes que perguntem, e vai à guilda dizer a Albrecht que o ninho é contrato da Coroa de Ars. Dante escreve a carta aos pais (o Vale é dos Quincy por tratado; Marta regente e Hans na fazenda, por ora; ele volta logo) e a entrega ao pajem de Hilda, que parte a cavalo.",
+      "about": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000363",
+      "confidence": "high",
+      "id": "K1428",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "Dante, Gerard, Pernida e Rolf vão a pé de Ars ao labirinto oeste em duas horas e descem os três andares mapeados em montagem (o covil vazio da aranha, o segundo andar quieto, o golem ajoelhado e frio no terceiro) até o último degrau da escada do quarto andar, no fim da tarde. As cinco wyverns de caverna adultas dormem enroladas sobre o monte de ossos, sob a luz alaranjada que sobe da fenda.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000365",
+      "confidence": "high",
+      "id": "K1434",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "No ninho do quarto andar, Dante entra pelo Hirenkyaku no meio das cinco wyverns adormecidas; os nervos de Pernida correm pelo monte de ossos e prendem ao chão as asas da crista cortada, do ferrão lascado e da cinza; a de escamas escuras e a menor arrebentam os nervos. A de escamas escuras morde Dante e ele apara com a palma em Blut Vene; a menor voa, mergulha na boca da escada e rasga o ombro de Rolf até a clavícula (83). Gerard ri.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_gerard",
+        "npc_wyvern_ardosia",
+        "npc_wyvern_menor",
+        "npc_wyvern_crista",
+        "npc_wyvern_ferrao",
+        "npc_wyvern_cinza"
+      ],
+      "source": "witnessed",
+      "event": "E000367",
+      "confidence": "high",
+      "id": "K1439",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "No ninho do quarto andar, Dante diz o nome e solta o Qual Kreis: pilares de mana pura estalam em círculo em volta das cinco wyverns, viram arcos e disparam flechas de todos os lados; todas sangram (crista 462, ferrão 314, cinza 401, escamas escuras 404, menor 253). A crista e a cinza se soltam dos nervos; Pernida prende de novo a de escamas escuras e a menor; Gerard corta a menor (171) e ela se solta e o morde, 114, e ele não apara (186).",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000368",
+      "confidence": "high",
+      "id": "K1449",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf e Gerard recuam pela parede para trás de Pernida, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000369",
+      "confidence": "high",
+      "id": "K1454",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000186"
+      },
+      "retracted": {
+        "turn": "T000188",
+        "reason": "retcon:Gerard não recua (errata do T000186)"
+      }
+    },
+    {
+      "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000369",
+      "id": "K1459",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000188"
+      }
+    },
+    {
+      "belief": "Um arco de luz do tamanho de uma cidade apareceu acima das nuvens sobre o labirinto oeste e disparou flechas para dentro da terra, com estrondo e som de sino.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000370",
+      "confidence": "high",
+      "id": "K1467",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Graça pequena do Aden, sem pedido, no meio do Sankt Bogen: o entulho que os poços arrancam do teto cai longe de Pernida, Gerard e Rolf, e Dante percebe que não foi sorte.",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000371",
+      "confidence": "high",
+      "id": "K1469",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "No ninho do quarto andar, Dante corta com a Espada Larga de Reishi as cabeças das cinco wyverns mortas, um golpe cada, e guarda cabeças e carcaças no Bolso do Viajante; com canto pleno fecha o ombro de Rolf e a ferida da gola de Gerard (cura intermediária); diz «Solidificação» e ergue pelo poço mais largo uma escada de luz azul sólida, em espiral, até o alto da colina, por onde sobe com Gerard, Pernida e Rolf",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000372",
+      "confidence": "high",
+      "id": "K1474",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000191"
+      }
+    },
+    {
+      "belief": "Na escada de luz que sobe do ninho, Aden, sentado num degrau de olhos fechados e manga esquerda vazia, visível só a Dante, oferece por graça livre ampliar a Blut Vene: a barreira de Dante poderá se abrir numa cúpula de veias azuis sobre quem ele escolher, com a mesma força imperial e sem mana, como o que ele fez com o entulho; Dante ainda não respondeu",
+      "about": [
+        "npc_aden"
+      ],
+      "source": "witnessed",
+      "event": "E000373",
+      "confidence": "high",
+      "id": "K1477",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000191"
+      }
+    },
+    {
+      "belief": "No pátio da guilda de Ars, os Quincy tiraram do nada as cinco carcaças sem cabeça das wyverns da Coroa e as venderam à guilda; Gerard gritou que foi o rei dos Quincy que abriu o céu",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000374",
+      "confidence": "high",
+      "id": "K1482",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000191"
+      }
+    },
+    {
+      "belief": "No pátio da guilda de Ars, Aden, sentado na beira de uma carroça vazia, visível só a Dante, ouve o filho aceitar em pensamento e amplia por graça livre a Blut Vene ao estágio 2: a barreira de Dante se abre numa cúpula de veias azuis (Anhaben) sobre quem ele escolher dentro da vista, com a mesma força imperial, sem mana e sem canto. Diz que é pelos que ele escolher",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000375",
+      "confidence": "high",
+      "id": "K1486",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "No pátio da guilda de Ars, Dante reparte em quatro partes iguais os 775765 cobres da venda das carcaças: 193941 para Gerard, para Pernida e para Rolf, 193942 para ele; Pernida faz a conta e nota que cada parte é o preço de uma wyvern inteira; Gerard aceita do rei; Rolf diz que ainda não jurou e aceita",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000376",
+      "confidence": "high",
+      "id": "K1487",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Pelo Elo, Dante chama Frida à guilda para ir ao palácio; ela responde que está indo, chega correndo da rua dos Tanoeiros de uniforme branco, vê as asas das wyverns no pátio, ouve de Gerard que foram cinco no mesmo fôlego e diz que da rua dos Tanoeiros viu o arco; segue o rei até o Palácio de Prata",
+      "about": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000377",
+      "confidence": "high",
+      "id": "K1495",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Os Quincy entregaram no Palácio de Prata as cinco cabeças das wyverns do ninho do labirinto oeste, e o camareiro pagou o contrato do rei",
+      "about": [
+        "pc_dante",
+        "npc_bruno_camareiro",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000378",
+      "confidence": "high",
+      "id": "K1502",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000193"
+      }
     }
   ]
 }

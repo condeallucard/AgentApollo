@@ -1,0 +1,341 @@
+{
+  "turn": "T000179",
+  "session": "S0004",
+  "base_revision": 175,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 605
+  },
+  "player_input": "Um pedido, o preço vai ser 1.200.000 Cobres. E eu vou ter que ir hoje. Afinal, a Guilda vai colocar isso no quadro, no nosso continente não tem muita gente forte, então pelo bem da vida de meus amigos aventureiros vou hoje. [Antecedente: governo e corte] Peço, com isso, ao rei um arauto da Coroa que anuncie a cessão no Vale antes dos Quincy chegarem. Enquanto estamos no Labirinto. Digam também sobre a divida da população que foi perdoada. Ir conversar com a Hilda a sós, fora da sala, antes de ir pros Wyverns.",
+  "intent": {
+    "type": "social.negociacao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante dá o preço das wyverns (1.200.000 cobres) e diz que vai hoje; pede ao rei um arauto que anuncie a cessão e o perdão da dívida no Vale; vai falar com Hilda a sós antes de ir ao ninho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d17+13",
+      "mode": "normal",
+      "dice": [
+        9
+      ],
+      "kept": 9,
+      "modifier": 13,
+      "total": 22,
+      "source": "engine",
+      "purpose": "dias de estrada de Ars ao Vale do Freixo",
+      "why": "faixa de região (travel.json#scale_days.regiao, 14–30), pelo oráculo NÃO a cidade vizinha",
+      "log_id": "D000186",
+      "id": "r1"
+    },
+    {
+      "formula": "2d6",
+      "mode": "normal",
+      "dice": [
+        4,
+        5
+      ],
+      "kept": 9,
+      "modifier": 0,
+      "total": 9,
+      "source": "engine",
+      "purpose": "famílias do Vale em servidão por dívida dos atrasados",
+      "why": "oráculo SIM; 64000 cobres de atrasados no total, famílias presas como criados",
+      "log_id": "D000187",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O Vale do Freixo fica a distância de cidade vizinha de Ars (até uma semana de estrada), e não de região inteira?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "O cadastro diz periferia ocidental de Asura, termo de reino grande; mas Hilda o oferece como vizinho de Ars, fala de fronteira e de cooperação de defesa com a capital, e a Coroa o administra direto, sem casa vassala no meio",
+      "roll": 88,
+      "answer": "NÃO",
+      "log_id": "D000184"
+    },
+    {
+      "question": "Há no Vale do Freixo moradores em servidão por dívida (servos, famílias ou criados presos) por causa dos atrasados à Coroa que foram perdoados?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Asura tem escravidão legal (F0018) e servidão por dívida é o caminho comum; mas os atrasados somam só 64000 cobres para 4500 pessoas, pouco por cabeça, e são dívida de imposto com a Coroa, que costuma cobrar por penhora antes de prender gente",
+      "roll": 22,
+      "answer": "SIM",
+      "log_id": "D000185"
+    }
+  ],
+  "resolution": "Sem teste: o preço é 240 mil por wyvern, dentro da faixa de um cartão S por criatura (economy.json#quest_rewards.S), e o rei já dissera que a Coroa paga o que a guilda não paga; o arauto não custa nada ao rei e lhe dá o crédito do perdão. Konrad decide pelo papel NPC (G2, G1). Servidão por dívida: oráculo incerto, 22, SIM; 2d6 = 9 famílias. Distância ao Vale: oráculo incerto, 88, NÃO a cidade vizinha; 1d17+13 = 22 dias (região). Fama: R0006 entregue em Ars, +8 renome dos Quincy (centenas), atrasado do T000176. Hilda a sós decide o que diz; para antes da resposta de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_konrad",
+      "decision": "Aceita o preço de 1.200.000 cobres pelas cinco wyverns, pago na entrega das cabeças ao camareiro, carcaças para quem caça; aceita mandar o arauto ao Vale com a cessão e o perdão dos atrasados, e acrescenta no pregão a soltura de quem está preso pela dívida, para o povo lembrar que foi o rei quem perdoou.",
+      "uses_knowledge": [
+        "K1392",
+        "K1399"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2",
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Leva Dante a sós ao vão da janela, agradece o pai vivo, admite que o tempo ajuda a casa dela e o avisa de que agora ele é o amigo da princesa para a corte, com o preço que isso tem; espera a resposta dele.",
+      "uses_knowledge": [
+        "K1386",
+        "K1393"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "grata e franca",
+        "intentions": [
+          "Que Dante saiba por ela o preço de ser o amigo da princesa",
+          "Usar o tempo que o pai ganhou para formar maioria"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Conta a Rolf e a Frida no corredor, alto, a cura do rei e o tratado.",
+      "uses_knowledge": [
+        "K1394"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "value": {
+        "id": "quest_ninho_wyverns_coroa",
+        "title": "O ninho das cinco wyverns",
+        "type": "contract",
+        "rank": "S",
+        "giver": "npc_rei_konrad",
+        "status": "accepted",
+        "briefing": "Contrato da Coroa, à parte do tratado do Vale (T000178–T000179): limpar o ninho de cinco wyverns de caverna adultas, rank S, no quarto andar do labirinto oeste, a duas horas de Ars. Preço pedido por Dante e aceito pelo rei: 1.200.000 cobres (240.000 por wyvern, dentro da faixa de um cartão S por criatura), pagos pelo camareiro na entrega da prova. As carcaças ficam com quem caça. Albrecht registra o ninho como cartão S no dia 22 se os Quincy não tiverem decidido antes.",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Matar as cinco wyverns do ninho do quarto andar",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar a prova ao camareiro do Palácio de Prata",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 1200000,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": null,
+        "on_ignore": "Albrecht põe o ninho no quadro como cartão S no dia 22 e aventureiros mais fracos podem aceitá-lo",
+        "on_fail": "A Coroa não paga e o ninho segue a duas horas de Ars",
+        "accepted_by": "pc_dante",
+        "party": [
+          "pc_dante"
+        ]
+      },
+      "reason": "contrato das wyverns com a Coroa, preço aceito por Konrad (T000179)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0018",
+        "day": 162042,
+        "description": "O arauto da Coroa chega a Freixo e anuncia a cessão do Vale aos Quincy, casa Silbern, o perdão dos atrasados dos moradores e a soltura das nove famílias presas em servidão por essa dívida",
+        "status": "pending",
+        "event": {
+          "type": "domain",
+          "location": "loc_vila_freixo",
+          "importance": 7
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 8,
+      "reason": "rumor R0006 entregue em Ars no dia 21 (a cidade, centenas; social.json#fame.gain): os Quincy trouxeram o elmo do gigante de ferro e o cartão subiu para S"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O Vale do Freixo fica a distância de cidade vizinha de Ars (até uma semana de estrada), e não de região inteira? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há no Vale do Freixo moradores em servidão por dívida (servos, famílias ou criados presos) por causa dos atrasados à Coroa que foram perdoados? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Nove famílias do Vale do Freixo estavam presas em servidão por dívida dos atrasados à Coroa; o pregão do rei as solta.",
+      "about": [
+        "loc_vale_freixo",
+        "dom_vale_freixo"
+      ],
+      "tags": [],
+      "secret": false
+    },
+    {
+      "statement": "De Ars ao Vale do Freixo são vinte e dois dias de estrada a cavalo no ritmo do mundo.",
+      "about": [
+        "loc_vale_freixo",
+        "loc_ars"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala do rei, Dante diz ao camareiro e a Konrad o preço das cinco wyverns: 1.200.000 cobres, e que vai hoje, porque amanhã a guilda põe o ninho no quadro, há pouca gente forte no continente e aventureiros vão morrer tentando. Konrad faz a conta, 240 mil por cabeça, o alto de um cartão S por bicho, e aceita: paga na entrega das cabeças ao camareiro, as carcaças são de quem caça. Dante pede um arauto da Coroa que anuncie no Vale a cessão e o perdão dos atrasados antes de os Quincy chegarem; Konrad aceita e manda o escriba escrever o pregão, acrescentando que quem está preso por essa dívida está solto. Hilda lê no cadastro que são nove famílias em servidão por dívida e que o arauto leva vinte e dois dias até Freixo.",
+      "witnesses": [
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "No vão de janela do corredor do Palácio de Prata, a sós, Hilda diz a Dante que ele lhe deu mais do que ela pediu, um pai vivo, e que um pai vivo é tempo, o que a casa dela tinha menos entre as três que querem o trono; avisa que os irmãos vão saber da cura antes do jantar, de quem curou e de que Dante disse diante do rei ser a favor dela, e que a partir de hoje ele é o amigo da princesa para a corte inteira, o que tem preço; quis que ele soubesse por ela.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No corredor do palácio, Gerard conta a Rolf e a Frida, alto o bastante para os guardas ouvirem, a cura do rei e o tratado.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "actors": [
+        "npc_gerard"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 21: contrato das wyverns com a Coroa a 1.200.000 cobres na entrega das cabeças; arauto ao Vale (chega no dia 43) com a cessão, o perdão e a soltura de nove famílias em servidão por dívida. A sós, Hilda agradece o pai vivo e avisa que Dante agora é o amigo da princesa para a corte.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "time_label": "manhã,dia21",
+    "situation": "Vão de janela no corredor do Palácio de Prata, fim da manhã do dia 21: a sós com Dante, Hilda agradeceu o pai vivo e avisou que agora ele é o amigo da princesa para a corte, com o preço disso; espera a resposta. Contrato das wyverns fechado: 1.200.000 cobres na entrega das cabeças. O arauto parte hoje e chega a Freixo no dia 43 com a cessão, o perdão e a soltura de nove famílias. Gerard conta tudo a Rolf e a Frida no corredor. Dante quer ir ao ninho hoje."
+  },
+  "menu": {
+    "options": [
+      "Dizer a Hilda que o preço já estava pago no momento em que ele disse em voz alta.",
+      "[Antecedente: governo e corte] Perguntar a Hilda o que cada um dos irmãos dela vai fazer quando souber.",
+      "Dizer a Hilda que vai ao ninho agora e que a primeira cabeça de wyvern sobe a colina antes do anoitecer.",
+      "Pedir a Hilda que avise a guilda que o ninho agora é contrato da Coroa, para Albrecht não pôr o cartão no quadro.",
+      "Despedir-se e ir ao labirinto oeste com Gerard, Pernida, Frida e Rolf."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, manhã\n\nDante não olha para a tábua de cera. Olha para o rei.\n\n— Um milhão e duzentos mil cobres.\n\nO estilete do camareiro para antes de riscar o primeiro número.\n\n— E vou hoje — continua Dante, no mesmo tom. — Amanhã a guilda põe o ninho no quadro. Neste continente não há muita gente forte. Alguém vai aceitar o cartão, e meus amigos aventureiros vão morrer tentando. Pelo bem deles, vou hoje.\n\nKonrad tamborila dois dedos na bengala.\n\n— Duzentos e quarenta mil por cabeça — diz, rouco. — É o que um cartão S paga por um bicho só, no alto. Cinco cartões de uma vez. — Os olhos cinzentos não se mexem. — Pago. Na entrega das cabeças, ao meu camareiro. As carcaças são de quem caça.\n\nO camareiro risca o número inteiro na cera e mostra a tábua ao rei, que acena uma vez.\n\n— E peço mais uma coisa — diz Dante. — Um arauto da Coroa. Que vá ao Vale anunciar a cessão antes de os Quincy chegarem, enquanto estamos no labirinto. E que diga ao povo que a dívida dele com a Coroa foi perdoada.\n\n— Isso me custa um cavalo e um homem que sabe ler alto. — Konrad quase sorri. — E faz o povo do Freixo lembrar que foi o rei quem perdoou. Feito.\n\nEle vira o rosto para o escriba.\n\n— Escreva o pregão. Cessão aos Quincy, casa Silbern. Atrasados perdoados. — Faz uma pausa e olha para o cadastro aberto sobre a mesa, onde Hilda deixou o dedo. — E quem está preso por essa dívida está solto desde a cera. Escreva isso também.\n\n🔮 Há no Vale gente presa em servidão por dívida dos atrasados perdoados? · incerto · d100 **22** → **SIM**\n🎲 Famílias presas pela dívida: 2d6 = **9**\n🔮 O Vale fica a até uma semana de estrada de Ars? · incerto · d100 **88** → **NÃO**: é distância de região.\n🎲 Dias de estrada do arauto até Freixo: 1d17+13 = **22**\n\n— Nove famílias — diz Hilda, lendo a margem do cadastro. — Pais servindo de criados para pagar o que deviam, filhos junto. Vão ouvir o pregão daqui a vinte e dois dias, que é o que um cavalo da Coroa leva até lá.\n\n⚙️ O arauto parte hoje e chega a Freixo no dia 43 da primavera, com a cessão, o perdão dos atrasados e a soltura das nove famílias.\n\nO escriba já está cortando outra pena.\n\n---\n\nNo corredor, Rolf se desencosta da parede quando a porta abre. Vê o rosto de Gerard, vê que Pernida não carrega mais a bolsa pesada, e não pergunta nada. Gerard pega Frida pelo cotovelo e a leva até a janela do fim do corredor para contar tudo a Rolf de uma vez, alto o bastante para os guardas ouvirem.\n\nHilda anda ao lado de Dante na direção contrária, até um vão de janela onde o corredor faz curva e a pedra abafa as vozes. Ali ela para. A luz da manhã bate de lado no rosto dela e na trança castanha.\n\nFica um tempo olhando para fora, para os telhados de Ars.\n\n— O senhor me deu mais do que eu pedi — diz por fim, sem se virar. — Eu pedi terra para um vizinho. O senhor me deu um pai vivo.\n\nEla se vira.\n\n— E vou ser honesta, porque o senhor foi comigo lá dentro. Um pai vivo é tempo. E das três casas que querem o trono, a minha era a que tinha menos tempo. — Os olhos cinzentos, os mesmos do pai, ficam em Dante. — Os meus irmãos vão saber da cura antes do jantar. Vão saber quem curou. E vão saber que o senhor disse diante do rei que é a favor de mim.\n\nEla respira devagar.\n\n— A partir de hoje, o senhor é o amigo da princesa para a corte inteira. Isso tem preço. Eu queria que o senhor soubesse por mim, e não por eles.\n\nAtrás deles, a voz de Gerard ecoa pelo corredor:\n\n— …e a mão dele não tremia mais, Rolf! Um rei curado com um canto!\n\nHilda não olha para trás. Espera Dante.\n\n1. Dizer a Hilda que o preço já estava pago no momento em que ele disse em voz alta.\n2. [Antecedente: governo e corte] Perguntar a Hilda o que cada um dos irmãos dela vai fazer quando souber.\n3. Dizer a Hilda que vai ao ninho agora e que a primeira cabeça de wyvern sobe a colina antes do anoitecer.\n4. Pedir a Hilda que avise a guilda que o ninho agora é contrato da Coroa, para Albrecht não pôr o cartão no quadro.\n5. Despedir-se e ir ao labirinto oeste com Gerard, Pernida, Frida e Rolf.\n6. Outra ação (descreva)",
+  "revision_after": 176,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 630,
+    "label": "K450 Primavera 21, 10:30"
+  },
+  "assigned": {
+    "events": [
+      "E000358",
+      "E000359",
+      "E000360"
+    ],
+    "knowledge": [
+      "K1400",
+      "K1401",
+      "K1402",
+      "K1403",
+      "K1404",
+      "K1405",
+      "K1406",
+      "K1407",
+      "K1408",
+      "K1409",
+      "K1410",
+      "K1411",
+      "K1412",
+      "K1413"
+    ],
+    "facts": [
+      "F0081",
+      "F0082",
+      "F0083",
+      "F0084"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T12:11:18+00:00",
+  "seal": "7289228d53a673e259b5925cb7d062de346c133af72013ebe8c395004ec2a81b"
+}

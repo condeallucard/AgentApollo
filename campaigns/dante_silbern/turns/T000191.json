@@ -1,0 +1,541 @@
+{
+  "turn": "T000191",
+  "session": "S0004",
+  "base_revision": 187,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "Cortar as cinco cabeças para o camareiro e guardar as carcaças. Curar Rolf e Gerard, solidificação, fazer uma escada de Luz até a gente poder andar em direção a Guilda para vender as carcaças antes de ir para o Salão do Rei.",
+  "intent": {
+    "type": "trade.sell",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante corta as cinco cabeças das wyverns para o camareiro, guarda tudo no Bolso, cura Rolf e Gerard, ergue uma escada de luz pelo poço, vai a pé com os três até a guilda de Ars e vende as carcaças sem cabeça a Albrecht, antes de ir ao Palácio de Prata"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d11+14",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 14,
+      "total": 20,
+      "source": "engine",
+      "purpose": "desconto (%) que Albrecht tira por wyvern sem cabeça e com dois furos de flecha, sobre os 193941 cobres da wyvern inteira",
+      "why": "a oferta de 193941 por wyvern inteira preservada (T000171, K1293) inclui a cabeça; a cabeça fica com a Coroa como prova (quest_ninho_wyverns_coroa); dentes, olhos e crista são parte pequena do lote, couro, asas, ossos e veneno o grosso (fauna.json#hunting.loot_is_economy): faixa de 15 a 25%",
+      "log_id": "D000281",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita a cura de pé, resmungando que a ferida era prova do milagre; sobe a escada de luz à frente, proclamando o rei para o vento",
+      "uses_knowledge": [
+        "K0012",
+        "K1328"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Sobe por último, tocando os degraus de luz com a ponta dos dedos; pergunta a Dante se a escada fica quando ele vai embora",
+      "uses_knowledge": [
+        "K0013",
+        "K1329"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Mexe o ombro curado, procura a cicatriz que não ficou e diz só «obrigado, majestade»; sobe ao lado de Dante calado, pensando no que é a família que lhe ofereceram",
+      "uses_knowledge": [
+        "K1282",
+        "K1330"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Sentado num degrau da escada de luz, à frente, oferece ao filho o que fez com as pedras: a Blut Vene que se abre em cúpula sobre quem ele escolher, a mesma barreira, sem custo; diz que é dele se quiser e que não precisa responder agora",
+      "uses_knowledge": [
+        "K1279",
+        "K1331"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Reconhece no arco os Quincy, avalia as carcaças no pátio e mantém a palavra da oferta: tira só a cabeça (um quinto, pelo dado) e não desconta os furos limpos; compra as cinco à vista para revender à capital",
+      "uses_knowledge": [
+        "K1293",
+        "K1308"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_helga_guilda",
+      "decision": "Chama Albrecht ao ver os Quincy e conta o pagamento em voz alta no balcão, mantendo em dia os registros dos Quincy",
+      "uses_knowledge": [
+        "K0304",
+        "K1196"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -15,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "cabecas_wyverns_ninho",
+        "name": "Cinco cabeças de wyvern de caverna S, inteiras, prova do contrato da Coroa (no Bolso do Viajante)",
+        "qty": 5,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "tags": [
+          "prova",
+          "bolso_do_viajante"
+        ],
+        "source": "T000191"
+      },
+      "reason": "cortadas com a Espada Larga de Reishi e guardadas no Bolso do Viajante"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_guilda_ars"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_guilda_ars",
+          "days": 0.0834
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "stats.hp.current",
+      "value": 83,
+      "reason": "cura:c1 intermediario: ombro esquerdo aberto fechado (217 → 300)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "stats.hp.current",
+      "value": 114,
+      "reason": "cura:c1 intermediario: ferida da gola fechada (186 → 300)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "path": "profile.outfit",
+      "value": "camisa de linho cru de mangas arregaçadas até o cotovelo; colete de couro marrom da guilda, com o emblema bordado no peito; calça de lã escura; botas de couro baixas, gastas no bico; pano de limpar as mãos enfiado no cinto",
+      "reason": "retrato na aparição (OUTFIT_MISSING)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "path": "profile.marks",
+      "value": [
+        "o nariz torto de uma fratura antiga, desviado para a esquerda",
+        "uma cicatriz fina e branca atravessando o dorso da mão esquerda",
+        "o grisalho só nas têmporas, o resto castanho"
+      ],
+      "reason": "retrato na aparição (PORTRAIT_MARKS)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "profile.outfit",
+      "value": "vestido de lã azul-escuro de mangas compridas, fechado até a gola; avental branco de balcão por cima, com bolso de pena; fita de couro prendendo o cabelo na nuca; sapatos baixos de couro",
+      "reason": "retrato na aparição (OUTFIT_MISSING)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "profile.marks",
+      "value": [
+        "sardas miúdas no nariz e nas maçãs do rosto",
+        "uma mancha de tinta que não sai no dedo médio da mão direita",
+        "uma pinta escura no canto da boca, do lado esquerdo"
+      ],
+      "reason": "retrato na aparição (PORTRAIT_MARKS)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.outfit",
+      "value": "armadura de placas de aço polido, amassada no ombro direito e na gola pela mordida da wyvern, com sangue seco por dentro e por fora; capa branca de lã até os tornozelos, rasgada na barra e manchada de sangue e poeira de osso; luvas de malha de aço; grevas e botas de aço",
+      "reason": "cura:c1 fechou a ferida; a roupa segue suja"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.outfit",
+      "value": "casaco de viagem de couro marrom-escuro com placas costuradas por dentro, até a coxa, rasgado no ombro esquerdo até a clavícula e duro de sangue seco; camisa de linho cinza rasgada junto; calça de lã escura; botas de couro gasto de cano alto; cinto largo com a bainha da espada",
+      "reason": "cura:c1 fechou o ombro; o casaco segue rasgado"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 775765,
+      "reason": "venda das cinco carcaças sem cabeça a Albrecht (r1: desconto 20% sobre 193941 por wyvern inteira, T000171)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars",
+      "value": {
+        "renome": 26,
+        "reputacao": 60,
+        "epithets": [
+          "o que curou o rei"
+        ]
+      },
+      "reason": "abre a conta do próprio Dante em Ars (social.json#fame.names: o que ele faz pelo título vai para ele; auditoria com o jogador, T000191): R0003 chuva com uma palavra, 'o líder dos Quincy' (centenas, +8, nunca pago); R0005 mantícora, 'o rei dos Quincy' (centenas, +8, tirado da conta dos Quincy); R0007 cura do coração do rei, chega hoje (a corte e a cidade, +10); reputação 60 pela cura do rei e pela chuva; epíteto que o mundo dá: o que curou o rei"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": -8,
+      "reason": "R0005 (mantícora, 'o rei dos Quincy') é da conta do Dante, não da casa (social.json#fame.names); os +8 do T000158 passam para regions.loc_ars"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 8,
+      "reason": "R0004 duelo de Gerard e Rolf diante de Hilda e Walter, entregue em Ars no dia 16 e nunca pago (centenas, social.json#fame.gain)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 8,
+      "reason": "R0008 Vale do Freixo cedido aos Quincy, chega a Ars hoje (centenas)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 12,
+      "reason": "R0009 arco de luz do tamanho de uma cidade sobre o labirinto, visto dos muros de Ars hoje (a cidade, centenas, topo da faixa)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.renome",
+      "value": 5,
+      "reason": "venda das cinco carcaças de wyvern S no pátio da guilda diante de dezenas (evento @2, rumor novo; dezenas)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/fame.json",
+      "path": "names.Quincy.regions.loc_ars.epithets",
+      "value": "os do arco",
+      "reason": "o mundo apelida depois do arco do dia 21 (R0009)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Os Quincy voltaram do labirinto oeste com as cinco wyverns de caverna da Coroa mortas, todas na mesma tarde do arco; venderam as carcaças sem cabeça à guilda de Ars por quase oitocentos mil cobres, e as cabeças vão para o palácio",
+      "origin": "loc_guilda_ars",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@2",
+      "as": "Quincy"
+    }
+  ],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No ninho do quarto andar, Dante corta com a Espada Larga de Reishi as cabeças das cinco wyverns mortas, um golpe cada, e guarda cabeças e carcaças no Bolso do Viajante; com canto pleno fecha o ombro de Rolf e a ferida da gola de Gerard (cura intermediária); diz «Solidificação» e ergue pelo poço mais largo uma escada de luz azul sólida, em espiral, até o alto da colina, por onde sobe com Gerard, Pernida e Rolf",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na escada de luz que sobe do ninho, Aden, sentado num degrau de olhos fechados e manga esquerda vazia, visível só a Dante, oferece por graça livre ampliar a Blut Vene: a barreira de Dante poderá se abrir numa cúpula de veias azuis sobre quem ele escolher, com a mesma força imperial e sem mana, como o que ele fez com o entulho; Dante ainda não respondeu",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 7
+    },
+    {
+      "type": "trade",
+      "summary": "No pátio da guilda de Ars, ao anoitecer, Dante tira do Bolso do Viajante as cinco carcaças sem cabeça das wyverns de caverna S do ninho da Coroa, diante de dezenas; Albrecht avalia couro, asas, ossos, ferrão e veneno, tira um quinto da oferta de 193941 por wyvern inteira pela cabeça que fica com a Coroa e compra as cinco por 155153 cada, 775765 cobres; Helga paga no balcão, 387 ouros e 1765 cobres; as cabeças ficam com Dante para o camareiro. Gerard proclama que foi o rei dos Quincy que abriu o céu",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_helga_guilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "public_summary": "No pátio da guilda de Ars, os Quincy tiraram do nada as cinco carcaças sem cabeça das wyverns da Coroa e as venderam à guilda; Gerard gritou que foi o rei dos Quincy que abriu o céu",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "promise",
+        "text": "Na escada de luz do ninho (dia 21 da primavera de K450), Aden ofereceu a Dante ampliar a Blut Vene: cúpula de veias azuis sobre quem ele escolher, mesma força imperial, sem mana. Dante ainda não respondeu; a entrega paga os feitos E000297 e E000357 (reward_deferred).",
+        "importance": 7,
+        "tags": [
+          "patrono",
+          "recompensa",
+          "blut_vene"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 190
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_albrecht_guilda",
+      "npc_helga_guilda"
+    ],
+    "summary": "Pátio da guilda de Ars, anoitecer do dia 21: as cinco carcaças sem cabeça das wyverns vendidas a Albrecht por 775765 cobres, carregadores começando a amarrar; a guilda inteira na porta olhando; as cinco cabeças no Bolso do Viajante para o camareiro do Palácio de Prata. Aden ofereceu na escada de luz a cúpula da Blut Vene; Dante ainda não respondeu."
+  },
+  "menu": {
+    "options": [
+      "Ir agora ao Palácio de Prata com os três e entregar as cinco cabeças ao camareiro.",
+      "Responder a Aden, em pensamento: aceitar a cúpula da Blut Vene.",
+      "Repartir a venda das carcaças com Gerard, Pernida e Rolf, como no gigante de ferro.",
+      "Contar a Frida pelo Elo o que houve no ninho e chamá-la à guilda."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 21 da primavera de K450, anoitecer · 📅 Cabeças ao camareiro, no Palácio de Prata · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera)\n\nO vento desce pelos dez poços e mexe a poeira de osso no chão do ninho. Lá em cima, cada furo é um ponto de céu branco, pequeno como uma moeda.\n\nA Espada Larga de Reishi nasce na mão de Dante com um zumbido agudo, larga e do tamanho de um homem, azul-branca como luz de lua em gelo. Ele passa pelas cinco do mesmo jeito: um passo, um corte. Cada golpe sai num estrondo grave e curto que o ninho devolve em eco, e a cabeça longa e chata, com a crista de placas, rola um palmo nos ossos e para. Cinco cortes, cinco cabeças. Os olhos amarelos continuam abertos.\n\nEle estende a mão livre. A cabeça da crista cortada some, como se o ar a engolisse, e depois a do ferrão lascado, a cinza, a de escamas escuras, a menor. Depois os corpos, cada um do comprimento de três carroças, com as asas dobradas e os dois furos limpos de flecha. O monte de ossos fica de repente grande demais, vazio no meio.\n\nRolf está encostado na parede ao pé da escada, com a mão direita apertando o ombro esquerdo. O sangue já secou escuro no couro rasgado do casaco, da clavícula até o cotovelo. Gerard, ao lado, ainda de joelhos, tem a gola da armadura afundada como lata pisada, e um fio vermelho desce dela por dentro da capa branca.\n\nDante põe uma palma no ombro de Rolf e a outra na gola de Gerard, e a voz dele enche o ninho, grave e sem pressa:\n\n— O que se rasgou já está fechado, no dia que eu vi. Voltem a ele.\n\nA luz sai branca das palmas, morna, com um tilintar de vidro fino. Por baixo do couro, Rolf sente a carne puxar de dentro para fora, como linha apertada num ponto. Na gola de Gerard o sangue para de escorrer no meio da gota.\n\n⚙️ Cura, canto pleno: ferimento profundo fechado nos dois (rank intermediário pela tabela; cura do Dante é rei). Rolf 217 → 300 PV · Gerard 186 → 300 PV.\n💧 Mana 3410 → 3395.\n\nRolf mexe o ombro. Gira, levanta o braço acima da cabeça, baixa. Enfia dois dedos pelo rasgo do casaco e procura a cicatriz. Não acha nenhuma.\n\n— Obrigado, majestade — diz, rouco. Só isso.\n\nGerard se levanta num tranco, a armadura batendo como sino rachado, e passa a mão enluvada na gola lisa por dentro.\n\n— Era prova, meu rei! — protesta, e não parece zangado. — Cada gota era prova do milagre! — Abre os braços para os poços. — Mas se o rei fecha, o rei fecha!\n\nDante olha para o poço mais largo, um furo redondo onde caberiam dois homens lado a lado, e diz uma palavra só:\n\n— Solidificação.\n\nO ar do poço se junta. Primeiro um degrau, azul e sólido, a um palmo do monte de ossos. Depois outro, mais alto, virando um pouco para a esquerda, e outro, e outro, nascendo um atrás do outro em espiral pelo furo acima, mais rápido do que alguém consegue subir. Cada um zumbe baixo, como cristal molhado tocado com o dedo. A espiral some lá no alto, no pedaço de céu.\n\n⚙️ Solidificação (Coleta de Mana Pura, rank santo: uma torre pequena de luz): escada em espiral do ninho até o alto da colina.\n💧 Mana 3395 → 3345.\n\nGerard sobe primeiro, de dois em dois degraus, e a voz dele vai na frente, rolando pelo poço:\n\n— Abram caminho! O rei dos Quincy sobe do fundo da terra pela própria luz!\n\nRolf vai ao lado de Dante, calado, com a mão na bainha. Pernida sobe por último e toca cada degrau com a ponta das luvas brancas, como quem confere se é de verdade.\n\n— Fica? — pergunta. — Quando o senhor for embora. A escada fica aqui, ou vai junto?\n\nNo meio da espiral, onde o ninho já é só um poço de escuro lá embaixo e o céu ainda está longe, tem alguém sentado num degrau.\n\nAden. De olhos fechados, a manga esquerda vazia caída no colo, a mão direita apoiada no degrau ao lado do corpo. Gerard passa por ele sem ver. Rolf também. Pernida chega a roçar a capa no joelho dele e continua subindo.\n\n— As pedras — diz Aden, baixo, e a voz chega de onde ele está, sem eco no poço. — Você viu o que eu fiz com elas.\n\nUma pausa do tamanho de um batimento.\n\n— A tua pele já para tudo que vem contra você. — Os dedos da mão direita se abrem um pouco sobre o degrau, como lá embaixo. — Ela pode se abrir. Uma cúpula, com as veias da tua barreira, sobre quem você escolher. A mesma força, sem gastar nada.\n\nOutra pausa.\n\n— É tua, se quiser, filho. Não precisa responder agora.\n\nEle não se levanta. Dante sobe, e quando olha de novo para trás, o degrau continua lá, azul, e o Aden continua sentado nele, do mesmo jeito.\n\nO alto da colina está quase escuro. O capim balança em volta de dez furos redondos e lisos, enfileirados como furos de agulha, e de cada um sai um fio de ar frio. A oeste, o sol já foi. A leste, a duas horas de passo, as muralhas de Ars começam a acender as primeiras tochas.\n\nA estrada passa em montagem: o cascalho sob as botas de aço de Gerard, que não para de falar; Rolf andando sem segurar o ombro pela primeira vez no dia; uma carroça de feno que encosta na vala para deixar os quatro passarem, o carroceiro olhando primeiro para eles e depois, por cima do ombro, para a colina de onde vieram.\n\nNo portão oeste há mais gente que o costume. Guardas, mulheres com cesto, dois aprendizes de ferreiro, todo mundo virado para o oeste, falando da mesma coisa.\n\n— …do tamanho da cidade, eu juro pela minha mãe, em cima das nuvens…\n\n— …e o sino. Você ouviu o sino? Lá da colina até aqui…\n\n— …os Quincy. Dizem que foram atrás das wyverns da Coroa.\n\nUm dos guardas vê a capa branca de Gerard e para de falar no meio da frase.\n\nNa guilda, o salão está cheio como dia de pagamento. As velas já estão acesas nos candeeiros de ferro. Numa mesa perto da porta, uma mulher-fera de orelhas de lobo cinzentas e braços cheios de cicatrizes de garra, de colete de couro aberto sobre uma camisa de linho, bate com o punho numa pele de lobo estendida e discute o preço com um comprador gordo, sem tirar os olhos da porta. No balcão do quadro, uma anã de tranças ruivas grossas como corda, avental de ferreira por cima da túnica, lê os cartões em voz alta para um rapaz que não sabe ler. Um pouco adiante, uma mulher alta de pele morena e brincos de osso nas duas orelhas, aventureira de arco às costas, conta a uma roda de quatro homens, com as mãos abertas no ar, o tamanho do arco que viu do muro.\n\nAlguém, numa mesa do fundo, está contando outra coisa:\n\n— …o rei Konrad. Dizem que o líder deles pôs a mão no peito do rei e curou o coração. Com canto.\n\n— E o rei deu um vale inteiro em troca — responde outro. — Foi o preço.\n\nEntão a mulher-fera vê a capa branca de Gerard na porta e a discussão do preço morre. A anã para no meio de um cartão. A da roda baixa as mãos. O salão inteiro vira a cabeça, e o barulho vai baixando de mesa em mesa até sobrar só o estalo das velas.\n\nHelga, no balcão, de avental branco por cima do vestido azul-escuro e sardas no nariz, já está de pé.\n\n— Senhor Albrecht! — chama, para a porta dos fundos, sem tirar os olhos de Dante.\n\nAlbrecht aparece enxugando as mãos num pano, as mangas da camisa de linho arregaçadas até o cotovelo e o nariz torto de fratura antiga vermelho de vento. O cabelo castanho curto, grisalho nas têmporas, está desarrumado, como de quem passou a tarde no muro olhando para o oeste.\n\n— Era vocês — diz, e não é pergunta. — O arco.\n\n— Era o meu rei! — troveja Gerard, e o salão inteiro ouve. — O meu rei abriu a montanha com a voz! As cinco morreram no mesmo fôlego!\n\nAlbrecht olha para Dante.\n\n— As cinco?\n\n— Pergunta para o pátio — diz Pernida, e depois, olhando para Dante: — Pode mostrar, não pode?\n\nNo pátio dos fundos, debaixo das tochas, Dante estende a mão, e as carcaças saem do nada uma atrás da outra: a da crista, a do ferrão lascado, a cinza, a de escamas escuras, a menor. Cada uma ocupa o comprimento de três carroças, as asas de couro cinza-ardósia caídas no chão de pedra, o ferrão de osso apontado para o muro. O pátio fica cheio de parede a parede. Atrás deles, na porta, a guilda inteira se aperta para ver, e alguém deixa cair uma caneca.\n\nAlbrecht anda em volta da primeira devagar, com o pano ainda na mão. Passa os dedos nas bordas dos dois furos de flecha, redondos, limpos, sem queimado. Abre uma asa e confere a membrana contra a tocha. Aperta a base do ferrão e vê o veneno brilhar na ponta. Depois vai até o pescoço cortado e fica olhando um tempo.\n\n— Sem cabeça.\n\n— As cabeças são da Coroa — diz Rolf, curto.\n\n— Eu sei. — Albrecht guarda o pano no cinto. — Eu disse cento e noventa e três mil, novecentos e quarenta e um cobres por wyvern inteira. A cabeça é parte disso: os dentes, os olhos, a crista. Pouca coisa perto do couro, das asas, dos ossos e do veneno. — Faz a conta de cabeça, os lábios mexendo. — Tiro um quinto. E os furos não tiram nada: são limpos como furo de sovela.\n\n🎲 Desconto de Albrecht pela cabeça (faixa de 15 a 25%, da oferta de 193.941 cobres pela wyvern inteira): 1d11+14 = 20 → 20%.\n⚙️ 155.153 cobres por carcaça × 5 = 775.765 cobres.\n\n— Cento e cinquenta e cinco mil, cento e cinquenta e três cada uma — diz. — Setecentos e setenta e cinco mil, setecentos e sessenta e cinco pelas cinco. A filial compra hoje e manda para a capital pelos carregadores amanhã cedo.\n\nPernida inclina a cabeça.\n\n— Quanto vale a cabeça, então? Sozinha. Um quinto de uma wyvern?\n\n— Para mim, um quinto — responde Albrecht. — Para a Coroa, pelo que dizem, bem mais.\n\nDante fecha. Helga volta ao balcão com dois rapazes e começa a contar ouro em pilhas de dez em cima de um pano verde, devagar, em voz alta, para o salão ouvir: trezentos e oitenta e sete ouros, e mil setecentos e sessenta e cinco cobres num saco à parte. Quatro carregadores já estão no pátio, de cordas na mão, olhando para as carcaças sem saber por onde começar.\n\n⚙️ Venda à guilda: +775.765 cobres (163.585 → 939.350). As cinco cabeças ficam no Bolso do Viajante, prova para o camareiro.\n\nNa porta do salão, a mulher-fera de orelhas de lobo cinzentas esqueceu a pele de lobo em cima da mesa. Está encostada no batente, de braços cruzados, olhando as asas no chão do pátio. A anã de tranças ruivas puxou um banco para subir nele e ver melhor. A do arco às costas não conta mais nada: só olha.\n\nGerard sobe num dos degraus do pátio, abre os braços e diz para a noite, para a guilda e para quem mais estiver ouvindo na rua:\n\n— Vocês viram o céu hoje! Lembrem! Foi o rei dos Quincy!\n\nDo outro lado da cidade, no alto, as janelas do Palácio de Prata já estão acesas. No Bolso, as cinco cabeças esperam.\n\n1. Ir agora ao Palácio de Prata com os três e entregar as cinco cabeças ao camareiro.\n2. Responder a Aden, em pensamento: aceitar a cúpula da Blut Vene.\n3. Repartir a venda das carcaças com Gerard, Pernida e Rolf, como no gigante de ferro.\n4. Contar a Frida pelo Elo o que houve no ninho e chamá-la à guilda.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "intermediario",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 15,
+      "mana_before": 3410,
+      "mana_after": 3395,
+      "effective_rank": "intermediario",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "uma palma no ombro esquerdo aberto de Rolf, a outra na gola amassada de Gerard; luz branca fecha a carne de dentro para fora nos dois",
+      "velocidade": "o tempo de um fôlego",
+      "verso": "O que se rasgou já está fechado, no dia que eu vi. Voltem a ele.",
+      "healing": "fraturas, ferimentos profundos, hemorragias",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 3410,
+      "mana_after": 3360,
+      "effective_rank": "santo",
+      "potency_multiplier": 1.1,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "o ar do poço mais largo se junta em degraus de luz azul sólida, em espiral, do monte de ossos até o alto da colina, largos o bastante para dois homens lado a lado",
+      "velocidade": "os degraus nascem um atrás do outro, mais rápido do que se sobe",
+      "verso": null,
+      "id": "c2"
+    }
+  ],
+  "reward_deferred": "Aden ofereceu na escada a ampliação da Blut Vene (cúpula Anhaben) pela mantícora e pelo Vale (E000297, E000357); a entrega espera a resposta de Dante, que é dele",
+  "revision_after": 188,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1166,
+    "label": "K450 Primavera 21, 19:26"
+  },
+  "assigned": {
+    "events": [
+      "E000372",
+      "E000373",
+      "E000374"
+    ],
+    "knowledge": [
+      "K1471",
+      "K1472",
+      "K1473",
+      "K1474",
+      "K1475",
+      "K1476",
+      "K1477",
+      "K1478",
+      "K1479",
+      "K1480",
+      "K1481",
+      "K1482",
+      "K1483",
+      "K1484"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0010"
+    ],
+    "memory": [
+      "M0010"
+    ]
+  },
+  "applied_at": "2026-11-07T20:18:11+00:00",
+  "seal": "0cc7f0d469c7c3dd10ea2ef4b96974315fa98cb069970df89db08ac7f098bc76"
+}

@@ -1,0 +1,11 @@
+{
+  "from": "npc_rei_konrad",
+  "edges": [
+    {
+      "to": "npc_hilda",
+      "bond": 3,
+      "attitude": "neutral",
+      "wants": "Que a filha prove que o apoio dela vale mais que promessa"
+    }
+  ]
+}

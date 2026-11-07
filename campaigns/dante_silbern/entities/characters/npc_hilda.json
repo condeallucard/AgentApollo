@@ -17,8 +17,8 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Mulher adulta de cabelo castanho-escuro preso em trança,olhos cinzentos,rosto oval e vestido azul-escuro de gola quadrada com mangas ajustadas;um anel de sinete na mão direita",
-    "build": "Mulher humana adulta de 1,72 m, ombros retos, cintura marcada, seios grandes e quadris proporcionais; postura firme sob vestido azul-escuro de gola quadrada e mangas ajustadas",
+    "appearance": "Mulher adulta de 29 anos, pele clara de quem vive dentro de salas; rosto oval, sobrancelhas escuras e retas, olhos cinzentos com um anel mais escuro na borda da íris (os do pai); boca larga de lábios finos, que fica reta quando pensa; cabelo castanho-escuro, quase preto na sombra, numa trança grossa até o meio das costas, fios curtos soltos na têmpora direita.",
+    "build": "Mulher humana adulta de 1,72 m, ombros retos e postura firme, cintura marcada, seios grandes e altos, quadris largos na proporção do resto",
     "personality": "Atenta,ambiciosa e prática;prefere conhecer interesses explícitos a ouvir fórmulas de lealdade",
     "voice": "Clara e precisa,frases que deixam espaço para resposta;dirige perguntas à pessoa que vai decidir",
     "background": "Filha adulta deKonrad,candidata à sucessão,rosto de fac_partido_hilda já no mapa;reúne casas menores,oficiais preteridos e novos apoios fora do círculo das grandes casas deErich",
@@ -30,7 +30,14 @@
       "capacidade de manter compromissos"
     ],
     "social_category": "elite_mortal",
-    "desire_match": "NÃO"
+    "desire_match": "NÃO",
+    "outfit": "vestido de lã fina azul-escuro de gola quadrada e mangas ajustadas até o pulso, corpete justo e saia até o chão; fita azul na ponta da trança; sapatos baixos de couro azul; anel de sinete na mão direita",
+    "marks": [
+      "sardas miúdas no dorso do nariz",
+      "a pinta pequena junto do canto esquerdo da boca",
+      "a cicatriz fina e branca atravessando os nós de dois dedos da mão esquerda",
+      "a mancha de tinta seca no dedo médio direito"
+    ]
   },
   "stats": {
     "attributes": {
@@ -72,7 +79,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_sala_hilda",
+  "location": "loc_palacio_prata",
   "conditions": [],
   "injuries": [],
   "titles": [],

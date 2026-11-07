@@ -1,0 +1,16 @@
+{
+  "npc": "npc_bruno_camareiro",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000193",
+    "decision": "Pede a prova, conta as cinco cabeças duas vezes, registra no livro e paga pelo contrato do rei, seiscentos ouros contados duas vezes",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "static_decisions": 1,
+  "last_appearance_turn": "T000193"
+}

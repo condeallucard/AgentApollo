@@ -877,6 +877,25 @@
         "day": 162015,
         "turn": "T000138"
       }
+    },
+    {
+      "belief": "Com o relógio de escolher o lado cheio, o barão Walter declara por carta às casas da estrada de Ars que apoia a princesa Hilda na sucessão.",
+      "about": [
+        "npc_barao_walter"
+      ],
+      "source": "witnessed",
+      "event": "E000355",
+      "confidence": "high",
+      "id": "K1385",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
     }
   ]
 }

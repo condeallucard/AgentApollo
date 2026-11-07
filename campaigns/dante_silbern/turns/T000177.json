@@ -1,0 +1,363 @@
+{
+  "turn": "T000177",
+  "session": "S0004",
+  "base_revision": 173,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 560
+  },
+  "player_input": "Ofereço 3 coisas. Um núcleo de Golem, avaliado por 504 ouros. Limpeza dos 5 Wyvern, sinceramente, Gerard quase morreu lutando contra um. Então mandar um rank S sozinho contra 5 Wyvern é considerado fatal, a guilda ofereceu (dizer o valor) para mim é um valor baixo e muitos aventureiros podem morrer. A cura do senhor eu ofereço de bom grado, Hilda é uma boa princesa.",
+  "intent": {
+    "type": "social.negociacao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante oferece ao rei o núcleo, a limpeza das cinco wyverns (argumentando o perigo e o cartão S baixo) e a cura do rei de bom grado"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A doença do coração do rei Konrad é mágica ou maldição (que não responde à cura comum)?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "O mapa político diz só velho e doente; nada no estado aponta feitiço, veneno ou maldição; a percepção dada por Aden mostrou um coração lento e falhando, que é o desgaste da idade; mas a sucessão é disputada e um herdeiro poderia ter interesse",
+      "roll": 86,
+      "answer": "NÃO",
+      "log_id": "D000183"
+    }
+  ],
+  "resolution": "A oferta não tem resistência; o que Konrad aceita é papel NPC (G1 escolher herdeiro e segurar as facções; G2 fronteira sem gastar o caixa). Doença: oráculo improvável, 86, NÃO mágica: cura comum serve. Konrad pede ver a cura; Dante cura pelo engine (cura, canto pleno, avançado: órgãos danificados; 40 de mana). O tempo ganho faz o rei aceitar: dita a cessão em soberania com o apoio que Hilda previu (terra e dívida, não prata) e pede neutralidade na sucessão. Relógio da Sucessão recua de 4 para 2. Iniciativa de Walter: relógio cheio, declara apoio a Hilda. Para antes da resposta de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_konrad",
+      "decision": "Pede para ver a cura ali, diante do escriba, e manda o guarda voltar ao lugar.",
+      "uses_knowledge": [
+        "K1356",
+        "K1353"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_rei_konrad",
+      "decision": "Curado, aceita a troca e dita os termos: o Vale em soberania como vizinho, a ponte consertada, os atrasados perdoados, a guarda da Coroa por no máximo uma estação, o núcleo para a Coroa, as wyverns por contrato à parte com o preço dito ao camareiro; e pede a neutralidade dos Quincy na sucessão enquanto ele viver.",
+      "uses_knowledge": [
+        "K1357",
+        "K1358",
+        "K1353"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vivo de novo, medindo o vizinho",
+        "intentions": [
+          "Selar a cessão do Vale com a neutralidade dos Quincy na sucessão",
+          "Usar o tempo que ganhou para escolher o herdeiro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Fica calada diante da condição do pai, a boca numa linha reta.",
+      "uses_knowledge": [
+        "K1352",
+        "K1340"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Diz a Dante, de onde está, que a alma do rei estava de partida e desfez as malas, por ora.",
+      "uses_knowledge": [
+        "K1354"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_barao_walter",
+      "decision": "Declara por carta às casas da estrada de Ars o apoio à princesa Hilda na sucessão: o relógio de escolher o lado encheu.",
+      "uses_knowledge": [
+        "K0956"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Subir a visconde apostando numa facção da sucessão",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Conhecer os Quincys após notícia do feito na região",
+            "priority": 3,
+            "status": "done"
+          }
+        ]
+      },
+      "perceived": [
+        "@4"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=coroa_asura].clock.filled",
+      "value": 2,
+      "reason": "Dante curou o coração do rei Konrad (T000177): a doença que empurrava a sucessão recua; as facções seguem"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rei_konrad.json",
+      "path": "profile.build",
+      "value": "Homem humano idoso de 1,84 m, ombros largos e peito ainda magro, pernas finas; desde a cura de Dante (dia 21 da primavera de K450) o coração bate firme, a cor voltou e as mãos não tremem; senta reto sem esforço.",
+      "reason": "cura avançada no coração (T000177)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A doença do coração do rei Konrad é mágica ou maldição (que não responde à cura comum)? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na audiência do Palácio de Prata, o líder dos Quincy pôs a mão no peito do rei Konrad e, com canto e luz, curou o coração doente dele.",
+      "origin": "loc_palacio_prata",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "accurate": true,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na audiência, Dante oferece ao rei Konrad três coisas: o núcleo do golem, avaliado pela guilda em 504 ouros, que Pernida põe na mesa; a limpeza do ninho das cinco wyverns S, porque Gerard voltou ferido de um só guardião S, um rank S sozinho contra cinco morre e o cartão S da guilda, de 50 a 300 ouros, é pouco para quem vai morrer; e a cura do rei, de bom grado, dizendo que Hilda é uma boa princesa. Konrad diz que isso ele sabe há mais tempo e pede para ver a cura ali, diante do escriba.",
+      "witnesses": [
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Dante põe a mão no peito do rei Konrad e canta a cura em voz plena; a luz entra pelo manto e refaz o coração cansado (doença natural, não mágica): o coração para de falhar, a cor volta, o rei respira fundo sem tosse e as mãos param de tremer. Gerard diz baixo que foi um milagre diante de um rei; Rolf ouve o canto do corredor.",
+      "witnesses": [
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "public_summary": "Na audiência, o líder dos Quincy curou com canto e luz o coração doente do rei Konrad.",
+      "importance": 9,
+      "feat": true,
+      "feat_rank": "A"
+    },
+    {
+      "type": "social",
+      "summary": "Curado, Konrad diz que Dante lhe deu tempo e manda o escriba escrever os termos: o Vale do Freixo cedido aos Quincy, casa Silbern, em soberania como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; os quarenta guardas da Coroa ficam no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo fica com a Coroa; as wyverns por contrato à parte, com o preço dito ao camareiro e a Coroa pagando o que a guilda não paga. E pede uma condição: enquanto ele viver, os Quincy não tomam lado na sucessão, nem por um filho nem pela filha, e respeitam o herdeiro que ele escolher. Hilda fica calada. A minuta espera a resposta de Dante.",
+      "witnesses": [
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 9
+    },
+    {
+      "type": "discovery",
+      "summary": "Durante a cura, Aden, junto da coluna e visível só para Dante, diz que a alma do rei estava de partida e desfez as malas, por ora.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Com o relógio de escolher o lado cheio, o barão Walter declara por carta às casas da estrada de Ars que apoia a princesa Hilda na sucessão.",
+      "witnesses": [],
+      "actors": [
+        "npc_barao_walter"
+      ],
+      "location": "loc_baronia_walter",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 21, audiência: Dante oferece núcleo, wyverns e cura; cura o coração de Konrad diante do escriba. O rei dita a cessão do Vale em soberania com ponte e atrasados perdoados, e pede a neutralidade dos Quincy na sucessão enquanto viver.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "time_label": "manhã,dia21",
+    "situation": "Sala de trabalho do rei no Palácio de Prata, manhã do dia 21: Dante ofereceu o núcleo, a limpeza das wyverns e a cura, e curou o coração do rei. Konrad ditou os termos ao escriba: o Vale do Freixo em soberania como vizinho, ponte consertada, atrasados perdoados, guarda da Coroa por no máximo uma estação, o núcleo para a Coroa, wyverns por contrato à parte com preço ao camareiro; e pede a neutralidade dos Quincy na sucessão enquanto viver. Hilda calada. A pena espera a resposta de Dante."
+  },
+  "menu": {
+    "options": [
+      "Aceitar os termos do rei: o Vale em soberania, a ponte, os atrasados perdoados, e a neutralidade na sucessão enquanto ele viver.",
+      "[Antecedente: governo e corte] Aceitar o Vale e o apoio, e trocar a neutralidade por uma promessa menor: os Quincy não erguem armas por nenhum herdeiro.",
+      "Recusar a neutralidade: os Quincy não prometem silêncio sobre uma boa princesa.",
+      "Dizer agora ao rei o preço das wyverns, antes de selar o Vale.",
+      "Pedir que o escriba leia a minuta inteira antes de responder."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Sala de audiências do Palácio de Prata · 🕰️ Dia 21 da primavera de K450, manhã\n\nDante não olha para a bolsa de Pernida. Olha para o rei.\n\n— Três coisas — diz.\n\nPernida tira o núcleo da bolsa de couro e o põe sobre o carvalho. A brasa presa na gaiola das próprias correntes acende devagar, como quem respira, e o escriba recua a cadeira meio palmo sem perceber.\n\n— Um núcleo de golem. Mana condensada em pedra, que se enche de novo puxando o ar. A guilda o avaliou em quinhentos e quatro ouros.\n\nKonrad não olha para a brasa. Continua olhando para Dante.\n\n— A limpeza das cinco wyverns. — A voz não sobe. — Gerard enfrentou um só guardião S, o golem que deu esse núcleo. Voltou para casa com dois furos no peito, a costela e o nariz quebrados. Um rank S sozinho contra cinco wyverns morre. A guilda vai pôr o ninho no quadro como um cartão S, e um cartão S paga de cinquenta a trezentos ouros. Para mim é pouco. E quem aceitar morre, e os que vierem buscar o corpo também.\n\nGerard, atrás dele, ergue o queixo e não diz nada sobre os furos. É a primeira vez desde que entrou.\n\n— E a cura do senhor. — Dante deixa uma pausa curta. — Essa eu ofereço de bom grado. Hilda é uma boa princesa.\n\nO silêncio dura o tempo de o braseiro estalar duas vezes. Hilda não se mexe; só os dedos, sobre o mapa, se fecham um pouco.\n\n— Boa — diz Konrad, rouco. Os olhos cinzentos vão até a filha e voltam. — Isso eu sei há mais tempo que o senhor.\n\nEle apoia as duas mãos na bengala e se inclina para a frente, o que lhe custa.\n\n— O núcleo eu entendo. As wyverns eu entendo. — Uma tosse, presa dentro do punho. — A cura eu quero ver. Aqui. Diante do escriba.\n\nUm dos guardas dá meio passo da porta quando Dante contorna a mesa. Konrad levanta dois dedos da bengala, e o guarda volta ao lugar.\n\n🔮 A doença do coração do rei é mágica ou maldição? · improvável · d100 **86** → **NÃO**: é o desgaste do corpo, não feitiço.\n\nDante para diante da cadeira e pousa a mão aberta no peito do rei, sobre o manto azul, onde o coração bate lento e pesado, perdendo uma batida a cada sete. Debaixo da palma, as costelas são finas como varas de cesto.\n\nEle canta em voz grave e plena, que enche a sala baixa até o teto:\n\n— Que o sangue volte ao seu caminho, e o que cansou de bater bata outra vez.\n\n✨ Cura, canto pleno · rank efetivo Avançado: órgãos danificados, recuperação plena · 💧 40 de mana (4000 → 3960)\n\nA luz entra pelo manto como água por um pano. Não clareia a sala; fica dentro do peito do rei, um brilho que se vê através do bordado de prata, e tem o som de um cristal tocado com a unha. Konrad abre a boca e não diz nada.\n\nJunto da coluna, Aden inclina a cabeça para o lado da cadeira, de olhos fechados.\n\n— Estava de partida — diz, baixo, e a voz chega de onde ele está. — Desfez as malas. — Uma pausa do tamanho de um batimento. — Por ora.\n\nNo corredor, do outro lado da porta, Rolf descruza os braços.\n\nO brilho apaga. Debaixo da mão de Dante, o coração bate uma vez, outra, outra, e não perde a sétima. Nem a oitava. A pele amarelada das têmporas do rei não fica jovem, fica viva: a cor sobe até as orelhas. Ele respira fundo, e o peito, que era fundo, enche até o fim, sem tosse.\n\nKonrad tira as mãos da bengala. Olha para elas. As veias continuam saltadas, mas não tremem.\n\n— Um milagre — diz Gerard, e pela primeira vez na vida ele diz baixo. — Diante de um rei.\n\n— O coração dele estava cansado de quê? — pergunta Pernida, ao escriba, que não responde porque não fechou a boca.\n\nFrida está com as orelhas de pé.\n\nO rei fica um tempo em silêncio, com a mão aberta sobre o próprio peito, no lugar onde a de Dante esteve. Quando fala, a voz ainda é rouca, mas não se parte no meio.\n\n— O senhor me deu tempo. É a única coisa que um rei não compra. — Ele volta a pôr a mão na bengala, sem se apoiar nela. — Então vamos usá-lo bem.\n\nVira-se para o escriba.\n\n— Escreva. O Vale do Freixo, cedido à casa dos Quincy, Silbern. Não em feudo: em soberania, como vizinho. — Os olhos voltam para Dante. — A Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados que devem a ela. Os quarenta guardas da Coroa ficam no Vale até os Quincy porem os seus, e não mais que uma estação. O núcleo fica com a Coroa. As wyverns, contrato à parte, como o senhor disse: diga o preço ao camareiro, e a Coroa paga o que a guilda não paga.\n\nO escriba escreve depressa, a pena rangendo.\n\n— E uma coisa minha. — Konrad não muda o tom. — Enquanto eu viver, os Quincy não tomam lado na minha sucessão. Nem pelo meu filho, nem pelo outro, nem pela minha filha. Quando eu escolher, o vizinho respeita quem eu escolher.\n\nHilda levanta os olhos do mapa para o pai. Não diz nada. A boca fica fechada numa linha reta.\n\nA pena do escriba para no ar, esperando.\n\n1. Aceitar os termos do rei: o Vale em soberania, a ponte, os atrasados perdoados, e a neutralidade na sucessão enquanto ele viver.\n2. [Antecedente: governo e corte] Aceitar o Vale e o apoio, e trocar a neutralidade por uma promessa menor: os Quincy não erguem armas por nenhum herdeiro.\n3. Recusar a neutralidade: os Quincy não prometem silêncio sobre uma boa princesa.\n4. Dizer agora ao rei o preço das wyverns, antes de selar o Vale.\n5. Pedir que o escriba leia a minuta inteira antes de responder.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "avancado",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 4000,
+      "mana_after": 3960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "a mão no peito do rei, sobre o coração; a luz entra pelo manto e refaz o músculo cansado do coração",
+      "velocidade": null,
+      "verso": "Que o sangue volte ao seu caminho, e o que cansou de bater bata outra vez.",
+      "healing": "lesões graves, órgãos danificados, recuperação acelerada plena",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 174,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 585,
+    "label": "K450 Primavera 21, 09:45"
+  },
+  "assigned": {
+    "events": [
+      "E000351",
+      "E000352",
+      "E000353",
+      "E000354",
+      "E000355"
+    ],
+    "knowledge": [
+      "K1361",
+      "K1362",
+      "K1363",
+      "K1364",
+      "K1365",
+      "K1366",
+      "K1367",
+      "K1368",
+      "K1369",
+      "K1370",
+      "K1371",
+      "K1372",
+      "K1373",
+      "K1374",
+      "K1375",
+      "K1376",
+      "K1377",
+      "K1378",
+      "K1379",
+      "K1380",
+      "K1381",
+      "K1382",
+      "K1383",
+      "K1384",
+      "K1385"
+    ],
+    "facts": [
+      "F0080"
+    ],
+    "rumors": [
+      "R0007"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T11:11:33+00:00",
+  "seal": "4f1cfa0c6635072009cc31ddce85d3915d79f311ff729aec95f0d3f7a092c6ff"
+}

@@ -2,142 +2,166 @@
   "active": false,
   "round": 4,
   "order": [
-    "npc_golem_labirinto",
+    "npc_wyvern_crista",
+    "npc_wyvern_ferrao",
+    "npc_wyvern_cinza",
+    "pc_dante",
     "npc_pernida",
+    "npc_wyvern_ardosia",
     "npc_rolf",
-    "npc_frida",
-    "npc_gerard"
+    "npc_gerard",
+    "npc_wyvern_menor"
   ],
   "participants": [
     {
-      "id": "npc_golem_labirinto",
-      "side": "guardiao",
+      "id": "npc_wyvern_crista",
+      "side": "ninho",
       "initiative": 20,
       "engaged": [
-        "npc_gerard"
+        "pc_dante"
+      ],
+      "far": []
+    },
+    {
+      "id": "npc_wyvern_ferrao",
+      "side": "ninho",
+      "initiative": 20,
+      "engaged": [
+        "pc_dante"
+      ],
+      "far": []
+    },
+    {
+      "id": "npc_wyvern_cinza",
+      "side": "ninho",
+      "initiative": 17,
+      "engaged": [],
+      "far": [
+        "pc_dante"
+      ]
+    },
+    {
+      "id": "pc_dante",
+      "side": "quincy",
+      "initiative": 16,
+      "engaged": [
+        "npc_wyvern_ardosia",
+        "npc_wyvern_crista",
+        "npc_wyvern_ferrao"
       ],
       "far": [
-        "npc_rolf",
-        "npc_frida"
+        "npc_wyvern_cinza"
       ]
     },
     {
       "id": "npc_pernida",
       "side": "quincy",
-      "initiative": 17,
-      "engaged": [],
+      "initiative": 10,
+      "engaged": [
+        "npc_wyvern_menor"
+      ],
+      "far": []
+    },
+    {
+      "id": "npc_wyvern_ardosia",
+      "side": "ninho",
+      "initiative": 8,
+      "engaged": [
+        "pc_dante"
+      ],
       "far": []
     },
     {
       "id": "npc_rolf",
       "side": "quincy",
-      "initiative": 9,
+      "initiative": 8,
       "engaged": [],
-      "far": [
-        "npc_golem_labirinto"
-      ]
-    },
-    {
-      "id": "npc_frida",
-      "side": "quincy",
-      "initiative": 9,
-      "engaged": [],
-      "far": [
-        "npc_golem_labirinto"
-      ]
+      "far": []
     },
     {
       "id": "npc_gerard",
       "side": "quincy",
       "initiative": 7,
       "engaged": [
-        "npc_golem_labirinto"
+        "npc_wyvern_menor"
+      ],
+      "far": []
+    },
+    {
+      "id": "npc_wyvern_menor",
+      "side": "ninho",
+      "initiative": 7,
+      "engaged": [
+        "npc_pernida",
+        "npc_gerard"
       ],
       "far": []
     }
   ],
-  "id": "enc_golem_labirinto3",
+  "id": "enc_ninho_wyverns",
   "location": "loc_labirinto_oeste",
-  "phase": "decisao",
+  "phase": "abertura",
   "terms": {
     "nonlethal": false,
-    "finish": "destruição do guardião ou retirada",
+    "finish": "morte das cinco ou retirada",
     "territorial_stake": false,
-    "pc_condition": "Dante vem pela sombra se Gerard e Pernida acharem que vão perder (T000161)"
+    "pc_condition": "contrato da Coroa: cabeças como prova"
   },
   "spectators": [],
   "log": [
     {
       "round": 1,
       "order": [
-        "npc_golem_labirinto",
+        "npc_wyvern_crista",
+        "npc_wyvern_ferrao",
+        "npc_wyvern_cinza",
+        "pc_dante",
         "npc_pernida",
+        "npc_wyvern_ardosia",
         "npc_rolf",
-        "npc_frida",
-        "npc_gerard"
+        "npc_gerard",
+        "npc_wyvern_menor"
       ],
-      "summary": "golem acerta Gerard (75, r7–r10); Pernida prende o golem (r11, falha crítica); Gerard abre o ombro (95, r12–r15); o golem se solta pelo corte (r16)",
+      "summary": "as três primeiras dormem; Dante entra no meio pelo Hirenkyaku; os nervos de Pernida prendem crista, ferrão e cinza (r10–r12) e as escamas escuras e a menor se soltam (r13–r14); escamas escuras morde Dante e ele apara com a palma (r15–r16); a menor mergulha em Rolf, que apara mal e leva 83 (r17–r20)",
       "rolls": [
-        "T000161:r7",
-        "T000161:r11",
-        "T000161:r12",
-        "T000161:r16"
+        "T000183:r10",
+        "T000183:r15",
+        "T000183:r17"
       ]
     },
     {
       "round": 2,
-      "order": [
-        "npc_golem_labirinto",
-        "npc_pernida",
-        "npc_rolf",
-        "npc_frida",
-        "npc_gerard"
-      ],
-      "summary": "golem acerta Gerard (79, r1–r4) e leva 119 da Hoffnung; nervos de Pernida falham (r5); Gerard com 2 degraus do Milagre corta o quadril (105, r6–r9)",
+      "summary": "crista e ferrão seguem presas, a cinza se solta (r1–r3); Dante solta o Qual Kreis nas cinco: crista 63, ferrão 137 (crítico), cinza 86, escamas escuras 91, menor 50 (r4–r13); a crista se solta com o dano (r14), o ferrão fica (r15); Pernida manda os nervos de novo: prende escamas escuras e a menor, crista e cinza escapam (r16–r19); escamas escuras não sai (r20); Rolf erra a menor (r21); Gerard corta a menor, 82 (r22–r24, r27), e ela se solta (r28); a menor morde Gerard, que não apara: 114 (r29–r30)",
       "rolls": [
-        "T000163:r1",
-        "T000163:r5",
-        "T000163:r6"
+        "T000185:r4",
+        "T000185:r22",
+        "T000185:r29"
       ]
     },
     {
       "round": 3,
-      "order": [
-        "npc_golem_labirinto",
-        "npc_pernida",
-        "npc_rolf",
-        "npc_frida",
-        "npc_gerard"
-      ],
-      "summary": "Gerard apara o golpe com Hoffnung (r1–r2) e o golem leva 68 (r3); Pernida recua para olhar; Gerard abre o peito do golem até a brasa (86, r4–r7)",
+      "summary": "a crista morde Dante e erra (r1); o ferrão não sai (r2); a cinza sobe ao teto; Dante manda os feridos recuarem e solta o Qual Kreis de novo: crista 102, ferrão 84, cinza 66, escamas escuras 51, menor 98 (r3–r16); ferrão e escamas escuras se soltam com o dano (r17–r18); Pernida prende de novo o ferrão e a menor (r19–r22); escamas escuras morde Dante, aparado com a palma (r23–r24); Rolf e Gerard recuam pela parede para trás de Pernida; a menor arrebenta os nervos no fim da vez (r25)",
       "rolls": [
-        "T000164:r1",
-        "T000164:r3",
-        "T000164:r4"
+        "T000186:r3",
+        "T000186:r23",
+        "T000186:r25"
       ]
     },
     {
       "round": 4,
-      "order": [
-        "npc_golem_labirinto",
-        "npc_pernida",
-        "npc_rolf",
-        "npc_frida",
-        "npc_gerard"
-      ],
-      "summary": "Gerard apara o golpe mais forte do golem (r1–r2); Hoffnung devolve 95 e o golem cai (r3); a brasa segue inteira (oráculo); Pernida tira o núcleo intacto (r4). Fim.",
+      "summary": "a crista morde Dante e erra feio (r1); o ferrão se solta no fim da vez (r2); a cinza desce do teto até perto; Dante canta e solta o Sankt Bogen imperial: dez flechas, duas em cada, todas acertam (r3–r12); as cinco morrem; fim do encontro",
       "rolls": [
-        "T000165:r1",
-        "T000165:r3",
-        "T000165:r4"
+        "T000189:r1",
+        "T000189:r3",
+        "T000189:r12"
       ]
     }
   ],
   "result": {
-    "winner": "npc_gerard",
-    "loser": "npc_rolf",
-    "reason": "rendicao",
-    "round": 2,
-    "nonlethal": true
+    "winner": "pc_dante",
+    "loser": "ninho",
+    "reason": "morte das cinco",
+    "round": 4,
+    "nonlethal": false
   }
 }

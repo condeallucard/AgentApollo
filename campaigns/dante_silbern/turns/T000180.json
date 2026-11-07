@@ -1,0 +1,273 @@
+{
+  "turn": "T000180",
+  "session": "S0004",
+  "base_revision": 176,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 630
+  },
+  "player_input": "Em Cena: Peço para avisarem a Marta para ser Regente temporária, Ministro da Defesa, temporário, Rolf se ele aceitar. Ministro do Quartel General - Inteligência, Pernida, Fazenda Temporário - Hans. Dizer a Hilda que o preço já estava pago no momento em que ele disse em voz alta. E que ela venha me ver quando quiser, porque Dante acha ela bonita.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Hilda que o preço já estava pago e a convida a vê-lo porque a acha bonita; nomeia Marta regente, Hans fazenda, Pernida inteligência e Rolf defesa, temporários"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: palavras de Dante e nomeações aceitas ou não pelo papel NPC. Hilda (G1, K1409) aceita o elogio com cuidado e marca a visita para a volta com a primeira cabeça; oferece o pajem. Pernida (G2) aceita. Rolf (G2, ficha: zeloso pelos compromissos) aceita como trabalho até o fim da primavera, sem jurar. Marta e Hans só respondem quando a carta chegar (taverna a menos de uma hora: fato do oráculo). Retrato de Hilda detalhado na ficha antes de narrar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Cora e quase ri do elogio, aponta com humor que é uma princesa num corredor do pai, e diz que vem ver Dante quando ele voltar com a primeira cabeça, sem dizer mais ali.",
+      "uses_knowledge": [
+        "K1409",
+        "K1400"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "lisonjeada e cuidadosa",
+        "intentions": [
+          "Visitar Dante quando ele voltar com a primeira cabeça de wyvern",
+          "Usar o tempo que o pai ganhou para formar maioria"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Oferece um pajem seu a cavalo para levar hoje a carta de Dante aos pais dele, e o papel e a pena.",
+      "uses_knowledge": [
+        "K1409"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta se quartel-general é onde se sabe as coisas antes dos outros e aceita a inteligência.",
+      "uses_knowledge": [
+        "K1412"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Aceita a defesa do Vale até o fim da primavera, como trabalho, e deixa o juramento para o prazo.",
+      "uses_knowledge": [
+        "K1410"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Repor provisões em Ars e seguir ao Porto Leste em busca de contratos de escolta",
+            "priority": 4,
+            "status": "dropped"
+          },
+          {
+            "id": "G2",
+            "text": "Andar com os Quincy até o fim da primavera e então dar a resposta de lealdade",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Organizar a defesa do Vale antes de os 40 guardas da Coroa saírem no verão"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Diz que o coração não precisa de pasta e vai na frente.",
+      "uses_knowledge": [
+        "K1413"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta de 29 anos, pele clara de quem vive dentro de salas, sardas miúdas no dorso do nariz; rosto oval, sobrancelhas escuras e retas, olhos cinzentos com um anel mais escuro na borda da íris (os do pai); pinta pequena junto do canto esquerdo da boca; boca larga de lábios finos, que fica reta quando pensa; cabelo castanho-escuro, quase preto na sombra, numa trança grossa até o meio das costas presa com fita azul, fios curtos soltos na têmpora direita; mancha de tinta seca no dedo médio direito; cicatriz fina e branca, antiga, atravessando os nós de dois dedos no dorso da mão esquerda; vestido azul-escuro de gola quadrada com mangas ajustadas; anel de sinete na mão direita.",
+      "reason": "retrato detalhado pedido pelo jogador (achado de descrição, 2026-11-07); acrescenta traços únicos sem contradizer a ficha"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "ministros",
+      "value": [
+        {
+          "npc": "npc_pernida",
+          "pasta": "inteligencia",
+          "traco": "curioso",
+          "origem_da_confianca": "a mão esquerda do Rei das Almas, Quincy desde o reencontro; batedor do labirinto e autor do relatório das wyverns",
+          "verba_estacao_copper": 0,
+          "delegacao": "verba"
+        },
+        {
+          "npc": "npc_rolf",
+          "pasta": "defesa",
+          "traco": "prático",
+          "origem_da_confianca": "Rei do Norte vencido por Gerard e curado por Dante; anda com os Quincy até o fim da primavera; aceitou a pasta como trabalho temporário (T000180)",
+          "verba_estacao_copper": 0,
+          "delegacao": "verba"
+        }
+      ],
+      "reason": "nomeações de Dante aceitas em cena (T000180); verbas a definir na primeira estação"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0019",
+        "day": 162020,
+        "description": "O pajem de Hilda entrega a Marta e a Hans, na taverna da estrada de Ars, a carta de Dante: Marta regente do Vale do Freixo e Hans na fazenda, por ora",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_taverna_hans_marta",
+          "actors": [
+            "npc_marta",
+            "npc_hans"
+          ],
+          "importance": 6
+        },
+        "at": "tarde"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No vão de janela do corredor do palácio, Dante diz a Hilda que o preço já estava pago no momento em que ele disse em voz alta, e que ela venha vê-lo quando quiser, porque a acha bonita. Hilda cora até a gola, quase ri, diz que ele fala isso a uma princesa num corredor do pai dela com o campeão gritando perto, e responde que vem quando ele voltar com a primeira cabeça, sem dizer mais ali porque as paredes repetem tudo.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5
+    },
+    {
+      "type": "domain",
+      "summary": "No corredor do palácio, Dante nomeia: Marta regente do Vale por ora e Hans fazenda por ora, por carta; Pernida ministro do quartel-general, a inteligência, e aceita; Rolf ministro da defesa, temporário, se aceitar: Rolf aceita até o fim da primavera como trabalho, sabendo que os 40 guardas da Coroa saem no verão, e deixa o juramento para o prazo. Gerard diz que o coração não precisa de pasta e vai na frente. Hilda oferece um pajem a cavalo para levar hoje a carta aos pais de Dante, na taverna a menos de uma hora dos portões.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_frida",
+        "npc_hilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6,
+      "domain": "dom_vale_freixo"
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 21: Dante diz a Hilda que o preço já estava pago e que a acha bonita; ela vem vê-lo quando ele voltar com a primeira cabeça. Pernida assume a inteligência e Rolf a defesa (temporário); a carta a Marta (regente) e Hans (fazenda) vai pelo pajem de Hilda.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "time_label": "manhã,dia21",
+    "situation": "Corredor do Palácio de Prata, fim da manhã do dia 21: Hilda disse que vem ver Dante quando ele voltar com a primeira cabeça. Nomeações: Pernida na inteligência e Rolf na defesa, temporário até o fim da primavera, aceitaram; Marta regente e Hans fazenda, por carta que o pajem de Hilda leva hoje à tarde, sem resposta ainda. Hilda estende papel e pena para a carta. Frida ficou sem pasta. O grupo vai ao ninho das wyverns hoje."
+  },
+  "menu": {
+    "options": [
+      "Escrever a carta aos pais e entregá-la ao pajem de Hilda.",
+      "Dar a Frida um lugar também: a guarda pessoal do rei.",
+      "Ir agora ao labirinto oeste com Gerard, Pernida, Frida e Rolf, para o ninho.",
+      "[Antecedente: guerra e comando] Antes de descer, ordenar o plano das wyverns: quem segura a saída, quem fica atrás, onde Dante entra.",
+      "Passar na guilda antes e avisar Albrecht que o ninho é contrato da Coroa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, fim da manhã\n\n— O preço já estava pago — diz Dante — no momento em que eu disse em voz alta.\n\nHilda não responde logo. Fica olhando para ele no vão da janela, com a luz batendo de lado.\n\nDante olha para ela do jeito que se olha alguém pela primeira vez sem mesa no meio. Ela tem vinte e nove anos e 1,72 m; a cabeça dela chega ao queixo dele. Pele clara de quem passa os dias dentro de salas, com sardas miúdas no dorso do nariz que só se veem de perto. Rosto oval, sobrancelhas escuras e retas, e olhos cinzentos com um anel mais escuro na borda da íris, os mesmos do rei, só que menos cansados. Junto do canto esquerdo da boca, uma pinta pequena. A boca é larga e de lábios finos, e fica reta quando ela pensa, como ficou lá dentro. O cabelo castanho-escuro, quase preto na sombra, desce numa trança grossa até o meio das costas, presa embaixo com fita azul, e dois fios curtos escaparam na têmpora direita. Ombros retos, postura de quem foi ensinada a sentar sem encostar. O vestido azul-escuro de gola quadrada marca a cintura fina e abre no peito sobre seios grandes e cheios, e cai reto pelos quadris largos na medida deles. As mangas justas terminam no punho. Na mão direita, o anel de sinete e uma mancha de tinta seca no dedo médio, de quem escreve mais do que os criados. No dorso da mão esquerda, uma cicatriz fina e branca, antiga, que atravessa os nós de dois dedos.\n\n— E venha me ver quando quiser — diz Dante, baixo. — Acho a senhora bonita.\n\nA cor sobe do pescoço dela até a linha da gola quadrada. Ela não desvia os olhos; o canto da boca com a pinta é o primeiro a ceder.\n\n— O senhor diz isso a uma princesa — responde, e a voz sai mais baixa do que ela quis —, num corredor do pai dela, com o seu campeão gritando a vinte passos.\n\nEla solta o ar pelo nariz, quase um riso.\n\n— Venho. Quando o senhor voltar com a primeira cabeça. — Passa os dedos manchados de tinta pelos dois fios soltos da têmpora, que não ficam no lugar. — E não digo mais nada aqui, porque estas paredes repetem tudo.\n\n---\n\nNo fim do corredor, Gerard está terminando a cura do rei pela terceira vez para Rolf, com gestos. Frida ouve com as orelhas de pé. Pernida conta os guardas.\n\nDante para diante dos quatro. Hilda vem dois passos atrás.\n\n— Mandem avisar Marta — diz Dante. — Regente do Vale, por ora. Hans, a fazenda, por ora. — Os olhos passam para Pernida. — Pernida, o quartel-general. Inteligência.\n\nPernida inclina a cabeça.\n\n— Quartel-general é onde se sabe as coisas antes dos outros?\n\n— É.\n\n— Então aceito. Eu já faço isso.\n\nDante olha para Rolf.\n\n— A defesa do Vale. Temporária. Se você aceitar.\n\nRolf não responde de imediato. Coça a barba curta com o polegar e olha para Gerard, para Dante, para o chão de pedra clara.\n\n— Até o fim da primavera — diz, rouco. — Como trabalho. Quarenta guardas da Coroa saem no verão; alguém tem de saber quem fica na ponte. — Uma pausa. — Jurar é outra conversa. Essa eu respondo no prazo.\n\n— O coração não precisa de pasta! — Gerard bate o punho no peito. — O coração vai na frente!\n\nHilda, atrás, já tirou do cinto uma folha dobrada e um estojo de pena.\n\n— A taverna dos seus pais fica a menos de uma hora dos portões. Mando um pajem meu a cavalo com a carta, agora. — Ela estende a folha a Dante. — A letra tem de ser a sua.\n\n⚙️ Pernida é o ministro da Inteligência e Rolf o da Defesa, temporário até o fim da primavera. A carta a Marta (regente) e a Hans (fazenda) vai hoje à tarde pelo pajem de Hilda; os dois ainda não responderam.\n\nFrida olha de um para o outro, sem pasta, com as mãos fechadas na frente do cinto.\n\n1. Escrever a carta aos pais e entregá-la ao pajem de Hilda.\n2. Dar a Frida um lugar também: a guarda pessoal do rei.\n3. Ir agora ao labirinto oeste com Gerard, Pernida, Frida e Rolf, para o ninho.\n4. [Antecedente: guerra e comando] Antes de descer, ordenar o plano das wyverns: quem segura a saída, quem fica atrás, onde Dante entra.\n5. Passar na guilda antes e avisar Albrecht que o ninho é contrato da Coroa.\n6. Outra ação (descreva)",
+  "revision_after": 177,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 645,
+    "label": "K450 Primavera 21, 10:45"
+  },
+  "assigned": {
+    "events": [
+      "E000361",
+      "E000362"
+    ],
+    "knowledge": [
+      "K1414",
+      "K1415",
+      "K1416",
+      "K1417",
+      "K1418",
+      "K1419",
+      "K1420",
+      "K1421",
+      "K1422",
+      "K1423"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T12:39:35+00:00",
+  "seal": "7ba45ce1cae3f50601ebe4165d02bf36b93b85b9ea726054c33d4c68d4703e68"
+}

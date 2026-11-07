@@ -1,0 +1,388 @@
+{
+  "turn": "T000178",
+  "session": "S0004",
+  "base_revision": 174,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 585
+  },
+  "player_input": "É uma boa oferta, Rei Konrad. Aceito, mas peço que olhe sobre a neutralidade. Não é tomar lado, mas dizer que não somos a favor da Hilda seria mentira, porque ela me ajudou muito e por nós, ajudamos o senhor. Independente de quem ganhe, somos a favor da Coroa de Ars e não tenho pretensões com isso. Mas apoiar uma amiga é o mínimo que eu deveria retribuir depois de toda a ajuda. [Antecedente Governo, corte, diplomacia]",
+  "intent": {
+    "type": "social.negociacao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aceita os termos e pede ao rei que reveja a neutralidade: não tomar lado, mas sem negar que é a favor de Hilda, sendo a favor da Coroa ganhe quem ganhar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 17,
+      "dc_basis": "CD 17 = passiva de quem resiste: npc_rei_konrad Carisma 17 (CAR 17, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "com sobra",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 26 +4 distribuicao_da_alma → mod +10 (ficha pc_dante) · antecedente: governo e corte → vantagem (SM 5-A item 7; config.background.domain_skills) · CD 17 = passiva de quem resiste: npc_rei_konrad Carisma 17 (CAR 17, treino elite_mortal +4) (rules/checks.json#forms) · faixa: CAR 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'teto mortal (lendário humano)' → 2 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Konrad resiste (quer a neutralidade, G1): Persuasão com antecedente governo e corte vs passiva 17 do rei: sucesso automático por escala, com sobra. A folga sai em gente: Konrad corrige a cláusula (sem armas, ouro nem voz no conselho por herdeiro; amizade livre) e dá o que não foi pedido, porta aberta no palácio, que amarra o vizinho ao trono e não à filha (G1). Dante já tinha aceitado: o tratado é assinado e selado no mesmo turno (DNA T000046). Domínio criado pelo cadastro da Coroa. Para antes do preço das wyverns.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_konrad",
+      "decision": "Aceita mudar a neutralidade: sem armas, ouro nem voz no conselho por herdeiro enquanto viver, a amizade livre; dá ao senhor da casa Silbern porta aberta no palácio, sem intermediário; assina e sela o tratado e diz que o preço das wyverns é com o camareiro.",
+      "uses_knowledge": [
+        "K1382",
+        "K1375"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vivo, satisfeito com o vizinho amarrado ao trono",
+        "intentions": [
+          "Usar o tempo que ganhou para escolher o herdeiro",
+          "Fechar com os Quincy o contrato das wyverns"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Entende que o pai amarrou o vizinho ao trono e não a ela, e agradece baixo a Dante por dizer em voz alta que é a favor dela.",
+      "uses_knowledge": [
+        "K1376"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "comovida e atenta",
+        "intentions": [
+          "Que o núcleo e as wyverns sirvam à Coroa e não às casas de comércio de Rudolf",
+          "Contar com a amizade declarada dos Quincy"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/domains/dom_vale_freixo.json",
+      "value": {
+        "id": "dom_vale_freixo",
+        "nome": "Vale do Freixo",
+        "escala": "baronia",
+        "populacao": 4500,
+        "capital": "loc_vila_freixo",
+        "prosperidade": "mediano",
+        "imposto": 0.15,
+        "tesouro_copper": 0,
+        "renda_estacao": 506250,
+        "despesa_estacao": 350000,
+        "fontes": [
+          {
+            "nome": "campos e produção rural",
+            "renda_estacao_copper": 405000
+          },
+          {
+            "nome": "passagem e circulação de cargas",
+            "renda_estacao_copper": 67500
+          },
+          {
+            "nome": "moinhos e oficinas",
+            "renda_estacao_copper": 33750
+          }
+        ],
+        "despesas": [
+          {
+            "nome": "guarda e abastecimento",
+            "copper": 200000
+          },
+          {
+            "nome": "estradas,ponte e manutenção",
+            "copper": 65000
+          },
+          {
+            "nome": "administração e justiça",
+            "copper": 40000
+          },
+          {
+            "nome": "celeiros e reserva",
+            "copper": 45000
+          }
+        ],
+        "militar": {
+          "guarda": 0,
+          "cavaleiros": 0,
+          "leva": 0,
+          "nota": "os 40 guardas no Vale são da Coroa e ficam no máximo uma estação pelo tratado (T000178)"
+        },
+        "faccoes_internas": [],
+        "vizinhos": {
+          "coroa_asura": "amigavel"
+        },
+        "problemas_abertos": [
+          "pôr guarda própria antes de saírem os 40 guardas da Coroa (no máximo uma estação)",
+          "ponte de Freixo à espera do conserto pela Coroa",
+          "o povo dos cinco povoados ainda não sabe que mudou de senhor",
+          "neutralidade na sucessão enquanto Konrad viver: sem armas, ouro nem voz no conselho por herdeiro"
+        ],
+        "projetos": [],
+        "ministros": [],
+        "divida": [],
+        "casa": "fac_casa_silbern",
+        "tratados": [
+          {
+            "com": "coroa_asura",
+            "dia": 162020,
+            "termos": "Cessão do Vale do Freixo à casa Silbern em soberania, como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; 40 guardas da Coroa no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo do golem fica com a Coroa; wyverns por contrato à parte; enquanto Konrad viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, sem obrigação de negar amizade; o senhor da casa Silbern tem porta aberta no Palácio de Prata"
+          }
+        ],
+        "sentimento": {
+          "loc_vila_freixo": {
+            "aprovacao": 50,
+            "devocao": 0
+          },
+          "loc_vila_salgueiro": {
+            "aprovacao": 50,
+            "devocao": 0
+          },
+          "loc_vila_ponte_alta": {
+            "aprovacao": 50,
+            "devocao": 0
+          },
+          "loc_aldeia_moinho": {
+            "aprovacao": 50,
+            "devocao": 0
+          },
+          "loc_aldeia_pedreira": {
+            "aprovacao": 50,
+            "devocao": 0
+          }
+        }
+      },
+      "reason": "tratado de cessão do Vale do Freixo à casa Silbern (T000178), números do cadastro da Coroa (loc_vale_freixo)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_silbern].territories",
+      "value": "loc_vale_freixo",
+      "reason": "tratado de cessão T000178"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=coroa_asura].relation_to_pc",
+      "value": "friendly",
+      "reason": "Dante curou o rei e selou tratado de vizinhança (T000177–T000178)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_vale_freixo.json",
+      "path": "state",
+      "value": "Território soberano da casa Silbern (Quincy) desde o tratado com a Coroa selado no dia 21 da primavera de K450: cedido como vizinho, não feudo. A Coroa conserta a ponte de Freixo e perdoou os atrasados dos moradores; 40 guardas da Coroa ficam até os Quincy porem os seus, no máximo uma estação. O povo ainda não foi avisado.",
+      "reason": "tratado T000178"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_vale_freixo.json",
+      "path": "cadastro.encargos.atrasados_tributarios_moradores_copper",
+      "value": 0,
+      "reason": "a Coroa perdoou os atrasados pelo tratado (T000178)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_nucleo_golem_ferro"
+      },
+      "reason": "o núcleo vai para a Coroa pelo tratado (T000178)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_wandenreich].hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. No dia 21 da primavera de K450, por tratado com o rei Konrad, o Vale do Freixo virou território soberano da casa (dom_vale_freixo): a Coroa conserta a ponte, perdoou os atrasados e deixa 40 guardas no máximo uma estação; o núcleo foi para a Coroa; as wyverns por contrato à parte, preço a dizer ao camareiro; neutralidade na sucessão enquanto Konrad viver; porta aberta no palácio. Os cinco povoados ainda não sabem. Os Quincy moram na casa da viúva Berta em Ars. Rolf anda com eles até o fim da primavera antes de jurar; Frida é a primeira portadora do sangue. Gerard e Pernida buscam adultos voluntários com potencial (G3).",
+      "reason": "tratado T000178"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0017",
+        "day": 162110,
+        "description": "Prazo do tratado: os quarenta guardas da Coroa deixam o Vale do Freixo; a guarda passa aos Quincy",
+        "status": "pending",
+        "event": {
+          "type": "domain",
+          "location": "loc_vale_freixo",
+          "importance": 6
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O rei Konrad cedeu o Vale do Freixo aos Quincy por tratado selado no Palácio de Prata; dizem que foi o preço da cura do coração dele.",
+      "origin": "loc_palacio_prata",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad",
+        "loc_vale_freixo"
+      ],
+      "accurate": false,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na audiência, Dante aceita os termos do rei Konrad e pede que ele olhe a neutralidade: não é tomar lado, mas negar que os Quincy são a favor de Hilda seria mentira, porque ela os ajudou e por ela ajudaram o rei; ganhe quem ganhar, são a favor da Coroa de Ars, sem pretensão, e apoiar uma amiga é o mínimo depois da ajuda. Konrad diz que um vizinho que mente para agradar um rei mente para o seguinte e manda corrigir: enquanto ele viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, e a amizade não se escreve; e acrescenta que o senhor da casa Silbern tem porta aberta no palácio, sem pedir audiência pela boca de ninguém. Hilda agradece baixo a Dante por dizer em voz alta.",
+      "witnesses": [
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 8
+    },
+    {
+      "type": "domain",
+      "summary": "Konrad assina e sela com o anel o tratado; Dante assina: o Vale do Freixo é cedido à casa Silbern em soberania, como vizinho; a Coroa conserta a ponte e perdoa os atrasados dos moradores; 40 guardas da Coroa ficam no máximo uma estação; o núcleo do golem vai para a Coroa (o camareiro o leva); as wyverns por contrato à parte, com o preço a dizer ao camareiro; neutralidade dos Quincy na sucessão enquanto Konrad viver; porta aberta no palácio. Gerard proclama que o rei tem chão; Pernida pergunta se os cinco povoados já sabem, e Hilda diz que ainda não.",
+      "witnesses": [
+        "npc_hilda",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "public_summary": "O rei Konrad cedeu o Vale do Freixo aos Quincy, da casa Silbern, por tratado selado no Palácio de Prata.",
+      "importance": 9,
+      "domain": "dom_vale_freixo",
+      "feat": true,
+      "feat_rank": "A"
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 21: Dante aceita e pede que a neutralidade não o obrigue a negar Hilda; Konrad corrige a cláusula, dá porta aberta no palácio e sela o tratado: o Vale do Freixo é dos Quincy em soberania. O camareiro espera o preço das wyverns.",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 9,
+        "text": "Tratado de 21 da primavera de K450: o Vale do Freixo é território soberano da casa Silbern (dom_vale_freixo); neutralidade na sucessão enquanto Konrad viver (sem armas, ouro nem voz no conselho por herdeiro, amizade livre); porta aberta no Palácio de Prata; a Coroa conserta a ponte e perdoou os atrasados; 40 guardas da Coroa no máximo uma estação."
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "time_label": "manhã,dia21",
+    "situation": "Sala de trabalho do rei no Palácio de Prata, manhã do dia 21: tratado selado; o Vale do Freixo é território soberano da casa Silbern (dom_vale_freixo). Neutralidade dos Quincy corrigida: sem armas, ouro nem voz no conselho por herdeiro enquanto Konrad viver, amizade livre; porta aberta no palácio. O camareiro levou o núcleo e espera ao lado de Dante, com tábua de cera, o preço das cinco wyverns. Hilda agradeceu a Dante. Os povoados ainda não sabem."
+  },
+  "menu": {
+    "options": [
+      "Dizer ao camareiro o preço das cinco wyverns.",
+      "[Antecedente: governo e corte] Pedir ao rei um arauto da Coroa que anuncie a cessão no Vale antes de os Quincy chegarem.",
+      "Ir ao Vale do Freixo ainda hoje, com Gerard, Pernida e Frida, ver o povo.",
+      "Ir ao ninho e limpar as wyverns antes que Albrecht ponha o cartão no quadro amanhã.",
+      "Agradecer a Hilda a sós, fora da sala."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Sala de audiências do Palácio de Prata · 🕰️ Dia 21 da primavera de K450, manhã\n\n— É uma boa oferta, rei Konrad — diz Dante. — Aceito.\n\nA pena do escriba desce para o papel.\n\n— Mas olhe a neutralidade. — A voz continua baixa, e o escriba levanta a pena de novo. — Não é tomar lado. Mas dizer que não somos a favor de Hilda seria mentira. Ela nos ajudou muito, e foi por ela que ajudamos o senhor. Ganhe quem ganhar, somos a favor da Coroa de Ars, e eu não tenho pretensão nisso. — Uma pausa curta. — Mas apoiar uma amiga é o mínimo que eu devo, depois de toda a ajuda.\n\n🎲 Persuasão (CAR) · antecedente governo e corte · sem rolagem: SUCESSO AUTOMÁTICO por escala vs CD 17 · com sobra\n⚙️ CAR 30 (+4 distribuição da alma) contra a passiva de Konrad, Carisma 17 com treino de elite +4; duas faixas acima: feito casual, sem dado\n\nA sala não fica mais quieta, porque já estava. Mas o escriba para de respirar alto, e um dos guardas desvia os olhos da armadura de Gerard para o rei.\n\nKonrad olha para Dante por um tempo que não é curto. Depois olha para a filha, que não baixou os olhos.\n\n— Um vizinho que mente para agradar a um rei — diz, devagar — mente para o rei seguinte também.\n\nBate a ponta da bengala uma vez no chão, sem força.\n\n— Corrija. Enquanto eu viver, os Quincy não erguem armas, nem ouro, nem voz no meu conselho por nenhum herdeiro. A amizade não se escreve. — O escriba risca e escreve. — E escreva mais isto: o senhor da casa Silbern tem porta aberta neste palácio. Fala comigo sem pedir audiência pela boca de ninguém.\n\nA pena para no meio da palavra *ninguém*, e continua.\n\nHilda entende antes de o escriba terminar a linha. Dá para ver no rosto dela: o pai acaba de amarrar o vizinho ao trono, não à princesa. Ela respira uma vez, devagar, e quando olha para Dante a boca já não está numa linha reta.\n\n— Obrigada — diz, baixo, só para ele. — Por dizer em voz alta.\n\nO escriba copia a minuta duas vezes, com a letra miúda de quem não quer errar diante do rei. Konrad assina a primeira e aperta o anel de sinete na cera vermelha; a mão não treme. Empurra a folha pela mesa até Dante, junto com a pena.\n\nDante assina.\n\nO camareiro entra sem ser chamado, com um pano de linho dobrado no braço, e embrulha o núcleo como quem embrulha pão quente. A brasa some dentro do pano. Pernida acompanha o embrulho com os olhos até a porta.\n\n— O Vale é seu — diz Konrad, e põe as duas mãos sobre a bengala, sem se apoiar. — A ponte, o meu camareiro manda consertar. Os atrasados estão perdoados desde a cera. O preço das wyverns, o senhor diz a ele.\n\n— Chão! — Gerard não aguenta mais e o aço do peito ressoa no teto baixo. — O rei tem chão!\n\n— Cinco povoados — diz Pernida. — Eles já sabem que mudaram de senhor?\n\n— Não — responde Hilda. — Ainda não.\n\nFrida está com as orelhas de pé e as duas mãos fechadas na frente do cinto, como se tivesse medo de que alguém visse que estão tremendo.\n\nJunto da coluna, Aden tira a mão da pedra quente e a pousa aberta sobre o próprio peito, de olhos fechados.\n\nO camareiro volta sem o núcleo e para ao lado de Dante, com uma tábua de cera e um estilete, esperando o número das wyverns.\n\n1. Dizer ao camareiro o preço das cinco wyverns.\n2. [Antecedente: governo e corte] Pedir ao rei um arauto da Coroa que anuncie a cessão no Vale antes de os Quincy chegarem.\n3. Ir ao Vale do Freixo ainda hoje, com Gerard, Pernida e Frida, ver o povo.\n4. Ir ao ninho e limpar as wyverns antes que Albrecht ponha o cartão no quadro amanhã.\n5. Agradecer a Hilda a sós, fora da sala.\n6. Outra ação (descreva)",
+  "revision_after": 175,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 605,
+    "label": "K450 Primavera 21, 10:05"
+  },
+  "assigned": {
+    "events": [
+      "E000356",
+      "E000357"
+    ],
+    "knowledge": [
+      "K1386",
+      "K1387",
+      "K1388",
+      "K1389",
+      "K1390",
+      "K1391",
+      "K1392",
+      "K1393",
+      "K1394",
+      "K1395",
+      "K1396",
+      "K1397",
+      "K1398",
+      "K1399"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0008"
+    ],
+    "memory": [
+      "M0009"
+    ]
+  },
+  "applied_at": "2026-11-07T11:33:10+00:00",
+  "seal": "a8718e17777ba08fab047be2f9f09728611e24f5098a343d92ce953297030bf1"
+}

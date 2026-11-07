@@ -1,0 +1,1075 @@
+{
+  "turn": "T000186",
+  "session": "S0004",
+  "base_revision": 182,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "Opção 1: Qual Kreis de novo, nas cinco, antes que a crista e a cinza levantem voo. — Qual Kreis de novo, nas cinco, antes que a crista e a cinza levantem voo. E pedir para quem tiver ferido recue.",
+  "intent": {
+    "type": "combat.round",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (rodada 3)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d20+17",
+      "mode": "dis",
+      "dice": [
+        2,
+        2
+      ],
+      "kept": 2,
+      "modifier": 17,
+      "total": 19,
+      "source": "engine",
+      "purpose": "ataque em pc_dante",
+      "actor": "npc_wyvern_crista",
+      "log_id": "D000244",
+      "dc": 25,
+      "dc_basis": "CA de pc_dante (ficha)",
+      "margin": -6,
+      "degree": "failure",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 25 de pc_dante (ficha) · escala: rei vs imperial → disadvantage",
+      "id": "r1"
+    },
+    {
+      "actor": "npc_wyvern_ferrao",
+      "purpose": "Fim da vez do ferrão lascado: força as asas contra os nervos (controlado, teste no fim do turno)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        9
+      ],
+      "kept": 9,
+      "modifier": 17,
+      "total": 26,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000245",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ferrao) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r2"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "heranca rei em npc_wyvern_crista (cast:c1)",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_crista (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_crista",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        10,
+        13
+      ],
+      "kept": 13,
+      "modifier": 20,
+      "total": 33,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000246",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_crista (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r3"
+    },
+    {
+      "formula": "12d8",
+      "mode": "normal",
+      "dice": [
+        5,
+        1,
+        4,
+        5,
+        8,
+        7,
+        6,
+        4,
+        7,
+        5,
+        6,
+        8
+      ],
+      "kept": 66,
+      "modifier": 0,
+      "total": 66,
+      "source": "engine",
+      "purpose": "dano de c1 (de novo os cinco círculos de pilares-relâmpago, um em volta de cada wyvern, a cinza no ar junto ao teto; arcos e flechas de todos os lados)",
+      "actor": "pc_dante",
+      "log_id": "D000247",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r4"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        5,
+        6,
+        2,
+        2,
+        6,
+        5
+      ],
+      "kept": 26,
+      "modifier": 0,
+      "total": 26,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "pc_dante",
+      "log_id": "D000248",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r5"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "heranca rei em npc_wyvern_ferrao (cast:c1)",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_ferrao (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_ferrao",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        19,
+        17
+      ],
+      "kept": 19,
+      "modifier": 20,
+      "total": 39,
+      "margin": 17,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000249",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_ferrao (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r6"
+    },
+    {
+      "formula": "12d8",
+      "mode": "normal",
+      "dice": [
+        5,
+        2,
+        2,
+        7,
+        5,
+        8,
+        1,
+        8,
+        4,
+        2,
+        2,
+        5
+      ],
+      "kept": 51,
+      "modifier": 0,
+      "total": 51,
+      "source": "engine",
+      "purpose": "dano de c1 (de novo os cinco círculos de pilares-relâmpago, um em volta de cada wyvern, a cinza no ar junto ao teto; arcos e flechas de todos os lados)",
+      "actor": "pc_dante",
+      "log_id": "D000250",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r7"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        5,
+        3,
+        3,
+        2,
+        6,
+        6
+      ],
+      "kept": 25,
+      "modifier": 0,
+      "total": 25,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "pc_dante",
+      "log_id": "D000251",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r8"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "heranca rei em npc_wyvern_cinza (cast:c1)",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_cinza (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_cinza",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        16,
+        11
+      ],
+      "kept": 16,
+      "modifier": 20,
+      "total": 36,
+      "margin": 14,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000252",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_cinza (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r9"
+    },
+    {
+      "formula": "12d8",
+      "mode": "normal",
+      "dice": [
+        6,
+        5,
+        1,
+        2,
+        6,
+        7,
+        3,
+        2,
+        2,
+        3,
+        5,
+        2
+      ],
+      "kept": 44,
+      "modifier": 0,
+      "total": 44,
+      "source": "engine",
+      "purpose": "dano de c1 (de novo os cinco círculos de pilares-relâmpago, um em volta de cada wyvern, a cinza no ar junto ao teto; arcos e flechas de todos os lados)",
+      "actor": "pc_dante",
+      "log_id": "D000253",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r10"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        3,
+        3,
+        3,
+        4,
+        2,
+        1
+      ],
+      "kept": 16,
+      "modifier": 0,
+      "total": 16,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "pc_dante",
+      "log_id": "D000254",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r11"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "heranca rei em npc_wyvern_ardosia (cast:c1)",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_ardosia (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_ardosia",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        9,
+        6
+      ],
+      "kept": 9,
+      "modifier": 20,
+      "total": 29,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000255",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_ardosia (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r12"
+    },
+    {
+      "formula": "12d8",
+      "mode": "normal",
+      "dice": [
+        8,
+        2,
+        2,
+        1,
+        5,
+        2,
+        5,
+        5,
+        8,
+        4,
+        1,
+        3
+      ],
+      "kept": 46,
+      "modifier": 0,
+      "total": 46,
+      "source": "engine",
+      "purpose": "dano de c1 (de novo os cinco círculos de pilares-relâmpago, um em volta de cada wyvern, a cinza no ar junto ao teto; arcos e flechas de todos os lados)",
+      "actor": "pc_dante",
+      "log_id": "D000256",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto limpo (rules/combat.json#critical)",
+      "id": "r13"
+    },
+    {
+      "actor": "pc_dante",
+      "purpose": "heranca rei em npc_wyvern_menor (cast:c1)",
+      "attribute": "CON",
+      "dc": 22,
+      "dc_basis": "CD 22 = CA de npc_wyvern_menor (ficha)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_wyvern_menor",
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        13,
+        13
+      ],
+      "kept": 13,
+      "modifier": 20,
+      "total": 33,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000257",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · rank heranca=imperial → +10 (ficha; rules/ranks.json#attack_bonus) · CD 22 = CA de npc_wyvern_menor (ficha) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r14"
+    },
+    {
+      "formula": "12d8",
+      "mode": "normal",
+      "dice": [
+        3,
+        1,
+        5,
+        6,
+        6,
+        7,
+        8,
+        7,
+        2,
+        5,
+        1,
+        6
+      ],
+      "kept": 57,
+      "modifier": 0,
+      "total": 57,
+      "source": "engine",
+      "purpose": "dano de c1 (de novo os cinco círculos de pilares-relâmpago, um em volta de cada wyvern, a cinza no ar junto ao teto; arcos e flechas de todos os lados)",
+      "actor": "pc_dante",
+      "log_id": "D000258",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r15"
+    },
+    {
+      "formula": "6d8",
+      "mode": "normal",
+      "dice": [
+        4,
+        6,
+        8,
+        6,
+        5,
+        3
+      ],
+      "kept": 32,
+      "modifier": 0,
+      "total": 32,
+      "source": "engine",
+      "purpose": "com sobra: +0.5 dos dados",
+      "actor": "pc_dante",
+      "log_id": "D000259",
+      "why": "c1: heranca rei → rank efetivo rei, 12d8 (rules/ranks.json#spell_damage); folga do acerto com sobra (rules/combat.json#critical)",
+      "id": "r16"
+    },
+    {
+      "actor": "npc_wyvern_ferrao",
+      "purpose": "Wyvern ferrao toma o segundo Qual Kreis e se debate contra os nervos (controlado: teste a cada dano)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 17,
+      "total": 35,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000260",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ferrao) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r17"
+    },
+    {
+      "actor": "npc_wyvern_ardosia",
+      "purpose": "Wyvern ardosia toma o segundo Qual Kreis e se debate contra os nervos (controlado: teste a cada dano)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        20
+      ],
+      "kept": 20,
+      "modifier": 17,
+      "total": 37,
+      "margin": 9,
+      "degree": "critical_success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000261",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ardosia) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r18"
+    },
+    {
+      "actor": "npc_wyvern_crista",
+      "purpose": "Vez de Pernida: os nervos pelo chão às asas da wyvern crista (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        12
+      ],
+      "kept": 12,
+      "modifier": 17,
+      "total": 29,
+      "margin": 1,
+      "degree": "success",
+      "source": "engine",
+      "band": "raspando",
+      "log_id": "D000262",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_crista) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r19"
+    },
+    {
+      "actor": "npc_wyvern_ferrao",
+      "purpose": "Vez de Pernida: os nervos pelo chão às asas da wyvern ferrao (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 17,
+      "total": 25,
+      "margin": -3,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000263",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ferrao) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r20"
+    },
+    {
+      "actor": "npc_wyvern_ardosia",
+      "purpose": "Vez de Pernida: os nervos pelo chão às asas da wyvern ardosia (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        13
+      ],
+      "kept": 13,
+      "modifier": 17,
+      "total": 30,
+      "margin": 2,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000264",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_ardosia) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r21"
+    },
+    {
+      "actor": "npc_wyvern_menor",
+      "purpose": "Vez de Pernida: os nervos pelo chão às asas da wyvern menor (controlado: VIT; combat.json#conditions.controlado)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        8
+      ],
+      "kept": 8,
+      "modifier": 17,
+      "total": 25,
+      "margin": -3,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000265",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_menor) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r22"
+    },
+    {
+      "formula": "1d20+17",
+      "mode": "dis",
+      "dice": [
+        15,
+        11
+      ],
+      "kept": 11,
+      "modifier": 17,
+      "total": 28,
+      "source": "engine",
+      "purpose": "ataque em pc_dante",
+      "actor": "npc_wyvern_ardosia",
+      "log_id": "D000266",
+      "dc": 25,
+      "dc_basis": "CA de pc_dante (ficha)",
+      "margin": 3,
+      "degree": "success",
+      "attack": true,
+      "provenance": "monstro S: ataque +17, dano 8d10+8 (rules/combat.json#monster_by_rank) · CA 25 de pc_dante (ficha) · escala: rei vs imperial → disadvantage",
+      "band": "limpo",
+      "id": "r23"
+    },
+    {
+      "formula": "1d20+20",
+      "mode": "adv",
+      "dice": [
+        7,
+        14
+      ],
+      "kept": 14,
+      "modifier": 20,
+      "total": 34,
+      "source": "engine",
+      "purpose": "aparar golpe de npc_wyvern_ardosia",
+      "actor": "pc_dante",
+      "log_id": "D000267",
+      "defense": "apara",
+      "vs_total": 28,
+      "margin": 6,
+      "defended": true,
+      "provenance": "FOR 30 → +10 · espada imperial → +10 (ficha pc_dante) · estilo Palma de Blut Vene: vantagem quando aparar com a palma (contra-jogo: magia em área, ou o que não se segura com a mão; o GM atesta a condição; rules/swordsmanship.json#technique_mechanics) · escala: imperial vs rei → advantage (rules/ranks.json#scale_resolution)",
+      "id": "r24"
+    },
+    {
+      "actor": "npc_wyvern_menor",
+      "purpose": "Fim da vez da menor: força as asas contra os nervos (controlado, teste no fim do turno)",
+      "attribute": "VIT",
+      "dc": 28,
+      "dc_basis": "CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "vs": "npc_pernida",
+      "formula": "1d20+17",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 17,
+      "total": 33,
+      "margin": 5,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000268",
+      "provenance": "VIT 26 → mod +8 (ficha npc_wyvern_menor) · monstro S: bônus +17 no lugar de atributo e rank (rules/combat.json#monster_by_rank) · CD 28 = 10 + mod CON + rank terra=rei de npc_pernida (ficha; rules/ranks.json#attack_bonus) · escala: rei vs rei → normal (rules/ranks.json#scale_resolution)",
+      "id": "r25"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Qual Kreis acerta as cinco: crista 360/525, ferrão 230/451, cinza 335/487, escamas escuras 353/495, menor 73/303. Presos no fim da rodada: só o ferrão. Soltas: crista e escamas escuras coladas em Dante, a cinza junto ao teto, a menor nos degraus diante de Pernida. Rolf (217/300) e Gerard (186/300, Milagre 1 degrau) recuaram para trás de Pernida. Dante 300/300, mana 3710; a reação dele foi gasta (aparou a de escamas escuras).",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Fica no pé da escada, sem ferida; manda os nervos às quatro do chão e prende o ferrão e a menor. Pergunta a Gerard se o milagre dele precisa de mais mordidas.",
+      "uses_knowledge": [
+        "K1452"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, sozinho diante da menor",
+        "intentions": [
+          "Segurar as presas enquanto o rei luta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Obedece à ordem do rei dos Quincy sem palavra: um aceno e recua pela parede, a espada ainda na direita.",
+      "uses_knowledge": [
+        "K1453"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "ferido no ombro, sabe quando a boca da escada deixa de ser dele",
+      "checked": true,
+      "agent_state": {
+        "mood": "ferido, obediente na luta",
+        "intentions": [
+          "Guardar as costas de Pernida"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Ouve a ordem e não recua: o Milagre é dele, cresce com a ferida. Finca os pés no pé da escada ao lado de Pernida, Hoffnung erguida, rindo, o sangue escorrendo da gola.",
+      "uses_knowledge": [
+        "K1451"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "o rei mandou; o coração do Aden serve ao filho",
+      "checked": true,
+      "agent_state": {
+        "mood": "contrariado e exultante",
+        "intentions": [
+          "Voltar para a menor quando o rei deixar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -125,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_wyvern_crista.json",
+      "path": "stats.hp.current",
+      "value": -102,
+      "reason": "roll:r4+r5*11/10"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "path": "stats.hp.current",
+      "value": -84,
+      "reason": "roll:r7+r8*11/10"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_wyvern_cinza.json",
+      "path": "stats.hp.current",
+      "value": -66,
+      "reason": "roll:r10+r11*11/10"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_wyvern_ardosia.json",
+      "path": "stats.hp.current",
+      "value": -51,
+      "reason": "roll:r13*11/10"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_wyvern_menor.json",
+      "path": "stats.hp.current",
+      "value": -98,
+      "reason": "roll:r15+r16*11/10"
+    },
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_wyvern_ardosia.json",
+      "path": "conditions",
+      "match": {
+        "id": "controlado"
+      },
+      "reason": "controlado: r18 passou ao tomar dano; r21 resistiu aos nervos de novo (combat.json#conditions.controlado)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "round",
+      "value": 3,
+      "reason": "rodada 3"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "participants",
+      "value": [
+        {
+          "id": "npc_wyvern_crista",
+          "side": "ninho",
+          "initiative": 20,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_ferrao",
+          "side": "ninho",
+          "initiative": 20,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_cinza",
+          "side": "ninho",
+          "initiative": 17,
+          "engaged": [],
+          "far": [
+            "pc_dante"
+          ]
+        },
+        {
+          "id": "pc_dante",
+          "side": "quincy",
+          "initiative": 16,
+          "engaged": [
+            "npc_wyvern_ardosia",
+            "npc_wyvern_crista",
+            "npc_wyvern_ferrao"
+          ],
+          "far": [
+            "npc_wyvern_cinza"
+          ]
+        },
+        {
+          "id": "npc_pernida",
+          "side": "quincy",
+          "initiative": 10,
+          "engaged": [
+            "npc_wyvern_menor"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_ardosia",
+          "side": "ninho",
+          "initiative": 8,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_rolf",
+          "side": "quincy",
+          "initiative": 8,
+          "engaged": [],
+          "far": []
+        },
+        {
+          "id": "npc_gerard",
+          "side": "quincy",
+          "initiative": 7,
+          "engaged": [],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_menor",
+          "side": "ninho",
+          "initiative": 7,
+          "engaged": [
+            "npc_pernida"
+          ],
+          "far": []
+        }
+      ],
+      "reason": "rodada 3: a cinza no teto, Rolf e Gerard recuam, a menor diante de Pernida"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "world/encounter.json",
+      "path": "log",
+      "value": {
+        "round": 3,
+        "summary": "a crista morde Dante e erra (r1); o ferrão não sai (r2); a cinza sobe ao teto; Dante manda os feridos recuarem e solta o Qual Kreis de novo: crista 102, ferrão 84, cinza 66, escamas escuras 51, menor 98 (r3–r16); ferrão e escamas escuras se soltam com o dano (r17–r18); Pernida prende de novo o ferrão e a menor (r19–r22); escamas escuras morde Dante, aparado com a palma (r23–r24); Rolf e Gerard recuam pela parede para trás de Pernida; a menor arrebenta os nervos no fim da vez (r25)",
+        "rolls": [
+          "T000186:r3",
+          "T000186:r23",
+          "T000186:r25"
+        ]
+      },
+      "reason": "rodada 3"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_pernida",
+        "bond": 1,
+        "attitude": "neutral",
+        "wants": "Guardar as costas de quem segura as feras pelas asas"
+      },
+      "reason": "rodada 3: recua para trás de Pernida"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "summary": "Ninho do quarto andar, rodada 3 feita: o segundo Qual Kreis feriu as cinco. Presa pelos nervos: só o ferrão lascado (230/451). Soltas: a da crista cortada (360/525) e a de escamas escuras (353/495), coladas em Dante; a cinza (335/487) batendo asas junto ao teto; a menor (73/303) nos degraus, diante de Pernida. Rolf e Gerard recuaram pela parede para trás de Pernida. Próximo: rodada 4."
+  },
+  "menu": {
+    "options": [
+      "Qual Kreis mais uma vez, nas cinco.",
+      "Flecha do Indicador na menor, antes que alcance Pernida.",
+      "Mão do Rei: agarrar a de escamas escuras, colada nele, e quebrar-lhe o pescoço.",
+      "Hirenkyaku até o pé da escada, entre a menor e Pernida."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto oeste, quarto andar, o ninho · 🕰️ Dia 21 da primavera de K450, tarde\n\nA da crista cortada não espera o entulho acabar de escorrer. Arranca a cabeça de baixo das pedras e vem de lado, baixa, a boca aberta rente ao monte de ossos, direto nas pernas de Dante.\n\n🎲 Crista cortada → Dante: 1d20+17 (desvantagem) = **19** vs CA 25 → erra\n\nDante já está meio passo à esquerda quando os dentes chegam. A mandíbula fecha no lugar onde o joelho dele estava, e tudo o que leva é uma tíbia velha, que estala entre as presas como graveto.\n\nAtrás dela, o ferrão lascado rola contra os nervos e não sai.\n\n🎲 ferrão lascado · VIT 1d20+17 = **26** vs CD 28 → presa\n\nA cinza não ataca. Bate as asas uma vez, duas, o couro rasgado da direita estalando a cada batida, e sobe. Passa por cima da cabeça de Dante, levantando um redemoinho de poeira e cinza de osso, e vai até o teto, onde se pendura de lado nas pedras rachadas, junto à fenda alaranjada, longe do alcance de qualquer braço. De lá olha para baixo e silva.\n\nDante não olha para cima.\n\n— Os feridos, para trás.\n\nNão levanta a voz. Na escada, Rolf escuta como se ele estivesse ao lado.\n\nO ar estala de novo em cinco lugares. Um dos círculos nasce no teto, em volta da cinza pendurada: os pilares saem da própria pedra, de cabeça para baixo, e se curvam em arcos para dentro, com a cinza no meio da gaiola de luz. Os outros quatro brotam do chão do ninho. A caverna inteira fica azul elétrico pela segunda vez.\n\n💧 Qual Kreis (Herança, efeito rei; o nome como canto): 125 de mana · 3835 → 3710\n🎲 crista cortada · CON 1d20+20 (vantagem) = **33** vs CA 22 → com sobra\n🎲 Dano 12d8 = 66 · com sobra 6d8 = 26 · × 1,1 → **102** · ⚙️ 462 → 360\n🎲 ferrão lascado · CON 1d20+20 (vantagem) = **39** vs CA 22 → com sobra\n🎲 Dano 12d8 = 51 · com sobra 6d8 = 25 · × 1,1 → **84** · ⚙️ 314 → 230\n🎲 cinza · CON 1d20+20 (vantagem) = **36** vs CA 22 → com sobra\n🎲 Dano 12d8 = 44 · com sobra 6d8 = 16 · × 1,1 → **66** · ⚙️ 401 → 335\n🎲 escamas escuras · CON 1d20+20 (vantagem) = **29** vs CA 22 → limpo\n🎲 Dano 12d8 = 46 · × 1,1 → **51** · ⚙️ 404 → 353\n🎲 a menor · CON 1d20+20 (vantagem) = **33** vs CA 22 → com sobra\n🎲 Dano 12d8 = 57 · com sobra 6d8 = 32 · × 1,1 → **98** · ⚙️ 253 → 171 → 73\n\nA rajada vem de todos os lados outra vez, sem intervalo. A crista cortada leva as flechas no meio da volta que dava para morder de novo, e as escamas do pescoço dela saltam fora em placas. No teto, a cinza é varada de cima e de baixo ao mesmo tempo; as flechas que passam rente arrancam lascas da abóbada, e pedra miúda chove sobre o ninho junto com o sangue dela.\n\nNos degraus, a menor recebe o círculo inteiro. Ela grita alto e fino, um som que não tinha soltado até agora, e as patas da frente cedem; fica de pé só pelas de trás, as asas meio abertas, tremendo.\n\nO ferrão lascado e a de escamas escuras se debatem com as flechas ainda dentro do couro, e a dor faz o que os nervos não deixavam.\n\n🎲 ferrão lascado, ferido, contra os nervos · VIT 1d20+17 = **35** vs CD 28 → **solta**\n🎲 escamas escuras, ferida, contra os nervos · VIT 1d20+17 = **37** (20 natural) vs CD 28 → **solta**\n\nOs fios brancos arrebentam aos punhados por todo o monte de ossos.\n\nPernida não se mexe do pé da escada. Só abre mais os dedos na pedra.\n\nOs nervos voltam, agora em leque, quatro raízes grossas correndo pelo chão cheio de entulho.\n\n🎲 crista cortada · VIT 1d20+17 = **29** vs CD 28 → rasga, raspando\n🎲 ferrão lascado · VIT 1d20+17 = **25** vs CD 28 → **presa**\n🎲 escamas escuras · VIT 1d20+17 = **30** vs CD 28 → rasga\n🎲 a menor · VIT 1d20+17 = **25** vs CD 28 → **presa**\n\nO ferrão lascado volta ao chão como lona pregada, a cauda batendo nos ossos sem conseguir se erguer. Nos degraus, a menor, que mal se aguentava, é puxada pelas asas contra a pedra. A da crista cortada e a de escamas escuras sentem os fios subindo e os partem com um tranco das costas.\n\nA de escamas escuras, solta e sangrando, vira a cabeça para o homem ao lado dela e morde.\n\n🎲 Escamas escuras → Dante: 1d20+17 (desvantagem) = **28** vs CA 25 → acerta\n🎲 Dante apara com a palma (Palma de Blut Vene, vantagem): 1d20+20 = **34** vs 28 → **aparado**\n\nA mão esquerda dele está lá antes da boca. As veias azuis acendem só na palma, no ponto onde os dentes fecham, e o baque surdo vem de novo, pedra em terra molhada. A wyvern fica com a mandíbula travada em volta da mão dele, os olhos amarelos a um palmo dos de Dante, soltando fumaça pelas narinas.\n\nNa boca da escada, Rolf ouviu a ordem. Não diz nada. Faz um aceno curto com a cabeça, a espada ainda na mão direita, e recua de costas pela parede do ninho, um passo e mais um, sem tirar os olhos da menor presa, até ficar atrás de Pernida.\n\nGerard não recua.\n\n— Meu rei! — A voz dele enche a escada. — O milagre mal começou! Ela me mordeu uma vez só!\n\nPernida olha para ele por cima do ombro.\n\n— O seu milagre precisa de mais mordidas?\n\nGerard abre a boca para responder, fecha, e solta uma gargalhada que faz cair poeira do teto. Não dá um passo para trás. Finca os pés no pé da escada, ao lado de Pernida, Hoffnung erguida, o sangue ainda escorrendo da gola amassada.\n\n— Precisa! — grita, sem parar de rir. — Recuar é para os feridos, meu rei! Eu estou só começando!\n\nNos degraus, a menor puxa as asas presas, uma vez, duas. Na terceira, com o corpo inteiro, os fios estouram. Ela cai sentada sobre a pedra, o sangue escorrendo em fio pelos degraus, e ergue a cabeça para os dois que ficaram na frente dela.\n\nPernida. E Gerard, rindo.\n\n🎲 a menor · VIT 1d20+17 = **33** vs CD 28 → **solta**\n\nNa escada, dois degraus acima, Aden tira a mão direita do joelho e a apoia na pedra ao lado do corpo, de olhos fechados.\n\nNo teto, a cinza solta a pedra e abre as asas.\n\n⚙️ Rodada 3: as cinco feridas de novo. Presa pelos nervos: só o ferrão lascado (230/451). Soltas: a crista cortada (360/525) e a de escamas escuras (353/495), coladas em Dante; a cinza (335/487) no teto, abrindo as asas; a menor (73/303) nos degraus, solta, diante de Pernida. Rolf (217/300) recuou pela parede para trás de Pernida; Gerard (186/300; o Milagre com 1 degrau) ficou no pé da escada, ao lado de Pernida. Dante 300/300, mana 3710/4000; a reação dele nesta rodada foi gasta na aparada. Na rodada 4, crista, ferrão e cinza agem antes de Dante.\n\n1. Qual Kreis mais uma vez, nas cinco.\n2. Flecha do Indicador na menor, antes que alcance Pernida.\n3. Mão do Rei: agarrar a de escamas escuras, colada nele, e quebrar-lhe o pescoço.\n4. Hirenkyaku até o pé da escada, entre a menor e Pernida.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "rei",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 125,
+      "mana_before": 3835,
+      "mana_after": 3710,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.1,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "de novo os cinco círculos de pilares-relâmpago, um em volta de cada wyvern, a cinza no ar junto ao teto; arcos e flechas de todos os lados",
+      "velocidade": "instantâneo, os cinco no mesmo batimento",
+      "verso": null,
+      "id": "c1"
+    }
+  ],
+  "round": {
+    "n": 3,
+    "turns": [
+      {
+        "actor": "npc_wyvern_crista",
+        "did": "morde Dante e erra (r1)"
+      },
+      {
+        "actor": "npc_wyvern_ferrao",
+        "did": "presa: força as asas, falha (r2)"
+      },
+      {
+        "actor": "npc_wyvern_cinza",
+        "did": "sobe batendo as asas até junto do teto, longe de Dante (sem dado)"
+      },
+      {
+        "actor": "pc_dante",
+        "did": "manda os feridos recuarem; Qual Kreis nas cinco, acerta todas, 102/84/66/51/98 (r3–r16); ferrão e escamas escuras se soltam com o dano (r17–r18)"
+      },
+      {
+        "actor": "npc_pernida",
+        "did": "nervos nas quatro do chão: prende o ferrão e a menor; crista e escamas escuras resistem (r19–r22)"
+      },
+      {
+        "actor": "npc_wyvern_ardosia",
+        "did": "morde Dante; ele apara com a palma (r23–r24)"
+      },
+      {
+        "actor": "npc_rolf",
+        "did": "recua pela parede do ninho para trás de Pernida (ação principal, sem oportunidade: a menor está presa)"
+      },
+      {
+        "actor": "npc_gerard",
+        "did": "protesta e recua atrás de Rolf (ação principal)"
+      },
+      {
+        "actor": "npc_wyvern_menor",
+        "did": "presa: força as asas e arrebenta os nervos no fim da vez (r25)"
+      }
+    ]
+  },
+  "revision_after": 183,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [
+      "E000369"
+    ],
+    "knowledge": [
+      "K1454",
+      "K1455",
+      "K1456",
+      "K1457",
+      "K1458"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T15:45:13+00:00",
+  "seal": "396563bfe2138fc90fc2be3df7facc3bba4e1ea1f31c774caf07a50e6ea9ab34",
+  "amended": [
+    {
+      "turn": "T000188",
+      "field": "narrative",
+      "old": "Depois dá três passos para trás, pela parede, até ficar ao lado de Rolf, Hoffnung baixa, o sangue ainda escorrendo da gola amassada.\n\n— Às suas ordens! — grita, sem parar de rir. — Às suas ordens, mas que fique registrado o meu protesto!",
+      "new": "Não dá um passo para trás. Finca os pés no pé da escada, ao lado de Pernida, Hoffnung erguida, o sangue ainda escorrendo da gola amassada.\n\n— Precisa! — grita, sem parar de rir. — Recuar é para os feridos, meu rei! Eu estou só começando!",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)",
+      "seal_was": "a93670c57d8a8c1c70027cafdcec4529da5a27bf26d02d73e6f7f31466e35d12"
+    },
+    {
+      "turn": "T000188",
+      "field": "narrative",
+      "old": "ergue a cabeça para a única coisa que ficou na frente dela.\n\nPernida.",
+      "new": "ergue a cabeça para os dois que ficaram na frente dela.\n\nPernida. E Gerard, rindo.",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)",
+      "seal_was": "8ec2f180aae653c04761d6fd6f42305807abbb90197f14dfb228cfcaa2c292d8"
+    },
+    {
+      "turn": "T000188",
+      "field": "narrative",
+      "old": "Rolf (217/300) e Gerard (186/300; o Milagre com 1 degrau) recuaram pela parede para trás de Pernida.",
+      "new": "Rolf (217/300) recuou pela parede para trás de Pernida; Gerard (186/300; o Milagre com 1 degrau) ficou no pé da escada, ao lado de Pernida.",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)",
+      "seal_was": "b2ed5cf18f2992beb53337eb589d2fa9585e54b3d49e327cde3a264c9a6f3494"
+    },
+    {
+      "turn": "T000188",
+      "field": "npc_decisions[2].decision",
+      "old": "Protesta que o milagre mal começou e obedece: recua atrás de Rolf, rindo, o sangue escorrendo da gola.",
+      "new": "Ouve a ordem e não recua: o Milagre é dele, cresce com a ferida. Finca os pés no pé da escada ao lado de Pernida, Hoffnung erguida, rindo, o sangue escorrendo da gola.",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)",
+      "seal_was": "b19fa771ade43a7ee7b66769faf9a321806a04112e73b0f0ceaed7ae3a11012a"
+    },
+    {
+      "turn": "T000188",
+      "field": "events[0].summary",
+      "old": "Rolf e Gerard recuam pela parede para trás de Pernida",
+      "new": "Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)",
+      "seal_was": "64212669120f4e2e7fa5c98e5ec8aeb007394b417ea970d32f50e0b2333f0837"
+    }
+  ]
+}

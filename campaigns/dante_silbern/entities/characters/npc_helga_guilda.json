@@ -21,7 +21,13 @@
     "earth_background": null,
     "wants": "Atender quem procura a guilda",
     "wound": "",
-    "build": "Compleição média, ombros retos e cintura moderada sob a roupa de trabalho."
+    "build": "Compleição média, ombros retos e cintura moderada sob a roupa de trabalho.",
+    "outfit": "vestido de lã azul-escuro de mangas compridas, fechado até a gola; avental branco de balcão por cima, com bolso de pena; fita de couro prendendo o cabelo na nuca; sapatos baixos de couro",
+    "marks": [
+      "sardas miúdas no nariz e nas maçãs do rosto",
+      "uma cicatriz pequena e branca no queixo, de uma queda de criança",
+      "um anel de latão no polegar esquerdo, que ela gira quando conta"
+    ]
   },
   "stats": {
     "attributes": {

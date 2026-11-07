@@ -1,0 +1,71 @@
+{
+  "turn": "T000194",
+  "session": "S0004",
+  "base_revision": 190,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1261
+  },
+  "player_input": "OOC do Dev (leva 105): a cúpula da Blut Vene no vocabulário do engine (barrier_over_others)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC do Dev (leva 105): anhaben_over_others vira barrier_over_others na Blut Vene"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=blut_vene].mechanics",
+      "value": {
+        "always_on_barrier": "barreira",
+        "barrier_over_others": true
+      },
+      "reason": "OOC leva 105: anhaben_over_others vira barrier_over_others (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 191,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1261,
+    "label": "K450 Primavera 21, 21:01"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T21:42:12+00:00",
+  "seal": "a594625556bf5eb24f7b613c07ea0e26261e56a20ba7e1cd7b46cdd1425ef025"
+}

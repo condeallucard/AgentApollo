@@ -1,0 +1,544 @@
+{
+  "turn": "T000182",
+  "session": "S0004",
+  "base_revision": 178,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 975
+  },
+  "player_input": "",
+  "intent": {
+    "type": "world.encounter",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Preparo do encontro do ninho: fichas das cinco wyverns de caverna S pela tabela do rank, PV rolados"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d301+299",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 299,
+      "total": 303,
+      "source": "engine",
+      "purpose": "PV da wyvern de caverna 1 do ninho do quarto andar",
+      "why": "checks.json#threat_dc.S.hp 300–600, como o golem S",
+      "log_id": "D000189",
+      "id": "r1"
+    },
+    {
+      "formula": "1d301+299",
+      "mode": "normal",
+      "dice": [
+        196
+      ],
+      "kept": 196,
+      "modifier": 299,
+      "total": 495,
+      "source": "engine",
+      "purpose": "PV da wyvern de caverna 2 do ninho do quarto andar",
+      "why": "checks.json#threat_dc.S.hp 300–600, como o golem S",
+      "log_id": "D000190",
+      "id": "r2"
+    },
+    {
+      "formula": "1d301+299",
+      "mode": "normal",
+      "dice": [
+        226
+      ],
+      "kept": 226,
+      "modifier": 299,
+      "total": 525,
+      "source": "engine",
+      "purpose": "PV da wyvern de caverna 3 do ninho do quarto andar",
+      "why": "checks.json#threat_dc.S.hp 300–600, como o golem S",
+      "log_id": "D000191",
+      "id": "r3"
+    },
+    {
+      "formula": "1d301+299",
+      "mode": "normal",
+      "dice": [
+        152
+      ],
+      "kept": 152,
+      "modifier": 299,
+      "total": 451,
+      "source": "engine",
+      "purpose": "PV da wyvern de caverna 4 do ninho do quarto andar",
+      "why": "checks.json#threat_dc.S.hp 300–600, como o golem S",
+      "log_id": "D000192",
+      "id": "r4"
+    },
+    {
+      "formula": "1d301+299",
+      "mode": "normal",
+      "dice": [
+        188
+      ],
+      "kept": 188,
+      "modifier": 299,
+      "total": 487,
+      "source": "engine",
+      "purpose": "PV da wyvern de caverna 5 do ninho do quarto andar",
+      "why": "checks.json#threat_dc.S.hp 300–600, como o golem S",
+      "log_id": "D000193",
+      "id": "r5"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Fichas criadas pela tabela S (combat.json#monster_by_rank.S) com PV rolados (checks.json#threat_dc.S.hp); dormem (oráculo do T000181). A luta abre no turno seguinte, pela escolha do jogador.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_wyvern_crista.json",
+      "value": {
+        "id": "npc_wyvern_crista",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Wyvern da crista cortada",
+          "race": null,
+          "appearance": "Wyvern de caverna adulta, do comprimento de três carroças em fila; asas de couro cinza-ardósia dobradas sobre o corpo, garras nas asas; cabeça longa e chata com crista de placas ósseas até o pescoço; narinas que soltam fumaça morna; ferrão de osso do tamanho de um antebraço na ponta da cauda. A maior do ninho; dorme no alto do monte de ossos; cicatriz branca atravessando a crista inteira",
+          "personality": "Fera de toca: dorme a maior parte do tempo, caça em saídas, defende o ninho em bando",
+          "voice": "Sem fala; silvo grave e estalo de mandíbula",
+          "wants": "Defender o ninho e a caça arrastada para dentro"
+        },
+        "monster": {
+          "guild_rank": "S",
+          "species": "wyvern_caverna",
+          "boss": true,
+          "attack": 17,
+          "damage": "8d10+8",
+          "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000182 r3 = 525); atributos de fera alada grande: força e corpo altos, ágil no ar, mente de bicho"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 26,
+            "AGI": 20,
+            "VIT": 26,
+            "INT": 3,
+            "CON": 10,
+            "CAR": 4
+          },
+          "hp": {
+            "current": 525,
+            "max": 525
+          },
+          "mana": {
+            "current": 0,
+            "max": 0
+          },
+          "ac": 22,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": []
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_labirinto_oeste",
+        "conditions": [
+          {
+            "id": "dormindo",
+            "name": "Dormindo"
+          }
+        ],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "faction_ids": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      },
+      "reason": "fera do ninho do quarto andar, ficha pela tabela do rank S (T000182)"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_wyvern_menor.json",
+      "value": {
+        "id": "npc_wyvern_menor",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Wyvern menor",
+          "race": null,
+          "appearance": "Wyvern de caverna adulta, do comprimento de três carroças em fila; asas de couro cinza-ardósia dobradas sobre o corpo, garras nas asas; cabeça longa e chata com crista de placas ósseas até o pescoço; narinas que soltam fumaça morna; ferrão de osso do tamanho de um antebraço na ponta da cauda. A menor do ninho; dorme com a cabeça sobre o pescoço de outra",
+          "personality": "Fera de toca: dorme a maior parte do tempo, caça em saídas, defende o ninho em bando",
+          "voice": "Sem fala; silvo grave e estalo de mandíbula",
+          "wants": "Defender o ninho e a caça arrastada para dentro"
+        },
+        "monster": {
+          "guild_rank": "S",
+          "species": "wyvern_caverna",
+          "boss": false,
+          "attack": 17,
+          "damage": "8d10+8",
+          "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000182 r1 = 303); atributos de fera alada grande: força e corpo altos, ágil no ar, mente de bicho"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 26,
+            "AGI": 20,
+            "VIT": 26,
+            "INT": 3,
+            "CON": 10,
+            "CAR": 4
+          },
+          "hp": {
+            "current": 303,
+            "max": 303
+          },
+          "mana": {
+            "current": 0,
+            "max": 0
+          },
+          "ac": 22,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": []
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_labirinto_oeste",
+        "conditions": [
+          {
+            "id": "dormindo",
+            "name": "Dormindo"
+          }
+        ],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "faction_ids": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      },
+      "reason": "fera do ninho do quarto andar, ficha pela tabela do rank S (T000182)"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_wyvern_ardosia.json",
+      "value": {
+        "id": "npc_wyvern_ardosia",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Wyvern de escamas escuras",
+          "race": null,
+          "appearance": "Wyvern de caverna adulta, do comprimento de três carroças em fila; asas de couro cinza-ardósia dobradas sobre o corpo, garras nas asas; cabeça longa e chata com crista de placas ósseas até o pescoço; narinas que soltam fumaça morna; ferrão de osso do tamanho de um antebraço na ponta da cauda. Escamas de ardósia mais escuras que as das outras, quase pretas no dorso",
+          "personality": "Fera de toca: dorme a maior parte do tempo, caça em saídas, defende o ninho em bando",
+          "voice": "Sem fala; silvo grave e estalo de mandíbula",
+          "wants": "Defender o ninho e a caça arrastada para dentro"
+        },
+        "monster": {
+          "guild_rank": "S",
+          "species": "wyvern_caverna",
+          "boss": false,
+          "attack": 17,
+          "damage": "8d10+8",
+          "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000182 r2 = 495); atributos de fera alada grande: força e corpo altos, ágil no ar, mente de bicho"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 26,
+            "AGI": 20,
+            "VIT": 26,
+            "INT": 3,
+            "CON": 10,
+            "CAR": 4
+          },
+          "hp": {
+            "current": 495,
+            "max": 495
+          },
+          "mana": {
+            "current": 0,
+            "max": 0
+          },
+          "ac": 22,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": []
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_labirinto_oeste",
+        "conditions": [
+          {
+            "id": "dormindo",
+            "name": "Dormindo"
+          }
+        ],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "faction_ids": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      },
+      "reason": "fera do ninho do quarto andar, ficha pela tabela do rank S (T000182)"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_wyvern_ferrao.json",
+      "value": {
+        "id": "npc_wyvern_ferrao",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Wyvern do ferrão lascado",
+          "race": null,
+          "appearance": "Wyvern de caverna adulta, do comprimento de três carroças em fila; asas de couro cinza-ardósia dobradas sobre o corpo, garras nas asas; cabeça longa e chata com crista de placas ósseas até o pescoço; narinas que soltam fumaça morna; ferrão de osso do tamanho de um antebraço na ponta da cauda. Ferrão da cauda lascado na ponta, de alguma caça antiga",
+          "personality": "Fera de toca: dorme a maior parte do tempo, caça em saídas, defende o ninho em bando",
+          "voice": "Sem fala; silvo grave e estalo de mandíbula",
+          "wants": "Defender o ninho e a caça arrastada para dentro"
+        },
+        "monster": {
+          "guild_rank": "S",
+          "species": "wyvern_caverna",
+          "boss": false,
+          "attack": 17,
+          "damage": "8d10+8",
+          "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000182 r4 = 451); atributos de fera alada grande: força e corpo altos, ágil no ar, mente de bicho"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 26,
+            "AGI": 20,
+            "VIT": 26,
+            "INT": 3,
+            "CON": 10,
+            "CAR": 4
+          },
+          "hp": {
+            "current": 451,
+            "max": 451
+          },
+          "mana": {
+            "current": 0,
+            "max": 0
+          },
+          "ac": 22,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": []
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_labirinto_oeste",
+        "conditions": [
+          {
+            "id": "dormindo",
+            "name": "Dormindo"
+          }
+        ],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "faction_ids": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      },
+      "reason": "fera do ninho do quarto andar, ficha pela tabela do rank S (T000182)"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_wyvern_cinza.json",
+      "value": {
+        "id": "npc_wyvern_cinza",
+        "kind": "npc",
+        "status": "alive",
+        "profile": {
+          "name": "Wyvern cinza",
+          "race": null,
+          "appearance": "Wyvern de caverna adulta, do comprimento de três carroças em fila; asas de couro cinza-ardósia dobradas sobre o corpo, garras nas asas; cabeça longa e chata com crista de placas ósseas até o pescoço; narinas que soltam fumaça morna; ferrão de osso do tamanho de um antebraço na ponta da cauda. Cinza-ardósia como as outras; dorme na beira do monte, de frente para a fenda",
+          "personality": "Fera de toca: dorme a maior parte do tempo, caça em saídas, defende o ninho em bando",
+          "voice": "Sem fala; silvo grave e estalo de mandíbula",
+          "wants": "Defender o ninho e a caça arrastada para dentro"
+        },
+        "monster": {
+          "guild_rank": "S",
+          "species": "wyvern_caverna",
+          "boss": false,
+          "attack": 17,
+          "damage": "8d10+8",
+          "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000182 r5 = 487); atributos de fera alada grande: força e corpo altos, ágil no ar, mente de bicho"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 26,
+            "AGI": 20,
+            "VIT": 26,
+            "INT": 3,
+            "CON": 10,
+            "CAR": 4
+          },
+          "hp": {
+            "current": 487,
+            "max": 487
+          },
+          "mana": {
+            "current": 0,
+            "max": 0
+          },
+          "ac": 22,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "traits": [],
+          "techniques": [],
+          "silent_casting": [],
+          "languages": []
+        },
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_labirinto_oeste",
+        "conditions": [
+          {
+            "id": "dormindo",
+            "name": "Dormindo"
+          }
+        ],
+        "injuries": [],
+        "training": {},
+        "titles": [],
+        "faction_ids": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        }
+      },
+      "reason": "fera do ninho do quarto andar, ficha pela tabela do rank S (T000182)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162020,
+    "to_day": 162020,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) — pelo que quer: Ver o fim desta vida do filho sem saber qual será (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_elsa_casa age fora de cena — lance: avança o próprio plano: Conversar no salão e escolher os próprios atendimentos (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Aguardar resposta ao pedido de cotação dos mantimentos prioritários (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto_curtidor age fora de cena — lance: descobre o que não viu: E000328 «Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais…» (motivo: E000328); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 15"
+    ],
+    "events": []
+  },
+  "revision_after": 179,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 975,
+    "label": "K450 Primavera 21, 16:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T13:02:46+00:00",
+  "seal": "a53ec4eccca382d649d7483c602b587e9239a5e640e84fd9deff14eb3b8bb0fd"
+}

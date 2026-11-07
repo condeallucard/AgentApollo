@@ -8,5 +8,11 @@
   "changes": [
     "T000066: dois conjuntos brancos Quincy deixados por Dante para Gerard e Pernida, um para cada, junto do convite e recado."
   ],
-  "state": "Filial da Guilda de Aventureiros em Ars; há atendimento nesta noite."
+  "state": "Filial da Guilda de Aventureiros em Ars; há atendimento nesta noite.",
+  "routes": [
+    {
+      "to": "loc_palacio_prata",
+      "days": 0.0209
+    }
+  ]
 }

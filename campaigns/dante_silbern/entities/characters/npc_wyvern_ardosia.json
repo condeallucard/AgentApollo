@@ -1,0 +1,68 @@
+{
+  "id": "npc_wyvern_ardosia",
+  "kind": "npc",
+  "status": "dead",
+  "profile": {
+    "name": "Wyvern de escamas escuras",
+    "race": null,
+    "appearance": "Wyvern de caverna adulta, do comprimento de três carroças em fila; asas de couro cinza-ardósia dobradas sobre o corpo, garras nas asas; cabeça longa e chata com crista de placas ósseas até o pescoço; narinas que soltam fumaça morna; ferrão de osso do tamanho de um antebraço na ponta da cauda. Escamas de ardósia mais escuras que as das outras, quase pretas no dorso",
+    "personality": "Fera de toca: dorme a maior parte do tempo, caça em saídas, defende o ninho em bando",
+    "voice": "Sem fala; silvo grave e estalo de mandíbula",
+    "wants": "Defender o ninho e a caça arrastada para dentro"
+  },
+  "monster": {
+    "guild_rank": "S",
+    "species": "wyvern_caverna",
+    "boss": false,
+    "attack": 17,
+    "damage": "8d10+8",
+    "stats_reason": "combat.json#monster_by_rank.S (ataque 17, dano 8d10+8, CA 22); PV rolados na faixa checks.json#threat_dc.S.hp (T000182 r2 = 495); atributos de fera alada grande: força e corpo altos, ágil no ar, mente de bicho"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 26,
+      "AGI": 20,
+      "VIT": 26,
+      "INT": 3,
+      "CON": 10,
+      "CAR": 4
+    },
+    "hp": {
+      "current": 0,
+      "max": 495
+    },
+    "mana": {
+      "current": 0,
+      "max": 0
+    },
+    "ac": 22,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "traits": [],
+    "techniques": [],
+    "silent_casting": [],
+    "languages": []
+  },
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_labirinto_oeste",
+  "conditions": [],
+  "injuries": [],
+  "training": {},
+  "titles": [],
+  "faction_ids": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  }
+}

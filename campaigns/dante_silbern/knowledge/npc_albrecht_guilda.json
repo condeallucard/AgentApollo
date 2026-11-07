@@ -1168,6 +1168,46 @@
         "day": 162019,
         "turn": "T000172"
       }
+    },
+    {
+      "belief": "Na guilda de Ars, Frida, secretária pessoal do rei dos Quincy, diz a Albrecht que o ninho das wyverns é contrato direto da Coroa; Albrecht tira o ninho da lista do quadro, porque a guilda não briga com a Coroa, pergunta do núcleo e ouve que foi para o rei. Frida conta a Dante pelo Elo.",
+      "about": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000364",
+      "confidence": "high",
+      "id": "K1433",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000181"
+      }
+    },
+    {
+      "belief": "No pátio da guilda de Ars, os Quincy tiraram do nada as cinco carcaças sem cabeça das wyverns da Coroa e as venderam à guilda; Gerard gritou que foi o rei dos Quincy que abriu o céu",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000374",
+      "confidence": "high",
+      "id": "K1484",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000191"
+      }
     }
   ]
 }

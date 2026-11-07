@@ -21,22 +21,21 @@
     }
   ],
   "intentions": [
-    "Servir o rei e o Lichtreich a vida inteira",
-    "Mostrar a Gerard o que comprou e quanto custou",
-    "Aprender a falar pelo Elo sem gritar"
+    "Saber onde o rei está e o que ele mandou, e dizer aos outros antes que perguntem"
   ],
-  "mood": "envergonhada e feliz, com dinheiro no bolso pela primeira vez",
+  "mood": "orgulhosa do posto novo",
   "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
-  "wants_checked": 162019,
+  "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000172",
-    "decision": "Fica vermelha quando o rei fala de beleza, pergunta se cosmético também é para Quincy, aceita e vai sozinha; compra o branco ajustado no corpo, botas que não deixam entrar água, a lanterna de latão que queria e, por último, beleza, devagar, cheirando tudo; volta à casa da Berta e conta pelo Elo, sem gritar.",
+    "turn": "T000193",
+    "decision": "Atende o chamado do Elo na hora, pergunta onde o rei está e o que deve dizer aos outros, chega correndo e vai meio passo atrás dele até o palácio sem perguntar mais",
     "uses_knowledge": [
-      "K1302"
+      "K1281",
+      "K1320"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000172",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000193",
   "next_initiative": {
     "day": 162022
   }

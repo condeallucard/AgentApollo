@@ -4,7 +4,7 @@
   "kind": "territorio",
   "parent": "loc_asura",
   "canon_ref": null,
-  "state": "Território contínuo na periferia ocidental deAsura,sobadministração direta daCoroa,sem concessão vigente acasa vassala;campos,aldeias e caminhos. Limites exatos e cadastro ainda não apresentados. Não pertence aDante nem foi cedido.",
+  "state": "Território soberano da casa Silbern (Quincy) desde o tratado com a Coroa selado no dia 21 da primavera de K450: cedido como vizinho, não feudo. A Coroa conserta a ponte de Freixo e perdoou os atrasados dos moradores; 40 guardas da Coroa ficam até os Quincy porem os seus, no máximo uma estação. O povo ainda não foi avisado.",
   "source": "Desenvolvimento doSIMD000063T123,não doexcepcionalD61;loc_asura como âncora de escala e administração",
   "cadastro": {
     "area_km2": 350,
@@ -92,7 +92,7 @@
     },
     "encargos": {
       "ponte_reparo_estimado_copper": 28000,
-      "atrasados_tributarios_moradores_copper": 64000,
+      "atrasados_tributarios_moradores_copper": 0,
       "guarda_coroa": 40,
       "cessao_de_pessoas_ou_caixa_automatica": false,
       "concessao_vassala_vigente": false

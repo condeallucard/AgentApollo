@@ -1,0 +1,527 @@
+{
+  "turn": "T000176",
+  "session": "S0004",
+  "base_revision": 172,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162019,
+    "minute": 625
+  },
+  "player_input": "[Antecedente: governo e corte] Fixar com Hilda o mínimo: o Vale cedido com apoio (recursos porque é mais de 1 milhão de cobres, dá mais de seis estações da terra e é verdade) em soberania pelo núcleo ou terra equivalente; as wyverns, só por contrato à parte. E dizer que amanhã vem mais súdita que é Frida. O mestre pode pular para amanhã na audiência.",
+  "intent": {
+    "type": "social.negociacao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante fixa com Hilda o mínimo (Vale em soberania com apoio, ou terra equivalente, pelo núcleo; wyverns por contrato à parte) e avisa que Frida vem; salto até a audiência do dia 21, que Hilda abre e o rei passa a Dante"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há outro herdeiro de Konrad (Erich ou Rudolf) presente na sala da audiência dos Quincy?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Audiência sobre ceder terra direta da Coroa a uma casa estrangeira, levada por Hilda; o rei quer segurar as facções antes de morrer e pode chamar o primogênito; mas a audiência foi pedida por Hilda e o Vale é território menor da periferia",
+      "roll": 65,
+      "answer": "NÃO",
+      "log_id": "D000182"
+    }
+  ],
+  "resolution": "Sem teste: Dante fixa a própria posição e Hilda é aliada que não perde nada com ela; reação de Hilda pelo papel NPC (G1; K0814 dos encargos do cadastro). Salto pedido pelo jogador até a audiência (SCH0016): noite na casa da Berta em montagem, sono completo. Herdeiros na sala: oráculo incerto, 65, NÃO. Konrad ganha ficha (decide com consequência) e decide pelo que sabe do pedido, do bilhete e do cadastro: passa a palavra a Dante. Para antes da fala do PC.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Acha o mínimo honesto e alto; aconselha Dante a pedir o apoio pelo que o Vale deve (ponte e atrasados) e a ouvir qual terra antes de responder se o pai falar em terra equivalente; põe Frida na lista do camareiro e devolve o relatório a Pernida, para os Quincy o porem na mesa.",
+      "uses_knowledge": [
+        "K0814",
+        "K0803",
+        "K1334"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pronta, com a conta feita",
+        "intentions": [
+          "Abrir a audiência com a proposta de cessão do Vale, como relação entre vizinhos",
+          "Que o núcleo vá para a Coroa e não para as casas de comércio de Rudolf"
+        ]
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Aceita entrar no Palácio de Prata com o rei e vai vestida com a roupa branca dos Quincy que comprou.",
+      "uses_knowledge": [
+        "K1320"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Acompanha os Quincy até a porta da audiência e espera no corredor: lá dentro é de quem jurou.",
+      "uses_knowledge": [
+        "K1316"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Abre a audiência diante do pai com a proposta de ceder o Vale aos Quincy como vizinhança, e lembra o relato do duelo, da cura e da chuva.",
+      "uses_knowledge": [
+        "K0803",
+        "K1318"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_rei_konrad",
+      "decision": "Ouve a filha, pergunta por Gerard e depois diz a Dante que o bilhete fala de um núcleo e de cinco wyverns, que isso a filha não pede, e pergunta o que os Quincy põem na mesa dele.",
+      "uses_knowledge": [
+        "K1356",
+        "K1357",
+        "K1358"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/characters/npc_rei_konrad.json",
+      "value": {
+        "id": "npc_rei_konrad",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rei Konrad",
+          "aliases": [
+            "Konrad"
+          ],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 382,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem de sessenta e oito anos, alto e magro demais para o manto; barba branca aparada rente, pele amarelada e funda nas têmporas, olhos cinzentos como os de Hilda; manto azul-escuro com bordado de prata, um aro fino de prata na cabeça, mãos de veias saltadas pousadas numa bengala de freixo.",
+          "build": "Homem humano idoso de 1,84 m, ombros largos que a doença esvaziou, peito afundado, pernas finas; senta reto à custa de esforço.",
+          "personality": "Frio, paciente e cansado; mede quem fala pelo que não diz; quer decidir antes de morrer e sabe que cada filho já age como se ele estivesse morto.",
+          "voice": "Rouca e baixa, frases curtas cortadas pela tosse; pergunta sem rodeio e deixa o silêncio trabalhar.",
+          "background": "Rei de Asura, rosto da Coroa no mapa político; velho e doente, quer escolher o herdeiro e segurar as facções de Erich, Rudolf e Hilda antes de morrer.",
+          "wants": "Escolher o herdeiro e segurar as facções antes de morrer; fronteira segura e um reino que não se desfaça nas dívidas dos filhos.",
+          "wound": "Cada facção por herdeiro já age como se ele estivesse morto.",
+          "topics": [
+            "sucessão",
+            "fronteira e defesa",
+            "o caixa da Coroa"
+          ],
+          "social_category": "elite_mortal"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 7,
+            "AGI": 7,
+            "VIT": 6,
+            "INT": 16,
+            "CON": 17,
+            "CAR": 17
+          },
+          "hp": {
+            "current": 6,
+            "max": 6
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 8,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [
+          "Rei de Asura"
+        ],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "Rei Konrad, rosto da Coroa no mapa político, decide na audiência (SCH0016): ficha de elite mortal, velho e doente"
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "agent_state/npc_rei_konrad.json",
+      "value": {
+        "npc": "npc_rei_konrad",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Escolher o herdeiro e segurar as facções antes de morrer",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Fronteira segura sem gastar o caixa da Coroa",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "Ouvir o que os Quincy trazem além do que a filha pede"
+        ],
+        "mood": "cansado, medindo"
+      },
+      "reason": "objetivos do rei pela agenda da Coroa no mapa político"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "audiência do dia 21"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "audiência do dia 21"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "audiência do dia 21"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "audiência do dia 21"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "espera no corredor da audiência"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "audiência do dia 21"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_rei_konrad.json",
+      "value": {
+        "from": "npc_rei_konrad",
+        "edges": [
+          {
+            "to": "npc_hilda",
+            "bond": 3,
+            "attitude": "neutral",
+            "wants": "Que a filha prove que o apoio dela vale mais que promessa"
+          }
+        ]
+      },
+      "reason": "laço do rei com a filha, pela agenda da Coroa e do partido de Hilda"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rei_konrad",
+      "item": {
+        "belief": "A princesa Hilda me pediu audiência para ceder o Vale do Freixo aos Quincy, casa soberana de Dante Silbern, com relato de testemunha assinado por ela e pelo barão Walter: Gerard, dos Quincy, fez Rolf, o Rei do Norte, render-se em duas trocas sem corte mortal; Dante fechou as feridas do vencido com luz e canto e fez chover sobre o campo com uma palavra.",
+        "about": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_rolf",
+          "loc_vale_freixo"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hilda"
+      },
+      "label": "kreq"
+    },
+    {
+      "holder": "npc_rei_konrad",
+      "item": {
+        "belief": "No dia 20 da primavera, Hilda me mandou pelo camareiro um bilhete: há um ninho de cinco wyverns de caverna S no labirinto oeste, a duas horas de Ars, talvez ninguém além dos Quincy dê conta, e os Quincy têm o núcleo-fonte de mana de um golem S do labirinto.",
+        "about": [
+          "pc_dante",
+          "loc_labirinto_oeste"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_hilda"
+      },
+      "label": "kbil"
+    },
+    {
+      "holder": "npc_rei_konrad",
+      "item": {
+        "belief": "O Vale do Freixo é terra direta da Coroa, sem casa vassala: 350 km², 4500 habitantes em cinco povoados, saldo de 156250 cobres por estação; encargos de 28000 cobres na ponte e 64000 de atrasados dos moradores.",
+        "about": [
+          "loc_vale_freixo"
+        ],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "kcad"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há outro herdeiro de Konrad (Erich ou Rudolf) presente na sala da audiência dos Quincy? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante fixa o mínimo: o Vale do Freixo cedido em soberania com apoio da Coroa para começar, porque o núcleo vale mais de um milhão de cobres, mais de seis estações do Vale, ou terra equivalente; as wyverns só por contrato à parte. Hilda acha honesto e alto e aconselha pedir o apoio pelo que o Vale deve (ponte, 28000; atrasados dos moradores, 64000), porque o rei cede terra e perdoa dívida mais fácil que prata, e ouvir qual terra antes de responder se o rei falar em terra equivalente. Dante diz que amanhã vem mais uma súdita, Frida; Hilda põe o nome dela na lista do camareiro e devolve o relatório das wyverns a Pernida, para os Quincy o porem na mesa.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na casa da Berta, à tarde do dia 20, Dante diz a Frida que amanhã ela entra com eles no Palácio de Prata, vestida de branco; ela aceita. Na manhã do dia 21 desce com a roupa branca dos Quincy, e Gerard, já de armadura, proclama um milagre de alfaiate.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 21, numa sala de trabalho do Palácio de Prata, o rei Konrad recebe os Quincy (Dante, Gerard de armadura, Pernida com o núcleo e o relatório, Frida de branco) levados pela princesa Hilda; sem outro herdeiro presente; Rolf espera no corredor. Hilda abre: propõe ceder o Vale do Freixo aos Quincy como vizinhança, não feudo, e lembra o relato do duelo, da cura e da chuva. Konrad pergunta por Gerard, que proclama a vitória em duas trocas; depois diz que o bilhete da filha fala de um núcleo e de cinco wyverns e pergunta a Dante o que os Quincy põem na mesa.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "fulfills": "SCH0016",
+      "importance": 8
+    },
+    {
+      "type": "discovery",
+      "summary": "Na sala de audiências, Aden, de pé junto da coluna e visível só para Dante, apoia a mão na pedra quente; por uma respiração Dante ouve, sob o manto do rei, o coração de Konrad: lento, pesado, perdendo uma batida a cada sete. Bênção pequena sem pedido, de percepção.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "por uma respiração Dante ouve o coração do rei Konrad sob o manto: lento, pesado, falhando uma batida a cada sete"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 20: Dante fixa com Hilda o mínimo (Vale em soberania com apoio ou terra equivalente pelo núcleo; wyverns à parte) e põe Frida na lista. Dia 21, manhã: na audiência, Hilda abre com o Vale e o rei Konrad pergunta a Dante o que os Quincy põem na mesa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1375,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "situation": "Sala de trabalho do rei no Palácio de Prata, manhã do dia 21: Hilda abriu a audiência com a proposta de ceder o Vale do Freixo aos Quincy como vizinhança; Konrad perguntou por Gerard e agora pergunta a Dante o que os Quincy põem na mesa, pelo bilhete do núcleo e das wyverns. Presentes: Konrad, Hilda, Dante, Gerard de armadura, Pernida com o núcleo e o relatório, Frida de branco, um escriba e dois guardas; Rolf espera no corredor. O mínimo de Dante: o Vale em soberania com apoio, ou terra equivalente, pelo núcleo; as wyverns por contrato à parte.",
+    "time_label": "manhã,dia21"
+  },
+  "menu": {
+    "options": [
+      "Pôr o núcleo na mesa e dizer o mínimo: o Vale em soberania, com o apoio da Coroa para começar de pé.",
+      "[Antecedente: governo e corte] Pedir o apoio pelo que o Vale deve: a ponte, os atrasados perdoados, e o núcleo como paga da diferença.",
+      "Falar primeiro das wyverns: os Quincy limpam o ninho por contrato, e o núcleo fica para depois.",
+      "Antes do núcleo, oferecer ao rei a mesma cura que fechou as feridas de Rolf.",
+      "Pedir a Pernida que leia o relatório das wyverns ao rei, com a letra dos Quincy."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Sala de audiências do Palácio de Prata · 🕰️ Dia 21 da primavera de K450, manhã\n\nPernida dobra o pano sobre a brasa e espera. Hilda continua com a mão no relatório.\n\n— O mínimo, então — diz Dante. — O Vale, cedido em soberania. Com apoio. — Ele não levanta a voz. — O núcleo vale mais de um milhão de cobres. Mais de seis estações do Vale inteiro. É verdade, e o seu pai sabe fazer essa conta. Pelo núcleo, o Vale e o apoio para ele começar de pé. Ou terra que valha o mesmo. As wyverns, só por contrato à parte.\n\nHilda não responde logo. Puxa o cadastro de baixo do mapa e corre o dedo pela coluna dos encargos.\n\n— É honesto. E é alto. — Ela bate a unha em duas linhas. — Ponte de Freixo, vinte e oito mil para consertar. Sessenta e quatro mil de atrasados que os moradores devem à Coroa. Peça o apoio pelo que o Vale deve, não pelo que a guilda paga. O meu pai cede terra mais fácil do que cede prata, e perdoa dívida mais fácil do que as duas coisas.\n\nEla levanta os olhos.\n\n— E se ele falar em terra que valha o mesmo, ouça qual é antes de responder. Ele não oferece nada sem saber de quem é o vizinho.\n\n— Amanhã vem mais uma súdita — diz Dante. — Frida.\n\n— Mais uma. — Hilda puxa a folha do camareiro e escreve o nome embaixo dos outros, letra pequena e reta. — Que venha. O meu pai gosta de contar quantos ficam de pé atrás de um rei.\n\nEla empurra o relatório das wyverns pela mesa até a mão de Pernida.\n\n— Leve de volta. Amanhã é o senhor quem põe isso na mesa, e a letra tem de ser a de vocês.\n\nPernida recolhe as folhas e as guarda junto do núcleo, na bolsa de couro.\n\n— A letra importa para um rei? — pergunta.\n\n— Para este, importa quem segura a pena — diz Hilda.\n\n---\n\nA tarde passa na casa da Berta, na rua dos Tanoeiros. À mesa da cozinha, Dante diz a Frida que amanhã ela entra no Palácio de Prata com eles, vestida de branco. Frida para de afiar a faca no meio do movimento, olha para Gerard, olha para o rei e diz só:\n\n— Então eu vou.\n\nDe manhã ela desce a escada com a roupa nova. O branco dos Quincy ajustado no corpo dela: 1,72 m, ombros e braços firmes de quem carrega fardo na estrada, pernas grossas de músculo marcando o tecido da calça, e os seios extremamente grandes esticando o peito da túnica branca, o cinto fechado logo abaixo deles com as duas facas. As orelhas de cão, caídas, foram penteadas com óleo; o cabelo castanho na altura do queixo cheira a flor.\n\n— Um milagre de alfaiate! — troveja Gerard, já de armadura, da porta. — Agora sim, uma Quincy!\n\nFrida fica vermelha até as orelhas e não abaixa o queixo.\n\n---\n\nO camareiro os leva por dois corredores de pedra clara até uma sala comprida, de teto baixo e janelas estreitas para o leste. Não é o salão do trono. É uma sala de trabalho de rei: uma mesa de carvalho escuro, um escriba sentado na ponta com três penas cortadas, dois guardas de alabarda junto da porta e uma cadeira de espaldar alto perto do braseiro.\n\nNa porta, Rolf para.\n\n— Aqui dentro é de quem jurou — diz, rouco. — Espero no corredor.\n\nEncosta-se na parede do lado de fora, braços cruzados, e os guardas não precisam pedir.\n\n🔮 Há outro herdeiro de Konrad na sala da audiência? · incerto · d100 **65** → **NÃO**\n\nNa cadeira está o rei Konrad. Sessenta e oito anos, alto e magro demais para o manto azul-escuro bordado de prata; os ombros largos que a doença esvaziou, o peito fundo, a barba branca aparada rente sobre uma pele amarelada que afunda nas têmporas. Um aro fino de prata na cabeça. As duas mãos, de veias saltadas, pousadas sobre uma bengala de freixo. Os olhos são cinzentos, os mesmos de Hilda, e passam pelos quatro Quincy um de cada vez sem pressa.\n\nAo lado do braseiro, encostado na coluna, Aden está de pé, olhos fechados, a manga esquerda vazia, a mão direita apoiada na pedra quente. Ninguém olha para lá.\n\nPor uma respiração o crepitar do braseiro some para Dante. No silêncio que fica, ele ouve o coração do rei debaixo do manto: lento, pesado, perdendo uma batida a cada sete. Depois o braseiro volta a estalar.\n\nHilda se inclina diante do pai e não espera ser chamada duas vezes.\n\n— Majestade. O Vale do Freixo. — Ela abre o mapa na mesa, os cinco povoados a tinta. — Terra direta da Coroa, na periferia do oeste, sem casa vassala. Proponho cedê-lo aos Quincy. Não como feudo. Como vizinhança: fronteira respeitada, caminhos abertos, defesa por acordo. O relato que o senhor leu é meu e do barão Walter. Gerard rendeu o Rei do Norte em duas trocas sem corte mortal. O senhor Dante fechou as feridas do vencido com luz e canto e fez chover sobre o campo com uma palavra. Isso eu vi.\n\nKonrad tosse, uma vez, dentro do punho. Os olhos vão até a armadura de Gerard.\n\n— Este é o que rendeu Rolf.\n\n— Em duas trocas, majestade! — Gerard bate o punho no peito; o aço ressoa no teto baixo. — E não foi preciso a terceira!\n\nO escriba levanta a pena e não sabe se escreve aquilo. Pernida inclina a cabeça para ver o que ele escreve.\n\nKonrad deixa o silêncio passar até o braseiro estalar.\n\n— A minha filha pede terra — diz, baixo e rouco. — Pede bem. Mas o bilhete dela, de ontem, fala de outra coisa. De um núcleo. E de cinco wyverns a duas horas da minha cidade. — Ele vira o rosto devagar para Dante. — Isso ela não pede. Isso é o senhor quem diz.\n\nAs mãos dele se fecham na bengala.\n\n— O que os Quincy põem na minha mesa?\n\n1. Pôr o núcleo na mesa e dizer o mínimo: o Vale em soberania, com o apoio da Coroa para começar de pé.\n2. [Antecedente: governo e corte] Pedir o apoio pelo que o Vale deve: a ponte, os atrasados perdoados, e o núcleo como paga da diferença.\n3. Falar primeiro das wyverns: os Quincy limpam o ninho por contrato, e o núcleo fica para depois.\n4. Antes do núcleo, oferecer ao rei a mesma cura que fechou as feridas de Rolf.\n5. Pedir a Pernida que leia o relatório das wyverns ao rei, com a letra dos Quincy.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162019,
+    "to_day": 162020,
+    "report": [
+      "⏰ Baronia de Walter: 'Escolher o lado' 4/4",
+      "⏰ Coroa de Asura: 'A Sucessão' 4/6",
+      "⏰ Igreja de Milis: 'O Conclave' 4/6",
+      "⏰ Partido de Hilda: 'Consolidar apoios de fora do círculo antigo' 3/6",
+      "⏰ Partido de Erich: 'Fechar compromissos das grandes casas' 3/6",
+      "⏰ Partido de Rudolf: 'Reunir garantias das casas de comércio' 3/6",
+      "🗣️ rumor R0006 espalhou-se em loc_guilda_ars, a origem",
+      "🗣️ rumor R0006 chegou a loc_ars"
+    ],
+    "pending": [
+      "Relógio cheio (baronia_walter): o mundo muda sem o PC; decidir o que chega e por onde (papel World)",
+      "Iniciativa vencida: npc_aden age em cena (está presente) — pelo que quer: Agir no mundo pelo Gerard e pelo Pernida, sem resolver o problema do filho por ele (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_barao_walter age fora de cena — lance: avança o próprio plano: Conhecer os Quincys após notícia do feito na região (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Princesa Hilda (npc_hilda), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hilda) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Aguardar resposta ao pedido de cotação dos mantimentos prioritários (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto_curtidor age fora de cena — lance: descobre o que não viu: E000328 «Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais…» (motivo: E000328); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 16"
+    ],
+    "events": [
+      "E000350"
+    ]
+  },
+  "revision_after": 173,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 560,
+    "label": "K450 Primavera 21, 09:20"
+  },
+  "assigned": {
+    "events": [
+      "E000346",
+      "E000347",
+      "E000348",
+      "E000349",
+      "E000350"
+    ],
+    "knowledge": [
+      "K1335",
+      "K1336",
+      "K1337",
+      "K1338",
+      "K1339",
+      "K1340",
+      "K1341",
+      "K1342",
+      "K1343",
+      "K1344",
+      "K1345",
+      "K1346",
+      "K1347",
+      "K1348",
+      "K1349",
+      "K1350",
+      "K1351",
+      "K1352",
+      "K1353",
+      "K1354",
+      "K1355",
+      "K1356",
+      "K1357",
+      "K1358",
+      "K1359",
+      "K1360"
+    ],
+    "facts": [
+      "F0079"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T10:38:54+00:00",
+  "seal": "018143660515b9f898d6edc9d4b6a34147a940f1a6f3b0667b8f4a5b69a8bb1d"
+}

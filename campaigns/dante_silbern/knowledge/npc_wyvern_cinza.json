@@ -1,0 +1,33 @@
+{
+  "holder": "npc_wyvern_cinza",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No ninho do quarto andar, Dante entra pelo Hirenkyaku no meio das cinco wyverns adormecidas; os nervos de Pernida correm pelo monte de ossos e prendem ao chão as asas da crista cortada, do ferrão lascado e da cinza; a de escamas escuras e a menor arrebentam os nervos. A de escamas escuras morde Dante e ele apara com a palma em Blut Vene; a menor voa, mergulha na boca da escada e rasga o ombro de Rolf até a clavícula (83). Gerard ri.",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_gerard",
+        "npc_wyvern_ardosia",
+        "npc_wyvern_menor",
+        "npc_wyvern_crista",
+        "npc_wyvern_ferrao",
+        "npc_wyvern_cinza"
+      ],
+      "source": "witnessed",
+      "event": "E000367",
+      "confidence": "high",
+      "id": "K1448",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000183"
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "npc_bruno_camareiro",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bruno",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 397,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Homem de cinquenta e três anos, baixo e largo, careca no alto da cabeça com uma coroa de cabelo grisalho cortado rente; rosto redondo e corado, bochechas caídas, olhos castanhos pequenos e muito atentos atrás de óculos de aro de latão; mãos gordas e limpas, de unhas aparadas",
+    "personality": "Exato, cerimonioso, conta duas vezes",
+    "voice": "Baixa e medida, com números ditos por inteiro",
+    "background": "Camareiro do Palácio de Prata; guarda as chaves do tesouro pequeno e paga o que a Coroa contrata",
+    "wants": "Que a conta da Coroa feche sem um cobre de erro",
+    "wound": "",
+    "build": "1,62 m, corpo baixo e pesado, barriga redonda e ombros caídos de quem passa o dia sentado; pernas curtas e firmes",
+    "outfit": "gibão de veludo azul-escuro abotoado até o pescoço com botões de prata; corrente de prata no peito com o molho de chaves do tesouro; calça de lã escura; sapatos de couro macio de solado baixo; livro de contas encadernado em couro debaixo do braço",
+    "marks": [
+      "os óculos de aro de latão, um pouco tortos para a esquerda",
+      "uma verruga escura no lóbulo da orelha direita",
+      "o dedo médio da mão direita com o calo roxo da pena"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 11,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [
+    "camareiro do Palácio de Prata"
+  ],
+  "guild": null,
+  "faction_ids": []
+}

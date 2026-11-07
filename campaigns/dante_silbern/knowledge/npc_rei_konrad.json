@@ -1,0 +1,205 @@
+{
+  "holder": "npc_rei_konrad",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na manhã do dia 21, numa sala de trabalho do Palácio de Prata, o rei Konrad recebe os Quincy (Dante, Gerard de armadura, Pernida com o núcleo e o relatório, Frida de branco) levados pela princesa Hilda; sem outro herdeiro presente; Rolf espera no corredor. Hilda abre: propõe ceder o Vale do Freixo aos Quincy como vizinhança, não feudo, e lembra o relato do duelo, da cura e da chuva. Konrad pergunta por Gerard, que proclama a vitória em duas trocas; depois diz que o bilhete da filha fala de um núcleo e de cinco wyverns e pergunta a Dante o que os Quincy põem na mesa.",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000348",
+      "confidence": "high",
+      "id": "K1353",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "A princesa Hilda me pediu audiência para ceder o Vale do Freixo aos Quincy, casa soberana de Dante Silbern, com relato de testemunha assinado por ela e pelo barão Walter: Gerard, dos Quincy, fez Rolf, o Rei do Norte, render-se em duas trocas sem corte mortal; Dante fechou as feridas do vencido com luz e canto e fez chover sobre o campo com uma palavra.",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "loc_vale_freixo"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hilda",
+      "id": "K1356",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "No dia 20 da primavera, Hilda me mandou pelo camareiro um bilhete: há um ninho de cinco wyverns de caverna S no labirinto oeste, a duas horas de Ars, talvez ninguém além dos Quincy dê conta, e os Quincy têm o núcleo-fonte de mana de um golem S do labirinto.",
+      "about": [
+        "pc_dante",
+        "loc_labirinto_oeste"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_hilda",
+      "id": "K1357",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "O Vale do Freixo é terra direta da Coroa, sem casa vassala: 350 km², 4500 habitantes em cinco povoados, saldo de 156250 cobres por estação; encargos de 28000 cobres na ponte e 64000 de atrasados dos moradores.",
+      "about": [
+        "loc_vale_freixo"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "id": "K1358",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Na audiência, Dante oferece ao rei Konrad três coisas: o núcleo do golem, avaliado pela guilda em 504 ouros, que Pernida põe na mesa; a limpeza do ninho das cinco wyverns S, porque Gerard voltou ferido de um só guardião S, um rank S sozinho contra cinco morre e o cartão S da guilda, de 50 a 300 ouros, é pouco para quem vai morrer; e a cura do rei, de bom grado, dizendo que Hilda é uma boa princesa. Konrad diz que isso ele sabe há mais tempo e pede para ver a cura ali, diante do escriba.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000351",
+      "confidence": "high",
+      "id": "K1367",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Na audiência, o líder dos Quincy curou com canto e luz o coração doente do rei Konrad.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000352",
+      "confidence": "high",
+      "id": "K1375",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Curado, Konrad diz que Dante lhe deu tempo e manda o escriba escrever os termos: o Vale do Freixo cedido aos Quincy, casa Silbern, em soberania como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; os quarenta guardas da Coroa ficam no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo fica com a Coroa; as wyverns por contrato à parte, com o preço dito ao camareiro e a Coroa pagando o que a guilda não paga. E pede uma condição: enquanto ele viver, os Quincy não tomam lado na sucessão, nem por um filho nem pela filha, e respeitam o herdeiro que ele escolher. Hilda fica calada. A minuta espera a resposta de Dante.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000353",
+      "confidence": "high",
+      "id": "K1382",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Na audiência, Dante aceita os termos do rei Konrad e pede que ele olhe a neutralidade: não é tomar lado, mas negar que os Quincy são a favor de Hilda seria mentira, porque ela os ajudou e por ela ajudaram o rei; ganhe quem ganhar, são a favor da Coroa de Ars, sem pretensão, e apoiar uma amiga é o mínimo depois da ajuda. Konrad diz que um vizinho que mente para agradar um rei mente para o seguinte e manda corrigir: enquanto ele viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, e a amizade não se escreve; e acrescenta que o senhor da casa Silbern tem porta aberta no palácio, sem pedir audiência pela boca de ninguém. Hilda agradece baixo a Dante por dizer em voz alta.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000356",
+      "confidence": "high",
+      "id": "K1392",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "O rei Konrad cedeu o Vale do Freixo aos Quincy, da casa Silbern, por tratado selado no Palácio de Prata.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000357",
+      "confidence": "high",
+      "id": "K1399",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Na sala do rei, Dante diz ao camareiro e a Konrad o preço das cinco wyverns: 1.200.000 cobres, e que vai hoje, porque amanhã a guilda põe o ninho no quadro, há pouca gente forte no continente e aventureiros vão morrer tentando. Konrad faz a conta, 240 mil por cabeça, o alto de um cartão S por bicho, e aceita: paga na entrega das cabeças ao camareiro, as carcaças são de quem caça. Dante pede um arauto da Coroa que anuncie no Vale a cessão e o perdão dos atrasados antes de os Quincy chegarem; Konrad aceita e manda o escriba escrever o pregão, acrescentando que quem está preso por essa dívida está solto. Hilda lê no cadastro que são nove famílias em servidão por dívida e que o arauto leva vinte e dois dias até Freixo.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000358",
+      "confidence": "high",
+      "id": "K1406",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000179"
+      }
+    }
+  ]
+}

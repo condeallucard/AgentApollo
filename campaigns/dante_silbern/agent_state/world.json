@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162019,
-    "minute": 480
+    "day": 162020,
+    "minute": 975
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -237,7 +237,7 @@
       "id": "SCH0015",
       "day": 162021,
       "description": "Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes",
-      "status": "pending",
+      "status": "cancelled",
       "event": {
         "type": "quest",
         "location": "loc_guilda_ars",
@@ -253,7 +253,7 @@
       "id": "SCH0016",
       "day": 162020,
       "description": "Audiência dos Quincy com o rei Konrad no Palácio de Prata, levados pela princesa Hilda, sobre a cessão do Vale do Freixo",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_prata",
@@ -264,14 +264,94 @@
         "importance": 8
       },
       "at": "manhã",
+      "agenda": true,
+      "fulfilled_by": "E000348"
+    },
+    {
+      "id": "SCH0017",
+      "day": 162110,
+      "description": "Prazo do tratado: os quarenta guardas da Coroa deixam o Vale do Freixo; a guarda passa aos Quincy",
+      "status": "pending",
+      "event": {
+        "type": "domain",
+        "location": "loc_vale_freixo",
+        "importance": 6
+      },
+      "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0018",
+      "day": 162042,
+      "description": "O arauto da Coroa chega a Freixo e anuncia a cessão do Vale aos Quincy, casa Silbern, o perdão dos atrasados dos moradores e a soltura das nove famílias presas em servidão por essa dívida",
+      "status": "pending",
+      "event": {
+        "type": "domain",
+        "location": "loc_vila_freixo",
+        "importance": 7
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0019",
+      "day": 162020,
+      "description": "O pajem de Hilda entrega a Marta e a Hans, na taverna da estrada de Ars, a carta de Dante: Marta regente do Vale do Freixo e Hans na fazenda, por ora",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_taverna_hans_marta",
+        "actors": [
+          "npc_marta",
+          "npc_hans"
+        ],
+        "importance": 6
+      },
+      "at": "tarde"
+    },
+    {
+      "id": "SCH0020",
+      "day": 162021,
+      "at": "madrugada",
+      "status": "pending",
+      "reward_of": [
+        "E000338",
+        "E000370"
+      ],
+      "description": "No sonho de Dante, na primeira noite depois do ninho, Aden aparece e concede por graça livre a bênção nova Guarda das Almas (bencao_nova, S): quem está no Elo do Sangue e morre não segue; Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação. Escolhida pelo jogador; entrega garantida, sem pedido nem gancho",
+      "event": {
+        "type": "social",
+        "location": "loc_casa_berta_ars",
+        "actors": [
+          "npc_aden",
+          "pc_dante"
+        ],
+        "importance": 9
+      }
+    },
+    {
+      "id": "SCH0021",
+      "day": 162021,
+      "at": "manhã",
+      "status": "pending",
+      "reward_of": "E000352",
+      "description": "Bruno, camareiro do rei, traz à casa da Berta a carta real selada por Konrad pela cura do coração: o Foro Silbern (poder_politico, A): todo Quincy jurado em Asura responde só à justiça da casa Silbern; a guarda e os tribunais de Asura o entregam a Dante. Escolhida pelo jogador; entrega garantida, sem pedido nem gancho",
+      "event": {
+        "type": "domain",
+        "location": "loc_casa_berta_ars",
+        "actors": [
+          "npc_bruno_camareiro",
+          "pc_dante"
+        ],
+        "importance": 8
+      }
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 7,
   "turns_since_theme": {
-    "slavery": 2,
-    "violence": 4,
-    "tragedy": 0
+    "slavery": 8,
+    "violence": 0,
+    "tragedy": 1
   },
   "theme_skips": {
     "violence": 0,
@@ -281,5 +361,12 @@
   "theme_clear": {},
   "fame_draw_last": {
     "Quincy@loc_ars": 162018
+  },
+  "reward_deferred": {
+    "E000297": {
+      "turn": "T000191",
+      "day": 162020,
+      "reason": "Aden ofereceu na escada a ampliação da Blut Vene (cúpula Anhaben) pela mantícora e pelo Vale (E000297, E000357); a entrega espera a resposta de Dante, que é dele"
+    }
   }
 }

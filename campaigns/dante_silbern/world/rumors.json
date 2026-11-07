@@ -38,7 +38,12 @@
         "loc_guilda_ars",
         "loc_ars"
       ],
-      "as": "Quincy"
+      "as": "Quincy",
+      "fame_settled": {
+        "day": 162020,
+        "turn": "T000192",
+        "reason": "pago pelo público direto no T000024 (dezenas na guilda), antes de o reason citar o rumor"
+      }
     },
     {
       "id": "R0002",
@@ -78,7 +83,12 @@
         "loc_guilda_ars",
         "loc_ars"
       ],
-      "as": "Quincy"
+      "as": "Quincy",
+      "fame_settled": {
+        "day": 162020,
+        "turn": "T000192",
+        "reason": "pago pelo público direto no T000044 (abate A na guilda), antes de o reason citar o rumor"
+      }
     },
     {
       "id": "R0003",
@@ -111,7 +121,15 @@
       "delivered": [
         "loc_ars"
       ],
-      "as": "Quincy"
+      "as_changed": [
+        {
+          "from": "Quincy",
+          "to": null,
+          "day": 162020,
+          "turn": "T000192",
+          "reason": "o líder dos Quincy é o Dante pelo título; pago na conta dele no T000191"
+        }
+      ]
     },
     {
       "id": "R0004",
@@ -182,7 +200,12 @@
       "delivered": [
         "loc_guilda_ars",
         "loc_ars"
-      ]
+      ],
+      "fame_settled": {
+        "day": 162020,
+        "turn": "T000184",
+        "reason": "pago em names.Quincy no T000158, antes da divisão entre a casa e o rei (leva 97)"
+      }
     },
     {
       "id": "R0006",
@@ -217,7 +240,149 @@
           "day": 162384
         }
       ],
+      "delivered": [
+        "loc_guilda_ars",
+        "loc_ars"
+      ],
+      "as": "Quincy"
+    },
+    {
+      "id": "R0007",
+      "about_event": "E000352",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "statement": "Na audiência do Palácio de Prata, o líder dos Quincy pôs a mão no peito do rei Konrad e, com canto e luz, curou o coração doente dele.",
+      "accurate": true,
+      "origin": "loc_palacio_prata",
+      "started_day": 162020,
+      "reach": [
+        {
+          "to": "loc_palacio_prata",
+          "day": 162021
+        },
+        {
+          "to": "loc_ars",
+          "day": 162021
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162050
+        },
+        {
+          "to": "loc_asura",
+          "day": 162110
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162385
+        }
+      ],
       "delivered": []
+    },
+    {
+      "id": "R0008",
+      "about_event": "E000357",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad",
+        "loc_vale_freixo"
+      ],
+      "statement": "O rei Konrad cedeu o Vale do Freixo aos Quincy por tratado selado no Palácio de Prata; dizem que foi o preço da cura do coração dele.",
+      "accurate": false,
+      "origin": "loc_palacio_prata",
+      "started_day": 162020,
+      "reach": [
+        {
+          "to": "loc_palacio_prata",
+          "day": 162021
+        },
+        {
+          "to": "loc_ars",
+          "day": 162021
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162050
+        },
+        {
+          "to": "loc_asura",
+          "day": 162110
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162385
+        }
+      ],
+      "delivered": [],
+      "as": "Quincy"
+    },
+    {
+      "id": "R0009",
+      "about_event": "E000370",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Na tarde do dia 21, um arco de luz do tamanho de uma cidade apareceu acima das nuvens, a oeste de Ars, sobre o labirinto, e disparou flechas para dentro da terra, com um estrondo e um som de sino; dizem que foram os Quincy, que desceram atrás das wyverns da Coroa.",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162020,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162021
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162050
+        },
+        {
+          "to": "loc_asura",
+          "day": 162110
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162385
+        }
+      ],
+      "delivered": [],
+      "as": "Quincy"
+    },
+    {
+      "id": "R0010",
+      "about_event": "E000374",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Os Quincy voltaram do labirinto oeste com as cinco wyverns de caverna da Coroa mortas, todas na mesma tarde do arco; venderam as carcaças sem cabeça à guilda de Ars por quase oitocentos mil cobres, e as cabeças vão para o palácio",
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "started_day": 162020,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162021
+        },
+        {
+          "to": "loc_ars",
+          "day": 162021
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162050
+        },
+        {
+          "to": "loc_asura",
+          "day": 162110
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162385
+        }
+      ],
+      "delivered": [],
+      "as": "Quincy"
     }
   ]
 }

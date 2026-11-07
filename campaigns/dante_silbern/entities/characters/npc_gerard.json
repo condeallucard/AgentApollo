@@ -14,7 +14,7 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Um cavaleiro enorme, mais alto que a porta da taverna, peito de barril; cabelo loiro longo e farto, barba e bigode loiros; capa branca longa sobre a armadura; espada e escudo largos, armas comuns deste mundo que o reishi dele transforma",
+    "appearance": "Um homem enorme, mais alto que a porta da taverna; cabelo loiro longo e farto, solto até o meio das costas; barba e bigode loiros, cheios; pele clara e corada, queimada de sol no nariz; rosto largo de queixo quadrado, olhos azuis",
     "personality": "Fanfarrão e teatral, orgulhoso até a arrogância; ri alto, fala de si como o herói da história e do que faz como milagre; despreza quem acha fraco; serve o rei com lealdade e gosto pela luta (a personalidade do cânone, pedido do autor)",
     "voice": "Trovejante; frases de proclamação, com \"milagre\" na boca",
     "background": "O coração do Rei das Almas, que virou Quincy, como no anime; no cânone, Gerard Valkyrie, Schrift \"M\". A Letra é só reconhecimento: o poder é dele, de nascença",
@@ -27,7 +27,7 @@
       "luta e quem vale a pena enfrentar",
       "o rei a quem serve"
     ],
-    "build": "colossal, 2,22 m, ombros e peito de barril, braços grossos de quem ergue escudo",
+    "build": "2,22 m, colossal: ombros mais largos que uma porta, peito de barril e cintura grossa que quase não afina; músculo pesado de quem carrega escudo e armadura o dia inteiro, com uma camada de gordura por cima; braços da grossura da coxa de um homem comum; o chão range quando ele muda o peso de pé",
     "loyalty": {
       "to": "pc_dante",
       "recognition": "Reconhece Dante como seu Rei desde a origem e chegada a esta campanha,antes da placa e feitos locais; não depende de convencimento diário",
@@ -40,7 +40,14 @@
       "Gerard Valkyrie",
       "Valkyrie",
       "The Miracle"
-    ]
+    ],
+    "marks": [
+      "a barba loira trançada em duas tranças grossas abaixo do queixo, presas por argolas de ferro",
+      "os dentes da frente largos e muito brancos, que aparecem todos quando ele ri",
+      "uma pinta escura no lóbulo da orelha esquerda"
+    ],
+    "outfit": "armadura de placas de aço polido, amassada no ombro direito e na gola pela mordida da wyvern, com sangue seco por dentro e por fora; capa branca de lã até os tornozelos, rasgada na barra e manchada de sangue e poeira de osso; luvas de malha de aço; grevas e botas de aço",
+    "apparent_age": 38
   },
   "stats": {
     "attributes": {
@@ -208,9 +215,9 @@
     }
   },
   "money": {
-    "copper": 63944
+    "copper": 257885
   },
-  "location": "loc_sala_hilda",
+  "location": "loc_palacio_prata",
   "conditions": [],
   "injuries": [],
   "titles": [],

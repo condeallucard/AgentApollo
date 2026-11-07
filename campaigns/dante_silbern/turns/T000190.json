@@ -1,0 +1,184 @@
+{
+  "turn": "T000190",
+  "session": "S0004",
+  "base_revision": 186,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "OOC do Dev: retrato de Gerard, Pernida e Rolf (marks, outfit, build, apparent_age)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC do Dev (levas 98 e 101): marcas, roupa, silhueta e idade aparente de Gerard, Pernida e Rolf"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retrato completo dos três em cena; roupa só no outfit",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.appearance",
+      "value": "Um homem enorme, mais alto que a porta da taverna; cabelo loiro longo e farto, solto até o meio das costas; barba e bigode loiros, cheios; pele clara e corada, queimada de sol no nariz; rosto largo de queixo quadrado, olhos azuis",
+      "reason": "retrato: roupa e armas saem do appearance (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.build",
+      "value": "2,22 m, colossal: ombros mais largos que uma porta, peito de barril e cintura grossa que quase não afina; músculo pesado de quem carrega escudo e armadura o dia inteiro, com uma camada de gordura por cima; braços da grossura da coxa de um homem comum; o chão range quando ele muda o peso de pé",
+      "reason": "retrato: silhueta em forma (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.marks",
+      "value": [
+        "a barba loira trançada em duas tranças grossas abaixo do queixo, presas por argolas de ferro",
+        "os dentes da frente largos e muito brancos, que aparecem todos quando ele ri",
+        "uma pinta escura no lóbulo da orelha esquerda"
+      ],
+      "reason": "retrato: marcas (leva 98)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.outfit",
+      "value": "armadura de placas de aço polido, amassada no ombro direito e na gola pela mordida da wyvern, com sangue escorrendo por dentro e por fora; capa branca de lã até os tornozelos, rasgada na barra e manchada de sangue e poeira de osso; luvas de malha de aço; grevas e botas de aço",
+      "reason": "retrato: o que veste depois da luta no ninho (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.apparent_age",
+      "value": 38,
+      "reason": "retrato: idade que o corpo mostra (nascido há 1.000.000 de anos; leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.appearance",
+      "value": "Adulto andrógino, magro, cabelo branco curto; pele muito clara, quase sem cor; rosto liso e estreito, sem barba, boca fina; quando quer, a pele da mão esquerda se abre em fios de nervo prateado que viram a mão gigante do Rei das Almas",
+      "reason": "retrato: as luvas saem do appearance (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.build",
+      "value": "1,70 m, esguio: ombros estreitos, quase da largura dos quadris, cintura reta, sem curva de homem nem de mulher; magro de osso aparente nos punhos e na clavícula, músculo longo e fino; anda sem barulho, como se pesasse pouco",
+      "reason": "retrato: silhueta em forma (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.marks",
+      "value": [
+        "olhos de cores diferentes: o direito cinza-claro, o esquerdo prateado como os nervos",
+        "uma linha fina prateada que sai de baixo da luva esquerda e sobe pelo braço até o pescoço, como veia acesa",
+        "o cabelo branco cortado reto na altura do queixo na frente e mais curto na nuca"
+      ],
+      "reason": "retrato: marcas (leva 98)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.outfit",
+      "value": "capa branca de lã fina com capuz, até as canelas, empoeirada de pó de osso; túnica branca justa de linho dos Quincy por baixo; calça cinza-clara; luvas brancas de couro fino até o cotovelo; botas baixas de couro branco",
+      "reason": "retrato: o que veste depois da luta no ninho (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.apparent_age",
+      "value": 27,
+      "reason": "retrato: idade que o corpo mostra (nascido há 1.000.000 de anos; leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.appearance",
+      "value": "Homem adulto de cabelo preto com grisalho, barba curta e cicatriz no queixo; pele morena de estrada, rosto magro e anguloso, olhos castanhos fundos",
+      "reason": "retrato: a roupa sai do appearance (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.build",
+      "value": "alto, ombros largos e cintura estreita, corpo seco de estrada: músculo de trabalho, cordoso nos antebraços, sem gordura e sem volume de exibição; mãos grossas nos nós e calejadas",
+      "reason": "retrato: silhueta em forma (leva 101)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.marks",
+      "value": [
+        "a cicatriz do queixo, uma linha branca que corta a barba ao meio",
+        "falta a ponta do dedo mínimo da mão esquerda",
+        "o grisalho só nas têmporas, em duas faixas largas"
+      ],
+      "reason": "retrato: marcas (leva 98)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.outfit",
+      "value": "casaco de viagem de couro marrom-escuro com placas costuradas por dentro, até a coxa, rasgado no ombro esquerdo até a clavícula e encharcado de sangue; camisa de linho cinza rasgada junto; calça de lã escura; botas de couro gasto de cano alto; cinto largo com a bainha da espada",
+      "reason": "retrato: o que veste depois da luta no ninho (leva 101)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 187,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T19:58:19+00:00",
+  "seal": "f2ed6dd902882094bc20587169e3bb5b44bd9ca24961c80faf3867e4b1b9e5a7"
+}

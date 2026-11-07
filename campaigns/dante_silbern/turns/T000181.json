@@ -1,0 +1,346 @@
+{
+  "turn": "T000181",
+  "session": "S0004",
+  "base_revision": 177,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 645
+  },
+  "player_input": "Frida, já sabe que você é da corte do Rei, secretariado pessoal do Rei. Aproveite para passar na Guilda dizer que o Ninho é contrato da Coroa de Ars. Escrever a carta aos pais e entregá-la ao pajem de Hilda. Ir agora ao labirinto oeste com quem estiver com Dante.",
+  "intent": {
+    "type": "travel.labirinto",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante dá a Frida o secretariado pessoal do rei e a manda avisar a guilda; escreve a carta aos pais e a entrega ao pajem; vai ao labirinto oeste com Gerard, Pernida e Rolf"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "As cinco wyverns do ninho do quarto andar ainda estão dormindo quando os Quincy chegam ao fim da escada, no fim da tarde?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Os fatos gravados dizem onde está o ninho, não se dormem agora. Pernida as viu dormindo dois dias antes; wyvern de caverna é bicho de toca que dorme a maior parte do tempo; nada perturbou o andar desde então, mas a fenda de ar quente e a hora podem tê-las acordado",
+      "roll": 17,
+      "answer": "SIM",
+      "log_id": "D000188"
+    }
+  ],
+  "resolution": "Sem teste: ordens a gente dele e viagem por caminho mapeado (montagem: fauna de passagem e andares limpos). Frida (G1) aceita; Albrecht (E000339: segurava o ninho para os Quincy; a guilda não negocia com a Coroa) tira o ninho do quadro, SCH0015 cancelado. Sono das wyverns: oráculo provável, 17, SIM. Para no último degrau, antes do plano de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Aceita o secretariado pessoal do rei como trabalho e vai à guilda avisar Albrecht que o ninho é contrato da Coroa; conta pelo Elo o que ele disse.",
+      "uses_knowledge": [
+        "K1418",
+        "K1411"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhosa do posto novo",
+        "intentions": [
+          "Saber onde o rei está e o que ele mandou, e dizer aos outros antes que perguntem"
+        ]
+      }
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Tira o ninho das wyverns da lista do quadro, porque é contrato direto da Coroa e a guilda não briga com a Coroa; pergunta do núcleo e lamenta que tenha ido para o rei.",
+      "uses_knowledge": [
+        "K1301"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "E000339"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "metódico, perdeu o núcleo",
+        "intentions": [
+          "Pendurar o elmo na parede do salão",
+          "Comprar as carcaças das wyverns se os Quincy as trouxerem"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Desembainha Hoffnung sem raspar e sussurra ao rei que são cinco, ansioso pela luta.",
+      "uses_knowledge": [
+        "K1417"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "faminto de glória diante de cinco S",
+        "intentions": [
+          "Ter uma wyvern para o Milagre diante do rei"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Olha as caudas das wyverns uma a uma e depois Dante, sem desembainhar nem falar.",
+      "uses_knowledge": [
+        "K1423"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Para no último degrau e levanta a mão para o grupo parar.",
+      "uses_knowledge": [
+        "K1422"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, ministro novo",
+        "intentions": [
+          "Saber das wyverns o que ninguém sabe antes da luta"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0015].status",
+      "value": "cancelled",
+      "reason": "Albrecht tirou o ninho do quadro: contrato direto da Coroa (T000181)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_frida.json",
+      "path": "titles",
+      "value": "Secretária pessoal do Rei dos Quincy",
+      "reason": "concedido:pc_dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "foi à guilda avisar Albrecht"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "a pé ao labirinto oeste (2 h) e descida até a escada do quarto andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "a pé ao labirinto oeste (2 h) e descida até a escada do quarto andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "a pé ao labirinto oeste (2 h) e descida até a escada do quarto andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_labirinto_oeste",
+      "reason": "a pé ao labirinto oeste (2 h) e descida até a escada do quarto andar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_ninho_wyverns_coroa.json",
+      "path": "on_ignore",
+      "value": "O ninho fica a duas horas de Ars; a guilda o tirou do quadro por ser contrato da Coroa",
+      "reason": "Albrecht tirou o ninho do quadro (T000181)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "As cinco wyverns do ninho do quarto andar ainda estão dormindo quando os Quincy chegam ao fim da escada, no fim da tarde? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "As cinco wyverns de caverna do quarto andar têm cada uma o comprimento de três carroças em fila; asas de couro cinza-ardósia, cabeça longa e chata com crista de placas ósseas, ferrão de osso do tamanho de um antebraço na ponta da cauda; a maior tem uma cicatriz branca atravessando a crista, e a menor dorme com a cabeça sobre o pescoço de outra.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No corredor do palácio, Dante diz a Frida que ela é da corte do rei, o secretariado pessoal do rei; ela aceita como trabalho, saber onde o rei está e o que mandou e dizer aos outros antes que perguntem, e vai à guilda dizer a Albrecht que o ninho é contrato da Coroa de Ars. Dante escreve a carta aos pais (o Vale é dos Quincy por tratado; Marta regente e Hans na fazenda, por ora; ele volta logo) e a entrega ao pajem de Hilda, que parte a cavalo.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_hilda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na guilda de Ars, Frida, secretária pessoal do rei dos Quincy, diz a Albrecht que o ninho das wyverns é contrato direto da Coroa; Albrecht tira o ninho da lista do quadro, porque a guilda não briga com a Coroa, pergunta do núcleo e ouve que foi para o rei. Frida conta a Dante pelo Elo.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "travel",
+      "summary": "Dante, Gerard, Pernida e Rolf vão a pé de Ars ao labirinto oeste em duas horas e descem os três andares mapeados em montagem (o covil vazio da aranha, o segundo andar quieto, o golem ajoelhado e frio no terceiro) até o último degrau da escada do quarto andar, no fim da tarde. As cinco wyverns de caverna adultas dormem enroladas sobre o monte de ossos, sob a luz alaranjada que sobe da fenda.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 21: Frida vira secretária pessoal do rei e avisa a guilda (Albrecht tira o ninho do quadro); a carta aos pais vai com o pajem. Dante, Gerard, Pernida e Rolf chegam no fim da tarde à escada do quarto andar: as cinco wyverns dormem.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 330
+  },
+  "scene": {
+    "location": "loc_labirinto_oeste",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden"
+    ],
+    "time_label": "fim da tarde,dia21",
+    "situation": "Último degrau da escada do quarto andar do labirinto oeste, fim da tarde do dia 21: Dante, Gerard (Hoffnung na mão), Pernida e Rolf diante da caverna natural de mana densa; as cinco wyverns de caverna S dormem enroladas sobre o monte de ossos, sob a luz alaranjada da fenda de ar quente. Contrato da Coroa: 1.200.000 cobres na entrega das cabeças. Frida, secretária pessoal do rei, está na guilda (Albrecht tirou o ninho do quadro). A carta aos pais foi com o pajem de Hilda."
+  },
+  "menu": {
+    "options": [
+      "Descer sozinho e matar a primeira wyvern no sono, antes que as outras acordem.",
+      "[Antecedente: guerra e comando] Dividir o ninho: Gerard e Rolf na boca da escada, Pernida prende as asas com os nervos, Dante entra pelo meio.",
+      "Heilig Pfeil da escada: cinco flechas, uma por cabeça, antes que qualquer uma abra os olhos.",
+      "Acordar o ninho de propósito e deixar as cinco virem até o Blut Vene.",
+      "Dar a primeira a Gerard, como ele quer, e cobrir o resto."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Labirinto oeste, escada do quarto andar · 🕰️ Dia 21 da primavera de K450, tarde\n\nFrida para de mexer no cinto quando Dante se vira para ela.\n\n— Você já sabe — diz ele. — É da corte do rei. O secretariado pessoal do rei.\n\nAs orelhas dela sobem antes do queixo. Ela fica um instante parada, a túnica branca esticada no peito pela respiração funda, e depois acena, curta, do jeito de quem recebe um trabalho e não um presente.\n\n— Então o trabalho é saber onde o rei está e o que ele mandou — diz. — E dizer aos outros antes que perguntem.\n\n— Passe na guilda. Diga a Albrecht que o ninho é contrato da Coroa de Ars.\n\n— Vou agora.\n\nDante escreve a carta encostado no parapeito do vão da janela, com a pena de Hilda. Letra grande e reta, quatro linhas: o Vale do Freixo é dos Quincy por tratado com o rei; Marta, regente, por ora; Hans, a fazenda, por ora; ele volta logo para contar o resto. Dobra a folha. O pajem de Hilda, um rapaz de cabelo cortado rente e botas de montar, a guarda no gibão e sai pelo corredor em passo de quem vai correr assim que dobrar a esquina.\n\n⚙️ A carta parte com o pajem de Hilda; chega à taverna à tarde.\n\n---\n\nA estrada a oeste de Ars é de terra batida e carroça. Gerard vai na frente cantando um hino que inventa conforme anda; Pernida conta corvos; Rolf anda com a mão no punho da espada, sem pressa e sem falar. Duas horas depois a boca do labirinto está ali, a mesma pedra escura e úmida que respira frio.\n\nNo meio do primeiro andar, a voz de Frida chega a Dante por dentro, pelo Elo, sem som:\n\n*Albrecht tirou o ninho da lista, meu rei. Disse que a guilda não briga com a Coroa. Perguntou do núcleo; eu disse que foi para o rei. Ele fez cara de quem perdeu um cavalo.*\n\nOs andares de cima passam em montagem. O covil da aranha, vazio e cheirando a seda velha. O segundo andar, mapeado e quieto. No terceiro, a câmara da descida e o golem de ferro antigo ainda ajoelhado diante da escada, sem elmo, com o peito aberto e frio; Gerard bate de leve com o nó dos dedos na carcaça ao passar, como quem cumprimenta um velho rival. A ferrugem cai em pó.\n\nA escada do quarto andar desce em espiral pela rocha viva, os degraus gastos no meio por pés que não eram de gente. O ar muda no meio da descida: fica mais grosso, mais quente, com gosto de cobre na língua. A mana pesa nos ombros como roupa molhada. Rolf respira pela boca.\n\nPernida para no último degrau, onde parou dois dias antes, e levanta a mão aberta.\n\n🔮 As cinco wyverns ainda dormem? · provável · d100 **17** → **SIM**\n\nA caverna é natural, alta como uma nave de igreja, e a luz vem de baixo: um brilho alaranjado e fraco que sobe da fenda do outro lado, junto com o ar quente, e pinta tudo de brasa. O chão é um leito de ossos quebrados e pedra solta, centenas de anos de caça arrastada para dentro.\n\nNo meio, sobre o monte de ossos, as cinco.\n\nWyverns de caverna, adultas. Cada uma tem o comprimento de três carroças em fila, do focinho à ponta da cauda. Dormem enroladas, as asas de couro cinza-ardósia dobradas sobre o corpo como lona sobre carga, as garras das asas cravadas no chão. As cabeças são longas e chatas, com uma crista de placas ósseas do alto do crânio até o pescoço, e as narinas soltam fumaça morna a cada expiração lenta. A cauda de cada uma termina num ferrão de osso do tamanho de um antebraço, enrolado junto do corpo. A maior está no alto do monte, com uma cicatriz branca que atravessa a crista inteira. A menor dorme com a cabeça sobre o pescoço de outra.\n\nO som da caverna é a respiração delas, cinco foles fora de compasso, e o estalo da pedra quente na fenda.\n\nGerard tira Hoffnung da bainha devagar, sem raspar, e os olhos dele brilham.\n\n— Cinco — sussurra, e o sussurro dele é a voz normal de outro homem. — Meu rei.\n\nRolf não tira a espada. Olha as caudas, uma a uma, e depois para Dante, sem dizer nada.\n\nNa escada, dois degraus acima de Dante, Aden está sentado de olhos fechados, a manga esquerda vazia, a mão direita apoiada no joelho.\n\n1. Descer sozinho e matar a primeira wyvern no sono, antes que as outras acordem.\n2. [Antecedente: guerra e comando] Dividir o ninho: Gerard e Rolf na boca da escada, Pernida prende as asas com os nervos, Dante entra pelo meio.\n3. Heilig Pfeil da escada: cinco flechas, uma por cabeça, antes que qualquer uma abra os olhos.\n4. Acordar o ninho de propósito e deixar as cinco virem até o Blut Vene.\n5. Dar a primeira a Gerard, como ele quer, e cobrir o resto.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162020,
+    "to_day": 162020,
+    "report": [
+      "📅 agendado: O pajem de Hilda entrega a Marta e a Hans, na taverna da estrada de Ars, a carta de Dante: Marta regente do Vale do Freixo e Hans na fazenda, por ora"
+    ],
+    "pending": [],
+    "events": [
+      "E000366"
+    ]
+  },
+  "revision_after": 178,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 975,
+    "label": "K450 Primavera 21, 16:15"
+  },
+  "assigned": {
+    "events": [
+      "E000363",
+      "E000364",
+      "E000365",
+      "E000366"
+    ],
+    "knowledge": [
+      "K1424",
+      "K1425",
+      "K1426",
+      "K1427",
+      "K1428",
+      "K1429",
+      "K1430",
+      "K1431",
+      "K1432",
+      "K1433",
+      "K1434",
+      "K1435",
+      "K1436",
+      "K1437",
+      "K1438"
+    ],
+    "facts": [
+      "F0085",
+      "F0086"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T12:47:56+00:00",
+  "seal": "6e9f625bf7ac01495b3423886ed31c4db925fd350a07070a3b6ac076b5d93518"
+}

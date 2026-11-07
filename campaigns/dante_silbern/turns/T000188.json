@@ -1,0 +1,272 @@
+{
+  "turn": "T000188",
+  "session": "S0004",
+  "base_revision": 184,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 976
+  },
+  "player_input": "Gerard não recua, é dele. O Milagre é justamente se matar e ficar mais forte.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Errata do T000186 pedida pelo jogador: Gerard não recua; fica no pé da escada ao lado de Pernida, engajado com a menor"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Gerard 186/300 no pé da escada com Pernida, diante da menor; Rolf recuou",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/encounter.json",
+      "path": "participants",
+      "value": [
+        {
+          "id": "npc_wyvern_crista",
+          "side": "ninho",
+          "initiative": 20,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_ferrao",
+          "side": "ninho",
+          "initiative": 20,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_cinza",
+          "side": "ninho",
+          "initiative": 17,
+          "engaged": [],
+          "far": [
+            "pc_dante"
+          ]
+        },
+        {
+          "id": "pc_dante",
+          "side": "quincy",
+          "initiative": 16,
+          "engaged": [
+            "npc_wyvern_ardosia",
+            "npc_wyvern_crista",
+            "npc_wyvern_ferrao"
+          ],
+          "far": [
+            "npc_wyvern_cinza"
+          ]
+        },
+        {
+          "id": "npc_pernida",
+          "side": "quincy",
+          "initiative": 10,
+          "engaged": [
+            "npc_wyvern_menor"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_ardosia",
+          "side": "ninho",
+          "initiative": 8,
+          "engaged": [
+            "pc_dante"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_rolf",
+          "side": "quincy",
+          "initiative": 8,
+          "engaged": [],
+          "far": []
+        },
+        {
+          "id": "npc_gerard",
+          "side": "quincy",
+          "initiative": 7,
+          "engaged": [
+            "npc_wyvern_menor"
+          ],
+          "far": []
+        },
+        {
+          "id": "npc_wyvern_menor",
+          "side": "ninho",
+          "initiative": 7,
+          "engaged": [
+            "npc_pernida",
+            "npc_gerard"
+          ],
+          "far": []
+        }
+      ],
+      "reason": "retcon: Gerard fica no pé da escada, engajado com a menor"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "retract": "K1454",
+      "reason": "retcon:Gerard não recua (errata do T000186)"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000369"
+      }
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K1456",
+      "reason": "retcon:Gerard não recua (errata do T000186)"
+    },
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000369"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K1457",
+      "reason": "retcon:Gerard não recua (errata do T000186)"
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000369"
+      }
+    },
+    {
+      "holder": "npc_rolf",
+      "retract": "K1458",
+      "reason": "retcon:Gerard não recua (errata do T000186)"
+    },
+    {
+      "holder": "npc_rolf",
+      "item": {
+        "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000369"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K1455",
+      "reason": "retcon:Gerard não recua (errata do T000186)"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Rodada 3 no ninho: Dante manda os feridos recuarem e solta o Qual Kreis de novo nas cinco (crista 360, ferrão 230, cinza 335 junto ao teto, escamas escuras 353, menor 73); apara com a palma a mordida da de escamas escuras; Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele, que prende o ferrão e a menor; a menor arrebenta os nervos no fim da vez.",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000369"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000186",
+      "field": "narrative",
+      "old": "Depois dá três passos para trás, pela parede, até ficar ao lado de Rolf, Hoffnung baixa, o sangue ainda escorrendo da gola amassada.\n\n— Às suas ordens! — grita, sem parar de rir. — Às suas ordens, mas que fique registrado o meu protesto!",
+      "new": "Não dá um passo para trás. Finca os pés no pé da escada, ao lado de Pernida, Hoffnung erguida, o sangue ainda escorrendo da gola amassada.\n\n— Precisa! — grita, sem parar de rir. — Recuar é para os feridos, meu rei! Eu estou só começando!",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)"
+    },
+    {
+      "turn": "T000186",
+      "field": "narrative",
+      "old": "ergue a cabeça para a única coisa que ficou na frente dela.\n\nPernida.",
+      "new": "ergue a cabeça para os dois que ficaram na frente dela.\n\nPernida. E Gerard, rindo.",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)"
+    },
+    {
+      "turn": "T000186",
+      "field": "narrative",
+      "old": "Rolf (217/300) e Gerard (186/300; o Milagre com 1 degrau) recuaram pela parede para trás de Pernida.",
+      "new": "Rolf (217/300) recuou pela parede para trás de Pernida; Gerard (186/300; o Milagre com 1 degrau) ficou no pé da escada, ao lado de Pernida.",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)"
+    },
+    {
+      "turn": "T000186",
+      "field": "npc_decisions[2].decision",
+      "old": "Protesta que o milagre mal começou e obedece: recua atrás de Rolf, rindo, o sangue escorrendo da gola.",
+      "new": "Ouve a ordem e não recua: o Milagre é dele, cresce com a ferida. Finca os pés no pé da escada ao lado de Pernida, Hoffnung erguida, rindo, o sangue escorrendo da gola.",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)"
+    },
+    {
+      "turn": "T000186",
+      "field": "events[0].summary",
+      "old": "Rolf e Gerard recuam pela parede para trás de Pernida",
+      "new": "Rolf recua pela parede para trás de Pernida e Gerard fica no pé da escada, ao lado dele",
+      "reason": "o jogador: Gerard não recua, é dele; o Milagre é se ferir e ficar mais forte (correção da decisão de NPC do T000186)"
+    }
+  ],
+  "revision_after": 185,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 976,
+    "label": "K450 Primavera 21, 16:16"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1459",
+      "K1460",
+      "K1461",
+      "K1462",
+      "K1463"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T16:20:07+00:00",
+  "seal": "0fc971c6ed0ffb4f25558d3bbfd793886a5b695e9c0d700693a1f495bd9c141b"
+}

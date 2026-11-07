@@ -1170,6 +1170,156 @@
         "day": 162019,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0079",
+      "statement": "Há outro herdeiro de Konrad (Erich ou Rudolf) presente na sala da audiência dos Quincy? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000176",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0080",
+      "statement": "A doença do coração do rei Konrad é mágica ou maldição (que não responde à cura comum)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000177",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0081",
+      "statement": "O Vale do Freixo fica a distância de cidade vizinha de Ars (até uma semana de estrada), e não de região inteira? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000179",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0082",
+      "statement": "Há no Vale do Freixo moradores em servidão por dívida (servos, famílias ou criados presos) por causa dos atrasados à Coroa que foram perdoados? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000179",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0083",
+      "statement": "Nove famílias do Vale do Freixo estavam presas em servidão por dívida dos atrasados à Coroa; o pregão do rei as solta.",
+      "about": [
+        "loc_vale_freixo",
+        "dom_vale_freixo"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000179",
+        "day": 162020,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0084",
+      "statement": "De Ars ao Vale do Freixo são vinte e dois dias de estrada a cavalo no ritmo do mundo.",
+      "about": [
+        "loc_vale_freixo",
+        "loc_ars"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000179",
+        "day": 162020,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0085",
+      "statement": "As cinco wyverns do ninho do quarto andar ainda estão dormindo quando os Quincy chegam ao fim da escada, no fim da tarde? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000181",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0086",
+      "statement": "As cinco wyverns de caverna do quarto andar têm cada uma o comprimento de três carroças em fila; asas de couro cinza-ardósia, cabeça longa e chata com crista de placas ósseas, ferrão de osso do tamanho de um antebraço na ponta da cauda; a maior tem uma cicatriz branca atravessando a crista, e a menor dorme com a cabeça sobre o pescoço de outra.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000181",
+        "day": 162020,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0087",
+      "statement": "Dez poços estreitos e lisos, como furos de agulha, descem do alto da colina sobre o labirinto oeste até o ninho do quarto andar, abertos pelo Sankt Bogen de Dante; o céu aparece pelo teto do ninho.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "terreno",
+        "sankt_bogen"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000189",
+        "day": 162020,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0088",
+      "statement": "O uniforme do Lichtreich, pelo cânone do Wandenreich: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; os botões trazem a cruz de cinco pontas; muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e capuz, é de posto: chega quando o Dante dá um posto ou uma Letra (decisão do autor, 07/11). Sem broche nem estrela no peito.",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "uniforme",
+        "quincy",
+        "lichtreich",
+        "roupa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000192",
+        "day": 162020,
+        "by": "event"
+      }
     }
   ]
 }
