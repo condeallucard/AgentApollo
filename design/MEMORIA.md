@@ -7,7 +7,7 @@
 
 - **07/11:** os dois [Design] da dante de 07/11 foram medidos e decididos com o autor. O "marco de arco" vai "sem Herança".
   O retrato fica como proposto ("tem que narrar como está: peso, roupa cedendo, como se move"). Os dois viram o
-  **recado nº 31**, escrito e ainda não liberado.
+  **recado nº 31**, liberado e enviado ao DEV.
 - **06/11, noite:** o recado nº 30 foi aplicado na leva 95 e conferido.
 - **06/11, fim do dia:** a leva 94 (recado nº 29) foi conferida, com 752 testes OK rodados pelo Designer, o diff igual ao recado e o validate da dante sem `POINTER_BROKEN`. O [Design] T000169 da dante (menu repartido e dias lentos) foi medido e respondido com o autor: vai no recado nº 30, ainda não enviado.
 - **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
@@ -92,7 +92,7 @@
 
 00000000000. **Recado nº 31** (o marco de arco e o retrato que se desenha; os dois [Design] da dante de 07/11): medido, decidido
    pelo autor (07/11, "O Recomendado sem Herança"; o retrato "Sim, assim fica bom") e escrito em `design/recado-dev.md`.
-   **Ainda não liberado para envio.** A medida que sustenta o recado:
+   **Liberado pelo autor** (07/11, "Liberado, envie") e **enviado ao DEV [8abdbb]** por mensagem. **Falta:** conferir o "pronto" do DEV (diff, testes e o parágrafo da Frida para o autor passar na IA de imagem). A medida que sustenta o recado:
    - o "marco de arco" aparece em 3 arquivos do patrono e nenhum o define;
    - o tratado do Vale (E000357) já é feito A de importância 9 e se perde entre 12 linhas da crônica do dia 21;
    - "extremamente grande(s)" aparece 9 vezes em 7 turnos, a palavra do gosto copiada da ficha;

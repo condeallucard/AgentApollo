@@ -6,7 +6,7 @@
 ## Nº 31 — o marco de arco e o retrato que se desenha (2026-11-07)
 
 > **Decidido pelo autor** (07/11: "O Recomendado sem Herança"; e, sobre o retrato, "Sim, assim fica bom. E tem que narrar
-> como está. Peso, roupa cedendo por causa do peito, como se move"). **Rascunho: ainda não liberado para envio.**
+> como está. Peso, roupa cedendo por causa do peito, como se move"). **Liberado pelo autor** (07/11, "Liberado, envie") e enviado ao DEV.
 > Responde aos dois [Design] da dante de 07/11 (T000178, o Vale; T000176, a descrição de corpo).
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 > (O Grimório e a Pernida, guardados para o "nº 31", passam a ser o nº 32, se o autor o liberar.)
