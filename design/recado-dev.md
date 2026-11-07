@@ -3,7 +3,7 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–33) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 34 — o Sankt Bogen do T000189 e o que a Silverhawk deu: o nome na boca, o som que a área ouve, a pesquisa dos clipes na hora do golpe e a roupa dos Quincy (2026-11-07)
+## Nº 34 — o Sankt Bogen do T000189 e o que a Silverhawk deu: o nome na boca, o som que a área ouve, a pesquisa dos clipes na hora do golpe e a roupa dos Quincy pelo cânone (2026-11-07)
 
 > **Decidido pelo autor** (07/11, pop-up):
 > - o som: "Poder grande: todos ouvem";
@@ -59,26 +59,34 @@ obrigatório usar".
 - A prosa do T000189 seguiu a 🎨 à risca: o zumbido agudo, o rugido de queda, o corte mudo, o sino. **A ferramenta
   funciona; faltava o campo.**
 
-**D. A roupa característica que a Silverhawk deu também não veio** (o autor, 07/11: "Faltou a estrela de prata e tudo
-mais. O grokbot deu tudo isso").
+**D. A roupa dos Quincy: nem a Silbern nem a Silverhawk batem com o anime** (o autor, 07/11: "Faltou a estrela de prata e
+tudo mais"; depois: "a maioria não usa a estrela… Frida reprovaria. Apenas colocaram a roupa dela branca… O grokbot descreveu
+o Yhwach").
 
-- **A Silverhawk tinha:**
-  - a ficha e a abertura do Dante: "casaco branco trespassado com botões de prata, capa longa preto-bordô com fita
-    vermelha, broche de prata de cinco pontas no peito", com o broche e o casaco como itens (`item_broche_estrela`,
-    `item_casaco_branco`);
-  - o uniforme dos que juram: "dois casacos brancos como o meu, com capa e capuz" (T000115). O Edric os viu "vestidos de
-    branco, com capa e estrela de prata como o casaco dele";
-  - o sentido: "a estrela é dos que juraram à Luz" (T000128).
-- **Na Silbern:**
-  - o `appearance` do Dante ainda diz "camisa de linho clara…, colete escuro, calça e botas de estrada de filho de
-    taverneiro";
-  - o branco aparece só na prosa, desde o T000084 ("o casaco branco"), sem estrela, capa ou broche em lugar nenhum;
+- **Cânone** (Bleach Wiki, lido em 07/11):
+  - **Uniforme padrão** (`/wiki/Wandenreich`, "Uniforms"): "a long, white, double-breasted trench coat with shoulder straps
+    and a white, button-down bib"; "a black belt… adorned with a decorative buckle"; "white trousers and trench boots";
+    muitos usam "white hats with black peaks" com o emblema de cinco pontas na frente. O emblema "is reflected by the
+    buttons". **Não há broche nem estrela no peito.**
+  - **Sternritter:** por cima, "a distinctive white, ankle-length cloak… the Wandenreich insignia emblazoned on its back
+    and often a hood". A capa e o manto marcam o posto.
+  - **Yhwach** (`/wiki/Yhwach`): "a white, double-breasted trench coat that has the Wandenreich symbol on the middle, with
+    large buttoned cuffs and lapels, white trousers, and trench boots". Por cima, "a tattered, ankle-length, maroon-black
+    cloak that has a red ribbon near the neck and is fastened to the left with a single large button".
+  - **Haschwalth** (`/wiki/Jugram_Haschwalth`): o manto com capuz dos Sternritter, o casaco até a panturrilha com pele
+    verde-escura da gola esquerda à frente, cinto verde de fivela dourada, calça e sapatos brancos.
+- **A Silverhawk** descreveu o Dante pelo Yhwach ("casaco branco trespassado…, capa longa preto-bordô com fita vermelha"),
+  mas trocou o símbolo do meio do casaco por um "broche de prata de cinco pontas no peito". E deu a mesma estrela aos
+  companheiros, o que o cânone não faz. **O autor tem razão:** não há broche.
+- **A Silbern:**
+  - o `appearance` do Dante ainda diz "filho de taverneiro";
+  - o branco é só "casaco branco" na prosa, desde o T000084;
   - o T000065 já dizia "nenhum dos três tem um uniforme Quincy completo registrado";
-  - a Frida o recebeu no T000172 como "casaco branco, de botões de osso", e a simulação da leva 101 o vestiu sem
-    estrela.
-- **Causa:** o mesmo buraco do nº 33. A roupa não tinha campo, e a prosa improvisou a cada aparição. O `profile.outfit` e
-  a linha "veste:" da leva 101 já são a garantia no ponto de uso: o que falta é o dado, e vai pelo OOC (Passo 5, item 6).
-  Não há engine novo.
+  - a Frida tem "casaco branco, de botões de osso" (T000172) e "túnica branca" (T000176); a simulação da leva 101 a vestiu
+    de túnica até a coxa. É roupa branca, e não o uniforme.
+- **Causa:** o mesmo buraco do nº 33. A roupa não tinha campo, e a prosa improvisou. O `profile.outfit` e a linha "veste:"
+  da leva 101 já são a garantia no ponto de uso. Falta o dado, que vai pelo OOC (Passo 5, item 6), e falta o uniforme
+  estar escrito num lugar que o Mestre lê. Não há engine novo.
 
 ### Passo 1 — `assinatura.gesto` (regra, engine e esquema)
 
@@ -212,16 +220,22 @@ OOC: o retrato dos poderes mudou (leva <n>, recado nº 34 do Designer).
    note: "clipes vistos pelo Mestre da Silverhawk: antecipação, impacto, resíduo, som, cor e gesto; o que a campanha mudou
    vale sobre o clipe".
 5. O T000189 fica como está, sem retcon. Vale do próximo uso.
-6. A roupa dos Quincy (a da Silverhawk), num turno meta, com fato e outfit:
-   - fato da mesa: "o branco dos Quincy do Lichtreich: casaco branco com capa e capuz, e a estrela de prata de cinco pontas
-     no peito; a estrela é dos que juraram à Luz";
-   - pc_dante: profile.outfit "casaco branco trespassado com botões de prata; capa longa preto-bordô com fita vermelha;
-     broche de prata de cinco pontas no peito; calça e botas" (calça e botas: o Mestre completa pela cena); tire do
-     appearance a "camisa de linho… botas de estrada de filho de taverneiro"; o broche e o casaco entram como itens do
-     inventário;
-   - Rolf e Frida (juraram, TR0002): o outfit ganha o casaco branco com capa e capuz e a estrela de prata no peito. Os
-     botões de osso da Frida ficam (T000172), e a túnica, a calça branca e as botas seguem o que a cena já mostrou;
-   - Gerard e Pernida: <decisão do autor pendente>.
+6. A roupa dos Quincy pelo cânone (Bleach Wiki, Wandenreich, Yhwach), num turno meta, com fato e outfit. Nada de broche
+   nem de estrela no peito:
+   - fato da mesa, o uniforme do Lichtreich: "casaco branco longo, trespassado, com alças nos ombros e peitilho branco
+     abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; os botões trazem a cruz de cinco pontas;
+     muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e
+     capuz, é de posto <decisão do autor>";
+   - pc_dante, o do Yhwach: "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos
+     abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao
+     pescoço, preso à esquerda por um botão grande". Tire do appearance a roupa de filho de taverneiro;
+   - Rolf e Frida: o uniforme do fato, ajustado ao corpo de cada um <manto: decisão do autor>. A túnica até a coxa da
+     simulação da leva 101 não vale; os botões de osso do T000172 viram os da cruz no novo uniforme;
+   - Gerard e Pernida ficam com o visual do anime (decisão do autor, 07/11).
+   - no gm/index.json, uma entrada que leva o Mestre ao fato quando o assunto vier:
+     when: "uniforme, branco dos Quincy, manto, quepe, roupa Quincy, vestir de branco, recruta";
+     see: o fato;
+     note: "pelo cânone; sem broche nem estrela no peito".
 ```
 
 (O Dev confere os textos do item 3 contra o `max_chars` e o `quincy_assinaturas.json`.)
