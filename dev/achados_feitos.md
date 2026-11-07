@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-07 · `dante_silbern` (T000176–T000181; visto pelo Designer no recado nº 33) · **[DEV] NPC que age em corpo na
+  cena e não está em `scene.present`** · **leva 102** (decisão do autor, pelo Designer: "Avisar só nos casos mais claros.
+  Concordo com o Dev."). O aviso já existia (`EVENT_OUTSIDE_SCENE`, `engine/apply_npc.py`), mas só no turno de um evento
+  só (decisão do autor de 26/10, contra a montagem). Agora, no turno de vários eventos, conta o evento do lugar da cena
+  depois do turno; o de outro lugar fica fora (a montagem, a estrada, o Elo do T000181). A viagem só descarta o turno de
+  evento único. **Divergência da proposta, pela medida:** a testemunha entra e a decisão sai. A Frida do T000177 ao
+  T000180 é só testemunha, e só com o ator ela não saía. A decisão não tem lugar, e o T000181 dispararia no Elo. **Medido**
+  (replay sobre os turnos aplicados): dante, 9 de 144 turnos de cena, os 9 em corpo (Frida e Konrad do T000176 ao
+  T000180, Albrecht na guilda no T000104, T000106 e T000152), e o T000181 fora. Klein, 24 de 161; amostra de 6, todos em
+  corpo. O teste da montagem (`test_turn_builder`) passa a esperar o aviso só no evento do lugar; teste novo em
+  `test_narration`, que reprovou antes da mudança. Transcript: `dev/playtest/leva102/transcript.md`.
+
 - 2026-11-07 · **o retrato com idade, silhueta e roupa (`profile.outfit`), recado nº 33 do Designer** (liberado pelo
   autor; a crítica do Dev aceita pelo Designer em três pontos) · **leva 101**. `rules/narration.json#portrait` ganha os
   slots `idade` e `roupa`, o `corpo` com a silhueta, a chave `prose` (a lista é da ficha, a prosa a mostra presa ao gesto),

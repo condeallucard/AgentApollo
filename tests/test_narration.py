@@ -339,6 +339,27 @@ class NarrationAuditTest(SandboxCase):
         self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in fixed["warnings"]])
 
+    def test_npc_in_the_scene_place_is_flagged_even_in_a_turn_of_many_events(self):
+        """Achado dante_silbern T000176–T000180 (visto pelo Designer no recado nº 33; decisão do autor, 2026-11-07: "avisar só
+        nos casos mais claros"): a Frida e o Konrad agiam e assistiam no palácio sem entrar em scene.present, e o
+        EVENT_OUTSIDE_SCENE só olhava o turno de um evento só (decisão do autor, 2026-10-26: sem filtro, 63 e 31 disparos de
+        montagem). No turno de vários eventos, conta só o evento do local da cena: o que se passa em outro lugar (o Elo do
+        T000181, da guilda para o labirinto) fica fora; a viagem não descarta o turno de vários eventos (o T000176 chega ao palácio).
+        Medido no replay: dante 9 de 144 turnos de cena, todos em corpo; klein 24 de 161."""
+        def ev(where, actors=(PC,), witnesses=()):
+            return {"type": "social", "summary": "Davi conversa com Ana", "actors": list(actors), "witnesses": list(witnesses),
+                    "location": where, "importance": 2}
+        warned = lambda r: [w for w in r["warnings"] if w["code"] == "EVENT_OUTSIDE_SCENE"]  # noqa: E731
+        far = ev("loc_ars", actors=("npc_davi",), witnesses=(PC,))  # de longe: o Elo, a carta
+        watches = self.play(narrative=GOOD, menu=MENU, events=[far, ev("loc_vila", witnesses=("npc_davi",))])
+        self.assertTrue(warned(watches) and "npc_davi" in warned(watches)[0]["message"], watches["warnings"])
+        self.assertIn("@1", warned(watches)[0]["message"])
+        only_far = self.play(narrative=GOOD, menu=MENU, events=[far, ev("loc_vila")])
+        self.assertFalse(warned(only_far), only_far["warnings"])
+        there = self.play(narrative=GOOD, menu=MENU, events=[far, ev("loc_vila", actors=(PC, "npc_davi"))],
+                          scene={"present": [PC, "npc_bruno", "npc_carla", "npc_davi"]})
+        self.assertFalse(warned(there), there["warnings"])
+
     def test_portrait_asks_age_silhouette_outfit_and_keeps_the_list_out_of_the_prose(self):
         """Recado nº 33: o portrait pede a idade, a silhueta no corpo e a roupa; a lista é da ficha, a prosa a mostra presa
         ao gesto (a condição do autor: legível para humano, não como a trilha 'cordas e metálicos')."""

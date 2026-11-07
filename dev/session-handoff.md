@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-07 (leva 102):** [DEV] do NPC em corpo fora do `scene.present`, pela decisão do autor ("avisar só nos casos mais claros"): o `EVENT_OUTSIDE_SCENE` passa a olhar o turno de vários eventos, só o evento do lugar da cena (a testemunha entra e a decisão sai, pela medida: a Frida do T000177–T000180 era só testemunha; a decisão não tem lugar e pegava o Elo). Dante 9 de 144 turnos, todos em corpo; klein 24 de 161. "Pronto" enviado ao DESIGNER.
+
 0. **2026-11-07 (leva 101):** recado nº 33 do Designer aplicado (o retrato com idade, silhueta e roupa), com as três críticas do Dev aceitas: `profile.apparent_age` só na raça longeva (e em quem passou do tempo da raça, achado na leva: Gerard e Pernida de 1.000.000 de anos), "veste:" na linha do NPC na entrada e na troca de local, a roupa só do `outfit`. `OUTFIT_MISSING` recusa o NPC novo junto do `PORTRAIT_MARKS`. "Pronto" enviado ao DESIGNER, que confere; o critério de aceite é o parágrafo da Frida em `dev/playtest/leva101/transcript.md` colado pelo autor numa IA de imagem. OOC da dante (depois do ninho) e da klein em `dev/ooc-pendente.md`. [DEV] aberto: NPC em corpo fora do `present` (52 de 145 turnos de cena na dante; proposta em `dev/achados.md`).
 
 0. **2026-11-07 (leva 100):** recado nº 32 do Designer aplicado (Grimório da Alma, Pernida regenera e se copia, Sankt Altar rouba; `SCHOOL_NO_TECHNIQUES`). "Pronto" enviado ao DESIGNER, que confere o diff e `dev/playtest/leva100/transcript.md`. OOC da dante (meta.config do passo 4, conferido numa cópia) em `dev/ooc-pendente.md`, junto com o da leva 99.

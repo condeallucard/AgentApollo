@@ -177,24 +177,31 @@ def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str,
 
 
 def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
-    """Ator e testemunha sabem o evento inteiro. No turno de um evento só, no lugar da cena e sem o PC viajar, quem não estava
-    na cena nem antes nem depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26).
-    Medido: klein 5 e dante 3 casos, quase todos reais; sem o
-    filtro, 63 e 31, quase todos montagem (vários eventos) ou recado de longe."""
+    """Ator e testemunha sabem o evento inteiro. No lugar da cena e sem o PC viajar, quem não estava na cena nem antes nem
+    depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26). No turno de um evento só, o lugar é o de antes
+    ou o de depois; no de vários, só o evento do lugar da cena depois do turno conta, e o de outro lugar (montagem, o Elo, a
+    carta) fica fora (decisão do autor, 2026-11-07: "avisar só nos casos mais claros"; a Frida e o Konrad do T000176–T000180
+    da dante, no palácio fora do present).
+    Medido: um evento só, klein 5 e dante 3, quase todos reais; sem filtro nenhum, 63 e 31, quase todos montagem ou recado de
+    longe; com o lugar da cena depois do turno nos turnos de vários eventos (a viagem não descarta: o evento da estrada fica
+    fora pelo lugar), dante 9 de 144 turnos de cena (a Frida e o Konrad do T000176–T000180 e o Albrecht na guilda, todos em
+    corpo; o Elo do T000181 fica fora) e klein 24 de 161 (dev/playtest/leva102/transcript.md)."""
     events, pc = turn.get("events") or [], c.meta.get("player_character")
-    if len(events) != 1 or events[0].get("offscreen") or any(
-            o.get("file") == c.character_path(pc) and o.get("path") == "location" for o in turn.get("state_changes") or []):
-        return
-    old, new, e = c.load("scene.json", {}), turn.get("scene") or {}, events[0]
-    who = (e.get("actors") or []) + (e.get("witnesses") or [])
-    if pc not in who or not e.get("location") or e["location"] not in (old.get("location"), new.get("location")):
-        return
+    if not events or (len(events) == 1 and any(o.get("file") == c.character_path(pc) and o.get("path") == "location"
+                                               for o in turn.get("state_changes") or [])):
+        return  # no de vários eventos, o da estrada já fica fora pelo lugar (o T000176 da dante chega ao palácio viajando)
+    old, new = c.load("scene.json", {}), turn.get("scene") or {}
+    places = (old.get("location"), new.get("location")) if len(events) == 1 else (new.get("location") or old.get("location"),)
     here = set(old.get("present") or []) | set(new.get("present") or [])
-    out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")})
-    if out:
-        rep.warn("EVENT_OUTSIDE_SCENE", f"evento @0: {', '.join(out)} não estava na cena antes nem depois do turno e sabe o evento "
-                                        f"inteiro: se estava lá, ponha em scene.present; se não, tire do evento (quem soube de "
-                                        f"longe vai num know com o que soube)")
+    for i, e in enumerate(events):
+        who = (e.get("actors") or []) + (e.get("witnesses") or [])
+        if e.get("offscreen") or pc not in who or not e.get("location") or e["location"] not in places:
+            continue
+        out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")})
+        if out:
+            rep.warn("EVENT_OUTSIDE_SCENE", f"evento @{i}: {', '.join(out)} não estava na cena antes nem depois do turno e sabe o "
+                                            f"evento inteiro: se estava lá, ponha em scene.present; se não, tire do evento (quem "
+                                            f"soube de longe vai num know com o que soube)")
 
 
 def _check_private_scene(c: Campaign, turn: dict, rep: Report) -> None:

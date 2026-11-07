@@ -938,7 +938,11 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
         leak = dict(ev, actors=[PC, "npc_bruno", "npc_davi"])
         self.assertEqual(len(self.warns(self.play(events=[leak]), "EVENT_OUTSIDE_SCENE")), 1)
         far = dict(ev, summary="Na estrada, Davi entrega a carta", actors=[PC, "npc_davi"], location="loc_mata")
-        self.assertEqual(self.warns(self.play(events=[leak, far]), "EVENT_OUTSIDE_SCENE"), [])  # montagem: vários eventos
+        # montagem: só o evento do lugar da cena conta (decisão do autor, 2026-11-07; a Frida do T000176–T000180 da dante)
+        both = self.warns(self.play(events=[leak, far]), "EVENT_OUTSIDE_SCENE")
+        self.assertEqual(len(both), 1)
+        self.assertTrue(both[0].startswith("evento @0: npc_davi"), both)
+        self.assertEqual(self.warns(self.play(events=[ev, far]), "EVENT_OUTSIDE_SCENE"), [])  # a estrada fica fora
 
     def test_arrival_only_in_knowledge_warns(self):
         """T000181: o criado de Ansgar 'chega em dias' ficou 12 turnos só no saber, sem schedule, e o mundo nunca o trouxe."""
