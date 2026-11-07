@@ -181,6 +181,25 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
                                            f"rules/domain.json#popular_sentiment.approval)")
 
 
+def _check_fame_due(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Rumor sobre o PC que chegou e não mexeu na fama: o turno seguinte avisa (validate) e, a partir de
+    rules/social.json#fame.due.refuse_turns turnos de cena depois da chegada, o apply recusa até gravar a fama desse nome ali
+    ou quitar o rumor com motivo (achado dante T000176–T000179; escolha do autor, 2026-11-07)."""
+    from .sm_rules import fame_due, fame_due_label
+
+    due = c.universe.rules("social")["fame"].get("due") or {}
+    itype = str((turn.get("intent") or {}).get("type") or "")
+    if not due or itype.startswith(("meta.", "creation.", "world.", *(due.get("exempt") or []))):
+        return
+    before = {(n, loc): rec for n, loc, rec in fame_records(originals.get("world/fame.json") or {})}         if "world/fame.json" in originals else None
+    moved = set() if before is None else {(n, loc) for n, loc, rec in fame_records(c.load("world/fame.json", {})) if before.get((n, loc)) != rec}
+    late = [d for d in fame_due(c) if d["turns"] + 1 >= int(due.get("refuse_turns", 2))
+            and not any(n == d["name"] and _in_place(c, loc, d["loc"]) for n, loc in moved)]
+    if late:
+        rep.error("FAME_OVERDUE", f"fama devida: {' · '.join(fame_due_label(d) for d in late)} — {due.get('how', '')} "
+                                  f"(rules/social.json#fame.due)")
+
+
 def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Fazenda (SM §24, §30-A-2; rules/domain.json#fazenda): tesouro e reservas mudam com causa; emissão exige reserva;
     confiança do banco só cai por causa real."""

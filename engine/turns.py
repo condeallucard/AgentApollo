@@ -166,7 +166,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
   fact <afirmação>                 --about --tags --by --domain --secret
-  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <nome do PC> --since <dia|-N|"-4 anos"> (antigo)
+  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <outro nome do PC, ou o verdadeiro> --since <dia|-N|"-4 anos"> (antigo)
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
                                    --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
                                    --stake "<o que o PC tem em jogo>" (palavra ou interesse dele: a disputa espera o PC)

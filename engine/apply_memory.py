@@ -7,7 +7,7 @@ import re
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import Report
-from .domain import pc_names
+from .domain import names_in_text, pc_names, pc_true_names
 from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid
 from .validate import EVENT_TYPES, MEMORY_KINDS, turn_seal
 from .world import deliver_rumor, rumor_reach
@@ -348,6 +348,13 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
             report += lines
             if "as" not in r:
                 continue
+        if r.get("rumor") and "fame_settled" in r:  # o rumor que chegou e não move a fama ali (rules/social.json#fame.due)
+            rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)
+            if rec is None or c.meta.get("player_character") not in (rec.get("about") or []) or not rec.get("delivered")                     or not str(r.get("fame_settled") or "").strip():
+                rep.error("REF", f"rumors[{i}]: quitar a fama de {r['rumor']} exige rumor ativo sobre o PC, já entregue, e o motivo")
+            else:
+                rec["fame_settled"] = {"day": end_abs, "turn": turn["turn"], "reason": str(r["fame_settled"]).strip()}
+            continue
         if r.get("rumor"):  # rumor já gravado que conhece o PC por outro nome (rules/social.json#fame.names)
             rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)
             if rec is None or r.get("as") not in pc_names(c) or rec.get("as") not in (None, r.get("as")):
@@ -358,8 +365,16 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
         if not r.get("statement") or not r.get("origin") or c.location(r.get("origin")) is None:
             rep.error("SCHEMA", f"rumors[{i}]: statement e origin (local existente) obrigatórios")
             continue
-        if r.get("as") and r["as"] not in pc_names(c):
+        true_name = r.get("as") in pc_true_names(c)  # 'as' com o nome verdadeiro: o PC pelo nome ou pelo título ('o rei dos Quincy')
+        if r.get("as") and not true_name and r["as"] not in pc_names(c):
             rep.error("REF", f"rumors[{i}]: 'as' '{r['as']}' não é nome do PC na ficha (profile.aliases, guild.alias)")
+            continue
+        cited = names_in_text(c, r["statement"]) if c.meta.get("player_character") in (r.get("about") or []) else []
+        if cited and not r.get("as"):  # achado dante T000176: 'os Quincy' sem 'as' cobrava a fama na conta do nome verdadeiro
+            first = sorted(pc_true_names(c), key=len)[0] if pc_true_names(c) else "<nome verdadeiro>"
+            rep.error("RUMOR_NAME", f"rumors[{i}] cita '{cited[0]}', outro nome do PC: diga a conta da fama — --as {cited[0]} "
+                                    f"(o que o grupo ou o nome fez: names.{cited[0]}) ou --as {first} (o PC pelo nome ou pelo título, "
+                                    f"como 'o rei dos {cited[0]}': regions) (rules/social.json#fame.names)")
             continue
         started = r.get("started_day", end_abs)
         if type(started) is not int or started > end_abs:
@@ -375,7 +390,7 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
         rec = {"id": rid, "about_event": about_event, "about": r.get("about", []), "statement": r["statement"],
                "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": started,
                "reach": r.get("reach") or rumor_reach(c, r["origin"], started), "delivered": []}
-        if r.get("as"):
+        if r.get("as") and not true_name:
             rec["as"] = r["as"]  # o nome por que o rumor conhece o PC: a fama vai para names.<nome> (SM §28)
         k, lines = deliver_rumor(rec, end_abs)  # o rumor antigo já está aonde o tempo o levou; o novo viaja pelo tick
         knowledge += k

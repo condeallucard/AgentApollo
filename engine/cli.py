@@ -165,14 +165,18 @@ def cmd_turn_new(args) -> int:
     text += "".join(f"\n{line}" for line in place)
     cited = cited_lines(c, args.input or "")  # quem a fala do jogador traz de fora da cena
     text += "".join(f"\n{line}" for line in cited)
-    from .sm_rules import rewards_due
+    from .sm_rules import fame_due, fame_due_label, reward_due_label, rewards_due
 
     due = rewards_due(c)
     if due:  # a dívida chega ao turno, não só ao recap: em 93 turnos os feitos foram pagos só com eco (achado klein_caelwyn T000093)
         text += ("\n🎁 Recompensa devida (rules/rewards.json; algo que muda a ficha, no rank do feito): "
-                 + " · ".join(f"{d['event']} ({d['rank']}, {d['turns']} turnos)" for d in due))
+                 + " · ".join(reward_due_label(c, d) for d in due))
+    fame = fame_due(c)
+    if fame:  # o rumor que chegou e não mexeu na fama (achado dante T000176–T000179): o 2º turno de cena recusa
+        text += ("\n📢 Fama devida (rules/social.json#fame.due; grave a fama ali ou quite o rumor, o 2º turno recusa): "
+                 + " · ".join(fame_due_label(d) for d in fame))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
-                             "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "roll_streak": streak,
+                             "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "fame_due": fame, "roll_streak": streak,
                              "initiative_load": loads[0] if loads else 0, "stay": stayed, "same_day": sameday}, text)
 
 

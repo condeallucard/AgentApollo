@@ -18,6 +18,7 @@ from support import PC, SandboxCase, create, op
 
 from engine import domain, memory
 from engine.campaign import Campaign
+from engine.validate import validate_campaign
 from engine.world import anomaly_reaction_due
 
 PCF = f"entities/characters/{PC}.json"
@@ -60,6 +61,46 @@ class FameTest(SandboxCase):
         self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio", "origin": "loc_vila", "about": [PC]}])
         self.assertTrue(warns(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})))
         self.assertFalse(warns(self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})])))
+
+    def test_delivered_rumor_moves_fame_or_is_settled(self):
+        """Achado dante_silbern T000176–T000179: o R0006 chegou a Ars e o renome só entrou três turnos depois, à mão; o aviso
+        só olhava se a região tinha alguma linha. Escolha do autor (rules/social.json#fame.due): o turno seguinte à chegada
+        avisa, o 2º recusa até gravar a fama desse nome ali ou quitar o rumor com motivo."""
+        def warns(res):
+            return "FAME_NOT_RECORDED" in {w["code"] for w in res["warnings"]}
+        self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})], events=[FEAT])
+        rid = self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio", "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
+        self.assertTrue(warns(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})))  # chegou: a linha de Roa não basta
+        self.play()  # o turno seguinte só avisa
+        self.assert_refused("FAME_OVERDUE")
+        self.play(intent={"type": "combat.round"}, menu={"options": ["a", "b", "c"], "free": "4. Outra ação (descreva)"})  # o meio da luta não trava
+        self.play(state_changes=[op("world", "inc", FAME, "regions.loc_roa.renome", 4)])  # a vila ouviu: dezenas
+        self.play()
+        rid2 = self.play(events=[FEAT], rumors=[{"statement": "a maga ergueu a represa de novo", "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})
+        self.play()
+        self.assert_refused("FAME_OVERDUE")
+        self.assert_refused("REF", rumors=[{"rumor": rid2, "fame_settled": ""}])  # quitar pede o motivo
+        self.play(rumors=[{"rumor": rid2, "fame_settled": "a vila já tinha ouvido da represa"}])
+        self.play()
+        self.assertEqual(self.reopen().load("world/rumors.json")["rumors"][-1]["fame_settled"]["reason"], "a vila já tinha ouvido da represa")
+        self.assertNotIn(rid, {w["message"].split()[0] for w in validate_campaign(self.reopen()).warnings if w["code"] == "FAME_NOT_RECORDED"})
+
+    def test_rumor_citing_another_name_of_the_pc_says_the_account(self):
+        """Achado dante_silbern T000176 (e klein R0014–R0015, 'o Wyn' sem 'as'): o rumor 'os Quincy trouxeram o elmo' nasceu sem
+        'as' e a fama ia para a conta do nome verdadeiro. Decisão do autor (2026-11-07): os Quincy são a casa, Dante o rei;
+        o rumor que cita outro nome do PC diz a conta — o grupo (as: <nome>) ou o PC pelo nome ou título (as: o nome verdadeiro)."""
+        self.play(state_changes=[op("gm", "set", PCF, "guild.alias", "Lua"), op("gm", "set", PCF, "guild.party_name", "Lua")])
+        house = {"statement": "os Lua trouxeram o elmo do gigante", "origin": "loc_vila", "about": [PC]}
+        self.assert_refused("RUMOR_NAME", events=[FEAT], rumors=[house])
+        self.play(events=[FEAT], rumors=[dict(house, **{"as": "Lua"})])
+        self.play(events=[FEAT], rumors=[{"statement": "a rainha dos Lua curou o velho", "origin": "loc_vila", "about": [PC], "as": "Ana"}])
+        self.play(events=[FEAT], rumors=[{"statement": "Bruno, dos Lua, venceu o duelo", "origin": "loc_vila", "about": ["npc_bruno"]}])
+        rumors = self.reopen().load("world/rumors.json")["rumors"]
+        self.assertEqual([r.get("as") for r in rumors[-3:]], ["Lua", None, None])  # o título é do PC; o de Bruno não é sobre ela
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})  # os rumores chegam a Roa
+        self.play(state_changes=[op("world", "set", FAME, "names", {"Lua": {"regions": {"loc_roa": {"renome": 5, "reputacao": 55}}}})])
+        self.assertIn("(grupo Lua)", domain.fame_text(self.reopen()))
 
     def test_fame_under_another_name_is_kept_apart(self):
         """Achado klein_caelwyn T000104 (recuperação de fama): os rumores do 'Wyn', o nome de guilda do Klein, estavam

@@ -8,6 +8,8 @@ ficha vive em ``world/domains/<id>.json``; a fama, em ``world/fame.json``.
 
 from __future__ import annotations
 
+import re
+
 from .campaign import Campaign
 from .errors import EngineError
 
@@ -170,6 +172,17 @@ def pc_names(c: Campaign) -> set[str]:
     return set((pc.get("profile") or {}).get("aliases") or []) | ({(pc.get("guild") or {}).get("alias")} - {None, ""})
 
 
+def pc_true_names(c: Campaign) -> set[str]:
+    """O nome verdadeiro do PC (inteiro e o primeiro): no rumor, 'as' com ele é o mesmo que sem 'as' (rules/social.json#fame.names)."""
+    name = str((((c.character(c.meta.get("player_character") or "") or {}).get("profile") or {}).get("name") or "")).strip()
+    return {name, name.split()[0]} - {""} if name else set()
+
+
+def names_in_text(c: Campaign, text: str) -> list[str]:
+    """Outros nomes do PC que o texto cita (palavra inteira, com o plural): 'os Quincy', 'o Wyn'."""
+    return sorted(n for n in pc_names(c) if re.search(rf"(?<!\w){re.escape(n)}(?:e?s)?(?!\w)", text or ""))
+
+
 def fame_records(data: dict) -> list[tuple[str | None, str, dict]]:
     """(nome, região, registro): None é o nome verdadeiro do PC (regions); os outros vêm de names.<nome>.regions."""
     out = [(None, loc, rec) for loc, rec in (data.get("regions") or {}).items()]
@@ -180,7 +193,9 @@ def fame_text(c: Campaign) -> str:
     data = fame_records(c.load("world/fame.json", {"regions": {}}))
     if not data:
         return "(sem fama registrada — fama é local e viaja a pé, SM §28)"
-    return "\n".join(f"📢 {loc}{f' (como {name})' if name else ''}: renome {r.get('renome')} · reputação {r.get('reputacao')}"
+    party = ((c.character(c.meta.get("player_character") or "") or {}).get("guild") or {}).get("party_name")
+    tag = lambda n: f" (grupo {n})" if n and n == party else f" (como {n})" if n else ""  # noqa: E731 — a casa e o disfarce (fame.names)
+    return "\n".join(f"📢 {loc}{tag(name)}: renome {r.get('renome')} · reputação {r.get('reputacao')}"
                      + (f" · epítetos: {', '.join(r.get('epithets', []))}" if r.get("epithets") else "")
                      for name, loc, r in sorted(data, key=lambda x: (x[0] or "", x[1])))
 

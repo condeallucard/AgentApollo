@@ -223,18 +223,16 @@ def _fame(c: Campaign, rep: Report) -> None:
             lo, hi = lo_hi[metric]
             if not isinstance(v, int) or not lo <= v <= hi:
                 rep.error("FAME_RANGE", f"{where}.{metric}={v} fora de {lo}–{hi} (SM §28)", "world/fame.json")
-    # rumor sobre o PC que já chegou numa região sem linha de fama (do nome que o rumor conhece): o GM esqueceu o efeito (SM §28)
-    pc = c.meta.get("player_character")
-    for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
-        if pc not in (r.get("about") or []) or r.get("retracted"):
-            continue
-        name = r.get("as")
-        regions = {loc for n, loc, _ in fame_records(data) if n == name}
-        line = f"names.{name}.regions" if name else "regions"
-        for loc in r.get("delivered") or []:
-            if not regions & set(c.location_chain(loc)):
-                rep.warn("FAME_NOT_RECORDED", f"{r.get('id')} sobre o PC{f' (como {name})' if name else ''} chegou a {loc}, que não tem "
-                                              f"linha em world/fame.json#{line}: registrar renome/reputação ali (SM §28)", "world/fame.json")
+    # rumor sobre o PC que chegou numa região e não mexeu na fama do nome que ele conhece, nem foi quitado (SM §28; o apply
+    # recusa a partir de rules/social.json#fame.due.refuse_turns)
+    due = c.universe.rules("social")["fame"].get("due") or {}
+    for d in fame_due(c):
+        rep.warn("FAME_NOT_RECORDED", f"{d['rumor']} sobre o PC{f' (como {d['name']})' if d['name'] else ''} chegou a {d['loc']} há "
+                                      f"{d['turns']} turno(s) sem mudar a fama ali: registre renome/reputação em "
+                                      f"{fame_due_label(d).split(': ', 1)[1]}"
+                                      f"{'' if d['regions'] else ' (a linha não existe: crie a da região)'} ou dê por quitado "
+                                      f"(set rumors '{{\"rumor\": \"{d['rumor']}\", \"fame_settled\": \"<motivo>\"}}' --append). "
+                                      f"{due.get('wrong_name', '')} (rules/social.json#fame.due)", "world/fame.json")
 
 
 # ---------------------------------------------------------------- instituição do domínio (rules/domain.json#institutions)
@@ -706,21 +704,36 @@ def rewards_paid(c: Campaign) -> dict[str, list]:
     return paid
 
 
+def play_turns(c: Campaign) -> list[dict]:
+    """Turnos aplicados, em ordem: número, se é de cena (o meta e a criação não contam; recado nº 22: três turnos meta depois
+    do duelo venciam o prazo), o dia do fim e os rumores que nasceram nele."""
+    out = []
+    for t in (c.load(rel) for rel in c.listdir("turns")):
+        if t.get("status") != "applied" or not str(t.get("turn") or "")[1:].isdigit():
+            continue
+        out.append({"n": int(t["turn"][1:]), "play": not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")),
+                    "day": int((t.get("clock_after") or {}).get("absolute_day", 0) or 0),
+                    "rumors": list((t.get("assigned") or {}).get("rumors") or [])})
+    return sorted(out, key=lambda t: t["n"])
+
+
 def rewards_due(c: Campaign) -> list[dict]:
-    """Feitos do PC sem recompensa do catálogo no rank do feito depois do prazo; eco não quita (rules/rewards.json)."""
+    """Feitos do PC sem recompensa do catálogo no rank do feito depois do prazo; eco não quita (rules/rewards.json). Cada
+    dívida diz se já venceu o prazo duro (overdue: o apply recusa o turno de cena) e o adiamento que tiver."""
     rule = c.universe.rules("rewards")
+    hard = rule.get("overdue") or {}
     events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
     paid = rewards_paid(c)
     today, out = c.today(), []
-    promised = [s for s in c.load("agent_state/world.json", {}).get("scheduled", []) if s.get("status") in ("pending", "due")]
+    ws = c.load("agent_state/world.json", {})
+    promised = [s for s in ws.get("scheduled", []) if s.get("status") in ("pending", "due")]
+    deferred = ws.get("reward_deferred") or {}
     played: list[int] | None = None
     for e in events:
         if not _is_feat(c, e):
             continue
-        if played is None:  # turno de cena: o meta (retcon, revisão) e a criação não contam (recado nº 22: três turnos meta
-            played = [int(t["turn"][1:]) for t in (c.load(rel) for rel in c.listdir("turns"))  # depois do duelo venciam o prazo)
-                      if t.get("status") == "applied" and str(t.get("turn") or "")[1:].isdigit()
-                      and not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation."))]
+        if played is None:
+            played = [t["n"] for t in play_turns(c) if t["play"]]
         cap = int(e.get("day", today)) + int(rule.get("defer_max_days", 30))
         if any(e.get("id") in _ids(s.get("reward_of")) and int(s.get("day", 10**9)) <= cap for s in promised):
             continue  # entrega marcada numa data (cerimônia, pacote): o alarme volta quando a data chega sem a recompensa
@@ -730,8 +743,82 @@ def rewards_due(c: Campaign) -> list[dict]:
         turns = sum(1 for n in played if n > born) if e.get("turn") else 0
         late = age >= int(rule.get("days", 7)) or turns >= int(rule.get("turns", 10))  # o que vencer primeiro: dia corrido ou cena
         if late and not any(_rank_pos(c, r) >= _rank_pos(c, need) for r in paid.get(e.get("id"), [])):
-            out.append({"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns})
+            d = {"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns,
+                 "hard_turns": int(hard.get("turns", 10**9)), "hard_days": int(hard.get("days", 10**9))}
+            dfr = deferred.get(e["id"])
+            if isinstance(dfr, dict):  # adiada uma vez: a janela conta do turno do adiamento (rules/rewards.json#overdue.defer_turns)
+                since = int(str(dfr.get("turn") or "T0")[1:] or 0)
+                d["deferred"] = dict(dfr, turns=sum(1 for n in played if n > since), days=today - int(dfr.get("day", today)))
+            out.append(d)
     return out
+
+
+def reward_overdue(c: Campaign, d: dict, extra: int = 0) -> bool:
+    """A dívida passou do prazo duro (``extra``: o turno de cena que está sendo aplicado) e não está na janela do adiamento
+    (defer_turns turnos de cena e o prazo em dias, contados do turno em que foi adiada)."""
+    rule = c.universe.rules("rewards")
+    if d["turns"] + extra < d["hard_turns"] and d["days"] < d["hard_days"]:
+        return False
+    dfr = d.get("deferred")
+    return not (dfr and dfr["turns"] + extra < int((rule.get("overdue") or {}).get("defer_turns", 10)) and dfr["days"] < int(rule.get("days", 7)))
+
+
+def reward_due_label(c: Campaign, d: dict) -> str:
+    """'(A, 23 turnos)' com o estado da trava: vencida (o apply recusa), adiada ou quanto falta."""
+    if reward_overdue(c, d, 1):
+        tail = "⛔ vencida: o apply recusa o turno de cena até entregar, marcar a data ou adiar uma vez, rules/rewards.json#overdue"
+        if d.get("deferred"):
+            tail = f"⛔ vencida e já adiada no {d['deferred'].get('turn')}: entregue ou marque a data"
+    elif d.get("deferred"):
+        why = str(d["deferred"].get("reason") or "")
+        tail = f"adiada no {d['deferred'].get('turn')}: {why[:60] + '…' if len(why) > 60 else why}"
+    else:
+        tail = f"o apply recusa em {max(1, d['hard_turns'] - d['turns'])} turno(s) de cena ou {d['hard_days']} dias depois do feito, rules/rewards.json#overdue"
+    return f"{d['event']} ({d['rank']}, {d['turns']} turnos; {tail})"
+
+
+def fame_due(c: Campaign) -> list[dict]:
+    """Rumor sobre o PC entregue numa região sem mudança de fama ali, desse nome, desde que chegou, nem quitação (SM §28;
+    rules/social.json#fame.due). Achado dante T000176–T000179: o R0006 chegou a Ars e o renome só entrou três turnos depois,
+    à mão; o aviso antigo só olhava se a região tinha alguma linha. ``turns``: turnos de cena depois do da chegada."""
+    from .apply_domain import _last_fame_day
+
+    pc = c.meta.get("player_character")
+    data = c.load("world/fame.json", {"regions": {}})
+    last = _last_fame_day(c)
+    turns = play_turns(c)
+    born = {rid: t["n"] for t in turns for rid in t["rumors"]}
+    out = []
+    for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
+        if pc not in (r.get("about") or []) or r.get("retracted"):
+            continue
+        name = r.get("as")
+        arrived = {x.get("to"): int(x.get("day", 0)) for x in r.get("reach") or []}
+        arrived.setdefault(r.get("origin"), int(r.get("started_day", 0) or 0))
+        settled = int((r.get("fame_settled") or {}).get("day", -1))
+        delivered = list(r.get("delivered") or [])
+        seen = set()
+        for loc in delivered:
+            if any(o != loc and o in c.location_chain(loc) for o in delivered):
+                continue  # a guilda dentro de Ars: conta a região mais larga que o rumor alcançou
+            day = arrived.get(loc, 0)
+            regions = [R for n, R, _ in fame_records(data) if n == name and (R in c.location_chain(loc) or loc in c.location_chain(R))]
+            if settled >= day or any(last.get((name, R), -1) >= day for R in regions):
+                continue
+            key = tuple(regions) or (loc,)
+            if key in seen:
+                continue
+            seen.add(key)
+            start = next((t["n"] for t in turns if t["n"] >= born.get(r["id"], 0) and t["day"] >= day), born.get(r["id"], 0))
+            out.append({"rumor": r["id"], "name": name, "loc": loc, "regions": regions, "day": day,
+                        "turns": sum(1 for t in turns if t["n"] > start and t["play"])})
+    return out
+
+
+def fame_due_label(d: dict) -> str:
+    line = (f"names.{d['name']}.regions" if d["name"] else "regions") + (f".{d['regions'][0]}" if d["regions"] else "")
+    who = f" (como {d['name']})" if d["name"] else ""
+    return f"{d['rumor']}{who} → {d['loc']}, {d['turns']} turno(s): world/fame.json#{line}"
 
 
 def _rewards(c: Campaign, rep: Report) -> None:
@@ -773,7 +860,11 @@ def _rewards(c: Campaign, rep: Report) -> None:
                                               f"rank do feito (rules/rewards.json#weight)", rel)
     for d in rewards_due(c):
         rep.warn("REWARD_DUE", f"{d['event']} (feito {d['rank']}, há {d['days']} dias e {d['turns']} turnos) sem recompensa do catálogo no rank: o mundo paga "
-                               f"com algo que muda a ficha, não com eco (rules/rewards.json)", "events")
+                               f"com algo que muda a ficha, não com eco; {reward_due_label(c, d).split('; ', 1)[1][:-1]}", "events")
+    for fid, dfr in (c.load("agent_state/world.json", {}).get("reward_deferred") or {}).items():
+        if fid not in by_id or not isinstance(dfr, dict) or not dfr.get("turn") or not str(dfr.get("reason") or "").strip():
+            rep.error("SCHEMA", f"agent_state/world.json#reward_deferred.{fid}: adiamento = {{turn, day, reason}} de um feito que existe "
+                                f"(rules/rewards.json#overdue)", "agent_state/world.json")
 
 
 def _check_reward_attribute(c: Campaign, att: dict, r: dict, raised: list[dict], where: str, rep: Report) -> None:
@@ -821,6 +912,46 @@ def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
         if not any(fnmatch(f or "", p.replace("{pc}", pc)) for f in files for p in sheet):
             rep.error("REWARD_SHEET_UNCHANGED", f"events[{i}]: a recompensa '{r.get('item')}' não muda a ficha neste turno ({', '.join(sheet)}): "
                                                 f"grave a técnica, o item, o tutor ou a bênção em state_changes (teste 2 de rules/rewards.json)")
+
+
+def check_reward_overdue(c: Campaign, turn: dict, rep: Report) -> None:
+    """Dívida vencida no prazo duro recusa o turno de cena até entregar (evento reward_of com a ficha), marcar a data
+    (scheduled reward_of) ou adiar UMA vez com motivo (turno: reward_deferred), igual ao blessing_deferred. Medido em
+    2026-11-07: das 11 recompensas das mesas, 8 saíram depois do prazo de 10 turnos (mediana ~33), e as duas mesas deviam uma
+    havia 22–23 turnos só com o aviso. Chamado depois dos eventos e do agendado do turno: o que ele entrega ou marca já quita."""
+    rule = c.universe.rules("rewards")
+    hard = rule.get("overdue") or {}
+    itype = str((turn.get("intent") or {}).get("type") or "")
+    if not hard or itype.startswith(("meta.", "creation.", "world.")):
+        return
+    due = rewards_due(c)
+    reason = str(turn.get("reward_deferred") or "").strip()
+    if "reward_deferred" in turn and not reason:
+        rep.error("REWARD_DEFER", "reward_deferred sem motivo: adiar é dizer por que a entrega não cabe agora (rules/rewards.json#overdue)")
+        return
+    if reason:  # só a dívida que trava agora gasta a válvula (simulação da leva 97: o E000338, ainda no prazo, perdia a dele)
+        late = [d for d in due if reward_overdue(c, d, 1) or d.get("deferred")]
+        if not late:
+            rep.error("REWARD_DEFER", "reward_deferred sem recompensa vencida: o adiamento é da dívida que o apply recusaria "
+                                      "(rules/rewards.json#overdue)")
+            return
+        ws = c.load_copy("agent_state/world.json", {})
+        book = ws.setdefault("reward_deferred", {})
+        fresh = [d for d in late if d["event"] not in book]
+        if not fresh:
+            rep.error("REWARD_DEFER", f"{', '.join(d['event'] for d in late)} já adiada(s) uma vez: entregue ou marque a data "
+                                      f"(rules/rewards.json#overdue)")
+            return
+        for d in fresh:
+            book[d["event"]] = {"turn": turn["turn"], "day": c.today(), "reason": reason}
+        c.stage("agent_state/world.json", ws)
+        return
+    if itype.startswith(tuple(hard.get("exempt") or [])):
+        return
+    late = [d for d in due if reward_overdue(c, d, 1)]
+    if late:
+        rep.error("REWARD_OVERDUE", f"recompensa vencida: {' · '.join(reward_due_label(c, d).split(';')[0] + ')' for d in late)} — "
+                                    f"{hard.get('how', '')} (rules/rewards.json#overdue)")
 
 
 # ---------------------------------------------------------------- preços praticados (SM §24)

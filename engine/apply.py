@@ -18,7 +18,7 @@ from . import calendar as cal_mod
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
 from .domain import check_seasons
-from .sm_rules import check_rewards
+from .sm_rules import check_reward_overdue, check_rewards
 from .magic import check_casts
 from . import outside_powers as outside
 from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
@@ -27,7 +27,7 @@ from .permissions import check as perm_check, load_permissions
 from .validate import seal_issue, technique_issues, turn_seal, validate_campaign
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
-from .apply_domain import (_check_fame_and_devotion, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
+from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
                            _check_seal_transfers, _check_treasury, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
@@ -195,6 +195,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
+    check_reward_overdue(c, turn, rep)  # depois dos eventos e do agendado do turno: o que ele entrega ou marca já quita
+    _check_fame_due(c, turn, rep, original_docs)  # antes do tick: o rumor que chega neste turno ainda não deve nada
     _check_event_scene(c, turn, rep)  # antes do _apply_scene: compara com a cena de antes do turno
     _check_arrivals(c, turn, rep)
     _check_private_scene(c, turn, rep)  # antes do _apply_scene: quem entra é o que não estava na cena de antes

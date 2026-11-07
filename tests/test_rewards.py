@@ -116,6 +116,51 @@ class RewardTest(SandboxCase):
             self.play()
         self.assertEqual(len(self.due()), 1)
 
+    def test_overdue_debt_refuses_until_paid_scheduled_or_deferred_once(self):
+        """Achado dante_silbern (E000297, 20+ turnos de 🎁 só no aviso). Medido em 2026-11-07: 8 de 11 recompensas das mesas
+        saíram depois do prazo. Escolha do autor: no dobro do prazo (rules/rewards.json#overdue) o apply recusa o turno de
+        cena; adiar vale uma vez, com motivo, e dá defer_turns turnos; o turno de combate e o meta não travam."""
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        for _ in range(19):
+            self.play()
+        self.assert_refused("REWARD_OVERDUE")
+        self.play(intent={"type": "meta.config"}, player_input="")  # o turno de mesa não trava
+        self.play(intent={"type": "combat.round"}, menu={"options": ["a", "b", "c"], "free": "4. Outra ação (descreva)"})  # nem o meio da luta
+        self.assertIn("⛔ vencida", memory.recap_text(memory.recap(self.reopen())))
+        self.assert_refused("REWARD_DEFER", reward_deferred=" ")  # motivo em branco não é adiamento
+        self.play(reward_deferred="a cerimônia do conselho não cabe no meio da fuga")
+        self.assertEqual(self.reopen().load("agent_state/world.json")["reward_deferred"][fid]["reason"],
+                         "a cerimônia do conselho não cabe no meio da fuga")
+        for _ in range(9):
+            self.play()
+        self.assert_refused("REWARD_OVERDUE")
+        self.assert_refused("REWARD_DEFER", reward_deferred="de novo")  # sem segunda válvula
+        self.play(events=[self.reward(fid)], state_changes=self.ring())  # a entrega no próprio turno quita
+        self.assertEqual(self.due(), [])
+
+    def test_scheduling_the_delivery_releases_the_overdue_turn(self):
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        for _ in range(19):
+            self.play()
+        promise = {"id": "SCH0099", "day": self.reopen().today() + 2, "description": "Cerimônia do conselho da vila para Ana",
+                   "status": "pending", "reward_of": fid}
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
+        self.assert_refused("REWARD_DEFER", reward_deferred="sem dívida")  # nada a adiar: a data já está marcada
+
+    def test_deferral_spends_only_the_valve_of_the_debt_that_blocks(self):
+        """Simulação da leva 97 na dante: adiar a mantícora (vencida) gastava também a válvula do golem (E000338, no prazo)."""
+        old = self.play(events=[FEAT])["assigned"]["events"][0]
+        for _ in range(9):
+            self.play()
+        new = self.play(events=[dict(FEAT, summary="Ana fecha a comporta da represa no meio da cheia")])["assigned"]["events"][0]
+        for _ in range(8):  # a antiga em 18 turnos: o turno proposto seria o 19º
+            self.play()
+        self.assert_refused("REWARD_DEFER", reward_deferred="cedo demais")  # as duas devem, nenhuma trava ainda
+        self.play()
+        self.play(reward_deferred="a cerimônia fica para depois da cheia")
+        book = self.reopen().load("agent_state/world.json")["reward_deferred"]
+        self.assertEqual((old in book, new in book), (True, False))
+
     def test_reward_must_change_the_sheet_in_the_same_turn(self):
         fid = self.play(events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_SHEET_UNCHANGED", events=[self.reward(fid)])

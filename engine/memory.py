@@ -14,7 +14,7 @@ from pathlib import Path
 from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
-from .sm_rules import echoes_due, rewards_due
+from .sm_rules import echoes_due, fame_due, fame_due_label, reward_due_label, rewards_due
 from .world import (anomaly_reaction_due, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
                     theme_holders, wants_review)
 from .errors import EngineError
@@ -356,7 +356,8 @@ def recap(c: Campaign) -> dict:
         "narration_dna": dna.strip(),
         "anomaly_reaction": anomaly_reaction_due(c),
         "echoes_due": echoes_due(c),
-        "rewards_due": rewards_due(c),
+        "rewards_due": [dict(d, label=reward_due_label(c, d)) for d in rewards_due(c)],
+        "fame_due": [dict(d, label=fame_due_label(d)) for d in fame_due(c)],
     }
 
 
@@ -437,7 +438,9 @@ def recap_text(data: dict) -> str:
         what = "sem eco do mundo" if d["problem"] == "ECHO_MISSING" else "só com eco negativo"
         lines.append(f"📣 Feito {what} (SM §38-A): {d['event']} — {d['summary']}")
     for d in data.get("rewards_due") or []:
-        lines.append(f"🎁 Recompensa devida (rules/rewards.json): {d['event']} — feito {d['rank']}, há {d['turns']} turnos — {d['summary']}")
+        lines.append(f"🎁 Recompensa devida (rules/rewards.json): {d.get('label') or d['event']} — {d['summary']}")
+    for d in data.get("fame_due") or []:
+        lines.append(f"📢 Fama devida (rules/social.json#fame.due): {d['label']}")
     cfg = data.get("config") or {}
     lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" + (" (rules/narration.json#pace)" if k == "pace" and data.get("pace_rule") else "")
                                          for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))

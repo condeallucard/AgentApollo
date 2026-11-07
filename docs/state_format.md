@@ -129,6 +129,9 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // rumor que conhece o PC por outro nome (profile.aliases, guild.alias) leva "as": "<nome>" no campo rumors do turno: a fama
 // dele vai para world/fame.json#names.<nome> (rules/social.json#fame.names); nome que a ficha não tem é recusado (REF).
 // Rumor já gravado sem o nome: {"rumor": "R0004", "as": "Wyn"} no campo rumors (só marca o nome; não muda o texto)
+// Rumor sobre o PC que cita outro nome dele diz a conta (RUMOR_NAME): "as" com o nome do grupo ou com o nome verdadeiro
+// (o PC pelo título, "o rei dos Quincy"; gravado sem "as"). Rumor entregue que não move a fama ali: {"rumor": "R0006",
+// "fame_settled": "<motivo>"} grava "fame_settled": {day, turn, reason} (rules/social.json#fame.due; o que chega depois deve de novo)
 // Rumor antigo (corria antes da cena: backstory, lenda local) leva "started_day" no passado (turn add rumor --since -N|"-4 anos"|<dia>):
 // o alcance conta desde aquele dia e o que o tempo já cobriu chega no mesmo apply; dia no futuro é recusado (SCHEMA).
 // Na origem o rumor não "chega": vira conversa do lugar no dia seguinte (mesmo assentamento), e o tick diz "espalhou-se".
@@ -547,6 +550,8 @@ não intenção: a intenção é do momento e a próxima decisão a troca.
 `turns_since_theme` é do engine: por tema `present` do config, turnos de cena narrados sem ele; a cada
 `rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo"); `theme_skips`
 conta os `theme_skip` seguidos de cada tema sem ele na prosa (o segundo avisa `THEME_SKIP_REPEAT`).
+`reward_deferred` guarda, por feito, o adiamento único da recompensa vencida: `{turn, day, reason}` (do campo `reward_deferred`
+do turno; `rules/rewards.json#overdue`).
 `fame_draw_last` é do engine: por região (ou `<nome>@<região>`), o dia da última semana em que o tick contou a fama que
 atrai gente (a linha da pendência do tick; `rules/social.json#fame.draw`).
 `turns_since_offstage_event` é do engine: turnos de cena sem evento longe do PC; a cada
@@ -780,7 +785,8 @@ A prosa, o fato ou o saber que apresenta alguém pelo ofício ("um curtidor, Ott
 fora de `mentions` e da cena, sem ficha nova com esse nome no turno, ganha `NAME_CLASH`: se é ele, o id
 em `mentions`; se é outro, ficha nova (de preferência com outro nome).
 `blessing_deferred` (motivo) adia uma vez a bênção devida do patrono de graça
-(`rules/origins.json#patron.unasked_offer`; gravado no agent state dele). O engine
+(`rules/origins.json#patron.unasked_offer`; gravado no agent state dele); `reward_deferred` (motivo), uma vez por feito, a
+recompensa vencida (`rules/rewards.json#overdue`; gravado em `agent_state/world.json`). O engine
 acrescenta ao aplicar: `status`, `applied`, `revision_after`,
 `clock_after`, `assigned` (ids gerados), `world_tick` (relatório do
 tick, se o dia mudou) e `seal` (sha256 do registro sem o selo; turno
