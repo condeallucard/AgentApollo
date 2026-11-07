@@ -5,6 +5,7 @@
 
 ## Estado (2026-11-06)
 
+- **06/11, fim do dia:** a leva 94 (recado nº 29) foi conferida, com 752 testes OK rodados pelo Designer, o diff igual ao recado e o validate da dante sem `POINTER_BROKEN`. O [Design] T000169 da dante (menu repartido e dias lentos) foi medido e respondido com o autor: vai no recado nº 30, ainda não enviado.
 - **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
   quando o Designer chegou, e o veredito foi por mensagem. O eco (Konrad), a recompensa A do mundo e a fama do nº 22 ainda
   não foram medidos na dante.
@@ -85,7 +86,18 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-000000000. **Recado nº 29** (as brechas da leva 93): liberado pelo autor (06/11, "se faltou algo que seria bom como essas
+0000000000. **Recado nº 30** (menu de 3 a 5 e o ritmo `acelerado_total`; [Design] da dante no T000169): medido e decidido pelo
+   autor (06/11, pop-up: "De 3 a 5" e "Regra + 🚪 mais cedo"); escrito em `design/recado-dev.md`; **não liberado nem enviado**:
+   mostrar ao autor, ele libera, e ele abre o DEV. Medido: o engine exige 5 opções (`MENU_SHAPE`, `MENU`); na dante, 30 opções
+   de perguntar a quem está em cena em 128 menus (klein 13 em 175); a mesma correção 4 vezes no DNA (T022, T036, T046, T169);
+   o `pace` é um dial morto (só o recap o imprime; SM: "skips do jogador + zero side quest"); 🚪 em 8/8 dispara 10 vezes na
+   dante, contra 4 em 15/10. Duas trocas na `narration.md` (saldo −3), as chaves `menu_size` e `pace` no `narration.json`, o
+   engine (`MENU_SIZE`, a livre no número N+1), 15 textos que fixam o 5, a simulação do T000169 e o OOC das duas mesas.
+   **Recusado no próprio recado:** aviso por regex de "opção de perguntar" (parte é escolha legítima) e o "zero side quest"
+   (o autor não decidiu). **Lição:** correção que se repete no DNA de uma mesa é sinal de regra geral que a empurra; olhar o
+   que o engine obriga antes. O Grimório e a Pernida passam a ser o nº 31.
+000000000. **Recado nº 29** (aplicado na leva 94, `08e513c6`, e **conferido** em 06/11: as cinco trocas, as duas linhas do engine, os 2 testes,
+   752 testes OK, dante sem `POINTER_BROKEN`, OOC na dante, commit sem `campaigns/`) (as brechas da leva 93): liberado pelo autor (06/11, "se faltou algo que seria bom como essas
    brechas coloque no recado para ele fazer"); **não enviado**: o autor abre o DEV. Quatro itens: (1) o `heritage.sound`
    põe coro e sino no som da área e contradiz a trilha privada do `narration.json#soundtrack` e do caderno do Kirchenlied;
    (2) o aviso só pega o 🎵 no começo da linha; (3) ponteiro morto para regra: 844 ponteiros, 1 morto, o da chave que a

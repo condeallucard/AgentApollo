@@ -1,146 +1,193 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–28) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–29) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 29 — as brechas da leva 93: quem ouve o coro, o 🎵 no meio da linha, o ponteiro morto (2026-11-06)
+## Nº 30 — o menu de 3 a 5 opções e o ritmo `acelerado_total` (2026-11-06)
 
-> **Liberado pelo autor** (06/11, "se faltou algo que seria bom como essas brechas coloque no recado para ele fazer").
-> A leva 93 (`07887e8a`) foi conferida e cumpre o nº 28. Este recado fecha quatro brechas.
-> **O patch abaixo já foi testado pelo Designer** numa worktree do `cbcbf47e`: os dois testes novos reprovam no engine de
-> hoje e passam com o patch, e `test_narration` e `test_lookup` passam inteiros (54 testes). A suíte inteira, o Dev roda. Aplique **exatamente** o que está escrito, na ordem. Onde o recado
-> não diz "o Dev decide", não há escolha a fazer.
-> (O Grimório e a Pernida, guardados para o "nº 29", passam a ser o nº 30, se o autor o liberar.)
+> **Decidido pelo autor** (06/11, pop-up): menu de 3 a 5 opções; ritmo com regra e 🚪 mais cedo. **Ainda não liberado
+> para envio**: o autor abre o DEV. Responde ao [Design] da dante no T000169.
+> Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
+> (O Grimório e a Pernida, guardados para o "nº 30", passam a ser o nº 31, se o autor o liberar.)
 
-### Por quê (curto)
+### Por quê (medido)
 
-1. **Coro.** `origins.json#origins.heritage.sound.rule` põe "sino ou coro" no som **da área**. `narration.json#soundtrack`
-   e o caderno do Kirchenlied (correção aprovada pelo autor) dizem que coro e badaladas são a trilha que só o
-   Reencarnado ouve. Quem lê só a primeira regra faz a Hilda ouvir o coro.
-2. **🎵.** O aviso só pega o 🎵 no começo da linha. Nos 390 turnos das duas mesas, o 🎵 aparece 3 vezes, todas como
-   trilha; o 🎶 nunca aparece. Não há uso legítimo do emoji na prosa.
-3. **Ponteiro morto.** O `validate` já tem o `POINTER_BROKEN`, mas só lê `gm/*.md`, sem as subpastas. O caderno
-   `gm/research/kirchenlied_healing.md` aponta para a chave que a leva 93 apagou, e ninguém viu. Medido com
-   `lookup.broken_pointers`: das 6 notas em subpastas de `gm/` da dante, só essa tem ponteiro morto. A klein não tem
-   subpastas.
-4. **OOC.** O OOC do nº 28 não chegou à dante: o `## Trilha` ainda manda "Linha 🎵", e o caderno ainda aponta para a chave
-   apagada.
+1. **O 5 fixo pede enchimento.** No T000169 o jogador mandou voltar, e "o carneiro espera vocês e o Ritual também". O
+   Mestre parou na chegada e pôs no menu a cura do Gerard, o jantar, a resposta do Rolf a uma fala que o próprio Rolf
+   deixou no ar e a leitura do núcleo com o Vislumbre. O Vislumbre está sempre ligado, segundo a narração do T000170. No T000170 o jogador
+   escreveu: "eu queria ter essas informações de 1 a 4. Porque é como deveria ser". O engine exige exatamente 5
+   opções (`validate.py` `MENU_SHAPE`, `narration.py` auditoria `MENU`). Medido nos turnos das duas mesas, opções que
+   só pedem informação a quem está em cena ("Perguntar a…", "Diga-me…", "o que ele sabe"):
+   **dante 30 em 128 menus**, klein 13 em 175. A dante repete a mesma opção em 4 menus seguidos: "Perguntar a Helga se o
+   arquivo já disse de quem eram as três placas" (T000153, T000154, T000156, T000158).
+2. **A correção da mesa não segura.** A mesma lição está **quatro vezes** no DNA da dante: T000022 (rotina em montagem),
+   T000036 (sem informação em menus sucessivos), T000046 (sem menu para repetir o aceite) e T000169. O menu é escrito no
+   fim, pela regra geral, e a regra geral manda 5. A correção é do sistema.
+3. **O ritmo da dante é um dial morto.** `campaign.json#config.pace = "acelerado_total"`; o engine só o imprime no recap
+   (`memory.py`, linha `⚙️ CONFIG`), e nenhuma regra diz o que ele faz. No Sistema Mestre o dial é RITMO, "acelerado /
+   ACELERADO TOTAL (padrão — skips do jogador + zero side quest)". A dante tem 170 turnos em 19 dias, com 41 no dia 15
+   e 30 no dia 9.
+4. **🚪 do dia longo.** Replay dos turnos de jogo seguidos no mesmo dia (sem meta, criação e mundo). Com 15 e
+   repetição a cada 10, o 🚪 dispara 4 vezes na dante. Com 8 e a cada 8, dispara 10 vezes, e a próxima seria agora:
+   o dia 19 já tem 8 turnos, do T000159 ao T000170. A sua contagem da leva 91 deu 5 com 15: refaça o replay com o
+   seu filtro e registre os números.
 
-### Passo 1 — regra: `universes/mushoku_tensei/rules/origins.json`
+### Passo 1 — regra: `universes/mushoku_tensei/policies/narration.md` §6, item 4
 
-Cinco trocas de texto, cada uma aparece **uma vez** no arquivo. Não mude mais nada no JSON.
+Duas trocas; cada texto atual aparece **uma vez**.
 
-| # | Texto atual (exato) | Texto novo (exato) |
-|---|---|---|
-| a | `(estalo, zumbido, nota, cristal; sino ou coro só no poder grande) é ouvido` | `(estalo, zumbido, nota, tilintar, cristal) é ouvido` |
-| b | `Para a trilha privada, ver narration.json#soundtrack.` | `Coro e badaladas são a trilha privada (narration.json#soundtrack).` |
-| c | `(um estalo, um zumbido, uma nota, um coro)` | `(um estalo, um zumbido, uma nota, um tilintar)` |
-| d | `o maior e o mais sagrado ficam para o poder grande` | `o maior fica para o poder grande` |
-| e | `corte mudo e sino só no poder grande (#sound.variety)` | `corte mudo só no poder grande (#sound.variety)` |
+**a)** saldo −1 byte
 
-As trocas a, b e c ficam em `origins.heritage.sound.rule` e `sound.variety`; a troca e fica em
-`origins.heritage.signature.som`. Saldo de texto: −40 caracteres. Confira depois com
-`grep -n "sino ou coro\|um coro\|e sino só" universes/mushoku_tensei/rules/origins.json`: o resultado tem de ser vazio.
-
-### Passo 2 — engine: `engine/narration.py` (função `soundtrack_line_warning`)
-
-```diff
- def soundtrack_line_warning(text: str) -> str | None:
--    if re.search(r"^[^\S\n]*`?🎵", text, re.M):
-+    if re.search("[🎵🎶]", text):  # nenhum uso legítimo do emoji na prosa (3 em 390 turnos, todos trilha)
-         return "leve o som para a prosa, junto da ação (rules/narration.json#soundtrack)"
+Atual:
+```text
+4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38);
+   turno que emenda no seguinte vai sem (`menu: null`). As
+   opções saem do estado
+```
+Novo:
+```text
+4. **Menu: 3 a 5 opções numeradas + "Outra ação (descreva)"**; turno
+   que emenda vai sem (`menu: null`). Vaga não se enche: as
+   opções saem do estado
 ```
 
-Não renomeie a função, não mude a mensagem e não transforme o aviso em erro.
+**b)** saldo −2 bytes
 
-### Passo 3 — engine: `engine/validate.py` (função `_validate_pointers`)
-
-```diff
--    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").glob("*.md")), c.path("gm") / "index.json"]:
-+    for p in [c.path("memory/narration_dna.md"), *sorted(c.path("gm").rglob("*.md")), c.path("gm") / "index.json"]:
+Atual:
+```text
+   **Opção é ação ou fala do PC sobre o que já está gravado, nunca
+   resultado.** Nem a opção nem a pergunta ao jogador carregam fato do
+   mundo que ainda não existe: "conta a outra pista", "tenho novidade",
+   "o que ele achou". O que não está no estado vira a ação de buscar ("ir
+   perguntar"); o que está vem inteiro, sem opção para o resto. Se foi
+   escolhida, o fato sai por `/retcon` da fala ou o PC diz o que sabe.
 ```
+Novo:
+```text
+   **Opção é decisão sobre o que já está gravado, nunca resultado nem
+   pedaço.** Opção ou pergunta com fato que não existe ("tenho novidade")
+   vira a ação de buscar ("ir perguntar"); escolhida, `/retcon` da fala ou
+   o PC diz o que sabe. Vem no turno, sem opção: o que alguém em cena
+   sabe e o PC pediu ou a cena pede, o que sentido sempre ligado vê e a
+   rotina declarada (comer, voltar, curar aliado fora de luta).
+```
+
+O exemplo do item 5 (o menu de 5 + "6. Outra ação") fica: 5 continua valendo.
+
+### Passo 2 — regra: `universes/mushoku_tensei/rules/narration.json`
+
+Duas chaves novas no nível de cima, depois de `long_stay`. Não mude as outras.
+
+```json
+"menu_size": {"source": "recado nº 30 do Designer, decisão do autor 2026-11-06 (dante T000169–T000170: o 5 fixo enchia a vaga com pedaço de informação e rotina; 30 opções de perguntar a quem está em cena em 128 menus)",
+  "min": 3, "max": 5, "free": "Outra ação (descreva)",
+  "rule": "a livre leva o número seguinte ao da última opção; fora da faixa, o turn add recusa (MENU_SIZE) e o validate avisa (MENU_SHAPE)"},
+"pace": {"source": "SM §42, dial RITMO ('skips do jogador + zero side quest'); recado nº 30 do Designer, decisão do autor 2026-11-06 (dante T000170: 'está passando devagar os dias')",
+  "acelerado_total": {"same_day_turns": 8, "every": 8,
+    "routine": "volta, refeição, espera, viagem sem perigo e cura de aliado fora de luta vão em montagem até a próxima decisão real; o dia vira sem pedir"},
+  "rule": "o turn new lê config.pace: com entrada aqui, o 🚪 do dia longo usa same_day_turns e every do ritmo no lugar de long_stay.same_day; ritmo sem entrada (acelerado) fica no long_stay.same_day"}
+```
+
+Em `long_stay.same_day`, acrescente ao fim do `note` (texto exato):
+`; o ritmo acelerado_total usa narration.json#pace (8 e a cada 8; replay do recado nº 30: 10 na dante)`.
+Troque o "10" pelo número do seu replay, se der outro.
+
+### Passo 3 — engine (o Dev decide o como)
+
+O comportamento que tem de existir:
+
+1. **Menu de 3 a 5.** `turn add … menu` aceita de `menu_size.min` a `max` opções; fora disso recusa com `MENU_SIZE`,
+   que diz a faixa e aponta `rules/narration.json#menu_size`. A livre gravada é `f"{len(options)+1}. Outra ação
+   (descreva)"`: o `FREE` fixo de `turns.py`, o padrão de `apply.py` (`pending_menu.free`) e o de `memory.py` (recap)
+   passam a sair da mesma função.
+2. **Auditoria.** `narration.py`, critério `MENU`: aceita a faixa e procura a livre no número `len+1`, não no 6. A
+   mensagem de falta cita o número certo.
+3. **`validate.py` `MENU_SHAPE`**: avisa fora da faixa, com a mensagem `menu deveria ter de 3 a 5 opções + a livre`.
+4. **`--option N`** (`turns.py`): com 3 opções, `--option 4` recusa e manda a livre por `--input`, como hoje com o 6.
+5. **Ritmo.** O 🚪 do dia longo (`long_stay.same_day`, recado nº 26) lê `config.pace`; com `acelerado_total`, dispara
+   em 8 turnos de jogo seguidos no mesmo dia e de novo a cada 8. A klein (`acelerado`) segue em 15 e a cada 10.
+6. **Recap.** A linha `⚙️ CONFIG` mostra `pace=acelerado_total (rules/narration.json#pace)` quando o ritmo tem
+   entrada. O ponteiro tem de passar no `POINTER_BROKEN`.
 
 ### Passo 4 — testes
 
-`tests/test_narration.py`, dentro de `test_soundtrack_line_warns_without_blocking_the_turn`, na lista de casos, entre o
-caso do 🎵 e o da badalada:
+Cada um reprova no engine de hoje e passa depois. Mostre as duas execuções no registro.
 
-```diff
-             ("  🎵 Cordas graves e percussão: o ferro acorda.", 1),
-+            ("O ferro acorda 🎵 cordas graves.", 1),
-             ("O ferro estala sob a lâmina. A primeira badalada acompanha o talho que se fecha.", 0),
-```
+- menu de 3 opções com `4. Outra ação (descreva)` na narração: sem `MENU`, sem `MENU_SHAPE`, e `pending_menu.free` é
+  `4. Outra ação (descreva)`;
+- menu de 2 e de 6: o `turn add` recusa com `MENU_SIZE`;
+- `--option 4` com 3 opções: recusa;
+- campanha com `pace: acelerado_total`, 8 turnos de jogo no mesmo dia: o 8º `turn new` mostra o 🚪; com `acelerado`,
+  não mostra;
+- os testes atuais de menu de 5 seguem passando sem mudança, salvo os que testam a mensagem antiga.
 
-`tests/test_lookup.py`, na classe `TablePointerTest`, logo antes de `def test_table_material_is_pointed_when_the_subject_comes_up`:
+Depois, a suíte inteira tem de dar `OK`. Registre o número de testes.
 
-```python
-    def test_broken_pointer_in_a_gm_subfolder_warns(self):
-        """Recado nº 29: o caderno da dante em gm/research/ apontava a chave que a leva 93 apagou, e o validate só lia gm/*.md."""
-        notes = self.root / "campaigns/demo_roa/gm/research"
-        notes.mkdir(parents=True, exist_ok=True)
-        (notes / "cura.md").write_text("# Cura\n\nSeguir `universes/mushoku_tensei/rules/combat.json#round_narration.soundtrack`.\n",
-                                       encoding="utf-8")
-        bad = self.warnings()
-        self.assertEqual(len(bad), 1, bad)
-        self.assertEqual(bad[0]["where"], "gm/research/cura.md:3")
-```
+### Passo 5 — os outros textos que fixam o 5
 
-Prova de que reprova e passa (rode as duas, nesta ordem, a partir de `tests/`):
+Troca literal; o resto da linha fica igual. Saldo de cada troca ≤ 0.
 
-```bash
-git stash push -- ../engine && python3 -m unittest test_narration.NarrationAuditTest.test_soundtrack_line_warns_without_blocking_the_turn test_lookup.TablePointerTest.test_broken_pointer_in_a_gm_subfolder_warns; git stash pop
-```
+| Arquivo | Atual | Novo |
+|---|---|---|
+| `AGENTS.md` §6, item 6 | `de 5 opções + "6. Outra ação (descreva)".` | `de 3-5 opções + "Outra ação (descreva)".` |
+| `.agents/skills/rpg-turn/SKILL.md`, passo 5 | `A \`narrative\` é o texto inteiro que o jogador vê, com 🎲/⚙️`↵`e o menu 5 + 1.` | `A \`narrative\` é tudo o que o jogador vê, com 🎲/⚙️`↵`e o menu 3-5 + 1.` |
+| `.agents/skills/rpg-turn/SKILL.md`, passo 7 | `menu 5 + "6. Outra ação (descreva)".` | `menu 3-5 + "Outra ação (descreva)".` |
+| `.agents/skills/rpg-start-campaign/SKILL.md` | `e o menu 5 + 1.` | `e o menu 3-5 + 1.` |
+| `agents/narrator.md` | `Fecha com o menu de 5 opções + "6. Outra ação (descreva)"` | `Fecha com o menu de 3-5 opções + "Outra ação (descreva)"` |
+| `agents/narrator.md` | `(as 5 opções iguais às do` | `(as opções iguais às do` |
+| `agents/narrator.md` | `` `menu` + "6. Outra ação (descreva)")`` | `` `menu` + "Outra ação (descreva)")`` |
+| `agents/gm_orchestrator.md` | `☐ menu 5 + 1` | `☐ menu 3-5 + 1` |
+| `gm/checklist.md` | `5 opções + "6. Outra ação" em todo turno` | `3-5 decisões + "Outra ação", nada de pedaço` |
+| `gm/narration_review.md` | `5 opções numeradas + "6. Outra ação" no texto` | `3-5 opções numeradas + "Outra ação" no texto` |
+| `gm/narration_review.md` | `as 5 opções saem do estado` | `as opções saem do estado` |
+| `docs/architecture.md` | `menu 5 + 1` | `menu 3-5 + 1` |
+| `docs/player_guide.md` | `num menu de 5`↵`opções + "6. Outra ação"` | `num menu de 3 a 5`↵`opções + "Outra ação"` |
+| `engine/README.md` | `` `menu <1> <2> <3> <4> <5>` `` | `` `menu <1> <2> <3> [<4> <5>]` `` |
+| `rules/index.json` | `menu de cinco opções` | `menu de três a cinco opções` |
 
-O primeiro comando tem de dar `FAILED (failures=2)`. Depois, com o engine de volta, rode a suíte inteira:
+`gm/checklist.md` e `docs/player_guide.md` sobem alguns bytes; compense na mesma linha ou na vizinha, ou registre o saldo. O `docs/state_format.md` muda só se o exemplo citar o 6 como regra.
 
-```bash
-python3 -m unittest discover -q
-```
+### Passo 6 — simulação jogada
 
-Ela tem de dar `OK`. O número de testes sobe em 1, porque o caso novo do 🎵 é um subTest.
+Numa cópia da dante no T000168, jogue o input do T000169, palavra por palavra. O turno tem de levar a volta em
+montagem, a chegada, a cura do Gerard, o jantar e a resposta do Rolf ("quanto a Coroa paga"), e parar na primeira
+decisão que só o PC toma (a taça a Rolf e a Frida). O menu tem de ter de 3 a 5 opções, nenhuma de "perguntar" ou de
+"olhar com o Vislumbre". Grave o transcript em `dev/playtest/leva95/transcript.md`.
 
-### Passo 5 — OOC na dante (duas trocas e nada mais)
+### Passo 7 — OOC das mesas (sem commit do estado)
 
-**Atenção: a mesa está em jogo.** O estado da dante está fora do git (S0004, T000152–T000162, e o `narration_dna.md` já
-modificado pelo Mestre). Edite **só** os dois trechos abaixo e **não** faça `git add` de nada em `campaigns/`. Quem
-commita esses arquivos é o `/salvar` da mesa.
+**A dante está em jogo**, com estado fora do git. Edite só estes trechos e **não** faça `git add` de nada em
+`campaigns/`.
 
-a) `campaigns/dante_silbern/memory/narration_dna.md`: troque o parágrafo inteiro sob `## Trilha` por este. O título fica.
+- `campaigns/dante_silbern/memory/narration_dna.md`, linha da etiqueta: troque
+  `- Menu: 5 opções + "6. Outra ação (descreva)"; no máximo 2 com etiqueta estilo Baldur's Gate 3`
+  por `- Menu: 3 a 5 opções + a livre; no máximo 2 com etiqueta estilo Baldur's Gate 3`.
+- Na mesma `narration_dna.md`, troque a linha inteira que começa com `- T000169 (OOC do jogador, 2026-11-06)` por:
+  `- T000169 (OOC do jogador, 2026-11-06): menu e ritmo pela regra geral (policies/narration.md §6.4; rules/narration.json#pace, a mesa é acelerado_total).`
+- `campaigns/klein_caelwyn/memory/narration_dna.md`: troque `(5 + "6. Outra ação")` por `(3-5 + "Outra ação")`.
 
-```text
-Bleach, Thousand-Year Blood War, de Shiro Sagisu: orquestra e coro (London Studio Orchestra, Abbey Road; https://vgmdb.net/album/130777). A fonte serve só ao momento sagrado e grande (Kirchenlied, Vollständig, Auswählen; sinos de igreja nos episódios 369, 382, 385 e 391): coro e badaladas dentro da prosa, presos ao que acontece, que só Dante ouve, como no Kirchenlied do T000132. Nunca em toda flecha. Luta e cena comum: só o som da cena, na prosa, pela paleta Quincy (estalo, zumbido, tilintar, cristal). Sem linha de trilha (`rules/narration.json#soundtrack`).
-```
+Confira com `python3 -m engine validate <c> --json` nas duas: zero `POINTER_BROKEN`.
 
-b) `campaigns/dante_silbern/gm/research/kirchenlied_healing.md`, linha 15: troque só o ponteiro.
-`universes/mushoku_tensei/rules/combat.json#round_narration.soundtrack` → `universes/mushoku_tensei/rules/narration.json#soundtrack`.
-O resto da linha fica igual.
+### Passo 8 — registro e commit
 
-Confira depois:
-
-```bash
-python3 -m engine validate dante_silbern --json
-```
-
-A saída tem de ter zero avisos `POINTER_BROKEN`. Antes do passo 5 e com o passo 3 aplicado, tem de haver um, o do
-`kirchenlied_healing.md:15`.
-
-### Passo 6 — registro e commit
-
-- `dev/achados_feitos.md`, no topo da lista: uma linha `2026-11-06 · **leva 94, recado nº 29** · …` com os quatro itens,
-  os dois testes que reprovaram e passaram, o número da suíte e "OOC aplicado na dante sem commit do estado da mesa".
-- `dev/session-handoff.md` §0 e `dev/RETOMAR.md`: "Designer confere a leva 94".
-- Commit **só** de `engine/`, `tests/`, `universes/` e `dev/`: `git add engine tests universes dev`, nunca `git add -A`.
-  Mensagem: `Dev leva 94: coro só na trilha, 🎵 em qualquer ponto, ponteiro em subpasta de gm/ (recado nº 29)`. Depois, push.
-- Sem simulação nova: a leva 93 já mostra o comportamento certo (`dev/playtest/leva93/transcript.md`, K0920 só do Dante).
+- `dev/achados_feitos.md`, no topo: `2026-11-06 · **leva 95, recado nº 30** · …`, com os números do replay, os testes que
+  reprovaram e passaram, a suíte e "OOC aplicado nas mesas sem commit do estado".
+- `dev/session-handoff.md` §0 e `dev/RETOMAR.md`: "Designer confere a leva 95".
+- Commit só de `AGENTS.md engine tests universes gm agents .agents docs dev`, nunca `git add -A`. Mensagem:
+  `Dev leva 95: menu de 3 a 5 decisões e o ritmo acelerado_total (recado nº 30)`. Depois, push.
 
 ### Não faça
 
-- Não edite turnos aplicados, nem os três 🎵 antigos (T000127, T000128, T000161).
-- Não toque a `campaigns/klein_caelwyn` (sem 🎵, sem `## Trilha`, sem subpasta em `gm/`).
-- Não mexa no `FEAT_UNMARKED` nem na posição da linha ✨. São observações do Designer, fora deste recado.
-- Não crie chave nova nem mude `narration.json#soundtrack`: ele já diz o certo.
+- Não edite turnos aplicados nem os menus antigos.
+- Não crie aviso de "opção de perguntar": medido, 30 na dante e 13 na klein. Parte delas é escolha legítima
+  ("Perguntar a Cordélia se alguma das três aceitaria…"). Por isso a garantia fica na regra e na vaga que não se
+  enche, e não num regex.
+- Não implemente o "zero side quest" do SM: o autor não o decidiu. O `gm/checklist.md` já cobre ("side quest ainda
+  menor que o fio").
+- Não mude o limite de etiquetas (`menu_tags.max_tagged`).
 
 ### Como o Designer confere
 
-O diff (cinco trocas no `origins.json`, uma linha em cada arquivo do engine, os dois testes), a suíte, o `validate` da
-dante sem `POINTER_BROKEN` e o `git show --stat` do commit sem nenhum arquivo de `campaigns/`.
+O diff das duas trocas da `narration.md` (saldo −3), as chaves `menu_size` e `pace`, os testes novos reprovando e
+passando, a suíte, o transcript da simulação (o menu sem pedaço), o `validate` das duas mesas e o `git show --stat`
+sem `campaigns/`.
