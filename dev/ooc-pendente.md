@@ -1,9 +1,57 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-07: a dante não tem mais OOC pendente. A leva 99 está em uso desde o T000186, a leva 100 entrou no T000187 e
+> 2026-11-07 (leva 103): a dante tem o OOC do recado nº 34 abaixo. Antes dele, a dante não tinha OOC pendente. A leva 99 está em uso desde o T000186, a leva 100 entrou no T000187 e
 > a parte das levas 97/98 e 101 entrou no T000190 (meta.config: marks, outfit, silhueta e apparent_age de Gerard,
 > Pernida e Rolf; validate sem erro, sem aviso de retrato). O que é "no próximo turno de cena" e "na próxima aparição"
 > está no cursor da mesa (`campaigns/dante_silbern/RETOMAR.md`). Sobra só a klein.
+
+## dante_silbern: leva 103 (recado nº 34; colar no SESSÃO)
+
+```
+OOC: o retrato dos poderes mudou (leva 103, recado nº 34 do Designer). O T000189 fica como está, sem retcon; vale do
+próximo uso.
+1. O cast na herança pede o poder: cast ... --discipline heranca --power "<nome>" (sem ele, HERITAGE_AMBIGUOUS). O poder
+   vai ao registro e a 🎨 sai sempre.
+2. O nome do poder sai na boca do Dante quando o canto é nome (o nome É o canto: "— Qual Kreis.") ou quando o gesto da
+   assinatura diz o nome (Sankt Bogen: depois do verso, "— Sankt Bogen!"). Só no 💧 ou no menu não conta: o apply recusa
+   POWER_NAME_UNSAID. O Schatten com o verso de sempre não cobra o nome.
+3. Som do poder grande: no Sankt Bogen, no Auswählen e no Kirchenlied: Sankt Zwinger (a assinatura traz sino), coro,
+   badaladas e sino são som do efeito: quem está na área ouve, reage e entra como testemunha; fora do scene.present, quem
+   ouviu vira rumor e fama pelas regras de sempre (social.json#fame.gain). Na Cura (Kirchenlied: Extra Healing), o coro
+   continua só do Dante.
+4. Num turno meta, grave o gesto na assinatura destes 6 poderes do Dante (campo gesto, até 60 caracteres):
+   - Sankt Bogen: "grita o nome; cai calmo ao lado da flecha"
+   - Kirchenlied: Sankt Zwinger: "diz 'Kirchenlied…' e o nome; braços abertos"
+   - Sankt Altar: "uma mão só; fecha os dedos como quem agarra"
+   - Heilig Pfeil: "um dedo aponta; sem arco"
+   - Auswählen: "diz só o nome"
+   - Blut Vene Anhaben: "não recua; defende e agarra na mesma batida"
+5. No mesmo turno, no ## Trilha do memory/narration_dna.md, troque "coro e badaladas dentro da prosa, presos ao que
+   acontece, que só Dante ouve, como no Kirchenlied do T000132." por "coro e badaladas dentro da prosa, presos ao que
+   acontece: no poder cuja assinatura traz sino, coro ou badalada (Sankt Bogen, Auswählen, Sankt Zwinger), a área ouve;
+   na Cura (Kirchenlied: Extra Healing, T000132), só Dante."
+6. No gm/index.json da mesa, entrada nova:
+   when: "Sankt Bogen, Sankt Altar, Auswählen, Blut Vene, Kirchenlied, Sankt Zwinger, Heilig Pfeil, Qual Kreis, poder
+   Quincy, gesto, som do poder"
+   see: ["gm/quincy_assinaturas.json"]
+   note: "clipes vistos pelo Mestre da Silverhawk: antecipação, impacto, resíduo, som, cor e gesto; o que a campanha mudou
+   vale sobre o clipe"
+7. A roupa dos Quincy pelo cânone (Bleach Wiki: Wandenreich, Yhwach), no mesmo turno meta, com fato e outfit. Nada de
+   broche nem de estrela no peito:
+   - fato da mesa, o uniforme do Lichtreich: "casaco branco longo, trespassado, com alças nos ombros e peitilho branco
+     abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; os botões trazem a cruz de cinco pontas;
+     muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e
+     capuz, é de posto: chega quando o Dante dá um posto ou uma Letra (decisão do autor, 07/11)";
+   - pc_dante, profile.outfit, o do Yhwach: "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos
+     e lapelas largos abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita
+     vermelha junto ao pescoço, preso à esquerda por um botão grande". Tire do appearance a roupa de filho de taverneiro;
+   - Rolf e Frida, profile.outfit: o uniforme do fato, ajustado ao corpo de cada um, sem o manto (ainda não têm posto). O
+     casaco de couro do Rolf sai; a túnica até a coxa da simulação da leva 101 não vale; os botões de osso do T000172
+     viram os da cruz;
+   - Gerard e Pernida ficam com a roupa de hoje (o visual do anime, decisão do autor, 07/11);
+   - no gm/index.json, outra entrada: when: "uniforme, branco dos Quincy, manto, quepe, roupa Quincy, vestir de branco,
+     recruta"; see: o fato; note: "pelo cânone; sem broche nem estrela no peito".
+```
 
 ## klein_caelwyn: levas 97 e 98 (colar quando a mesa voltar; ainda não usado)
 

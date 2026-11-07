@@ -112,9 +112,10 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
             rep.error("HERITAGE_SCHEMA", "Herança ativa exige abilities.heritage com os poderes mapeados (SM XI-5)", c.character_path(pc["id"]))
         sig = u.rules("origins")["origins"]["heritage"]["signature"]
         for p in powers:
-            if "assinatura" in p and not (isinstance(p["assinatura"], dict) and sorted(p["assinatura"]) == sorted(sig["fields"]) and all(
-                    isinstance(v, str) and 0 < len(v.strip()) <= sig["max_chars"] for v in p["assinatura"].values())):
-                rep.error("HERITAGE_SCHEMA", f"{p.get('name')}: assinatura = {{{', '.join(sig['fields'])}}}, cada um texto curto até "
+            opt = sig.get("optional_fields") or []  # o gesto (recado nº 34): a ficha sem ele não reprova
+            if "assinatura" in p and not (isinstance(p["assinatura"], dict) and set(sig["fields"]) <= set(p["assinatura"]) <= set(sig["fields"] + opt)
+                                          and all(isinstance(v, str) and 0 < len(v.strip()) <= sig["max_chars"] for v in p["assinatura"].values())):
+                rep.error("HERITAGE_SCHEMA", f"{p.get('name')}: assinatura = {{{', '.join(sig['fields'] + [k + '?' for k in opt])}}}, cada um texto curto até "
                                              f"{sig['max_chars']} caracteres (rules/origins.json#origins.heritage.signature)", c.character_path(pc["id"]))
             if not all(p.get(k) for k in ("name", "effect", "discipline")) or p.get("stage") not in RELEASE_STAGES:
                 rep.error("HERITAGE_SCHEMA", f"poder herdado precisa de name, effect, discipline e stage ({'/'.join(RELEASE_STAGES)}) (SM XI-5)",

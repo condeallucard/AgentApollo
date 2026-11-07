@@ -17,6 +17,8 @@
     "potencia": "--mana N: o conjurador diz quanta mana põe; o engine usa o maior degrau de sobrecarga que cabe em N e não gasta a sobra",
     "velocidade": "só registro (--velocidade) até o piloto do jogador cego mostrar atrito",
     "escala": "--escala <rank>: o efeito pedido, lido em ranks.json#impact_scale (dano e área), ranks.json#work_scale (obra), magic.json#healing_table (cura) ou o rank do que a barreira barra; o engine escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (SCALE_OUT_OF_REACH se o tanque não paga)",
+    "power": "o cast na disciplina heranca diz qual poder herdado sai (--power \"<nome>\"; obrigatório quando ela tem mais de um, HERITAGE_AMBIGUOUS) e o grava em heritage_power; nas outras disciplinas, --power só quando o feitiço é o poder herdado dela",
+    "name_said": {"source": "recado nº 34 do Designer (dante: 3 de 4 usos de poder herdado com o nome em jogo saíram sem ele na boca, T000186, T000189, T000191; o canto nome dava os +10% sem o nome dito)", "rule": "o poder herdado gravado no cast (heritage_power) sai com o nome na boca de quem conjura quando o canto é nome (o nome é o canto) ou a assinatura.gesto tem a palavra 'nome' (origins.json#origins.heritage.signature.gesto): o apply recusa POWER_NAME_UNSAID se o nome não está na narração fora das linhas de procedência (💧 🎲 ⚙️ 🎨 ✨…) e do menu; sem caixa e sem pontuação. Fora: o cast silencioso, e o poder sem canto nome e sem gesto que diga o nome (o Schatten)"},
     "check": "dev/playtest/magia_bench.py: 17 de 20 conjurações reais da klein_caelwyn batem com a escada; os 3 erros eram para cima; a potência nunca era declarada (20 de 20 com ×1)"
   },
   "effect_ceiling": {

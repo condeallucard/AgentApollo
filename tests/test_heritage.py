@@ -502,3 +502,90 @@ class AnchorAbsorbLendTest(SandboxCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+BOW = {"name": "Arco Santo", "effect": "flechas de luz do céu", "discipline": "heranca", "anchor": "todo_poderoso", "stage": "contida",
+       "assinatura": {"escala": "arco do tamanho da praça", "cor": "azul-branco", "som": "zumbido → estrondo → sino",
+                      "gesto": "grita o nome; cai calmo"}}
+SHADOW = {"name": "Passo de Sombra", "effect": "atravessa a própria sombra", "discipline": "heranca", "anchor": "todo_poderoso",
+          "stage": "contida"}
+HYMN = {"name": "Hino: Muralha", "effect": "muralha de luz", "discipline": "heranca", "anchor": "todo_poderoso", "stage": "contida"}
+VERSE = "Pecadores, a minha luz"
+
+
+class NamedPowerTest(SandboxCase):
+    """Recado nº 34 do Designer (dante T000189): o jogador gritou 'SANKT BOGEN', e o nome ficou só no 💧. O cast na
+    heranca grava o poder (--power obrigatório com mais de um, magic.json#speaking.power); o canto nome e o gesto que
+    diz o nome cobram o nome na boca (POWER_NAME_UNSAID), fora das linhas de procedência e do menu."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "meta.config"}, config={"heritage": "on"},
+                  state_changes=[op("rules", "append", PCF, "abilities.traits", ANCHOR),
+                                 op("rules", "set", PCF, "abilities.silent_casting", ["heranca"]),
+                                 op("rules", "set", PCF, "abilities.heritage", [POWER, BOW, SHADOW, HYMN])])
+
+    def cast(self, narrative: str, power: str | None, **kw) -> str:
+        tid = self.propose(narrative=narrative)
+        magic.cast_on_turn(self.reopen(), tid, PC, "heranca", "iniciante", forma="luz no céu", power=power, **kw)
+        return tid
+
+    def outcome(self, tid: str) -> list[str]:
+        try:
+            apply_turn(self.reopen(), tid)
+        except ValidationFailed as exc:
+            turns_mod.discard_turn(self.reopen(), tid)  # o turno recusado sairia com o cast seguinte
+            return exc.report.codes()
+        return []
+
+    def test_gesture_is_optional_in_the_signature(self):
+        sig = BOW["assinatura"]
+        self.assertEqual(magic.signature_line(self.reopen(), BOW),
+                         "🎨 Arco Santo: arco do tamanho da praça · azul-branco · zumbido → estrondo → sino · grita o nome; cai calmo")
+        plain = {k: v for k, v in sig.items() if k != "gesto"}
+        self.assertEqual(magic.signature_line(self.reopen(), dict(BOW, assinatura=plain)),
+                         "🎨 Arco Santo: arco do tamanho da praça · azul-branco · zumbido → estrondo → sino")
+        for bad in (dict(sig, cheiro="ozônio"), dict(sig, gesto="g" * 61), dict(sig, gesto=" ")):
+            self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(BOW, assinatura=bad)])])
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", [POWER, dict(BOW, assinatura=plain)])])
+
+    def test_heranca_cast_records_which_power(self):
+        c = self.reopen()
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz")
+        self.assertEqual(ctx.exception.code, "HERITAGE_AMBIGUOUS")
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz", power="Arco Errado")
+        self.assertEqual(ctx.exception.code, "HERITAGE_UNKNOWN")
+        self.assertEqual(magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz", power="Arco Santo")["cast"]["heritage_power"], "Arco Santo")
+        # nas outras disciplinas o feitiço comum não é o poder (a klein): só o --power o aponta
+        self.assertNotIn("heritage_power", magic.plan_cast(c, PC, "agua", "iniciante", forma="jato")["cast"])
+        self.assertEqual(magic.plan_cast(c, PC, "agua", "iniciante", forma="jato", power="Maré do Fim")["cast"]["heritage_power"], "Maré do Fim")
+        root = str(self.c.root)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["cast", root, "--caster", PC, "--discipline", "heranca", "--forma", "luz", "--rank", "iniciante", "--power", "Arco Santo"])
+        self.assertIn("· grita o nome; cai calmo", out.getvalue())
+        # o cast gravado antes da leva 103 (sem heritage_power) ainda aplica
+        tid = self.propose(narrative="A luz cai.")
+        rec = magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz", power="Passo de Sombra", chant="curto")["cast"]
+        rec.pop("heritage_power")
+        magic.attach_cast(self.reopen(), tid, rec)
+        self.assertEqual(self.outcome(tid), [])
+
+    def test_power_name_must_be_said(self):
+        prov = "💧 Arco Santo (Herança): 5 de mana\n"
+        menu = "\n\n1. Arco Santo de novo.\n2. Recuar."
+        said_only_off_mouth = f"— {VERSE}! — e o arco se abre no céu.\n{prov}{menu}"
+        self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast(said_only_off_mouth, "Arco Santo", chant="curto", verso=VERSE)))
+        self.assertEqual(self.outcome(self.cast(f"— {VERSE}! Arco Santo! — e o arco se abre.\n{prov}", "Arco Santo",
+                                                chant="curto", verso=VERSE)), [])
+        # sem gesto que diga o nome, o canto com verso não cobra o nome (o Schatten)
+        self.assertEqual(self.outcome(self.cast(f"— {VERSE}. — e ele some na sombra.", "Passo de Sombra", chant="pleno", verso=VERSE)), [])
+        # o canto nome é o nome: cobra, sem caixa e sem pontuação
+        self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast("Ele some na sombra.\n💧 Passo de Sombra", "Passo de Sombra", chant="nome")))
+        self.assertEqual(self.outcome(self.cast("— PASSO DE SOMBRA. — e ele some.", "Passo de Sombra", chant="nome")), [])
+        self.assertEqual(self.outcome(self.cast("— Hino… Muralha! — e a luz se ergue.", "Hino: Muralha", chant="nome")), [])
+        self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast("— Hino… e a luz se ergue.", "Hino: Muralha", chant="nome")))
+        # o silencioso não fala
+        self.assertEqual(self.outcome(self.cast("O arco se abre no céu, sem uma palavra.", "Arco Santo", silent=True)), [])

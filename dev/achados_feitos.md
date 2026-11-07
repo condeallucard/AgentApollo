@@ -4,6 +4,29 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-07 · `dante_silbern` (T000189; o autor: "o Dante falando o nome da Magia no turno não, o que é um erro") ·
+  **o nome do poder na boca, o som do poder grande e o gesto na assinatura, recado nº 34 do Designer** (liberado pelo
+  autor; a crítica do Dev aceita pelo Designer nos seis pontos) · **leva 103**. (1) `assinatura.gesto` opcional
+  (`origins.json#origins.heritage.signature.optional_fields`): o `HERITAGE_SCHEMA` aceita a ficha com ou sem ele e recusa
+  campo desconhecido; a 🎨 mostra o gesto. (2) O cast na `heranca` grava o poder (`heritage_power`; `--power` obrigatório
+  com mais de um, `HERITAGE_AMBIGUOUS`; nome fora da ficha, `HERITAGE_UNKNOWN`); nas outras disciplinas só o `--power` o
+  aponta. O apply recusa `POWER_NAME_UNSAID` quando o canto é `nome` ou o gesto tem a palavra "nome" e o nome não está na
+  narração fora das linhas de procedência e do menu, sem caixa e sem pontuação (`magic.json#speaking.name_said`). O
+  cast de antes (sem `heritage_power`) ainda aplica. (3) O som: `narration.json#soundtrack` e
+  `origins.json#origins.heritage.sound` passam a dizer que, no poder cuja assinatura traz sino, coro ou badalada, a área
+  ouve; na magia comum, só o Reencarnado (o erro era do nº 28). **Divergências aceitas** (crítica do Dev): o critério
+  do nome é o canto `nome` (que dava os +10% sem o nome dito) e o gesto, e não "verso com qualquer gesto" (cobraria o
+  nome do Sankt Altar e do Blut Vene Anhaben) nem "nome no player_input" (texto livre: o T000134 nomeava o Heilig Pfeil
+  disfarçado de magia de Água, e o T000110 era OOC); o `--power` obrigatório só na `heranca` (na klein os poderes moram
+  em terra e barreira: a regra literal pediria `--power` em 24 de 29 feitiços comuns); o menu fora da comparação (no
+  T000186 o nome estava só no 💧 e na opção 1); um item a mais no OOC, o `## Trilha` do DNA da dante, que dizia "só
+  Dante ouve". **Medido** (`dev/playtest/leva103/replay103.py`, o poder inferido pela forma): dante, 18 casts de herança,
+  2 recusas (T000186, T000189), 0 falso positivo; o T000185 e o T000191 ("— Solidificação.") passam, e os 14 Schatten
+  também. Klein 0. A conta do recado (3 de 4) contava o T000191, que tem o nome na boca. Testes novos em
+  `test_heritage` (`NamedPowerTest`), que reprovaram no engine antigo; suíte 788 OK. Transcript:
+  `dev/playtest/leva103/transcript.md`. OOC da dante (o gesto de 6 poderes, o DNA, as duas entradas no `gm/index.json`, a
+  roupa pelo cânone) em `dev/ooc-pendente.md`.
+
 - 2026-11-07 · `dante_silbern` (T000176–T000181; visto pelo Designer no recado nº 33) · **[DEV] NPC que age em corpo na
   cena e não está em `scene.present`** · **leva 102** (decisão do autor, pelo Designer: "Avisar só nos casos mais claros.
   Concordo com o Dev."). O aviso já existia (`EVENT_OUTSIDE_SCENE`, `engine/apply_npc.py`), mas só no turno de um evento

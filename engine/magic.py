@@ -91,7 +91,9 @@ def signature_line(c: Campaign, p: dict) -> str | None:
     sig = p.get("assinatura")
     if not isinstance(sig, dict):
         return None
-    return f"🎨 {p.get('name')}: " + " · ".join(str(sig.get(k)) for k in c.universe.rules("origins")["origins"]["heritage"]["signature"]["fields"])
+    spec = c.universe.rules("origins")["origins"]["heritage"]["signature"]
+    keys = spec["fields"] + [k for k in spec.get("optional_fields") or [] if sig.get(k)]  # o gesto, quando a mesa o gravou
+    return f"🎨 {p.get('name')}: " + " · ".join(str(sig.get(k)) for k in keys)
 
 
 def named_signatures(c: Campaign, text: str, present: list) -> list[str]:
@@ -121,6 +123,25 @@ def _release_power(ch: dict, caster: str, discipline: str, name: str | None) -> 
     return cands[0]
 
 
+def _used_power(ch: dict, caster: str, discipline: str, name: str | None) -> dict | None:
+    """O poder herdado que o cast usa (magic.json#speaking.power). Na heranca, que só hospeda poderes herdados, o cast
+    sempre é um deles: com mais de um, --power diz qual. Nas outras, o feitiço comum da disciplina não é o poder: só o
+    --power o aponta (a klein tem os poderes em terra e barreira, ao lado da magia comum)."""
+    cands = [p for p in (ch.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict) and p.get("discipline") == discipline]
+    if name is not None:
+        hit = [p for p in cands if p.get("name") == name]
+        if not hit:
+            raise EngineError("HERITAGE_UNKNOWN", f"{caster} não tem poder herdado '{name}' em {discipline} "
+                                                  f"({', '.join(repr(p.get('name')) for p in cands) or 'nenhum'}; abilities.heritage)")
+        return hit[0]
+    if discipline != R.ANCHOR_DISCIPLINE or not cands:
+        return None
+    if len(cands) > 1:
+        raise EngineError("HERITAGE_AMBIGUOUS", f"{discipline} tem {len(cands)} poderes herdados: diga qual com --power \"<nome>\" "
+                                              f"(magic.json#speaking.power; {', '.join(repr(p.get('name')) for p in cands)})")
+    return cands[0]
+
+
 def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
     """Menor ``mechanics.heritage_cost_multiplier`` entre os traços (1.0 sem nenhum) e o id do traço que o deu."""
     best, source = 1.0, None
@@ -141,7 +162,7 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
-              afford: bool = True, verso: str | None = None) -> dict:
+              afford: bool = True, verso: str | None = None, power_required: bool = True) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``)."""
     u = c.universe
@@ -205,6 +226,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             raise EngineError("BAD_OVERCHARGE", f"com liberação a sobrecarga para em ×{her.get('max_overcharge_with_release', 10)}: "
                                                 f"teto absoluto de cena (SM XI-5)")
         stage = her["release_stages"][release]
+    used = chosen if release is not None else (_used_power(ch, caster, discipline, power) if power is not None or power_required else None)
 
     base = int(u.rules("ranks")["mana_cost"][spell_rank])
     cost = raw_cost = base * int(overcharge) * int(stage.get("cost_multiplier", 1))
@@ -284,9 +306,10 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
            "verso": (str(verso).strip() or None) if verso else None}
     if mixed is not None:
         rec["mixed_check"] = mixed_degree
+    if used is not None:
+        rec["heritage_power"] = used.get("name")
     if release is not None:
         rec["release"] = release
-        rec["heritage_power"] = chosen.get("name")
     if metodo is not None:
         rec["metodo"] = str(metodo).strip()
     prov = [f"{discipline}={disc_rank} (ficha {caster})" if mixed is None else
@@ -415,6 +438,33 @@ def _flat(text: str) -> str:
     return " ".join(str(text).casefold().split())
 
 
+SPOKEN_SKIP = re.compile(r"^\s*`?(💧|🎲|🔮|⚙️|⚖️|✨|🎨|💥|📐|🔁|📎|📍|🕰️|🗡️|🌋|⚔️|\d+\.\s)")  # procedência e menu
+
+
+def _name_key(text: str) -> str:
+    """Sem caixa e sem pontuação: '— Kirchenlied… Sankt Zwinger!' casa com 'Kirchenlied: Sankt Zwinger'."""
+    return " ".join(re.sub(r"[^\w]+", " ", str(text).casefold()).split())
+
+
+def power_name_unsaid(c: Campaign, rec: dict, narrative: str) -> str | None:
+    """O poder herdado com o nome por canto (canto nome) ou por gesto ('nome' na assinatura.gesto) e sem o nome na
+    narração fora das linhas de procedência e do menu (magic.json#speaking.name_said; recado nº 34 do Designer)."""
+    name = rec.get("heritage_power")
+    if not name or rec.get("silent") or not str(narrative or "").strip():
+        return None
+    power = next((p for p in ((c.character(rec.get("caster")) or {}).get("abilities") or {}).get("heritage") or []
+                  if isinstance(p, dict) and p.get("name") == name), {})
+    gesto = str((power.get("assinatura") or {}).get("gesto") or "") if isinstance(power.get("assinatura"), dict) else ""
+    why = "o canto é o nome" if rec.get("chant") == "nome" else f"o gesto diz o nome ('{gesto}')" if "nome" in _name_key(gesto).split() else None
+    if why is None:
+        return None
+    spoken = _name_key("\n".join(ln for ln in str(narrative).splitlines() if not SPOKEN_SKIP.match(ln)))
+    if f" {_name_key(name)} " in f" {spoken} ":
+        return None
+    return (f"{why}, e '{name}' não sai na boca de quem conjura: o nome só nas linhas de procedência ou no menu não conta "
+            f"(\"— {name}!\"; rules/magic.json#speaking.name_said)")
+
+
 def verse_missing(rec: dict) -> str | None:
     """Canto pleno ou ritual sem o verso que se ouve (recado nº 4 do Designer: 2 de 7 turnos de canto pleno sem verso)."""
     if rec.get("chant") in ("pleno", "ritual") and not rec.get("silent") and not str(rec.get("verso") or "").strip():
@@ -440,6 +490,8 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
             if verse not in _flat(turn["narrative"]):
                 rep.error("VERSE_NOT_NARRATED", f"{where}: o verso do canto não está na narração: \"{rec['verso']}\" "
                                                 f"(o canto é cena: policies/narration.md §4)")
+        if unsaid := power_name_unsaid(c, rec, turn.get("narrative") or ""):
+            rep.error("POWER_NAME_UNSAID", f"{where}: {unsaid}")
         degree, keys = None, ("cost", "effective_rank", "damage")
         if "+" in str(rec.get("discipline", "")):
             rolls = [r for r in turn.get("rolls", []) or [] if f"(cast:{rec.get('id')})" in str(r.get("purpose", ""))
@@ -452,7 +504,8 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
         try:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
                               chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"),
-                              metodo=rec.get("metodo"), power=rec.get("heritage_power"), mixed_degree=degree)["cast"]
+                              metodo=rec.get("metodo"), power=rec.get("heritage_power"), mixed_degree=degree,
+                              power_required=False)["cast"]  # o cast de antes da leva 103 não gravava o poder
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
             continue

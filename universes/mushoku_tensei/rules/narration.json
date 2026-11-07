@@ -88,8 +88,8 @@
     }
   },
   "soundtrack": {
-    "source": "rpg_adaptation (autor, recado nº 28, 2026-11-06)",
-    "rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No Reencarnado, só ele ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
+    "source": "rpg_adaptation (autor, recado nº 28, 2026-11-06); recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder grande: todos ouvem')",
+    "rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No poder herdado cuja assinatura traz sino, coro ou badalada, eles são som do efeito e a área ouve (origins.json#origins.heritage.sound); na magia comum, só o Reencarnado ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
   },
   "place_names": {
     "source": "rpg_adaptation (achado dante_silbern T000139, 2026-11-06)",

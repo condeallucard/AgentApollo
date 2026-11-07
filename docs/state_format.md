@@ -783,7 +783,9 @@ evento `E…`, facção dele, NPC ligado; com `uses_knowledge` vazio e sem ele, 
 exige o `inc stats.mana.current` com `reason: cast:<id>`; cura e desintoxicação
 (`magic.json#healing_table.applies_to`) não têm dano, e o registro leva `healing`, a escala de cura; `forma` é obrigatória
 (`CAST_NO_FORM`), `verso` também no canto pleno e no ritual (`CAST_NO_VERSE`), literal na narração
-(`VERSE_NOT_NARRATED`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
+(`VERSE_NOT_NARRATED`), `heritage_power` é o poder herdado usado (na `heranca`, sempre; obrigatório com mais de um,
+`HERITAGE_AMBIGUOUS`), e o nome dele vai à boca no canto `nome` ou no gesto que diz o nome (`POWER_NAME_UNSAID`,
+`magic.json#speaking.name_said`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
 grau do teste de CON que o apply lê da rolagem `(cast:<id>)` do turno,
 `CAST_MIXED_CHECK`), `content_flags`
 (`romance` · `intimidade` · `sexual` · `nudez`; `nudez` exige `profile.body` de
