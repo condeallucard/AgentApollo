@@ -108,6 +108,29 @@
 
    O teste certo é colar o parágrafo do turno, como está, na IA de imagem. **Autocrítica:** a Frida ajustada que mandei tinha
    a segunda metade em catálogo, e o autor tem razão.
+   **Teste no ChatGPT (07/11):** as duas imagens (prompt em lista, em inglês; prosa natural) acertaram a idade (25 a 30), a
+   silhueta seca (até forte demais, de academia: pedir "forte de trabalho"), a jaqueta curta, as facas e as botas. A prosa deu
+   ainda a cena da escada. As duas erraram a orelha com o talho (falha da ferramenta).
+   **Achado novo:** a Frida veste o branco dos Quincy desde o T000176 (T000181: "a túnica branca"), e a ficha ainda diz o casaco
+   de couro. Medido: 0 fichas da dante com `profile.outfit`; 19 têm a roupa misturada no appearance ou no build.
+   **O autor disse "Sim, escreva" ao rascunho do nº 33** (07/11). O conteúdo combinado, para escrever em `design/recado-dev.md`
+   no lugar do nº 32, que já foi conferido:
+   1. `narration.json#portrait.slots` ganha:
+      - `idade`: aparente, em número ou faixa, pelo `birth` quando houver;
+      - `silhueta`: músculo e gordura, e a cintura comparada a ombros e quadris; "forte de trabalho" não é "de academia";
+        metáfora só ao lado da forma;
+      - `roupa`: o que veste agora, peça, material, comprimento e calçado, em `profile.outfit`.
+   2. `profile.outfit` separado do corpo: atualizado no turno em que a roupa muda (o uniforme Quincy da Frida); aviso
+      `OUTFIT_MISSING` como o `BUILD_MISSING` (o DEV mede antes); a migração das 19 fichas é gradual, pelo aviso.
+   3. Chave `prose` no portrait: a lista é da ficha e do prompt; a prosa mostra pelo olhar do PC, preso ao gesto, um ou dois
+      traços por frase; corpo inteiro só quando a cena para nele; nunca "o X é…, o Y é…".
+   4. O `test` passa a ser: o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa.
+   5. Troca na `narration.md` §5 (Ofício) com saldo ≤ 0: "preso ao gesto, nunca em lista" e "metáfora só junto da forma".
+   6. OOC da dante: o `outfit` da Frida (o branco dos Quincy, pelo que o T000176 e o T000181 narraram; o sobretudo, só se o
+      jogador ou a cena disserem).
+   7. Simulação: a Frida de branco, narrada pela regra; o autor passa o parágrafo na IA.
+
+   Mostrar o rascunho ao autor antes de enviar.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
      deixam de afetar";
