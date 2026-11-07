@@ -90,6 +90,16 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+0000000000000. **Recado nº 33 (em rascunho, na conversa com o autor; 07/11):** três itens novos no `narration.json#portrait`:
+   - idade aparente;
+   - silhueta concreta: músculo e gordura, e a cintura comparada a ombros e quadris, sem metáfora como única forma;
+   - a roupa inteira, com o comprimento e o calçado.
+
+   Origem: o teste da IA de imagem com o retrato da Frida da leva 98. Acertou cabelo, orelhas, pele, sobrancelhas, sardas,
+   o peito repuxando a camisa, o casaco aberto e as facas. Errou a idade (saiu com uns 45; a descrição não a diz) e o tipo
+   de corpo (saiu pesada em vez de musculosa e seca: "coxas de estrada" é metáfora). Inventou o casaco longo e as botas.
+   A orelha assimétrica e as sardas carimbadas são falha da ferramenta. O autor testa primeiro no ChatGPT a descrição
+   ajustada (26 anos, pelo `birth` 423); depois o nº 33 se escreve.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
      deixam de afetar";
