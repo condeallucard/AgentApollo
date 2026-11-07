@@ -139,9 +139,13 @@
    - o NPC novo sem `outfit` é recusado no `create` (como o `PORTRAIT_MARKS`); a ficha antiga só recebe aviso.
 
    **Liberado pelo autor com as duas mudanças** (07/11: "Pode liberar, talvez o Dev dê uma crítica, vocês podem
-   conversar… Mande pra ele") e **enviado ao DEV [759f47]**, com convite à crítica antes de aplicar. **Falta:** responder
-   a crítica do DEV com medida (o autor decide se divergirmos) e conferir o "pronto" (diff, testes, números do Passo 2.4 e
-   o parágrafo da Frida para o autor passar na IA de imagem).
+   conversar… Mande pra ele") e **enviado ao DEV [759f47]**, com convite à crítica antes de aplicar. **Crítica do DEV
+   respondida (07/11):** aceitos A (`apparent_age` só para raça longeva; a conta pelo lifespan contradizia a Ithriel), B
+   (a linha do NPC mostra "veste:" e a idade aparente; o Designer ajustou para sair também na troca de local, porque os
+   companheiros não "entram"; medido: 13 trocas em 58 turnos, ~70 bytes por turno) e C ("a roupa vem só do outfit").
+   Nada diverge para o autor. O acordo está no topo do recado. **Falta:** conferir o "pronto" (diff, testes, números e o
+   parágrafo da Frida para o autor passar na IA de imagem). **Lição:** meu ponto de uso parava no gravar; o DEV viu que
+   ninguém lia na hora de narrar.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
      deixam de afetar";

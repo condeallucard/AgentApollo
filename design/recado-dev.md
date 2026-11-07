@@ -15,6 +15,25 @@
 > de aplicar, e o Designer responde com medida.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 
+### Acordo com o DEV (07/11, depois da crítica dele; vence o texto abaixo onde divergir)
+
+O DEV aceitou os Passos 1b, 1c, 3, 4 e 6 e a recusa no `create`. Medida dele: dante 25 adultos, 0 com outfit, 16 com roupa
+misturada; klein 37, 0, 30. A migração fecha em uns 15 turnos de cena por mesa, e o outfit cai no mesmo turno que grava as
+marcas. O Designer aceitou as três propostas dele:
+
+- **A. `profile.apparent_age`** (número), só para raça com `lifespan_years` diferente de 80 ou nulo: 6 de 62 fichas. Sem
+  ele, essa raça avisa junto do `OUTFIT_MISSING`. Para humano, a idade já sai na linha do NPC ("Frida (npc_frida, 26
+  anos)"), e o slot `idade` aponta para essa linha, e não para uma conta pelo lifespan: a conta linear contradiz a ficha
+  da Ithriel ("corpo de uns vinte e cinco anos humanos", 120 anos de vida). O exemplo do Passo 5 passa a ser a Ithriel.
+- **B. A linha do NPC imprime "veste: <outfit>" e a idade aparente** (o ponto de uso: o Mestre lê sem abrir a ficha).
+  **Ajuste do Designer:** a linha sai na entrada em cena **e** no `turn new` em que `scene.location` muda, porque os
+  companheiros não "entram". Do T000176 (palácio) ao T000181 (labirinto) ninguém entrou. Custo medido: 13 trocas de local
+  em 58 turnos, uns 70 bytes por turno em média. O gatilho "o outfit mudou desde a última linha" fica a critério do DEV.
+- **C.** O `portrait` ganha "a roupa vem só do outfit; o appearance e o build não vestem".
+- A recusa do outfit sai no mesmo `turn add` da de marcas. O `validate` avisa a cada execução enquanto a pessoa está em
+  cena, como o `PORTRAIT_MARKS`.
+- **Achado de passagem, para o DEV medir:** no T000181 a Frida é narrada no lugar, mas o `scene.present` não a tem.
+
 ### Por quê (medido)
 
 **A. O teste do jogador com o retrato da Frida da leva 98.** O critério de aceite do nº 31 era este: uma IA de imagem
