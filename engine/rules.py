@@ -439,7 +439,9 @@ def scale_ruler(u: Universe, ch: dict) -> list[str]:
         if disc:
             rule = ((u.rules("origins").get("origins") or {}).get("heritage") or {}).get("body_and_barrier") or {}
             outgoing = (rule.get("always_on_barrier") or {}).get("outgoing", "só para o que entra")
-            lines.append(f"barreira sempre ligada — {t.get('name') or t.get('id')} ({disc} {arts.get(disc, 'sem rank')}): {outgoing}")
+            lines.append(f"barreira sempre ligada — {t.get('name') or t.get('id')} ({disc} {arts.get(disc, 'sem rank')}): {outgoing}"
+                         + (f"; cobre o aliado que escolher no local: attack --target <aliado> --cupula {ch.get('id')}, sem reação"
+                            if trait_mechanics(u, t).get("barrier_over_others") else ""))
     return lines
 
 

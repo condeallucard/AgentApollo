@@ -24,7 +24,7 @@ Protocolo completo: `gm/combat.md`.
      (`--discipline`: golpe carregado pela Herança, se a ficha tem `heritage_strike`; alvo com `always_on_barrier` barra o golpe que pousa; ela só para o que entra, e o portador ataca com ela ligada)
      (`--tecnica`: Estilo da ficha, vantagem quando a condição vale; o 📐 diz o tamanho do acerto e do dano)
      (crítico dobra os dados; `--nonlethal` derruba sem matar: PV 0 = `estabilizado`)
-     (defesa depois do acerto: `--apara` com rank de espada ou `--esquiva`; `--tecnica-alvo`, `--defesa-total`, `--protetor <aliado>`; a reação do PC é do jogador; Deus-Água com folga ≥ 10 abre contra-ataque)
+     (defesa depois do acerto: `--apara` com rank de espada ou `--esquiva`; `--tecnica-alvo`, `--defesa-total`, `--protetor <aliado>`, `--cupula <portador>`; a reação do PC é do jogador; Deus-Água com folga ≥ 10 abre contra-ataque)
      (corpo a corpo exige o alvo em `engaged` no `encounter.json`; quem sai andando leva `--oportunidade`, quem recua não)
      (acerto + dano das tabelas; o `inc stats.hp.current` com `reason: roll:<ids>` já entra no turno)
    - feitiço: `cast … --turn T…` + `attack --cast c<n> --target <alvo> --turn T…` por alvo

@@ -343,7 +343,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
                nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None, apara: bool = False,
                esquiva: bool = False, tecnica_alvo: str | None = None, protetor: str | None = None, defesa_total: bool = False,
-               oportunidade: bool = False, sem_ferir: str | None = None) -> dict:
+               oportunidade: bool = False, sem_ferir: str | None = None, cupula: str | None = None) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
     Defesa ativa (rules/combat.json#defense): ``apara`` (rank de espada) ou ``esquiva`` (AGI) depois do acerto, com o Estilo de
@@ -353,11 +353,13 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     Com ``--turn``, anexa as rolagens e a operação de PV com ``reason: roll:<ids>`` (para em 0).
     ``nonlethal``: PV 0 deixa o alvo 'estabilizado' (inconsciente), não 'morrendo'; lâmina ataca com desvantagem.
     ``discipline``: golpe carregado por técnica herdada (traço com ``heritage_strike``): rank e custo da disciplina.
-    Alvo com traço ``always_on_barrier`` barra o golpe que pousa, depois do acerto e da reação (rules/origins.json#heritage.body_and_barrier)."""
+    Alvo com traço ``always_on_barrier`` barra o golpe que pousa, depois do acerto e da reação (rules/origins.json#heritage.body_and_barrier).
+    ``cupula``: o portador de ``barrier_over_others`` cobre o alvo com a barreira dele (body_and_barrier.always_on_barrier.over_others)."""
     u = c.universe
     att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
+    dome = _dome(c, cupula, target, tgt, turn)
     combat = u.rules("combat")
     ac = int(tgt["stats"]["ac"])
     monster = att.get("monster")
@@ -519,8 +521,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             _hoffnung_wound(c, turn, rng, touch, base_parts if touch[0] == attacker else _own_blow(c, touch[1]), None, lines, out)
         out["line"] = "\n".join(lines)
         return out
-    if brank and degree in ("success", "critical_success", "auto_success") and _barrier_holds(c, turn, target, tgt, bid, bdisc,
-                                                                                               brank, rank, lines):
+    if degree in ("success", "critical_success", "auto_success") and _barriers_hold(c, turn, target, tgt, (bid, bdisc, brank), dome,
+                                                                                   rank, lines):
         if turn:
             for rec in records:
                 attach_roll(c, turn, rec)
@@ -579,8 +581,42 @@ def _barrier_of(u, target: str, tgt: dict, prov: list[str]) -> tuple[str | None,
     return bid, bdisc, brank
 
 
+def _dome(c: Campaign, owner: str | None, target: str, tgt: dict, turn: str | None) -> tuple[str, dict] | None:
+    """O portador da cúpula (``--cupula``), conferido antes de qualquer dado: traço com ``always_on_barrier`` e
+    ``barrier_over_others``, outro que não o alvo, no mesmo local (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)."""
+    if not owner:
+        return None
+    own = _who(c, owner, turn)
+    if own is None:
+        raise EngineError("REF", f"portador da cúpula inexistente: {owner}")
+    if owner == target:
+        raise EngineError("BAD_ARGS", f"--cupula é a barreira de outro sobre o alvo; a do próprio {target} já age sozinha")
+    if not (_trait_mechanic(c.universe, own, "always_on_barrier")[0] and _trait_mechanic(c.universe, own, "barrier_over_others")[0]):
+        raise EngineError("DOME", f"{owner} sem traço com mechanics.always_on_barrier e barrier_over_others: true "
+                                  f"(rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)")
+    if own.get("location") != tgt.get("location"):
+        raise EngineError("DOME_FAR", f"{owner} ({own.get('location')}) não está no local de {target} ({tgt.get('location')}): "
+                                      f"a cúpula cobre quem está na vista (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)")
+    return owner, own
+
+
+def _barriers_hold(c: Campaign, turn: str | None, target: str, tgt: dict, own_barrier: tuple, dome: tuple[str, dict] | None,
+                   rank: str | None, lines: list[str]) -> bool:
+    """No que pousa: a barreira do próprio alvo; se não tem ou caiu, a cúpula de quem o cobre (rank e mana do portador)."""
+    bid, bdisc, brank = own_barrier
+    if brank and _barrier_holds(c, turn, target, tgt, bid, bdisc, brank, rank, lines):
+        return True
+    if dome:
+        owner, own = dome
+        prov: list[str] = []
+        oid, odisc, orank = _barrier_of(c.universe, owner, own, prov)
+        lines += [f"⚙️ {p}" for p in prov]
+        return bool(orank) and _barrier_holds(c, turn, owner, own, oid, odisc, orank, rank, lines, covered=target)
+    return False
+
+
 def _barrier_holds(c: Campaign, turn: str | None, target: str, tgt: dict, bid: str, bdisc: str, brank: str, rank: str | None,
-                   lines: list[str]) -> bool:
+                   lines: list[str], covered: str | None = None) -> bool:
     """A barreira só age no que pousa: escala → acerto → reação → barreira (ordem do autor). Golpe até o rank dela para sem
     custo; acima custa a mana do rank do golpe; sem a mana, cai e o golpe passa."""
     u = c.universe
@@ -591,11 +627,13 @@ def _barrier_holds(c: Campaign, turn: str | None, target: str, tgt: dict, bid: s
     if cost <= mana_now:
         if cost and turn:
             _stage_inc(c, turn, target, "stats.mana.current", -cost, f"barreira:{bid}")
-        lines.append(f"🛡️ o golpe pousa e para em {bname} ({target} segue agindo: a barreira só para o que entra)\n⚙️ "
+        where = (f"a cúpula de {target} sobre {covered}; a mana é de {target}, sem reação (rules/origins.json#heritage."
+                 f"body_and_barrier.always_on_barrier.over_others)") if covered else f"{target} segue agindo: a barreira só para o que entra"
+        lines.append(f"🛡️ o golpe pousa e para em {bname} ({where})\n⚙️ "
                      f"{bname} de {target} ({bdisc}={brank}, traço {bid}): golpe {rank or 'sem rank'} → {cost_note} "
                      f"(rules/origins.json#heritage.body_and_barrier)")
         return True
-    lines.append(f"🛡️ {bname} cai: {cost_note} > mana {mana_now}; o golpe passa")
+    lines.append(f"🛡️ {bname}{f' sobre {covered}' if covered else ''} cai: {cost_note} > mana {mana_now} de {target}; o golpe passa")
     return False
 
 
@@ -665,7 +703,7 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
 
 
 def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn: str, rng: Callable[[int], int] | None = None,
-                     nonlethal: bool = False, apara: bool = False, tecnica_alvo: str | None = None) -> dict:
+                     nonlethal: bool = False, apara: bool = False, tecnica_alvo: str | None = None, cupula: str | None = None) -> dict:
     """O feitiço que ataca a CA (achado dante T000185): o acerto é o check de CON + rank da disciplina contra a CA (com a escala
     e a Quebra de Feitiço do alvo, --apara), e o dano sai do cast do turno (rules/ranks.json#spell_damage) com a folga do
     acerto (combat.json#critical), a potência (⌈× potency_multiplier⌉), a barreira, O Progresso e o PV, como no golpe.
@@ -685,6 +723,7 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
         raise EngineError("CAST_REF", f"{cast} não é conjuração deste turno ({turn}): engine cast … --turn {turn} primeiro")
     if rec.get("caster") != attacker:
         raise EngineError("CAST_REF", f"{cast} é de {rec.get('caster')}, não de {attacker}")
+    dome = _dome(c, cupula, target, tgt, turn)
     if rec.get("failed"):
         raise EngineError("CAST_FAILED", f"{cast} falhou no teste da magia mista: não sai (rules/magic.json#mixed_magic)")
     if not rec.get("damage") or rec.get("damage") == "narrative":
@@ -705,8 +744,7 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
         out.update(defended=bool(hit.get("defended")), line="\n".join(lines))
         return out
     rank = rec.get("effective_rank")
-    bid, bdisc, brank = _barrier_of(u, target, tgt, [])
-    if brank and _barrier_holds(c, turn, target, tgt, bid, bdisc, brank, rank, lines):
+    if _barriers_hold(c, turn, target, tgt, _barrier_of(u, target, tgt, []), dome, rank, lines):
         out.update(degree="blocked", blocked=True, line="\n".join(lines))
         return out
     parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(rec["damage"], f"dano de {cast} ({name})")])

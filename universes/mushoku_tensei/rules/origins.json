@@ -114,7 +114,8 @@
           "limits": "o contorno da ficha manda (ex.: não barra efeito mental, o que nasce dentro do corpo, nem o que envolve o portador por inteiro)",
           "source_limits": "limite da obra-fonte que desliga a barreira (ex.: duas técnicas que lá não funcionam juntas) não vale: o sempre ligada é do projeto. Só a maldição que o próprio jogador escolheu pode desligá-la numa situação definida (traits.curses.custom) (rpg_adaptation, decisão do autor 2026-10-17)",
           "off_when": "abilities.traits[].mechanics.barrier_off_when = [\"<condição de combat.json#conditions>\", ...] no traço da maldição: com o portador numa delas (conditions[].id), o engine attack não barra (rpg_adaptation, decisão do autor 2026-10-18)",
-          "outgoing": "só para o que entra: golpe, agarrão, toque e feitiço do portador saem com ela ligada; abrir ou desligar a barreira nunca é preço, condição nem opção de menu para ele lutar (interpretação generosa, SM §39 erro 32; achado klein_caelwyn T000190–T000192)"
+          "outgoing": "só para o que entra: golpe, agarrão, toque e feitiço do portador saem com ela ligada; abrir ou desligar a barreira nunca é preço, condição nem opção de menu para ele lutar (interpretação generosa, SM §39 erro 32; achado klein_caelwyn T000190–T000192)",
+          "over_others": "abilities.traits[].mechanics.barrier_over_others = true, junto da always_on_barrier: a barreira cobre o aliado que o portador escolhe no mesmo local (na vista). engine attack --target <aliado> --cupula <portador> (também com --cast): no que pousa, a barreira do próprio aliado age antes; se ele não tem ou ela caiu, a do portador, com o rank e a régua dela (até o rank, sem custo; acima, a mana do rank do golpe sai do portador; sem mana, cai e o golpe passa). Abrir a cúpula não custa nem gasta reação, e cobre quantos o portador escolher; o off_when do portador vale (rpg_adaptation, decisões do autor 2026-11-07; achado dante T000193)"
         },
         "heritage_strike": {
           "field": "abilities.traits[].mechanics.heritage_strike = [\"<disciplina>\", ...] (cada uma com técnica herdada em abilities.heritage)",
@@ -194,6 +195,7 @@
       "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo", "ac": "n: soma na CA", "ac_max": "n: teto de CA (vale o maior)",
       "speed_band": "n: sobe faixas de deslocamento", "touki_nato": "true: Touki sem espada Avançado+",
       "always_on_barrier": "<disciplina>: barreira sempre ligada (heritage.body_and_barrier)", "barrier_off_when": "[condições]: desliga a barreira",
+      "barrier_over_others": "true: a barreira cobre o aliado escolhido no local (heritage.body_and_barrier.always_on_barrier.over_others; attack --cupula)",
       "heritage_strike": "[disciplinas]: golpe carregado", "conjured_weapon": "<arma>|[armas]: arma conjurada", "parry_with": "<disciplina>: apara com ela",
       "heritage_cost_multiplier": "fração: custo da Herança", "mana_absorb": "true: absorção", "lend_free": "true: dom emprestado sem reserva",
       "blood_link": "{…}: elo do sangue", "dimensional_storage": "true: contêiner dimensional", "shared_storage": "{…}: tesouro partilhado",

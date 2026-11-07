@@ -354,6 +354,40 @@ class BodyAndBarrierTest(SandboxCase):
         self.assertNotEqual(res["degree"], "blocked")
         self.assertIn("cai", res["line"])
 
+    def test_dome_covers_the_chosen_ally_with_the_bearers_barrier(self):
+        """Achado dante T000193: a cúpula Anhaben do Dante cobre quem ele escolhe, e o vocabulário não tinha palavra para
+        isso. Decisões do autor (2026-11-07): barrier_over_others + attack --cupula <portador>; a régua e a mana são as da
+        barreira do portador; não gasta reação (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)."""
+        from engine import outside_powers
+
+        self.trait(always_on_barrier="agua")  # sem a palavra, a cúpula recusa antes do dado
+        tid = self.propose(intent={"type": "combat.attack"})
+        with self.assertRaises(EngineError) as ctx:
+            combat.run_attack(self.reopen(), "npc_fera_d", "npc_carla", turn=tid, rng=scripted(20), cupula=PC)
+        self.assertEqual(ctx.exception.code, "DOME")
+        self.assertFalse(self.reopen().load(f"turns/{tid}.json").get("rolls"))
+        turns_mod.discard_turn(self.reopen(), tid)
+        self.trait(always_on_barrier="agua", barrier_over_others=True)
+        u = self.reopen().universe
+        self.assertEqual(outside_powers.trait_issues(u, self.char()["abilities"]["traits"][0]), ([], []))
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = combat.run_attack(self.reopen(), "npc_fera_d", "npc_carla", turn=tid, rng=scripted(20), cupula=PC)
+        self.assertEqual(res["degree"], "blocked")  # D = intermediário: até o rank, sem custo
+        self.assertIn(f"a cúpula de {PC} sobre npc_carla", res["line"])
+        res = combat.run_attack(self.reopen(), "npc_fera_b", "npc_carla", turn=tid, rng=scripted(20), cupula=PC)
+        self.assertEqual(res["degree"], "blocked")  # B acima do rank: a mana sai do portador
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.char()["stats"]["mana"]["current"], 100 - 40)
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.current", 10)])
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = combat.run_attack(self.reopen(), "npc_fera_b", "npc_carla", turn=tid, rng=scripted(20, 4, 4), cupula=PC)
+        self.assertNotEqual(res["degree"], "blocked")
+        self.assertIn("sobre npc_carla cai", res["line"])
+        for who, code in (("npc_davi", "DOME_FAR"), (PC, "BAD_ARGS")):  # Davi está em Ars; o próprio portador não se cobre
+            with self.assertRaises(EngineError) as ctx:
+                combat.run_attack(self.reopen(), "npc_fera_d", who, turn=tid, rng=scripted(20), cupula=PC)
+            self.assertEqual(ctx.exception.code, code)
+
     def test_heritage_strike_uses_the_discipline_rank_and_costs_mana(self):
         self.trait(heritage_strike=["agua"])
         tid = self.propose(intent={"type": "combat.attack"})

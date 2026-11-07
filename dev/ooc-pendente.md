@@ -70,6 +70,18 @@ casa>" (RUMOR_NAME); sem motivo, vai com --as Dante Silbern. O R0004 (o duelo do
 como está, na conta Quincy.
 ```
 
+## dante_silbern: leva 105 (o achado da cúpula do T000193; colar no SESSÃO)
+
+```
+OOC: a cúpula do Blut Vene entrou no engine (leva 105, o seu achado do T000193). Num turno meta (meta.config):
+op set pc_dante abilities.traits[id=blut_vene].mechanics '{"always_on_barrier": "barreira", "barrier_over_others": true}' --reason "OOC leva 105: anhaben_over_others vira barrier_over_others (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)" --by rules
+O que o anhaben_over_others dizia já está no effect do traço (na vista, sem mana, sem canto, devora o feitiço que a
+toca); o TRAIT_INCOMPLETE some. Golpe ou feitiço contra quem o Dante cobre: engine attack --target <aliado> --cupula
+pc_dante (com --cast também). A barreira do próprio aliado age antes; se ele não tem ou ela cai, a do Dante, com a régua
+dela: até imperial sem custo; acima, a mana do rank do golpe sai do Dante; sem ela, cai e o golpe passa. Abrir a cúpula
+não custa nem gasta reação, e cobre quantos ele escolher no mesmo local.
+```
+
 ## klein_caelwyn: levas 97 e 98 (colar quando a mesa voltar; ainda não usado)
 
 OOC: o engine mudou (leva 97, commit 1393798d). Recompensa vencida recusa o turno de cena (REWARD_OVERDUE; o E000301,

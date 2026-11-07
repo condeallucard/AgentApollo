@@ -365,12 +365,13 @@ def cmd_attack(args) -> int:
                               " (a escala dá vantagem pelo rank; ninguém esquiva feitiço, só a Quebra de Feitiço apara: --apara)"
                               if bad else "--cast precisa de --turn (o cast é do turno proposto)")
         res = combat.run_spell_attack(c, args.attacker, args.target, args.cast, turn=args.turn, nonlethal=args.nonlethal,
-                                      apara=args.apara, tecnica_alvo=args.tecnica_alvo)
+                                      apara=args.apara, tecnica_alvo=args.tecnica_alvo, cupula=args.cupula)
         return _out(args, True, res, res["line"], warnings=_loose(c, args))
     res = combat.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
-                           defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir)
+                           defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir,
+                           cupula=args.cupula)
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
@@ -734,6 +735,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--esquiva", action="store_true", help="o alvo esquiva depois do acerto (reação; AGI, sem rank; só golpe físico)")
     sp.add_argument("--tecnica-alvo", help="Estilo de quem defende: técnica dele → vantagem no aparar ou na esquiva")
     sp.add_argument("--protetor", help="aliado no mesmo local que apara pelo alvo (com --apara)")
+    sp.add_argument("--cupula", metavar="<portador>", help="a barreira do portador (traço com barrier_over_others) cobre o "
+                    "alvo no mesmo local: rank e mana dele, sem reação (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)")
     sp.add_argument("--defesa-total", action="store_true", help="quem defende gastou a ação principal em defesa: vantagem")
     sp.add_argument("--oportunidade", action="store_true", help="ataque de oportunidade: o alvo sai do corpo a corpo (reação)")
     sp.add_argument("--sem-ferir", metavar="K####", help="quem toca a lâmina de wounds_on_touch a para sem feri-la, sabendo o "

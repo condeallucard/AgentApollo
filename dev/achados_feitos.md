@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-07 · `dante_silbern` (T000193, anotado pelo Mestre) · **[DEV] sem chave para barreira que cobre outros** ·
+  **leva 105**. A recompensa E000297+E000357 (Blut Vene estágio 2: a cúpula Anhaben sobre quem Dante escolher) foi
+  gravada em `mechanics.anhaben_over_others`, fora do vocabulário (`TRAIT_INCOMPLETE`). Escolhas do autor (pop-up, as
+  recomendadas): **chave + `--cupula`** (`barrier_over_others: true`, junto da `always_on_barrier`;
+  `origins.json#heritage.body_and_barrier.always_on_barrier.over_others`; `engine attack --target <aliado> --cupula <portador>`,
+  também com `--cast`), **custo igual ao da barreira** (até o rank sem custo; acima, a mana do rank do golpe sai do
+  portador; sem ela, cai) e **sem reação** (cobre quantos escolher no mesmo local). A barreira do próprio aliado age
+  antes; o `off_when` do portador vale. Recusas antes do dado: `DOME` (portador sem as duas palavras), `DOME_FAR` (outro
+  local), `BAD_ARGS` (o próprio portador). A régua do `turn new` diz a linha do `--cupula`. Teste novo em
+  `test_heritage` (reprova sem a palavra); simulação: `dev/playtest/leva105/transcript.md` (o turno meta do OOC numa
+  cópia da dante e o golpe do Rolf parado na Frida). OOC da dante em `dev/ooc-pendente.md`.
+
 - 2026-11-07 · `dante_silbern` (T000191, anotado pelo Mestre) · **[DEV] fama de rumor entregue sem aviso e conta do PC
   pelo título** · **leva 104**. **Causa** (medida): o `fame_due` dava o rumor por pago quando a conta do nome mudava na
   região depois da chegada, por qualquer motivo; o +8 do R0005 (T000158, dia 17) cobria o R0003 e o R0004 (dia 16). O

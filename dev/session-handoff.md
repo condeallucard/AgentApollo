@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-07 (leva 105):** [DEV] do Mestre (dante T000193, a cúpula Anhaben sobre aliados). Escolhas do autor por pop-up, as recomendadas: palavra `barrier_over_others` + `engine attack --cupula <portador>` (também com `--cast`); custo igual ao da barreira, pago pelo portador; sem reação. OOC da dante (o turno meta que troca o `anhaben_over_others`, conferido numa cópia) em `dev/ooc-pendente.md`, mandado ao MESTRE no SESSÃO.
+
 0. **2026-11-07 (leva 104, `1ce3f49b`):** [DEV] do Mestre (dante T000191, fama de rumor). Causa: bastava a conta mudar depois da chegada para o rumor contar como pago (o +8 do R0005 escondia R0003 e R0004); o mesmo furo estava no apply e no FAME_UNSOURCED. Escolhas do autor por pop-up: só a operação que cita o id do rumor no reason o paga, os antigos inclusive (`fame.due.paid_by`); título do grupo na conta do grupo pede `as_why` (RUMOR_NAME); trocar conta = `as` + `as_why` (`as_changed`). OOC da dante (quitar R0001/R0002, conta do R0003; o próximo turno de cena recusa até lá) e da klein em `dev/ooc-pendente.md`, mandado ao MESTRE no SESSÃO.
 
 0. **2026-11-07 (leva 103, `23a7fa95`):** recado nº 34 do Designer (o nome do poder na boca, o som do poder grande, o gesto na assinatura), com a crítica do Dev aceita nos seis pontos (canto `nome` + gesto em vez de verso/input; `--power` obrigatório só na `heranca`; menu fora; DNA da Trilha no OOC). Replay: 2 de 4 (T000186, T000189). Designer conferiu e aprovou. OOC da dante em `dev/ooc-pendente.md`, mandado ao MESTRE no SESSÃO junto com o da 104.
