@@ -1,228 +1,227 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–31) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–32) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 32 — o Grimório da Alma e a regeneração da Pernida (2026-11-07)
+## Nº 33 — o retrato que a IA de imagem desenha e o humano lê (2026-11-07)
 
-> **Decidido pelo autor** (07/11, pop-up):
-> - Grimório "pelo catálogo";
-> - "combina com o Todo-Poderoso" = "o Vislumbre memoriza, e magias de controle, depois de entendidas, tipo o Preto do
->   Ichibei que muda a pessoa, deixam de afetar";
-> - a regeneração da Pernida "igual ao Milagre";
-> - as cópias "duram a luta";
-> - "só o Auswählen" a mata.
+> **Decidido pelo autor** (07/11): "Sim, escreva", sobre os 7 itens combinados no `design/MEMORIA.md`.
+> **Condição do autor:** "tem que sair bom e legível para humano no turno; não adianta virar mecânico, como a trilha
+> ('cordas e metálicos')".
 >
-> - o Sankt Altar rouba o poder ("Ele rouba o poder, que o Ichibei fica de cabelo branco, porque perdeu o 'Preto'").
->
-> **Liberado pelo autor** (07/11) e enviado ao DEV.
+> **RASCUNHO: não enviado.** Falta o autor liberar.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
-> Regra do nº 27: nenhum limite novo entra por prudência, só os que a ficha aprovada e o autor dão.
 
 ### Por quê (medido)
 
-**A. O Grimório da Alma nunca funcionou.**
+**A. O teste do jogador com o retrato da Frida da leva 98.** O critério de aceite do nº 31 era este: uma IA de imagem
+recria a pessoa pela descrição (`dev/playtest/leva98/`, "O retrato da Frida").
 
-1. Na ficha do Dante (`pc_dante`, traço `grimorio_da_alma`) ele está `narrative_only: true`, com
-   `last_relevant_turn: null`: em 183 turnos, nunca foi usado.
-2. O catálogo (`rules/origins.json#traits.origin_blessings.major`, SM XI-4) diz "memoriza todo feitiço/técnica que VÊ
-   (aprender ainda exige treino — mas nunca falta o manual)". A ficha perdeu a parte do treino e ganhou "combina com o
-   Todo-Poderoso", que a sessão zero não decidiu (`gm/criacao/sessao0.md` só lista o Grimório entre as bênçãos).
-3. **Por que nunca disparou:**
-   - nenhum NPC da dante tem técnica nomeada na ficha. O Rolf é Rei do Deus do Norte (`sword.school: deus_norte`), e o
-     catálogo tem as técnicas da escola (`swordsmanship.json#techniques.deus_norte`);
-   - em 183 turnos, a narração nomeia uma técnica de outra pessoa uma vez só;
-   - o Dante já é Rei ou Imperial em todas as disciplinas. O que ele ainda não tem são as **técnicas nomeadas** de
-     escola e de pessoa, e o tutor é o único que as transmite (`progression.json#tutor.tutor_bonus`: "técnicas nomeadas da
-     escola (são transmitidas)").
+- **Acertou:** o cabelo, as orelhas, a pele, as sobrancelhas, as sardas, o peito repuxando a camisa, o casaco aberto e as
+  facas.
+- **Errou três coisas, e as três são buracos do `portrait`:**
+  1. **A idade.** Saiu com uns 45 anos. A descrição não a diz, e o `portrait.slots` não a pede. A ficha tem
+     `birth: 423, outono, 8`, e no dia 21 da primavera de K450 ela tem 26.
+  2. **O tipo de corpo.** Saiu pesada, em vez de musculosa e seca. "Coxas de estrada" é metáfora, e nenhuma frase diz
+     músculo, gordura ou a cintura contra os ombros e os quadris.
+  3. **A roupa.** A IA inventou o casaco longo e as botas: a descrição não diz o comprimento nem o calçado.
+- A orelha assimétrica e as sardas carimbadas são falha da ferramenta, e não do texto.
 
-   O Grimório é, mecanicamente, esse manual.
-4. **O que o autor somou:**
-   - com o Vislumbre (o Todo-Poderoso contido, segundos à frente, sempre aberto), ele memoriza a técnica inteira, mesmo
-     rápida, escondida ou interrompida, e até a que ia sair;
-   - **efeito de controle, depois de entendido, deixa de afetar**. No cânone, o Ichimonji do Ichibei corta pela metade o
-     nome e o poder de Yhwach (cap. 607), e o Auswählen os restaura (cap. 605, p. 14–15; cap. 607, p. 2–3; o caderno
-     `campaigns/dante_silbern/gm/research/quincy_canone.md`). Com o Todo-Poderoso, o poder do Ichibei deixa de valer
-     contra ele (cap. 610).
+**B. O teste de controle no ChatGPT (07/11).** O autor passou duas versões ajustadas, com 26 anos, a silhueta e a roupa
+inteira:
 
-   A primeira aplicação pega; depois de entendida, não pega mais. O que já está nele, o Auswählen da ficha já tira
-   ("tira de si condição ou corte de poder posto por inimigo").
+- um prompt em lista, em inglês;
+- a prosa natural.
 
-**B. A Pernida regenera só na prosa.**
+As duas acertaram a idade (25 a 30), a silhueta seca, a jaqueta curta, as facas e as botas. A silhueta saiu até forte
+demais, de academia; daí a nota "forte de trabalho". A prosa natural deu ainda a cena da escada. **Conclusão:** a prosa
+legível passa no teste quando diz os três pedaços. A lista não é necessária na prosa.
 
-1. O traço `o_progresso` (`npc_pernida`) diz "regenera dano pesado" e "dedo cortado cresce como cópia própria". O
-   `mechanics` tem só `adapts_to_sources`, `copies_on_touch` e o limite `corte_em_camadas` (contido).
-2. Em 183 turnos ela nunca levou dano, então a falta ainda não pesou. Mas a primeira luta séria dela cairia no PV comum.
-3. **Cânone** (fontes secundárias):
-   - regenera os dedos cortados e se refaz em pouco tempo depois de destruída;
-   - o dedo cortado vira uma cópia com todos os poderes dela, que também regenera, com uma pupila só e sem a runa Hagal;
-   - morre ao absorver uma regeneração forte demais (a da Nemu), mas a conferência da mesa
-     (`gm/conferencia_bleach.md`) deixou esse ponto suspenso.
+**C. A condição do autor, e a autocrítica do Designer.** A Frida ajustada que o Designer mandou ao autor tinha a segunda
+metade em catálogo: "A pele é… O rosto é… As orelhas…". É o mesmo defeito da linha 🎵 (nº 28): a regra vira rótulo e a
+prosa morre. **Por isso o recado separa duas coisas:**
 
-   Fontes: [TV Tropes, Schutzstaffel](https://tvtropes.org/pmwiki/pmwiki.php/Characters/BleachSchutzstaffel),
-   [VS Battles](https://vsbattles.fandom.com/wiki/Pernida_Parnkgjas).
-4. **Decisões do autor:**
-   - igual ao Milagre: a regra `revives_at_zero` que já existe, sem engine novo para isso;
-   - a cópia dura a luta;
-   - só o Auswählen do Dante a mata, como o Gerard. O corte em camadas segue só como contenção.
+- a lista completa é da ficha e do prompt;
+- a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto.
 
-### Passo 1 — regra: o Grimório no catálogo (`universes/mushoku_tensei/rules/origins.json`)
+**D. A roupa não tem campo próprio.**
 
-**a)** No catálogo, em `grimorio_da_alma`, acrescente `"mechanics": {"memorize_on_sight": true}`. O `effect` do catálogo
-fica igual.
+- Na dante, de 34 fichas de personagem sem esboço nem monstro, **22 têm a roupa misturada** no `appearance` ou no
+  `build`, e **0** têm `profile.outfit`.
+- **O caso que prova:** a Frida veste o branco dos Quincy desde o T000176 ("O branco dos Quincy ajustado no corpo dela";
+  T000181: "a túnica branca esticada no peito"). A ficha ainda diz "casaco de couro curtido pela chuva", no
+  `appearance`, e "casaco aberto", no `build`.
+- A roupa muda; o corpo, não. Misturadas no mesmo campo, a roupa velha volta pela ficha na próxima aparição.
 
-**b)** No vocabulário do `trait_mechanics`, três chaves novas:
+**E. A regra existe? Por que não funcionou?**
 
-```json
-"memorize_on_sight": "true: grimório (origins.json#grimoire)",
-"memorize_unseen": "true: o grimório guarda também o que foi rápido, escondido, interrompido ou ia sair (origins.json#grimoire.unseen)",
-"understood_control_immune": "true: controle já entendido não afeta (origins.json#grimoire.control)"
-```
+- **A idade:** a regra não existe, e nenhum slot a pede. Quando a prosa a diz, é por conta do Mestre (o rei de 68 anos,
+  no T000176). A Frida nunca teve idade narrada.
+- **A silhueta:** o slot `corpo` diz "profile.build, com o grau escrito em forma". O grau (o tamanho do peito) virou
+  forma; a compleição não. Nada pede músculo, gordura ou cintura.
+- **A roupa:** o `reappearance` diz "roupa do dia", mas não há onde gravá-la.
 
-**c)** Uma chave nova `grimoire` no nível de `origins` (o Dev escolhe o lugar exato e o diz no registro):
+### Passo 1 — `rules/narration.json#portrait`
+
+**a) `slots`:** dois slots novos e um trocado. Os outros ficam iguais.
+
+Novo slot, antes de `pele`:
 
 ```json
-"grimoire": {"source": "SM XI-4 (Grimório da Alma: 'memoriza todo feitiço/técnica que VÊ; aprender ainda exige treino — mas nunca falta o manual'); recado nº 32 do Designer, decisões do autor de 2026-11-07 (o Vislumbre memoriza; o controle entendido deixa de afetar, como o Todo-Poderoso contra o Ichibei, Bleach cap. 607–610)",
-  "record": "o portador de memorize_on_sight que vê uma técnica, um feitiço ou uma forma de escola ser usada (evento com ele em witnesses ou actors e o autor em actors) grava em abilities.grimoire[] {name, art, rank, from, event, control?}, sem dado e no mesmo turno",
-  "unseen": "com memorize_unseen, entra também o que passou rápido demais, escondido, interrompido ou que ia sair e não saiu",
-  "learn": "memorizar não é saber: a técnica entra em abilities.techniques com source 'grimorio:<name>' só se está no grimoire (GRIMOIRE_UNKNOWN), e sai de um marco de treino da arte dela (conta como o gasto 'treino:<arte>', progression.json#training_clock.spend), sem tutor e no tempo normal; é o manual que o tutor daria (progression.json#tutor.tutor_bonus). Técnica acima do rank do portador naquela arte segue a regra de toda técnica nova",
-  "control": "efeito de controle é o que muda a pessoa sem ser dano: controla, prende, sela, encanta, muda o corpo, a mente, o nome ou o poder (no cânone, o Ichimonji corta nome e poder pela metade). A entrada do grimoire ganha control: true. Com understood_control_immune, a primeira aplicação pega; depois de entendida (já no grimoire), a mesma técnica, de quem for, não afeta mais o portador: o turno que a aplica nele é recusado (GRIMOIRE_CONTROL_IMMUNE). O que já estava nele quando entendeu fica até algo o tirar (o Auswählen do Dante tira)",
-  "intransferable": "poder de outra obra continua sem réplica no mundo (origins.json#origins.heritage.intransferable): isto é o portador aprendendo o que viu, não o mundo aprendendo o dele"}
+"idade": "a aparente, em número ou faixa ('uns 26', 'beirando os 40'), pelo birth e pelo lifespan_years da raça (rules/races.json: quem vive mais envelhece devagar depois de adulto)",
 ```
 
-### Passo 2 — engine do Grimório (o Dev decide o como)
-
-1. **`abilities.grimoire[]`** na ficha:
-   - o `append` confere que o portador tem `memorize_on_sight` (`GRIMOIRE_NO_TRAIT`) e que o `event` existe, com o
-     portador em `witnesses` ou `actors` e `from` em `actors` (`GRIMOIRE_UNSEEN`);
-   - sem `memorize_unseen`, o Mestre só grava o que a cena mostrou inteiro (o engine não tem como saber o que foi rápido;
-     o Mestre atesta).
-2. **Aprender:**
-   - técnica com `source: "grimorio:<name>"` exige a entrada (`GRIMOIRE_UNKNOWN`);
-   - a técnica baixa 1 marco pendente da arte, como a de `source: "treino:<arte>"`
-     (`TRAINING_SPEND`/`TRAINING_CLOCK`).
-3. **Imunidade ao controle entendido:**
-   - uma op que aplica condição ou corte de poder no portador de `understood_control_immune` (append em `conditions`,
-     inc negativo em atributo ou rank, por uma técnica que está no grimoire dele com `control: true`) recusa com
-     `GRIMOIRE_CONTROL_IMMUNE`;
-   - a técnica sai do `reason` ou do `source` da op. O Dev escolhe a marca, por exemplo `reason 'tecnica:<name>'`, e a
-     documenta;
-   - a mensagem diz que a narração mostra o efeito escorregando nele, sem pegar.
-4. **Aviso barato no `turn new`:** com o portador em cena, uma linha 📖 lembra que técnica nova usada diante dele entra no
-   grimoire no mesmo turno (`rules/origins.json#grimoire`). Só quando o turno anterior teve `check` ou `attack` de
-   outra pessoa: medir antes quantas vezes dispararia na dante e registrar.
-
-### Passo 3 — engine e regra da Pernida
-
-1. **Vocabulário** (`trait_mechanics`), uma chave nova:
-
-   ```json
-   "clones_on_cut": "true: a parte cortada vira cópia que dura a luta (combat.json#outside_powers.clones_on_cut)"
-   ```
-
-2. **`combat.json#outside_powers.clones_on_cut`:**
-
-   ```json
-   "clones_on_cut": {"source": "Bleach (Pernida: o dedo cortado vira cópia com todos os poderes, uma pupila só e sem a runa Hagal); recado nº 32 do Designer, decisão do autor 2026-11-07 ('dura a luta')",
-     "rule": "o golpe que corta uma parte do portador (reason corte:<parte>, o GM atesta) cria uma cópia: ficha com clone_of: <id do portador>, a mesma ficha de poder (atributos, ranks, traços), PV cheio e a marca da cópia no appearance; entra em cena e no encontro na hora. A parte volta no portador (revives_at_zero: a ficha não ganha injuries). A cópia tem os mesmos traços, inclusive este. Quando o encontro fecha, toda cópia se desfaz: sai da cena e da ficha de quem está presente, com evento (CLONE_DISSOLVED)",
-     "canon": "Bleach (Pernida contra Mayuri)"}
-   ```
-
-   O Dev decide como a cópia nasce (create a partir da ficha do portador ou ficha leve com `clone_of`) e como se desfaz.
-   A cópia segue as regras de NPC do encontro: iniciativa, a vez de cada um, o menu da rodada.
-3. **Fora da luta, o corte não faz cópia** (não há encontro para ela durar): a parte só volta.
-
-### Passo 4 — as fichas da dante (OOC, pelo fluxo do DEV)
-
-O Dev escreve o OOC, e o Mestre da mesa aplica num `meta.config`, sem narrativa e com menu null.
-
-- **`pc_dante`, `grimorio_da_alma`:**
-  - `effect`: `"memoriza todo feitiço e técnica que vê; aprender ainda exige treino, mas nunca falta o manual. Com o
-    Vislumbre, memoriza também o que é rápido, escondido ou ia sair; controle que ele já entendeu não o afeta mais"`;
-  - `mechanics`: `{"memorize_on_sight": true, "memorize_unseen": true, "understood_control_immune": true}`;
-  - tirar o `narrative_only`;
-  - `abilities.grimoire: []`, porque o Grimório nunca registrou nada. O Mestre não inventa entradas do passado. Se o
-    jogador disser que o Dante viu algo nomeado antes, aí entra.
-- **`npc_pernida`, `o_progresso`:** `mechanics` ganha `"revives_at_zero": true`, `"clones_on_cut": true` e, em `limits`,
-  `{"id": "auswahlen", "kills": true, "only": "pc_dante", "means": "o Auswählen do Rei"}` (o mesmo do Gerard). O
-  `corte_em_camadas` fica como está. O `effect` fica igual.
-- **Rolf:** as técnicas do Deus do Norte do rank dele entram na ficha (`swordsmanship.json#techniques.deus_norte`), para
-  haver o que o Grimório veja. Vale também para NPC com escola que lutar diante do Dante: a ficha nasce com as técnicas
-  da escola até o rank dela. Se já houver aviso para isso, aponte; se não, o Dev mede quantos NPCs com escola não têm
-  técnica nas duas mesas e diz se vale aviso.
-
-### Passo 5 — testes
-
-Cada um reprova no engine de hoje e passa depois. Mostre as duas execuções no registro.
-
-- `append abilities.grimoire` sem o traço: `GRIMOIRE_NO_TRAIT`. Com o traço e sem evento visto: `GRIMOIRE_UNSEEN`. Com
-  o evento certo: aplica;
-- técnica `source: "grimorio:X"` sem a entrada: `GRIMOIRE_UNKNOWN`. Com a entrada e um marco pendente: aplica e baixa o
-  pendente;
-- condição de controle por técnica já entendida (`control: true`) no portador imune: `GRIMOIRE_CONTROL_IMMUNE`. A mesma
-  técnica antes de entrar no grimoire: aplica;
-- Pernida (fixture) com `revives_at_zero`: o golpe que a levaria a 0 a refaz ao máximo (`MIRACLE_REVIVES` sem o
-  renasce);
-- `corte:dedo` num encontro ativo: a cópia nasce com `clone_of`. Ao fechar o encontro: `CLONE_DISSOLVED` e ela sai;
-- o limite `auswahlen` só vale com `pc_dante` agindo (`LIMIT_ONLY`), como o do Gerard (regressão).
-
-Depois, a suíte inteira tem de dar `OK`. Registre o número de testes.
-
-### Passo 6 — o Sankt Altar rouba o poder (ficha do Dante e engine)
-
-**Por quê (medido):**
-
-- Na ficha (`pc_dante`, `abilities.heritage`, "Sankt Altar"), o efeito é só contra-feitiço: "o feitiço ou a técnica de
-  rank igual ou menor que o dele morre no ar e a mana vai para ele". Desde a abertura (T000001, T000003), ele nunca foi
-  usado.
-- **A causa está na gravação da sessão zero** (`gm/criacao/sessao0.md`, "Leituras da gravação"): "a Usurpação saiu (não
-  está nas três dádivas) e o Sankt Altar ficou com o efeito contido". Foi uma leitura de quem gravou, não uma decisão do
-  autor. O autor (07/11): "Ele rouba o poder, que o Ichibei fica de cabelo branco, porque perdeu o 'Preto'. Achei que já
-  estivesse no RPG."
-- **Cânone:** o Sankt Altar (Altar da Usurpação) põe cinco orbes de reishi sobre os dedos e forma o Zeichen em volta do
-  alvo, que perde os poderes para Yhwach. Contra o Ichibei, ele toma o Preto, e o cabelo do Ichibei fica branco (cap. 608;
-  ep. 392, "BLACK"). O princípio é o mesmo dos medalhões que roubam Bankai.
-
-**a) Ficha do Dante** (OOC, no mesmo `meta.config` do Passo 4). O `effect` do Sankt Altar passa a:
-`"cinco orbes em pentagrama sobre o alvo (no cânone, o Altar da Usurpação): toma o poder do alvo de rank igual ou menor
-que o dele e o faz seu, e o alvo fica sem ele (o Ichibei perde o Preto e fica de cabelo branco); o feitiço ou a técnica no
-ar morre, e a mana vai para ele"`.
-O limite de rank é o que a ficha já tinha: nenhum limite novo.
-
-**b) Vocabulário e regra** (o Dev escolhe o lugar: a herança tem `mechanics`?):
+O slot `corpo` atual:
 
 ```json
-"steals_power": "true: toma o poder do alvo (combat.json#outside_powers.steals_power)"
+"corpo": "profile.build, com o grau escrito em forma",
 ```
+
+O novo:
 
 ```json
-"steals_power": {"source": "Bleach cap. 608, ep. 392 (Sankt Altar: o Ichibei perde o Preto e o cabelo fica branco); recado nº 32 do Designer, decisão do autor 2026-11-07",
-  "rule": "no mesmo turno: o poder sai da ficha do alvo (traço, item de herança, técnica ou o rank de uma disciplina) e entra na do portador com source 'sankt_altar:<alvo>' e o event; o rank do poder tomado é igual ou menor que o do portador (acima: STEAL_ABOVE); tirar de um sem pôr no outro, ou o contrário, recusa (STEAL_HALF). O alvo perde até alguém devolver; o que é do portador pode repassar pelo dom que já tem (a Distribuição da Alma do Dante). A marca da perda vai para o appearance do alvo quando a cena a mostra",
-  "canon": "Bleach cap. 608 (Ichibei)"}
+"corpo": "profile.build: a silhueta (músculo e gordura; a cintura contra os ombros e os quadris; 'forte de trabalho' não é 'de academia') e o grau escrito em forma; metáfora só ao lado da forma, nunca no lugar dela",
 ```
 
-**c) Teste:** tomar um traço de um alvo de rank menor aplica, e as duas fichas mudam no mesmo turno. Um alvo de rank
-maior recusa com `STEAL_ABOVE`. Tirar sem pôr recusa com `STEAL_HALF`.
+Novo slot, depois de `corpo`:
 
-**d) Simulação** (soma no Passo 7): o Dante usa o Sankt Altar num NPC de teste com um dom próprio. O dom passa à ficha dele,
-o NPC fica sem, e a prosa mostra a marca da perda.
+```json
+"roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda",
+```
 
-### Passo 7 — simulação jogada
+**Nota do Designer:** o combinado dizia um slot `silhueta` separado. A silhueta entrou no `corpo` porque o
+`profile.build` já é o campo do corpo. Um slot a mais faria o Mestre escrever o corpo em dois lugares.
+
+**b) Chave nova `prose`**, depois de `reappearance`:
+
+```json
+"prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o casaco que não fecha porque ela respira, a sarda que ela coça); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
+```
+
+**c) `test`.** O atual:
+
+```json
+"test": "um ilustrador desenha a pessoa só com a ficha e não a confunde com outra da mesma raça",
+```
+
+O novo:
+
+```json
+"test": "o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (idade, silhueta, roupa e marcas certas) e não a confunde com outra da mesma raça; e um humano o lê como cena, não como ficha",
+```
+
+**d) `source`:** acrescente, ao fim, "; recado nº 33 (o teste da IA de imagem com a Frida da leva 98: errou a idade, o tipo
+de corpo e a roupa; a condição do autor: legível para humano no turno)".
+
+### Passo 2 — `profile.outfit` (engine e `docs/state_format.md`)
+
+1. **`docs/state_format.md`**, na ficha de personagem, ao lado do `profile.build` e do `profile.marks`:
+   `profile.outfit` (string): o que a pessoa veste agora, com as peças, o material, a cor, o comprimento e o calçado. O
+   Mestre grava a troca no turno em que a roupa muda. O `appearance` e o `build` ficam só com o corpo.
+2. **NPC novo** (o `create` de ficha dentro do `portrait.applies_to`): sem `outfit`, o `turn add` recusa, com o código
+   `OUTFIT_MISSING`, como o `PORTRAIT_MARKS` recusa sem marcas.
+3. **Ficha antiga** sem `outfit`, quando entra em cena ou na prosa: aviso `OUTFIT_MISSING` no `apply` e no `validate`,
+   uma vez, com o mesmo filtro e o mesmo momento do `PORTRAIT_MARKS`. Texto do aviso:
+   `"<quem> aparece sem profile.outfit: grave o que veste agora (peças, material, cor, comprimento, calçado) e tire a roupa do appearance e do build (rules/narration.json#portrait)"`.
+4. **Medir antes de fechar** e registrar no achado:
+   - quantos `OUTFIT_MISSING` o `validate` dá hoje na dante e na klein;
+   - quantos turnos a migração levaria, pela frequência de aparição.
+
+   A migração é gradual, pelo aviso. **Não migre** as fichas da dante nem as da klein no commit do engine.
+
+**Por que recusa no NPC novo, e não só aviso** (mudança do Designer sobre o combinado, que dizia "aviso como o
+`BUILD_MISSING`"): o aviso de pé não garante nada no ponto de uso. O NPC que nasce sem roupa gravada vai à prosa com a roupa
+inventada a cada aparição. A recusa no `create` custa uma linha, e é o que o `PORTRAIT_MARKS` já faz. Se o autor preferir
+só o aviso, este item cai, e o 3 vale para todos.
+
+### Passo 3 — troca na `policies/narration.md` §5 (Ofício da descrição)
+
+Saldo: **0 byte** (179 → 179). O arquivo está em 14.805 de 15.000.
+
+**Atual:**
+
+```
+cor, forma, tamanho e textura que
+  se veem; o grau vira forma (peso, roupa que cede, como se move), nunca
+  "extremamente grande"; na reaparição, o que mudou, não a ficha de novo.
+```
+
+**Novo:**
+
+```
+cor, forma, tamanho e textura que
+  se veem, um ou dois por frase, presos ao gesto e nunca em lista; o grau
+  vira forma, e a metáfora só ao lado dela; na reaparição, o que mudou.
+```
+
+**O que sai** já está no JSON, que o Mestre lê pelo ponteiro da mesma frase (`rules/narration.json#portrait`):
+
+- o "(peso, roupa que cede, como se move)" está no `grade_to_form`;
+- o "nunca 'extremamente grande'" está no `grade_to_form` ("todo grau (grande, enorme, extremamente)… se escrevem em
+  forma");
+- o "não a ficha de novo" está no `reappearance`.
+
+Nenhum teste lê esse texto (busca feita em `tests/`, `engine/`, `gm/`, `agents/` e `.agents/`).
+
+### Passo 4 — testes
+
+No `tests/test_narration.py`, ao lado do `test_adult_npc_is_born_drawable_with_two_marks`:
+
+1. `create` de NPC adulto sem `outfit` recusa (`OUTFIT_MISSING`); com `outfit`, passa. A criança, o esboço e o monstro
+   ficam fora.
+2. Ficha antiga sem `outfit` em cena avisa uma vez, no `apply` e no `validate`; depois do `set profile.outfit`, o aviso
+   some.
+3. O `portrait.slots` tem `idade` e `roupa`, e o `portrait.prose` existe (o teste de chave que o Dev já usa para o
+   `portrait`).
+
+Os novos reprovam antes da mudança e passam depois. Depois, a suíte inteira tem de dar `OK`. Registre o número de testes.
+
+### Passo 5 — simulação jogada
 
 Numa cópia da dante, jogue e mostre o transcript:
 
-1. O Rolf treina com o Gerard diante do Dante e usa o Roubo de Ritmo:
-   - a entrada no grimoire;
-   - semanas de treino até o marco;
-   - a técnica entrando com `source: "grimorio:Roubo de Ritmo"`.
-2. Um NPC de teste lança um controle (sela ou prende) no Dante:
-   - a primeira vez pega e entra no grimoire com `control: true`;
-   - a segunda vez é recusada com `GRIMOIRE_CONTROL_IMMUNE`, e a narração mostra o efeito escorregando nele.
-3. A Pernida numa luta:
-   - leva o golpe que a zeraria e se refaz;
-   - um dedo cortado vira cópia, que luta uma rodada e se desfaz quando o encontro fecha.
+1. **A Frida de branco reaparece** com a ficha antiga:
+   - o `OUTFIT_MISSING` avisa;
+   - no mesmo turno, a ficha ganha o `outfit` (o branco dos Quincy) e as duas marcas;
+   - o casaco sai do `appearance` e do `build`;
+   - o `build` ganha a silhueta.
+2. **O parágrafo dela narrado pela regra:**
+   - a idade, a silhueta, a roupa e uma marca, presos ao que ela faz na cena;
+   - um ou dois traços por frase;
+   - nenhuma frase "A pele é…".
+3. **Um NPC novo de outra raça e de outra idade** (um anão de uns 50, ou uma elfa de 120 anos que aparenta 20) nasce
+   pelo `create` com `outfit`, e a prosa o apresenta pela mesma regra.
 
-### Passo 8 — fechar
+O Dev escolhe o tom da pele, o rosto e o que a Frida faz na cena, como na leva 98. O transcript mostra o parágrafo
+**sozinho**, num bloco, para o autor colar na IA de imagem: é o critério de aceite.
 
-Ao commitar a leva, registre no `dev/achados_feitos.md` "Grimório da Alma e regeneração da Pernida, recado nº 32 do
-Designer", com o commit e as divergências.
+### Passo 6 — OOC para a dante (em `dev/ooc-pendente.md`, para o autor colar)
+
+```
+OOC: o retrato mudou (leva <n>, recado nº 33 do Designer): idade, silhueta e roupa.
+1. Ficha nova de NPC adulto nasce com profile.outfit (o que veste agora: peças, material, cor, comprimento, calçado);
+   sem ele, o turn add recusa (OUTFIT_MISSING). Ficha antiga avisa na próxima aparição: grave o outfit no mesmo turno e
+   tire a roupa do appearance e do build.
+2. A Frida veste o branco dos Quincy desde o T000176. Na próxima aparição dela, grave no outfit a túnica branca dos
+   Quincy, ajustada, com o cinto fechado logo abaixo do peito e as duas facas curtas. A calça e o calçado, o Mestre
+   decide pela cena e grava. Tire o casaco de couro do appearance e do build. O sobretudo só entra se o jogador ou a
+   cena o disserem.
+3. Na prosa, a idade (a Frida tem 26 pelo birth), a silhueta (músculo e gordura, a cintura contra os ombros e os
+   quadris) e a roupa entram presos ao gesto, um ou dois traços por frase; nunca "A pele é… O rosto é…".
+```
+
+Junte este OOC ao item 4 do OOC das levas 97–98 (o retrato da Frida, da Hilda e dos outros): é uma aparição só para
+gravar as marcas, o `outfit` e a silhueta.
+
+### O que não fazer
+
+- Não criar detector de palavra ("extremamente", "coxas de") nem aviso de catálogo por regex. O nº 31 recusou o detector
+  por palavra, e um "A pele é…" pode ser legítimo uma vez.
+- Não migrar as fichas das mesas no commit do engine.
+- Não pôr a lista dos slots na prosa: a prosa é do `portrait.prose`.
+- Não cortar o `appearance`: ele fica com o corpo e o rosto, e só a roupa sai dele.
+
+### Passo 7 — fechar
+
+Ao commitar a leva, registre no `dev/achados_feitos.md` "o retrato com idade, silhueta e roupa (`profile.outfit`), recado
+nº 33 do Designer", com o commit, os números do Passo 2.4 e as divergências. Commit sem `campaigns/`.

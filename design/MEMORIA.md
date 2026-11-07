@@ -131,6 +131,14 @@
    7. Simulação: a Frida de branco, narrada pela regra; o autor passa o parágrafo na IA.
 
    Mostrar o rascunho ao autor antes de enviar.
+   **Rascunho escrito em `design/recado-dev.md` (07/11)**, no lugar do nº 32. Medido de novo: na dante, 22 de 34 fichas
+   têm a roupa no `appearance` ou no `build`, 0 têm `outfit` e 0 adultos têm marcas (o OOC das levas 97–98 ainda não
+   entrou); a Frida nunca teve idade narrada. A troca da `narration.md` §5 tem saldo 0 (179 → 179), e o que sai já está
+   no `grade_to_form` e no `reappearance`. **Duas mudanças do Designer sobre o combinado, para o autor decidir:**
+   - a silhueta entra no slot `corpo` (o `profile.build`), e não num slot separado;
+   - o NPC novo sem `outfit` é recusado no `create` (como o `PORTRAIT_MARKS`); a ficha antiga só recebe aviso.
+
+   **Falta:** o autor liberar; depois, enviar ao DEV (avisando antes).
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
      deixam de afetar";

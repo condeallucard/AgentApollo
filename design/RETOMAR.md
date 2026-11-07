@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Escrever o rascunho do recado nº 33 (retrato: idade, silhueta, roupa atual em profile.outfit, prosa legível presa ao gesto) em design/recado-dev.md, no lugar do nº 32 já conferido, pelos 7 itens do design/MEMORIA.md (item nº 33), e mostrar ao autor antes de enviar. Os nº 31 e 32 estão aplicados e conferidos (levas 98 e 100); o OOC está em dev/ooc-pendente.md, para o autor. Pendentes: medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); OOC da leva 92 na klein; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-07 15:40 UTC
+- **Próximo passo:** O rascunho do recado nº 33 (retrato: idade, silhueta no slot corpo, roupa em profile.outfit com OUTFIT_MISSING, chave prose, troca da narration.md §5 com saldo 0) está escrito em design/recado-dev.md e foi mostrado ao autor; esperar a liberação e as duas decisões (silhueta no corpo; recusa no create do NPC novo) e, liberado, avisar o autor e enviar ao DEV. Os nº 31 e 32 estão aplicados e conferidos; o OOC está em dev/ooc-pendente.md, para o autor. Pendentes: medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); OOC da leva 92 na klein; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-07 (rascunho do nº 33)
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
