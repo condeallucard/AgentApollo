@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** O recado nº 34 (o Sankt Bogen do T000189: POWER_NAME_UNSAID, assinatura.gesto, o som do poder grande que a área ouve, a pesquisa dos clipes no gm/index.json e a roupa dos Quincy pelo cânone, com o Dante pelo Yhwach e o manto só com posto) foi liberado e enviado ao DEV [759f47]; a crítica dele foi aceita (canto nome ou gesto com "nome"; acordo no topo do recado). Conferir o "pronto". O nº 33 está fechado (o teste da imagem passou). Pendentes: OOC em dev/ooc-pendente.md, para o autor; medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-07 (rascunho do nº 33)
+- **Próximo passo:** Os recados nº 33 (retrato com idade, silhueta e roupa; levas 101–102) e nº 34 (o nome do poder na boca com POWER_NAME_UNSAID, assinatura.gesto, o som do poder grande que a área ouve, os clipes e o uniforme no gm/index.json, a roupa dos Quincy pelo cânone; leva 103) estão aplicados e conferidos; o teste da imagem da Frida passou. O OOC (levas 97–103) está em dev/ooc-pendente.md, para o autor colar na dante, que joga ao vivo: o próximo cast na herança já pede --power. Próximo: medir na dante, depois do OOC, o nome na boca, o coro ouvido pela área e o uniforme pelo outfit; medir o 🚪 em 8 e os menus sem pedaço (nº 30); depois a fila do design/MEMORIA.md. O próximo recado é o nº 35. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-07 20:28 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -116,7 +116,17 @@
    - o DNA da dante troca o "só Dante ouve";
    - a área grande vira rumor e fama.
 
-   Acordo no topo do recado. **Falta:** conferir o "pronto". **Lição:** contei texto livre (o input do jogador) quando o
+   Acordo no topo do recado. **Aplicado na leva 103 (`23a7fa95`, `2754d5a6`) e conferido (07/11):**
+   - o diff das regras bate com o recado e com o acordo (`magic.json#speaking`, `soundtrack`, `heritage.sound`, `signature` com
+     `gesto` opcional);
+   - na simulação, o `HERITAGE_AMBIGUOUS` sai sem `--power`, e a 🎨 mostra o gesto;
+   - o `POWER_NAME_UNSAID` recusa o Sankt Bogen e o Qual Kreis sem o nome, e passa com "— Sankt Bogen!", com 6 testemunhas;
+   - a Cura fica com o coro privado, e o Schatten passa;
+   - o `test_heritage` passa (rodado pelo Designer).
+
+   Replay: 2 recusas na dante (T000186, T000189), 0 na klein. **Erro meu:** o T000191 tem "— Solidificação." no disco, e eu
+   o tinha dado como falta. O OOC (7 itens) está em `dev/ooc-pendente.md`, para o autor colar. **Atenção:** a dante joga
+   ao vivo, e o próximo cast na herança já pede `--power`. **Nº 34 fechado.** **Lição:** contei texto livre (o input do jogador) quando o
    engine já tinha o dado estruturado (o canto `nome`).
    **Lição:** resumo de obra feito por outro Mestre também se confere no cânone antes de virar regra; o "broche" era invenção
    em cima do Yhwach.
