@@ -18,3 +18,18 @@
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
+
+- **[Design] 2026-11-07 · dante_silbern T000178 · fundar território soberano não é "marco".** O jogador
+  vê a cessão do Vale (primeiro chão do Lichtreich) como marco grande da campanha. `rules/progression.json#milestones`
+  só conhece marco de poder (técnica, Santo, Rei+…); o arco político/de fundação não tem degrau, nem
+  efeito previsto (crônica, gatilho do patrono, eco). Pergunta ao Designer: há um marco de arco
+  (fundação, coroação, tratado) com consequência própria, ou fica só como memória persistente?
+- **[Design] 2026-11-07 · dante_silbern (T000176 e cenas íntimas anteriores) · descrição de corpo
+  pobre e robótica.** O jogador aponta que, quando a NPC tem o corpo da preferência de Dante, o Mestre
+  repete "seios extremamente grandes" (a palavra da ficha) e para ali: falta cabelo (tom, textura,
+  comprimento, como está preso), pele (tom, sardas, pintas, cicatrizes), rosto (forma, sobrancelha,
+  boca), mãos, marcas únicas e o que muda com o movimento. Teste dele: jogar a descrição numa IA de
+  imagem e ela não consegue recriar a pessoa. Esperado: retrato que sirva de referência visual, com o
+  traço da ficha traduzido em forma concreta e pelo menos dois detalhes únicos por pessoa; e fichas
+  (`profile.appearance`/`build`) com esses detalhes, para não depender da memória do Mestre.
+  Suspeitos: `policies/narration.md` (retrato), o bloco de corpo da ficha, `rules/social.json#pc_desire`.
