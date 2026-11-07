@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 103 (recado nº 34: assinatura.gesto, --power na heranca, POWER_NAME_UNSAID, som do poder grande; Designer aprovou) e 104 (achado do Mestre dante T000191: fama paga só pela operação que cita o rumor, título do grupo pede as_why, troca de conta com as_why) feitas, no main e no origin; suíte 790 OK. OOC das duas levas para a dante (dev/ooc-pendente.md) mandado ao MESTRE no SESSÃO: confirmar com o autor que entrou (o próximo turno de cena da dante recusa FAME_OVERDUE até o turno meta quitar R0001/R0002 e trocar a conta do R0003; o cast na herança pede --power). A klein tem OOC acumulado para quando voltar. Sem achado aberto do Dev. Aceite da 101 (parágrafo da Frida na IA de imagem), j3 e raridade por rank seguem com o autor. Ler dev/session-handoff.md §0.
-- **Escrito em:** 2026-11-07 20:41 UTC
+- **Próximo passo:** Leva 105 feita (achado do Mestre dante T000193: barrier_over_others + engine attack --cupula <portador>, custo e régua da barreira do portador, sem reação; escolhas do autor por pop-up), no main e no origin; suíte 791 OK. OOC da 105 (dev/ooc-pendente.md: turno meta que troca o anhaben_over_others do blut_vene) mandado ao MESTRE no SESSÃO junto do que sobra das 103/104: confirmar com o autor que entrou. A klein tem OOC acumulado para quando voltar. Sem achado aberto do Dev. Aceite da 101 (parágrafo da Frida na IA de imagem), j3 e raridade por rank seguem com o autor. Ler dev/session-handoff.md §0.
+- **Escrito em:** 2026-11-07 21:41 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
