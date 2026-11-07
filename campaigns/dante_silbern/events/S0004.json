@@ -664,6 +664,407 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Pelo Elo, Dante manda trazer o elmo do golem e olhar o quarto andar, só olhar. Gerard arranca o elmo do golem com cano e tudo. Pernida desce sozinho e sem luz a escada da descida e para no último degrau: o quarto andar do labirinto oeste é uma caverna natural enorme, de mana mais densa, com um ninho de cinco wyverns de caverna adultas, rank S, vivas e dormindo sobre ossos e pedra; não há à vista nada que se venda; do outro lado, uma fenda desce mais, de onde sobe ar quente. Pernida volta e conta pelo Elo.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5,
+      "id": "E000330",
+      "turn": "T000167",
+      "day": 162018,
+      "minute": 948,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Na cozinha da casa da Berta, Aden se levanta do banco do pátio, entra pela porta da cozinha e senta à mesa comprida, ao lado da garrafa fechada do ritual, de olhos fechados, a mão direita sobre o joelho.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 2,
+      "id": "E000331",
+      "turn": "T000167",
+      "day": 162018,
+      "minute": 948,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo, Dante manda Pernida guardar o caminho até o ninho de wyverns e escrever um relatório para a Coroa: cinco wyverns S a duas horas de Ars podem ser o que os Quincy oferecem pelo território, com estratégia, porque a Coroa não tem quem dê conta delas. Gerard repete a ordem em voz alta para Rolf e Frida. O grupo sai do labirinto e volta a Ars.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5,
+      "id": "E000332",
+      "turn": "T000169",
+      "day": 162018,
+      "minute": 1073,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Gerard, Pernida, Rolf e Frida voltam do labirinto oeste à casa da viúva Berta, em Ars, ao fim da tarde, com o elmo do golem e o núcleo aceso; entram na cozinha, onde o jantar está pronto e a garrafa fechada na mesa.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000333",
+      "turn": "T000169",
+      "day": 162018,
+      "minute": 1073,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Na cozinha da casa da Berta, antes do jantar, Dante põe a mão no peito de Gerard e canta a cura em voz alta: a luz entra pelos dois furos e fecha a carne, a costela e o nariz; Gerard volta inteiro.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000334",
+      "turn": "T000170",
+      "day": 162018,
+      "minute": 1173,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No jantar de carneiro na casa da Berta, Rolf diz a Dante o que sabe: um cartão S paga de cinquenta a trezentos ouros, o material costuma valer mais que o cartão, o cartão do golem deve ser reclassificado para S pelo relatório, e a Coroa paga silêncio em outra moeda, terra, título ou isenção. Dante olha o núcleo nas mãos de Pernida e diz o que ele é: mana condensada em pedra que se enche de novo puxando a mana do ar, e as correntes são o freio posto pela mão que o fez.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 5,
+      "id": "E000335",
+      "turn": "T000170",
+      "day": 162018,
+      "minute": 1173,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da casa da Berta, Dante abre a garrafa e oferece a Rolf e a Frida o compromisso: lealdade, e quem se junta a ele é família e fica mais forte. Rolf recusa a taça e bebe o vinho, fiel à palavra de responder no fim da primavera. Frida aceita e jura lealdade da vida inteira. Dante deixa cair uma gota do próprio sangue na taça dela; Frida bebe e vira Quincy, a primeira portadora do sangue de Dante; sente pelo Elo o rei, Gerard e Pernida.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 8,
+      "id": "E000336",
+      "turn": "T000170",
+      "day": 162018,
+      "minute": 1173,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo, Dante responde a Frida: Acertou. À noite, na cozinha da casa da Berta, Pernida escreve à luz de vela o relatório do quarto andar do labirinto oeste para a Coroa: o caminho, o ninho de cinco wyverns de caverna S, a fenda que desce mais.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000337",
+      "turn": "T000171",
+      "day": 162019,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Ao amanhecer do dia 20, na guilda de Ars, os Quincy entregam a Albrecht o mapa do terceiro andar, o elmo e o núcleo do golem de ferro antigo e o relatório de Pernida. Albrecht reclassifica o cartão do terceiro andar para S pelo guardião e paga 231570 cobres, que o grupo divide em cinco partes iguais. Avalia o núcleo, uma fonte de mana que se repõe, em 504 ouros e oferece comprá-lo à vista; oferece 10 ouros pelo elmo; a Pernida, diz que paga 193941 cobres por wyvern inteira preservada; nada vendido.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "fulfills": "SCH0013",
+      "importance": 6,
+      "feat": true,
+      "feat_rank": "S",
+      "id": "E000338",
+      "turn": "T000171",
+      "day": 162019,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de negociação da guilda, Dante pergunta a Albrecht se é melhor levar o ninho de wyverns à Coroa pela guilda ou falar com a princesa Hilda. Albrecht responde que a guilda é neutra: põe cartão, e a Coroa paga cartão em ouro; terra e título a guilda não negocia; para terra, a princesa. Segura o ninho fora do quadro por três dias, reservado aos Quincy; depois tem de registrá-lo, porque é ameaça S a duas horas da capital.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5,
+      "id": "E000339",
+      "turn": "T000171",
+      "day": 162019,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_sala_hilda",
+      "actors": [
+        "npc_hilda"
+      ],
+      "importance": 5,
+      "summary": "Chega a Hilda a resposta da Coroa ao pedido de audiência com Konrad (o relato de testemunha anexo); o teor se decide no dia, pelo que a corte quer",
+      "offscreen": true,
+      "day": 162019,
+      "id": "E000340",
+      "turn": "T000171",
+      "minute": 480,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na guilda de Ars, Dante vende a Albrecht o elmo do golem de ferro antigo por 10 ouros, divididos em cinco partes, e diz que fica com o núcleo para levá-lo com o relatório ao Palácio de Prata; Albrecht diz que a oferta de 504 ouros pelo núcleo fica de pé.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3,
+      "id": "E000341",
+      "turn": "T000172",
+      "day": 162019,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da guilda, Dante pede a Frida que gaste um pouco do dinheiro dela em roupa branca dos Quincy, botas novas e cosméticos, porque acredita que a beleza traz fertilidade e bons caminhos de prosperidade. Frida aceita e vai sozinha ao mercado; compra roupa boa branca no estilo Quincy ajustada no corpo, botas de couro engraxado, lanterna de latão e sabão perfumado, óleo de cabelo, perfume de flor, pente de osso e pó, por 1085 cobres, e volta à casa da Berta.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4,
+      "id": "E000342",
+      "turn": "T000172",
+      "day": 162019,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Palácio de Prata, a princesa Hilda recebe Dante, Gerard, Pernida e Rolf na sala dela: a resposta da Coroa chegou nesta manhã, e o rei Konrad concede a audiência sobre a cessão do Vale do Freixo, amanhã de manhã; Hilda pede que Gerard venha de armadura, porque o rei vai querer ver o homem que rendeu Rolf.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6,
+      "id": "E000343",
+      "turn": "T000172",
+      "day": 162019,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante pede que ela avise o rei: há um relatório de cinco wyverns de caverna S no labirinto oeste, a duas horas de Ars, talvez ninguém além dos Quincy dê conta, e cinco wyverns custariam à Coroa uma party de cinco ranks S; e os Quincy têm um item mágico de labirinto, a fonte de mana do golem, que Pernida descobre na mesa. Dante diz que veio avisar antes, porque senão vendem. Hilda lê o relatório, olha o núcleo, pergunta a Rolf se ele desceria (uma, sozinho, talvez; cinco, não), escreve um bilhete ao pai e o manda pelo camareiro; aconselha dizer ao rei que, antes de vender, quiseram que a Coroa soubesse primeiro, e avisa que, se o núcleo for a uma casa de comércio, quem ganha é Rudolf; pede para copiar o relatório.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6,
+      "id": "E000344",
+      "turn": "T000174",
+      "day": 162019,
+      "minute": 610,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante diz que segura o núcleo até a audiência; se a Coroa quiser, troca o núcleo pelo Vale do Freixo ou pelo apoio dos Quincy contra as wyverns do labirinto, ou a própria Hilda pode comprar; conta que a guilda ofereceu 504 ouros pelo núcleo e 193941 cobres por wyvern inteira, mas que lhe recomendaram falar com a Coroa antes, e pergunta se ela fará a proposta do Vale na audiência. Hilda diz que a casa dela não tem esse dinheiro; confirma que abre a audiência com a proposta de cessão do Vale, como relação entre vizinhos, e aconselha Dante a pôr ele mesmo o núcleo e as wyverns na mesa depois que ela abrir; observa que a oferta da guilda passa de seis estações de saldo do Vale.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6,
+      "id": "E000345",
+      "turn": "T000175",
+      "day": 162019,
+      "minute": 625,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -723,6 +723,106 @@
         "day": 162016,
         "turn": "T000150"
       }
+    },
+    {
+      "belief": "No Palácio de Prata, a princesa Hilda recebe Dante, Gerard, Pernida e Rolf na sala dela: a resposta da Coroa chegou nesta manhã, e o rei Konrad concede a audiência sobre a cessão do Vale do Freixo, amanhã de manhã; Hilda pede que Gerard venha de armadura, porque o rei vai querer ver o homem que rendeu Rolf.",
+      "about": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000343",
+      "confidence": "high",
+      "id": "K1318",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162019,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Na sala de Hilda, Dante pede que ela avise o rei: há um relatório de cinco wyverns de caverna S no labirinto oeste, a duas horas de Ars, talvez ninguém além dos Quincy dê conta, e cinco wyverns custariam à Coroa uma party de cinco ranks S; e os Quincy têm um item mágico de labirinto, a fonte de mana do golem, que Pernida descobre na mesa. Dante diz que veio avisar antes, porque senão vendem. Hilda lê o relatório, olha o núcleo, pergunta a Rolf se ele desceria (uma, sozinho, talvez; cinco, não), escreve um bilhete ao pai e o manda pelo camareiro; aconselha dizer ao rei que, antes de vender, quiseram que a Coroa soubesse primeiro, e avisa que, se o núcleo for a uma casa de comércio, quem ganha é Rudolf; pede para copiar o relatório.",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000344",
+      "confidence": "high",
+      "id": "K1324",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162019,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Há no quarto andar do labirinto oeste, a duas horas de Ars, um ninho de cinco wyverns de caverna S, pelo relatório de Pernida; os Quincy acham que talvez ninguém além deles dê conta e que custariam à Coroa uma party de cinco ranks S. Os Quincy têm o núcleo do golem do terceiro andar, uma fonte de mana que se repõe; se a Coroa não quiser, vendem.",
+      "about": [
+        "pc_dante",
+        "loc_labirinto_oeste"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1327",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162019,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Na sala de Hilda, Dante diz que segura o núcleo até a audiência; se a Coroa quiser, troca o núcleo pelo Vale do Freixo ou pelo apoio dos Quincy contra as wyverns do labirinto, ou a própria Hilda pode comprar; conta que a guilda ofereceu 504 ouros pelo núcleo e 193941 cobres por wyvern inteira, mas que lhe recomendaram falar com a Coroa antes, e pergunta se ela fará a proposta do Vale na audiência. Hilda diz que a casa dela não tem esse dinheiro; confirma que abre a audiência com a proposta de cessão do Vale, como relação entre vizinhos, e aconselha Dante a pôr ele mesmo o núcleo e as wyverns na mesa depois que ela abrir; observa que a oferta da guilda passa de seis estações de saldo do Vale.",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000345",
+      "confidence": "high",
+      "id": "K1333",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162019,
+        "turn": "T000175"
+      }
+    },
+    {
+      "belief": "A guilda de Ars ofereceu aos Quincy 504 ouros à vista pelo núcleo do golem e avaliou cada wyvern de caverna S inteira em 193941 cobres; Dante segura o núcleo até a audiência e aceita trocá-lo com a Coroa pelo Vale do Freixo ou pelo apoio dos Quincy contra as wyverns, e foi aconselhado a falar com a Coroa antes de vender.",
+      "about": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_dante",
+      "id": "K1334",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162019,
+        "turn": "T000175"
+      }
     }
   ]
 }

@@ -183,6 +183,41 @@
         "loc_guilda_ars",
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0006",
+      "about_event": "E000338",
+      "about": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "statement": "Os Quincy trouxeram à guilda de Ars o elmo de um gigante de ferro do labirinto oeste, e Albrecht subiu o cartão deles para S: dizem que quem matou foi o grandalhão, sozinho, e que o rei nem desceu.",
+      "accurate": true,
+      "origin": "loc_guilda_ars",
+      "started_day": 162019,
+      "reach": [
+        {
+          "to": "loc_guilda_ars",
+          "day": 162020
+        },
+        {
+          "to": "loc_ars",
+          "day": 162020
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162049
+        },
+        {
+          "to": "loc_asura",
+          "day": 162109
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162384
+        }
+      ],
+      "delivered": []
     }
   ]
 }

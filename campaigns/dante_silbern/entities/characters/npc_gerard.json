@@ -74,7 +74,7 @@
     },
     "hp": {
       "max": 300,
-      "current": 146
+      "current": 300
     }
   },
   "abilities": {
@@ -208,9 +208,9 @@
     }
   },
   "money": {
-    "copper": 13630
+    "copper": 63944
   },
-  "location": "loc_labirinto_oeste",
+  "location": "loc_sala_hilda",
   "conditions": [],
   "injuries": [],
   "titles": [],

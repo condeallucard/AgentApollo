@@ -1,0 +1,446 @@
+{
+  "turn": "T000170",
+  "session": "S0004",
+  "base_revision": 166,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1073
+  },
+  "player_input": "Aí o mestre me complicou. Eu queria ter essas informações de 1 a 4. Porque é como deveria ser. E o Mestre pode adiantar, está passando devagar os dias. Vamos pro ritual, com Gerard curado, todo mundo come, e Rolf me diz o que seria a informação dele e olhar o núcleo com o Vislumbre.",
+  "intent": {
+    "type": "social.ritual",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Turno composto à mesa da casa da Berta: Dante cura Gerard, todos jantam, Rolf diz o que sabe do quanto a Coroa paga, Dante olha o núcleo com o Vislumbre e lê o que ele é, e faz o ritual da gota de sangue no vinho, oferecido a Rolf e feito para Frida"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "Dante olha o núcleo com o Vislumbre e lê, pela arte, o que ele é",
+      "attribute": "INT",
+      "dc": 25,
+      "dc_basis": "CD 25 = ameaça S padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o núcleo é o coração de um construto rank S feito por mão antiga, num labirinto de mana densa (F0063, F0064); entender o que ele é exige ler magia de construção que nenhuma escola de Ars ensina",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "conhecimento",
+      "formula": "1d20+18",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 18,
+      "total": 36,
+      "margin": 11,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000168",
+      "provenance": "Conhecimento → INT (rules/checks.json#skills) · INT 30 → mod +10 (ficha pc_dante) · rank invocacao=rei → +8 (ficha; rules/ranks.json#attack_bonus) · CD 25 = ameaça S padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o núcleo é o coração de um construto rank S feito por mão antiga, num labirinto de mana densa (F0063, F0064); entender o que ele é exige ler magia de construção que nenhuma escola de Ars ensina · escala: rei vs rei → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O núcleo do golem é mana condensada em pedra, material mágico que guilda e alquimistas compram caro?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "SM §23: itens mágicos reais vêm majoritariamente de labirinto; ecologia: mana densa faz monstros fortes; a brasa moveu sozinha um construto S por tempo indefinido (F0064, F0065) e pesa como pedra (K1249)",
+      "roll": 1,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000169"
+    }
+  ],
+  "resolution": "Cura de Gerard por cast (avançado, canto pleno, 40 mana): os furos do peito e o nariz fecham; PV 300/300. Rolf diz o que um aventureiro S sabe, sem número inventado: cartão S paga de 50 a 300 ouros (economy.json#quest_rewards), material costuma valer mais que o cartão, um cartão que revela mais que o rank é reclassificado e pago pela faixa nova (guild.json#reclassification), e a Coroa paga silêncio em outra moeda, terra, título ou isenção (opinião dele). Vislumbre: segundos à frente, o núcleo segue pulsando igual e nada nele acorda; o Vislumbre vê tempo, não preço. Conhecimento de Dante (36 vs CD 25, com sobra: mais fundo) e oráculo (provável, 1): SIM excepcional, o núcleo é mana condensada em pedra, material que guilda e alquimistas compram caro, e mais: não se esvazia, puxa devagar a mana do ar e se enche de novo, uma fonte que se repõe; a sobra do teste: as correntes não são só gaiola, são o freio que a mão antiga pôs para a fonte não puxar depressa demais. Preço: banda de equipamento mágico de labirinto 50–900+ ouros, o topo disputado por casas nobres (SM §24); o número é de Albrecht. Ritual: Dante oferece a Rolf e a Frida o compromisso sem revelar sangue nem mecanismo (TR0002). Rolf recusa a taça e bebe vinho, fiel à palavra de andar até o fim da primavera antes de jurar (E000293). Frida, adulta, pela trajetória dela (pediu para servir em T000113, trabalha pelo Lichtreich, desceu três andares com eles e viu o golem cair), consente e jura lealdade da vida inteira, por decisão própria; recebe a gota no vinho e vira Quincy Echt (Fragmento): sem ferida a curar, sem reserva nova, sem Letra; entra no Elo do Sangue.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Fica parado sob a mão do rei, grita milagre quando a carne fecha, come três pratos e, quando Frida bebe, ergue a taça e proclama a primeira irmã.",
+      "uses_knowledge": [
+        "K1261"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "inteiro, orgulhoso e feliz",
+        "intentions": [
+          "Voltar ao quarto andar e caçar as wyverns, se o rei der a palavra",
+          "Formar Frida agora como irmã de sangue do rei"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Põe o núcleo na mesa para o rei olhar, pergunta o que as correntes fazem e, quando Frida bebe, pergunta a ela como é; pede papel para o relatório depois do jantar.",
+      "uses_knowledge": [
+        "K1260"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso e contente",
+        "intentions": [
+          "Escrever o relatório do quarto andar para a Coroa",
+          "Levar o núcleo a Albrecht para avaliar",
+          "Entender como Frida sente o Elo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Diz ao rei o que um aventureiro S sabe do preço da Coroa; quando o rei oferece a taça, recusa e bebe o vinho, porque a palavra dele é o fim da primavera; olha a gota cair e Frida mudar, e não diz nada além de uma frase.",
+      "uses_knowledge": [
+        "K1257"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "lealdade de um dia é de um dia (E000293): a resposta é no fim da primavera",
+      "checked": true,
+      "agent_state": {
+        "mood": "abalado por dentro, seco por fora",
+        "intentions": [
+          "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade",
+          "Entender o que Frida virou"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Ouve o compromisso, lembra que pediu para servir e que hoje viu um rei cair, e jura ao rei lealdade da vida inteira, sem pedir o que vem antes; bebe a taça com a gota e sente o Elo acender.",
+      "uses_knowledge": [
+        "K1258"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "sem chão e inteira, de olhos molhados",
+        "intentions": [
+          "Servir o rei e o Lichtreich a vida inteira",
+          "Continuar a formação de lâminas com Gerard",
+          "Comprar lanterna de latão e botas que não deixem entrar água"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Fala ao filho de onde está, à cabeceira, quando a gota cai: a primeira escolhida de olhos abertos.",
+      "uses_knowledge": [
+        "K1255"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno, presente na primeira partilha do filho",
+        "intentions": [
+          "Acompanhar o filho sem decidir suas ações"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_frida.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante (T000170): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma)"
+      },
+      "reason": "Fragmento de Dante, com consentimento e juramento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Jurou ao rei lealdade da vida inteira à mesa da casa da Berta, antes de beber, sem saber do sangue (TR0002)",
+        "private_basis": "Pediu para servir em T000113; desceu três andares com os Quincy e viu o golem S cair; escolheu por si",
+        "public_reason": "Quer construir o Lichtreich pelo próprio trabalho, como igual",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000170"
+      },
+      "reason": "juramento de Frida antes do Fragmento"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. Hilda pediu a Konrad uma audiência sobre a cessão soberana do Vale do Freixo; a resposta da Coroa chega no dia 20 (SCH0012). Os Quincy moram na casa da viúva Berta em Ars. No dia 19, Gerard, Pernida, Rolf e Frida derrubaram o golem S do terceiro andar; o quarto andar guarda cinco wyverns S, e Pernida escreve um relatório para a Coroa que Dante quer usar como moeda pelo território. Na mesma noite, Frida jurou e recebeu a gota no vinho: é a primeira portadora do sangue de Dante. Rolf anda com eles até o fim da primavera antes de jurar. Nenhum tratado ou terra concedido.",
+      "reason": "primeira portadora e relatório das wyverns"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "stats.hp.current",
+      "value": 154,
+      "reason": "cura:c1 avançado: fecha os furos do peito e o nariz (lesões graves, recuperação plena)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O núcleo do golem é mana condensada em pedra que não se esvazia: puxa devagar a mana do ar e se enche de novo; as correntes de ferro são o freio que a mão antiga pôs para ele não puxar depressa demais. Material mágico que guilda e alquimistas compram caro; equipamento mágico de labirinto vale de 50 a mais de 900 ouros, o topo disputado por casas nobres; o número é da avaliação de Albrecht.",
+        "about": [
+          "npc_golem_labirinto"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_frida",
+      "item": {
+        "belief": "Bebeu do vinho de Dante com uma gota do sangue dele, depois de jurar lealdade da vida inteira: agora é Quincy; sente pelo Elo, em qualquer distância, onde estão e como estão o rei, Gerard e Pernida, e pode falar com eles em pensamento.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O núcleo do golem é mana condensada em pedra, material mágico que guilda e alquimistas compram caro? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O núcleo tirado do golem de ferro antigo do labirinto oeste é mana condensada em pedra que não se esvazia: puxa devagar a mana do ar e se enche de novo; as correntes de ferro em volta dele são o freio que a mão antiga pôs para ele não puxar depressa demais.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "tags": [
+        "labirinto",
+        "material",
+        "mana"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Frida é Quincy Echt pelo Fragmento do sangue de Dante, recebido no vinho à mesa da casa da Berta no dia 19 da primavera de K450, depois de jurar lealdade da vida inteira; é a primeira portadora do sangue dele.",
+      "about": [
+        "npc_frida",
+        "pc_dante"
+      ],
+      "tags": [
+        "quincy",
+        "fragmento"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Na cozinha da casa da Berta, antes do jantar, Dante põe a mão no peito de Gerard e canta a cura em voz alta: a luz entra pelos dois furos e fecha a carne, a costela e o nariz; Gerard volta inteiro.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No jantar de carneiro na casa da Berta, Rolf diz a Dante o que sabe: um cartão S paga de cinquenta a trezentos ouros, o material costuma valer mais que o cartão, o cartão do golem deve ser reclassificado para S pelo relatório, e a Coroa paga silêncio em outra moeda, terra, título ou isenção. Dante olha o núcleo nas mãos de Pernida e diz o que ele é: mana condensada em pedra que se enche de novo puxando a mana do ar, e as correntes são o freio posto pela mão que o fez.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da casa da Berta, Dante abre a garrafa e oferece a Rolf e a Frida o compromisso: lealdade, e quem se junta a ele é família e fica mais forte. Rolf recusa a taça e bebe o vinho, fiel à palavra de responder no fim da primavera. Frida aceita e jura lealdade da vida inteira. Dante deixa cair uma gota do próprio sangue na taça dela; Frida bebe e vira Quincy, a primeira portadora do sangue de Dante; sente pelo Elo o rei, Gerard e Pernida.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 19, noite: Dante cura Gerard; no jantar, Rolf diz quanto paga um cartão S e que a Coroa paga silêncio com terra ou título; Dante lê o núcleo: mana em pedra que se enche sozinha, as correntes são freio. Rolf recusa a taça; Frida jura e bebe a gota: é a primeira portadora do sangue de Dante.",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "text": "Frida jurou a Dante lealdade da vida inteira e recebeu a gota do sangue dele no vinho (dia 19 da primavera de K450): é a primeira portadora, Quincy Echt pelo Fragmento, no Elo do Sangue.",
+        "importance": 8,
+        "related": [
+          "pc_dante",
+          "npc_frida"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 100
+  },
+  "scene": {
+    "time_label": "noite,dia19",
+    "situation": "Cozinha da casa da Berta, noite do dia 19, depois do jantar: Gerard curado (300/300); Frida acaba de beber a gota e é Quincy, a primeira portadora do sangue de Dante; Rolf recusou a taça e bebeu o vinho; Pernida com o núcleo na mesa e papel para o relatório das wyverns; Aden à cabeceira. Amanhã, dia 20, chega a resposta da Coroa sobre o Vale do Freixo e o cartão do terceiro andar sai da reserva."
+  },
+  "menu": {
+    "options": [
+      "Dormir e, ao amanhecer, ir à guilda com o elmo, o núcleo e o relatório: fechar o cartão, pedir a reclassificação para S e a avaliação de Albrecht.",
+      "Levar o relatório das wyverns e o núcleo direto a Hilda, antes de a Coroa responder.",
+      "[Olhar do Rei] Olhar a alma de Frida agora que o sangue entrou: que Letra dorme nela.",
+      "\"Gerard. Pernida. Amanhã à tarde, o quarto andar. As cinco são de vocês, e eu desço para ver.\"",
+      "Dormir, e no dia 20 esperar em casa a resposta da Coroa, com o relatório pronto na mesa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 19 da primavera de K450, anoitecer · 📅 O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A (amanhã, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\nDante tira o avental, atravessa a cozinha e para diante de Gerard. Não pede que ele se sente. Põe a mão espalmada no peito dele, entre os dois furos.\n\n— O que foi aberto por mim, por mim se fecha. Levanta inteiro, coração.\n\nDiz baixo, e a voz enche a cozinha sem subir.\n\nA luz sai da palma como água morna saindo de uma bica. Entra pelos furos. Gerard prende a respiração e a carne vermelha se fecha de dentro para fora; um estalo seco, a costela voltando para o lugar; depois o nariz endireita sozinho com um clique. O sangue seco do queixo racha e cai em lascas no chão de laje.\n\n✨ Cura, avançado, canto pleno · 40 mana (4000 → 3960) · Gerard 146 → **300/300**\n\n— Milagre! — Gerard abre os braços, e a armadura frouxa range. — Meu rei, eu tinha esquecido como é respirar sem assobiar!\n\nFrida desvia os olhos do peito dele, já liso, e olha as próprias mãos.\n\n---\n\nComem.\n\nO carneiro solta do osso só de encostar a colher. Há pão de centeio, cebola assada na gordura, sal grosso numa tigela de barro. Gerard come três pratos e fala a cada um. Pernida come devagar, com o núcleo ao lado do prato, e de vez em quando encosta o dedo enluvado na gaiola, como quem confere se o bicho ainda respira. Frida come rápido e de cabeça baixa, como quem come na estrada sem saber quando vem a próxima. Rolf come em silêncio e limpa o prato com o pão.\n\nNa cabeceira, a cadeira de Aden continua ocupada e vazia ao mesmo tempo.\n\n— Rolf — diz Dante, quando os pratos esvaziam. — Você disse que a Coroa paga para que ninguém mais saiba. Diga-me quanto.\n\nRolf apoia os antebraços na mesa. Pensa antes de falar, como pensa antes de cortar.\n\n— Cartão S paga de cinquenta a trezentos ouros. É o que está no papel da guilda, em qualquer filial. — Um dedo. — O material costuma valer mais que o cartão. Sempre. Quem vive de labirinto vive da carcaça, não do quadro. — Outro dedo. — O cartão de vocês era A. Quando o que se acha é maior que o rank do cartão, a guilda reclassifica pelo relatório e paga pela faixa nova. Aquele golem não era A.\n\n— Não era — diz Gerard, com a boca cheia.\n\n— E a Coroa. — Rolf vira o copo vazio na mão. — A Coroa não paga silêncio em ouro. Ouro se conta, e o que se conta se espalha. Paga em outra moeda. Terra. Um título. Isenção de tributo. Coisa que só ela pode dar. — Olha para Dante. — Se o senhor quer terra, cinco wyverns a duas horas da capital são uma coisa que se põe na mesa. Mas é o senhor que escolhe quando põe.\n\nPernida inclina a cabeça.\n\n— E se puser cedo?\n\n— Aí eles mandam outro. — Rolf dá de ombros. — E não tem outro. Mas eles só descobrem isso depois de mandar.\n\n---\n\nPernida empurra o núcleo pelo tampo até o meio da mesa, entre o pão e a garrafa.\n\n— Meu rei. O que são as correntes?\n\nDante olha.\n\nO Vislumbre já está aberto, como sempre, e mostra os próximos segundos inteiros: a brasa pulsa, para, pulsa. A mão de Pernida não vai derrubá-la. A luz não vai crescer, as correntes não vão ceder, nada lá dentro vai acordar. O Vislumbre vê tempo, não preço. Para saber o que a coisa é, Dante a lê com a própria arte.\n\n🎲 Conhecimento · INT 1d20+18 = **36** vs CD 25 → sucesso, **com sobra**\n🔮 É mana condensada em pedra, das que se vendem caro? · provável · d100 **1** → **SIM, e mais**\n\nA brasa não é fogo. É mana espremida até virar pedra, tão densa que brilha pelo próprio peso. E não se esvazia. Cada pulso é um gole: ela puxa, devagar, a mana do ar da cozinha e se enche outra vez, como um poço que a chuva repõe. Moveu um gigante de ferro por séculos sem ninguém para alimentá-la.\n\nE as correntes, Dante vê agora, não são só gaiola. São freio. Quem fez aquilo amarrou a fonte para ela beber devagar. Solta, beberia depressa.\n\n— É um poço — diz Dante. — Bebe do ar e não seca. As correntes impedem que beba demais.\n\nPernida olha a brasa com a cabeça quase deitada no ombro.\n\n— E quem amarrou?\n\n⚙️ Equipamento mágico de labirinto: 50 a mais de 900 ouros; o topo é disputado por casas nobres (SM §24). Uma fonte que se repõe está no topo. O número é da avaliação de Albrecht.\n\nGerard assobia, comprido. Rolf olha a brasa e não diz nada, mas para de girar o copo.\n\n---\n\nDante se levanta e tira a rolha da garrafa.\n\nO cheiro sobe escuro, de uva passada e madeira. Ele enche o copo de Gerard, o de Pernida, o próprio. Para diante de Rolf e de Frida com a garrafa na mão.\n\n— Rolf. Frida. — A voz desce mais um tom. — A única coisa que eu peço é lealdade. Em troca, eu os faço mais fortes. E quem se junta a mim é família.\n\nRolf olha a garrafa, depois o rei.\n\n— Eu bebo o vinho — diz. — A taça, no fim da primavera. Foi o que eu disse no pátio, e eu ainda digo.\n\nDante enche o copo dele de vinho. Só de vinho.\n\nFrida não olha para o copo. Olha para Dante. As orelhas caídas estão rentes ao cabelo, e as mãos, embaixo da mesa, apertam o próprio joelho.\n\n— Eu não tenho escola — diz, com cuidado, como fala sempre que o assunto é ela. — Não tenho mestre, nem nome, nem graduação. Tenho duas facas e um casaco que deixa entrar chuva. — Engole. — Eu pedi para servir antes de saber o que vocês eram. Hoje eu vi o que vocês são. Vi um rei de ferro cair de joelhos. — A voz não treme, mas fica mais fina. — Se é isso que é ser de vocês, eu sou. Não por um dia. A vida inteira.\n\nPernida para de olhar a brasa. Gerard larga o garfo.\n\nDante pousa a garrafa. Leva o polegar à ponta do indicador e aperta. Uma gota sobe, redonda, mais vermelha do que sangue costuma ser. Ele a deixa cair no copo vazio de Frida e enche o copo de vinho por cima. O vermelho some no escuro.\n\nRolf vê a gota cair. Não se mexe.\n\nFrida pega o copo com as duas mãos e bebe tudo, de uma vez, como se bebe na estrada.\n\n---\n\nO sino vem primeiro.\n\nUma badalada só, funda, de igreja grande, de pedra, que ninguém na cozinha ouve além de Dante. Embaixo dela, longe, um coro abre uma nota única e a segura, sem palavra, enquanto o vinho desce pela garganta de Frida.\n\nNo peito de Dante, ao lado da brasa grande e quente de Gerard e da pequena e fria de Pernida, uma terceira se acende. É menor que as outras duas. Treme como chama de lanterna em corredor de vento. Mas acende, e fica.\n\nFrida põe o copo na mesa sem barulho. Por um momento não acontece nada que os outros vejam.\n\nDepois as orelhas dela se erguem, as duas ao mesmo tempo, como de cão que ouve o dono chegar na rua. Ela segura a borda da mesa com as duas mãos. Os olhos castanhos se enchem de água sem que ela chore.\n\n— Tem... — começa, e para. Olha para Gerard. Para Pernida. Para Dante. Para Gerard outra vez. — Tem vocês aqui dentro. — Põe a mão no peito, embaixo dos seios, onde o casaco abre. — Um quente. Um frio. E um... — A voz falha. — Um que não acaba.\n\nO coro solta a nota e se cala.\n\n— A primeira irmã! — Gerard está de pé, o copo erguido, o vinho escorrendo pelos dedos. — Bebam! A primeira irmã do sangue do rei!\n\nPernida se inclina sobre a mesa na direção de Frida, de cabeça torta.\n\n— Como é?\n\nRolf não bebe. Olha o copo vazio de Frida, onde a gota caiu, e depois o rosto dela, e diz uma coisa só, rouco, para dentro do próprio copo:\n\n— Então é isso.\n\n---\n\nNa cabeceira, Aden não abriu os olhos. Mas a mão direita dele subiu do joelho e está pousada na mesa, aberta, de palma para baixo, perto do copo de Frida.\n\n— A primeira — diz, baixo, e a voz chega de onde ele está, por baixo do brinde de Gerard. — Escolheu você de olhos abertos. — Uma pausa do tamanho de um batimento. — Isso pesa mais que o sangue.\n\nA mão volta ao joelho.\n\nA brasa nova treme no peito de Dante, e por ela chega, pela primeira vez, uma voz que ainda não sabe falar por dentro e grita, sem querer:\n\n*Meu rei?*\n\n⚙️ Frida é Quincy Echt pelo Fragmento, a primeira portadora do sangue de Dante: entra no Elo do Sangue; sem Letra, sem reserva nova, sem ferida a curar. Rolf recusou a taça e mantém a resposta para o fim da primavera. Gerard 300/300. Núcleo na mesa; Pernida escreve o relatório depois do jantar. Amanhã, dia 20: a resposta da Coroa sobre o Vale do Freixo e o fim da reserva do cartão.\n\n1. Dormir e, ao amanhecer, ir à guilda com o elmo, o núcleo e o relatório: fechar o cartão, pedir a reclassificação para S e a avaliação de Albrecht.\n2. Levar o relatório das wyverns e o núcleo direto a Hilda, antes de a Coroa responder.\n3. [Olhar do Rei] Olhar a alma de Frida agora que o sangue entrou: que Letra dorme nela.\n4. \"Gerard. Pernida. Amanhã à tarde, o quarto andar. As cinco são de vocês, e eu desço para ver.\"\n5. Dormir, e no dia 20 esperar em casa a resposta da Coroa, com o relatório pronto na mesa.\n6. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "avancado",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 4000,
+      "mana_after": 3960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "mão espalmada no peito de Gerard; a luz entra pelos dois furos e fecha a carne, a costela e o nariz",
+      "velocidade": null,
+      "verso": "O que foi aberto por mim, por mim se fecha. Levanta inteiro, coração.",
+      "healing": "lesões graves, órgãos danificados, recuperação acelerada plena",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 167,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1173,
+    "label": "K450 Primavera 19, 19:33"
+  },
+  "assigned": {
+    "events": [
+      "E000334",
+      "E000335",
+      "E000336"
+    ],
+    "knowledge": [
+      "K1267",
+      "K1268",
+      "K1269",
+      "K1270",
+      "K1271",
+      "K1272",
+      "K1273",
+      "K1274",
+      "K1275",
+      "K1276",
+      "K1277",
+      "K1278",
+      "K1279",
+      "K1280",
+      "K1281",
+      "K1282",
+      "K1283",
+      "K1284"
+    ],
+    "facts": [
+      "F0070",
+      "F0071",
+      "F0072"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0008"
+    ]
+  },
+  "applied_at": "2026-11-06T23:48:57+00:00",
+  "seal": "29bdca7c8b67d1bb100fd3ad35a7f6fee6575d2c5b455b32cfe740b6d4684aca"
+}

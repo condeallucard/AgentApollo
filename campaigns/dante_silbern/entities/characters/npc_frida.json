@@ -27,7 +27,15 @@
       "trabalho de estrada"
     ],
     "build": "Adulta de 1,72 m, ombros e braços firmes, pernas musculosas; seios extremamente grandes sob a camisa esticada no peito, casaco aberto e cinto de duas facas.",
-    "desire_match": "SIM"
+    "desire_match": "SIM",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Jurou ao rei lealdade da vida inteira à mesa da casa da Berta, antes de beber, sem saber do sangue (TR0002)",
+      "private_basis": "Pediu para servir em T000113; desceu três andares com os Quincy e viu o golem S cair; escolheu por si",
+      "public_reason": "Quer construir o Lichtreich pelo próprio trabalho, como igual",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000170"
+    }
   },
   "stats": {
     "attributes": {
@@ -59,7 +67,17 @@
     },
     "touki": null,
     "techniques": [],
-    "traits": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante (T000170): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma)"
+      }
+    ],
     "languages": [
       "lingua_humana"
     ]
@@ -78,14 +96,55 @@
         "weight_kg": 0.5,
         "value_copper": 0,
         "weapon": "adaga"
+      },
+      {
+        "id": "item_traje_quincy_frida",
+        "name": "Roupa boa branca no estilo Quincy, ajustada no corpo de Frida",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 796,
+        "tags": [
+          "roupa"
+        ]
+      },
+      {
+        "id": "item_botas_frida",
+        "name": "Botas de couro engraxado que não deixam entrar água",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 145,
+        "tags": [
+          "roupa"
+        ]
+      },
+      {
+        "id": "item_lanterna_latao_frida",
+        "name": "Lanterna fechada de latão",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 38,
+        "tags": [
+          "equipamento",
+          "luz"
+        ]
+      },
+      {
+        "id": "item_cosmeticos_frida",
+        "name": "Sabão perfumado, óleo de cabelo, perfume de flor, pente de osso e pó",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 106,
+        "tags": [
+          "beleza"
+        ]
       }
     ],
     "equipped": {}
   },
   "money": {
-    "copper": 9997
+    "copper": 59226
   },
-  "location": "loc_labirinto_oeste",
+  "location": "loc_casa_berta_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

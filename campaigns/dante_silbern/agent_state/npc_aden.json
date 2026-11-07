@@ -18,7 +18,7 @@
   "intentions": [
     "Acompanhar o filho sem decidir suas ações"
   ],
-  "mood": "sereno,carinho silencioso ao apoiar a cura escolhida pelo filho",
+  "mood": "sereno, presente na primeira partilha do filho",
   "reflections": [
     {
       "session": "S0001",
@@ -36,19 +36,18 @@
     }
   ],
   "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
-  "last_appearance_turn": "T000165",
+  "last_appearance_turn": "T000175",
   "static_decisions": 0,
-  "wants_checked": 162015,
+  "wants_checked": 162018,
   "last_decision": {
-    "turn": "T000134",
-    "decision": "Na pedra, ergue o rosto de olhos fechados para o lado da chuva, como quem escuta de longe; mão direita no joelho, manga esquerda vazia. Calado.",
+    "turn": "T000170",
+    "decision": "Fala ao filho de onde está, à cabeceira, quando a gota cai: a primeira escolhida de olhos abertos.",
     "uses_knowledge": [
-      "K0913",
-      "K0916"
+      "K1255"
     ]
   },
   "next_initiative": {
-    "day": 162018
+    "day": 162020
   },
   "last_blessing_turn": "T000165"
 }

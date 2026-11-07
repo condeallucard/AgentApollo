@@ -1,0 +1,578 @@
+{
+  "turn": "T000171",
+  "session": "S0004",
+  "base_revision": 167,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 1173
+  },
+  "player_input": "Responder por dentro a Frida: \"Acertou\". Dormir e, ao amanhecer, ir à guilda com o elmo, o núcleo e o relatório: fechar o cartão, pedir a reclassificação para S e a avaliação de Albrecht e perguntar se Albrecht acha melhor ir com a Guilda direto à Coroa, ou falar com Hilda.",
+  "intent": {
+    "type": "social.guild",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Frida pelo Elo: Acertou. Dorme; ao amanhecer do dia 20 vai à guilda com o elmo, o núcleo e o relatório de Pernida: fecha o cartão, pede a reclassificação para S e a avaliação de Albrecht, e pergunta se é melhor ir com a guilda direto à Coroa ou falar com Hilda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d500001+99999",
+      "mode": "normal",
+      "dice": [
+        131571
+      ],
+      "kept": 131571,
+      "modifier": 99999,
+      "total": 231570,
+      "source": "engine",
+      "purpose": "recompensa do cartão do terceiro andar reclassificado para S por Albrecht (guardião S abatido)",
+      "why": "guild.json#reclassification: o que a quest revela supera o rank do cartão, paga pela faixa nova; economy.json#quest_rewards.S: 100000 a 600000 cobres",
+      "log_id": "D000170",
+      "id": "r1"
+    },
+    {
+      "formula": "1d401+499",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 499,
+      "total": 504,
+      "source": "engine",
+      "purpose": "avaliação de Albrecht do núcleo do golem, em ouros",
+      "why": "SM §24 / economy: equipamento mágico de labirinto 50 a 900+ ouros, o topo disputado por casas nobres; uma fonte de mana que se repõe (F do núcleo, T000170) é o topo: 500 a 900",
+      "log_id": "D000171",
+      "id": "r2"
+    },
+    {
+      "formula": "1d10",
+      "mode": "normal",
+      "dice": [
+        10
+      ],
+      "kept": 10,
+      "modifier": 0,
+      "total": 10,
+      "source": "engine",
+      "purpose": "oferta de Albrecht pelo elmo do golem, em ouros",
+      "why": "ferro antigo de mão antiga, material de mestre ferreiro e troféu: economy, arma/armadura de mestre anão 1 a 10 ouros",
+      "log_id": "D000172",
+      "id": "r3"
+    },
+    {
+      "formula": "1d500001+99999",
+      "mode": "normal",
+      "dice": [
+        93942
+      ],
+      "kept": 93942,
+      "modifier": 99999,
+      "total": 193941,
+      "source": "engine",
+      "purpose": "quanto Albrecht paga por uma wyvern de caverna S inteira, carcaça preservada (couro, asas, ossos, veneno)",
+      "why": "fauna.json#hunting.loot_is_economy; economy.json#quest_rewards: material frequentemente vale mais que a recompensa; monstro S: faixa S de 100000 a 600000 cobres, como o lote da mantícora A (71294) ficou na faixa A",
+      "log_id": "D000174",
+      "id": "r4"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A filial de Ars tem caixa para comprar o núcleo à vista pelo valor da avaliação?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "filial de cidade: o lote da mantícora (71294 cobres, oferta em aberto) e o cartão S já saem do mesmo caixa; material do topo vai a casa nobre ou à Coroa, não ao balcão (SM §24)",
+      "roll": 8,
+      "answer": "SIM",
+      "log_id": "D000173"
+    }
+  ],
+  "resolution": "Noite em montagem (pace acelerado_total): Pernida escreve o relatório à luz de vela; sono pleno, mana de Dante 3960 → 4000. Na guilda, sem resistência: Albrecht aceita mapa, elmo, núcleo e relatório como prova e reclassifica o cartão para S pela regra (guild.json#reclassification): r1 = 231570 cobres, pagos em cinco partes iguais de 46314 (acerto do grupo, T000159). Avaliação do núcleo: r2 = 504 ouros (topo da banda de equipamento mágico de labirinto, SM §24); oráculo (improvável, 8): SIM, a filial tem caixa para comprar à vista; Albrecht oferece os 504 ouros, oferta em aberto. Elmo: r3 = 10 ouros, oferta em aberto. Pernida pergunta o que vale uma wyvern, e Albrecht responde pelo relatório: r4 = 193941 cobres por wyvern inteira de carcaça preservada (faixa S do material, loot_is_economy). Conselho de Albrecht, pela agenda e pela neutralidade da guilda (canon org_guilda_aventureiros, reaction_to_anomaly): a guilda põe cartão e a Coroa paga cartão em ouro; terra a guilda não negocia; para terra, a princesa. Ele segura o ninho fora do quadro por três dias, reservado aos Quincy, e depois tem de registrá-lo: ameaça S a duas horas da capital.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Grita por dentro sem querer, ouve o rei responder e passa a noite testando o Elo em voz baixa, com Pernida; de manhã vai à guilda com os outros.",
+      "uses_knowledge": [
+        "K1284"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "nova, desperta e orgulhosa",
+        "intentions": [
+          "Servir o rei e o Lichtreich a vida inteira",
+          "Aprender a falar pelo Elo sem gritar",
+          "Comprar lanterna de latão e botas que não deixem entrar água"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Escreve o relatório à luz de vela, com o caminho contado degrau a degrau; ensina Frida a baixar a voz no Elo; entrega o relatório e o núcleo a Albrecht.",
+      "uses_knowledge": [
+        "K1278"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com o papel pronto",
+        "intentions": [
+          "Saber o que o rei fará com o relatório",
+          "Entender quem amarrou o núcleo",
+          "Saber o que vale uma wyvern"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Dorme cedo e ronca; de manhã põe o elmo no balcão da guilda diante de todos e conta o golpe que fechou a conta.",
+      "uses_knowledge": [
+        "K1277"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "inteiro e glorioso",
+        "intentions": [
+          "Voltar ao quarto andar e caçar as wyverns, se o rei der a palavra",
+          "Formar Frida agora como irmã de sangue do rei"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Vai à guilda com o grupo, recebe a parte dele do cartão e não comenta a noite.",
+      "uses_knowledge": [
+        "K1282"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "a resposta de lealdade é no fim da primavera (E000293)",
+      "checked": true,
+      "agent_state": {
+        "mood": "calado, observando Frida",
+        "intentions": [
+          "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade",
+          "Entender o que Frida virou"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Aceita a prova, reclassifica o cartão para S e paga pela faixa nova; avalia o núcleo em 504 ouros e oferece comprá-lo à vista, e o elmo por 10; responde a Pernida que paga 193941 cobres por wyvern inteira preservada; aconselha levar o assunto da terra à princesa, porque a guilda é neutra e não negocia terra; segura o ninho fora do quadro por três dias para os Quincy e depois registra.",
+      "uses_knowledge": [
+        "K1197"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "metódico e com pressa contida",
+        "intentions": [
+          "Comprar o núcleo dos Quincy por 504 ouros à vista e revendê-lo à capital",
+          "Comprar o lote da mantícora e revender o saco de veneno lacrado à capital com o nome dos Quincy",
+          "Segurar o ninho de wyverns fora do quadro por três dias para os Quincy e depois registrá-lo como cartão S"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "rank",
+      "value": "S",
+      "reason": "guilda:npc_albrecht_guilda; guardião S abatido (golem de ferro antigo)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "mapa, elmo, núcleo e relatório entregues"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "reward",
+      "value": {
+        "copper": 231570,
+        "other": [],
+        "paid": true,
+        "note": "reclassificado de A (53545) para S por Albrecht; r1 do T000171, faixa S"
+      },
+      "reason": "guild.json#reclassification; economy.json#quest_rewards.S"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 46314,
+      "reason": "1/5 do cartão S do terceiro andar (231570), parte do Rei pelo acerto do grupo"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 46314,
+      "reason": "1/5 do cartão S do terceiro andar (231570)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 46314,
+      "reason": "1/5 do cartão S do terceiro andar (231570)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "money.copper",
+      "value": 46314,
+      "reason": "1/5 do cartão S do terceiro andar (231570)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_frida.json",
+      "path": "money.copper",
+      "value": 46314,
+      "reason": "1/5 do cartão S do terceiro andar (231570)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 40,
+      "reason": "sono pleno da noite do dia 19"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda ao amanhecer"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_guilda_ars",
+      "reason": "vai à guilda"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0015",
+        "day": 162021,
+        "description": "Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes",
+        "status": "pending",
+        "event": {
+          "type": "quest",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_albrecht_guilda"
+          ],
+          "importance": 5
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "resolved_by",
+      "value": "dado:T000159,T000161,T000163,T000164,T000165",
+      "reason": "o grupo da quest rolou as quatro rodadas contra o golem"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "quests/quest_labirinto_oeste_andar3.json",
+      "path": "party",
+      "value": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "reason": "o cartão foi pego por Dante e feito pelos quatro (T000159)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_frida",
+      "item": {
+        "belief": "Pelo Elo, o rei respondeu à primeira pergunta dela por dentro: Acertou.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A filial de Ars tem caixa para comprar o núcleo à vista pelo valor da avaliação? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Albrecht, mestre da filial de Ars, avaliou o núcleo do golem de ferro antigo em 504 ouros e tem caixa para comprá-lo à vista; ofereceu 10 ouros pelo elmo. Paga 193941 cobres por wyvern de caverna S inteira, de carcaça preservada. Ofertas em aberto, nada vendido.",
+      "about": [
+        "npc_albrecht_guilda",
+        "loc_guilda_ars"
+      ],
+      "tags": [
+        "preco",
+        "material"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Os Quincy trouxeram à guilda de Ars o elmo de um gigante de ferro do labirinto oeste, e Albrecht subiu o cartão deles para S: dizem que quem matou foi o grandalhão, sozinho, e que o rei nem desceu.",
+      "origin": "loc_guilda_ars",
+      "about": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "accurate": true,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Pelo Elo, Dante responde a Frida: Acertou. À noite, na cozinha da casa da Berta, Pernida escreve à luz de vela o relatório do quarto andar do labirinto oeste para a Coroa: o caminho, o ninho de cinco wyverns de caverna S, a fenda que desce mais.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "quest",
+      "summary": "Ao amanhecer do dia 20, na guilda de Ars, os Quincy entregam a Albrecht o mapa do terceiro andar, o elmo e o núcleo do golem de ferro antigo e o relatório de Pernida. Albrecht reclassifica o cartão do terceiro andar para S pelo guardião e paga 231570 cobres, que o grupo divide em cinco partes iguais. Avalia o núcleo, uma fonte de mana que se repõe, em 504 ouros e oferece comprá-lo à vista; oferece 10 ouros pelo elmo; a Pernida, diz que paga 193941 cobres por wyvern inteira preservada; nada vendido.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_guilda_ars",
+      "fulfills": "SCH0013",
+      "importance": 6,
+      "feat": true,
+      "feat_rank": "S"
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de negociação da guilda, Dante pergunta a Albrecht se é melhor levar o ninho de wyverns à Coroa pela guilda ou falar com a princesa Hilda. Albrecht responde que a guilda é neutra: põe cartão, e a Coroa paga cartão em ouro; terra e título a guilda não negocia; para terra, a princesa. Segura o ninho fora do quadro por três dias, reservado aos Quincy; depois tem de registrá-lo, porque é ameaça S a duas horas da capital.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 20, manhã: na guilda, Albrecht reclassifica o cartão do terceiro andar para S (231570, cinco partes de 46314), avalia o núcleo em 504 ouros com oferta à vista, oferece 10 pelo elmo e aconselha levar a terra a Hilda; segura o ninho de wyverns três dias para os Quincy.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 747,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_guilda_ars",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_frida",
+      "npc_albrecht_guilda"
+    ],
+    "time_label": "manhã,dia20",
+    "situation": "Sala de negociação da guilda de Ars, manhã do dia 20: o cartão do terceiro andar fechado como S (231570 cobres, 46314 para cada um dos cinco). Na mesa, o núcleo avaliado em 504 ouros, com oferta de Albrecht à vista, e o elmo com oferta de 10 ouros; o relatório de Pernida lido por Albrecht. Albrecht aconselha levar a terra à princesa Hilda e segura o ninho fora do quadro por três dias. A resposta da Coroa ao pedido de audiência chega a Hilda nesta manhã."
+  },
+  "menu": {
+    "options": [
+      "Vender o núcleo a Albrecht pelos 504 ouros, e o elmo pelos 10.",
+      "Guardar o núcleo e ir com ele e o relatório ao Palácio de Prata, à princesa Hilda, hoje mesmo.",
+      "Aceitar a reserva do ninho e marcar a caça das cinco wyverns para amanhã, com Gerard e Pernida na frente.",
+      "Com o dinheiro do cartão, ir à rua alta ver a casa de 154 ouros, para a casa dos Quincy.",
+      "Antes de tudo, levar Frida ao mercado: lanterna de latão e botas que não deixem entrar água."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Guilda de Aventureiros de Ars · 🕰️ Dia 20 da primavera de K450, manhã · 📅 O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A (hoje, manhã) · Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes (dia 22 da primavera, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\n*Acertou,* diz Dante por dentro, sem levantar os olhos do copo.\n\nDo outro lado da mesa, Frida dá um pulo na cadeira como se alguém tivesse falado no ouvido dela. As orelhas de cão, caídas sobre o cabelo castanho cortado na altura do queixo, sobem de novo e ficam em pé. Ela é alta para mulher, um metro e setenta e dois, de ombros e braços firmes de quem carrega carga e briga na estrada, pernas grossas de músculo sob a calça de couro. O casaco curtido pela chuva está aberto, e por baixo a camisa de linho estica no peito, os seios extremamente grandes repuxando o tecido nos botões a cada respiração rápida. As duas facas curtas continuam no cinto, como sempre. Os olhos castanhos estão molhados e muito abertos.\n\n— Ele respondeu — diz, em voz alta, para Pernida. — Ele respondeu por dentro.\n\n— Você gritou — diz Pernida. — Quer aprender a não gritar?\n\n---\n\nA noite passa curta.\n\nGerard dorme cedo e ronca como um fole de ferreiro do outro lado da parede. Rolf lava os pratos sem que ninguém peça e sobe sem dizer boa-noite. Na cozinha, à luz de uma vela só, Pernida escreve o relatório numa folha de papel, com letra pequena e reta: sessenta degraus lisos, dezenove de pedra bruta, a caverna, os cinco corações, a fenda e o ar quente. Frida fica sentada ao lado dele até tarde, de olhos fechados, falando baixinho para dentro. Pelo Elo, Dante sente a brasa nova tremer, falhar, gritar e, já perto da meia-noite, dizer *meu rei* sem gritar.\n\nAden passa a noite na cabeceira, de olhos fechados.\n\n⚙️ Sono pleno · mana 3960 → 4000\n\n---\n\nA guilda de Ars abre com o sol, cheirando a cera de vela queimada e cerveja velha do dia anterior. Há gente no balcão desde cedo: dois anões da escolta de um comboio de sal discutindo um pagamento com Helga, um caçador do povo-fera lobo raspando lama da bota na soleira, uma elfa magra de capa verde lendo o quadro com o dedo, cartão por cartão.\n\nGerard entra primeiro e põe o elmo do golem em cima do balcão.\n\nO ferro escuro bate na madeira como sino rachado. Os anões param de discutir. A elfa tira o dedo do quadro.\n\n— O rosto de um rei de ferro — anuncia Gerard ao salão inteiro. — Do terceiro andar. Que deu o golpe mais forte da vida dele na minha espada e morreu dele!\n\nAlbrecht desce da sala de cima em menos tempo do que levou para Gerard terminar a frase.\n\n---\n\nNa sala de negociação, com a porta fechada, Pernida põe na mesa o mapa do terceiro andar, o relatório e o núcleo. A brasa pulsa na gaiola das correntes e esquenta o ar entre eles.\n\nAlbrecht lê o mapa. Lê o relatório duas vezes, a segunda com o dedo. Olha o elmo, que Gerard trouxe para dentro debaixo do braço. Olha o núcleo por muito tempo sem tocá-lo.\n\n— O cartão era A — diz, por fim. — O que vocês trouxeram não é A. — Tira uma folha da gaveta e molha a pena. — Quando o que a quest revela supera o rank do cartão, a guilda reclassifica pelo relatório e paga pela faixa nova. Guardião S, prova S. O cartão é S.\n\n🎲 Cartão reclassificado para S · 1d500001+99999 = **231570** cobres\n⚙️ guild.json#reclassification · faixa S de 100.000 a 600.000 (economy.json#quest_rewards)\n\nEle conta em ouro e prata, em cinco montes iguais, porque Pernida diz que são cinco.\n\n⚙️ 46.314 cobres para cada um: Dante, Gerard, Pernida, Rolf e Frida · Dante 113.271 → **159.585**\n\nFrida olha o monte dela e não toca nele. Rolf puxa o dele para perto com a mão aberta, como quem puxa as fichas de um jogo de dados.\n\n— Agora o núcleo. — Albrecht cruza as mãos sobre a mesa. — Eu sei o que é uma pedra de mana. Isto aqui não esvazia. O relatório diz que puxa do ar. Se puxa, é uma fonte, e fonte que se repõe está no topo do que sai de labirinto.\n\n🎲 Avaliação do núcleo · 1d401+499 = **504 ouros** (1.008.000 cobres)\n⚙️ equipamento mágico de labirinto: 50 a mais de 900 ouros, o topo disputado por casas nobres (SM §24)\n🔮 A filial tem caixa para pagar à vista? · improvável · d100 **8** → **SIM**\n\n— Quinhentos e quatro ouros — diz Albrecht. — À vista, hoje, do caixa da filial. Eu revendo na capital. — Uma pausa. — E dez ouros pelo elmo, que é ferro de mão antiga e vai para a parede do salão.\n\n🎲 Elmo · 1d10 = **10 ouros**\n\nPernida inclina a cabeça.\n\n— E uma wyvern? Quanto vale uma?\n\nAlbrecht olha o relatório outra vez, a linha dos cinco corações.\n\n— Inteira, de carcaça preservada? Couro, asa, osso, veneno? — Faz a conta na margem da folha. — Cento e noventa e três mil novecentos e quarenta e um cobres. Por cabeça.\n\n🎲 Wyvern de caverna S inteira · 1d500001+99999 = **193941** cobres cada · cinco = **969.705**\n⚙️ material de monstro S, faixa S (fauna.json#hunting.loot_is_economy)\n\nGerard assobia comprido. Frida faz a conta nos dedos, perde, faz de novo.\n\n---\n\n— Albrecht — diz Dante. — O ninho. É melhor levá-lo à Coroa pela guilda, ou falar com a princesa Hilda?\n\nAlbrecht não responde logo. Ajeita a folha, alinha a pena com a borda da mesa.\n\n— A guilda é neutra, senhor Dante. É o que ela tem de mais valioso, mais que o caixa. — Bate de leve no relatório. — Se o senhor me entrega isto como relatório de guilda, eu ponho um cartão no quadro, e a Coroa paga o cartão. Em ouro, pela faixa. Terra, título, isenção, isso a guilda não negocia. Nunca. Nem por vocês.\n\nPausa.\n\n— Se o que o senhor quer é terra, quem negocia terra é a casa real. E, da casa real, a princesa já viu com os próprios olhos o que vocês fazem. A cidade inteira sabe que ela estava no campo. — Dobra o relatório ao meio e o devolve a Pernida, não para a pilha dele. — Leve a ela.\n\n— E o ninho? — pergunta Pernida.\n\n— Cinco wyverns S a duas horas da maior cidade do mundo. — Albrecht se levanta. — Eu não posso fingir que não li. Seguro fora do quadro por três dias, reservado aos Quincy. No quarto dia, de manhã, o cartão sobe, e quem tiver placa e coragem pode descer.\n\nNa janela da sala, encostado no batente, Aden tem o rosto voltado para o lado do Palácio de Prata, de olhos fechados.\n\n⚙️ Cartão do terceiro andar fechado como S e pago. Ofertas em aberto: núcleo por 504 ouros à vista, elmo por 10. Wyvern inteira: 193.941 cobres cada. Ninho reservado aos Quincy até a manhã do dia 22. A resposta da Coroa ao pedido de audiência chega a Hilda nesta manhã.\n\n1. Vender o núcleo a Albrecht pelos 504 ouros, e o elmo pelos 10.\n2. Guardar o núcleo e ir com ele e o relatório ao Palácio de Prata, à princesa Hilda, hoje mesmo.\n3. Aceitar a reserva do ninho e marcar a caça das cinco wyverns para amanhã, com Gerard e Pernida na frente.\n4. Com o dinheiro do cartão, ir à rua alta ver a casa de 154 ouros, para a casa dos Quincy.\n5. Antes de tudo, levar Frida ao mercado: lanterna de latão e botas que não deixem entrar água.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162019,
+    "report": [
+      "📅 agendado: Chega a Hilda a resposta da Coroa ao pedido de audiência com Konrad (o relato de testemunha anexo); o teor se decide no dia, pelo que a corte quer"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_albrecht_guilda age em cena (está presente) — pelo que quer: Comprar o núcleo dos Quincy por 504 ouros à vista e revendê-lo à capital (motivo: i1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_barao_walter age fora de cena — lance: avança o próprio plano: Conhecer os Quincys após notícia do feito na região (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Princesa Hilda (npc_hilda), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_hilda) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_frida age em cena (está presente) — pelo que quer: Continuar a formação de lâminas com Gerard (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerard age em cena (está presente) — pelo que quer: Continuar formando Frida e ouvir seu relato de missão após retornar da conversa com Walter (motivo: G4); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Aguardar resposta ao pedido de cotação dos mantimentos prioritários (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena — lance: mexe com Gerard (npc_gerard), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gerard) — se contraria o que ele quer, o próximo: descobre o que não viu: E000336 «À mesa da casa da Berta, Dante abre a garrafa e oferece a Rolf e a Frida o compromisso: lealdade, e …» (motivo: E000336); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto_curtidor age fora de cena — lance: descobre o que não viu: E000328 «Na câmara da descida do terceiro andar do labirinto oeste, o golem de ferro antigo S dá o golpe mais…» (motivo: E000328); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_pernida age em cena (está presente) — pelo que quer: Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, incluindo ofícios e habilidades além do combate, sem exigir arteAvançada (motivo: G3); procura adultos voluntários com potencial, incluindo ofícios e habilidades além do combate em Ars: o oráculo diz se existe (faixa pelo tamanho do lugar, rules/domain.json#population_floor, e pelo que se procura), o check de quem procura diz se acha; o achado vem com nome, ofício, rank observado e o que a pessoa quer, e o consentimento é dela, em cena; se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 14",
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 40 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…»; fato F0038 «… ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM…»; fato F0039 «…Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serv…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": [
+      "E000340"
+    ]
+  },
+  "revision_after": 168,
+  "clock_after": {
+    "absolute_day": 162019,
+    "minute": 480,
+    "label": "K450 Primavera 20, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000337",
+      "E000338",
+      "E000339",
+      "E000340"
+    ],
+    "knowledge": [
+      "K1285",
+      "K1286",
+      "K1287",
+      "K1288",
+      "K1289",
+      "K1290",
+      "K1291",
+      "K1292",
+      "K1293",
+      "K1294",
+      "K1295",
+      "K1296",
+      "K1297",
+      "K1298",
+      "K1299",
+      "K1300",
+      "K1301",
+      "K1302"
+    ],
+    "facts": [
+      "F0073",
+      "F0074"
+    ],
+    "rumors": [
+      "R0006"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T00:32:26+00:00",
+  "seal": "a66a9543210551b857e83df0b192e41f968fe0a6440683b235a6a76ee8d70887"
+}

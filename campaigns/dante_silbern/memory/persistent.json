@@ -128,6 +128,42 @@
       ],
       "created_turn": "T000103",
       "resolved_turn": null
+    },
+    {
+      "id": "M0007",
+      "kind": "goal",
+      "text": "Dante quer usar com estratégia o ninho de cinco wyverns S do quarto andar do labirinto oeste, a duas horas de Ars: relatório de Pernida para a Coroa, como o que os Quincy oferecem pelo território, porque a Coroa não tem mais quem dê conta delas.",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_pernida",
+        "loc_labirinto_oeste"
+      ],
+      "events": [
+        "E000332",
+        "E000333"
+      ],
+      "created_turn": "T000169",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0008",
+      "kind": "consequence",
+      "text": "Frida jurou a Dante lealdade da vida inteira e recebeu a gota do sangue dele no vinho (dia 19 da primavera de K450): é a primeira portadora, Quincy Echt pelo Fragmento, no Elo do Sangue.",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "events": [
+        "E000334",
+        "E000335",
+        "E000336"
+      ],
+      "created_turn": "T000170",
+      "resolved_turn": null
     }
   ]
 }

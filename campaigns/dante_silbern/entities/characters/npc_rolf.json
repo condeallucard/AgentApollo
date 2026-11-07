@@ -81,9 +81,9 @@
     }
   },
   "money": {
-    "copper": 9997
+    "copper": 60311
   },
-  "location": "loc_labirinto_oeste",
+  "location": "loc_sala_hilda",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -26,18 +26,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar o núcleo inteiro ao rei",
-    "Entender o que é a brasa e quem a fez"
+    "Saber o que o rei fará com o relatório e o núcleo",
+    "Procurar em Ars adultos voluntários com potencial, também de ofício",
+    "Entender quem amarrou o núcleo"
   ],
-  "mood": "satisfeito, com o núcleo nas mãos",
+  "mood": "curioso com a corte",
   "next_initiative": {
-    "day": 162018
+    "day": 162023
   },
   "last_decision": {
-    "turn": "T000165",
-    "decision": "Fica de olho e, como o rei pediu, tira o núcleo inteiro com nervos finos, trazendo as correntes como gaiola; avisa o rei da descida aberta.",
+    "turn": "T000175",
+    "decision": "Pergunta a Hilda se seis estações é muito ou pouco para um rei.",
     "uses_knowledge": [
-      "K1189"
+      "K1315"
     ]
   },
   "reflections": [
@@ -57,8 +58,8 @@
     }
   ],
   "trajectory": "A mão cuida das contas da casa nova.",
-  "wants_checked": 162018,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000165",
+  "wants_checked": 162019,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000175",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

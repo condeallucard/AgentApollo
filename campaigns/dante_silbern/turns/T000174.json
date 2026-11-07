@@ -1,0 +1,217 @@
+{
+  "turn": "T000174",
+  "session": "S0004",
+  "base_revision": 170,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162019,
+    "minute": 580
+  },
+  "player_input": "Registro do estado do T000173: o lote foi recusado (know sem via) e a narração foi aplicada sozinha; grava agora o que aquele turno narrou",
+  "intent": {
+    "type": "meta.registro",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Registro do T000173: Dante pede a Hilda que avise o rei: os Quincy têm um relatório de cinco wyverns S no labirinto oeste, talvez ninguém além deles dê conta, e cinco wyverns custariam à Coroa uma party de cinco ranks S; e têm um item mágico de labirinto, a fonte de mana do golem, que mostra a ela. Veio avisar antes, porque senão vendem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste: Hilda não resiste a receber a informação, e o que ela faz é decisão dela (papel NPC), pelo que quer (G1, apoio para a sucessão) e pelo que sabe (K0763: Rudolf busca casas de rotas comerciais). Ela lê o relatório e olha o núcleo; pergunta a Rolf, o S da sala, se ele desceria: Rolf diz que uma, sozinho, talvez; cinco, não. Hilda manda hoje um bilhete ao pai pelo camareiro com o essencial, como Dante pediu, e aconselha a forma diante do rei: não dizer senão vendemos, dizer que antes de vender quiseram que a Coroa soubesse primeiro, porque o pai não gosta de ameaça e gosta de quem resolve; avisa que, se o núcleo for vendido a uma casa de comércio, quem ganha é Rudolf. Pede para o camareiro copiar o relatório; a decisão é de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Lê o relatório duas vezes e olha o núcleo sem tocar; mede o que Dante disse perguntando a Rolf, o S da sala; manda o bilhete ao pai hoje pelo camareiro, aconselha a forma diante do rei e avisa do risco de o núcleo ir para as casas de comércio de Rudolf; pede para copiar o relatório.",
+      "uses_knowledge": [
+        "K0763",
+        "K1318"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "afiada, com uma carta melhor do que esperava",
+        "intentions": [
+          "Levar os Quincy ao pai amanhã de manhã e sair com apoio para a sucessão",
+          "Que o núcleo não vá para as casas de comércio de Rudolf",
+          "Ter cópia do relatório das wyverns para o pai"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Responde a Hilda sem enfeite: uma wyvern dessas, sozinho, talvez; cinco, não; e com eles, desce.",
+      "uses_knowledge": [
+        "K1275"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "a resposta de lealdade é no fim da primavera (E000293)",
+      "checked": true,
+      "agent_state": {
+        "mood": "seco, medido por uma princesa",
+        "intentions": [
+          "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade",
+          "Entender o que Frida virou"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Põe o relatório na mesa e descobre o núcleo quando o rei pede; pergunta a Hilda se o pai dela sabe ler mana.",
+      "uses_knowledge": [
+        "K1315"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso com a corte",
+        "intentions": [
+          "Saber o que o rei fará com o relatório e o núcleo",
+          "Procurar em Ars adultos voluntários com potencial, também de ofício",
+          "Entender quem amarrou o núcleo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Confirma em voz de praça que as cinco são dos Quincy se o rei quiser, e se cala quando Hilda olha para ele.",
+      "uses_knowledge": [
+        "K1314"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "glorioso e impaciente",
+        "intentions": [
+          "Ir à audiência de armadura ao lado do rei",
+          "Caçar as cinco wyverns, se o rei der a palavra",
+          "Ouvir o relato das compras de Frida"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Há no quarto andar do labirinto oeste, a duas horas de Ars, um ninho de cinco wyverns de caverna S, pelo relatório de Pernida; os Quincy acham que talvez ninguém além deles dê conta e que custariam à Coroa uma party de cinco ranks S. Os Quincy têm o núcleo do golem do terceiro andar, uma fonte de mana que se repõe; se a Coroa não quiser, vendem.",
+        "about": [
+          "pc_dante",
+          "loc_labirinto_oeste"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No dia 20 da primavera de K450, a princesa Hilda mandou ao rei Konrad, pelo camareiro, um bilhete sobre o ninho de cinco wyverns S do labirinto oeste e o núcleo-fonte de mana dos Quincy, antes da audiência do dia 21.",
+      "about": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "tags": [
+        "coroa",
+        "audiencia"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante pede que ela avise o rei: há um relatório de cinco wyverns de caverna S no labirinto oeste, a duas horas de Ars, talvez ninguém além dos Quincy dê conta, e cinco wyverns custariam à Coroa uma party de cinco ranks S; e os Quincy têm um item mágico de labirinto, a fonte de mana do golem, que Pernida descobre na mesa. Dante diz que veio avisar antes, porque senão vendem. Hilda lê o relatório, olha o núcleo, pergunta a Rolf se ele desceria (uma, sozinho, talvez; cinco, não), escreve um bilhete ao pai e o manda pelo camareiro; aconselha dizer ao rei que, antes de vender, quiseram que a Coroa soubesse primeiro, e avisa que, se o núcleo for a uma casa de comércio, quem ganha é Rudolf; pede para copiar o relatório.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 20, fim da manhã: Dante conta a Hilda das cinco wyverns e mostra o núcleo, avisando que senão vendem; Hilda manda bilhete ao rei, aconselha a forma e avisa que vender a casas de comércio fortalece Rudolf.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Sala de Hilda no Palácio de Prata, fim da manhã do dia 20: Hilda leu o relatório das wyverns, viu o núcleo descoberto na mesa e mandou bilhete ao pai pelo camareiro; aconselhou dizer ao rei que, antes de vender, quiseram que a Coroa soubesse primeiro, e avisou que, se o núcleo for a casas de comércio, quem ganha é Rudolf. Pede para copiar o relatório. Audiência com o rei amanhã de manhã."
+  },
+  "menu": {
+    "options": [
+      "Deixar o camareiro copiar o relatório; o núcleo fica com os Quincy até amanhã.",
+      "\"Alteza. Se a Coroa não quiser, vendemos a quem pagar. Mas a senhora pode pagar antes da Coroa.\"",
+      "Sair da sala de Hilda direto para o ninho com Gerard e Pernida, e trazer ao rei amanhã a cabeça de uma wyvern.",
+      "[Antecedente: governo e corte] Propor a Hilda o acordo antes da audiência: o apoio dos Quincy a ela, em troca do Vale.",
+      "Voltar para casa e passar a tarde e a noite preparando a audiência com os quatro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 171,
+  "clock_after": {
+    "absolute_day": 162019,
+    "minute": 610,
+    "label": "K450 Primavera 20, 10:10"
+  },
+  "assigned": {
+    "events": [
+      "E000344"
+    ],
+    "knowledge": [
+      "K1321",
+      "K1322",
+      "K1323",
+      "K1324",
+      "K1325",
+      "K1326",
+      "K1327"
+    ],
+    "facts": [
+      "F0077"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T01:30:59+00:00",
+  "seal": "4c974a5494d5bfb2ada5fd4213e735066cfe6f87caa234c78a3e3884ac96be03"
+}

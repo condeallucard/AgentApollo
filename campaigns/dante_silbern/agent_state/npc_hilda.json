@@ -9,22 +9,28 @@
     }
   ],
   "intentions": [
-    "Redigir na noite do dia 16 o relato de testemunha (vitória sem corte, cura de Rolf com o nome de Dante, chuva criada com uma palavra), com assinatura de Walter, anexo ao pedido de audiência",
-    "Aguardar resposta à audiência solicitada"
+    "Abrir a audiência amanhã com a proposta de cessão do Vale, como relação entre vizinhos",
+    "Que o núcleo vá para a Coroa e não para as casas de comércio de Rudolf",
+    "Ter cópia do relatório das wyverns para o pai"
   ],
-  "mood": "abalada e calculando, a carta ao pai crescendo",
+  "mood": "afiada, fazendo contas",
   "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
-    "day": 162019
+    "day": 162022
   },
-  "wants_checked": 162016,
+  "wants_checked": 162019,
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Espera a resposta do pai à audiência; não manda nada aos Quincy enquanto ela não vier.",
-    "uses_knowledge": []
+    "turn": "T000175",
+    "decision": "Diz sem rodeio que a casa dela não cobre a oferta da guilda; confirma que abre a audiência com a proposta do Vale, como cessão entre vizinhos, porque foi o que pediu ao pai; aconselha Dante a pôr ele mesmo o núcleo e as wyverns na mesa depois que ela abrir, e faz a conta de que a oferta da guilda passa de seis estações de saldo do Vale; continua com a mão no relatório, esperando a resposta sobre a cópia.",
+    "uses_knowledge": [
+      "K0791",
+      "K0803",
+      "K0814",
+      "K1318"
+    ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000138",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000175",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

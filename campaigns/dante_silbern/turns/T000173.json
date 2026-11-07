@@ -1,0 +1,59 @@
+{
+  "turn": "T000173",
+  "session": "S0004",
+  "base_revision": 169,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162019,
+    "minute": 580
+  },
+  "player_input": "Então avisa ao Rei que temos relatório de Wyverns em labirintos, 5. E que talvez não tenha ninguém capaz de derrotar além de nós, 5 Wyverns seria uma party de 5 Ranks S, bem caro. E que conseguimos um item mágico de Labirinto, fonte de Mana de Golem. (Mostrar para ela). Vim para avisar. Porque se não iremos vender.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Sala de recepção de Hilda no Palácio de Prata · 🕰️ Dia 20 da primavera de K450, manhã · 📅 Audiência dos Quincy com o rei Konrad no Palácio de Prata, levados pela princesa Hilda, sobre a cessão do Vale do Freixo (amanhã, manhã) · Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes (dia 22 da primavera, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\n— Então avise o seu pai, alteza — diz Dante. — Temos um relatório. Wyverns, no labirinto a oeste. Cinco.\n\nPernida põe a folha dobrada sobre as cartas de Hilda.\n\n— Talvez não haja ninguém capaz de derrotá-las além de nós — continua Dante, sem pressa. — Cinco wyverns seriam uma party de cinco ranks S. Muito caro, para quem tiver de pagar. — Olha para Pernida. — E conseguimos um item mágico do labirinto. A fonte de mana do golem.\n\nPernida tira o pano.\n\nA brasa aparece na gaiola das correntes, laranja e vermelha, pulsando devagar sobre o tampo de nogueira. A luz dela sobe pelas cartas, pelo selo partido, pelo rosto de Hilda. A sala esquenta um pouco, como se alguém tivesse aberto a porta de um forno no corredor.\n\n— Vim para avisar — diz Dante. — Porque, se não, vamos vender.\n\n---\n\nHilda não toca no núcleo. Senta, puxa o relatório e lê. Lê do jeito que lia as cartas quando eles entraram: rápido na primeira vez, devagar na segunda, com o dedo parado na linha dos cinco corações. Depois olha a brasa por um tempo que dá para contar três pulsos.\n\n— Isto bebe do ar — diz. Não é pergunta.\n\n— E não seca — diz Pernida. — Seu pai sabe ler mana?\n\n— Meu pai sabe ler gente. — Hilda vira a cabeça para o batente. — Senhor Rolf. O senhor é a única placa S nesta sala. O senhor desceria?\n\nRolf não se mexe do batente.\n\n— Uma, sozinho. Talvez. — Pausa. — Cinco, não. — Olha para Gerard. — Com eles, desço.\n\n— As cinco são nossas, alteza, se o rei quiser! — diz Gerard, e o vidro da janela alta vibra.\n\nHilda olha para ele, só olha, e Gerard fecha a boca com um estalo de dentes.\n\n---\n\nEla puxa uma folha limpa, molha a pena e escreve sem parar: seis linhas de letra apertada, que não deixam ver nada de onde Dante está. Dobra, aquece a cera na vela da mesa e aperta o anel de sinete por cima. Toca uma sineta. Um camareiro grisalho de libré azul entra, recebe o bilhete com as duas mãos e sai sem que ninguém diga o nome do rei.\n\n— Ele vai ler antes do jantar — diz Hilda. — Amanhã ele entra na sala já sabendo. É melhor assim. Ele odeia surpresa.\n\nEla cruza as mãos sobre o relatório.\n\n— Agora o conselho, senhor Dante, que é de graça e vale mais que o núcleo. — Os olhos cinzentos não piscam. — Amanhã, não diga \"senão vendemos\". Meu pai é velho, está doente e passou a vida inteira cercado de gente que diz \"senão\". Ele não gosta de ameaça. Gosta de quem resolve. Diga que, antes de vender, vocês quiseram que a Coroa soubesse primeiro. É a mesma frase. Ele vai ouvir outra.\n\nBate de leve na mesa, perto da brasa, sem encostar.\n\n— E se vender, saiba a quem. Uma fonte de mana que não seca, numa casa de comércio, vira oficina, vira frota, vira dinheiro. E as casas de comércio desta cidade apostam no meu irmão Rudolf. Se o núcleo for para elas, quem chega mais forte à sucessão não é a Coroa. É ele.\n\nPernida inclina a cabeça para Hilda, depois para Dante.\n\n— Posso pedir uma coisa? — Hilda empurra o relatório um dedo na direção de Pernida. — O meu camareiro copia isto em uma hora. A cópia vai para o meu pai. O original volta para vocês.\n\nAo lado da janela alta, Aden continua encostado na parede, de olhos fechados, com o rosto voltado para dentro do palácio.\n\nO núcleo pulsa na mesa entre eles.\n\n⚙️ Hilda leu o relatório, viu o núcleo e mandou um bilhete ao rei. O conselho dela: dizer que a Coroa soube primeiro, e não vender a casas de comércio, que fortalecem Rudolf. Ela pede para copiar o relatório. Audiência amanhã de manhã.\n\n1. Deixar o camareiro copiar o relatório; o núcleo fica com os Quincy até amanhã.\n2. \"Alteza. Se a Coroa não quiser, vendemos a quem pagar. Mas a senhora pode pagar antes da Coroa.\"\n3. Sair da sala de Hilda direto para o ninho com Gerard e Pernida, e trazer ao rei amanhã a cabeça de uma wyvern.\n4. [Antecedente: governo e corte] Propor a Hilda o acordo antes da audiência: o apoio dos Quincy a ela, em troca do Vale.\n5. Voltar para casa e passar a tarde e a noite preparando a audiência com os quatro.\n6. Outra ação (descreva)",
+  "revision_after": 170,
+  "clock_after": {
+    "absolute_day": 162019,
+    "minute": 580,
+    "label": "K450 Primavera 20, 09:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T01:30:22+00:00",
+  "seal": "fb5a113064c560ed7e3a26d8e495a833a885f519e28ae5ab0f79ed66cf630d4b"
+}

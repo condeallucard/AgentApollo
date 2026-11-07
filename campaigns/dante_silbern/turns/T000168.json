@@ -1,0 +1,44 @@
+{
+  "turn": "T000168",
+  "session": "S0004",
+  "base_revision": 165,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 948
+  },
+  "player_input": "Opção 4: \"Pernida. Guarde na memória o caminho até o ninho. Albrecht dirá quanto vale uma wyvern antes de nós sabermos.\"",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

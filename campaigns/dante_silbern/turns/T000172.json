@@ -1,0 +1,581 @@
+{
+  "turn": "T000172",
+  "session": "S0004",
+  "base_revision": 168,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162019,
+    "minute": 480
+  },
+  "player_input": "Vender o Elmo pelos 10 para Albrecht. Dizer a ele que vamos levar o Núcleo e ir com ele e com o relatório ao Palácio de Prata. Pedir para Frida gastar um pouco do dinheiro dela e comprar a roupa dos Quincys, botas novas, que vá fazer compras de cosméticos e beleza, porque acreditamos que pessoas bonitas trazem fertilidade e bons caminhos de prosperidade; talvez ela nunca tenha tido dinheiro suficiente para isso. Depois paramos no Palácio de Prata, esperando audiência com a coroa.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Turno composto: Dante vende o elmo a Albrecht por 10 ouros, diz que fica com o núcleo e vai com ele e o relatório ao Palácio de Prata; pede a Frida que gaste um pouco do dinheiro dela em roupa Quincy, botas novas e cosméticos, porque acredita que beleza traz fertilidade e prosperidade; depois espera no Palácio de Prata a audiência com a Coroa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "quando o rei Konrad recebe os Quincy (lista fixada antes: 1–2 hoje à tarde; 3–4 amanhã, dia 21; 5–6 dia 23)",
+      "why": "o rei velho e doente recebe pela agenda da corte; a resposta concedeu a audiência (oráculo deste turno); a data é da corte",
+      "log_id": "D000176",
+      "id": "r1"
+    },
+    {
+      "formula": "1d1001+499",
+      "mode": "normal",
+      "dice": [
+        297
+      ],
+      "kept": 297,
+      "modifier": 499,
+      "total": 796,
+      "source": "engine",
+      "purpose": "roupa boa branca no estilo Quincy, sob medida, para Frida",
+      "why": "economy.json#items.roupa_boa 500–1500 (vestuario); os três trajes de Dante, Gerard e Pernida são roupa boa (inventário de Dante)",
+      "log_id": "D000177",
+      "id": "r2"
+    },
+    {
+      "formula": "1d101+99",
+      "mode": "normal",
+      "dice": [
+        46
+      ],
+      "kept": 46,
+      "modifier": 99,
+      "total": 145,
+      "source": "engine",
+      "purpose": "botas de couro engraxado sob medida, que não deixam entrar água",
+      "why": "lacuna da tabela: peça de vestuário de couro bom, entre roupa_simples (50–150) e roupa_boa (500–1500); faixa do GM 100–200",
+      "log_id": "D000178",
+      "id": "r3"
+    },
+    {
+      "formula": "1d21+19",
+      "mode": "normal",
+      "dice": [
+        19
+      ],
+      "kept": 19,
+      "modifier": 19,
+      "total": 38,
+      "source": "engine",
+      "purpose": "lanterna fechada de latão",
+      "why": "lacuna da tabela: equipamento de metal trabalhado, na faixa da adaga (20–60); faixa do GM 20–40",
+      "log_id": "D000179",
+      "id": "r4"
+    },
+    {
+      "formula": "1d201+99",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 99,
+      "total": 106,
+      "source": "engine",
+      "purpose": "cosméticos e beleza no mercado da capital: sabão perfumado, óleo de cabelo, perfume de flor, pente de osso, pó",
+      "why": "lacuna da tabela: luxo pequeno de mercado de capital, entre roupa_simples e roupa_boa; faixa do GM 100–300",
+      "log_id": "D000180",
+      "id": "r5"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A resposta da Coroa concede a Hilda a audiência com o rei Konrad sobre a cessão do Vale do Freixo aos Quincy?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "SCH0012: o teor se decide pelo que a corte quer; a agenda da Coroa é escolher o herdeiro e segurar as facções antes de morrer (political_map coroa_asura), e uma força como a do relato (Rolf, S, rendido em duas trocas; cura; chuva com uma palavra) é algo a segurar antes que outra facção segure; quem pede é a filha dele. Contra: cessão soberana de terra direta da Coroa a casa sem nome",
+      "roll": 51,
+      "answer": "SIM",
+      "log_id": "D000175"
+    }
+  ],
+  "resolution": "Venda do elmo sem resistência: 10 ouros (20000 cobres), divididos em cinco partes de 4000 (acerto do grupo, M0004). Albrecht, pela iniciativa vencida, reage à recusa do núcleo: a oferta de 504 ouros fica de pé até a capital pedir. Frida aceita por decisão própria e compra no mercado da capital: roupa boa branca no estilo Quincy, pronta e ajustada no corpo (r2 796), botas de couro engraxado (r3 145), lanterna fechada de latão (r4 38), cosméticos (r5 106): 1085 cobres; botas, lanterna e cosméticos são lacunas da tabela de economia, com faixa do GM registrada no dado. Gerard, pela iniciativa, manda Frida voltar e contar o preço de tudo, como relato de missão. A resposta da Coroa (SCH0012): oráculo provável, 51, SIM: o rei Konrad concede a audiência sobre o Vale do Freixo; a data é da corte, r1 = 3, amanhã, dia 21, de manhã. Hilda, pela iniciativa (laço com Gerard), recebe os Quincy na sala dela, dá a notícia e pede que Gerard venha de armadura, porque o rei vai querer ver o homem que rendeu Rolf. Pernida guarda a busca de candidatos para a cidade enquanto espera.",
+  "npc_decisions": [
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Compra o elmo por 10 ouros e aceita sem insistir que os Quincy levem o núcleo; diz que a oferta de 504 ouros fica de pé até a capital pedir.",
+      "uses_knowledge": [
+        "K1301"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "metódico, de olho no núcleo",
+        "intentions": [
+          "Comprar o núcleo dos Quincy por 504 ouros à vista se eles voltarem",
+          "Pendurar o elmo na parede do salão",
+          "Segurar o ninho de wyverns fora do quadro até o dia 22 e depois registrá-lo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Fica vermelha quando o rei fala de beleza, pergunta se cosmético também é para Quincy, aceita e vai sozinha; compra o branco ajustado no corpo, botas que não deixam entrar água, a lanterna de latão que queria e, por último, beleza, devagar, cheirando tudo; volta à casa da Berta e conta pelo Elo, sem gritar.",
+      "uses_knowledge": [
+        "K1302"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "envergonhada e feliz, com dinheiro no bolso pela primeira vez",
+        "intentions": [
+          "Servir o rei e o Lichtreich a vida inteira",
+          "Mostrar a Gerard o que comprou e quanto custou",
+          "Aprender a falar pelo Elo sem gritar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Diz a Frida que volte e conte o preço de cada coisa, como relato de missão; no palácio, ouve Hilda pedir a armadura e aceita na hora, com orgulho.",
+      "uses_knowledge": [
+        "K1296"
+      ],
+      "initiative": true,
+      "motive": [
+        "G4"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "glorioso, com audiência real amanhã",
+        "intentions": [
+          "Ir à audiência de armadura ao lado do rei",
+          "Ouvir o relato das compras de Frida",
+          "Voltar ao quarto andar e caçar as wyverns, se o rei der a palavra"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Leva o núcleo e o relatório ao palácio e, enquanto espera, olha os criados e guardas como quem procura gente que valha a pena para o rei; guarda a busca para depois.",
+      "uses_knowledge": [
+        "K1297"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, num lugar novo",
+        "intentions": [
+          "Saber o que o rei fará com o relatório e o núcleo",
+          "Procurar em Ars adultos voluntários com potencial, também de ofício",
+          "Entender quem amarrou o núcleo"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Recebe os Quincy na sala dela, dá a resposta da Coroa (audiência concedida, amanhã de manhã) e pede que Gerard venha de armadura, porque o pai vai querer ver o campeão.",
+      "uses_knowledge": [
+        "K0944"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "com pressa contida, a audiência na mão",
+        "intentions": [
+          "Levar os Quincy ao pai amanhã de manhã e sair com apoio para a sucessão",
+          "Saber o que os Quincy trouxeram ao palácio"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_elmo_golem_ferro"
+      },
+      "reason": "vendido a Albrecht por 10 ouros"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 4000,
+      "reason": "1/5 da venda do elmo do golem (10 ouros)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "money.copper",
+      "value": 4000,
+      "reason": "1/5 da venda do elmo do golem"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 4000,
+      "reason": "1/5 da venda do elmo do golem"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "money.copper",
+      "value": 4000,
+      "reason": "1/5 da venda do elmo do golem"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_frida.json",
+      "path": "money.copper",
+      "value": 4000,
+      "reason": "1/5 da venda do elmo do golem"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/npc_frida.json",
+      "path": "money.copper",
+      "value": -1085,
+      "reason": "roupa boa branca Quincy 796, botas 145, lanterna de latão 38, cosméticos 106 (r2–r5)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_frida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_traje_quincy_frida",
+        "name": "Roupa boa branca no estilo Quincy, ajustada no corpo de Frida",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 796,
+        "tags": [
+          "roupa"
+        ]
+      },
+      "reason": "compra no mercado de Ars (r2)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_frida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_botas_frida",
+        "name": "Botas de couro engraxado que não deixam entrar água",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 145,
+        "tags": [
+          "roupa"
+        ]
+      },
+      "reason": "compra (r3)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_frida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_lanterna_latao_frida",
+        "name": "Lanterna fechada de latão",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 38,
+        "tags": [
+          "equipamento",
+          "luz"
+        ]
+      },
+      "reason": "compra (r4)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_frida.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_cosmeticos_frida",
+        "name": "Sabão perfumado, óleo de cabelo, perfume de flor, pente de osso e pó",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 106,
+        "tags": [
+          "beleza"
+        ]
+      },
+      "reason": "compra (r5)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta das compras à casa da Berta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_sala_hilda",
+      "reason": "recebido por Hilda no Palácio de Prata"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_sala_hilda",
+      "reason": "com Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_sala_hilda",
+      "reason": "com Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_sala_hilda",
+      "reason": "com Dante"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0016",
+        "day": 162020,
+        "description": "Audiência dos Quincy com o rei Konrad no Palácio de Prata, levados pela princesa Hilda, sobre a cessão do Vale do Freixo",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_prata",
+          "actors": [
+            "pc_dante",
+            "npc_hilda"
+          ],
+          "importance": 8
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_frida",
+      "item": {
+        "belief": "O rei pediu que ela gastasse um pouco do próprio dinheiro em roupa branca dos Quincy, botas e beleza, porque acredita que a beleza traz fertilidade e bons caminhos de prosperidade.",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A resposta da Coroa concede a Hilda a audiência com o rei Konrad sobre a cessão do Vale do Freixo aos Quincy? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A Coroa respondeu ao pedido de Hilda: o rei Konrad recebe os Quincy em audiência no Palácio de Prata na manhã do dia 21 da primavera de K450, sobre a cessão do Vale do Freixo.",
+      "about": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "tags": [
+        "coroa",
+        "audiencia"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Na guilda de Ars, Dante vende a Albrecht o elmo do golem de ferro antigo por 10 ouros, divididos em cinco partes, e diz que fica com o núcleo para levá-lo com o relatório ao Palácio de Prata; Albrecht diz que a oferta de 504 ouros pelo núcleo fica de pé.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da guilda, Dante pede a Frida que gaste um pouco do dinheiro dela em roupa branca dos Quincy, botas novas e cosméticos, porque acredita que a beleza traz fertilidade e bons caminhos de prosperidade. Frida aceita e vai sozinha ao mercado; compra roupa boa branca no estilo Quincy ajustada no corpo, botas de couro engraxado, lanterna de latão e sabão perfumado, óleo de cabelo, perfume de flor, pente de osso e pó, por 1085 cobres, e volta à casa da Berta.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_guilda_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No Palácio de Prata, a princesa Hilda recebe Dante, Gerard, Pernida e Rolf na sala dela: a resposta da Coroa chegou nesta manhã, e o rei Konrad concede a audiência sobre a cessão do Vale do Freixo, amanhã de manhã; Hilda pede que Gerard venha de armadura, porque o rei vai querer ver o homem que rendeu Rolf.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 20, manhã: Dante vende o elmo a Albrecht (10 ouros, cinco partes) e fica com o núcleo; Frida compra roupa branca Quincy, botas, lanterna e cosméticos (1085). No Palácio de Prata, Hilda dá a resposta da Coroa: audiência com o rei Konrad amanhã de manhã.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 100
+  },
+  "scene": {
+    "location": "loc_sala_hilda",
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_hilda"
+    ],
+    "time_label": "manhã,dia20",
+    "situation": "Sala de recepção de Hilda no Palácio de Prata, manhã do dia 20: Hilda deu a resposta da Coroa, audiência com o rei Konrad amanhã de manhã sobre o Vale do Freixo, e pediu Gerard de armadura. Dante, Gerard, Pernida e Rolf estão com ela; Pernida tem o núcleo e o relatório das wyverns, que Hilda ainda não viu. Frida fez compras e voltou à casa da Berta."
+  },
+  "menu": {
+    "options": [
+      "Mostrar a Hilda o relatório das wyverns e o núcleo agora, e dizer o que os Quincy querem pôr na mesa do rei amanhã.",
+      "Guardar o relatório e o núcleo para a audiência e mostrar só ao rei, diante dela.",
+      "[Antecedente: governo e corte] Propor a Hilda um acordo antes da audiência: o apoio dos Quincy a ela, em troca do Vale.",
+      "Agradecer, voltar para casa e preparar a audiência com os quatro esta noite.",
+      "Pedir a Hilda que Frida também entre amanhã, vestida de branco."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Sala de recepção de Hilda no Palácio de Prata · 🕰️ Dia 20 da primavera de K450, manhã · 📅 Audiência dos Quincy com o rei Konrad no Palácio de Prata, levados pela princesa Hilda, sobre a cessão do Vale do Freixo (amanhã, manhã) · Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes (dia 22 da primavera, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\n— O elmo é seu, Albrecht. Pelos dez — diz Dante. — O núcleo fica conosco. Vamos levá-lo ao Palácio de Prata, com o relatório.\n\nAlbrecht conta dez ouros na mesa sem discutir. Pernida os divide em cinco montes antes que alguém peça.\n\n⚙️ Elmo vendido · 10 ouros (20.000 cobres) · 4.000 para cada um dos cinco\n\n— A oferta pelo núcleo fica de pé — diz Albrecht, guardando a folha da avaliação na gaveta, não no lixo. — Quinhentos e quatro, à vista. Até a capital pedir. Quando pedir, o preço muda.\n\n---\n\nNa porta da guilda, no sol da manhã, Dante para diante de Frida.\n\n— Frida. — Ela endireita as costas sem querer. — Gaste um pouco do que é seu. Vista o branco dos Quincy. Compre botas novas. E depois vá onde vendem as coisas de beleza, e compre o que quiser. — Uma pausa curta. — Eu acredito que a beleza traz fertilidade e bons caminhos. Prosperidade. Talvez você nunca tenha tido dinheiro para isso. Agora tem.\n\nO rosto de Frida fica vermelho do pescoço até as orelhas, que descem e sobem de novo.\n\n— Cosmético — diz, como quem repete uma palavra em língua estrangeira. — Também é coisa de Quincy?\n\n— Agora é — diz Gerard, e bate no ombro dela. — E volte, irmã, e conte o preço de cada coisa. Relato de missão!\n\nFrida olha a bolsa no cinto, pesada pela primeira vez na vida, e vai.\n\n---\n\nPelo Elo, enquanto o resto do grupo sobe a rua alta, a brasa nova chega aos pedaços, sem gritar.\n\nUma costureira no beco dos alfaiates, que tira as medidas dela com uma fita encerada e assobia baixo no peito, sem comentar. Um casaco branco, de botões de osso, pronto na prateleira e aberto nas costuras para caber; a calça branca apertada nos joelhos; tudo ajustado no corpo enquanto ela espera de pé, com os braços abertos. Um sapateiro anão que bate com os nós dos dedos no couro engraxado e diz que água não entra nem com reza. A lanterna de latão, fechada, que ela quer desde o primeiro andar. E, por último, devagar, uma banca de beleza perto do mercado de flores, onde ela cheira tudo duas vezes antes de escolher: um sabão de lavanda, óleo para o cabelo, um vidrinho de perfume de flor de laranjeira, um pente de osso e uma caixa pequena de pó.\n\n🎲 Roupa boa branca no estilo Quincy, ajustada · 1d1001+499 = **796**\n🎲 Botas de couro engraxado · 1d101+99 = **145**\n🎲 Lanterna fechada de latão · 1d21+19 = **38**\n🎲 Cosméticos · 1d201+99 = **106**\n⚙️ Frida gasta 1.085 cobres e fica com 59.226 · botas, lanterna e cosméticos não estão na tabela de economia: faixa do GM registrada no dado\n\n*Meu rei,* chega por fim, já da casa da Berta, sem gritar. *Comprei. Tudo. Sobrou quase tudo.* Uma pausa. *O perfume custou mais que a lanterna.*\n\n---\n\nA rua alta é calçada de pedra cinzenta e cheira a cavalo escovado e a pão de padaria rica. Na porta de uma casa de dois andares, uma serviçal humana adulta, de cabelo preso num lenço, varre a soleira com a chapa de servidão por dívida pendurada no cinto, e não levanta os olhos quando o grupo passa.\n\nO Palácio de Prata não é de prata. É de pedra clara, tão polida que o sol da manhã escorre por ela como água, e é daí que vem o nome. Os guardas do portão olham Gerard antes de olhar qualquer outro, e um deles reconhece Rolf e se endireita. Um pajem de libré azul leva o recado para dentro e volta correndo antes de os outros guardas terminarem de encarar a capa branca de Gerard.\n\nHilda os recebe na mesma sala de antes: a mesa coberta de cartas, o selo de cera aberto ao lado, a janela alta com a luz batendo no tampo. Está de pé quando eles entram. É uma mulher alta, de um metro e setenta e dois, ombros retos, cintura marcada no vestido azul-escuro de gola quadrada, os seios grandes sob o corpete justo, quadris largos na proporção do resto. A trança castanho-escura cai pelo ombro. Os olhos cinzentos vão direto a Dante, como sempre vão à pessoa que decide.\n\n— Chegou hoje de manhã — diz, antes de qualquer cumprimento, e ergue uma folha com o selo real partido ao meio. — A resposta do meu pai.\n\n🔮 A Coroa concede a audiência? · provável · d100 **51** → **SIM**\n🎲 Quando · 1d6 = **3** → amanhã, dia 21, de manhã\n\n— Ele recebe vocês. Amanhã, na primeira hora da manhã, na sala do trono pequena. — Põe a folha na mesa e alisa o vinco com dois dedos. — Ele leu o relato inteiro, com a assinatura de Walter. Leu a parte da chuva duas vezes, pelo que me disse o camareiro.\n\nEla se vira para Gerard.\n\n— E venha de armadura, senhor Gerard. Inteira. Meu pai vai querer ver com os próprios olhos o homem que fez Rolf se render em duas trocas.\n\nGerard põe a mão no peito, sobre a armadura frouxa nas costuras.\n\n— Alteza, eu irei de armadura, de capa e de milagre, se o milagre couber na sala!\n\nRolf, no batente, fecha os olhos um instante, como quem já sabe que vai ouvir aquilo contado em toda taverna de Ars.\n\nPernida não fala. Fica de pé ao lado de Dante, com o relatório dobrado numa mão e o núcleo coberto pelo pano na outra. A brasa esquenta o pano por baixo. Hilda olha para o volume uma vez, rápido, e volta a olhar para Dante, esperando.\n\nEncostado na parede ao lado da janela alta, Aden está de olhos fechados, com o rosto voltado para dentro do palácio, para onde fica o rei.\n\n⚙️ Audiência com o rei Konrad amanhã de manhã, sobre o Vale do Freixo; Gerard vai de armadura. Hilda ainda não viu o relatório nem o núcleo. Frida está na casa da Berta com as compras. O ninho fica reservado aos Quincy até a manhã do dia 22.\n\n1. Mostrar a Hilda o relatório das wyverns e o núcleo agora, e dizer o que os Quincy querem pôr na mesa do rei amanhã.\n2. Guardar o relatório e o núcleo para a audiência e mostrar só ao rei, diante dela.\n3. [Antecedente: governo e corte] Propor a Hilda um acordo antes da audiência: o apoio dos Quincy a ela, em troca do Vale.\n4. Agradecer, voltar para casa e preparar a audiência com os quatro esta noite.\n5. Pedir a Hilda que Frida também entre amanhã, vestida de branco.\n6. Outra ação (descreva)",
+  "revision_after": 169,
+  "clock_after": {
+    "absolute_day": 162019,
+    "minute": 580,
+    "label": "K450 Primavera 20, 09:40"
+  },
+  "assigned": {
+    "events": [
+      "E000341",
+      "E000342",
+      "E000343"
+    ],
+    "knowledge": [
+      "K1303",
+      "K1304",
+      "K1305",
+      "K1306",
+      "K1307",
+      "K1308",
+      "K1309",
+      "K1310",
+      "K1311",
+      "K1312",
+      "K1313",
+      "K1314",
+      "K1315",
+      "K1316",
+      "K1317",
+      "K1318",
+      "K1319",
+      "K1320"
+    ],
+    "facts": [
+      "F0075",
+      "F0076"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T01:02:23+00:00",
+  "seal": "d64b7a0e77d0de8b53c900af03e45aa6a3fddbef07fccba731d027224364ce5f"
+}

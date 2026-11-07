@@ -32,18 +32,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Voltar ao rei com a vitória",
-    "Levar a parte do Rei para casa"
+    "Ir à audiência de armadura ao lado do rei",
+    "Caçar as cinco wyverns, se o rei der a palavra",
+    "Ouvir o relato das compras de Frida"
   ],
-  "mood": "cansado, ferido e satisfeito",
+  "mood": "glorioso e impaciente",
   "next_initiative": {
-    "day": 162018
+    "day": 162023
   },
   "last_decision": {
-    "turn": "T000165",
-    "decision": "Desvia Hoffnung do peito para não tocar o coração, como o rei pediu; apara o último golpe e o golem cai; avisa o rei que fechou a conta.",
+    "turn": "T000174",
+    "decision": "Confirma em voz de praça que as cinco são dos Quincy se o rei quiser, e se cala quando Hilda olha para ele.",
     "uses_knowledge": [
-      "K1188"
+      "K1314"
     ]
   },
   "reflections": [
@@ -63,7 +64,7 @@
     }
   ],
   "trajectory": "O rei confiou ao coração a casa dos Quincy.",
-  "wants_checked": 162018,
+  "wants_checked": 162019,
   "static_decisions": 0,
-  "last_appearance_turn": "T000165"
+  "last_appearance_turn": "T000175"
 }

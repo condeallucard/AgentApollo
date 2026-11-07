@@ -1,0 +1,326 @@
+{
+  "turn": "T000167",
+  "session": "S0004",
+  "base_revision": 164,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 918
+  },
+  "player_input": "Dizer que tragam o elmo, e olhem o que tem no quarto andar, só olhar. E me reportar o que tem. Se tiver algo interessante quero saber, principalmente monetário, que é o que precisamos atualmente para sermos realeza.",
+  "intent": {
+    "type": "exploration.scout",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Pelo Elo, Dante manda Gerard trazer o elmo do golem e o grupo olhar o quarto andar, só olhar, e reportar o que há, sobretudo o que tiver valor em dinheiro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d4",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "fauna do quarto andar, faixa S (lista fixada antes: 1 wyverns de caverna num ninho, 2 basiliscos, 3 colônia de vermes de rocha do tamanho de carroças, 4 quimera)",
+      "why": "oráculo NÃO excepcional: o quarto andar não é o fundo e é pior; a fauna sobe por andar e chega ao topo da faixa do labirinto (S); lista do GM, uma por andar, sem repetir o golem",
+      "log_id": "D000165",
+      "id": "r1"
+    },
+    {
+      "formula": "1d4+1",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 1,
+      "total": 5,
+      "source": "engine",
+      "purpose": "quantas wyverns de caverna adultas Pernida conta pelo batimento no ninho do quarto andar",
+      "why": "ninho de wyvern de caverna é bando pequeno; 2 a 5 adultas; Pernida sente o batimento pelo fluxo de mana (feito casual CON 30 da ficha)",
+      "log_id": "D000167",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O quarto andar do labirinto oeste é o fundo, a câmara da relíquia que o golem S guardava?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "SM §23: o guardião fica no fundo protegendo a relíquia; a faixa do labirinto vai até S (fauna.json#bands.labirinto: guardião do fundo S) e o golem é S; ele guardava a descida e matava a fauna do andar. Contra: só três andares vistos e não se sabe quantos há (T000159). F0063 e F0066 não dizem o que há embaixo.",
+      "roll": 99,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000164"
+    },
+    {
+      "question": "Há, à vista da escada do quarto andar, algo de valor que se venda (ovos do ninho, cristais de mana na pedra, restos de aventureiros com equipamento)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "SM §23: cada camada mais funda tem tesouro melhor e itens mágicos reais vêm de labirinto; o golem matava a fauna do terceiro andar, não a do quarto, então o ninho vive e ninho tem ovos; ninguém desceu antes (F0066).",
+      "roll": 93,
+      "answer": "NÃO",
+      "log_id": "D000166"
+    }
+  ],
+  "resolution": "Gerard arranca o elmo do golem sem dado (FOR 30, sem resistência). Pernida decide descer sozinho e sem luz e para no último degrau, sem entrar: lê o andar pelo fluxo de mana (feito casual CON 30 da ficha), sem dado, porque ninguém resiste a quem não chega perto. Oráculo 1 (provável, 99): NÃO excepcional, e o pior no escopo da pergunta é que o quarto andar não só não é o fundo como tem fauna S viva: uma caverna natural de mana mais densa, com um ninho de wyverns de caverna (r1) e, do outro lado, uma fenda que desce mais. Cinco adultas dormindo (r2). Oráculo 2 (provável, 93): NÃO, não há nada que se venda à vista da escada: nem cristal, nem restos, nem ovos à vista. O valor do andar, se houver, são as próprias wyverns (fauna.json#hunting.loot_is_economy), sem preço conhecido por ninguém do grupo. Iniciativa devida do mundo vivo: Aden se levanta do banco do pátio e vem sentar à mesa da cozinha, ao lado da garrafa fechada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Ri, arranca o elmo do golem com o cano e tudo e o põe debaixo do braço; quer descer junto, mas aceita ficar quando Pernida lembra que ele sangra e faz barulho; ao ouvir as cinco wyverns, pede a palavra do rei para voltar e caçá-las.",
+      "uses_knowledge": [
+        "K1244"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ferido, orgulhoso e com fome de mais uma luta",
+        "intentions": [
+          "Levar o elmo e a vitória ao rei",
+          "Voltar ao quarto andar e caçar as wyverns, se o rei der a palavra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Decide descer sozinho e sem luz, porque é a que faz menos barulho e lê pelo fluxo de mana; para no último degrau, sem entrar; conta ao rei o que sentiu e pergunta o que se vende de uma wyvern.",
+      "uses_knowledge": [
+        "K1245"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atenta e curiosa, com o núcleo nas mãos",
+        "intentions": [
+          "Levar o núcleo inteiro ao rei",
+          "Entender o que é a brasa e quem a fez",
+          "Saber o que vale uma wyvern"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Fica na boca da escada com a espada meio puxada enquanto Pernida desce; ao ouvir que são cinco do tamanho de carroças, diz que hoje não, com Gerard sangrando.",
+      "uses_knowledge": [
+        "K1242"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "prudente, refazendo as contas sobre os Quincy",
+        "intentions": [
+          "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Cobre a lanterna com a capa quando Pernida pede escuro e fica calada ouvindo o relato, de olhos no elmo.",
+      "uses_knowledge": [
+        "K1243"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "assombrada e viva, com coragem nova",
+        "intentions": [
+          "Contar a todo mundo que mataram um rei",
+          "Comprar lanterna de latão e botas que não deixem entrar água",
+          "Ser útil como Gerard e Pernida"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Levanta-se do banco do pátio e vem sentar à mesa da cozinha, ao lado da garrafa fechada, de olhos fechados, calado: a ceia e o vinho do ritual tocam o que ele acompanha.",
+      "uses_knowledge": [
+        "K1210"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sereno, à mesa do filho",
+        "intentions": [
+          "Acompanhar o filho sem decidir suas ações",
+          "Estar à mesa quando o vinho for aberto"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_elmo_golem_ferro",
+        "name": "Elmo do golem de ferro antigo: ferro escuro sem rosto, do tamanho de um barril, com o toco do cano de ferro que subia do peito",
+        "qty": 1,
+        "weight_kg": 40,
+        "value_copper": 0,
+        "tags": [
+          "material",
+          "monstro_S",
+          "prova",
+          "a_avaliar"
+        ],
+        "source": "T000167: arrancado por Gerard do golem S do terceiro andar"
+      },
+      "reason": "Dante manda trazer o elmo; Gerard o arranca (FOR 30, sem dado)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_labirinto_oeste.json",
+      "path": "state",
+      "value": "Aranha morta no covil do primeiro andar. Segundo andar mapeado (T000150); mantícora guardiã abatida. Terceiro andar mapeado; golem de ferro antigo S abatido na câmara da descida (T000165), carcaça ajoelhada ali, sem elmo nem núcleo. Quarto andar visto da escada por Pernida (T000167): caverna natural de mana densa, ninho de cinco wyverns de caverna S, fenda que desce mais; não explorado.",
+      "reason": "olhar do quarto andar"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pelo Elo, Pernida conta: o quarto andar do labirinto oeste é uma caverna natural enorme, de mana mais densa; cinco wyverns de caverna adultas, rank S, dormem num ninho de ossos e pedra; nada de valor à vista da escada; do outro lado, uma fenda desce mais, com ar quente: não é o fundo. Gerard traz o elmo do golem.",
+        "about": [
+          "loc_labirinto_oeste"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O quarto andar do labirinto oeste de Ars é uma caverna natural enorme, de mana mais densa que a dos andares de cima, com um ninho de cinco wyverns de caverna adultas, rank S, sobre ossos e pedra; do outro lado da caverna, uma fenda desce mais, de onde sobe ar quente: o labirinto continua abaixo.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "labirinto",
+        "fauna",
+        "descida"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Pelo Elo, Dante manda trazer o elmo do golem e olhar o quarto andar, só olhar. Gerard arranca o elmo do golem com cano e tudo. Pernida desce sozinho e sem luz a escada da descida e para no último degrau: o quarto andar do labirinto oeste é uma caverna natural enorme, de mana mais densa, com um ninho de cinco wyverns de caverna adultas, rank S, vivas e dormindo sobre ossos e pedra; não há à vista nada que se venda; do outro lado, uma fenda desce mais, de onde sobe ar quente. Pernida volta e conta pelo Elo.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Na cozinha da casa da Berta, Aden se levanta do banco do pátio, entra pela porta da cozinha e senta à mesa comprida, ao lado da garrafa fechada do ritual, de olhos fechados, a mão direita sobre o joelho.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_aden"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 19, tarde: Gerard arranca o elmo do golem; Pernida olha o quarto andar da escada: caverna natural, ninho de cinco wyverns de caverna S, nada de valor à vista, fenda que desce mais. Aden vem sentar à mesa da cozinha, ao lado da garrafa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Cozinha da casa da Berta, tarde do dia 19: o jantar pronto e a garrafa do ritual fechada; Aden sentado à mesa ao lado dela. Pelo Elo: no labirinto, Gerard (146/300) tem o elmo do golem, Pernida o núcleo; o quarto andar é um ninho de cinco wyverns de caverna S dormindo, sem nada de valor à vista, e o labirinto desce mais. O grupo está na boca da escada do quarto andar; a volta leva umas duas horas."
+  },
+  "menu": {
+    "options": [
+      "\"Voltem. O carneiro esfria, e as wyverns sabem esperar.\"",
+      "\"Gerard. Hoje não. Amanhã, curado, você terá a sua caça, e eu estarei lá para vê-la.\"",
+      "Ir pela sombra até a boca da escada e olhar o ninho com o Vislumbre, com os próprios olhos.",
+      "\"Pernida. Guarde na memória o caminho até o ninho. Albrecht dirá quanto vale uma wyvern antes de nós sabermos.\"",
+      "Olhar Aden sentado à mesa: \"Veio jantar, pai?\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 19 da primavera de K450, tarde · 📅 O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A (amanhã, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\nO vapor do carneiro sobe da panela e embaça a janela de baixo para cima. Dante tira a panela do fogo e a deixa no canto do fogão, onde a laje guarda o calor sem ferver.\n\n*Gerard,* diz pelo Elo, sem pressa. *Traga o elmo dele. A guilda gosta de ver o rosto do que morreu.* Uma pausa. *E olhem o quarto andar. Só olhem. Digam-me o que há lá embaixo. Se houver algo que valha ouro, quero saber. É ouro o que falta para a coroa.*\n\n---\n\nNa câmara, Gerard ri pelo nariz e sai sangue.\n\n— O rosto! — Vira-se para o golem ajoelhado. — Ouviu? O rei quer o seu rosto.\n\nO elmo é uma peça só de ferro escuro, do tamanho de um barril, sem fenda, sem boca, sem nada. Embaixo dele sai o cano por onde subia o brilho da brasa. Gerard o pega com as duas mãos pelas bordas, apoia a bota no ombro torto do golem e puxa. O ferro range, o cano entorta, e então o elmo se solta com cano e tudo, num estalo seco que ecoa pelo andar inteiro. Gerard o põe debaixo do braço como se fosse um balde.\n\nFrida olha o buraco que ficou no pescoço do golem. Lá dentro só tem escuro.\n\n— Pesa quanto isso? — pergunta.\n\n— Menos que a vitória — diz Gerard.\n\n---\n\nAtrás da carcaça, a descida espera: degraus de pedra lisa, iguais aos da câmara, que somem no preto depois do décimo.\n\nGerard dá um passo para lá. Pernida dá um passo e para na frente dele.\n\n— Eu desço.\n\n— Nós descemos.\n\n— Você está sangrando pelo nariz — diz Pernida. — E faz barulho até respirando. — Inclina a cabeça. — O rei disse só olhar. Você sabe olhar sem bater?\n\nGerard abre a boca. Fecha. Passa as costas da mão no bigode e a mão volta vermelha.\n\n— Vá — diz. — Mas se gritar, eu desço de cabeça.\n\n— Não vou gritar.\n\nEle se vira para Frida.\n\n— Apague isso.\n\nFrida não apaga. Tira a capa e embrulha a lanterna. A câmara fica marrom, depois preta, e só a brasa do núcleo, na gaiola presa à cintura de Pernida, dá um laranja fraco. Pernida a cobre com a mão enluvada, e sobra o escuro.\n\nRolf se põe na boca da escada com a espada meio fora da bainha.\n\n— Conto até quinhentos — diz. — Depois desço eu.\n\n---\n\nPernida desce sem luz.\n\nOs degraus lisos acabam no sexagésimo. Dali para baixo a pedra é bruta, molhada, torta, de caverna de verdade, sem mão nenhuma. O ar muda no meio do caminho: fica mais quente, mais grosso, e a mana do lugar aperta a pele como água funda aperta os ouvidos. Ele para no último degrau, com a bota na beira da rocha, e não pisa adiante.\n\nNão precisa de olhos. Abre o fluxo de mana do jeito que abre num salão cheio para contar quantos corações batem, e o andar se desenha nele.\n\nÉ uma caverna. Natural, enorme, do tamanho da praça do mercado de Ars, com o teto tão alto que o eco de uma gota leva um instante para voltar. O cheiro chega antes do resto: amônia, enxofre, carne velha.\n\nE cinco corações.\n\n🎲 Fauna do quarto andar · 1d4 = **1** → wyverns de caverna, num ninho\n🎲 Quantas · 1d4+1 = **5**\n\nBatem devagar, fundo, cada um do tamanho de um barril de vinho, no ritmo de quem dorme. Estão no meio da caverna, numa saliência de pedra coberta de ossos quebrados e cascalho, enroscadas umas nas outras. Pernida sente as asas fechadas como couro dobrado, os pescoços compridos enrolados sobre o próprio corpo, as caudas pesadas atravessadas no ninho. Cada uma tem o tamanho de uma carroça com os dois bois. A mana delas é igual à do golem: grossa, antiga, sem fundo.\n\nEle procura o resto. Pedra e mais pedra, esterco velho, ossos de bicho roídos até o tutano. Nada brilha na rocha. Não há cristal nas paredes, nem saco, nem espada, nem gente morta. Nada que se possa carregar e vender.\n\n🔮 O quarto andar é o fundo do labirinto? · provável · d100 **99** → **NÃO, e pior**\n🔮 Há algo de valor à vista da escada? · provável · d100 **93** → **NÃO**\n\nDo outro lado da caverna, para além do ninho, a pedra se abre numa fenda que desce. Dali sobe um ar quente, devagar, como a respiração de alguém muito maior dormindo mais embaixo.\n\nUma das cinco mexe a cauda no sono. Os ossos do ninho rolam com um barulho de dados.\n\nPernida sobe de costas os primeiros três degraus, depois se vira e sobe o resto.\n\n---\n\n— Quatrocentos e doze — diz Rolf quando ele aparece.\n\nPernida tira a mão de cima do núcleo, e o laranja volta à câmara. Ele fica um momento parado, de cabeça inclinada, olhando para dentro de si.\n\nNa cozinha, a brasa pequena do Elo se acende no peito de Dante, fria e precisa.\n\n*Meu rei. É uma caverna, não um andar. Mana mais grossa que aqui.* Uma pausa. *Cinco wyverns. Dormindo num ninho de ossos. Cada uma do tamanho de uma carroça com os bois. Cada uma pesa na mana como o golem.*\n\n*Cinco!* A brasa grande arde. *Meu rei, cinco!*\n\n*Nada de valor à vista,* continua Pernida, por cima dele. *Nem cristal, nem restos, nem ovo que eu sentisse. Pedra, esterco e osso de bicho.* Outra pausa. *E não acaba ali. Do outro lado há uma fenda que desce mais. Sobe ar quente dela.*\n\nNa câmara, Gerard aperta o elmo debaixo do braço.\n\n— Meu rei. — A voz enche a pedra, e pelo Elo vai inteira. — Dê-me a palavra, e amanhã essas cinco serão o jantar de uma cidade.\n\n— Cinco do tamanho do que acabamos de matar — diz Rolf, sem levantar a voz, olhando o nariz de Gerard. — Não hoje.\n\nFrida não diz nada. Segura a lanterna embrulhada contra o peito e olha para o elmo.\n\nPernida vira o núcleo na mão, devagar.\n\n*Meu rei,* diz, *o que se vende de uma wyvern?*\n\n---\n\nNa cozinha, uma sombra passa pela janela do pátio.\n\nAden entra sem pressa pela porta do pátio, que ficou aberta. Atravessa a cozinha de olhos fechados, a manga esquerda vazia balançando um pouco, e senta na cabeceira da mesa comprida, ao lado da garrafa de rolha encerada. Põe a mão direita sobre o joelho e fica.\n\nNão diz nada. Do fogão vem o estalo da lenha.\n\n⚙️ Gerard 146/300, com o elmo do golem (cerca de 40 kg, a avaliar). Pernida com o núcleo. Rolf e Frida sem dano. O quarto andar foi visto, não pisado: cinco wyverns de caverna S dormindo; nada à venda à vista; o labirinto desce mais. O grupo está na boca da escada; a volta leva umas duas horas.\n\n1. \"Voltem. O carneiro esfria, e as wyverns sabem esperar.\"\n2. \"Gerard. Hoje não. Amanhã, curado, você terá a sua caça, e eu estarei lá para vê-la.\"\n3. Ir pela sombra até a boca da escada e olhar o ninho com o Vislumbre, com os próprios olhos.\n4. \"Pernida. Guarde na memória o caminho até o ninho. Albrecht dirá quanto vale uma wyvern antes de nós sabermos.\"\n5. Olhar Aden sentado à mesa: \"Veio jantar, pai?\"\n6. Outra ação (descreva)",
+  "revision_after": 165,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 948,
+    "label": "K450 Primavera 19, 15:48"
+  },
+  "assigned": {
+    "events": [
+      "E000330",
+      "E000331"
+    ],
+    "knowledge": [
+      "K1250",
+      "K1251",
+      "K1252",
+      "K1253",
+      "K1254",
+      "K1255",
+      "K1256"
+    ],
+    "facts": [
+      "F0067",
+      "F0068",
+      "F0069"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-06T22:55:09+00:00",
+  "seal": "af930e59e00d8363d7e02e1f925317773d37abf1d068da70268a9a8fab97dac9"
+}

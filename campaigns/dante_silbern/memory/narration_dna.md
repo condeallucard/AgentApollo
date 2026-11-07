@@ -27,11 +27,12 @@ Cápsula de estilo da campanha; regras gerais ficam no AGENTS.md e nas skills.
 - T000108: dar peso à distribuição da alma e ao crescimento dos Quincy; a busca de candidatos precisa produzir ações e relatos concretos, sem inventar resultados; referência em `gm/yhwach_partilha.md`.
 - T000110–T000112: respeitar sigilo prévio e separar linhagem, Schrift e Vollständig conforme as decisões da mesa em `world/table_rules.json`; não inventar nomes de Schrifts canônicas.
 - T000150 (OOC do jogador, 2026-11-06): luta contra chefe ou inimigo nomeado (guardião de andar, chefe, quem tem nome ou já matou gente) vai em rodadas com menu a cada rodada, no ritmo do duelo de Gerard e Rolf, mesmo 2+ ranks abaixo de Dante. A escala segue (`rules/ranks.json#scale_resolution`): sem dado e o inimigo não fere Dante, mas ele age a cada rodada com tática própria (voa, foge, chama a cria, usa o terreno) e o jogador escolhe a resposta; fauna e capanga continuam de passagem, em montagem.
+- T000169 (OOC do jogador, 2026-11-06): menu e ritmo pela regra geral (policies/narration.md §6.4; rules/narration.json#pace, a mesa é acelerado_total).
 
 ## Maneirismos de formatação
 - Fala em travessão, um parágrafo por fala; NPCs conversam entre si e reagem uns aos outros.
 - Fala do PC: opção de fala escrita e escolhida vai ao pé da letra; intenção em texto livre vira discurso direto na voz de Dante, sem acrescentar decisões ou compromissos. T000031: jogador reforça cenas maiores, diálogo desenvolvido e resolução da conversa, não beats de rotina.
-- Menu: 5 opções + "6. Outra ação (descreva)"; no máximo 2 com etiqueta estilo Baldur's Gate 3
+- Menu: 3 a 5 opções + a livre; no máximo 2 com etiqueta estilo Baldur's Gate 3
   (`[Perícia · ATR]`, `[Olhar do Rei]`, `[Antecedente: governo e corte]`); o resto é ação simples.
 - Linhas mecânicas (🎲, ⚙️, 💧) no ponto da história em que acontecem, uma por linha.
 

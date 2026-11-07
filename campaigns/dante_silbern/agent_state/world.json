@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162018,
-    "minute": 910
+    "day": 162019,
+    "minute": 480
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -192,7 +192,7 @@
       "id": "SCH0012",
       "day": 162019,
       "description": "Chega a Hilda a resposta da Coroa ao pedido de audiência com Konrad (o relato de testemunha anexo); o teor se decide no dia, pelo que a corte quer",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_sala_hilda",
@@ -207,7 +207,7 @@
       "id": "SCH0013",
       "day": 162019,
       "description": "O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "quest",
         "location": "loc_guilda_ars",
@@ -217,7 +217,8 @@
         "importance": 3
       },
       "at": "manhã",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000338"
     },
     {
       "id": "SCH0014",
@@ -231,12 +232,45 @@
       },
       "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0015",
+      "day": 162021,
+      "description": "Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes",
+      "status": "pending",
+      "event": {
+        "type": "quest",
+        "location": "loc_guilda_ars",
+        "actors": [
+          "npc_albrecht_guilda"
+        ],
+        "importance": 5
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0016",
+      "day": 162020,
+      "description": "Audiência dos Quincy com o rei Konrad no Palácio de Prata, levados pela princesa Hilda, sobre a cessão do Vale do Freixo",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_prata",
+        "actors": [
+          "pc_dante",
+          "npc_hilda"
+        ],
+        "importance": 8
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 3,
   "turns_since_theme": {
-    "slavery": 36,
-    "violence": 0,
+    "slavery": 2,
+    "violence": 4,
     "tragedy": 0
   },
   "theme_skips": {
@@ -244,5 +278,8 @@
     "slavery": 0,
     "tragedy": 0
   },
-  "theme_clear": {}
+  "theme_clear": {},
+  "fame_draw_last": {
+    "Quincy@loc_ars": 162018
+  }
 }

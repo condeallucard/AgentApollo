@@ -1,30 +1,34 @@
 {
-  "location": "loc_casa_berta_ars",
-  "time_label": "tarde,dia19",
+  "location": "loc_sala_hilda",
+  "time_label": "manhã,dia20",
   "present": [
     "pc_dante",
-    "npc_aden"
+    "npc_aden",
+    "npc_gerard",
+    "npc_pernida",
+    "npc_rolf",
+    "npc_hilda"
   ],
-  "situation": "Cozinha da casa da Berta, tarde do dia 19: o jantar está pronto e a garrafa do ritual fechada na mesa. Pelo Elo: o golem S caiu; Gerard 146/300, de volta ao tamanho; Pernida tem o núcleo inteiro; Rolf e Frida sem dano; a descida do quarto andar está aberta. A volta leva umas duas horas.",
+  "situation": "Sala de Hilda no Palácio de Prata, fim da manhã do dia 20: Dante segura o núcleo até a audiência e aceita trocá-lo com a Coroa pelo Vale ou pelo apoio contra as wyverns; contou a Hilda a oferta da guilda (504 ouros pelo núcleo, 193941 cobres por wyvern). Hilda não tem caixa para comprar; abre a audiência amanhã com a proposta do Vale e quer que Dante ponha ele mesmo o núcleo e as wyverns na mesa depois. Ela ainda espera resposta sobre copiar o relatório.",
   "recent": [
-    "Dias 18–19: Dante manda os quatro ao terceiro andar (cinco partes iguais, uma do Rei); dormem na casa da Berta; Dante compra vinho para o ritual e cozinha; no terceiro andar, sem fauna viva, um golem de ferro antigo S guarda a descida e desperta.",
-    "Dia 19, tarde: rodada 1 contra o golem S; Gerard leva 75 e cresce; Pernida prende o golem, que se solta pelo corte de Hoffnung (95).",
-    "Dia 19, tarde: rodada 2 contra o golem; Hoffnung devolve 119; os nervos de Pernida não seguram o peso; Gerard com 2 degraus abre o quadril (golem 230/549).",
-    "Dia 19, tarde: rodada 3; Dante diz a Pernida que o Milagre acontece; Gerard apara (Hoffnung devolve 68) e abre o peito do golem até a brasa (golem 76/549).",
-    "Dia 19, tarde: o golem S cai pelo próprio golpe na Hoffnung (rodada 4); Pernida tira o núcleo inteiro, na gaiola das correntes; fim do combate; descida do quarto andar aberta."
+    "Dia 19, fim da tarde: Dante manda Pernida guardar o caminho até o ninho e escrever um relatório para a Coroa, pensando em oferecer o assunto das wyverns pelo território; o grupo volta à casa da Berta com o elmo e o núcleo, para o jantar e o ritual.",
+    "Dia 19, noite: Dante cura Gerard; no jantar, Rolf diz quanto paga um cartão S e que a Coroa paga silêncio com terra ou título; Dante lê o núcleo: mana em pedra que se enche sozinha, as correntes são freio. Rolf recusa a taça; Frida jura e bebe a gota: é a primeira portadora do sangue de Dante.",
+    "Dia 20, manhã: na guilda, Albrecht reclassifica o cartão do terceiro andar para S (231570, cinco partes de 46314), avalia o núcleo em 504 ouros com oferta à vista, oferece 10 pelo elmo e aconselha levar a terra a Hilda; segura o ninho de wyverns três dias para os Quincy.",
+    "Dia 20, manhã: Dante vende o elmo a Albrecht (10 ouros, cinco partes) e fica com o núcleo; Frida compra roupa branca Quincy, botas, lanterna e cosméticos (1085). No Palácio de Prata, Hilda dá a resposta da Coroa: audiência com o rei Konrad amanhã de manhã.",
+    "Dia 20, fim da manhã: Dante diz a Hilda que segura o núcleo e o troca com a Coroa pelo Vale ou pelo apoio contra as wyverns, e conta a oferta da guilda; Hilda não pode comprar, abre a audiência com o Vale e deixa o núcleo e as wyverns para Dante pôr na mesa."
   ],
-  "last_image": "O carneiro está pronto.",
+  "last_image": "Ao lado da janela alta, Aden continua de olhos fechados, encostado na parede, com a manga esquerda vazia caída ao lado do corpo.",
   "pending_menu": {
     "options": [
-      "\"Voltem. A mesa está posta, e o vinho espera.\"",
-      "\"Antes de voltar, olhem a descida do quarto andar. Só olhem.\"",
-      "\"Gerard. Traga o elmo dele também. A guilda gosta de ver o rosto do que morreu.\"",
-      "Deixar a panela no canto do fogão e ir pela sombra até a câmara ver o núcleo.",
-      "Pôr a mesa para cinco e esperar."
+      "Deixar o camareiro copiar o relatório e voltar para casa até a audiência.",
+      "Ensaiar com Hilda agora a ordem da audiência: ela abre com o Vale, Dante põe o núcleo e as wyverns na mesa.",
+      "[Antecedente: governo e corte] Fixar com Hilda o mínimo: o Vale cedido em soberania pelo núcleo; as wyverns, só por contrato à parte.",
+      "Ir ao ninho esta tarde com Gerard e Pernida e levar ao rei amanhã a cabeça de uma wyvern.",
+      "Pedir a Hilda que Frida também entre amanhã, vestida de branco."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000165"
+    "served_turn": "T000175"
   },
   "pending_question": null,
-  "updated_turn": "T000166"
+  "updated_turn": "T000175"
 }

@@ -1,0 +1,262 @@
+{
+  "turn": "T000169",
+  "session": "S0004",
+  "base_revision": 165,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 948
+  },
+  "player_input": "Pernida. Guarde na memória o caminho até o ninho. Albrecht dirá quanto vale uma wyvern antes de nós sabermos. E faça um relatório porque a coroa pode querer saber que existem Wyvern embaixo de Ars e uma coisa desse tamanho, pode ser o que oferecemos para ter nosso território. Vamos usar de forma estratégica, se não, eles não tem mais ninguém para fazer isso. Voltem o carneiro espera vocês e o Ritual também.",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Pelo Elo, Dante manda Pernida guardar na memória o caminho até o ninho e escrever um relatório para a Coroa: há cinco wyverns S a duas horas de Ars, e isso pode ser o que os Quincy oferecem pelo território, usado com estratégia, porque a Coroa não tem mais ninguém que dê conta; depois manda todos voltarem para o jantar e o ritual"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: Pernida guarda o caminho de uma vez (INT 22, aprende olhando uma vez) e pede papel para o relatório em casa; ninguém resiste e não há dado. A volta pelos três andares já limpos e pela estrada leva umas duas horas, em montagem (DNA T000022). O grupo chega à casa da Berta ao fim da tarde com o elmo e o núcleo. Rolf dá a opinião dele sobre a Coroa; Frida e Rolf não sabem do sangue no vinho (TR0002).",
+  "npc_decisions": [
+    {
+      "npc": "npc_pernida",
+      "decision": "Guarda o caminho até o ninho de uma vez, contando os degraus e as curvas; no caminho pergunta a Rolf quem na Coroa lê relatório de guilda; em casa pede papel e tinta para escrever o relatório.",
+      "uses_knowledge": [
+        "K1253"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atento, com uma tarefa nova",
+        "intentions": [
+          "Escrever o relatório do quarto andar para a Coroa, como o rei mandou",
+          "Levar o núcleo a Albrecht para avaliar",
+          "Saber o que vale uma wyvern"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Repete a ordem do rei em voz alta para Rolf e Frida, carrega o elmo a volta inteira e entra na cozinha anunciando a vitória.",
+      "uses_knowledge": [
+        "K1252"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ferido, orgulhoso e com fome",
+        "intentions": [
+          "Pôr o elmo diante do rei",
+          "Voltar ao quarto andar e caçar as wyverns, se o rei der a palavra"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Ouve a ordem pela boca de Gerard e diz o que pensa: a Coroa paga para saber de uma coisa assim tão perto da capital, e paga mais para que ninguém mais saiba; responde a Pernida que relatório de guilda vai ao mestre da filial e dele ao palácio.",
+      "uses_knowledge": [
+        "K1250"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "prudente, vendo os Quincy pensarem como gente de corte",
+        "intentions": [
+          "Ver de perto o que é o rei dos Quincy, se o coração é assim",
+          "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Faz a volta inteira calada, com a lanterna embrulhada, e na cozinha olha primeiro a panela e depois a garrafa na mesa.",
+      "uses_knowledge": [
+        "K1251"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cansada, faminta e ainda assombrada",
+        "intentions": [
+          "Contar a todo mundo que mataram um rei",
+          "Comprar lanterna de latão e botas que não deixem entrar água",
+          "Ser útil como Gerard e Pernida"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta do labirinto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta do labirinto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta do labirinto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta do labirinto"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Pelo Elo, Dante manda Pernida guardar o caminho até o ninho de wyverns e escrever um relatório para a Coroa: cinco wyverns S a duas horas de Ars podem ser o que os Quincy oferecem pelo território, com estratégia, porque a Coroa não tem quem dê conta delas. Gerard repete a ordem em voz alta para Rolf e Frida. O grupo sai do labirinto e volta a Ars.",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "location": "loc_labirinto_oeste",
+      "importance": 5
+    },
+    {
+      "type": "travel",
+      "summary": "Gerard, Pernida, Rolf e Frida voltam do labirinto oeste à casa da viúva Berta, em Ars, ao fim da tarde, com o elmo do golem e o núcleo aceso; entram na cozinha, onde o jantar está pronto e a garrafa fechada na mesa.",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 19, fim da tarde: Dante manda Pernida guardar o caminho até o ninho e escrever um relatório para a Coroa, pensando em oferecer o assunto das wyverns pelo território; o grupo volta à casa da Berta com o elmo e o núcleo, para o jantar e o ritual.",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Dante quer usar com estratégia o ninho de cinco wyverns S do quarto andar do labirinto oeste, a duas horas de Ars: relatório de Pernida para a Coroa, como o que os Quincy oferecem pelo território, porque a Coroa não tem mais quem dê conta delas.",
+        "importance": 6,
+        "related": [
+          "pc_dante",
+          "npc_pernida",
+          "loc_labirinto_oeste"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 125
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_frida"
+    ],
+    "location": "loc_casa_berta_ars",
+    "time_label": "fim da tarde,dia19",
+    "situation": "Cozinha da casa da Berta, fim da tarde do dia 19: Gerard (146/300, ferido no peito e no nariz), Pernida, Rolf e Frida acabam de voltar do labirinto; o elmo do golem no chão de laje, o núcleo aceso com Pernida; o carneiro pronto no canto do fogão; a garrafa do ritual fechada na mesa; Aden sentado à cabeceira, visível só a Dante. Pernida vai escrever o relatório do quarto andar para a Coroa."
+  },
+  "menu": {
+    "options": [
+      "Antes de servir, pôr a mão no peito de Gerard e fechar as feridas dele.",
+      "Servir o carneiro aos quatro e abrir a garrafa à mesa.",
+      "\"Rolf. Você disse que a Coroa paga para que ninguém mais saiba. Diga-me quanto.\"",
+      "Olhar o núcleo nas mãos de Pernida com o Vislumbre antes de ele ir para Albrecht.",
+      "\"Frida. Sente-se perto de mim esta noite.\""
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 19 da primavera de K450, entardecer · 📅 O cartão A do terceiro andar do labirinto oeste sai da reserva dos Quincy e fica aberto a outros grupos A (amanhã, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\nDante não olha para a cabeceira da mesa. Pega um pano, tira a tampa da panela e a cozinha se enche de cheiro de alho e gordura.\n\n*Pernida,* diz pelo Elo. *Guarde na memória o caminho até o ninho. Albrecht dirá quanto vale uma wyvern antes de nós sabermos.* Uma pausa do tamanho de uma colherada. *E escreva um relatório. A Coroa vai querer saber que há wyverns a duas horas de Ars. Cinco. Desse tamanho.* A tampa volta à panela. *Isso pode ser o que oferecemos pelo nosso território. Vamos usar com estratégia. Eles não têm mais ninguém que faça isso.* E, mais baixo: *Agora voltem. O carneiro espera vocês. O ritual também.*\n\n---\n\nNa boca da escada, Pernida fecha os olhos uma vez, devagar, como quem vira uma página por dentro. Quando abre, já guardou: sessenta degraus lisos, dezenove de pedra bruta, a saliência à esquerda, o ninho no meio, a fenda do outro lado.\n\n— Papel — diz para ninguém. — Vou precisar de papel.\n\nGerard se vira para Rolf e Frida com o elmo debaixo do braço e repete a ordem do rei em voz de praça: as cinco wyverns, a Coroa, o território, a estratégia. A câmara devolve tudo duas vezes.\n\nRolf escuta até o fim sem mexer o rosto.\n\n— Uma coisa dessas a duas horas da capital — diz, rouco. — A Coroa paga para saber. — Embainha a espada. — E paga mais para que ninguém mais saiba.\n\nPernida inclina a cabeça para ele.\n\n— Quem na Coroa lê relatório de guilda?\n\n— O mestre da filial lê primeiro. — Rolf já está andando. — Se ele achar que vale, vai ao palácio no mesmo dia.\n\n---\n\nA volta é a parte fácil. Os três andares de cima já não têm nada vivo que valha a pena: a câmara da mantícora, os corredores mapeados, as teias velhas do primeiro andar caindo em farrapos quando o elmo de Gerard bate nelas. Frida faz o caminho inteiro calada, com a lanterna desembrulhada e o casaco de couro ainda úmido de suor de medo. Na estrada, o sol cai atrás deles e empurra as quatro sombras na direção de Ars. Gerard canta duas vezes. Pernida conta os passos.\n\n🕰️ +2 horas, em montagem\n\n---\n\nO sol já pegou o telhado de ardósia do outro lado da rua dos Tanoeiros quando a porta da frente se abre com um coice.\n\n— Meu rei!\n\nGerard enche o corredor e depois a cozinha. Tem sangue seco do nariz ao queixo, a armadura frouxa nas costuras rasgadas e dois buracos no peito por onde se vê a carne vermelha, ainda aberta. Põe o elmo do golem no chão de laje, diante do fogão. O ferro bate como um sino rachado, e a lenha estala de volta.\n\n— O rosto do que morreu — anuncia. — Como o senhor pediu.\n\nPernida entra atrás, sem barulho. Tira o núcleo da cintura e o segura com as duas mãos enluvadas: a brasa laranja na gaiola das próprias correntes, pulsando devagar, e a cozinha fica um tom mais quente. Pernida olha a cozinha inteira uma vez e para o olhar na mesa, onde não há papel nenhum.\n\nRolf para no batente. Olha a mesa comprida, a panela, o rei de avental. Não diz nada, mas tira as luvas.\n\nFrida entra por último. Olha a panela primeiro. Depois a garrafa de rolha encerada no meio da mesa. Depois a panela outra vez. O estômago dela ronca, alto, e ela não pede desculpa.\n\nNa cabeceira, Aden continua sentado, de olhos fechados, com a mão direita no joelho. Ninguém olha para lá. A cadeira em que ele está parece vazia para os quatro, e nenhum deles se senta nela.\n\n⚙️ Todos em casa, no fim da tarde do dia 19. Gerard 146/300, ainda com os furos no peito. Elmo do golem no chão; núcleo com Pernida, para Albrecht. Pernida vai escrever o relatório do quarto andar para a Coroa. O carneiro está pronto; a garrafa, fechada.\n\n1. Antes de servir, pôr a mão no peito de Gerard e fechar as feridas dele.\n2. Servir o carneiro aos quatro e abrir a garrafa à mesa.\n3. \"Rolf. Você disse que a Coroa paga para que ninguém mais saiba. Diga-me quanto.\"\n4. Olhar o núcleo nas mãos de Pernida com o Vislumbre antes de ele ir para Albrecht.\n5. \"Frida. Sente-se perto de mim esta noite.\"\n6. Outra ação (descreva)",
+  "revision_after": 166,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 1073,
+    "label": "K450 Primavera 19, 17:53"
+  },
+  "assigned": {
+    "events": [
+      "E000332",
+      "E000333"
+    ],
+    "knowledge": [
+      "K1257",
+      "K1258",
+      "K1259",
+      "K1260",
+      "K1261",
+      "K1262",
+      "K1263",
+      "K1264",
+      "K1265",
+      "K1266"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0007"
+    ]
+  },
+  "applied_at": "2026-11-06T23:12:41+00:00",
+  "seal": "c810a230c89390ea47c6dfac064d033092f105bdbcbd93772aed4faeb1f08602"
+}

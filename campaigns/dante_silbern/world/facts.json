@@ -978,6 +978,198 @@
         "day": 162018,
         "by": "event"
       }
+    },
+    {
+      "id": "F0067",
+      "statement": "O quarto andar do labirinto oeste de Ars é uma caverna natural enorme, de mana mais densa que a dos andares de cima, com um ninho de cinco wyverns de caverna adultas, rank S, sobre ossos e pedra; do outro lado da caverna, uma fenda desce mais, de onde sobe ar quente: o labirinto continua abaixo.",
+      "about": [
+        "loc_labirinto_oeste"
+      ],
+      "tags": [
+        "labirinto",
+        "fauna",
+        "descida"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000167",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0068",
+      "statement": "O quarto andar do labirinto oeste é o fundo, a câmara da relíquia que o golem S guardava? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000167",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0069",
+      "statement": "Há, à vista da escada do quarto andar, algo de valor que se venda (ovos do ninho, cristais de mana na pedra, restos de aventureiros com equipamento)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000167",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0070",
+      "statement": "O núcleo do golem é mana condensada em pedra, material mágico que guilda e alquimistas compram caro? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000170",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0071",
+      "statement": "O núcleo tirado do golem de ferro antigo do labirinto oeste é mana condensada em pedra que não se esvazia: puxa devagar a mana do ar e se enche de novo; as correntes de ferro em volta dele são o freio que a mão antiga pôs para ele não puxar depressa demais.",
+      "about": [
+        "npc_golem_labirinto"
+      ],
+      "tags": [
+        "labirinto",
+        "material",
+        "mana"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000170",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0072",
+      "statement": "Frida é Quincy Echt pelo Fragmento do sangue de Dante, recebido no vinho à mesa da casa da Berta no dia 19 da primavera de K450, depois de jurar lealdade da vida inteira; é a primeira portadora do sangue dele.",
+      "about": [
+        "npc_frida",
+        "pc_dante"
+      ],
+      "tags": [
+        "quincy",
+        "fragmento"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000170",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0073",
+      "statement": "A filial de Ars tem caixa para comprar o núcleo à vista pelo valor da avaliação? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000171",
+        "day": 162019,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0074",
+      "statement": "Albrecht, mestre da filial de Ars, avaliou o núcleo do golem de ferro antigo em 504 ouros e tem caixa para comprá-lo à vista; ofereceu 10 ouros pelo elmo. Paga 193941 cobres por wyvern de caverna S inteira, de carcaça preservada. Ofertas em aberto, nada vendido.",
+      "about": [
+        "npc_albrecht_guilda",
+        "loc_guilda_ars"
+      ],
+      "tags": [
+        "preco",
+        "material"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000171",
+        "day": 162019,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0075",
+      "statement": "A resposta da Coroa concede a Hilda a audiência com o rei Konrad sobre a cessão do Vale do Freixo aos Quincy? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000172",
+        "day": 162019,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0076",
+      "statement": "A Coroa respondeu ao pedido de Hilda: o rei Konrad recebe os Quincy em audiência no Palácio de Prata na manhã do dia 21 da primavera de K450, sobre a cessão do Vale do Freixo.",
+      "about": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "tags": [
+        "coroa",
+        "audiencia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000172",
+        "day": 162019,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0077",
+      "statement": "No dia 20 da primavera de K450, a princesa Hilda mandou ao rei Konrad, pelo camareiro, um bilhete sobre o ninho de cinco wyverns S do labirinto oeste e o núcleo-fonte de mana dos Quincy, antes da audiência do dia 21.",
+      "about": [
+        "npc_hilda",
+        "pc_dante"
+      ],
+      "tags": [
+        "coroa",
+        "audiencia"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000174",
+        "day": 162019,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0078",
+      "statement": "A princesa Hilda tem na própria casa um caixa capaz de cobrir a oferta da guilda pelo núcleo? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000175",
+        "day": 162019,
+        "by": "oracle"
+      }
     }
   ]
 }

@@ -1,0 +1,169 @@
+{
+  "turn": "T000175",
+  "session": "S0004",
+  "base_revision": 171,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162019,
+    "minute": 610
+  },
+  "player_input": "Então, tudo bem. Irei segurar até amanhã. Se a Coroa quiser, podemos trocar o núcleo pelo Vale, ou pelo nosso apoio com o labirinto. Ou se a senhora quiser comprar. A Guilda ofereceu (número do valor que eu esqueci), e mais (valor que eu esqueci) pelos Wyvern. Mas me foi recomendado falar com a Coroa antes. [Antecedente: governo e corte] Perguntar se ela vai querer fazer a proposta do vale na audiência.",
+  "intent": {
+    "type": "social.negociacao",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Hilda que segura o núcleo até amanhã; se a Coroa quiser, troca o núcleo pelo Vale ou pelo apoio dos Quincy contra as wyverns do labirinto, ou Hilda pode comprar; conta que a guilda ofereceu 504 ouros pelo núcleo e 193941 cobres por wyvern, mas que lhe recomendaram falar com a Coroa antes; pergunta se ela vai fazer a proposta do Vale na audiência"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A princesa Hilda tem na própria casa um caixa capaz de cobrir a oferta da guilda pelo núcleo?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Hilda é candidata à sucessão com apoio de casas menores e oficiais preteridos (K0763), não das casas de comércio ricas; a oferta da guilda passa de seis estações de receita do Vale inteiro (K0814); o caixa da Coroa é do rei, não dela",
+      "roll": 56,
+      "answer": "NÃO",
+      "log_id": "D000181"
+    }
+  ],
+  "resolution": "Sem teste: é pergunta e oferta, sem resistência. O caixa de Hilda é fato do mundo: oráculo improvável, 56, NÃO; a casa dela não cobre a oferta da guilda. Decisão de Hilda (papel NPC) pelo que quer (G1, apoio para a sucessão; intenção: o núcleo longe das casas de comércio de Rudolf) e pelo que sabe (K0791, K0803, K1318): diz sem rodeio que não tem esse dinheiro; confirma que abre a audiência com a proposta do Vale, como cessão e relação entre vizinhos, porque foi isso que pediu ao pai; diz que o núcleo e as wyverns são a mesa dos Quincy, que Dante deve pôr na mesa ele mesmo depois que ela abrir, e faz a conta: a oferta da guilda passa de seis estações de saldo do Vale (K0814). Segue com a cópia do relatório na mão, à espera da resposta de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Diz sem rodeio que a casa dela não cobre a oferta da guilda; confirma que abre a audiência com a proposta do Vale, como cessão entre vizinhos, porque foi o que pediu ao pai; aconselha Dante a pôr ele mesmo o núcleo e as wyverns na mesa depois que ela abrir, e faz a conta de que a oferta da guilda passa de seis estações de saldo do Vale; continua com a mão no relatório, esperando a resposta sobre a cópia.",
+      "uses_knowledge": [
+        "K0791",
+        "K0803",
+        "K0814",
+        "K1318"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "afiada, fazendo contas",
+        "intentions": [
+          "Abrir a audiência amanhã com a proposta de cessão do Vale, como relação entre vizinhos",
+          "Que o núcleo vá para a Coroa e não para as casas de comércio de Rudolf",
+          "Ter cópia do relatório das wyverns para o pai"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta a Hilda se seis estações é muito ou pouco para um rei.",
+      "uses_knowledge": [
+        "K1315"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "A guilda de Ars ofereceu aos Quincy 504 ouros à vista pelo núcleo do golem e avaliou cada wyvern de caverna S inteira em 193941 cobres; Dante segura o núcleo até a audiência e aceita trocá-lo com a Coroa pelo Vale do Freixo ou pelo apoio dos Quincy contra as wyverns, e foi aconselhado a falar com a Coroa antes de vender.",
+        "about": [
+          "pc_dante",
+          "npc_albrecht_guilda"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_dante"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A princesa Hilda tem na própria casa um caixa capaz de cobrir a oferta da guilda pelo núcleo? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante diz que segura o núcleo até a audiência; se a Coroa quiser, troca o núcleo pelo Vale do Freixo ou pelo apoio dos Quincy contra as wyverns do labirinto, ou a própria Hilda pode comprar; conta que a guilda ofereceu 504 ouros pelo núcleo e 193941 cobres por wyvern inteira, mas que lhe recomendaram falar com a Coroa antes, e pergunta se ela fará a proposta do Vale na audiência. Hilda diz que a casa dela não tem esse dinheiro; confirma que abre a audiência com a proposta de cessão do Vale, como relação entre vizinhos, e aconselha Dante a pôr ele mesmo o núcleo e as wyverns na mesa depois que ela abrir; observa que a oferta da guilda passa de seis estações de saldo do Vale.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_sala_hilda",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 20, fim da manhã: Dante diz a Hilda que segura o núcleo e o troca com a Coroa pelo Vale ou pelo apoio contra as wyverns, e conta a oferta da guilda; Hilda não pode comprar, abre a audiência com o Vale e deixa o núcleo e as wyverns para Dante pôr na mesa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Sala de Hilda no Palácio de Prata, fim da manhã do dia 20: Dante segura o núcleo até a audiência e aceita trocá-lo com a Coroa pelo Vale ou pelo apoio contra as wyverns; contou a Hilda a oferta da guilda (504 ouros pelo núcleo, 193941 cobres por wyvern). Hilda não tem caixa para comprar; abre a audiência amanhã com a proposta do Vale e quer que Dante ponha ele mesmo o núcleo e as wyverns na mesa depois. Ela ainda espera resposta sobre copiar o relatório."
+  },
+  "menu": {
+    "options": [
+      "Deixar o camareiro copiar o relatório e voltar para casa até a audiência.",
+      "Ensaiar com Hilda agora a ordem da audiência: ela abre com o Vale, Dante põe o núcleo e as wyverns na mesa.",
+      "[Antecedente: governo e corte] Fixar com Hilda o mínimo: o Vale cedido em soberania pelo núcleo; as wyverns, só por contrato à parte.",
+      "Ir ao ninho esta tarde com Gerard e Pernida e levar ao rei amanhã a cabeça de uma wyvern.",
+      "Pedir a Hilda que Frida também entre amanhã, vestida de branco."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Sala de recepção de Hilda no Palácio de Prata · 🕰️ Dia 20 da primavera de K450, manhã · 📅 Audiência dos Quincy com o rei Konrad no Palácio de Prata, levados pela princesa Hilda, sobre a cessão do Vale do Freixo (amanhã, manhã) · Albrecht registra no quadro da guilda de Ars o ninho de cinco wyverns de caverna S do quarto andar do labirinto oeste como cartão S, se os Quincy não tiverem decidido antes (dia 22 da primavera, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã)\n\n— Então, tudo bem — diz Dante. — Seguro o núcleo até amanhã.\n\nPernida põe o pano de volta sobre a brasa, devagar. A sala esfria um pouco.\n\n— Se a Coroa quiser, trocamos o núcleo pelo Vale. Ou pelo nosso apoio no labirinto. — Dante não muda o tom. — Ou, se a senhora quiser comprar. A guilda ofereceu quinhentos e quatro ouros pelo núcleo, à vista. E cento e noventa e três mil novecentos e quarenta e um cobres por wyvern inteira. — Uma pausa curta. — Mas me recomendaram falar com a Coroa antes.\n\n⚙️ Ofertas da guilda (Albrecht, T000171): núcleo 504 ouros (1.008.000 cobres) · wyvern inteira 193941 cobres cada, as cinco 969705\n\nHilda não pisca com o primeiro número. No segundo, os dedos param sobre o relatório.\n\n— Quem recomendou fez bem. — Ela olha para Dante, direto. — E vou ser honesta, porque amanhã não vai haver tempo para isso. A minha casa não tem esse dinheiro. Nem perto. Quem me apoia são casas pequenas e oficiais que ninguém promoveu. Gente que tem espada e nome, não cofre.\n\n🔮 A casa de Hilda cobre a oferta da guilda pelo núcleo? · improvável · d100 **56** → **NÃO**\n\n— Então a senhora faz a proposta do Vale amanhã? — pergunta Dante.\n\n— Faço. Foi isso que eu pedi ao meu pai. — Ela puxa de baixo das cartas o mapa do Freixo, o mesmo de antes, com os cinco povoados marcados a tinta. — Eu abro. Falo do Vale como combinamos com Walter: uma cessão, e uma relação entre vizinhos. Não um feudo, não uma casa vassala. Falo da fronteira, do campeão, da cura e da chuva. Isso é meu. Eu vi.\n\nPousa a mão aberta sobre o mapa.\n\n— O núcleo e as wyverns são de vocês. Quem põe na mesa é o senhor, com a sua voz, depois que eu abrir. Se for eu, meu pai vai achar que a princesa comprou um rei estrangeiro para a sucessão. Se for o senhor, ele vai ver um vizinho que trouxe a solução antes de o problema bater na porta.\n\nEla tamborila uma vez no canto do mapa, onde fica Freixo.\n\n— E faça a conta antes de entrar. O Vale dá de saldo cento e cinquenta e seis mil cobres por estação, quando dá. A guilda ofereceu pelo núcleo mais do que seis estações disso. Meu pai sabe fazer essa conta mais rápido que eu.\n\nPernida inclina a cabeça.\n\n— Seis estações. Isso é muito ou pouco para um rei?\n\n— Para o meu pai? — Hilda quase sorri. — Depende de quem mais quer o núcleo.\n\nGerard abre a boca, olha para Hilda e fecha de novo, sem que ela precise olhar para ele. Rolf, no batente, cruza os braços.\n\nA mão de Hilda continua sobre o relatório das wyverns, perto da borda da mesa, onde o camareiro vai pegá-lo se Dante deixar.\n\nAo lado da janela alta, Aden continua de olhos fechados, encostado na parede, com a manga esquerda vazia caída ao lado do corpo.\n\n⚙️ O núcleo fica com os Quincy até a audiência. Hilda não tem caixa para comprar. Amanhã ela abre com a proposta do Vale, e Dante põe ele mesmo o núcleo e as wyverns na mesa. Ela ainda espera resposta sobre copiar o relatório.\n\n1. Deixar o camareiro copiar o relatório e voltar para casa até a audiência.\n2. Ensaiar com Hilda agora a ordem da audiência: ela abre com o Vale, Dante põe o núcleo e as wyverns na mesa.\n3. [Antecedente: governo e corte] Fixar com Hilda o mínimo: o Vale cedido em soberania pelo núcleo; as wyverns, só por contrato à parte.\n4. Ir ao ninho esta tarde com Gerard e Pernida e levar ao rei amanhã a cabeça de uma wyvern.\n5. Pedir a Hilda que Frida também entre amanhã, vestida de branco.\n6. Outra ação (descreva)",
+  "revision_after": 172,
+  "clock_after": {
+    "absolute_day": 162019,
+    "minute": 625,
+    "label": "K450 Primavera 20, 10:25"
+  },
+  "assigned": {
+    "events": [
+      "E000345"
+    ],
+    "knowledge": [
+      "K1328",
+      "K1329",
+      "K1330",
+      "K1331",
+      "K1332",
+      "K1333",
+      "K1334"
+    ],
+    "facts": [
+      "F0078"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T09:51:23+00:00",
+  "seal": "0cb9fa982b412ac36d34ace1254b3d26d02a68434b6b795353d4e35ad3ef3d0f"
+}

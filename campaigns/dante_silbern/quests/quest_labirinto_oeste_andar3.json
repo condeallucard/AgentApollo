@@ -2,9 +2,9 @@
   "id": "quest_labirinto_oeste_andar3",
   "title": "O terceiro andar do labirinto oeste",
   "type": "guild",
-  "rank": "A",
+  "rank": "S",
   "giver": "npc_albrecht_guilda",
-  "status": "accepted",
+  "status": "completed",
   "briefing": "Cartão A da filial de Ars, preso no quadro na tarde do dia 18, depois que Dante abriu a descida do segundo andar: mapa do terceiro andar do labirinto oeste e abate do que guarda a descida seguinte. Ninguém desceu; o guardião não é conhecido. Prova: mapa do andar e prova do guardião. Recompensa 53545 cobres (rolagem do T000158, faixa A); materiais vendáveis à parte. Reservado aos Quincy até o dia 20; depois aberto a outros grupos A.",
   "objectives": [
     {
@@ -19,11 +19,20 @@
     }
   ],
   "reward": {
-    "copper": 53545,
+    "copper": 231570,
     "other": [],
-    "paid": false
+    "paid": true,
+    "note": "reclassificado de A (53545) para S por Albrecht; r1 do T000171, faixa S"
   },
   "deadline_day": null,
   "on_ignore": "Depois do dia 20, disponível a outros aventureiros A",
-  "on_fail": "Sem prova não há pagamento"
+  "on_fail": "Sem prova não há pagamento",
+  "resolved_by": "dado:T000159,T000161,T000163,T000164,T000165",
+  "party": [
+    "pc_dante",
+    "npc_gerard",
+    "npc_pernida",
+    "npc_rolf",
+    "npc_frida"
+  ]
 }

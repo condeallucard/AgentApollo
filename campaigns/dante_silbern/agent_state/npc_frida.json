@@ -21,23 +21,23 @@
     }
   ],
   "intentions": [
-    "Contar a todo mundo que mataram um rei",
-    "Comprar lanterna de latão e botas que não deixem entrar água",
-    "Ser útil como Gerard e Pernida"
+    "Servir o rei e o Lichtreich a vida inteira",
+    "Mostrar a Gerard o que comprou e quanto custou",
+    "Aprender a falar pelo Elo sem gritar"
   ],
-  "mood": "assombrada e viva, com coragem nova",
+  "mood": "envergonhada e feliz, com dinheiro no bolso pela primeira vez",
   "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
-  "wants_checked": 162018,
+  "wants_checked": 162019,
   "last_decision": {
-    "turn": "T000165",
-    "decision": "Sai de trás de Rolf sem pedir, toca o golem morto com a bota e diz que mataram um rei.",
+    "turn": "T000172",
+    "decision": "Fica vermelha quando o rei fala de beleza, pergunta se cosmético também é para Quincy, aceita e vai sozinha; compra o branco ajustado no corpo, botas que não deixam entrar água, a lanterna de latão que queria e, por último, beleza, devagar, cheirando tudo; volta à casa da Berta e conta pelo Elo, sem gritar.",
     "uses_knowledge": [
-      "K1191"
+      "K1302"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000165",
+  "last_appearance_turn": "T000172",
   "next_initiative": {
-    "day": 162019
+    "day": 162022
   }
 }

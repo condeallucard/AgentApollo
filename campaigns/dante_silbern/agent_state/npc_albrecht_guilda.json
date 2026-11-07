@@ -3,18 +3,19 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Encaminhar propostas nominais adequadas aos Quincy e preservar a oferta de sala de negociação",
-    "Comprar o lote da mantícora e revender o saco de veneno lacrado à capital com o nome dos Quincy"
+    "Comprar o núcleo dos Quincy por 504 ouros à vista se eles voltarem",
+    "Pendurar o elmo na parede do salão",
+    "Segurar o ninho de wyverns fora do quadro até o dia 22 e depois registrá-lo"
   ],
-  "mood": "metódico, convencido sem que lhe pedissem um número",
+  "mood": "metódico, de olho no núcleo",
   "next_initiative": {
-    "day": 162019
+    "day": 162022
   },
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Com o mapa de Dante, escreve o cartão A do terceiro andar e o reserva aos Quincy por dois dias.",
+    "turn": "T000172",
+    "decision": "Compra o elmo por 10 ouros e aceita sem insistir que os Quincy levem o núcleo; diz que a oferta de 504 ouros fica de pé até a capital pedir.",
     "uses_knowledge": [
-      "K1123"
+      "K1301"
     ]
   },
   "reflections": [
@@ -33,9 +34,9 @@
       ]
     }
   ],
-  "wants_checked": 162017,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000159",
+  "wants_checked": 162019,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000172",
   "offers": [
     {
       "id": "compra_lote_aranha",

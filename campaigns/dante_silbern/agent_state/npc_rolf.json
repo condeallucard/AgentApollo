@@ -10,19 +10,20 @@
   ],
   "intentions": [
     "Ver de perto o que é o rei dos Quincy, se o coração é assim",
-    "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade"
+    "Andar com os Quincy até o fim da primavera e ao fim dar a resposta de lealdade",
+    "Entender o que Frida virou"
   ],
-  "mood": "respeito seco, refazendo as contas sobre os Quincy",
+  "mood": "seco, medido por uma princesa",
   "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante.",
   "next_initiative": {
     "day": 162021
   },
-  "wants_checked": 162018,
+  "wants_checked": 162019,
   "last_decision": {
-    "turn": "T000165",
-    "decision": "Vê o golem cair na lâmina que ele próprio enfrentou no campo; embainha a espada e reconhece que teve sorte de bater em Gerard de chapa.",
+    "turn": "T000174",
+    "decision": "Responde a Hilda sem enfeite: uma wyvern dessas, sozinho, talvez; cinco, não; e com eles, desce.",
     "uses_knowledge": [
-      "K1190"
+      "K1275"
     ]
   },
   "static_decisions": 0,
@@ -34,6 +35,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000165",
+  "last_appearance_turn": "T000175",
   "location_note": "na cidade, por conta própria"
 }
