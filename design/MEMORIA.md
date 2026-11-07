@@ -100,6 +100,14 @@
    de corpo (saiu pesada em vez de musculosa e seca: "coxas de estrada" é metáfora). Inventou o casaco longo e as botas.
    A orelha assimétrica e as sardas carimbadas são falha da ferramenta. O autor testa primeiro no ChatGPT a descrição
    ajustada (26 anos, pelo `birth` 423); depois o nº 33 se escreve.
+   **Condição do autor (07/11):** "tem que sair bom e legível para humano no turno; não adianta virar mecânico, como a trilha
+   ('cordas e metálicos')". O nº 33 separa duas coisas:
+   - a lista é da ficha e do prompt, e não da prosa;
+   - a prosa mostra pelo olhar do PC, preso ao gesto, um ou dois traços por frase, e nunca em sequência de catálogo ("A pele
+     é… O rosto é… As orelhas…").
+
+   O teste certo é colar o parágrafo do turno, como está, na IA de imagem. **Autocrítica:** a Frida ajustada que mandei tinha
+   a segunda metade em catálogo, e o autor tem razão.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
      deixam de afetar";
