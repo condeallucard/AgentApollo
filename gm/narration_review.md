@@ -14,7 +14,7 @@ python3 -m engine narration <c> --turn T…
 
 | Critério | O que confere |
 |---|---|
-| `MENU` | 5 opções numeradas + "6. Outra ação" no texto (a `narrative` guarda tudo o que o jogador vê) |
+| `MENU` | 3-5 opções numeradas + "Outra ação" no texto (a `narrative` guarda tudo o que o jogador vê) |
 | `ROLLS` | cada rolagem com 🎲 ou 🔮, e ⚙️ quando há CD |
 | `NO_IDS` | nenhum id, arquivo ou ferramenta na prosa |
 | `AGENCY` | nada de sentir, pensar ou decidir pelo PC |
@@ -57,7 +57,7 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
    nome, preço ou fato inventado na hora.
 7. **Peso e as duas faces** — tema pesado com detalhe concreto, sem sermão
    e sem espetáculo; o banquete e a fome no mesmo peso.
-8. **Menu** — as 5 opções saem do estado: próximo passo, desejo de quem está
+8. **Menu** — as opções saem do estado: próximo passo, desejo de quem está
    na cena, capacidade viva do PC, o que vem, o que o lugar oferece.
    Nenhuma opção com a marca de um NPC nem com o saber da Terra que o jogador
    não trouxe.

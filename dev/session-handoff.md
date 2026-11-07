@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-06 (leva 95):** recado nº 30 aplicado: menu de 3 a 5 decisões (`MENU_SIZE`, a livre no número seguinte) e o ritmo `acelerado_total` com o 🚪 em 8 e a cada 8 (`rules/narration.json#menu_size` e `#pace`). Designer confere a leva 95. Simulação do T000169 em `dev/playtest/leva95/transcript.md`. O OOC das duas mesas (DNA) foi aplicado sem commit do estado; entra no próximo `/salvar` de cada mesa. A `demo_roa` também é `acelerado_total` e passa a 8/8 (replay: 0 disparos).
+
 0. **2026-11-06 (leva 94):** Designer confere a leva 94 (recado nº 29). O engine avisa sobre 🎵 e 🎶 em qualquer ponto da narração e confere os ponteiros nas subpastas de `gm/`. Na dante, só Dante ouve o coro e as badaladas. O OOC da Trilha e do ponteiro do Kirchenlied foi aplicado na mesa. Os dois arquivos entram no próximo `/salvar`.
 
 0. **2026-11-06 (leva 93):** recado nº 28 aplicado. A regra de som vive em `rules/narration.json#soundtrack`; a linha 🎵 avisa no montador, no apply e na auditoria. A suíte passou com 751 testes. A abertura, a decisão e o Kirchenlied estão em `dev/playtest/leva93/transcript.md`, para conferência pelo Designer. O OOC do DNA e dos ponteiros do Kirchenlied foi preparado para o DM da dante; confirmar a aplicação na mesa. O OOC da leva 92 na klein continua pendente.

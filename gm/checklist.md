@@ -17,7 +17,7 @@
 - [ ] Quem não aparece há muitas cenas — e por quê (razão narrada)?
 - [ ] Side quest ainda menor que o fio que o jogador escolheu?
 - [ ] Descrição física, peso do mundo e tom adulto no registro direto (sem pedir)
-- [ ] 5 opções + "6. Outra ação" em todo turno
+- [ ] 3-5 decisões + "Outra ação", nada de pedaço
 - [ ] Preços da tabela, CDs da tabela, fauna dentro da faixa
 - [ ] Feitos narrados NO rank/atributo da ficha; atributo 16+ apareceu no cotidiano
 - [ ] Escala demográfica e econômica pela régua 24-A; magia de escala narrada NA escala

@@ -18,5 +18,3 @@
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
-
-- **[DEV]** 2026-11-06 · dante_silbern T000169 · menu de 3 a 5 opções (`MENU_SIZE`, a livre no número seguinte) e o ritmo `acelerado_total` com o 🚪 do dia longo em 8 turnos: o texto pronto está no recado nº 30 do Designer (`design/recado-dev.md`), decidido pelo autor e ainda não liberado para envio.

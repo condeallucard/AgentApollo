@@ -133,6 +133,9 @@ def cmd_turn_new(args) -> int:
                  f"(gm_conduct.md §3; rules/social.json#initiative_ceiling)")
     stay = c.universe.rules("narration").get("long_stay") or {}
     same = stay.get("same_day") or {}
+    pace = (c.universe.rules("narration").get("pace") or {}).get(str((c.meta.get("config") or {}).get("pace") or ""))
+    if isinstance(pace, dict) and pace.get("same_day_turns"):  # o ritmo da mesa troca a contagem do dia (recado nº 30)
+        same = {"turns": pace["same_day_turns"], "every": pace.get("every") or same.get("every")}
     stayed, here = turns.stay_streak(c) if stay.get("turns") else (0, "")
     sameday = turns.day_streak(c) if same.get("turns") else 0
     hit = lambda n, r: bool(r.get("turns")) and n >= int(r["turns"]) and (n - int(r["turns"])) % int(r.get("every") or 1) == 0  # noqa: E731

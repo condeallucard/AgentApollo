@@ -53,6 +53,22 @@ def register_of(turn: dict, rules: dict) -> str:
     return "vida"
 
 
+FREE_TEXT = "Outra ação (descreva)"
+
+
+def menu_size(c: Campaign) -> tuple[int, int]:
+    """A faixa de opções do menu, sem a livre (rules/narration.json#menu_size; recado nº 30)."""
+    rule = c.universe.rules("narration").get("menu_size") or {}
+    return int(rule.get("min", 5)), int(rule.get("max", 5))
+
+
+def free_line(n_options: int, free: str | None = None) -> str:
+    """A livre do menu no número seguinte ao da última opção (rules/narration.json#menu_size): o texto gravado fica, o
+    número sai da contagem. Menu de 5 com '6. Outra ação (descreva)' dá a mesma linha de antes."""
+    text = re.sub(r"^\s*\d+\.\s*", "", str(free or "")).strip() or FREE_TEXT
+    return f"{n_options + 1}. {text}"
+
+
 def with_menu(turn: dict) -> str | None:
     """A narração com o menu no fim, quando ela não traz nenhuma linha numerada; None = nada a acrescentar. Só acrescenta,
     nunca reescreve: menu diferente do gravado fica no aviso MENU (decisão do autor, 2026-10-24: o MENU
@@ -61,8 +77,7 @@ def with_menu(turn: dict) -> str | None:
     menu = turn.get("menu") or {}
     if not text.strip() or not menu.get("options") or re.search(r"^\s*\d\.\s", text, re.M):
         return None
-    free = str(menu.get("free") or "Outra ação (descreva)")
-    lines = [f"{i}. {o}" for i, o in enumerate(menu["options"], 1)] + [free if re.match(r"\s*6\.\s", free) else f"6. {free}"]
+    lines = [f"{i}. {o}" for i, o in enumerate(menu["options"], 1)] + [free_line(len(menu["options"]), menu.get("free"))]
     return text.rstrip() + "\n\n" + "\n".join(lines)
 
 
@@ -100,12 +115,16 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     menu = turn.get("menu") or {}
     if menu.get("options"):
         missing = [f"{i}. {o}" for i, o in enumerate(menu["options"], 1) if not re.search(rf"^\s*{i}\.\s*{re.escape(o)}", text, re.M)]
-        free = bool(re.search(r"^\s*6\.\s", text, re.M))
+        n = len(menu["options"])
+        lo, hi = menu_size(c)
+        free = bool(re.search(rf"^\s*{n + 1}\.\s", text, re.M))  # a livre no número seguinte (recado nº 30)
         first = re.search(r"^\s*1\.\s", text, re.M)
         fenced = bool(first) and text[:first.start()].count("```") % 2 == 1
-        add("MENU", not missing and free and len(menu["options"]) == 5 and not fenced,
+        add("MENU", not missing and free and lo <= n <= hi and not fenced,
             "menu em bloco de código: linhas numeradas simples" if fenced else
-            "" if not missing and free else f"faltam no texto: {', '.join(missing) or '6. Outra ação'} (turno que emendou no "
+            f"menu com {n} opções: a faixa é de {lo} a {hi} + a livre (rules/narration.json#menu_size)" if not lo <= n <= hi
+            and not missing and free else
+            "" if not missing and free else f"faltam no texto: {', '.join(missing) or free_line(n)} (turno que emendou no "
                                             f"seguinte vai com menu null)")
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
     if rolls or any(o.get("roll") is not None for o in turn.get("oracle", []) or []):

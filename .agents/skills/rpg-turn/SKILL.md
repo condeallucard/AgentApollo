@@ -62,13 +62,13 @@ serve igual, depois de um parágrafo de "anteriormente".
    (`rules/social.json#victory_echo`); recompensa que muda a ficha: `"reward_of"` + `"reward"`
    (`rules/rewards.json`; 🎁 no `turn new` = devida). Compromisso marcado em cena ("depois do
    desjejum") é `schedule +0|+1 … --at <período> --actors <id> --agenda`. Dormiu num turno composto? `set time.rest full_sleep`
-   e a recuperação de PV/mana no mesmo turno. A `narrative` é o texto inteiro que o jogador vê, com 🎲/⚙️
-   e o menu 5 + 1.
+   e a recuperação de PV/mana no mesmo turno. A `narrative` é tudo o que o jogador vê, com 🎲/⚙️
+   e o menu 3-5 + 1.
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada foi gravado: leia os erros (o 📚 diz onde
    está a regra), corrija e aplique de novo, ou `turn discard <c> T…`; narre só o que foi aplicado.
 7. **Narrar** (`agents/narrator.md`, `policies/narration.md`): só o aplicado;
    registro certo (vida · tensão · épico com decupagem); linhas 🎲 e ⚙️;
    consequência mecânica numa linha discreta; atributo 16+ aparece no
    cotidiano; feito NO rank da ficha; parar antes da decisão, fala ou
-   sentimento do PC; menu 5 + "6. Outra ação (descreva)".
+   sentimento do PC; menu 3-5 + "Outra ação (descreva)".
 8. Pendências `▶` do tick que o `apply` listar: no turno seguinte ou num turno `world.tick` (skill `rpg-world-tick`).

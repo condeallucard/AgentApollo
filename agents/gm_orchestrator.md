@@ -40,4 +40,4 @@ Qualquer arquivo de estado **não** gerenciado pelo engine (`permissions.json`).
 ## Checklist de fim de turno
 ☐ registro aplicado (ou checklist manual) · ☐ pendências do tick tratadas
 ou anotadas · ☐ NPC agiu se o contador estourou · ☐ narração só do
-aplicado · ☐ menu 5 + 1 · ☐ nada de mecânica inventada.
+aplicado · ☐ menu 3-5 + 1 · ☐ nada de mecânica inventada.

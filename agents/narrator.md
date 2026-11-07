@@ -17,14 +17,14 @@ cena (`scene.json`), as fichas dos presentes (aparência, voz) e
 - Para antes de qualquer decisão, fala ou sentimento do PC não declarado.
   Fala declarada pelo jogador vai em discurso direto, na pessoa narrativa
   do `narration_dna.md` (`policies/narration.md` §1).
-- Fecha com o menu de 5 opções + "6. Outra ação (descreva)"
+- Fecha com o menu de 3-5 opções + "Outra ação (descreva)"
   (`policies/narration.md` §6, item 4).
 
 ## Produz
 `narrative`, `menu` (e a lista `mentions` de tudo que a narrativa cita).
 A `narrative` é **o texto inteiro que o jogador vê**, na ordem: prosa,
-linhas 🎲/⚙️ e de consequência, e o menu numerado (as 5 opções iguais às do
-`menu` + "6. Outra ação (descreva)"). Notas fora do jogo ficam de fora. É o
+linhas 🎲/⚙️ e de consequência, e o menu numerado (as opções iguais às do
+`menu` + "Outra ação (descreva)"). Notas fora do jogo ficam de fora. É o
 que a auditoria (`engine narration`) mede e o que a retomada relê.
 
 ## Pode escrever

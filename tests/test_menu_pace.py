@@ -1,0 +1,95 @@
+"""Menu de 3 a 5 decisões e o ritmo da mesa (recado nº 30 do Designer, decisão do autor 2026-11-06).
+
+Achado dante_silbern T000169–T000170: o engine exigia exatamente 5 opções, e a vaga sobrando virava pedaço de
+informação e rotina (30 opções de "perguntar a quem está em cena" em 128 menus da dante; 13 em 175 na klein). O
+`config.pace = acelerado_total` só aparecia no recap. Regras: policies/narration.md §6.4, rules/narration.json#menu_size
+e #pace.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+
+from support import SandboxCase
+
+from engine import cli, memory, narration, turns
+from engine.apply import apply_turn
+from engine.errors import EngineError
+from engine.validate import validate_campaign
+
+THREE = 'menu "Ir ao vau" "Falar com Carla" "Esperar a noite"'
+
+
+class MenuSizeTest(SandboxCase):
+    def test_three_options_put_the_free_one_in_slot_four(self):
+        """Menu de 3: a livre é a 4, sem MENU na auditoria e sem MENU_SHAPE no validate."""
+        tid, _ = turns.new_turn(self.c, "pergunto ao Bruno pelos lobos", "social.talk")
+        text = "Bruno coça a barba.\n\n1. Ir ao vau\n2. Falar com Carla\n3. Esperar a noite\n4. Outra ação (descreva)"
+        res = turns.add_pieces(self.c, [THREE, f"set narrative '{text}'"])
+        self.assertNotIn("MENU", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NARRATION"))
+        apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        self.assertEqual(c.load("scene.json")["pending_menu"]["free"], "4. Outra ação (descreva)")
+        self.assertEqual(c.load(f"turns/{tid}.json")["menu"]["free"], "4. Outra ação (descreva)")
+        self.assertNotIn("MENU_SHAPE", [w["code"] for w in validate_campaign(c).warnings])
+        checks = {ch["code"]: ch["ok"] for ch in narration.audit_turn(c, c.load(f"turns/{tid}.json"))["checks"]}
+        self.assertTrue(checks["MENU"])
+
+    def test_menu_outside_the_range_is_refused(self):
+        """2 e 6 opções: o turn add recusa com MENU_SIZE e aponta a regra."""
+        turns.new_turn(self.c, "pergunto ao Bruno pelos lobos", "social.talk")
+        for line in ('menu "a" "b"', 'menu "a" "b" "c" "d" "e" "f"'):
+            with self.subTest(line=line):
+                with self.assertRaises(EngineError) as ctx:
+                    turns.add_pieces(self.c, [line])
+                self.assertEqual(ctx.exception.code, "MENU_SIZE")
+                self.assertIn("rules/narration.json#menu_size", str(ctx.exception))
+
+    def test_recap_and_option_follow_the_menu_size(self):
+        """O recap serve a livre no número certo, e --option 4 num menu de 3 manda a outra ação por --input."""
+        self.play(menu={"options": ["a", "b", "c"]})
+        recap = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn("   4. Outra ação (descreva)", recap)
+        self.assertNotIn("6. Outra ação", recap)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = cli.main(["turn", "new", "teste", "--json", "--option", "4"])
+        self.assertEqual((code, json.loads(out.getvalue())["errors"][0]["code"]), (1, "MENU_OPTION"))
+
+
+class PaceTest(SandboxCase):
+    def set_pace(self, pace: str) -> None:
+        meta = self.c.path("campaign.json")
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["pace"] = pace
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    def turn_new(self) -> str:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.reopen().root), "--input", "ação de teste"])
+        return buf.getvalue()
+
+    def day(self, n: int) -> None:
+        for i in range(n):  # lugares alternados: o 🚪 do lugar não dispara
+            self.play(scene={"location": "loc_mata" if i % 2 else "loc_vila"})
+
+    def test_acelerado_total_opens_the_door_at_eight_turns(self):
+        """acelerado_total: o 🚪 do dia longo vem com 8 turnos de jogo no mesmo dia, e o recap aponta a regra do ritmo."""
+        self.set_pace("acelerado_total")
+        self.day(7)
+        self.assertNotIn("🚪", self.turn_new())
+        self.play(scene={"location": "loc_vila"})
+        self.assertIn("🚪 8 turnos de jogo no mesmo dia", self.turn_new())
+        self.assertIn("pace=acelerado_total (rules/narration.json#pace)", memory.recap_text(memory.recap(self.reopen())))
+
+    def test_acelerado_keeps_the_long_stay_count(self):
+        """acelerado (a klein): sem entrada em #pace, segue o long_stay.same_day (15 e a cada 10)."""
+        self.set_pace("acelerado")
+        self.day(8)
+        self.assertNotIn("🚪", self.turn_new())
+        recap = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn("pace=acelerado", recap)
+        self.assertNotIn("rules/narration.json#pace", recap)

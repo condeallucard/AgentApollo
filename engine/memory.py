@@ -350,6 +350,7 @@ def recap(c: Campaign) -> dict:
         "absent_bond_npcs": absent,
         "patron": patron,
         "config": cfg,
+        "pace_rule": isinstance((u.rules("narration").get("pace") or {}).get(str(cfg.get("pace") or "")), dict),
         "content_tone": content_tone(c, ws, scene.get("location")),
         "narration_dna_filled": "## Trechos-exemplo reais\n(" not in dna and bool(dna.strip()),
         "narration_dna": dna.strip(),
@@ -389,7 +390,9 @@ def recap_text(data: dict) -> str:
                      f"(servir igual, sem re-narrar; a escolha do jogador abre o turn new seguinte):")
         for i, opt in enumerate(menu.get("options", []), 1):
             lines.append(f"   {i}. {opt}")
-        lines.append(f"   {menu.get('free', '6. Outra ação (descreva)')}")
+        from .narration import free_line
+
+        lines.append(f"   {free_line(len(menu.get('options') or []), menu.get('free'))}")
     if sc.get("pending_question"):
         lines.append(f"❓ Pergunta pendente ao jogador: {sc['pending_question']}")
     if data["open_memory"]:
@@ -436,7 +439,8 @@ def recap_text(data: dict) -> str:
     for d in data.get("rewards_due") or []:
         lines.append(f"🎁 Recompensa devida (rules/rewards.json): {d['event']} — feito {d['rank']}, há {d['turns']} turnos — {d['summary']}")
     cfg = data.get("config") or {}
-    lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))
+    lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" + (" (rules/narration.json#pace)" if k == "pace" and data.get("pace_rule") else "")
+                                         for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty") if k in cfg))
     tone = data.get("content_tone") or {"themes": []}
     lines.append(" · ".join(["🔞 tom adulto, sem nível (policies/content.md §2)"] + [
         f"{t['label']}={t['dose']} ({t['scenes_without']} cenas sem; "

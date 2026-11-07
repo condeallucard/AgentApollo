@@ -21,7 +21,7 @@ from .domain import check_seasons
 from .sm_rules import check_rewards
 from .magic import check_casts
 from . import outside_powers as outside
-from .narration import _prose, soundtrack_line_warning, unseen_rolls
+from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from .validate import seal_issue, technique_issues, turn_seal, validate_campaign
@@ -568,7 +568,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
             scene["recent"] = (scene.get("recent") or [])[-4:] + [line]
     menu = turn.get("menu")
     if menu and menu.get("options"):
-        scene["pending_menu"] = {"options": menu["options"], "free": menu.get("free", "6. Outra ação (descreva)"), "served_turn": turn["turn"]}
+        scene["pending_menu"] = {"options": menu["options"], "free": free_line(len(menu["options"]), menu.get("free")), "served_turn": turn["turn"]}
     elif turn.get("narrative"):  # só consome o menu o turno que mostrou algo ao jogador; ajuste e tick não apagam
         scene["pending_menu"] = None
     scene["updated_turn"] = turn["turn"]

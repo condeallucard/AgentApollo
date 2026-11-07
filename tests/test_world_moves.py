@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 
 from support import PC, START_DAY, SandboxCase, create, op
 
@@ -35,7 +36,12 @@ class WorldMovesTest(SandboxCase):
     # ------------------------------------------------------------ A) o dia longo (long_stay.same_day)
     def test_long_day_asks_for_a_cut_with_the_next_clock(self):
         """15 turnos de jogo no mesmo dia: o 🚪 pede no menu uma saída que faça o tempo andar e diz o próximo relógio do
-        mundo (o fio dos lobos, dia +3). Antes, só o lugar contava (20 turnos)."""
+        mundo (o fio dos lobos, dia +3). Antes, só o lugar contava (20 turnos). O ritmo acelerado_total (o do preset) tem
+        contagem própria desde o recado nº 30 (tests/test_menu_pace.py); aqui, o acelerado, que segue no long_stay.same_day."""
+        meta = self.c.path("campaign.json")
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["pace"] = "acelerado"
+        meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         for i in range(14):  # lugares alternados: o 🚪 do lugar não dispara
             self.play(scene={"location": "loc_mata" if i % 2 else "loc_vila"})
         self.assertNotIn("🚪", self.turn_new())

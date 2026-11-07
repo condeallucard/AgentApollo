@@ -22,7 +22,7 @@
     {"when": "pular tempo, time skip, descanso longo, o tempo passa, semanas fora de cena", "see": ["gm/time_and_world.md \"Time skip\"", ".agents/skills/rpg-world-tick/SKILL.md"]},
     {"when": "estadia longa no mesmo lugar, saída no menu, o jogador quer sair ou pular a cena", "see": ["rules/narration.json#long_stay", "rules/narration.json#skip_request"]},
     {"when": "rolagem visível, dado no ponto da história, linhas de mecânica, consequência mecânica", "see": ["policies/narration.md §6", "gm/dice.md \"Fontes (em ordem)\""]},
-    {"when": "menu de cinco opções, montar as opções do fim do turno, escolhas do jogador, opções saem do estado, etiqueta da opção, sem gancho novo", "see": ["policies/narration.md §6", "rules/narration.json#menu_tags"]},
+    {"when": "menu de três a cinco opções, montar as opções do fim do turno, escolhas do jogador, opções saem do estado, etiqueta da opção, sem gancho novo", "see": ["policies/narration.md §6", "rules/narration.json#menu_tags"]},
     {"when": "eco do mundo depois de um feito, a cidade fala da vitória, notícia, fama, reação pública, rumor do feito", "see": ["rules/social.json#victory_echo", "rules/social.json#fame", "rules/social.json#rumor_propagation"]},
     {"when": "recompensa devida pelo feito, o que o PC ganha pelo que fez, pagamento, o que muda a ficha, entrega agendada", "see": ["rules/rewards.json#categories", "rules/rewards.json#delivery", "rules/rewards.json#defer"]},
     {"when": "cura, feitiço de cura, quanto PV volta, descanso, recuperar PV e mana", "see": ["rules/magic.json#healing_table", "rules/combat.json#hp_recovery", "rules/magic.json#recovery"]},

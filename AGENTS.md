@@ -90,7 +90,7 @@ Para toda **ação relevante**:
 5. **REGISTRAR**: o `apply` grava ledger, conhecimento das testemunhas,
    memórias e a cena com o menu.
 6. **NARRAR**: só o que foi aplicado; parar antes das decisões do PC; menu
-   de 5 opções + "6. Outra ação (descreva)".
+   de 3-5 opções + "Outra ação (descreva)".
 
 Relevante = muda estado, rola dado/oráculo, estabelece fato referenciável,
 consome tempo, envolve decisão de NPC com consequência, ou muda local,

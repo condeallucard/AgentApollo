@@ -180,19 +180,19 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 2. Rolagens visíveis, uma por linha, no ponto da história em que acontecem
    (o 🔮 antes do trecho que decide): 🎲, ⚖️ e ⚙️ (`gm/dice.md`).
 3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
-4. **Menu: 5 opções numeradas + "6. Outra ação (descreva)"** (SM §38);
-   turno que emenda no seguinte vai sem (`menu: null`). As
+4. **Menu: 3 a 5 opções numeradas + "Outra ação (descreva)"**; turno
+   que emenda vai sem (`menu: null`). Vaga não se enche: as
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
    turn new, uma saída, com o que fica e o que anda). Em cena social
    ou de corte, uma opção lê as facções. Título que serve a dois na
    cena ("Pai": pai e patrono) vai pelo nome.
-   **Opção é ação ou fala do PC sobre o que já está gravado, nunca
-   resultado.** Nem a opção nem a pergunta ao jogador carregam fato do
-   mundo que ainda não existe: "conta a outra pista", "tenho novidade",
-   "o que ele achou". O que não está no estado vira a ação de buscar ("ir
-   perguntar"); o que está vem inteiro, sem opção para o resto. Se foi
-   escolhida, o fato sai por `/retcon` da fala ou o PC diz o que sabe.
+   **Opção é decisão sobre o que já está gravado, nunca resultado nem
+   pedaço.** Opção ou pergunta com fato que não existe ("tenho novidade")
+   vira a ação de buscar ("ir perguntar"); escolhida, `/retcon` da fala ou
+   o PC diz o que sabe. Vem no turno, sem opção: o que alguém em cena
+   sabe e o PC pediu ou a cena pede, o que sentido sempre ligado vê e a
+   rotina declarada (comer, voltar, curar aliado fora de luta).
    **Opção não tira do PC o que a ficha lhe dá** (SM §39 erro 32): nada de
    abrir ou desligar poder sempre ligado como preço ou condição para agir,
    nem de opção que contrarie o estilo de luta da régua 📏

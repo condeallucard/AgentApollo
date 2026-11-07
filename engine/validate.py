@@ -873,8 +873,11 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
         rep.warn("TIME_LABEL_CLOCK", f"scene.situation abre com uma hora e o relógio diz outra ({off}): regrave com set "
                                      f"scene.situation (o recap e a retomada partem dela)", "scene.json")
     menu = scene.get("pending_menu")
-    if menu and len(menu.get("options", [])) != 5:
-        rep.warn("MENU_SHAPE", "menu deveria ter 5 opções + a livre (SM §38)", "scene.json")
+    from .narration import menu_size
+
+    lo, hi = menu_size(c)
+    if menu and not lo <= len(menu.get("options", [])) <= hi:
+        rep.warn("MENU_SHAPE", f"menu deveria ter de {lo} a {hi} opções + a livre (rules/narration.json#menu_size)", "scene.json")
 
 
 def _validate_memory(c: Campaign, rep: Report) -> None:

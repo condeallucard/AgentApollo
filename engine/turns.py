@@ -147,7 +147,6 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
 FOLDERS = (("pc_", "entities/characters"), ("npc_", "entities/characters"), ("fac_", "entities/factions"),
            ("quest_", "quests"), ("loc_", "world/locations"))
 LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants", "intent.targets", "scene.present", "scene.recent"}
-FREE = "6. Outra ação (descreva)"
 WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts)\[(\d+)\]|\bevento (\d+)\b")
 
 
@@ -176,7 +175,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    grava a rota nova; a cena é montagem)
                                    --training "quem:arte,…" [--hours-per-day H] (treino na estrada: H h por dia, teto 3)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
-  menu <1> <2> <3> <4> <5>         --free
+  menu <1> <2> <3> [<4> <5>]       --free (de 3 a 5 opções; a livre leva o número seguinte)
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
@@ -261,7 +260,7 @@ def piece_parser() -> argparse.ArgumentParser:
     th.add_argument("--cadence", type=int)
     m = sub.add_parser("menu", add_help=False)
     m.add_argument("options", nargs="+")
-    m.add_argument("--free", default=FREE)
+    m.add_argument("--free")
     s = sub.add_parser("set", add_help=False)
     s.add_argument("field")
     s.add_argument("value", nargs="?")
@@ -679,7 +678,13 @@ def _thread(c: Campaign, turn: dict, a) -> tuple:
 
 
 def _menu(c: Campaign, turn: dict, a) -> tuple:
-    turn["menu"] = {"options": a.options, "free": a.free}
+    from .narration import free_line, menu_size
+
+    lo, hi = menu_size(c)
+    if not lo <= len(a.options) <= hi:  # vaga não se enche (policies/narration.md §6.4; recado nº 30)
+        raise EngineError("MENU_SIZE", f"menu com {len(a.options)} opções: a faixa é de {lo} a {hi} + a livre, que leva o "
+                                       f"número seguinte (rules/narration.json#menu_size)")
+    turn["menu"] = {"options": a.options, "free": free_line(len(a.options), a.free)}
     return "menu", None, None
 
 

@@ -22,8 +22,8 @@ Escreva o que seu personagem faz ou diz, em texto livre:
 > Peço à Hanna detalhes sobre o moleiro e conto as moedas da bolsa.
 
 O Mestre interpreta, rola os dados quando há resistência de verdade,
-registra as consequências e narra. Todo turno termina num menu de 5
-opções + "6. Outra ação" — o menu é sugestão, não limite.
+registra as consequências e narra. Todo turno termina num menu de 3 a 5
+opções + "Outra ação" — o menu é sugestão, não limite.
 
 As rolagens aparecem assim:
 

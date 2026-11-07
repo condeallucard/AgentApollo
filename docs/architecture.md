@@ -254,7 +254,7 @@ Limites duros (o engine confere o que é mecanizável):
 4. ATUALIZAR     turns/T*.json: turn new → turn add (pedaços) → apply (valida + grava)
 5. REGISTRAR     o apply grava ledger, conhecimento das testemunhas, episódica,
                  persistente, crônica e a cena (scene.json, com o menu)
-6. NARRAR        só o que foi aplicado; parar antes das decisões do PC; menu 5 + 1
+6. NARRAR        só o que foi aplicado; parar antes das decisões do PC; menu 3-5 + 1
 ```
 
 **É relevante** se muda estado, exige rolagem ou oráculo, estabelece fato
