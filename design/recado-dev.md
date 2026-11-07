@@ -9,7 +9,10 @@
 > - o som: "Poder grande: todos ouvem";
 > - os três itens: "Sim, escreva".
 >
-> **RASCUNHO: não enviado.** Falta o autor liberar.
+> - a roupa pelo cânone: "Só com posto" (o manto) e o Dante "Assim, pelo Yhwach"; Gerard e Pernida com o visual do anime.
+>
+> **Liberado pelo autor** (07/11: "Liberado, envie", depois de conferida a roupa) e enviado ao DEV. Crítica é bem-vinda antes de
+> aplicar, como no nº 33.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 
 ### Por quê (medido)
@@ -225,11 +228,11 @@ OOC: o retrato dos poderes mudou (leva <n>, recado nº 34 do Designer).
    - fato da mesa, o uniforme do Lichtreich: "casaco branco longo, trespassado, com alças nos ombros e peitilho branco
      abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; os botões trazem a cruz de cinco pontas;
      muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e
-     capuz, é de posto <decisão do autor>";
+     capuz, é de posto: chega quando o Dante dá um posto ou uma Letra (decisão do autor, 07/11)";
    - pc_dante, o do Yhwach: "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos
      abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao
      pescoço, preso à esquerda por um botão grande". Tire do appearance a roupa de filho de taverneiro;
-   - Rolf e Frida: o uniforme do fato, ajustado ao corpo de cada um <manto: decisão do autor>. A túnica até a coxa da
+   - Rolf e Frida: o uniforme do fato, ajustado ao corpo de cada um, sem o manto (ainda não têm posto). A túnica até a coxa da
      simulação da leva 101 não vale; os botões de osso do T000172 viram os da cruz no novo uniforme;
    - Gerard e Pernida ficam com o visual do anime (decisão do autor, 07/11).
    - no gm/index.json, uma entrada que leva o Mestre ao fato quando o assunto vier:

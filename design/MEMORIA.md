@@ -102,7 +102,16 @@
 
    **Decidido:** "Poder grande: todos ouvem" (o critério é a `assinatura.som` com sino, coro ou badalada); os três itens
    "Sim, escreva"; a roupa entra pelo OOC, com o `outfit` do nº 33.
-   **Falta:** Gerard e Pernida com a estrela?; o autor liberar; enviar ao DEV.
+   **Roupa corrigida pelo cânone (07/11):** o autor viu que "a maioria não usa a estrela" e que o Grokbot descreveu o Yhwach.
+   Lido no Bleach Wiki (pelo navegador; o fetch dava 402):
+   - o uniforme comum tem a cruz só nos botões e no quepe;
+   - o manto com capuz e a cruz nas costas é dos Sternritter;
+   - o Yhwach tem a cruz no meio do casaco e o manto preto-bordô, sem broche.
+
+   Decidido: o manto "Só com posto", o Dante "Assim, pelo Yhwach", Gerard e Pernida com o visual do anime. **Liberado e
+   enviado ao DEV [759f47].** **Falta:** a crítica do DEV e conferir o "pronto".
+   **Lição:** resumo de obra feito por outro Mestre também se confere no cânone antes de virar regra; o "broche" era invenção
+   em cima do Yhwach.
    **Teste da imagem da Frida (nº 33), do autor (07/11): passou.** A imagem acertou:
    - a idade (fim dos 20);
    - a silhueta forte;
