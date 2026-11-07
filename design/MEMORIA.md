@@ -143,8 +143,21 @@
    respondida (07/11):** aceitos A (`apparent_age` só para raça longeva; a conta pelo lifespan contradizia a Ithriel), B
    (a linha do NPC mostra "veste:" e a idade aparente; o Designer ajustou para sair também na troca de local, porque os
    companheiros não "entram"; medido: 13 trocas em 58 turnos, ~70 bytes por turno) e C ("a roupa vem só do outfit").
-   Nada diverge para o autor. O acordo está no topo do recado. **Falta:** conferir o "pronto" (diff, testes, números e o
-   parágrafo da Frida para o autor passar na IA de imagem). **Lição:** meu ponto de uso parava no gravar; o DEV viu que
+   Nada diverge para o autor. O acordo está no topo do recado. **Aplicado na leva 101 (`29403847`) e conferido (07/11):**
+   - o diff bate com o recado e com o acordo;
+   - o `test_narration` deu 40 OK (rodado pelo Designer);
+   - no transcript `dev/playtest/leva101/`: a Elna é recusada sem outfit e avisa sem apparent_age; a Frida tem a ficha limpa e o parágrafo
+     é legível.
+
+   Aceitos: quem passou do tempo de vida da raça também pede `apparent_age` (Gerard e Pernida com 1000000 anos); o recap
+   sem o "veste:".
+   **Ajuste pedido ao DEV:** na troca de local saía o bloco inteiro dos presentes (3.118 bytes, só 296 eram o "veste:"),
+   uns 700 bytes por turno contra os 70 do acordo. Pedido: quem não é novo sai só com o nome e o "veste:". A Vera
+   (`race_povos_demonio`, fora do races.json) foi perguntada ao DEV.
+   **Falta:**
+   - conferir o ajuste;
+   - o autor passar na IA de imagem o parágrafo da Frida do transcript (o peito não é nomeado: ver se o grau passa);
+   - o [DEV] do `scene.present` vai ao autor. **Lição:** meu ponto de uso parava no gravar; o DEV viu que
    ninguém lia na hora de narrar.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
