@@ -15,6 +15,20 @@
 > aplicar, como no nº 33.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 
+### Acordo com o DEV (07/11, depois da crítica dele; vence o texto abaixo onde divergir)
+
+1. **O POWER_NAME_UNSAID cobra (i) o canto `nome`** (o `magic.py` já tem o `nome` em `CHANTS`, com ×1,10, e o Mestre ganhava
+   o bônus sem dizer o nome) **ou (ii) a `assinatura.gesto` com a palavra "nome".** Saem o (a) e o (b) do Passo 2. O (b)
+   lia texto livre e errava para os dois lados.
+2. **Medida corrigida:** dos 4 usos de poder herdado com o nome em jogo na dante, faltou o nome em 3 (T000186 e T000191
+   no canto `nome`; T000189). O T000134 era disfarce legítimo, e o T000110 era OOC. Klein: 0.
+3. O `--power` é obrigatório só na disciplina `heranca`. Na klein, os poderes herdados vivem em disciplinas comuns, e 24
+   de 29 casts reprovariam. Os casts antigos não se refazem.
+4. A comparação deixa de fora as linhas de menu, além das de procedência, e é sem caixa e sem pontuação.
+5. O OOC ganha a troca no `## Trilha` do `memory/narration_dna.md` da dante, que dizia "que só Dante ouve". A área do
+   tamanho de uma cidade vira rumor e fama pelas regras de hoje (`social.json#fame.gain`, `HERITAGE_FAME`).
+6. Detalhes do OOC conferidos: o "sem arco" vem da pesquisa; o outfit do Gerard fica; o Qual Kreis entra na simulação.
+
 ### Por quê (medido)
 
 O autor, sobre o T000189 da dante: "Canto saiu mas o Dante falando o nome da Magia no turno não, o que é um erro." E

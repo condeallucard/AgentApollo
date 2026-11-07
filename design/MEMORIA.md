@@ -109,7 +109,15 @@
    - o Yhwach tem a cruz no meio do casaco e o manto preto-bordô, sem broche.
 
    Decidido: o manto "Só com posto", o Dante "Assim, pelo Yhwach", Gerard e Pernida com o visual do anime. **Liberado e
-   enviado ao DEV [759f47].** **Falta:** a crítica do DEV e conferir o "pronto".
+   enviado ao DEV [759f47].** **Crítica do DEV aceita (07/11):**
+   - o critério virou o canto `nome` (×1,10 sem o nome na boca) ou o gesto com "nome";
+   - a medida real é 3 de 4 usos, e não 3 de 8;
+   - `--power` obrigatório só na `heranca`;
+   - o DNA da dante troca o "só Dante ouve";
+   - a área grande vira rumor e fama.
+
+   Acordo no topo do recado. **Falta:** conferir o "pronto". **Lição:** contei texto livre (o input do jogador) quando o
+   engine já tinha o dado estruturado (o canto `nome`).
    **Lição:** resumo de obra feito por outro Mestre também se confere no cânone antes de virar regra; o "broche" era invenção
    em cima do Yhwach.
    **Teste da imagem da Frida (nº 33), do autor (07/11): passou.** A imagem acertou:
