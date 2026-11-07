@@ -3,8 +3,11 @@
 > O cursor do chat DESIGNER: estado, decisões e próximo passo. Leia `design/README.md`
 > antes (o contrato e o fluxo). Vence a memória da conversa.
 
-## Estado (2026-11-06)
+## Estado (2026-11-07)
 
+- **07/11:** os dois [Design] da dante de 07/11 foram medidos e decididos com o autor. O "marco de arco" vai "sem Herança".
+  O retrato fica como proposto ("tem que narrar como está: peso, roupa cedendo, como se move"). Os dois viram o
+  **recado nº 31**, escrito e ainda não liberado.
 - **06/11, noite:** o recado nº 30 foi aplicado na leva 95 e conferido.
 - **06/11, fim do dia:** a leva 94 (recado nº 29) foi conferida, com 752 testes OK rodados pelo Designer, o diff igual ao recado e o validate da dante sem `POINTER_BROKEN`. O [Design] T000169 da dante (menu repartido e dias lentos) foi medido e respondido com o autor: vai no recado nº 30, ainda não enviado.
 - **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
@@ -87,6 +90,25 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+00000000000. **Recado nº 31** (o marco de arco e o retrato que se desenha; os dois [Design] da dante de 07/11): medido, decidido
+   pelo autor (07/11, "O Recomendado sem Herança"; o retrato "Sim, assim fica bom") e escrito em `design/recado-dev.md`.
+   **Ainda não liberado para envio.** A medida que sustenta o recado:
+   - o "marco de arco" aparece em 3 arquivos do patrono e nenhum o define;
+   - o tratado do Vale (E000357) já é feito A de importância 9 e se perde entre 12 linhas da crônica do dia 21;
+   - "extremamente grande(s)" aparece 9 vezes em 7 turnos, a palavra do gosto copiada da ficha;
+   - de 15 fichas de mulher, 5 dizem a pele, e só a Hilda tem pele, rosto e duas marcas.
+
+   O recado pede:
+   - `progression.json#arc_milestone` fora dos degraus, com o patrono de graça livre como via da recompensa devida;
+   - `narration.json#portrait`, com os pedaços, o grau em forma e a reaparição;
+   - `profile.marks` com 2 ou mais itens: o `turn add` recusa no create, e quem já tem ficha recebe aviso;
+   - três trocas de texto (saldos −2, −3, −4);
+   - simulação da Frida, com o critério de aceite do jogador (uma IA de imagem recria a pessoa).
+
+   **Recusados:** o aviso de cópia do build (só 7 reaparições copiadas em 145 turnos) e o detector por palavra.
+   **Lição:** os dois casos eram de "a regra existia". Num, o termo não tinha definição; no outro, o formato da ficha
+   empurrava a cópia. Todo veredito começa por "a regra existe? por que não funcionou?". O teste que o jogador propõe
+   vira o critério de aceite e entra na medida. O Grimório e a Pernida passam a ser o nº 32.
 0000000000. **Recado nº 30** (menu de 3 a 5 e o ritmo `acelerado_total`; [Design] da dante no T000169): medido e decidido pelo
    autor (06/11, pop-up: "De 3 a 5" e "Regra + 🚪 mais cedo"); escrito em `design/recado-dev.md`; **liberado pelo autor** (06/11,
    "Liberado, pode enviar pro DEV") e enviado ao DEV por mensagem. **Aplicado na leva 95 (`f7ba659a`) e conferido (06/11):** o diff
