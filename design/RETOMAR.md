@@ -5,7 +5,7 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** O recado nº 33 foi aplicado na leva 101 (29403847) e conferido. Pedi ao DEV um ajuste de custo: na troca de local, quem não é novo sai só com o nome e o "veste:", em vez do bloco de 3 KB. Conferir esse ajuste quando ele mandar; o autor passa o parágrafo da Frida (dev/playtest/leva101/transcript.md) na IA de imagem; o [DEV] do scene.present vai ao autor. Pendentes: OOC em dev/ooc-pendente.md, para o autor; medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Próximo passo:** O recado nº 33 está aplicado e conferido (leva 101, 29403847 e o ajuste 2359b8ff): fechado. Esperar o autor passar na IA de imagem o parágrafo da Frida (dev/playtest/leva101/transcript.md) e decidir o [DEV] do scene.present (avisar só ator e decisão, medir antes). Pendentes: OOC em dev/ooc-pendente.md, para o autor; medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
 - **Escrito em:** 2026-11-07 (rascunho do nº 33)
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).

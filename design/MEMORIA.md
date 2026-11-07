@@ -154,8 +154,10 @@
    **Ajuste pedido ao DEV:** na troca de local saía o bloco inteiro dos presentes (3.118 bytes, só 296 eram o "veste:"),
    uns 700 bytes por turno contra os 70 do acordo. Pedido: quem não é novo sai só com o nome e o "veste:". A Vera
    (`race_povos_demonio`, fora do races.json) foi perguntada ao DEV.
+   **Ajuste feito (`2359b8ff`) e conferido:** quem só muda de lugar sai com o nome, a idade e o "veste:"; a volta à guilda
+   caiu de 3.065 para 1.594 bytes (~120 bytes por NPC presente na troca); `test_narration` OK. A Vera já avisa
+   `UNKNOWN_RACE`, e o OOC pede o povo dela. **Nº 33 fechado.**
    **Falta:**
-   - conferir o ajuste;
    - o autor passar na IA de imagem o parágrafo da Frida do transcript (o peito não é nomeado: ver se o grau passa);
    - o [DEV] do `scene.present` vai ao autor. **Lição:** meu ponto de uso parava no gravar; o DEV viu que
    ninguém lia na hora de narrar.
