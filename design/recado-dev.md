@@ -9,7 +9,10 @@
 > **Condição do autor:** "tem que sair bom e legível para humano no turno; não adianta virar mecânico, como a trilha
 > ('cordas e metálicos')".
 >
-> **RASCUNHO: não enviado.** Falta o autor liberar.
+> **Liberado pelo autor** (07/11: "Pode liberar, talvez o Dev dê uma crítica, vocês podem conversar"), com as duas
+> mudanças do Designer (a silhueta no slot `corpo`; a recusa no `create` do NPC novo). Enviado ao DEV.
+> **Crítica é bem-vinda:** o DEV vê o engine; se algo aqui custar mais do que vale, ou houver jeito mais barato, diga antes
+> de aplicar, e o Designer responde com medida.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 
 ### Por quê (medido)

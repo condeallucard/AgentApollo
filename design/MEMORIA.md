@@ -138,7 +138,10 @@
    - a silhueta entra no slot `corpo` (o `profile.build`), e não num slot separado;
    - o NPC novo sem `outfit` é recusado no `create` (como o `PORTRAIT_MARKS`); a ficha antiga só recebe aviso.
 
-   **Falta:** o autor liberar; depois, enviar ao DEV (avisando antes).
+   **Liberado pelo autor com as duas mudanças** (07/11: "Pode liberar, talvez o Dev dê uma crítica, vocês podem
+   conversar… Mande pra ele") e **enviado ao DEV [759f47]**, com convite à crítica antes de aplicar. **Falta:** responder
+   a crítica do DEV com medida (o autor decide se divergirmos) e conferir o "pronto" (diff, testes, números do Passo 2.4 e
+   o parágrafo da Frida para o autor passar na IA de imagem).
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
      deixam de afetar";
