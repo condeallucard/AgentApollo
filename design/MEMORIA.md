@@ -7,7 +7,7 @@
 
 - **07/11:** os dois [Design] da dante de 07/11 foram medidos e decididos com o autor. O "marco de arco" vai "sem Herança".
   O retrato fica como proposto ("tem que narrar como está: peso, roupa cedendo, como se move"). Os dois viram o
-  **recado nº 31**, aplicado na leva 98 e conferido; o nº 32 (Grimório e Pernida) está decidido e escrito, sem envio.
+  **recado nº 31**, aplicado na leva 98 e conferido; o nº 32 (Grimório, Pernida e Sankt Altar) foi enviado ao DEV.
 - **06/11, noite:** o recado nº 30 foi aplicado na leva 95 e conferido.
 - **06/11, fim do dia:** a leva 94 (recado nº 29) foi conferida, com 752 testes OK rodados pelo Designer, o diff igual ao recado e o validate da dante sem `POINTER_BROKEN`. O [Design] T000169 da dante (menu repartido e dias lentos) foi medido e respondido com o autor: vai no recado nº 30, ainda não enviado.
 - **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
@@ -95,11 +95,12 @@
      deixam de afetar";
    - Pernida "igual ao Milagre" (`revives_at_zero`), cópias que "duram a luta", e "só o Auswählen" a mata.
 
-   Escrito em `design/recado-dev.md`; **rascunho, não liberado**. Medido: o Grimório está `narrative_only` e nunca foi usado
+   Escrito em `design/recado-dev.md`. O autor confirmou o Sankt Altar (07/11: "Ele rouba o poder, que o Ichibei fica de cabelo
+   branco, porque perdeu o 'Preto'"), que entrou como Passo 6 com `steals_power`; a causa medida foi a leitura da gravação da
+   sessão zero ("a Usurpação saiu"). **Liberado e enviado ao DEV** (07/11). Medido: o Grimório está `narrative_only` e nunca foi usado
    em 183 turnos; nenhum NPC da dante tem técnica nomeada na ficha (o Rolf é Rei do Deus do Norte e não tem nenhuma); a
-   Pernida nunca levou dano. **Falta:** o autor confirmar o cânone do Sankt Altar contra o Ichibei (as fontes se
-   contradizem sobre se tomou o poder ou falhou; a wiki recusa leitura automática, e o espelho dela foi barrado pela
-   permissão). No cânone ele toma o poder do alvo; na ficha do Dante, só mata o feitiço no ar. Fica fora do nº 32 até lá.
+   Pernida nunca levou dano. **Falta:** conferir o "pronto" do DEV (diff, suíte e a simulação: o Grimório com o Rolf, o controle recusado, a Pernida se
+   refazendo com a cópia e o Sankt Altar).
    **Leva 98 (nº 31) conferida (07/11):**
    - o diff das regras e das três trocas bate com o recado;
    - 84 testes OK nos três arquivos tocados (narração, recompensa, herança);

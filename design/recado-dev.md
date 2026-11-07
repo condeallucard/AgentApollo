@@ -13,8 +13,9 @@
 > - as cópias "duram a luta";
 > - "só o Auswählen" a mata.
 >
-> **Rascunho: ainda não liberado para envio.** Falta confirmar com o autor o cânone do Sankt Altar contra o Ichibei
-> (Passo 6, que fica de fora até lá).
+> - o Sankt Altar rouba o poder ("Ele rouba o poder, que o Ichibei fica de cabelo branco, porque perdeu o 'Preto'").
+>
+> **Liberado pelo autor** (07/11) e enviado ao DEV.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 > Regra do nº 27: nenhum limite novo entra por prudência, só os que a ficha aprovada e o autor dão.
 
@@ -167,22 +168,44 @@ Cada um reprova no engine de hoje e passa depois. Mostre as duas execuções no 
 
 Depois, a suíte inteira tem de dar `OK`. Registre o número de testes.
 
-### Passo 6 — o Sankt Altar contra o Ichibei (**fora deste recado até o autor confirmar o cânone**)
+### Passo 6 — o Sankt Altar rouba o poder (ficha do Dante e engine)
 
-O autor pediu que se veja a luta Yhwach × Ichibei, com o uso do Sankt Altar, do Auswählen e do Todo-Poderoso. O que as
-fontes que deu para ler dizem:
+**Por quê (medido):**
 
-- **Confirmado:**
-  - o Ichimonji corta pela metade nome e poder (cap. 607);
-  - o Auswählen restaura o que foi cortado (cap. 605 e 607);
-  - o Sankt Altar estreia nessa luta (cap. 608; ep. 392, "BLACK");
-  - o Ichibei morre pelo próprio golpe, depois que o Todo-Poderoso desperta (cap. 610).
-- **Em conflito:** se o Sankt Altar tomou os poderes do Ichibei, puxando o preto da barba e das sobrancelhas, ou se
-  falhou, porque o preto é dele.
-- **A diferença com a ficha:** o Sankt Altar do Dante hoje só mata no ar o feitiço ou a técnica de rank igual ou menor,
-  e a mana vai para ele. No cânone, ele **toma o poder** do alvo.
+- Na ficha (`pc_dante`, `abilities.heritage`, "Sankt Altar"), o efeito é só contra-feitiço: "o feitiço ou a técnica de
+  rank igual ou menor que o dele morre no ar e a mana vai para ele". Desde a abertura (T000001, T000003), ele nunca foi
+  usado.
+- **A causa está na gravação da sessão zero** (`gm/criacao/sessao0.md`, "Leituras da gravação"): "a Usurpação saiu (não
+  está nas três dádivas) e o Sankt Altar ficou com o efeito contido". Foi uma leitura de quem gravou, não uma decisão do
+  autor. O autor (07/11): "Ele rouba o poder, que o Ichibei fica de cabelo branco, porque perdeu o 'Preto'. Achei que já
+  estivesse no RPG."
+- **Cânone:** o Sankt Altar (Altar da Usurpação) põe cinco orbes de reishi sobre os dedos e forma o Zeichen em volta do
+  alvo, que perde os poderes para Yhwach. Contra o Ichibei, ele toma o Preto, e o cabelo do Ichibei fica branco (cap. 608;
+  ep. 392, "BLACK"). O princípio é o mesmo dos medalhões que roubam Bankai.
 
-A wiki principal recusa leitura automática. Este passo fica para o próximo recado, com o que o autor confirmar.
+**a) Ficha do Dante** (OOC, no mesmo `meta.config` do Passo 4). O `effect` do Sankt Altar passa a:
+`"cinco orbes em pentagrama sobre o alvo (no cânone, o Altar da Usurpação): toma o poder do alvo de rank igual ou menor
+que o dele e o faz seu, e o alvo fica sem ele (o Ichibei perde o Preto e fica de cabelo branco); o feitiço ou a técnica no
+ar morre, e a mana vai para ele"`.
+O limite de rank é o que a ficha já tinha: nenhum limite novo.
+
+**b) Vocabulário e regra** (o Dev escolhe o lugar: a herança tem `mechanics`?):
+
+```json
+"steals_power": "true: toma o poder do alvo (combat.json#outside_powers.steals_power)"
+```
+
+```json
+"steals_power": {"source": "Bleach cap. 608, ep. 392 (Sankt Altar: o Ichibei perde o Preto e o cabelo fica branco); recado nº 32 do Designer, decisão do autor 2026-11-07",
+  "rule": "no mesmo turno: o poder sai da ficha do alvo (traço, item de herança, técnica ou o rank de uma disciplina) e entra na do portador com source 'sankt_altar:<alvo>' e o event; o rank do poder tomado é igual ou menor que o do portador (acima: STEAL_ABOVE); tirar de um sem pôr no outro, ou o contrário, recusa (STEAL_HALF). O alvo perde até alguém devolver; o que é do portador pode repassar pelo dom que já tem (a Distribuição da Alma do Dante). A marca da perda vai para o appearance do alvo quando a cena a mostra",
+  "canon": "Bleach cap. 608 (Ichibei)"}
+```
+
+**c) Teste:** tomar um traço de um alvo de rank menor aplica, e as duas fichas mudam no mesmo turno. Um alvo de rank
+maior recusa com `STEAL_ABOVE`. Tirar sem pôr recusa com `STEAL_HALF`.
+
+**d) Simulação** (soma no Passo 7): o Dante usa o Sankt Altar num NPC de teste com um dom próprio. O dom passa à ficha dele,
+o NPC fica sem, e a prosa mostra a marca da perda.
 
 ### Passo 7 — simulação jogada
 

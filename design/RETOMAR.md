@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 31 aplicado na leva 98 (fedeba5e, 160c2899) e conferido em 07/11. Recado nº 32 (Grimório da Alma e regeneração da Pernida) decidido pelo autor e escrito em design/recado-dev.md, ainda não liberado: falta o autor confirmar o cânone do Sankt Altar contra o Ichibei (Passo 6) e liberar o envio. O retrato da Frida (dev/playtest/leva98/transcript.md) vai ao autor para o teste da IA de imagem; o OOC das levas 97 e 98 está em dev/ooc-pendente.md. Pendentes: medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); OOC da leva 92 na klein; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-07 14:49 UTC
+- **Próximo passo:** Recado nº 32 (Grimório da Alma, regeneração e cópias da Pernida, Sankt Altar que rouba o poder) liberado pelo autor e enviado ao DEV em 07/11; esperar o 'pronto' e conferir o diff, a suíte e a simulação. O nº 31 já está conferido (leva 98); o retrato da Frida (dev/playtest/leva98/transcript.md) vai ao autor para o teste da IA de imagem, e o OOC das levas 97 e 98 está em dev/ooc-pendente.md. Pendentes: medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); OOC da leva 92 na klein; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-07 14:58 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
