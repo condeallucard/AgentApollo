@@ -297,6 +297,96 @@ class NarrationAuditTest(SandboxCase):
         self.assertNotIn("PORTRAIT_MARKS", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("PORTRAIT_MARKS", [w["code"] for w in fixed["warnings"]])
 
+    def test_adult_npc_is_born_dressed_and_the_old_sheet_is_dressed_when_it_appears(self):
+        """Recado nº 33 do Designer (o teste da IA de imagem com a Frida da leva 98 errou a idade, o tipo de corpo e a roupa;
+        na dante, 0 de 25 fichas com a roupa à parte e 16 com ela misturada no appearance/build; a Frida de branco desde o
+        T000176 com a ficha de casaco de couro): o NPC adulto nasce com profile.outfit, na mesma recusa das marcas; a ficha
+        antiga avisa quando aparece. Esboço, monstro e criança ficam fora, como no PORTRAIT_MARKS."""
+        def sheet(cid, outfit, marks=True, **kw):
+            npc = character(cid, name="Elsa", location="loc_vila", **kw)
+            npc["profile"]["build"] = "forte de trabalho, ombros largos, cintura marcada sob o cinto"
+            npc["profile"].pop("outfit", None)
+            if outfit:
+                npc["profile"]["outfit"] = outfit
+            if not marks:
+                npc["profile"].pop("marks", None)
+            return [create("rules", f"entities/characters/{cid}.json", npc)]
+
+        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, enxuga as mãos no avental. A trilha")
+        new = dict(intent={"type": "creation.npc"}, narrative=seen, menu=MENU)
+        self.assert_refused("OUTFIT_MISSING", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None), **new)
+        both = self.assert_refused("OUTFIT_MISSING", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None, marks=False), **new)
+        self.assertIn("PORTRAIT_MARKS", both)  # a mesma volta corrige as duas
+        self.play(mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", "avental de couro sobre vestido de lã parda até a "
+                                                                             "canela, mangas arregaçadas; tamancos de madeira"), **new)
+        self.play(intent={"type": "meta.ledger"}, state_changes=sheet("npc_menina", None, birth=(445, "primavera", 1)))  # criança fora
+        stub = sheet("npc_otto", None)
+        stub[0]["value"]["stub"] = True
+        self.play(intent={"type": "meta.ledger"}, state_changes=stub)  # esboço fora
+        # a ficha antiga avisa quando entra em cena e na prosa; o validate, enquanto ela está em cena
+        old = character("npc_hans", name="Hans", location="loc_vila")
+        old["profile"].pop("outfit", None)
+        old["profile"]["build"] = "magro, alto"
+        self.reopen().write_now("entities/characters/npc_hans.json", old)
+        prose = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
+        self.assertIn("OUTFIT_MISSING", [w["code"] for w in prose["warnings"]])
+        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        self.assertIn("OUTFIT_MISSING", [w["code"] for w in enters["warnings"]])
+        self.assertIn("OUTFIT_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"],
+                          state_changes=[op("rules", "set", "entities/characters/npc_hans.json", "profile.outfit",
+                                            "gibão de lã cinza até o quadril, calça de couro, botas de cano curto")])
+        self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in fixed["warnings"]])
+
+    def test_portrait_asks_age_silhouette_outfit_and_keeps_the_list_out_of_the_prose(self):
+        """Recado nº 33: o portrait pede a idade, a silhueta no corpo e a roupa; a lista é da ficha, a prosa a mostra presa
+        ao gesto (a condição do autor: legível para humano, não como a trilha 'cordas e metálicos')."""
+        portrait = self.reopen().universe.rules("narration")["portrait"]
+        self.assertIn("idade", portrait["slots"])
+        self.assertIn("roupa", portrait["slots"])
+        self.assertIn("silhueta", portrait["slots"]["corpo"])
+        self.assertIn("profile.outfit", portrait["slots"]["roupa"])
+        self.assertIn("gesto", portrait["prose"])
+        self.assertIn("IA de imagem", portrait["test"])
+
+    def test_long_lived_race_carries_the_apparent_age_and_the_line_dresses_who_enters_or_moves(self):
+        """Recado nº 33, crítica do DEV aceita pelo Designer: a idade aparente de raça longeva não sai de conta (a Ithriel,
+        elfa de 120, tem 'corpo de uns vinte e cinco anos humanos'; 18 + 102×80/500 daria 34), então é profile.apparent_age,
+        só para raça com lifespan diferente do humano (6 de 62 fichas nas duas mesas); a linha do NPC a mostra. A roupa
+        gravada chega ao Mestre na linha de quem entra e de todos os presentes quando o local muda (os companheiros não
+        'entram': do T000176 ao T000181 da dante mudou o local e ninguém entrou), e não nos turnos em que nada disso muda."""
+        lia = character("npc_lia", name="Lia", race="race_elfo", birth=(330, "primavera", 1), location="loc_vila")
+        lia["profile"]["build"] = "alta e magra, ombros finos, cintura estreita"
+        lia["profile"]["outfit"] = "túnica de linho verde-musgo presa num ombro só, calça justa de couro claro, sandálias de tiras"
+        born = self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_lia.json", lia)])
+        self.assertIn("APPARENT_AGE_MISSING", [w["code"] for w in born["warnings"]])
+        self.play(intent={"type": "meta.ledger"}, state_changes=[op("rules", "set", "entities/characters/npc_lia.json",
+                                                                    "profile.apparent_age", 25)])
+        # humano: a idade da linha é a real, sem 'aparenta' e sem aviso; o humano que passou do tempo de vida da raça avisa
+        self.assertNotIn("APPARENT_AGE_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        old = character("npc_velho", name="Ger", birth=(-999550, "primavera", 1), location="loc_vila")
+        old["profile"]["build"] = "enorme, peito de barril"
+        aged = self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_velho.json", old)])
+        self.assertIn("APPARENT_AGE_MISSING", [w["code"] for w in aged["warnings"]])
+        tid, _ = turns.new_turn(self.reopen(), "chamo a Lia", "social.talk")
+        res = turns.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_lia"])
+        lia_line = "\n".join(ln for ln in res["npcs_entering"] if "(npc_lia" in ln or ln.startswith("      veste: túnica"))
+        self.assertIn("Lia (npc_lia, 120 anos, aparenta ~25)", lia_line)
+        self.assertIn("veste: túnica de linho verde-musgo", lia_line)
+        self.assertFalse(any("(npc_bruno" in ln for ln in res["npcs_entering"]))  # quem fica não sai de novo
+        turns.discard_turn(self.reopen(), tid)
+        plain = "\n".join(memory.npc_lines(self.reopen()))  # o turn new de todo turno: sem a roupa
+        self.assertNotIn("veste:", plain)
+        self.assertIn("Bruno (npc_bruno, 20 anos)", plain)
+        # o local muda: todos os presentes saem com a roupa (ou o aviso de que não há)
+        tid, _ = turns.new_turn(self.reopen(), "vamos à mata", "explore.travel")
+        moved = turns.add_pieces(self.reopen(), ["set scene.location loc_mata"])
+        text = "\n".join(moved["npcs_entering"])
+        self.assertIn("(npc_bruno, 20 anos)", text)
+        self.assertIn("veste: roupa de npc_bruno", text)
+        turns.discard_turn(self.reopen(), tid)
+
     def test_dc_without_source_is_counted(self):
         """Achado klein_caelwyn T000146 (88334ff:dev/plano_cd_quem_resiste.md §4): a CD que não saiu de ficha nem de tabela é a
         métrica que o piloto do jogador cego conta; o número à mão aparece na auditoria do fim da sessão."""

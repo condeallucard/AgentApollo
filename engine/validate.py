@@ -45,6 +45,23 @@ def portrait_applies(c: Campaign, ch: dict) -> bool:
         and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
 
 
+def outfit_ok(ch: dict) -> bool:
+    """A roupa de agora gravada à parte (recado nº 33: na dante, 0 de 25 fichas; a Frida de branco com a ficha de couro)."""
+    return bool(str((ch.get("profile") or {}).get("outfit") or "").strip())
+
+
+def apparent_age_missing(c: Campaign, ch: dict) -> bool:
+    """Sem profile.apparent_age, a raça que não envelhece como a base do portrait (o humano) ou quem já passou do tempo de
+    vida da própria raça: nenhuma conta tira a idade que o corpo mostra (a Ithriel, elfa de 120, tem corpo de uns 25; a conta
+    linear dava 34; o Gerard e a Pernida da dante, 'humanos' de 1.000.000 de anos; recado nº 33)."""
+    base = (c.universe.rules("narration").get("portrait") or {}).get("apparent_age_base_lifespan")
+    race = c.universe.race((ch.get("profile") or {}).get("race") or "") or {}
+    if not base or not race or (ch.get("profile") or {}).get("apparent_age") is not None:
+        return False
+    life, age = race.get("lifespan_years"), c.age_of(ch)
+    return life != base or (age is not None and age > life)
+
+
 def marks_ok(ch: dict) -> bool:
     marks = (ch.get("profile") or {}).get("marks")
     return isinstance(marks, list) and len([m for m in marks if isinstance(m, str) and m.strip()]) >= 2
@@ -873,6 +890,14 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
             rep.warn("PORTRAIT_MARKS", f"{who} está em cena sem profile.marks: 2 detalhes que só essa pessoa tem (sarda, pinta, "
                                        f"cicatriz, jeito de prender o cabelo), e o build com o grau em forma "
                                        f"(rules/narration.json#portrait)", "scene.json")
+        if portrait_applies(c, ch) and not outfit_ok(ch):  # recado nº 33: a roupa muda, o corpo não; misturadas, a velha volta
+            rep.warn("OUTFIT_MISSING", f"{who} está em cena sem profile.outfit: grave o que veste agora (peças, material, cor, "
+                                       f"comprimento, calçado) e tire a roupa do appearance e do build "
+                                       f"(rules/narration.json#portrait)", "scene.json")
+        if portrait_applies(c, ch) and apparent_age_missing(c, ch):
+            rep.warn("APPARENT_AGE_MISSING", f"{who} está em cena sem profile.apparent_age, e a raça dele não envelhece como a "
+                                             f"humana: grave a idade que o corpo mostra (número), e a linha do NPC a diz "
+                                             f"(rules/narration.json#portrait)", "scene.json")
         sword = (ch.get("abilities") or {}).get("sword")
         inv = ch.get("inventory") if isinstance(ch.get("inventory"), dict) else {}
         if (ch.get("kind") == "npc" and isinstance(sword, dict) and sword.get("rank")

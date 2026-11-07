@@ -271,7 +271,11 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
   NPC adulto: compleição e proporção, uma linha, o grau em forma e sem a palavra do gosto; aviso `BUILD_MISSING` na
   primeira aparição), `profile.marks` (2 ou mais detalhes que só essa pessoa tem: sarda, pinta, cicatriz, jeito de
-  prender o cabelo; o NPC adulto nasce com elas, `PORTRAIT_MARKS`; `rules/narration.json#portrait`), `profile.body` (o corpo sob a roupa,
+  prender o cabelo; o NPC adulto nasce com elas, `PORTRAIT_MARKS`; `rules/narration.json#portrait`), `profile.outfit` (o que
+  veste agora: peças, material, cor, comprimento e calçado; gravado no turno em que a roupa muda; o NPC adulto nasce com
+  ele, `OUTFIT_MISSING`, e a ficha antiga avisa quando aparece; o `appearance` e o `build` ficam só com o corpo),
+  `profile.apparent_age` (número, só na raça com `lifespan_years` diferente do humano: a idade que o corpo mostra, "uns 25"
+  na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no

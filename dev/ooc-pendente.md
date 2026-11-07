@@ -52,6 +52,27 @@ Depois, no jogo:
    perda vai para o profile.appearance do alvo quando a cena a mostrar.
 5. NPC com escola sem técnica agora avisa (SCHOOL_NO_TECHNIQUES): a ficha nasce com as técnicas da escola até o rank dela.
 
+## dante_silbern: leva 101, recado nº 33 (colar depois do ninho; junto do item 4 das levas 97/98)
+
+OOC: o retrato mudou (leva 101, recado nº 33 do Designer): idade, silhueta e roupa.
+1. Ficha nova de NPC adulto nasce com profile.outfit (o que veste agora: peças, material, cor, comprimento, calçado);
+   sem ele, o turn add recusa (OUTFIT_MISSING), na mesma volta das marcas. Ficha antiga avisa na próxima aparição:
+   grave o outfit no mesmo turno e tire a roupa do appearance e do build. A roupa da prosa vem só do outfit.
+2. Quem entra em cena, e todos os presentes quando o local muda, saem na linha do turn add com "veste:": é essa roupa
+   que a prosa usa.
+3. Idade: a linha do NPC diz a idade (a Frida, 26). Raça que não envelhece como o humano, e quem passou do tempo de vida
+   da raça, tem profile.apparent_age (número), e a linha mostra "aparenta ~N". Falta em Ilse, Sena, Talia, Gerard e
+   Pernida (estes dois saem como "1000000 anos"): grave o número na próxima aparição de cada um
+   (APPARENT_AGE_MISSING avisa).
+4. A Frida veste o branco dos Quincy desde o T000176. Na próxima aparição dela, grave no outfit a túnica branca dos
+   Quincy, ajustada, com o cinto fechado logo abaixo do peito e as duas facas curtas. A calça e o calçado, o Mestre
+   decide pela cena e grava. Tire o casaco de couro do appearance e do build. O sobretudo só entra se o jogador ou a
+   cena o disserem.
+5. Na prosa, a idade, a silhueta (músculo e gordura, a cintura contra os ombros e os quadris) e a roupa entram presas
+   ao gesto, um ou dois traços por frase; nunca "A pele é… O rosto é…".
+Junte ao item 4 do OOC das levas 97–98 (o retrato da Frida, da Hilda e dos outros): é uma aparição só para gravar as
+marcas, o outfit, a silhueta e, onde falta, a idade aparente.
+
 ## klein_caelwyn: levas 97 e 98 (colar quando a mesa voltar; ainda não usado)
 
 OOC: o engine mudou (leva 97, commit 1393798d). Recompensa vencida recusa o turno de cena (REWARD_OVERDUE; o E000301,
@@ -63,3 +84,7 @@ Depois, decida o R0013 (a audiência; renome 60 do herdeiro em Ars: grave ou qui
 estrada leste, na conta do Wyn: grave ou quite). O OOC da leva 92 (texto no topo de dev/achados_feitos.md) também espera.
 Leva 98: NPC adulto novo nasce com profile.marks (2+) ou o apply recusa (PORTRAIT_MARKS); quem já tem ficha ganha as marcas
 pelo aviso, quando aparece (sem migração em massa). Marco de arco: rules/progression.json#arc_milestone.
+Leva 101 (recado nº 33): NPC adulto novo nasce com profile.outfit (OUTFIT_MISSING recusa, junto das marcas); ficha antiga
+avisa quando aparece: grave o outfit e tire a roupa do appearance e do build. A linha de quem entra (e de todos quando o
+local muda) traz "veste:". A Ithriel e a Nadia pedem profile.apparent_age (a Ithriel: 25, a ficha já diz "corpo de uns
+vinte e cinco anos"); grave na próxima aparição de cada uma.

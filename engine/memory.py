@@ -84,7 +84,7 @@ def shown_memories(c: Campaign, present: list[str]) -> dict[str, list[dict]]:
     return shown
 
 
-def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
+def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | None = None) -> list[str]:
     """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
     regras, a dante lia isso a cada decisão e a klein não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21).
     '⏳ sem prazo': o NPC quer algo e nenhum agendado pendente o tem (decisão do autor, 2026-10-22: só no bloco, sem aviso,
@@ -106,13 +106,21 @@ def npc_lines(c: Campaign, present: list[str] | None = None) -> list[str]:
         st = c.load(f"agent_state/{cid}.json", {})
         wants, step = npc_wants(st)
         age = c.age_of(ch)  # a idade de hoje pelo birth: o texto da aparência envelhece
-        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''})"
+        seems = (ch.get("profile") or {}).get("apparent_age")  # raça longeva: a que o corpo mostra (recado nº 33)
+        line = (f"   {(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''}"
+                f"{f', aparenta ~{seems}' if seems is not None else ''})"
                 f"{treatment(ch.get('profile') or {})} · {st.get('mood') or 'humor não gravado'} · quer: "
                 f"{'; '.join(wants) or 'nada gravado'}" + (f" · plano: {step}" if step else "")
                 + (" · ⏳ sem prazo" if (wants or step) and f'"{cid}"' not in pending else ""))
         review = wants_review(c, cid, st, c.today())
         if review:  # a decisão dele recusa sem --checked (NPC_WANTS_UNCHECKED): a conferência vem antes de usar
             line += f"\n      🔎 confira com a história (knows) antes de decidir, e --checked: {review_line(review, c.today())}"
+        if cid in (dress or ()) and ch.get("kind") == "npc":  # a roupa gravada chega na entrada e na troca de local (recado nº 33)
+            from .validate import portrait_applies
+
+            outfit = str((ch.get("profile") or {}).get("outfit") or "").strip()
+            if outfit or portrait_applies(c, ch):
+                line += f"\n      veste: {outfit or 'sem profile.outfit (grave o que veste agora: OUTFIT_MISSING)'}"
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
             line += f"\n      voz: {ch['profile']['voice']}"
         own = [i for i in mem if i.get("event") not in together]

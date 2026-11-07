@@ -98,19 +98,23 @@
     "filler": ["a", "o", "as", "os", "da", "do", "das", "dos", "de", "em", "no", "na", "nos", "nas", "salao", "sala", "casa", "cidade", "vila"]
   },
   "portrait": {
-    "source": "recado nº 31 do Designer, decisão do autor 2026-11-07 (dante: 'extremamente grande(s)' 9 vezes em 7 turnos, a palavra do gosto copiada da ficha; de 15 fichas de mulher, só a Hilda com pele, rosto e duas marcas; o teste do jogador: uma IA de imagem recria a pessoa pela descrição?)",
+    "source": "recado nº 31 do Designer, decisão do autor 2026-11-07 (dante: 'extremamente grande(s)' 9 vezes em 7 turnos, a palavra do gosto copiada da ficha; de 15 fichas de mulher, só a Hilda com pele, rosto e duas marcas; o teste do jogador: uma IA de imagem recria a pessoa pela descrição?); recado nº 33 (o teste da IA de imagem com a Frida da leva 98: errou a idade, o tipo de corpo e a roupa; a condição do autor: legível para humano no turno; a crítica do DEV aceita: apparent_age só na raça longeva, a roupa na linha do NPC, a roupa só do outfit)",
     "slots": {
+      "idade": "a aparente, em número ou faixa ('uns 26', 'beirando os 40'): a da linha do NPC no turn new e no turn add (a idade pelo birth; a raça que vive mais que o humano tem profile.apparent_age, 'aparenta ~25', porque nenhuma conta a tira do lifespan_years)",
       "pele": "tom e textura",
       "cabelo": "cor, textura, comprimento e como está preso",
       "rosto": "forma, sobrancelha, olhos e boca",
       "maos": "como são e o que fazem",
-      "corpo": "profile.build, com o grau escrito em forma",
+      "corpo": "profile.build: a silhueta (músculo e gordura; a cintura contra os ombros e os quadris; 'forte de trabalho' não é 'de academia') e o grau escrito em forma; metáfora só ao lado da forma, nunca no lugar dela",
+      "roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda; a roupa vem só do outfit, o appearance e o build não vestem",
       "marcas": "profile.marks: 2 ou mais detalhes que só essa pessoa tem (sarda, pinta, cicatriz, dente, tatuagem, jeito de prender o cabelo, cor rara)"
     },
     "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) se escrevem em forma: o peso, o volume contra a mão, o tecido ou o cinto, a roupa que cede ou repuxa por causa dele, como se move com o passo e a respiração; o rótulo do gosto nunca entra na ficha nem na prosa",
     "reappearance": "na reaparição, o que mudou (luz, roupa do dia, gesto, cansaço, o que o corpo faz agora) e uma marca; nunca o build copiado de novo",
-    "test": "um ilustrador desenha a pessoa só com a ficha e não a confunde com outra da mesma raça",
+    "prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o casaco que não fecha porque ela respira, a sarda que ela coça); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
+    "test": "o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (idade, silhueta, roupa e marcas certas) e não a confunde com outra da mesma raça; e um humano o lê como cena, não como ficha",
+    "apparent_age_base_lifespan": 80,
     "applies_to": "NPC adulto sem stub e sem monster (o mesmo filtro do BUILD_MISSING, rules.romance_eligible), de qualquer sexo",
-    "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5)"
+    "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5); o mesmo vale para profile.outfit (OUTFIT_MISSING, a recusa na mesma volta das marcas) e, na raça com lifespan_years diferente do humano ou em quem passou do tempo de vida da raça, profile.apparent_age (aviso APPARENT_AGE_MISSING); a linha do NPC mostra 'aparenta ~N' e a roupa ('veste:') de quem entra em cena e de todos os presentes quando o local muda"
   }
 }

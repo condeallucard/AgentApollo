@@ -1049,12 +1049,18 @@ def entering_lines(c: Campaign, turn: dict) -> list[str]:
     dev/playtest/relacoes_sim.py, 2026-10-22). Só as linhas que falam dele; o aviso NPC_MEMORY_IGNORED não o cobra."""
     from .memory import npc_lines
 
-    present = (turn.get("scene") or {}).get("present")
-    new = [p for p in present or [] if p not in c.load("scene.json", {}).get("present", []) and (c.character(p) or {}).get("kind") == "npc"]
-    if not new:
+    tscene, here = turn.get("scene") or {}, c.load("scene.json", {})
+    present = tscene.get("present")
+    npc = lambda p: (c.character(p) or {}).get("kind") == "npc"  # noqa: E731
+    new = [p for p in present or [] if p not in here.get("present", []) and npc(p)]
+    # o local muda: todos os presentes saem de novo, com a roupa (os companheiros não 'entram'; recado nº 33, a Frida de branco)
+    moved = bool(tscene.get("location")) and tscene["location"] != here.get("location")
+    show = [p for p in (present or here.get("present") or []) if npc(p)] if moved else new
+    if not show:
         return []
-    names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in new]
-    return [ln for ln in npc_lines(c, present)[1:] if any(p in ln for p in new) or (ln.lstrip().startswith("entre eles") and any(n in ln for n in names))]
+    names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in show]
+    return [ln for ln in npc_lines(c, present, dress=set(show))[1:]
+            if any(p in ln for p in show) or (ln.lstrip().startswith("entre eles") and any(n in ln for n in names))]
 
 
 def discard_turn(c: Campaign, ref: str) -> str:

@@ -141,8 +141,8 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - **Ofício da descrição** (NARUTO RPG): o que o PC **nota**, não o que
   existe ("a mão do taberneiro treme", não "está nervoso"); um sentido
   forte vale mais que cinco adjetivos; cor, forma, tamanho e textura que
-  se veem; o grau vira forma (peso, roupa que cede, como se move), nunca
-  "extremamente grande"; na reaparição, o que mudou, não a ficha de novo.
+  se veem, um ou dois por frase, presos ao gesto e nunca em lista; o grau
+  vira forma, e a metáfora só ao lado dela; na reaparição, o que mudou.
   Em close, quem está diante do PC (rosto, gesto, pele, respiração); antes
   do menu, o painel de reação dessa gente (não do patrono), que vira a
   página.

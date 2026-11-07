@@ -8,7 +8,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .world import bond_npcs, bond_with_pc
-from .validate import marks_ok, portrait_applies
+from .validate import apparent_age_missing, marks_ok, outfit_ok, portrait_applies
 
 
 def _patron_id(c: Campaign) -> str | None:
@@ -287,11 +287,24 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
             rep.error("PORTRAIT_MARKS", f"{who}: NPC adulto nasce com profile.marks, 2 ou mais detalhes que só essa pessoa tem "
                                         f"(\"marks\": [\"sardas miúdas no dorso do nariz\", \"pinta junto ao canto esquerdo da boca\"]); "
                                         f"o build com o grau em forma, sem a palavra do gosto (rules/narration.json#portrait)")
+        if portrait_applies(c, c.character(who) or {}) and not outfit_ok(c.character(who) or {}):  # na mesma volta das marcas
+            rep.error("OUTFIT_MISSING", f"{who}: NPC adulto nasce com profile.outfit, o que veste agora (peças, material, cor, "
+                                        f"comprimento e calçado: \"outfit\": \"avental de couro sobre vestido de lã parda até a canela; "
+                                        f"tamancos\"); o appearance e o build ficam só com o corpo (rules/narration.json#portrait)")
     for who in sorted(in_scene - first - present):
         ch = c.character(who) or {}
         if portrait_applies(c, ch) and not marks_ok(ch):  # a ficha antiga cresce no turno em que a pessoa aparece
             rep.warn("PORTRAIT_MARKS", f"{who} aparece sem profile.marks: grave 2 detalhes que só essa pessoa tem e narre a "
                                        f"reaparição pelo que mudou (rules/narration.json#portrait)")
+        if portrait_applies(c, ch) and not outfit_ok(ch):  # recado nº 33: a migração é gradual, pela aparição
+            rep.warn("OUTFIT_MISSING", f"{who} aparece sem profile.outfit: grave o que veste agora (peças, material, cor, "
+                                       f"comprimento, calçado) e tire a roupa do appearance e do build (rules/narration.json#portrait)")
+    for who in sorted(first | (in_scene - present)):
+        ch = c.character(who) or {}
+        if portrait_applies(c, ch) and apparent_age_missing(c, ch):
+            rep.warn("APPARENT_AGE_MISSING", f"{who} não tem profile.apparent_age, e a raça dele não envelhece como a humana: "
+                                             f"grave a idade que o corpo mostra (número; a elfa de 120 com corpo de uns 25), e a "
+                                             f"linha do NPC a diz (rules/narration.json#portrait)")
     for who in sorted(first & in_scene - present):
         ch = c.character(who) or {}
         if ch.get("kind") != "npc" or ch.get("monster") is not None or ch.get("stub") or (ch.get("profile") or {}).get("build"):
