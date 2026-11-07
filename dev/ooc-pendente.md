@@ -3,6 +3,10 @@
 > 2026-11-07: o autor colou os OOCs da dante na mesa, ainda no ninho. A leva 99 já está em uso (T000186:
 > `attack --cast c1`, reason `roll:…*11/10`) e saiu daqui. Os blocos das levas 97/98 e 100 são para depois do
 > ninho: ficam até o turno meta da leva 100 e o primeiro turno de cena pós-luta aparecerem na mesa (conferir aí e apagar).
+> 2026-11-07, fim do dia: a leva 100 entrou inteira no T000187 (conferido) e o ninho fechou no T000189. Os blocos da
+> dante (97/98, 101 e as regras de jogo da 100) foram mandados à SESSÃO a pedido do autor: um meta agora para Gerard,
+> Pernida e Rolf (marks, outfit, silhueta, apparent_age) e o resto no cursor da mesa. Conferir o meta e apagar as seções
+> da dante; a da klein espera a mesa voltar.
 
 ## dante_silbern: levas 97 e 98 aplicadas (T000184, conferido em 2026-11-07)
 
