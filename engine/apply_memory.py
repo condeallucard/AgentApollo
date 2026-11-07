@@ -7,7 +7,7 @@ import re
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import Report
-from .domain import names_in_text, pc_names, pc_true_names
+from .domain import group_title, names_in_text, pc_names, pc_true_names
 from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid
 from .validate import EVENT_TYPES, MEMORY_KINDS, turn_seal
 from .world import deliver_rumor, rumor_reach
@@ -357,10 +357,28 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
             continue
         if r.get("rumor"):  # rumor já gravado que conhece o PC por outro nome (rules/social.json#fame.names)
             rec = next((x for x in data["rumors"] if x.get("id") == r["rumor"] and not x.get("retracted")), None)
-            if rec is None or r.get("as") not in pc_names(c) or rec.get("as") not in (None, r.get("as")):
-                rep.error("REF", f"rumors[{i}]: marcar {r['rumor']} com 'as' exige rumor ativo sem outro nome e um nome da ficha do PC")
+            why = str(r.get("as_why") or "").strip()
+            to_true = r.get("as") in pc_true_names(c)
+            if rec is None or (r.get("as") not in pc_names(c) and not to_true):
+                rep.error("REF", f"rumors[{i}]: marcar {r['rumor']} com 'as' exige rumor ativo e um nome do PC (profile.name, "
+                                 f"profile.aliases, guild.alias)")
+            elif (rec.get("as") or None) == (None if to_true else r["as"]):
+                rep.error("REF", f"rumors[{i}]: {r['rumor']} já está nessa conta")
+            elif (rec.get("as") or to_true) and not why:  # trocar a conta já marcada (achado dante T000191, o R0003)
+                rep.error("REF", f"rumors[{i}]: {r['rumor']} está na conta {rec.get('as') or 'do nome verdadeiro'}: trocar pede o motivo "
+                                 f"(\"as_why\": \"<motivo>\"); a fama já paga não se move sozinha, mova-a com operação que cite "
+                                 f"{r['rumor']} (rules/social.json#fame.names.change)")
+            elif (title := group_title(c, rec.get("statement") or "", None if to_true else r["as"])) and not why:
+                rep.error("RUMOR_NAME", f"rumors[{i}]: {r['rumor']} cita '{title}', o PC pelo título: a conta é a dele "
+                                        f"(as com o nome verdadeiro) ou diga por que é do grupo (\"as_why\": \"<motivo>\") "
+                                        f"(rules/social.json#fame.names.title)")
             else:
-                rec["as"] = r["as"]
+                if why:
+                    rec.setdefault("as_changed", []).append({"from": rec.get("as"), "to": None if to_true else r["as"],
+                                                             "day": end_abs, "turn": turn["turn"], "reason": why})
+                rec.pop("as", None)
+                if not to_true:
+                    rec["as"] = r["as"]
             continue
         if not r.get("statement") or not r.get("origin") or c.location(r.get("origin")) is None:
             rep.error("SCHEMA", f"rumors[{i}]: statement e origin (local existente) obrigatórios")
@@ -375,6 +393,12 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
             rep.error("RUMOR_NAME", f"rumors[{i}] cita '{cited[0]}', outro nome do PC: diga a conta da fama — --as {cited[0]} "
                                     f"(o que o grupo ou o nome fez: names.{cited[0]}) ou --as {first} (o PC pelo nome ou pelo título, "
                                     f"como 'o rei dos {cited[0]}': regions) (rules/social.json#fame.names)")
+            continue
+        title = group_title(c, r["statement"], r.get("as")) if not true_name else None
+        if title and not str(r.get("as_why") or "").strip():  # achado dante T000191: 'o líder dos Quincy' na conta da casa
+            rep.error("RUMOR_NAME", f"rumors[{i}] cita '{title}', o PC pelo título, com --as {r['as']}: o título é da conta dele "
+                                    f"(--as com o nome verdadeiro) ou diga por que é do grupo (--as-why \"o feito é do Gerard\") "
+                                    f"(rules/social.json#fame.names.title)")
             continue
         started = r.get("started_day", end_abs)
         if type(started) is not int or started > end_abs:
@@ -392,6 +416,8 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
                "reach": r.get("reach") or rumor_reach(c, r["origin"], started), "delivered": []}
         if r.get("as") and not true_name:
             rec["as"] = r["as"]  # o nome por que o rumor conhece o PC: a fama vai para names.<nome> (SM §28)
+            if str(r.get("as_why") or "").strip():
+                rec["as_why"] = str(r["as_why"]).strip()
         k, lines = deliver_rumor(rec, end_abs)  # o rumor antigo já está aonde o tempo o levou; o novo viaja pelo tick
         knowledge += k
         report += lines

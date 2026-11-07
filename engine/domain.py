@@ -183,6 +183,15 @@ def names_in_text(c: Campaign, text: str) -> list[str]:
     return sorted(n for n in pc_names(c) if re.search(rf"(?<!\w){re.escape(n)}(?:e?s)?(?!\w)", text or ""))
 
 
+def group_title(c: Campaign, text: str, name: str | None) -> str | None:
+    """'o líder dos Quincy': o PC pelo título do grupo, quando o rumor está na conta do grupo (rules/social.json#fame.names.title;
+    achado dante T000191). Artigo singular + uma palavra + 'do(s)/da(s)' + o nome: uma pessoa do grupo, quase sempre o PC."""
+    if not name or name not in pc_names(c):
+        return None
+    m = re.search(rf"(?<!\w)(?:o|a)\s+\w+\s+d[oa]s?\s+{re.escape(name)}(?:e?s)?(?!\w)", text or "", re.IGNORECASE)
+    return m.group(0) if m else None
+
+
 def fame_records(data: dict) -> list[tuple[str | None, str, dict]]:
     """(nome, região, registro): None é o nome verdadeiro do PC (regions); os outros vêm de names.<nome>.regions."""
     out = [(None, loc, rec) for loc, rec in (data.get("regions") or {}).items()]

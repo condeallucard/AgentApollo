@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-07 · `dante_silbern` (T000191, anotado pelo Mestre) · **[DEV] fama de rumor entregue sem aviso e conta do PC
+  pelo título** · **leva 104**. **Causa** (medida): o `fame_due` dava o rumor por pago quando a conta do nome mudava na
+  região depois da chegada, por qualquer motivo; o +8 do R0005 (T000158, dia 17) cobria o R0003 e o R0004 (dia 16). O
+  mesmo furo estava no apply (`_check_fame_due`: qualquer mudança da conta no turno isentava todos) e na fonte da fama
+  (`FAME_UNSOURCED`: o rumor chegado antes da última mudança "já pagou"). Escolhas do autor (pop-up): **só citando o
+  rumor** (a operação paga só o rumor cujo id está no reason, na conta do 'as' dele, os antigos inclusive:
+  `social.json#fame.due.paid_by`; `rumor_payments` em `apply_domain.py`; o rumor citado e ainda não pago é fonte da
+  própria fama) e **pedir o motivo** (título do grupo na conta do grupo, "o líder dos Quincy", recusa `RUMOR_NAME` sem
+  `as_why`/`--as-why`: `fame.names.title`). Trocar a conta de rumor já marcado: `as` + `as_why`, histórico em
+  `as_changed` (`fame.names.change`); o FAME_NOT_RECORDED diz quando o rumor foi pago só em outra conta. **Medido:** dante
+  R0001, R0002 (pagos sem citar) e R0003 (conta trocada); klein 8 antigos e R0014/R0015; demo 0. Título: dante R0003
+  (errado) e R0004 (misto, fica Quincy). Testes novos em `test_sainthood` (os dois reprovaram no engine antigo); três
+  testes antigos passam a citar o rumor no reason; suíte 790 OK. Simulação: `dev/playtest/leva104/transcript.md` (a
+  recusa, o turno meta do OOC, o título). OOC da dante e da klein em `dev/ooc-pendente.md`.
+
 - 2026-11-07 · `dante_silbern` (T000189; o autor: "o Dante falando o nome da Magia no turno não, o que é um erro") ·
   **o nome do poder na boca, o som do poder grande e o gesto na assinatura, recado nº 34 do Designer** (liberado pelo
   autor; a crítica do Dev aceita pelo Designer nos seis pontos) · **leva 103**. (1) `assinatura.gesto` opcional

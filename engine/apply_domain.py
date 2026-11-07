@@ -101,14 +101,52 @@ def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, n
     chain = set(c.location_chain(region)) | {region}
     renamed = {r["rumor"]: r.get("as") for r in turn.get("rumors", []) or [] if r.get("rumor")}  # marcados neste turno
     since = _last_fame_day(c).get((name, region), -1) if fame else -1
+    cited = {rid for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"
+             for rid in re.findall(r"(?<!\w)R\d{4}(?!\w)", str(o.get("reason") or ""))} if fame else set()
+    pays = rumor_payments(c) if cited else {}
     for r in c.load("world/rumors.json", {"rumors": []}).get("rumors", []):
         if r.get("retracted") or renamed.get(r.get("id"), r.get("as")) != name:
             continue
         arrived = {x.get("to"): int(x.get("day", 0)) for x in r.get("reach") or []}
         arrived.setdefault(r.get("origin"), int(r.get("started_day", 0) or 0))
-        if any(arrived.get(loc, since) >= since for loc in chain & set(r.get("delivered") or [])):
+        here = chain & set(r.get("delivered") or [])
+        if any(arrived.get(loc, since) >= since for loc in here):
+            return True
+        # o rumor citado na operação, entregue ali e ainda não pago (achado dante T000191: a fama de outro rumor depois da
+        # chegada não o paga; social.json#fame.due.paid_by)
+        if here and r.get("id") in cited and not r.get("fame_settled") and not any(
+                n == name and _in_place(c, loc, region) for n, loc, _ in pays.get(r["id"], [])):
             return True
     return False
+
+
+def _fame_pairs(o: dict) -> list[tuple]:
+    """(nome, região) que uma operação em world/fame.json toca (None é o nome verdadeiro)."""
+    tree = o.get("value")
+    for key in reversed([k for k in re.split(r"\.", str(o.get("path") or "")) if k]):
+        tree = {key: tree}
+    if not isinstance(tree, dict):
+        return []
+    pairs = [(None, loc) for loc in (tree.get("regions") or {})]
+    return pairs + [(n, loc) for n, v in (tree.get("names") or {}).items() if isinstance(v, dict) for loc in (v.get("regions") or {})]
+
+
+def rumor_payments(c: Campaign) -> dict:
+    """rumor → [(nome, região, dia)] das operações de fama aplicadas que citam o id dele no reason
+    (rules/social.json#fame.due.paid_by): achado dante T000191, o +8 do R0005 no dia 17 dava por pagos o R0003 e o R0004,
+    chegados no dia 16, porque bastava a conta mudar depois da chegada."""
+    out: dict = {}
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") != "applied":
+            continue
+        day = int((t.get("clock_before") or {}).get("absolute_day", 0) or 0)
+        for o in t.get("state_changes") or []:
+            if o.get("file") != "world/fame.json":
+                continue
+            for rid in set(re.findall(r"(?<!\w)R\d{4}(?!\w)", str(o.get("reason") or ""))):
+                out.setdefault(rid, []).extend((n, loc, day) for n, loc in _fame_pairs(o))
+    return out
 
 
 def _last_fame_day(c: Campaign) -> dict:
@@ -125,14 +163,7 @@ def _last_fame_day(c: Campaign) -> dict:
         for o in t.get("state_changes") or []:
             if o.get("file") != "world/fame.json":
                 continue
-            tree = o.get("value")
-            for key in reversed([k for k in re.split(r"\.", str(o.get("path") or "")) if k]):
-                tree = {key: tree}
-            if not isinstance(tree, dict):
-                continue
-            pairs = [(None, loc) for loc in (tree.get("regions") or {})]
-            pairs += [(n, loc) for n, v in (tree.get("names") or {}).items() if isinstance(v, dict) for loc in (v.get("regions") or {})]
-            for p in pairs:
+            for p in _fame_pairs(o):
                 last[p] = max(last.get(p, -1), day)
     return last
 
@@ -191,10 +222,10 @@ def _check_fame_due(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
     itype = str((turn.get("intent") or {}).get("type") or "")
     if not due or itype.startswith(("meta.", "creation.", "world.", *(due.get("exempt") or []))):
         return
-    before = {(n, loc): rec for n, loc, rec in fame_records(originals.get("world/fame.json") or {})}         if "world/fame.json" in originals else None
-    moved = set() if before is None else {(n, loc) for n, loc, rec in fame_records(c.load("world/fame.json", {})) if before.get((n, loc)) != rec}
+    paid = {(rid, n, loc) for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"  # só o que cita o rumor
+            for rid in re.findall(r"(?<!\w)R\d{4}(?!\w)", str(o.get("reason") or "")) for n, loc in _fame_pairs(o)}
     late = [d for d in fame_due(c) if d["turns"] + 1 >= int(due.get("refuse_turns", 2))
-            and not any(n == d["name"] and _in_place(c, loc, d["loc"]) for n, loc in moved)]
+            and not any(rid == d["rumor"] and n == d["name"] and _in_place(c, loc, d["loc"]) for rid, n, loc in paid)]
     if late:
         rep.error("FAME_OVERDUE", f"fama devida: {' · '.join(fame_due_label(d) for d in late)} — {due.get('how', '')} "
                                   f"(rules/social.json#fame.due)")

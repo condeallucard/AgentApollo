@@ -53,6 +53,23 @@ próximo uso.
      recruta"; see: o fato; note: "pelo cânone; sem broche nem estrela no peito".
 ```
 
+## dante_silbern: leva 104 (o achado da fama do T000191; colar no SESSÃO junto com o da leva 103)
+
+```
+OOC: a fama dos rumores mudou (leva 104, o seu achado do T000191). Só a operação de fama que cita o id do rumor no reason
+o paga ("R0009 arco sobre o labirinto, centenas"), na conta do 'as' dele; mudar a conta por outro motivo não paga rumor
+nenhum. O seu T000191 já citava todos. Pela regra nova ficam devidos R0001, R0002 e R0003, e o próximo turno de cena
+recusa (FAME_OVERDUE) até este turno meta:
+set rumors '{"rumor": "R0001", "fame_settled": "pago pelo público direto no T000024 (dezenas na guilda), antes de o reason citar o rumor"}' --append
+set rumors '{"rumor": "R0002", "fame_settled": "pago pelo público direto no T000044 (abate A na guilda), antes de o reason citar o rumor"}' --append
+set rumors '{"rumor": "R0003", "as": "Dante Silbern", "as_why": "o líder dos Quincy é o Dante pelo título; pago na conta dele no T000191"}' --append
+Trocar a conta de um rumor já marcado agora é assim: "as" com o nome (ou o verdadeiro) e "as_why" com o motivo; fica em
+as_changed. A fama já paga não se move sozinha: mova com operação que cite o rumor.
+Rumor novo que cita o Dante pelo título do grupo ("o líder dos Quincy") na conta dos Quincy pede --as-why "<por que é da
+casa>" (RUMOR_NAME); sem motivo, vai com --as Dante Silbern. O R0004 (o duelo do Gerard e o líder curando no fim) fica
+como está, na conta Quincy.
+```
+
 ## klein_caelwyn: levas 97 e 98 (colar quando a mesa voltar; ainda não usado)
 
 OOC: o engine mudou (leva 97, commit 1393798d). Recompensa vencida recusa o turno de cena (REWARD_OVERDUE; o E000301,
@@ -68,3 +85,7 @@ Leva 101 (recado nº 33): NPC adulto novo nasce com profile.outfit (OUTFIT_MISSI
 avisa quando aparece: grave o outfit e tire a roupa do appearance e do build. A linha de quem entra (e de todos quando o
 local muda) traz "veste:". A Ithriel e a Nadia pedem profile.apparent_age (a Ithriel: 25, a ficha já diz "corpo de uns
 vinte e cinco anos"); grave na próxima aparição de cada uma.
+Leva 104 (fama de rumor): só a operação de fama que cita o id do rumor no reason o paga. Pela regra nova ficam devidos
+R0001–R0005, R0007, R0008 e R0013 (antigos, pagos sem citar ou nunca), e R0014 e R0015 pagos na conta do Wyn sem 'as' (os
+dois "set rumors ... as Wyn" acima resolvem). No turno meta da volta, para cada antigo: pague com operação que o cite ou
+quite com motivo (set rumors '{"rumor": "R0001", "fame_settled": "<motivo>"}' --append); o turno de cena recusa até lá.

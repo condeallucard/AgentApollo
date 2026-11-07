@@ -230,7 +230,7 @@ def _fame(c: Campaign, rep: Report) -> None:
     due = c.universe.rules("social")["fame"].get("due") or {}
     for d in fame_due(c):
         rep.warn("FAME_NOT_RECORDED", f"{d['rumor']} sobre o PC{f' (como {d['name']})' if d['name'] else ''} chegou a {d['loc']} há "
-                                      f"{d['turns']} turno(s) sem mudar a fama ali: registre renome/reputação em "
+                                      f"{d['turns']} turno(s) sem fama paga ali que o cite (o id {d['rumor']} no reason): registre renome/reputação em "
                                       f"{fame_due_label(d).split(': ', 1)[1]}"
                                       f"{'' if d['regions'] else ' (a linha não existe: crie a da região)'} ou dê por quitado "
                                       f"(set rumors '{{\"rumor\": \"{d['rumor']}\", \"fame_settled\": \"<motivo>\"}}' --append). "
@@ -809,11 +809,11 @@ def fame_due(c: Campaign) -> list[dict]:
     """Rumor sobre o PC entregue numa região sem mudança de fama ali, desse nome, desde que chegou, nem quitação (SM §28;
     rules/social.json#fame.due). Achado dante T000176–T000179: o R0006 chegou a Ars e o renome só entrou três turnos depois,
     à mão; o aviso antigo só olhava se a região tinha alguma linha. ``turns``: turnos de cena depois do da chegada."""
-    from .apply_domain import _last_fame_day
+    from .apply_domain import rumor_payments
 
     pc = c.meta.get("player_character")
     data = c.load("world/fame.json", {"regions": {}})
-    last = _last_fame_day(c)
+    pays = rumor_payments(c)
     turns = play_turns(c)
     born = {rid: t["n"] for t in turns for rid in t["rumors"]}
     out = []
@@ -831,14 +831,16 @@ def fame_due(c: Campaign) -> list[dict]:
                 continue  # a guilda dentro de Ars: conta a região mais larga que o rumor alcançou
             day = arrived.get(loc, 0)
             regions = [R for n, R, _ in fame_records(data) if n == name and (R in c.location_chain(loc) or loc in c.location_chain(R))]
-            if settled >= day or any(last.get((name, R), -1) >= day for R in regions):
+            here = [(n, d) for n, R, d in pays.get(r["id"], []) if d >= day and (R in c.location_chain(loc) or loc in c.location_chain(R))]
+            if settled >= day or any(n == name for n, _ in here):  # só a operação que cita o rumor o paga, na conta dele
                 continue
+            elsewhere = sorted({n or "<nome verdadeiro>" for n, _ in here})
             key = tuple(regions) or (loc,)
             if key in seen:
                 continue
             seen.add(key)
             start = next((t["n"] for t in turns if t["n"] >= born.get(r["id"], 0) and t["day"] >= day), born.get(r["id"], 0))
-            out.append({"rumor": r["id"], "name": name, "loc": loc, "regions": regions, "day": day,
+            out.append({"rumor": r["id"], "name": name, "loc": loc, "regions": regions, "day": day, "elsewhere": elsewhere,
                         "turns": sum(1 for t in turns if t["n"] > start and t["play"])})
     return out
 
@@ -846,7 +848,9 @@ def fame_due(c: Campaign) -> list[dict]:
 def fame_due_label(d: dict) -> str:
     line = (f"names.{d['name']}.regions" if d["name"] else "regions") + (f".{d['regions'][0]}" if d["regions"] else "")
     who = f" (como {d['name']})" if d["name"] else ""
-    return f"{d['rumor']}{who} → {d['loc']}, {d['turns']} turno(s): world/fame.json#{line}"
+    other = (f" (pago só em {', '.join(d['elsewhere'])}: troque a conta do rumor, set rumors '{{\"rumor\": \"{d['rumor']}\", "
+             f"\"as\": \"<nome>\", \"as_why\": \"<motivo>\"}}' --append)") if d.get("elsewhere") else ""
+    return f"{d['rumor']}{who} → {d['loc']}, {d['turns']} turno(s): world/fame.json#{line}{other}"
 
 
 def _rewards(c: Campaign, rep: Report) -> None:

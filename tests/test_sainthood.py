@@ -58,9 +58,10 @@ class FameTest(SandboxCase):
         # achado klein_caelwyn T000027: 26 turnos de rumor entregue em Ars sem fama registrada ali
         def warns(res):
             return "FAME_NOT_RECORDED" in {w["code"] for w in res["warnings"]}
-        self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio", "origin": "loc_vila", "about": [PC]}])
+        rid = self.play(events=[FEAT], rumors=[{"statement": "uma maga segurou o rio", "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
         self.assertTrue(warns(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})))
-        self.assertFalse(warns(self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})])))
+        self.assertFalse(warns(self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}},
+                                                           reason=f"rumor {rid} chegou a Roa")])))
 
     def test_delivered_rumor_moves_fame_or_is_settled(self):
         """Achado dante_silbern T000176–T000179: o R0006 chegou a Ars e o renome só entrou três turnos depois, à mão; o aviso
@@ -74,7 +75,7 @@ class FameTest(SandboxCase):
         self.play()  # o turno seguinte só avisa
         self.assert_refused("FAME_OVERDUE")
         self.play(intent={"type": "combat.round"}, menu={"options": ["a", "b", "c"], "free": "4. Outra ação (descreva)"})  # o meio da luta não trava
-        self.play(state_changes=[op("world", "inc", FAME, "regions.loc_roa.renome", 4)])  # a vila ouviu: dezenas
+        self.play(state_changes=[op("world", "inc", FAME, "regions.loc_roa.renome", 4, reason=f"{rid}: a vila ouviu, dezenas")])
         self.play()
         rid2 = self.play(events=[FEAT], rumors=[{"statement": "a maga ergueu a represa de novo", "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
         self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})
@@ -116,7 +117,9 @@ class FameTest(SandboxCase):
         self.assert_refused("FAME_UNSOURCED", state_changes=[op("world", "set", FAME, "names", {"Lua": {"regions": {"loc_fittoa": {"renome": 60, "reputacao": 70}}}})])
         self.assert_refused("FAME_UNSOURCED",  # em Roa só chegou o rumor da Lua: o nome de Ana não sobe com ele
                             state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 20, "reputacao": 60}})])
-        res = self.play(state_changes=[op("world", "set", FAME, "names", {"Lua": {"regions": {"loc_roa": {"renome": 60, "reputacao": 70}}}})])
+        lua_id = next(r["id"] for r in self.reopen().load("world/rumors.json")["rumors"] if r.get("as") == "Lua")
+        res = self.play(state_changes=[op("world", "set", FAME, "names", {"Lua": {"regions": {"loc_roa": {"renome": 60, "reputacao": 70}}}},
+                                          reason=f"{lua_id} chegou a Roa")])
         self.assertNotIn("FAME_NOT_RECORDED", {w["code"] for w in res["warnings"]})
         c = self.reopen()
         self.assertEqual(c.load(FAME).get("regions") or {}, {})  # o nome verdadeiro de Ana não ganhou nada
@@ -126,6 +129,45 @@ class FameTest(SandboxCase):
         self.assert_refused("REF", rumors=[{"rumor": rid, "as": "Sol"}])
         self.play(rumors=[{"rumor": rid, "as": "Lua"}])  # rumor gravado antes da regra (os do Wyn): marca o nome que ele conhece
         self.assertEqual(self.reopen().load("world/rumors.json")["rumors"][-1]["as"], "Lua")
+
+
+    def test_fame_pays_only_the_rumor_it_cites(self):
+        """Achado dante_silbern T000191: R0003 e R0004 chegaram a Ars no dia 16 e nunca pagaram fama; o +8 do R0005, no dia
+        17, os dava por pagos, porque bastava a conta mudar depois da chegada. Decisão do autor (2026-11-07): só a operação
+        que cita o rumor no reason o paga, na conta do 'as' dele (rules/social.json#fame.due.paid_by)."""
+        def due(_=None):
+            return {w["message"].split()[0] for w in validate_campaign(self.reopen()).warnings if w["code"] == "FAME_NOT_RECORDED"}
+        self.play(state_changes=[op("world", "set", FAME, "regions", {"loc_roa": {"renome": 10, "reputacao": 60}})], events=[FEAT])
+        new = lambda s: self.play(events=[FEAT], rumors=[{"statement": s, "origin": "loc_vila", "about": [PC]}])["assigned"]["rumors"][0]
+        rain, duel = new("choveu só no capim"), new("o duelo no campo")
+        self.play(intent={"type": "time.skip"}, time={"advance_minutes": 2 * 24 * 60})
+        res = self.play(state_changes=[op("world", "inc", FAME, "regions.loc_roa.renome", 4, reason=f"{rain} chegou a Roa")])
+        self.assertEqual(due(res), {duel})  # o +4 da chuva não paga o duelo
+        self.assert_refused("FAME_OVERDUE", state_changes=[op("world", "inc", FAME, "regions.loc_roa.renome", 1, reason="a vila comenta")])
+        self.play(state_changes=[op("world", "inc", FAME, "regions.loc_roa.renome", 4, reason=f"{duel} chegou a Roa")])
+        self.assertEqual(due(), set())
+
+    def test_title_of_the_group_and_changing_the_account(self):
+        """Achado dante_silbern T000191: o R0003 ('dizem que foi o líder dos Quincy') ficou com as: Quincy, e o título vai
+        para a conta do PC (rules/social.json#fame.names); trocar a conta de um rumor já marcado era recusado (REF). Decisão
+        do autor: título com a conta do grupo pede o motivo (as_why); trocar a conta pede o motivo e fica no histórico."""
+        self.play(state_changes=[op("gm", "set", PCF, "guild.alias", "Lua"), op("gm", "set", PCF, "guild.party_name", "Lua")])
+        rain = {"statement": "choveu no capim; dizem que foi a líder dos Lua", "origin": "loc_vila", "about": [PC], "as": "Lua"}
+        self.assert_refused("RUMOR_NAME", events=[FEAT], rumors=[rain])
+        self.play(events=[FEAT], rumors=[dict(rain, as_why="o grupo inteiro estava no campo")])
+        self.play(events=[FEAT], rumors=[dict(rain, **{"as": "Ana"})])  # pelo título, na conta dela
+        rumors = self.reopen().load("world/rumors.json")["rumors"]
+        self.assertEqual([(r.get("as"), r.get("as_why")) for r in rumors[-2:]], [("Lua", "o grupo inteiro estava no campo"), (None, None)])
+        rid = rumors[-2]["id"]
+        self.assert_refused("REF", rumors=[{"rumor": rid, "as": "Ana"}])  # trocar a conta pede o motivo
+        self.play(rumors=[{"rumor": rid, "as": "Ana", "as_why": "auditoria: a chuva foi dela, pelo título"}])
+        rec = next(r for r in self.reopen().load("world/rumors.json")["rumors"] if r["id"] == rid)
+        self.assertNotIn("as", rec)
+        self.assertEqual((rec["as_changed"][0]["from"], rec["as_changed"][0]["to"]), ("Lua", None))
+        self.assert_refused("REF", rumors=[{"rumor": rid, "as": "Ana", "as_why": "de novo"}])  # já está nessa conta
+        # marcar um nome em rumor sem 'as' que cita o título: pede o motivo, como no nascimento
+        plain = self.play(events=[FEAT], rumors=[dict(rain, **{"as": "Ana"})])["assigned"]["rumors"][0]
+        self.assert_refused("RUMOR_NAME", rumors=[{"rumor": plain, "as": "Lua"}])
 
 
 class VictoryEchoTest(SandboxCase):

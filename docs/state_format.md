@@ -132,6 +132,10 @@ consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
 // Rumor sobre o PC que cita outro nome dele diz a conta (RUMOR_NAME): "as" com o nome do grupo ou com o nome verdadeiro
 // (o PC pelo título, "o rei dos Quincy"; gravado sem "as"). Rumor entregue que não move a fama ali: {"rumor": "R0006",
 // "fame_settled": "<motivo>"} grava "fame_settled": {day, turn, reason} (rules/social.json#fame.due; o que chega depois deve de novo)
+// A fama paga o rumor só na operação que cita o id dele no reason ("R0006 chegou a Ars"), na conta do "as" (fame.due.paid_by).
+// O título do grupo na conta do grupo ("o líder dos Quincy" com "as": "Quincy") pede "as_why": "<motivo>" (RUMOR_NAME, gravado
+// no rumor); trocar a conta já marcada: {"rumor": "R0003", "as": "<nome, ou o verdadeiro>", "as_why": "<motivo>"}, que fica em
+// "as_changed": [{from, to, day, turn, reason}] (fame.names.change)
 // Rumor antigo (corria antes da cena: backstory, lenda local) leva "started_day" no passado (turn add rumor --since -N|"-4 anos"|<dia>):
 // o alcance conta desde aquele dia e o que o tempo já cobriu chega no mesmo apply; dia no futuro é recusado (SCHEMA).
 // Na origem o rumor não "chega": vira conversa do lugar no dia seguinte (mesmo assentamento), e o tick diz "espalhou-se".
