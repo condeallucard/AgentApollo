@@ -159,7 +159,9 @@
    `UNKNOWN_RACE`, e o OOC pede o povo dela. **Nº 33 fechado.**
    **Falta:**
    - o autor passar na IA de imagem o parágrafo da Frida do transcript (o peito não é nomeado: ver se o grau passa);
-   - o [DEV] do `scene.present` vai ao autor. **Lição:** meu ponto de uso parava no gravar; o DEV viu que
+   - o [DEV] do `scene.present`: **decidido pelo autor** (07/11, "Avisar só nos casos mais claros. Concordo com o Dev")
+     e passado ao DEV: o aviso pega só ator e decisão fora do present, sem a testemunha, e se mede de novo antes de entrar
+     (a Frida do T000176–T000180 e o Konrad saem; o Elo do T000181 não dispara). Conferir o "pronto". **Lição:** meu ponto de uso parava no gravar; o DEV viu que
    ninguém lia na hora de narrar.
 000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
    - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
