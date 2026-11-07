@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 30 aplicado na leva 95 (f7ba659a) e conferido em 06/11 (757 testes OK, validate das duas mesas limpo, simulação do T000169 com menu de 3 opções sobre a taça). Ao retomar: medir na dante, nos próximos turnos, o 🚪 em 8 turnos no mesmo dia e os menus sem pedaço de informação ou rotina. Pendentes: OOC da leva 92 na klein; primeira luta da dante com Milagre/Hoffnung/Progresso; Grimório e Pernida viram nº 31 só com o OK do autor; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-07 00:34 UTC
+- **Próximo passo:** Recado nº 31 (marco de arco e retrato que se desenha) liberado pelo autor e enviado ao DEV [8abdbb] em 07/11; esperar o 'pronto' e conferir o diff, a suíte e a simulação (o amend do E000357 e o retrato da Frida, que vai ao autor para o teste da IA de imagem). Os dois [Design] da dante de 07/11 saem da lista na leva do DEV. O Grimório e a Pernida já estão decididos pelo autor (sem recado). Pendentes: medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); OOC da leva 92 na klein; depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-07 13:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

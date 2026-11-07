@@ -108,7 +108,7 @@
    **Recusados:** o aviso de cópia do build (só 7 reaparições copiadas em 145 turnos) e o detector por palavra.
    **Lição:** os dois casos eram de "a regra existia". Num, o termo não tinha definição; no outro, o formato da ficha
    empurrava a cópia. Todo veredito começa por "a regra existe? por que não funcionou?". O teste que o jogador propõe
-   vira o critério de aceite e entra na medida. O Grimório e a Pernida passam a ser o nº 32.
+   vira o critério de aceite e entra na medida. **O Grimório e a Pernida já estão decididos pelo autor** (07/11): saem da fila do Designer, sem recado.
 0000000000. **Recado nº 30** (menu de 3 a 5 e o ritmo `acelerado_total`; [Design] da dante no T000169): medido e decidido pelo
    autor (06/11, pop-up: "De 3 a 5" e "Regra + 🚪 mais cedo"); escrito em `design/recado-dev.md`; **liberado pelo autor** (06/11,
    "Liberado, pode enviar pro DEV") e enviado ao DEV por mensagem. **Aplicado na leva 95 (`f7ba659a`) e conferido (06/11):** o diff
