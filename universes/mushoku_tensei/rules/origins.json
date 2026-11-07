@@ -185,6 +185,7 @@
     ],
     "generous_interpretation": "zona cinzenta dentro do contorno de um poder resolve a favor do jogador; limite novo se negocia fora da cena"
   },
+  "grimoire": {"source": "SM XI-4 (Grimório da Alma: 'memoriza todo feitiço/técnica que VÊ; aprender ainda exige treino — mas nunca falta o manual'); recado nº 32 do Designer, decisões do autor de 2026-11-07 (o Vislumbre memoriza; o controle entendido deixa de afetar, como o Todo-Poderoso contra o Ichibei, Bleach cap. 607–610)", "record": "o portador de memorize_on_sight que vê uma técnica, um feitiço ou uma forma de escola ser usada (evento com ele em witnesses ou actors e o autor em actors) grava em abilities.grimoire[] {name, art, rank, from, event, control?}, sem dado e no mesmo turno (GRIMOIRE_NO_TRAIT sem o traço; GRIMOIRE_UNSEEN sem o evento visto); event é o E… do ledger ou o @n do turno", "unseen": "com memorize_unseen, entra também o que passou rápido demais, escondido, interrompido ou que ia sair e não saiu (o engine não sabe o que foi rápido: o Mestre atesta; sem a chave, só o que a cena mostrou inteiro)", "learn": "memorizar não é saber: a técnica entra em abilities.techniques com source 'grimorio:<name>' só se está no grimoire (GRIMOIRE_UNKNOWN), e sai de um marco de treino da arte dela (a art da entrada; conta como o gasto 'treino:<arte>', progression.json#training_clock.spend), sem tutor e no tempo normal; é o manual que o tutor daria (progression.json#tutor.tutor_bonus). Técnica acima do rank do portador naquela arte segue a regra de toda técnica nova", "control": "efeito de controle é o que muda a pessoa sem ser dano: controla, prende, sela, encanta, muda o corpo, a mente, o nome ou o poder (no cânone, o Ichimonji corta nome e poder pela metade). A entrada do grimoire ganha control: true. Com understood_control_immune, a primeira aplicação pega; depois de entendida (já no grimoire), a mesma técnica, de quem for, não afeta mais o portador: o turno que a aplica nele é recusado (GRIMOIRE_CONTROL_IMMUNE). A marca é reason 'tecnica:<name>' na op ou source '<name>' na condição posta. O que já estava nele quando entendeu fica até algo o tirar (o Auswählen do Dante tira)", "hint": "📖 no turn new, com o portador em cena e check ou attack de outra pessoa no turno anterior (medido em 2026-11-07: 4 de 182 turnos na dante, 11 de 223 na klein)", "intransferable": "poder de outra obra continua sem réplica no mundo (origins.json#origins.heritage.intransferable): isto é o portador aprendendo o que viu, não o mundo aprendendo o dele"},
   "trait_mechanics": {
     "source": "recado nº 27 do Designer, decisão do autor 2026-11-06 (achado dante T000161: 15 de 22 traços da dante sem número; o Milagre só na prosa). Igual à técnica (swordsmanship.json#technique_mechanics)",
     "rule": "traço NOVO (criado ou anexado num turno) entra com mechanics só deste vocabulário ou com narrative_only: true, a confirmação de que não tem número que o engine leia (TRAIT_INCOMPLETE; chave fora: TRAIT_MECHANICS). Os traços antigos só avisam no validate e migram por OOC",
@@ -198,7 +199,12 @@
       "self_taught": "true: autodidata", "alcance": "texto: alcance da percepção", "assinatura_conhecida": "texto: o que a percepção acha sem dado",
       "grows_when_hurt": "true: combat.json#outside_powers.grows_when_hurt", "revives_at_zero": "true: combat.json#outside_powers.revives_at_zero",
       "wounds_on_touch": "<id do item-lâmina>: combat.json#outside_powers.wounds_on_touch", "adapts_to_sources": "true: combat.json#outside_powers.adapts_to_sources",
-      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits"
+      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits",
+      "memorize_on_sight": "true: grimório (origins.json#grimoire)",
+      "memorize_unseen": "true: o grimório guarda também o que foi rápido, escondido, interrompido ou ia sair (origins.json#grimoire.unseen)",
+      "understood_control_immune": "true: controle já entendido não afeta (origins.json#grimoire.control)",
+      "clones_on_cut": "true: a parte cortada vira cópia que dura a luta (combat.json#outside_powers.clones_on_cut)",
+      "steals_power": "true: toma o poder do alvo (combat.json#outside_powers.steals_power); também em mechanics de item de abilities.heritage"
     }
   },
   "traits": {
@@ -360,7 +366,8 @@
         {
           "id": "grimorio_da_alma",
           "name": "Grimório da Alma",
-          "effect": "memoriza todo feitiço/técnica que VÊ (aprender ainda exige treino — mas nunca falta o manual)"
+          "effect": "memoriza todo feitiço/técnica que VÊ (aprender ainda exige treino — mas nunca falta o manual)",
+          "mechanics": {"memorize_on_sight": true}
         },
         {
           "id": "heranca_vida_anterior",

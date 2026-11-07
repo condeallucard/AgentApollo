@@ -116,6 +116,12 @@ def cmd_turn_new(args) -> int:
         text += (f"\n📎 Material desta mesa sobre o assunto (o índice da mesa, campaigns/<c>/gm/index.json): "
                  + ", ".join(f"campaigns/{c.root.name}/{s}" for s in e.get("see", []))
                  + (f" · {e['note']}" if e.get("note") else "") + " — leia antes de resolver e narrar")
+    from . import grimoire
+
+    prev_id = f"T{int(tid[1:]) - 1:06d}"
+    prev = c.load(f"turns/{prev_id}.json", {}) if c.exists(f"turns/{prev_id}.json") else None
+    for line in grimoire.hint(c, prev, c.load("scene.json", {}).get("present") or []):  # o que se viu entra no mesmo turno
+        text += "\n" + line
     every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)
     streak = turns.rollless_streak(c) if every else 0
     if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)

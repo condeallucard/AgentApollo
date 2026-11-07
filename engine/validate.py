@@ -19,7 +19,7 @@ from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
 from .outside_powers import trait_issues
 from .sm_rules import validate_sm
 
-CHAR_STATUS = ("alive", "dead", "missing", "captive")
+CHAR_STATUS = ("alive", "dead", "missing", "captive", "dissolved")  # dissolved: cópia que se desfez (combat.json#outside_powers.clones_on_cut)
 ATTITUDES = ("hostile", "cold", "neutral", "friendly", "devoted")
 QUEST_STATUS = ("open", "accepted", "completed", "failed", "abandoned", "expired")
 THREAD_NATURE = ("politico", "pessoal", "economico", "aventura", "cosmico")
@@ -40,7 +40,8 @@ def _rank_ok(c: Campaign, rank) -> bool:
 
 def portrait_applies(c: Campaign, ch: dict) -> bool:
     """O filtro do BUILD_MISSING: NPC adulto, sem stub nem monster, de qualquer sexo (rules/narration.json#portrait.applies_to)."""
-    return ch.get("kind") == "npc" and ch.get("monster") is None and not ch.get("stub") \
+    # a cópia (clone_of) é o retrato do portador, com a marca dela: fica de fora
+    return ch.get("kind") == "npc" and ch.get("monster") is None and not ch.get("stub") and not ch.get("clone_of") \
         and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
 
 
@@ -256,6 +257,15 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if missing:
                 rep.warn("TECHNIQUE_INCOMPLETE", f"técnica '{tech.get('name')}': {'; '.join(missing)} "
                                                  f"(rules/swordsmanship.json#technique_mechanics)", where)
+        school = (ab.get("sword") or {}).get("school")
+        catalog = (u.rules("swordsmanship").get("techniques") or {}).get(school) if school else None
+        srank = (ab.get("sword") or {}).get("rank")
+        if isinstance(catalog, list) and srank in u.ranks and ch.get("kind") == "npc" and ch.get("status", "alive") == "alive":
+            due = [t["name"] for t in catalog if t.get("rank") in u.ranks and u.rank_index(t["rank"]) <= u.rank_index(srank)]
+            mine = {R.fold(t.get("name") or "") for t in ab.get("techniques") or [] if isinstance(t, dict)}
+            if due and not mine & {R.fold(n) for n in due}:  # medido em 2026-11-07: 7 de 9 NPCs com escola nas duas mesas
+                rep.warn("SCHOOL_NO_TECHNIQUES", f"escola {school} {srank} sem nenhuma técnica dela na ficha: {', '.join(due)} "
+                                                 f"(rules/swordsmanship.json#techniques; o Grimório e a cópia só veem o que está na ficha)", where)
         for trait in ab.get("traits", []) or []:
             if not isinstance(trait, dict) or not trait.get("id") or not trait.get("name"):
                 rep.error("SCHEMA", f"traço precisa de id e name (SM §7, XI-4): {trait!r}", where)
@@ -329,7 +339,7 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     missing = [] if mech else [f"sem mechanics que o engine leia ({', '.join(tm['vocabulary'])})"]
     kind, _, rest = str(tech.get("source") or "").partition(":")
     if kind not in tm["origins"] or not rest.strip():
-        missing.append("sem source tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>")
+        missing.append("sem source tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | grimorio:<nome> | copia:<id> | sankt_altar:<id>")
     elif kind == "tutor" and c.character(rest.strip()) is None:
         missing.append(f"tutor inexistente: {rest.strip()}")
     return bad, missing

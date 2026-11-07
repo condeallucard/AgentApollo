@@ -72,7 +72,7 @@
       "all_reactions": "true: declarada no aparar (--tecnica-alvo), apara todos os golpes da rodada, não só um (Espelho d'Água)",
       "limit": "texto: limite de uso que o GM controla (sai na linha ⚙️)"
     },
-    "origins": ["tutor", "marco", "treino", "recompensa", "criada"],
+    "origins": ["tutor", "marco", "treino", "recompensa", "criada", "grimorio", "copia", "sankt_altar"],
     "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto>. Técnica nova sem mecânica (na ficha ou no catálogo acima, pelo nome) ou sem origem é recusada (TECHNIQUE_INCOMPLETE); a que já estava na ficha é aviso",
     "from_a_work": {
       "source": "decisão do autor, 2026-10-21 (o jogador recusou)",

@@ -75,10 +75,13 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
         art = str(o.get("reason") or "").removeprefix("treino:") if str(o.get("reason") or "").startswith("treino:") else None
         if art and o.get("op") == "inc" and str(o.get("path", "")).startswith("stats.attributes.") and isinstance(o.get("value"), int):
             spent[art] = spent.get(art, 0) + max(0, o["value"])
-    for t in (after.get("abilities") or {}).get("techniques", []) or []:  # técnica nova com origem no treino
-        if isinstance(t, dict) and t.get("name") not in old_tech and str(t.get("source") or "").startswith("treino:"):
-            art = t["source"].removeprefix("treino:")
-            spent[art] = spent.get(art, 0) + 1
+    from .grimoire import learned_art
+
+    for t in (after.get("abilities") or {}).get("techniques", []) or []:  # técnica nova com origem no treino (ou no Grimório)
+        if isinstance(t, dict) and t.get("name") not in old_tech and str(t.get("source") or "").startswith(("treino:", "grimorio:")):
+            art = t["source"].removeprefix("treino:") if t["source"].startswith("treino:") else learned_art(after, t)
+            if art:
+                spent[art] = spent.get(art, 0) + 1
     b_clocks, a_clocks = ({a: v.get("clock") for a, v in (doc.get("training") or {}).items() if isinstance(v, dict)} for doc in (before, after))
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("actor") == cid and isinstance(r.get("training"), dict)]
     arts = set(spent) | {a for a in set(b_clocks) | set(a_clocks) if b_clocks.get(a) != a_clocks.get(a)} | {r["training"].get("art") for r in rolls}

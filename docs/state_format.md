@@ -328,7 +328,21 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   (Estilo, declarado com `--tecnica` no `check` e no `attack`),
   `initiative n`, `speed_band n` e deltas de atributo; a técnica do catálogo
   do SM §20 traz a mecânica pelo nome. `source` = `tutor:<id>` |
-  `marco:<feito>` | `treino:<arte>` | `recompensa:R####` | `criada:<projeto>`.
+  `marco:<feito>` | `treino:<arte>` | `recompensa:R####` | `criada:<projeto>` |
+  `grimorio:<nome>` (do Grimório, gasta 1 marco da arte da entrada) | `copia:<id>` |
+  `sankt_altar:<alvo>` (tomada pelo dom que rouba).
+- **Grimório** (`abilities.grimoire[]`, `origins.json#grimoire`; só com traço
+  `memorize_on_sight`): `{name, art, rank, from, event, control?}`, uma entrada
+  por técnica, feitiço ou forma vista ser usada (`event` com o portador em
+  `witnesses`/`actors` e `from` em `actors`; o `@n` do turno vira o `E…`).
+  `control: true` marca o controle entendido: com `understood_control_immune`,
+  a op que o põe de novo no portador (`reason tecnica:<nome>` ou `source` da
+  condição) recusa (`GRIMOIRE_CONTROL_IMMUNE`).
+- **Cópia** (`clone_of: <portador>`, `combat.json#outside_powers.clones_on_cut`):
+  a ficha do portador, nascida pelo `turn add clone <portador> <parte>` num
+  encontro ativo; quando o encontro fecha, `status: "dissolved"` (fora da cena).
+- **Item de herança** (`abilities.heritage[]`) pode ter `mechanics` com
+  `steals_power` (o Sankt Altar; `combat.json#outside_powers.steals_power`).
   Técnica nova sem mecânica ou sem origem é recusada; a antiga avisa
   (`TECHNIQUE_INCOMPLETE`). Traço, técnica ou poder herdado com
   `mechanics.speed_band` sobe a faixa de deslocamento

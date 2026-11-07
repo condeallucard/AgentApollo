@@ -301,3 +301,176 @@ def check_new_traits(c, rep, rel: str, before: dict | None, after: dict) -> None
         if missing:
             rep.error("TRAIT_INCOMPLETE", f"{rel}: traço novo '{t.get('id')}': {missing[0]} — o número que o engine lê, ou a "
                                           f"confirmação de que não tem (rules/origins.json#trait_mechanics)")
+
+
+# ── a cópia que dura a luta (clones_on_cut; recado nº 32) ────────────────────────────────────────────────────────────
+def clones_of(c, bearer: str | None = None, alive: bool = True) -> list[dict]:
+    """Fichas de cópia (clone_of), de ``bearer`` ou de todos; só as vivas por padrão."""
+    return [ch for ch in c.characters().values() if ch.get("clone_of") and (bearer is None or ch["clone_of"] == bearer)
+            and (not alive or ch.get("status", "alive") == "alive")]
+
+
+
+def _power(ch: dict) -> tuple:
+    import json
+
+    ab = dict((ch or {}).get("abilities") or {})
+    ab.pop("grimoire", None)
+    return json.dumps(((ch.get("stats") or {}).get("attributes"), ab), sort_keys=True, ensure_ascii=False)
+
+
+def clone_sheet(c, bearer: str, part: str) -> tuple[str, dict]:
+    """(id, ficha) da cópia nova: a ficha de poder do portador, PV cheio, sem condições nem ferimentos, a marca no appearance."""
+    import copy
+
+    ch = c.character(bearer)
+    n = 1
+    while c.exists(f"entities/characters/{bearer}_copia{n}.json"):
+        n += 1
+    cid = f"{bearer}_copia{n}"
+    sheet = copy.deepcopy(ch)
+    sheet.pop("money", None)
+    sheet.update(id=cid, clone_of=bearer, conditions=[], injuries=[], status="alive")
+    sheet["stats"]["hp"]["current"] = sheet["stats"]["hp"]["max"]
+    prof = sheet.setdefault("profile", {})
+    mark = (rules(c.universe).get("clones_on_cut") or {}).get("mark") or "a marca da cópia"
+    prof["name"] = f"{prof.get('name') or bearer} (cópia {n}, do {part})"
+    prof["appearance"] = (str(prof.get("appearance") or "").rstrip(". ") + f". Cópia nascida do {part} cortado: {mark}.").lstrip(". ")
+    return cid, sheet
+
+
+def check_clones(c, turn: dict, rep, originals: dict) -> None:
+    """Cópia nasce só do portador, em luta e com a ficha dele; o encontro que fecha desfaz as cópias vivas."""
+    u = c.universe
+    if (turn.get("intent") or {}).get("type", "").startswith("meta.retcon"):
+        return
+    enc = c.load(ENCOUNTER, {}) or {}
+    for o in turn.get("state_changes") or []:
+        v = o.get("value")
+        if o.get("op") != "create" or not str(o.get("file", "")).startswith("entities/characters/") or not isinstance(v, dict) \
+                or not v.get("clone_of"):
+            continue
+        bearer = c.character(v["clone_of"])
+        trait, _ = trait_with(u, bearer, "clones_on_cut")
+        where = f"{o['file']}"
+        if not trait:
+            rep.error("CLONE_NO_TRAIT", f"{where}: clone_of {v['clone_of']} sem traço com mechanics.clones_on_cut "
+                                        f"(rules/combat.json#outside_powers.clones_on_cut)")
+            continue
+        if not enc.get("active"):
+            rep.error("CLONE_OUTSIDE", f"{where}: fora de encontro ativo o corte não faz cópia, a parte só volta "
+                                       f"(rules/combat.json#outside_powers.clones_on_cut)")
+        if _power(v) != _power(bearer):
+            rep.error("CLONE_SHEET", f"{where}: a cópia tem a mesma ficha de poder de {v['clone_of']} (atributos, ranks, traços, "
+                                     f"técnicas, herança): turn add clone {v['clone_of']} <parte> a monta")
+        if not str(o.get("reason") or "").startswith("corte:"):
+            rep.error("CLONE_SHEET", f"{where}: a cópia nasce do corte: reason corte:<parte> (o GM atesta o golpe que cortou)")
+    before = originals.get(ENCOUNTER)
+    if ENCOUNTER in originals and (before or {}).get("active") and not enc.get("active"):
+        left = [ch["id"] for ch in clones_of(c)]
+        if left:
+            rep.error("CLONE_DISSOLVED", f"o encontro fecha e a cópia segue de pé: {', '.join(left)} se desfaz no mesmo turno "
+                                         f"(op set <id> status dissolved; fora da cena). O turn add põe as ops quando o lote fecha "
+                                         f"o encontro (rules/combat.json#outside_powers.clones_on_cut)")
+
+
+# ── o roubo de poder (steals_power; Sankt Altar; recado nº 32) ───────────────────────────────────────────────────────
+STEAL = "sankt_altar:"
+
+
+def power_with(u, ch: dict | None, key: str) -> tuple[dict | None, str | None]:
+    """(traço ou item de herança, disciplina) que declara ``mechanics.<key>``."""
+    t, _ = trait_with(u, ch, key)
+    if t:
+        return t, None
+    for h in ((ch or {}).get("abilities") or {}).get("heritage") or []:
+        if isinstance(h, dict) and (h.get("mechanics") or {}).get(key):
+            return h, h.get("discipline")
+    return None, None
+
+
+def top_rank(u, ch: dict | None) -> str | None:
+    ab = (ch or {}).get("abilities") or {}
+    ranks = [r for r in [*(ab.get("disciplines") or {}).values(), (ab.get("sword") or {}).get("rank")] if r in u.ranks]
+    return max(ranks, key=u.rank_index, default=None)
+
+
+def _powers(u, ch: dict | None) -> dict[str, tuple[str, str | None]]:
+    """{chave: (rótulo, rank do poder)} do que se pode tomar: traço, item de herança, técnica, rank de disciplina
+    (combat.json#outside_powers.steals_power.rank_of_power)."""
+    ab = (ch or {}).get("abilities") or {}
+    top = top_rank(u, ch)
+    out = {}
+    for t in ab.get("traits") or []:
+        if isinstance(t, dict) and t.get("id"):
+            out[f"trait:{t['id']}"] = (t.get("name") or t["id"], top)
+    for h in ab.get("heritage") or []:
+        if isinstance(h, dict) and h.get("name"):
+            out[f"heritage:{R.fold(h['name'])}"] = (h["name"], h.get("rank") or R.discipline_rank(u, ch, h.get("discipline")) or top)
+    for t in ab.get("techniques") or []:
+        if isinstance(t, dict) and t.get("name"):
+            art = t.get("art") or t.get("discipline")
+            own = (ab.get("sword") or {}).get("rank") if art in (None, "espada") else R.discipline_rank(u, ch, art)
+            out[f"technique:{R.fold(t['name'])}"] = (t["name"], t.get("rank") or own or top)
+    for d, r in (ab.get("disciplines") or {}).items():
+        out[f"discipline:{d}"] = (f"{d} {r}", r)
+    return out
+
+
+def _stolen_marks(ch: dict | None, who: str) -> set[str]:
+    """Chaves das entradas do portador com source sankt_altar:<who>."""
+    ab = (ch or {}).get("abilities") or {}
+    keys = {f"trait:{t.get('id')}" for t in ab.get("traits") or [] if isinstance(t, dict) and t.get("source") == STEAL + who}
+    keys |= {f"heritage:{R.fold(h.get('name') or '')}" for h in ab.get("heritage") or [] if isinstance(h, dict) and h.get("source") == STEAL + who}
+    keys |= {f"technique:{R.fold(t.get('name') or '')}" for t in ab.get("techniques") or [] if isinstance(t, dict) and t.get("source") == STEAL + who}
+    return keys
+
+
+def check_steal(c, turn: dict, rep, originals: dict) -> None:
+    """Tira de um e põe no outro, no mesmo turno, até o rank do portador (STEAL_HALF, STEAL_ABOVE, STEAL_NO_TRAIT)."""
+    u = c.universe
+    if (turn.get("intent") or {}).get("type", "").startswith("meta.retcon"):
+        return
+    pairs = set()
+    for o in turn.get("state_changes") or []:
+        f = str(o.get("file") or "")
+        if not f.startswith("entities/characters/"):
+            continue
+        me = f.rsplit("/", 1)[-1][:-5]
+        marks = [p.strip()[len(STEAL):] for p in str(o.get("reason") or "").split(";") if p.strip().startswith(STEAL)]
+        v = o.get("value")
+        if isinstance(v, dict) and str(v.get("source") or "").startswith(STEAL):
+            marks.append(str(v["source"])[len(STEAL):])
+        pairs |= {tuple(sorted((me, x.strip()))) for x in marks if x.strip()}
+    for a, b in sorted(pairs):
+        ca, cb = c.character(a), c.character(b)
+        if ca is None or cb is None:
+            rep.error("REF", f"{STEAL}{b if ca else a}: ficha inexistente")
+            continue
+        (pa, da), (pb, db) = power_with(u, ca, "steals_power"), power_with(u, cb, "steals_power")
+        if not pa and not pb:
+            rep.error("STEAL_NO_TRAIT", f"{STEAL}: nem {a} nem {b} tem dom com mechanics.steals_power "
+                                        f"(rules/combat.json#outside_powers.steals_power)")
+            continue
+        holder, target, power, disc = (a, b, pa, da) if pa else (b, a, pb, db)
+        h_rel, t_rel = f"entities/characters/{holder}.json", f"entities/characters/{target}.json"
+        t_before = originals.get(t_rel) if t_rel in originals else c.character(target)
+        h_before = originals.get(h_rel) if h_rel in originals else c.character(holder)
+        t_after, h_after = c.character(target), c.character(holder)
+        before_p, after_p = _powers(u, t_before), _powers(u, t_after)
+        taken = {k for k in before_p if k not in after_p}
+        taken |= {k for k in before_p if k.startswith("discipline:") and k in after_p and after_p[k][1] != before_p[k][1]}
+        given = _stolen_marks(h_after, target) - _stolen_marks(h_before, target)
+        hb, ha = ((h_before or {}).get("abilities") or {}).get("disciplines") or {}, ((h_after or {}).get("abilities") or {}).get("disciplines") or {}
+        rank_reasons = {o.get("path") for o in turn.get("state_changes") or [] if o.get("file") == h_rel and STEAL + target in str(o.get("reason") or "")}
+        given |= {f"discipline:{d}" for d in ha if ha.get(d) != hb.get(d) and f"abilities.disciplines.{d}" in rank_reasons}
+        if not taken or not given or {k.split(":", 1)[0] + ":" + k.split(":", 1)[1] for k in taken} != given:
+            rep.error("STEAL_HALF", f"{power.get('name')}: o poder sai de {target} e entra em {holder} no mesmo turno — tirado: "
+                                    f"{', '.join(sorted(taken)) or 'nada'}; posto (source {STEAL}{target}): {', '.join(sorted(given)) or 'nada'} "
+                                    f"(rules/combat.json#outside_powers.steals_power)")
+        mine = R.discipline_rank(u, h_before or {}, disc) if disc else top_rank(u, h_before)
+        for k in sorted(taken):
+            label, rank = before_p[k]
+            if rank and (not mine or u.rank_index(rank) > u.rank_index(mine)):
+                rep.error("STEAL_ABOVE", f"{power.get('name')}: {label} de {target} é {rank}, acima de {mine or 'nada'} de {holder} — "
+                                         f"toma só o de rank igual ou menor (rules/combat.json#outside_powers.steals_power)")

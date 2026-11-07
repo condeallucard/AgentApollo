@@ -179,13 +179,15 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
+  why r<n> "<fonte>"               a fonte de uma rolagem do turno feita sem --why (o dado fica; marca why_late)
+  clone <portador> <parte>         a parte cortada vira cópia que dura a luta (clones_on_cut; ficha, encontro e cena)
 o lote soma ao turno, nunca troca: para refazer tudo, turn reset <c> <T> (as rolagens ficam)
 o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Montador de turno)"""
 
 
 def piece_parser() -> argparse.ArgumentParser:
     p = _PieceParser(prog="turn add <c>", add_help=False)
-    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|travel|thread|menu|set|drop|why")
+    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|travel|thread|menu|set|drop|why|clone")
     o = sub.add_parser("op", add_help=False)
     o.add_argument("kind", choices=OPS)
     o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
@@ -267,6 +269,9 @@ def piece_parser() -> argparse.ArgumentParser:
     s.add_argument("--from", dest="src")
     s.add_argument("--append", action="store_true")
     sub.add_parser("drop", add_help=False).add_argument("item")
+    cl = sub.add_parser("clone", add_help=False)
+    cl.add_argument("bearer", help="quem tem clones_on_cut")
+    cl.add_argument("part", help="a parte cortada (dedo, mão…): o GM atesta o golpe")
     w = sub.add_parser("why", add_help=False)
     w.add_argument("roll", help="r<n>: rolagem deste turno sem fonte")
     w.add_argument("source", help="de onde sai a fórmula (cast c1 + tabela, ficha, regra)")
@@ -774,8 +779,68 @@ def _why(c: Campaign, turn: dict, a) -> tuple:
     return "rolls", None, None
 
 
+def _clone(c: Campaign, turn: dict, a) -> tuple:
+    """A parte cortada vira cópia que dura a luta (rules/combat.json#outside_powers.clones_on_cut): a ficha do portador com
+    clone_of, PV cheio e a marca, no encontro do lado dele e na cena."""
+    from . import outside_powers as outside
+
+    bearer = c.character(a.bearer)
+    if bearer is None:
+        raise EngineError("REF", f"clone {a.bearer}: ficha inexistente")
+    if not outside.trait_with(c.universe, bearer, "clones_on_cut")[0]:
+        raise EngineError("CLONE_NO_TRAIT", f"clone {a.bearer}: sem traço com mechanics.clones_on_cut")
+    enc = c.load(outside.ENCOUNTER, {}) or {}
+    if not enc.get("active"):
+        raise EngineError("CLONE_OUTSIDE", "fora de encontro ativo o corte não faz cópia, a parte só volta "
+                                           "(rules/combat.json#outside_powers.clones_on_cut)")
+    cid, sheet = outside.clone_sheet(c, a.bearer, a.part)
+    taken = {o.get("file") for o in turn.get("state_changes") or []}
+    while f"entities/characters/{cid}.json" in taken:  # duas cópias no mesmo turno
+        n = int(cid.rsplit("copia", 1)[1]) + 1
+        cid = f"{a.bearer}_copia{n}"
+        sheet["id"] = cid
+        sheet["profile"]["name"] = re.sub(r"cópia \d+", f"cópia {n}", sheet["profile"]["name"])
+    me = next((p for p in enc.get("participants") or [] if p.get("id") == a.bearer), {})
+    ops = turn.setdefault("state_changes", [])
+    first = len(ops)
+    ops.append({"by": "world", "op": "create", "file": f"entities/characters/{cid}.json", "value": sheet, "reason": f"corte:{a.part}"})
+    ops.append({"by": "world", "op": "append", "file": outside.ENCOUNTER, "path": "participants",
+                "value": {"id": cid, "side": me.get("side"), "initiative": me.get("initiative"),  # nasce onde o dedo caiu
+                          "engaged": list(me.get("engaged") or []), "far": list(me.get("far") or [])},
+                "reason": f"corte:{a.part}"})
+    for key in ("engaged", "far"):  # a zona é dos dois (rules/combat.json#engagement)
+        for other in me.get(key) or []:
+            ops.append({"by": "world", "op": "append", "file": outside.ENCOUNTER, "path": f"participants[id={other}].{key}", "value": cid,
+                        "reason": f"corte:{a.part}"})
+    ops.append({"by": "world", "op": "append", "file": outside.ENCOUNTER, "path": "order", "value": cid, "reason": f"corte:{a.part}"})
+    scene = turn.setdefault("scene", {})
+    present = scene.get("present") or list(c.load("scene.json", {}).get("present") or [])
+    scene["present"] = present + [cid]
+    return "state_changes", first, f"entities/characters/{cid}.json"
+
+
+def _dissolve_clones(c: Campaign, turn: dict) -> None:
+    """O lote que fecha o encontro desfaz as cópias vivas no mesmo turno (CLONE_DISSOLVED no apply sem isto)."""
+    from . import outside_powers as outside
+
+    ops = turn.get("state_changes") or []
+    if not any(o.get("file") == outside.ENCOUNTER and o.get("path") == "active" and o.get("value") is False for o in ops):
+        return
+    scene = turn.setdefault("scene", {})
+    for ch in outside.clones_of(c):
+        rel = f"entities/characters/{ch['id']}.json"
+        if any(o.get("file") == rel and o.get("path") == "status" for o in ops):
+            continue
+        ops.append({"by": "world", "op": "set", "file": rel, "path": "status", "value": "dissolved", "reason": "fim_do_encontro"})
+        present = scene.get("present") or list(c.load("scene.json", {}).get("present") or [])
+        scene["present"] = [p for p in present if p != ch["id"]]
+        turn.setdefault("events", []).append({"type": "combat", "summary": f"{(ch.get('profile') or {}).get('name') or ch['id']} se "
+                                              f"desfaz: o encontro acabou (combat.json#outside_powers.clones_on_cut)",
+                                              "actors": [ch["id"], ch["clone_of"]], "importance": 3})
+
+
 PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "rumor": _rumor, "schedule": _schedule,
-          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why}
+          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why, "clone": _clone}
 
 
 def header_line(c: Campaign, turn: dict) -> str:
@@ -916,6 +981,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     if not origin:
         raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
     _entering_unread(c, before, turn, origin)
+    _dissolve_clones(c, turn)
     _late_defaults(c, turn, origin)
     errors, warnings = _dry_run(c, rel, turn)
     # shortcut: erro pendente que para o apply antes do validate final esconde o erro de estado do lote novo

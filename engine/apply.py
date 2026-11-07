@@ -20,6 +20,7 @@ from .errors import EngineError, Report
 from .domain import check_seasons
 from .sm_rules import check_reward_overdue, check_rewards
 from .magic import check_casts
+from . import grimoire
 from . import outside_powers as outside
 from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
@@ -169,6 +170,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_feat_marked(c, turn, rep, original_docs)
     _check_marriages(c, turn, rep, original_docs)
     _check_encounter_opening(c, turn, rep, original_docs)
+    outside.check_clones(c, turn, rep, original_docs)
+    outside.check_steal(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
@@ -223,6 +226,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     pending = recovery_due(c, minutes, per_day, original_docs) if rested(turn, per_day) else []  # o descanso, não a data
 
     m_ids = _apply_memory(c, turn, rep, event_ids, clock_after)
+    grimoire.resolve_refs(c, turn, event_ids)
     pending += _update_world_counters(c, turn, relevant, list(turn.get("events") or []) + (tick["events"] if tick else []), rep)
     if pending or rumor_report:
         wt = turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})
@@ -545,6 +549,9 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     if missing:
                         rep.error("TECHNIQUE_INCOMPLETE", f"{rel}: técnica nova '{t.get('name')}': {'; '.join(missing)} "
                                                           f"(rules/swordsmanship.json#technique_mechanics)")
+            # Grimório da Alma: o que viu, o que aprende e o controle entendido (rules/origins.json#grimoire; recado nº 32)
+            if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
+                grimoire.check_sheet(c, rep, rel, b, after, [o for o in turn.get("state_changes", []) or [] if o.get("file") == rel], turn)
             # poder de outra obra com número: Milagre, limites e cópia (rules/combat.json#outside_powers; recado nº 27)
             if not intent_type.startswith("creation."):
                 outside.check_sheet(c, rep, rel, b if before is not None else None, after,
