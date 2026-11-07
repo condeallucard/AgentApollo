@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-07 (leva 96):** achado [DEV] do T000173 da dante fechado: o `apply` recusa `MENU_UNRECORDED` (narração com menu numerado sem o pedaço `menu`, sinal do lote recusado que sumiu); no `turn add` fica pendente. Medido: 1 de 296 turnos de jogo. Sem recado do Designer (engine puro); o OOC da dante foi entregue ao autor no fechamento.
+
 0. **2026-11-06 (leva 95):** recado nº 30 aplicado: menu de 3 a 5 decisões (`MENU_SIZE`, a livre no número seguinte) e o ritmo `acelerado_total` com o 🚪 em 8 e a cada 8 (`rules/narration.json#menu_size` e `#pace`). Designer confere a leva 95. Simulação do T000169 em `dev/playtest/leva95/transcript.md`. O OOC das duas mesas (DNA) foi aplicado sem commit do estado; entra no próximo `/salvar` de cada mesa. A `demo_roa` também é `acelerado_total` e passa a 8/8 (replay: 0 disparos).
 
 0. **2026-11-06 (leva 94):** Designer confere a leva 94 (recado nº 29). O engine avisa sobre 🎵 e 🎶 em qualquer ponto da narração e confere os ponteiros nas subpastas de `gm/`. Na dante, só Dante ouve o coro e as badaladas. O OOC da Trilha e do ponteiro do Kirchenlied foi aplicado na mesa. Os dois arquivos entram no próximo `/salvar`.

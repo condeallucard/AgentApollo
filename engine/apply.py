@@ -65,6 +65,9 @@ def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
 
 
+PENDING_OK = ("NARRATIVE_MISSING", "MENU_UNRECORDED")  # o `turn add` os carrega pendentes: a narração e o menu podem vir em lotes
+PLAY_EXEMPT = ("meta.", "creation.", "world.")
+MENU_LINE = re.compile(r"^\s*\d\.\s", re.M)  # o mesmo critério do with_menu: linha numerada é o menu na narração
 CONTENT = ("rolls", "casts", "oracle", "npc_decisions", "state_changes", "knowledge_changes", "facts", "rumors", "events",
            "config", "scene", "menu", "resolution", "narrative", "event_amend")
 
@@ -114,6 +117,13 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
             and not (intent.get("type") or "").startswith(("meta.", "creation.", "world.")):
         rep.error("NARRATIVE_MISSING", "turno de jogo sem a narração que o jogador lê: set narrative --from <arquivo> (o texto inteiro, "
                                        "com 🎲/⚙️ e o menu) antes do apply; se o lote do `turn add` foi recusado, monte de novo")
+    # a narração com o menu numerado e sem o pedaço `menu` deixava a cena sem menu em aberto: no T000173 da dante o lote
+    # recusado sumiu e o `set narrative` seguinte selou o turno só com a narração (medido: 1 de 296 turnos de jogo)
+    if relevant and str(turn.get("player_input") or "").strip() and not (intent.get("type") or "").startswith(PLAY_EXEMPT) \
+            and not ((turn.get("menu") or {}).get("options")) and MENU_LINE.search(turn.get("narrative") or ""):
+        rep.error("MENU_UNRECORDED", "a narração traz o menu, mas o turno não tem o pedaço `menu`: a cena ficaria sem menu em aberto "
+                                     "(o `--option` do próximo turno não o acha); quase sempre um lote do `turn add` foi recusado e "
+                                     "só a narração entrou. Monte de novo o lote recusado (eventos, conhecimento, menu) antes do apply")
     if not dry_run:  # o montador já entrega este aviso pela auditoria completa da narração
         if note := soundtrack_line_warning(turn.get("narrative") or ""):
             rep.warn("NO_SOUNDTRACK_LINE", note, rel)
@@ -223,7 +233,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_turn_size(c, turn, rep)
 
     # a narração que falta não para aqui: o `turn add` a carrega pendente, e o lote ainda passa pela validação do estado
-    if [e for e in rep.errors if e["code"] != "NARRATIVE_MISSING"]:
+    if [e for e in rep.errors if e["code"] not in PENDING_OK]:
         c.discard()
         raise _fail(rep)
 

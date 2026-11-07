@@ -903,7 +903,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     # (o apply final ainda o pega); se o JSON à mão com erro virar comum, validar o lote também sem os pendentes
     if errors:  # o turno de antes só roda de novo quando há erro: o lote limpo custa um apply sem gravar
         old = {_key(e) for e in _dry_run(c, rel, before)[0]}
-        new = [e for e in errors if _key(e) not in old]
+        # o menu que a narração já traz pode vir no lote seguinte: fica pendente, e o apply final o cobra (MENU_UNRECORDED)
+        new = [e for e in errors if _key(e) not in old and e["code"] != "MENU_UNRECORDED"]
         later = _portrait_after_dice(c, turn, new)
         if later and all(e in later or e["code"] == "POST_STATE_INVALID" for e in new):
             new = []  # só falta o retrato da ficha que o dado acabou de rolar: fica pendente, e o apply final ainda o cobra

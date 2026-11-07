@@ -521,6 +521,25 @@ class NarrationRequiredTest(SandboxCase):
         turns.advance_time(self.c, 60)
         self.play(narrative="Bruno coça a barba.")
 
+    def test_menu_in_narrative_needs_the_menu_piece(self):
+        """dante T000173: o lote recusado (know `told` sem `via`) sumiu, o `set narrative` seguinte entrou sozinho e o apply
+        selou o turno só com a narração, que trazia o menu 5+1: a cena ficou sem menu em aberto, sem eventos nem conhecimento.
+        Medido: 1 de 296 turnos de jogo aplicados (dante 134, klein 161, demo 1) tem menu numerado na narração sem o pedaço
+        `menu`, e é esse. No `turn add` a falta fica pendente: o menu pode vir no lote seguinte."""
+        told = "Bruno coça a barba.\n\n1. Ir ao vau.\n2. Falar com Carla.\n3. Esperar a noite.\n4. Outra ação (descreva)"
+        self.assert_refused("MENU_UNRECORDED", narrative=told)
+        tid, _ = turns.new_turn(self.c, "olho Bruno", "social.talk")
+        path = self.c.root / "narracao_teste.txt"
+        path.write_text(told, encoding="utf-8")
+        res = turns.add_pieces(self.c, [f'set narrative --from "{path}"'])
+        self.assertIn("MENU_UNRECORDED", [e["code"] for e in res["pending"]])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, tid)
+        self.assertIn("lote", next(e["message"] for e in ctx.exception.report.errors if e["code"] == "MENU_UNRECORDED"))
+        turns.add_pieces(self.c, ['menu "Ir ao vau" "Falar com Carla" "Esperar a noite"'])
+        apply_turn(self.c, tid)
+        self.assertEqual(self.c.load("scene.json")["pending_menu"]["served_turn"], tid)
+
     def test_plain_schedule_number_is_the_day_of_this_season(self):
         """T000116: 'schedule 14' virou o dia absoluto 14 e venceu no mesmo apply; T000140: o GM somou 162000 + dia (o
         absoluto do dia 18 é 161999 + 18) e marcou a ceia um dia depois. A saída diz o dia por extenso."""

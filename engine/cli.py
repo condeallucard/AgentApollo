@@ -197,7 +197,7 @@ def cmd_turn_add(args) -> int:
         return _out(args, False, None, f"❌ lote recusado; nada gravado no {turns.next_turn_id(c)}", exc.report.errors, exc.report.warnings)
     text = [f"✅ {res['added']} pedaço(s) no {res['turn']}" + (", somados ao que já estava (refazer: turn reset)" if res["summed"] else "")]
     text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo
-    text += [f"⏳ pendente (já estava no turno, ou o retrato da ficha que o dado acabou de rolar): [{e['code']}] {e['message']}"
+    text += [f"⏳ pendente (já estava no turno, o retrato da ficha que o dado acabou de rolar, ou o menu que a narração traz): [{e['code']}] {e['message']}"
              for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']}")
     text += res["signatures"]
