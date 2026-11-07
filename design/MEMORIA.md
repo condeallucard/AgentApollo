@@ -7,7 +7,7 @@
 
 - **07/11:** os dois [Design] da dante de 07/11 foram medidos e decididos com o autor. O "marco de arco" vai "sem Herança".
   O retrato fica como proposto ("tem que narrar como está: peso, roupa cedendo, como se move"). Os dois viram o
-  **recado nº 31**, liberado e enviado ao DEV.
+  **recado nº 31**, aplicado na leva 98 e conferido; o nº 32 (Grimório e Pernida) está decidido e escrito, sem envio.
 - **06/11, noite:** o recado nº 30 foi aplicado na leva 95 e conferido.
 - **06/11, fim do dia:** a leva 94 (recado nº 29) foi conferida, com 752 testes OK rodados pelo Designer, o diff igual ao recado e o validate da dante sem `POINTER_BROKEN`. O [Design] T000169 da dante (menu repartido e dias lentos) foi medido e respondido com o autor: vai no recado nº 30, ainda não enviado.
 - **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
@@ -90,6 +90,26 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+000000000000. **Recado nº 32** (o Grimório da Alma e a regeneração da Pernida): medido e decidido pelo autor (07/11, pop-up):
+   - Grimório "pelo catálogo", mais "o Vislumbre memoriza, e magias de controle, depois de entendidas (o Preto do Ichibei),
+     deixam de afetar";
+   - Pernida "igual ao Milagre" (`revives_at_zero`), cópias que "duram a luta", e "só o Auswählen" a mata.
+
+   Escrito em `design/recado-dev.md`; **rascunho, não liberado**. Medido: o Grimório está `narrative_only` e nunca foi usado
+   em 183 turnos; nenhum NPC da dante tem técnica nomeada na ficha (o Rolf é Rei do Deus do Norte e não tem nenhuma); a
+   Pernida nunca levou dano. **Falta:** o autor confirmar o cânone do Sankt Altar contra o Ichibei (as fontes se
+   contradizem sobre se tomou o poder ou falhou; a wiki recusa leitura automática, e o espelho dela foi barrado pela
+   permissão). No cânone ele toma o poder do alvo; na ficha do Dante, só mata o feitiço no ar. Fica fora do nº 32 até lá.
+   **Leva 98 (nº 31) conferida (07/11):**
+   - o diff das regras e das três trocas bate com o recado;
+   - 84 testes OK nos três arquivos tocados (narração, recompensa, herança);
+   - o `engine rules "marco de arco"` acha a situação;
+   - o transcript `dev/playtest/leva98/` tem a linha 🏛️ do E000357, o PORTRAIT_MARKS da Frida, o build dela em forma e o
+     🎁 com a via do Aden.
+
+   O retrato da Frida está bom: o peso, a roupa que cede, o movimento, a pele, o rosto e duas marcas. Ele vai ao autor para
+   o teste da IA de imagem. As 4 divergências do DEV foram aceitas; a principal é minha: o recado dizia `memory.amend`, e o
+   certo é `event_amend` num `meta.retcon`. O OOC está em `dev/ooc-pendente.md`, para o autor.
 00000000000. **Recado nº 31** (o marco de arco e o retrato que se desenha; os dois [Design] da dante de 07/11): medido, decidido
    pelo autor (07/11, "O Recomendado sem Herança"; o retrato "Sim, assim fica bom") e escrito em `design/recado-dev.md`.
    **Liberado pelo autor** (07/11, "Liberado, envie") e **enviado ao DEV [8abdbb]** por mensagem. **Falta:** conferir o "pronto" do DEV (diff, testes e o parágrafo da Frida para o autor passar na IA de imagem). A medida que sustenta o recado:
