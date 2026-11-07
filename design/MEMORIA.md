@@ -5,6 +5,7 @@
 
 ## Estado (2026-11-06)
 
+- **06/11, noite:** o recado nº 30 foi aplicado na leva 95 e conferido.
 - **06/11, fim do dia:** a leva 94 (recado nº 29) foi conferida, com 752 testes OK rodados pelo Designer, o diff igual ao recado e o validate da dante sem `POINTER_BROKEN`. O [Design] T000169 da dante (menu repartido e dias lentos) foi medido e respondido com o autor: vai no recado nº 30, ainda não enviado.
 - **06/11:** recados nº 24 (dinheiro de NPC) e nº 25 (casas e aluguel) aplicados na leva 90 e conferidos; o nº 23 foi aplicado e conferido. Antes: os três [Design] abertos foram respondidos com o autor (recado nº 23). O DEV já estava aplicando o T000150
   quando o Designer chegou, e o veredito foi por mensagem. O eco (Konrad), a recompensa A do mundo e a fama do nº 22 ainda
@@ -88,7 +89,14 @@
 
 0000000000. **Recado nº 30** (menu de 3 a 5 e o ritmo `acelerado_total`; [Design] da dante no T000169): medido e decidido pelo
    autor (06/11, pop-up: "De 3 a 5" e "Regra + 🚪 mais cedo"); escrito em `design/recado-dev.md`; **liberado pelo autor** (06/11,
-   "Liberado, pode enviar pro DEV") e enviado ao DEV por mensagem. Medido: o engine exige 5 opções (`MENU_SHAPE`, `MENU`); na dante, 30 opções
+   "Liberado, pode enviar pro DEV") e enviado ao DEV por mensagem. **Aplicado na leva 95 (`f7ba659a`) e conferido (06/11):** o diff
+   bate com o recado (trocas da `narration.md`, `menu_size`, `pace`, `MENU_SIZE`, `free_line` única no montador, apply, recap
+   e auditoria), `tests/test_menu_pace.py` (5), 757 testes OK rodados pelo Designer, o validate das duas mesas sem `POINTER_BROKEN` nem
+   `MENU_SHAPE` e o transcript `dev/playtest/leva95/` lido: a volta, a cura, o jantar e a resposta do Rolf no turno; o menu
+   com 3 opções, todas sobre a taça. Aceitas as duas divergências do DEV: o replay com o filtro do engine dá 12 com 8/8 e 5
+   com 15/10 (o meu dizia 10 e 4); o preset `mundo_pleno_v7` põe `acelerado_total` em toda campanha nova, como o SM ("padrão"),
+   e o teste do dia longo do nº 26 passou a fixar `acelerado`. **Falta:** medir na dante, nos próximos turnos, o 🚪 em 8 e os
+   menus sem pedaço. Medido: o engine exige 5 opções (`MENU_SHAPE`, `MENU`); na dante, 30 opções
    de perguntar a quem está em cena em 128 menus (klein 13 em 175); a mesma correção 4 vezes no DNA (T022, T036, T046, T169);
    o `pace` é um dial morto (só o recap o imprime; SM: "skips do jogador + zero side quest"); 🚪 em 8/8 dispara 10 vezes na
    dante, contra 4 em 15/10. Duas trocas na `narration.md` (saldo −3), as chaves `menu_size` e `pace` no `narration.json`, o
