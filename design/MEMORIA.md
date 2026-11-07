@@ -117,8 +117,20 @@
    branco, porque perdeu o 'Preto'"), que entrou como Passo 6 com `steals_power`; a causa medida foi a leitura da gravação da
    sessão zero ("a Usurpação saiu"). **Liberado e enviado ao DEV** (07/11). Medido: o Grimório está `narrative_only` e nunca foi usado
    em 183 turnos; nenhum NPC da dante tem técnica nomeada na ficha (o Rolf é Rei do Deus do Norte e não tem nenhuma); a
-   Pernida nunca levou dano. **Falta:** conferir o "pronto" do DEV (diff, suíte e a simulação: o Grimório com o Rolf, o controle recusado, a Pernida se
-   refazendo com a cópia e o Sankt Altar).
+   Pernida nunca levou dano. **Aplicado na leva 100 (`1738531d`) e conferido (07/11):**
+   - o diff das regras bate com o recado;
+   - rodei `test_grimoire` (8), `test_outside_powers` (16), `test_heritage` e `test_combat`: tudo OK;
+   - o transcript `dev/playtest/leva100/` mostra as quatro partes: o Roubo de Ritmo do Rolf entra no grimório e sai pelo
+     marco; a Corrente de Selo pega na primeira vez e escorrega na segunda; a Pernida vai de 300 a 0 a 300, e a cópia nasce
+     do dedo, luta e se desfaz; o Sankt Altar recusa só tirar (`STEAL_HALF`), depois toma o dom, e o cabelo do selador fica
+     branco.
+
+   Aceitos o "como" do DEV e os achados dele:
+   - `copia` e `sankt_altar` nas origens de técnica: a cópia do nº 27 era recusada sem ninguém ver;
+   - `SCHOOL_NO_TECHNIQUES`: 7 de 9 NPCs com escola não têm técnica;
+   - o 📖 dispara em 4 de 182 turnos na dante.
+
+   O OOC está em `dev/ooc-pendente.md`, para o autor.
    **Leva 98 (nº 31) conferida (07/11):**
    - o diff das regras e das três trocas bate com o recado;
    - 84 testes OK nos três arquivos tocados (narração, recompensa, herança);
