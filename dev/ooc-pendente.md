@@ -1,5 +1,9 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
+> 2026-11-07: o autor colou os OOCs da dante na mesa, ainda no ninho. A leva 99 já está em uso (T000186:
+> `attack --cast c1`, reason `roll:…*11/10`) e saiu daqui. Os blocos das levas 97/98 e 100 são para depois do
+> ninho: ficam até o turno meta da leva 100 e o primeiro turno de cena pós-luta aparecerem na mesa (conferir aí e apagar).
+
 ## dante_silbern: levas 97 e 98 aplicadas (T000184, conferido em 2026-11-07)
 
 A migração entrou inteira no T000184 (meta.retcon): R0006 e R0008 com `as: Quincy`, R0005 quitado, E000357 com
@@ -15,21 +19,6 @@ OOC: o que falta das levas 97 e 98, depois do ninho:
    da fama do próprio Dante (o FAME_OVERDUE avisa).
 4. Retrato: Frida e Hilda apareceram antes do OOC; na próxima aparição delas (e da Talia, Irma, Vera), profile.marks e o
    build em forma. Gerard, Pernida e Rolf também estão sem marks (o validate avisa): grave depois da luta, sem pressa.
-
-## dante_silbern: leva 99 (colar já, no meio do ninho: nada trava a rodada em curso)
-
-OOC: o engine mudou (leva 99), pelos dois achados do T000185:
-1. Feitiço em alvo com CA: depois do cast … --turn, use attack --attacker <quem> --target <alvo> --cast c1 --turn <T>, um
-   alvo por chamada (o mesmo c1 serve para as cinco wyverns; a mana já saiu no cast). O engine rola o acerto (o mesmo check
-   de CON + rank vs CA, com a escala), o dano do cast com a folga, o ×1.1 do canto do nome para cima, e grava o PV com
-   roll:<ids>*11/10. Não use mais roll + inc à mão para dano de feitiço. Quebra de Feitiço do alvo: --apara.
-2. Rolagem já feita sem --why: turn add why r<n> "<fonte>" preenche a fonte sem rolar de novo (fica marcada why_late).
-   Não edite o JSON do turno à mão para isso.
-3. Encontro novo: depois que o ninho fechar (set active false), o próximo abre com create world/encounter.json com o
-   objeto inteiro (id, active, round, order, participants, terms…); o create troca o fechado. Abrir campo a campo é
-   recusado (ENCOUNTER_PIECEWISE). O ninho atual continua como está.
-4. O Milagre do Gerard agora conta do T000183: 114 de dano no ninho = 1 degrau (o attack mostra). O dano do T000185 que
-   você aplicou à mão está certo; não há migração.
 
 ## dante_silbern: leva 100, recado nº 32 (colar depois do ninho; o meta.config vale a qualquer hora)
 
