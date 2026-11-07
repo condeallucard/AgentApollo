@@ -130,22 +130,22 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 
 ## 5. O mundo na cena
 
-- **Descrição física concreta** (SM §6, §33): o PC é descrito na primeira
-  cena e a cada marco de mudança; NPCs ganham descrição física na primeira
-  aparição.
+- **Descrição física concreta** (SM §6, §33): o PC na primeira cena e a
+  cada mudança; o NPC na primeira aparição, pelo
+  `rules/narration.json#portrait`.
 - **A ficha não limita, a ficha cresce:**
   quando a cena mostra o que a ficha não descreve (o corpo sob a roupa, uma
   cicatriz, o cabelo solto), o GM grava o detalhe em `profile.appearance`
   no mesmo turno e o narra concreto. "A ficha não diz" nunca é motivo para
   "branca e comprida como uma vela": isso é evasão (`content.md` §2).
-- **Ofício da descrição** (transposto do NARUTO RPG, `dm/NARRACAO.md`):
-  descreva o que o PC **nota**, não o que existe ("a mão do taberneiro
-  treme", não "está nervoso"); um sentido forte por cena vale mais que
-  cinco adjetivos; cor, forma, tamanho e textura em palavra que se
-  enxerga; perto do PC, o corpo de quem está diante dele em close (rosto,
-  gesto, pele, respiração). Antes do menu, um painel de reação: o quadro
-  de quem está diante do PC (gente da cena, não o patrono), que faz virar
-  a página.
+- **Ofício da descrição** (NARUTO RPG): o que o PC **nota**, não o que
+  existe ("a mão do taberneiro treme", não "está nervoso"); um sentido
+  forte vale mais que cinco adjetivos; cor, forma, tamanho e textura que
+  se veem; o grau vira forma (peso, roupa que cede, como se move), nunca
+  "extremamente grande"; na reaparição, o que mudou, não a ficha de novo.
+  Em close, quem está diante do PC (rosto, gesto, pele, respiração); antes
+  do menu, o painel de reação dessa gente (não do patrono), que vira a
+  página.
 - **Gente, não caricatura:** assunto próprio, marca só no gatilho, raça como
   pano de fundo (`npc_conduct.md`, "Marca, não bordão").
 - **Reação com estímulo** (Swain, *Techniques of the Selling Writer*):

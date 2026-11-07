@@ -96,5 +96,21 @@
     "rule": "local que é um de muitos na cidade (casa de prazer, taverna, ferraria, templo) nasce com nome próprio (Lanterna Vermelha, Taverna do Candeeiro); só tipo + cidade soa como o único da cidade. Aviso LOC_GENERIC_NAME na criação ou troca do nome",
     "common_venues": ["casa de prazer", "casa de banhos", "bordel", "prostibulo", "taverna", "estalagem", "hospedaria", "pousada", "ferraria", "oficina", "loja", "templo", "capela", "padaria", "cervejaria", "confeitaria", "botica", "armazem", "banhos"],
     "filler": ["a", "o", "as", "os", "da", "do", "das", "dos", "de", "em", "no", "na", "nos", "nas", "salao", "sala", "casa", "cidade", "vila"]
+  },
+  "portrait": {
+    "source": "recado nº 31 do Designer, decisão do autor 2026-11-07 (dante: 'extremamente grande(s)' 9 vezes em 7 turnos, a palavra do gosto copiada da ficha; de 15 fichas de mulher, só a Hilda com pele, rosto e duas marcas; o teste do jogador: uma IA de imagem recria a pessoa pela descrição?)",
+    "slots": {
+      "pele": "tom e textura",
+      "cabelo": "cor, textura, comprimento e como está preso",
+      "rosto": "forma, sobrancelha, olhos e boca",
+      "maos": "como são e o que fazem",
+      "corpo": "profile.build, com o grau escrito em forma",
+      "marcas": "profile.marks: 2 ou mais detalhes que só essa pessoa tem (sarda, pinta, cicatriz, dente, tatuagem, jeito de prender o cabelo, cor rara)"
+    },
+    "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) se escrevem em forma: o peso, o volume contra a mão, o tecido ou o cinto, a roupa que cede ou repuxa por causa dele, como se move com o passo e a respiração; o rótulo do gosto nunca entra na ficha nem na prosa",
+    "reappearance": "na reaparição, o que mudou (luz, roupa do dia, gesto, cansaço, o que o corpo faz agora) e uma marca; nunca o build copiado de novo",
+    "test": "um ilustrador desenha a pessoa só com a ficha e não a confunde com outra da mesma raça",
+    "applies_to": "NPC adulto sem stub e sem monster (o mesmo filtro do BUILD_MISSING, rules.romance_eligible), de qualquer sexo",
+    "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5)"
   }
 }

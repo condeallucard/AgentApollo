@@ -30,6 +30,7 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     _quest_rewards(c, rep)
     _echoes(c, rep)
     _rewards(c, rep)
+    _arc_milestones(c, rep)
     _prices(c, rep)
     _population(c, rep)
     _cast_rotation(c, rep, chars)
@@ -743,7 +744,7 @@ def rewards_due(c: Campaign) -> list[dict]:
         turns = sum(1 for n in played if n > born) if e.get("turn") else 0
         late = age >= int(rule.get("days", 7)) or turns >= int(rule.get("turns", 10))  # o que vencer primeiro: dia corrido ou cena
         if late and not any(_rank_pos(c, r) >= _rank_pos(c, need) for r in paid.get(e.get("id"), [])):
-            d = {"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns,
+            d = {"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns, "arc": e.get("arc_milestone"),
                  "hard_turns": int(hard.get("turns", 10**9)), "hard_days": int(hard.get("days", 10**9))}
             dfr = deferred.get(e["id"])
             if isinstance(dfr, dict):  # adiada uma vez: a janela conta do turno do adiamento (rules/rewards.json#overdue.defer_turns)
@@ -774,7 +775,33 @@ def reward_due_label(c: Campaign, d: dict) -> str:
         tail = f"adiada no {d['deferred'].get('turn')}: {why[:60] + '…' if len(why) > 60 else why}"
     else:
         tail = f"o apply recusa em {max(1, d['hard_turns'] - d['turns'])} turno(s) de cena ou {d['hard_days']} dias depois do feito, rules/rewards.json#overdue"
-    return f"{d['event']} ({d['rank']}, {d['turns']} turnos; {tail})"
+    return f"{d['event']} ({d['rank']}, {d['turns']} turnos; {tail})" + (
+        " → marco de arco: a oferta de poder do patrono é a via (rules/progression.json#arc_milestone, rpg-patron)"
+        if d.get("arc") and patron_free(c) else "")
+
+
+def patron_free(c: Campaign) -> bool:
+    """Patrono de graça livre (rules/origins.json#patron.unasked_offer.counterparts): oferece sem pedido."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    offer = c.universe.rules("origins").get("patron", {}).get("unasked_offer", {})
+    return isinstance(patron, dict) and patron.get("counterpart") in (offer.get("counterparts") or [])
+
+
+def arc_milestone_issue(c: Campaign, e: dict) -> str | None:
+    """O marco de arco é feito do PC ou da casa dele, de peso, de um kind do catálogo; nunca degrau de poder
+    (rules/progression.json#arc_milestone; recado nº 31 do Designer, decisão do autor de 2026-11-07)."""
+    rule = c.universe.rules("progression").get("arc_milestone") or {}
+    kind, problems = e.get("arc_milestone"), []
+    if kind not in (rule.get("kinds") or {}):
+        problems.append(f"kind '{kind}' fora de {sorted(rule.get('kinds') or {})}")
+    if e.get("feat") is not True:
+        problems.append("falta feat: true (o eco e a recompensa correm pelo feito)")
+    if int(e.get("importance", 0) or 0) < int(rule.get("min_importance", 8)):
+        problems.append(f"importância {e.get('importance')} < {rule.get('min_importance', 8)}")
+    pc, actors = c.meta.get("player_character"), set(e.get("actors") or [])
+    if not (pc in actors or (pc in (e.get("witnesses") or []) and actors & house_of_pc(c))):
+        problems.append("nem o PC nem a casa dele (com o PC presente) em actors")
+    return "; ".join(problems) or None
 
 
 def fame_due(c: Campaign) -> list[dict]:
@@ -912,6 +939,14 @@ def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
         if not any(fnmatch(f or "", p.replace("{pc}", pc)) for f in files for p in sheet):
             rep.error("REWARD_SHEET_UNCHANGED", f"events[{i}]: a recompensa '{r.get('item')}' não muda a ficha neste turno ({', '.join(sheet)}): "
                                                 f"grave a técnica, o item, o tutor ou a bênção em state_changes (teste 2 de rules/rewards.json)")
+
+
+def _arc_milestones(c: Campaign, rep: Report) -> None:
+    for rel in c.listdir("events"):
+        for e in c.load(rel).get("events", []):
+            if "arc_milestone" in e and (issue := arc_milestone_issue(c, e)):
+                rep.error("ARC_MILESTONE", f"{e.get('id') or 'evento novo'}: marco de arco recusado — {issue} "
+                                           f"(rules/progression.json#arc_milestone)", rel)
 
 
 def check_reward_overdue(c: Campaign, turn: dict, rep: Report) -> None:

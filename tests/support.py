@@ -68,6 +68,7 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
                     "birth": {"year": birth[0], "season": birth[1], "day": birth[2]},
                     "physically_adult": physically_adult, "origin": origin,
                     "appearance": f"aparência de {cid} (teste)", "personality": "", "voice": "", "background": "",
+                    "marks": [f"sarda no queixo de {cid}", f"cicatriz fina na mão de {cid}"],  # rules/narration.json#portrait
                     "earth_background": None, "wants": "", "wound": ""},
         "stats": {"attributes": base, "hp": {"current": hp, "max": hp},
                   "mana": {"current": mana[0], "max": mana[1], "category": "media"}, "ac": 10, "physical_milestones": 0},

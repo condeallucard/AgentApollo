@@ -269,8 +269,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
-  NPC adulto: compleição e proporção, uma linha; aviso `BUILD_MISSING` na
-  primeira aparição), `profile.body` (o corpo sob a roupa,
+  NPC adulto: compleição e proporção, uma linha, o grau em forma e sem a palavra do gosto; aviso `BUILD_MISSING` na
+  primeira aparição), `profile.marks` (2 ou mais detalhes que só essa pessoa tem: sarda, pinta, cicatriz, jeito de
+  prender o cabelo; o NPC adulto nasce com elas, `PORTRAIT_MARKS`; `rules/narration.json#portrait`), `profile.body` (o corpo sob a roupa,
   exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
@@ -678,7 +679,9 @@ eco que o mundo dá ou oferece em reação é outro evento, com `"echo_of"` (id
 ou lista de ids) e `"echo_kind"` (`rules/social.json#victory_echo`). Feito
 sem eco depois de 7 dias gera `ECHO_MISSING`, e feito só com medo ou cobiça
 gera `ECHO_ONLY_NEGATIVE` (avisos no `apply`, `validate` e `recap`).
-Feito novo declara `"feat_rank"` (F..S; `FEAT_RANK`). **Recompensa** é outra
+Feito novo declara `"feat_rank"` (F..S; `FEAT_RANK`). Feito de peso que muda o arco (fundação, coroação, tratado, queda,
+fio central) leva `"arc_milestone": "<kind>"` (`rules/progression.json#arc_milestone`; `ARC_MILESTONE`): a crônica marca a
+linha, e não é degrau de poder; o feito antigo se marca por `event_amend` num `meta.retcon`. **Recompensa** é outra
 conta (`rules/rewards.json`): evento com `"reward_of"` (feito ou lista) e
 `"reward": {"category", "rank", "item", "uso_hoje"}` (+ `"attribute"` com o
 porquê, se der ponto de atributo). A categoria é do catálogo (o que muda a

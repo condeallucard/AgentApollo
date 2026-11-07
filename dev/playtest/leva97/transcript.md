@@ -5,6 +5,8 @@ Engine do worktree `dev-leva97`; cópias de `campaigns/dante_silbern` (até o T0
 
 ## Dante
 
+> Errata (leva 98): o "avisos: []" abaixo é defeito do script (lia `r.warnings`, e o resultado do apply é um dict, `r["warnings"]`); os turnos aplicaram, mas a lista de avisos não foi mostrada.
+
 ## 1. Turno de cena comum, sem migração
 ❌ [REWARD_OVERDUE] recompensa vencida: E000297 (A, 26 turnos) — entregue agora (evento reward_of com a recompensa na ficha: entrega garantida vale mais que elegante), marque a data (agent_state/world.json#scheduled com reward_of, até defer_max_days do feito) ou adie UMA vez com motivo (set reward_deferred "<motivo>": dá defer_turns turnos de cena, sem segunda válvula) (rules/rewards.json#overdue)
 ❌ [FAME_OVERDUE] fama devida: R0005 → loc_ars, 21 turno(s): world/fame.json#regions · R0006 → loc_ars, 7 turno(s): world/fame.json#regions — grave a fama desse nome na região (social.json#fame.gain, pelo público que ouviu) ou quite o rumor com motivo (set rumors '{"rumor": "R…", "fame_settled": "<motivo>"}' --append: o público já tinha ouvido, a trava do ignored_from) (rules/social.json#fame.due)

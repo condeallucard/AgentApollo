@@ -38,6 +38,17 @@ def _rank_ok(c: Campaign, rank) -> bool:
         return False
 
 
+def portrait_applies(c: Campaign, ch: dict) -> bool:
+    """O filtro do BUILD_MISSING: NPC adulto, sem stub nem monster, de qualquer sexo (rules/narration.json#portrait.applies_to)."""
+    return ch.get("kind") == "npc" and ch.get("monster") is None and not ch.get("stub") \
+        and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
+
+
+def marks_ok(ch: dict) -> bool:
+    marks = (ch.get("profile") or {}).get("marks")
+    return isinstance(marks, list) and len([m for m in marks if isinstance(m, str) and m.strip()]) >= 2
+
+
 def validate_campaign(c: Campaign) -> Report:
     rep = Report()
     try:
@@ -848,6 +859,10 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
             rep.warn("BUILD_MISSING", f"{who} está em cena sem profile.build: a compleição e a proporção que se veem vestido, uma "
                                       f"linha (\"forte, ombros largos, cintura marcada sob o cinto\"), e a prosa a usa "
                                       f"(policies/content.md §2)", "scene.json")
+        if portrait_applies(c, ch) and not marks_ok(ch):  # recado nº 31: de 15 fichas de mulher da dante, só a Hilda desenhável
+            rep.warn("PORTRAIT_MARKS", f"{who} está em cena sem profile.marks: 2 detalhes que só essa pessoa tem (sarda, pinta, "
+                                       f"cicatriz, jeito de prender o cabelo), e o build com o grau em forma "
+                                       f"(rules/narration.json#portrait)", "scene.json")
         sword = (ch.get("abilities") or {}).get("sword")
         inv = ch.get("inventory") if isinstance(ch.get("inventory"), dict) else {}
         if (ch.get("kind") == "npc" and isinstance(sword, dict) and sword.get("rank")

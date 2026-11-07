@@ -451,7 +451,8 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
             when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
             off = " [fora de cena]" if ev.get("offscreen") else ""
-            lines.append(f"- {when}{off}: {ev['summary']} ({ev['id']})")
+            arc = f"🏛️ Marco de arco ({ev['arc_milestone']}): " if ev.get("arc_milestone") else ""  # progression.json#arc_milestone
+            lines.append(f"- {when}{off}: {arc}{ev['summary']} ({ev['id']})")
     if mem.get("chronicle"):
         lines.append(f"- {cal_mod.label(cal, clock)}: {mem['chronicle']}")
     if lines:
@@ -544,7 +545,7 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
             _amend_turn(c, turn, a, where, rep)
             continue
         # feat, feat_rank e importance: marcar o feito que ninguém marcou sem apagar o evento (recado nº 22, dante E000245)
-        fields = ("summary", "public_summary", "actors", "witnesses", "feat", "feat_rank", "importance")
+        fields = ("summary", "public_summary", "actors", "witnesses", "feat", "feat_rank", "importance", "arc_milestone")
         if not isinstance(a, dict) or a.get("field") not in fields or "value" not in a or not a.get("reason"):
             rep.error("SCHEMA", f"{where}: {{\"event\": \"E…\", \"field\": \"{'|'.join(fields)}\", \"value\": \"…\", \"reason\": \"…\"}}")
             continue
@@ -569,3 +570,9 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         ev.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": ev.get(a["field"]), "reason": a["reason"]})
         ev[a["field"]] = a["value"]
         c.stage(rel, data)
+        if a["field"] == "arc_milestone" and a["value"]:  # o marco que chega depois ganha a linha dele; a antiga fica (recado nº 31)
+            cal = c.universe.calendar()
+            year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
+            when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            c.append_text("memory/chronicle.md", f"- {when}: 🏛️ Marco de arco ({a['value']}): {ev['summary']} ({ev['id']})\n",
+                          header="# Crônica da campanha\n\n")

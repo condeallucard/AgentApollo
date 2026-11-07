@@ -17,6 +17,7 @@
     {"when": "contratar pelo nome, contrato privado, quanto vale a fama, nobre que contrata o PC", "see": ["rules/economy.json#hired_by_name"]},
     {"when": "preço, comprar, vender, quanto custa, moeda", "see": ["rules/economy.json#price_rules", "rules/economy.json#items", "rules/economy.json#coins"]},
     {"when": "rotina de treino diária, treina todo dia ou toda manhã no pátio, treino que a cena mostra, horas de treino na ficha", "see": ["rules/progression.json#training_clock.routine"]},
+    {"when": "marco de arco, fundação de casa ou reino, coroação, tratado entre poderes, queda de um poder, fio central fechado, marco da campanha", "see": ["rules/progression.json#arc_milestone", "gm/patron.md \"De graça\""]},
     {"when": "treino de semanas, relógio de treino, marco pendente, gastar o marco, tutor, aula", "see": ["rules/progression.json#training_clock", "rules/progression.json#milestones", "rules/progression.json#tutor", "rules/progression.json#multipliers.tutor"]},
     {"when": "viagem, ir até outra cidade ou a capital, partir com os companheiros, seguir viagem, mover o PC e o grupo de lugar, dias de estrada, rota", "see": ["rules/travel.json#conduct", "rules/travel.json#scale_days", "engine/README.md \"Montador de turno\""]},
     {"when": "pular tempo, time skip, descanso longo, o tempo passa, semanas fora de cena", "see": ["gm/time_and_world.md \"Time skip\"", ".agents/skills/rpg-world-tick/SKILL.md"]},

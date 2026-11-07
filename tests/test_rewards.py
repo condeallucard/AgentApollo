@@ -12,7 +12,7 @@ import contextlib
 import io
 import unittest
 
-from support import PC, SandboxCase, op
+from support import PC, SandboxCase, character, create, op
 
 from engine import cli, memory
 from engine.validate import validate_campaign
@@ -160,6 +160,48 @@ class RewardTest(SandboxCase):
         self.play(reward_deferred="a cerimônia fica para depois da cheia")
         book = self.reopen().load("agent_state/world.json")["reward_deferred"]
         self.assertEqual((old in book, new in book), (True, False))
+
+    def test_arc_milestone_is_a_feat_of_weight_marked_in_the_chronicle(self):
+        """Recado nº 31 do Designer (dante T000178, o Vale do Freixo cedido em soberania): 'marco de arco' tinha efeito
+        (origins.json#patron.asked_blessings.large_paths) e nenhuma definição. rules/progression.json#arc_milestone: um kind
+        do catálogo, feat: true, importância ≥ 8, o PC ou a casa dele em actors; a crônica marca a linha."""
+        arc = dict(FEAT, importance=9, arc_milestone="fundacao", summary="Ana funda a Casa da Represa com a carta do conselho")
+        self.assert_refused("ARC_MILESTONE", events=[{k: v for k, v in arc.items() if k not in ("feat", "feat_rank")}])
+        self.assert_refused("ARC_MILESTONE", events=[dict(arc, importance=7)])
+        self.assert_refused("ARC_MILESTONE", events=[dict(arc, arc_milestone="vitoria")])
+        self.play(events=[arc])
+        chron = (self.reopen().root / "memory" / "chronicle.md").read_text(encoding="utf-8")
+        self.assertIn("🏛️ Marco de arco (fundacao): Ana funda a Casa da Represa", chron)
+
+    def test_arc_milestone_marked_later_by_retcon_gains_its_chronicle_line(self):
+        """Recado nº 31: a dante marca o E000357 sem reescrever o evento (event_amend, só em meta.retcon, como o feat do nº 22);
+        a linha nova entra na crônica e a antiga fica."""
+        fid = self.play(events=[dict(FEAT, importance=9, summary="Ana sela o tratado da represa com o conde")])["assigned"]["events"][0]
+        fix = [{"event": fid, "field": "arc_milestone", "value": "tratado", "reason": "o tratado é marco de arco (recado nº 31)"}]
+        self.assert_refused("ARC_MILESTONE", intent={"type": "meta.retcon"}, resolution="errata", event_amend=[dict(fix[0], value="vitoria")])
+        self.play(intent={"type": "meta.retcon"}, resolution="errata", event_amend=fix)
+        chron = (self.reopen().root / "memory" / "chronicle.md").read_text(encoding="utf-8")
+        self.assertIn("Ana sela o tratado da represa com o conde (" + fid + ")", chron)  # a antiga fica
+        self.assertIn("🏛️ Marco de arco (tratado): Ana sela o tratado da represa com o conde (" + fid + ")", chron)
+
+    def test_overdue_arc_milestone_points_to_the_free_patron_offer(self):
+        """Recado nº 31: com patrono de graça livre, a oferta de poder dele é a via da recompensa devida do marco de arco, e a
+        linha 🎁 do recap o diz; com o investidor, não."""
+        bg = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+        patron = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+                  "presence": "presente", "counterpart": "graca_livre", "intervention": "i"}
+        self.play(intent={"type": "creation.patron"}, config={"origin": "reincarnated_with_patron", "background": bg, "patron": patron},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
+                                 create("gm", "agent_state/npc_patrono.json", {"npc": "npc_patrono", "goals": [], "plan": None, "intentions": [],
+                                                                               "mood": None, "next_initiative": None, "last_decision": None,
+                                                                               "reflections": []})])
+        self.play(events=[dict(FEAT, importance=9, arc_milestone="fundacao")])
+        for _ in range(10):
+            self.play()
+        via = "marco de arco: a oferta de poder do patrono é a via"
+        self.assertIn(via, memory.recap_text(memory.recap(self.reopen())))
+        self.play(intent={"type": "meta.config"}, player_input="", config={"patron": dict(patron, counterpart="investidor")})
+        self.assertNotIn(via, memory.recap_text(memory.recap(self.reopen())))
 
     def test_reward_must_change_the_sheet_in_the_same_turn(self):
         fid = self.play(events=[FEAT])["assigned"]["events"][0]

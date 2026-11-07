@@ -8,6 +8,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .world import bond_npcs, bond_with_pc
+from .validate import marks_ok, portrait_applies
 
 
 def _patron_id(c: Campaign) -> str | None:
@@ -280,7 +281,18 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
     first = {o["file"].rsplit("/", 1)[-1][:-5] for o in turn.get("state_changes", []) or []
              if str(o.get("file", "")).startswith("entities/characters/") and str(o.get("file", "")).endswith(".json")
              and (o.get("op") == "create" or str(o.get("path", "")) == "stub")}
-    for who in sorted(first & in_scene - set(c.load("scene.json", {}).get("present") or [])):
+    present = set(c.load("scene.json", {}).get("present") or [])
+    for who in sorted(first):  # a ficha nasce desenhável: 2 marcas só dela (rules/narration.json#portrait; recado nº 31)
+        if portrait_applies(c, c.character(who) or {}) and not marks_ok(c.character(who) or {}):
+            rep.error("PORTRAIT_MARKS", f"{who}: NPC adulto nasce com profile.marks, 2 ou mais detalhes que só essa pessoa tem "
+                                        f"(\"marks\": [\"sardas miúdas no dorso do nariz\", \"pinta junto ao canto esquerdo da boca\"]); "
+                                        f"o build com o grau em forma, sem a palavra do gosto (rules/narration.json#portrait)")
+    for who in sorted(in_scene - first - present):
+        ch = c.character(who) or {}
+        if portrait_applies(c, ch) and not marks_ok(ch):  # a ficha antiga cresce no turno em que a pessoa aparece
+            rep.warn("PORTRAIT_MARKS", f"{who} aparece sem profile.marks: grave 2 detalhes que só essa pessoa tem e narre a "
+                                       f"reaparição pelo que mudou (rules/narration.json#portrait)")
+    for who in sorted(first & in_scene - present):
         ch = c.character(who) or {}
         if ch.get("kind") != "npc" or ch.get("monster") is not None or ch.get("stub") or (ch.get("profile") or {}).get("build"):
             continue

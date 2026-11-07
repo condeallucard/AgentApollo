@@ -19,7 +19,7 @@ def apply(tid, **fields):
     c = Campaign.open(PATH)
     try:
         r = apply_turn(c, tid)
-        print(f"✅ {tid} aplicado; avisos: {[w['code'] for w in (getattr(r, 'warnings', None) or r.__dict__.get('warnings') or [])]}")
+        print(f"✅ {tid} aplicado; avisos: {[w['code'] for w in r['warnings']]}")
         return True
     except ValidationFailed as e:
         for x in e.report.errors: print(f"❌ [{x['code']}] {x['message'][:400]}")

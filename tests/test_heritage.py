@@ -75,6 +75,11 @@ class HeritageTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("total"), reason="marco:maior:venceu o wyrm")])
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "total")
 
+    def test_arc_milestone_is_not_a_power_tier(self):
+        """Recado nº 31, decisão do autor ('sem Herança'): o marco de arco não é degrau; 'marco:arco:…' não libera estágio."""
+        self.assert_refused("RELEASE_UNLOCK", state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("inicial"),
+                                                                reason="marco:arco:fundou a casa da represa")])
+
     def test_approved_retcon_fixes_the_stage_without_a_fake_milestone(self):
         """O estágio corrigido por decisão do autor (o efeito declara a natureza,
         release_stages.contida.effect) só passava com um 'marco:medio:…' que não houve. Como na promoção de rank, o

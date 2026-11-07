@@ -19,6 +19,7 @@ from support import PC, SandboxCase, character, create, op
 
 from engine import checks, cli, memory, narration, oracle, turns
 from engine.apply import apply_turn
+from engine.validate import validate_campaign
 
 MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
 MENU_TXT = "1. Seguir o rastro\n2. Voltar à vila\n3. Falar com Bruno\n4. Montar guarda\n5. Dormir\n6. Outra ação (descreva)"
@@ -256,6 +257,45 @@ class NarrationAuditTest(SandboxCase):
         again = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
         self.assertNotIn("BUILD_MISSING", [w["code"] for w in again["warnings"]])  # aviso de pé não se repete a cada turno
 
+
+    def test_adult_npc_is_born_drawable_with_two_marks(self):
+        """Recado nº 31 do Designer (dante: 'extremamente grande(s)' 9 vezes em 7 turnos; de 15 fichas de mulher adulta, só a
+        Hilda com pele, rosto e duas marcas): o NPC adulto nasce com profile.marks (2+); a ficha antiga em cena ou na prosa
+        sem elas ganha aviso (rules/narration.json#portrait). Esboço, monstro e criança ficam fora, como no BUILD_MISSING."""
+        def sheet(cid, marks, **kw):
+            npc = character(cid, name="Elsa", location="loc_vila", **kw)
+            npc["profile"]["build"] = "forte, ombros largos, cintura marcada sob o avental de couro"
+            if marks is None:
+                npc["profile"].pop("marks", None)
+            else:
+                npc["profile"]["marks"] = marks
+            return [create("rules", f"entities/characters/{cid}.json", npc)]
+
+        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, enxuga as mãos no avental. A trilha")
+        new = dict(intent={"type": "creation.npc"}, narrative=seen, menu=MENU)
+        self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None), **new)
+        self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta na nuca"]), **new)
+        self.play(mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta na nuca", "dente da frente lascado"]), **new)
+        self.play(intent={"type": "meta.ledger"}, state_changes=sheet("npc_menina", None, birth=(445, "primavera", 1)))  # criança fora
+        stub = sheet("npc_otto", None)
+        stub[0]["value"]["stub"] = True
+        self.play(intent={"type": "meta.ledger"}, state_changes=stub)  # esboço fora
+        # a ficha antiga (gravada antes da regra) avisa quando entra em cena, uma vez, e na prosa
+        old = character("npc_hans", name="Hans", location="loc_vila")
+        old["profile"].pop("marks")
+        old["profile"]["build"] = "magro, alto"
+        c = self.reopen()
+        c.write_now("entities/characters/npc_hans.json", old)
+        prose = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
+        self.assertIn("PORTRAIT_MARKS", [w["code"] for w in prose["warnings"]])
+        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        self.assertIn("PORTRAIT_MARKS", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.assertIn("PORTRAIT_MARKS", [w["code"] for w in enters["warnings"]])
+        fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"],
+                          state_changes=[op("rules", "set", "entities/characters/npc_hans.json", "profile.marks",
+                                            ["orelha esquerda rasgada", "anel de cobre no polegar"])])
+        self.assertNotIn("PORTRAIT_MARKS", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.assertNotIn("PORTRAIT_MARKS", [w["code"] for w in fixed["warnings"]])
 
     def test_dc_without_source_is_counted(self):
         """Achado klein_caelwyn T000146 (88334ff:dev/plano_cd_quem_resiste.md §4): a CD que não saiu de ficha nem de tabela é a
