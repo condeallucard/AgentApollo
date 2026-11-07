@@ -64,6 +64,8 @@ OOC: o retrato mudou (leva 101, recado nº 33 do Designer): idade, silhueta e ro
    da raça, tem profile.apparent_age (número), e a linha mostra "aparenta ~N". Falta em Ilse, Sena, Talia, Gerard e
    Pernida (estes dois saem como "1000000 anos"): grave o número na próxima aparição de cada um
    (APPARENT_AGE_MISSING avisa).
+   A Vera tem race_povos_demonio, que é rótulo político e não povo (o validate avisa UNKNOWN_RACE): na próxima aparição,
+   escolha o povo dela (race_meio_daemon, race_daemon, race_migurd, race_superd ou race_mestico) e grave.
 4. A Frida veste o branco dos Quincy desde o T000176. Na próxima aparição dela, grave no outfit a túnica branca dos
    Quincy, ajustada, com o cinto fechado logo abaixo do peito e as duas facas curtas. A calça e o calçado, o Mestre
    decide pela cena e grava. Tire o casaco de couro do appearance e do build. O sobretudo só entra se o jogador ou a

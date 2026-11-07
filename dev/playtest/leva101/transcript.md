@@ -107,3 +107,28 @@ Ficha nova da Frida (a lista é da ficha e do prompt, não da prosa):
 ```text
 No balcão, quem recebe as cabeças hoje é uma elfa que Dante nunca viu ali, de cabelo cor de palha preso num nó baixo que deixa as orelhas longas de fora. Parece ter uns vinte e cinco anos, até levantar os olhos verde-escuros do livro de contas e medir as cinco cabeças sem pressa nenhuma, como quem já viu muitas. É alta e estreita, de ombros finos e pouca carne, e o colete de couro marrom sobre a camisa de linho cru, abotoado até o pescoço, cai reto, sem curva que o segure. Ela molha a pena, e a mão esquerda, que segura o livro aberto, tem o dedo mínimo torto de uma fratura mal colada. — Cinco — diz, e escreve.
 ```
+
+## Ajuste da conferência do Designer: a troca de local sai curta
+
+Na volta à guilda, a linha do `turn add` trazia o bloco inteiro de todos os presentes: 3.065 bytes, dos quais 296 eram
+`veste:`, quando esses NPCs já tinham saído no `turn new` do turno. Agora o bloco inteiro sai só para quem entra (a
+Frida). Quem já estava (Gerard, Pernida, Rolf) sai com o nome, a idade e a roupa. A mesma volta, de novo: 1594 bytes,
+e a parte dos três que só mudaram de lugar ficou em uns 360.
+
+```text
+      Frida (npc_frida, 26 anos) · orgulhosa do posto novo · quer: Saber onde o rei está e o que ele mandou, e dizer aos outros antes que perguntem · ⏳ sem prazo
+      veste: sem profile.outfit (grave o que veste agora: OUTFIT_MISSING)
+      voz: Direta, fala com cuidado quando o assunto é a própria formação.
+      lembra: K1320 O rei pediu que ela gastasse um pouco do próprio dinheiro em roupa branca dos Quincy, botas e beleza, porque acredita que a beleza traz fert…
+      lembram juntos: À mesa da casa da Berta, Dante abre a garrafa e oferece a Rolf e a Frida o compromisso: lealdade, e quem se junta a ele é família e fica mai… — npc_rolf K1282 · npc_frida K1281
+      entre eles: Gerard → Frida (friendly, 1): quer Continuar sua formação,com exigência e orgulho,e avaliar o aprendizado pelos acertos e erros do trabalho
+      entre eles: Pernida → Frida (friendly, 2): quer entender por que ela tem medo e vai mesmo assim; não perdê-la no labirinto
+      entre eles: Rolf → Frida (friendly, 2): quer que ela saia viva de cada andar e aprenda a olhar o teto sozinha; protetor seco, treina com pedra
+      entre eles: Frida → Gerard (neutral, 0): quer Que avalie seu trabalho sem lhe atribuir graduação que não tem
+      Gerard (npc_gerard, 1000000 anos)
+      veste: sem profile.outfit (grave o que veste agora: OUTFIT_MISSING)
+      Pernida (npc_pernida, 1000000 anos)
+      veste: sem profile.outfit (grave o que veste agora: OUTFIT_MISSING)
+      Rolf (npc_rolf, 43 anos)
+      veste: sem profile.outfit (grave o que veste agora: OUTFIT_MISSING)
+```

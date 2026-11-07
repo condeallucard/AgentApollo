@@ -385,6 +385,11 @@ class NarrationAuditTest(SandboxCase):
         text = "\n".join(moved["npcs_entering"])
         self.assertIn("(npc_bruno, 20 anos)", text)
         self.assertIn("veste: roupa de npc_bruno", text)
+        # quem não é novo sai curto: o nome com a idade e a roupa; o bloco inteiro já saiu no turn new (o Designer mediu
+        # na volta à guilda da leva 101: 3.118 bytes, dos quais 296 eram a roupa)
+        bruno = next(ln for ln in moved["npcs_entering"] if "(npc_bruno" in ln)
+        self.assertEqual(bruno, "   Bruno (npc_bruno, 20 anos)\n      veste: roupa de npc_bruno (teste)")
+        self.assertFalse(any(ln.lstrip().startswith(("entre eles", "lembram juntos")) for ln in moved["npcs_entering"]))
         turns.discard_turn(self.reopen(), tid)
 
     def test_dc_without_source_is_counted(self):

@@ -1047,20 +1047,22 @@ def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> Non
 def entering_lines(c: Campaign, turn: dict) -> list[str]:
     """O 🫂 de quem entra na cena neste turno (scene.present novo): o turn new não o mostrou (achado da simulação,
     dev/playtest/relacoes_sim.py, 2026-10-22). Só as linhas que falam dele; o aviso NPC_MEMORY_IGNORED não o cobra."""
-    from .memory import npc_lines
+    from .memory import dress_line, npc_head, npc_lines
 
     tscene, here = turn.get("scene") or {}, c.load("scene.json", {})
     present = tscene.get("present")
     npc = lambda p: (c.character(p) or {}).get("kind") == "npc"  # noqa: E731
     new = [p for p in present or [] if p not in here.get("present", []) and npc(p)]
-    # o local muda: todos os presentes saem de novo, com a roupa (os companheiros não 'entram'; recado nº 33, a Frida de branco)
+    # o local muda: quem já estava sai de novo só com o nome e a roupa, porque o bloco inteiro já saiu no turn new (os
+    # companheiros não 'entram'; recado nº 33, a Frida de branco; o bloco inteiro de todos deu 3.118 bytes numa troca)
     moved = bool(tscene.get("location")) and tscene["location"] != here.get("location")
-    show = [p for p in (present or here.get("present") or []) if npc(p)] if moved else new
-    if not show:
-        return []
-    names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in show]
-    return [ln for ln in npc_lines(c, present, dress=set(show))[1:]
-            if any(p in ln for p in show) or (ln.lstrip().startswith("entre eles") and any(n in ln for n in names))]
+    stay = [p for p in (present or here.get("present") or []) if npc(p) and p not in new] if moved else []
+    brief = [f"   {npc_head(c, p)}" + (f"\n{dress_line(c, p)}" if dress_line(c, p) else "") for p in stay]
+    if not new:
+        return brief
+    names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in new]
+    return [ln for ln in npc_lines(c, present, dress=set(new))[1:]
+            if any(p in ln for p in new) or (ln.lstrip().startswith("entre eles") and any(n in ln for n in names))] + brief
 
 
 def discard_turn(c: Campaign, ref: str) -> str:
