@@ -1,249 +1,240 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–32) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–33) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 33 — o retrato que a IA de imagem desenha e o humano lê (2026-11-07)
+## Nº 34 — o Sankt Bogen do T000189 e o que a Silverhawk deu: o nome na boca, o som que a área ouve, a pesquisa dos clipes na hora do golpe e a roupa dos Quincy (2026-11-07)
 
-> **Decidido pelo autor** (07/11): "Sim, escreva", sobre os 7 itens combinados no `design/MEMORIA.md`.
-> **Condição do autor:** "tem que sair bom e legível para humano no turno; não adianta virar mecânico, como a trilha
-> ('cordas e metálicos')".
+> **Decidido pelo autor** (07/11, pop-up):
+> - o som: "Poder grande: todos ouvem";
+> - os três itens: "Sim, escreva".
 >
-> **Liberado pelo autor** (07/11: "Pode liberar, talvez o Dev dê uma crítica, vocês podem conversar"), com as duas
-> mudanças do Designer (a silhueta no slot `corpo`; a recusa no `create` do NPC novo). Enviado ao DEV.
-> **Crítica é bem-vinda:** o DEV vê o engine; se algo aqui custar mais do que vale, ou houver jeito mais barato, diga antes
-> de aplicar, e o Designer responde com medida.
+> **RASCUNHO: não enviado.** Falta o autor liberar.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
-
-### Acordo com o DEV (07/11, depois da crítica dele; vence o texto abaixo onde divergir)
-
-O DEV aceitou os Passos 1b, 1c, 3, 4 e 6 e a recusa no `create`. Medida dele: dante 25 adultos, 0 com outfit, 16 com roupa
-misturada; klein 37, 0, 30. A migração fecha em uns 15 turnos de cena por mesa, e o outfit cai no mesmo turno que grava as
-marcas. O Designer aceitou as três propostas dele:
-
-- **A. `profile.apparent_age`** (número), só para raça com `lifespan_years` diferente de 80 ou nulo: 6 de 62 fichas. Sem
-  ele, essa raça avisa junto do `OUTFIT_MISSING`. Para humano, a idade já sai na linha do NPC ("Frida (npc_frida, 26
-  anos)"), e o slot `idade` aponta para essa linha, e não para uma conta pelo lifespan: a conta linear contradiz a ficha
-  da Ithriel ("corpo de uns vinte e cinco anos humanos", 120 anos de vida). O exemplo do Passo 5 passa a ser a Ithriel.
-- **B. A linha do NPC imprime "veste: <outfit>" e a idade aparente** (o ponto de uso: o Mestre lê sem abrir a ficha).
-  **Ajuste do Designer:** a linha sai na entrada em cena **e** no `turn new` em que `scene.location` muda, porque os
-  companheiros não "entram". Do T000176 (palácio) ao T000181 (labirinto) ninguém entrou. Custo medido: 13 trocas de local
-  em 58 turnos, uns 70 bytes por turno em média. O gatilho "o outfit mudou desde a última linha" fica a critério do DEV.
-- **C.** O `portrait` ganha "a roupa vem só do outfit; o appearance e o build não vestem".
-- A recusa do outfit sai no mesmo `turn add` da de marcas. O `validate` avisa a cada execução enquanto a pessoa está em
-  cena, como o `PORTRAIT_MARKS`.
-- **Achado de passagem, para o DEV medir:** no T000181 a Frida é narrada no lugar, mas o `scene.present` não a tem.
 
 ### Por quê (medido)
 
-**A. O teste do jogador com o retrato da Frida da leva 98.** O critério de aceite do nº 31 era este: uma IA de imagem
-recria a pessoa pela descrição (`dev/playtest/leva98/`, "O retrato da Frida").
+O autor, sobre o T000189 da dante: "Canto saiu mas o Dante falando o nome da Magia no turno não, o que é um erro." E
+também: "Os efeitos fazem parte de magias maiores, Sankt Bogen deveria os outros ouvirem, o mestre aplicou diferente da
+Dante Silverhawk." E ainda: a pesquisa em que o Mestre da Silverhawk viu os clipes e descreveu os poderes "deveria ser
+obrigatório usar".
 
-- **Acertou:** o cabelo, as orelhas, a pele, as sobrancelhas, as sardas, o peito repuxando a camisa, o casaco aberto e as
-  facas.
-- **Errou três coisas, e as três são buracos do `portrait`:**
-  1. **A idade.** Saiu com uns 45 anos. A descrição não a diz, e o `portrait.slots` não a pede. A ficha tem
-     `birth: 423, outono, 8`, e no dia 21 da primavera de K450 ela tem 26.
-  2. **O tipo de corpo.** Saiu pesada, em vez de musculosa e seca. "Coxas de estrada" é metáfora, e nenhuma frase diz
-     músculo, gordura ou a cintura contra os ombros e os quadris.
-  3. **A roupa.** A IA inventou o casaco longo e as botas: a descrição não diz o comprimento nem o calçado.
-- A orelha assimétrica e as sardas carimbadas são falha da ferramenta, e não do texto.
+**A. O nome sumiu da boca, e a regra existia.**
 
-**B. O teste de controle no ChatGPT (07/11).** O autor passou duas versões ajustadas, com 26 anos, a silhueta e a roupa
-inteira:
+- O `player_input` do T000189 diz: "PECADORES! Que eu mesmo de minha voz a minha Luz! (Daqui tem Badalada e coral)
+  SANKT BOGEN - 10 Flechas…".
+- O Mestre passou ao `cast` só o verso (`verso: "Pecadores! Que eu mesmo dê, de minha voz, a minha Luz!"`), sem o nome. A
+  prosa tem o verso, mas não o grito. "Sankt Bogen" aparece só na linha `💧 Sankt Bogen (Herança…)`.
+- **A regra existe e não pegou:**
+  - a `narration.md` §1, "a Voz do Canto": "o narrador escreve o canto e o nome na boca do PC";
+  - o `VERSE_NOT_NARRATED` confere o verso literal, mas não o nome;
+  - o `cast` não grava qual poder herdado foi usado (sem `--power`, o registro não tem `heritage_power`). Na dante, 8
+    casts de herança com verso, 0 com o poder no registro.
+- O "nome dito ao pé da letra quando dispara ('SANKT BOGEN!')" estava no DNA da Silverhawk
+  (`arquivo/mestre-grokbot:…/memory/narration_dna.md`, "Poder Quincy na cena"). Ele não veio para a regra geral.
 
-- um prompt em lista, em inglês;
-- a prosa natural.
+**B. O som: o erro é do Designer.**
 
-As duas acertaram a idade (25 a 30), a silhueta seca, a jaqueta curta, as facas e as botas. A silhueta saiu até forte
-demais, de academia; daí a nota "forte de trabalho". A prosa natural deu ainda a cena da escada. **Conclusão:** a prosa
-legível passa no teste quando diz os três pedaços. A lista não é necessária na prosa.
+- O recado nº 28 fez coro e badaladas virarem "trilha privada" do Reencarnado sempre. Isso está no
+  `narration.json#soundtrack` ("No Reencarnado, só ele ouve a trilha") e no `origins.json#origins.heritage.sound`
+  ("Coro e badaladas são a trilha privada").
+- O caso que motivou a regra era a Cura (Kirchenlied: Extra Healing), magia comum. Nela, o autor aprovou o coro só para o
+  Dante (`campaigns/dante_silbern/gm/research/kirchenlied_healing.md`).
+- O Mestre aplicou a regra ao Sankt Bogen, que é poder grande: "o coro é só dele". Ele fez certo pela regra; a regra estava
+  errada.
+- A Silverhawk fazia "som que todos na área ouvem… corte mudo e sino só no poder grande". O cânone concorda: no anime, o
+  pilar do Vollständig e as colunas do Auswählen soam como sinos de igreja (`…/gm/research/quincy_visual.md`, com os
+  episódios).
+- A ficha do Dante já põe o sino no efeito: a `assinatura.som` do Sankt Bogen é "zumbido agudo → estrondo, rugido de
+  queda → corte mudo, sino". Os do Auswählen e do Sankt Zwinger também terminam em sino.
 
-**C. A condição do autor, e a autocrítica do Designer.** A Frida ajustada que o Designer mandou ao autor tinha a segunda
-metade em catálogo: "A pele é… O rosto é… As orelhas…". É o mesmo defeito da linha 🎵 (nº 28): a regra vira rótulo e a
-prosa morre. **Por isso o recado separa duas coisas:**
+**C. A pesquisa dos clipes não chega na hora do golpe.**
 
-- a lista completa é da ficha e do prompt;
-- a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto.
+- `campaigns/dante_silbern/gm/quincy_assinaturas.json` é a pesquisa dos clipes, vista pelo Mestre da Silverhawk e
+  idêntica à da tag. Ela tem, por poder, antecipação, impacto, resíduo, som, cor e **gesto**. O do Sankt Bogen é "grita o
+  nome; cai calmo ao lado da flecha".
+- **Ela não está no `gm/index.json` da mesa:** nenhum 📎 a aponta.
+- A ficha a resumiu em `assinatura = {escala, cor, som}` (`origins.json#origins.heritage.signature`, até 60 caracteres por
+  campo), e a 🎨 mostra só isso. O gesto, que é justamente o nome gritado, ficou fora do esquema.
+- A prosa do T000189 seguiu a 🎨 à risca: o zumbido agudo, o rugido de queda, o corte mudo, o sino. **A ferramenta
+  funciona; faltava o campo.**
 
-**D. A roupa não tem campo próprio.**
+**D. A roupa característica que a Silverhawk deu também não veio** (o autor, 07/11: "Faltou a estrela de prata e tudo
+mais. O grokbot deu tudo isso").
 
-- Na dante, de 34 fichas de personagem sem esboço nem monstro, **22 têm a roupa misturada** no `appearance` ou no
-  `build`, e **0** têm `profile.outfit`.
-- **O caso que prova:** a Frida veste o branco dos Quincy desde o T000176 ("O branco dos Quincy ajustado no corpo dela";
-  T000181: "a túnica branca esticada no peito"). A ficha ainda diz "casaco de couro curtido pela chuva", no
-  `appearance`, e "casaco aberto", no `build`.
-- A roupa muda; o corpo, não. Misturadas no mesmo campo, a roupa velha volta pela ficha na próxima aparição.
+- **A Silverhawk tinha:**
+  - a ficha e a abertura do Dante: "casaco branco trespassado com botões de prata, capa longa preto-bordô com fita
+    vermelha, broche de prata de cinco pontas no peito", com o broche e o casaco como itens (`item_broche_estrela`,
+    `item_casaco_branco`);
+  - o uniforme dos que juram: "dois casacos brancos como o meu, com capa e capuz" (T000115). O Edric os viu "vestidos de
+    branco, com capa e estrela de prata como o casaco dele";
+  - o sentido: "a estrela é dos que juraram à Luz" (T000128).
+- **Na Silbern:**
+  - o `appearance` do Dante ainda diz "camisa de linho clara…, colete escuro, calça e botas de estrada de filho de
+    taverneiro";
+  - o branco aparece só na prosa, desde o T000084 ("o casaco branco"), sem estrela, capa ou broche em lugar nenhum;
+  - o T000065 já dizia "nenhum dos três tem um uniforme Quincy completo registrado";
+  - a Frida o recebeu no T000172 como "casaco branco, de botões de osso", e a simulação da leva 101 o vestiu sem
+    estrela.
+- **Causa:** o mesmo buraco do nº 33. A roupa não tinha campo, e a prosa improvisou a cada aparição. O `profile.outfit` e
+  a linha "veste:" da leva 101 já são a garantia no ponto de uso: o que falta é o dado, e vai pelo OOC (Passo 5, item 6).
+  Não há engine novo.
 
-**E. A regra existe? Por que não funcionou?**
+### Passo 1 — `assinatura.gesto` (regra, engine e esquema)
 
-- **A idade:** a regra não existe, e nenhum slot a pede. Quando a prosa a diz, é por conta do Mestre (o rei de 68 anos,
-  no T000176). A Frida nunca teve idade narrada.
-- **A silhueta:** o slot `corpo` diz "profile.build, com o grau escrito em forma". O grau (o tamanho do peito) virou
-  forma; a compleição não. Nada pede músculo, gordura ou cintura.
-- **A roupa:** o `reappearance` diz "roupa do dia", mas não há onde gravá-la.
-
-### Passo 1 — `rules/narration.json#portrait`
-
-**a) `slots`:** dois slots novos e um trocado. Os outros ficam iguais.
-
-Novo slot, antes de `pele`:
+**a) `rules/origins.json#origins.heritage.signature`.** O `rule` atual:
 
 ```json
-"idade": "a aparente, em número ou faixa ('uns 26', 'beirando os 40'), pelo birth e pelo lifespan_years da raça (rules/races.json: quem vive mais envelhece devagar depois de adulto)",
-```
-
-O slot `corpo` atual:
-
-```json
-"corpo": "profile.build, com o grau escrito em forma",
+"rule": "abilities.heritage[].assinatura = {escala, cor, som}, opcional e preenchido pela mesa: o turn add (narração que cita o nome exato do poder de quem está em scene.present) e o cast do poder conhecido (--power, ou o único da disciplina) mostram uma linha 🎨 <poder>: escala · cor · som",
 ```
 
 O novo:
 
 ```json
-"corpo": "profile.build: a silhueta (músculo e gordura; a cintura contra os ombros e os quadris; 'forte de trabalho' não é 'de academia') e o grau escrito em forma; metáfora só ao lado da forma, nunca no lugar dela",
+"rule": "abilities.heritage[].assinatura = {escala, cor, som, gesto}, opcional e preenchido pela mesa (gesto opcional dentro dela: o que o corpo e a voz fazem ao soltar, 'grita o nome', 'diz só o nome', 'uma mão só'): o turn add (narração que cita o nome exato do poder de quem está em scene.present) e o cast do poder conhecido (--power, ou o único da disciplina) mostram uma linha 🎨 <poder>: escala · cor · som · gesto",
 ```
 
-Novo slot, depois de `corpo`:
+E `"optional_fields": ["gesto"]` ao lado do `fields`.
+
+**b) Engine.**
+
+- O `HERITAGE_SCHEMA` (`engine/sm_rules.py:115`) passa a aceitar os `fields` mais os `optional_fields`. A ficha de hoje,
+  sem gesto, não pode reprovar.
+- A `signature_line` (`engine/magic.py:88`) imprime o gesto quando ele existe.
+
+**c) Teste:**
+
+- uma assinatura com `gesto` passa no esquema, e a 🎨 o mostra;
+- uma sem `gesto` continua passando;
+- um campo desconhecido continua reprovando.
+
+### Passo 2 — o nome do poder na boca do PC (engine)
+
+**A garantia:** um poder herdado usado com canto (`--verso`), ou cujo nome o jogador escreveu no `player_input`, sai com
+o nome dito na prosa. O nome que aparece só nas linhas de procedência (💧 🎲 ⚙️ 🎨 ✨) não conta.
+
+**Como (o Dev decide o mecanismo, com estes limites):**
+
+1. **O cast de herança grava qual poder foi usado.** Quando a disciplina tem mais de um poder, o `--power` fica
+   obrigatório (hoje só é obrigatório com estágios diferentes, `HERITAGE_AMBIGUOUS`). A dante tem 22 poderes em
+   `heranca`. Assim a 🎨 sai sempre no cast.
+2. **No `apply`, recusa (`POWER_NAME_UNSAID`)** quando o cast de herança tem `heritage_power` e:
+   - (a) tem `verso`, ou
+   - (b) o nome exato do poder está no `player_input`, ou
+   - (c) a `assinatura.gesto` diz o nome.
+
+   E o nome não está na `narrative` fora das linhas de procedência. A comparação é exata e sem caixa, como a do verso
+   (`VERSE_NOT_NARRATED`).
+3. **Fica fora:** o cast `silent`, e o poder sem verso, sem nome no input e sem gesto. O Schatten da dante é o caso:
+   7 casts com verso e sem o nome. No cânone o nome não se grita, e o (a) o pegaria. **Por isso o (a) vale só quando o
+   poder tem `gesto`.** Sem gesto, só o (b) cobra.
+
+**Medida para registrar antes de fechar:** quantas recusas o replay dá na dante e na klein. Meu número: das 8 vezes em que
+o jogador escreveu o nome de um poder na dante, o nome não chegou à boca em 3: T000189 (só no 💧), T000134 e T000110 (as
+duas sem o nome na prosa; confira se eram uso do poder ou pergunta). O replay dirá.
+
+**Teste:**
+
+- o cast do Sankt Bogen com `--verso` e o nome só no 💧 recusa;
+- com "— Sankt Bogen!" na prosa, passa;
+- o Schatten sem gesto, com verso e sem o nome no input, passa;
+- o cast `silent` passa.
+
+### Passo 3 — o som do poder grande (duas trocas de regra)
+
+**Critério estrutural de "poder grande", sem leitura de prosa:** o poder herdado cuja `assinatura.som` traz sino, coro ou
+badalada. Na dante, são três: o Auswählen, o Kirchenlied: Sankt Zwinger e o Sankt Bogen.
+
+**a) `rules/narration.json#soundtrack.rule`.** O atual:
 
 ```json
-"roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda",
-```
-
-**Nota do Designer:** o combinado dizia um slot `silhueta` separado. A silhueta entrou no `corpo` porque o
-`profile.build` já é o campo do corpo. Um slot a mais faria o Mestre escrever o corpo em dois lugares.
-
-**b) Chave nova `prose`**, depois de `reappearance`:
-
-```json
-"prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o casaco que não fecha porque ela respira, a sarda que ela coça); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
-```
-
-**c) `test`.** O atual:
-
-```json
-"test": "um ilustrador desenha a pessoa só com a ficha e não a confunde com outra da mesma raça",
+"rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No Reencarnado, só ele ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
 ```
 
 O novo:
 
 ```json
-"test": "o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (idade, silhueta, roupa e marcas certas) e não a confunde com outra da mesma raça; e um humano o lê como cena, não como ficha",
+"rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No poder herdado cuja assinatura traz sino, coro ou badalada, eles são som do efeito e a área ouve (origins.json#origins.heritage.sound); na magia comum, só o Reencarnado ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
 ```
 
-**d) `source`:** acrescente, ao fim, "; recado nº 33 (o teste da IA de imagem com a Frida da leva 98: errou a idade, o tipo
-de corpo e a roupa; a condição do autor: legível para humano no turno)".
+No `source`, acrescente: "; recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder
+grande: todos ouvem')".
 
-### Passo 2 — `profile.outfit` (engine e `docs/state_format.md`)
-
-1. **`docs/state_format.md`**, na ficha de personagem, ao lado do `profile.build` e do `profile.marks`:
-   `profile.outfit` (string): o que a pessoa veste agora, com as peças, o material, a cor, o comprimento e o calçado. O
-   Mestre grava a troca no turno em que a roupa muda. O `appearance` e o `build` ficam só com o corpo.
-2. **NPC novo** (o `create` de ficha dentro do `portrait.applies_to`): sem `outfit`, o `turn add` recusa, com o código
-   `OUTFIT_MISSING`, como o `PORTRAIT_MARKS` recusa sem marcas.
-3. **Ficha antiga** sem `outfit`, quando entra em cena ou na prosa: aviso `OUTFIT_MISSING` no `apply` e no `validate`,
-   uma vez, com o mesmo filtro e o mesmo momento do `PORTRAIT_MARKS`. Texto do aviso:
-   `"<quem> aparece sem profile.outfit: grave o que veste agora (peças, material, cor, comprimento, calçado) e tire a roupa do appearance e do build (rules/narration.json#portrait)"`.
-4. **Medir antes de fechar** e registrar no achado:
-   - quantos `OUTFIT_MISSING` o `validate` dá hoje na dante e na klein;
-   - quantos turnos a migração levaria, pela frequência de aparição.
-
-   A migração é gradual, pelo aviso. **Não migre** as fichas da dante nem as da klein no commit do engine.
-
-**Por que recusa no NPC novo, e não só aviso** (mudança do Designer sobre o combinado, que dizia "aviso como o
-`BUILD_MISSING`"): o aviso de pé não garante nada no ponto de uso. O NPC que nasce sem roupa gravada vai à prosa com a roupa
-inventada a cada aparição. A recusa no `create` custa uma linha, e é o que o `PORTRAIT_MARKS` já faz. Se o autor preferir
-só o aviso, este item cai, e o 3 vale para todos.
-
-### Passo 3 — troca na `policies/narration.md` §5 (Ofício da descrição)
-
-Saldo: **0 byte** (179 → 179). O arquivo está em 14.805 de 15.000.
-
-**Atual:**
+**b) `rules/origins.json#origins.heritage.sound.rule`.** O trecho atual:
 
 ```
-cor, forma, tamanho e textura que
-  se veem; o grau vira forma (peso, roupa que cede, como se move), nunca
-  "extremamente grande"; na reaparição, o que mudou, não a ficha de novo.
+Coro e badaladas são a trilha privada (narration.json#soundtrack). Magia comum (feitiço de disciplina, cura, canto) não usa esta regra: soa como o efeito, na prosa
 ```
 
-**Novo:**
+O novo:
 
 ```
-cor, forma, tamanho e textura que
-  se veem, um ou dois por frase, presos ao gesto e nunca em lista; o grau
-  vira forma, e a metáfora só ao lado dela; na reaparição, o que mudou.
+No poder cuja assinatura.som traz sino, coro ou badalada, eles fazem parte do efeito: a área ouve, e quem ouviu é testemunha. Na magia comum (feitiço de disciplina, cura, canto), coro e badaladas são a trilha privada (narration.json#soundtrack), e o som é o do efeito, na prosa
 ```
 
-**O que sai** já está no JSON, que o Mestre lê pelo ponteiro da mesma frase (`rules/narration.json#portrait`):
+No `source`, o mesmo acréscimo.
 
-- o "(peso, roupa que cede, como se move)" está no `grade_to_form`;
-- o "nunca 'extremamente grande'" está no `grade_to_form` ("todo grau (grande, enorme, extremamente)… se escrevem em
-  forma");
-- o "não a ficha de novo" está no `reappearance`.
+**c) Teste:** um teste de chave, se o Dev já tiver um para essas regras. Senão, a simulação basta, porque a regra não
+tem código.
 
-Nenhum teste lê esse texto (busca feita em `tests/`, `engine/`, `gm/`, `agents/` e `.agents/`).
-
-### Passo 4 — testes
-
-No `tests/test_narration.py`, ao lado do `test_adult_npc_is_born_drawable_with_two_marks`:
-
-1. `create` de NPC adulto sem `outfit` recusa (`OUTFIT_MISSING`); com `outfit`, passa. A criança, o esboço e o monstro
-   ficam fora.
-2. Ficha antiga sem `outfit` em cena avisa uma vez, no `apply` e no `validate`; depois do `set profile.outfit`, o aviso
-   some.
-3. O `portrait.slots` tem `idade` e `roupa`, e o `portrait.prose` existe (o teste de chave que o Dev já usa para o
-   `portrait`).
-
-Os novos reprovam antes da mudança e passam depois. Depois, a suíte inteira tem de dar `OK`. Registre o número de testes.
-
-### Passo 5 — simulação jogada
+### Passo 4 — simulação jogada
 
 Numa cópia da dante, jogue e mostre o transcript:
 
-1. **A Frida de branco reaparece** com a ficha antiga:
-   - o `OUTFIT_MISSING` avisa;
-   - no mesmo turno, a ficha ganha o `outfit` (o branco dos Quincy) e as duas marcas;
-   - o casaco sai do `appearance` e do `build`;
-   - o `build` ganha a silhueta.
-2. **O parágrafo dela narrado pela regra:**
-   - a idade, a silhueta, a roupa e uma marca, presos ao que ela faz na cena;
-   - um ou dois traços por frase;
-   - nenhuma frase "A pele é…".
-3. **Um NPC novo de outra raça e de outra idade** (um anão de uns 50, ou uma elfa de 120 anos que aparenta 20) nasce
-   pelo `create` com `outfit`, e a prosa o apresenta pela mesma regra.
+1. **O T000189 de novo**, com o mesmo `player_input`:
+   - o cast com `--power "Sankt Bogen" --verso` mostra a 🎨 com o gesto;
+   - a prosa sem o grito recusa (`POWER_NAME_UNSAID`);
+   - com "— Sankt Bogen!" depois do verso, passa;
+   - o coro e as badaladas saem como som do efeito: Gerard, Pernida e Rolf ouvem, e os eventos os têm como testemunhas.
+2. **Uma Cura com o Kirchenlied: Extra Healing:** o coro continua só do Dante, e o tilintar fica no toque.
+3. **O Schatten com o verso de sempre:** sem recusa.
 
-O Dev escolhe o tom da pele, o rosto e o que a Frida faz na cena, como na leva 98. O transcript mostra o parágrafo
-**sozinho**, num bloco, para o autor colar na IA de imagem: é o critério de aceite.
-
-### Passo 6 — OOC para a dante (em `dev/ooc-pendente.md`, para o autor colar)
+### Passo 5 — OOC para a dante (em `dev/ooc-pendente.md`, para o autor colar)
 
 ```
-OOC: o retrato mudou (leva <n>, recado nº 33 do Designer): idade, silhueta e roupa.
-1. Ficha nova de NPC adulto nasce com profile.outfit (o que veste agora: peças, material, cor, comprimento, calçado);
-   sem ele, o turn add recusa (OUTFIT_MISSING). Ficha antiga avisa na próxima aparição: grave o outfit no mesmo turno e
-   tire a roupa do appearance e do build.
-2. A Frida veste o branco dos Quincy desde o T000176. Na próxima aparição dela, grave no outfit a túnica branca dos
-   Quincy, ajustada, com o cinto fechado logo abaixo do peito e as duas facas curtas. A calça e o calçado, o Mestre
-   decide pela cena e grava. Tire o casaco de couro do appearance e do build. O sobretudo só entra se o jogador ou a
-   cena o disserem.
-3. Na prosa, a idade (a Frida tem 26 pelo birth), a silhueta (músculo e gordura, a cintura contra os ombros e os
-   quadris) e a roupa entram presos ao gesto, um ou dois traços por frase; nunca "A pele é… O rosto é…".
+OOC: o retrato dos poderes mudou (leva <n>, recado nº 34 do Designer).
+1. O nome do poder sai na boca do Dante. Quando o jogador escreve o nome, ou o poder tem gesto de dizer o nome, a prosa traz
+   o grito ("— Sankt Bogen!"), e não só o 💧. O cast de herança passa a pedir --power "<nome>".
+2. Som do poder grande: no Sankt Bogen, no Auswählen e no Kirchenlied: Sankt Zwinger, coro, badaladas e sino são som do
+   efeito, e quem está na área ouve e reage. Na Cura (Kirchenlied: Extra Healing), o coro continua só do Dante.
+3. Grave o gesto na assinatura dos poderes que a pesquisa dos clipes cobre (gm/quincy_assinaturas.json, campo gesto, até
+   60 caracteres), num turno meta:
+   - Sankt Bogen: "grita o nome; cai calmo ao lado da flecha"
+   - Kirchenlied: Sankt Zwinger: "diz 'Kirchenlied…' e o nome; braços abertos"
+   - Sankt Altar: "uma mão só; fecha os dedos como quem agarra"
+   - Heilig Pfeil: "um dedo aponta; sem arco"
+   - Auswählen: "diz só o nome"
+   - Blut Vene Anhaben: "não recua; defende e agarra na mesma batida"
+4. No gm/index.json da mesa, entrada nova:
+   when: "Sankt Bogen, Sankt Altar, Auswählen, Blut Vene, Kirchenlied, Sankt Zwinger, Heilig Pfeil, Qual Kreis, poder
+   Quincy, gesto, som do poder"
+   see: ["gm/quincy_assinaturas.json"]
+   note: "clipes vistos pelo Mestre da Silverhawk: antecipação, impacto, resíduo, som, cor e gesto; o que a campanha mudou
+   vale sobre o clipe".
+5. O T000189 fica como está, sem retcon. Vale do próximo uso.
+6. A roupa dos Quincy (a da Silverhawk), num turno meta, com fato e outfit:
+   - fato da mesa: "o branco dos Quincy do Lichtreich: casaco branco com capa e capuz, e a estrela de prata de cinco pontas
+     no peito; a estrela é dos que juraram à Luz";
+   - pc_dante: profile.outfit "casaco branco trespassado com botões de prata; capa longa preto-bordô com fita vermelha;
+     broche de prata de cinco pontas no peito; calça e botas" (calça e botas: o Mestre completa pela cena); tire do
+     appearance a "camisa de linho… botas de estrada de filho de taverneiro"; o broche e o casaco entram como itens do
+     inventário;
+   - Rolf e Frida (juraram, TR0002): o outfit ganha o casaco branco com capa e capuz e a estrela de prata no peito. Os
+     botões de osso da Frida ficam (T000172), e a túnica, a calça branca e as botas seguem o que a cena já mostrou;
+   - Gerard e Pernida: <decisão do autor pendente>.
 ```
 
-Junte este OOC ao item 4 do OOC das levas 97–98 (o retrato da Frida, da Hilda e dos outros): é uma aparição só para
-gravar as marcas, o `outfit` e a silhueta.
+(O Dev confere os textos do item 3 contra o `max_chars` e o `quincy_assinaturas.json`.)
 
 ### O que não fazer
 
-- Não criar detector de palavra ("extremamente", "coxas de") nem aviso de catálogo por regex. O nº 31 recusou o detector
-  por palavra, e um "A pele é…" pode ser legítimo uma vez.
-- Não migrar as fichas das mesas no commit do engine.
-- Não pôr a lista dos slots na prosa: a prosa é do `portrait.prose`.
-- Não cortar o `appearance`: ele fica com o corpo e o rosto, e só a roupa sai dele.
+- Não criar detector de palavra na prosa para "coro" ou "sino". O critério do poder grande é a `assinatura.som`, que é
+  estruturada.
+- Não tornar o `gesto` obrigatório: as fichas sem ele não podem reprovar.
+- Não retconar o T000189.
+- Não trazer da Silverhawk nada além do que este recado diz (`kirchenlied_healing.md`, "O que não vem da referência").
 
-### Passo 7 — fechar
+### Passo 6 — fechar
 
-Ao commitar a leva, registre no `dev/achados_feitos.md` "o retrato com idade, silhueta e roupa (`profile.outfit`), recado
-nº 33 do Designer", com o commit, os números do Passo 2.4 e as divergências. Commit sem `campaigns/`.
+Ao commitar a leva, registre no `dev/achados_feitos.md` "o nome do poder na boca, o som do poder grande e o gesto na
+assinatura, recado nº 34 do Designer", com o commit, a medida do Passo 2 e as divergências. Commit sem `campaigns/`.

@@ -90,6 +90,27 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+00000000000000. **Recado nº 34 (em rascunho, 07/11):** o Sankt Bogen do T000189 da dante e o que a Silverhawk deu.
+   O autor apontou o nome não dito, o coro só para o Dante, a pesquisa dos clipes não usada e a roupa dos Quincy (a estrela de
+   prata). **Medido:**
+   - o jogador escreveu "SANKT BOGEN", e o verso do `cast` saiu sem o nome; ele ficou só no 💧;
+   - a regra da Voz do Canto existia, e nada a confere;
+   - o coro privado veio da minha regra do nº 28, que generalizou a Cura (erro do Designer);
+   - `gm/quincy_assinaturas.json` está fora do `gm/index.json`, e o esquema da assinatura perdeu o `gesto` ("grita o
+     nome");
+   - a Silbern nunca registrou o uniforme (T000065), e o Dante ainda veste "filho de taverneiro" na ficha.
+
+   **Decidido:** "Poder grande: todos ouvem" (o critério é a `assinatura.som` com sino, coro ou badalada); os três itens
+   "Sim, escreva"; a roupa entra pelo OOC, com o `outfit` do nº 33.
+   **Falta:** Gerard e Pernida com a estrela?; o autor liberar; enviar ao DEV.
+   **Teste da imagem da Frida (nº 33), do autor (07/11): passou.** A imagem acertou:
+   - a idade (fim dos 20);
+   - a silhueta forte;
+   - a túnica branca com o cinto sob o peito, a calça branca e as botas altas;
+   - as facas e as sardas;
+   - o peito, que a prosa não nomeou.
+
+   Ela pôs as facas na coxa porque a prosa diz "batem na coxa". O talho da orelha não aparece (falha da ferramenta).
 0000000000000. **Recado nº 33 (em rascunho, na conversa com o autor; 07/11):** três itens novos no `narration.json#portrait`:
    - idade aparente;
    - silhueta concreta: músculo e gordura, e a cintura comparada a ombros e quadris, sem metáfora como única forma;

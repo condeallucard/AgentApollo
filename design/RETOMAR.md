@@ -5,7 +5,7 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** O recado nº 33 está aplicado e conferido (leva 101, 29403847 e o ajuste 2359b8ff): fechado. Esperar o autor passar na IA de imagem o parágrafo da Frida (dev/playtest/leva101/transcript.md); o [DEV] do scene.present está aplicado na leva 102 (0f0cf4d7) e conferido, pelo lugar do evento (dante 9 de 144, klein 24 de 161). Pendentes: OOC em dev/ooc-pendente.md, para o autor; medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Próximo passo:** O rascunho do recado nº 34 (o Sankt Bogen do T000189: o nome na boca do PC com POWER_NAME_UNSAID, assinatura.gesto, o som do poder grande que a área ouve, a pesquisa dos clipes no gm/index.json e a roupa dos Quincy da Silverhawk pelo outfit) está em design/recado-dev.md. Falta o autor decidir se Gerard e Pernida usam a estrela de prata e liberar; depois, avisar e enviar ao DEV [759f47]. O nº 33 está fechado, e o teste da imagem da Frida passou. Pendentes: OOC em dev/ooc-pendente.md, para o autor; medir na dante o 🚪 em 8 e os menus sem pedaço (nº 30); depois a fila do design/MEMORIA.md. Nunca mandar mensagem ao DEV sem avisar o autor antes.
 - **Escrito em:** 2026-11-07 (rascunho do nº 33)
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
