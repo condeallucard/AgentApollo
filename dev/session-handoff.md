@@ -8,6 +8,8 @@
 
 ## 0. Ao abrir: lembre o autor
 
+0. **2026-11-07 (levas 97 e 98):** leva 97 (`1393798d`): os 3 [DEV] da dante de 07/11. Escolhas do autor por pop-up: recompensa vencida recusa no dobro do prazo (`REWARD_OVERDUE`, um adiamento `reward_deferred`); fama devida rumor a rumor (`FAME_OVERDUE` no 2º turno de cena, quitação `fame_settled`); o autor apontou que os Quincy são linhagem, então a casa (`names.Quincy`) e o rei (`regions`) têm contas separadas e o rumor que cita outro nome do PC diz a conta (`RUMOR_NAME`). Leva 98 (`fedeba5e`): recado nº 31 do Designer (`arc_milestone`, `PORTRAIT_MARKS`), "pronto" enviado; o Designer confere. OOC das duas mesas em `dev/ooc-pendente.md`. A dante joga ao vivo: o engine foi trocado por worktree + `--ff-only`, e o combate não trava nas regras novas.
+
 0. **2026-11-07 (leva 96):** achado [DEV] do T000173 da dante fechado: o `apply` recusa `MENU_UNRECORDED` (narração com menu numerado sem o pedaço `menu`, sinal do lote recusado que sumiu); no `turn add` fica pendente. Medido: 1 de 296 turnos de jogo. Sem recado do Designer (engine puro); o OOC da dante foi entregue ao autor no fechamento.
 
 0. **2026-11-06 (leva 95):** recado nº 30 aplicado: menu de 3 a 5 decisões (`MENU_SIZE`, a livre no número seguinte) e o ritmo `acelerado_total` com o 🚪 em 8 e a cada 8 (`rules/narration.json#menu_size` e `#pace`). Designer confere a leva 95. Simulação do T000169 em `dev/playtest/leva95/transcript.md`. O OOC das duas mesas (DNA) foi aplicado sem commit do estado; entra no próximo `/salvar` de cada mesa. A `demo_roa` também é `acelerado_total` e passa a 8/8 (replay: 0 disparos).
