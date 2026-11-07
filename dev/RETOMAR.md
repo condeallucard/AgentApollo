@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 101 (recado nº 33: profile.outfit, apparent_age, 'veste:' na linha do NPC) e 102 (EVENT_OUTSIDE_SCENE nos turnos de vários eventos, pelo lugar da cena) feitas, conferidas e aceitas pelo Designer; suíte 785 OK. OOC da dante todo aplicado (T000186, T000187 e T000190, conferido; validate sem erro); o resto é jogo e está no cursor da mesa. dev/ooc-pendente.md só tem a klein, que espera a mesa voltar. Aceite da 101: o autor cola o parágrafo da Frida (dev/playtest/leva101/transcript.md) numa IA de imagem. Sem achado aberto do Dev. Raridade por rank só com pesquisa; j3 quando o autor liberar. Ler dev/session-handoff.md §0.
-- **Escrito em:** 2026-11-07 19:59 UTC
+- **Próximo passo:** Levas 103 (recado nº 34: assinatura.gesto, --power na heranca, POWER_NAME_UNSAID, som do poder grande; Designer aprovou) e 104 (achado do Mestre dante T000191: fama paga só pela operação que cita o rumor, título do grupo pede as_why, troca de conta com as_why) feitas, no main e no origin; suíte 790 OK. OOC das duas levas para a dante (dev/ooc-pendente.md) mandado ao MESTRE no SESSÃO: confirmar com o autor que entrou (o próximo turno de cena da dante recusa FAME_OVERDUE até o turno meta quitar R0001/R0002 e trocar a conta do R0003; o cast na herança pede --power). A klein tem OOC acumulado para quando voltar. Sem achado aberto do Dev. Aceite da 101 (parágrafo da Frida na IA de imagem), j3 e raridade por rank seguem com o autor. Ler dev/session-handoff.md §0.
+- **Escrito em:** 2026-11-07 20:41 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
