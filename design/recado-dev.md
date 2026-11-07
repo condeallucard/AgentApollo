@@ -5,8 +5,8 @@
 
 ## Nº 30 — o menu de 3 a 5 opções e o ritmo `acelerado_total` (2026-11-06)
 
-> **Decidido pelo autor** (06/11, pop-up): menu de 3 a 5 opções; ritmo com regra e 🚪 mais cedo. **Ainda não liberado
-> para envio**: o autor abre o DEV. Responde ao [Design] da dante no T000169.
+> **Decidido e liberado pelo autor** (06/11, pop-up: menu de 3 a 5 opções; ritmo com regra e 🚪 mais cedo; "Liberado,
+> pode enviar pro DEV"). Responde ao [Design] da dante no T000169.
 > Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
 > (O Grimório e a Pernida, guardados para o "nº 30", passam a ser o nº 31, se o autor o liberar.)
 

@@ -87,8 +87,8 @@
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
 0000000000. **Recado nº 30** (menu de 3 a 5 e o ritmo `acelerado_total`; [Design] da dante no T000169): medido e decidido pelo
-   autor (06/11, pop-up: "De 3 a 5" e "Regra + 🚪 mais cedo"); escrito em `design/recado-dev.md`; **não liberado nem enviado**:
-   mostrar ao autor, ele libera, e ele abre o DEV. Medido: o engine exige 5 opções (`MENU_SHAPE`, `MENU`); na dante, 30 opções
+   autor (06/11, pop-up: "De 3 a 5" e "Regra + 🚪 mais cedo"); escrito em `design/recado-dev.md`; **liberado pelo autor** (06/11,
+   "Liberado, pode enviar pro DEV") e enviado ao DEV por mensagem. Medido: o engine exige 5 opções (`MENU_SHAPE`, `MENU`); na dante, 30 opções
    de perguntar a quem está em cena em 128 menus (klein 13 em 175); a mesma correção 4 vezes no DNA (T022, T036, T046, T169);
    o `pace` é um dial morto (só o recap o imprime; SM: "skips do jogador + zero side quest"); 🚪 em 8/8 dispara 10 vezes na
    dante, contra 4 em 15/10. Duas trocas na `narration.md` (saldo −3), as chaves `menu_size` e `pace` no `narration.json`, o
