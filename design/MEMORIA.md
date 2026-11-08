@@ -5,7 +5,7 @@
 
 ## Estado (2026-11-08)
 
-- **08/11, tarde:** o [Design] da dante/T000218 (sem aréolas nem mamilos nas fichas) foi medido e decidido com o
+- **08/11, tarde:** o recado nº 36 foi aplicado na leva 116 e conferido (ver o Próximo passo). O [Design] da dante/T000218 (sem aréolas nem mamilos nas fichas) foi medido e decidido com o
   autor, que escolheu as três recomendações: `profile.body` com o slot do peito; a NPC do `attracted_to` nasce com ele;
   e a flag `exposicao`. Isso virou o **recado nº 36** (rascunho em `design/recado-dev.md`). Achados da medida:
   - o Mestre gravou o corpo da Frida no `build`, o campo errado;
@@ -103,17 +103,26 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-0000000000000000. **Recado nº 36 (08/11): liberado pelo autor ("pode mandar e pode fazer") e enviado à aba DEV
-   `dev-recado-36`, que trabalha em worktree.** O [Design] T000218 já foi registrado como respondido (`19b1f3f3`). Falta
-   conferir a leva quando o "pronto" chegar. Texto de quando ainda era rascunho: É o corpo sob a roupa (aréolas e
-   mamilos no `profile.body`, `BODY_MISSING`, a flag `exposicao` e o `EXPOSURE_UNFLAGGED`), com 4 trocas de texto, todas
-   com saldo ≤ 0, e o OOC da dante (Frida e Hilda). **Depois de liberado:**
-   - avisar o autor e mandar ao DEV, ou abrir a aba DEV em worktree;
-   - registrar o [Design] T000218 como respondido (`dev/achados.md` → `dev/achados_feitos.md`, num commit só dos dois);
-   - conferir a leva: o diff e os testes; o Dev segue o fluxo normal dele, sem extras (autor 08/11: custo).
+0000000000000000. **Recado nº 36 (08/11): aplicado na leva 116 (`9eaea9a9`, cursor `bc130413`) e conferido.** O diff bate
+   com o recado:
+   - o slot `sob_a_roupa` e o `body_says` (`aréol`, `mamil`);
+   - o `BODY_MISSING`: recusa na criação e aviso na ficha antiga; sem `profile.desire` no PC, nada;
+   - a flag `exposicao`: trava de idade, `BODY_UNDESCRIBED` de quem se expõe e só o piso de 3 palavras;
+   - o `EXPOSURE_UNFLAGGED`, com a lista estreita em `scene_altitude.exposure_words`;
+   - as trocas N, S1 e S2 como escritas, e o J com −14 bytes.
 
-   **Lição:** antes de culpar a falta de regra, procure o campo que já existe. O `profile.body` já existia; o que
-   faltava era o slot e o ponto de uso.
+   Ajuste do DEV, aceito: quem está em `exposed` passa pela trava de idade mesmo sem ser alvo (o T000218 tinha
+   `targets []`). Testes rodados pelo Designer no `main`: narration 44, fidelity 55, npc_interest 10, relationships 12 e
+   project 25, todos OK. O validate da dante dá 0 `BODY_MISSING`: a Frida, a única em cena no filtro, já ganhou o
+   `body` no T000219. A aba fez replay e simulação (`dev/playtest/leva116/`) antes de a correção de escopo chegar.
+   **Falta:**
+   - o autor colar o OOC da dante (`dev/ooc-pendente.md`, leva 116: tirar as aréolas do `build` da Frida e pôr as da
+     Hilda);
+   - medir nos próximos turnos da dante quantas adultas ganham o `body` completo, e se a `exposicao` aparece sem
+     catálogo.
+
+   **Lição:** antes de culpar a falta de regra, procure o campo que já existe; o que faltava era o slot e o ponto de uso.
+   **Lição (autor):** o Designer não acrescenta replay nem simulação ao fluxo normal do Dev (custo de uso).
 000000000000000. **Recado nº 35 (08/11): fechado.** Decisões do autor:
    - rolam as NPCs novas e as antigas com vínculo 0–1 e nada gravado sobre o PC;
    - rola só NPC de um sexo do `attracted_to` do PC;
