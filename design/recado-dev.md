@@ -1,147 +1,142 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–35) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–36) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 36 — o corpo sob a roupa: aréolas e mamilos na ficha, e a exposição parcial com flag (2026-11-08)
+## Nº 37 — a linha de consequência conferida (🤝 e 💧) e a decisão do NPC fora do menu (2026-11-08)
 
-> **Origem:** o [Design] da dante/T000218 (OOC do jogador): "falta aréola e mamilo em um monte de descrição de NPC".
-> O pedido dele: a blusa molhada entra na descrição com aréolas e mamilos visíveis.
+> **Origem:** os dois [Design] da dante de 08/11 (T000225 e T000222). O jogador: "vínculos não estão aparecendo mais na
+> prosa"; e, sobre a ombreira de Gerard, "É uma coisa do Gerard, por que eu tenho que dar opinião?".
 >
-> **Decidido pelo autor** (08/11, pop-up), as três recomendações do Designer:
-> - aréolas e mamilos moram no `profile.body`, o corpo sob a roupa; o `build` fica com o corpo vestido;
-> - a NPC adulta de um sexo do `profile.desire.attracted_to` do PC **nasce** com `body`; a ficha antiga avisa ao
->   entrar em cena;
-> - a exposição parcial (pano molhado ou transparente, roupa rasgada, decote que escapa) ganha a flag `exposicao`.
+> **Decidido pelo autor** (08/11, pop-up), as duas recomendações do Designer:
+> - uma conferência só para as linhas de consequência: o vínculo que muda (🤝) e o feitiço com custo (💧);
+> - a decisão do NPC no menu vira só regra de texto, sem aviso do engine.
 >
 > Crítica é bem-vinda antes de aplicar: meça e diga. Onde o recado diz "o Dev decide", o como é seu.
 
-### Por quê (medido em 08/11, disco até o T000218)
+### Por quê (medido em 08/11, disco até o T000227 da dante e o T000228 da klein)
 
-- **O caso pontual já foi resolvido, mas no campo errado.** No T000218, o Mestre gravou as aréolas e os mamilos
-  da Frida **antes** de narrar, e a cena saiu boa. Só que gravou no `profile.build`, que pela regra é o corpo
-  vestido (`docs/state_format.md`; `portrait.slots.corpo`). Reaparição com o `build` copiado põe aréola em cena de
-  rua.
-- **Três regras, três campos.** O schema diz que o corpo sob a roupa é `profile.body`. A
-  `policies/narration.md` §5 ("a ficha cresce") manda gravar "o corpo sob a roupa" em `profile.appearance`. O
-  Mestre usou o `build`. E nenhum slot do `portrait` diz o que o corpo sob a roupa precisa ter. A
-  `content.md` §1.1 pede "seios, aréolas e mamilos", mas nada leva o pedido até a ficha.
-- **O corpo sob a roupa quase não existe.** Na dante, 18 das 19 adultas não têm `body`, e a única que tem (Hilda)
-  está sem aréolas. Na klein, há 3 `body` (Bettina, Ithriel, Nayra), e os três estão incompletos: a Bettina não
-  tem mamilo, e as outras duas não têm aréola. Os 4 `body` que existem nas duas mesas falham no slot novo.
-- **O mais grave: a exposição parcial passa sem a trava de idade.** O T000218 tem `content_flags: []`. A trava
-  `CONTENT_POLICY` (idade e corpo adultos) e o `BODY_UNDESCRIBED` só rodam com `romance`, `intimidade`, `sexual` ou
-  `nudez` (`engine/apply_narrative.py:460`). A Frida é adulta, mas o engine não conferiu. A `nudez` não serve:
-  o `BODY_SHOWN` cobra 50% das palavras do `body` inteiro, e a cena da blusa viraria um catálogo do corpo.
-- **O detector da exposição sem flag** foi medido nos 431 turnos das duas mesas:
-  - a lista estreita (`aréola`, `mamilo`, `seios nus`) acha 1 turno sem flag de corpo, o T000218, com 0 falso
-    positivo;
-  - a lista larga (`nu`, `nua`, `transparente`, `pelado`) acha 11, e 10 são falsos: pedra nua, ombro nu, espada nua,
-    cortina transparente.
-  - Entra só a estreita.
+- **A regra da linha já existe e falha sem conferência.** A `narration.md` §6.3 manda a "consequência mecânica numa
+  linha discreta, no mesmo ponto", e a skill `rpg-turn` (passo 7) e o `agents/narrator.md` repetem. Nada confere.
+  - **Vínculo:** turnos de jogo com `inc` no `bond` de uma aresta para o PC: klein 6, com 0 linhas; dante 1 (o
+    T000225, já depois da auditoria do jogador, com a linha). As outras mudanças das duas mesas (T000088, T000137,
+    T000227 na dante; T000222 na klein) estão em turnos de revisão `meta.session`, sem prosa: o jogador nunca as viu.
+  - **Mana:** dos turnos com `casts` e prosa, 10 de 28 saíram sem o 💧 (dante 7 de 17, klein 3 de 11). O próprio
+    T000225 tem a linha 🤝 e não tem o 💧.
+- **A leva 117 torna isso urgente.** Com o `BOND_STALE` (`rules/social.json#bond_review`, 4 cenas), o vínculo passa a
+  mudar no turno, a cada poucas cenas. Sem a linha, cada subida nova repete o achado.
+- **O "fica" não pede linha.** A revisão com `change 0` acontece a cada 4 cenas por NPC: mostrá-la seria ruído, e ela
+  não muda nada que o jogador veja.
+- **A decisão do NPC no menu é rara e não se detecta.** Nos 341 menus das duas mesas, há 102 opções que começam com
+  aceitar, recusar, deixar, mandar, dar, permitir ou decidir. Só 1 tira do NPC uma decisão dele: a do T000222
+  ("Aceitar a oferta de Udo", sobre a ombreira de Gerard). As outras são ordem ou oferta do PC, que valem ("Mandar
+  Gerard abater a aranha", "Dar a Frida um lugar também"). Um aviso erraria ~100 vezes para acertar 1.
+- **A causa da opção errada:** o Udo perguntou ao Dante, "porque é para quem todos olham quando o assunto é decisão",
+  e o turno parou ali. O Gerard já tinha reagido ("A mordida fica comigo!") e não decidiu. O protocolo para antes da
+  decisão do PC, e a regra do menu não diz que a pergunta feita ao PC sobre o que é de outro se resolve no turno, pelo
+  dono. No T000225, o jogador resolveu do jeito certo: "a ombreira é dele".
 
 ### O que muda
 
-1. **O slot do corpo sob a roupa:**
-   - (`rules/narration.json#portrait.slots`, troca J)
-   - O `profile.body` ganha o que tem de dizer: pele, peito (seios ou peitoral; aréolas: tom, largura e forma;
-     mamilos: tom e tamanho), ventre, pelos e as marcas que a roupa esconde, com o grau em forma.
-   - Vale para os dois sexos: o peitoral também tem mamilo.
-2. **`BODY_MISSING`** (o Dev decide o nome e onde):
-   - **recusa** no `turn add` que cria uma NPC dentro do `portrait.applies_to` cujo `sex` esteja no
-     `profile.desire.attracted_to` do PC, se ela vier sem `profile.body`; a recusa vem na mesma volta das marcas e do
-     `outfit`;
-   - **aviso** no apply e no validate para a ficha antiga desse filtro que entra em cena ou na prosa sem `body`, ou
-     com `body` sem aréola ou sem mamilo (os radicais `aréol` e `mamil`); o Mestre completa no turno em que ela
-     aparece (a ficha cresce, como as marcas).
-   - PC sem `profile.desire` não cobra nada. É o caso da klein hoje, como no nº 35.
-   - A medida diz: dante, 19 avisos possíveis (todas as adultas); klein, 0.
-3. **A flag `exposicao`** (o corpo à mostra em parte):
-   - entra no conjunto da trava de idade e corpo (`apply_narrative.py:460`);
-   - `BODY_UNDESCRIBED` para quem fica exposto (a lista `exposed`, ou todos os envolvidos sem ela), como na `nudez`;
-   - **não** cobra o `body_shown_min_share` (50%): cobra só o piso, ao menos 3 palavras do `body` de quem fica
-     exposto na prosa. A cena mostra a parte que aparece, e essa parte sai da ficha.
-4. **`EXPOSURE_UNFLAGGED`:**
-   - a prosa com `aréola`, `mamilo` ou `seios nus` (a lista estreita, em `rules/`, que o Dev nomeia) sem nenhuma das
-     flags `nudez`, `exposicao`, `sexual` ou `intimidade` recusa;
-   - a recusa é o ponto de uso da trava de idade: sem a flag, o engine não confere quem está exposto;
-   - o Dev decide em que passo a narrativa é conferida.
-5. **O OOC da dante** (pelo fluxo do Dev; o Designer não escreve em campanha):
-   - **Frida:** as aréolas e os mamilos saem do `build` e vão para um `body` novo. O `build` volta ao corpo
-     vestido;
-   - **Hilda:** o `body` ganha as aréolas;
-   - **o resto das adultas:** o `BODY_MISSING` cobra cada uma quando ela aparecer;
-   - **o T000218:** fica como está. A cena não muda, só a ficha.
+1. **`CONSEQUENCE_LINE` (o Dev decide o nome e o passo):** o apply de um turno de jogo com `narrative`:
+   - **vínculo:** para cada `inc` no `bond` de uma aresta de NPC para o PC, recusa sem uma linha que comece com 🤝 e
+     tenha o nome do NPC (o primeiro nome, o mesmo helper do `apply_narrative.py` para nome na prosa). A mensagem traz
+     a linha pronta, com os nomes dos níveis de `rules/social.json#bond_levels`: `🤝 Frida: afinidade → confiança`.
+     A descida sai igual (`confiança → afinidade`). O `change 0` não pede nada;
+   - **mana:** para cada turno com `casts` de custo maior que 0, recusa sem uma linha que comece com 💧. A mensagem
+     traz a linha pronta, do `mana_before` do primeiro cast ao `mana_after` do último: `💧 mana 4000 → 3950`. O Dev
+     decide se o descanso que recupera mana entra (a medida acima conta só os casts).
+   - o lugar da linha continua o da §6.3, "no mesmo ponto" da prosa; o engine confere só que ela existe.
+2. **A revisão do /salvar:** o apply do turno `meta.session` imprime as linhas 🤝 de cada vínculo que mudou, e a skill
+   `rpg-end-session` (passo 6) manda mostrá-las ao jogador no fechamento (troca E). O Dev decide se a saída é do apply
+   ou do `session review`.
+3. **O menu (troca M):** o que é de um NPC (a coisa, o corpo, a vida dele) vem no turno, decidido pelo dono, mesmo
+   quando perguntam ao PC. O PC ainda pode intervir pela "Outra ação"; e, se o dono pedir a opinião do PC, a fala do
+   PC é opção legítima (é decisão do PC sobre o que dizer).
+4. **Nada no engine para o menu** (decisão do autor, pela medida).
 
-### Texto pronto por troca (saldo ≤ 0 em cada uma)
+### Texto pronto por troca (saldo total −20 na `narration.md`, −3 na skill)
 
-**Troca N — `universes/mushoku_tensei/policies/narration.md` §5, "A ficha não limita, a ficha cresce"** (−9 bytes)
+**Troca C — `universes/mushoku_tensei/policies/narration.md` §6, item 3** (+41 bytes)
 
 atual:
 ```
-  quando a cena mostra o que a ficha não descreve (o corpo sob a roupa, uma
-  cicatriz, o cabelo solto), o GM grava o detalhe em `profile.appearance`
-  no mesmo turno e o narra concreto.
+3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
 ```
 novo:
 ```
-  o que a cena mostra e a ficha não descreve o GM grava no mesmo turno (o
-  corpo sob a roupa em `profile.body`, a cicatriz e o cabelo solto em
-  `appearance`) e narra concreto.
+3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`,
+   `🤝 Ana: afinidade → confiança`).
 ```
-sai: o `profile.appearance` como lugar do corpo sob a roupa.
 
-**Troca S1 — `docs/state_format.md`, o `profile.body`** (−3 bytes)
+**Troca M — `universes/mushoku_tensei/policies/narration.md` §6, item 4, "Vem no turno, sem opção"** (+83 bytes)
 
 atual:
 ```
-`profile.body` (o corpo sob a roupa,
-  exigido por `nudez`)
+o que sentido sempre ligado vê e a
+   rotina declarada (comer, voltar, curar aliado fora de luta).
 ```
 novo:
 ```
-`profile.body` (sob a roupa: peito,
-  aréolas, mamilos)
+o que sentido sempre ligado vê, a
+   rotina declarada (comer, voltar, curar aliado fora de luta) e o que é
+   de um NPC (coisa, corpo, vida), mesmo perguntado ao PC: decide o dono.
 ```
-sai: "exigido por `nudez`", que a troca S2 diz no lugar dela, junto com a `exposicao`. O Dev acrescenta o código
-`BODY_MISSING` onde o texto do aviso o listar, se o teto deixar.
 
-**Troca S2 — `docs/state_format.md`, as `content_flags`** (−3 bytes)
+**Troca F1 — `universes/mushoku_tensei/policies/narration.md` §1-A, a fonte** (−87 bytes)
 
 atual:
 ```
-(`romance` · `intimidade` · `sexual` · `nudez`; `nudez` exige `profile.body` de
-cada NPC que se despe no beat — `exposed`, ou todos os envolvidos sem a lista —,
-`BODY_UNDESCRIBED`)
+> Fonte: SM §38-A + AGENTS.md §13.6; transposto do NARUTO RPG (altitudes,
+> `dm/TEMPO.md` 49-1; "cena íntima é cena", `core/INVARIANTES.md` 3-2).
 ```
 novo:
 ```
-(`romance` · `intimidade` · `sexual` · `nudez` · `exposicao`, em parte; as duas
-exigem `profile.body` de quem se expõe — `exposed`, ou todos sem a
-lista —, `BODY_UNDESCRIBED`)
+> Fonte: SM §38-A + AGENTS.md §13.6; NARUTO RPG (altitudes).
 ```
+sai: os caminhos de outro repositório, que o Mestre não abre, e o "cena íntima é cena", que o primeiro item da seção
+já diz.
 
-**Troca J — `universes/mushoku_tensei/rules/narration.json#portrait`** (−19 bytes, as três partes juntas)
+**Troca F2 — `universes/mushoku_tensei/policies/narration.md` §2** (−34 bytes)
 
-- `source`, atual (554 bytes): o texto dos recados nº 31 e 33, com os parênteses de medida.
-  novo:
-  ```
-  "recados nº 31 e 33 do Designer (2026-11-07: a palavra do gosto copiada da ficha; o teste da IA de imagem, que errou idade, silhueta e roupa; legível para humano no turno); nº 36 (2026-11-08: o corpo sob a roupa sem aréolas nem mamilos em 18 de 19 adultas da dante)"
-  ```
-  As medidas inteiras seguem no `dev/achados_feitos.md` (leva 98 e leva do nº 33).
-- `slots`, depois de `"corpo"`, acrescentar:
-  ```
-  "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas: tom, largura, forma; mamilos: tom, tamanho), ventre, pelos e as marcas que a roupa esconde; o grau em forma",
-  ```
-- `rule`, atual: `… profile.apparent_age (aviso APPARENT_AGE_MISSING); a linha do NPC …`
-  novo: `… profile.apparent_age (aviso APPARENT_AGE_MISSING); e profile.body na NPC de um sexo do profile.desire.attracted_to do PC (BODY_MISSING); a linha do NPC …`
+atual:
+```
+  consequência), não pela ação do PC (88334ff:dev/medicao_narracao.md).
+```
+novo:
+```
+  consequência), não pela ação do PC.
+```
+sai: o ponteiro para o histórico do git, que é do Dev (o teste `test_narration` já o cita).
+
+**Troca F3 — `universes/mushoku_tensei/policies/narration.md` §7** (−23 bytes)
+
+atual:
+```
+- Prosa só do registro e do estado, sem arquivo, ID ou ferramenta (`agents/narrator.md`).
+```
+novo:
+```
+- Prosa só do registro e do estado, sem arquivo, ID ou ferramenta.
+```
+sai: o ponteiro para o `narrator.md`, que está no caminho quente e é quem lê esta política.
+
+**Troca E — `.agents/skills/rpg-end-session/SKILL.md`, passo 6** (−3 bytes)
+
+atual:
+```
+6. Confirme ao jogador em uma linha onde a história parou.
+```
+novo:
+```
+6. Diga onde a história parou, com cada 🤝 que mudou.
+```
 
 ### Como o Designer confere
 
-- `test_*` do Dev, com o que reprova antes e passa depois: criar a NPC do gosto sem `body`; a blusa molhada sem
-  flag (`EXPOSURE_UNFLAGGED`); a `exposicao` com uma NPC de 16 anos (`CONTENT_POLICY`); e a `exposicao` com 3
-  palavras do `body`, que passa sem os 50%.
-- A leva segue o fluxo normal do Dev, sem nada a mais do Designer (autor, 08/11: replay e simulação extras "comem
-  muito o uso").
-- Nos próximos turnos da dante, medir quantas adultas ganham `body` com aréolas e mamilos, e se alguma reaparição
-  vestida copia o `body`.
+- `test_*` do Dev, com o que reprova antes e passa depois: o turno com `inc` no `bond` sem a linha 🤝 (recusa, com a
+  linha pronta na mensagem); o mesmo com a linha (passa); o `change 0` sem linha (passa); o cast sem 💧 (recusa); o
+  turno `meta.session` sem prosa (não recusa).
+- A leva segue o fluxo normal do Dev, sem nada a mais do Designer (autor, 08/11).
+- Nos próximos turnos da dante: toda subida do `BOND_STALE` sai com 🤝; nenhum cast sem 💧; e nenhum menu com
+  opção que decide pelo companheiro.

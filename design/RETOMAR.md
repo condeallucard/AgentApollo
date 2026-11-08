@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 36 aplicado na leva 116 (9eaea9a9) e conferido: aréolas e mamilos no profile.body (slot sob_a_roupa), BODY_MISSING, flag exposicao e EXPOSURE_UNFLAGGED; [Design] T000218 respondido; OOC enviado ao SESSÃO em 08/11 e aba DEV arquivada. Próximo: conferir se o SESSÃO aplicou o OOC (Frida sem aréolas no build, Hilda com aréolas no body) e medir nos próximos turnos da dante quantas adultas ganham o body completo e se a exposicao sai sem catálogo; seguem do nº 35 a linha 💞, a trajectory.procura e o --stance; depois a fila do design/MEMORIA.md (recap D12, retcon.kind D11). Não acrescentar replay nem simulação ao fluxo do Dev (autor, 08/11: custo). O próximo recado é o nº 37. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-08 07:26 UTC
+- **Próximo passo:** Recado nº 37 em rascunho em design/recado-dev.md (os dois [Design] da dante de 08/11, respondidos e tirados do dev/achados.md): a conferência no apply da linha 🤝 (inc no bond) e do 💧 (cast), com a linha pronta na mensagem; as 🤝 da revisão do /salvar no fechamento (troca E); a decisão do NPC fora do menu só por regra (troca M); saldo −20 na narration.md. Decidido pelo autor em 08/11. Próximo: o autor dá o clear no chat DEV e libera o envio; avisar o autor antes de mandar (ele pediu). Depois, conferir a leva (diff, testes do recado, 🤝 em toda subida do BOND_STALE na dante). Seguem: o OOC da 116 no SESSÃO, a linha 💞/trajectory.procura/--stance do nº 35 e a fila do design/MEMORIA.md (recap D12, retcon.kind D11). Não acrescentar replay nem simulação ao fluxo do Dev. O próximo recado é o nº 38.
+- **Escrito em:** 2026-11-08 18:47 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

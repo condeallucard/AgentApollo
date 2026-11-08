@@ -5,6 +5,15 @@
 
 ## Estado (2026-11-08)
 
+- **08/11, noite:** os dois [Design] da dante de 08/11 (a linha 🤝 do T000225 e o menu do T000222, que pôs no Dante a
+  decisão da ombreira do Gerard) foram medidos e decididos com o autor; viraram o **recado nº 37**, em rascunho em
+  `design/recado-dev.md`. Os dois [DEV] irmãos já saíram na leva 117 (`61080326`: `BOND_STALE` a cada 4 cenas, o
+  nível no 🫂 e o `TRAJECTORY_DUE`). Achados da medida:
+  - a regra da linha já existia (`narration.md` §6.3), e nada a conferia: a klein teve 6 subidas no turno e 0 linhas;
+    o 💧 falta em 10 de 28 turnos com cast;
+  - as outras subidas das duas mesas estão em turnos `meta.session`, sem prosa, e o jogador nunca as viu;
+  - no menu, 1 opção errada em 102 de aceitar/deixar/mandar (341 menus); a causa foi o Udo perguntar ao chefe e o
+    turno parar sem o Gerard decidir.
 - **08/11, tarde:** o recado nº 36 foi aplicado na leva 116 e conferido (ver o Próximo passo). O [Design] da dante/T000218 (sem aréolas nem mamilos nas fichas) foi medido e decidido com o
   autor, que escolheu as três recomendações: `profile.body` com o slot do peito; a NPC do `attracted_to` nasce com ele;
   e a flag `exposicao`. Isso virou o **recado nº 36** (rascunho em `design/recado-dev.md`). Achados da medida:
@@ -103,6 +112,22 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+00000000000000000. **Recado nº 37 (08/11): em rascunho, ainda não enviado.** É a linha de consequência conferida (🤝 e 💧)
+   e a decisão do NPC fora do menu. Decisões do autor (pop-up):
+   - uma conferência só no apply para o 🤝 (o `inc` no `bond`) e o 💧 do cast, com a linha pronta na mensagem; o
+     "fica" não pede linha;
+   - as 🤝 da revisão do /salvar aparecem no fechamento (troca E na `rpg-end-session`);
+   - o menu fica só com a regra de texto (troca M), sem aviso do engine.
+
+   As trocas da `narration.md` têm saldo −20, cortando ponteiros mortos: os caminhos do NARUTO RPG, o `88334ff` e o
+   `narrator.md`.
+   **Falta:**
+   - o autor dar o clear no chat DEV, e então liberar o envio (autor, 08/11: "me avise que antes eu vou dar clear
+     nele");
+   - conferir a leva: o diff, os testes que o recado pede, e se a dante sai com 🤝 em toda subida do `BOND_STALE`.
+
+   **Lição:** a regra escrita sem conferência falha em cerca de 1 de 3 turnos, até na linha mais simples. Antes de
+   escrever regra nova, procure a que já existe e o ponto de uso que falta.
 0000000000000000. **Recado nº 36 (08/11): aplicado na leva 116 (`9eaea9a9`, cursor `bc130413`) e conferido.** O diff bate
    com o recado:
    - o slot `sob_a_roupa` e o `body_says` (`aréol`, `mamil`);
