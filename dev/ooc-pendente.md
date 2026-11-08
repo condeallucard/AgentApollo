@@ -1,7 +1,25 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 115): a dante não tem OOC pendente. O da leva 114 entrou no T000213 (stance de Berta e Pernida;
-> as outras se gravam quando entram em cena) e o da 110 no T000212; o da 115 foi direto ao SESSÃO. Sobra só a klein.
+> 2026-11-08 (leva 116, recado nº 36): a dante tem o OOC abaixo (o autor cola no SESSÃO). A klein segue com os dela.
+
+## dante_silbern: leva 116 (recado nº 36; colar no SESSÃO)
+
+```
+OOC: o engine mudou (leva 116, recado nº 36). O corpo sob a roupa mora no profile.body (pele, peito com aréolas: tom,
+largura e forma; mamilos: tom e tamanho; ventre, pelos, marcas escondidas); o profile.build é só o corpo vestido.
+A NPC adulta nova de um sexo do attracted_to do Dante nasce com o body (BODY_MISSING recusa, na mesma volta das marcas e
+do outfit); a ficha antiga avisa quando aparece, sem body ou com body sem aréola ou mamilo, e você grava no turno em
+que ela aparece (hoje são 18: Hilda e mais 17 sem body). A exposição em parte (pano molhado ou transparente, roupa
+rasgada, decote que escapa) é content_flags exposicao, com exposed [quem fica exposto]: confere a idade e o body de
+cada um e pede na prosa só a parte que aparece, tirada da ficha, sem catálogo. Prosa com aréola, mamilo ou seios nus
+sem nudez, exposicao, sexual ou intimidade recusa (EXPOSURE_UNFLAGGED).
+Migração, num turno meta (menu null):
+1. Frida: o T000219 já gravou o body com as aréolas e os mamilos; tire-os do build, que volta ao corpo vestido:
+op set npc_frida profile.build "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios extremamente grandes, pesados e altos, que a fazem andar com os ombros um pouco para trás"
+2. Hilda: o body tem os mamilos escuros e não tem aréolas; acrescente as aréolas (tom, largura e forma, coerentes com
+os mamilos escuros e a pele clara) no body dela, com op set npc_hilda profile.body "<o body inteiro, com as aréolas>".
+O T000218 fica como está: a cena não muda, só a ficha. Sem retcon. Sirva o menu em aberto igual.
+```
 
 ## klein_caelwyn: leva 115 (colar na próxima vez que a mesa abrir)
 

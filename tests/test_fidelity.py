@@ -692,6 +692,24 @@ class ContentPolicyTest(SandboxCase):
         self.add("npc_menor", birth=(434, "inverno", 1))
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.talk", "targets": ["npc_menor"]}, content_flags=["nudez"])
 
+    def test_partial_exposure_runs_the_age_lock_and_needs_the_body(self):
+        """Recado nº 36 do Designer (dante T000218: a blusa molhada da Frida com content_flags [], e a trava de idade não
+        rodou): 'exposicao' (o corpo à mostra em parte) entra na trava de idade e corpo adultos e no BODY_UNDESCRIBED de quem
+        fica exposto (exposed, ou todos sem a lista), sem consentimento nem vínculo: a chuva não é cena de desejo."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.talk", "targets": ["npc_adulta"]}, content_flags=["exposicao"])
+        self.assert_refused("BODY_UNDESCRIBED", **scene)
+        self.play(exposed=[], **scene)  # ninguém exposto neste beat
+        body = "seios pequenos e altos de aréolas claras e mamilos curtos, ventre liso, cicatriz fina no flanco"
+        res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.body", body)], **scene)
+        self.assertFalse({"CONSENT_REQUIRED", "DESIRE_SILENT", "BOND_UNRECORDED"} & {w["code"] for w in res["warnings"]})
+        self.add("npc_jovem", birth=(434, "primavera", 1))  # 16 anos
+        self.assert_refused("CONTENT_POLICY", intent={"type": "social.talk", "targets": ["npc_jovem"]}, content_flags=["exposicao"])
+        # a trava pega quem se expõe sem ser alvo, e a flag sem ninguém não passa (o T000218 tinha targets [] e mentions [])
+        self.assert_refused("CONTENT_POLICY", intent={"type": "social.talk", "targets": []}, content_flags=["exposicao"],
+                            exposed=["npc_jovem"])
+        self.assert_refused("EXPOSURE_UNFLAGGED", intent={"type": "social.talk", "targets": []}, content_flags=["exposicao"])
+
     def test_no_consent_under_seal_or_captivity(self):
         """SM §31 (selo de obediência) + policies/content.md §1.3: escravizado ou cativo não consente — nem romance."""
         self.add("npc_escrava", birth=(420, "verao", 3))

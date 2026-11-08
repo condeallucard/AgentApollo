@@ -11,7 +11,7 @@ from engine import dice as dice_mod
 from engine import turns as turns_mod
 from engine.apply import apply_turn
 from engine.turns import next_turn_id
-from support import PC, SandboxCase, character, create, op
+from support import BODY, PC, SandboxCase, character, create, op
 
 PC_FILE = f"entities/characters/{PC}.json"
 
@@ -28,7 +28,7 @@ class InterestTest(SandboxCase):
         try:
             dice_mod.default_rng = lambda sides: value
             turns_mod.new_turn(self.reopen(), "", "")
-            res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(character(cid))],
+            res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(character(cid, body=BODY))],
                                                        ["set", "intent.type", "creation.npc"], *pieces.get("more", [])])
         finally:
             dice_mod.default_rng = old

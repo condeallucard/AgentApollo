@@ -18,7 +18,7 @@ import unittest
 from support import PC, SandboxCase, character, create, op
 
 from engine import checks, cli, memory, narration, oracle, turns
-from engine.apply import apply_turn
+from engine.apply import ValidationFailed, apply_turn
 from engine.validate import validate_campaign
 
 MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
@@ -338,6 +338,91 @@ class NarrationAuditTest(SandboxCase):
                                             "gibão de lã cinza até o quadril, calça de couro, botas de cano curto")])
         self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in fixed["warnings"]])
+
+    def test_npc_of_the_pc_desire_is_born_with_the_body_under_the_clothes(self):
+        """Recado nº 36 do Designer (dante T000218: as aréolas da Frida gravadas no build, o corpo vestido; 18 de 19 adultas da
+        dante sem profile.body, e os 4 body das duas mesas sem aréola ou sem mamilo): a NPC adulta de um sexo do
+        profile.desire.attracted_to do PC nasce com profile.body, na mesma volta das marcas; a ficha antiga avisa quando
+        aparece sem ele ou sem aréola e mamilo (rules/narration.json#portrait). PC sem desire (a klein) não cobra nada."""
+        full = "pele clara, seios pesados de aréolas largas cor de cobre e mamilos curtos, ventre macio, pelos ruivos"
+
+        def sheet(cid, body=None, sex="f", marks=True, **kw):
+            npc = character(cid, name="Elsa", location="loc_vila", **kw)
+            npc["profile"].update(sex=sex, build="forte de trabalho, ombros largos, cintura marcada")
+            if body:
+                npc["profile"]["body"] = body
+            if not marks:
+                npc["profile"].pop("marks")
+            return npc
+
+        def born(cid, npc):  # pelo turn add, que rola o desire_match e o interesse da nova (o d100 no 100: nem nota)
+            old = oracle.dice_mod.default_rng
+            oracle.dice_mod.default_rng = lambda sides: sides
+            tid, _ = turns.new_turn(self.reopen(), "", "")
+            try:
+                turns.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(npc)], ["set", "intent.type", "creation.npc"]])
+            except ValidationFailed as exc:
+                turns.discard_turn(self.reopen(), tid)
+                return exc.report.codes()
+            finally:
+                oracle.dice_mod.default_rng = old
+            apply_turn(self.reopen(), tid)
+            return []
+
+        self.assertEqual(born("npc_ana2", sheet("npc_ana2")), [])  # sem profile.desire no PC, nada
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
+        self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa")))
+        self.assertIn("PORTRAIT_MARKS", born("npc_elsa", sheet("npc_elsa", marks=False)))  # a mesma volta corrige as duas
+        self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", marks=False)))
+        self.assertEqual(born("npc_elsa", sheet("npc_elsa", full)), [])
+        self.assertEqual(born("npc_otto", sheet("npc_otto", sex="m")), [])  # fora do attracted_to
+        self.assertEqual(born("npc_menina", sheet("npc_menina", birth=(445, "primavera", 1))), [])  # criança fora
+        # a ficha antiga avisa na prosa e em cena; o body sem aréola ainda avisa; o completo cala
+        old = sheet("npc_hans")
+        old["profile"].update(name="Hans", pc_interest="nem_nota")  # o dado do interesse já saiu (rules/social.json#npc_interest)
+        self.reopen().write_now("entities/characters/npc_hans.json", old)
+        hans = lambda ws: [w["message"] for w in ws if w["code"] == "BODY_MISSING" and "npc_hans" in w["message"]]  # noqa: E731
+        self.assertTrue(hans(self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])["warnings"]))
+        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        self.assertTrue(hans(enters["warnings"]))
+        self.assertTrue(hans(validate_campaign(self.reopen()).warnings))
+        half = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
+            op("rules", "set", "entities/characters/npc_hans.json", "profile.body", "seios pesados de mamilos escuros")])
+        self.assertIn("aréol", hans(validate_campaign(self.reopen()).warnings)[0])
+        fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
+            op("rules", "set", "entities/characters/npc_hans.json", "profile.body", full)])
+        self.assertEqual(hans(fixed["warnings"]) + hans(validate_campaign(self.reopen()).warnings), [])
+
+    def test_partial_exposure_in_the_prose_needs_its_flag(self):
+        """Recado nº 36 (dante T000218: a blusa molhada com aréolas e mamilos e content_flags []): sem flag, o engine não
+        confere a idade de quem fica exposto. A lista estreita (rules/narration.json#scene_altitude.exposure_words) achou nas
+        duas mesas só o T000218; a larga (nu, nua, transparente) dava 10 falsos em 11 (pedra nua, cortina transparente)."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo até o ventre"
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        wet = GOOD.replace("A trilha some", "A blusa molhada de Elsa cola no peito, e os mamilos marcam o linho. A trilha some")
+        scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", menu=MENU,
+                     mentions=[PC, "npc_elsa"])
+        self.assert_refused("EXPOSURE_UNFLAGGED", narrative=wet, **scene)
+        self.assert_refused("EXPOSURE_UNFLAGGED", narrative=wet.replace("os mamilos", "as aréolas"), **scene)
+        for false in ("pedra nua", "ombro nu", "cortina transparente"):  # a lista larga fica fora
+            self.play(narrative=GOOD.replace("A trilha some", f"Elsa passa pela {false}. A trilha some"), **scene)
+        self.play(narrative=wet, content_flags=["exposicao"], **scene)
+
+    def test_partial_exposure_shows_the_part_from_the_sheet_without_the_catalog(self):
+        """Recado nº 36: 'exposicao' cobra o piso de 3 palavras do profile.body de quem fica exposto, não os 50% da 'nudez'
+        (a cena da blusa mostra a parte que aparece, e a parte sai da ficha; portrait.prose: nunca catálogo)."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["body"] = ("seios fartos e pesados, aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo "
+                                   "até o ventre, quadris largos, cicatriz de queimadura no antebraço, pelos ruivos e curtos")
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", mentions=[PC, "npc_elsa"])
+        part = GOOD.replace("A trilha some", "O linho molhado cola em Elsa: as aréolas largas e rosadas aparecem. A trilha some")
+        self.assertTrue(self.audit(narrative=part, content_flags=["exposicao"], **scene)["BODY_SHOWN"])
+        self.assertFalse(self.audit(narrative=part, content_flags=["nudez"], **scene)["BODY_SHOWN"])  # a nudez quer a metade
+        vague = GOOD.replace("A trilha some", "O linho molhado cola em Elsa e mostra o peito. A trilha some")
+        self.assertFalse(self.audit(narrative=vague, content_flags=["exposicao"], **scene)["BODY_SHOWN"])
 
     def test_npc_in_the_scene_place_is_flagged_even_in_a_turn_of_many_events(self):
         """Achado dante_silbern T000176–T000180 (visto pelo Designer no recado nº 33; decisão do autor, 2026-11-07: "avisar só

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import unittest
 
-from support import PC, SandboxCase, character, create, op
+from support import BODY, PC, SandboxCase, character, create, op
 
 BRUNO_REL = "relationships/npc_bruno.json"
 
@@ -115,7 +115,7 @@ class DesireTest(SandboxCase):
                   scene={"present": [PC]})  # sem as da praça: o dado do interesse delas é do test_npc_interest
 
     def add(self, cid, sex="f", **kw):
-        sheet = character(cid, **kw)
+        sheet = character(cid, body=BODY, **kw)
         sheet["profile"]["sex"] = sex
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", sheet)])
 
@@ -145,7 +145,7 @@ class DesireTest(SandboxCase):
             for cid, race, value, answer in cases:
                 dice_mod.default_rng = lambda sides, it=iter([value]): next(it, 99)  # o 2º d100 é o do interesse
                 turns_mod.new_turn(self.c, "", "")
-                sheet = character(cid, race=race, birth=(425, "verao", 3))
+                sheet = character(cid, race=race, birth=(425, "verao", 3), body=BODY)
                 res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])
                 lines[cid] = "\n".join(res["desire"])
                 self.assertIn(answer, lines[cid])

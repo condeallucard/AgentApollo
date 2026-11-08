@@ -134,9 +134,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
   cada mudança; o NPC na primeira aparição, pelo
   `rules/narration.json#portrait`.
 - **A ficha não limita, a ficha cresce:**
-  quando a cena mostra o que a ficha não descreve (o corpo sob a roupa, uma
-  cicatriz, o cabelo solto), o GM grava o detalhe em `profile.appearance`
-  no mesmo turno e o narra concreto. "A ficha não diz" nunca é motivo para
+  o que a cena mostra e a ficha não descreve o GM grava no mesmo turno (o
+  corpo sob a roupa em `profile.body`, a cicatriz e o cabelo solto em
+  `appearance`) e narra concreto. "A ficha não diz" nunca é motivo para
   "branca e comprida como uma vela": isso é evasão (`content.md` §2).
 - **Ofício da descrição** (NARUTO RPG): o que o PC **nota**, não o que
   existe ("a mão do taberneiro treme", não "está nervoso"); um sentido

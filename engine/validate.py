@@ -62,6 +62,22 @@ def apparent_age_missing(c: Campaign, ch: dict) -> bool:
     return life != base or (age is not None and age > life)
 
 
+def body_missing(c: Campaign, ch: dict) -> str:
+    """O que falta ao corpo sob a roupa (profile.body) da NPC adulta de um sexo do profile.desire.attracted_to do PC, ou ''
+    (recado nº 36: na dante, 18 de 19 adultas sem body e a Frida com as aréolas no build; os 4 body das duas mesas sem aréola
+    ou sem mamilo). PC sem desire não cobra (a klein). Os radicais: rules/narration.json#portrait.body_says."""
+    from .oracle import pc_desire
+
+    desire, prof = pc_desire(c), ch.get("profile") or {}
+    if not desire or prof.get("sex") not in (desire.get("attracted_to") or []) or not portrait_applies(c, ch):
+        return ""
+    body = R.fold(prof.get("body") or "")
+    if not body:
+        return "sem profile.body"
+    miss = [w for w in (c.universe.rules("narration").get("portrait") or {}).get("body_says") or [] if R.fold(w) not in body]
+    return f"com profile.body sem {' nem '.join(miss)}" if miss else ""
+
+
 def marks_ok(ch: dict) -> bool:
     marks = (ch.get("profile") or {}).get("marks")
     return isinstance(marks, list) and len([m for m in marks if isinstance(m, str) and m.strip()]) >= 2
@@ -920,6 +936,10 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
             rep.warn("OUTFIT_MISSING", f"{who} está em cena sem profile.outfit: grave o que veste agora (peças, material, cor, "
                                        f"comprimento, calçado) e tire a roupa do appearance e do build "
                                        f"(rules/narration.json#portrait)", "scene.json")
+        if body_missing(c, ch):  # recado nº 36: o corpo sob a roupa do gosto do PC, com aréolas e mamilos
+            rep.warn("BODY_MISSING", f"{who} está em cena {body_missing(c, ch)}: grave o corpo sob a roupa (pele, peito com "
+                                     f"aréolas e mamilos, ventre, pelos, marcas escondidas) (rules/narration.json#portrait)",
+                     "scene.json")
         if portrait_applies(c, ch) and apparent_age_missing(c, ch):
             rep.warn("APPARENT_AGE_MISSING", f"{who} está em cena sem profile.apparent_age, e a raça dele não envelhece como a "
                                              f"humana: grave a idade que o corpo mostra (número), e a linha do NPC a diz "

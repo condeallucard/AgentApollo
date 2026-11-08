@@ -19,8 +19,3 @@
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
 
-- **[DEV]** 2026-11-08 · dante_silbern/T000218 · **recado nº 36 do Designer** (`design/recado-dev.md`, liberado pelo
-  autor) · o corpo sob a roupa (aréolas e mamilos) em `profile.body`, com o slot `portrait.slots.sob_a_roupa`;
-  `BODY_MISSING` (recusa na NPC do `attracted_to` do PC criada sem `body`, aviso na antiga); a flag `exposicao` (trava de
-  idade e `BODY_UNDESCRIBED`, sem os 50% do `BODY_SHOWN`); `EXPOSURE_UNFLAGGED`; 4 trocas de texto com saldo ≤ 0; OOC
-  da dante (Frida: `build` → `body`; Hilda: aréolas). O [Design] foi respondido: ver `dev/achados_feitos.md`.

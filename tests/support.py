@@ -33,6 +33,8 @@ from engine.universe import clear_cache, get_universe  # noqa: E402
 
 CID = "teste"
 PC = "pc_ana"
+# a NPC do gosto do PC nasce com o corpo sob a roupa, com aréolas e mamilos (BODY_MISSING; recado nº 36)
+BODY = "pele clara, seios médios de aréolas rosadas e mamilos curtos, ventre liso, pelos castanhos"
 START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
 # pasta só dos sandboxes: no Windows, excluí-la do antivírus corta o exame de cada arquivo novo sem abrir o %TEMP% inteiro
 SANDBOXES = Path(tempfile.gettempdir()) / "rpg-testes"
@@ -46,7 +48,7 @@ def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str
               sword_rank: str | None = None, guild_rank: str | None = None, money: int | None = None,
               origin: str = "native", carried: list | None = None, traits: list | None = None,
               faction_ids: list | None = None, status: str = "alive", canon_ref: str | None = None,
-              physically_adult: bool | None = None) -> dict:
+              physically_adult: bool | None = None, body: str | None = None) -> dict:
     base = {"FOR": 10, "AGI": 10, "VIT": 10, "INT": 10, "CON": 10, "CAR": 10}
     base.update(attrs or {})
     # PV máximo = 10 + 2×mod(VIT) + 2×marcos físicos (SM §6): o PV pedido vira marcos registrados
@@ -54,6 +56,8 @@ def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str
     sheet = _character(cid, kind, name, race, birth, base, hp, mana, location, disciplines, sword_rank, guild_rank, money,
                        origin, carried, traits, faction_ids, status, canon_ref, physically_adult)
     sheet["stats"]["physical_milestones"] = milestones
+    if body:  # o corpo sob a roupa (rules/narration.json#portrait.slots.sob_a_roupa; recado nº 36)
+        sheet["profile"]["body"] = body
     cats = json.loads((REPO / "universes/mushoku_tensei/rules/magic.json").read_text(encoding="utf-8"))["mana_categories"]
     fit = [k for k, v in cats.items() if isinstance(v, int) and v <= mana[1]] or ["pequena"]
     sheet["stats"]["mana"]["category"] = max(fit, key=lambda k: cats.get(k, 0))  # coerente com o máximo

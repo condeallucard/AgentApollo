@@ -4,6 +4,30 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000218 · **[DEV] recado nº 36 do Designer: o corpo sob a roupa (aréolas e mamilos) e a
+  exposição em parte com flag** · **leva 116**. Medido antes (disco ao vivo, dante no T000220): o detector estreito
+  (`aréol`, `mamil`, `seios nus`) acha 3 turnos de 439 aplicados (dante 216, klein 223), e só o T000218 sem flag do
+  corpo; o `BODY_MISSING` cobraria na dante 18 de 19 adultas (17 sem `body`; a Hilda sem aréola; a Frida já passa,
+  porque o T000219 gravou um `body` completo) e na klein 0 de 21 (o Klein não tem `profile.desire`). Feito:
+  `rules/narration.json#portrait` com o slot `sob_a_roupa`, `body_says` (`aréol`, `mamil`) e a troca J
+  (`source` enxuto, `rule` com `BODY_MISSING`; o `applies_to` sem o ponteiro de código: portrait −14 bytes);
+  `engine/validate.py#body_missing`, a recusa na NPC nova do `attracted_to` sem `body` (no `_check_build`, na mesma
+  volta do `PORTRAIT_MARKS`/`OUTFIT_MISSING`) e o aviso no apply e no validate para a ficha antiga em cena ou na prosa
+  sem `body` ou sem os radicais; a flag `exposicao`, que entra na trava de idade e corpo (`CONTENT_POLICY`) e no
+  `BODY_UNDESCRIBED` de quem se expõe, sem consentimento, vínculo nem `DESIRE_SILENT` (a chuva não é cena de desejo),
+  e no `BODY_SHOWN` só com o piso de 3 palavras; `EXPOSURE_UNFLAGGED` (`scene_altitude.exposure_words`, fora do turno
+  meta). **Crítica com medida, aplicada:** o T000218 tinha `targets []` e `mentions []`; com `exposicao` e sem dizer
+  quem, a trava conferiria só o PC, e quem estivesse só em `exposed` nunca passava pela idade. Por isso quem está em
+  `exposed` agora passa pela trava (também na `nudez`; o consentimento segue com os de antes), e `exposicao` sem
+  `exposed`, `targets` nem `content_participants` recusa (`EXPOSURE_UNFLAGGED`). Trocas N (−9 bytes), S1 (−3) e S2 (−3)
+  como no recado; `scene_altitude` +148 bytes (a lista e o código no `body_shown_note`, que o `engine rules
+  EXPOSURE_UNFLAGGED` acha). Testes: `test_npc_of_the_pc_desire_is_born_with_the_body_under_the_clothes`,
+  `test_partial_exposure_in_the_prose_needs_its_flag`, `test_partial_exposure_shows_the_part_from_the_sheet_without_the_catalog`
+  e `test_partial_exposure_runs_the_age_lock_and_needs_the_body` (reprovam no 19b1f3f3 e passam); o fixture ganhou
+  `BODY` para as mesas de teste com `desire`. Replay do T000218 e simulação jogada numa cópia da dante em
+  `dev/playtest/leva116/` (feitos antes de o autor tirá-los do recado por custo; o replay achou a brecha acima). A
+  suíte: 818 testes, só o link `.claude/skills` do worktree falha (ambiente). OOC da dante em `dev/ooc-pendente.md` (Frida: tirar as aréolas e os mamilos do `build`;
+  Hilda: as aréolas no `body`).
 - 2026-11-08 · dante_silbern/T000218 (OOC do jogador) · **[Design] nenhuma ficha de adulta tem aréolas nem mamilos** ·
   **respondido pelo Designer (recado nº 36)**. Medido: o Mestre gravou o corpo da Frida no `build`, que é o corpo
   vestido; a `narration.md` §5 manda o corpo sob a roupa para o `appearance`, e o schema, para o `body`; na dante, 18 de

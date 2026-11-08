@@ -8,7 +8,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .world import bond_npcs, bond_with_pc
-from .validate import apparent_age_missing, marks_ok, outfit_ok, portrait_applies
+from .validate import apparent_age_missing, body_missing, marks_ok, outfit_ok, portrait_applies
 
 
 def _patron_id(c: Campaign) -> str | None:
@@ -328,6 +328,12 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
             rep.error("OUTFIT_MISSING", f"{who}: NPC adulto nasce com profile.outfit, o que veste agora (peças, material, cor, "
                                         f"comprimento e calçado: \"outfit\": \"avental de couro sobre vestido de lã parda até a canela; "
                                         f"tamancos\"); o appearance e o build ficam só com o corpo (rules/narration.json#portrait)")
+        if body_missing(c, c.character(who) or {}):  # recado nº 36, na mesma volta: a NPC do gosto do PC nasce com o body
+            rep.error("BODY_MISSING", f"{who} {body_missing(c, c.character(who) or {})}: NPC adulta de um sexo do "
+                                      f"profile.desire.attracted_to do PC nasce com profile.body, "
+                                      f"o corpo sob a roupa (pele; peito: aréolas com tom, largura e forma, mamilos com tom e "
+                                      f"tamanho; ventre, pelos, marcas escondidas; o grau em forma); o build fica vestido "
+                                      f"(rules/narration.json#portrait)")
     for who in sorted(in_scene - first - present):
         ch = c.character(who) or {}
         if portrait_applies(c, ch) and not marks_ok(ch):  # a ficha antiga cresce no turno em que a pessoa aparece
@@ -336,6 +342,9 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
         if portrait_applies(c, ch) and not outfit_ok(ch):  # recado nº 33: a migração é gradual, pela aparição
             rep.warn("OUTFIT_MISSING", f"{who} aparece sem profile.outfit: grave o que veste agora (peças, material, cor, "
                                        f"comprimento, calçado) e tire a roupa do appearance e do build (rules/narration.json#portrait)")
+        if body_missing(c, ch):  # a ficha cresce no turno em que ela aparece; o build fica vestido
+            rep.warn("BODY_MISSING", f"{who} aparece {body_missing(c, ch)}: grave o corpo sob a roupa (pele, peito com aréolas e "
+                                     f"mamilos, ventre, pelos, marcas escondidas) e tire-o do build (rules/narration.json#portrait)")
     for who in sorted(first | (in_scene - present)):
         ch = c.character(who) or {}
         if portrait_applies(c, ch) and apparent_age_missing(c, ch):
@@ -457,20 +466,29 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     flags = set(turn.get("content_flags") or [])
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)
-    if flags & {"romance", "intimidade", "sexual", "nudez"}:
+    _check_exposure_flagged(c, turn, rep, flags)
+    desire = flags & {"romance", "intimidade", "sexual", "nudez"}
+    if desire or "exposicao" in flags:  # o corpo à mostra em parte também passa pela trava de idade e corpo (recado nº 36)
         intent = turn.get("intent") or {}
         people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
         exposed = set(people if turn.get("exposed") is None else turn["exposed"])  # quem se despe neste beat; sem a lista, todos
+        party = list(dict.fromkeys(filter(None, people)))  # quem consente: os de antes da lista exposed
+        people += sorted(exposed - set(people))  # quem se expõe passa pela trava de idade, alvo ou não (recado nº 36)
         for who in dict.fromkeys(filter(None, people)):
             ch = c.character(who)
             if ch is None:
                 continue
             ok, why = R.romance_eligible(c.universe, ch, c.age_of(ch))
             if not ok:
-                rep.error("CONTENT_POLICY", f"conteúdo romântico com {who}: {why} (policies/content.md)")
+                rep.error("CONTENT_POLICY", f"{'conteúdo romântico' if desire else 'corpo exposto'} com {who}: {why} (policies/content.md)")
                 continue
             prof = ch.get("profile") or {}
             if ch.get("kind") != "npc":
+                continue
+            if not desire:  # a blusa molhada na chuva: idade e corpo, sem consentimento nem vínculo (não é cena de desejo)
+                if who in exposed and not prof.get("body"):
+                    rep.error("BODY_UNDESCRIBED", f"{who} fica exposto(a) em cena sem profile.body: grave o corpo sob a roupa "
+                                                  f"no mesmo turno e narre a parte que aparece a partir dele (policies/content.md §2)")
                 continue
             # o corpo exposto e o íntimo vivem na ficha antes da prosa (content.md §2, narration.md §5)
             # o beat no limiar do ato despe: 'sexual' cobra o corpo como 'nudez' (decisão do autor, 2026-10-22; o T000067 escapou)
@@ -491,4 +509,25 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.warn("DESIRE_SILENT", f"{who} está na cena com desejo sem dizer o que quer: grave na decisão dele(a) "
                                           f"--agent-state '{{\"intentions\": [\"…\"]}}' (provocar, pedir, recuar, o que quer do PC) e "
                                           f"narre a partir disso (policies/content.md §1.1)")
-        _check_consent(c, turn, rep, [p for p in dict.fromkeys(filter(None, people))])
+        if desire:
+            _check_consent(c, turn, rep, party)
+
+
+def _check_exposure_flagged(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
+    """A prosa que mostra aréola, mamilo ou seios nus vem com a flag do corpo à mostra: sem ela, a trava de idade não confere
+    quem está exposto (recado nº 36; dante T000218, a blusa molhada com content_flags []). A lista é estreita
+    (rules/narration.json#scene_altitude.exposure_words): nas duas mesas, 1 turno sem flag, 0 falso; a larga dava 10 falsos em 11."""
+    intent = turn.get("intent") or {}
+    if "exposicao" in flags and not (turn.get("exposed") or intent.get("targets") or turn.get("content_participants")):
+        rep.error("EXPOSURE_UNFLAGGED", "content_flags exposicao sem quem se expõe: liste em exposed (ou em intent.targets), e a "
+                                        "trava de idade e o profile.body conferem cada um (rules/narration.json#scene_altitude.exposure_words)")
+    words = (c.universe.rules("narration").get("scene_altitude") or {}).get("exposure_words") or []
+    if not words or flags & {"nudez", "exposicao", "sexual", "intimidade"} or \
+            (intent.get("type") or "").startswith("meta."):
+        return
+    seen = sorted({m.group(0).lower() for m in re.finditer(rf"\b(?:{'|'.join(map(re.escape, words))})\w*", turn.get("narrative") or "", re.I)})
+    if seen:
+        rep.error("EXPOSURE_UNFLAGGED", f"a prosa mostra {', '.join(seen)} sem content_flags nudez, exposicao, sexual ou intimidade: "
+                                        f"o corpo à mostra em parte (pano molhado ou transparente, roupa rasgada) é 'exposicao', "
+                                        f"que confere a idade e o profile.body de quem fica exposto (exposed) "
+                                        f"(rules/narration.json#scene_altitude.exposure_words)")

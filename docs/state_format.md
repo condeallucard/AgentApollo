@@ -283,8 +283,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   veste agora: peças, material, cor, comprimento e calçado; gravado no turno em que a roupa muda; o NPC adulto nasce com
   ele, `OUTFIT_MISSING`, e a ficha antiga avisa quando aparece; o `appearance` e o `build` ficam só com o corpo),
   `profile.apparent_age` (número, só na raça com `lifespan_years` diferente do humano: a idade que o corpo mostra, "uns 25"
-  na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (o corpo sob a roupa,
-  exigido por `nudez`), `profile.fixed` (lista curta do que a narração nunca
+  na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (sob a roupa: peito,
+  aréolas, mamilos), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
   `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a
@@ -802,9 +802,9 @@ exige o `inc stats.mana.current` com `reason: cast:<id>`; cura e desintoxicaçã
 `magic.json#speaking.name_said`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
 grau do teste de CON que o apply lê da rolagem `(cast:<id>)` do turno,
 `CAST_MIXED_CHECK`), `content_flags`
-(`romance` · `intimidade` · `sexual` · `nudez`; `nudez` exige `profile.body` de
-cada NPC que se despe no beat — `exposed`, ou todos os envolvidos sem a lista —,
-`BODY_UNDESCRIBED`) e `content_participants` (todos os
+(`romance` · `intimidade` · `sexual` · `nudez` · `exposicao`, em parte; as duas
+exigem `profile.body` de quem se expõe — `exposed`, ou todos sem a
+lista —, `BODY_UNDESCRIBED`) e `content_participants` (todos os
 envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
 Turno `intimidade`/`sexual` avança no máximo
 `rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);

@@ -213,10 +213,12 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
                 if m and not any(re.search(rf"\b{re.escape(x)}\b", sent[:m.start()]) for x in npcs):
                     taken.append(n)
         add("PC_ITEM", not taken, f"o PC tira {', '.join(sorted(set(taken)))} sem o jogador dizer" if taken else "")
-    if {"nudez", "sexual"} & set(turn.get("content_flags") or []):  # o beat 'sexual' despe (decisão do autor, 2026-10-22)
+    if {"nudez", "sexual", "exposicao"} & set(turn.get("content_flags") or []):  # o beat 'sexual' despe (decisão do autor, 2026-10-22)
         intent = turn.get("intent") or {}
         seen_words = {w.lower() for w in WORD.findall(text)}
-        share = float((rules.get("scene_altitude") or {}).get("body_shown_min_share", 0.5))
+        # a exposição em parte mostra a parte que aparece, da ficha: só o piso de 3 palavras, sem catálogo (recado nº 36)
+        whole = {"nudez", "sexual"} & set(turn.get("content_flags") or [])
+        share = float((rules.get("scene_altitude") or {}).get("body_shown_min_share", 0.5)) if whole else 0.0
         thin = []
         people = list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
         for who in dict.fromkeys(people if turn.get("exposed") is None else turn["exposed"]):  # quem se despe neste beat
