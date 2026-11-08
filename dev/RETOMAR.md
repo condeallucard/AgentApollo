@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 112 e 113 feitas, só medida, nada ligado (dev/achados_feitos.md): a regra pelo --type do turno não chega (teto 67%, deixa-um-fora 11%); no ponto de uso, o oráculo só pegaria 1 de 4 erros (o estado respondia só a klein T000116) e os 2 erros de CD do check não se distinguem das rolagens certas. Leitura: os erros que sobram são escolha e condução do Mestre, sem dado no engine que os separe. Não aplicar o recado nº 35 do Designer (desejo e atrito dos NPCs): a aba DEV do Designer o aplica num worktree. PRÓXIMA LEVA: escolha do autor. Pendente do autor: OOC da klein em dev/ooc-pendente.md; j3 (T14 de 30) e raridade por rank com o Designer; [DEV] dos NPCs que o Designer mandar.
-- **Escrito em:** 2026-11-08 05:01 UTC
+- **Próximo passo:** Leva 115 feita (c0eeefcc, achado dante T000215): chave fora do formato num pedaço do turno recusa (engine/apply.py#PIECE_KEYS, SCHEMA no apply e BAD_PIECE no set), drop <campo>[n].<chave>; OOC enviado ao SESSÃO. A dante não tem OOC pendente (o da 114 entrou no T000213). PRÓXIMA LEVA: achado novo em dev/achados.md ou escolha do autor. Pendente do autor: OOC da klein (levas 97/98, 107, 114, 115) em dev/ooc-pendente.md; j3 (T14 de 30) e raridade por rank com o Designer; [DEV] dos NPCs que o Designer mandar.
+- **Escrito em:** 2026-11-08 06:07 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
