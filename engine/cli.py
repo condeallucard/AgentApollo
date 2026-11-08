@@ -104,23 +104,25 @@ def cmd_turn_new(args) -> int:
         return _out(args, True, {"turn": tid, "file": str(path), "existing": True}, f"↩️  {tid} já existe (proposto): {path}")
     from . import rules as R
 
+    offstage = (args.type or "").startswith("meta.")  # ajuste de mesa não é cena: régua, NPCs e lugar eram ~7 KB num config (leva 110)
+    cfg = c.meta.get("config") or {}
     pc = c.character(c.meta.get("player_character") or "") or {}
-    ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") else []
+    ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") and not offstage else []
     header = turns.header_line(c, c.load(f"turns/{tid}.json"))
     text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
-    n = turns.actions_in(args.input or "")
+    n = 0 if offstage else turns.actions_in(args.input or "")
     if n > 1:
         text += (f"\n✂️ {n} ações na fala do jogador: a rolagem fica presa ao turno, então dividir (um turno por decisão) é "
                  f"agora, antes de rolar; junto, é um turno composto enxuto")
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
-    patron = R.patron_ruler(c.universe, (c.meta.get("config") or {}).get("patron"))
+    patron = None if offstage else R.patron_ruler(c.universe, cfg.get("patron"))
     if patron:  # a forma do patrono também a cada turno: o DNA só é lido no início da sessão (achado klein_caelwyn T000089)
         text += f"\n🌌 Régua do {patron}"
-    soul = R.soul_ruler(c.universe, (c.meta.get("config") or {}).get("background"))
+    soul = None if offstage else R.soul_ruler(c.universe, cfg.get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"
-    if c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo
+    if not offstage and c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo
         text += "\n🎬 Estilo e correções desta mesa: memory/narration_dna.md (o recap o mostra inteiro; releia se a conversa foi resumida)"
     from . import grimoire
 
@@ -137,6 +139,9 @@ def cmd_turn_new(args) -> int:
         else:
             text += (f"\n📎 Material desta mesa sobre o assunto (o índice da mesa, campaigns/<c>/gm/index.json): " + see
                      + (f" · {e['note']}" if e.get("note") else "") + " — leia antes de resolver e narrar")
+    if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
+        text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
+        return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)
     for line in grimoire.hint(c, prev, c.load("scene.json", {}).get("present") or []):  # o que se viu entra no mesmo turno
         text += "\n" + line
     every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)

@@ -296,6 +296,24 @@ class TablePointerTest(SandboxCase):
         (camp / "gm/index.json").write_text(json.dumps({"situations": [{"when": "Pernida", "card": "x" * 701}]}), encoding="utf-8")
         self.assertEqual(len(self.card_warnings()), 1)
 
+    def test_table_turn_new_is_lean(self):
+        """Leva 110, medido na dante e na klein: um turn new --type meta.config imprimia ~7 KB de cena (régua, patrono,
+        alma, fixos, 🫂, 🏠, dívidas) para um ajuste de mesa. No meta só fica o 📎, que o ajuste pode tocar."""
+        camp = self.root / "campaigns/demo_roa"
+        (camp / "gm").mkdir(exist_ok=True)
+        (camp / "gm/obra.md").write_text("# Obra\n\n## 1. Poderes\n\nTexto.\n", encoding="utf-8")
+        (camp / "gm/index.json").write_text(json.dumps({"situations": [
+            {"when": "Qual Kreis", "see": ["gm/obra.md §1"], "card": "Qual Kreis: pilares em círculo."}]}), encoding="utf-8")
+        play = cli("turn", "new", "demo_roa", "--input", "Qual Kreis", root=self.root).stdout
+        self.assertIn("📏", play)
+        cli("turn", "discard", "demo_roa", re.search(r"📝 (T\d+)", play).group(1), root=self.root)
+        meta = cli("turn", "new", "demo_roa", "--input", "OOC: o Qual Kreis da mesa", "--type", "meta.config", root=self.root).stdout
+        self.assertIn("📎", meta)
+        self.assertIn("🗂️ Turno de mesa", meta)
+        for mark in ("📏", "🫂", "🏠", "📌", "🎁"):
+            self.assertNotIn(mark, meta)
+        self.assertLess(len(meta), len(play) / 2)
+
     def card_warnings(self) -> list:
         out = json.loads(cli("validate", "demo_roa", "--json", root=self.root).stdout)
         return [w for w in out["warnings"] if w["code"] == "TABLE_CARD"]
