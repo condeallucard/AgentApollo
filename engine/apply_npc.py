@@ -178,6 +178,19 @@ def check_npc_shape(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("TRAJECTORY_SHAPE", f"{rel}: trajetória nova em texto solto; escreva {{\"procura\": \"…\", \"evita\": \"…\", "
                                           f"\"oferece\": \"…\"}} (uma linha cada, sobre o PC e a vida dela) ou \"não definida\" "
                                           f"(policies/npc_conduct.md, Trajetória)")
+    # o NPC de vínculo que decide sem trajetória com forma: o aviso do validate dizia "na próxima decisão dele" e nada cobrava
+    # (achado dante T000225: Aden decidiu várias vezes na S0004 com a trajetória em texto solto; klein, 12 NPCs)
+    bond_at = int((c.universe.rules("social").get("cast_rotation") or {}).get("bond_at_least", 2))
+    for npc in dict.fromkeys(d.get("npc") for d in turn.get("npc_decisions") or []):
+        edge = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), None)
+        if not npc or npc in (pc, patron) or not isinstance((edge or {}).get("bond"), int) or edge["bond"] < bond_at:
+            continue
+        traj = (c.load(f"agent_state/{npc}.json", {}) or {}).get("trajectory")
+        if not (isinstance(traj, dict) or str(traj or "").strip().lower().startswith("não definida")):
+            rep.error("TRAJECTORY_DUE", f"{npc} decide com vínculo {edge['bond']} com o PC e a trajetória "
+                                        f"{'em texto solto' if traj else 'ausente'}: na mesma decisão, --agent-state "
+                                        f"'{{\"trajectory\": {{\"procura\": \"…\", \"evita\": \"…\", \"oferece\": \"…\"}}}}' (o texto velho "
+                                        f"vira as três linhas) ou \"não definida\" (policies/npc_conduct.md, Trajetória)")
     need = {"quer": "procura", "segura": "evita"}
     for o in ops:
         npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")

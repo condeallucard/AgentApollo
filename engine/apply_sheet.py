@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import re
+
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
@@ -247,6 +250,68 @@ def _check_bond_steps(c: Campaign, rep: Report, rel: str, before: dict, after: d
         if delta and len(e.get("history", []) or []) <= len(b.get("history", []) or []):
             rep.error("BOND_UNSOURCED", f"{rel}: vínculo com {e.get('to')} muda sem linha em history (turn, change, why) — "
                                         f"o porquê fica na ficha de vínculo (SM §32)")
+
+
+def _check_bond_review(c: Campaign, turn: dict, rep: Report) -> None:
+    """SM §32 (sobe por cena): quem passou rules/social.json#bond_review.scenes cenas com o PC sem revisão da aresta tem a
+    revisão neste turno — linha em history com change 0 (fica) ou ±1 (achado dante T000225). Depois do _apply_scene: vale
+    para quem está na cena no fim do turno."""
+    from .world import bond_label, bond_reviewed, bond_scenes
+
+    kind = ((turn.get("intent") or {}).get("type") or "")
+    least = int((c.universe.rules("social").get("bond_review") or {}).get("scenes") or 0)
+    pc = c.meta.get("player_character")
+    present = set(c.load("scene.json", {}).get("present") or [])
+    if not least or not turn.get("relevant", True) or pc not in present or kind.startswith(("meta.", "creation.", "world.", "time.")):
+        return
+    for npc, b in sorted(bond_scenes(c, present).items()):
+        if b["scenes"] >= least and not bond_reviewed(turn, npc, pc):
+            rep.error("BOND_STALE", f"{npc}: {b['scenes']} cenas com o PC desde a última revisão do vínculo "
+                                    f"({b['since'] or 'nenhuma'}; vínculo {bond_label(c, b['bond'])}). Revise neste turno: op append "
+                                    f"relationships/{npc} 'edges[to={pc}].history' '{{\"turn\": \"{turn.get('turn')}\", \"change\": 0, "
+                                    f"\"why\": \"<o que as cenas mostraram>\"}}' (0 = fica; ±1 com o op inc no bond; "
+                                    f"rules/social.json#bond_review)", f"relationships/{npc}.json")
+
+
+def trait_names(traits: list) -> dict[str, str]:
+    """Nome em minúsculas → id do traço: o nome, o de antes de '(' ou ':', o que está nos parênteses e os aliases; o nome
+    que serve a dois traços fica de fora ('Sorte de Apeiron' de três bênçãos)."""
+    owners: dict[str, set] = {}
+    for t in traits:
+        if not isinstance(t, dict) or not t.get("id"):
+            continue
+        name = str(t.get("name") or "")
+        # o que vem depois do ':' descreve ("o rio") e marcaria qualquer cena; o nome é o de antes e o dos parênteses
+        parts = [re.split(r"[(:]", name)[0], *re.findall(r"\(([^)]+)\)", name)]
+        for n in {x.strip().lower() for x in [name, *parts, *map(str, t.get("aliases") or [])]}:
+            if len(n) >= 4:
+                owners.setdefault(n, set()).add(t["id"])
+    return {n: next(iter(ids)) for n, ids in owners.items() if len(ids) == 1}
+
+
+def _mark_traits(c: Campaign, turn: dict) -> list[str]:
+    """SM XI-4 (origins.json#mandatory_use): a bênção que importou na cena registra last_relevant_turn. Só à mão, a dante marcou
+    4 vezes em 227 turnos, e o UNUSED_TRAIT acusava o Vislumbre que a narração nomeou 9 vezes (achado dante T000225). Marca o
+    traço do PC que a narração ou a resolução nomeia, ou que um op, rolagem ou feitiço do turno cita como trait:<id>."""
+    kind = (turn.get("intent") or {}).get("type") or ""
+    pc = c.meta.get("player_character")
+    rel = f"entities/characters/{pc}.json"
+    if not pc or kind.startswith(("meta.", "creation.", "world.")) or not c.exists(rel):
+        return []
+    ch = c.load_copy(rel)
+    traits = (ch.get("abilities") or {}).get("traits") or []
+    text = f"{turn.get('narrative') or ''}\n{turn.get('resolution') or ''}".lower()
+    cited = json.dumps([turn.get(k) for k in ("state_changes", "rolls", "casts")], ensure_ascii=False)
+    names = trait_names(traits)
+    hit = {tid for n, tid in names.items() if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text)}
+    hit |= {t["id"] for t in traits if isinstance(t, dict) and f"trait:{t.get('id')}" in cited}
+    marked = [t["id"] for t in traits if isinstance(t, dict) and t.get("id") in hit and t.get("last_relevant_turn") != turn.get("turn")]
+    for t in traits:
+        if isinstance(t, dict) and t.get("id") in marked:
+            t["last_relevant_turn"] = turn.get("turn")
+    if marked:
+        c.stage(rel, ch)
+    return marked
 
 
 def _check_marriages(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

@@ -121,6 +121,10 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
     together = {ev for ev, who in witnesses.items() if len(who) > 1}  # o mesmo fato numa linha só, com o K de cada um
     clip = lambda b: b[:140] + ("…" if len(b) > 140 else "")  # noqa: E731 — shortcut: o inteiro está no knows
     out, stanced = [], False
+    from .world import bond_label, bond_scenes
+
+    bonds = bond_scenes(c, set(shown)) if c.meta.get("player_character") in present else {}
+    review_at = int((c.universe.rules("social").get("bond_review") or {}).get("scenes") or 0)
     for cid, mem in shown.items():
         ch = c.character(cid) or {}
         st = c.load(f"agent_state/{cid}.json", {})
@@ -142,6 +146,11 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             bits = ([seen] if seen else []) + [f"{w} {stance[k]}" for k, w in (("admira", "admira"), ("nao_suporta", "não suporta"),
                                                                               ("teme", "teme")) if stance.get(k)]
             bits += [f"{k} {traj[k]}" for k in ("procura", "evita", "oferece") if str(traj.get(k) or "").strip()]
+            b = bonds.get(cid)
+            if b:  # o nível e a idade da revisão (rules/social.json#bond_review; achado dante T000225: o 🫂 só dava os laços entre eles)
+                due = review_at and b["scenes"] >= review_at
+                bits.insert(0, f"vínculo {bond_label(c, b['bond'])} · revisto {b['since'] or 'nunca'} · {b['scenes']} cena(s) desde"
+                               + (" · revise neste turno (history change 0 = fica, ±1 com o inc; BOND_STALE)" if due else ""))
             if bits:
                 line += "\n      com o PC: " + " · ".join(bits)
                 stanced = stanced or bool(stance)

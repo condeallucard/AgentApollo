@@ -37,7 +37,7 @@ from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
-from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_bond_steps, _check_death_saves, _check_guild_promotion,
+from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_bond_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
                           _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
@@ -253,6 +253,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_arrivals(c, turn, rep)
     _check_private_scene(c, turn, rep)  # antes do _apply_scene: quem entra é o que não estava na cena de antes
     relabeled = _apply_scene(c, turn, relevant, rep)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
+    _check_bond_review(c, turn, rep)  # depois da cena: quem está nela no fim do turno (rules/social.json#bond_review)
     stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
     if end_abs > start_abs and relevant and stale:  # a retomada lê a cena
         rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
@@ -299,6 +300,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if full:
         turn["narrative"] = full
         rep.warn("MENU_APPENDED", "a narração não traz o menu: o apply o põe no fim, igual ao campo menu")
+    _mark_traits(c, turn)  # a bênção que a cena nomeou importou (SM XI-4; origins.json#mandatory_use)
     new_rev = int(meta["revision"]) + 1
     turn["status"] = "applied"
     turn["applied"] = "tool"

@@ -115,7 +115,7 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
   sentidos e a escala do PC valem pela ficha na investigação, sem cara ou coroa
   (`gm/oracle.md` §2).
 - **Uso obrigatório:** bênção registrada que passa um arco sem importar é
-  violação do GM (o engine audita `last_relevant_turn`). Bênção passiva
+  violação do GM (o engine audita `last_relevant_turn` e o grava quando a narração nomeia a bênção). Bênção passiva
   (`"passive": true`: sempre ligada, ou que só dispara numa condição que o
   GM não provoca, como o golpe que mataria) já está valendo: o GM não
   inventa história para dispará-la (decisão do autor).

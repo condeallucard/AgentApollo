@@ -89,6 +89,25 @@ class HeritageTest(SandboxCase):
         self.play(intent={"type": "meta.retcon"}, state_changes=[fix])
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "inicial")
 
+    def test_trait_named_in_the_scene_marks_its_last_turn(self):
+        """SM XI-4 (origins.json#mandatory_use): a bênção que a narração nomeia, pelo nome, pelo nome sem os parênteses ou
+        por alias, ou que o turno cita como trait:<id>, registra last_relevant_turn sozinha. À mão, a dante marcou 4 vezes
+        em 227 turnos e o UNUSED_TRAIT acusava o Vislumbre que a prosa nomeou 9 vezes (achado dante T000225)."""
+        sight = {"id": "olho", "name": "Olho Antigo (Vislumbre)", "kind": "major", "aliases": ["Pupila Dupla"], "narrative_only": True}
+        luck = [{"id": f"sorte_{n}", "name": f"Sorte de Apeiron: {n}", "kind": "minor", "narrative_only": True} for n in ("o rio", "a ponte")]
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", PCF, "abilities.traits", t) for t in [sight, *luck]])
+        unused = lambda: {w["message"].split("'")[1] for w in validate_campaign(self.reopen()).warnings if w["code"] == "UNUSED_TRAIT"}  # noqa: E731
+        self.assertTrue({"olho", "sorte_o rio"} <= unused())
+        self.play(narrative="Ana fecha os olhos; o vislumbre abre um segundo à frente.")
+        tid = self.reopen().meta["current"]["turn"]
+        self.assertEqual(self.char()["abilities"]["traits"][-3]["last_relevant_turn"], tid)
+        self.assertNotIn("olho", unused())
+        self.play(narrative="Uma Sorte de Apeiron qualquer.")  # o prefixo de duas bênçãos não marca nenhuma
+        self.assertTrue({"sorte_o rio", "sorte_a ponte"} <= unused())
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.traits[id=sorte_a ponte].name", "Sorte de Apeiron: a ponte",
+                                    reason="trait:sorte_a ponte")])
+        self.assertNotIn("sorte_a ponte", unused())
+
     def test_locked_trait_waits_for_its_milestone(self):
         """traits[].locked_until (a trava num campo que o engine
         ignorava acusava UNUSED_TRAIT): travado não acusa; a trava sai pelo marco do nível ou acima,

@@ -239,7 +239,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
     "techniques": [{"name": "Lança Dupla", "rank": "intermediario", "effect": "duas lanças no mesmo gesto",
                     "mechanics": {"advantage": {"when": "alvo que só defende de um lado", "counter": "barreira nos dois flancos"}},
                     "source": "treino:agua"}],
-    "traits": [{"id": "sorte_discreta", "kind": "blessing", "name": "Sorte Discreta", "last_relevant_turn": null}],  // "passive": true = bênção passiva, fora do UNUSED_TRAIT (origins.json#mandatory_use)
+    "traits": [{"id": "sorte_discreta", "kind": "blessing", "name": "Sorte Discreta", "last_relevant_turn": null}],  // "passive": true = bênção passiva, fora do UNUSED_TRAIT (origins.json#mandatory_use); o apply grava last_relevant_turn do traço que a narração nomeia (nome, nome antes de "(" ou ":", parênteses, aliases) ou que o turno cita como trait:<id>
     "languages": ["lingua_humana"]
   },
   "training": {"terra": {"hours": 40, "target_rank": "avancado", "tutor": null},
@@ -290,7 +290,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a
   mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (`{procura, evita, oferece}`,
   uma linha cada, ou "não definida"; o texto solto novo é recusado, `TRAJECTORY_SHAPE`, e o antigo avisa; `TRAJECTORY_MISSING`
-  com vínculo ≥ 2) e `stance_vs_pc` (`{line, text, turn}`: a última decisão por `nao_suporta`/`teme` contra o PC, gravada
+  com vínculo ≥ 2, e a decisão dele recusa sem ela, `TRAJECTORY_DUE`) e `stance_vs_pc` (`{line, text, turn}`: a última decisão por `nao_suporta`/`teme` contra o PC, gravada
   pelo engine; abre o lance `dramatica` com o PC).
 - **Ofício social** (`profile.social_category`, opcional: comum, profissional,
   elite_mortal, santo_mente_treinada…, as linhas de `rules/checks.json#social_dc`):
@@ -496,7 +496,7 @@ mundo em camadas (`WORLD_LAYERS`): rosto, ferida e relógio dela são do jogador
 ## `relationships/<id>.json`
 
 ```json
-{"from": "npc_lilia", "edges": [{"to": "pc_rudi", "bond": 2, "attitude": "friendly", "romance": false, "wants": "…", "wound": "…", "last_scene": "T000003", "history": [{"turn": "T000003", "change": 1, "why": "ele a defendeu"}]}]}
+{"from": "npc_lilia", "edges": [{"to": "pc_rudi", "bond": 2, "attitude": "friendly", "romance": false, "wants": "…", "wound": "…", "history": [{"turn": "T000003", "change": 1, "why": "ele a defendeu"}]}]}
 ```
 
 Vale também entre NPCs (pai e filha, rivais, mestre e aprendiz), do ponto de vista de quem é o arquivo: o NPC que
@@ -506,6 +506,9 @@ contato e a situação dramática da iniciativa e a linha "entre eles" do bloco 
 `bond` 0–5 (`rules/social.json#bond_levels`); só sobe em turno de cena
 (nunca com `intent.type` começando por `time.`), ±1 por turno
 (`BOND_JUMP`) e com a linha em `history` no mesmo turno (`BOND_UNSOURCED`).
+A revisão é por cena (`rules/social.json#bond_review`): o 🫂 mostra o nível, a última revisão e as cenas
+desde ela; com `scenes` cenas sem revisão, o turno com ele na cena recusa (`BOND_STALE`) até uma linha em
+`history` (change 0 = fica). A última cena sai dos turnos: `last_scene` é legado e nenhum código o lê.
 `romance: true` e `conjuge` exigem os dois lados adultos (política de
 conteúdo). `romance` é interesse romântico dito ou mostrado em cena; desejo
 ou uma noite sem promessa não é romance (`rules/social.json#romance`). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",

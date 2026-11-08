@@ -133,5 +133,49 @@ class FamilyTest(SandboxCase):
         self.play(intent={"type": "world.birth"}, state_changes=[create("rules", "entities/characters/npc_aldric.json", kid)])
 
 
+class BondReviewTest(SandboxCase):
+    """SM §32 (sobe por cena) e rules/social.json#bond_review: o vínculo se revisa no turno, não só no /salvar. Achado
+    dante_silbern T000225: 52 turnos sem /salvar e nenhum vínculo mudou; o 🫂 não mostrava o nível com o PC."""
+
+    review_bonds = True
+    PLACES = ("loc_vila", "loc_mata", "loc_fittoa", "loc_roa", "loc_ars")
+
+    def walk(self, n):  # n cenas novas com Bruno e a Ana: cada lugar novo no mesmo dia é uma cena
+        for loc in self.PLACES[1:n + 1]:
+            self.play(scene={"location": loc, "present": [PC, "npc_bruno"]})
+
+    def test_stale_bond_refuses_until_reviewed_in_the_turn(self):
+        least = int(self.u.rules("social")["bond_review"]["scenes"])
+        self.walk(least - 1)
+        self.play()  # o lugar não muda: a mesma cena, sem recusa
+        self.play(scene={"location": "loc_vila", "present": [PC, "npc_bruno"]})  # a cena de número 'least'
+        codes = self.assert_refused("BOND_STALE")
+        rel = "relationships/npc_bruno.json"
+        self.play(state_changes=[op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history",
+                                    {"turn": "T", "change": 0, "why": "fica: só trabalho junto"})])
+        self.play()  # revisto: o contador zera
+        self.assertIn("BOND_STALE", codes)
+
+    def test_review_resets_and_scene_line_shows_the_level(self):
+        from engine.memory import npc_lines
+
+        self.walk(2)
+        text = "\n".join(npc_lines(self.reopen()))
+        self.assertIn("com o PC: vínculo 1 (afinidade) · revisto nunca · 2 cena(s) desde", text)
+        rel = "relationships/npc_bruno.json"
+        self.play(state_changes=[op("npc:npc_bruno", "inc", rel, f"edges[to={PC}].bond", 1),
+                                 op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", why(1))])
+        text = "\n".join(npc_lines(self.reopen()))
+        self.assertIn("vínculo 2 (confiança) · revisto T", text)
+        self.assertIn("0 cena(s) desde", text)
+
+    def test_npc_away_from_the_pc_does_not_count(self):
+        from engine.world import bond_scenes
+
+        for loc in self.PLACES[1:]:
+            self.play(scene={"location": loc, "present": [PC]})
+        self.assertEqual(bond_scenes(self.reopen(), {"npc_bruno"})["npc_bruno"]["scenes"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

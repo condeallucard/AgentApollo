@@ -17,6 +17,12 @@
     "Regressão é possível e narrada com aviso (negligência, ferida tocada, promessa quebrada)",
     "Nível 3+ = a intimidade existe nas cenas"
   ],
+  "bond_review": {
+    "source": "SM §32 (sobe por cena; ficha com a última cena) e §41 (pós-aventura: vínculos que se moveram?); rpg_adaptation",
+    "scenes": 4,
+    "rule": "Cena = (dia, lugar) de um turno de jogo em que o NPC está na cena com o PC ou decide nela. O 🫂 do turn new mostra, na linha 'com o PC', o vínculo com o nome do nível, o turno da última revisão e as cenas desde ela. Com 'scenes' cenas ou mais sem revisão, o turno de jogo em que ele está na cena recusa (BOND_STALE) até o GM revisar a aresta dele para o PC no mesmo turno: linha em history (turn, change, why) com change 0 (fica, com o porquê) ou ±1 junto do inc no bond. A revisão do /salvar (session review) continua.",
+    "note": "Achado dante_silbern T000225 (2026-11-08): na S0004, 52 turnos sem /salvar, nenhum vínculo mudou (Frida em 1 depois do juramento e do banho); o único gatilho era o session review. Medido nas duas mesas, cenas sem revisão por NPC: dante até 11 (Aden), Gerard e Pernida 9, Rolf 7, Frida e Hilda 6; klein até 10 (Apeiron). Recusas que o limiar daria no histórico: 3 cenas = dante 40 e klein 25; 4 = 25 e 10; 5 = 15 e 6 (em ~228 turnos cada). 4 fica no meio: companheiro de todo dia revisa a cada 2 a 3 dias de jogo. Outros jogos revisam por cena e mostram a mudança na hora (Persona: o rank do social link a cada encontro; Monsterhearts e Masks: strings e influência movidas dentro da cena); a revisão periódica do Pendragon (fase de inverno) é o modelo do session review, que falha em sessão longa."
+  },
   "attitudes": [
     "hostile",
     "cold",

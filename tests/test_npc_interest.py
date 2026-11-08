@@ -164,6 +164,22 @@ class StanceTest(SandboxCase):
 
 
 class TrajectoryAndTopicsTest(SandboxCase):
+    def test_bond_npc_decision_writes_the_trajectory(self):
+        """O NPC de vínculo (cast_rotation.bond_at_least) decide com trajetória {procura, evita, oferece} ou 'não definida':
+        o TRAJECTORY_MISSING do validate dizia "na próxima decisão dele" e nada cobrava (achado dante T000225)."""
+        rel = "relationships/npc_bruno.json"
+        self.play(state_changes=[op("rules", "set", rel, "edges[to=pc_ana].bond", 2),
+                                 op("rules", "append", rel, "edges[to=pc_ana].history", {"turn": "T", "change": 1, "why": "o pior dia"}),
+                                 op("gm", "set", "entities/characters/npc_bruno.json", "profile.topics", ["o moinho", "a colheita"])])
+        decide = {"npc": "npc_bruno", "decision": "ajuda no celeiro", "uses_knowledge": [], "perceived": []}
+        self.assert_refused("TRAJECTORY_DUE", npc_decisions=[decide])
+        st = self.c.load_copy("agent_state/npc_bruno.json")
+        self.c.write_now("agent_state/npc_bruno.json", dict(st, trajectory="quer ver a vila crescer"))  # o texto solto de antes
+        self.assert_refused("TRAJECTORY_DUE", npc_decisions=[decide])
+        self.play(npc_decisions=[dict(decide, agent_state={"trajectory": {"procura": "a vila crescer", "evita": "o agiota",
+                                                                          "oferece": "o celeiro"}})])
+        self.play(npc_decisions=[decide])
+
     def test_new_trajectory_has_shape(self):
         decide = {"npc": "npc_bruno", "decision": "pensa nela", "uses_knowledge": [], "perceived": []}
         self.assert_refused("TRAJECTORY_SHAPE", npc_decisions=[dict(decide, agent_state={"trajectory": "entrou num labirinto"})])
@@ -177,6 +193,7 @@ class TrajectoryAndTopicsTest(SandboxCase):
                   npc_decisions=[decide])  # vínculo 0: só o aviso
         self.play(state_changes=[create("npc:npc_carla", "relationships/npc_carla.json", {"from": "npc_carla", "edges": [
             {"to": PC, "bond": 2, "attitude": "friendly", "history": []}]})])
+        decide = dict(decide, agent_state={"trajectory": "não definida"})  # vínculo 2 decide com trajetória (TRAJECTORY_DUE)
         self.assert_refused("NPC_NO_TOPICS", npc_decisions=[decide])
         self.play(state_changes=[op("gm", "set", "entities/characters/npc_carla.json", "profile.topics", ["a ronda", "o irmão"])],
                   npc_decisions=[decide])

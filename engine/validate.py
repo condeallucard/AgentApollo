@@ -586,10 +586,10 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
                 traj = (c.load(f"agent_state/{src}.json", {}) or {}).get("trajectory")
                 if not traj:
                     rep.warn("TRAJECTORY_MISSING", f"{src} tem vínculo {bond} com o PC e nenhuma trajetória em agent_state "
-                                                   f"({{procura, evita, oferece}}; 'não definida' vale, ausente não)", rel)
+                                                   f"({{procura, evita, oferece}}; 'não definida' vale, ausente não; a próxima decisão dele recusa sem ela: TRAJECTORY_DUE)", rel)
                 elif isinstance(traj, str) and not traj.strip().lower().startswith("não definida"):  # recado nº 35: o diário
-                    rep.warn("TRAJECTORY_MISSING", f"{src}: a trajetória é texto solto; na próxima decisão dele, reescreva como "
-                                                   f"{{procura, evita, oferece}} (policies/npc_conduct.md, Trajetória)", rel)
+                    rep.warn("TRAJECTORY_MISSING", f"{src}: a trajetória é texto solto; a próxima decisão dele a reescreve como "
+                                                   f"{{procura, evita, oferece}} ou recusa (TRAJECTORY_DUE; policies/npc_conduct.md, Trajetória)", rel)
                 if not (chars[src].get("profile") or {}).get("unique"):
                     rep.warn("PERSON_INCOMPLETE", f"{src} tem vínculo {bond} com o PC e nenhum profile.unique (o detalhe que só "
                                                   f"essa pessoa tem)", rel)

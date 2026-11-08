@@ -165,6 +165,60 @@ def bond_with_pc(c: Campaign, npc: str) -> int | None:
     return max(bonds) if bonds else None
 
 
+def bond_reviewed(turn: dict, npc: str, pc: str) -> bool:
+    """O turno revisa o vínculo do NPC com o PC: op na aresta dele para o PC que toca bond ou history (change 0 = fica),
+    ou a aresta nova para o PC (rules/social.json#bond_review)."""
+    for s in turn.get("state_changes") or []:
+        if s.get("file") != f"relationships/{npc}.json":
+            continue
+        path = str(s.get("path") or "")
+        if (f"to={pc}]" in path and re.search(r"\]\.(bond|history)\b", path)) or (
+                path == "edges" and isinstance(s.get("value"), dict) and s["value"].get("to") == pc):
+            return True
+    return False
+
+
+def bond_scenes(c: Campaign, npcs: set[str] | None = None) -> dict[str, dict]:
+    """Por NPC com aresta para o PC: o vínculo, o turno da última revisão (op na aresta, ou o 'turn' da última linha de
+    history) e as cenas com o PC desde ela; cena = (dia, lugar) de um turno de jogo em que ele estava na cena ou decidiu
+    (rules/social.json#bond_review; achado dante T000225: 52 turnos sem revisão, só o /salvar lembrava)."""
+    pc = c.meta.get("player_character")
+    out: dict[str, dict] = {}
+    for rel in c.listdir("relationships"):
+        npc = c.load(rel).get("from") or rel.rsplit("/", 1)[-1][:-5]
+        if npc == pc or (npcs is not None and npc not in npcs) or (c.character(npc) or {}).get("kind") != "npc":
+            continue
+        edge = next((e for e in c.load(rel).get("edges") or [] if e.get("to") == pc), None)
+        if edge is None:
+            continue
+        lines = [str(h.get("turn") or "") for h in edge.get("history") or [] if isinstance(h, dict)]
+        out[npc] = {"bond": edge.get("bond"), "since": max(lines) if any(lines) else None, "scenes": set()}
+    if not out:
+        return {}
+    loc, present = None, []
+    for rel in c.listdir("turns"):  # do mais velho ao mais novo: a cena (lugar e presentes) passa de um turno ao outro
+        t = c.load(rel)
+        if t.get("status") != "applied":
+            continue
+        scene = t.get("scene") or {}
+        loc, present = scene.get("location", loc), scene.get("present", present) or []
+        play = not ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time."))
+        here = set(present) | {d.get("npc") for d in t.get("npc_decisions") or [] if not d.get("initiative")}
+        day = (t.get("clock_after") or {}).get("absolute_day")
+        for npc, b in out.items():
+            if t.get("turn") == b["since"] or bond_reviewed(t, npc, pc):
+                b["since"], b["scenes"] = t.get("turn"), set()
+            elif play and npc in here and pc in present:
+                b["scenes"].add((day, loc))
+    return {npc: dict(b, scenes=len(b["scenes"])) for npc, b in out.items()}
+
+
+def bond_label(c: Campaign, bond) -> str:
+    """O nível com o nome (rules/social.json#bond_levels)."""
+    name = (c.universe.rules("social").get("bond_levels") or {}).get(str(bond))
+    return f"{bond} ({name})" if name else str(bond)
+
+
 def bond_npcs(c: Campaign) -> set[str]:
     """NPCs de vínculo: vínculo com o PC ≥ rules/social.json#cast_rotation.bond_at_least."""
     pc = c.meta.get("player_character")
