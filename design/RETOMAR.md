@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 35 aplicado na leva 114 (2e2e252f, ajuste aac8a4eb) e conferido: o interesse da NPC pelo PC pelo CAR (leitura 2), profile.stance, trajetória {procura, evita, oferece}, topics no uso; estudo em design/pesquisa/interesse-npc.md. Próximo: confirmar que o autor colou o OOC da dante (dev/ooc-pendente.md, leva 114) e medir nos próximos turnos da dante a linha 💞, a trajectory.procura da que quer, o --stance e o dramatica com o PC; o OOC da klein espera o desejo do Klein (autor: depois). Seguem de antes: medir o nome do poder na boca e o coro ouvido pela área no próximo cast de herança da dante; depois a fila do design/MEMORIA.md (recap D12, retcon.kind D11). O próximo recado é o nº 36. Nunca mandar mensagem ao DEV sem avisar o autor antes.
-- **Escrito em:** 2026-11-08 05:38 UTC
+- **Próximo passo:** Recado nº 36 aplicado na leva 116 (9eaea9a9) e conferido: aréolas e mamilos no profile.body (slot sob_a_roupa), BODY_MISSING, flag exposicao e EXPOSURE_UNFLAGGED; [Design] T000218 respondido; OOC enviado ao SESSÃO em 08/11 e aba DEV arquivada. Próximo: conferir se o SESSÃO aplicou o OOC (Frida sem aréolas no build, Hilda com aréolas no body) e medir nos próximos turnos da dante quantas adultas ganham o body completo e se a exposicao sai sem catálogo; seguem do nº 35 a linha 💞, a trajectory.procura e o --stance; depois a fila do design/MEMORIA.md (recap D12, retcon.kind D11). Não acrescentar replay nem simulação ao fluxo do Dev (autor, 08/11: custo). O próximo recado é o nº 37. Nunca mandar mensagem ao DEV sem avisar o autor antes.
+- **Escrito em:** 2026-11-08 07:26 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
