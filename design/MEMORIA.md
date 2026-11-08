@@ -5,6 +5,18 @@
 
 ## Estado (2026-11-08)
 
+- **08/11, noite (2):** o [Design] da dante/T000228 (servidão em Freixo depois do perdão do tratado; retcon T000229,
+  refeito no T000230) foi medido e decidido com o autor. Virou a **Parte B do recado nº 37**, ainda não enviado. Achados
+  da medida:
+  - o tratado estava na ficha do domínio, e o `consulted` do T000228 está vazio; o SCH0018 e o F0083 ligavam a soltura ao
+    arauto do dia 43;
+  - o `theme_holders` não filtra `retracted`: F0105 e F0106 são hoje os dois primeiros portadores em Freixo;
+  - a lei de domínio só cobre a capital.
+  Decidido: o Lichtreich nunca foi escravista (lei do domínio, por OOC); onde a lei do lugar faz do tema um crime (Milis
+  pelo `laws.json`, confirmado pelo autor, ou lei da mesa), a cena não conta para o 🌑, como regra geral; a 📎 da
+  primeira cena no domínio. **Lição:** eu recomendei devolver o contador no retcon sem medir o efeito na mesa (traria o
+  🌑 já na primeira cena em Freixo). O autor recusou: "tomar decisões que mexe na campanha assim, sem conversar comigo é
+  complicado". Recomendação que muda a mesa diz que muda, com o efeito medido.
 - **08/11, noite:** os dois [Design] da dante de 08/11 (a linha 🤝 do T000225 e o menu do T000222, que pôs no Dante a
   decisão da ombreira do Gerard) foram medidos e decididos com o autor; viraram o **recado nº 37**, em rascunho em
   `design/recado-dev.md`. Os dois [DEV] irmãos já saíram na leva 117 (`61080326`: `BOND_STALE` a cada 4 cenas, o
@@ -112,8 +124,10 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-00000000000000000. **Recado nº 37 (08/11): em rascunho, ainda não enviado.** É a linha de consequência conferida (🤝 e 💧)
-   e a decisão do NPC fora do menu. Decisões do autor (pop-up):
+00000000000000000. **Recado nº 37 (08/11): em rascunho, ainda não enviado.** Parte A: a linha de consequência conferida
+   (🤝 e 💧) e a decisão do NPC fora do menu. Parte B (servidão de Freixo, T000228): B1 retratado não carrega tema; B2 o
+   tema que a lei do lugar proíbe não conta; B3 a lei de domínio no domínio inteiro; B4 a 📎 da primeira cena no domínio;
+   B5 o `tail` do 🌑; B6 o OOC da lei do Lichtreich. Decisões do autor na Parte A (pop-up):
    - uma conferência só no apply para o 🤝 (o `inc` no `bond`) e o 💧 do cast, com a linha pronta na mensagem; o
      "fica" não pede linha;
    - as 🤝 da revisão do /salvar aparecem no fechamento (troca E na `rpg-end-session`);
@@ -124,7 +138,9 @@
    **Falta:**
    - o autor dar o clear no chat DEV, e então liberar o envio (autor, 08/11: "me avise que antes eu vou dar clear
      nele");
-   - conferir a leva: o diff, os testes que o recado pede, e se a dante sai com 🤝 em toda subida do `BOND_STALE`.
+   - conferir a leva: o diff, os testes que o recado pede, e se a dante sai com 🤝 em toda subida do `BOND_STALE`;
+     na Parte B, `law_status` do Vale = crime depois do OOC, o contador parado nas cenas do Vale e nenhum F0104–F0106
+     no 🌑.
 
    **Lição:** a regra escrita sem conferência falha em cerca de 1 de 3 turnos, até na linha mais simples. Antes de
    escrever regra nova, procure a que já existe e o ponto de uso que falta.
