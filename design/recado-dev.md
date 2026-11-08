@@ -3,9 +3,9 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–36) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 37 — a linha de consequência conferida (🤝 e 💧), a decisão do NPC fora do menu e o tema onde a lei o proíbe (2026-11-08)
+## Nº 37 — a linha de consequência conferida (🤝 e 💧), a decisão do NPC fora do menu, o tema onde a lei o proíbe e o 🌑 com a outra face (2026-11-08)
 
-> Duas partes, uma leva: **A** (🤝, 💧, menu) e **B** (a servidão de Freixo, T000228), no fim do recado.
+> Três partes, uma leva: **A** (🤝, 💧, menu), **B** (a servidão de Freixo, T000228) e **C** (três temas novos no 🌑).
 
 ## Parte A — a linha de consequência e o menu
 
@@ -193,9 +193,10 @@ novo:
    tudo segue como está. O Dev decide o nome do campo.
    **A B2 não limpa o lugar** (autor, 08/11: "apenas não somos escravistas. Mas de resto tem muita coisa"). Ela pausa
    só o tema que a lei proíbe. A violência e a tragédia continuam contando ali, e as duas faces do Mundo Pleno seguem
-   (`content.md` §3): bordel e casa de prazer, desejo pago, quem tem posses e contrata empregada(o) também para o desejo
-   além do trabalho, entre adultos e com consentimento (`CONSENT_REQUIRED`). A mensagem que o Dev escrever para o lugar
-   pausado não pode sugerir "lugar limpo".
+   (`content.md` §3): o desejo com preço, a pobreza e o crime da Parte C, entre adultos. A mensagem que o Dev escrever para o lugar pausado não pode sugerir "lugar limpo"; quem
+   pratica o tema proibido ali entra pelo tema `crime` (C).
+   **A escravidão continua tema do 🌑 em todo o resto do mundo** (autor, 08/11: "Escravidão entra, só não entra no
+   Lichtreich porque é contra lei, como Milis").
 3. **B3 — lei de domínio no domínio inteiro:** `scope: dominio:<id>` vale para todos os lugares do domínio, não só para a
    `capital`. O Dev decide de onde sai a lista (`sentimento`, um campo de lugares ou a cadeia).
 4. **B4 — a 📎 da primeira cena no domínio:** o `turn new` de uma cena num lugar de domínio do PC, sem cena anterior ali,
@@ -218,3 +219,131 @@ skill) não muda.
   capital; a 📎 sai na primeira cena do domínio e não sai na segunda.
 - Na dante, depois do OOC: `law_status` do Vale = crime; o contador da escravidão não anda nas cenas do Vale; o 🌑 nunca
   lista F0104 a F0106.
+
+## Parte C — o 🌑 ganha a outra face do Mundo Pleno: desejo com preço, pobreza e crime
+
+> **Origem:** o autor, 08/11, ao revisar a Parte B: "não somos escravistas, mas podemos ter bordéis, pessoas mais ricas
+> que contratam empregado ou empregada e acabam usando-os"; "tem muito tema para usar aqui que não seja escravidão".
+>
+> **Decidido pelo autor** (08/11, pop-up): entram `desire_price`, `poverty` e `crime`; o ecchi de situação fica de fora
+> (já sai sozinho). A escravidão segue como está, salvo onde a lei a proíbe (B2).
+> **Correção do autor ao Designer, que guia o tema:** ninguém é contratado "também para a cama". A pessoa é contratada
+> para servir, e depois acontece: às vezes é desejo dos dois; mais vezes, o patrão pressiona com a demissão e ela cede.
+> "Se for bonitinho como o modelo quer, não vira parte do Mundo Sombrio." O tema é peso, não romance.
+
+### Por quê (medido em 08/11: dante 180 turnos narrados, klein 174)
+
+- **O 🌑 só conhece a face cruel** (`rules/narration.json#clean_world.themes`: escravidão, violência, tragédia). O
+  `content.md` §3 pede as duas faces ("o banquete e a fome"), e o §2 diz que o peso aparece sem o jogador pedir. Nada
+  lembra a outra face, e por isso o aviso só sabe empurrar a escravidão.
+- **Na prosa:** pobreza em 3 turnos em cada mesa (maiores intervalos: 114 e 112); crime em 1 na dante e 13 na klein;
+  bordel e cortesã em 22 e 7, e **0 nos últimos 40 turnos das duas**; patrão e criada com desejo em 5 e 2. O corpo e o
+  ecchi já saem (135 de 180 na dante), e por isso ficam fora.
+- **O ruído, medido:** o replay com os padrões abaixo e a regra de hoje (20 cenas, depois a cada 5) dá dante 19/24/30
+  avisos e klein 12/25/9 (desejo/pobreza/crime). Com os seis temas e **um aviso por cena** (o mais atrasado), dá 58 de
+  180 turnos na dante e 63 de 174 na klein, contra 22 e 25 hoje. É o teto, medido num passado sem nenhum desses temas;
+  cada tema narrado zera o contador. Mesmo assim, seis avisos num turno empurrariam o Mestre a forçar a cena (o medo do
+  autor), e por isso existe o C3.
+
+### O que muda
+
+1. **C1 — três temas no `clean_world.themes`**, com o mesmo mecanismo de hoje (contador, portador, `theme_skip`, quadro
+   de fundo ou vontade de quem carrega). Cada tema ganha `faces`: os tipos de portador que o Mestre pode procurar pelo
+   oráculo ("há … neste lugar?") quando ninguém do estado o carrega. A face é uma pergunta ao mundo, nunca uma cena
+   pronta: o oráculo diz se existe, e quem existe age pela vontade dele (BIBLIA §0). Padrões de partida, que o Dev mede
+   e ajusta:
+
+   ```json
+   "desire_price": {
+     "label": "desejo com preço",
+     "pattern": "bordel|bord[ée]is|cortes[ãa]|casa de prazer|prostitu|meretri|rameira|cafet[ãa]|amante\\b|dote\\b|patr[ãa]o\\w* .{0,80}(cama|quarto|demit|despedi)|(criad|empregad|camareir)\\w* .{0,80}(cama|quarto d[oa] (patr|senhor)|demit|despedi)",
+     "faces": [
+       "a criada contratada para servir que o patrão quer: ela cede porque ele ameaça pô-la na rua e a família vive do salário; ou o desejo é dos dois e vira escândalo quando a esposa descobre",
+       "a criada grávida mandada embora sem a paga do mês",
+       "o criado ou cavalariço que a senhora da casa chama ao quarto e que não pode dizer não sem perder o lugar",
+       "a casa de prazer por dentro: a dívida com a casa que nunca fecha, a cafetina que fica com a metade, o cliente que bate e paga a mais para ninguém falar",
+       "o favor na cama como moeda: o guarda que libera a carroça, o mestre de guilda que dá o contrato, o senhorio que perdoa o aluguel",
+       "a filha adulta casada com o velho rico para pagar a dívida da casa",
+       "a amante mantida, e a esposa que sabe e se cala pela casa"
+     ]
+   },
+   "poverty": {
+     "label": "pobreza e fome",
+     "pattern": "mendig|fome\\b|faminto|famint|esmola|casebre|barraco|mis[ée]ri|andrajo|sopa dos pobres",
+     "faces": [
+       "o mendigo da escadaria do templo",
+       "a família que come o pão dormido e vende a cadeira no inverno",
+       "a criança que carrega água ou rouba fruta para o irmão",
+       "a viúva que vende o anel do marido; o velho que o inverno leva",
+       "a fila da sopa dos pobres, maior quando o pão sobe",
+       "o aventureiro que voltou aleijado e pede na porta da guilda"
+     ]
+   },
+   "crime": {
+     "label": "crime",
+     "pattern": "ladr[ãa]o|ladr[õo]es|\\broub|\\bfurt|contraband|suborn|propina|batedor de|assalt|agiota|extors|gangue|quadrilha",
+     "faces": [
+       "o batedor de carteira da feira; o ladrão de cavalos",
+       "o agiota que quebra dedos, e a dívida que passa ao filho",
+       "o guarda subornado; o juiz comprado",
+       "o contrabando na ponte ou no porto",
+       "a gangue que cobra proteção das bancas e põe fogo na que não paga",
+       "onde a lei proíbe a escravidão (B2): o traficante escondido, a carroça fechada que passa de noite"
+     ]
+   }
+   ```
+2. **C2 — o aviso mostra uma face** (sorteada, ou a primeira ainda não usada; o Dev decide) só quando não há portador no
+   estado, junto do trecho do cânone que já sai hoje. Com portador, nada muda.
+3. **C3 — um 🌑 por cena:** quando mais de um tema vence no mesmo turno, sai só o mais atrasado. Os outros esperam a cena
+   seguinte, sem passar do limite. O Dev confere se isso muda o replay dos três temas de hoje.
+4. **C4 — o tema que falta no `config.content.themes` vale `present`** (o Mundo Pleno não tem dial no mundo,
+   `gm_conduct.md` §8; o `absent` saiu). Assim as duas mesas e o `_template` ganham os temas novos sem OOC. Se o Dev
+   preferir o preset, então vai OOC às duas mesas.
+5. **C5 — a contagem dos temas novos começa na leva**, sem retroativo: o primeiro aviso sai 20 cenas depois, e não no
+   turno seguinte à leva.
+6. **Sem mudança no consentimento.** O tema entra como peso do mundo entre NPCs: como quadro de fundo ("peso mostrado,
+   não nomeado": o rosto da criada no dia seguinte, a esposa que fecha a porta) ou pela vontade de quem o carrega. Numa
+   cena íntima com o PC, vale todo o `content.md` §4 (`CONSENT_REQUIRED`, a decisão de cada NPC no turno). Todas as
+   faces são de adultos (§1, inviolável).
+
+### Texto pronto (troca T, `universes/mushoku_tensei/policies/content.md` §2, dois trechos, saldo −21 bytes)
+
+Trecho 1 (+34). Atual:
+```
+| `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
+
+**O registro de tom é ÚNICO e não tem nível** (SM §33, patch 7.7): o mais
+direto e adulto possível DENTRO dos limites fixos. O que a sessão zero
+calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
+§31) — não a intensidade do registro.
+```
+novo:
+```
+| `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
+| `desire_price` (desejo com preço) | `present` · `background` |
+| `poverty` (pobreza e fome) | `present` · `background` |
+| `crime` (crime) | `present` · `background` |
+
+**O registro de tom é ÚNICO e não tem nível** (SM §33, patch 7.7): o mais
+direto e adulto possível DENTRO dos limites fixos.
+```
+sai: a frase que repete o primeiro parágrafo do §2 ("regula a **exposição** a temas pesados").
+
+Trecho 2 (−55). Atual:
+```
+- **Nudez de adulto com anatomia concreta** (decisão do autor, transposta
+  do NARUTO RPG, `core/INVARIANTES.md` §3): quando
+```
+novo:
+```
+- **Nudez de adulto com anatomia concreta** (decisão do autor): quando
+```
+sai: o caminho de outro repositório, que o Mestre não abre (o mesmo corte da F1).
+
+### Como o Designer confere (Parte C)
+
+- Testes que reprovam antes e passam depois: 20 cenas sem pobreza avisam `poverty`, com uma face quando não há
+  portador; dois temas vencidos no mesmo turno dão um aviso só; campanha sem o tema no config conta como `present`; o
+  contador novo começa em 0 na leva.
+- Nas próximas cenas da dante: o primeiro 🌑 de um tema novo entra como quadro de fundo ou pela vontade de quem o
+  carrega, nunca como cena solta, NPC que sofre diante do PC ou opção no menu.

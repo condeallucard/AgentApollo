@@ -1,42 +1,35 @@
 # Bíblia do Designer
 
-> F3, em construção. O "porquê" e o "como" do storytelling deste RPG, para o GM em jogo
-> (o GM de cada mesa, em qualquer host) e para o DEV. Não é regra ainda: na F5 o Designer entrega
-> o texto pronto por troca, e o DEV aplica nas `policies/`, com simulação jogada antes.
-> Base: o diagnóstico F2 (no git: `git show 486a7876:design/DIAGNOSTICO.md`).
+> O porquê e o como do storytelling deste RPG. Quem lê são o autor, o Designer e o DEV. O Mestre
+> lê as regras que saíram daqui (`policies/`, `rules/`, a saída do engine), nunca esta bíblia.
+> Só entra aqui o que vale hoje. O que foi superado sai e fica no git (`git log -- design/BIBLIA.md`).
 >
-> Capítulos: **1. O mundo em camadas e o curador** · **2. O menu de ação** · **3. A
-> página-mangá** · **4. Personagem com assinatura** · **5. Lugar com tema**.
+> Capítulos: **0. Causa antes de drama** · **1. O mundo em camadas e o curador** · **2. O menu**
+> · **3. A página-mangá** · **4. Personagem** · **5. Lugar com tema** · **6. O Mundo Pleno e o 🌑**
+> · **7. O ofício do Designer**.
 >
-> **Decisão do autor (2026-10-27): as duas mesas narram no presente do indicativo.** O
-> pretérito da mesa da dante era evasão, não estilo.
+> Os exemplos vêm das páginas que existem: a klein, a dante de hoje (`dante_silbern`) e a mesa antiga
+> da dante (tag `arquivo/mestre-grokbot`). São exemplos de design, não fatos de campanha.
 
 ---
 
-## 0. Causa antes de drama (o princípio que vale para todos os capítulos)
+## 0. Causa antes de drama (vale para todos os capítulos)
 
-**Nada acontece para entreter o PC. Tudo acontece porque tem um porquê no mundo.** O drama
-é consequência, nunca objetivo. Se não há motivo gravado, não há história; e isso também é
-mundo vivo.
+**Nada acontece para entreter o PC. Tudo acontece porque tem um porquê no mundo.** O drama é
+consequência, nunca objetivo. Sem motivo gravado não há história, e isso também é mundo vivo.
 
-- **O teste do PC preguiçoso** (o autor já fez numa campanha de outro projeto): um PC que
-  não faz nada precisa ver um mundo que vive. O preço muda, o vizinho casa, a estação vira,
-  a guerra longe chega como o preço do pão. E **ninguém vem atrás dele**: nada de nêmesis,
-  ataque ou mistério apontado para quem não deu motivo. Se o desenho só funciona com um herói
-  ativo, ele está forçando história.
-- **Proporção de causa:** um pacificador não tem nêmesis pessoal. No máximo, alguém que se
-  incomodou, e com um porquê muito bem explicado. O tamanho da reação é o tamanho do que o
-  PC fez a essa pessoa.
-- **Tudo com o porquê dito:** cada coisa do mundo que chega ao PC tem um caminho de causa
-  que se consegue contar (onde ele está, o que ele compra, quem ele conhece, o que ele fez,
-  a fama que chegou antes dele).
-- **A bíblia é do sistema, não de uma mesa.** Os exemplos vêm da klein e do dante porque são
-  as páginas que existem; a regra tem que valer para qualquer campanha, inclusive a do PC
-  que não faz nada.
+- **O teste do PC que não faz nada:** ele precisa ver um mundo que vive. O preço muda, o vizinho
+  casa, a estação vira, a guerra longe chega como o preço do pão. E **ninguém vem atrás dele**:
+  nada de nêmesis, ataque ou mistério apontado para quem não deu motivo. Se o desenho só funciona
+  com um herói ativo, ele está forçando história.
+- **Proporção de causa:** um pacificador não tem nêmesis. No máximo, alguém que se incomodou, com o
+  porquê bem explicado. A reação tem o tamanho do que o PC fez a essa pessoa.
+- **Tudo com o porquê dito:** o que chega ao PC tem um caminho de causa que se consegue contar
+  (onde ele está, o que compra, quem conhece, o que fez, a fama que chegou antes dele).
+- **A bíblia é do sistema, não de uma mesa:** a regra vale para qualquer campanha.
 
-Este princípio vence qualquer técnica dos capítulos abaixo. Isso já é regra do projeto:
-consequência natural, nunca punição; nada converge à força; o mundo não escala contra o PC
-(AGENTS.md §11 e §13; `agents/world.md`).
+Isso já é regra do projeto: consequência natural, nunca punição; nada converge à força; o mundo
+não escala contra o PC (AGENTS.md §11 e §13).
 
 ---
 
@@ -44,246 +37,129 @@ consequência natural, nunca punição; nada converge à força; o mundo não es
 
 ### 1.1 O princípio
 
-O mundo existe antes do PC e é maior que ele. O PC entra numa história que já estava
-andando (Frieren, One Piece). Isso pede **dois motores**, e um sem o outro falha:
+O mundo existe antes do PC e é maior que ele: o PC entra numa história que já andava (Frieren,
+One Piece). Isso pede dois motores, e um sem o outro falha:
 
-- **o mundo que simula:** poderes com vontade própria, em várias escalas, andando com ou sem
-  o PC olhando;
-- **o curador:** escolhe, do que o mundo já fez, o que o PC consegue perceber de onde está,
-  e por qual porta. A saída crua de uma simulação não é história (James Ryan): alguém tem
-  que escolher o que contar.
+- **o mundo que simula:** poderes com vontade própria, em várias escalas, andando com ou sem o PC;
+- **o curador:** escolhe, do que o mundo já fez, o que o PC consegue perceber de onde está, e por
+  qual porta. A saída crua de uma simulação não é história (James Ryan).
 
-**O que não se copia do RimWorld:** o contador de histórias dele escolhe o próximo evento
-pela curva de tensão e gera ameaça na medida da riqueza da colônia. Aqui isso é proibido
-(AGENTS.md §13.5: nada escala pelo poder ou pela riqueza do PC) e contraria o §0. O critério
-do curador é **causa e percepção**, nunca tensão.
+O curador do RimWorld escolhe pela curva de tensão e pela riqueza da colônia. Aqui isso é
+proibido (AGENTS.md §13.5) e contraria o §0. O critério do curador é **causa e percepção**,
+nunca tensão.
 
-O diagnóstico mediu a falha do primeiro motor: o mundo das duas mesas é a casa do PC (76% e
-46% dos eventos no solar; os 13 fios são todos sobre o PC). **A causa está na regra, não no
-GM:** o `gm/governance.md` manda registrar o mapa político "quando a campanha vira
-política", e o papel World não move poder que não esteja no mapa (AGENTS.md §9). Mapa
-vazio, mundo parado. O cânone tem o mundo pronto (Cisma de Milis, MT-CAN-19; Sete Grandes
-Potências, MT-CAN-08; as guildas, a Universidade de Magia, o Triunvirato, o Rei Dragão, os
-continentes), e as campanhas não usam nada disso como poder que age.
+A falha medida (27/10 e 01/11): o mundo das mesas é a casa do PC (46% dos eventos da klein e 64%
+dos da dante no solar), e os fios são todos sobre o PC. A causa é de regra: o sorteio de fora de
+cena só olha o elenco com `agent_state`, a órbita do PC.
 
 ### 1.2 As quatro camadas
 
-| Camada | Quem age | Escala de tempo | Como chega ao PC | Semente no cânone |
-|---|---|---|---|---|
-| **Casa** | família, criados, aliados, a cama do PC | a cena | em pessoa, na mesa, no corredor | o que a campanha já tem |
-| **Cidade** | guilda, crime, templo local, mercado, a guarda, a taverna | o dia | boato, preço, rua mudada, visitante | `org_guilda_aventureiros`, `org_guilda_mercenaria` |
-| **Reino** | coroa, câmara, casas maiores, a Igreja no reino | a semana | carta, decreto, convocação, mensageiro | `loc_asura`, `loc_reino_sagrado_milis` |
-| **Mundo** | continentes, Sete Grandes Potências, o Cisma de Milis, o Rei Dragão, os demônios | a estação | notícia de longe, refugiado, monumento, preço do sal | `org_sete_potencias`, MT-CAN-19, `loc_continente_demonio` |
+| Camada | Quem age | Escala | Como chega ao PC |
+|---|---|---|---|
+| **Casa** | família, criados, aliados | a cena | em pessoa |
+| **Cidade** | guilda, crime, templo, mercado, guarda, taverna | o dia | boato, preço, rua mudada, visitante |
+| **Reino** | coroa, câmara, casas maiores, a Igreja no reino | a semana | carta, decreto, mensageiro |
+| **Mundo** | continentes, Sete Grandes Potências, Cisma de Milis, demônios | a estação | notícia de longe, refugiado, preço do sal |
 
-**Regra de ouro das camadas:** quanto mais longe, menor e mais tarde chega. A guerra do
-outro continente chega primeiro como o preço do pão e um refugiado na porta; o decreto da
-coroa chega como a guarda trocada (a Klein já tem esse padrão: Ulrich troca a guarda das
-portas por ordem da rainha).
+**Regra de ouro:** quanto mais longe, menor e mais tarde chega. A guerra do outro continente chega
+primeiro como o preço do pão e um refugiado na porta.
 
 ### 1.3 A ficha de poder
 
-Todo poder, em qualquer camada, nasce com cinco coisas. É a "frente" do Dungeon World com
-rosto de mangá:
+Todo poder, em qualquer camada, nasce com cinco coisas (a "frente" do Dungeon World):
 
-1. **Rosto:** uma pessoa com nome (curto, `cult_nomes`) que encarna o poder. Poder sem
-   rosto não entra na página.
-2. **Vontade:** uma coisa concreta do mundo, alcançável ("a cadeira do Papa antes do
-   inverno"), nunca "o mal".
-3. **Ferida:** por que ele quer. É o que o leitor descobre na queda (Demon Slayer).
-4. **Relógio, na escala da camada:** segmentos que enchem quando o poder **faz** algo
-   (`gm_conduct.md` §3: suspeita não enche segmento).
-5. **Se ninguém impedir:** o que acontece quando o relógio enche. O mundo muda, com ou sem o PC.
+1. **Rosto:** uma pessoa com nome curto. Poder sem rosto não entra na página.
+2. **Vontade:** uma coisa concreta e alcançável, nunca "o mal".
+3. **Ferida:** por que ele quer; é o que o leitor descobre na queda.
+4. **Relógio, na escala da camada:** enche quando o poder **faz** algo.
+5. **Se ninguém impedir:** o que acontece quando o relógio enche.
 
-**Nenhum poder existe por causa do PC, e a maioria nem sabe que ele existe.** É isso que faz
-o mundo ser universo e não plateia. Um poder só cruza o caminho do PC por uma causa que se
-consegue contar: o PC está no lugar, mexe no interesse dele, ou a fama do PC chegou até ele
-(`world/fame.json`). Sem causa, o poder segue a vida dele longe.
+**Nenhum poder existe por causa do PC, e a maioria nem sabe que ele existe.** Um poder só cruza o
+caminho do PC por uma causa que se conta: o PC está no lugar, mexe no interesse dele, ou a fama do
+PC chegou até ele. O poder cujo líder é o PC fica fora dessa ficha (leva 77): a ferida e o relógio
+decidiriam por ele.
 
 ### 1.4 Os fios
 
-A regra já pede "3–5 fios vivos de naturezas diferentes" (`gm_conduct.md` §4). Na prática,
-"naturezas diferentes" virou "assuntos diferentes do PC". Acréscimo:
-
-- **pelo menos um fio não é sobre o PC** (o fio do mundo): uma sucessão, uma guerra, uma
-  peste, uma descoberta, o desafio de posto nas Sete Potências entre dois estranhos;
-- **pelo menos um fio está numa camada acima da casa.**
-
-O fio do mundo anda sozinho. Ele só toca o PC por um caminho de causa: o preço do que ele
-compra sobe, um conhecido parte para a guerra. Sem caminho, fica longe, como notícia ou nem
-isso, e isso também é mundo vivo.
+Além dos 3–5 fios vivos (`gm_conduct.md` §4): **pelo menos um fio não é sobre o PC** (uma
+sucessão, uma guerra, uma peste) e **pelo menos um está numa camada acima da casa**. O fio do mundo
+anda sozinho e só toca o PC por um caminho de causa.
 
 ### 1.5 O tempo
 
-O jogo anda a uns 10 turnos por dia de jogo; os relógios andam por dia (7 a 45). Duas
-saídas, e as duas valem:
-
-- **Capítulo com salto:** quando um arco fecha, o menu oferece um **salto de tempo de
-  capítulo** ("as semanas seguintes", com o foco que o jogador escolher). É o *timeskip* do
-  mangá e o `/skip` que já existe. Melhor exemplo das duas mesas: a viagem de 12 dias do
-  Dante, contada em quatro cenas, com o treino e o Ansgar mudando no caminho.
-- **Relógio de camada alta também por cena** (pedido ao DEV, §1.10): sem isso, o mundo
-  só anda quando o PC viaja.
+Os relógios andam por dia, e o jogo anda devagar. Duas saídas: o **salto de capítulo** quando o arco
+fecha (o timeskip do mangá, o `/skip`) e o **relógio de camada alta também por cena** (§1.8, ainda
+pedido).
 
 ### 1.6 O curador: a porta da página
 
-A cada cena, o GM pergunta: **"do que o mundo já fez, o que o PC consegue perceber daqui?"**.
-Quando há resposta, escolhe **no máximo uma** coisa para entrar por uma porta. Muitas cenas
-não têm nenhuma, e está certo:
+A cada cena: **"do que o mundo já fez, o que o PC consegue perceber daqui?"** No máximo uma coisa
+entra por uma porta, e nenhuma também vale.
 
 | Porta | Exemplo |
 |---|---|
-| **carta** | o selo de uma casa que o PC não conhece |
-| **boato** | a taverna conta errado o que aconteceu em outro reino |
-| **visitante** | o refugiado, o mensageiro, o desafiante que leu o monumento |
-| **objeto** | o disco de Milis no peito do guarda (a Klein já fez isso, e foi ótimo) |
-| **lugar mudado** | a banca fechada, a guarda trocada, o sino que não tocou |
-| **preço** | o sal subiu porque a caravana não chegou |
-| **cicatriz** | quem o PC feriu de verdade volta com a marca, se tiver motivo gravado (§1.7) |
+| carta | o selo de uma casa que o PC não conhece |
+| boato | a taverna conta errado o que houve em outro reino |
+| visitante | o refugiado, o mensageiro, o desafiante que leu o monumento |
+| objeto | o disco de Milis no peito do guarda (klein) |
+| lugar mudado | a banca fechada, a guarda trocada, o sino que não tocou |
+| preço | o sal subiu porque a caravana não chegou |
+| cicatriz | quem o PC feriu volta com a marca, se tiver motivo gravado |
 
-Regras do curador:
-1. **Uma porta por cena, no máximo, e nenhuma é válido.** O resto vira rumor no tick.
-2. **A porta tem caminho:** dá para contar como aquilo chegou até ali (§0).
-3. **A porta é coisa, não explicação.** Mostra o efeito; a causa o PC descobre se quiser.
-4. **Reagir não é escolher** (leva 44): a porta não abre arco sozinha; o PC pode ignorar, e
-   o mundo segue.
-5. **Camada longe entra pequena.** Ninguém da casa sabe da guerra; sabe do preço.
-6. **O curador não inventa nem escolhe por drama:** só passa pela porta o que o mundo já fez
-   (relógio, iniciativa, evento agendado). Sem nada gravado, não há porta (`narration.md` §6,
-   opção sem fato inventado).
-
-O engine já tem metade disso: o "Mundo fora de cena" a cada 8 turnos de cena, com sorteio
-de lance e `--motive` (`rules/social.json#npc_initiative`), os rumores com distorção, a fama
-por região e os eventos agendados. **O que falta:** o sorteio só olha o elenco já
-estabelecido, ou seja, a órbita do PC. Os poderes das camadas de cima precisam entrar nele
-(§1.10).
+Regras: uma porta por cena, no máximo; a porta tem caminho; a porta é coisa, não explicação;
+reagir não é escolher (o PC pode ignorar); camada longe entra pequena; o curador só passa pela
+porta o que o mundo já fez (relógio, iniciativa, agendado), nunca o que inventou.
 
 ### 1.7 O nêmesis: só quando a história deu motivo
 
-Nêmesis não é peça que o mundo precisa ter. Ele existe só quando o PC fez a alguém algo do
-tamanho de uma inimizade, e esse alguém tem o motivo gravado (o que sabe do PC, o que perdeu,
-o que quer agora). A decisão de virar inimigo é do NPC, pelo que ele sabe e quer (papel
-NPC), nunca do GM nem do Designer querendo história.
+Nêmesis existe só quando o PC fez a alguém algo do tamanho de uma inimizade, e esse alguém tem o
+motivo gravado. A decisão é do NPC, pelo que sabe e quer. Quando existe, a lição de Shadow of
+Mordor serve: ele lembra, carrega a marca, mudou de lugar no mundo e volta pelo próprio relógio,
+não pela conveniência da cena.
 
-- **Proporção** (§0): o PC que não fez nada não tem nêmesis; o pacificador, no máximo alguém
-  incomodado, com o porquê bem explicado.
-- **Quando existe**, a lição de Shadow of Mordor serve: ele lembra (K), carrega a marca no
-  corpo ou no posto (`profile.fixed`), mudou de lugar no mundo, e volta pelo próprio relógio,
-  não pela conveniência da cena.
-- **Klein:** o avô já foi o nêmesis da campanha, e o caso está encerrado.
-- **Dante:** Lorde Oswin perdeu o assento de Wishiru por causa do Dante e saiu com um "Nos
-  vemos nesta sala". O motivo existe. **Se** ele volta, e como, é decisão dele, pelo que sabe
-  e quer, quando o relógio dele andar; não é um fio que o GM deva puxar.
+### 1.8 Pedidos ao DEV ainda abertos (do recado nº 1, só com o OK do autor)
 
-### 1.8 Exemplo: o PC que só espera
+O mapa político por camada já foi feito (leva 52). Faltam:
 
-> Exemplo de design, não fato de campanha. Nada aqui foi gravado.
-
-O teste do PC preguiçoso (§0) em pequeno já aconteceu na klein, no T000226: "Klein vai
-dormir. E espera o mundo chegar até ele." Chegaram duas coisas, e **as duas com causa**:
-- Seraphine e os doces de mel, porque é a mãe, e deixa a porta encostada desde o berço;
-- o pajem de Ulrich ao amanhecer, porque o Klein é o Guardião, e a rainha mandou trocar a
-  guarda depois do disco de Milis.
-
-Nada veio apontado para ele sem motivo. Passou.
-
-**O que as camadas acrescentam não são mais portas, é o mundo existindo além delas.** Se o
-relógio das Sete Grandes Potências tivesse andado, o pregoeiro leria na praça o nome novo
-que o monumento de Ars mostra (o monumento se atualiza sozinho, `org_sete_potencias`). Isso
-chega ao PC só porque ele mora em Ars e passa pela praça, e não muda nada para ele: quem
-nunca reivindicou posto é invisível para a pedra. É uma linha de um mundo que não gira em
-torno dele.
-
-Vale para qualquer mesa: sem nada gravado sobre o PC, o mundo continua vivendo nas camadas,
-e o PC percebe só o que passa pela porta dele.
-
-### 1.9 Como medir (`python3 design/medir.py`)
-
-| Medida | Hoje (Klein / Dante) | Alvo |
-|---|---|---|
-| eventos no lugar mais usado | 46% / 76% | abaixo de 50% |
-| eventos de facção | 8 / 4 em todo o ledger | ao menos 1 a cada 20 turnos |
-| poderes no mapa político, por camada | só casa / só casa | ao menos 1 em cada camada |
-| fios que não são sobre o PC | 0 / 0 | ao menos 1 |
-
-### 1.10 Pedidos ao DEV (só com o OK do autor)
-
-1. **Mapa político semeado por camada** na criação da campanha e na retomada de campanhas
-   antigas, tirando o "quando a campanha vira política" do `gm/governance.md`. Os poderes
-   saem do cânone (camada `project` ou `obra`), nunca inventados.
-2. **O sorteio do "Mundo fora de cena" inclui os poderes** das camadas de cima, e não só o
-   elenco estabelecido.
-3. **Relógio de camada alta também por turnos de cena**, ou um aviso quando o arco fecha sem
-   salto de tempo.
-4. **Aviso de órbita:** nenhum fio fora do PC, ou nenhum evento de facção em 20 turnos.
-5. **Porta declarada:** o evento de fora de cena diz por onde entrou na página (`via`:
-   carta, boato, visitante, objeto, lugar, preço, cicatriz).
+1. o sorteio de fora de cena inclui os poderes das camadas de cima;
+2. relógio de camada alta também por cena, ou aviso quando o arco fecha sem salto;
+3. aviso de órbita: nenhum fio fora do PC, ou nenhum evento de facção em 20 turnos;
+4. porta declarada: o evento de fora de cena diz por onde entrou (`via`).
 
 ---
 
-## 2. O menu de ação
+## 2. O menu
 
 ### 2.1 O princípio
 
-O menu é a última página do capítulo (*hiki-goma*): a pergunta que faz virar a página. Ele
-pergunta **"o que você faz?"**, nunca **"como você diz?"**. No mangá, a última página
-termina numa situação, não numa escolha de tom.
+O menu é a última página do capítulo (*hiki-goma*): pergunta **"o que você faz?"**, nunca **"como
+você diz?"**. Ele tem de 3 a 5 opções mais a livre (recado nº 30): vaga cheia com pedaço de
+informação ou rotina é pior que vaga vazia.
 
-O diagnóstico mediu a diferença: no Dante, as opções são ações com aposta (ir à Coroa,
-pedir o feudo, mais a 🚪 da leva 44, que tirou o Dante de casa); no jantar dos Valdric, as
-cinco opções da Klein são cinco tons para a mesma resposta.
+### 2.2 A composição
 
-### 2.2 A composição das 5 opções
-
-- **Pelo menos 3 mudam o mundo:** ir, agir, pedir, recusar, investigar, ou trazer alguém.
-- **No máximo 1 é só fala**, e mesmo ela é a fala de uma ação. A voz do PC vai **dentro** da
-  ação ("Ao pajem: 'Vai na frente.' E descer pelo telhado."), como no menu do T000226, que
-  já está certo.
-- **Uma saída (🚪)** quando a cena pode fechar, dizendo o que fica e o que anda (já é regra).
-- **Uma opção em outra altitude** quando a cena satura: montagem ou salto (§1.5), para o
-  ritmo rápido que o autor pediu.
-- O resto continua valendo: a opção sai do estado, nunca traz resultado, e não tira do PC o
-  que a ficha dá (`narration.md` §6 item 4).
+- **A maioria muda o mundo:** ir, agir, pedir, recusar, investigar, trazer alguém.
+- **No máximo uma é só fala**, e mesmo ela é a fala de uma ação ("Ao pajem: 'Vai na frente.' E
+  descer pelo telhado.").
+- **Uma saída (🚪)** quando a cena pode fechar.
+- **Outra altitude** quando a cena satura: montagem ou salto.
+- A opção sai do estado, nunca traz resultado nem promete fato que não existe, e não tira do PC o
+  que a ficha dá.
+- **O que é de um NPC** (a coisa, o corpo, a vida dele) vem decidido pelo dono no turno, mesmo quando
+  perguntam ao PC (recado nº 37). O PC intervém pela livre.
 
 ### 2.3 O teste da página seguinte
 
-**Duas opções que levam à mesma próxima página são uma opção só.** Antes de fechar o menu,
-pergunte, para cada par: "se o jogador escolher esta ou aquela, a página seguinte é
-diferente?". Tem que ser outro lugar, outra pessoa ou outro risco. Cinco tons da mesma
-resposta levam à mesma página.
+**Duas opções que levam à mesma próxima página são uma só.** Para cada par: a página seguinte é
+outro lugar, outra pessoa ou outro risco?
 
-### 2.4 Antes e depois: o jantar dos Valdric (Klein)
+### 2.4 Antes e depois: o jantar dos Valdric (klein)
 
-> Exemplo de design sobre o estado gravado; não mexe na campanha.
-
-Lorenz pergunta: "O que você viu?" (sobre o treino de Mirabel).
-
-**Antes** (cinco tons, uma página só): a fala leve pedida por Mirabel · a verdade sem o
-treino · devolver a pergunta a ela · puxar o assunto dos vigias · comer antes do
-"interrogatório".
-
-**Depois** (cinco páginas diferentes):
-1. Responder a verdade sem o treino ("Vi a técnica certa. O resto é com ela.") e cobrar dos
-   vigias da Rua dos Cordoeiros o que viram na porta do solar. *(a conversa vira política)*
-2. Não responder: comer, e apontar Mirabel com o garfo. O pátio é dela, ela que conte.
-   *(a cena passa para Mirabel)*
-3. Pedir, na frente do pai, para ver o treino de novo amanhã cedo: "Se ela deixar."
-   *(marca a próxima cena)*
-4. Perguntar a Lorenz o que o Urso quer da casa Caelwyn, com homens vigiando a porta dela.
-   *(a pergunta de verdade, a do poder)*
-5. 🚪 Comer, agradecer e sair antes da sobremesa. A pergunta fica sem resposta, e a casa
-   Valdric fica com ela. *(fecha a cena)*
-
-O tom brincalhão do Klein continua: vai dentro das falas, não ocupa o lugar das opções.
-
-### 2.5 Como medir
-
-Por menu: quantas opções mudam o mundo, quantas são só fala, se há 🚪. Ainda não está no
-`design/medir.py` (precisa classificar a opção; fica para a F5, junto com a simulação).
-
-### 2.6 O que sai na troca (orçamento por troca, F5)
-
-O §2.2 entra em `narration.md` §6 item 4 no lugar das linhas que ele cobre. A lista do que
-sai fica para a F5, com o texto atual aberto.
+Lorenz pergunta "O que você viu?" sobre o treino de Mirabel. **Antes**, cinco tons da mesma
+resposta. **Depois**, cinco páginas: a verdade sem o treino e a cobrança aos vigias (vira
+política); não responder e apontar Mirabel (a cena passa a ela); pedir para ver o treino amanhã
+(marca a próxima cena); perguntar o que o Urso quer da casa (a pergunta do poder); 🚪 sair antes da
+sobremesa. O tom do Klein vai dentro das falas, não no lugar das opções.
 
 ---
 
@@ -291,209 +167,96 @@ sai fica para a F5, com o texto atual aberto.
 
 ### 3.1 O princípio
 
-Cada turno é uma página, e cada página tem três tempos:
-- **abre** no quadro do lugar: o painel que estabelece onde e quando;
-- **corre** em closes, falas e cortes;
-- **fecha** na situação que pede decisão: o *hiki-goma*, o quadro que faz virar a página.
-  A situação já está na mesa: o *hiki* nunca é gancho novo (autor, t284 na mesa da dante).
+Cada turno é uma página com três tempos: **abre** no quadro do lugar; **corre** em closes, falas e
+cortes; **fecha** na situação que pede decisão (o *hiki*, que nunca é gancho novo). O arco é o
+volume, e o jogador vira a página escolhendo. Tudo no **presente do indicativo** (`narration.md` §1).
 
-O arco é o volume. O jogador vira a página escolhendo.
+### 3.2 A gramática
 
-### 3.2 O que já existe e o que falta
-
-A gramática da página já está em pedaços na `narration.md`: altitude (§1-A), registros e a
-decupagem do épico "episódio de anime" (§3), o painel de reação antes do menu (§5),
-"rumor antes de rosto" (§5). Falta o que o diagnóstico mediu:
-
-- **O corte como gramática** (a Klein teve 0 cortes em 20 turnos; o Dante, 13). Entre dois
-  lugares ou dois tempos, **corte** (`---`). O caminho só se narra se algo acontece nele;
-  "voltou para casa e dormiu" é o corte escrito por extenso.
-- **O virar de página** (*mekuri-goma*): a última linha antes do corte planta a pergunta; a
-  revelação vem depois dele, na abertura do quadro seguinte, nunca no meio de uma frase de
-  resumo. O criado de Ansgar "tinha chegado, como avisado. E esperava." (Dante) é um
-  *hiki* perfeito.
-- **O quadro mudo:** uma linha sozinha, no máximo uma por página, guardada para o impacto.
-- **Contraste de volume:** o sussurro corta mais que o grito; depois de uma batida alta vem
-  uma quieta (já está no DNA do Dante, e vale para todas as mesas).
-- **O splash é raro:** a página inteira de um golpe é o registro épico, só nos marcos.
-- **Presente do indicativo** em todas as mesas (decisão do autor). A `narration.md` §1 diz
-  que a pessoa narrativa é escolha da mesa; o tempo verbal passa a ser do projeto.
+- **O corte** (`---`) entre dois lugares ou dois tempos. O caminho só se narra se algo acontece
+  nele; "voltou para casa e dormiu" é o corte escrito por extenso. A mesa antiga da dante tinha 13
+  cortes em 20 turnos, e a klein 0: era a maior diferença entre as duas.
+- **O virar de página:** a última linha antes do corte planta a pergunta; a revelação vem depois do
+  corte.
+- **O quadro mudo:** uma linha sozinha, no máximo uma por página, para o impacto.
+- **Contraste de volume:** depois de uma batida alta vem uma quieta.
+- **O splash é raro:** só nos marcos.
 
 ### 3.3 A mecânica na margem
 
-O jogador vê os dados: é a honestidade deste RPG (`narration.md` §6 item 2). Mas a margem
-mostra **o número e a regra**, nunca **o plano do GM**:
+O jogador vê os dados: é a honestidade deste RPG. A margem mostra **o número e a regra**, nunca **o
+plano do GM** ("o arco fecha no próximo turno" tira a surpresa e a escolha). Dados repetidos viram
+uma linha que resume e um parágrafo que mostra. **Coisa estética não vai em linha de procedência:**
+a linha 🎵 virou rótulo de instrumento (recado nº 28); a música só existe narrada como
+acontecimento, presa ao que acontece.
 
-- **Antes** (Dante, T000210): "⚙️ … O relógio do lacre verde foi de 3 para 4 de 6. O arco
-  fecha no próximo turno, com a escolha de como a casa cobra."
-- **Depois:** "⚙️ Viagem de 10 horas, sem teste: o castelão escolheu receber."
+### 3.4 O arco como volume (*kishōtenketsu*)
 
-O relógio de um fio que o PC conhece pode aparecer como número. **A previsão de quando o
-arco acaba, nunca:** ela tira do jogador a surpresa e a escolha. Dados repetidos (os quatro
-duelos do coliseu, T000213, com 9 linhas de mecânica) viram uma linha que resume e um
-parágrafo que mostra.
+*Ki* apresenta (o problema chega por uma porta); *shō* desenvolve (o mundo responde com gente que
+tem vontade); *ten* vira (sai do que já era verdade, nunca inventada); *ketsu* fecha (o
+reconhecimento, o preço, o salto). É lente para ler o arco que o jogador escolheu, não molde. Arco
+sem *ketsu* não para de inchar. O marco de arco (`progression.json#arc_milestone`) é o *ketsu* que
+paga.
 
-### 3.4 Antes e depois: o corte (Klein, T000211)
+### 3.5 O patrono
 
-**Antes:**
-> Mirabel não fala mais até a sobremesa. Na porta, […] ela passa por ele no corredor e diz,
-> sem parar: — Fim da tarde. Klein volta ao solar Caelwyn pela cidade alta já escura e dorme
-> a noite inteira. A manhã do dia 17 passa sem chamado nenhum. No começo da tarde, a porta
-> leste o espera como na semana passada…
+O patrono funciona quando é **raro**. O Apeiron dá de graça e é livre: não há o que ele quer
+(autor, 27/10). O que o faz funcionar é a frequência e o corpo na cena, não um motivo escondido.
 
-**Depois:**
-> Mirabel não fala mais até a sobremesa. Na porta, ela passa por ele no corredor e diz, sem
-> parar:
->
-> — Fim da tarde.
->
-> ---
->
-> A porta leste do Palácio de Prata espera como na semana passada: o arco de pedra clara,
-> dois guardas de alabarda e o conde Ulrich com a pena já molhada.
+### 3.6 A reação ao PC
 
-O "Fim da tarde" de Mirabel vira o *hiki*, e o salto de meio dia some no corte.
-
-### 3.5 O arco como volume (*kishōtenketsu*)
-
-Os quatro movimentos do arco japonês são a lente para saber em que ponto do volume cada fio está:
-
-1. ***Ki*, apresenta:** o problema chega por uma porta (cap. 1).
-2. ***Shō*, desenvolve:** o PC puxa, e o mundo responde com gente que tem vontade.
-3. ***Ten*, a virada:** algo muda o sentido. Uma revelação, uma traição, ou o mundo
-   contradizendo o PC sem diminuí-lo (a areia molhada do coliseu). A virada sai do que já
-   era verdade no mundo (o mistério nasce com a verdade, AGENTS.md §8), nunca inventada para
-   dar efeito.
-4. ***Ketsu*, o fecho:** o reconhecimento, o preço e o salto de tempo.
-
-**Por que o lacre verde do Dante pagou:** ele teve os quatro. *Ki*: as carroças e a estrada
-roubada. *Shō*: Bastien e a carta de meio sol. *Ten*: Ansgar quebra no gabinete ("o senhor
-sabe"), e o castelão sabia. *Ketsu*: a Câmara, o riso de Edric, os doze dias de estrada.
-É uma lente para ler o arco que o jogador escolheu, não um molde para fabricar um. Arco sem
-virada verdadeira fecha mais leve, e tudo bem; arco sem *ketsu* não para de inchar (o "arco
-do GM inflado" da leva 44).
-
-### 3.6 O patrono na página
-
-O patrono é o mascote e o sábio do mangá. Funciona quando é **raro**. As levas 45–46 do DEV
-já cuidam da frequência (fala por gatilho, nome na prosa).
-
-**O patrono não precisa de vontade** (decisão do autor, 2026-10-27): o Apeiron dá de graça
-e é livre; não há o que ele quer. O que o faz funcionar na página é a frequência e o corpo
-na cena, não um motivo escondido. (Ryuk, em *Death Note*, assiste por um motivo dele; o
-Apeiron não, e a diferença é de propósito.)
-
-### 3.7 Tiques
-
-Os tiques de LLM existem e são raros nesta amostra (diagnóstico F2, F-e).
-`design/medir.py` conta; não há lista de proibição (a leva 43 recusou).
-
-Um deles nasce da regra: a "Presença pública" (`narration.md` §5: beleza ou CAR acima de 20
-é notada em qualquer lugar) e o casual do CAR 21+ fazem a rua parar em toda cena pública
-("a gente abria caminho sem saber por quê"). **Síntese:** a reação ao PC é uma batida da
-agenda **do outro**. O vendedor de laranja que olha o casaco, faz a conta de quem tem bolsa
-e oferece laranja só ao pai (Dante, T000213) é o modelo: notou, calculou, seguiu com a vida
-dele. Uma vez por cena, nunca a rua inteira.
+A beleza e o carisma altos fazem a rua parar em toda cena pública, e isso é tique. A reação ao PC é
+uma batida da agenda **do outro**: o vendedor de laranja nota o casaco, faz a conta e oferece
+laranja só ao pai. Uma vez por cena, nunca a rua inteira.
 
 ---
 
-## 4. Personagem com assinatura
+## 4. Personagem
 
 ### 4.1 O princípio
 
-Personagem é **silhueta + assinatura + ferida + assunto próprio**. O editor de Demon Slayer
-achou os primeiros desenhos simples demais, e daí vieram o brinco e a cicatriz do Tanjiro: é
-o trabalho do Designer como editor, exigir a assinatura.
+Personagem é **silhueta + assinatura + ferida + assunto próprio**. O editor de Demon Slayer achou
+o Tanjiro simples demais, e daí vieram o brinco e a cicatriz: o Designer, como editor, exige a
+assinatura.
 
-### 4.2 O que já existe
+### 4.2 A assinatura
 
-Os ossos são bons. A ficha tem `appearance`, `unique` (a marca com gatilho), `topics`,
-`wants`, `wound`, `flaw`, `intimate`, `body` e `fixed`; o engine avisa `PERSON_INCOMPLETE` e
-`NPC_NO_TOPICS`; o `npc_conduct.md` §1 tem "Marca, não bordão", contra a flanderização.
+A `unique` diz o que a pessoa **faz** (o gesto com gatilho). A assinatura é o que se **vê**: um
+objeto ou marca só dela, com origem (`profile.marks`, dois ou mais itens). O modelo é o lenço
+bordado do Edric (mesa antiga da dante), que esconde a tosse: é assinatura e é fio. **Ela volta
+quando muda de sentido**, não a cada entrada; a ausência do lenço também é história.
 
-**O que falta (medido):** `topics` em 8 de 45 fichas na Klein; nenhum PC com `unique`; a
-aparência entra como inventário e depois volta como etiqueta.
+**Poder de outra obra traz o que exige.** A ficha diz o que a técnica exige na gramática deste
+mundo; senão, o Mestre busca na memória da outra obra e erra. Poder de obra entra justo, sem
+nenhum limite por prudência (só os da ficha aprovada), e o cânone se confere antes de virar regra.
 
-### 4.3 A assinatura
+### 4.3 O retrato (recados nº 31, 33 e 36)
 
-A `unique` diz o que a pessoa **faz** (o gesto com gatilho). A assinatura é o que se **vê**:
-um objeto ou uma marca que só ela tem, **com origem**, e que carrega história. O melhor
-exemplo das duas mesas já está gravado:
+A ficha guarda o corpo para uma IA de imagem recriar a pessoa: `apparent_age` (raça longeva),
+`build` (silhueta concreta: músculo, gordura, a cintura contra ombros e quadris), `outfit` (o que
+veste agora, até o calçado), `body` (com `sob_a_roupa`) e `marks`. As regras:
 
-- **Edric** (Dante): "esconde a tosse no lenço bordado com o falcão e o dobra antes que alguém
-  veja a mancha". O lenço é assinatura e é fio: a doença dele.
+- **a lista é da ficha e do prompt, não da prosa.** A prosa mostra pelo olhar do PC, preso ao gesto,
+  um ou dois traços por frase; o corpo inteiro só quando a cena para nele; nunca "o X é…, o Y é…";
+- **metáfora só ao lado da forma** ("coxas de estrada" sozinha dá o corpo errado);
+- **o teste:** o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (a Frida
+  passou em 07/11).
 
-**Regra da assinatura na página:** ela volta **quando muda de sentido**, não a cada entrada
-do personagem. Na Câmara, Edric ri, abraça o filho e não tosse; a ausência do lenço também
-é história. O contrário é o "casaco branco, alto, cabelo que pega a luz", repetido a cada
-cena pública do Dante: etiqueta, não motivo.
+### 4.4 O PC
 
-**Poder de outra obra traz o que exige** (mesa da dante, T000286–T000288, 2026-11-01). O Heilig Pfeil
-foi narrado do dedo de quatro companheiros. Na obra de origem só três figuras disparam sem
-catalisador. Corrigindo, o Mestre errou duas vezes mais: aceitou um "arco de verdade" sem checar
-e trouxe a Cruz Quincy, um item de Bleach que não existe neste mundo. A causa estava na ficha:
-a técnica dizia o que faz e não o que exige. Na criação de personagem, o poder de fora nasce com
-a exigência dita na gramática do mundo (aqui, uma arma comum que o reishi transforma). Assim o
-Mestre lê a exigência na ficha e não a busca na memória da outra obra (AGENTS.md §10).
+Os PCs são importados de propósito (Gojo, Yhwach), e é escolha do autor: nunca nerfar. O que faz o
+PC ser único é **a marca deste mundo**, o que só a vida em Mushoku Tensei fez com ele. Na klein, é
+o avô (caso encerrado). Corpo e roupa do PC são do jogador.
 
-### 4.4 A ficha visual (para o retrato sob pedido)
+### 4.5 O NPC de passagem, em três linhas
 
-O retrato só sai quando o autor pede. Por isso a ficha precisa bastar
-sozinha para um rosto único. Por enquanto é uma **convenção dentro de `appearance`**, sem
-mudar o esquema, nesta ordem:
+A lição de Monster: **um ofício em ação, uma vontade de hoje, um detalhe físico só dele.** O
+banqueiro que conta as moedas duas vezes, manda um rapaz subir a escada e pergunta o nome.
 
-1. **Silhueta:** o que se reconhece de longe, numa frase (o teste da silhueta dos estúdios).
-2. **Assinatura:** o item ou a marca, e de onde veio.
-3. **Paleta:** três cores.
-4. **Rosto em close:** forma, olhos, boca e uma marca.
-5. **Corpo e postura:** como fica de pé, senta e anda.
-6. **Roupa por contexto:** casa, rua, corte, combate.
-7. **Expressão de repouso.**
-8. **O que a vida marcou:** cicatriz, desgaste, o que mudou desde a última vez.
+### 4.6 Profundidade no arco: quando existe, nunca fabricada
 
-**Edric hoje, contra a convenção:** tem rosto (barba grisalha rente, olhos azul-acinzentados),
-roupa (gibão azul-escuro com o falcão de prata no ombro), assinatura (o lenço) e marca da
-vida (a mão da taça que treme). Faltam silhueta, paleta, postura e expressão de repouso.
-Quem completa é a mesa, no jogo, nunca o Designer.
-
-Para manter a consistência entre imagens, a prática é: travar o rosto, depois a folha de
-modelo (frente, três-quartos, perfil, costas), e usar o retrato aprovado como referência nas
-imagens seguintes (diagnóstico F2, §5). O retrato salvo pode voltar à narração, no host que lê
-imagem.
-
-### 4.5 O PC
-
-Os PCs são importados de propósito (a alma de Gojo, a de Yhwach), e isso é escolha do autor
-e do jogador (Klein luta como Gojo; nunca nerfar). O que faz o PC importado ser único é
-**a marca deste mundo**: o que só a vida em Mushoku Tensei fez com ele. A marca não precisa
-ser cicatriz: é o que o mundo fez com ele.
-
-- **Klein: resolvida** (autor, 2026-10-27). A marca é o avô: Gerhardt mandou matá-lo duas
-  vezes, no berço e aos sete anos, e foi julgado pela casa. Caso encerrado; não se reabre.
-- **Outras mesas:** corpo e roupa do PC são ação do jogador (`narration.md` §1), então o
-  Designer propõe e o jogador decide.
-
-### 4.6 O NPC de passagem, em três linhas
-
-A lição de Monster (Urasawa), em que o coadjuvante ganha uma vida inteira num capítulo:
-**um ofício em ação, uma vontade de hoje, um detalhe físico só dele.** O vendedor de laranja
-do coliseu é isso. O banqueiro da tabuinha de cera também: conta as moedas duas vezes,
-manda um rapaz subir a escada e pergunta o nome do Dante.
-
-### 4.7 Profundidade no arco: quando existe, nunca fabricada (§0)
-
-- **Se há antagonista, a ferida dele aparece na queda** (Demon Slayer): o leitor entende por
-  que ele quis, tarde demais para perdoar ou a tempo de poupar. Sem antagonista, não se cria um.
-- **O espelho se nota, não se fabrica** (Naruto): quando alguém do elenco já tem a mesma
-  ferida do PC e deu outra resposta, a página deixa isso aparecer. Ninguém entra em cena para
-  ser espelho.
-- **Antes e depois** (Vinland Saga): o NPC de vínculo muda de verdade. A `trajectory` já
-  existe; a página mostra a mudança quando ela acontece.
-
-### 4.8 Candidatos a pedido ao DEV (medir antes, não estão no recado nº 1)
-
-Um bloco `profile.visual` com os oito itens, se a convenção não pegar; e um aviso de assunto
-(`topics`) para NPC de vínculo, mesmo sem `unique`.
+A ferida do antagonista aparece na queda (sem antagonista, não se cria um); o espelho se nota, não
+se fabrica; o NPC de vínculo muda de verdade (Vinland Saga), e a página mostra quando muda.
 
 ---
 
@@ -501,47 +264,86 @@ Um bloco `profile.visual` com os oito itens, se a convenção não pegar; e um a
 
 ### 5.1 O princípio
 
-Cada lugar é uma ilha de One Piece: **um tema, um problema e um rosto**. E tem um trabalho
-em andamento (Ghibli): a cidade está fazendo alguma coisa quando o PC chega.
+Cada lugar é uma ilha de One Piece: **um tema, um problema e um rosto**, com um trabalho em
+andamento (Ghibli): a cidade está fazendo alguma coisa quando o PC chega.
 
-### 5.2 O que já existe
+### 5.2 A convenção do `state`
 
-O lugar tem `state` (texto livre), `fauna_band`, `size` e `population`, e `changes`, que é
-a memória do lugar. A Klein tem 22 lugares e o Dante 7, nenhum com tema, problema ou rosto.
+Até três linhas: **assinatura visual · som e cheiro · o trabalho do lugar · o problema · um rosto.**
+Ars era cartão-postal ("bulevares, coliseu, templos"): a maior cidade do mundo precisa de um
+problema seu e de um rosto que o encarne.
 
-### 5.3 A convenção do `state` (sem mudar o esquema)
+### 5.3 O lugar mostra a camada e lembra
 
-Até três linhas, nesta ordem: **assinatura visual · som e cheiro · o trabalho do lugar · o
-problema · um rosto.**
+O quadro da guilda muda quando o relógio dela anda; o monumento das Sete Potências fica na praça. A
+marca do PC no lugar fica (`changes`) e volta quando ele volta, sem anúncio: o sulco que a mão do
+Klein deixou no poste dos Valdric.
 
-- **Casa de Banhos do Cisne** (Klein), contra a convenção: tem assinatura (o cisne de mármore,
-  três chaminés de vapor a noite toda) e trabalho (banho noturno para adultos de dinheiro).
-  Faltam o problema e o rosto.
-- **Ars** (Dante): "bulevares, coliseu, templos de Milis, aquedutos" é um cartão-postal.
-  Tem assinatura e nada mais. A maior cidade do mundo precisa de um problema seu (o preço,
-  a guarda, o cisma de Milis nas torres) e de um rosto que o encarne.
+### 5.4 Cultura por povo
 
-### 5.4 O lugar mostra a camada
+A lição de Golden Kamuy: cada povo tem cozinha, gesto e palavra. O cânone tem os `cult_*`; falta a
+cultura **em ação**. Onde o cânone não fala, entra como `rpg_adaptation`, pelo DEV.
 
-Lugar é onde a camada aparece (cap. 1): o quadro da guilda muda quando o relógio da guilda
-anda; a torre de Milis toca o sino de uma facção e não da outra; o monumento das Sete
-Potências fica na praça. A porta do curador quase sempre é um lugar mudado.
+---
 
-### 5.5 O lugar lembra
+## 6. O Mundo Pleno e o 🌑
 
-A marca do PC no lugar fica e volta quando ele volta: o sulco limpo que a mão do Klein
-deixou no poste de carvalho dos Valdric é exatamente isso. Grava em `changes` e aparece na
-próxima visita, sem anúncio. É o nêmesis dos lugares.
+### 6.1 As duas faces, com peso
 
-### 5.6 Cultura por povo
+O mundo mostra o banquete **e** a fome (`content.md` §3), e o tom adulto é inviolável. O lado
+sombrio não se limita à escravidão: há o **desejo com preço**, a **pobreza e a fome**, o **crime**,
+a violência e a tragédia (recado nº 37, Parte C).
 
-A lição de Golden Kamuy: cada povo tem cozinha, gesto e palavra próprios. O cânone tem os
-registros `cult_*`, e o "Elenco real" da `narration.md` §5 já pede os povos na proporção do
-lugar. O que falta é a cultura **em ação**: o que a mulher-gato da janela come, como o anão
-cumprimenta. Onde o cânone não fala, entra como `rpg_adaptation`, pelo DEV, nunca inventado
-em jogo.
+**O peso é peso, não romance** (autor, 08/11). A criada não é contratada "também para a cama": é
+contratada para servir, e depois acontece. Às vezes é desejo dos dois; mais vezes, o patrão
+ameaça pô-la na rua e ela cede, porque a família vive do salário. "Se for bonitinho como o modelo
+quer, não vira parte do Mundo Sombrio." O mesmo vale para a casa de prazer vista por dentro (a
+dívida que nunca fecha, a cafetina com a metade), o favor na cama como moeda, o dote que paga a
+dívida da casa. Tudo entre adultos; o consentimento numa cena com o PC segue o `content.md` §4.
 
-### 5.7 Como medir
+### 6.2 Como entra na página
 
-Lugares com os cinco elementos da convenção (hoje: 0 de 29), e o lugar mais usado abaixo de
-50% dos eventos (cap. 1).
+- **Quadro de fundo primeiro:** uma frase visual do que o PC já vê, sem gancho, fala dirigida a ele
+  ou opção no menu (o painel de fundo do mangá). "Peso mostrado, não nomeado": o rosto da criada no
+  dia seguinte, a esposa que fecha a porta.
+- **Depois, pela vontade de quem o carrega:** o patrão, o agiota, a cafetina agem pelo que querem.
+- **Nunca** cena solta, NPC que aparece só para sofrer diante do PC, sermão ou empurrão no menu. O
+  autor tem medo do engine forçar o que a história não explica; achatamento e cena sem graça o
+  fazem pedir skip.
+- **Um 🌑 por cena:** vários temas vencidos ao mesmo tempo forçariam a cena.
+
+### 6.3 A lei do lugar
+
+Onde a lei faz do tema um crime (Milis, o Lichtreich da dante, que "nunca foi escravista"), a cena
+não conta para o 🌑 **desse** tema, e todo o resto do Mundo Pleno segue ali. Quem pratica o tema
+proibido entra como crime. Em todo o resto do mundo, a escravidão continua tema (autor, 08/11).
+
+---
+
+## 7. O ofício do Designer
+
+As lições que valem para qualquer recado. A origem de cada uma está no git.
+
+1. **O Mestre segue o que o comando mostra.** O que ele precisa na hora vem na saída do engine
+   (`turn new`, `cast`, `recap`, aviso do `apply`), numa linha; o arquivo é a fonte, não o canal.
+2. **A regra existe? Por que não funcionou?** Antes de escrever regra nova, procure a que já existe
+   e o ponto de uso que falta. Regra sem conferência falha em cerca de 1 de 3 turnos, até a linha
+   mais simples.
+3. **Medir antes do veredito**, inclusive o mea-culpa do Mestre, que erra a causa com frequência.
+   Conte quantas vezes o aviso dispararia e quantas acertaria; régua de sandbox se mede em toda a
+   faixa do atributo, não no PC do teste.
+4. **Dado estruturado antes de texto livre:** contar o input do jogador quando o engine já tem o
+   campo é erro.
+5. **Correção que se repete no DNA de uma mesa** é sinal de regra geral que a empurra: olhe o que o
+   engine obriga.
+6. **Recomendação que muda a mesa** diz que muda, com o efeito medido, e vai ao autor antes.
+7. **Nenhum limite por prudência:** só os da ficha aprovada.
+8. **Agnóstico ao agente:** melhora todos ou não entra; nenhuma correção mora em perfil de host, e
+   nenhum texto cita host como origem.
+9. **Exemplo de uma mesa não vai para outra** (traz nome e fato errado); o DNA de cada mesa se
+   corrige por substituição, nunca por acúmulo, e se renova com as melhores páginas dela.
+10. **Citar o trecho inteiro que decide**, e conferir o `status` do turno antes de prescrever OOC.
+11. **O NPC decide vontade; o Rules decide o corpo e o aço.** E quem chega por uma via diz em cena por
+    que veio.
+12. **Este arquivo e a MEMORIA se limpam a cada fechamento:** o que foi superado sai. Arquivo que
+    ninguém consegue ler inteiro gera inconsistência (autor, 08/11).
