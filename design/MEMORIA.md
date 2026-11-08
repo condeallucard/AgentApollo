@@ -3,8 +3,15 @@
 > O cursor do chat DESIGNER: estado, decisões e próximo passo. Leia `design/README.md`
 > antes (o contrato e o fluxo). Vence a memória da conversa.
 
-## Estado (2026-11-07)
+## Estado (2026-11-08)
 
+- **08/11:** o recado nº 35 (a NPC que quer o PC e a que não o suporta) foi aplicado na leva 114 (`2e2e252f`, ajuste
+  `aac8a4eb`) e conferido. O pedido veio do DEV DO MESTRE, com a queixa do autor. Foi feito por uma aba DEV do
+  Designer, em worktree, já arquivada. A medida e o sandbox ficam em `design/pesquisa/interesse-npc.md`. O item 1
+  da fila foi medido sem ganho e arquivado. A troca do AGENTS.md §2 foi **recusada pelo autor** ("não rola") e sai da
+  fila. O desejo do Klein (`profile.desire`) fica para depois (autor).
+- **07/11:** o OOC dos nº 33 e 34 entrou na dante (T000192): o Dante tem o outfit do Yhwach, e 13 de 39 fichas têm
+  outfit; os menus do T000191 ao T000211 têm 3 ou 4 opções. Nenhum cast de herança depois do T000189.
 - **07/11:** os dois [Design] da dante de 07/11 foram medidos e decididos com o autor. O "marco de arco" vai "sem Herança".
   O retrato fica como proposto ("tem que narrar como está: peso, roupa cedendo, como se move"). Os dois viram o
   **recado nº 31**, aplicado na leva 98 e conferido; o nº 32 (Grimório, Pernida e Sankt Altar) foi enviado ao DEV.
@@ -89,6 +96,32 @@
 
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
+
+000000000000000. **Recado nº 35 (08/11): fechado.** Decisões do autor:
+   - rolam as NPCs novas e as antigas com vínculo 0–1 e nada gravado sobre o PC;
+   - rola só NPC de um sexo do `attracted_to` do PC;
+   - a chance vem do CAR pelas faixas do oráculo, na leitura 2 (só o SIM excepcional age; SIM nota; a aversão só da
+     `stance`).
+
+   O autor pediu o teste com CAR 10–26, não só no Dante: "se fizer na régua do meu personagem com o máximo de carisma,
+   é óbvio que vira harém". A leitura do DEV dava harém em toda faixa (CAR 10: 66% das tavernas).
+   **Crítica do DEV aceita:**
+   - o ponto de uso é a `trajectory.procura`/`evita`;
+   - CAR < 8 = quase_impossivel;
+   - o `linked_npcs` excluía o PC, e o `dramatica` com ele nunca existiu;
+   - a klein não rola (sem `profile.desire`).
+
+   **Ajuste pedido pelo Designer:** a `stance_vs_pc` não tinha fim; agora expira em 30 dias e cai com a linha ou com
+   o `admira`. Testes OK (`test_npc_interest` 10). Os transcripts de `dev/playtest/leva114/` foram lidos: a taverneira
+   que quer o Dante cobra menos e não o olha com o salão vendo; a elfa que teme a magia recua e vigia a mão dele.
+   **Falta:**
+   - o autor colar o OOC da dante (`dev/ooc-pendente.md`, leva 114). O T000213 já gravou a stance da Berta e da Pernida;
+   - medir nos próximos turnos da dante: a linha 💞 sai? a que "quer" ganha `trajectory.procura` e vai atrás dele? o
+     `--stance` aparece?;
+   - o OOC da klein espera o desejo do Klein.
+
+   **Lição:** régua de sandbox se mede em toda a faixa do atributo, não no PC do teste.
+   **Aberto do relatório antigo:** o recap cresceu (klein 23,8 KB, dante 17,5 KB) e não há `retcon.kind` (D11, D12).
 
 00000000000000. **Recado nº 34 (em rascunho, 07/11):** o Sankt Bogen do T000189 da dante e o que a Silverhawk deu.
    O autor apontou o nome não dito, o coro só para o Dante, a pesquisa dos clipes não usada e a roupa dos Quincy (a estrela de
@@ -415,12 +448,10 @@
    `dev/achados.md`. Auditar do T13 em diante quando o DEV mandar o "pronto" (blocos 🏛️ = 0, opção de leitura em
    corte, veredito = 0; nº 14).
 3. **Fila**, um passo por vez e com o OK do autor (a triagem antiga está no git, `cec4c92:design/pesquisa/dores-demiurgus.md`):
-   1. Regras do Mestre (o DEV aplica):
-      - o que para a cena (D6), em JSON no `rules/narration.json`, ao lado do
-        `combat.json#composite_turn.stops_when`;
-      - montagem e extras (D4, D9);
-      - a postura do Mestre e as correções gerais (`APRENDIZADO.md` §2), por troca, saldo ≤ 0.
-   2. Economia e medida: recap menor e em ordem (D12; 22 KB na klein) e `retcon.kind` (D11).
+   1. ~~Regras do Mestre (D6, D4, D9, postura)~~: medido em 08/11, sem ganho (0 queixas de parada ou avanço errado
+      depois do nº 30; a montagem e o "causa, não drama" já são regra); a troca do AGENTS.md §2 foi recusada pelo
+      autor. Arquivado.
+   2. Economia e medida: recap menor e em ordem (D12; 23,8 KB na klein e 17,5 KB na dante em 08/11) e `retcon.kind` (D11).
    3. Objetivos de NPC que fecham com o arco (D3).
    4. Menu "até 5" em vez de "5 sempre" (D5, decisão do autor).
    5. Depois: os §2–§5 do recado nº 1 (no git: `git log --all -- design/recado-dev-1.md`; o sorteio fora de cena inclui os poderes, relógio de
