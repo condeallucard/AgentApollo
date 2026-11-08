@@ -83,6 +83,50 @@ def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | Non
                                         "total": value, "answer": R.oracle_answer(c.universe, chance, value)})
 
 
+def interest_unmarked(c: Campaign, npc: str) -> bool:
+    """Nada sobre o PC gravado na ficha antiga (rules/social.json#npc_interest): vínculo 0–1 nas duas arestas, a dela sem
+    wants, nenhuma com romance, nunca em content_participants de turno aplicado."""
+    from .world import bond_with_pc
+
+    pc = c.meta.get("player_character")
+    if (bond_with_pc(c, npc) or 0) >= 2:
+        return False
+    mine = [e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == pc]
+    back = [e for e in (c.load(f"relationships/{pc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == npc]
+    if any(e.get("wants") for e in mine) or any(e.get("romance") for e in mine + back):
+        return False
+    return not any(npc in (c.load(rel).get("content_participants") or []) for rel in c.listdir("turns")
+                   if c.load(rel).get("status") == "applied")
+
+
+def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True,
+                  new: bool = False) -> dict | None:
+    """O interesse da NPC pelo PC pelo CAR efetivo dele (rules/social.json#npc_interest; recado nº 35 do Designer). Como o
+    desire_roll: o dado é do engine, uma vez por NPC, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False).
+    ``new``: a ficha nasce no turno (a antiga só rola sem nada gravado sobre o PC)."""
+    desire, pc = pc_desire(c), c.meta.get("player_character")
+    if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
+            or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
+            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
+        return None
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "interest" and r.get("npc") == npc), None)
+    if done:
+        return done
+    if not new and ((ch.get("profile") or {}).get("pc_interest") or not interest_unmarked(c, npc)):
+        return None
+    if not draw:
+        return {}
+    rule = c.universe.rules("social")["npc_interest"]
+    car = R.effective_attribute(c.universe, c.character(pc), "CAR")[0]
+    band = [b for b in rule["chance"] if car >= int(b["min"])][-1]
+    chance, frac = R.oracle_chance(c.universe, band["likelihood"]), band.get("exceptional_fraction")
+    value = dice_mod.roll("1d100", rng=rng)["total"]
+    answer = R.oracle_answer(c.universe, chance, value, frac)
+    return dice_mod.append_log(c.root, {"kind": "interest", "npc": npc, "expr": "1d100", "car": car, "likelihood": band["likelihood"],
+                                        "chance": chance, "exceptional_fraction": frac, "total": value, "answer": answer,
+                                        "reading": rule["reading"][answer]})
+
+
 def demography_at(c: Campaign, lid: str | None) -> str | None:
     """O primeiro local da cadeia com pesos em rules/races.json#demography.weights, ou None."""
     weights = (c.universe.rules("races").get("demography") or {}).get("weights") or {}

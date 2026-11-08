@@ -71,6 +71,43 @@ def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
                                               f"troca nem o grava depois (rules/social.json#pc_desire)")
 
 
+def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
+    """O interesse da NPC pelo PC é o do dado do engine (rules/social.json#npc_interest; recado nº 35 do Designer): na ficha
+    nova pelo create do turn add, na antiga pela op que o turn new ou o turn add gravam. Roda antes das operações."""
+    from .dice import read_log
+    from .oracle import interest_roll
+
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "interest"}
+    how = "pelo turn new ou turn add, que rolam e gravam o profile.pc_interest antes da prosa (rules/social.json#npc_interest)"
+    touched = set()
+    for o in turn.get("state_changes") or []:
+        rel = str(o.get("file") or "")
+        if not rel.startswith("entities/characters/"):
+            continue
+        npc, value = rel.rsplit("/", 1)[-1].removesuffix(".json"), o.get("value")
+        if o.get("op") == "create" and isinstance(value, dict) and not c.exists(rel):
+            touched.add(npc)
+            roll, got = interest_roll(c, npc, value, draw=False, new=True), (value.get("profile") or {}).get("pc_interest")
+            if roll == {}:
+                rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: NPC nova do sexo do profile.desire do PC sem o dado do interesse: crie a "
+                                                    f"ficha {how}")
+            elif (roll or {}).get("reading") != got:
+                rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: profile.pc_interest {got!r}, e o dado do engine deu "
+                                                    f"{(roll or {}).get('reading')!r}: só o engine grava o campo")
+        elif o.get("path") == "profile.pc_interest" or "pc_interest" in str(o.get("path") or "") or (
+                isinstance(value, dict) and "pc_interest" in value):
+            touched.add(npc)
+            if o.get("path") != "profile.pc_interest" or (log.get(npc) or {}).get("reading") != value:
+                rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: profile.pc_interest é do dado do engine ({(log.get(npc) or {}).get('reading')!r}); "
+                                                    f"o Mestre não o troca nem o grava")
+    pc = c.meta.get("player_character")
+    present = set(c.load("scene.json", {}).get("present") or []) | set((turn.get("scene") or {}).get("present") or [])
+    for npc in sorted(present - touched) if pc in present else []:
+        ch = c.character(npc)
+        if ch and interest_roll(c, npc, ch, draw=False) == {}:
+            rep.error("INTEREST_ROLL_OVERRIDE", f"{npc} está em cena com o PC e ainda não tem o dado do interesse: monte o turno {how}")
+
+
 def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
     """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
     consent = c.universe.rules("social").get("consent", {})

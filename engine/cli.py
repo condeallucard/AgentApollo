@@ -189,6 +189,7 @@ def cmd_turn_new(args) -> int:
     text += "".join(f"\n{line}" for line in fixed)
     npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)
     text += "".join(f"\n{line}" for line in npcs)
+    text += "".join(f"\n{line}" for line in turns.interest_lines(c, c.load(f"turns/{tid}.json")))  # o dado já rolou, antes da prosa
     place = place_lines(c)  # quem vive no lugar e não está na cena (lugar vivo)
     text += "".join(f"\n{line}" for line in place)
     cited = cited_lines(c, args.input or "")  # quem a fala do jogador traz de fora da cena
@@ -235,6 +236,7 @@ def cmd_turn_add(args) -> int:
     text += res["signatures"]
     text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)
     text += res["desire"]  # o dado do corpo do gosto, antes da prosa (rules/social.json#pc_desire)
+    text += res["interest"]  # o dado do interesse pelo PC, antes da prosa (rules/social.json#npc_interest)
     if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
         text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")
         text += res["npcs_entering"]

@@ -98,7 +98,7 @@ class SkipFlowsTest(SandboxCase):
             self.assertIn(part, msg)
 
     def test_touched_flows_leave_the_list(self):
-        res = self.skip(state_changes=[op("gm", "set", "agent_state/npc_bruno.json", "trajectory", "confia na Ana"),
+        res = self.skip(state_changes=[op("gm", "set", "agent_state/npc_bruno.json", "trajectory", {"procura": "confia na Ana"}),
                                        op("rules", "inc", PCF, "money.copper", -20, reason="custo de vida, 2 dias")])
         msg = next(w["message"] for w in res["warnings"] if w["code"] == "SKIP_FLOWS")
         self.assertNotIn("trajetória", msg)

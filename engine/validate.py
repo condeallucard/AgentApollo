@@ -204,6 +204,12 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                        and isinstance(desire.get("taste", ""), str)):
             rep.error("SCHEMA", "profile.desire é {attracted_to: [sexos do profile.sex, ex. \"f\"], taste: \"as palavras do jogador\"} "
                                 "(rules/social.json#pc_desire)", where)
+        stance = prof.get("stance")  # recado nº 35 do Designer (policies/npc_conduct.md, Ficha de vários lados)
+        if stance is not None and not (isinstance(stance, dict) and stance and set(stance) <= {"admira", "nao_suporta", "teme"}
+                                       and all(isinstance(t, str) and t.strip() for t in stance.values())):
+            rep.error("SCHEMA", "profile.stance é {admira|nao_suporta|teme: \"uma coisa que alguém faz ou é\"}, até 3 linhas", where)
+        if prof.get("pc_interest") not in (None, *u.rules("social").get("npc_interest", {}).get("meaning", {})):
+            rep.error("SCHEMA", f"profile.pc_interest {prof['pc_interest']!r} não é leitura de rules/social.json#npc_interest", where)
         if prof.get("race") and stem != patron_id and u.race(prof["race"]) is None:
             rep.warn("UNKNOWN_RACE", f"raça fora de rules/races.json: {prof['race']}", where)
         if prof.get("social_category") and prof["social_category"] not in u.rules("checks")["social_dc"]:
@@ -561,9 +567,13 @@ def _validate_relationships(c: Campaign, rep: Report, chars: dict) -> None:
             edges_of.setdefault(src, set()).add(tgt)
             if tgt == pc and chars[src].get("kind") == "npc" and isinstance(bond, int) and bond >= bond_at:
                 # NPC de vínculo é pessoa e anda sozinho (policies/npc_conduct.md, "NPC de vínculo"; NARUTO RPG 45-C-3/45-C-4)
-                if not (c.load(f"agent_state/{src}.json", {}) or {}).get("trajectory"):
+                traj = (c.load(f"agent_state/{src}.json", {}) or {}).get("trajectory")
+                if not traj:
                     rep.warn("TRAJECTORY_MISSING", f"{src} tem vínculo {bond} com o PC e nenhuma trajetória em agent_state "
-                                                   f"(uma linha do rumo do afeto; 'não definida' vale, ausente não)", rel)
+                                                   f"({{procura, evita, oferece}}; 'não definida' vale, ausente não)", rel)
+                elif isinstance(traj, str) and not traj.strip().lower().startswith("não definida"):  # recado nº 35: o diário
+                    rep.warn("TRAJECTORY_MISSING", f"{src}: a trajetória é texto solto; na próxima decisão dele, reescreva como "
+                                                   f"{{procura, evita, oferece}} (policies/npc_conduct.md, Trajetória)", rel)
                 if not (chars[src].get("profile") or {}).get("unique"):
                     rep.warn("PERSON_INCOMPLETE", f"{src} tem vínculo {bond} com o PC e nenhum profile.unique (o detalhe que só "
                                                   f"essa pessoa tem)", rel)
@@ -660,6 +670,11 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
         data = c.load(rel)
         if data.get("npc") != stem or stem not in chars:
             rep.error("REF", f"agent state de NPC inexistente: {stem}", rel)
+        traj = data.get("trajectory")
+        if isinstance(traj, dict) and not (set(traj) <= {"procura", "evita", "oferece"} and all(isinstance(t, str) for t in traj.values())
+                                           and any(t.strip() for t in traj.values())):
+            rep.error("SCHEMA", f"{stem}: trajectory é {{\"procura\": \"…\", \"evita\": \"…\", \"oferece\": \"…\"}} (uma linha cada) "
+                                f"ou \"não definida\" (policies/npc_conduct.md, Trajetória)", rel)
         at = (data.get("next_initiative") or {}).get("at")
         if at is not None and at not in cal.get("day_periods", {}):
             rep.error("SCHEMA", f"{stem}: next_initiative.at {at!r} não é período de calendar.json#day_periods", rel)
@@ -887,6 +902,10 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
             rep.warn("NPC_NO_TOPICS", f"{who} está em cena com profile.unique e sem 2–3 profile.topics (assuntos que a pessoa "
                                       f"puxa sozinha: ofício, opinião, preocupação; policies/npc_conduct.md, 'Marca, não bordão')",
                      "scene.json")
+        if (ch.get("kind") == "npc" and ch.get("monster") is None and not ch.get("stub") and not prof.get("stance")
+                and c.meta.get("player_character") in scene.get("present", []) and who != (patron.get("id") if isinstance(patron, dict) else None)):
+            rep.warn("STANCE_MISSING", f"{who} está em cena com o PC sem profile.stance: o que admira, não suporta e teme (uma "
+                                       f"coisa que alguém faz ou é; policies/npc_conduct.md)", "scene.json")
         if (ch.get("kind") == "npc" and ch.get("monster") is None and not ch.get("stub") and not prof.get("build")
                 and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]):  # criança, corpo não adulto e raça infantil ficam fora
             # o corpo vestido chega com a pessoa (recado nº 13 do Designer: na dante, 3 de 6 NPCs adultos sem compleição)

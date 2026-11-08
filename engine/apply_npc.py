@@ -101,6 +101,18 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                              f"--checked na decisão (rules/social.json#npc_in_scene.review_days)")
         if d.get("checked"):
             state["wants_checked"] = end_abs
+        if d.get("stance"):  # a linha da profile.stance que move a decisão (rules/social.json#npc_stance; recado nº 35)
+            line = ((c.load(f"entities/characters/{npc}.json", {}).get("profile") or {}).get("stance") or {}).get(d["stance"])
+            if not line:
+                rep.error("STANCE_UNKNOWN", f"{where}: {npc} decide por --stance {d['stance']}, e a profile.stance dele não tem essa "
+                                            f"linha: grave antes o que ele {STANCE_WORD[d['stance']]} (op set {npc} profile.stance.{d['stance']} \"…\")")
+            elif d["stance"] != "admira" and c.meta.get("player_character") in present:
+                if "mood" not in (d.get("agent_state") or {}) and not any(
+                        o.get("file") == rel and str(o.get("path") or "").startswith("mood") for o in turn.get("state_changes") or []):
+                    rep.error("STANCE_NO_REACTION", f"{where}: {npc} decide contra o PC pela stance ({d['stance']}: {line}) sem a "
+                                                    f"reação gravada: o humor novo em --agent-state '{{\"mood\": \"…\"}}' (e a "
+                                                    f"atitude da aresta, se pesar)")
+                state["stance_vs_pc"] = {"line": d["stance"], "text": line, "turn": turn["turn"]}
         if isinstance(d.get("agent_state"), dict):
             upd = dict(d["agent_state"])
             if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta
@@ -131,6 +143,62 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                        f"próxima parada volta sem --keeps \"<motivo>\" (agents/npc.md; "
                                        f"rules/social.json#npc_in_scene)")
         c.stage(rel, state)
+
+
+STANCE_WORD = {"admira": "admira", "nao_suporta": "não suporta", "teme": "teme"}
+STANCE_KEYS = tuple(STANCE_WORD)
+
+
+def check_npc_shape(c: Campaign, turn: dict, rep: Report) -> None:
+    """O que o recado nº 35 do Designer cobra no uso, depois das decisões (o agent_state do turno no stage): a stance na NPC
+    nova, a trajetória com forma, a que quer ou segura com a trajetória que diz o quê, e o topics de quem pesa com o PC."""
+    from .jsonio import load_json
+    from .world import bond_with_pc
+
+    pc, patron = c.meta.get("player_character"), _patron_id(c)
+    ops = turn.get("state_changes") or []
+    for o in ops:
+        rel, v = str(o.get("file") or ""), o.get("value")
+        stance = ((v.get("profile") or {}).get("stance") if isinstance(v, dict) else None) or {}
+        if o.get("op") == "create" and rel.startswith("entities/characters/npc_") and isinstance(v, dict) and v.get("kind") == "npc" \
+                and not v.get("stub") and v.get("monster") is None and rel.rsplit("/", 1)[-1][:-5] != patron \
+                and not (isinstance(stance, dict) and any(str(t).strip() for t in stance.values())):
+            rep.error("STANCE_MISSING", f"{rel}: NPC nova com ficha sem profile.stance: ao menos uma linha de {', '.join(STANCE_KEYS)}, "
+                                        f"uma coisa que alguém faz ou é (\"quem mente para o pai\", \"magia que ela não entende\"), não "
+                                        f"um traço dela (policies/npc_conduct.md)")
+    written = {f"agent_state/{d.get('npc')}.json" for d in turn.get("npc_decisions") or [] if "trajectory" in (d.get("agent_state") or {})}
+    written |= {str(o.get("file")) for o in ops if str(o.get("file") or "").startswith("agent_state/")
+                and (o.get("op") == "create" or str(o.get("path") or "").startswith("trajectory"))}
+    for rel in sorted(written):
+        new = (c.load(rel, {}) or {}).get("trajectory")
+        old = (load_json(c.path(rel)) if c.path(rel).exists() else {}).get("trajectory")
+        if new != old and new is not None and not (isinstance(new, dict) or str(new).strip().lower().startswith("não definida")):
+            rep.error("TRAJECTORY_SHAPE", f"{rel}: trajetória nova em texto solto; escreva {{\"procura\": \"…\", \"evita\": \"…\", "
+                                          f"\"oferece\": \"…\"}} (uma linha cada, sobre o PC e a vida dela) ou \"não definida\" "
+                                          f"(policies/npc_conduct.md, Trajetória)")
+    need = {"quer": "procura", "segura": "evita"}
+    for o in ops:
+        npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
+        got = (o.get("value") or {}).get("profile", {}).get("pc_interest") if o.get("op") == "create" and isinstance(o.get("value"), dict) \
+                else o.get("value") if o.get("path") == "profile.pc_interest" else None
+        if got in need:
+            traj = (c.load(f"agent_state/{npc}.json", {}) or {}).get("trajectory")
+            if not (isinstance(traj, dict) and str(traj.get(need[got]) or "").strip()):
+                rep.error("INTEREST_NO_TRAJECTORY", f"{npc}: o dado do interesse deu {got}; no mesmo turno, agent_state.trajectory."
+                                                    f"{need[got]} diz {'o que ela procura no PC e como, pela personalidade' if got == 'quer' else 'o que a segura, pelo estado'} "
+                                                    f"(op set agent_state/{npc} trajectory '{{\"procura\": \"…\", \"evita\": \"…\", \"oferece\": \"…\"}}'; "
+                                                    f"rules/social.json#npc_interest)")
+    present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
+    for d in turn.get("npc_decisions") or [] if pc in present else []:
+        npc = d.get("npc")
+        prof = (c.load(f"entities/characters/{npc}.json", {}) or {}).get("profile") or {}
+        topics = [t for t in prof.get("topics") or [] if isinstance(t, str) and t.strip()] if isinstance(prof.get("topics"), list) else []
+        hot = (bond_with_pc(c, npc) or 0) >= 2 or str(prof.get("desire_match") or "").startswith("SIM") \
+                or prof.get("pc_interest") in need
+        if npc in present and npc != patron and hot and len(topics) < 2:
+            rep.error("NPC_NO_TOPICS", f"{npc} decide em cena com o PC, pesa com ele (vínculo ≥ 2, corpo do gosto ou interesse) e não "
+                                       f"tem 2–3 profile.topics: grave os assuntos que ela puxa sozinha (ofício, opinião, preocupação) "
+                                       f"antes da conversa (policies/npc_conduct.md, 'Assunto próprio')")
 
 
 def _check_ties(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

@@ -141,7 +141,10 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
                                                   f"aplique ou descarte antes (`turn discard`) — nunca misture rolagens de duas ações")
             return tid, True  # mesma ação: retomada idempotente
         raise EngineError("TURN_ID", f"{rel} existe com status {existing.get('status')}")
-    c.write_now(rel, blank_turn(c, player_input, intent_type))
+    turn = blank_turn(c, player_input, intent_type)
+    if not intent_type.startswith("meta."):
+        interest_ops(c, turn)  # quem já está na cena com o PC rola antes da prosa (rules/social.json#npc_interest)
+    c.write_now(rel, turn)
     return tid, False
 
 
@@ -184,7 +187,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public ["<o que os de fora viram>"; sozinho = o resumo] --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
-  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
+  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --stance admira|nao_suporta|teme (a linha da profile.stance que move a decisão) --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
                                    --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
@@ -233,6 +236,7 @@ def piece_parser() -> argparse.ArgumentParser:
     n.add_argument("decision")
     for flag in ("--uses", "--perceived", "--agent-state", "--fulfills", "--motive", "--keeps"):
         n.add_argument(flag)
+    n.add_argument("--stance", choices=("admira", "nao_suporta", "teme"))
     n.add_argument("--initiative", action="store_true")
     n.add_argument("--consent", action="store_true")
     n.add_argument("--checked", action="store_true")
@@ -424,6 +428,55 @@ def _desire_match(c: Campaign, rel: str, sheet) -> None:
         sheet.setdefault("profile", {})["desire_match"] = roll["answer"]
 
 
+def _interest_new(c: Campaign, rel: str, sheet) -> None:
+    """A NPC nova chega com o dado do interesse pelo PC (rules/social.json#npc_interest)."""
+    from .oracle import interest_roll
+
+    roll = interest_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"), sheet, new=True) if isinstance(sheet, dict) and not c.exists(rel) else None
+    if roll:
+        sheet.setdefault("profile", {})["pc_interest"] = roll["reading"]
+
+
+def interest_ops(c: Campaign, turn: dict) -> None:
+    """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_interest): no turn new, quem já está; no turn add,
+    quem o lote põe no scene.present. O dado vira a op que grava profile.pc_interest; refazer o lote devolve o mesmo dado."""
+    from .oracle import interest_roll
+
+    pc = c.meta.get("player_character")
+    present = list(dict.fromkeys((c.load("scene.json", {}).get("present") or []) + ((turn.get("scene") or {}).get("present") or [])))
+    if pc not in present:
+        return
+    ops = turn.setdefault("state_changes", [])
+    for npc in present:
+        ch, rel = c.character(npc), f"entities/characters/{npc}.json"
+        if not ch or any(o.get("file") == rel and (o.get("op") == "create" or o.get("path") == "profile.pc_interest") for o in ops):
+            continue
+        roll = interest_roll(c, npc, ch)
+        if roll and (ch.get("profile") or {}).get("pc_interest") != roll["reading"]:
+            ops.append({"by": "rules", "op": "set", "file": rel, "path": "profile.pc_interest", "value": roll["reading"],
+                        "reason": f"dado do interesse pelo PC ({roll['id']}; rules/social.json#npc_interest)"})
+
+
+def interest_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 💞 do turno: o dado do interesse de cada NPC que o turno grava, com o que a leitura pede."""
+    from .dice import read_log
+
+    rule = c.universe.rules("social").get("npc_interest") or {}
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "interest"}
+    out = []
+    for o in turn.get("state_changes") or []:
+        npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
+        r = log.get(npc) if str(o.get("file")).startswith("entities/characters/") and (
+            o.get("op") == "create" or o.get("path") == "profile.pc_interest") else None
+        if r:
+            frac = f", fração {r['exceptional_fraction']}" if r.get("exceptional_fraction") else ""
+            out.append(f"💞 {npc}: interesse pelo PC (CAR {r['car']}, {r['likelihood']} {r['chance']}%{frac}), d100 {r['total']} → "
+                       f"{r['answer']} → {r['reading']}: {(rule.get('meaning') or {}).get(r['reading'], '')}"
+                       + ("; na ficha antiga, é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon"
+                          if o.get("op") != "create" else ""))
+    return out
+
+
 def desire_lines(c: Campaign, turn: dict) -> list[str]:
     """O 💗 do turn add: o dado que o engine rolou para cada NPC nova do turno, com o que a faixa quer dizer."""
     from .dice import read_log
@@ -452,6 +505,7 @@ def _op(c: Campaign, turn: dict, a) -> tuple:
             _race_of(c, turn, rel, op["value"])  # antes do PV e do 💗: o dado do desejo lê a raça
             _derive_hp(c, op["value"])
             _desire_match(c, rel, op["value"])
+            _interest_new(c, rel, op["value"])
     else:
         if not rest:
             raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: falta o caminho")
@@ -525,6 +579,8 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
         d["motive"] = _ids(a.motive)
     if a.keeps:
         d["keeps"] = a.keeps
+    if a.stance:
+        d["stance"] = a.stance
     if a.consent:
         d["consent"] = True
     if a.checked:
@@ -1013,6 +1069,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     if not origin:
         raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
     _entering_unread(c, before, turn, origin)
+    interest_ops(c, turn)  # quem o lote põe na cena com o PC rola antes da prosa (rules/social.json#npc_interest)
     _dissolve_clones(c, turn)
     _late_defaults(c, turn, origin)
     errors, warnings = _dry_run(c, rel, turn)
@@ -1021,7 +1078,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     if errors:  # o turno de antes só roda de novo quando há erro: o lote limpo custa um apply sem gravar
         old = {_key(e) for e in _dry_run(c, rel, before)[0]}
         # o menu que a narração já traz pode vir no lote seguinte: fica pendente, e o apply final o cobra (MENU_UNRECORDED)
-        new = [e for e in errors if _key(e) not in old and e["code"] != "MENU_UNRECORDED"]
+        # e a trajetória da que o dado do lote acabou de dizer que quer ou segura (rules/social.json#npc_interest)
+        new = [e for e in errors if _key(e) not in old and e["code"] not in ("MENU_UNRECORDED", "INTEREST_NO_TRAJECTORY")]
         later = _portrait_after_dice(c, turn, new)
         if later and all(e in later or e["code"] == "POST_STATE_INVALID" for e in new):
             new = []  # só falta o retrato da ficha que o dado acabou de rolar: fica pendente, e o apply final ainda o cobra
@@ -1057,7 +1115,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,
-            "desire": desire_lines(c, turn), "race": race_lines(c, turn)}
+            "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "race": race_lines(c, turn)}
 
 
 def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:

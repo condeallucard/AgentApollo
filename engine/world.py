@@ -296,7 +296,9 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     linked = linked_npcs(c, npc)
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
-    return refs | ({pc} if bond_with_pc(c, npc) is not None else set())
+    toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") \
+            or ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") == "quer"  # recado nº 35 do Designer
+    return refs | ({pc} if toward else set())
 
 
 def scene_city(c: Campaign, near: str | None) -> str | None:
@@ -491,9 +493,17 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
                                           f"rivalidade ou revolta, pelo que um quer do outro (motivo: {enemies[0]}); se os "
                                           f"dois querem a mesma coisa, marque a disputa com prazo (schedule <prazo> \"<o que está "
                                           f"em jogo>\" --contest <caso> --actors {npc},{enemies[0]})"))
+    mine = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == pc), {})
+    against = st.get("stance_vs_pc") if isinstance(st.get("stance_vs_pc"), dict) else None
+    if not any(m == "dramatica" for m, _ in eligible) and (against or mine.get("attitude") in ("cold", "hostile")):
+        # o PC não está em linked_npcs: o atrito com ele entra à parte, só com causa gravada (recado nº 35 do Designer)
+        why = f"a stance ({against['line']}: {against.get('text')}, {against.get('turn')})" if against else f"a aresta {mine['attitude']}"
+        eligible.append(("dramatica", f"situação dramática com o PC ({pc}) por {why}: confronto, súplica, rivalidade ou recusa "
+                                      f"aberta, pelo que ele quer (motivo: {pc})"))
     if away:
         return eligible
-    if (bond_with_pc(c, npc) or 0) >= int((rules.get("cast_rotation") or {}).get("bond_at_least", 2)):
+    if (bond_with_pc(c, npc) or 0) >= int((rules.get("cast_rotation") or {}).get("bond_at_least", 2)) \
+            or ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") == "quer":  # rules/social.json#npc_interest
         eligible.append(("procura_pc", f"procura o PC pelo que quer dele (motivo: {pc})"))
     return eligible + [NOTHING]
 
@@ -507,7 +517,8 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     "depois do desjejum" vencia à meia-noite)."""
     periods = c.universe.calendar().get("day_periods", {})
     present = set(c.load("scene.json", {}).get("present", []))
-    bonds = bond_npcs(c)
+    bonds = bond_npcs(c) | {cid for cid, ch in c.characters().items()  # a que quer o PC anda como a de vínculo (npc_interest)
+                            if ch.get("kind") == "npc" and (ch.get("profile") or {}).get("pc_interest") == "quer"}
     due, seen = [], set()
     for rel in c.listdir("agent_state"):
         if rel.endswith("/world.json"):

@@ -31,6 +31,7 @@ essa pasta, nunca o `%TEMP%` inteiro.
 | Inventário e dinheiro | `test_inventory.py` | compra atômica, quantidade, equipar, remover, sobrecarga, dinheiro ≥ 0 |
 | Só o grupo tem saldo | `test_npc_purse.py` | money só no PC e em quem divide a bolsa (`economy.json#npc_money`); crédito em NPC sem money recusado (`NPC_NO_PURSE`); entrar e sair da bolsa por `bolsa:` |
 | Relações | `test_relationships.py` | vínculo 0–5, `BOND_IN_SKIP`, NPC só nas próprias relações, política de romance |
+| Interesse, stance e trajetória | `test_npc_interest.py` | o dado do interesse pelo CAR do PC e a leitura (`social.json#npc_interest`), `INTEREST_ROLL_OVERRIDE`, `INTEREST_NO_TRAJECTORY`, `STANCE_*`, `dramatica` com o PC, `TRAJECTORY_SHAPE`, `NPC_NO_TOPICS` no uso |
 | Raça pela demografia | `test_races.py` | raça concreta (`RACE_NOT_CONCRETE`), dita na prosa da apresentação (`RACE_NOT_NARRATED`), o dado da demografia do lugar com filtros, `adult_venue` (`CHILDLIKE_IN_ADULT_VENUE`) |
 | Conhecimento individual | `test_knowledge.py` | próprio ∪ região ∪ facção; segue o local; testemunhas aprendem; `NPC_UNKNOWN_KNOWLEDGE`, `NPC_DID_NOT_PERCEIVE`, `EARTH_KNOWLEDGE`, `RETRACT_RETCON_ONLY`, 1 reencarnado |
 | Limites dos agentes | `test_agent_limits.py` | narrativa não muda estado; `NARRATOR_WRITE`; matriz de papéis; arquivos do engine fechados; `PATH_ESCAPE`; `MENTION_UNREGISTERED`; diais |

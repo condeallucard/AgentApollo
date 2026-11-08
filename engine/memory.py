@@ -120,7 +120,7 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                 witnesses.setdefault(i["event"], []).append(cid)
     together = {ev for ev, who in witnesses.items() if len(who) > 1}  # o mesmo fato numa linha só, com o K de cada um
     clip = lambda b: b[:140] + ("…" if len(b) > 140 else "")  # noqa: E731 — shortcut: o inteiro está no knows
-    out = []
+    out, stanced = [], False
     for cid, mem in shown.items():
         ch = c.character(cid) or {}
         st = c.load(f"agent_state/{cid}.json", {})
@@ -134,6 +134,17 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
         worn = dress_line(c, cid) if cid in (dress or ()) else None  # a roupa chega na entrada e na troca de local (recado nº 33)
         if worn:
             line += f"\n{worn}"
+        prof, pc = ch.get("profile") or {}, c.meta.get("player_character")
+        if pc in present:  # o que ela sente e pensa do PC (recado nº 35 do Designer; rules/social.json#npc_interest)
+            seen = {"quer": "quer o PC", "segura": "quer o PC, e algo a segura", "nota": "nota o PC"}.get(prof.get("pc_interest"))
+            stance = prof.get("stance") if isinstance(prof.get("stance"), dict) else {}
+            traj = st.get("trajectory") if isinstance(st.get("trajectory"), dict) else {}
+            bits = ([seen] if seen else []) + [f"{w} {stance[k]}" for k, w in (("admira", "admira"), ("nao_suporta", "não suporta"),
+                                                                              ("teme", "teme")) if stance.get(k)]
+            bits += [f"{k} {traj[k]}" for k in ("procura", "evita", "oferece") if str(traj.get(k) or "").strip()]
+            if bits:
+                line += "\n      com o PC: " + " · ".join(bits)
+                stanced = stanced or bool(stance)
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
             line += f"\n      voz: {ch['profile']['voice']}"
         own = [i for i in mem if i.get("event") not in together]
@@ -152,7 +163,8 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                            f"{e.get('bond', '?')})" + (f": quer {clip(e['wants'])}" if e.get("wants") else ""))
     if out:
         out.insert(0, "🫂 NPCs em cena (decida pelo que cada um quer e lembra: o K vai em --uses; humor, intenção ou plano novo "
-                      "em --agent-state; agents/npc.md):")
+                      + ("em --agent-state; a decisão movida por uma linha da stance leva --stance <chave>; agents/npc.md):"
+                         if stanced else "em --agent-state; agents/npc.md):"))
     return out
 
 

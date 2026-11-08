@@ -607,10 +607,11 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
     return None
 
 
-def oracle_answer(u: Universe, chance: int, value: int) -> str:
-    """SIM/NÃO; extremos = excepcional; perto do limite (margin_band) = 'SIM, mas' / 'NÃO, mas' (checks.json#oracle)."""
+def oracle_answer(u: Universe, chance: int, value: int, frac: int | None = None) -> str:
+    """SIM/NÃO; extremos = excepcional; perto do limite (margin_band) = 'SIM, mas' / 'NÃO, mas' (checks.json#oracle).
+    ``frac``: a fração do excepcional de uma regra que a troca (social.json#npc_interest.chance)."""
     rules = oracle_rules(u)
-    frac, band = int(rules.get("exceptional_fraction", 5)), int(rules.get("margin_band", 0))
+    frac, band = int(frac or rules.get("exceptional_fraction", 5)), int(rules.get("margin_band", 0))
     if value <= chance:
         if value <= max(1, chance // frac):
             return "SIM (excepcional)"

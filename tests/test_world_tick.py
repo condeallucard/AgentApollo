@@ -234,8 +234,8 @@ class TickTest(SandboxCase):
             self.play(state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid)),
                                      create("world", f"agent_state/{cid}.json", dict({"npc": cid, "goals": [], "plan": None, "intentions": [],
                                                                                        "mood": None, "next_initiative": None}, **state))])
-        npc("npc_disco", trajectory="da curiosidade à parceria de estudo", intentions=["ver o disco com luz de dia"])
-        npc("npc_paga", trajectory="quer ser chamada de volta; afeto não definido")
+        npc("npc_disco", trajectory={"procura": "da curiosidade à parceria de estudo"}, intentions=["ver o disco com luz de dia"])
+        npc("npc_paga", trajectory={"procura": "quer ser chamada de volta", "evita": "dizer o afeto"})
         npc("npc_fama", intentions=["contar a quem quiser ouvir sobre o senhor Wyn"])
         npc("npc_meta", trajectory="não definida", goals=[{"id": "G1", "text": "achar o irmão", "priority": 3, "status": "done"}])
         pending = self.advance(1)["world_tick"]["pending"]

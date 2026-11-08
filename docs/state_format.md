@@ -271,7 +271,10 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso
-  `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles),
+  `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles; recusa na decisão em cena com o PC de quem tem vínculo ≥ 2,
+  `desire_match` SIM ou `pc_interest` quer/segura), `profile.stance` (`{admira, nao_suporta, teme}`, até 3 linhas, cada
+  uma uma coisa que alguém faz ou é; a NPC nova com ficha nasce com uma, `STANCE_MISSING`; `rules/social.json#npc_stance`),
+  `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
   NPC adulto: compleição e proporção, uma linha, o grau em forma e sem a palavra do gosto; aviso `BUILD_MISSING` na
@@ -285,8 +288,10 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
   `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a
-  mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (o rumo do afeto;
-  "não definida" vale; `TRAJECTORY_MISSING` com vínculo ≥ 2).
+  mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (`{procura, evita, oferece}`,
+  uma linha cada, ou "não definida"; o texto solto novo é recusado, `TRAJECTORY_SHAPE`, e o antigo avisa; `TRAJECTORY_MISSING`
+  com vínculo ≥ 2) e `stance_vs_pc` (`{line, text, turn}`: a última decisão por `nao_suporta`/`teme` contra o PC, gravada
+  pelo engine; abre o lance `dramatica` com o PC).
 - **Ofício social** (`profile.social_category`, opcional: comum, profissional,
   elite_mortal, santo_mente_treinada…, as linhas de `rules/checks.json#social_dc`):
   o treino que soma à resistência social desta ficha (`--dc vs:<id>`): 10 + mod

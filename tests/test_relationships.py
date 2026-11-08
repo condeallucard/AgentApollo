@@ -111,7 +111,8 @@ class DesireTest(SandboxCase):
 
     def want(self):
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[op(
-            "gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "seios grandes"})])
+            "gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "seios grandes"})],
+                  scene={"present": [PC]})  # sem as da praça: o dado do interesse delas é do test_npc_interest
 
     def add(self, cid, sex="f", **kw):
         sheet = character(cid, **kw)
@@ -142,7 +143,7 @@ class DesireTest(SandboxCase):
         old, lines = dice_mod.default_rng, {}
         try:
             for cid, race, value, answer in cases:
-                dice_mod.default_rng = lambda sides, v=value: v
+                dice_mod.default_rng = lambda sides, it=iter([value]): next(it, 99)  # o 2º d100 é o do interesse
                 turns_mod.new_turn(self.c, "", "")
                 sheet = character(cid, race=race, birth=(425, "verao", 3))
                 res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])

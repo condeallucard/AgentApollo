@@ -20,11 +20,13 @@ o traço leve que cresce até engolir a pessoa.
   ou notícia da vida dela). A conversa à toa sai daí, do ofício em ação e da
   intenção dela na cena (`agent_state.intentions`), nunca da marca. Na
   conversa genérica o modelo exagera o traço que define a pessoa
-  (CoMPosT, Cheng et al., EMNLP 2023). O engine avisa `NPC_NO_TOPICS` para
-  quem está em cena com marca e sem assunto.
-- **Ficha de vários lados.** `personality`, `wants`, `unique` e `topics`
-  falam de coisas diferentes. `wants` é concreto e alcançável, uma coisa do
-  mundo ("vender os fardos antes do verão"), nunca o traço reescrito.
+  (CoMPosT, Cheng et al., EMNLP 2023). Sem assunto, `NPC_NO_TOPICS`: recusa
+  para quem pesa com o PC, aviso para os outros.
+- **Ficha de vários lados.** `personality`, `wants`, `unique`, `topics` e
+  `stance` falam de coisas diferentes. `wants` é uma coisa do mundo ("vender
+  os fardos antes do verão"); `stance` é o que alguém faz ou é ("quem mente
+  para o pai"), e o Carisma ganha o pedido sem apagá-la
+  (`rules/social.json#npc_stance`).
 - **A raça é pano de fundo.** O que a raça dá (faro, toque como afeto,
   longevidade) aparece como capacidade e cultura, do jeito que um adulto
   daquele povo vive isso, e nunca como o assunto ou o tique da pessoa
@@ -42,13 +44,12 @@ com o PC.
   defeito ou vício, **só se ela tiver um** (nem toda pessoa tem);
   `profile.intimate`, como ela é no íntimo, uma linha concreta do que ela
   FAZ e do que isso entrega a quem está com ela, escrita quando a campanha
-  chega lá (só adultos). O engine avisa `PERSON_INCOMPLETE` sem `unique` e
-  `INTIMATE_UNDEFINED` em cena íntima sem `intimate`.
-- **Trajetória.** Uma linha em `agent_state.trajectory`: o rumo do afeto e
-  da vida dela em volta do PC. "não definida" vale; ausente, não
-  (`TRAJECTORY_MISSING`). Ela anda pela altitude (`narration.md` §1-A): em
-  beat e cena, nada é obrigado a andar, mas a trajetória escrita governa o
-  que ela procura, evita e oferece sem ser pedida; em montagem (meio dia ou
+  chega lá (só adultos).
+- **Trajetória.** `agent_state.trajectory` é `{procura, evita, oferece}`, uma
+  linha cada, sobre o PC e a vida dela, ou "não definida"; texto solto ou
+  ausente, não. Ela anda pela altitude (`narration.md` §1-A): em beat e
+  cena, nada é obrigado a andar, mas ela governa o que a pessoa faz sem ser
+  pedida; em montagem (meio dia ou
   mais), ao menos uma trajetória do elenco presente anda e aparece na
   prosa; em período e skip, todas andam. Sentimento não anda em minutos.
 - **O NPC pode iniciar:** procurar o PC, mudar a própria vida em volta

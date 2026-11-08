@@ -32,9 +32,9 @@ from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_fea
                            _check_seal_transfers, _check_treasury, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
-from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_desire
+from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_desire, check_interest
 from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
-                        _last_unmarked_npc,
+                        _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
 from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_bond_steps, _check_death_saves, _check_guild_promotion,
@@ -148,6 +148,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_casts(c, turn, rep)
     check_seasons(c, turn, rep)
     check_desire(c, turn, rep)
+    check_interest(c, turn, rep)
     check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)
@@ -192,6 +193,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_index: dict[int, str] = {}  # o conhecimento do turno antes da decisão: --uses @k<n>
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
+    check_npc_shape(c, turn, rep)  # depois das decisões: o agent_state do turno já está no stage
     _check_ties(c, turn, rep, original_docs)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)

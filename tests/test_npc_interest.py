@@ -1,0 +1,165 @@
+"""A NPC que quer o PC e a que não o suporta (recado nº 35 do Designer, decisões do autor de 2026-11-08):
+rules/social.json#npc_interest (o dado pelo Carisma, leitura 2), #npc_stance, a trajetória com forma e o topics no uso
+(policies/npc_conduct.md). Medido: 0 NPCs frias ou hostis nas duas mesas e o lance dramatica nunca com o PC."""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from engine import dice as dice_mod
+from engine import turns as turns_mod
+from engine.apply import apply_turn
+from engine.turns import next_turn_id
+from support import PC, SandboxCase, character, create, op
+
+PC_FILE = f"entities/characters/{PC}.json"
+
+
+class InterestTest(SandboxCase):
+    def want(self, car=12, alone=True):
+        self.play(intent={"type": "meta.config"}, resolution="mesa", **({"scene": {"present": [PC]}} if alone else {}), state_changes=[
+            op("gm", "set", PC_FILE, "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"}),
+            op("gm", "set", PC_FILE, "stats.attributes.CAR", car)])
+
+    def born(self, cid, value, **pieces):
+        """A NPC nova pelo turn add, com o d100 fixo; devolve o 💞 do lote."""
+        old = dice_mod.default_rng
+        try:
+            dice_mod.default_rng = lambda sides: value
+            turns_mod.new_turn(self.reopen(), "", "")
+            res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(character(cid))],
+                                                       ["set", "intent.type", "creation.npc"], *pieces.get("more", [])])
+        finally:
+            dice_mod.default_rng = old
+        return "\n".join(res["interest"])
+
+    def apply_pending(self):
+        c = self.reopen()
+        return apply_turn(c, next_turn_id(c))
+
+    def test_the_band_of_the_charisma_sets_the_chance_and_the_reading(self):
+        """CAR 26: provável com fração 3 (age até 23); CAR 10: improvável (age até 6); CAR 5, sem faixa: quase impossível."""
+        cases = [(26, 23, "quer"), (26, 24, "nota"), (26, 68, "segura"), (26, 95, "nem_nota"), (10, 6, "quer"), (10, 7, "nota"),
+                 (5, 2, "quer"), (5, 3, "nota")]
+        for n, (car, value, reading) in enumerate(cases):
+            self.want(car)
+            line = self.born(f"npc_x{n}", value)
+            self.assertIn(f"→ {reading}", line, (car, value, line))
+            if reading in ("quer", "segura"):  # o dado que pede a trajetória não recusa o lote: fica pendente para o apply
+                with self.assertRaises(Exception) as ctx:
+                    self.apply_pending()
+                self.assertIn("INTEREST_NO_TRAJECTORY", ctx.exception.report.codes())
+                key = "procura" if reading == "quer" else "evita"
+                turns_mod.add_pieces(self.reopen(), [["op", "create", f"agent_state/npc_x{n}", json.dumps(
+                    {"npc": f"npc_x{n}", "trajectory": {key: "vem até ela pelo trabalho", "oferece": "a mesa do canto"}})]])
+            self.apply_pending()
+            self.assertEqual(self.char(f"npc_x{n}")["profile"]["pc_interest"], reading)
+        log = [r for r in dice_mod.read_log(self.c.root).values() if r.get("kind") == "interest"]
+        self.assertEqual([(r["likelihood"], r.get("exceptional_fraction")) for r in log][:2], [("provavel", 3)] * 2)
+        self.assertEqual(log[-1]["likelihood"], "quase_impossivel")
+
+    def test_the_master_never_writes_the_interest(self):
+        self.want()
+        bad = character("npc_e")
+        bad["profile"]["pc_interest"] = "quer"
+        self.assert_refused("INTEREST_ROLL_OVERRIDE", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_e.json", bad)])
+        self.assert_refused("INTEREST_ROLL_OVERRIDE", intent={"type": "meta.ledger"},
+                            state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.pc_interest", "quer")])
+
+    def test_old_sheet_rolls_once_in_scene_with_the_pc_unless_something_is_recorded(self):
+        """Bruno e Carla estão na cena com o PC: rolam no turn new, uma vez; a de romance com o PC não rola."""
+        self.play(state_changes=[create("npc:npc_carla", "relationships/npc_carla.json", {"from": "npc_carla", "edges": [
+            {"to": PC, "bond": 1, "attitude": "friendly", "romance": True, "history": []}]})])
+        self.want(alone=False)
+        old = dice_mod.default_rng
+        try:
+            dice_mod.default_rng = lambda sides: 40  # CAR 12: improvável 30, o 40 é NÃO → nem nota
+            tid, _ = turns_mod.new_turn(self.reopen(), "olho a praça", "")
+        finally:
+            dice_mod.default_rng = old
+        turn = self.reopen().load(f"turns/{tid}.json")
+        got = {o["file"]: o["value"] for o in turn["state_changes"] if o.get("path") == "profile.pc_interest"}
+        self.assertEqual(got, {"entities/characters/npc_bruno.json": "nem_nota"})
+        self.assertIn("sem retcon", "\n".join(turns_mod.interest_lines(self.c, turn)))
+        turns_mod.add_pieces(self.reopen(), [["set", "narrative", "Ação de teste."], ["set", "intent.type", "explore.search"]])
+        self.apply_pending()
+        self.assertEqual(self.char("npc_bruno")["profile"]["pc_interest"], "nem_nota")
+        tid, _ = turns_mod.new_turn(self.reopen(), "de novo", "")  # rolou: não rola de novo
+        self.assertFalse([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.pc_interest"])
+        log = [r for r in dice_mod.read_log(self.c.root).values() if r.get("kind") == "interest"]
+        self.assertEqual([r["npc"] for r in log], ["npc_bruno"])
+
+    def test_who_wants_the_pc_may_seek_him_without_a_bond(self):
+        from engine.world import initiative_due, initiative_moves
+
+        self.want(26)
+        self.born("npc_lia", 5, more=[["op", "create", "agent_state/npc_lia", json.dumps(
+            {"npc": "npc_lia", "trajectory": {"procura": "cruzar com ele na fonte", "evita": "dizer", "oferece": "pão quente"}})]])
+        self.apply_pending()
+        c = self.reopen()
+        self.assertIn("procura_pc", [m for m, _ in initiative_moves(c, "npc_lia")])
+        self.assertIn("npc_lia", [n for n, _ in initiative_due(c, c.today() + 5, 0)])
+
+
+class StanceTest(SandboxCase):
+    def test_new_sheet_needs_a_stance(self):
+        sheet = character("npc_sem")
+        del sheet["profile"]["stance"]
+        self.assert_refused("STANCE_MISSING", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_sem.json", sheet)])
+
+    def test_fear_of_the_pc_is_recorded_and_makes_the_drama_with_him_drawable(self):
+        """Sem aresta hostile, o lance dramatica com o PC não existia (linked_npcs exclui o PC)."""
+        from engine.world import initiative_move, initiative_moves
+
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.stance",
+                                    {"teme": "magia que ele não entende"})])
+        kinds = lambda: [m for m, _ in initiative_moves(self.reopen(), "npc_bruno")]  # noqa: E731
+        self.assertNotIn("dramatica", kinds())
+        decide = {"npc": "npc_bruno", "decision": "recua do fogo dela", "uses_knowledge": [], "perceived": [], "stance": "teme"}
+        self.assert_refused("STANCE_NO_REACTION", npc_decisions=[decide])
+        self.assert_refused("STANCE_UNKNOWN", npc_decisions=[dict(decide, stance="admira", agent_state={"mood": "x"})])
+        self.play(npc_decisions=[dict(decide, agent_state={"mood": "com medo, de longe"})])
+        st = self.load("agent_state/npc_bruno.json")
+        self.assertEqual(st["stance_vs_pc"]["line"], "teme")
+        self.assertIn("dramatica", kinds())
+        picks = set()
+        for day in range(1, 60):  # o sorteio é pelo md5 do dia da iniciativa: o lance com o PC sai em algum
+            self.play(state_changes=[op("gm", "set", "agent_state/npc_bruno.json", "next_initiative", {"day": day})])
+            move, line = initiative_move(self.reopen(), "npc_bruno")
+            if move == "dramatica" and PC in line:
+                picks.add(day)
+                break
+        self.assertTrue(picks, "o lance dramatica com o PC nunca foi sorteado")
+
+    def test_cold_edge_also_opens_the_drama(self):
+        from engine.world import initiative_moves
+
+        self.play(state_changes=[create("npc:npc_davi", "relationships/npc_davi.json", {"from": "npc_davi", "edges": [
+            {"to": PC, "bond": 0, "attitude": "cold", "history": []}]})])
+        self.assertIn(PC, dict(initiative_moves(self.reopen(), "npc_davi")).get("dramatica", ""))
+
+
+class TrajectoryAndTopicsTest(SandboxCase):
+    def test_new_trajectory_has_shape(self):
+        decide = {"npc": "npc_bruno", "decision": "pensa nela", "uses_knowledge": [], "perceived": []}
+        self.assert_refused("TRAJECTORY_SHAPE", npc_decisions=[dict(decide, agent_state={"trajectory": "entrou num labirinto"})])
+        self.play(npc_decisions=[dict(decide, agent_state={"trajectory": "não definida"})])
+        self.play(npc_decisions=[dict(decide, agent_state={"trajectory": {"procura": "a companhia dela", "evita": "o pai"}})])
+        self.assert_refused("SCHEMA", npc_decisions=[dict(decide, agent_state={"trajectory": {"quer": "x"}})])
+
+    def test_topics_refuse_only_who_weighs_with_the_pc(self):
+        decide = {"npc": "npc_carla", "decision": "conversa", "uses_knowledge": [], "perceived": []}
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_carla.json", "profile.unique", "ri de lado")],
+                  npc_decisions=[decide])  # vínculo 0: só o aviso
+        self.play(state_changes=[create("npc:npc_carla", "relationships/npc_carla.json", {"from": "npc_carla", "edges": [
+            {"to": PC, "bond": 2, "attitude": "friendly", "history": []}]})])
+        self.assert_refused("NPC_NO_TOPICS", npc_decisions=[decide])
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_carla.json", "profile.topics", ["a ronda", "o irmão"])],
+                  npc_decisions=[decide])
+
+
+if __name__ == "__main__":
+    unittest.main()
