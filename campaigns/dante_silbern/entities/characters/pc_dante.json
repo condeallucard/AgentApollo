@@ -383,6 +383,15 @@
         "source": "reward:E000338,E000370; graça livre do Aden no sonho da madrugada do dia 22 da primavera de K450",
         "last_relevant_turn": "T000205",
         "narrative_only": true
+      },
+      {
+        "id": "sombra_do_silbern",
+        "kind": "major",
+        "name": "Sombra do Silbern",
+        "effect": "o Silbern está ligado à sombra de Dante: ele afunda o palácio inteiro na sombra, com quem estiver dentro, e o ergue de volta onde estava; todo Quincy autorizado por ele vai e volta do Silbern pelo Schatten, de qualquer lugar",
+        "source": "reward:E000437 (bencao_nova S); graça livre do Aden pelo Silbern erguido no dia 23 da primavera de K450",
+        "last_relevant_turn": "T000234",
+        "narrative_only": true
       }
     ],
     "heritage": [

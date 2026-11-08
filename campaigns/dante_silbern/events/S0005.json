@@ -117,6 +117,35 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "A pedra do Silbern, erguida pelo canto de Dante, assenta na sombra dele: por graça livre de Aden, o palácio fica ligado à sombra de Dante, que pode afundá-lo inteiro na sombra, com quem estiver dentro, e erguê-lo de volta; todo Quincy autorizado por ele vai e volta do Silbern pelo Schatten",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 8,
+      "reward_of": "E000437",
+      "reward": {
+        "category": "bencao_nova",
+        "rank": "S",
+        "item": "sombra_do_silbern",
+        "uso_hoje": "esconder o Silbern inteiro na sombra até a hora que quiser, ou mandar Gerard e Pernida ao palácio pelo Schatten de qualquer lugar do Vale"
+      },
+      "id": "E000438",
+      "turn": "T000234",
+      "day": 162022,
+      "minute": 561,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

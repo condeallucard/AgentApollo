@@ -7650,6 +7650,25 @@
         "day": 162022,
         "turn": "T000231"
       }
+    },
+    {
+      "belief": "A pedra do Silbern, erguida pelo canto de Dante, assenta na sombra dele: por graça livre de Aden, o palácio fica ligado à sombra de Dante, que pode afundá-lo inteiro na sombra, com quem estiver dentro, e erguê-lo de volta; todo Quincy autorizado por ele vai e volta do Silbern pelo Schatten",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000438",
+      "confidence": "high",
+      "id": "K1733",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000234"
+      }
     }
   ]
 }

@@ -1,0 +1,108 @@
+{
+  "turn": "T000234",
+  "session": "S0005",
+  "base_revision": 230,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "OOC do jogador: coloque as recompensas não pagas (escolheu a Sombra do Silbern pelo feito S do Silbern)",
+  "intent": {
+    "type": "meta.reward",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Entrega da recompensa S do feito do Silbern (E000437), escolhida pelo jogador: a Sombra do Silbern"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A recompensa vai para a ficha agora (trait sombra_do_silbern); a próxima cena mostra o que Dante sente. A flecha de água do dia 16 (E000259) não conta como feito, por decisão do jogador.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "sombra_do_silbern",
+        "kind": "major",
+        "name": "Sombra do Silbern",
+        "effect": "o Silbern está ligado à sombra de Dante: ele afunda o palácio inteiro na sombra, com quem estiver dentro, e o ergue de volta onde estava; todo Quincy autorizado por ele vai e volta do Silbern pelo Schatten, de qualquer lugar",
+        "source": "reward:E000437 (bencao_nova S); graça livre do Aden pelo Silbern erguido no dia 23 da primavera de K450",
+        "last_relevant_turn": "T000234",
+        "narrative_only": true
+      },
+      "reason": "reward:E000437 (bencao_nova S): a Sombra do Silbern, escolhida pelo jogador"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "A pedra do Silbern, erguida pelo canto de Dante, assenta na sombra dele: por graça livre de Aden, o palácio fica ligado à sombra de Dante, que pode afundá-lo inteiro na sombra, com quem estiver dentro, e erguê-lo de volta; todo Quincy autorizado por ele vai e volta do Silbern pelo Schatten",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 8,
+      "reward_of": "E000437",
+      "reward": {
+        "category": "bencao_nova",
+        "rank": "S",
+        "item": "sombra_do_silbern",
+        "uso_hoje": "esconder o Silbern inteiro na sombra até a hora que quiser, ou mandar Gerard e Pernida ao palácio pelo Schatten de qualquer lugar do Vale"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).",
+      "Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).",
+      "Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso)."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: recompensa S do Silbern entregue na ficha: Sombra do Silbern (Dante afunda o palácio inteiro na sombra, com quem estiver dentro, e o ergue de volta; todo Quincy autorizado vai e volta do Silbern pelo Schatten). A próxima cena mostra o que Dante sente. O menu do discurso continua em aberto.\n\n1. Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).\n2. Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).\n3. Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso).\n4. Outra ação (descreva)",
+  "revision_after": 231,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [
+      "E000438"
+    ],
+    "knowledge": [
+      "K1732",
+      "K1733"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T21:20:34+00:00",
+  "seal": "ac2ce07e2e5efc4bc1b5b8609608e60ceba7ca5476852a870269afcc2d28b5ed"
+}
