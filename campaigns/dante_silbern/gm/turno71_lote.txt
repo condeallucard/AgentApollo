@@ -1,8 +1,0 @@
-event social "Dante se identifica como aventureiro A e Quincy e pergunta se ouviram da aranha do labirinto. Elsa e Mara confirmam conhecer rumores R0002 e R0001: abate, carcaça aproveitável, nenhum ferido, promoção para A e reputação de serviços rápidos e respeito pelos carregadores e clientes. Elsa associa agora Dante ao nome Quincy, esclarece que desconhece a luta e pergunta como preservaram a carcaça e quem se aproximou da aranha. Mara permanece para ouvir." --actors pc_dante,npc_elsa_casa,npc_mara_casa --location loc_ars --importance 3
-npc npc_elsa_casa "Associa Dante ao nome Quincy, relata apenas rumores conhecidos e pede relato da luta que ainda desconhece" --uses K0359,K0212,K0416 --perceived @0 --agent-state '{"mood":"interessada no relato do labirinto","intentions":["Ouvir de Dante como o grupo abateu a aranha sem feridos"]}'
-npc npc_mara_casa "Confirma os rumores da aranha e do bom trato com trabalhadores, permanece para ouvir o relato" --uses K0359,K0212,K0417 --perceived @0
-set time.advance_minutes 5
-set scene.situation "Elsa e Mara reconheceram o nome Quincy nos rumores e sabem agora que Dante integra o grupo. Elsa perguntou como abateram a aranha e preservaram a carcaça; ainda desconhecem a luta."
-set resolution "Reconhecimento pelo nome e rumores efetivamente conhecidos, sem atribuir às mulheres conhecimento do combate."
-menu "Contar como Pernida controlou a aranha e Gerard a abateu." "Explicar seu papel no grupo e por que deixou os dois lutarem." "Perguntar o que mais ouviram sobre os Quincys." "Perguntar a Elsa o que ela faria diante de uma aranha daquele tamanho." "Mudar o assunto para a vida delas em Ars."
-set narrative --from campaigns/dante_silbern/gm/turno71_narrativa.txt

@@ -1,2 +1,0 @@
-op set quests/quest_solo_carga_13 resolved_by sem_resistencia
-op set quests/quest_solo_raizes_13 resolved_by sem_resistencia
