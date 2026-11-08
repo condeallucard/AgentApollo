@@ -1,65 +1,110 @@
 {
   "situations": [
     {
-      "when": "Gerard, Valkyrie, Milagre, The Miracle, Hoffnung, ferimento, regeneração, crescimento",
+      "when": "virar Quincy, Fragmento, ingresso, adesão, segredos dos Quincy, segredos que não podemos contar, recrutar, recrutamento, candidato, candidata, gota de sangue, Elo do Sangue, Echt, Gemischt, linhagem, portador, portadora",
       "see": [
-        "gm/research/gerard_milagre_hoffnung.md",
-        "gm/conferencia_bleach.md"
-      ],
-      "note": "conferência dos caps.655,667,668,671; os poderes da ficha e a transposição aprovada emT36 prevalecem"
-    },
-    {
-      "when": "Silbern, Lichtreich, Casa Imperial, palácio, nome da casa, nome do império",
-      "see": [
-        "gm/research/silbern_lichtreich.md"
-      ],
-      "note": "pesquisa da obra:não confundir o palácioSilbern com oImpérioLichtreich;CasaImperialSilbern é aplicação doautor nesta campanha,registrada noestado"
-    },
-    {
-      "when": "Quincy, virar Quincy, ingresso, recrutar, candidato, Fragmento, sangue, Letra, Schrift, Sternritter, Vollständig, Auswählen, linhagem, Echt, Gemischt, Rei Quincy, distribuição da alma, Schutzstaffel, Lichtreich, Wandenreich, súdito, segredo",
-      "see": [
-        "gm/research/quincy_canone.md §1",
+        "world/table_rules.json",
         "gm/yhwach_partilha.md",
-        "gm/conferencia_bleach.md",
+        "gm/research/quincy_canone.md §1",
         "gm/criacao/sessao0.md"
       ],
-      "note": "cânone de Bleach com capítulo; vencem as decisões desta mesa (sessao0.md e TR0002/TR0003 em world/table_rules.json)"
+      "card": "Ingresso (TR0002, TR0003, F0011): uma gota do sangue de Dante a adulto que consentiu, com lealdade extrema dada antes; cura no rank-âncora, vira Quincy Echt e entra no Elo do Sangue; nenhum dom reserva mana. O candidato escolhe sem saber de Fragmento, sangue, Letra nem do mecanismo; o saber chega depois, pelo vínculo (sonho ou Wissen), sem rank nem memória. Ao receber, sente o Rei como estrela imensa e contida. Na morte do portador, o fragmento volta a Dante com o que ele aprendeu. Não importar vida encurtada nem sentidos perdidos da obra. Arte Avançada é critério que Dante escolheu (T000045), não regra. Filho de Echt com Echt nasce Echt; com outro, Gemischt (cap. 565: a alma repartida).",
+      "note": "decisões da mesa vencem a obra"
     },
     {
-      "when": "Gerard, Valkyrie, Milagre, The Miracle, Pernida, Parnkgjas, personalidade, falas canônicas, voz",
+      "when": "Schrift, Letra, Sternritter, Vollständig, Zeichen, taça de sangue, Schutzstaffel, Leiden Hant, Sklaverei",
+      "see": [
+        "world/table_rules.json",
+        "gm/yhwach_partilha.md",
+        "gm/research/quincy_canone.md §1"
+      ],
+      "card": "Schrift é concessão à parte do Fragmento (TR0003): taça de sangue, adulto que consente, linhagem Echt e Letra própria; na ficha de Dante, contida no Avançado, inicial no Santo (o Vollständig do portador: pilar de luz, asas e halo), total no Rei. O Vollständig pressupõe Schrift e uma concessão ritual a mais, com mais sangue; o Fragmento sozinho não o dá. Nome e poder de cada Letra seguem a obra (O = The Overkill, Driscoll Berci); nunca inventar Letra nem dar a mesma técnica a todos (retcon do T000111). Nenhuma Letra de Frida está confirmada. Obra: Ritual do Entalhe (cap. 543, 565); o poder da Letra volta ao Rei na morte; Gerard e Pernida têm letra só de reconhecimento (cap. 656).",
+      "note": "o detalhe da obra no §1 da pesquisa"
+    },
+    {
+      "when": "Auswählen, distribuição da alma, Rei Quincy, tomar o poder, Prata da Quietude, Noite das Colunas, Kaiser Gesang",
+      "see": [
+        "gm/yhwach_partilha.md",
+        "gm/research/quincy_canone.md §1"
+      ],
+      "card": "Na mesa: os efeitos e a progressão do Auswählen estão na ficha de Dante; o juramento da Noite das Colunas (M0001) é dele: nunca mais tomar de quem confia nele sem consentimento. O Mestre nunca impõe morte de aliado como meta nem dá atributo a cada recrutamento; o Gemischt é o primeiro alvo (F0011). Obra (cap. 537, 603–604, 680): toma o poder e a Letra dos julgados impuros e os reparte; quem recebe renasce mais forte; os velhos e fracos morrem primeiro, a luz arranca a carne, a Prata da Quietude coagula o coração; barreira não detém; quem foge da luz perde o poder mesmo assim. As colunas tocam como sinos de igreja (ep. 391): a área ouve. Quanto fortalece a obra não diz.",
+      "note": "juramento e ficha vencem a obra"
+    },
+    {
+      "when": "Blut, Blut Vene, Blut Arterie, Heilig Pfeil, Heilig Bogen, Hirenkyaku, Ransōtengai, Letzt Stil, reishi, reiryoku, absorver reishi",
+      "see": [
+        "gm/research/quincy_canone.md §1"
+      ],
+      "card": "Poderes de base (obra, §1.6 da pesquisa): o Quincy junta o reishi do ambiente ao próprio reiryoku e o firma em arma; é mais fácil onde o reishi é denso. Blut: Vene defende, Arterie ataca, e não ligam ao mesmo tempo (cap. 499); o Echt nasce com Blut, o Gemischt treina (cap. 537). Na mesa vale a ficha: o Blut Vene de Dante fica sempre ligado. Heilig Pfeil e Heilig Bogen: arco e flechas de reishi; o limite é o fôlego e a absorção. Hirenkyaku: anda num fluxo de reishi sob os pés, paira e voa. Ransōtengai: fios de reiryoku movem o corpo apesar de paralisia, osso quebrado ou exaustão (raro). Letzt Stil: poder imenso por pouco tempo, depois sela os poderes (antigo).",
+      "note": "a ficha de cada um vence a obra"
+    },
+    {
+      "when": "Sankt Bogen, Sankt Altar, Sankt Zwinger, Qual Kreis, Kirchenlied, Heilig Pfeil, gesto, som do poder, assinatura",
+      "see": [
+        "gm/quincy_assinaturas.json"
+      ],
+      "card": "O cast --power traz a 🎨 da ficha (escala, cor, som); o gm/quincy_assinaturas.json tem o clipe de cada poder: antecipação, impacto, resíduo, som, cor e gesto. O que a campanha mudou (mecânica, custo, saber dos NPCs) vale sobre o clipe, e o clipe nunca desfaz o que já foi jogado. Som (DNA): quando a assinatura traz sino, coro ou badalada (Sankt Bogen, Auswählen, Sankt Zwinger), a área ouve; na Cura só Dante ouve. Nunca em toda flecha.",
+      "note": "clipes vistos pelo Mestre da Silverhawk"
+    },
+    {
+      "when": "Gerard, Valkyrie, Gerard Valkyrie",
       "see": [
         "gm/research/gerard_pernida_vozes.md",
         "gm/criacao/sessao0.md"
       ],
-      "note": "caracterização com capítulos e limites da consulta; adaptar as vozes à experiência desta campanha, sem importar memórias ou poderes"
+      "card": "Gerard (voz; T000114, T000188): proclama, ri alto, se gaba e gosta de mostrar a própria superioridade; o elogio do rei alimenta o orgulho dele. Leal com iniciativa própria, sem caricatura nem cerimônia em todo gesto, e não precisa dizer 'milagre' em toda frase. Não recua de luta, nem por ordem de recuar os feridos: o Milagre é dele, ferido avança e pede mais. Companheiro de Dante, sem romance (TR0001). Rank Rei, forma humanoide; só o Auswählen do Rei o mata, os outros podem contê-lo (T000036). Falas da cena são originais da mesa, não citação.",
+      "note": "o poder está no cartão do Milagre"
     },
     {
-      "when": "guilda, Ars, rank S, caçador, party, influência, valorização, fama, Albrecht, Rolf",
+      "when": "Milagre, The Miracle, Hoffnung, regeneração, ferido fica maior",
       "see": [
-        "gm/guilda_ars.md"
+        "gm/research/gerard_milagre_hoffnung.md",
+        "gm/conferencia_bleach.md"
       ],
-      "note": "placa individual,party e poder são distintos; retenção e contratos nominais seguem feitos conhecidos,com agendas móveis"
+      "card": "O Milagre de Gerard (cap. 655, 667–668; transposição do T000036 na ficha): o que é ferido cresce e fica mais forte; tamanho não o deixa lento (cap. 668). Hoffnung: dano à lâmina, até lasca e desgaste no choque, grava desespero no corpo de quem a danificou (cap. 668, p. 12); não é reflexão de todo golpe no corpo, e uma aparada bem-sucedida não prova que a lâmina saiu intacta. O congelamento interrompe Hoffnung (cap. 671); frio comum ou aparada não. A obra não dá número: os efeitos e os números são os da ficha. Não acrescentar fraqueza nem limite por prudência.",
+      "note": "a ficha e a transposição do T000036 vencem"
     },
     {
-      "when": "Kirchenlied, Extra Healing, Healing, cura, canto, coro, badalada, sino",
+      "when": "Pernida, Parnkgjas, The Compulsory, Os Nervos, O Progresso, nervos",
+      "see": [
+        "gm/research/gerard_pernida_vozes.md",
+        "gm/conferencia_bleach.md",
+        "gm/criacao/sessao0.md"
+      ],
+      "card": "Pernida (voz; T000114): frases curtas e curiosidade, com vontade e nome próprios; afirma, discorda, quer saber o método e o que a experiência mudou; não é mascote ingênuo e já conversa (sem regredir à fala rudimentar da obra). Poderes na ficha (Os Nervos, O Progresso; T000036): nervos que controlam ou deformam corpos e matéria, aprendem e evoluem pelo contato, regeneram e geram corpos de fragmentos e correm por flechas. Não usar a morte pela regeneração de Nemu: as fontes conflitam. Companheiro de Dante, sem romance (TR0001); rank Rei, forma humanoide.",
+      "note": "a ficha vence a obra"
+    },
+    {
+      "when": "Kirchenlied, Extra Healing, Healing, cura, curar, canto, coro, badalada",
       "see": [
         "gm/research/kirchenlied_healing.md"
       ],
-      "note": "ExtraHealing:Cura comum;trilha de coro e trêsbadaladas sóDante;tilintar vítreo e zumbido contínuo no toque paraRolf eDante.Correção aprovada doDesigner,sem links."
+      "card": "Kirchenlied: Extra Healing é a Cura comum de Mushoku com apresentação Quincy, não um feitiço da obra; não pede Fragmento, sangue nem Schrift. Canto pleno em cena, com os dois versos do jogador ('Que os amados companheiros do céu cantem em prol de nossa alegria. Que a Alma Rei Azul sempre seja eterna.'); o rank de Cura da ficha é o teto, e o efeito sai de magic.json#healing_table. Luz azul na palma. O coro e as três badaladas são trilha: só Dante ouve, e ninguém reage a eles. Na área do toque, tilintar vítreo e zumbido contínuo, que Rolf e Dante ouvem. Não estender coro e sino a toda Cura, flecha ou gesto.",
+      "note": "correção do Designer aprovada pelo autor"
     },
     {
-      "when": "Sankt Bogen, Sankt Altar, Auswählen, Blut Vene, Kirchenlied, Sankt Zwinger, Heilig Pfeil, Qual Kreis, poder Quincy, gesto, som do poder",
+      "when": "Silbern, Lichtreich, Wandenreich, Casa Imperial, nome da casa, nome do império",
       "see": [
-        "gm/quincy_assinaturas.json"
+        "gm/research/silbern_lichtreich.md"
       ],
-      "note": "clipes vistos pelo Mestre da Silverhawk: antecipação, impacto, resíduo, som, cor e gesto; o que a campanha mudou vale sobre o clipe"
+      "card": "Na mesa (T000119): Silbern é o sobrenome de Dante, o nome da Casa Imperial e, depois, do palácio dele; o Lichtreich é o Império da Luz a construir, não o nome da casa; o Wandenreich é o núcleo escondido. Na obra, Silbern é o palácio, sede do Lichtreich e depois do Wandenreich (cap. 484); o uso como nome de família é decisão desta campanha, não da obra. A soberania real (o Vale do Freixo, pelo tratado do dia 21) vem do estado do jogo, não deste texto.",
+      "note": "não confundir palácio, casa e império"
     },
     {
-      "when": "uniforme, branco dos Quincy, manto, quepe, roupa Quincy, vestir de branco, recruta",
+      "when": "Guilda, Albrecht, rank S, placa, caçador, party, contrato nominal, filial",
+      "see": [
+        "gm/guilda_ars.md"
+      ],
+      "card": "Guilda de Ars: placa individual, rank da party e poder de arte são coisas distintas; o rank de guilda é histórico. Pedido S é ameaça regional e raro; a capital recebe veteranos por comércio, corte e trânsito, sem cartão S no quadro. A promoção de A para S pede feito excepcional e a sede mundial, nunca pedido OOC. Albrecht trata os Quincy como nomes prioritários para risco alto, com propostas nominais. Gente importante tem agenda própria e não fica esperando o PC.",
+      "note": "agendas móveis; contratos seguem feitos conhecidos"
+    },
+    {
+      "when": "uniforme, roupa Quincy, branco Quincy, conjunto branco, branco dos Quincy, manto, quepe, vestir de branco",
       "see": [
         "world/facts.json#F0088"
       ],
-      "note": "pelo cânone; sem broche nem estrela no peito"
+      "card": "Uniforme do Lichtreich (F0088, pelo cânone do Wandenreich): casaco branco longo e trespassado, com alças nos ombros e peitilho branco abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; botões com a cruz de cinco pontas; muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e capuz, é de posto: chega quando Dante dá um posto ou uma Letra (07/11). Sem broche nem estrela no peito.",
+      "note": "pelo cânone"
     }
   ]
 }
