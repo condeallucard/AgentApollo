@@ -103,7 +103,9 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
-0000000000000000. **Recado nº 36 (08/11): rascunho, espera o autor liberar.** É o corpo sob a roupa (aréolas e
+0000000000000000. **Recado nº 36 (08/11): liberado pelo autor ("pode mandar e pode fazer") e enviado à aba DEV
+   `dev-recado-36`, que trabalha em worktree.** O [Design] T000218 já foi registrado como respondido (`19b1f3f3`). Falta
+   conferir a leva quando o "pronto" chegar. Texto de quando ainda era rascunho: É o corpo sob a roupa (aréolas e
    mamilos no `profile.body`, `BODY_MISSING`, a flag `exposicao` e o `EXPOSURE_UNFLAGGED`), com 4 trocas de texto, todas
    com saldo ≤ 0, e o OOC da dante (Frida e Hilda). **Depois de liberado:**
    - avisar o autor e mandar ao DEV, ou abrir a aba DEV em worktree;
