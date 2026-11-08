@@ -88,7 +88,7 @@ class AttractionTest(SandboxCase):
     def test_attraction_takes_weeks_and_months(self):
         today = Campaign.open("teste").today()
         camp = {"alvo": "fac_guarda", "mensagem": "terra e pão a quem vier", "inicio_day": today}
-        self.assert_refused("ATTRACTION_ALLY", state_changes=[op("rules", "set", DOM, "tratados", [{"com": "fac_guarda", "termos": "defesa"}]),
+        self.assert_refused("ATTRACTION_ALLY", state_changes=[op("rules", "set", DOM, "tratados", [{"com": "fac_guarda", "termos": "defesa", "obrigacoes": []}]),
                                                               op("rules", "set", DOM, "campanhas_atracao", {"atr_1": camp})])
         self.play(state_changes=[op("rules", "set", DOM, "campanhas_atracao", {"atr_1": camp})])
         self.assertTrue(attraction_reaction_due(self.reopen()))

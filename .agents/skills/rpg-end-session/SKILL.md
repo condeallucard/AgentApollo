@@ -24,9 +24,10 @@ git add -A campaigns/<c> && git commit -m "campanha <c>: até T<n>"
    mesmo turno a **revisão de vínculo e fama**: `python3 -m engine session
    review <c>` lista o NPC com cena e vínculo parado e o feito ou rumor do PC
    sem mudança de fama. Para cada um, decida: o vínculo sobe ±1, fica ou
-   desce, sempre com a linha em `history` (fica = change 0); o renome e a
+   desce, com a linha em `history` (fica = change 0); o renome e a
    reputação da região mudam (com feito ali ou rumor que chegou) ou ficam.
-   O engine só lista; o lado do PC nos vínculos é do jogador.
+   O engine só lista; o lado do PC nos vínculos é do jogador. 🎁 = feito
+   sem recompensa: proponha-a no rank ou marque a data.
 3. Escreva `campaigns/<c>/memory/sessions/S<n>.md` com as seções
    **Aconteceu**, **Mudou no mundo**, **Fios abertos**, **Onde parou**,
    **Próximos ganchos** — e a linha `📏 narração: auditoria N % · rubrica

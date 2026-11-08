@@ -112,6 +112,8 @@
     "consequence_is_not_echo": "Consequência é o que o PC construiu jogando (promoção pela contagem, fama pelo rumor, aliado cultivado, contrato que ele negociou): não conta como eco. Eco é algo que alguém do mundo DÁ ou OFERECE por iniciativa própria em reação ao feito, com motivo de NPC (gratidão, cobiça, aliança, medo) decidido pelo rpg-npc-act. Nunca do patrono (isso é bênção, rpg-patron)",
     "feat": "evento com 'feat': true, testemunhas e importância ≥ min_importance, com o PC em actors ou (feito da casa, decisão do autor de 2026-11-05) um membro da casa do PC (facção com leader = PC) em actors e o PC entre as testemunhas: o rei que delega também tem feito, e a fama vai para o nome que a região conhece",
     "min_importance": 6,
+    "unmarked_min_importance": 7,
+    "unmarked": "evento com public_summary, testemunhas e o PC em actors, de importância ≥ unmarked_min_importance, com o feat em branco: FEAT_UNMARKED no apply e no validate até o Mestre dizer feat true (com feat_rank) ou feat false (achado dante_silbern E000259, 2026-11-08; medido: 3 na dante, 0 na klein)",
     "days": 7,
     "days_source": "rpg_adaptation: o prazo do rumor que chega à cidade vizinha (rumor_propagation.neighbor_settlement_days)",
     "positive_kinds": ["premio", "presente", "favor_devido", "oferta", "convite", "desconto", "hospitalidade", "mecenas", "titulo"],

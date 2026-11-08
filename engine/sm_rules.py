@@ -361,9 +361,20 @@ def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict)
     if casa and (casa.get("sovereignty") or {}).get("kind") == "vassala" and (not d.get("suserano") or d.get("tributo") is None):
         rep.warn("VASSAL_OBLIGATIONS", "domínio de casa vassala sem 'suserano' e 'tributo': o título traz impostos à coroa e leva (SM §29)", rel)
     powers = {p.get("id") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
+    sched = {s.get("id") for s in c.load("agent_state/world.json", {}).get("scheduled", []) or []}
     for t in d.get("tratados", []) or []:
         if t.get("com") not in powers:
             rep.error("POLITICAL_DISCIPLINE", f"tratado com {t.get('com')}, que não está no mapa político (SM §30)", rel)
+        if "obrigacoes" not in t:
+            rep.warn("TREATY_OBLIGATIONS", f"tratado com {t.get('com')} sem 'obrigacoes': o que tem prazo vira agendamento "
+                                           f"(rules/domain.json#treaty_obligations)", rel)
+        for i, o in enumerate(t.get("obrigacoes") or [] if isinstance(t.get("obrigacoes", []), list) else [None]):
+            if not (isinstance(o, dict) and str(o.get("quem") or "").strip() and str(o.get("o_que") or "").strip()
+                    and (o.get("schedule") or str(o.get("sem_prazo") or "").strip())):
+                rep.error("SCHEMA", f"tratado com {t.get('com')}, obrigacoes[{i}]: {{quem, o_que, schedule | sem_prazo}} "
+                                    f"(rules/domain.json#treaty_obligations)", rel)
+            elif o.get("schedule") and o["schedule"] not in sched:
+                rep.error("REF", f"tratado com {t.get('com')}, obrigacoes[{i}]: {o['schedule']} não está em agent_state/world.json#scheduled", rel)
     if d.get("estacao_processada") is not None:
         from .domain import season_index
 
@@ -685,6 +696,15 @@ def _is_feat(c: Campaign, e: dict) -> bool:
     return pc in actors or (pc in (e.get("witnesses") or []) and bool(set(actors) & house_of_pc(c)))
 
 
+def feat_undecided(c: Campaign, e: dict) -> bool:
+    """Evento público do PC, de peso, com o feat em branco (achado dante_silbern E000259: a flecha que fez chover sobre o
+    campo de Ars, importância 7, sem feat nem recompensa). 'feat: false' é a resposta de que não foi feito."""
+    rule = c.universe.rules("social").get("victory_echo", {})
+    return (e.get("feat") is None and not e.get("reward_of") and bool(e.get("public_summary")) and bool(e.get("witnesses"))
+            and c.meta.get("player_character") in (e.get("actors") or [])
+            and int(e.get("importance", 0) or 0) >= int(rule.get("unmarked_min_importance", 7)))
+
+
 def feat_rank(c: Campaign, e: dict) -> str | None:
     """Rank do feito: o declarado, ou (feito antigo) o da importância (rules/rewards.json#rank_by_importance)."""
     return e.get("feat_rank") or c.universe.rules("rewards").get("rank_by_importance", {}).get(str(e.get("importance")))
@@ -719,9 +739,10 @@ def play_turns(c: Campaign) -> list[dict]:
     return sorted(out, key=lambda t: t["n"])
 
 
-def rewards_due(c: Campaign) -> list[dict]:
+def rewards_due(c: Campaign, early: bool = False) -> list[dict]:
     """Feitos do PC sem recompensa do catálogo no rank do feito depois do prazo; eco não quita (rules/rewards.json). Cada
-    dívida diz se já venceu o prazo duro (overdue: o apply recusa o turno de cena) e o adiamento que tiver."""
+    dívida diz se já venceu o prazo duro (overdue: o apply recusa o turno de cena) e o adiamento que tiver. ``early``: também
+    o feito ainda no prazo (o fim da sessão é onde o Mestre propõe; achado dante_silbern T000231–T000234)."""
     rule = c.universe.rules("rewards")
     hard = rule.get("overdue") or {}
     events = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
@@ -744,7 +765,7 @@ def rewards_due(c: Campaign) -> list[dict]:
         born = int(str(e.get("turn") or "T0")[1:] or 0)
         turns = sum(1 for n in played if n > born) if e.get("turn") else 0
         late = age >= int(rule.get("days", 7)) or turns >= int(rule.get("turns", 10))  # o que vencer primeiro: dia corrido ou cena
-        if late and not any(_rank_pos(c, r) >= _rank_pos(c, need) for r in paid.get(e.get("id"), [])):
+        if (late or early) and not any(_rank_pos(c, r) >= _rank_pos(c, need) for r in paid.get(e.get("id"), [])):
             d = {"event": e["id"], "summary": e.get("summary"), "rank": need, "days": age, "turns": turns, "arc": e.get("arc_milestone"),
                  "hard_turns": int(hard.get("turns", 10**9)), "hard_days": int(hard.get("days", 10**9))}
             dfr = deferred.get(e["id"])
@@ -893,6 +914,12 @@ def _rewards(c: Campaign, rep: Report) -> None:
     for d in rewards_due(c):
         rep.warn("REWARD_DUE", f"{d['event']} (feito {d['rank']}, há {d['days']} dias e {d['turns']} turnos) sem recompensa do catálogo no rank: o mundo paga "
                                f"com algo que muda a ficha, não com eco; {reward_due_label(c, d).split('; ', 1)[1][:-1]}", "events")
+    for rel in c.listdir("events"):
+        for e in c.load(rel).get("events", []):
+            if feat_undecided(c, e):
+                rep.warn("FEAT_UNMARKED", f"{e.get('id')}: evento público do PC de importância {e.get('importance')} sem 'feat': se foi "
+                                          f"feito, event_amend feat true + feat_rank num meta.retcon (liga eco, recompensa e fama); se "
+                                          f"não foi, event_amend feat false (rules/social.json#victory_echo.unmarked)", rel)
     for fid, dfr in (c.load("agent_state/world.json", {}).get("reward_deferred") or {}).items():
         if fid not in by_id or not isinstance(dfr, dict) or not dfr.get("turn") or not str(dfr.get("reason") or "").strip():
             rep.error("SCHEMA", f"agent_state/world.json#reward_deferred.{fid}: adiamento = {{turn, day, reason}} de um feito que existe "

@@ -105,6 +105,33 @@ class RewardTest(SandboxCase):
         marked = codes(self.play(events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
         self.assertEqual(("FEAT_UNMARKED" in marked, "FEAT_NO_RUMOR" in marked), (False, True))
 
+    def test_session_review_lists_the_feat_before_its_deadline(self):
+        """Achado dante_silbern T000231–T000234: o Silbern (feito S) foi gravado com feat, e nem o apply nem o fechamento
+        falaram da recompensa, porque o REWARD_DUE só cobra depois do prazo; o jogador cobrou. O fim da sessão é o ponto em que
+        o Mestre propõe: o review lista todo feito da sessão sem recompensa nem entrega marcada, mesmo dentro do prazo."""
+        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        self.assertEqual(self.due(), [])  # dentro do prazo: o validate ainda não cobra
+        rev = memory.session_review(self.reopen())
+        self.assertEqual([(d["event"], d["rank"]) for d in rev["rewards"]], [(fid, "C")])
+        self.assertIn(f"{fid} (C)", memory.session_review_text(rev))
+        self.play(events=[self.reward(fid)], state_changes=self.ring())
+        self.assertEqual(memory.session_review(self.reopen())["rewards"], [])
+
+    def test_public_pc_event_of_weight_asks_whether_it_is_a_feat(self):
+        """Achado dante_silbern (E000259, a flecha que fez chover sobre o campo de Ars): evento público do PC, importância 7,
+        sem feat nem recompensa. FEAT_UNMARKED no apply e no validate quando o feat fica em branco; 'feat: false' é a resposta
+        de que não foi feito (o jogador decidiu que a chuva não conta). Medido em 2026-11-08: 3 na dante, 0 na klein."""
+        show = {"type": "social", "summary": "Ana faz chover sobre o campo", "actors": [PC], "location": "loc_vila",
+                "witnesses": ["npc_bruno"], "importance": 7, "public_summary": "Choveu só sobre o campo da vila."}
+        codes = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        unmarked = lambda: [w for w in validate_campaign(self.reopen()).warnings if w["code"] == "FEAT_UNMARKED"]  # noqa: E731
+        self.assertIn("FEAT_UNMARKED", codes(self.play(events=[show])))
+        self.assertEqual(len(unmarked()), 1)
+        self.assertNotIn("FEAT_UNMARKED", codes(self.play(events=[dict(show, feat=False)])))
+        self.assertNotIn("FEAT_UNMARKED", codes(self.play(events=[dict(show, importance=6)])))  # peso abaixo: siga
+        self.assertNotIn("FEAT_UNMARKED", codes(self.play(events=[{k: v for k, v in show.items() if k != "public_summary"}])))
+        self.assertEqual(len(unmarked()), 1)
+
     def test_meta_turns_do_not_run_the_reward_clock(self):
         """Recado nº 22: o prazo de 10 turnos é de cena; o retcon, a revisão de vínculo e o turno de mesa não contam (na dante,
         três turnos meta depois do duelo venciam o prazo no turno de jogo seguinte)."""

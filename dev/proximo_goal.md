@@ -13,10 +13,10 @@
 Em cada falha: registre em dev/achados.md, corrija com um teste que reprova e um que passa, rode `python3 tests/paralelo.py` inteiro e faça commit em main (só arquivos de dev, nunca campaigns/; push normal no fim, nunca forçado). Escreva narrações reais em alguns turnos e meça com `engine narration` e a rubrica de gm/narration_review.md. Ao terminar, grave o cursor do Dev (`python3 -m engine retomar --mode dev --next …`; o da campanha é da mesa de jogo) e registre o resultado neste arquivo.
 ```
 
-## Piloto j3 do jogador cego (em andamento, pausado no T07 de 30, 2026-10-11)
+## Piloto j3 do jogador cego (pausado pelo autor no T14 de 30, 2026-11-05)
 
 - Rodou com o OK do autor e foi pausado para o `/clear`. Para continuar: no chat Dev, "continue o j3";
-  o procedimento está no `dev/session-handoff.md` §3 (a cópia, o id do jogador, a ação pendente do T08).
+  o procedimento está no `dev/session-handoff.md` §2 (a cópia, o jogador novo, a ação pendente do T15).
 - Resultado parcial: `dev/playtest/rodada3/relatorio.md`. **12 atritos** (7 de gravidade 2, nenhum de 3),
   ≈ 12,9 por 10 turnos em jogo. O sinal mais forte: **instituição sem motor** (arquivo da Inteligência,
   Livro das Petições, Caixa da Guarda, medida única: tudo vira regra de mesa em texto, sem efeito), depois

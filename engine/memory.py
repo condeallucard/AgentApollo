@@ -559,7 +559,9 @@ def session_review(c: Campaign) -> dict:
     played = json.dumps(turns, ensure_ascii=False)
     hooks = [{"id": t["id"], "hook": t.get("hook")} for t in c.load("threads.json", {"threads": []}).get("threads", [])
              if t.get("status") == "active" and t.get("hook") and any(f'"{x}"' in played for x in [t.get("id")] + list(t.get("related") or []))]
-    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks}
+    rewards = [{"event": d["event"], "rank": d["rank"], "summary": d.get("summary"), "arc": d.get("arc")}
+               for d in rewards_due(c, early=True) if d["event"] in born]
+    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks, "rewards": rewards}
 
 
 def session_review_text(rev: dict) -> str:
@@ -567,6 +569,10 @@ def session_review_text(rev: dict) -> str:
     lines += [f"   {b['npc']}: {b['scenes']} cena(s) · vínculo {'sem aresta' if b['bond'] is None else b['bond']}" for b in rev["bonds"]] or ["   (nenhum)"]
     lines.append("📢 Fama sem revisão na sessão (SM §28, por região, com feito ali ou rumor que chegou): renome e reputação mudam?")
     lines += [f"   {f['id']}: {f['summary']}" for f in rev["fame"]] or ["   (nada)"]
+    if rev.get("rewards"):
+        lines.append("🎁 Feitos da sessão sem recompensa nem entrega marcada: proponha ao jogador no rank do feito ou marque a data "
+                     "(rules/rewards.json#defer), antes de fechar")
+        lines += [f"   {r['event']} ({r['rank']}{', marco de arco' if r.get('arc') else ''}): {r['summary']}" for r in rev["rewards"]]
     if rev.get("hooks"):
         lines.append("🧵 Ganchos dos fios tocados na sessão: ainda são verdade? (o que mudou vai por op set no hook)")
         lines += [f"   {h['id']}: {h['hook']}" for h in rev["hooks"]]

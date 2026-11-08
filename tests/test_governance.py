@@ -215,7 +215,7 @@ class ThroneTest(GovernanceCase):
 
     def test_legitimacy_is_measured_from_the_inputs(self):
         self.refuse_sheet("SCHEMA", trono={"desde_ano": 449, "direito": "usurpacao", "milis": "neutra"})
-        self.found(trono={"desde_ano": 449, "direito": "conquista", "milis": "neutra"}, tratados=[{"com": "pot_asura"}])
+        self.found(trono={"desde_ano": 449, "direito": "conquista", "milis": "neutra"}, tratados=[{"com": "pot_asura", "obrigacoes": []}])
         self.assertEqual(dom_mod.domain_report(self.reopen(), "dom_vale")["legitimidade"]["pontos"], 2)  # Thalmark: o parvenu
         self.play(intent={"type": "world.domain"}, state_changes=[op("rules", "set", DOM, "trono.milis", "uncao")])
         self.assertEqual(dom_mod.domain_report(self.reopen(), "dom_vale")["legitimidade"]["pontos"], 4)  # o peso da unção
@@ -256,10 +256,24 @@ class DomainSheetTest(GovernanceCase):
         self.found(militar={"guarda": 1000, "reason": "mercenários pagos pelo Banco do Vale"})
 
     def test_treaty_regent_and_suzerain_exist(self):
-        self.refuse("POLITICAL_DISCIPLINE", tratados=[{"com": "fac_fantasma", "tipo": "comercio"}])
+        self.refuse("POLITICAL_DISCIPLINE", tratados=[{"com": "fac_fantasma", "tipo": "comercio", "obrigacoes": []}])
         self.refuse("REF", regente="npc_inexistente")
         self.refuse("REF", suserano="fac_fantasma")
-        self.found(tratados=[{"com": "fac_guarda", "tipo": "defesa"}], regente="npc_bruno")
+        self.found(tratados=[{"com": "fac_guarda", "tipo": "defesa", "obrigacoes": []}], regente="npc_bruno")
+
+    def test_treaty_obligation_with_a_deadline_is_on_the_calendar(self):
+        """Achado dante_silbern T000231–T000234: o tratado com a Coroa prometeu o conserto da ponte e 40 guardas, e só o arauto
+        e a saída dos guardas foram agendados. Escolha do autor (2026-11-08, pop-up): tratado novo diz as obrigações, cada uma
+        com o agendamento (schedule) ou sem_prazo com o porquê (rules/domain.json#treaty_obligations); o antigo só avisa."""
+        ponte = {"quem": "fac_guarda", "o_que": "conserta a ponte"}
+        self.refuse("TREATY_OBLIGATIONS", tratados=[{"com": "fac_guarda", "termos": "defesa e ponte"}])
+        self.refuse("SCHEMA", tratados=[{"com": "fac_guarda", "obrigacoes": [ponte]}])  # nem data nem porquê
+        self.refuse("REF", tratados=[{"com": "fac_guarda", "obrigacoes": [dict(ponte, schedule="SCH9999")]}])
+        sch = {"id": "SCH0099", "day": START_DAY + 30, "description": "A guarda conserta a ponte", "status": "pending",
+               "event": {"type": "world", "summary": "A ponte é consertada", "location": "loc_vila", "importance": 3}}
+        self.play(intent={"type": "world.domain"}, state_changes=[op("world", "append", "agent_state/world.json", "scheduled", sch)])
+        self.found(tratados=[{"com": "fac_guarda", "obrigacoes": [dict(ponte, schedule="SCH0099"),
+                                                                  {"quem": PC, "o_que": "neutralidade", "sem_prazo": "enquanto o rei viver"}]}])
 
     def test_tax_outside_band_warns(self):
         res = self.found(imposto=0.4)

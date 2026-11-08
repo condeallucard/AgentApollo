@@ -707,7 +707,10 @@ só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
 testemunhas aprendem), ou `"auto_knowledge": false`. No evento `retcon` o
 `summary` é da mesa: só o `public_summary` vira saber, e só de quem o lote não
 regrava com `know`; sem ele, ninguém aprende (`RETCON_KNOWLEDGE`).
-Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). O
+Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). Evento
+com `public_summary` do PC, importância ≥ 7 e `feat` em branco dá `FEAT_UNMARKED`
+(`apply`, `validate`) até a resposta: `true` com `feat_rank`, ou `false` (não foi
+feito); o antigo, por `event_amend` num `meta.retcon`. O
 eco que o mundo dá ou oferece em reação é outro evento, com `"echo_of"` (id
 ou lista de ids) e `"echo_kind"` (`rules/social.json#victory_echo`). Feito
 sem eco depois de 7 dias gera `ECHO_MISSING`, e feito só com medo ou cobiça
@@ -725,7 +728,8 @@ cena antes da data, o tick fecha o agendamento sem gravar a entrega de novo.
 O `event.type` de um agendamento é um tipo de evento válido (`SCHEMA` no
 `apply` que o agenda, não no tick do dia marcado). Sem
 recompensa nem data marcada depois de 7 dias ou 10 turnos: `REWARD_DUE`
-(`validate`, `recap`, `turn new`). Eco não quita recompensa. Feito antigo
+(`validate`, `recap`, `turn new`); o `session review` lista o feito da sessão
+ainda no prazo (🎁). Eco não quita recompensa. Feito antigo
 que não foi marcado como `feat` (o ledger não se edita) se paga do mesmo
 jeito: `reward_of` aceita qualquer evento, e o rank mínimo sai da
 importância dele (`rules/rewards.json#rank_by_importance`).

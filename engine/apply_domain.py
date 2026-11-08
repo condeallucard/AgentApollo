@@ -281,7 +281,7 @@ def _check_feat_marked(c: Campaign, turn: dict, rep: Report, originals: dict) ->
     quem lutou) ou conclui quest A+, sem feito no lote. Medido em 2026-11-05: 2 disparos nas três mesas (dante T000128, klein
     T000019, o duelo de honra), os dois feitos; o pulo de dia que só fecha a ficha do encontro (klein T000200) fica de fora.
     FEAT_NO_RUMOR: feito sem rumor nascido no lote (o rumor anda em horas numa cidade grande, social.json#fame.travel)."""
-    from .sm_rules import house_of_pc
+    from .sm_rules import feat_undecided, house_of_pc
 
     itype = str((turn.get("intent") or {}).get("type") or "")
     if itype.startswith(("creation.", "meta.", "skip.", "world.")):
@@ -307,10 +307,11 @@ def _check_feat_marked(c: Campaign, turn: dict, rep: Report, originals: dict) ->
         if q.get("status") == "completed" and (before or {}).get("status") != "completed" and q.get("rank") in ranks \
                 and "A" in ranks and ranks.index(q["rank"]) >= ranks.index("A"):
             why.append(f"a quest {q.get('id')} ({q['rank']}) se conclui")
+    why += [f"events[{i}] é público, do PC, de importância {e.get('importance')}" for i, e in enumerate(events) if feat_undecided(c, e)]
     if why:
         rep.warn("FEAT_UNMARKED", f"{'; '.join(why)}, e nenhum evento do lote tem 'feat': se foi feito do PC ou da casa dele, "
                                   f"--extra '{{\"feat\": true, \"feat_rank\": \"<rank>\"}}' no evento (liga eco, recompensa e fama; "
-                                  f"rules/social.json#victory_echo.feat); se não foi, siga")
+                                  f"rules/social.json#victory_echo.feat); se não foi, siga (no evento público de peso, 'feat': false)")
 
 
 def _check_quest_scale(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
@@ -374,6 +375,20 @@ def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> 
         elif not any(":" in r for r in reasons) and share > float(rules.get("organic_share_per_turn", 0.02)):
             rep.error("POPULATION_JUMP", f"{rel}: população {old}→{new} (+{share:.0%}) sem causa (migracao:, conquista:, crescimento:) — "
                                          f"crescimento orgânico é lento (SM §30)")
+
+
+def _check_treaties(c: Campaign, rep: Report, originals: dict) -> None:
+    """Tratado novo diz as obrigações (rules/domain.json#treaty_obligations; achado dante_silbern T000231–T000234: a ponte e
+    os 40 guardas da Coroa ficaram sem data). O antigo sem a lista só avisa no validate."""
+    for rel, before in originals.items():
+        if not rel.startswith("world/domains/"):
+            continue
+        old = {(t.get("com"), t.get("dia")) for t in (before or {}).get("tratados") or []}
+        for t in (c.load(rel, {}) or {}).get("tratados") or []:
+            if (t.get("com"), t.get("dia")) not in old and "obrigacoes" not in t:
+                rep.error("TREATY_OBLIGATIONS", f"{rel}: tratado novo com {t.get('com')} sem 'obrigacoes' [{{quem, o_que, schedule | "
+                                                f"sem_prazo}}]: a obrigação com prazo vira agendamento neste turno, e [] se não há "
+                                                f"(rules/domain.json#treaty_obligations)")
 
 
 def _check_world_layers(c: Campaign, turn: dict, rep: Report) -> None:

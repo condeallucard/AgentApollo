@@ -1,7 +1,32 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 117, achados [DEV] do T000225): o OOC da dante abaixo foi mandado direto ao SESSÃO; o da leva 116
-> já tinha sido enviado pelo Designer. A klein segue com os dela (a leva 117 no topo).
+> 2026-11-08 (leva 118): o OOC da dante da leva 118 está no topo, para mandar; o da 117 foi enviado ao SESSÃO. A klein
+> segue com os dela (a leva 117 no topo da seção dela; a 118 não pede nada à klein).
+
+## dante_silbern: leva 118 (a enviar ao SESSÃO; o autor cola ou libera o envio)
+
+```
+OOC: o engine mudou (leva 118, o achado da recompensa esquecida). Faça um turno meta.retcon e um meta.config, sem
+narrativa, e sirva o menu em aberto igual (o discurso do T000231).
+1. O session review agora tem a linha 🎁: todo feito da sessão sem recompensa nem data, mesmo dentro do prazo. No
+/salvar, proponha a recompensa ao jogador no rank do feito ou marque a data antes de fechar.
+2. Evento público do Dante (com public_summary) de importância 7+ com o feat em branco dá FEAT_UNMARKED no apply e no
+validate. A resposta é feat true com feat_rank, ou feat false. Hoje há três: E000259 (a chuva de Ars: o jogador já
+disse que não conta), E000374 e E000378 (as carcaças e as cabeças, que são a entrega do feito E000370). Turno
+meta.retcon:
+set event_amend '[{"event":"E000259","field":"feat","value":false,"reason":"o jogador decidiu que a chuva não conta"},{"event":"E000374","field":"feat","value":false,"reason":"entrega do feito E000370"},{"event":"E000378","field":"feat","value":false,"reason":"entrega do feito E000370"}]'
+3. Tratado novo agora lista as obrigações (tratados[].obrigacoes: {quem, o_que, schedule | sem_prazo}). A obrigação com
+prazo vira agendamento; sem a lista, o apply recusa (TREATY_OBLIGATIONS). O tratado com a Coroa só avisa. Turno
+meta.config: decida pelo papel World as datas que o estado não tem (o conserto da ponte, a chegada dos 40 guardas):
+agende as duas com turn add schedule (o turn add mostra o SCH novo) e, no mesmo turno ou no seguinte,
+op set world/domains/dom_vale_freixo.json 'tratados[0].obrigacoes' --from <arquivo> --by rules, com:
+[{"quem":"coroa_asura","o_que":"conserta a ponte de Freixo","schedule":"<SCH da ponte>"},
+ {"quem":"coroa_asura","o_que":"perdoa os atrasados dos moradores","sem_prazo":"cumprida: vale desde o dia 21; o arauto anuncia no SCH0018"},
+ {"quem":"coroa_asura","o_que":"os 40 guardas chegam ao Vale","schedule":"<SCH da chegada>"},
+ {"quem":"coroa_asura","o_que":"40 guardas no Vale até os Quincy porem os seus, no máximo uma estação","schedule":"SCH0017"},
+ {"quem":"fac_casa_silbern","o_que":"neutralidade na sucessão","sem_prazo":"enquanto Konrad viver"}]
+Acrescente outra obrigação do tratado que tenha prazo. Depois, o validate fica sem FEAT_UNMARKED e sem TREATY_OBLIGATIONS.
+```
 
 ## dante_silbern: leva 117 (enviado ao SESSÃO em 2026-11-08)
 

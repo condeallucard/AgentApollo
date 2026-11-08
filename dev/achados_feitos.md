@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000231–T000234 · **[DEV] recompensa esquecida até o jogador cobrar; o feito público sem
+  `feat`; o tratado sem agenda** · **leva 118**. Causa: `rewards_due` só cobra depois de 7 dias ou 10 turnos de cena, e o
+  `session review` não olhava recompensa; a sessão S0005 fechou com o feito S sem proposta. Feito: `rewards_due(early=True)`
+  e a linha 🎁 do `session review` (todo feito nascido na sessão sem recompensa no rank nem entrega marcada, mesmo no
+  prazo); `feat_undecided` (`rules/social.json#victory_echo.unmarked`: `public_summary`, testemunhas, o PC em actors,
+  importância ≥ 7, `feat` em branco, sem `reward_of`) dá `FEAT_UNMARKED` no apply e no validate até `feat` true ou false.
+  Medido: dante 3 (E000259, a chuva de Ars que o jogador disse que não conta; E000374 e E000378, a entrega das wyverns do
+  feito E000370), klein 0 (os eventos antigos não têm `public_summary`; só com importância ≥ 7 seriam 27 de ruído).
+  Escolha do autor (pop-up, a recomendada): `tratados[].obrigacoes` [{quem, o_que, schedule | sem_prazo}]
+  (`rules/domain.json#treaty_obligations`): tratado novo sem a lista recusa (`TREATY_OBLIGATIONS`), o antigo avisa, e o
+  `schedule` tem de existir (`REF`). OOC da dante conferido numa cópia (os 3 avisos e o do tratado zeram). A parte
+  [Design] (propor a recompensa no turno do feito) fica em `dev/achados.md`. Também: `dev/session-handoff.md` de 97 para
+  6 KB (o diário das levas 1–110 fica no git, `d01afbed`).
 - 2026-11-08 · dante_silbern/T000228 (desfeito no T000229, refeito no T000230) · **[Design] quadro de fundo que contradiz o
   estado e vira gancho (a servidão de Freixo depois do perdão do tratado)** · **respondido pelo Designer: recado nº 37,
   Parte B** (`design/recado-dev.md`, ainda não enviado ao DEV). Medido: o tratado estava na ficha do domínio, mas o
