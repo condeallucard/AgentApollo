@@ -538,7 +538,7 @@ def show(target: str, uid: str | None = None, limit: int = 4000) -> tuple[dict, 
             return {"pointer": f"{rel(f)}#{path}", "block": node}, f"📚 {rel(f)}#{path}\n{body}{more}"
         if isinstance(found, dict):  # seção de doc: inteira (cortada, o GM lia a regra pela metade)
             body = found["body"]
-            return {"pointer": f"{rel(f)} {found['label']}", "section": found["title"]}, \
+            return {"pointer": f"{rel(f)} {found['label']}", "section": found["title"], "body": body}, \
                 f"📚 {rel(f)} {found['label']} — {found['title']}\n{body}"
         if f.suffix == ".md":  # o arquivo sem seção: o sumário
             secs = md_sections(f.read_text(encoding="utf-8"))

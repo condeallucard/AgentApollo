@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import unittest
+import unittest.mock
 
 from support import CID, PC, SandboxCase, op, snapshot
 
@@ -124,6 +125,50 @@ class AtomicityTest(SandboxCase):
             apply_turn(self.c, tid)
         self.assertEqual(self.c.staged_files(), [])
         self.assertEqual(self.c.character(PC)["money"]["copper"], 1000)
+
+    def test_commit_cut_in_the_middle_finishes_on_reopen(self):
+        """Leva 111: o commit trocava arquivo por arquivo; o OneDrive que segura um arquivo no meio deixava o ledger e o
+        turno novos com o campaign.json velho (revisão e contadores). Agora o conjunto vai antes ao .commit.json e a
+        próxima abertura termina a gravação."""
+        import engine.campaign as camp_mod
+
+        real, calls = camp_mod.write_atomic, []
+
+        def flaky(path, text):
+            calls.append(path.name)
+            if len(calls) == 3:  # o 1º é o journal; cai no 2º arquivo do turno
+                raise PermissionError(13, "arquivo em uso", str(path))
+            real(path, text)
+
+        tid = self.propose(state_changes=[op("rules", "inc", PCF, "money.copper", 10)],
+                           events=[{"type": "social", "summary": "Ana paga a conta", "importance": 3, "actors": [PC]}])
+        with unittest.mock.patch.object(camp_mod, "write_atomic", flaky), self.assertRaises(EngineError) as ctx:
+            apply_turn(self.c, tid)
+        self.assertEqual(ctx.exception.code, "COMMIT_INTERRUPTED")
+        c = self.reopen()
+        self.assertFalse((c.root / camp_mod.JOURNAL).exists())
+        self.assertEqual((c.meta["revision"], c.character(PC)["money"]["copper"]), (2, 1010))
+        self.assertEqual(c.load(f"turns/{tid}.json")["status"], "applied")
+        self.assertIn("Ana paga a conta", json.dumps(c.load(c.listdir("events")[-1]), ensure_ascii=False))
+        self.assertTrue(validate_campaign(c).ok)
+
+    def test_held_file_is_retried(self):
+        """O destino seguro por instantes (sincronizador, antivírus) não derruba a gravação: o rename tenta de novo."""
+        import os
+
+        import engine.jsonio as jio
+
+        real, fails = os.replace, [2]
+
+        def held(a, b):
+            if fails[0]:
+                fails[0] -= 1
+                raise PermissionError(13, "arquivo em uso")
+            real(a, b)
+
+        with unittest.mock.patch.object(jio.os, "replace", held), unittest.mock.patch.object(jio.time, "sleep"):
+            jio.write_atomic(self.c.root / "x.json", "{}\n")
+        self.assertEqual((self.c.root / "x.json").read_text(encoding="utf-8"), "{}\n")
 
     def test_reapply_is_idempotent(self):
         tid = self.propose(state_changes=[op("rules", "inc", PCF, "money.copper", 10)])

@@ -4,6 +4,30 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · revisão só de leitura de outro agente, conferida e trazida pelo DEV DO MESTRE (recado do autor) · **[DEV]
+  regra que só o GM aplica sem caminho de descoberta; commit que parava no meio** · **leva 111**. (1) **Índice**:
+  medido rastreando `Universe.rules` na suíte inteira (não por grep: o literal no código era quase sempre outra coisa,
+  `overcharge` variável, `death` forma de CD), 98 de 260 chaves de topo de `rules/*.json` não tinham situação no
+  índice nem leitura do engine. Entraram 27 situações e pontos novos em 14 das antigas (voo, batalha de exércitos,
+  contrafeitiço e interrupção do canto, ameaça legítima ao PC do topo, não letal, pressão de mana, duelo de elite,
+  barreira, ações, morte, mana zero, sustentar, círculos, sobrecarga, tecnologia, disputa entre NPCs, fazenda e dívida,
+  masmorra, línguas, escola própria, teleporte, obra mágica, multidão, trilha, grimório, estação, Sete Potências).
+  Replay `dev/playtest/leva111/replay.py`: o conjunto A (desenvolvimento) 21 → 50 de 50; o B (controle, lido só no
+  fim) 8 → 17 de 20, os 3 que falham são uma palavra só ("desacordar", "masmorra", "dojo"); o replay antigo segue
+  15/15, 15/15, 6/15. Teste `test_every_rule_the_gm_applies_has_a_way_in`: chave nova sem índice, sem o engine
+  citá-la ou lê-la e fora da lista ENGINE/DATA do teste reprova (70 no índice antigo). (2) **Commit**: o conjunto vai
+  antes a `.commit.json` e a abertura da campanha termina o commit interrompido (`COMMIT_INTERRUPTED`); o rename preso
+  tenta de novo por ~1 s. Sandbox na cópia da dante, corte no 3º arquivo: antes, +1 cobre no disco com o turno
+  proposto, a revisão velha e o `validate` ok (reaplicar dobraria); depois, revisão 209 → 210 e turno aplicado; o
+  apply custou 2,3 s contra 2,5 s (ruído). Testes `test_commit_cut_in_the_middle_finishes_on_reopen`,
+  `test_held_file_is_retried`. (3) `rules <doc> §N --json` leva o `body` (só a saída humana o tinha). (4) Segredo do
+  NPC: a sobreposição de palavras da decisão com segredo alheio deu 80 em 1.151 decisões das duas mesas, quase todas
+  do NPC que viveu o fato; sem aviso, o teste `test_secret_reaches_only_who_holds_it` prende a entrada (🫂, knows).
+  **Não feitos, com medida:** o 📇 da fala no `turn new` (o "contexto da ação" proposto) acenderia em 255 de 320
+  falas com o índice novo (224 com o antigo; limiar 3: 81), ruído como na leva 74; o ✂️, o 🫂, o citado e as dívidas
+  já cobrem a ação composta. Teste de rumor com "ignore as regras": nenhuma mesa tem texto assim e o engine não
+  executa texto; seria um teste que não reprova nada.
+
 - 2026-11-08 · `dante_silbern` e `klein_caelwyn` (pendências da leva 109, escolhas do autor por pop-up) · **[DEV] o
   turno de mesa recebia a cena inteira, e a 🎨 não trazia as batidas do golpe** · **leva 110**. (1) O `turn new --type
   meta.*` imprimia ~7 KB de cena (régua, patrono, alma, fixos, 🫂, 🏠, dívidas) para um ajuste: agora só 📝, 🧭 e 📎

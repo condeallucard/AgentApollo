@@ -65,6 +65,43 @@ class PointerTest(unittest.TestCase):
         self.assertGreaterEqual(len(entries), 30)
         self.assertTrue(all(e.get("when") and e.get("see") for e in entries))
 
+    # Chaves de topo de rules/*.json sem situação no índice, e por quê (leva 111). ENGINE: o engine as lê por variável
+    # (medido rastreando Universe.rules na suíte inteira); DATA: metadado ou formato, nenhuma cena pede. Chave nova que o
+    # GM aplica ganha uma linha no rules/index.json; chave que o engine lê ou cita na recusa já tem caminho sozinha.
+    ENGINE = {"attributes": "everyday_impact", "calendar": "id seasons season_labels days_per_season days_per_year minutes_per_day",
+              "domain": "throne_axes delegation military_proportionality", "economy": "acquisitions_gold business",
+              "magic": "trace", "narration": "registers earth_terms agency_patterns", "progression": "life_phases",
+              "rewards": "feat_rank days turns defer_max_days"}
+    DATA = {"attributes": "generation", "calendar": "name year_zero day_periods_source absolute_day_formula suggested_campaign_start",
+            "checks": "check", "combat": "scale_resolution", "domain": "domain_sheet_fields", "economy": "unit unit_note",
+            "magic": "maturation_source", "progression": "xp", "races": "bonus_note", "ranks": "labels", "rewards": "days_source"}
+
+    @staticmethod
+    def undiscovered(rules: dict, index: list, engine_src: str, known: dict) -> list:
+        """As chaves de topo que o GM não acha: sem ponteiro do índice (nela, acima ou abaixo dela), sem o engine citá-la
+        (`<arq>.json#<chave>`) nem lê-la (`rules("<arq>")` com a chave literal), e fora da lista `known`."""
+        ptrs = {(m[1], m[2]) for e in index for p in e.get("see", []) if (m := re.match(r"rules/(\w+)\.json#([\w.]+)", p))}
+        cited = set(re.findall(r"(\w+)\.json#(\w+)", engine_src))
+        read = {(m[1], re.findall(r"\"(\w+)\"", m[2])[0]) for m in
+                re.finditer(r"rules\(\"(\w+)\"\)((?:\s*(?:\.get\(|\[)\"\w+\")+)", engine_src)}
+        return [f"{f}.{k}" for f, data in rules.items() for k in data if k not in ("source", "note")
+                and not any(pf == f and (pk == k or pk.startswith(k + ".")) for pf, pk in ptrs)
+                and (f, k) not in cited and (f, k) not in read and k not in known.get(f, "").split()]
+
+    def test_every_rule_the_gm_applies_has_a_way_in(self):
+        """Leva 111 (recado do DEV DO MESTRE): 98 de 260 chaves de topo não tinham situação no índice nem leitura do engine;
+        `engine rules` com "voar em combate", "batalha de exércitos", "contrafeitiço" e "ameaça legítima ao PC do topo"
+        não as achava (dev/playtest/leva111/replay.py: 21 de 50 antes, 50 depois; o controle B, 8 → 17 de 20)."""
+        rd = REPO / "universes/mushoku_tensei/rules"
+        rules = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in rd.glob("*.json") if f.name != "index.json"}
+        src = "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "engine").glob("*.py"))
+        known = {f: f"{self.ENGINE.get(f, '')} {self.DATA.get(f, '')}" for f in rules}
+        self.assertEqual(self.undiscovered(rules, lookup.index_entries("mushoku_tensei"), src, known), [])
+        stale = [f"{f}.{k}" for f, ks in known.items() for k in ks.split() if k not in rules[f]]
+        self.assertEqual(stale, [], "a lista cita chave que não existe mais")
+        fresh = {**rules, "combat": {**rules["combat"], "voo_rasante": {"rule": "x"}}}  # o caso que reprova
+        self.assertEqual(self.undiscovered(fresh, lookup.index_entries("mushoku_tensei"), src, known), ["combat.voo_rasante"])
+
     def test_form_and_conduct_questions_find_their_rule(self):
         """Recado nº 6 do Designer: o índice só tinha regra e engine, e cabeçalho, tempo verbal, nomes ou sessão zero caíam
         em nada ou na magia (0 de 8). A pergunta de forma e de condução acha o ponteiro dela."""
@@ -100,8 +137,11 @@ class RulesCommandTest(unittest.TestCase):
         self.assertEqual(env["errors"][0]["code"], "RULE_NOT_FOUND")
 
     def test_section_by_pointer(self):
+        """Leva 111: o --json da seção levava só o ponteiro e o título; o corpo ia só na saída humana."""
         data = self.rules("policies/narration.md", "§6")["data"]
         self.assertTrue(data["pointer"].endswith("policies/narration.md §6"))
+        _, text = lookup.show("policies/narration.md §6", "mushoku_tensei")
+        self.assertTrue(data["body"] and text.endswith(data["body"]))
 
     def test_doc_section_comes_whole(self):
         """Achado leva 52: o §3 de policies/gm_conduct.md (≈4,6 KB) saía cortado em 4000 caracteres, sem aviso, e o GM

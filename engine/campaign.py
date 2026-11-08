@@ -1,14 +1,16 @@
 """Uma campanha = uma pasta de JSON. Leitura com camada de staging.
 
 Toda escrita passa por ``stage`` / ``stage_text`` e só chega ao disco em
-``commit``, que grava cada arquivo por tmp + rename e o ``campaign.json`` por
-último. Assim a validação enxerga o estado depois da mudança antes de
-qualquer byte ser gravado (tudo ou nada).
+``commit``, que grava o conjunto em ``.commit.json`` e depois cada arquivo por
+tmp + rename, o ``campaign.json`` por último. Assim a validação enxerga o
+estado depois da mudança antes de qualquer byte ser gravado, e um commit
+interrompido termina na próxima abertura (tudo ou nada).
 """
 
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -31,12 +33,23 @@ def safe_rel(rel: str) -> str:
     return str(p)
 
 
+JOURNAL = ".commit.json"  # o commit em curso; existe só entre o primeiro e o último arquivo gravado
+
+
+def _play(root: Path, files: list) -> None:
+    for rel, text in files:
+        write_atomic(root / safe_rel(rel), text)
+    (root / JOURNAL).unlink()
+
+
 class Campaign:
     def __init__(self, root: Path):
         self.root = Path(root)
         self._staged: dict[str, Any] = {}
         self._staged_text: dict[str, str] = {}
         self._cache: dict[str, Any] = {}
+        if (self.root / JOURNAL).exists():  # commit interrompido: termina antes de qualquer leitura
+            _play(self.root, load_json(self.root / JOURNAL)["files"])
 
     @classmethod
     def open(cls, ref: str) -> "Campaign":
@@ -118,17 +131,19 @@ class Campaign:
         self._staged_text.clear()
 
     def commit(self) -> list[str]:
-        written = []
-        order = sorted(k for k in self._staged if k != "campaign.json")
-        for rel in order:
-            write_atomic(self.root / rel, dump_json(self._staged[rel]))
-            written.append(rel)
-        for rel in sorted(self._staged_text):
-            write_atomic(self.root / rel, self._staged_text[rel])
-            written.append(rel)
+        """O conjunto vai primeiro ao JOURNAL e só então arquivo por arquivo; parou no meio, a próxima abertura termina
+        (roll-forward: o conteúdo já foi validado). Sem ele, o ledger novo ficava com o campaign.json velho."""
+        files = [(rel, dump_json(self._staged[rel])) for rel in sorted(k for k in self._staged if k != "campaign.json")]
+        files += [(rel, self._staged_text[rel]) for rel in sorted(self._staged_text)]
         if "campaign.json" in self._staged:
-            write_atomic(self.root / "campaign.json", dump_json(self._staged["campaign.json"]))
-            written.append("campaign.json")
+            files.append(("campaign.json", dump_json(self._staged["campaign.json"])))
+        write_atomic(self.root / JOURNAL, json.dumps({"files": files}, ensure_ascii=False))
+        try:
+            _play(self.root, files)
+        except OSError as exc:
+            raise EngineError("COMMIT_INTERRUPTED", f"a gravação parou no meio ({exc}); o conjunto validado está em "
+                                                    f"{JOURNAL} e o próximo comando nesta campanha termina de gravar") from exc
+        written = [rel for rel, _ in files]
         for rel in list(self._staged):
             self._cache[rel] = self._staged[rel]
         self.discard()

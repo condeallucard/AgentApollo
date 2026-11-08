@@ -152,6 +152,24 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("Carla (npc_carla, 20 anos) · humor não gravado · quer: nada gravado", lines)
         self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
 
+    def test_secret_reaches_only_who_holds_it(self):
+        """Leva 111 (revisão de outro agente): o NPC age como se soubesse o que só o GM sabe? A decisão é texto livre, e a
+        sobreposição de palavras com o segredo alheio deu 80 avisos em 1.151 decisões das duas mesas, quase todos do
+        próprio NPC que viveu o fato: não serve de aviso. A garantia fica na entrada do papel NPC: o 🫂 e o knows."""
+        from engine.memory import npc_lines
+
+        self.play(facts=[{"statement": "o castelão esconde o ouro no poço velho", "about": ["npc_bruno"], "secret": True}],
+                  knowledge_changes=[{"holder": "npc_carla", "item": {"belief": "Bruno é filho bastardo do castelão",
+                                                                       "about": ["npc_bruno"], "source": "deduced", "secret": True}}])
+        self.play(time={"advance_minutes": 1440})  # o bloco traz o de antes de hoje
+        c = self.reopen()
+        bruno = [i["belief"] for i in knowledge_of(c, "npc_bruno")]
+        self.assertFalse([b for b in bruno if "bastardo" in b or "poço velho" in b], bruno)
+        lines = npc_lines(c)
+        carla = next(l for l in lines if "(npc_carla" in l)
+        self.assertIn("filho bastardo", carla)  # quem deduziu lembra
+        self.assertFalse([l for l in lines if "(npc_carla" not in l and ("bastardo" in l or "poço velho" in l)], lines)
+
     def test_npc_in_scene_shows_the_voice_of_the_sheet(self):
         """Leva 45 (2026-10-27): a fala saía na voz do narrador, todos por aforismo; a voz do Ulrich na ficha ('bate a
         bengala no chão para fechar uma frase') nunca apareceu. O 🫂 traz profile.voice com o humor; ficha sem voz, nada."""

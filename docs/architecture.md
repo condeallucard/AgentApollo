@@ -207,6 +207,9 @@ Python 3.10+, **somente biblioteca padrão** (JSON é nativo). Chamada única:
   turno). O tempo nunca anda para trás.
 - Escrita atômica: todos os arquivos são preparados em memória, validados
   em conjunto e gravados por `tmp + rename`; `campaign.json` por último.
+  O conjunto vai antes a `campaigns/<c>/.commit.json`: o commit que para no
+  meio (arquivo preso pelo sincronizador) termina na próxima abertura da
+  campanha (`COMMIT_INTERRUPTED`), e o rename preso tenta de novo por ~1 s.
 - Nenhuma tabela é duplicada em Python: o engine lê `rules/*.json`. Os
   testes conferem engine × regra (lição C do narutorpg).
 
