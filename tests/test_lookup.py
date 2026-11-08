@@ -313,6 +313,8 @@ class TablePointerTest(SandboxCase):
         for mark in ("📏", "🫂", "🏠", "📌", "🎁"):
             self.assertNotIn(mark, meta)
         self.assertLess(len(meta), len(play) / 2)
+        ooc = cli("turn", "add", "demo_roa", "set", "narrative", "OOC: nota.", root=self.root)
+        self.assertNotIn("NARRATION", ooc.stdout + ooc.stderr)  # o OOC de uma linha não é narração de cena
 
     def card_warnings(self) -> list:
         out = json.loads(cli("validate", "demo_roa", "--json", root=self.root).stdout)

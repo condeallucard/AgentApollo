@@ -583,6 +583,18 @@ class NamedPowerTest(SandboxCase):
             self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage", [dict(BOW, assinatura=bad)])])
         self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", [POWER, dict(BOW, assinatura=plain)])])
 
+    def test_signature_carries_the_beats_of_the_scene(self):
+        """Leva 110 (dante, Sankt Bogen): antecipação, impacto e resíduo estavam só em gm/quincy_assinaturas.json, que o
+        Mestre não abre na hora do golpe. Opcionais na assinatura, saem na 🎨 com o rótulo, na ordem da cena (SM §38)."""
+        full = dict(BOW["assinatura"], antecipacao="uma flecha sobe acima das nuvens", impacto="torres de luz caem",
+                    residuo="crateras fumegando")
+        self.assertEqual(magic.signature_line(self.reopen(), dict(BOW, assinatura=full)),
+                         "🎨 Arco Santo: arco do tamanho da praça · azul-branco · zumbido → estrondo → sino · grita o nome; cai calmo"
+                         " · antes: uma flecha sobe acima das nuvens · impacto: torres de luz caem · depois: crateras fumegando")
+        self.assert_refused("HERITAGE_SCHEMA", state_changes=[op("rules", "set", PCF, "abilities.heritage",
+                                                                 [dict(BOW, assinatura=dict(full, impacto="i" * 61))])])
+        self.play(state_changes=[op("rules", "set", PCF, "abilities.heritage", [POWER, dict(BOW, assinatura=full)])])
+
     def test_heranca_cast_records_which_power(self):
         c = self.reopen()
         with self.assertRaises(EngineError) as ctx:

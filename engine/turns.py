@@ -1031,7 +1031,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             rep.warnings = warnings
             raise ValidationFailed(rep)
     c.write_now(rel, turn)
-    if turn.get("narrative"):  # a auditoria da narração antes do selo, que depois do apply não se corrige
+    # a auditoria da narração antes do selo, que depois do apply não se corrige; o OOC do turno de mesa não é cena (leva 110)
+    if turn.get("narrative") and not ((turn.get("intent") or {}).get("type") or "").startswith("meta."):
         from .narration import audit_turn, with_menu
 
         probe = dict(turn, narrative=with_menu(turn) or turn["narrative"])

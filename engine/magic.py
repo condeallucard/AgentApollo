@@ -86,14 +86,15 @@ def heritage_power(ch: dict, discipline: str) -> dict | None:
 
 
 def signature_line(c: Campaign, p: dict) -> str | None:
-    """🎨 escala · cor · som do poder herdado com assinatura (rules/origins.json#origins.heritage.signature): o detalhe
+    """🎨 escala · cor · som (· gesto · antes · impacto · depois) do poder herdado com assinatura (rules/origins.json#origins.heritage.signature): o detalhe
     num arquivo à parte é o passo que o GM pula na hora do golpe (recado nº 2 do Designer, 2026-10-31)."""
     sig = p.get("assinatura")
     if not isinstance(sig, dict):
         return None
     spec = c.universe.rules("origins")["origins"]["heritage"]["signature"]
-    keys = spec["fields"] + [k for k in spec.get("optional_fields") or [] if sig.get(k)]  # o gesto, quando a mesa o gravou
-    return f"🎨 {p.get('name')}: " + " · ".join(str(sig.get(k)) for k in keys)
+    keys = spec["fields"] + [k for k in spec.get("optional_fields") or [] if sig.get(k)]  # o gesto e as batidas, quando a mesa os gravou
+    label = spec.get("labels") or {}
+    return f"🎨 {p.get('name')}: " + " · ".join((f"{label[k]}: " if k in label else "") + str(sig.get(k)) for k in keys)
 
 
 def named_signatures(c: Campaign, text: str, present: list) -> list[str]:

@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · `dante_silbern` e `klein_caelwyn` (pendências da leva 109, escolhas do autor por pop-up) · **[DEV] o
+  turno de mesa recebia a cena inteira, e a 🎨 não trazia as batidas do golpe** · **leva 110**. (1) O `turn new --type
+  meta.*` imprimia ~7 KB de cena (régua, patrono, alma, fixos, 🫂, 🏠, dívidas) para um ajuste: agora só 📝, 🧭 e 📎
+  (dante 7,1 → 0,9 KB, klein 7,4 → 0,4 KB, medidos em cópias); o `turn add` não audita mais o OOC do meta como
+  narração (o "mínimo 2 parágrafos" numa nota de uma linha). (2) `antecipacao`, `impacto` e `residuo` entram como
+  opcionais da assinatura (`origins.json#origins.heritage.signature`, com `labels`): a 🎨 sai na ordem da cena,
+  `… · gesto · antes: … · impacto: … · depois: …`; o teto de 60 fica (o detalhe longo segue no material da mesa).
+  Na dante, a migração das seis assinaturas é um turno meta por OOC (lote em `dev/playtest/leva110/batidas.txt`,
+  jogado numa cópia: `dev/playtest/leva110/transcript.md`). (3) Os 102 rascunhos de turno da `gm/` da dante saíram
+  num commit de campanha à parte (nenhum arquivo de estado os citava; ficam no git). Testes novos em `test_lookup` e
+  `test_heritage` (reprovam no engine antigo).
+
 - 2026-11-08 · `dante_silbern` (pedido do autor: "o Mestre não consegue chegar e ler; não achou, então não existe, mas
   existe") · **[DEV] a corrente de ponteiros parava antes do conteúdo** · **leva 109**. Medido nas 46 sessões de jogo:
   o Mestre abriu 7 de 31 arquivos que o 📎 apontou, leu JSON de regra à mão 544 vezes (o `engine rules`, 48), foi ao
