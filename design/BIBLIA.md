@@ -239,6 +239,9 @@ veste agora, até o calçado), `body` (com `sob_a_roupa`) e `marks`. As regras:
 - **a lista é da ficha e do prompt, não da prosa.** A prosa mostra pelo olhar do PC, preso ao gesto,
   um ou dois traços por frase; o corpo inteiro só quando a cena para nele; nunca "o X é…, o Y é…";
 - **metáfora só ao lado da forma** ("coxas de estrada" sozinha dá o corpo errado);
+- **o gosto do PC nunca vira rótulo** (autor, 08/11: "é proibido só falar 'seios extremamente
+  grandes'"). Se toda mulher sai com a mesma palavra, o retrato é etiqueta. O tamanho vira o que
+  ele faz, e cada uma tem o seu: o peso no passo, o volume contra a mão, o tecido que estica ou cede;
 - **o teste:** o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (a Frida
   passou em 07/11).
 
@@ -355,5 +358,8 @@ As lições que valem para qualquer recado. A origem de cada uma está no git.
 10. **Citar o trecho inteiro que decide**, e conferir o `status` do turno antes de prescrever OOC.
 11. **O NPC decide vontade; o Rules decide o corpo e o aço.** E quem chega por uma via diz em cena por
     que veio.
-12. **Este arquivo e a MEMORIA se limpam a cada fechamento:** o que foi superado sai. Arquivo que
+12. **Medir o padrão certo e ler o trecho.** Um padrão largo mente ("nua" casava com "continua", e
+    deu 135 de 180 para um ecchi que não existia); e "grau sem forma" errava o defeito, porque o
+    defeito era o rótulo repetido. Uma recusa antiga cai quando o número novo a desmente.
+13. **Este arquivo e a MEMORIA se limpam a cada fechamento:** o que foi superado sai. Arquivo que
     ninguém consegue ler inteiro gera inconsistência (autor, 08/11).

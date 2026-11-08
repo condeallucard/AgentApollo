@@ -3,9 +3,10 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–36) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 37 — a linha de consequência conferida (🤝 e 💧), a decisão do NPC fora do menu, o tema onde a lei o proíbe e o 🌑 com a outra face e o ecchi (2026-11-08)
+## Nº 37 — a linha de consequência conferida (🤝 e 💧), a decisão do NPC fora do menu, o tema onde a lei o proíbe, o 🌑 com a outra face e o ecchi, o rótulo do gosto e a página seguinte (2026-11-08)
 
-> Três partes, uma leva: **A** (🤝, 💧, menu), **B** (a servidão de Freixo, T000228) e **C** (cinco temas sombrios e o ecchi no 🌑).
+> Cinco partes, uma leva: **A** (🤝, 💧, menu), **B** (a servidão de Freixo, T000228), **C** (cinco temas sombrios e o ecchi
+> no 🌑), **D** (o rótulo do gosto) e **E** (a página seguinte no menu).
 
 ## Parte A — a linha de consequência e o menu
 
@@ -443,3 +444,106 @@ sai: a nota que repete o topo do arquivo (a decisão de 2026-10-22 sobre o SM §
 - Nas próximas cenas da dante: o primeiro 🌑 de tema novo entra como quadro de fundo ou pela vontade de quem o carrega;
   o primeiro ecchi sai do que a cena já tem e leva a flag. Nenhum dos dois vira cena solta, NPC que sofre ou se expõe
   diante do PC, ou opção no menu.
+
+## Parte D — o rótulo do gosto ("seios extremamente grandes")
+
+> **Origem:** o autor, 08/11: "é proibido só falar 'seios extremamente grandes' e infelizmente o Mestre continua com
+> isso". A regra já existe em dois lugares (`narration.json#portrait.grade_to_form`: "o rótulo do gosto nunca entra na
+> ficha nem na prosa"; `social.json#pc_desire.line`: "em forma […], sem a palavra dele"), e nada a confere.
+> **Revisão de uma recusa do Designer:** o nº 31 recusou o detector por palavra (9 casos em 7 turnos, e a aposta era o
+> formato da ficha). O formato entrou (leva 98), e o rótulo continuou: 6 turnos desde o T000176. Com o número novo, a
+> recusa cai.
+
+### Por quê (medido em 08/11)
+
+- **É o rótulo, não a falta de forma.** Na dante, das 18 frases com grau junto de parte do corpo, **13 usam a mesma
+  etiqueta**, "extremamente grande(s)". Só 1 frase sai sem nenhuma forma (a klein tem 6 e 1). O Mestre põe forma ("empurram
+  a seda no decote", "repuxando o tecido nos botões"), mas toda mulher sai com a mesma palavra, que é a do gosto do PC
+  (`pc_dante.profile.desire.taste`: "mulheres adultas com seios extremamente grandes").
+- **O caminho do rótulo:** o `recap` imprime o gosto a cada retomada (`content_tone`, "gosto: …"); o Mestre copia a
+  palavra para a ficha da NPC nova (Frida no `build`, no `outfit` e no `body`; Irma e Tália no `build`); e a prosa copia a
+  ficha (T000217, T000218 e T000219 trazem a mesma frase, "seios extremamente grandes, pesados e altos"). A klein não tem
+  `profile.desire` e tem 0 casos.
+- **Um aviso de "grau sem forma" não serve:** dispararia 2 vezes em 354 turnos e não pegaria nenhum dos 13.
+
+### O que muda
+
+1. **D1 — `profile.desire.taste_words`** na ficha do PC: as palavras do gosto que nunca entram na ficha de outro nem na
+   prosa (`["extremamente grande"]` na dante). Ficam ao lado do `taste`, que segue com as palavras do jogador. O
+   `validate` pede o campo quando há `taste`. O Dev decide se extrai do `taste` ou se o Mestre grava.
+2. **D2 — `TASTE_WORD`, recusa no ponto de uso:**
+   - no `turn add` e no `apply`, o `create` ou `update` de `profile.build`, `body` ou `outfit` de outro personagem com uma
+     das `taste_words`;
+   - no `apply`, a prosa narrada com uma delas.
+   A mensagem traz o trecho e o `grade_to_form` em uma linha: "o tamanho vira o que ele faz: o peso, o volume contra a mão,
+   o tecido que estica ou cede, o passo; cada uma com o seu".
+3. **D3 — o canal:** a linha do gosto no `recap` (`content_tone`) e o 💗 do `turn add` mostram o gosto com as
+   `taste_words` marcadas como "nunca a palavra: «extremamente grande»". É o lugar onde o Mestre a lê.
+4. **D4 — OOC da dante** (pelo fluxo do Dev):
+   - gravar `taste_words` no Dante;
+   - tirar o rótulo das fichas da Frida (`build`, `outfit`, `body`), da Irma e da Tália, pondo no lugar o tamanho **em
+     forma e de cada uma**. A forma que já está ali fica ("pesados e altos, que a fazem andar com os ombros um pouco para
+     trás"; "que o colete curto não consegue esconder"; "que o corpete de seda mal segura"). Onde o tamanho só existia no
+     rótulo, ele vira volume contra a mão, o espaço que ocupa no tecido ou o peso no passo;
+   - o `outfit` diz a roupa, não o corpo: "cortado largo no peito" basta.
+
+### Como o Designer confere (Parte D)
+
+- Testes que reprovam antes e passam depois: o `create` de NPC com "seios extremamente grandes" no `build` é recusado e
+  passa reescrito em forma; a prosa com a palavra é recusada; o PC sem `profile.desire` não muda nada (klein); o `recap`
+  mostra o "nunca a palavra".
+- Na dante, depois do OOC: `grep -c "extremamente grande"` dá 0 nas fichas que não são do Dante e nos turnos novos.
+
+## Parte E — o menu: duas opções com a mesma página seguinte são uma
+
+> **Origem:** a leitura do Designer nos T000230–T000231 da dante (08/11), pedida pelo autor ("veja mais coisas, make it
+> better"). O menu do discurso tem três lugares para a mesma fala: "subir na mureta do poço" (escreva o discurso), "falar
+> de onde está" (escreva o discurso), "deixar o silêncio durar" (escreva o discurso). As três levam à mesma página.
+> **A frequência é baixa:** é o único caso medido, servido igual nos T000232–T000234 pelas retomadas. É troca de texto
+> barata, sem nada no engine.
+
+- **A regra existe só na bíblia** (`design/BIBLIA.md` §2.3, "o teste da página seguinte") e nunca chegou à `narration.md`:
+  o §6 item 4 não diz isso.
+- No caso do discurso, o menu certo diz o que muda a página: falar agora (escreva), chamar antes quem fala por Freixo,
+  levar a praça até o portão do Silbern, ou 🚪 deixar o arauto da Coroa falar primeiro. A posição e a pausa entram no
+  próprio discurso do jogador.
+
+### Texto pronto (troca P, `universes/mushoku_tensei/policies/narration.md` §6, três trechos, saldo −3 bytes)
+
+Trecho 1, item 4 (+60). Atual:
+```
+   capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
+   turn new, uma saída, com o que fica e o que anda). Em cena social
+```
+novo:
+```
+   capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
+   turn new, uma saída, com o que fica e o que anda); duas opções com a
+   mesma página seguinte são uma só. Em cena social
+```
+
+Trecho 2, item 4 (−15). Atual:
+```
+   cena ("Pai": pai e patrono) vai pelo nome.
+```
+novo:
+```
+   cena ("Pai") vai pelo nome.
+```
+sai: a explicação do exemplo, que o próprio exemplo dá.
+
+Trecho 3, item 5, o exemplo (−48). Atual:
+```
+   5. Subir para o quarto e dormir até o sino.
+   6. Outra ação (descreva)
+```
+novo:
+```
+   5. Outra ação (descreva)
+```
+sai: a quinta opção do exemplo; o menu é de 3 a 5, e o exemplo com 4 mais a livre segue mostrando as etiquetas.
+
+### Como o Designer confere (Parte E)
+
+- A troca entra com o saldo dito; os testes de tamanho e de frase repetida passam.
+- Nos próximos menus da dante: nenhum par de opções que dê a mesma página (o Designer lê os menus da próxima sessão).

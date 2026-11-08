@@ -25,7 +25,13 @@
 - **C:** o 🌑 com cinco temas sombrios (`desire_price`, `poverty`, `crime`, `prejudice`, `sickness`),
   com `faces`, um 🌑 por cena, o tema que falta vale `present` e a contagem começa na leva; o `ecchi`
   de situação com vaga própria, a cada 10 cenas, zerado só pela flag `exposicao`/`nudez` (rubor não
-  conta); troca T na `content.md` (−15).
+  conta); troca T na `content.md` (−15);
+- **D:** o rótulo do gosto. `taste_words` no PC; `TASTE_WORD` recusa a palavra do gosto na ficha de
+  outro e na prosa; o `recap` e o 💗 mostram "nunca a palavra"; OOC tira o rótulo da Frida, da Irma e
+  da Tália (13 de 18 frases de grau na dante eram "extremamente grande");
+- **E:** troca P na `narration.md` §6 (−3): duas opções com a mesma página seguinte são uma só (o
+  menu do discurso do T000231).
+- **D e E são propostas do Designer, ainda sem o OK do autor.**
 
 **Falta:**
 1. O autor dá o clear no chat DEV e libera o envio; **avisar o autor antes de mandar**.
