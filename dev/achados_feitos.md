@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · escolha do autor no fim da leva 111 · **[DEV] a regra chegaria pelo `--type` do turno no `turn new`?**
+  · **leva 112, só medida, nada ligado**. Gabarito: os 36 erros reais das duas mesas com regra no índice (retcons e
+  "Correções da mesa" do DNA; 23 da dante, a mesa que roda), cada um com o tipo que o Mestre declarou no turno que
+  errou e as situações de `rules/index.json` que o teriam evitado (`dev/playtest/leva112/medir_tipo.py`). Mapa
+  prefixo do tipo → até K situações: **teto** (ajustado no próprio gabarito) K=1 15/36, K=2 21/36, K=3 24/36 (67%;
+  dante 17/23, 74%); **deixa-um-fora** (honesto) 4, 5 e 5 de 36 (14%). Meta ≥ 80%: não chega nem no teto. Causa:
+  `social.*` tem 18 dos 36 erros e precisaria de 25 situações diferentes (corpo, voz do NPC, eco, cânone, menu…); o
+  tipo diz "conversa", não o assunto. E o ruído: o 📇 de `social` sairia em 198 turnos (101 da dante) para pegar 7.
+  O tipo também é livre (55 diferentes nas duas mesas: `social.talk`/`social.conversa`, `travel.*`/`explore.travel`).
+  A regra mais repetida no gabarito é o oráculo (4: dante T000009, klein T000114, T000143, T000223), mas nenhum dos
+  quatro é pego por palavra: são perguntas de fato que o estado ou o cânone já respondiam, fora do `oracle_misuse`.
+  Não ligado, sem código e sem teste novo.
+
 - 2026-11-08 · revisão só de leitura de outro agente, conferida e trazida pelo DEV DO MESTRE (recado do autor) · **[DEV]
   regra que só o GM aplica sem caminho de descoberta; commit que parava no meio** · **leva 111**. (1) **Índice**:
   medido rastreando `Universe.rules` na suíte inteira (não por grep: o literal no código era quase sempre outra coisa,
