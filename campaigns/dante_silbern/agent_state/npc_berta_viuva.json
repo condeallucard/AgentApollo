@@ -3,19 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Vender a casa do marido por 140 ouros à vista, com recibo no escriba"
+    "Vender a casa do marido por 100 ouros à vista, com recibo no escriba",
+    "Cozinhar para a gente da casa, com salário"
   ],
-  "mood": "desconfiada e tentada, com a conta feita",
+  "mood": "comovida e de volta à conta, sem querer mostrar",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Aceita vender a casa do marido e pede 140 ouros à vista, com recibo no escriba; quer a casa cheia de gente",
+    "turn": "T000211",
+    "decision": "Baixa o preço da casa para 100 ouros à vista, com recibo e selo, porque a casa vai ficar cheia como o marido queria; oferece-se para cozinhar todo dia para a gente da casa, com salário, para não passar outro inverno contando cobre",
     "uses_knowledge": [
+      "K1624",
       "K1626"
     ]
   },
   "reflections": [],
   "wants_checked": 162021,
   "static_decisions": 0,
-  "last_appearance_turn": "T000210"
+  "last_appearance_turn": "T000211"
 }

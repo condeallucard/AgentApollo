@@ -39,8 +39,8 @@
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Responde pelo Elo que não achou ninguém com fogo de verdade na noite e volta à casa pronto para o Vale, sem perder o ânimo",
+    "turn": "T000211",
+    "decision": "Proclama que cem ouros é o preço de um milagre e leva uma cortada de Berta, que o ouve de duas ruas",
     "uses_knowledge": [
       "K1514"
     ]
@@ -63,6 +63,6 @@
   ],
   "trajectory": "O rei confiou ao coração a casa dos Quincy.",
   "wants_checked": 162021,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000210"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000211"
 }

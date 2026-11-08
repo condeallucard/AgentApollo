@@ -33,8 +33,8 @@
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Volta com Gerard e pergunta pelo Elo se o Vale tem rio",
+    "turn": "T000211",
+    "decision": "Pergunta se cem é menos que cento e dezesseis, e depois se ela vai cozinhar para eles",
     "uses_knowledge": [
       "K1515"
     ]
@@ -57,7 +57,7 @@
   ],
   "trajectory": "A mão cuida das contas da casa nova.",
   "wants_checked": 162021,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000210",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000211",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

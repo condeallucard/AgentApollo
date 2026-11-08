@@ -3,31 +3,30 @@
   "time_label": "manhã do dia 22",
   "present": [
     "pc_dante",
-    "npc_frida",
     "npc_aden",
     "npc_berta_viuva",
     "npc_gerard",
     "npc_pernida"
   ],
-  "situation": "Casa da viúva Berta, fim da manhã do dia 22: Berta pede 140 ouros à vista pela casa, com recibo no escriba; Gerard e Pernida acabaram de voltar (sem candidato achado na noite); Frida foi à guilda e depois ao palácio avisar Hilda; Rolf no mercado; o menino de Celine levou a resposta. Partida para o Vale a decidir.",
+  "situation": "Cozinha da casa da viúva Berta, fim da manhã do dia 22: Berta baixou a casa para 100 ouros à vista, com recibo e selo no escriba, e se ofereceu para cozinhar para a casa com salário; Gerard e Pernida na porta da cozinha; Frida na guilda e depois no palácio avisando Hilda; Rolf no mercado. Partida para o Vale a decidir.",
   "recent": [
-    "No quarto de Hilda, porta fechada: Dante abre o corpete dela; ela solta as mangas, o vestido desce até a cintura, e ela tira o casaco dele.",
     "Dante e Hilda passam a noite juntos (elipse no limiar); no sonho da madrugada, Aden lhe dá a Guarda das Almas (bênção nova S).",
     "Manhã do dia 22: Dante sai do palácio à vista dos criados; Hilda mostra a carta ao pai no desjejum (Konrad devolve e vai dizer no jantar que o curador é da estrada de Ars); Bruno entrega o Foro Silbern na casa da Berta; Frida pergunta se o Vale dá a casa da filial.",
     "Dante manda dizer a Albrecht que o Lichtreich dá tudo o que a filial precisar e manda arrumar as coisas para o Vale; Rolf vai junto; Celine manda bilhete chamando Dante ao Lírio de Prata.",
-    "Gerard e Pernida voltam sem candidato; Celine recebe a resposta (terra; filial no Lichtreich); Frida vai avisar Hilda; Berta pede 140 ouros pela casa."
+    "Gerard e Pernida voltam sem candidato; Celine recebe a resposta (terra; filial no Lichtreich); Frida vai avisar Hilda; Berta pede 140 ouros pela casa.",
+    "Dante mostra a Berta o que a casa vai ser; ela baixa para 100 ouros e se oferece para cozinhar para a casa, com salário."
   ],
-  "last_image": "Berta está de braços cruzados sobre o avental, com a aliança do marido presa no dedo mínimo, esperando o número do moço de branco.",
+  "last_image": "Berta pega de volta a colher de pau e espera, com a outra mão no quadril, o moço de branco responder às duas coisas.",
   "pending_menu": {
     "options": [
-      "Pagar os 140 ouros à vista e ir ao escriba com ela.",
-      "Oferecer o valor do aluguel, 116 ouros, à vista.",
-      "[Persuasão · CAR] Mostrar a ela o que a casa vai ser e pedir um preço de casa cheia.",
-      "Desistir da compra e só pagar adiantado até o fim da estação."
+      "Aceitar os 100 ouros e ir com ela agora ao escriba da casa da balança.",
+      "Aceitar a casa e a cozinha, e perguntar quanto ela quer por mês.",
+      "Pagar os 140 que ela pediu primeiro: o que passa dos 100 é o salário adiantado da cozinha.",
+      "Fechar só a casa e deixar a cozinha para quando voltarem do Vale."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000210"
+    "served_turn": "T000211"
   },
   "pending_question": null,
-  "updated_turn": "T000210"
+  "updated_turn": "T000212"
 }

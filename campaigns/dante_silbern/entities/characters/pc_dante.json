@@ -427,7 +427,10 @@
           "escala": "anel do tamanho de uma cidade; pilar de luz em cada alvo",
           "cor": "azul-espaço e ciano",
           "som": "cachoeira contínua → corte mudo → sinos de igreja",
-          "gesto": "diz só o nome"
+          "gesto": "diz só o nome",
+          "antecipacao": "esfera azul de núcleo preto na mão; cinza sobe; canto longo",
+          "impacto": "anel de cidade com cinco discos; pilares de luz, um a um",
+          "residuo": "o poder é puxado para cima"
         }
       },
       {
@@ -467,7 +470,10 @@
           "escala": "cúpula de 3 a 4 m com padrão de veias",
           "cor": "azul sobre a cor do golpe",
           "som": "chime cristalino → vidro quebrando → whoosh do avanço",
-          "gesto": "não recua; defende e agarra na mesma batida"
+          "gesto": "não recua; defende e agarra na mesma batida",
+          "antecipacao": "braços pouco erguidos, firme",
+          "impacto": "cúpula de veias brota do chão e anula o golpe",
+          "residuo": "a cúpula estala como vidro; na mesma batida avança e agarra"
         }
       },
       {
@@ -480,7 +486,10 @@
           "escala": "círculo de 15 a 30 m; muralha curva de cruzes",
           "cor": "azul elétrico",
           "som": "tilintar vítreo → zumbido elétrico contínuo → sino",
-          "gesto": "diz 'Kirchenlied…' e o nome; braços abertos"
+          "gesto": "diz 'Kirchenlied…' e o nome; braços abertos",
+          "antecipacao": "mão estendida; círculo azul no chão, de 15 a 30 m",
+          "impacto": "pilares sobem da borda e viram muralha curva de cruzes",
+          "residuo": "a muralha fica de pé e muda o terreno da cena"
         }
       },
       {
@@ -493,7 +502,10 @@
           "escala": "cinco chamas na palma; sombra vertical engole o alvo",
           "cor": "azul com a cor do dono do poder tomado",
           "som": "zumbido agudo → cristal se partindo → whoosh grave",
-          "gesto": "uma mão só; fecha os dedos como quem agarra"
+          "gesto": "uma mão só; fecha os dedos como quem agarra",
+          "antecipacao": "cinco chamas azuis na palma; brasão de cinco pontas no alto",
+          "impacto": "uma sombra cai na vertical e engole o alvo, sem desvio",
+          "residuo": "braço em fogo da cor do poder tomado; alvo num pilar"
         },
         "mechanics": {
           "steals_power": true
@@ -509,7 +521,10 @@
           "escala": "um dedo, sem arco; rastro de luz sólida",
           "cor": "azul-branco",
           "som": "assobio cresce no dedo → estalo seco → eco curto",
-          "gesto": "um dedo aponta; sem arco"
+          "gesto": "um dedo aponta; sem arco",
+          "antecipacao": "o dedo aponta; sem arco",
+          "impacto": "rastro de luz sólida; o impacto estoura em azul",
+          "residuo": "marca ou poça de luz no chão"
         }
       },
       {
@@ -522,7 +537,9 @@
           "escala": "arco do tamanho de uma cidade acima das nuvens",
           "cor": "azul-ciano e branco; flecha de cristal serrilhado",
           "som": "zumbido agudo → estrondo, rugido de queda → corte mudo, sino",
-          "gesto": "grita o nome; cai calmo ao lado da flecha"
+          "gesto": "grita o nome; cai calmo ao lado da flecha",
+          "antecipacao": "uma flecha sobe; acima das nuvens nasce um arco de cidade",
+          "impacto": "flechas do tamanho de torres rasgam o céu; clarão no alvo"
         }
       },
       {

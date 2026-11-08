@@ -1,0 +1,190 @@
+{
+  "turn": "T000211",
+  "session": "S0004",
+  "base_revision": 207,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 501
+  },
+  "player_input": "Opção 3: [Persuasão · CAR] Mostrar a ela o que a casa vai ser e pedir um preço de casa cheia.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante mostra à viúva Berta o que a casa vai ser, a primeira porta do povo dele em Ars, cheia nos oito quartos, e pede a ela o preço de uma casa cheia"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 10,
+      "dc_basis": "CD 10 = passiva de quem resiste: npc_berta_viuva Carisma 10 (CAR 11) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 26 +4 distribuicao_da_alma → mod +10 (ficha pc_dante) · CD 10 = passiva de quem resiste: npc_berta_viuva Carisma 10 (CAR 11) (rules/checks.json#forms) · faixa: CAR 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'gente comum' → 4 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão (CAR) vs a passiva de Berta: sucesso de escala, sem dado; Berta baixa para 100 ouros à vista, com recibo e selo, e oferece o que não foi pedido: cozinhar todo dia para a casa, com salário",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Baixa o preço da casa para 100 ouros à vista, com recibo e selo, porque a casa vai ficar cheia como o marido queria; oferece-se para cozinhar todo dia para a gente da casa, com salário, para não passar outro inverno contando cobre",
+      "uses_knowledge": [
+        "K1624",
+        "K1626"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "comovida e de volta à conta, sem querer mostrar",
+        "intentions": [
+          "Vender a casa do marido por 100 ouros à vista, com recibo no escriba",
+          "Cozinhar para a gente da casa, com salário"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Proclama que cem ouros é o preço de um milagre e leva uma cortada de Berta, que o ouve de duas ruas",
+      "uses_knowledge": [
+        "K1514"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta se cem é menos que cento e dezesseis, e depois se ela vai cozinhar para eles",
+      "uses_knowledge": [
+        "K1515"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A viúva Berta aceita vender aos Quincy a casa da rua dos Tanoeiros por 100 ouros (200000 cobres) à vista, com recibo e selo no escriba da casa da balança, e se oferece para cozinhar todo dia para a gente da casa, com salário a combinar",
+      "about": [
+        "npc_berta_viuva"
+      ],
+      "tags": [
+        "casa",
+        "berta",
+        "preco"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cozinha, Dante mostra à viúva Berta o que a casa vai ser: a primeira porta do povo dele em Ars, a mesa de doze que o marido fez com doze e mais, luz nos oito quartos. Berta baixa o preço para 100 ouros à vista, com recibo e selo no escriba, e se oferece para vir todo dia cozinhar para a casa, com salário, porque caridade não aceita",
+      "witnesses": [
+        "npc_aden",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dante mostra a Berta o que a casa vai ser; ela baixa para 100 ouros e se oferece para cozinhar para a casa, com salário.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_aden",
+      "npc_berta_viuva",
+      "npc_gerard",
+      "npc_pernida"
+    ],
+    "situation": "Cozinha da casa da viúva Berta, fim da manhã do dia 22: Berta baixou a casa para 100 ouros à vista, com recibo e selo no escriba, e se ofereceu para cozinhar para a casa com salário; Gerard e Pernida na porta da cozinha; Frida na guilda e depois no palácio avisando Hilda; Rolf no mercado. Partida para o Vale a decidir.",
+    "last_image": "Berta pega de volta a colher de pau e espera, com a outra mão no quadril, o moço de branco responder às duas coisas."
+  },
+  "menu": {
+    "options": [
+      "Aceitar os 100 ouros e ir com ela agora ao escriba da casa da balança.",
+      "Aceitar a casa e a cozinha, e perguntar quanto ela quer por mês.",
+      "Pagar os 140 que ela pediu primeiro: o que passa dos 100 é o salário adiantado da cozinha.",
+      "Fechar só a casa e deixar a cozinha para quando voltarem do Vale."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, manhã · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Vence o segundo mês do aluguel: 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nA panela do mingau esfria no canto do fogão. Em cima do muro do pátio, o gato malhado do vizinho está sentado, olhando a cozinha como quem ainda não decidiu se a casa é dele.\n\nDante não responde com número. Olha a cozinha primeiro: o fogão largo de pedra, os ganchos de panela vazios na viga, a mesa comprida de tábua grossa, com bancos dos dois lados, feita para doze. Depois olha para ela, e a cozinha abaixa meio tom. Lá fora, até o carroceiro que passava assobiando para de assobiar.\n\n— Seu marido fez esta mesa para doze — diz ele, baixo. — Ela vai ter doze. E mais.\n\nBerta não se mexe.\n\n— Esta casa vai ser a primeira porta do meu povo nesta cidade. Vão chegar por ela com o pó da estrada e sair dela com um nome. Os oito quartos vão ter luz à noite. O pátio vai ter barulho de manhã. — Uma pausa curta, do tamanho de um passo. — Ninguém vai deixar esta casa esfriar. Diga o preço de uma casa cheia, Berta.\n\n🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 10 · 4 faixas acima\n⚙️ Persuasão → CAR · CAR 26 +4 distribuição da alma → mod +10 (ficha) · CD 10 = passiva de Berta (CAR 11)\n\nOs olhos pequenos dela vão para a mesa, para os ganchos vazios, para a janela do pátio, onde Gerard, enorme, tenta não raspar a armadura no batente. Ela gira a aliança no dedo mínimo, uma vez. O anel para na junta, como sempre.\n\n— Ele fez a mesa grande demais — diz Berta. — Eu falei. Doze, pra quê, homem. — A voz sai mais baixa do que a de antes, e ela pigarreia para trazê-la de volta. — Cem ouros, moço. À vista. E com recibo e selo, que isso não muda.\n\nPernida inclina a cabeça.\n\n— Cem é menos que cento e dezesseis?\n\n— É menos, mão! — troveja Gerard, e a panela tilinta no gancho. — É o preço de um milagre! A senhora ouviu o rei, e o rei...\n\n— Eu ouvi o moço. — Berta nem vira o rosto. — O senhor, eu ouço de duas ruas.\n\nGerard fecha a boca. Pela segunda vez no dia.\n\nBerta olha a panela fria, depois o tamanho de Gerard, de cima a baixo, como quem mede um barril.\n\n— E tem outra coisa. Gente que chega da estrada come. Esse grandão aí come por três. Eu faço pão desde menina, e nesta rua ninguém faz melhor. — Ela enxuga as mãos no avental, embora estejam secas. — Se o moço quiser, eu venho todo dia cozinhar pra essa gente. Com salário. — Levanta o queixo duplo. — Caridade eu não aceito.\n\n— Ela vai cozinhar pra nós? — pergunta Pernida, olhando para Dante.\n\nNo pátio, Aden está sentado no degrau do poço, de olhos fechados, com a manga esquerda pendendo vazia. O polegar da mão direita bate uma vez na pedra, devagar, como quem marca um compasso.\n\nBerta pega de volta a colher de pau e espera, com a outra mão no quadril, o moço de branco responder às duas coisas.\n\n1. Aceitar os 100 ouros e ir com ela agora ao escriba da casa da balança.\n2. Aceitar a casa e a cozinha, e perguntar quanto ela quer por mês.\n3. Pagar os 140 que ela pediu primeiro: o que passa dos 100 é o salário adiantado da cozinha.\n4. Fechar só a casa e deixar a cozinha para quando voltarem do Vale.\n5. Outra ação (descreva)",
+  "revision_after": 208,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 511,
+    "label": "K450 Primavera 22, 08:31"
+  },
+  "assigned": {
+    "events": [
+      "E000412"
+    ],
+    "knowledge": [
+      "K1627",
+      "K1628",
+      "K1629",
+      "K1630",
+      "K1631"
+    ],
+    "facts": [
+      "F0097"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T03:48:44+00:00",
+  "seal": "bcf670ee55ce763d324a1f0164bf0dd71d06d3447a30d008909806a39fbaa56f"
+}

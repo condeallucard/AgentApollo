@@ -2710,6 +2710,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha, Dante mostra à viúva Berta o que a casa vai ser: a primeira porta do povo dele em Ars, a mesa de doze que o marido fez com doze e mais, luz nos oito quartos. Berta baixa o preço para 100 ouros à vista, com recibo e selo no escriba, e se oferece para vir todo dia cozinhar para a casa, com salário, porque caridade não aceita",
+      "witnesses": [
+        "npc_aden",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000412",
+      "turn": "T000211",
+      "day": 162021,
+      "minute": 511,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

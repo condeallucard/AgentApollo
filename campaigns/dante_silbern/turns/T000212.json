@@ -1,0 +1,131 @@
+{
+  "turn": "T000212",
+  "session": "S0004",
+  "base_revision": 208,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 511
+  },
+  "player_input": "OOC: batidas da 🎨 dos poderes Quincy",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "ajuste de mesa: antecipação, impacto e resíduo dos poderes Quincy entram na assinatura da ficha (leva 110)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Bogen].assinatura",
+      "value": {
+        "antecipacao": "uma flecha sobe; acima das nuvens nasce um arco de cidade",
+        "impacto": "flechas do tamanho de torres rasgam o céu; clarão no alvo"
+      },
+      "reason": "leva 110: batidas da 🎨 (gm/quincy_assinaturas.json)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Kirchenlied: Sankt Zwinger].assinatura",
+      "value": {
+        "antecipacao": "mão estendida; círculo azul no chão, de 15 a 30 m",
+        "impacto": "pilares sobem da borda e viram muralha curva de cruzes",
+        "residuo": "a muralha fica de pé e muda o terreno da cena"
+      },
+      "reason": "leva 110: batidas da 🎨 (gm/quincy_assinaturas.json)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Sankt Altar].assinatura",
+      "value": {
+        "antecipacao": "cinco chamas azuis na palma; brasão de cinco pontas no alto",
+        "impacto": "uma sombra cai na vertical e engole o alvo, sem desvio",
+        "residuo": "braço em fogo da cor do poder tomado; alvo num pilar"
+      },
+      "reason": "leva 110: batidas da 🎨 (gm/quincy_assinaturas.json)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Heilig Pfeil].assinatura",
+      "value": {
+        "antecipacao": "o dedo aponta; sem arco",
+        "impacto": "rastro de luz sólida; o impacto estoura em azul",
+        "residuo": "marca ou poça de luz no chão"
+      },
+      "reason": "leva 110: batidas da 🎨 (gm/quincy_assinaturas.json)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Auswählen].assinatura",
+      "value": {
+        "antecipacao": "esfera azul de núcleo preto na mão; cinza sobe; canto longo",
+        "impacto": "anel de cidade com cinco discos; pilares de luz, um a um",
+        "residuo": "o poder é puxado para cima"
+      },
+      "reason": "leva 110: batidas da 🎨 (gm/quincy_assinaturas.json)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[name=Blut Vene Anhaben].assinatura",
+      "value": {
+        "antecipacao": "braços pouco erguidos, firme",
+        "impacto": "cúpula de veias brota do chão e anula o golpe",
+        "residuo": "a cúpula estala como vidro; na mesma batida avança e agarra"
+      },
+      "reason": "leva 110: batidas da 🎨 (gm/quincy_assinaturas.json)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: as assinaturas do Sankt Bogen, Sankt Zwinger, Sankt Altar, Heilig Pfeil, Auswählen e Blut Vene Anhaben ganharam antes, impacto e depois.",
+  "revision_after": 209,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 511,
+    "label": "K450 Primavera 22, 08:31"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T04:09:05+00:00",
+  "seal": "73b434ffe54bdd75f2177e807f1a2d80c330cd11306d3b3ee7b3b30ed5a549f3"
+}

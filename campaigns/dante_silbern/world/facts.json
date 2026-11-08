@@ -1446,6 +1446,25 @@
         "day": 162021,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0097",
+      "statement": "A viúva Berta aceita vender aos Quincy a casa da rua dos Tanoeiros por 100 ouros (200000 cobres) à vista, com recibo e selo no escriba da casa da balança, e se oferece para cozinhar todo dia para a gente da casa, com salário a combinar",
+      "about": [
+        "npc_berta_viuva"
+      ],
+      "tags": [
+        "casa",
+        "berta",
+        "preco"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000211",
+        "day": 162021,
+        "by": "event"
+      }
     }
   ]
 }
