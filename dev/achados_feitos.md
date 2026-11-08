@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000218 (OOC do jogador) · **[Design] nenhuma ficha de adulta tem aréolas nem mamilos** ·
+  **respondido pelo Designer (recado nº 36)**. Medido: o Mestre gravou o corpo da Frida no `build`, que é o corpo
+  vestido; a `narration.md` §5 manda o corpo sob a roupa para o `appearance`, e o schema, para o `body`; na dante, 18 de
+  19 adultas não têm `body`, e os 4 `body` das duas mesas não têm aréola ou mamilo; o T000218 tinha `content_flags: []`,
+  então a trava de idade não rodou; o detector estreito (`aréola`, `mamilo`, `seios nus`) acha 1 de 431 turnos, sem
+  falso positivo. Decisões do autor: o `profile.body` com o slot do peito; nasce na NPC do `attracted_to` do PC; e a
+  flag `exposicao`. O que é do engine segue como [DEV] em `dev/achados.md`.
+
 - 2026-11-08 · dante_silbern/T000215 · **[DEV] `set events[0].public "<texto>"` gravou a chave solta `public` no evento
   (a do formato é `public_summary`); o `apply` passou calado e o `drop` não a tirava** · **leva 115**. Causa: o `set`
   do montador escreve qualquer caminho, o `--extra` do `event` também, e o `apply` copia o evento inteiro ao ledger (o
