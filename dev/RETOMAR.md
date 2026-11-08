@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 110 feita, no main e no origin (suíte 799): turn new do meta.* só com 📝/🧭/📎 e turn add sem auditar o OOC do meta; antecipacao/impacto/residuo opcionais na assinatura, com rótulo na 🎨; 102 rascunhos da gm/ da dante fora (9a43700b). OOC da dante (lote dev/playtest/leva110/batidas.txt) mandado ao SESSÃO em 08/11: conferir se entrou (pc_dante, assinatura do Sankt Bogen com antecipacao). O OOC da klein segue em dev/ooc-pendente.md. j3 (T14 de 30) e raridade por rank com o Designer.
-- **Escrito em:** 2026-11-08 04:08 UTC
+- **Próximo passo:** Leva 110 feita, no main e no origin (suíte 799). OOC da dante (lote dev/playtest/leva110/batidas.txt) conferido em 08/11: as seis assinaturas Quincy do pc_dante têm antecipacao/impacto (e residuo onde havia); validate da dante ok (0 erros). Nenhum achado aberto em dev/achados.md. Pendente do autor: OOC da klein em dev/ooc-pendente.md (quando a mesa voltar); j3 (T14 de 30) e raridade por rank com o Designer.
+- **Escrito em:** 2026-11-08 04:13 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
