@@ -4,6 +4,15 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000228 (desfeito no T000229, refeito no T000230) · **[Design] quadro de fundo que contradiz o
+  estado e vira gancho (a servidão de Freixo depois do perdão do tratado)** · **respondido pelo Designer: recado nº 37,
+  Parte B** (`design/recado-dev.md`, ainda não enviado ao DEV). Medido: o tratado estava na ficha do domínio, mas o
+  `consulted` do T000228 está vazio; o SCH0018 e o F0083 ligavam a soltura ao arauto do dia 43, e o cursor copiou isso; o
+  `theme_holders` não filtra `retracted` (hoje F0105 e F0106 são os dois primeiros portadores em Freixo); a lei de domínio
+  só cobre a capital. Decidido pelo autor: o Lichtreich nunca foi escravista (lei do domínio, gravada por OOC); onde a lei
+  do lugar faz do tema um crime (Milis, confirmado pelo autor, ou lei da mesa), a cena não conta para o 🌑; a 📎 da
+  primeira cena no domínio (problemas abertos e tratados com data); o contador não se devolve no retcon. Recusado: op para
+  encerrar fato resolvido (o F0083 não estava entre os 3 portadores do 🌑).
 - 2026-11-08 · dante_silbern/T000225 e T000222 · **[Design] a mudança de vínculo sem linha na prosa, e o menu que pôs no PC a
   decisão do Gerard (a ombreira)** · **respondidos pelo Designer: recado nº 37** (`design/recado-dev.md`, ainda não enviado
   ao DEV). Medido: a §6.3 já manda a linha de consequência e nada a confere (klein 6 subidas no turno, 0 linhas; o 💧 falta
