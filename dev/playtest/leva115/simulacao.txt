@@ -1,0 +1,14 @@
+turn new ok
+--- 1) o lote do T000215, com a chave errada:
+❌ [BAD_PIECE] linha 2 (set 'events[0].public' 'Um moço de branco paga a viúva'): events: chave 'public' fora do formato (é 'public_summary'?); vale: type, summary, public_summary, actors, witnesses, location, importance, offscreen, faction, hostile_to, cause, creature_rank, domain, fulfills, feat, feat_rank, arc_milestone, echo_of, echo_kind, reward_of, reward, blessing, happened, auto_knowle
+--- 2) pelo --extra:
+❌ [SCHEMA] linha 1 (event trade 'Dante paga Berta na casa da balança' --witnesses npc_aden --impo…): evento 0: chave 'public' fora do formato (é 'public_summary'?); vale: type, summary, public_summary, actors, witnesses, location, importance, offscreen, faction, hostile_to, cause, creature_rank, domain, fulfills, feat, feat_rank, arc_milestone, echo_of, echo_kind, reward_of, reward, blessing
+   📚 docs/state_format.md "`world/`" (engine rules SCHEMA)
+❌ lote recusado; nada gravado no T000218
+--- 3) o certo:
+✅ 2 pedaço(s) no T000218
+   @0 trade «Dante paga Berta na casa da»
+⏳ pendente (já estava no turno, o retrato da ficha que o dado acabou de rolar, ou o menu que a narração traz): [NARRATIVE_MISSING] turno de jogo sem a narração que o jogador lê: set narrative --from <arquivo> (o texto inteiro, com 🎲/⚙️ e o menu) antes do apply; se o lote do `turn add` foi recusado, monte de novo
+🧭 Cabeçalho: 📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, meio-dia · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale aos Quincy, casa Silbern, o perdão dos atrasados dos moradores e a soltura das nove famílias presas em servidão por essa dívida (dia 43 da primavera, manhã) · Vence o segundo mês da cozinha de Berta: 300 cobres, o
+--- 4) fato com source (o hábito da klein):
+❌ [BAD_PIECE] linha 2 (set 'facts[0].source' npc_berta_viuva): facts: chave 'source' fora do formato (é 'by'?); vale: statement, about, tags, secret, by, domain, retract, reason, oracle_of; nada gravado

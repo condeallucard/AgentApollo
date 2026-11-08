@@ -730,7 +730,9 @@ importância dele (`rules/rewards.json#rank_by_importance`).
 ## `turns/T<nnnnnn>.json` — registro do turno
 
 O caminho padrão monta o registro por pedaços (`turn add`, `engine/README.md`); o formato abaixo é o mesmo,
-e editá-lo à mão continua valendo.
+e editá-lo à mão continua valendo. Cada pedaço (`events`, `facts`, `rumors`, `knowledge_changes` e o `item` dele,
+`npc_decisions`, `state_changes`) só tem as chaves deste documento (`engine/apply.py#PIECE_KEYS`): outra recusa
+(`SCHEMA`, com o nome certo quando há um parecido) e sai com `drop <campo>[n].<chave>`.
 
 ```json
 {

@@ -1,27 +1,18 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-07 (leva 106): a dante não tem OOC pendente. Os das levas 103 e 104 entraram no T000192 e o da 105 no
-> T000194 (conferido no estado: gesto nas assinaturas, `barrier_over_others` na Blut Vene). Sobra só a klein.
-> Leva 107: o OOC da dante (as tags das M0010–M0012) foi direto ao SESSÃO; o da klein está logo abaixo.
+> 2026-11-08 (leva 115): a dante não tem OOC pendente. O da leva 114 entrou no T000213 (stance de Berta e Pernida;
+> as outras se gravam quando entram em cena) e o da 110 no T000212; o da 115 foi direto ao SESSÃO. Sobra só a klein.
 
-## dante_silbern e klein_caelwyn: leva 114 (recado nº 35; colar na próxima vez que a mesa abrir)
+## klein_caelwyn: leva 115 (colar na próxima vez que a mesa abrir)
 
-dante:
 ```
-OOC: o engine mudou (leva 114). (1) Interesse da NPC pelo PC: NPC adulta, do sexo do attracted_to do Dante, rola pelo
-CAR dele (efetivo 30: provável 70, o "quer" até 23). A nova rola no turn add que a cria; a antiga rola uma vez, no turn
-new ou turn add em que está na cena com ele, se nada sobre ele está gravado (vínculo 0–1, aresta dela sem wants, sem
-romance, nunca em content_participants). A linha 💞 diz: quer (no mesmo turno, agent_state.trajectory.procura diz o que
-ela procura nele e como), segura (trajectory.evita diz o que a segura), nota (só cor na conversa) ou nem nota. Na ficha
-antiga, o interesse é o que já existia e não se mostrou: revela daqui em diante, sem retcon. Interesse não é romance e
-não sobe vínculo. (2) profile.stance {admira, nao_suporta, teme}: uma coisa que alguém faz ou é. NPC nova nasce com uma
-linha; a decisão movida por ela leva --stance <chave>, e nao_suporta/teme contra o Dante pedem humor novo e abrem o lance
-dramatica com ele. O Carisma ganha o pedido e a stance fica. (3) agent_state.trajectory é {procura, evita, oferece} ou
-"não definida"; texto solto novo é recusado. (4) Quem pesa com o Dante (vínculo ≥ 2, desire_match SIM, quer ou segura)
-precisa de 2–3 profile.topics para decidir em cena: Irma, Talia, Vera e Wanda ainda não têm. Grave a stance das NPCs
-principais (Hilda, Frida, Berta, Pernida, Elsa) na próxima vez que entrarem em cena. Sem retcon do que passou. Sirva o
-menu em aberto igual.
+OOC: o engine mudou (leva 115). Chave fora do formato num pedaço do turno (evento, fato, rumor, know, decisão, op)
+agora recusa (SCHEMA) dizendo o nome certo; antes ia solta ao ledger ou sumia calada. Nesta mesa, o "source" dos fatos
+(T000183–T000200: quem fixou o fato) sumia: é fact … --by <quem>. Chave errada no turno sai com drop <campo>[n].<chave>.
+Sem retcon. Sirva o menu em aberto igual.
 ```
+
+## klein_caelwyn: leva 114 (recado nº 35; colar na próxima vez que a mesa abrir)
 
 klein:
 ```

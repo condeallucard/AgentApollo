@@ -18,7 +18,7 @@ from support import PC, SandboxCase, character
 
 from engine import cli
 from engine import lookup, turns
-from engine.apply import ValidationFailed, apply_turn
+from engine.apply import ValidationFailed, apply_turn, piece_key_errors
 from engine.errors import EngineError
 from engine.knowledge import knowledge_ids, knowledge_of
 from engine.ops import apply_op
@@ -214,6 +214,43 @@ class TurnBuilderTest(SandboxCase):
         turns.add_pieces(self.c, ['event social "um erro" --witnesses npc_bruno --importance 3', "drop events[2]", "set narrative 'Carla conta.'"])
         self.assertEqual(len(self.c.load(rel)["events"]), 2)  # tirado no mesmo lote em que entrou
         apply_turn(self.reopen(), tid)
+
+    def test_unknown_piece_key_refuses_and_drop_takes_a_key_out(self):
+        """Achado dante_silbern T000215: `set events[0].public "<texto>"` gravou a chave solta `public` no evento (a do
+        formato é `public_summary`), o apply passou calado e o `drop` não a tirava. A chave fora do formato recusa na linha
+        do set, no --extra e no turno escrito à mão (SCHEMA), dizendo o nome certo; `drop <campo>[n].<chave>` a tira.
+        Medido nas duas mesas: só esse `public` e o `source` de 7 fatos da klein, que o apply descartava calado."""
+        tid, rel = self.new()
+        turns.add_pieces(self.c, ['event social "Ana fala com Bruno" --witnesses npc_bruno --importance 3'])
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, ["set events[0].public 'Ana fala alto'"])
+        self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        self.assertIn("linha 1", ctx.exception.message)
+        self.assertIn("'public_summary'", ctx.exception.message)
+        with self.assertRaises(EngineError):
+            turns.add_pieces(self.c, ["set knowledge_changes[0].item.crenca 'x'"])
+        with self.assertRaises(ValidationFailed) as ctx:
+            turns.add_pieces(self.c, ['event social "Ana grita" --importance 3 --extra \'{"public": "Ana grita"}\''])
+        self.assertIn("é 'public_summary'", ctx.exception.report.errors[0]["message"])
+        self.assertIn("linha 1", ctx.exception.report.errors[0]["message"])
+        turn = self.c.load(rel)  # o turno que já tinha a chave solta (o T000215) se conserta pelo montador
+        turn["events"][0]["public"] = "Ana fala alto"
+        self.c.write_now(rel, turn)
+        with self.assertRaises(EngineError):
+            turns.add_pieces(self.c, ["drop events[0].nada"])
+        turns.add_pieces(self.c, ["drop events[0].public", "set events[0].public_summary 'Ana fala alto'", "set narrative 'Ana fala.'"])
+        self.assertEqual(self.c.load(rel)["events"][0], {"type": "social", "summary": "Ana fala com Bruno", "witnesses": ["npc_bruno"],
+                                                          "importance": 3, "public_summary": "Ana fala alto",
+                                                          "actors": [PC], "location": "loc_vila"})
+        turns.discard_turn(self.c, tid)
+        event = {"type": "social", "summary": "Ana fala", "actors": [PC], "witnesses": ["npc_bruno"], "importance": 3}
+        self.assert_refused("SCHEMA", events=[dict(event, public="Ana fala")])
+        fact = {"statement": "o vau seca no verão", "about": ["loc_vila"], "source": "npc_bruno"}
+        self.assert_refused("SCHEMA", facts=[fact])
+        self.assertIn("é 'by'", piece_key_errors({"facts": [fact]})[0])  # quem fixou o fato, como a klein queria
+        self.assert_refused("SCHEMA", knowledge_changes=[{"holder": "npc_bruno", "item": {"belief": "Ana fala", "about": [PC],
+                                                                                          "source": "witnessed", "crenca": "x"}}])
+        self.play(events=[dict(event, public_summary="Ana fala")])  # o formato inteiro passa
 
     def test_public_takes_the_summary_text_not_a_flag(self):
         """`--public true` gravava "true" como resumo público."""

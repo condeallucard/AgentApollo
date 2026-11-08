@@ -18,7 +18,7 @@ import shlex
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .apply import ENGINE_FIELDS, TURN_RECORD, ApplyResult, ValidationFailed, apply_turn, turn_rel
+from .apply import ENGINE_FIELDS, KNOWLEDGE_ITEM_KEYS, PIECE_KEYS, TURN_RECORD, near_key, ApplyResult, ValidationFailed, apply_turn, turn_rel
 from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import EngineError, Report
@@ -152,7 +152,7 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
 FOLDERS = (("pc_", "entities/characters"), ("npc_", "entities/characters"), ("fac_", "entities/factions"),
            ("quest_", "quests"), ("loc_", "world/locations"))
 LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants", "intent.targets", "scene.present", "scene.recent"}
-WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts)\[(\d+)\]|\bevento (\d+)\b")
+WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts|rumors)\[(\d+)\]|\bevento (\d+)\b")
 
 
 class _PieceParser(argparse.ArgumentParser):
@@ -206,6 +206,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
+  drop <campo>[n].<chave>          tira uma chave do pedaço (events[0].public); chave fora do formato recusa (SCHEMA)
   why r<n> "<fonte>"               a fonte de uma rolagem do turno feita sem --why (o dado fica; marca why_late)
   clone <portador> <parte>         a parte cortada vira cópia que dura a luta (clones_on_cut; ficha, encontro e cena)
 o lote soma ao turno, nunca troca: para refazer tudo, turn reset <c> <T> (as rolagens ficam)
@@ -802,6 +803,13 @@ def _set(c: Campaign, turn: dict, a) -> tuple:
                                        f"oráculo de oracle --turn; o resto o apply preenche")
     if (a.value is None) == (a.src is None):
         raise EngineError("BAD_PIECE", "set <campo> <valor> (ou --from arquivo)")
+    key = re.fullmatch(r"(\w+)\[\d+\]\.(item\.)?(\w+)", a.field)  # achado dante_silbern T000215: 'public' gravado solto no evento
+    if key and key.group(1) in PIECE_KEYS and (key.group(2) is None or key.group(1) == "knowledge_changes"):
+        keys = KNOWLEDGE_ITEM_KEYS if key.group(2) else PIECE_KEYS[key.group(1)]
+        if key.group(3) not in keys:
+            near = near_key("item" if key.group(2) else key.group(1), key.group(3), keys)
+            raise EngineError("BAD_PIECE", f"{key.group(1)}: chave '{key.group(3)}' fora do formato"
+                                           + (f" (é '{near}'?)" if near else "") + f"; vale: {', '.join(keys)}")
     value = _value(a.value, a.src)
     is_list = a.field in LIST_FIELDS or isinstance(_at(turn, a.field), list)
     if isinstance(value, dict) and is_list and not a.append:  # achado dante_silbern T000201: o objeto no lugar da lista caía no apply
@@ -820,11 +828,20 @@ REF_PREFIX = {"events": "", "facts": "f", "knowledge_changes": "k"}  # @n, @f<n>
 def _drop(c: Campaign, turn: dict, a) -> tuple:
     """Tira o pedaço n de uma lista do turno; o montador só acrescentava e o GM corrigia o JSON à mão.
     Quem cita o pedaço tirado recusa; quem cita um seguinte é renumerado."""
-    m = re.fullmatch(r"(\w+)\[(\d+)\]", a.item)
+    m = re.fullmatch(r"(\w+)\[(\d+)\]((?:\.\w+)*)", a.item)
     field, i = (m.group(1), int(m.group(2))) if m else (None, 0)
     items = turn.get(field) if field and field not in ENGINE_FIELDS else None
     if not isinstance(items, list) or i >= len(items):
         raise EngineError("BAD_PIECE", f"drop <campo>[n]: um pedaço que está no turno (events[2], rumors[0]…), não '{a.item}'")
+    if m.group(3):  # a chave de um pedaço (achado dante_silbern T000215: o 'public' solto no evento não tinha como sair)
+        *steps, key = m.group(3)[1:].split(".")
+        node = items[i]
+        for s in steps:
+            node = node.get(s) if isinstance(node, dict) else None
+        if not isinstance(node, dict) or key not in node:
+            raise EngineError("BAD_PIECE", f"drop {a.item}: o pedaço não tem essa chave")
+        node.pop(key)
+        return "drop", None, None
     items.pop(i)
     pre = REF_PREFIX.get(field)
     if pre is None:
@@ -1061,7 +1078,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             field, index, file = PIECES[a.piece](c, turn, a)
         except EngineError as exc:
             raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}{_flag_hint(parser, argv, exc.message)}; nada gravado") from None
-        if a.piece == "drop":  # o pedaço tirado sai da origem e os seguintes do mesmo campo descem um
+        if a.piece == "drop" and field != "drop":  # o pedaço tirado sai da origem e os seguintes do mesmo campo descem um
             origin = [dict(o, index=o["index"] - 1) if o["field"] == field and (o["index"] or 0) > index else o
                       for o in origin if (o["field"], o["index"]) != (field, index)]
             field, index = "drop", None

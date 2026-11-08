@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000215 · **[DEV] `set events[0].public "<texto>"` gravou a chave solta `public` no evento
+  (a do formato é `public_summary`); o `apply` passou calado e o `drop` não a tirava** · **leva 115**. Causa: o `set`
+  do montador escreve qualquer caminho, o `--extra` do `event` também, e o `apply` copia o evento inteiro ao ledger (o
+  fato, o rumor e a decisão descartam calados o que não conhecem). Medido nas duas mesas (448 turnos): fora do formato
+  só esse `public` e o `source` de 7 fatos da klein (T000183–T000200, quem fixou o fato; o `apply` o descartava).
+  Feito (micro + macro): `engine/apply.py#PIECE_KEYS` lista as chaves de `events`, `facts`, `rumors`,
+  `knowledge_changes` (e o `item`), `npc_decisions` e `state_changes` (do `docs/state_format.md`, do montador e do que
+  o engine lê); a de fora recusa no `apply` (`SCHEMA`, com o nome certo: parecido pelo difflib, ou o medido, `source`
+  do fato → `by`) e na linha do `set <pedaço>[n].<chave>` (`BAD_PIECE`); `drop <campo>[n].<chave>` tira a chave (sem
+  renumerar o `@n`); o `WHERE` do montador acha `rumors[n]`. Teste
+  `test_unknown_piece_key_refuses_and_drop_takes_a_key_out` (reprova no bdc7d9b3, passa). O E000413 (T000215) já tem
+  também o `public_summary` certo, com o mesmo texto: o `public` fica no ledger como cópia inerte, sem retcon.
 - 2026-11-08 · recado nº 35 do Designer (queixa do autor: nenhuma NPC quer o PC nem toma atitude) · **[Design]
   interesse da NPC pelo PC, `stance`, trajetória com forma e `topics` no uso** · **leva 114**. Medido antes (cópias do
   disco): rolam dante 10 fichas antigas, klein 0 (o Klein não tem `profile.desire`); `dramatica` com o PC 0 (o

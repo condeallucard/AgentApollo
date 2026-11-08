@@ -49,6 +49,50 @@ ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock
                  "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed", "amended"}
 # registro de estado que o GM escreve: fora do teto de tamanho no turno de cena (o que precisa ficar gravado não se corta)
 TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors", "npc_decisions", "memory")
+# as chaves que cada pedaço do turno pode ter (docs/state_format.md): a de fora ia solta ao ledger, ou sumia calada no fato
+# (achado dante_silbern T000215: 'public' no lugar de 'public_summary'; medido nas duas mesas: só ele e o 'source' de 7 fatos)
+PIECE_KEYS = {
+    "events": ("type", "summary", "public_summary", "actors", "witnesses", "location", "importance", "offscreen", "faction",
+               "hostile_to", "cause", "creature_rank", "domain", "fulfills", "feat", "feat_rank", "arc_milestone", "echo_of",
+               "echo_kind", "reward_of", "reward", "blessing", "happened", "auto_knowledge", "day", "minute"),
+    "facts": ("statement", "about", "tags", "secret", "by", "domain", "retract", "reason", "oracle_of"),
+    "rumors": ("statement", "origin", "about", "accurate", "about_event", "started_day", "reach", "rumor", "as", "as_why",
+               "fame_settled", "retract", "reason"),
+    "knowledge_changes": ("holder", "item", "retract", "reason", "label", "group"),
+    "npc_decisions": ("npc", "decision", "uses_knowledge", "perceived", "agent_state", "checked", "motive", "initiative", "keeps",
+                      "consent", "stance", "fulfills"),
+    "state_changes": ("by", "op", "file", "path", "value", "reason", "match"),
+}
+KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact", "event", "limit", "secret", "accurate", "domain")
+PIECE_KEY_MEANT = {"facts": {"source": "by"}}  # o nome que o Mestre usou e o que ele quis (klein: o source dos fatos = quem o fixou)
+
+
+def near_key(field: str, key: str, keys: tuple) -> str | None:
+    """O nome do formato que o Mestre quis dizer: o medido, ou um parecido."""
+    from difflib import get_close_matches
+
+    meant = PIECE_KEY_MEANT.get(field, {}).get(key)
+    return meant or next(iter(get_close_matches(key, keys, n=1, cutoff=0.5)), None)
+
+
+def piece_key_errors(turn: dict) -> list[str]:
+    """Chave fora do formato em cada pedaço do turno, com o nome certo quando há um parecido."""
+    def bad(where: str, path: str, kind: str, node, keys: tuple) -> list[str]:
+        out = []
+        for k in sorted(set(node) - set(keys)) if isinstance(node, dict) else []:
+            near = near_key(kind, k, keys)
+            out.append(f"{where}: chave '{k}' fora do formato" + (f" (é '{near}'?)" if near else "")
+                       + f"; vale: {', '.join(keys)}. No turn add: drop {path}.{k}" + (f", e set {path}.{near} …" if near else ""))
+        return out
+    errs = []
+    for field, keys in PIECE_KEYS.items():
+        pieces = turn.get(field)
+        for i, piece in enumerate(pieces if isinstance(pieces, list) else []):
+            where = f"evento {i}" if field == "events" else f"{field}[{i}]"  # 'evento n' é o que o montador acha (WHERE)
+            errs += bad(where, f"{field}[{i}]", field, piece, keys)
+            if field == "knowledge_changes" and isinstance(piece, dict):
+                errs += bad(f"{where}.item", f"{field}[{i}].item", "item", piece.get("item"), KNOWLEDGE_ITEM_KEYS)
+    return errs
 
 
 class ApplyResult(dict):
@@ -141,6 +185,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         if bad:
             rep.error("SCHEMA", f"evento {i}: {', '.join(bad)} é lista de ids ([\"npc_a\", \"npc_b\"]); no turn add, "
                                 f"set events[{i}].{bad[0]} npc_a,npc_b")
+    for msg in piece_key_errors(turn):
+        rep.error("SCHEMA", msg)
     if any(e["code"] == "SCHEMA" and e["message"].startswith("evento ") for e in rep.errors):
         raise _fail(rep)
 
