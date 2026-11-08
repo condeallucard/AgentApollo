@@ -5,6 +5,12 @@
 
 ## Estado (2026-11-08)
 
+- **08/11, tarde:** o [Design] da dante/T000218 (sem aréolas nem mamilos nas fichas) foi medido e decidido com o
+  autor, que escolheu as três recomendações: `profile.body` com o slot do peito; a NPC do `attracted_to` nasce com ele;
+  e a flag `exposicao`. Isso virou o **recado nº 36** (rascunho em `design/recado-dev.md`). Achados da medida:
+  - o Mestre gravou o corpo da Frida no `build`, o campo errado;
+  - a `narration.md` §5 manda o corpo sob a roupa para o `appearance`;
+  - o turno da blusa molhada não tinha flag, e por isso a trava de idade não rodou.
 - **08/11:** o recado nº 35 (a NPC que quer o PC e a que não o suporta) foi aplicado na leva 114 (`2e2e252f`, ajuste
   `aac8a4eb`) e conferido. O pedido veio do DEV DO MESTRE, com a queixa do autor. Foi feito por uma aba DEV do
   Designer, em worktree, já arquivada. A medida e o sandbox ficam em `design/pesquisa/interesse-npc.md`. O item 1
@@ -97,6 +103,15 @@
 > Os recados nº 0–19 estão aplicados e conferidos; o registro de cada um fica no git (`git log -- design/`)
 > e no `dev/achados_feitos.md`. Desde 05/11 há **um só** arquivo de recado, `design/recado-dev.md` (autor).
 
+0000000000000000. **Recado nº 36 (08/11): rascunho, espera o autor liberar.** É o corpo sob a roupa (aréolas e
+   mamilos no `profile.body`, `BODY_MISSING`, a flag `exposicao` e o `EXPOSURE_UNFLAGGED`), com 4 trocas de texto, todas
+   com saldo ≤ 0, e o OOC da dante (Frida e Hilda). **Depois de liberado:**
+   - avisar o autor e mandar ao DEV, ou abrir a aba DEV em worktree;
+   - registrar o [Design] T000218 como respondido (`dev/achados.md` → `dev/achados_feitos.md`, num commit só dos dois);
+   - conferir a leva: os testes, o replay do T000218 e a simulação.
+
+   **Lição:** antes de culpar a falta de regra, procure o campo que já existe. O `profile.body` já existia; o que
+   faltava era o slot e o ponto de uso.
 000000000000000. **Recado nº 35 (08/11): fechado.** Decisões do autor:
    - rolam as NPCs novas e as antigas com vínculo 0–1 e nada gravado sobre o PC;
    - rola só NPC de um sexo do `attracted_to` do PC;
