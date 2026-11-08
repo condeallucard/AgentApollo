@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000225 e T000222 · **[Design] a mudança de vínculo sem linha na prosa, e o menu que pôs no PC a
+  decisão do Gerard (a ombreira)** · **respondidos pelo Designer: recado nº 37** (`design/recado-dev.md`, ainda não enviado
+  ao DEV). Medido: a §6.3 já manda a linha de consequência e nada a confere (klein 6 subidas no turno, 0 linhas; o 💧 falta
+  em 10 de 28 turnos com cast); as outras subidas estão em turnos `meta.session`, sem prosa. Decidido pelo autor: uma
+  conferência só no apply (🤝 de `inc` no `bond`, 💧 de cast, a linha pronta na mensagem; o "fica" não pede), as 🤝 da
+  revisão no fechamento, e o menu só por regra de texto (102 opções de aceitar/deixar/mandar em 341 menus, 1 errada:
+  um aviso erraria ~100 para acertar 1).
 - 2026-11-08 · dante_silbern/T000225 · **[DEV] o vínculo não anda no turno (só o /salvar lembrava) e o 🫂 não mostrava
   o nível com o PC** · **leva 117**. Medido nas duas mesas (cena = dia e lugar de um turno de jogo com o NPC e o PC na
   cena): sem revisão, dante até 11 cenas (Aden), Gerard e Pernida 9, Rolf 7, Frida e Hilda 6; klein até 10 (Apeiron).
