@@ -5,7 +5,7 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Recado nº 37 em rascunho em design/recado-dev.md, com três partes decididas pelo autor em 08/11: A (🤝 e 💧 conferidos no apply, decisão do NPC fora do menu), B (a servidão de Freixo: retratado sem tema, a lei do lugar pausa só o tema proibido, lei de domínio no domínio inteiro, 📎 da primeira cena) e C (o 🌑 com desire_price, poverty e crime, faces, um 🌑 por cena; o lado sombrio é peso, não romance). Próximo: o autor dá o clear no chat DEV e libera o envio; avisar o autor antes de mandar. Depois, conferir a leva (design/MEMORIA.md, "Falta"). O próximo recado é o nº 38.
+- **Próximo passo:** Recado nº 37 em rascunho em design/recado-dev.md, com três partes decididas pelo autor em 08/11: A (🤝 e 💧 conferidos no apply, decisão do NPC fora do menu), B (a servidão de Freixo: retratado sem tema, a lei do lugar pausa só o tema proibido, lei de domínio no domínio inteiro, 📎 da primeira cena) e C (o 🌑 com cinco temas sombrios e faces, um por cena, e o ecchi de situação a cada 10 cenas pela flag; o lado sombrio é peso, não romance; rubor não é ecchi). Próximo: o autor dá o clear no chat DEV e libera o envio; avisar o autor antes de mandar. Depois, conferir a leva (design/MEMORIA.md, "Falta"). O próximo recado é o nº 38.
 - **Escrito em:** 2026-11-08 22:00 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).

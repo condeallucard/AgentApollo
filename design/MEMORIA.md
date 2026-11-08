@@ -22,8 +22,10 @@
 - **B:** a servidão de Freixo. Retratado não carrega tema; o tema que a lei do lugar proíbe não conta;
   lei de domínio no domínio inteiro; 📎 da primeira cena no domínio; `tail` do 🌑; OOC da lei do
   Lichtreich;
-- **C:** o 🌑 com `desire_price`, `poverty` e `crime`, com `faces`, um 🌑 por cena, o tema que falta
-  vale `present` e contagem a partir da leva; troca T na `content.md` (−21).
+- **C:** o 🌑 com cinco temas sombrios (`desire_price`, `poverty`, `crime`, `prejudice`, `sickness`),
+  com `faces`, um 🌑 por cena, o tema que falta vale `present` e a contagem começa na leva; o `ecchi`
+  de situação com vaga própria, a cada 10 cenas, zerado só pela flag `exposicao`/`nudez` (rubor não
+  conta); troca T na `content.md` (−15).
 
 **Falta:**
 1. O autor dá o clear no chat DEV e libera o envio; **avisar o autor antes de mandar**.

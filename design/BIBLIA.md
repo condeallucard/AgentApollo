@@ -291,15 +291,24 @@ cultura **em ação**. Onde o cânone não fala, entra como `rpg_adaptation`, pe
 ### 6.1 As duas faces, com peso
 
 O mundo mostra o banquete **e** a fome (`content.md` §3), e o tom adulto é inviolável. O lado
-sombrio não se limita à escravidão: há o **desejo com preço**, a **pobreza e a fome**, o **crime**,
-a violência e a tragédia (recado nº 37, Parte C).
+sombrio não se limita à escravidão: há o **desejo com preço**, a **pobreza e a fome**, o **crime**
+(com o poder acima da lei), o **preconceito de raça** (o Superd temido, Milis contra o demônio), a
+**doença**, a violência e a tragédia (recado nº 37, Parte C).
 
 **O peso é peso, não romance** (autor, 08/11). A criada não é contratada "também para a cama": é
 contratada para servir, e depois acontece. Às vezes é desejo dos dois; mais vezes, o patrão
 ameaça pô-la na rua e ela cede, porque a família vive do salário. "Se for bonitinho como o modelo
 quer, não vira parte do Mundo Sombrio." O mesmo vale para a casa de prazer vista por dentro (a
 dívida que nunca fecha, a cafetina com a metade), o favor na cama como moeda, o dote que paga a
-dívida da casa. Tudo entre adultos; o consentimento numa cena com o PC segue o `content.md` §4.
+dívida da casa. A coerção é violência sexual: existe no mundo, mostra-se o antes e o depois, nunca o
+ato (`content.md` §1.5). Tudo entre adultos; numa cena com o PC, o consentimento segue o §4.
+
+**O ecchi de verdade** é a outra metade da light novel, e não o rubor (autor, 08/11: "rubor e coisas
+assim leves não entram como ecchi"). O modelo é a jarra d'água no banho do Dante, que deixa a camisa
+da Frida transparente. O ecchi acontece em cena, saído do que a cena já tem (água, banho, queda,
+calor, vento), e conta pela flag de exposição, que roda a trava de idade, nunca pela palavra. Retrato
+e decote são descrição, não ecchi: o Designer já os confundiu na medida ("135 de 180" era
+"continua").
 
 ### 6.2 Como entra na página
 
@@ -310,7 +319,8 @@ dívida da casa. Tudo entre adultos; o consentimento numa cena com o PC segue o 
 - **Nunca** cena solta, NPC que aparece só para sofrer diante do PC, sermão ou empurrão no menu. O
   autor tem medo do engine forçar o que a história não explica; achatamento e cena sem graça o
   fazem pedir skip.
-- **Um 🌑 por cena:** vários temas vencidos ao mesmo tempo forçariam a cena.
+- **Um 🌑 por cena:** vários temas vencidos ao mesmo tempo forçariam a cena. O ecchi tem vaga
+  própria, a cada 10 cenas.
 
 ### 6.3 A lei do lugar
 

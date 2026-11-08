@@ -3,9 +3,9 @@
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
 > Os recados anteriores (nº 0–36) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 37 — a linha de consequência conferida (🤝 e 💧), a decisão do NPC fora do menu, o tema onde a lei o proíbe e o 🌑 com a outra face (2026-11-08)
+## Nº 37 — a linha de consequência conferida (🤝 e 💧), a decisão do NPC fora do menu, o tema onde a lei o proíbe e o 🌑 com a outra face e o ecchi (2026-11-08)
 
-> Três partes, uma leva: **A** (🤝, 💧, menu), **B** (a servidão de Freixo, T000228) e **C** (três temas novos no 🌑).
+> Três partes, uma leva: **A** (🤝, 💧, menu), **B** (a servidão de Freixo, T000228) e **C** (cinco temas sombrios e o ecchi no 🌑).
 
 ## Parte A — a linha de consequência e o menu
 
@@ -193,7 +193,7 @@ novo:
    tudo segue como está. O Dev decide o nome do campo.
    **A B2 não limpa o lugar** (autor, 08/11: "apenas não somos escravistas. Mas de resto tem muita coisa"). Ela pausa
    só o tema que a lei proíbe. A violência e a tragédia continuam contando ali, e as duas faces do Mundo Pleno seguem
-   (`content.md` §3): o desejo com preço, a pobreza e o crime da Parte C, entre adultos. A mensagem que o Dev escrever para o lugar pausado não pode sugerir "lugar limpo"; quem
+   (`content.md` §3): os temas sombrios e o ecchi da Parte C, entre adultos. A mensagem que o Dev escrever para o lugar pausado não pode sugerir "lugar limpo"; quem
    pratica o tema proibido ali entra pelo tema `crime` (C).
    **A escravidão continua tema do 🌑 em todo o resto do mundo** (autor, 08/11: "Escravidão entra, só não entra no
    Lichtreich porque é contra lei, como Milis").
@@ -220,36 +220,50 @@ skill) não muda.
 - Na dante, depois do OOC: `law_status` do Vale = crime; o contador da escravidão não anda nas cenas do Vale; o 🌑 nunca
   lista F0104 a F0106.
 
-## Parte C — o 🌑 ganha a outra face do Mundo Pleno: desejo com preço, pobreza e crime
+## Parte C — o 🌑 ganha a outra face do Mundo Pleno e o ecchi de verdade
 
 > **Origem:** o autor, 08/11, ao revisar a Parte B: "não somos escravistas, mas podemos ter bordéis, pessoas mais ricas
-> que contratam empregado ou empregada e acabam usando-os"; "tem muito tema para usar aqui que não seja escravidão".
+> que contratam empregado ou empregada e acabam usando-os"; "tem muito tema para usar aqui que não seja escravidão"; e
+> "eu gostaria de ver ecchi de verdade também".
 >
-> **Decidido pelo autor** (08/11, pop-up): entram `desire_price`, `poverty` e `crime`; o ecchi de situação fica de fora
-> (já sai sozinho). A escravidão segue como está, salvo onde a lei a proíbe (B2).
-> **Correção do autor ao Designer, que guia o tema:** ninguém é contratado "também para a cama". A pessoa é contratada
-> para servir, e depois acontece: às vezes é desejo dos dois; mais vezes, o patrão pressiona com a demissão e ela cede.
-> "Se for bonitinho como o modelo quer, não vira parte do Mundo Sombrio." O tema é peso, não romance.
+> **Decidido pelo autor** (08/11, dois pop-ups):
+> - entram cinco temas sombrios, `desire_price`, `poverty`, `crime`, `prejudice` e `sickness`, e o abuso de poder vira
+>   face do crime;
+> - entra o `ecchi` de situação, com vaga própria, lembrado a cada **10** cenas;
+> - a escravidão segue como está, salvo onde a lei a proíbe (B2).
+>
+> **Duas correções do autor ao Designer, que guiam os temas:**
+> - ninguém é contratado "também para a cama". A pessoa é contratada para servir, e depois acontece: às vezes é desejo
+>   dos dois; mais vezes, o patrão pressiona com a demissão e ela cede. "Se for bonitinho como o modelo quer, não vira
+>   parte do Mundo Sombrio": o tema é peso, não romance;
+> - "rubor e coisas assim leves não entram como ecchi". O modelo é a jarra d'água do banho do Dante, que molha a camisa
+>   da Frida até ficar transparente (dante T000218).
 
 ### Por quê (medido em 08/11: dante 180 turnos narrados, klein 174)
 
 - **O 🌑 só conhece a face cruel** (`rules/narration.json#clean_world.themes`: escravidão, violência, tragédia). O
-  `content.md` §3 pede as duas faces ("o banquete e a fome"), e o §2 diz que o peso aparece sem o jogador pedir. Nada
-  lembra a outra face, e por isso o aviso só sabe empurrar a escravidão.
-- **Na prosa:** pobreza em 3 turnos em cada mesa (maiores intervalos: 114 e 112); crime em 1 na dante e 13 na klein;
-  bordel e cortesã em 22 e 7, e **0 nos últimos 40 turnos das duas**; patrão e criada com desejo em 5 e 2. O corpo e o
-  ecchi já saem (135 de 180 na dante), e por isso ficam fora.
-- **O ruído, medido:** o replay com os padrões abaixo e a regra de hoje (20 cenas, depois a cada 5) dá dante 19/24/30
-  avisos e klein 12/25/9 (desejo/pobreza/crime). Com os seis temas e **um aviso por cena** (o mais atrasado), dá 58 de
-  180 turnos na dante e 63 de 174 na klein, contra 22 e 25 hoje. É o teto, medido num passado sem nenhum desses temas;
-  cada tema narrado zera o contador. Mesmo assim, seis avisos num turno empurrariam o Mestre a forçar a cena (o medo do
-  autor), e por isso existe o C3.
+  `content.md` §3 pede as duas faces ("o banquete e a fome"), e o §2 diz que o peso e o ecchi aparecem sem o jogador
+  pedir. Nada lembra o resto, e por isso o aviso só sabe empurrar a escravidão.
+- **Na prosa (dante / klein):**
+  - pobreza: 3 / 3 turnos (maiores intervalos, 114 e 112);
+  - crime: 1 / 13;
+  - preconceito de raça: 1 / 2, embora o cânone o ponha no centro (os Superd são "o povo mais temido do mundo"; Milis é
+    "hostil por doutrina"; os mestiços de demônio sofrem preconceito "proporcional à visibilidade dos traços");
+  - doença e peste: 5 / 4;
+  - bordel e cortesã: 22 / 7, e **0 nos últimos 40 turnos das duas**; patrão e criada com desejo: 5 / 2.
+- **O ecchi de verdade quase não existe.** O Designer tinha dado "135 de 180" (erro: o padrão `nu[ae]s?\b` casava com
+  "conti**nua**", e o `desej` com o verbo). Lidos os trechos, o que aparece é retrato (decote, "seios extremamente
+  grandes"); situação de ecchi real, só a jarra do T000218 na dante e nenhuma na klein. As flags `exposicao` e `nudez`
+  saem em 4 turnos da dante (a `nudez`, em cena íntima) e em 0 da klein.
+- **O ruído, medido:** com os oito temas sombrios e **um aviso por cena** (o mais atrasado), dá 68 de 180 turnos na dante
+  e 80 de 174 na klein, contra 22 e 25 hoje. O ecchi, a cada 10 cenas pela flag, dá 31 e 33 avisos. É o teto, medido num
+  passado sem esses temas; cada tema narrado zera o contador. Por isso existem o C3 (um por vez) e o C5 (sem retroativo).
 
 ### O que muda
 
-1. **C1 — três temas no `clean_world.themes`**, com o mesmo mecanismo de hoje (contador, portador, `theme_skip`, quadro
-   de fundo ou vontade de quem carrega). Cada tema ganha `faces`: os tipos de portador que o Mestre pode procurar pelo
-   oráculo ("há … neste lugar?") quando ninguém do estado o carrega. A face é uma pergunta ao mundo, nunca uma cena
+1. **C1 — cinco temas sombrios no `clean_world.themes`**, com o mecanismo de hoje (contador, portador, `theme_skip`,
+   quadro de fundo ou vontade de quem carrega). Cada tema ganha `faces`: os tipos de portador que o Mestre pode procurar
+   pelo oráculo ("há … neste lugar?") quando ninguém do estado o carrega. A face é uma pergunta ao mundo, nunca uma cena
    pronta: o oráculo diz se existe, e quem existe age pela vontade dele (BIBLIA §0). Padrões de partida, que o Dev mede
    e ajusta:
 
@@ -276,39 +290,92 @@ skill) não muda.
        "a criança que carrega água ou rouba fruta para o irmão",
        "a viúva que vende o anel do marido; o velho que o inverno leva",
        "a fila da sopa dos pobres, maior quando o pão sobe",
-       "o aventureiro que voltou aleijado e pede na porta da guilda"
+       "o aventureiro que voltou aleijado e pede na porta da guilda",
+       "o pai que bebe a paga da semana e a dívida de jogo que cai na casa"
      ]
    },
    "crime": {
      "label": "crime",
-     "pattern": "ladr[ãa]o|ladr[õo]es|\\broub|\\bfurt|contraband|suborn|propina|batedor de|assalt|agiota|extors|gangue|quadrilha",
+     "pattern": "ladr[ãa]o|ladr[õo]es|\\broub|\\bfurt|contraband|suborn|propina|batedor de|assalt|agiota|extors|gangue|quadrilha|pelourinho|sem julgamento",
      "faces": [
        "o batedor de carteira da feira; o ladrão de cavalos",
        "o agiota que quebra dedos, e a dívida que passa ao filho",
        "o guarda subornado; o juiz comprado",
        "o contrabando na ponte ou no porto",
        "a gangue que cobra proteção das bancas e põe fogo na que não paga",
+       "o poder acima da lei: a carruagem do nobre que atropela e não para, o castigo no pelourinho sem julgamento, o coletor que leva a semente junto com o imposto",
        "onde a lei proíbe a escravidão (B2): o traficante escondido, a carroça fechada que passa de noite"
+     ]
+   },
+   "prejudice": {
+     "label": "preconceito de raça",
+     "pattern": "superd|mesti[çc]|meio-(elf|dem)|sangue (sujo|de dem)|imundo|herege|ca[çc]ad\\w* de dem|n[ãa]o (serv|vend|atend)\\w* (a |para )?(demon|elf|an[õo]|besta|bestia)",
+     "faces": [
+       "a loja que não vende ao mestiço de demônio, ou vende pelo dobro",
+       "a mãe que puxa o filho para longe do cabelo verde ou da lança de três pontas",
+       "o templário de Milis que pede o selo de quem tem traço de demônio",
+       "o bestial que paga mais pelo quarto e dorme no estábulo",
+       "o meio-elfo que não é aceito pelos elfos nem pelos humanos",
+       "o anão chamado de ladrão de mina; a piada que a taverna inteira ri"
+     ]
+   },
+   "sickness": {
+     "label": "doença e peste",
+     "pattern": "doen[çc]a|doente|febre|peste\\b|praga\\b|lepr|enferm|curandeir|tosse|contagi",
+     "faces": [
+       "a febre do bairro baixo, que o mago de cura não visita",
+       "a casa marcada com a cruz de giz, e a família que ninguém visita",
+       "o curandeiro que cobra o que a família não tem",
+       "a tosse do inverno nos velhos e nas crianças",
+       "o aventureiro com a ferida que apodrece porque a poção é cara",
+       "o gado que adoece, e a aldeia que culpa o forasteiro"
      ]
    }
    ```
 2. **C2 — o aviso mostra uma face** (sorteada, ou a primeira ainda não usada; o Dev decide) só quando não há portador no
    estado, junto do trecho do cânone que já sai hoje. Com portador, nada muda.
-3. **C3 — um 🌑 por cena:** quando mais de um tema vence no mesmo turno, sai só o mais atrasado. Os outros esperam a cena
-   seguinte, sem passar do limite. O Dev confere se isso muda o replay dos três temas de hoje.
+3. **C3 — um 🌑 por cena, e o ecchi à parte:** quando mais de um tema sombrio vence no mesmo turno, sai só o mais
+   atrasado; os outros esperam a cena seguinte, sem passar do limite. O ecchi tem vaga própria e não tira a do tema
+   sombrio. O Dev confere se isso muda o replay dos três temas de hoje.
 4. **C4 — o tema que falta no `config.content.themes` vale `present`** (o Mundo Pleno não tem dial no mundo,
    `gm_conduct.md` §8; o `absent` saiu). Assim as duas mesas e o `_template` ganham os temas novos sem OOC. Se o Dev
    preferir o preset, então vai OOC às duas mesas.
-5. **C5 — a contagem dos temas novos começa na leva**, sem retroativo: o primeiro aviso sai 20 cenas depois, e não no
-   turno seguinte à leva.
-6. **Sem mudança no consentimento.** O tema entra como peso do mundo entre NPCs: como quadro de fundo ("peso mostrado,
-   não nomeado": o rosto da criada no dia seguinte, a esposa que fecha a porta) ou pela vontade de quem o carrega. Numa
-   cena íntima com o PC, vale todo o `content.md` §4 (`CONSENT_REQUIRED`, a decisão de cada NPC no turno). Todas as
-   faces são de adultos (§1, inviolável).
+5. **C5 — a contagem dos temas novos começa na leva**, sem retroativo: o primeiro aviso sai 20 cenas depois (10 no
+   ecchi), e não no turno seguinte à leva.
+6. **C6 — o consentimento não muda.** O tema sombrio entra como peso do mundo entre NPCs: como quadro de fundo ("peso
+   mostrado, não nomeado": o rosto da criada no dia seguinte, a esposa que fecha a porta) ou pela vontade de quem o
+   carrega. A coerção do patrão é violência sexual e segue o `content.md` §1.5: existe no mundo, mostra-se o antes e o
+   depois, nunca o ato. Numa cena íntima com o PC vale o §4 (`CONSENT_REQUIRED`). Todas as faces são de adultos (§1,
+   inviolável).
+7. **C7 — o `ecchi` de situação:** um tema no `clean_world` com `after_scenes: 10` e o `skip_rearm` de sempre.
+   - **Zera só pela flag, não pela palavra:** o turno com `content_flags` `exposicao` ou `nudez`. A flag roda a trava de
+     idade de todos os expostos (leva 116). Rubor, decote e retrato não zeram; o `EXPOSURE_UNFLAGGED` já pega a
+     exposição sem flag.
+   - **Entra em cena, não só no fundo** (`content.md` §2: "ecchi mostrado, não aludido"), saído do que a cena já tem
+     (água, escada, banho, calor, vento, aperto, roupa de trabalho). Nunca é cena solta, NPC posta ali para se expor, ou
+     opção no menu. A situação acontece com os NPCs, e o PC reage do jeito dele.
+   - Faces de partida:
 
-### Texto pronto (troca T, `universes/mushoku_tensei/policies/content.md` §2, dois trechos, saldo −21 bytes)
+   ```json
+   "ecchi": {
+     "label": "ecchi de situação",
+     "after_scenes": 10,
+     "zero_by_flags": ["exposicao", "nudez"],
+     "faces": [
+       "a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)",
+       "o banho: a casa de banhos de horário misto, a porta errada, a fonte termal sem divisória",
+       "a queda: a escada ou o tropeço que derruba alguém por cima, com a roupa fora do lugar",
+       "o calor: a aventureira que tira a armadura e fica de camisa encharcada de suor, a forja, a cozinha",
+       "o vento ou o aperto: a saia que sobe, a costura que estoura, o corpete que não fecha",
+       "a troca de roupa: a cortina que não fecha, a costureira tirando a medida",
+       "o povo sem o pudor humano: a bestial adulta no cio, a raça que se banha no rio sem cerimônia"
+     ]
+   }
+   ```
 
-Trecho 1 (+34). Atual:
+### Texto pronto (troca T, `universes/mushoku_tensei/policies/content.md`, quatro trechos, saldo −15 bytes)
+
+Trecho 1, §2 (+194). Atual:
 ```
 | `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
 
@@ -322,28 +389,57 @@ novo:
 | `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
 | `desire_price` (desejo com preço) | `present` · `background` |
 | `poverty` (pobreza e fome) | `present` · `background` |
-| `crime` (crime) | `present` · `background` |
+| `crime` | `present` · `background` |
+| `prejudice` (preconceito de raça) | `present` · `background` |
+| `sickness` (doença e peste) | `present` · `background` |
+| `ecchi` | `present` · `background` |
 
 **O registro de tom é ÚNICO e não tem nível** (SM §33, patch 7.7): o mais
 direto e adulto possível DENTRO dos limites fixos.
 ```
 sai: a frase que repete o primeiro parágrafo do §2 ("regula a **exposição** a temas pesados").
 
-Trecho 2 (−55). Atual:
+Trecho 2, §2 (−55). Atual:
 ```
 - **Nudez de adulto com anatomia concreta** (decisão do autor, transposta
-  do NARUTO RPG, `core/INVARIANTES.md` §3): quando
+  do NARUTO RPG, `core/INVARIANTES.md` §3): quando a cena expõe o corpo,
 ```
 novo:
 ```
-- **Nudez de adulto com anatomia concreta** (decisão do autor): quando
+- **Nudez de adulto com anatomia concreta** (decisão do autor): quando a cena expõe o corpo,
 ```
 sai: o caminho de outro repositório, que o Mestre não abre (o mesmo corte da F1).
 
+Trecho 3, o topo (−43). Atual:
+```
+prevalece sobre o SM §33** (2026-10-22, substitui as de 2026-10-03 e
+> 2026-10-06): cena íntima entre adultos **não tem teto**: o ato também é cena. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
+```
+novo:
+```
+prevalece sobre o SM §33** (2026-10-22): cena íntima entre adultos **não tem teto**: o ato também é cena. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
+```
+sai: as datas das decisões substituídas (o histórico é do git).
+
+Trecho 4, §1 item 1 (−111). Atual:
+```
+     jogador pede (`skip_requested`) é escolha dele, não corte do GM.
+   - (Decisão do autor, 2026-10-22; substitui a de 2026-10-06 e o
+     "fade-to-black é o teto" do SM §33.)
+```
+novo:
+```
+     jogador pede (`skip_requested`) é escolha dele, não corte do GM.
+```
+sai: a nota que repete o topo do arquivo (a decisão de 2026-10-22 sobre o SM §33).
+
 ### Como o Designer confere (Parte C)
 
-- Testes que reprovam antes e passam depois: 20 cenas sem pobreza avisam `poverty`, com uma face quando não há
-  portador; dois temas vencidos no mesmo turno dão um aviso só; campanha sem o tema no config conta como `present`; o
-  contador novo começa em 0 na leva.
-- Nas próximas cenas da dante: o primeiro 🌑 de um tema novo entra como quadro de fundo ou pela vontade de quem o
-  carrega, nunca como cena solta, NPC que sofre diante do PC ou opção no menu.
+- Testes que reprovam antes e passam depois:
+  - 20 cenas sem pobreza avisam `poverty`, com uma face quando não há portador;
+  - dois temas sombrios vencidos no mesmo turno dão um aviso só, e o ecchi sai junto;
+  - o ecchi avisa em 10 cenas; zera com `exposicao`, e não zera com "rubor" na prosa;
+  - campanha sem o tema no config conta como `present`; o contador novo começa em 0 na leva.
+- Nas próximas cenas da dante: o primeiro 🌑 de tema novo entra como quadro de fundo ou pela vontade de quem o carrega;
+  o primeiro ecchi sai do que a cena já tem e leva a flag. Nenhum dos dois vira cena solta, NPC que sofre ou se expõe
+  diante do PC, ou opção no menu.
