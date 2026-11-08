@@ -153,7 +153,8 @@ novo:
 >
 > **Decidido pelo autor** (08/11, pop-up e chat):
 > - o Lichtreich nunca foi escravista: a escravidão é **crime no domínio**, e isso entra como lei da mesa;
-> - onde a lei do lugar faz do tema um crime, a cena **não conta** para o 🌑 desse tema. É regra geral, não só da dante:
+> - onde a lei do lugar faz do tema um crime, a cena **não conta** para o 🌑 **desse** tema; o resto do Mundo Pleno
+>   segue ali (bordel, desejo pago, violência, tragédia). É regra geral, não só da dante:
 >   vale em Milis (`rules/laws.json#escravidao.crime_in`, que o autor confirmou) e em qualquer lugar onde a mesa grave a lei;
 > - a primeira cena num domínio do PC ganha uma linha 📎 no `turn new`;
 > - o contador **não** se devolve no retcon. O Designer tinha recomendado devolver e retirou: traria o 🌑 de volta já na
@@ -190,6 +191,11 @@ novo:
    espelha (`slavery` → `escravidao`). Quando o `law_status` do lugar da cena diz `crime`, a cena não avança o contador
    desse tema, não lista portador e não pede `theme_skip`. Se o tema for narrado ali (como crime), zera igual. Fora dali,
    tudo segue como está. O Dev decide o nome do campo.
+   **A B2 não limpa o lugar** (autor, 08/11: "apenas não somos escravistas. Mas de resto tem muita coisa"). Ela pausa
+   só o tema que a lei proíbe. A violência e a tragédia continuam contando ali, e as duas faces do Mundo Pleno seguem
+   (`content.md` §3): bordel e casa de prazer, desejo pago, quem tem posses e contrata empregada(o) também para o desejo
+   além do trabalho, entre adultos e com consentimento (`CONSENT_REQUIRED`). A mensagem que o Dev escrever para o lugar
+   pausado não pode sugerir "lugar limpo".
 3. **B3 — lei de domínio no domínio inteiro:** `scope: dominio:<id>` vale para todos os lugares do domínio, não só para a
    `capital`. O Dev decide de onde sai a lista (`sentimento`, um campo de lugares ou a cadeia).
 4. **B4 — a 📎 da primeira cena no domínio:** o `turn new` de uma cena num lugar de domínio do PC, sem cena anterior ali,
@@ -208,7 +214,7 @@ skill) não muda.
 ### Como o Designer confere (Parte B)
 
 - Testes que reprovam antes e passam depois: fato retratado da cidade não aparece entre os portadores; cena num lugar
-  `crime_in` (Milis no fixture, ou uma lei de domínio) não conta para o 🌑; lei de domínio vale num povoado que não é a
+  `crime_in` (Milis no fixture, ou uma lei de domínio) não conta para o 🌑 da escravidão, e a violência conta igual; lei de domínio vale num povoado que não é a
   capital; a 📎 sai na primeira cena do domínio e não sai na segunda.
 - Na dante, depois do OOC: `law_status` do Vale = crime; o contador da escravidão não anda nas cenas do Vale; o 🌑 nunca
   lista F0104 a F0106.

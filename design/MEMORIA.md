@@ -13,7 +13,9 @@
   - o `theme_holders` não filtra `retracted`: F0105 e F0106 são hoje os dois primeiros portadores em Freixo;
   - a lei de domínio só cobre a capital.
   Decidido: o Lichtreich nunca foi escravista (lei do domínio, por OOC); onde a lei do lugar faz do tema um crime (Milis
-  pelo `laws.json`, confirmado pelo autor, ou lei da mesa), a cena não conta para o 🌑, como regra geral; a 📎 da
+  pelo `laws.json`, confirmado pelo autor, ou lei da mesa), a cena não conta para o 🌑 desse tema, como regra geral, e o
+  resto do Mundo Pleno segue ali (autor: "apenas não somos escravistas"; bordel, desejo pago, empregada(o) contratada
+  também para o desejo, violência, tragédia); a 📎 da
   primeira cena no domínio. **Lição:** eu recomendei devolver o contador no retcon sem medir o efeito na mesa (traria o
   🌑 já na primeira cena em Freixo). O autor recusou: "tomar decisões que mexe na campanha assim, sem conversar comigo é
   complicado". Recomendação que muda a mesa diz que muda, com o efeito medido.
