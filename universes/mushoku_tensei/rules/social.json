@@ -55,7 +55,7 @@
   },
   "npc_stance": {
     "source": "projeto (decisão do autor, 2026-11-08; recado nº 35 do Designer)",
-    "rule": "profile.stance: até 3 linhas, uma por chave (admira, nao_suporta, teme), cada uma uma coisa que alguém faz ou é, não um traço dela. A NPC nova com ficha nasce com ao menos uma (STANCE_MISSING recusa); a antiga recebe aviso em cena com o PC. O 🫂 mostra a stance de quem está com o PC. A decisão movida por uma linha cita a chave (npc --stance <chave>; sem a linha na ficha, STANCE_UNKNOWN); nao_suporta ou teme contra o PC grava o humor novo na decisão (STANCE_NO_REACTION) e agent_state.stance_vs_pc, e com isso o lance dramatica com o PC fica elegível na iniciativa. O check social vencido dá o sim, e a stance fica como estava: ela diz sim e continua com medo"
+    "rule": "profile.stance: até 3 linhas, uma por chave (admira, nao_suporta, teme), cada uma uma coisa que alguém faz ou é, não um traço dela. A NPC nova com ficha nasce com ao menos uma (STANCE_MISSING recusa); a antiga recebe aviso em cena com o PC. O 🫂 mostra a stance de quem está com o PC. A decisão movida por uma linha cita a chave (npc --stance <chave>; sem a linha na ficha, STANCE_UNKNOWN); nao_suporta ou teme contra o PC grava o humor novo na decisão (STANCE_NO_REACTION) e agent_state.stance_vs_pc, e com isso o lance dramatica com o PC fica elegível na iniciativa, até npc_initiative.discovery_days sem reação nova pela mesma linha; cai antes se a linha sai da profile.stance ou se ela decide depois por admira com o PC. O check social vencido dá o sim, e a stance fica como estava: ela diz sim e continua com medo"
   },
   "fame": {
     "source": "SM §28",

@@ -134,6 +134,27 @@ class StanceTest(SandboxCase):
                 break
         self.assertTrue(picks, "o lance dramatica com o PC nunca foi sorteado")
 
+    def test_the_reaction_ends(self):
+        """A reação não tem fim, e o medo de uma tarde vira nêmesis sem causa: expira em npc_initiative.discovery_days sem
+        reação nova, cai se a linha sai da ficha ou se ela decide depois por admira com o PC."""
+        from engine.world import initiative_moves
+
+        kinds = lambda: [m for m, _ in initiative_moves(self.reopen(), "npc_bruno")]  # noqa: E731
+        stance = {"teme": "magia que ele não entende", "admira": "coragem"}
+        decide = {"npc": "npc_bruno", "decision": "recua", "uses_knowledge": [], "perceived": [], "stance": "teme",
+                  "agent_state": {"mood": "com medo"}}
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.stance", stance)], npc_decisions=[decide])
+        self.assertIn("dramatica", kinds())
+        self.play(time={"advance_minutes": 31 * 24 * 60})
+        self.assertNotIn("dramatica", kinds())  # passou o prazo
+        self.play(npc_decisions=[decide])
+        self.assertIn("dramatica", kinds())
+        self.play(npc_decisions=[dict(decide, stance="admira", agent_state={"mood": "grato"})])
+        self.assertNotIn("dramatica", kinds())  # a admiração depois encerra
+        self.play(npc_decisions=[decide])
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.stance", {"admira": "coragem"})])
+        self.assertNotIn("dramatica", kinds())  # a linha saiu da ficha
+
     def test_cold_edge_also_opens_the_drama(self):
         from engine.world import initiative_moves
 

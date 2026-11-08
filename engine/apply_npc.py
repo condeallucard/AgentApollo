@@ -112,7 +112,9 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                     rep.error("STANCE_NO_REACTION", f"{where}: {npc} decide contra o PC pela stance ({d['stance']}: {line}) sem a "
                                                     f"reação gravada: o humor novo em --agent-state '{{\"mood\": \"…\"}}' (e a "
                                                     f"atitude da aresta, se pesar)")
-                state["stance_vs_pc"] = {"line": d["stance"], "text": line, "turn": turn["turn"]}
+                state["stance_vs_pc"] = {"line": d["stance"], "text": line, "turn": turn["turn"], "day": end_abs}
+            elif d["stance"] == "admira" and c.meta.get("player_character") in present:
+                state.pop("stance_vs_pc", None)  # a admiração voltada ao PC, depois, encerra a reação (recado nº 35)
         if isinstance(d.get("agent_state"), dict):
             upd = dict(d["agent_state"])
             if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta

@@ -23,6 +23,10 @@
   aceitas pelo Designer: o "quer" se prova pela trajetória (não por "intenção sobre o PC", que pediria ler prosa); a
   klein precisa que o jogador declare o desire. O d100 = 94 sete vezes no sandbox do Designer: no log inteiro (184
   d100), o 94 sai 7 e o 51 sai 6, o esperado do acaso; o engine usa `secrets.SystemRandom` sem semente; sem causa.
+  **Ajuste da conferência do Designer** (a reação não tinha fim: a Saphra ficava no sorteio do `dramatica` com o PC para
+  sempre): `stance_vs_pc` grava o dia e expira em `npc_initiative.discovery_days` (30) sem reação nova pela mesma linha;
+  cai se a linha sai da `profile.stance` ou com `--stance admira` voltada ao PC depois. Teste `test_the_reaction_ends`
+  (reprova no 2e2e252f, passa); replay em `dev/playtest/leva114/poder_dante_depois.md`: 36 em 100 no dia +30, 0 no +31.
 - 2026-11-08 · proposta do Dev ao fechar a leva 112, medição pedida pelo autor · **[DEV] o `oracle` e o `check` pegariam,
   no ponto de uso, o erro que a regra tinha de evitar?** · **leva 113, só medida, nada ligado**. **Oráculo**
   (`dev/playtest/leva113/medir_oraculo.py`): detector candidato rodado em 169 chamadas das duas mesas (155 do campo

@@ -140,3 +140,57 @@ lances de npc_saphra_taverna: avanco · dramatica · nada
   dramatica: situação dramática com o PC (pc_dante) por a stance dele (teme: magia que ela não entende, T000217): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_dante)
 em 100 dias de iniciativa, o dramatica com o PC sai 36 vezes
 ```
+
+## Ajuste da leva 114 (pedido do Designer): a reação expira em npc_initiative.discovery_days (30) sem reação nova, cai se a linha sai da stance ou com --stance admira depois. A reação acima foi gravada antes do ajuste (sem o dia); grava-se de novo:
+
+```text
+$ engine turn add <c> <<lote
+set scene.present pc_dante,npc_ilka_taverna,npc_saphra_taverna,npc_bruna_taverna
+set intent.summary 'Dante olha a elfa, que ainda o vigia de longe'
+set resolution 'Saphra segue longe, com o alaúde no peito'
+npc npc_saphra_taverna 'Sustenta o olhar dele de longe, a mão no braço do alaúde, sem voltar para perto da lareira' --stance teme --checked --agent-state '{"mood": "com medo, firme no lugar", "intentions": ["ficar longe da mão dele até saber o que ele é"]}'
+set narrative <<narração
+📍 Taverna do Remo Quebrado, na Ponte Velha de Ars · 🕰️ Dia 22 da primavera de K450, manhã
+
+Do outro lado do salão, a elfa sustenta o olhar dele, a mão fechada no braço do alaúde. Não volta para perto da lareira.
+
+1. Ir até ela
+2. Deixar a elfa em paz e comer
+3. Perguntar à taverneira quem é a elfa
+4. Outra ação (descreva)
+narração
+menu 'Ir até ela' 'Deixar a elfa em paz e comer' 'Perguntar à taverneira quem é a elfa' --free
+lote
+✅ 6 pedaço(s) no T000218, somados ao que já estava (refazer: turn reset)
+   o turno já passa no apply
+🧭 Cabeçalho: 📍 Taverna do Remo Quebrado, na Ponte Velha de Ars · 🕰️ Dia 22 da primavera de K450, manhã · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale aos Quincy, casa Silbern, o perdão dos atrasados dos moradores e a soltura das nove famílias presas em servidão por essa dívida (dia 43 da primavera, manhã) · Vence o segundo mês do aluguel da casa da viúva Berta: 1552 cobres (dia 48 da primavera, manhã) · Prazo do tratado: os quarenta guardas da Coroa deixam o Vale do Freixo; a guarda passa aos Quincy (dia 21 da verão, manhã)
+💞 npc_wanda_ana: interesse pelo PC (CAR 30, provavel 70%, fração 3), d100 99 → NÃO (excepcional) → nem_nota: nem nota: o resto se conquista por cena (bond_rules); na ficha antiga, é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon
+```
+
+```text
+$ engine apply <c> T000218
+✅ T000218 aplicado → revisão 213
+   arquivos: agent_state/npc_saphra_taverna.json, agent_state/world.json, entities/characters/npc_wanda_ana.json, events/S0004.json, scene.json, turns/T000218.json, memory/episodic/S0004.md, campaign.json
+```
+
+```text
+$ python3 dev/playtest/leva114/lances.py <c> npc_saphra_taverna 
+lances de npc_saphra_taverna: avanco · dramatica · nada
+  dramatica: situação dramática com o PC (pc_dante) por a stance (teme: magia que ela não entende, T000218): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_dante)
+em 100 dias de iniciativa, o dramatica com o PC sai 36 vezes
+```
+
+```text
+$ python3 dev/playtest/leva114/lances.py <c> npc_saphra_taverna 30
+(relógio +30 dias, só em memória)
+lances de npc_saphra_taverna: avanco · dramatica · nada
+  dramatica: situação dramática com o PC (pc_dante) por a stance (teme: magia que ela não entende, T000218): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_dante)
+em 100 dias de iniciativa, o dramatica com o PC sai 36 vezes
+```
+
+```text
+$ python3 dev/playtest/leva114/lances.py <c> npc_saphra_taverna 31
+(relógio +31 dias, só em memória)
+lances de npc_saphra_taverna: avanco · nada
+em 100 dias de iniciativa, o dramatica com o PC sai 0 vezes
+```

@@ -12,6 +12,11 @@ from engine.world import initiative_move, initiative_moves  # noqa: E402
 
 c = Campaign(Path(sys.argv[1]))
 npc, pc = sys.argv[2], c.meta["player_character"]
+if len(sys.argv) > 3:  # +N: o relógio N dias à frente, só em memória (nada é gravado)
+    clock = c.load_copy("world/clock.json")
+    clock["absolute_day"] = int(clock["absolute_day"]) + int(sys.argv[3])
+    c.stage("world/clock.json", clock)
+    print(f"(relógio +{sys.argv[3]} dias, só em memória)")
 print(f"lances de {npc}: " + " · ".join(m for m, _ in initiative_moves(c, npc)))
 for m, line in initiative_moves(c, npc):
     if m == "dramatica":

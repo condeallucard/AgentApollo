@@ -495,6 +495,10 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
                                           f"em jogo>\" --contest <caso> --actors {npc},{enemies[0]})"))
     mine = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == pc), {})
     against = st.get("stance_vs_pc") if isinstance(st.get("stance_vs_pc"), dict) else None
+    stance = ((c.character(npc) or {}).get("profile") or {}).get("stance") or {}
+    if against and (c.today() - int(against.get("day") or 0) > int(ni.get("discovery_days", 30))
+                    or not isinstance(stance, dict) or stance.get(against.get("line")) != against.get("text")):
+        against = None  # a reação passa: prazo sem reação nova pela mesma linha, ou a linha saiu da ficha (recado nº 35)
     if not any(m == "dramatica" for m, _ in eligible) and (against or mine.get("attitude") in ("cold", "hostile")):
         # o PC não está em linked_npcs: o atrito com ele entra à parte, só com causa gravada (recado nº 35 do Designer)
         why = f"a stance ({against['line']}: {against.get('text')}, {against.get('turn')})" if against else f"a aresta {mine['attitude']}"
