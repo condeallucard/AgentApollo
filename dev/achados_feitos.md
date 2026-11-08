@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-07 · `dante_silbern` (T000200–T000203; o T000201 anotado pelo Mestre, os outros do transcript) · **[DEV] o
+  objeto no lugar da lista, `--free` sem texto e o que é `romance`** · **leva 106**. (1) `set memory.persistent '{…}'`
+  (um objeto, com `type` no lugar de `kind`) caía no apply com `BAD_INPUT AttributeError`, sem linha nem formato. **Causa:**
+  o `_set` gravava o objeto no lugar da lista, e o `apply_memory` iterava as chaves. Agora o `set` de objeto em campo que
+  é lista recusa na linha (`BAD_PIECE`, aponta o `--append` e a lista inteira), e o turno à mão com o objeto recusa no
+  apply (`SCHEMA`, com os `kind` válidos). (2) `menu … --free` sem texto recusava o lote ("expected one argument", T000200):
+  agora dá a livre de sempre. (3) O Mestre marcou `romance: true` na aresta da Hilda por uma noite consentida, e o jogador
+  corrigiu no T000203; o campo não tinha definição: `rules/social.json#romance` e `docs/state_format.md` dizem que é
+  interesse romântico dito ou mostrado em cena, e que desejo ou noite sem promessa não é (o consentimento vai no
+  `consent` da decisão). Teste novo em `test_turn_builder` (reprova no código antigo). O `NAME_UNREGISTERED` do Rudolf
+  (T000202) está certo: ele está na ficha do Konrad e no conhecimento, sem ficha própria; vai no OOC.
+
 - 2026-11-07 · `dante_silbern` (T000193, anotado pelo Mestre) · **[DEV] sem chave para barreira que cobre outros** ·
   **leva 105**. A recompensa E000297+E000357 (Blut Vene estágio 2: a cúpula Anhaben sobre quem Dante escolher) foi
   gravada em `mechanics.anhaben_over_others`, fora do vocabulário (`TRAIT_INCOMPLETE`). Escolhas do autor (pop-up, as

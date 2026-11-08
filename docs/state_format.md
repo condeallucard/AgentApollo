@@ -500,7 +500,8 @@ contato e a situação dramática da iniciativa e a linha "entre eles" do bloco 
 (nunca com `intent.type` começando por `time.`), ±1 por turno
 (`BOND_JUMP`) e com a linha em `history` no mesmo turno (`BOND_UNSOURCED`).
 `romance: true` e `conjuge` exigem os dois lados adultos (política de
-conteúdo). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",
+conteúdo). `romance` é interesse romântico dito ou mostrado em cena; desejo
+ou uma noite sem promessa não é romance (`rules/social.json#romance`). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",
 "desde_turn": "T…"}` nos DOIS lados (`MARRIAGE_MUTUAL`, `MARRIAGE_CUSTOM`),
 com `npc_decisions` do NPC com `consent: true` (`MARRIAGE_CONSENT`), evento
 com os dois (`MARRIAGE_UNRECORDED`), reação de cada cônjuge NPC que já está

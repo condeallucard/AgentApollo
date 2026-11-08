@@ -98,6 +98,26 @@ class TurnBuilderTest(SandboxCase):
         self.assert_refused("SCHEMA", events=[{"type": "social", "summary": "Ana fala com Bruno", "actors": ["pc_ana"],
                                                "witnesses": "npc_bruno", "importance": 3}])
 
+    def test_set_of_one_object_into_a_list_refuses_on_the_line(self):
+        """Achado dante_silbern T000201: 'set memory.persistent {…}' (um objeto, não a lista) caiu com
+        BAD_INPUT AttributeError, sem linha nem formato. A recusa diz a linha e o --append; o --append grava;
+        o turno escrito à mão com o objeto recusa no apply (SCHEMA), sem exceção. E T000200: 'menu … --free'
+        sem texto dá a livre de sempre."""
+        item = {"kind": "promise", "text": "Ana jura guardar a vila", "importance": 5}
+        tid, rel = self.new()
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, [["set", "memory.persistent", json.dumps(item)]])
+        self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        self.assertIn("linha 1", ctx.exception.message)
+        self.assertIn("--append", ctx.exception.message)
+        turns.add_pieces(self.c, [["set", "memory.persistent", json.dumps(item), "--append"],
+                                  'menu "Ir ao vau" "Falar com Carla" "Voltar à praça" --free'])
+        turn = self.c.load(rel)
+        self.assertEqual(turn["memory"]["persistent"], [item])
+        self.assertEqual(turn["menu"]["free"], "4. Outra ação (descreva)")
+        turns.discard_turn(self.c, tid)
+        self.assert_refused("SCHEMA", memory={"episodic": "jura", "persistent": item, "resolve_persistent": [], "chronicle": None})
+
     def test_refused_batch_names_the_line_and_whose_knowledge_it_is(self):
         """NPC só usa o que sabe (AGENTS.md §13.4). Medido: 15 recusas NPC_UNKNOWN_KNOWLEDGE, o K era de outro ou
         ainda não existia (o id que o turno ia dar). A mensagem diz qual dos dois e a linha do pedaço."""

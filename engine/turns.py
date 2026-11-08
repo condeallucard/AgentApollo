@@ -175,7 +175,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    grava a rota nova; a cena é montagem)
                                    --training "quem:arte,…" [--hours-per-day H] (treino na estrada: H h por dia, teto 3)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
-  menu <1> <2> <3> [<4> <5>]       --free (de 3 a 5 opções; a livre leva o número seguinte)
+  menu <1> <2> <3> [<4> <5>]       --free ["<texto>"] (de 3 a 5 opções; a livre leva o número seguinte; sem texto, "Outra ação (descreva)")
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
@@ -262,7 +262,7 @@ def piece_parser() -> argparse.ArgumentParser:
     th.add_argument("--cadence", type=int)
     m = sub.add_parser("menu", add_help=False)
     m.add_argument("options", nargs="+")
-    m.add_argument("--free")
+    m.add_argument("--free", nargs="?")  # --free sozinho = a livre de sempre (achado dante_silbern T000200)
     s = sub.add_parser("set", add_help=False)
     s.add_argument("field")
     s.add_argument("value", nargs="?")
@@ -718,7 +718,10 @@ def _set(c: Campaign, turn: dict, a) -> tuple:
     if (a.value is None) == (a.src is None):
         raise EngineError("BAD_PIECE", "set <campo> <valor> (ou --from arquivo)")
     value = _value(a.value, a.src)
-    if isinstance(value, str) and not a.src and not a.append and (a.field in LIST_FIELDS or isinstance(_at(turn, a.field), list)):
+    is_list = a.field in LIST_FIELDS or isinstance(_at(turn, a.field), list)
+    if isinstance(value, dict) and is_list and not a.append:  # achado dante_silbern T000201: o objeto no lugar da lista caía no apply
+        raise EngineError("BAD_PIECE", f"'{a.field}' é lista: um item entra com set {a.field} '{{…}}' --append; a lista inteira, '[{{…}}, …]'")
+    if isinstance(value, str) and not a.src and not a.append and is_list:
         value = _ids(value)  # campo que já é lista (events[3].witnesses) leva ids; achado dante_silbern T000043
     new, _, _ = apply_op(turn, {"op": "append" if a.append else "set", "path": a.field, "value": value})
     turn.clear()

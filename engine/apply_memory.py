@@ -446,9 +446,12 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     amend = mem.get("amend", []) or []
     if persist or resolve or amend:
         data = c.load_copy("memory/persistent.json", {"items": []})
+        if not isinstance(persist, list):  # o turno escrito à mão com um objeto só (achado dante_silbern T000201)
+            rep.error("SCHEMA", "memory.persistent é lista: [{\"kind\", \"text\", \"importance\"}, …]")
+            persist = []
         for i, p in enumerate(persist):
-            if p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text"):
-                rep.error("SCHEMA", f"memory.persistent[{i}]: kind, text e importance (1–10) obrigatórios")
+            if not isinstance(p, dict) or p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text"):
+                rep.error("SCHEMA", f"memory.persistent[{i}]: kind ({'|'.join(MEMORY_KINDS)}), text e importance (1–10) obrigatórios")
                 continue
             mid = c.next_id("memory", "M", 4)
             data["items"].append({"id": mid, "kind": p["kind"], "text": p["text"], "importance": p["importance"],
