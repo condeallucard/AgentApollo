@@ -4,17 +4,34 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · proposta do Dev ao fechar a leva 112, medição pedida pelo autor · **[DEV] o `oracle` e o `check` pegariam,
+  no ponto de uso, o erro que a regra tinha de evitar?** · **leva 113, só medida, nada ligado**. **Oráculo**
+  (`dev/playtest/leva113/medir_oraculo.py`): detector candidato rodado em 169 chamadas das duas mesas (155 do campo
+  `oracle` + 14 roladas à parte e gravadas só como fato "… → SIM"), com o estado de antes do turno (fatos e eventos
+  pelo `assigned`): (a) fato ou evento anterior com N+ palavras de conteúdo em comum ("o estado já diz"); (b) o 📇 do
+  índice para a pergunta. Dos 4 erros de oráculo, o estado respondia **1** (klein T000116: o F0071 repetiu o F0062 do
+  T000104, 9 palavras em comum, pego de N=5 a N=9); os outros 3 não têm resposta em arquivo nenhum (conferido: nenhuma
+  regra diz o horário da guilda, dante T000009, nem se há taverna-bordel numa rua, klein T000223, onde o `adult_venue`
+  é marca de local; klein T000143 foi pescaria de novidade). Ruído de (a): N=5 acende em 41, N=7 em 6 (2 úteis, ambos
+  T000116; 4 de palavra parecida, como o livro-caixa da guilda contra o da Casa Caelwyn), N=9 em 2 (1 útil). (b) acende
+  em 100 de 169 e não pega nenhum. Teto: 1 de 4 (25%) contra a meta de 80%. **Check:** 2 erros de CD em 82 rolagens
+  (dante T000037, percepção contra o mundo com a CD A do contrato; klein T000093, Intimidação sem ninguém resistindo):
+  no dado gravado os dois são iguais às rolagens certas (forma, CD e procedência normais); o único sinal é o
+  `purpose` do T000093 ("não como ameaça"), um caso só, e regra de um caso é sob medida. **Leitura:** os erros de
+  oráculo e de CD são de escolha do Mestre (perguntar o que devia só estabelecer, rolar o que não tem oposição), do
+  mesmo tipo dos de condução: o engine não tem o dado que os separa. Não ligado, sem código e sem teste novo. A leva
+  112 corrigida no mesmo commit: o erro do oráculo da klein é do T000116 (`meta.ledger`), não do T000114.
+
 - 2026-11-08 · escolha do autor no fim da leva 111 · **[DEV] a regra chegaria pelo `--type` do turno no `turn new`?**
   · **leva 112, só medida, nada ligado**. Gabarito: os 36 erros reais das duas mesas com regra no índice (retcons e
   "Correções da mesa" do DNA; 23 da dante, a mesa que roda), cada um com o tipo que o Mestre declarou no turno que
   errou e as situações de `rules/index.json` que o teriam evitado (`dev/playtest/leva112/medir_tipo.py`). Mapa
-  prefixo do tipo → até K situações: **teto** (ajustado no próprio gabarito) K=1 15/36, K=2 21/36, K=3 24/36 (67%;
-  dante 17/23, 74%); **deixa-um-fora** (honesto) 4, 5 e 5 de 36 (14%). Meta ≥ 80%: não chega nem no teto. Causa:
+  prefixo do tipo → até K situações: **teto** (ajustado no próprio gabarito) K=1 14/36, K=2 20/36, K=3 24/36 (67%;
+  dante 17/23, 74%); **deixa-um-fora** (honesto) 1, 4 e 4 de 36 (11%). Meta ≥ 80%: não chega nem no teto. Causa:
   `social.*` tem 18 dos 36 erros e precisaria de 25 situações diferentes (corpo, voz do NPC, eco, cânone, menu…); o
   tipo diz "conversa", não o assunto. E o ruído: o 📇 de `social` sairia em 198 turnos (101 da dante) para pegar 7.
   O tipo também é livre (55 diferentes nas duas mesas: `social.talk`/`social.conversa`, `travel.*`/`explore.travel`).
-  A regra mais repetida no gabarito é o oráculo (4: dante T000009, klein T000114, T000143, T000223), mas nenhum dos
-  quatro é pego por palavra: são perguntas de fato que o estado ou o cânone já respondiam, fora do `oracle_misuse`.
+  A regra mais repetida no gabarito é o oráculo (4: dante T000009, klein T000116, T000143, T000223): leva 113.
   Não ligado, sem código e sem teste novo.
 
 - 2026-11-08 · revisão só de leitura de outro agente, conferida e trazida pelo DEV DO MESTRE (recado do autor) · **[DEV]

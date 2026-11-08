@@ -50,7 +50,7 @@ GOLD = [
     ("klein", "T000075", "meta.ledger", {35}, "vínculo subiu por pagamento"),
     ("klein", "T000089", "social.patron", {31}, "patrono visível/fala"),
     ("klein", "T000093", "social.court", {4, 6}, "Intimidação sem oposição"),
-    ("klein", "T000114", "explore.investigate", {7, 8}, "oráculo criou outro homem (palpite de tipo)"),
+    ("klein", "T000116", "meta.ledger", {7, 8}, "oráculo repetiu o F0062 (rolado à parte, gravado como fato)"),
     ("klein", "T000143", "world.downtime", {7, 32}, "novidade inventada"),
     ("klein", "T000148", "social.intimidate", {52}, "hora da cena"),
     ("klein", "T000177", "travel.local", {41, 54}, "raças fora da região"),
