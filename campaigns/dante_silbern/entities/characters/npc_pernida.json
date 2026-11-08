@@ -46,7 +46,11 @@
       "o cabelo branco cortado reto na altura do queixo na frente e mais curto na nuca"
     ],
     "outfit": "capa branca de lã fina com capuz, até as canelas, empoeirada de pó de osso; túnica branca justa de linho dos Quincy por baixo; calça cinza-clara; luvas brancas de couro fino até o cotovelo; botas baixas de couro branco",
-    "apparent_age": 27
+    "apparent_age": 27,
+    "stance": {
+      "admira": "quem vai mesmo com medo",
+      "nao_suporta": "quem responde sem responder"
+    }
   },
   "stats": {
     "attributes": {

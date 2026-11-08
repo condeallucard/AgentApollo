@@ -33,7 +33,11 @@
     ],
     "social_category": "comum",
     "apparent_age": 57,
-    "desire_match": "NÃO"
+    "desire_match": "NÃO",
+    "stance": {
+      "admira": "quem paga em dia e cumpre o que disse",
+      "nao_suporta": "quem fala bonito para pagar menos"
+    }
   },
   "stats": {
     "attributes": {
