@@ -1,0 +1,22 @@
+{
+  "from": "npc_bruno_camareiro",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Pagar o que a Coroa contrata, com as cabeças na mão antes da moeda",
+      "wound": "",
+      "last_scene": "T000227",
+      "history": [
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Na S0004 pagou o contrato das wyverns e entregou o Foro Silbern: trato da Coroa, sem laço próprio"
+        }
+      ]
+    }
+  ]
+}

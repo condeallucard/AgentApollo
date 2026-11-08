@@ -3,18 +3,24 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
-      "wants": "Cozinhar para a casa que foi do marido, com salário justo e sem caridade",
+      "wants": "Que os Quincy voltem para uma casa limpa e de despensa cheia, e que ninguém mexa nas coisas do marido",
       "wound": "",
-      "last_scene": null,
+      "last_scene": "T000225",
       "history": [
         {
           "session": "S0004",
           "turn": "T000210",
           "change": 1,
           "reason": "inquilinos que pagaram adiantado e trouxeram o camareiro do rei à porta"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000225",
+          "change": 1,
+          "reason": "Dante pagou à vista a casa do marido pelo preço dela, pagou adiantado o primeiro mês e trouxe a tina nova para o lugar da que ela vendeu para o enterro; agora deixa a casa e a chave nas mãos dela"
         }
       ]
     }

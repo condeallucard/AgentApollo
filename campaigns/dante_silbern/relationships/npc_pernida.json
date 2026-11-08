@@ -27,6 +27,12 @@
           "turn": "T000137",
           "change": 1,
           "reason": "Na S0003 entrou na Casa Imperial Silbern e esteve ao lado do rei em toda a negociação e no duelo; no T000134 Dante disse que quem se junta a ele é família"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Já é casa/família (5); na S0004 tirou o núcleo, escreveu o relatório das wyverns e virou a inteligência do Vale: o nível não tem para onde subir"
         }
       ]
     },

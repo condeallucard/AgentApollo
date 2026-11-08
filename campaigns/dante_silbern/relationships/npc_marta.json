@@ -21,6 +21,12 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Revisão da S0003: Família; na S0003 só cartas e notícias: fica no nível de casa"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Já é casa/família (5); recebeu por carta a regência do Vale por ora, sem cena com o filho"
         }
       ]
     },

@@ -29,7 +29,14 @@
       "wants": "Freguês de casa grande para a forja",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Duas cenas: o laço dele é com Gerard; com Dante, só a oferta e a resposta"
+        }
+      ]
     }
   ]
 }

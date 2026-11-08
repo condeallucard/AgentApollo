@@ -245,6 +245,24 @@
         "day": 162021,
         "turn": "T000209"
       }
+    },
+    {
+      "belief": "Mara anotou no livro dos horários que deve avisá-la quando o moço de branco dos Quincy voltar à casa, e levá-lo direto a ela",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mara_casa",
+      "id": "K1712",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000225"
+      }
     }
   ]
 }

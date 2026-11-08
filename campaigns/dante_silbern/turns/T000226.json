@@ -1,0 +1,120 @@
+{
+  "turn": "T000226",
+  "session": "S0004",
+  "base_revision": 222,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 506
+  },
+  "player_input": "Auditoria pedida pelo jogador: NPC de vínculo 2 completo (trajetória e profile.unique de Frida, Rolf e Berta)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Frida, Rolf e Berta subiram a vínculo 2 no T000225: trajetória {procura, evita, oferece} e profile.unique tirados do que a ficha e as cenas já mostram"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_frida.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "um lugar no Lichtreich pelo próprio trabalho, perto do Rei, sem pedir dele mais do que ele dá",
+        "evita": "graduação que não tem e parecer mais do que é",
+        "oferece": "as duas facas, o trabalho de estrada e a lealdade jurada da vida inteira"
+      },
+      "reason": "NPC de vínculo 2 (policies/npc_conduct.md, Trajetória)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rolf.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "medir o serviço dos Quincy até o fim da primavera antes de dar a resposta de lealdade",
+        "evita": "disputar prestígio por passatempo e prometer o que não vai cumprir",
+        "oferece": "a espada de placa S, o olho de estrada e a defesa do Vale como trabalho"
+      },
+      "reason": "NPC de vínculo 2 (policies/npc_conduct.md, Trajetória)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_berta_viuva.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "a casa do marido de pé e cuidada, e não passar aperto",
+        "evita": "quem fala bonito para pagar menos e mão estranha nas coisas do marido",
+        "oferece": "a cozinha, a conta de cabeça e a chave da casa"
+      },
+      "reason": "NPC de vínculo 2 (policies/npc_conduct.md, Trajetória)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.unique",
+      "value": "as orelhas caídas sobem sozinhas quando ela fica contente ou atenta, antes de o rosto mostrar qualquer coisa",
+      "reason": "NPC de vínculo 2: o detalhe que só ela tem (das cenas T000218–T000225)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.unique",
+      "value": "solta o ar pelo nariz antes de fazer o que não gosta e vai fazer de qualquer jeito; mede rio, ponte e adversário com os olhos antes de falar",
+      "reason": "NPC de vínculo 2: o detalhe que só ele tem (das cenas T000222–T000225)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "path": "profile.unique",
+      "value": "a aliança do marido presa no dedo mínimo esquerdo, que já não passa da junta; faz conta de cabeça mais rápido do que o escriba",
+      "reason": "NPC de vínculo 2: o detalhe que só ela tem (da ficha)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 223,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 506,
+    "label": "K450 Primavera 23, 08:26"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T17:28:50+00:00",
+  "seal": "8aac90329a762035165ae7d7944ea95010e6d567a93c23ce095c1f148f196414"
+}

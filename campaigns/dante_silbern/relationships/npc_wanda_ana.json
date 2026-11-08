@@ -1,0 +1,22 @@
+{
+  "from": "npc_wanda_ana",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o de branco volte ao Remo Quebrado e ponha o braço no barril",
+      "wound": "",
+      "last_scene": "T000227",
+      "history": [
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Na S0004 viu Dante no Remo Quebrado, que saiu sem a queda de braço; só se conhecem de vista"
+        }
+      ]
+    }
+  ]
+}

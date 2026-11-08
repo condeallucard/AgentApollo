@@ -1,0 +1,22 @@
+{
+  "from": "npc_lene_elfa",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Nada dele por ora; toca a viela e ouve o que dizem dos de branco",
+      "wound": "",
+      "last_scene": "T000227",
+      "history": [
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Na S0004 tocou a viela no Remo Quebrado enquanto Dante passava; só de vista"
+        }
+      ]
+    }
+  ]
+}

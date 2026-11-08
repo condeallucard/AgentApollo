@@ -178,6 +178,24 @@
         "day": 162016,
         "turn": "T000150"
       }
+    },
+    {
+      "belief": "Lina deixou o recado de trabalho dela pregado à vista no batente do Candeeiro, para o próximo viajante",
+      "about": [
+        "npc_lina_candeeiro"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_lina_candeeiro",
+      "id": "K1711",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000225"
+      }
     }
   ]
 }

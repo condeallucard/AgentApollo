@@ -1,35 +1,33 @@
 {
-  "location": "loc_casa_berta_ars",
-  "time_label": "manhã do dia 23",
+  "location": "loc_vila_freixo",
+  "time_label": "manhã do dia 23, sob a ponte quebrada de Freixo",
   "present": [
     "pc_dante",
     "npc_frida",
     "npc_gerard",
     "npc_pernida",
     "npc_rolf",
-    "npc_aden",
-    "npc_berta_viuva",
-    "npc_udo_armeiro"
+    "npc_aden"
   ],
   "situation": "Casa da rua dos Tanoeiros, manhã do dia 23 da primavera, no desjejum: Udo, armeiro anão, espera resposta à oferta da ombreira; provisão pronta; partida para o Vale a decidir.",
   "recent": [
-    "Dante responde a Hilda pela Frida e, pelo Elo, manda Frida voltar logo para lhe dar banho e cuidar do cabelo dele",
     "Dante manda Gerard e Pernida ver Rolf pelo Elo, elogia Frida e a convida a entrar na tina com ele",
     "Dante põe Frida no colo, as mãos dela na nuca dele, e lava o cabelo dela bem junto do corpo",
     "Dante fecha o banho com um beijo de gratidão a Frida, sem romance; à noite Rolf volta com provisão e a casa dorme; pulo para a manhã do dia 23",
-    "Manhã do dia 23: Berta assume a cozinha, Frida treina com Gerard, Aden dá uma bênção pequena, e o armeiro Udo oferece uma ombreira nova a Gerard"
+    "Manhã do dia 23: Berta assume a cozinha, Frida treina com Gerard, Aden dá uma bênção pequena, e o armeiro Udo oferece uma ombreira nova a Gerard",
+    "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra; Gerard aceita o aço de Udo, que tira a medida e marca o dia 26. Berta fica com a casa fechada. Os Quincy partem pelo Schatten: Gerard e Pernida pela sombra deles, Frida e Rolf dentro da sombra de Dante, até o arco da ponte quebrada de Freixo"
   ],
-  "last_image": "Berta enche a tigela de Udo sem perguntar, e a provisão de Rolf espera empilhada na ponta da mesa.",
+  "last_image": "Uma mulher de lenço atravessa o vau com um cesto de nabos na cabeça, e o peso dela é o mais fundo da margem.",
   "pending_menu": {
     "options": [
-      "Aceitar a oferta de Udo, e partir para o Vale hoje: a ombreira fica para a volta.",
-      "Partir agora, por Schatten, com Gerard, Pernida, Frida e Rolf; Berta cuida da casa fechada.",
-      "Partir pela estrada, com Rolf e a provisão, para ver os povoados chegando.",
-      "Decidir na mesa de doze quem vai ao Vale e quem fica em Ars."
+      "Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.",
+      "Perguntar na margem quem fala por Freixo e ir até essa pessoa como o novo senhor do Vale.",
+      "[Olhar do Rei] Abrir o Vislumbre sobre o povoado inteiro e ler onde o peso se junta.",
+      "Mandar Pernida ouvir o mercado e Gerard olhar a ponte, e seguir com Frida e Rolf atrás da mulher do cesto."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000222"
+    "served_turn": "T000225"
   },
   "pending_question": null,
-  "updated_turn": "T000224"
+  "updated_turn": "T000227"
 }

@@ -27,5 +27,15 @@
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000179"
+  "last_appearance_turn": "T000179",
+  "reflections": [
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: o coração parou de doer na mão de um rapaz de branco da estrada de Ars, e por isso o Vale do Freixo não é mais da Coroa",
+      "from_knowledge": [
+        "K1375",
+        "K1392"
+      ]
+    }
+  ]
 }

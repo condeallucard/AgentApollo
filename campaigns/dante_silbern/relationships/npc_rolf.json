@@ -9,18 +9,24 @@
     },
     {
       "to": "pc_dante",
-      "bond": 1,
+      "bond": 2,
       "attitude": "neutral",
       "romance": false,
       "wants": "Saber o que se jura e a quem se responde antes de dar lealdade",
       "wound": "",
-      "last_scene": null,
+      "last_scene": "T000225",
       "history": [
         {
           "session": "S0003",
           "turn": "T000137",
           "change": 1,
           "reason": "Curado pelo Dante depois de se render (T000132), ouviu o convite e pediu a noite para pensar (T000134): grato e cauteloso"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000225",
+          "change": 1,
+          "reason": "Na S0004 desceu ao labirinto atrás de Dante, aceitou a pasta da defesa do Vale como trabalho, fez a provisão da casa e entra na sombra do Rei para ir ao Vale; ainda não jurou"
         }
       ]
     },

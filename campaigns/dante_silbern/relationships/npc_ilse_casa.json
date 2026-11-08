@@ -31,6 +31,12 @@
           "turn": "T000151",
           "change": 0,
           "reason": "Uma cena na casa na S0003; sem laço novo"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Uma cena na sessão, sem nada que mude o laço"
         }
       ]
     }

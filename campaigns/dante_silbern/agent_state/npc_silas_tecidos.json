@@ -11,19 +11,17 @@
   "intentions": [
     "Obter da guilda alternativas de escolta confiável sem fechar contrato antes de comparar condições"
   ],
-  "mood": "prático, ampliando a busca",
-  "wants_checked": 162016,
+  "mood": "comparando escoltas",
+  "wants_checked": 162022,
   "next_initiative": {
-    "day": 162019
+    "day": 162025
   },
   "last_decision": {
-    "turn": "T000149",
-    "decision": "Sem resposta dos Quincy e sem contrato fechado, passa a solicitação escrita a cartão aberto no quadro, para comparar quem aparecer.",
-    "uses_knowledge": [
-      "K0380"
-    ]
+    "turn": "T000225",
+    "decision": "Pede à filial da guilda os nomes de três escoltas para a remessa de tecidos e não fecha com nenhuma antes de comparar; o pedido fica no balcão de Albrecht",
+    "uses_knowledge": []
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "reflections": [
     {
       "session": "S0001",
@@ -34,5 +32,6 @@
     }
   ],
   "trajectory": "Deixa de depender só do contato com os Quincy e consulta alternativas de escolta pela filial",
-  "request_note": "Solicitação de alternativas de escolta deixada na filial, sem contrato ou orçamento fechado."
+  "request_note": "Solicitação de alternativas de escolta deixada na filial, sem contrato ou orçamento fechado.",
+  "last_initiative": "T000225"
 }

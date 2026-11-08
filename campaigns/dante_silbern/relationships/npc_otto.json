@@ -21,6 +21,12 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Revisão da S0003: Duas cenas de serviço: fica"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Uma cena na sessão, sem nada que mude o laço"
         }
       ]
     }

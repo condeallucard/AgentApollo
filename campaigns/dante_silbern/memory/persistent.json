@@ -134,7 +134,7 @@
       "kind": "goal",
       "text": "Dante quer usar com estratégia o ninho de cinco wyverns S do quarto andar do labirinto oeste, a duas horas de Ars: relatório de Pernida para a Coroa, como o que os Quincy oferecem pelo território, porque a Coroa não tem mais quem dê conta delas.",
       "importance": 6,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "pc_dante",
         "npc_pernida",
@@ -145,7 +145,7 @@
         "E000333"
       ],
       "created_turn": "T000169",
-      "resolved_turn": null
+      "resolved_turn": "T000227"
     },
     {
       "id": "M0008",
@@ -184,7 +184,7 @@
       "kind": "promise",
       "text": "Na escada de luz do ninho (dia 21 da primavera de K450), Aden ofereceu a Dante ampliar a Blut Vene: cúpula de veias azuis sobre quem ele escolher, mesma força imperial, sem mana. Dante ainda não respondeu; a entrega paga os feitos E000297 e E000357 (reward_deferred).",
       "importance": 7,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "events": [
         "E000372",
@@ -192,7 +192,7 @@
         "E000374"
       ],
       "created_turn": "T000191",
-      "resolved_turn": null,
+      "resolved_turn": "T000227",
       "notes": [
         {
           "turn": "T000207",

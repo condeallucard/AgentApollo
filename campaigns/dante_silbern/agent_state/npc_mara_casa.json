@@ -3,15 +3,16 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Administrar o salão e os horários da noite"
+    "Administrar o salão e os horários da noite",
+    "Levar o moço de branco dos Quincy direto a Vera quando ele voltar"
   ],
-  "mood": "atenta ao começo da noite",
+  "mood": "de livro aberto, com um nome anotado",
   "next_initiative": {
-    "day": 162019
+    "day": 162025
   },
   "last_decision": {
-    "turn": "T000149",
-    "decision": "Administra o salão e os horários do amanhecer na casa de prazer.",
+    "turn": "T000225",
+    "decision": "Ao fechar o livro dos horários, pergunta a Vera se ela recebe de novo o moço de branco dos Quincy e em que termos; Vera diz que sim, e Mara anota que, quando ele voltar, é levado direto a ela",
     "uses_knowledge": []
   },
   "reflections": [
@@ -30,7 +31,7 @@
       ]
     }
   ],
-  "static_decisions": 1,
+  "static_decisions": 0,
   "last_appearance_turn": "T000140",
   "reserva_dante": {
     "total_copper": 400,
@@ -42,7 +43,7 @@
     "quarto_contratado": true,
     "duracao_minutos": 60
   },
-  "wants_checked": 162015,
+  "wants_checked": 162022,
   "old_room_control": "Hora de Dante e Vera encerrada e registro arquivado; nenhum novo horário reservado.",
   "current_booking": {
     "client": "pc_dante",
@@ -54,5 +55,6 @@
     "paid": true,
     "status": "completed",
     "completed_minute": 450
-  }
+  },
+  "last_initiative": "T000225"
 }

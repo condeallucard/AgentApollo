@@ -159,6 +159,47 @@
         "day": 162022,
         "turn": "T000222"
       }
+    },
+    {
+      "belief": "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra. Gerard aceita o aço de Udo e guarda a ombreira mordida; Udo tira a medida do ombro com um cordão de nós e promete a peça para o fim da tarde do dia 26",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_udo_armeiro"
+      ],
+      "source": "witnessed",
+      "event": "E000431",
+      "confidence": "high",
+      "id": "K1693",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000225"
+      }
+    },
+    {
+      "belief": "Berta fica com a casa da rua dos Tanoeiros fechada enquanto os Quincy estão no Vale, pelos 150 cobres por mês que ela pediu, e guarda a chave",
+      "about": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "source": "witnessed",
+      "event": "E000432",
+      "confidence": "high",
+      "id": "K1704",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000225"
+      }
     }
   ]
 }

@@ -22,6 +22,12 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Três cenas de serviço de curtume: o serviço não sobe vínculo"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Uma cena de ofício, sem nada que mude o laço"
         }
       ]
     }

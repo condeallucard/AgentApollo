@@ -31,6 +31,12 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Revisão da S0003: Poucas cenas na S0003, sem promessa nem pior dia: fica"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Uma cena fora, sem Dante; pede para ser avisada quando ele voltar, o laço espera a volta"
         }
       ]
     }

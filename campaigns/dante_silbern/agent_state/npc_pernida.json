@@ -28,15 +28,15 @@
   "intentions": [
     "Ver como está Rolf, e entender por que o Rei mandou agora"
   ],
-  "mood": "curioso, com duas perguntas sem resposta",
+  "mood": "curioso, com uma pergunta para Rolf",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000221",
-    "decision": "Volta com Gerard e Rolf, pergunta por que o chão está molhado e conclui que banho de Rei é molhado assim",
+    "turn": "T000225",
+    "decision": "Vai pela própria sombra e pergunta a Rolf como foi dentro da do Rei",
     "uses_knowledge": [
-      "K1663"
+      "K1677"
     ]
   },
   "reflections": [
@@ -53,6 +53,14 @@
       "from_knowledge": [
         "K0490"
       ]
+    },
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: tirou o núcleo da gaiola e o pôs na mesa do rei; o Vale virou do filho, e ainda não sabe por que o povo de lá pesa",
+      "from_knowledge": [
+        "K1348",
+        "K1710"
+      ]
     }
   ],
   "trajectory": {
@@ -61,7 +69,7 @@
     "oferece": "a mão do Rei: o que toca, aprende e devolve a ele"
   },
   "wants_checked": 162022,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000222",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000225",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

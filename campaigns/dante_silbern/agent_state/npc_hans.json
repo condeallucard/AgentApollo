@@ -45,6 +45,13 @@
       "from_knowledge": [
         "K0450"
       ]
+    },
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: o filho mandou carta com a fazenda do Vale nas mãos dele; já pede cotação em nome dela",
+      "from_knowledge": [
+        "K1593"
+      ]
     }
   ],
   "trajectory": "Conhece o compromisso declarado do filho com um futuro povo e o associa à segurança cotidiana que deseja para sua própria casa",

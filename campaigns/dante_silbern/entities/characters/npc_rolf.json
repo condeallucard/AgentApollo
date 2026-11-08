@@ -34,7 +34,8 @@
     "stance": {
       "admira": "quem cumpre o prazo combinado",
       "nao_suporta": "quem disputa prestígio por passatempo"
-    }
+    },
+    "unique": "solta o ar pelo nariz antes de fazer o que não gosta e vai fazer de qualquer jeito; mede rio, ponte e adversário com os olhos antes de falar"
   },
   "stats": {
     "attributes": {
@@ -106,7 +107,7 @@
   "money": {
     "copper": 254252
   },
-  "location": "loc_casa_berta_ars",
+  "location": "loc_vila_freixo",
   "conditions": [],
   "injuries": [],
   "titles": [],

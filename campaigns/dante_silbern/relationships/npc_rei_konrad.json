@@ -6,6 +6,23 @@
       "bond": 3,
       "attitude": "neutral",
       "wants": "Que a filha prove que o apoio dela vale mais que promessa"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que os Quincy fiquem neutros na sucessão enquanto ele viver; deve o coração ao curador da estrada de Ars",
+      "wound": "",
+      "last_scene": "T000227",
+      "history": [
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 1,
+          "reason": "Na S0004 Dante curou o coração dele na audiência; ele cedeu o Vale em soberania, deu a porta aberta e o Foro Silbern"
+        }
+      ]
     }
   ]
 }

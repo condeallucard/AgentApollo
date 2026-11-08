@@ -1542,6 +1542,43 @@
         "day": 162021,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0102",
+      "statement": "Desde a manhã do dia 23 da primavera de K450, a casa da rua dos Tanoeiros está fechada aos cuidados de Berta, a 150 cobres por mês, enquanto os Quincy estão no Vale",
+      "about": [
+        "npc_berta_viuva",
+        "loc_casa_berta_ars"
+      ],
+      "tags": [
+        "casa",
+        "berta"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000225",
+        "day": 162022,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0103",
+      "statement": "O Schatten de Dante leva dentro da própria sombra quem ele leva junto, ao lado dele, Quincy ou não; sozinho pela sombra só viaja o Quincy que ele autoriza (Gerard e Pernida). Leitura da mesa do 'usa a própria sombra como quiser' da ficha (T000225)",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "schatten",
+        "poder"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000225",
+        "day": 162022,
+        "by": "event"
+      }
     }
   ]
 }

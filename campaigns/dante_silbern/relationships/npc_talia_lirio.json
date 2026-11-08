@@ -27,6 +27,12 @@
           "turn": "T000151",
           "change": 1,
           "reason": "Sete cenas na S0003; Dante pagou uma hora só para lhe oferecer refúgio no Lichtreich, sem tocar nela (T000146): ninguém nunca lhe deu uma saída"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Uma cena na sessão; o refúgio oferecido na S0003 segue de pé, sem cena nova com ele"
         }
       ]
     }

@@ -24,19 +24,33 @@
     "Que o Rei a chame de novo para o banho, sem pedir dele mais do que ele dá",
     "Arrumar as coisas da casa para a viagem ao Vale"
   ],
-  "mood": "quieta e contente, de orelhas que sobem sozinhas",
-  "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
+  "mood": "quieta, de orelhas em pé, no Vale pela primeira vez",
+  "trajectory": {
+    "procura": "um lugar no Lichtreich pelo próprio trabalho, perto do Rei, sem pedir dele mais do que ele dá",
+    "evita": "graduação que não tem e parecer mais do que é",
+    "oferece": "as duas facas, o trabalho de estrada e a lealdade jurada da vida inteira"
+  },
   "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000222",
-    "decision": "Treina facas com Gerard no pátio ao clarear, corrigindo o pé de trás",
+    "turn": "T000225",
+    "decision": "Vai ao Vale com o Rei; põe a mão no braço dele para entrar na sombra, sem perguntar",
     "uses_knowledge": [
-      "K1671"
+      "K1676"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000222",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000225",
   "next_initiative": {
     "day": 162025
-  }
+  },
+  "reflections": [
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: jurou a vida e bebeu o sangue; entrou na sombra do Rei segurando o braço dele, e é a primeira vez que vê o Vale",
+      "from_knowledge": [
+        "K1284",
+        "K1707"
+      ]
+    }
+  ]
 }

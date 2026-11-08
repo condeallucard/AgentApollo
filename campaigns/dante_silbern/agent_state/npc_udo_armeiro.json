@@ -1,22 +1,28 @@
 {
   "npc": "npc_udo_armeiro",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Forjar a ombreira de Gerard e dizer na porta que armou o homem que venceu o Rei do Norte",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [
-    "Forjar a ombreira de Gerard se o senhor dos Quincy aceitar"
+    "Forjar a ombreira de Gerard até o fim da tarde do dia 26"
   ],
-  "mood": "maravilhado com a mordida, ansioso pela resposta",
+  "mood": "contente, com o cordão de nós no bolso",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000222",
-    "decision": "Vem à casa dos Quincy oferecer a Gerard uma ombreira nova de aço de anão, de graça, em três dias de forja, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte; a ombreira mordida fica com Gerard",
+    "turn": "T000225",
+    "decision": "Tira a medida do ombro de Gerard com um cordão de nós, promete a ombreira para o fim da tarde do dia 26 e volta à forja da rua dos Ferreiros",
     "uses_knowledge": [
-      "K1688",
-      "K1689"
+      "K1681"
     ]
   },
   "reflections": [],
   "wants_checked": 162022,
   "static_decisions": 0,
-  "last_appearance_turn": "T000222"
+  "last_appearance_turn": "T000225"
 }

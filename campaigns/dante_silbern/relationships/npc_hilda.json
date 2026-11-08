@@ -21,18 +21,24 @@
     },
     {
       "to": "pc_dante",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Uma noite com Dante, sem promessa; que o pai veja na Casa Silbern um apoio",
       "wound": "",
-      "last_scene": null,
+      "last_scene": "T000227",
       "history": [
         {
           "session": "S0003",
           "turn": "T000137",
           "change": 1,
           "reason": "Onze cenas de negociação na S0003; o Dante cumpriu a demonstração sem morte, curou o vencido e liberou o relato com o nome dele (T000134)"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 1,
+          "reason": "Na S0004 abriu a audiência pelo Vale, guardou a carta de mana para o pai, contou a Dante o que deduz de Rudolf e passou a noite com ele; a porta dela fica aberta (uma noite, sem promessa nem romance)"
         }
       ]
     }

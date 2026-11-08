@@ -398,13 +398,29 @@
       },
       "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0025",
+      "day": 162025,
+      "description": "A ombreira de aço de anão de Gerard fica pronta na forja de Udo, na rua dos Ferreiros de Ars; Gerard vai buscá-la pela sombra",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "actors": [
+          "npc_udo_armeiro",
+          "npc_gerard"
+        ],
+        "importance": 3
+      },
+      "at": "tarde",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 19,
-    "violence": 1,
-    "tragedy": 0
+    "slavery": 20,
+    "violence": 2,
+    "tragedy": 1
   },
   "theme_skips": {
     "violence": 0,

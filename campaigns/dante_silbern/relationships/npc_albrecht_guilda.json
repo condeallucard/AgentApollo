@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_dante",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
       "wants": "",
       "wound": "",
-      "last_scene": null,
+      "last_scene": "T000227",
       "history": [
         {
           "session": "S0001",
@@ -27,6 +27,12 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Revisão da S0003: Relação de guilda: pagamento e promoção são serviço; fica"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 1,
+          "reason": "Na S0004 segurou o cartão e o ninho para os Quincy, comprou a mantícora com o nome deles no lacre, aconselhou levar a terra a Hilda e escreve ao mestre regional a favor da filial no Vale"
         }
       ]
     },

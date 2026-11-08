@@ -21,6 +21,12 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Revisão da S0003: Uma cena: fica"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Iniciativa fora de cena, sem Dante"
         }
       ]
     }

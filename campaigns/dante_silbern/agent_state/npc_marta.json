@@ -34,6 +34,14 @@
       "from_knowledge": [
         "K0451"
       ]
+    },
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: o filho a fez regente do Vale por carta, e o quarto de cima segue arrumado para quando ele trouxer os companheiros",
+      "from_knowledge": [
+        "K1592",
+        "K1193"
+      ]
     }
   ],
   "trajectory": "Acolhe o desejo do filho de governar cuidando das pessoas e preserva o vínculo da família com os companheiros dele",

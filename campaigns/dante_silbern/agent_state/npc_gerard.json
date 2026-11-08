@@ -32,17 +32,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver como está Rolf no mercado, por ordem do Rei"
+    "Buscar pela sombra a ombreira nova na forja de Udo no dia 26"
   ],
-  "mood": "obediente e alegre, com uma ordem do Rei para cumprir",
+  "mood": "orgulhoso, de ombro medido",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000222",
-    "decision": "Treina Frida com a vara de freixo ao clarear; no desjejum ri de Rolf; à oferta do armeiro, ergue a ombreira mordida e não a entrega",
+    "turn": "T000225",
+    "decision": "Aceita o aço de Udo para o ombro e guarda a ombreira mordida; diz que ele mesmo vai buscar a nova pela sombra no dia 26; deixa Udo tirar a medida e parte com o Rei",
     "uses_knowledge": [
-      "K1673"
+      "K1682"
     ]
   },
   "reflections": [
@@ -59,6 +59,14 @@
       "from_knowledge": [
         "K0489"
       ]
+    },
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: abriu o golem até a brasa e ficou de pé no ninho ao lado do Rei; agora um anão vai pôr o ombro dele dentro do aço, e foi o Rei quem disse que o ombro é dele",
+      "from_knowledge": [
+        "K1436",
+        "K1696"
+      ]
     }
   ],
   "trajectory": {
@@ -67,6 +75,6 @@
     "oferece": "a força e a voz do coração do Rei em toda porta"
   },
   "wants_checked": 162022,
-  "static_decisions": 2,
-  "last_appearance_turn": "T000222"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000225"
 }

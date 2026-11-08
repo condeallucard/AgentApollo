@@ -27,6 +27,12 @@
           "turn": "T000137",
           "change": 1,
           "reason": "Na S0003 entrou na Casa Imperial Silbern e venceu o Rei do Norte em nome do rei; no T000134 Dante disse que quem se junta a ele é família"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Já é casa/família (5); na S0004 lutou o golem e o ninho ao lado do Rei e ganhou o aço de Udo: o nível não tem para onde subir"
         }
       ]
     },
@@ -58,6 +64,13 @@
       "bond": 0,
       "attitude": "neutral",
       "wants": "Vencê-lo em demonstração nãoletal e mostrar a força dos Quincy diante do rei"
+    },
+    {
+      "to": "npc_udo_armeiro",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o aço do anão aguente dente e garra no ombro do coração do Rei"
     }
   ]
 }

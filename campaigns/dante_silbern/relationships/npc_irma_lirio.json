@@ -27,6 +27,12 @@
           "turn": "T000151",
           "change": 1,
           "reason": "Cinco cenas na S0003; ganhou dele nos dados, 11 contra 6, e ele disse que o dinheiro era dela, sem exigir a subida (T000143–T000145)"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Uma cena na sessão, sem nada que mude o laço"
         }
       ]
     }

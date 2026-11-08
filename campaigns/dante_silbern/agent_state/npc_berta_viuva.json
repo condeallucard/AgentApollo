@@ -3,22 +3,37 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Comprar ela mesma a carne e os mantimentos da casa",
-    "Cuidar da casa fechada enquanto os Quincy estiverem no Vale"
+    "Cuidar da casa fechada enquanto os Quincy estiverem no Vale",
+    "Comprar ela mesma a carne e os mantimentos da casa"
   ],
-  "mood": "no lugar dela, de concha na mão",
+  "mood": "com a chave no avental",
   "next_initiative": {
     "day": 162025
   },
   "last_decision": {
-    "turn": "T000222",
-    "decision": "Chega antes do galo com a gamela e a farinha, passa a mão na tina nova encaixada na marca da velha, acende o fogão e serve o desjejum; diz a Rolf que ele pagou caro o toucinho e que a carne, daqui em diante, ela compra",
+    "turn": "T000225",
+    "decision": "Fica com a casa fechada pelo preço que ela mesma pediu, 150 por mês; guarda a chave e diz que a casa fica como está",
     "uses_knowledge": [
       "K1646"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: vendeu a casa do marido a um moço que pagou à vista e trouxe uma tina nova para o lugar da que pagou o enterro; ficou com a chave",
+      "from_knowledge": [
+        "K1636",
+        "K1656",
+        "K1704"
+      ]
+    }
+  ],
   "wants_checked": 162022,
   "static_decisions": 0,
-  "last_appearance_turn": "T000222"
+  "last_appearance_turn": "T000225",
+  "trajectory": {
+    "procura": "a casa do marido de pé e cuidada, e não passar aperto",
+    "evita": "quem fala bonito para pagar menos e mão estranha nas coisas do marido",
+    "oferece": "a cozinha, a conta de cabeça e a chave da casa"
+  }
 }

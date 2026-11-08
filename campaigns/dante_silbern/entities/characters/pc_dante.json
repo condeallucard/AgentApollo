@@ -55,7 +55,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 4000,
+      "current": 3950,
       "max": 4000,
       "category": "calamidade"
     },
@@ -715,7 +715,7 @@
   "money": {
     "copper": 1357185
   },
-  "location": "loc_casa_berta_ars",
+  "location": "loc_vila_freixo",
   "conditions": [],
   "injuries": [],
   "titles": [],

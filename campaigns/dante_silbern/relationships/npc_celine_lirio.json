@@ -15,6 +15,12 @@
           "turn": "T000151",
           "change": 0,
           "reason": "Quatro cenas na S0003, de negócio: vendeu a hora de Talia; serviço não sobe vínculo"
+        },
+        {
+          "session": "S0004",
+          "turn": "T000227",
+          "change": 0,
+          "reason": "Bilhete e resposta pela filial: negócio da casa, sem laço novo"
         }
       ]
     }

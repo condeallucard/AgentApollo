@@ -1,0 +1,691 @@
+{
+  "turn": "T000227",
+  "session": "S0004",
+  "base_revision": 223,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 506
+  },
+  "player_input": "salvar e fechar a sessão S0004: revisão de vínculo, fama, ganchos e reflexões",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Revisão de fim da S0004: vínculo de cada NPC com cena (sobe, fica ou nasce, com history), reflexões, memórias cumpridas e o gancho do Wandenreich"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_hilda",
+      "op": "inc",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "revisão da S0004"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "append",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 1,
+        "reason": "Na S0004 abriu a audiência pelo Vale, guardou a carta de mana para o pai, contou a Dante o que deduz de Rudolf e passou a noite com ele; a porta dela fica aberta (uma noite, sem promessa nem romance)"
+      },
+      "reason": "o porquê do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000227",
+      "reason": "revisão da S0004"
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "inc",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "revisão da S0004"
+    },
+    {
+      "by": "npc:npc_albrecht_guilda",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 1,
+        "reason": "Na S0004 segurou o cartão e o ninho para os Quincy, comprou a mantícora com o nome deles no lacre, aconselhou levar a terra a Hilda e escreve ao mestre regional a favor da filial no Vale"
+      },
+      "reason": "o porquê do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000227",
+      "reason": "revisão da S0004"
+    },
+    {
+      "by": "npc:npc_rei_konrad",
+      "op": "append",
+      "file": "relationships/npc_rei_konrad.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que os Quincy fiquem neutros na sucessão enquanto ele viver; deve o coração ao curador da estrada de Ars",
+        "wound": "",
+        "last_scene": "T000227",
+        "history": [
+          {
+            "session": "S0004",
+            "turn": "T000227",
+            "change": 1,
+            "reason": "Na S0004 Dante curou o coração dele na audiência; ele cedeu o Vale em soberania, deu a porta aberta e o Foro Silbern"
+          }
+        ]
+      },
+      "reason": "aresta com o PC nasce na revisão da S0004"
+    },
+    {
+      "by": "npc:npc_bruno_camareiro",
+      "op": "create",
+      "file": "relationships/npc_bruno_camareiro.json",
+      "value": {
+        "from": "npc_bruno_camareiro",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Pagar o que a Coroa contrata, com as cabeças na mão antes da moeda",
+            "wound": "",
+            "last_scene": "T000227",
+            "history": [
+              {
+                "session": "S0004",
+                "turn": "T000227",
+                "change": 0,
+                "reason": "Na S0004 pagou o contrato das wyverns e entregou o Foro Silbern: trato da Coroa, sem laço próprio"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "aresta com o PC nasce na revisão da S0004"
+    },
+    {
+      "by": "npc:npc_wanda_ana",
+      "op": "create",
+      "file": "relationships/npc_wanda_ana.json",
+      "value": {
+        "from": "npc_wanda_ana",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o de branco volte ao Remo Quebrado e ponha o braço no barril",
+            "wound": "",
+            "last_scene": "T000227",
+            "history": [
+              {
+                "session": "S0004",
+                "turn": "T000227",
+                "change": 0,
+                "reason": "Na S0004 viu Dante no Remo Quebrado, que saiu sem a queda de braço; só se conhecem de vista"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "aresta com o PC nasce na revisão da S0004"
+    },
+    {
+      "by": "npc:npc_lene_elfa",
+      "op": "create",
+      "file": "relationships/npc_lene_elfa.json",
+      "value": {
+        "from": "npc_lene_elfa",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Nada dele por ora; toca a viela e ouve o que dizem dos de branco",
+            "wound": "",
+            "last_scene": "T000227",
+            "history": [
+              {
+                "session": "S0004",
+                "turn": "T000227",
+                "change": 0,
+                "reason": "Na S0004 tocou a viela no Remo Quebrado enquanto Dante passava; só de vista"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "aresta com o PC nasce na revisão da S0004"
+    },
+    {
+      "by": "npc:npc_gerard",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Já é casa/família (5); na S0004 lutou o golem e o ninho ao lado do Rei e ganhou o aço de Udo: o nível não tem para onde subir"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Já é casa/família (5); na S0004 tirou o núcleo, escreveu o relatório das wyverns e virou a inteligência do Vale: o nível não tem para onde subir"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Declarado (4) desde o despertar; na S0004 deu a cúpula da Blut Vene, a Guarda das Almas e a bênção do peso das almas, que é o jeito dele de ser pai: nada mudou no laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_udo_armeiro",
+      "op": "append",
+      "file": "relationships/npc_udo_armeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Duas cenas: o laço dele é com Gerard; com Dante, só a oferta e a resposta"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_otto",
+      "op": "append",
+      "file": "relationships/npc_otto.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Já é casa/família (5); recebeu por carta a regência do Vale por ora, sem cena com o filho"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_hans",
+      "op": "append",
+      "file": "relationships/npc_hans.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Já é casa/família (5); recebeu por carta a fazenda do Vale por ora, sem cena com o filho"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_vera_casa",
+      "op": "append",
+      "file": "relationships/npc_vera_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena fora, sem Dante; pede para ser avisada quando ele voltar, o laço espera a volta"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_barao_walter",
+      "op": "append",
+      "file": "relationships/npc_barao_walter.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_helga_guilda",
+      "op": "append",
+      "file": "relationships/npc_helga_guilda.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena de balcão, trabalho da guilda"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_otto_curtidor",
+      "op": "append",
+      "file": "relationships/npc_otto_curtidor.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena de ofício, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_elsa_casa",
+      "op": "append",
+      "file": "relationships/npc_elsa_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem Dante por perto"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_ilse_casa",
+      "op": "append",
+      "file": "relationships/npc_ilse_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_celine_lirio",
+      "op": "append",
+      "file": "relationships/npc_celine_lirio.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Bilhete e resposta pela filial: negócio da casa, sem laço novo"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_sena_lirio",
+      "op": "append",
+      "file": "relationships/npc_sena_lirio.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_nina_casa",
+      "op": "append",
+      "file": "relationships/npc_nina_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_talia_lirio",
+      "op": "append",
+      "file": "relationships/npc_talia_lirio.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão; o refúgio oferecido na S0003 segue de pé, sem cena nova com ele"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_irma_lirio",
+      "op": "append",
+      "file": "relationships/npc_irma_lirio.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Uma cena na sessão, sem nada que mude o laço"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_lina_candeeiro",
+      "op": "append",
+      "file": "relationships/npc_lina_candeeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Iniciativa fora de cena, sem Dante"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_mara_casa",
+      "op": "append",
+      "file": "relationships/npc_mara_casa.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Iniciativa fora de cena, sem Dante"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_silas_tecidos",
+      "op": "append",
+      "file": "relationships/npc_silas_tecidos.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000227",
+        "change": 0,
+        "reason": "Iniciativa fora de cena, sem Dante"
+      },
+      "reason": "revisão da S0004: fica"
+    },
+    {
+      "by": "npc:npc_gerard",
+      "op": "append",
+      "file": "agent_state/npc_gerard.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0004",
+        "text": "Guarda da sessão: abriu o golem até a brasa e ficou de pé no ninho ao lado do Rei; agora um anão vai pôr o ombro dele dentro do aço, e foi o Rei quem disse que o ombro é dele",
+        "from_knowledge": [
+          "K1436",
+          "K1696"
+        ]
+      },
+      "reason": "reflexão de fim da S0004"
+    },
+    {
+      "by": "npc:npc_pernida",
+      "op": "append",
+      "file": "agent_state/npc_pernida.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0004",
+        "text": "Guarda da sessão: tirou o núcleo da gaiola e o pôs na mesa do rei; o Vale virou do filho, e ainda não sabe por que o povo de lá pesa",
+        "from_knowledge": [
+          "K1348",
+          "K1710"
+        ]
+      },
+      "reason": "reflexão de fim da S0004"
+    },
+    {
+      "by": "npc:npc_frida",
+      "op": "set",
+      "file": "agent_state/npc_frida.json",
+      "path": "reflections",
+      "value": [
+        {
+          "session": "S0004",
+          "text": "Guarda da sessão: jurou a vida e bebeu o sangue; entrou na sombra do Rei segurando o braço dele, e é a primeira vez que vê o Vale",
+          "from_knowledge": [
+            "K1284",
+            "K1707"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim da S0004 (primeira)"
+    },
+    {
+      "by": "npc:npc_rolf",
+      "op": "set",
+      "file": "agent_state/npc_rolf.json",
+      "path": "reflections",
+      "value": [
+        {
+          "session": "S0004",
+          "text": "Guarda da sessão: recusou a taça e aceitou a pasta da defesa como trabalho; entrou na sombra do Rei de cara fechada, e lá dentro era quieto",
+          "from_knowledge": [
+            "K1282",
+            "K1423",
+            "K1708"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim da S0004 (primeira)"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "reflections",
+      "value": [
+        {
+          "session": "S0004",
+          "text": "Guarda da sessão: abriu ao pai a porta do Vale, guardou a carta que só ela e ele abrem e deixou o curador entrar no quarto dela, sem promessa",
+          "from_knowledge": [
+            "K1558",
+            "K1562",
+            "K1579"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim da S0004 (primeira)"
+    },
+    {
+      "by": "npc:npc_aden",
+      "op": "append",
+      "file": "agent_state/npc_aden.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0004",
+        "text": "Guarda da sessão: deu ao filho a cúpula, a Guarda das Almas e um dia para ver o peso das almas; viu o filho chegar à terra que é dele",
+        "from_knowledge": [
+          "K1486",
+          "K1567",
+          "K1705"
+        ]
+      },
+      "reason": "reflexão de fim da S0004"
+    },
+    {
+      "by": "npc:npc_berta_viuva",
+      "op": "append",
+      "file": "agent_state/npc_berta_viuva.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0004",
+        "text": "Guarda da sessão: vendeu a casa do marido a um moço que pagou à vista e trouxe uma tina nova para o lugar da que pagou o enterro; ficou com a chave",
+        "from_knowledge": [
+          "K1636",
+          "K1656",
+          "K1704"
+        ]
+      },
+      "reason": "reflexão de fim da S0004"
+    },
+    {
+      "by": "npc:npc_rei_konrad",
+      "op": "set",
+      "file": "agent_state/npc_rei_konrad.json",
+      "path": "reflections",
+      "value": [
+        {
+          "session": "S0004",
+          "text": "Guarda da sessão: o coração parou de doer na mão de um rapaz de branco da estrada de Ars, e por isso o Vale do Freixo não é mais da Coroa",
+          "from_knowledge": [
+            "K1375",
+            "K1392"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim da S0004 (primeira)"
+    },
+    {
+      "by": "npc:npc_hans",
+      "op": "append",
+      "file": "agent_state/npc_hans.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0004",
+        "text": "Guarda da sessão: o filho mandou carta com a fazenda do Vale nas mãos dele; já pede cotação em nome dela",
+        "from_knowledge": [
+          "K1593"
+        ]
+      },
+      "reason": "reflexão de fim da S0004"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "append",
+      "file": "agent_state/npc_marta.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0004",
+        "text": "Guarda da sessão: o filho a fez regente do Vale por carta, e o quarto de cima segue arrumado para quando ele trouxer os companheiros",
+        "from_knowledge": [
+          "K1592",
+          "K1193"
+        ]
+      },
+      "reason": "reflexão de fim da S0004"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_wandenreich].hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. No dia 21 da primavera de K450, por tratado com o rei Konrad, o Vale do Freixo virou território soberano da casa (dom_vale_freixo): a Coroa conserta a ponte, perdoou os atrasados e solta as nove famílias em servidão por essa dívida (o arauto chega a Freixo no dia 43), e deixa 40 guardas no máximo uma estação; o núcleo foi para a Coroa; o ninho das cinco wyverns foi limpo e pago na mesma noite (1.200.000 cobres, reservados ao Vale); neutralidade na sucessão enquanto Konrad viver; porta aberta no palácio e Foro Silbern. Os Quincy são donos da casa de pedra da rua dos Tanoeiros, em Ars, fechada aos cuidados de Berta desde o dia 23. No dia 23 de manhã, Dante, Gerard, Pernida, Frida e Rolf chegaram pela sombra a Freixo sem serem vistos: o povo ainda não sabe que mudou de senhor, e muitos adultos carregam peso de alma. Pernida é a inteligência e Rolf a defesa do Vale (temporário); Marta regente e Hans fazenda, por carta. Rolf jura ou não no fim da primavera; Frida é a primeira portadora do sangue. Gerard busca a ombreira de Udo no dia 26. Gerard e Pernida buscam adultos voluntários com potencial (G3).",
+      "reason": "gancho conferido no fim da S0004"
+    },
+    {
+      "by": "npc:npc_hilda",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "vencer a sucessão com apoios de interesse claro, e a casa Silbern como amiga do pai e dela",
+        "evita": "fórmula de lealdade sem interesse dito, e promessa que a corte possa usar contra ela",
+        "oferece": "a porta do palácio, o que ela deduz da corte e uma noite sem promessa"
+      },
+      "reason": "NPC de vínculo 2 (policies/npc_conduct.md, Trajetória)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.unique",
+      "value": "a mancha de tinta seca no dedo médio direito, que nunca sai de todo, e a boca larga que fica reta quando ela pensa",
+      "reason": "NPC de vínculo 2: o detalhe que só ela tem (da ficha)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0007",
+      "M0010"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 224,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 506,
+    "label": "K450 Primavera 23, 08:26"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T18:27:56+00:00",
+  "seal": "da6082877339de6d14aaf58d8b5fec3163f5b5454d2687caba67afcb4ad439b7"
+}

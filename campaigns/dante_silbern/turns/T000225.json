@@ -1,0 +1,628 @@
+{
+  "turn": "T000225",
+  "session": "S0004",
+  "base_revision": 221,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 466
+  },
+  "player_input": "Dizer a Gerard que a ombreira é dele: se quiser, ele mesmo vai buscar e usa Schatten. Partir agora por Schatten, com quem for; Berta cuida da casa fechada.",
+  "intent": {
+    "type": "travel.shadow",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra; Gerard aceita o aço de Udo, que tira a medida e marca o dia 26. Berta fica com a casa fechada. Os Quincy partem pelo Schatten: Gerard e Pernida pela sombra deles, Frida e Rolf dentro da sombra de Dante, até o arco da ponte quebrada de Freixo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: decisões consensuais e Schatten pelo poder herdado (cast c1, 50 de mana). Revisão de vínculo pedida pelo jogador: Frida, Rolf e Berta sobem 1→2 (confiança) pelas cenas da S0004. O rumor da cessão (R0008) só chega a loc_asura no dia 162110: Freixo não sabe. A bênção de Aden (até o fim do dia 23) mostra o peso das almas em Freixo, sem dizer de quê",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Aceita o aço de Udo para o ombro e guarda a ombreira mordida; diz que ele mesmo vai buscar a nova pela sombra no dia 26; deixa Udo tirar a medida e parte com o Rei",
+      "uses_knowledge": [
+        "K1682"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "orgulhoso, de ombro medido",
+        "intentions": [
+          "Buscar pela sombra a ombreira nova na forja de Udo no dia 26"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_udo_armeiro",
+      "decision": "Tira a medida do ombro de Gerard com um cordão de nós, promete a ombreira para o fim da tarde do dia 26 e volta à forja da rua dos Ferreiros",
+      "uses_knowledge": [
+        "K1681"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente, com o cordão de nós no bolso",
+        "intentions": [
+          "Forjar a ombreira de Gerard até o fim da tarde do dia 26"
+        ],
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Forjar a ombreira de Gerard e dizer na porta que armou o homem que venceu o Rei do Norte",
+            "priority": 4,
+            "status": "active"
+          }
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Fica com a casa fechada pelo preço que ela mesma pediu, 150 por mês; guarda a chave e diz que a casa fica como está",
+      "uses_knowledge": [
+        "K1646"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "com a chave no avental",
+        "intentions": [
+          "Cuidar da casa fechada enquanto os Quincy estiverem no Vale",
+          "Comprar ela mesma a carne e os mantimentos da casa"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Vai ao Vale com o Rei; põe a mão no braço dele para entrar na sombra, sem perguntar",
+      "uses_knowledge": [
+        "K1676"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quieta, de orelhas em pé, no Vale pela primeira vez"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Vai ao Vale com os Quincy e aceita entrar na sombra de Dante, de cara fechada; ao sair, mede o rio e a ponte antes de falar",
+      "uses_knowledge": [
+        "K1678"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desconfiado da sombra, atento ao vau",
+        "intentions": [
+          "Medir o serviço no Vale até o fim da primavera"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Vai pela própria sombra e pergunta a Rolf como foi dentro da do Rei",
+      "uses_knowledge": [
+        "K1677"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso, com uma pergunta para Rolf"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vai junto, como sempre; em Freixo senta na pedra caída da ponte e põe a mão direita na água do rio, calado",
+      "uses_knowledge": [
+        "K1680"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "calado, de mão na água",
+        "trajectory": {
+          "procura": "ver o fim desta vida do filho sem saber qual será e segurar as almas do Elo quando caírem",
+          "evita": "resolver o problema do filho por ele ou falar por cima da decisão dele",
+          "oferece": "bênção pequena sem pedido, a voz em três batidas, e o coração e a mão (Gerard e Pernida) agindo no mundo"
+        }
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_lina_candeeiro",
+      "decision": "Fecha as contas da noite no Candeeiro e deixa o recado de trabalho de Mira pregado à vista, no batente, para o próximo viajante; quem voltar ao Candeeiro o vê",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de contas fechadas",
+        "last_initiative": "T000225"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mara_casa",
+      "decision": "Ao fechar o livro dos horários, pergunta a Vera se ela recebe de novo o moço de branco dos Quincy e em que termos; Vera diz que sim, e Mara anota que, quando ele voltar, é levado direto a ela",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "npc_vera_casa"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de livro aberto, com um nome anotado",
+        "last_initiative": "T000225",
+        "intentions": [
+          "Administrar o salão e os horários da noite",
+          "Levar o moço de branco dos Quincy direto a Vera quando ele voltar"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_silas_tecidos",
+      "decision": "Pede à filial da guilda os nomes de três escoltas para a remessa de tecidos e não fecha com nenhuma antes de comparar; o pedido fica no balcão de Albrecht",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "comparando escoltas",
+        "last_initiative": "T000225"
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -50,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_udo_armeiro",
+        "bond": 0,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que o aço do anão aguente dente e garra no ombro do coração do Rei"
+      },
+      "reason": "Udo forja a ombreira nova de Gerard"
+    },
+    {
+      "by": "npc:npc_frida",
+      "op": "inc",
+      "file": "relationships/npc_frida.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "revisão de vínculo: juramento, sangue e o banho da S0004"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_frida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000225",
+        "change": 1,
+        "reason": "Na S0004 jurou ao Rei lealdade da vida inteira, recebeu a gota do sangue (primeira portadora), desceu atrás dele ao labirinto e deu banho nele na tina nova; agora entra na sombra dele sem perguntar"
+      },
+      "reason": "o porquê do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_frida.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000225",
+      "reason": "última cena com o PC"
+    },
+    {
+      "by": "npc:npc_rolf",
+      "op": "inc",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "revisão de vínculo: as cenas da S0004"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000225",
+        "change": 1,
+        "reason": "Na S0004 desceu ao labirinto atrás de Dante, aceitou a pasta da defesa do Vale como trabalho, fez a provisão da casa e entra na sombra do Rei para ir ao Vale; ainda não jurou"
+      },
+      "reason": "o porquê do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000225",
+      "reason": "última cena com o PC"
+    },
+    {
+      "by": "npc:npc_berta_viuva",
+      "op": "inc",
+      "file": "relationships/npc_berta_viuva.json",
+      "path": "edges[to=pc_dante].bond",
+      "value": 1,
+      "reason": "revisão de vínculo: as cenas da S0004"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_berta_viuva.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0004",
+        "turn": "T000225",
+        "change": 1,
+        "reason": "Dante pagou à vista a casa do marido pelo preço dela, pagou adiantado o primeiro mês e trouxe a tina nova para o lugar da que ela vendeu para o enterro; agora deixa a casa e a chave nas mãos dela"
+      },
+      "reason": "o porquê do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_berta_viuva.json",
+      "path": "edges[to=pc_dante].last_scene",
+      "value": "T000225",
+      "reason": "última cena com o PC"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_berta_viuva.json",
+      "path": "edges[to=pc_dante].wants",
+      "value": "Que os Quincy voltem para uma casa limpa e de despensa cheia, e que ninguém mexa nas coisas do marido",
+      "reason": "a senhoria virou a cozinheira e a guardiã da casa"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0025",
+        "day": 162025,
+        "description": "A ombreira de aço de anão de Gerard fica pronta na forja de Udo, na rua dos Ferreiros de Ars; Gerard vai buscá-la pela sombra",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "actors": [
+            "npc_udo_armeiro",
+            "npc_gerard"
+          ],
+          "importance": 3
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_vila_freixo",
+      "reason": "Schatten até Freixo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_vila_freixo",
+      "reason": "na sombra de Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_vila_freixo",
+      "reason": "na sombra de Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_vila_freixo",
+      "reason": "pela sombra autorizada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_vila_freixo",
+      "reason": "pela sombra autorizada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_udo_armeiro.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "volta à forja da rua dos Ferreiros"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mira_candeeiro",
+      "item": {
+        "belief": "Lina deixou o recado de trabalho dela pregado à vista no batente do Candeeiro, para o próximo viajante",
+        "about": [
+          "npc_lina_candeeiro"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_lina_candeeiro"
+      }
+    },
+    {
+      "holder": "npc_vera_casa",
+      "item": {
+        "belief": "Mara anotou no livro dos horários que deve avisá-la quando o moço de branco dos Quincy voltar à casa, e levá-lo direto a ela",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mara_casa"
+      }
+    },
+    {
+      "holder": "npc_albrecht_guilda",
+      "item": {
+        "belief": "Silas, mercador de tecidos, pediu à filial os nomes de três escoltas para uma remessa e não fecha com nenhuma antes de comparar",
+        "about": [
+          "npc_silas_tecidos"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_silas_tecidos"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Desde a manhã do dia 23 da primavera de K450, a casa da rua dos Tanoeiros está fechada aos cuidados de Berta, a 150 cobres por mês, enquanto os Quincy estão no Vale",
+      "about": [
+        "npc_berta_viuva",
+        "loc_casa_berta_ars"
+      ],
+      "tags": [
+        "casa",
+        "berta"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "O Schatten de Dante leva dentro da própria sombra quem ele leva junto, ao lado dele, Quincy ou não; sozinho pela sombra só viaja o Quincy que ele autoriza (Gerard e Pernida). Leitura da mesa do 'usa a própria sombra como quiser' da ficha (T000225)",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "schatten",
+        "poder"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra. Gerard aceita o aço de Udo e guarda a ombreira mordida; Udo tira a medida do ombro com um cordão de nós e promete a peça para o fim da tarde do dia 26",
+      "witnesses": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_berta_viuva",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_udo_armeiro"
+      ],
+      "importance": 3,
+      "location": "loc_vila_freixo"
+    },
+    {
+      "type": "trade",
+      "summary": "Berta fica com a casa da rua dos Tanoeiros fechada enquanto os Quincy estão no Vale, pelos 150 cobres por mês que ela pediu, e guarda a chave",
+      "witnesses": [
+        "npc_frida",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "importance": 3,
+      "location": "loc_vila_freixo"
+    },
+    {
+      "type": "travel",
+      "summary": "Do pátio da rua dos Tanoeiros, sem ninguém de fora ver, Dante canta o Schatten e leva Frida e Rolf dentro da própria sombra; Gerard e Pernida vão pela sombra deles. Os cinco saem da sombra sob o arco da ponte quebrada de Freixo, no Vale, de manhã, sem que ninguém do povoado veja",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_vila_freixo",
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden"
+    ],
+    "time_label": "manhã do dia 23, sob a ponte quebrada de Freixo",
+    "summary": "Freixo, no Vale do Freixo, manhã do dia 23: os Quincy saem da sombra sob o arco da ponte quebrada, sem serem vistos. O povoado ainda não sabe que mudou de senhor; pelo Vislumbre com a bênção de Aden, muitos adultos que atravessam o vau carregam peso de alma.",
+    "last_image": "Uma mulher de lenço atravessa o vau com um cesto de nabos na cabeça, e o peso dela é o mais fundo da margem."
+  },
+  "menu": {
+    "options": [
+      "Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.",
+      "Perguntar na margem quem fala por Freixo e ir até essa pessoa como o novo senhor do Vale.",
+      "[Olhar do Rei] Abrir o Vislumbre sobre o povoado inteiro e ler onde o peso se junta.",
+      "Mandar Pernida ouvir o mercado e Gerard olhar a ponte, e seguir com Frida e Rolf atrás da mulher do cesto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Freixo, no Vale do Freixo · 🕰️ Dia 23 da primavera de K450, manhã · 📅 A ombreira nova de Gerard fica pronta na forja de Udo (dia 26, tarde) · O arauto da Coroa chega a Freixo (dia 43) · Segundo mês de Berta (dia 52) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nUdo ainda está com a colher no ar quando Dante fala.\n\n— O ombro é seu, Gerard. — A voz sai baixa, e a mesa de doze fica quieta para ouvir. — Se quiser o aço dele, vá buscá-lo você mesmo. Pela sombra.\n\nGerard olha para o Rei, depois para o anão, e o peito dele enche como fole de forja.\n\n— Eu quero! — Bate a mão na mesa, e a tigela de Udo pula. — Anão! O aço é seu, o ombro é meu, e a mordida fica comigo! No dia em que estiver pronto, eu mesmo atravesso a cidade pela sombra do Rei para buscar!\n\n— Pela o quê? — diz Udo.\n\n— Pela sombra! — Gerard abre os braços, como se fosse óbvio.\n\nUdo decide que não precisa entender. Larga a colher, tira do bolso do avental um cordão encerado cheio de nós e dá a volta na mesa. Gerard tira a túnica pela cabeça sem cerimônia. O anão sobe no banco para alcançar, passa o cordão pelo ombro direito dele, da clavícula à omoplata, depois em volta do braço, e conta os nós mexendo os lábios. Na terceira medida, para e encosta a palma no músculo, como quem bate num lingote para ouvir se está oco.\n\n— Ombro de boi — resmunga, satisfeito. — Fim da tarde do dia vinte e seis. Nem uma hora antes, que aço apressado racha.\n\nDesce do banco, termina o mingau de pé, em quatro colheradas, e sai pelo portão torcendo o gorro. Já está na rua quando a voz dele volta, alta, para a vizinhança inteira: — Fui eu que armei! Lembrem que fui eu!\n\n---\n\nBerta não espera que lhe digam. Raspa as tigelas, despeja a água do caldeirão no ralo do pátio e, quando Dante se vira para ela, já tem na mão a chave grande da porta da frente, de ferro preto, gasta no anel pelos dedos do marido.\n\n— Casa fechada, cento e cinquenta, moço. — Fecha a chave no bolso do avental e dá duas batidinhas por cima. — Venho de dois em dois dias, abro as janelas, bato os colchões. A carne, eu compro quando vocês voltarem. E ninguém mexe nas coisas do meu marido.\n\n— A casa fica nas suas mãos, Berta — diz Dante.\n\nEla olha para ele um instante a mais, com aquele peso de inverno que o Vislumbre ainda mostra nela. Depois funga e vira para o fogão.\n\n— Ficou nelas desde o primeiro dia, moço.\n\n🤝 Berta: afinidade → confiança\n\n---\n\nO pátio está vazio. O sol já passou do muro leste, e a sombra do poço cai comprida sobre a terra batida, até a beira da tina nova encostada na parede.\n\nDante para na ponta dela.\n\nA voz desce pela pedra do poço como se o poço tivesse fundo.\n\n— À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.\n\nA sombra sob os pés dele escurece. Não de noite: de tinta. Fica funda como água parada e não reflete nada.\n\n⚙️ Schatten · canto pleno · 50 de mana (a Coleta de Mana Pura corta o custo herdado pela metade) · mana 3950/4000\n\nGerard e Pernida não esperam. Cada um pisa na própria sombra no muro e afunda nela até o pescoço, Gerard rindo, a ombreira mordida presa de volta na armadura amassada, e some. Pernida afunda olhando para Rolf.\n\nFrida chega por trás de Dante e põe a mão no braço dele, sem perguntar. As orelhas estão em pé, e a mão está firme.\n\n🤝 Frida: afinidade → confiança\n\nRolf fica parado na beira da sombra, com a provisão no ombro e a mão no punho da espada. Olha para a tinta negra no chão do pátio, depois para Dante.\n\n— Isto tem fundo? — pergunta, rouco.\n\n— Tem fim — diz Dante.\n\nRolf solta o ar pelo nariz. É a resposta que ele dá a tudo o que não gosta e vai fazer de qualquer jeito. Ajeita a provisão e pisa.\n\n🤝 Rolf: afinidade → confiança\n\nDentro, não há chão nem frio, só um silêncio do tamanho de uma catedral vazia e a mão de Frida apertando o braço de Dante com mais força. Dura menos que um passo.\n\n---\n\nA primeira coisa que chega é o barulho da água.\n\nSaem da sombra funda sob o arco da ponte de Freixo, onde o sol da manhã não alcança. A ponte é de pedra cinza e foi bonita; agora termina no meio do rio, num toco de três arcos, e o quarto arco está deitado na água, em blocos cobertos de limo verde, com a corrente fazendo espuma branca entre eles. Por cima, na estrada, alguém pregou duas tábuas atravessadas no começo do toco para ninguém andar até a ponta.\n\nNinguém olha para baixo do arco. Estão todos ocupados com o vau.\n\nVinte passos rio abaixo, onde a água rasa corre larga sobre o cascalho, Freixo atravessa o rio a pé. Um carroceiro de barba grisalha puxa o boi pela argola do focinho, com a água no joelho, xingando baixinho a cada pedra. Duas lavadeiras batem roupa numa laje da margem e discutem o preço do sal sem levantar os olhos. Um menino de pés descalços toca seis gansos para o outro lado com uma vara, e os gansos não querem ir. Na margem de cima, as primeiras casas de Freixo sobem pela encosta, de pedra até a janela e madeira dali para cima, com fumaça de pão saindo de três chaminés e um sino pequeno batendo a hora em algum lugar que não se vê.\n\nE pesa.\n\nCom a bênção de Aden ainda no Vislumbre, Dante vê. O carroceiro carrega um peso velho, que dobra os ombros dele mais do que o boi. Uma das lavadeiras pesa; a outra, menos. O homem que desce a encosta com dois baldes pesa tanto que parece andar contra o vento. Não é todo mundo; o menino dos gansos não pesa nada, e um rapaz que assobia na margem também não. Mas a maioria dos adultos que atravessam aquele vau traz alguma coisa que puxa para o chão, e o Vislumbre não diz de quê.\n\nRolf é o primeiro a falar, e não é sobre a sombra.\n\n— O vau é bom. — Ele mede a água com os olhos, a corrente, as pedras. — Mas não passa carroça carregada com chuva. Por isso o boi daquele homem está vazio.\n\n— Como era lá dentro? — pergunta Pernida, que já está do lado dele, de capuz na cabeça. — Na sombra do Rei. Era escuro?\n\nRolf pensa.\n\n— Quieto — diz, por fim.\n\n— Mais quieto que a minha? — Pernida inclina a cabeça.\n\nRolf não responde, e Pernida guarda a falta de resposta como se fosse uma.\n\nGerard olha para cima, para o toco da ponte, com as mãos na cintura.\n\n— Uma ponte quebrada no Vale do Rei! — anuncia, e a voz se perde no barulho da corrente antes de chegar à margem. — A Coroa que conserte depressa, ou eu mesmo carrego as pedras!\n\nFrida não diz nada. Ficou ao lado de Dante, a mão já fora do braço dele, olhando para as casas da encosta com as orelhas viradas para o sino. É a primeira vez que ela vê o Vale.\n\nAden está sentado num dos blocos caídos do quarto arco, no meio da espuma, onde nenhum homem conseguiria sentar seco. A manga esquerda pende vazia. A mão direita está mergulhada no rio até o pulso, e ele mantém os olhos fechados, como quem escuta a água contar alguma coisa. Não diz nada.\n\nNa margem, uma mulher de lenço desbotado entra no vau com um cesto de nabos equilibrado na cabeça. Anda devagar, firme, segurando a saia acima do joelho com a mão livre. É magra, das que trabalham desde antes do sol, e o peso que o Vislumbre mostra nela é o mais fundo de toda a margem: puxa tanto que Dante quase espera vê-la afundar a cada passo.\n\nEla não afunda. Atravessa, sobe a margem do outro lado e segue encosta acima, para o lado de onde vem o sino.\n\n1. Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.\n2. Perguntar na margem quem fala por Freixo e ir até essa pessoa como o novo senhor do Vale.\n3. [Olhar do Rei] Abrir o Vislumbre sobre o povoado inteiro e ler onde o peso se junta.\n4. Mandar Pernida ouvir o mercado e Gerard olhar a ponte, e seguir com Frida e Rolf atrás da mulher do cesto.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "heranca",
+      "spell_rank": "santo",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 50,
+      "mana_before": 4000,
+      "mana_after": 3950,
+      "effective_rank": "santo",
+      "potency_multiplier": 2.5,
+      "damage": "8d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Schatten: levar Frida e Rolf ao lado dele, dentro da própria sombra, da sombra do poço do pátio da rua dos Tanoeiros, em Ars, à sombra sob o arco da ponte quebrada de Freixo; Gerard e Pernida seguem pela sombra autorizada deles",
+      "velocidade": null,
+      "verso": "À sombra que me acompanha, uno a sombra que me espera. Abre o caminho.",
+      "heritage_power": "Schatten",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162022,
+    "to_day": 162022,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present' no config) não aparece há 20 cenas narradas — quem a carrega: fato F0018 «… abastada, uma serviçal adulta está presa por uma dívida impagável; a separação da família e o trabalho co…»; fato F0038 «… ao menos um serviçal adulto preso ao serviço por dívida impagável? → SIM…»; fato F0039 «…Na residência deWalter há servidão por dívida impagável,confirmada emD000060. Um serv…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 222,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 506,
+    "label": "K450 Primavera 23, 08:26"
+  },
+  "assigned": {
+    "events": [
+      "E000431",
+      "E000432",
+      "E000433"
+    ],
+    "knowledge": [
+      "K1690",
+      "K1691",
+      "K1692",
+      "K1693",
+      "K1694",
+      "K1695",
+      "K1696",
+      "K1697",
+      "K1698",
+      "K1699",
+      "K1700",
+      "K1701",
+      "K1702",
+      "K1703",
+      "K1704",
+      "K1705",
+      "K1706",
+      "K1707",
+      "K1708",
+      "K1709",
+      "K1710",
+      "K1711",
+      "K1712",
+      "K1713"
+    ],
+    "facts": [
+      "F0102",
+      "F0103"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T17:28:16+00:00",
+  "seal": "89d8d3933a40eba441898c1a445607c47f2a49335d3d834bb57f040410d9d108"
+}

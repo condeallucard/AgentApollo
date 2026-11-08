@@ -13,7 +13,11 @@
     "Ser o caminho da Casa Silbern até a Coroa no que o tratado prometeu ao Vale, para o pai ver nela um apoio"
   ],
   "mood": "contente sem mostrar, com a resposta guardada junto da carta",
-  "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
+  "trajectory": {
+    "procura": "vencer a sucessão com apoios de interesse claro, e a casa Silbern como amiga do pai e dela",
+    "evita": "fórmula de lealdade sem interesse dito, e promessa que a corte possa usar contra ela",
+    "oferece": "a porta do palácio, o que ela deduz da corte e uma noite sem promessa"
+  },
   "next_initiative": {
     "day": 162022
   },
@@ -115,5 +119,16 @@
       "request": "Indicar o homem maisforte presente emArs,fora dosQuincy,e transmitir-lhe o desafio deGerard",
       "responses_pending": false
     }
-  }
+  },
+  "reflections": [
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: abriu ao pai a porta do Vale, guardou a carta que só ela e ele abrem e deixou o curador entrar no quarto dela, sem promessa",
+      "from_knowledge": [
+        "K1558",
+        "K1562",
+        "K1579"
+      ]
+    }
+  ]
 }

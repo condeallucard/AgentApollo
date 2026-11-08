@@ -18,7 +18,7 @@
   "intentions": [
     "Segurar as almas do Elo quando caírem"
   ],
-  "mood": "satisfeito, em paz com o que deu",
+  "mood": "calado, de mão na água",
   "reflections": [
     {
       "session": "S0001",
@@ -33,17 +33,30 @@
       "from_knowledge": [
         "K0488"
       ]
+    },
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: deu ao filho a cúpula, a Guarda das Almas e um dia para ver o peso das almas; viu o filho chegar à terra que é dele",
+      "from_knowledge": [
+        "K1486",
+        "K1567",
+        "K1705"
+      ]
     }
   ],
-  "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
-  "last_appearance_turn": "T000222",
-  "static_decisions": 1,
-  "wants_checked": 162021,
+  "trajectory": {
+    "procura": "ver o fim desta vida do filho sem saber qual será e segurar as almas do Elo quando caírem",
+    "evita": "resolver o problema do filho por ele ou falar por cima da decisão dele",
+    "oferece": "bênção pequena sem pedido, a voz em três batidas, e o coração e a mão (Gerard e Pernida) agindo no mundo"
+  },
+  "last_appearance_turn": "T000225",
+  "static_decisions": 0,
+  "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000219",
-    "decision": "Levanta-se do degrau do poço e sai pelo portão fechado sem dizer nada, deixando a casa ao filho, como na noite do palácio",
+    "turn": "T000225",
+    "decision": "Vai junto, como sempre; em Freixo senta na pedra caída da ponte e põe a mão direita na água do rio, calado",
     "uses_knowledge": [
-      "K1560"
+      "K1680"
     ]
   },
   "next_initiative": {

@@ -15,22 +15,26 @@
     }
   ],
   "intentions": [
-    "Ir ao Vale com os Quincy e medir o serviço até o fim da primavera"
+    "Medir o serviço no Vale até o fim da primavera"
   ],
-  "mood": "satisfeito com a provisão feita",
-  "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante.",
+  "mood": "desconfiado da sombra, atento ao vau",
+  "trajectory": {
+    "procura": "medir o serviço dos Quincy até o fim da primavera antes de dar a resposta de lealdade",
+    "evita": "disputar prestígio por passatempo e prometer o que não vai cumprir",
+    "oferece": "a espada de placa S, o olho de estrada e a defesa do Vale como trabalho"
+  },
   "next_initiative": {
     "day": 162024
   },
   "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000222",
-    "decision": "Assiste ao treino; no desjejum diz que pagou o preço certo e cala diante da concha de Berta",
+    "turn": "T000225",
+    "decision": "Vai ao Vale com os Quincy e aceita entrar na sombra de Dante, de cara fechada; ao sair, mede o rio e a ponte antes de falar",
     "uses_knowledge": [
-      "K1672"
+      "K1678"
     ]
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -39,6 +43,17 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000222",
-  "location_note": "na cidade, por conta própria"
+  "last_appearance_turn": "T000225",
+  "location_note": "na cidade, por conta própria",
+  "reflections": [
+    {
+      "session": "S0004",
+      "text": "Guarda da sessão: recusou a taça e aceitou a pasta da defesa como trabalho; entrou na sombra do Rei de cara fechada, e lá dentro era quieto",
+      "from_knowledge": [
+        "K1282",
+        "K1423",
+        "K1708"
+      ]
+    }
+  ]
 }
