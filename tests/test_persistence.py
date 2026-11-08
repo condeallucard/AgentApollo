@@ -57,6 +57,16 @@ class SaveLoadTest(SandboxCase):
         self.play(menu=None, narrative="Klein sai na chuva.")
         self.assertIsNone(self.reopen().load("scene.json")["pending_menu"])
 
+    def test_narrated_meta_turn_keeps_the_scene(self):
+        """Achado dante_silbern T000207: um turno meta com nota OOC na narrativa (só memory.amend, menu null) apagou o menu
+        do T000206 e pôs o OOC em last_image. Turno de mesa não é cena: o menu e a última imagem ficam."""
+        menu = {"options": ["um", "dois", "três", "quatro", "cinco"], "free": "6. Outra ação (descreva)"}
+        self.play(menu=menu, narrative="A chuva aperta na ponte.\n\n1. um\n2. dois\n3. três\n4. quatro\n5. cinco\n6. Outra ação (descreva)")
+        self.play(intent={"type": "meta.config"}, menu=None, narrative="OOC: tags gravadas nas memórias.")
+        scene = self.reopen().load("scene.json")
+        self.assertEqual(scene["pending_menu"]["options"], menu["options"])
+        self.assertEqual(scene["last_image"], "A chuva aperta na ponte.")
+
     def test_json_is_written_canonically(self):
         """Arquivos de estado são JSON legível e estável (indent 2, UTF-8 sem escapes)."""
         c = self.reopen()

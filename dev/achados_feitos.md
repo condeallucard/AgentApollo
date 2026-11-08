@@ -4,6 +4,15 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · `dante_silbern` T000207 · **[DEV] o turno meta com nota OOC apagava o menu em aberto e a última imagem** ·
+  **leva 108**. O turno meta da leva 107 (só `memory.amend`, menu null) trazia o OOC na `narrative`; o `_apply_scene`
+  tratava qualquer narrativa como cena: zerou `scene.pending_menu` e gravou o OOC em `scene.last_image`. Agora o turno
+  `meta.*` não consome o menu nem troca a imagem (o meta que traz `menu` o serve de novo, como o T000208). Medido: 7 de 89
+  turnos meta das mesas tinham narrativa sem menu (dante T000088 e T000207; klein T000144, T000147, T000153, T000157,
+  T000158), todos nota de mesa. Teste novo em `test_persistence` (reprova no código antigo); o meta jogado numa cópia da
+  dante manteve o menu do T000209 e a imagem. `docs/state_format.md` §scene ajustado. O OOC da 107, que pedia esse turno,
+  foi a causa: admitido no OOC da 108.
+
 - 2026-11-07 · `dante_silbern` e `klein_caelwyn` (achado do Dev na leva 106, pedido do autor: "pode fazer e consertar") ·
   **[DEV] a memória persistente descartava calada a chave fora do formato** · **leva 107**. Medido: as `tags` de 3 memórias
   da dante (M0010–M0012) e o `about` de 4 da klein (M0082–M0085) sumiram no apply. Agora o item guarda `tags` (o

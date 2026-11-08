@@ -103,8 +103,9 @@ não regravou e que o relógio desmente o apply refaz como "<período> do dia N"
 `present` tem a ficha no `location` da cena (`SCENE_LOCATION_MISMATCH`; o patrono fica de fora).
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
-serve igual (mesmos números, mesmas opções). Só o turno com `narrative` o
-consome: ajuste sem narrativa (`meta.*`) e tick do mundo preservam o menu.
+serve igual (mesmos números, mesmas opções). Só o turno de cena com `narrative` o
+consome: o turno `meta.*` (mesmo com nota OOC) e o tick sem narrativa preservam o menu
+e o `last_image`; o meta que traz `menu` o serve de novo.
 
 ---
 

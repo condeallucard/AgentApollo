@@ -593,12 +593,12 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
         relabeled = True
     # sem o GM gravar, a retomada lia a cena de 23 turnos atrás: a imagem é o último
     # parágrafo narrado (sem fala), e a lembrança, o primeiro evento
-    if "last_image" not in upd and relevant and turn.get("narrative"):
+    table_turn = str((turn.get("intent") or {}).get("type") or "").startswith("meta.")
+    if "last_image" not in upd and relevant and turn.get("narrative") and not table_turn:  # a nota OOC do meta não é imagem
         paras = _prose(turn["narrative"])
         told = [p for p in paras if not p.lstrip().startswith(("—", "–", '"', "“"))] or paras
         if told:
             scene["last_image"] = told[-1] if len(told[-1]) <= 300 else told[-1][:299] + "…"
-    table_turn = str((turn.get("intent") or {}).get("type") or "").startswith("meta.")
     if "recent" not in upd and relevant and not table_turn:  # turno de mesa (retcon, config) não vira lembrança de cena
         line = ((turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
                 or next((e.get("summary") for e in turn.get("events") or [] if e.get("summary")), None))
@@ -607,7 +607,7 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
     menu = turn.get("menu")
     if menu and menu.get("options"):
         scene["pending_menu"] = {"options": menu["options"], "free": free_line(len(menu["options"]), menu.get("free")), "served_turn": turn["turn"]}
-    elif turn.get("narrative"):  # só consome o menu o turno que mostrou algo ao jogador; ajuste e tick não apagam
+    elif turn.get("narrative") and not table_turn:  # só a cena consome o menu; ajuste, tick e turno meta (dante T000207) não
         scene["pending_menu"] = None
     scene["updated_turn"] = turn["turn"]
     c.stage("scene.json", scene)
