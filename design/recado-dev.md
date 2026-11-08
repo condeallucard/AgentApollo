@@ -141,8 +141,6 @@ lista —, `BODY_UNDESCRIBED`)
 - `test_*` do Dev, com o que reprova antes e passa depois: criar a NPC do gosto sem `body`; a blusa molhada sem
   flag (`EXPOSURE_UNFLAGGED`); a `exposicao` com uma NPC de 16 anos (`CONTENT_POLICY`); e a `exposicao` com 3
   palavras do `body`, que passa sem os 50%.
-- O replay do T000218 com o código novo: precisa recusar sem a flag e passar com `exposicao` e o `body` da Frida.
-- A simulação jogada numa cópia da dante: a Berta (sem `body`) entra em cena, e o aviso pede o `body`. Depois, a
-  cena da chuva: a prosa mostra a parte exposta tirada da ficha, sem catálogo (`portrait.prose`).
+- Sem replay e sem simulação jogada (autor, 08/11: "pode comer muito o uso"). A leva segue o fluxo normal do Dev.
 - Nos próximos turnos da dante, medir quantas adultas ganham `body` com aréolas e mamilos, e se alguma reaparição
   vestida copia o `body`.

@@ -110,7 +110,7 @@
    com saldo ≤ 0, e o OOC da dante (Frida e Hilda). **Depois de liberado:**
    - avisar o autor e mandar ao DEV, ou abrir a aba DEV em worktree;
    - registrar o [Design] T000218 como respondido (`dev/achados.md` → `dev/achados_feitos.md`, num commit só dos dois);
-   - conferir a leva: os testes, o replay do T000218 e a simulação.
+   - conferir a leva: o diff e os testes (sem replay nem simulação, autor 08/11: custo).
 
    **Lição:** antes de culpar a falta de regra, procure o campo que já existe. O `profile.body` já existia; o que
    faltava era o slot e o ponto de uso.
