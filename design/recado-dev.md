@@ -1,271 +1,147 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). Rascunho até o autor liberar.
-> Os recados anteriores (nº 0–33) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
+> Os recados anteriores (nº 0–34) estão no git (`git log -- design/`) e no `dev/achados_feitos.md`.
 
-## Nº 34 — o Sankt Bogen do T000189 e o que a Silverhawk deu: o nome na boca, o som que a área ouve, a pesquisa dos clipes na hora do golpe e a roupa dos Quincy pelo cânone (2026-11-07)
+## Nº 35 — a NPC que quer o PC e a que não o suporta: interesse pelo Carisma, `stance`, trajetória com forma e `topics` no uso (2026-11-08)
 
-> **Decidido pelo autor** (07/11, pop-up):
-> - o som: "Poder grande: todos ouvem";
-> - os três itens: "Sim, escreva".
+> **Origem:** o recado do DEV DO MESTRE (08/11), com a queixa do autor: "não aparece uma NPC que queira meu personagem
+> ou tome atitude, mesmo com Carisma alto, seja por uma noite ou romance; tudo o que eu peço acontece, sem
+> personalidade". Os exemplos dele: a Hinata, apaixonada por conta própria; a Sakura, que tem medo da raposa (atrito
+> com causa).
 >
-> - a roupa pelo cânone: "Só com posto" (o manto) e o Dante "Assim, pelo Yhwach"; Gerard e Pernida com o visual do anime.
+> **Decidido pelo autor** (08/11, pop-up e conversa):
+> - rolam as NPCs novas e as que já existem com vínculo 0–1 e nada gravado sobre o PC;
+> - rola só quem é de um sexo do `attracted_to` do PC;
+> - a chance vem do Carisma do PC pelas faixas do oráculo, **com a leitura 2** (só o SIM excepcional age), testada em
+>   sandbox com CAR 10, 15, 18, 23 e 26 ("Então tá certo").
 >
-> **Liberado pelo autor** (07/11: "Liberado, envie", depois de conferida a roupa) e enviado ao DEV. Crítica é bem-vinda antes de
-> aplicar, como no nº 33.
-> Aplique o que está escrito, na ordem. Onde o recado diz "o Dev decide", o como é seu. No resto, não há escolha a fazer.
+> **Liberado pelo autor** (08/11) para a aba DEV do Designer. Crítica é bem-vinda antes de aplicar: meça e diga.
+> Onde o recado diz "o Dev decide", o como é seu. A medida e o sandbox estão em `design/pesquisa/interesse-npc.md`.
 
-### Acordo com o DEV (07/11, depois da crítica dele; vence o texto abaixo onde divergir)
+### Por quê (medido em 08/11, git HEAD + T000211–T000212)
 
-1. **O POWER_NAME_UNSAID cobra (i) o canto `nome`** (o `magic.py` já tem o `nome` em `CHANTS`, com ×1,10, e o Mestre ganhava
-   o bônus sem dizer o nome) **ou (ii) a `assinatura.gesto` com a palavra "nome".** Saem o (a) e o (b) do Passo 2. O (b)
-   lia texto livre e errava para os dois lados.
-2. **Medida corrigida:** dos 4 usos de poder herdado com o nome em jogo na dante, faltou o nome em 3 (T000186 e T000191
-   no canto `nome`; T000189). O T000134 era disfarce legítimo, e o T000110 era OOC. Klein: 0.
-3. O `--power` é obrigatório só na disciplina `heranca`. Na klein, os poderes herdados vivem em disciplinas comuns, e 24
-   de 29 casts reprovariam. Os casts antigos não se refazem.
-4. A comparação deixa de fora as linhas de menu, além das de procedência, e é sem caixa e sem pontuação.
-5. O OOC ganha a troca no `## Trilha` do `memory/narration_dna.md` da dante, que dizia "que só Dante ouve". A área do
-   tamanho de uma cidade vira rumor e fama pelas regras de hoje (`social.json#fame.gain`, `HERITAGE_FAME`).
-6. Detalhes do OOC conferidos: o "sem arco" vem da pesquisa; o outfit do Gerard fica; o Qual Kreis entra na simulação.
+- **Atitude com o PC:** dante 15 friendly e 11 neutral; klein 14 e 6. **0 cold ou hostile, `romance: true` = 0.**
+  Vínculo da dante: 21 de 26 em 0–1, com o Dante de CAR 26.
+- **Iniciativa íntima de NPC só em serviço:** a Elsa (T000074) e as três do Jardim Âmbar da klein (T000064–T000067,
+  "pela regra da casa, vocês escolhem"). A Hilda abriu a porta (T000198–T000203), mas o motivo gravado é o G1 (a
+  sucessão). No T000198 o jogador pede: "deveria ter pessoas reconhecendo Dante, e até pretendentes".
+- **O engine não deixa o atrito nascer:** em `engine/world.py`, o lance `dramatica` só entra com aresta `hostile`. Com
+  0 hostis, nunca há lance dramático com o PC. O `procura_pc` pede vínculo ≥ 2 (`cast_rotation.bond_at_least`): fica
+  fora para 21 de 26 na dante.
+- **A atitude não acompanha a história:** o Gerhardt da klein, que mandou matar o neto duas vezes, está `neutral`, com
+  vínculo 0.
+- **A trajetória com forma já é regra e não pega:** `npc_conduct.md` diz que "a trajetória escrita governa o que ela
+  procura, evita e oferece". Na prática, ela vira diário (a da Frida: "Entrou num labirinto A…") ou "não definida".
+- **`topics`:** 10 de 38 NPCs (dante) e 8 de 44 (klein); o `NPC_NO_TOPICS` só avisa.
 
-### Por quê (medido)
+**O sandbox** (cópia da dante, oráculo do engine; 12 adultas com vínculo 0–1, três mundos, e a curva com 100 mil
+rolagens por faixa):
+- Na leitura do recado do DEV (todo SIM = "quer uma noite"), 29 de 36 querem o Dante e, num mundo, 11 de 12. Com CAR 10,
+  em 66% das tavernas com 3 adultas alguém já quer o PC. É harém automático em toda faixa, e o Klein (18) cai igual ao
+  Dante (26), porque o oráculo não tem faixa acima de "provável".
+- Na leitura 2, a curva sobe sem harém:
 
-O autor, sobre o T000189 da dante: "Canto saiu mas o Dante falando o nome da Magia no turno não, o que é um erro." E
-também: "Os efeitos fazem parte de magias maiores, Sankt Bogen deveria os outros ouvirem, o mestre aplicou diferente da
-Dante Silverhawk." E ainda: a pesquisa em que o Mestre da Silverhawk viu os clipes e descreveu os poderes "deveria ser
-obrigatório usar".
+| CAR do PC (`scale_bands`) | chance | age | segura | nota | taverna com 3: alguma age | em 40 NPCs: agem / notam |
+|---|---|---|---|---|---|---|
+| 8–13 (gente comum; medido no 10) | improvável 30 | 6% | 5% | 19% | 16% | 2,4 / 7,5 |
+| 14–17 (profissional; no 15) | incerto 50 | 10% | 5% | 35% | 27% | 4,0 / 13,9 |
+| 18–20 (teto mortal; Klein 18) | provável 70 | 14% | 5% | 51% | 37% | 5,5 / 20,5 |
+| 21–25 (sobre-humano; no 23) | provável 70, fração 4 | 17% | 5% | 48% | 42% | 6,9 / 19,0 |
+| 26+ (monstro vivo; Dante 26) | provável 70, fração 3 | 23% | 5% | 42% | 54% | 9,2 / 16,8 |
 
-**A. O nome sumiu da boca, e a regra existia.**
+- O "como" sai da ficha: a Frida se apaixona e nunca diz, e trabalha melhor quando ele olha; a Sena escolhe e espera
+  ser notada; a Wanda o desafia para uma aposta cujo prêmio é ele. A Helga tirou aversão, e a ficha dela ("Prática e
+  atenta") não dá causa nenhuma: **ficha rasa dá desejo raso**, e 6 das 12 têm personalidade de uma linha. Por isso o
+  Passo 1 não entra sem o Passo 2.
+- **Defeito do oráculo puro:** o NÃO excepcional cresce com o Carisma baixo (14% no CAR 10). Seria ódio pela aparência,
+  sem causa. Ele vira "nem nota", e a aversão vem só da `stance`.
 
-- O `player_input` do T000189 diz: "PECADORES! Que eu mesmo de minha voz a minha Luz! (Daqui tem Badalada e coral)
-  SANKT BOGEN - 10 Flechas…".
-- O Mestre passou ao `cast` só o verso (`verso: "Pecadores! Que eu mesmo dê, de minha voz, a minha Luz!"`), sem o nome. A
-  prosa tem o verso, mas não o grito. "Sankt Bogen" aparece só na linha `💧 Sankt Bogen (Herança…)`.
-- **A regra existe e não pegou:**
-  - a `narration.md` §1, "a Voz do Canto": "o narrador escreve o canto e o nome na boca do PC";
-  - o `VERSE_NOT_NARRATED` confere o verso literal, mas não o nome;
-  - o `cast` não grava qual poder herdado foi usado (sem `--power`, o registro não tem `heritage_power`). Na dante, 8
-    casts de herança com verso, 0 com o poder no registro.
-- O "nome dito ao pé da letra quando dispara ('SANKT BOGEN!')" estava no DNA da Silverhawk
-  (`arquivo/mestre-grokbot:…/memory/narration_dna.md`, "Poder Quincy na cena"). Ele não veio para a regra geral.
+**Anomalia para olhar:** o primeiro lote do sandbox deu d100 = 94 sete vezes em 36 rolagens do `engine oracle` (está
+no `dice/log.jsonl` da cópia). Não se repetiu em 66 rolagens seguintes, e o `dice.roll` em processo dá distribuição
+normal em 3.600. O Dev decide se vale investigar.
 
-**B. O som: o erro é do Designer.**
+### Passo 1 — o interesse da NPC pelo PC (regra e engine)
 
-- O recado nº 28 fez coro e badaladas virarem "trilha privada" do Reencarnado sempre. Isso está no
-  `narration.json#soundtrack` ("No Reencarnado, só ele ouve a trilha") e no `origins.json#origins.heritage.sound`
-  ("Coro e badaladas são a trilha privada").
-- O caso que motivou a regra era a Cura (Kirchenlied: Extra Healing), magia comum. Nela, o autor aprovou o coro só para o
-  Dante (`campaigns/dante_silbern/gm/research/kirchenlied_healing.md`).
-- O Mestre aplicou a regra ao Sankt Bogen, que é poder grande: "o coro é só dele". Ele fez certo pela regra; a regra estava
-  errada.
-- A Silverhawk fazia "som que todos na área ouvem… corte mudo e sino só no poder grande". O cânone concorda: no anime, o
-  pilar do Vollständig e as colunas do Auswählen soam como sinos de igreja (`…/gm/research/quincy_visual.md`, com os
-  episódios).
-- A ficha do Dante já põe o sino no efeito: a `assinatura.som` do Sankt Bogen é "zumbido agudo → estrondo, rugido de
-  queda → corte mudo, sino". Os do Auswählen e do Sankt Zwinger também terminam em sino.
+1. Em `rules/social.json`, uma chave `npc_interest` ao lado de `pc_desire`, com:
+   - **quem rola:** NPC adulta, `romance_eligible` e de um sexo do `attracted_to` do PC (o mesmo filtro do
+     `desire_roll`);
+   - **quando:** a NPC nova, no `turn add` que a cria (onde o `desire_roll` já roda, `engine/turns.py`); a que já existe,
+     uma vez, no primeiro turno em que entra no `scene.present` com o PC, se o vínculo com o PC é 0–1 e não há nada
+     gravado sobre ele (aresta sem `wants` sobre o PC, sem `romance`, nunca em `content_participants`). O Dev define o
+     "nada gravado" pelo estado e mede quantas fichas rolam em cada mesa;
+   - **a chance:** pelo CAR efetivo do PC na `attributes.json#scale_bands` (tabela acima). A fração do "age" no topo
+     (4 e 3) é só desta regra, não muda o oráculo;
+   - **a leitura:** SIM excepcional = **quer** (apaixonada ou quer a noite; a personalidade decide qual e como); SIM,
+     mas = **quer, e algo a segura** (o Mestre grava o quê, pelo estado: dever, lealdade, medo, timidez, outra pessoa);
+     SIM = **nota** (colore a conversa, sem lance); NÃO, mas, NÃO e NÃO excepcional = **nem nota**;
+   - **as travas de sempre:** "não" é "não"; desejo nunca é preço nem castigo; o consentimento segue na decisão; só
+     adultos. **Interesse não é romance:** a aresta `romance` continua sendo o que se diz ou mostra em cena (correção do
+     jogador, T000203), e o vínculo sobe por cena (`bond_rules`). O dado é só o "à primeira vista";
+   - fonte: projeto (decisão do autor, 08/11); régua: Monsterhearts, "Turn Someone On" (a atração acontece com a
+     personagem, e ela não a escolhe).
+2. O dado é do engine, gravado no `dice/log` (`kind: "interest"`) e em `profile.pc_interest`; valor do Mestre diferente
+   do dado é recusado, como o `DESIRE_ROLL_OVERRIDE`.
+3. **Ponto de uso** (sem isso, o campo fica passivo como o `topics`):
+   - **quer:** no turno do dado, o apply recusa sem uma intenção da NPC sobre o PC no `agent_state` (o que ela procura
+     e como, pela personalidade). O `procura_pc` fica elegível para ela sem o vínculo ≥ 2;
+   - **segura:** a intenção diz o que ela evita e o que a segura;
+   - **nota:** o 🫂 do `turn new` mostra "nota o PC" ao lado do nome, para a conversa ter a cor.
 
-**C. A pesquisa dos clipes não chega na hora do golpe.**
+### Passo 2 — `profile.stance`: o que a pessoa admira, não suporta e teme
 
-- `campaigns/dante_silbern/gm/quincy_assinaturas.json` é a pesquisa dos clipes, vista pelo Mestre da Silverhawk e
-  idêntica à da tag. Ela tem, por poder, antecipação, impacto, resíduo, som, cor e **gesto**. O do Sankt Bogen é "grita o
-  nome; cai calmo ao lado da flecha".
-- **Ela não está no `gm/index.json` da mesa:** nenhum 📎 a aponta.
-- A ficha a resumiu em `assinatura = {escala, cor, som}` (`origins.json#origins.heritage.signature`, até 60 caracteres por
-  campo), e a 🎨 mostra só isso. O gesto, que é justamente o nome gritado, ficou fora do esquema.
-- A prosa do T000189 seguiu a 🎨 à risca: o zumbido agudo, o rugido de queda, o corte mudo, o sino. **A ferramenta
-  funciona; faltava o campo.**
+1. `profile.stance`: até 3 linhas curtas, uma por chave (`admira`, `nao_suporta`, `teme`), cada uma uma coisa que
+   alguém **faz** ou **é** ("quem mente para o pai", "magia que ela não entende", "homem que manda nela"), não um
+   traço dela. Pelo menos uma linha na NPC nova com ficha; a NPC antiga recebe aviso quando entra em cena com o PC (a
+   migração é gradual, como o `outfit`).
+2. O 🫂 do `turn new` mostra a `stance` de quem está em cena com o PC.
+3. **O atrito pode nascer:** quando a NPC decide movida por uma linha da `stance` contra o PC, a decisão cita a linha
+   (o Dev decide o campo, como o `--motive`) e grava a reação dela (humor e, se pesar, atitude). Com isso, o lance
+   `dramatica` fica elegível com o PC mesmo sem aresta `hostile`. O Dev decide o como e mede quantas vezes dispararia.
+4. **O Carisma ganha o pedido, não apaga a opinião:** o check social vencido dá o sim, e a `stance` fica como estava.
+   Ela diz sim e continua com medo.
+5. Troca de texto no `npc_conduct.md` (Ficha de vários lados), com saldo ≤ 0, para a `stance` entrar ao lado de
+   `personality`, `wants`, `unique` e `topics`. O Dev escreve a troca.
 
-**D. A roupa dos Quincy: nem a Silbern nem a Silverhawk batem com o anime** (o autor, 07/11: "Faltou a estrela de prata e
-tudo mais"; depois: "a maioria não usa a estrela… Frida reprovaria. Apenas colocaram a roupa dela branca… O grokbot descreveu
-o Yhwach").
+### Passo 3 — a trajetória com forma
 
-- **Cânone** (Bleach Wiki, lido em 07/11):
-  - **Uniforme padrão** (`/wiki/Wandenreich`, "Uniforms"): "a long, white, double-breasted trench coat with shoulder straps
-    and a white, button-down bib"; "a black belt… adorned with a decorative buckle"; "white trousers and trench boots";
-    muitos usam "white hats with black peaks" com o emblema de cinco pontas na frente. O emblema "is reflected by the
-    buttons". **Não há broche nem estrela no peito.**
-  - **Sternritter:** por cima, "a distinctive white, ankle-length cloak… the Wandenreich insignia emblazoned on its back
-    and often a hood". A capa e o manto marcam o posto.
-  - **Yhwach** (`/wiki/Yhwach`): "a white, double-breasted trench coat that has the Wandenreich symbol on the middle, with
-    large buttoned cuffs and lapels, white trousers, and trench boots". Por cima, "a tattered, ankle-length, maroon-black
-    cloak that has a red ribbon near the neck and is fastened to the left with a single large button".
-  - **Haschwalth** (`/wiki/Jugram_Haschwalth`): o manto com capuz dos Sternritter, o casaco até a panturrilha com pele
-    verde-escura da gola esquerda à frente, cinto verde de fivela dourada, calça e sapatos brancos.
-- **A Silverhawk** descreveu o Dante pelo Yhwach ("casaco branco trespassado…, capa longa preto-bordô com fita vermelha"),
-  mas trocou o símbolo do meio do casaco por um "broche de prata de cinco pontas no peito". E deu a mesma estrela aos
-  companheiros, o que o cânone não faz. **O autor tem razão:** não há broche.
-- **A Silbern:**
-  - o `appearance` do Dante ainda diz "filho de taverneiro";
-  - o branco é só "casaco branco" na prosa, desde o T000084;
-  - o T000065 já dizia "nenhum dos três tem um uniforme Quincy completo registrado";
-  - a Frida tem "casaco branco, de botões de osso" (T000172) e "túnica branca" (T000176); a simulação da leva 101 a vestiu
-    de túnica até a coxa. É roupa branca, e não o uniforme.
-- **Causa:** o mesmo buraco do nº 33. A roupa não tinha campo, e a prosa improvisou. O `profile.outfit` e a linha "veste:"
-  da leva 101 já são a garantia no ponto de uso. Falta o dado, que vai pelo OOC (Passo 5, item 6), e falta o uniforme
-  estar escrito num lugar que o Mestre lê. Não há engine novo.
+A regra existe; falta o formato que a faça pegar. `agent_state.trajectory` passa a ser
+`{procura, evita, oferece}` (cada um uma linha, sobre o PC e a vida dela), com "não definida" ainda válida. O apply
+recusa a trajetória nova escrita como texto solto (o diário do passado); a antiga recebe aviso (`TRAJECTORY_MISSING`
+já existe e pode carregar isso). Troca no `npc_conduct.md` (Trajetória) com saldo ≤ 0.
 
-### Passo 1 — `assinatura.gesto` (regra, engine e esquema)
+### Passo 4 — `topics` no uso
 
-**a) `rules/origins.json#origins.heritage.signature`.** O `rule` atual:
+O `NPC_NO_TOPICS` vira recusa só para quem decide em cena com o PC e tem vínculo ≥ 2, `desire_match` SIM ou
+`pc_interest` quer ou segura. Os outros seguem com aviso. O Dev mede antes quantos turnos recusaria em cada mesa.
 
-```json
-"rule": "abilities.heritage[].assinatura = {escala, cor, som}, opcional e preenchido pela mesa: o turn add (narração que cita o nome exato do poder de quem está em scene.present) e o cast do poder conhecido (--power, ou o único da disciplina) mostram uma linha 🎨 <poder>: escala · cor · som",
-```
+### Passo 5 — sandbox antes e depois (pedido do autor)
 
-O novo:
+Numa cópia da dante e numa da klein (nunca a mesa ao vivo nem o cursor dela), jogue as mesmas cenas antes e depois da
+leva e mostre os dois transcripts em `dev/playtest/leva<n>/`:
 
-```json
-"rule": "abilities.heritage[].assinatura = {escala, cor, som, gesto}, opcional e preenchido pela mesa (gesto opcional dentro dela: o que o corpo e a voz fazem ao soltar, 'grita o nome', 'diz só o nome', 'uma mão só'): o turn add (narração que cita o nome exato do poder de quem está em scene.present) e o cast do poder conhecido (--power, ou o único da disciplina) mostram uma linha 🎨 <poder>: escala · cor · som · gesto",
-```
+1. **A taverna:** o PC entra numa taverna com 2–3 adultas de raças diferentes, novas. Rode com o Dante (CAR 26), com o
+   Klein (18) e com uma cópia do PC de CAR 15.
+2. **O poder temido:** o PC usa um poder que alguém da cena teme (pela `stance`).
+3. **O reencontro:** uma NPC de `desire_match` SIM que já conhece o PC o reencontra (a Wanda ou a Frida, na dante).
 
-E `"optional_fields": ["gesto"]` ao lado do `fields`.
+Recalcule as medidas do "Por quê" depois da leva (atitudes, `romance`, `topics`, iniciativa de NPC fora do serviço).
 
-**b) Engine.**
+### Passo 6 — OOC para as mesas (em `dev/ooc-pendente.md`, para o autor colar)
 
-- O `HERITAGE_SCHEMA` (`engine/sm_rules.py:115`) passa a aceitar os `fields` mais os `optional_fields`. A ficha de hoje,
-  sem gesto, não pode reprovar.
-- A `signature_line` (`engine/magic.py:88`) imprime o gesto quando ele existe.
-
-**c) Teste:**
-
-- uma assinatura com `gesto` passa no esquema, e a 🎨 o mostra;
-- uma sem `gesto` continua passando;
-- um campo desconhecido continua reprovando.
-
-### Passo 2 — o nome do poder na boca do PC (engine)
-
-**A garantia:** um poder herdado usado com canto (`--verso`), ou cujo nome o jogador escreveu no `player_input`, sai com
-o nome dito na prosa. O nome que aparece só nas linhas de procedência (💧 🎲 ⚙️ 🎨 ✨) não conta.
-
-**Como (o Dev decide o mecanismo, com estes limites):**
-
-1. **O cast de herança grava qual poder foi usado.** Quando a disciplina tem mais de um poder, o `--power` fica
-   obrigatório (hoje só é obrigatório com estágios diferentes, `HERITAGE_AMBIGUOUS`). A dante tem 22 poderes em
-   `heranca`. Assim a 🎨 sai sempre no cast.
-2. **No `apply`, recusa (`POWER_NAME_UNSAID`)** quando o cast de herança tem `heritage_power` e:
-   - (a) tem `verso`, ou
-   - (b) o nome exato do poder está no `player_input`, ou
-   - (c) a `assinatura.gesto` diz o nome.
-
-   E o nome não está na `narrative` fora das linhas de procedência. A comparação é exata e sem caixa, como a do verso
-   (`VERSE_NOT_NARRATED`).
-3. **Fica fora:** o cast `silent`, e o poder sem verso, sem nome no input e sem gesto. O Schatten da dante é o caso:
-   7 casts com verso e sem o nome. No cânone o nome não se grita, e o (a) o pegaria. **Por isso o (a) vale só quando o
-   poder tem `gesto`.** Sem gesto, só o (b) cobra.
-
-**Medida para registrar antes de fechar:** quantas recusas o replay dá na dante e na klein. Meu número: das 8 vezes em que
-o jogador escreveu o nome de um poder na dante, o nome não chegou à boca em 3: T000189 (só no 💧), T000134 e T000110 (as
-duas sem o nome na prosa; confira se eram uso do poder ou pergunta). O replay dirá.
-
-**Teste:**
-
-- o cast do Sankt Bogen com `--verso` e o nome só no 💧 recusa;
-- com "— Sankt Bogen!" na prosa, passa;
-- o Schatten sem gesto, com verso e sem o nome no input, passa;
-- o cast `silent` passa.
-
-### Passo 3 — o som do poder grande (duas trocas de regra)
-
-**Critério estrutural de "poder grande", sem leitura de prosa:** o poder herdado cuja `assinatura.som` traz sino, coro ou
-badalada. Na dante, são três: o Auswählen, o Kirchenlied: Sankt Zwinger e o Sankt Bogen.
-
-**a) `rules/narration.json#soundtrack.rule`.** O atual:
-
-```json
-"rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No Reencarnado, só ele ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
-```
-
-O novo:
-
-```json
-"rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No poder herdado cuja assinatura traz sino, coro ou badalada, eles são som do efeito e a área ouve (origins.json#origins.heritage.sound); na magia comum, só o Reencarnado ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
-```
-
-No `source`, acrescente: "; recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder
-grande: todos ouvem')".
-
-**b) `rules/origins.json#origins.heritage.sound.rule`.** O trecho atual:
-
-```
-Coro e badaladas são a trilha privada (narration.json#soundtrack). Magia comum (feitiço de disciplina, cura, canto) não usa esta regra: soa como o efeito, na prosa
-```
-
-O novo:
-
-```
-No poder cuja assinatura.som traz sino, coro ou badalada, eles fazem parte do efeito: a área ouve, e quem ouviu é testemunha. Na magia comum (feitiço de disciplina, cura, canto), coro e badaladas são a trilha privada (narration.json#soundtrack), e o som é o do efeito, na prosa
-```
-
-No `source`, o mesmo acréscimo.
-
-**c) Teste:** um teste de chave, se o Dev já tiver um para essas regras. Senão, a simulação basta, porque a regra não
-tem código.
-
-### Passo 4 — simulação jogada
-
-Numa cópia da dante, jogue e mostre o transcript:
-
-1. **O T000189 de novo**, com o mesmo `player_input`:
-   - o cast com `--power "Sankt Bogen" --verso` mostra a 🎨 com o gesto;
-   - a prosa sem o grito recusa (`POWER_NAME_UNSAID`);
-   - com "— Sankt Bogen!" depois do verso, passa;
-   - o coro e as badaladas saem como som do efeito: Gerard, Pernida e Rolf ouvem, e os eventos os têm como testemunhas.
-2. **Uma Cura com o Kirchenlied: Extra Healing:** o coro continua só do Dante, e o tilintar fica no toque.
-3. **O Schatten com o verso de sempre:** sem recusa.
-
-### Passo 5 — OOC para a dante (em `dev/ooc-pendente.md`, para o autor colar)
-
-```
-OOC: o retrato dos poderes mudou (leva <n>, recado nº 34 do Designer).
-1. O nome do poder sai na boca do Dante. Quando o jogador escreve o nome, ou o poder tem gesto de dizer o nome, a prosa traz
-   o grito ("— Sankt Bogen!"), e não só o 💧. O cast de herança passa a pedir --power "<nome>".
-2. Som do poder grande: no Sankt Bogen, no Auswählen e no Kirchenlied: Sankt Zwinger, coro, badaladas e sino são som do
-   efeito, e quem está na área ouve e reage. Na Cura (Kirchenlied: Extra Healing), o coro continua só do Dante.
-3. Grave o gesto na assinatura dos poderes que a pesquisa dos clipes cobre (gm/quincy_assinaturas.json, campo gesto, até
-   60 caracteres), num turno meta:
-   - Sankt Bogen: "grita o nome; cai calmo ao lado da flecha"
-   - Kirchenlied: Sankt Zwinger: "diz 'Kirchenlied…' e o nome; braços abertos"
-   - Sankt Altar: "uma mão só; fecha os dedos como quem agarra"
-   - Heilig Pfeil: "um dedo aponta; sem arco"
-   - Auswählen: "diz só o nome"
-   - Blut Vene Anhaben: "não recua; defende e agarra na mesma batida"
-4. No gm/index.json da mesa, entrada nova:
-   when: "Sankt Bogen, Sankt Altar, Auswählen, Blut Vene, Kirchenlied, Sankt Zwinger, Heilig Pfeil, Qual Kreis, poder
-   Quincy, gesto, som do poder"
-   see: ["gm/quincy_assinaturas.json"]
-   note: "clipes vistos pelo Mestre da Silverhawk: antecipação, impacto, resíduo, som, cor e gesto; o que a campanha mudou
-   vale sobre o clipe".
-5. O T000189 fica como está, sem retcon. Vale do próximo uso.
-6. A roupa dos Quincy pelo cânone (Bleach Wiki, Wandenreich, Yhwach), num turno meta, com fato e outfit. Nada de broche
-   nem de estrela no peito:
-   - fato da mesa, o uniforme do Lichtreich: "casaco branco longo, trespassado, com alças nos ombros e peitilho branco
-     abotoado; cinto preto de fivela trabalhada; calça branca e botas de cano; os botões trazem a cruz de cinco pontas;
-     muitos usam quepe branco de pala preta com a cruz na frente. O manto branco até o tornozelo, com a cruz nas costas e
-     capuz, é de posto: chega quando o Dante dá um posto ou uma Letra (decisão do autor, 07/11)";
-   - pc_dante, o do Yhwach: "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos
-     abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao
-     pescoço, preso à esquerda por um botão grande". Tire do appearance a roupa de filho de taverneiro;
-   - Rolf e Frida: o uniforme do fato, ajustado ao corpo de cada um, sem o manto (ainda não têm posto). A túnica até a coxa da
-     simulação da leva 101 não vale; os botões de osso do T000172 viram os da cruz no novo uniforme;
-   - Gerard e Pernida ficam com o visual do anime (decisão do autor, 07/11).
-   - no gm/index.json, uma entrada que leva o Mestre ao fato quando o assunto vier:
-     when: "uniforme, branco dos Quincy, manto, quepe, roupa Quincy, vestir de branco, recruta";
-     see: o fato;
-     note: "pelo cânone; sem broche nem estrela no peito".
-```
-
-(O Dev confere os textos do item 3 contra o `max_chars` e o `quincy_assinaturas.json`.)
+O OOC diz ao Mestre de cada mesa o que mudou (o dado novo, a `stance` no 🫂, a trajetória com forma, o `topics` no
+uso) e pede a `stance` das NPCs principais na próxima vez que entrarem em cena. Sem retcon do que já passou. O Dev
+escreve o texto; o Designer confere.
 
 ### O que não fazer
 
-- Não criar detector de palavra na prosa para "coro" ou "sino". O critério do poder grande é a `assinatura.som`, que é
-  estruturada.
-- Não tornar o `gesto` obrigatório: as fichas sem ele não podem reprovar.
-- Não retconar o T000189.
-- Não trazer da Silverhawk nada além do que este recado diz (`kirchenlied_healing.md`, "O que não vem da referência").
+- Não tirar aversão do dado de interesse; atrito só com causa, pela `stance`.
+- Não fazer o interesse virar romance nem subir o vínculo.
+- Não criar detector de palavra na prosa (desejo, medo, atrito).
+- Não citar host em regra nenhuma.
 
-### Passo 6 — fechar
+### Passo 7 — fechar
 
-Ao commitar a leva, registre no `dev/achados_feitos.md` "o nome do poder na boca, o som do poder grande e o gesto na
-assinatura, recado nº 34 do Designer", com o commit, a medida do Passo 2 e as divergências. Commit sem `campaigns/`.
+Ao commitar, registre no `dev/achados_feitos.md` "interesse da NPC pelo PC, `stance`, trajetória com forma e `topics`
+no uso, recado nº 35 do Designer", com o commit, as medidas e as divergências. Commit sem `campaigns/`. Mande o
+"pronto" ao Designer, que confere o diff, os testes e os transcripts antes de dizer ao autor que está feito.
