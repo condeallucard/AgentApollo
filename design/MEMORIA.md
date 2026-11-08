@@ -116,8 +116,8 @@
    project 25, todos OK. O validate da dante dá 0 `BODY_MISSING`: a Frida, a única em cena no filtro, já ganhou o
    `body` no T000219. A aba fez replay e simulação (`dev/playtest/leva116/`) antes de a correção de escopo chegar.
    **Falta:**
-   - o autor colar o OOC da dante (`dev/ooc-pendente.md`, leva 116: tirar as aréolas do `build` da Frida e pôr as da
-     Hilda);
+   - conferir se o SESSÃO aplicou o OOC da leva 116. O Designer o mandou em 08/11, a pedido do autor: tirar as aréolas
+     do `build` da Frida e pôr as da Hilda. A aba DEV foi arquivada;
    - medir nos próximos turnos da dante quantas adultas ganham o `body` completo, e se a `exposicao` aparece sem
      catálogo.
 
