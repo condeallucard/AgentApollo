@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import sys
 
 from support import PC, SandboxCase, character
@@ -117,6 +118,27 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(turn["menu"]["free"], "4. Outra ação (descreva)")
         turns.discard_turn(self.c, tid)
         self.assert_refused("SCHEMA", memory={"episodic": "jura", "persistent": item, "resolve_persistent": [], "chronicle": None})
+
+    def test_piece_refusal_says_where_to_go(self):
+        """Leva 109, medido nas recusas BAD_PIECE das mesas: `event … --public` sem texto (11 vezes), o caminho /c/… do
+        Git Bash no --from e a flag que o pedaço não tem (`know --type`, `npc --offscreen`), repetidos lote após lote. O
+        --public sozinho vale o resumo; a flag errada traz as que valem e a que o Mestre quis dizer."""
+        tid, rel = self.new()
+        turns.add_pieces(self.c, ['event social "Ana grita na praça" --public --importance 3'])
+        self.assertEqual(self.c.load(rel)["events"][0]["public_summary"], "Ana grita na praça")
+        for piece, want in (('know npc_bruno "Ana gritou" --source told --type told', "--type → o como soube é o --source"),
+                            ('npc npc_bruno "olha" --offscreen', "--offscreen → o fora de cena é do evento"),
+                            ('npc npc_bruno "olha" --perceved @0', "--perceved → --perceived")):
+            with self.assertRaises(EngineError) as ctx:
+                turns.add_pieces(self.c, [piece])
+            self.assertIn(want, ctx.exception.message)
+            self.assertIn("aceita --", ctx.exception.message)
+        if os.name == "nt":
+            note = self.root / "nota.txt"
+            note.write_text("Bruno ouviu", encoding="utf-8")
+            posix = "/" + note.as_posix()[0].lower() + note.as_posix()[2:]
+            turns.add_pieces(self.c, [["set", "resolution", "--from", posix]])
+            self.assertEqual(self.c.load(rel)["resolution"], "Bruno ouviu")
 
     def test_persistent_memory_keeps_tags_and_refuses_unknown_keys(self):
         """O apply descartava calado o que não era do formato: as tags da dante (T000191, T000197, T000201) e o about da

@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import contextlib
 import copy
+import difflib
 import json
+import os
 import re
 import shlex
 from datetime import datetime, timezone
@@ -155,10 +157,32 @@ class _PieceParser(argparse.ArgumentParser):
         raise EngineError("BAD_PIECE", message)
 
 
+# o que o Mestre quis dizer com a flag que o pedaço não tem (medido nas recusas BAD_PIECE das mesas, leva 109)
+FLAG_MEANT = {("know", "--type"): "o como soube é o --source (witnessed, told, rumor…); quem contou vai em --via <id>",
+              ("npc", "--offscreen"): "o fora de cena é do evento (event … --offscreen); a decisão do npc vai sem ele",
+              ("event", "--since"): "--since é do rumor; o evento é do turno",
+              ("rumor", "--public"): "o rumor já é público; --accurate se for verdade"}
+
+
+def _flag_hint(parser: argparse.ArgumentParser, argv: list, message: str) -> str:
+    """A flag que o pedaço não tem: as que ele tem e a mais parecida (o Mestre repetia o lote com a mesma flag errada:
+    `know --type`, `npc --offscreen`; leva 109)."""
+    if "unrecognized arguments" not in message or not argv:
+        return ""
+    sub = next((a.choices.get(argv[0]) for a in parser._actions if isinstance(a, argparse._SubParsersAction)), None)
+    if sub is None:
+        return ""
+    flags = sorted(f for f in sub._option_string_actions if f.startswith("--"))
+    wrong = [w for w in message.split(":", 1)[1].split() if w.startswith("--")]
+    near = {w: FLAG_MEANT.get((argv[0], w)) or next(iter(difflib.get_close_matches(w, flags, n=1, cutoff=0.75)), None) for w in wrong}
+    tips = "; ".join(f"{w} → {m}" for w, m in near.items() if m)
+    return f" ({argv[0]} aceita {' '.join(flags)}{'; ' + tips if tips else ''})"
+
+
 PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto):
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
-  event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public --offscreen --extra JSON --fulfills SCH…
+  event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public ["<o que os de fora viram>"; sozinho = o resumo] --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
   npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
@@ -199,8 +223,9 @@ def piece_parser() -> argparse.ArgumentParser:
     e = sub.add_parser("event", add_help=False)
     e.add_argument("type")
     e.add_argument("summary")
-    for flag in ("--actors", "--witnesses", "--location", "--public", "--extra", "--fulfills"):
+    for flag in ("--actors", "--witnesses", "--location", "--extra", "--fulfills"):
         e.add_argument(flag)
+    e.add_argument("--public", nargs="?", const=True)  # sozinho = os de fora viram o mesmo resumo (11 recusas nas mesas)
     e.add_argument("--importance", type=int)
     e.add_argument("--offscreen", action="store_true")
     n = sub.add_parser("npc", add_help=False)
@@ -292,6 +317,8 @@ def _obj(text: str, flag: str):
 def _value(raw: str | None, src: str | None):
     """Valor JSON se for JSON (número, lista, objeto, true), senão o texto; --from lê de arquivo (.json = JSON)."""
     if src:
+        if os.name == "nt" and re.match(r"^/[a-zA-Z]/", src):  # caminho do Git Bash (/c/Users/…) que o Python do Windows não abre
+            src = f"{src[1]}:{src[2:]}"
         try:
             text = Path(src).read_text(encoding="utf-8")
         except OSError as exc:
@@ -454,7 +481,9 @@ def _event(c: Campaign, turn: dict, a) -> tuple:
     extra = _obj(a.extra, "--extra") if a.extra else {}
     if not isinstance(extra, dict):
         raise EngineError("BAD_PIECE", "--extra: objeto JSON (ex.: {\"feat\": true, \"feat_rank\": \"B\"})")
-    if a.public:
+    if a.public is True:
+        ev["public_summary"] = a.summary
+    elif a.public:
         if a.public.strip().lower() in ("true", "false", "sim", "não", "nao"):
             raise EngineError("BAD_PIECE", f"--public é o resumo público em texto (o que os de fora viram), não '{a.public}'")
         ev["public_summary"] = a.public
@@ -975,7 +1004,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             a = parser.parse_args(argv)
             field, index, file = PIECES[a.piece](c, turn, a)
         except EngineError as exc:
-            raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}; nada gravado") from None
+            raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}{_flag_hint(parser, argv, exc.message)}; nada gravado") from None
         if a.piece == "drop":  # o pedaço tirado sai da origem e os seguintes do mesmo campo descem um
             origin = [dict(o, index=o["index"] - 1) if o["field"] == field and (o["index"] or 0) > index else o
                       for o in origin if (o["field"], o["index"]) != (field, index)]

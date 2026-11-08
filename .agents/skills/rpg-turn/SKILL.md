@@ -19,7 +19,9 @@ serve igual, depois de um parágrafo de "anteriormente".
    Ação de cor → turno mínimo: `relevant: false`, só cena e menu.
 2. **Consultar** (só o necessário): `python3 -m engine status <c>`, as fichas
    envolvidas (`entities/characters/<id>.json`), `knows <c> <npc>`,
-   `find <c> <nome|id>`, `rules <assunto|CÓDIGO>`, `canon get <id>` se o cânone importa.
+   `find <c> <nome|id|palavra>` (estado, fichas, regras de mesa, pesquisa de gm/ e DNA: antes de dizer que algo
+   não existe), `rules <assunto|CÓDIGO|o ponteiro da recusa>`, `canon get <id>` se o cânone importa; o 📎 do
+   `turn new` traz o cartão da mesa, que vence a obra.
 3. **Registro**: `python3 -m engine turn new <c> --input "<texto>"|--option N --type <cat.sub>`.
 4. **Resolver**:
    - há resistência de verdade? Se não, sucesso limpo, sem dado. Se há, o teste:

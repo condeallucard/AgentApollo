@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · `dante_silbern` (pedido do autor: "o Mestre não consegue chegar e ler; não achou, então não existe, mas
+  existe") · **[DEV] a corrente de ponteiros parava antes do conteúdo** · **leva 109**. Medido nas 46 sessões de jogo:
+  o Mestre abriu 7 de 31 arquivos que o 📎 apontou, leu JSON de regra à mão 544 vezes (o `engine rules`, 48), foi ao
+  código do engine 197 vezes e repetiu 21 lotes com o mesmo `BAD_PIECE`; o `engine find` dizia "nada" de Vollständig,
+  Schrift e Ransōtengai, que estão na ficha do PC, na TR0003 e em `gm/research`. Feito: (1) o `find` lê também as
+  fichas, `world/table_rules.json`, as seções dos .md e as chaves dos .json de `gm/` (sem rascunho de turno) e o DNA;
+  (2) o 📎 casa a frase inteira do `when` (com ou sem espaço: "Qualkreis"), o nome próprio basta, a palavra solta
+  não conta mais (acendia o Auswählen em 21 de 173 falas por "rei"/"alma"); (3) `card` no `gm/index.json` (até 700,
+  `TABLE_CARD`) sai inteiro no `turn new`, e só o ponteiro se o turno anterior já o trouxe; (4) a recusa que cita
+  `x.json#chave` traz o como do bloco; (5) `event --public` sozinho vale o resumo, `--from /c/…` abre no Windows, a flag
+  que o pedaço não tem lista as que valem e a que o Mestre quis dizer. Na dante: o índice novo com 12 cartões tirados
+  das pesquisas e das decisões da mesa (📎 em 81 de 173 falas, antes 70, com o ruído fora). Testes novos em
+  `test_lookup` e `test_turn_builder` (reprovam no engine antigo); simulação em `dev/playtest/leva109/transcript.md`.
+
 - 2026-11-08 · `dante_silbern` T000207 · **[DEV] o turno meta com nota OOC apagava o menu em aberto e a última imagem** ·
   **leva 108**. O turno meta da leva 107 (só `memory.amend`, menu null) trazia o OOC na `narrative`; o `_apply_scene`
   tratava qualquer narrativa como cena: zerou `scene.pending_menu` e gravou o OOC em `scene.last_image`. Agora o turno

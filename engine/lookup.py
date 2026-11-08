@@ -275,6 +275,25 @@ def see_for(error: dict) -> str:
     return hits[0][0] if hits else ""
 
 
+def rule_gist(error: dict, width: int = 320) -> str:
+    """📚 de uma recusa que cita `x.json#chave`: o como/regra do bloco na própria mensagem. O Mestre abriu JSON de regra à
+    mão 544 vezes em 46 sessões de jogo e usou o `engine rules` 48 (leva 109): a corrente parava no ponteiro."""
+    m = re.search(r"([\w/.-]+\.json)#([A-Za-z_][\w.-]*\w)", error.get("message") or "")
+    if not m:
+        return ""
+    ref = m.group(1) if "/" in m.group(1) else f"rules/{m.group(1)}"
+    got = resolve(ref, m.group(2))
+    if isinstance(got, str):
+        return ""
+    node = got[1][1] if isinstance(got[1], tuple) else got[1]
+    text = next((node[k] for k in ("how", "rule", "what", "when") if isinstance(node, dict) and isinstance(node.get(k), str)),
+                node if isinstance(node, str) else "")
+    if not text:
+        return ""
+    text = re.sub(r"\s+", " ", text)
+    return f"{m.group(1)}#{m.group(2)}: " + (text if len(text) <= width else text[:width - 1] + "…")
+
+
 # ---------------------------------------------------------------- busca por assunto
 STOP = set("que com sem para por uma umas uns num numa dos das nos nas como mais quando onde quem tem ser foi ele ela "
            "eles elas isso esse essa este esta todo toda sobre entre pelo pela qual seu sua".split())
@@ -342,17 +361,111 @@ def index_entries(uid: str | None = None) -> list[dict]:
     return out
 
 
-def table_hits(c, text: str, n: int = 2) -> list[dict]:
-    """O material desta mesa que o assunto toca (`campaigns/<c>/gm/index.json#situations`, a forma do rules/index.json):
-    2+ palavras do `when` no texto. Na dante, o material de gm/ foi aberto 3 vezes em 31 sessões, com o caderno listando."""
+def _fold_keep(text: str) -> str:
+    """fold() sem o strip, caractere a caractere: o índice no texto dobrado é o do original (o trecho sai do original)."""
+    return "".join((fold(ch) or (" " if ch.isspace() else "?"))[:1] for ch in str(text))  # "…" dobra em "...": 1 por 1
+
+
+def _phrase_score(phrase: str, text_f: str, glued: str) -> int:
+    """Uma frase do `when` no texto: inteira (com ou sem espaço: "Qual Kreis" = "Qualkreis", a palavra comum "qual" não
+    some), flexão de até 3 letras. Nome próprio (a frase escrita com maiúscula) vale 2, basta sozinho; palavra comum, 1."""
+    words = re.findall(r"[a-z0-9]+", fold(phrase))
+    if not words or len("".join(words)) < 4:
+        return 0
+    pat = r"(?<![a-z0-9])" + r"\W*".join(map(re.escape, words)) + r"[a-z]{0,3}(?![a-z0-9])"
+    found = re.search(pat, text_f) or (len(words) > 1 and "".join(words) in glued)
+    return (2 if phrase.strip()[:1].isupper() else 1) if found else 0
+
+
+def table_entries(c) -> list[dict]:
     p = c.path("gm") / "index.json"
     try:
-        entries = json.loads(p.read_text(encoding="utf-8")).get("situations", []) if p.is_file() else []
+        return json.loads(p.read_text(encoding="utf-8")).get("situations", []) if p.is_file() else []
     except ValueError:
         return []  # o validate acusa o JSON quebrado; o turn new não para por ele
-    q = set(_terms(text))
-    hits = [(len(q & set(_terms(e.get("when", "")))), e) for e in entries]
+
+
+def table_score(entry: dict, text: str) -> int:
+    """As frases do `when` no texto, somadas. Por palavra solta, o radical comum ("rei", "alma", "poder") acendia o
+    cartão do Auswählen em 21 de 173 falas da dante sem o assunto; por frase, nenhuma (leva 109)."""
+    text_f = fold(text)
+    glued = re.sub(r"[^a-z0-9]", "", text_f)
+    return sum(_phrase_score(ph, text_f, glued) for ph in str(entry.get("when", "")).split(","))
+
+
+def table_hits(c, text: str, n: int = 2) -> list[dict]:
+    """O material desta mesa que o assunto toca (`campaigns/<c>/gm/index.json#situations`, a forma do rules/index.json):
+    um nome próprio do `when`, ou 2+ frases ou palavras dele, no texto. Só por palavra, "Qual Kreis" (o "qual" é palavra
+    comum) e um nome sozinho ("Pernida, traga o núcleo") não chegavam ao Mestre (dante, leva 109)."""
+    hits = [(table_score(e, text), e) for e in table_entries(c)]
     return [e for k, e in sorted(hits, key=lambda x: -x[0]) if k >= 2][:n]
+
+
+CARD_MAX = 700  # o cartão do gm/index.json sai inteiro no turn new: dois por turno, no máximo ~1,4 KB
+SCRATCH = re.compile(r"^(T\d{6}_|turno\d+_)|_tmp\b|^(diagnostico|preparar_|fechamento_)")  # rascunho de turno na gm/
+
+
+def _snippet(text: str, q: str, width: int = 150) -> str | None:
+    i = _fold_keep(text).find(q)
+    if i < 0:
+        return None
+    a = max(0, i - width // 3)
+    return ("…" if a else "") + re.sub(r"\s+", " ", str(text)[a:a + width]).strip() + ("…" if a + width < len(str(text)) else "")
+
+
+def _strings_at(node, path=()):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _strings_at(v, (*path, str(k)))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from _strings_at(v, (*path, str(i)))
+    elif isinstance(node, str):
+        yield ".".join(path), node
+
+
+def table_material(c, term: str, limit: int = 8) -> dict:
+    """O que a mesa guarda fora do ledger e cita a palavra: fichas, regras de mesa, o material de gm/ (índice e seções das
+    pesquisas, sem os rascunhos de turno) e o DNA. Sem isto o `find` dizia "nada" de Vollständig, Schrift e Ransōtengai,
+    que estão na ficha do PC, na TR0003 e em gm/research (achado do autor, leva 109: "não achou, então não existe")."""
+    q = _fold_keep(term).strip()
+    if len(q) < 3:
+        return {"sheets": [], "table_rules": [], "gm": [], "dna": []}
+    sheets = []
+    for eid, rec in [*c.characters().items(), *c.factions().items()]:
+        got = [(k, sn) for k, v in _strings_at(rec) if (sn := _snippet(v, q))][:2]
+        sheets += [{"id": eid, "key": k, "text": sn} for k, sn in got]
+    rules = [{"id": r.get("id"), "text": sn} for r in c.load("world/table_rules.json", {"rules": []}).get("rules", [])
+             if isinstance(r, dict) and (sn := _snippet(r.get("text") or r.get("rule") or "", q))]
+    gm, root = [], c.path("gm")
+    for e in table_entries(c):
+        blob = " · ".join(str(e.get(k, "")) for k in ("when", "card", "note"))
+        if (sn := _snippet(blob, q)):
+            gm.append({"see": ", ".join(e.get("see", [])), "text": sn})
+    for doc in sorted(root.rglob("*.md")) if root.is_dir() else []:
+        if SCRATCH.search(doc.name):
+            continue
+        text = doc.read_text(encoding="utf-8")
+        secs, seen = md_sections(text), set()
+        for m in re.finditer(re.escape(q), _fold_keep(text)):
+            sec = max((s for s in secs if s["start"] <= m.start() < s["end"]), key=lambda s: s["level"], default=None)
+            title = sec["title"] if sec else ""
+            if title in seen:
+                continue
+            seen.add(title)
+            label = (f"§{title.split()[0].rstrip('.')}" if NUMBER.match(title) else f'"{title}"') if title else ""
+            gm.append({"see": f"gm/{doc.relative_to(root).as_posix()} {label}".strip(), "text": _snippet(text[m.start():], q) or ""})
+    for doc in sorted(root.rglob("*.json")) if root.is_dir() else []:  # pesquisa em JSON (assinaturas de poder)
+        if doc.name == "index.json" or SCRATCH.search(doc.name):
+            continue
+        try:
+            data = json.loads(doc.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        gm += [{"see": f"gm/{doc.relative_to(root).as_posix()}#{k}", "text": sn} for k, v in _strings_at(data)
+               if (sn := _snippet(f"{k.split('.')[0]}: {v}", q))][:3]  # o nome do poder é a chave
+    dna = [sn for line in c.load_text("memory/narration_dna.md", "").splitlines() if (sn := _snippet(line, q, 200))]
+    return {"sheets": sheets[:limit * 2], "table_rules": rules, "gm": gm, "dna": dna[:limit]}
 
 
 def search(query: str, uid: str | None = None, n: int = 5) -> dict:
@@ -479,7 +592,7 @@ def find(c, term: str, limit: int = 8) -> dict:
               if hit(" ".join([m.get("text") or "", *(m.get("tags") or [])]), [m.get("id"), *(m.get("related") or []), *(m.get("events") or [])])]
     events.sort(key=lambda e: (e.get("day") or 0, e.get("id") or ""), reverse=True)
     return {"term": term, "ids": {i: names.get(i, i) for i in sorted(ids)}, "events": events, "facts": facts,
-            "knows": knows, "memory": memory, "limit": limit}
+            "knows": knows, "memory": memory, "limit": limit, **table_material(c, term, limit)}
 
 
 def _when(cal: dict, day) -> str:
@@ -508,4 +621,17 @@ def find_text(res: dict) -> str:
     if res["memory"]:
         out.append(f"💭 memória persistente: {len(res['memory'])}")
         out += [f"   {m['id']} imp {m['importance']} {m['status']} · {(m['text'] or '')[:130]}" for m in res["memory"][:n]]
-    return "\n".join(out) if len(out) > 1 else out[0] + "\n(nada no ledger, nos fatos, no conhecimento nem na memória)"
+    if res.get("sheets"):
+        out.append(f"🗂️ fichas: {len(res['sheets'])}")
+        out += [f"   {s['id']} · {s['key']} · {s['text']}" for s in res["sheets"][:n]]
+    if res.get("table_rules"):
+        out.append(f"📜 regras de mesa (world/table_rules.json; vencem a obra): {len(res['table_rules'])}")
+        out += [f"   {r['id']} · {r['text']}" for r in res["table_rules"]]
+    if res.get("gm"):
+        out.append(f"📎 material da mesa (campaigns/<c>/gm/; leia a seção antes de dizer que não existe): {len(res['gm'])}")
+        out += [f"   {g['see']} · {g['text']}" for g in res["gm"][:n]]
+    if res.get("dna"):
+        out.append(f"🎬 DNA da mesa (memory/narration_dna.md): {len(res['dna'])}")
+        out += [f"   {d}" for d in res["dna"][:n]]
+    return "\n".join(out) if len(out) > 1 else out[0] + ("\n(nada no ledger, nos fatos, no conhecimento, na memória, nas fichas, "
+                                                        "nas regras de mesa, no material de gm/ nem no DNA)")

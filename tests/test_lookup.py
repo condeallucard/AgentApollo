@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -144,10 +145,13 @@ class RefusalPointsToTheRuleTest(SandboxCase):
         self.assertIn("[ANTECEDENT_DOMAIN]", out.stderr)
         self.assertIn("📚 gm/dice.md", out.stderr)
 
-    def test_no_pointer_when_the_message_already_has_one_or_no_doc_exists(self):
+    def test_refusal_with_a_rule_pointer_carries_the_rule(self):
+        """Leva 109: a mensagem já dizia rules/checks.json#forms e parava ali; o Mestre abriu JSON de regra à mão 544 vezes
+        em 46 sessões de jogo (o `engine rules` 48). A recusa traz o como do bloco; sem doc nem bloco, nada."""
         out = cli("check", "demo_roa", "--actor", "pc_rudi", "--skill", "persuasao", "--dc", "15", root=self.root)
-        self.assertIn("[DC_WRONG_FORM]", out.stderr)  # a mensagem já diz rules/checks.json#forms
-        self.assertNotIn("📚", out.stderr)
+        self.assertIn("[DC_WRONG_FORM]", out.stderr)
+        self.assertIn("📚 rules/checks.json#forms: antes do dado, quem resiste?", out.stderr)
+        self.assertIn("(inteiro: engine rules rules/checks.json#forms)", out.stderr)
         out = cli("canon", "get", "nao_existe", root=self.root)
         self.assertIn("[CANON_NOT_FOUND]", out.stderr)
         self.assertNotIn("📚", out.stderr)
@@ -167,6 +171,36 @@ class FindTest(SandboxCase):
     def test_unknown_term_finds_nothing(self):
         data = json.loads(cli("find", "demo_roa", "zzzz", "--json", root=self.root).stdout)["data"]
         self.assertEqual((data["ids"], data["events"], data["facts"], data["knows"], data["memory"]), ({}, [], [], {}, []))
+        self.assertEqual((data["sheets"], data["table_rules"], data["gm"], data["dna"]), ([], [], [], []))
+
+    def test_find_reaches_everything_the_table_holds(self):
+        """Achado do autor, leva 109: o `find` dizia "nada" de Vollständig e Ransōtengai, que estavam na ficha do PC, na
+        regra de mesa e na pesquisa de gm/; o Mestre tomava o "nada" por inexistente e inventava. O find lê a ficha, a
+        regra de mesa, as seções e os JSON de gm/ (sem rascunho de turno) e o DNA."""
+        camp = self.root / "campaigns/demo_roa"
+        (camp / "gm/research").mkdir(parents=True, exist_ok=True)
+        (camp / "gm/research/obra.md").write_text("# Obra\n\n## 1. Poderes\n\n### 1.6 Base\n- **Ransōtengai:** fios movem o corpo.\n",
+                                                 encoding="utf-8")
+        (camp / "gm/assinaturas.json").write_text(json.dumps({"Ransōtengai Maior": {"som": "estalo de fio"}}), encoding="utf-8")
+        (camp / "gm/T000099_pieces.txt").write_text("Ransōtengai rascunho", encoding="utf-8")
+        (camp / "gm/T000099_narrative.md").write_text("Ransōtengai no rascunho", encoding="utf-8")
+        (camp / "world/table_rules.json").write_text(json.dumps({"rules": [{"id": "TR0001", "text": "Ransotengai só por treino."}]}),
+                                                     encoding="utf-8")
+        pc = camp / "entities/characters/pc_rudi.json"
+        sheet = json.loads(pc.read_text(encoding="utf-8"))
+        sheet["profile"]["notes"] = "Aprende o Ransōtengai com a avó."
+        pc.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        dna = camp / "memory/narration_dna.md"
+        dna.write_text(dna.read_text(encoding="utf-8") + "\n- T9: o Ransōtengai range como corda.\n", encoding="utf-8")
+        out = cli("find", "demo_roa", "Ransōtengai", "--json", root=self.root)
+        data = json.loads(out.stdout)["data"]
+        self.assertEqual([(s["id"], s["key"]) for s in data["sheets"]], [("pc_rudi", "profile.notes")])
+        self.assertEqual([r["id"] for r in data["table_rules"]], ["TR0001"])  # sem acento casa com acento
+        self.assertEqual(sorted(g["see"] for g in data["gm"]), ["gm/assinaturas.json#Ransōtengai Maior.som", "gm/research/obra.md §1.6"])
+        self.assertEqual(len(data["dna"]), 1)
+        text = cli("find", "demo_roa", "Ransōtengai", root=self.root).stdout
+        self.assertIn("gm/research/obra.md §1.6 · Ransōtengai:** fios movem o corpo.", text)  # a seção e o trecho certos
+        self.assertNotIn("nada no ledger", text)
 
 
 class TablePointerTest(SandboxCase):
@@ -224,6 +258,47 @@ class TablePointerTest(SandboxCase):
             {"when": "moleiro celeiro", "see": ["gm/pesquisa_moinho.md §9"]}]}), encoding="utf-8")
         bad = self.warnings()
         self.assertEqual([b["where"].split(":")[0] for b in bad], ["gm/index.json"], bad)
+
+    def test_proper_name_and_glued_phrase_reach_the_table_card(self):
+        """Leva 109, medido na dante: "Qual Kreis" (o "qual" é palavra comum) e "Qualkreis" nunca acendiam o 📎, nem um nome
+        sozinho ("Pernida, traga o núcleo"); por palavra solta, o radical comum ("rei", "alma") acendia o Auswählen em 21 de
+        173 falas. Frase inteira, nome próprio basta; o cartão vem na saída e, repetido do turno anterior, só o ponteiro."""
+        from engine.campaign import Campaign
+
+        camp = self.root / "campaigns/demo_roa"
+        (camp / "gm").mkdir(exist_ok=True)
+        (camp / "gm/obra.md").write_text("# Obra\n\n## 1. Poderes\n\nTexto.\n", encoding="utf-8")
+        (camp / "gm/index.json").write_text(json.dumps({"situations": [
+            {"when": "Qual Kreis, Sankt Bogen", "see": ["gm/obra.md §1"], "card": "Qual Kreis: pilares em círculo."},
+            {"when": "Pernida, nervos", "see": ["gm/obra.md §1"], "card": "Pernida fala curto."},
+            {"when": "Auswählen, distribuição da alma, Rei Quincy, cura", "see": ["gm/obra.md §1"]}]}), encoding="utf-8")
+        with mock.patch.dict(os.environ, {"RPG_ROOT": str(self.root)}):
+            c = Campaign.open("demo_roa")
+            hit = lambda t: [e["when"].split(",")[0] for e in lookup.table_hits(c, t)]  # noqa: E731
+            self.assertEqual(hit("Qualkreis! Nas cinco."), ["Qual Kreis"])
+            self.assertEqual(hit("Qual Kreis de novo"), ["Qual Kreis"])
+            self.assertEqual(hit("Pernida, traga o núcleo."), ["Pernida"])
+            self.assertEqual(hit("Pedir ao pai, Rei das Almas, um momento; tomar o poder da conversa."), [])
+            self.assertEqual(hit("Uso a cura nele."), [])  # palavra comum sozinha não basta
+            self.assertEqual(hit("Nada de Auswählen hoje."), ["Auswählen"])
+        out = cli("turn", "new", "demo_roa", "--input", "Qualkreis nas cinco!", root=self.root).stdout
+        self.assertIn("📎 Da mesa (vence a obra; campaigns/<c>/gm/index.json): Qual Kreis: pilares em círculo.", out)
+        self.assertIn("fonte, para o detalhe: campaigns/demo_roa/gm/obra.md §1", out)
+        tid = re.search(r"📝 (T\d+)", out).group(1)
+        cli("turn", "add", "demo_roa", "set", "intent.type", "meta.config", root=self.root)
+        cli("turn", "add", "demo_roa", "set", "narrative", "OOC: nota.", root=self.root)
+        res = cli("apply", "demo_roa", tid, root=self.root)
+        self.assertIn("aplicado", res.stdout, res.stderr)
+        out = cli("turn", "new", "demo_roa", "--input", "Qual Kreis de novo", root=self.root).stdout
+        self.assertIn(f"📎 O mesmo material do {tid}", out)
+        self.assertNotIn("pilares em círculo", out)
+        self.assertEqual(self.card_warnings(), [])
+        (camp / "gm/index.json").write_text(json.dumps({"situations": [{"when": "Pernida", "card": "x" * 701}]}), encoding="utf-8")
+        self.assertEqual(len(self.card_warnings()), 1)
+
+    def card_warnings(self) -> list:
+        out = json.loads(cli("validate", "demo_roa", "--json", root=self.root).stdout)
+        return [w for w in out["warnings"] if w["code"] == "TABLE_CARD"]
 
 
 if __name__ == "__main__":

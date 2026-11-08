@@ -32,6 +32,13 @@ from .universe import get_universe
 from .validate import validate_campaign
 
 
+def _safe(fn, *a):
+    try:
+        return fn(*a)
+    except Exception:  # a ajuda nunca derruba a mensagem de erro
+        return ""
+
+
 def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) -> int:
     errors = errors or []
     warnings = warnings or []
@@ -42,6 +49,8 @@ def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) 
             see = ""
         if see:
             e["see"] = see
+        elif (gist := _safe(lookup.rule_gist, e)):
+            e["rule_gist"] = gist
     if getattr(args, "json", False):
         print(json.dumps({"ok": ok, "errors": errors, "warnings": warnings, "data": data}, ensure_ascii=False, indent=2))
     else:
@@ -51,7 +60,9 @@ def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) 
             print(f"⚠️  [{w.get('code')}] {w.get('message')}" + (f" ({w['where']})" if w.get("where") else ""))
         for e in errors:
             print(f"❌ [{e.get('code')}] {e.get('message')}" + (f" ({e['where']})" if e.get("where") else "")
-                  + (f"\n   📚 {e['see']} (engine rules {e['code']})" if e.get("see") else ""), file=sys.stderr)
+                  + (f"\n   📚 {e['see']} (engine rules {e['code']})" if e.get("see") else "")
+                  + (f"\n   📚 {e['rule_gist']} (inteiro: engine rules {e['rule_gist'].split(': ')[0]})" if e.get("rule_gist") else ""),
+                  file=sys.stderr)
     return 0 if ok else 1
 
 
@@ -111,15 +122,21 @@ def cmd_turn_new(args) -> int:
         text += f"\n🎭 {soul}"
     if c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo
         text += "\n🎬 Estilo e correções desta mesa: memory/narration_dna.md (o recap o mostra inteiro; releia se a conversa foi resumida)"
-    material = lookup.table_hits(c, args.input or "")
-    for e in material:  # o material da mesa chega na hora do assunto, não por "leia X" (achado dante_silbern T000110)
-        text += (f"\n📎 Material desta mesa sobre o assunto (o índice da mesa, campaigns/<c>/gm/index.json): "
-                 + ", ".join(f"campaigns/{c.root.name}/{s}" for s in e.get("see", []))
-                 + (f" · {e['note']}" if e.get("note") else "") + " — leia antes de resolver e narrar")
     from . import grimoire
 
     prev_id = f"T{int(tid[1:]) - 1:06d}"
     prev = c.load(f"turns/{prev_id}.json", {}) if c.exists(f"turns/{prev_id}.json") else None
+    shown = lookup.table_hits(c, (prev or {}).get("player_input") or "")
+    material = lookup.table_hits(c, args.input or "")
+    for e in material:  # o material da mesa chega na hora do assunto, não por "leia X" (dante T000110)
+        see = ", ".join(f"campaigns/{c.root.name}/{s}" for s in e.get("see", []))
+        if e.get("card") and e not in shown:  # o conteúdo na saída: 1 em 4 arquivos apontados era aberto (dante, leva 109)
+            text += f"\n📎 Da mesa (vence a obra; campaigns/<c>/gm/index.json): {e['card']}\n   fonte, para o detalhe: {see}"
+        elif e.get("card"):
+            text += f"\n📎 O mesmo material do {prev_id} (o cartão de lá vale): {see}"
+        else:
+            text += (f"\n📎 Material desta mesa sobre o assunto (o índice da mesa, campaigns/<c>/gm/index.json): " + see
+                     + (f" · {e['note']}" if e.get("note") else "") + " — leia antes de resolver e narrar")
     for line in grimoire.hint(c, prev, c.load("scene.json", {}).get("present") or []):  # o que se viu entra no mesmo turno
         text += "\n" + line
     every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)

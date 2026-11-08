@@ -130,6 +130,13 @@ def _validate_pointers(c: Campaign, rep: Report) -> None:
             for line, ptr, why in bad:
                 rep.warn("POINTER_BROKEN", f"{ptr} → {why} (engine rules <assunto> acha onde está)",
                          f"{p.relative_to(c.root).as_posix()}:{line}")
+    from .lookup import CARD_MAX, table_entries
+
+    for i, e in enumerate(table_entries(c)):  # o cartão sai inteiro em todo turn new do assunto: curto e com a fonte
+        card = e.get("card")
+        if card is not None and (not isinstance(card, str) or len(card) > CARD_MAX or not e.get("see")):
+            rep.warn("TABLE_CARD", f"situations[{i}].card: texto de até {CARD_MAX} caracteres, com a fonte no see (o detalhe "
+                                   f"fica no arquivo; o cartão diz o que vale na mesa)", (c.path("gm") / "index.json").relative_to(c.root).as_posix())
 
 
 # ---------------------------------------------------------------- pieces
