@@ -186,6 +186,43 @@
         "day": 162015,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "No Lírio de Prata, Sena atende o velho nobre que pediu por ela",
+      "about": [
+        "npc_sena_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000406",
+      "confidence": "high",
+      "id": "K1605",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000209"
+      }
+    },
+    {
+      "belief": "O senhor de branco respondeu pelo menino: agora tem uma terra; quando ela quiser ter uma filial, que visite o Lichtreich",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:o menino de recados do Lírio de Prata",
+      "id": "K1625",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000210"
+      }
     }
   ]
 }

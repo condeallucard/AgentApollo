@@ -1,0 +1,163 @@
+{
+  "turn": "T000203",
+  "session": "S0004",
+  "base_revision": 199,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1411
+  },
+  "player_input": "Pedir a meu pai, Rei das Almas, dar um momento de privacidade. Tocar o rosto dela e beijá-la. [OOC: Romance? Mas nem foi dito nada de ter relacionamento sério ou romance, pareceu que ela queria dormir com Dante apenas.]",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante pede em pensamento ao Rei das Almas um momento de privacidade; toca o rosto de Hilda e a beija"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: Aden concede a privacidade e sai; Hilda, adulta e consentindo (gravado), beija de volta e leva Dante ao quarto. Correção OOC do jogador: a aresta de Hilda volta a romance false (uma noite, sem promessa)",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Concede: diz que a noite é do filho e sai da sala pela porta fechada",
+      "uses_knowledge": [
+        "K1555"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "satisfeito, discreto",
+        "intentions": [
+          "Deixar o filho a sós esta noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Beija de volta; depois pega a mão de Dante e o leva até a porta do quarto, que ela abre",
+      "uses_knowledge": [
+        "K1557"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "acesa, decidida",
+        "intentions": [
+          "Abrir a carta de Dante diante do pai no desjejum, junto da notícia do ouro do Vale, contra o brinde de Erich",
+          "Uma noite com Dante, sem promessa"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_dante].romance",
+      "value": false,
+      "reason": "correção do jogador (OOC T000203): Hilda quis a noite com Dante, não um relacionamento; nada de romance foi dito"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_dante].wants",
+      "value": "Uma noite com Dante, sem promessa; que o pai veja na Casa Silbern um apoio",
+      "reason": "correção do jogador (OOC T000203)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Em pensamento, Dante pede ao pai, o Rei das Almas, um momento de privacidade; Aden responde que a noite é dele e sai pela porta fechada da sala de Hilda",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, à meia-noite, Dante toca o rosto dela e a beija; Hilda o beija de volta, com as mãos no casaco branco, e, quando se afasta para respirar, pega a mão dele e o leva até a porta do quarto, que abre",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Aden deixa Dante a sós a pedido dele; Dante beija Hilda, e ela o leva pela mão até a porta do quarto (uma noite, sem promessa; romance desfeito por correção do jogador).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_hilda"
+    ],
+    "situation": "Sala de Hilda no Palácio de Prata, meia-noite do dia 21: Aden saiu a pedido de Dante; Dante beijou Hilda, ela beijou de volta e o levou pela mão até a porta aberta do quarto dela. Os dois a sós.",
+    "last_image": "Hilda, na soleira do quarto escuro, com a mão de Dante na dela e a trança caída para a frente sobre o ombro."
+  },
+  "menu": {
+    "options": [
+      "Entrar com ela e fechar a porta atrás de si.",
+      "Desfazer a fita azul da trança dela ali mesmo, na soleira.",
+      "Abrir com os dedos os laços do corpete dela, devagar.",
+      "— Diga o que você quer, Hilda. — Deixar que ela conduza."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, meia-noite · 📅 Hilda abre a carta diante do rei, no desjejum (amanhã, manhã) · Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (amanhã, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera)\n\n*Pai*, pensa Dante, sem tirar os olhos dela. *Um momento.*\n\nJunto da porta, Aden vira o rosto para ele, de olhos fechados.\n\n— A noite é sua — diz, baixo. A voz chega de onde ele está e não passa dali. — Inteira. — Uma pausa do tamanho de um batimento. — Durma bem, filho.\n\nEle dá um passo para trás e atravessa a porta fechada como se ela não estivesse ali. Na madeira, nada se mexe. A sala fica com um som a menos que ninguém mais ouvia: o de alguém respirando devagar.\n\nHilda não viu nada. Está olhando para a boca dele.\n\nDante levanta a mão direita e põe a palma no rosto dela. A pele é quente do fogo e do vinho, mais macia do que a voz clara deixava pensar. O polegar dele passa pela pinta no canto esquerdo da boca. Hilda fecha os olhos antes de ele se inclinar.\n\nEle a beija.\n\nPor um instante ela fica parada, só a boca respondendo, devagar, como quem confere uma coisa que já tinha decidido. Depois as duas mãos dela sobem e se fecham no casaco branco, nas lapelas, e o puxam para baixo, para mais perto. A boca larga se abre na dele. Tem gosto de ameixa e de barril velho, o mesmo vinho, e ela beija como fala: sem pressa e sem recuar.\n\nQuando se afasta para respirar, não vai longe. A testa fica quase encostada no queixo dele, e o fôlego dela sai curto contra a gola.\n\n— A cozinha — diz Hilda, e ri baixo, um riso que treme no fim. — Vai ter razão de sobra.\n\nEla solta uma lapela e procura a mão dele. Acha, entrelaça os dedos. A cicatriz fina dos nós dela passa pela palma de Dante.\n\nSem soltar, ela atravessa a sala, contorna a mesa dos papéis e vai até uma porta estreita no canto, que ele não tinha notado, de madeira escura, sem tapeçaria. Abre com a mão livre. Do outro lado, o quarto está escuro, só com o vermelho baixo de um braseiro no chão e a sombra de uma cama alta de cortinado.\n\nHilda para na soleira e se vira para ele, com a mão de Dante na dela e a trança caída para a frente, sobre o ombro.\n\n1. Entrar com ela e fechar a porta atrás de si.\n2. Desfazer a fita azul da trança dela ali mesmo, na soleira.\n3. Abrir com os dedos os laços do corpete dela, devagar.\n4. — Diga o que você quer, Hilda. — Deixar que ela conduza.\n5. Outra ação (descreva)",
+  "revision_after": 200,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1416,
+    "label": "K450 Primavera 21, 23:36"
+  },
+  "assigned": {
+    "events": [
+      "E000391",
+      "E000392"
+    ],
+    "knowledge": [
+      "K1559",
+      "K1560",
+      "K1561",
+      "K1562"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:07:05+00:00",
+  "seal": "20679f7f11811100377146b75b12dcc767720e5da7fd2f04099a28f6ee8e3a32"
+}

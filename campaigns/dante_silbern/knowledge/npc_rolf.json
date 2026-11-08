@@ -1728,6 +1728,67 @@
         "day": 162020,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "Na manhã do dia 22, Bruno, camareiro do rei, chega à casa da Berta e entrega a Dante a carta real selada pelo anel de Konrad: o Foro Silbern; todo Quincy jurado em Asura responde só à justiça da casa Silbern, e a guarda e os tribunais de Asura o entregam a Dante",
+      "about": [
+        "npc_bruno_camareiro",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000399",
+      "confidence": "high",
+      "id": "K1583",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
+    },
+    {
+      "belief": "À mesa da casa da Berta, depois de Bruno sair, Frida passa a Dante a pergunta de Albrecht: se o Vale dá a casa para a filial da guilda",
+      "about": [
+        "npc_frida",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000400",
+      "confidence": "high",
+      "id": "K1588",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
+    },
+    {
+      "belief": "À mesa da casa da Berta, Dante diz a Frida que diga a Albrecht que o Lichtreich dá tudo o que for necessário para a filial da guilda, sem problema, e que arrume as coisas para irem ao Vale. Frida escreve a resposta para levar à guilda e diz que deixa tudo arrumado até o meio-dia; Rolf diz que vai junto, como combinado até o fim da primavera, e vai ver as provisões para a estrada",
+      "about": [
+        "pc_dante",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000404",
+      "confidence": "high",
+      "id": "K1601",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000209"
+      }
     }
   ]
 }

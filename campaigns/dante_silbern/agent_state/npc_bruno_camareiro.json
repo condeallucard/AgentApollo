@@ -3,16 +3,16 @@
   "goals": [],
   "plan": null,
   "intentions": [],
-  "mood": "satisfeito, a conta fechou",
+  "mood": "pontual, a conta fechou",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000197",
-    "decision": "Escreve no livro o recebimento dos seiscentos ouros pelo senhor da casa Silbern, número por número, e fecha a conta da Coroa",
+    "turn": "T000206",
+    "decision": "Entrega a carta real do Foro Silbern na casa da Berta, lê o selo em voz alta, pede a assinatura de recebimento e volta ao palácio",
     "uses_knowledge": [
-      "K1504"
+      "K1519"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000198"
+  "last_appearance_turn": "T000206"
 }

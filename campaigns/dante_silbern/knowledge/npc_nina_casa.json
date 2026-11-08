@@ -130,6 +130,26 @@
         "day": 162015,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Na casa de prazer, Nina pergunta a Vera, de manhã, como foi a noite com o cliente que pagou até o amanhecer",
+      "about": [
+        "npc_nina_casa",
+        "npc_vera_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000407",
+      "confidence": "high",
+      "id": "K1607",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000209"
+      }
     }
   ]
 }

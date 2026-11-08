@@ -1,0 +1,63 @@
+{
+  "holder": "_region_loc_palacio_prata",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Na audiência do Palácio de Prata, o líder dos Quincy pôs a mão no peito do rei Konrad e, com canto e luz, curou o coração doente dele.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "rumor",
+      "via": "R0007",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1569",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "O rei Konrad cedeu o Vale do Freixo aos Quincy por tratado selado no Palácio de Prata; dizem que foi o preço da cura do coração dele.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad",
+        "loc_vale_freixo"
+      ],
+      "source": "rumor",
+      "via": "R0008",
+      "accurate": false,
+      "confidence": "low",
+      "id": "K1571",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "O rei dos Quincy subiu ao Palácio de Prata perto das onze da noite do dia 21, e a princesa Hilda o recebeu a sós na sala dela",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0011",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1576",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    }
+  ]
+}

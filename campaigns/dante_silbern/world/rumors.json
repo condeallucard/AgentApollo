@@ -279,7 +279,15 @@
           "day": 162385
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_prata",
+        "loc_ars"
+      ],
+      "fame_settled": {
+        "day": 162021,
+        "turn": "T000206",
+        "reason": "pago antes da chegada no T000191 (+10, a corte e a cidade, regions.loc_ars)"
+      }
     },
     {
       "id": "R0008",
@@ -315,8 +323,16 @@
           "day": 162385
         }
       ],
-      "delivered": [],
-      "as": "Quincy"
+      "delivered": [
+        "loc_palacio_prata",
+        "loc_ars"
+      ],
+      "as": "Quincy",
+      "fame_settled": {
+        "day": 162021,
+        "turn": "T000206",
+        "reason": "pago antes da chegada no T000191 (+8, centenas, names.Quincy.regions.loc_ars)"
+      }
     },
     {
       "id": "R0009",
@@ -346,8 +362,15 @@
           "day": 162385
         }
       ],
-      "delivered": [],
-      "as": "Quincy"
+      "delivered": [
+        "loc_ars"
+      ],
+      "as": "Quincy",
+      "fame_settled": {
+        "day": 162021,
+        "turn": "T000206",
+        "reason": "pago antes da chegada no T000191 (+12, a cidade viu o arco, names.Quincy.regions.loc_ars)"
+      }
     },
     {
       "id": "R0010",
@@ -381,8 +404,53 @@
           "day": 162385
         }
       ],
-      "delivered": [],
-      "as": "Quincy"
+      "delivered": [
+        "loc_guilda_ars",
+        "loc_ars"
+      ],
+      "as": "Quincy",
+      "fame_settled": {
+        "day": 162021,
+        "turn": "T000206",
+        "reason": "pago no T000191 pela venda das carcaças diante de dezenas no pátio da guilda (+5, names.Quincy.regions.loc_ars)"
+      }
+    },
+    {
+      "id": "R0011",
+      "about_event": "E000388",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "O rei dos Quincy subiu ao Palácio de Prata perto das onze da noite do dia 21, e a princesa Hilda o recebeu a sós na sala dela",
+      "accurate": true,
+      "origin": "loc_palacio_prata",
+      "started_day": 162020,
+      "reach": [
+        {
+          "to": "loc_palacio_prata",
+          "day": 162021
+        },
+        {
+          "to": "loc_ars",
+          "day": 162021
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162050
+        },
+        {
+          "to": "loc_asura",
+          "day": 162110
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162385
+        }
+      ],
+      "delivered": [
+        "loc_palacio_prata",
+        "loc_ars"
+      ]
     }
   ]
 }

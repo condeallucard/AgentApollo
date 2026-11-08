@@ -2079,6 +2079,637 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante sai do Remo Quebrado sem pôr o braço no barril; Wanda ri alto e diz ao salão que o barril fica ali e que o do céu volta; Lene segue tocando a viela",
+      "witnesses": [
+        "npc_lene_elfa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_wanda_ana"
+      ],
+      "location": "loc_remo_quebrado_ars",
+      "importance": 2,
+      "id": "E000385",
+      "turn": "T000199",
+      "day": 162020,
+      "minute": 1371,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No portão do Palácio de Prata, perto das onze da noite, uma criada de Hilda espera com a ordem da princesa e leva Dante à sala dela; Hilda o recebe acordada, despacha a criada e fica a sós com ele; conta que foi dizer ao pai que o ouro fica para o Vale, mas o rei dormia, e deixa para o desjejum; diz que falou de noite também de propósito e pergunta a Dante se ele veio pela princesa ou por ela",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5,
+      "id": "E000386",
+      "turn": "T000199",
+      "day": 162020,
+      "minute": 1371,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "No jantar da corte do dia 21, o príncipe Erich ergueu a taça à saúde do rei diante das grandes casas e disse que uma cura vinda de fora do reino é dívida da Coroa, não de um herdeiro; o príncipe Rudolf não foi ao jantar",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000387",
+      "turn": "T000200",
+      "day": 162020,
+      "minute": 1391,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante se encosta na janela, aceita a taça e bebe; depois diz que, princesa ou mulher, ela é as duas e linda, uma mulher interessante, e pergunta o que os irmãos disseram da cura, o que dizem os rumores de chamá-lo à noite e por que ela o convidou, se pelo poder, pelo homem ou pelo Rei. Hilda conta o brinde de Erich e que Rudolf mandou perguntar na guilda o que os Quincy vendem; diz que dos rumores ainda não sabe, a cozinha sabe em uma hora e a corte amanhã; e responde que ao campo foi pelo poder, a audiência abriu pelo rei, mas que para esses dois a porta de dia bastava; e pergunta se ele se importa com o que vão dizer amanhã",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6,
+      "id": "E000388",
+      "turn": "T000200",
+      "day": 162020,
+      "minute": 1391,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante solidifica mana numa carta de luz que só se abre ao toque de Konrad ou de Hilda, pela mana deles: diz que a cura do rei foi de Dante Silbern, filho de Hans e Marta, nascido na taverna da estrada de Ars, cidadão de Ars, no momento, porque a princesa Hilda ajudou os Quincy; não de uma Coroa de fora. Entrega a Hilda e diz que agora volta para ela, com a chance de usar numa oportunidade, e que seja sábia. Hilda abre a carta com o toque, lê, fecha; diz que o pai disse que a amizade não se escreve e que por isso a carta não vai à corte enquanto ele viver: ela a abre diante do pai no desjejum, junto do ouro do Vale, e guarda; e observa que ele não respondeu se se importa com o que vão dizer, mas que a carta é uma resposta",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 7,
+      "id": "E000389",
+      "turn": "T000201",
+      "day": 162020,
+      "minute": 1401,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, à meia-noite, Dante diz que ela foi sábia, o que esperava da mulher que abriu a porta, que digam, que amanhã a cozinha vai ter razão, e pergunta o que Rudolf quer saber dos Quincy. Hilda diz que não sabe ainda; que Rudolf não pergunta preço do que não quer comprar, que perdeu o núcleo para o pai e deve querer o que vem depois dele, o labirinto, as carcaças ou quem desce lá, e que, se mandar alguém a Dante, vai oferecer mais do que a guilda no começo. Depois se levanta, põe a carta na mesa sob o tinteiro, vem até a janela e diz que então não vão fazer a cozinha mentir",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 7,
+      "id": "E000390",
+      "turn": "T000202",
+      "day": 162020,
+      "minute": 1411,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Em pensamento, Dante pede ao pai, o Rei das Almas, um momento de privacidade; Aden responde que a noite é dele e sai pela porta fechada da sala de Hilda",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3,
+      "id": "E000391",
+      "turn": "T000203",
+      "day": 162020,
+      "minute": 1416,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, à meia-noite, Dante toca o rosto dela e a beija; Hilda o beija de volta, com as mãos no casaco branco, e, quando se afasta para respirar, pega a mão dele e o leva até a porta do quarto, que abre",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6,
+      "id": "E000392",
+      "turn": "T000203",
+      "day": 162020,
+      "minute": 1416,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Hilda, à meia-noite do dia 21, Dante entra com ela e fecha a porta; abre devagar os laços do corpete dela; Hilda o deixa fazer, ajuda a soltar as mangas do vestido, que cai até a cintura sobre a camisa de linho, e tira ela mesma o casaco branco dos ombros dele",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5,
+      "id": "E000393",
+      "turn": "T000204",
+      "day": 162020,
+      "minute": 1421,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de Hilda, Dante desfaz a fita azul e solta a trança dela; Hilda termina de despi-lo e tira a camisa de linho; os dois passam a noite juntos (a cena fecha em elipse no limiar, por pedido do jogador) e adormecem na cama de cortinado",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6,
+      "id": "E000394",
+      "turn": "T000205",
+      "day": 162021,
+      "minute": 391,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No sonho de Dante, na madrugada do dia 22, Aden aparece sentado num degrau de pedra branca e concede por graça livre a bênção nova Guarda das Almas: quem está no Elo do Sangue e morre não segue; Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "fulfills": "SCH0020",
+      "importance": 9,
+      "reward_of": [
+        "E000338",
+        "E000370"
+      ],
+      "reward": {
+        "category": "bencao_nova",
+        "rank": "S",
+        "item": "guarda_das_almas",
+        "uso_hoje": "se Gerard, Pernida ou Frida morrerem numa luta, Dante os traz de volta inteiros com um toque, uma vez por estação cada"
+      },
+      "blessing": {
+        "size": "large",
+        "kind": "bencao_nova",
+        "trait": "guarda_das_almas",
+        "cost": "graca_livre"
+      },
+      "id": "E000395",
+      "turn": "T000205",
+      "day": 162021,
+      "minute": 391,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_ars",
+      "actors": [
+        "npc_albrecht_guilda"
+      ],
+      "importance": 5,
+      "summary": "Albrecht leva ao mestre regional da guilda, em Ars, o pedido de uma filial no Vale do Freixo, com a palavra dele a favor",
+      "offscreen": true,
+      "day": 162021,
+      "id": "E000396",
+      "turn": "T000205",
+      "minute": 391,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na alvorada do dia 22, Dante se despede de Hilda no quarto dela; Grete o leva com a lanterna até o portão; os criados do corredor e os guardas do portão o veem sair do palácio de manhã cedo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_grete_criada"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3,
+      "id": "E000397",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum do dia 22, a sós com o pai, Hilda conta que o ouro dos Quincy fica guardado para o Vale e põe na mão dele a carta de mana de Dante, que se abre ao toque do rei; Konrad lê duas vezes, devolve a carta a ela para guardar, diz que ela fez bem em não levá-la à corte e que no próximo jantar ele mesmo dirá à mesa que quem o curou nasceu na estrada de Ars, sem nome de herdeiro nenhum",
+      "witnesses": [],
+      "actors": [
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "fulfills": "SCH0023",
+      "importance": 6,
+      "id": "E000398",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "domain",
+      "summary": "Na manhã do dia 22, Bruno, camareiro do rei, chega à casa da Berta e entrega a Dante a carta real selada pelo anel de Konrad: o Foro Silbern; todo Quincy jurado em Asura responde só à justiça da casa Silbern, e a guarda e os tribunais de Asura o entregam a Dante",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_bruno_camareiro",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "fulfills": "SCH0021",
+      "importance": 8,
+      "reward_of": "E000352",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "A",
+        "item": "foro_silbern",
+        "uso_hoje": "se a guarda de Ars prender Frida, Rolf jurado ou qualquer Quincy, Dante mostra a carta e o preso vem para ele"
+      },
+      "id": "E000399",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da casa da Berta, depois de Bruno sair, Frida passa a Dante a pergunta de Albrecht: se o Vale dá a casa para a filial da guilda",
+      "witnesses": [
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_frida",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000400",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na taverna da estrada de Ars, Hans pede a um mercador de grãos de passagem a cotação dos mantimentos, agora em nome da fazenda do Vale do Freixo; Marta ouve do balcão",
+      "witnesses": [
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans"
+      ],
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000401",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na Lanterna Vermelha, Elsa conversa no salão e escolhe os próprios atendimentos da noite; Mara vê",
+      "witnesses": [
+        "npc_mara_casa"
+      ],
+      "actors": [
+        "npc_elsa_casa"
+      ],
+      "offscreen": true,
+      "importance": 1,
+      "id": "E000402",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na Lanterna Vermelha, Ilse pede a Mara que lhe traga do mercado um livro novo",
+      "witnesses": [],
+      "actors": [
+        "npc_ilse_casa",
+        "npc_mara_casa"
+      ],
+      "offscreen": true,
+      "importance": 1,
+      "id": "E000403",
+      "turn": "T000206",
+      "day": 162021,
+      "minute": 451,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da casa da Berta, Dante diz a Frida que diga a Albrecht que o Lichtreich dá tudo o que for necessário para a filial da guilda, sem problema, e que arrume as coisas para irem ao Vale. Frida escreve a resposta para levar à guilda e diz que deixa tudo arrumado até o meio-dia; Rolf diz que vai junto, como combinado até o fim da primavera, e vai ver as provisões para a estrada",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000404",
+      "turn": "T000209",
+      "day": 162021,
+      "minute": 471,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um menino de recados do Lírio de Prata bate à porta da casa da Berta com um bilhete dobrado, perfumado de íris, para o senhor de branco, da parte de Celine, e espera resposta",
+      "witnesses": [
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000405",
+      "turn": "T000209",
+      "day": 162021,
+      "minute": 471,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Lírio de Prata, Sena atende o velho nobre que pediu por ela",
+      "witnesses": [
+        "npc_celine_lirio"
+      ],
+      "actors": [
+        "npc_sena_lirio"
+      ],
+      "offscreen": true,
+      "importance": 1,
+      "id": "E000406",
+      "turn": "T000209",
+      "day": 162021,
+      "minute": 471,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na casa de prazer, Nina pergunta a Vera, de manhã, como foi a noite com o cliente que pagou até o amanhecer",
+      "witnesses": [],
+      "actors": [
+        "npc_nina_casa",
+        "npc_vera_casa"
+      ],
+      "offscreen": true,
+      "importance": 1,
+      "id": "E000407",
+      "turn": "T000209",
+      "day": 162021,
+      "minute": 471,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo do Sangue, Dante chama Gerard e Pernida: voltem, os Quincy partem para o Vale. Gerard responde que o coração não achou fogo esta noite, só cinzas e curiosos, mas que a cidade ainda está quente e que no Vale ele acha; Pernida pergunta se o Vale tem rio; os dois voltam à casa da Berta",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000408",
+      "turn": "T000210",
+      "day": 162021,
+      "minute": 501,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda ao menino do Lírio de Prata a resposta a Celine: agora tem uma terra; quando ela quiser ter uma filial, que visite o Lichtreich. O menino repete a frase duas vezes e corre",
+      "witnesses": [
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000409",
+      "turn": "T000210",
+      "day": 162021,
+      "minute": 501,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede a Frida que avise Hilda da partida dos Quincy para o Vale antes de saírem; Frida diz que passa no palácio depois da guilda",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000410",
+      "turn": "T000210",
+      "day": 162021,
+      "minute": 501,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na cozinha da casa, Dante propõe à viúva Berta comprar a casa da rua dos Tanoeiros. Berta faz a conta de cabeça, quinze anos de aluguel, e pede 140 ouros (280000 cobres) à vista, preço de quem perde o aluguel; quer o recibo pelo escriba da casa da balança e que a casa do marido continue cheia de gente",
+      "witnesses": [
+        "npc_aden",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 5,
+      "id": "E000411",
+      "turn": "T000210",
+      "day": 162021,
+      "minute": 501,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

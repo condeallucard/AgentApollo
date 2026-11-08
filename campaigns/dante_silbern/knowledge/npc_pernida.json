@@ -4305,6 +4305,47 @@
         "day": 162020,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "Pelo Elo do Sangue, Dante chama Gerard e Pernida: voltem, os Quincy partem para o Vale. Gerard responde que o coração não achou fogo esta noite, só cinzas e curiosos, mas que a cidade ainda está quente e que no Vale ele acha; Pernida pergunta se o Vale tem rio; os dois voltam à casa da Berta",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000408",
+      "confidence": "high",
+      "id": "K1613",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "Na cozinha da casa, Dante propõe à viúva Berta comprar a casa da rua dos Tanoeiros. Berta faz a conta de cabeça, quinze anos de aluguel, e pede 140 ouros (280000 cobres) à vista, preço de quem perde o aluguel; quer o recibo pelo escriba da casa da balança e que a casa do marido continue cheia de gente",
+      "about": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "source": "witnessed",
+      "event": "E000411",
+      "confidence": "high",
+      "id": "K1622",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000210"
+      }
     }
   ]
 }

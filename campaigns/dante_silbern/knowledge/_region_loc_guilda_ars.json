@@ -78,6 +78,24 @@
         "day": 162020,
         "turn": "T000176"
       }
+    },
+    {
+      "belief": "Os Quincy voltaram do labirinto oeste com as cinco wyverns de caverna da Coroa mortas, todas na mesma tarde do arco; venderam as carcaças sem cabeça à guilda de Ars por quase oitocentos mil cobres, e as cabeças vão para o palácio",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0010",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1574",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
     }
   ]
 }

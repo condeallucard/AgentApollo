@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162020,
-    "minute": 975
+    "day": 162021,
+    "minute": 451
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -313,7 +313,7 @@
       "id": "SCH0020",
       "day": 162021,
       "at": "madrugada",
-      "status": "pending",
+      "status": "done",
       "reward_of": [
         "E000338",
         "E000370"
@@ -327,13 +327,14 @@
           "pc_dante"
         ],
         "importance": 9
-      }
+      },
+      "fulfilled_by": "E000395"
     },
     {
       "id": "SCH0021",
       "day": 162021,
       "at": "manhã",
-      "status": "pending",
+      "status": "done",
       "reward_of": "E000352",
       "description": "Bruno, camareiro do rei, traz à casa da Berta a carta real selada por Konrad pela cura do coração: o Foro Silbern (poder_politico, A): todo Quincy jurado em Asura responde só à justiça da casa Silbern; a guarda e os tribunais de Asura o entregam a Dante. Escolhida pelo jogador; entrega garantida, sem pedido nem gancho",
       "event": {
@@ -344,13 +345,15 @@
           "pc_dante"
         ],
         "importance": 8
-      }
+      },
+      "reminder": true,
+      "fulfilled_by": "E000399"
     },
     {
       "id": "SCH0022",
       "day": 162021,
       "description": "Albrecht leva ao mestre regional da guilda, em Ars, o pedido de uma filial no Vale do Freixo, com a palavra dele a favor",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ars",
@@ -361,13 +364,31 @@
       },
       "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0023",
+      "day": 162021,
+      "description": "Hilda abre diante do rei Konrad, no desjejum, a carta de mana de Dante e conta que o ouro dos Quincy fica guardado para o Vale",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_prata",
+        "actors": [
+          "npc_hilda"
+        ],
+        "importance": 5
+      },
+      "at": "manhã",
+      "agenda": true,
+      "reminder": true,
+      "fulfilled_by": "E000398"
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 0,
-    "violence": 0,
-    "tragedy": 3
+    "slavery": 10,
+    "violence": 2,
+    "tragedy": 0
   },
   "theme_skips": {
     "violence": 0,
@@ -376,7 +397,8 @@
   },
   "theme_clear": {},
   "fame_draw_last": {
-    "Quincy@loc_ars": 162018
+    "Quincy@loc_ars": 162018,
+    "loc_ars": 162020
   },
   "reward_deferred": {
     "E000297": {

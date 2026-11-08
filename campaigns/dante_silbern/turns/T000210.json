@@ -1,0 +1,446 @@
+{
+  "turn": "T000210",
+  "session": "S0004",
+  "base_revision": 206,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 471
+  },
+  "player_input": "Chamar Gerard e Pernida pelo Elo: voltem, partimos para o Vale. Responder ao bilhete de Celine pelo menino: 'Agora tenho uma terra. Quando quiser ter uma filial, visite Lichtreich.' Pedir para avisarem a Hilda antes de nossa partida. E ir ver a viúva Berta para acertar a casa antes de partir (o jogador escolheu: propor comprar a casa). No fim pode fazer o necessário para eu dar clear e voltar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante chama Gerard e Pernida pelo Elo para voltarem, porque partem para o Vale; responde a Celine pelo menino que agora tem uma terra e que, se ela quiser uma filial, visite o Lichtreich; pede que avisem Hilda antes da partida; e propõe à viúva Berta comprar a casa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, entre os que estavam na cidade baixa de Ars na noite do dia 21, um adulto com potencial de Quincy que quer essa vida?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ars é a capital e a cidade inteira viu o arco à tarde (R0009); mas a cidade baixa é de barqueiros e carregadores, e o potencial que Gerard procura é raro (G3: adultos voluntários com potencial)",
+      "roll": 60,
+      "answer": "NÃO",
+      "log_id": "D000288"
+    }
+  ],
+  "resolution": "Turno composto sem resistência; oráculo: não havia candidato na cidade baixa naquela noite (NÃO); Berta decide vender por 140 ouros (valor pelo aluguel ~116)",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Responde pelo Elo que não achou ninguém com fogo de verdade na noite e volta à casa pronto para o Vale, sem perder o ânimo",
+      "uses_knowledge": [
+        "K1514"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aceso, sem fogo achado mas com estrada pela frente",
+        "intentions": [
+          "Achar no Vale quem tem fogo para ser Quincy"
+        ]
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Volta com Gerard e pergunta pelo Elo se o Vale tem rio",
+      "uses_knowledge": [
+        "K1515"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso com o Vale",
+        "intentions": [
+          "Ver o Vale do Freixo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Leva a resposta à guilda e depois passa no palácio para avisar Hilda da partida, antes do meio-dia",
+      "uses_knowledge": [
+        "K1602"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "com três recados e uma mudança",
+        "intentions": [
+          "Levar a Albrecht a resposta: o Lichtreich dá tudo o que a filial precisar",
+          "Avisar Hilda no palácio da partida para o Vale",
+          "Arrumar as coisas da casa para a viagem ao Vale até o meio-dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Aceita vender a casa do marido e pede 140 ouros à vista, com recibo no escriba; quer a casa cheia de gente",
+      "uses_knowledge": [
+        "K1626"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desconfiada e tentada, com a conta feita",
+        "intentions": [
+          "Vender a casa do marido por 140 ouros à vista, com recibo no escriba"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "value": {
+        "id": "npc_berta_viuva",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Berta",
+          "aliases": [
+            "viúva Berta",
+            "a viúva Berta"
+          ],
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 393,
+            "season": "outono",
+            "day": 20
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Mulher humana de cinquenta e sete anos; rosto largo e corado, queixo duplo, olhos castanhos pequenos e espertos sob sobrancelhas grisalhas e grossas; cabelo grisalho preso num coque apertado debaixo de uma touca branca engomada; mãos grossas de dedos curtos, com a aliança do marido morto no dedo mínimo, que já não passa da junta",
+          "build": "1,60 m, larga e firme, de ombros redondos e braços fortes de quem amassou pão a vida inteira; seios grandes e baixos sob o avental, cintura grossa, quadris largos, pernas curtas",
+          "personality": "Prática, desconfiada de quem fala bonito e contente com quem paga em dia; faz conta de cabeça mais rápido do que o escriba",
+          "voice": "Alta e direta, com o sotaque da cidade baixa; chama todo mundo de 'moço'",
+          "background": "Viúva de um tanoeiro da rua dos Tanoeiros; o marido construiu a casa de pedra de oito quartos para os filhos que não vieram. Desde a morte dele vive do aluguel, numa casinha de dois cômodos duas portas abaixo",
+          "wants": "Não passar outro inverno contando cobre; ver a casa do marido cheia de gente que cuide dela",
+          "wound": "O marido morreu de febre no inverno, e ela vendeu as ferramentas dele para pagar o enterro",
+          "outfit": "vestido de lã marrom com avental de linho branco e touca engomada; xale de tricô cinza; tamancos de madeira",
+          "marks": [
+            "a aliança do marido presa no dedo mínimo esquerdo",
+            "um calo grosso na base do polegar direito, de amassar pão",
+            "uma verruga pequena acima da sobrancelha esquerda"
+          ],
+          "social_category": "comum",
+          "apparent_age": 57,
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 9,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 12,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 40,
+            "max": 40,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_casa_berta_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "a viúva Berta, dona da casa da rua dos Tanoeiros, decide sobre a venda"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_berta_viuva.json",
+      "value": {
+        "from": "npc_berta_viuva",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Inquilino que paga em dia e cuida da casa do marido",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "session": "S0004",
+                "turn": "T000210",
+                "change": 1,
+                "reason": "inquilinos que pagaram adiantado e trouxeram o camareiro do rei à porta"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "laço da senhoria com o inquilino"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_frida.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_hilda",
+        "bond": 1,
+        "attitude": "friendly",
+        "wants": "Que a princesa receba os recados do rei sem espera"
+      },
+      "reason": "Frida leva recados de Dante a Hilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta pelo chamado do Elo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta pelo chamado do Elo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "foi ao mercado ver as provisões para a estrada"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_celine_lirio",
+      "item": {
+        "belief": "O senhor de branco respondeu pelo menino: agora tem uma terra; quando ela quiser ter uma filial, que visite o Lichtreich",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:o menino de recados do Lírio de Prata"
+      }
+    },
+    {
+      "holder": "npc_berta_viuva",
+      "item": {
+        "belief": "Os inquilinos da casa do marido são os Quincy, do casaco branco; pagaram adiantado, e o camareiro do rei bateu à porta deles",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A viúva Berta aceita vender aos Quincy a casa da rua dos Tanoeiros, pedra até o segundo andar, oito quartos e pátio murado, por 140 ouros (280000 cobres) à vista, com recibo no escriba da casa da balança; o valor pelo aluguel (1552 cobres por mês, 8% ao ano) é cerca de 116 ouros",
+      "about": [
+        "npc_berta_viuva"
+      ],
+      "tags": [
+        "casa",
+        "berta",
+        "preco"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Pelo Elo do Sangue, Dante chama Gerard e Pernida: voltem, os Quincy partem para o Vale. Gerard responde que o coração não achou fogo esta noite, só cinzas e curiosos, mas que a cidade ainda está quente e que no Vale ele acha; Pernida pergunta se o Vale tem rio; os dois voltam à casa da Berta",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda ao menino do Lírio de Prata a resposta a Celine: agora tem uma terra; quando ela quiser ter uma filial, que visite o Lichtreich. O menino repete a frase duas vezes e corre",
+      "witnesses": [
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Dante pede a Frida que avise Hilda da partida dos Quincy para o Vale antes de saírem; Frida diz que passa no palácio depois da guilda",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "trade",
+      "summary": "Na cozinha da casa, Dante propõe à viúva Berta comprar a casa da rua dos Tanoeiros. Berta faz a conta de cabeça, quinze anos de aluguel, e pede 140 ouros (280000 cobres) à vista, preço de quem perde o aluguel; quer o recibo pelo escriba da casa da balança e que a casa do marido continue cheia de gente",
+      "witnesses": [
+        "npc_aden",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Gerard e Pernida voltam sem candidato; Celine recebe a resposta (terra; filial no Lichtreich); Frida vai avisar Hilda; Berta pede 140 ouros pela casa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_aden",
+      "npc_berta_viuva",
+      "npc_gerard",
+      "npc_pernida"
+    ],
+    "situation": "Casa da viúva Berta, fim da manhã do dia 22: Berta pede 140 ouros à vista pela casa, com recibo no escriba; Gerard e Pernida acabaram de voltar (sem candidato achado na noite); Frida foi à guilda e depois ao palácio avisar Hilda; Rolf no mercado; o menino de Celine levou a resposta. Partida para o Vale a decidir.",
+    "last_image": "Berta está de braços cruzados sobre o avental, com a aliança do marido presa no dedo mínimo, esperando o número do moço de branco."
+  },
+  "menu": {
+    "options": [
+      "Pagar os 140 ouros à vista e ir ao escriba com ela.",
+      "Oferecer o valor do aluguel, 116 ouros, à vista.",
+      "[Persuasão · CAR] Mostrar a ela o que a casa vai ser e pedir um preço de casa cheia.",
+      "Desistir da compra e só pagar adiantado até o fim da estação."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, fim da manhã · 📅 Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\n*Gerard. Pernida.* Dante não levanta a voz nem por dentro. *Voltem. Partimos para o Vale.*\n\nA resposta de Gerard chega pelo Elo como uma porta se abrindo de um pontapé:\n\n*Meu rei! O coração vai!* Uma pausa, e o fogo dele baixa um palmo, sem apagar. *Não achei fogo esta noite. Cinzas, curiosos, um barqueiro que jurou ter visto o arco de perto e não tinha. Mas a cidade ainda está quente, e o Vale é chão novo. Lá eu acho.*\n\nE Pernida, logo atrás, quieto e exato:\n\n*O Vale tem rio?*\n\n🔮 Oráculo (incerto, 50%): havia na cidade baixa, naquela noite, um adulto com potencial de Quincy que quisesse essa vida? → d100 = 60 → NÃO\n\nOs dois fios começam a se mexer juntos, da cidade baixa para a rua dos Tanoeiros.\n\n---\n\nO menino do Lírio de Prata continua na porta, com as mãos atrás das costas.\n\n— Diga à senhora Celine — fala Dante — que agora tenho uma terra. — Uma pausa curta. — Quando ela quiser ter uma filial, que visite o Lichtreich.\n\nO menino mexe a boca sem som, guardando a frase, e repete em voz alta, devagar, para não errar:\n\n— Agora tenho uma terra. Quando quiser ter uma filial, visite o Lichtreich. — E de novo, mais depressa. Depois sai correndo rua acima, com a túnica limpa demais batendo nas pernas.\n\nFrida está com a mão na maçaneta.\n\n— Frida. Avise Hilda antes de partirmos.\n\n— Da guilda vou direto ao palácio, meu rei. — Ela já está com a cabeça no próximo recado. — Meu nome está na lista do camareiro. Antes do meio-dia ela sabe.\n\nA porta bate atrás dela.\n\n---\n\nA viúva Berta está na cozinha, de costas, raspando a panela do mingau com uma colher de pau. É uma humana larga e firme, de uns cinquenta e tantos anos, com os ombros redondos de quem amassou pão a vida inteira, avental de linho branco sobre a lã marrom e touca engomada apertando o coque grisalho. Quando Dante diz que quer comprar a casa, ela para de raspar.\n\nVira-se devagar, com a colher na mão. Os olhos castanhos, pequenos e espertos debaixo das sobrancelhas grossas, vão do casaco branco para a carta do Foro na mesa, para o selo vermelho do rei, e voltam.\n\n— Comprar, moço. — Não é pergunta. Ela pousa a colher. — Meu marido levantou esta pedra com as mãos dele. Oito quartos. Para os filhos que não vieram.\n\nEla enxuga as mãos no avental. Mexe os lábios de leve, sem som, contando.\n\n— Mil e quinhentos e cinquenta e dois por mês. Doze meses por ano. Quinze anos. — Levanta o queixo duplo. — Cento e quarenta ouros. À vista. É o preço de quem perde o aluguel, moço, e eu sou velha para perder aluguel.\n\nA aliança do marido está presa no dedo mínimo dela e já não passa da junta.\n\n— E com recibo. No escriba da casa da balança, com selo. — Uma pausa. — E a casa fica cheia de gente. Ele queria cheia.\n\nO portão do pátio bate. Gerard entra primeiro, de armadura amassada, enchendo o batente da cozinha. Pernida vem atrás dele, olha a viúva, olha Dante, olha a carta do Foro.\n\n— Vamos comprar a casa? — pergunta Pernida.\n\nGerard abre a boca para proclamar alguma coisa, vê a cara da viúva e fecha de novo, só desta vez.\n\nNo pátio, Aden está sentado no degrau do poço, de olhos fechados, com a mão direita aberta no joelho.\n\nBerta está de braços cruzados sobre o avental, com a aliança do marido presa no dedo mínimo, esperando o número do moço de branco.\n\n1. Pagar os 140 ouros à vista e ir ao escriba com ela.\n2. Oferecer o valor do aluguel, 116 ouros, à vista.\n3. [Persuasão · CAR] Mostrar a ela o que a casa vai ser e pedir um preço de casa cheia.\n4. Desistir da compra e só pagar adiantado até o fim da estação.\n5. Outra ação (descreva)",
+  "revision_after": 207,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 501,
+    "label": "K450 Primavera 22, 08:21"
+  },
+  "assigned": {
+    "events": [
+      "E000408",
+      "E000409",
+      "E000410",
+      "E000411"
+    ],
+    "knowledge": [
+      "K1610",
+      "K1611",
+      "K1612",
+      "K1613",
+      "K1614",
+      "K1615",
+      "K1616",
+      "K1617",
+      "K1618",
+      "K1619",
+      "K1620",
+      "K1621",
+      "K1622",
+      "K1623",
+      "K1624",
+      "K1625",
+      "K1626"
+    ],
+    "facts": [
+      "F0095",
+      "F0096"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T03:02:57+00:00",
+  "seal": "d7ecb0f984e20dc745072ec03d1b44f211ddd05725900f69d4c7e7c611d2b1fd"
+}

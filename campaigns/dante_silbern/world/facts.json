@@ -1369,6 +1369,83 @@
         "day": 162020,
         "by": "event"
       }
+    },
+    {
+      "id": "F0092",
+      "statement": "Quando Dante chega ao Palácio de Prata, perto das onze da noite do dia 21, Hilda está na sala dela, acordada e livre para recebê-lo? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000199",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0093",
+      "statement": "Até perto das onze da noite do dia 21, já chegou a Hilda o que os irmãos Erich e Rudolf fizeram ou disseram sobre a cura do rei? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000200",
+        "day": 162020,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0094",
+      "statement": "Dante fez, por Solidificação, uma carta de mana sólida que só se abre ao toque de Konrad ou de Hilda; ela diz que a cura do rei foi de um cidadão de Ars, nascido na estrada de Ars, por apoio à princesa Hilda, e não de Coroa de fora; Hilda a guarda e não a leva à corte enquanto Konrad viver",
+      "about": [
+        "npc_hilda"
+      ],
+      "tags": [
+        "carta",
+        "sucessao",
+        "cura"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000201",
+        "day": 162020,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0095",
+      "statement": "A viúva Berta aceita vender aos Quincy a casa da rua dos Tanoeiros, pedra até o segundo andar, oito quartos e pátio murado, por 140 ouros (280000 cobres) à vista, com recibo no escriba da casa da balança; o valor pelo aluguel (1552 cobres por mês, 8% ao ano) é cerca de 116 ouros",
+      "about": [
+        "npc_berta_viuva"
+      ],
+      "tags": [
+        "casa",
+        "berta",
+        "preco"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000210",
+        "day": 162021,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0096",
+      "statement": "Há, entre os que estavam na cidade baixa de Ars na noite do dia 21, um adulto com potencial de Quincy que quer essa vida? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000210",
+        "day": 162021,
+        "by": "oracle"
+      }
     }
   ]
 }

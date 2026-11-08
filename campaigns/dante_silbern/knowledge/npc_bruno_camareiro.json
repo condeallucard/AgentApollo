@@ -60,6 +60,26 @@
         "day": 162020,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "Na manhã do dia 22, Bruno, camareiro do rei, chega à casa da Berta e entrega a Dante a carta real selada pelo anel de Konrad: o Foro Silbern; todo Quincy jurado em Asura responde só à justiça da casa Silbern, e a guarda e os tribunais de Asura o entregam a Dante",
+      "about": [
+        "npc_bruno_camareiro",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000399",
+      "confidence": "high",
+      "id": "K1586",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
     }
   ]
 }

@@ -7,14 +7,13 @@
   ],
   "mood": "bem-humorada na própria rotina",
   "next_initiative": {
-    "day": 162016
+    "day": 162025
   },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Ocupada com o comerciante que escolheu atender, cumprimenta Dante erguendo a caneca e segue a conversa.",
+    "turn": "T000206",
+    "decision": "Escolhe no salão os próprios atendimentos",
     "uses_knowledge": [
-      "K0575",
-      "K0422"
+      "K0978"
     ]
   },
   "reflections": [
@@ -33,8 +32,8 @@
       ]
     }
   ],
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000140",
-  "wants_checked": 162015,
+  "wants_checked": 162021,
   "trajectory": "Conheceu Dante como cliente, ouviu seu relato e compartilhou carinho; mantém sua própria rotina sem vínculo amoroso presumido."
 }

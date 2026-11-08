@@ -9,23 +9,24 @@
     }
   ],
   "intentions": [
-    "Contar ao pai que o ouro dos Quincy fica guardado para o Vale"
+    "Guardar a carta de Dante fora da corte enquanto o pai viver"
   ],
-  "mood": "aliviada e cuidadosa",
+  "mood": "aliviada, com a carta de volta no bolso",
   "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
     "day": 162022
   },
   "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Diz que a porta continua aberta, de noite também",
+    "turn": "T000206",
+    "decision": "Conta ao pai que o ouro fica para o Vale e põe a carta de Dante na mão dele",
     "uses_knowledge": [
-      "K1386"
+      "K1554",
+      "K1510"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000198",
+  "last_appearance_turn": "T000206",
   "territorial_proposal": {
     "status": "negotiating",
     "territory": "loc_vale_freixo",

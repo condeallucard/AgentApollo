@@ -1,0 +1,428 @@
+{
+  "turn": "T000206",
+  "session": "S0004",
+  "base_revision": 202,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 391
+  },
+  "player_input": "Opção 1: Despedir-se de Hilda e voltar a pé para a casa da Berta.",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante se despede de Hilda e volta a pé para a casa da Berta; o mundo roda na manhã do dia 22"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Tick da manhã do dia 22: SCH0021 entregue (Foro Silbern, poder político A); SCH0023 jogado fora de cena (Konrad devolve a carta e vai dizer no jantar que o curador é da estrada de Ars); SCH0022 Albrecht leva o pedido; iniciativas de Hans, Elsa e Ilse; fama: R0011 +4 em Ars, R0007–R0010 quitados (pagos no T000191)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Conta ao pai que o ouro fica para o Vale e põe a carta de Dante na mão dele",
+      "uses_knowledge": [
+        "K1554",
+        "K1510"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "aliviada, com a carta de volta no bolso",
+        "intentions": [
+          "Guardar a carta de Dante fora da corte enquanto o pai viver"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_konrad",
+      "decision": "Lê a carta, devolve a Hilda para guardar, aprova que ela não a leve à corte e decide dizer ele mesmo no próximo jantar que quem o curou nasceu na estrada de Ars, sem nome de herdeiro",
+      "uses_knowledge": [
+        "K1399"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "divertido, frio por baixo",
+        "intentions": [
+          "Dizer no próximo jantar da corte que quem o curou nasceu na estrada de Ars, sem nome de herdeiro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bruno_camareiro",
+      "decision": "Entrega a carta real do Foro Silbern na casa da Berta, lê o selo em voz alta, pede a assinatura de recebimento e volta ao palácio",
+      "uses_knowledge": [
+        "K1519"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "pontual, a conta fechou",
+        "intentions": []
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Lê o selo por cima do ombro de Frida e diz que com aquilo nenhum guarda de Asura põe a mão num Quincy jurado",
+      "uses_knowledge": [
+        "K1516"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "segue medindo o serviço até o fim da primavera"
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Pergunta a Dante, à mesa, se o Vale dá a casa para a filial, como Albrecht pediu",
+      "uses_knowledge": [
+        "K1531"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "atenta, com a pena pronta",
+        "intentions": [
+          "Levar a Albrecht a resposta sobre a casa da filial"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Pede a cotação dos mantimentos a um mercador de passagem, em nome da fazenda do Vale",
+      "uses_knowledge": [
+        "K1194"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupado, com a fazenda do Vale na cabeça",
+        "intentions": [
+          "Esperar a cotação do mercador de grãos"
+        ]
+      }
+    },
+    {
+      "npc": "npc_elsa_casa",
+      "decision": "Escolhe no salão os próprios atendimentos",
+      "uses_knowledge": [
+        "K0978"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_ilse_casa",
+      "decision": "Pede a Mara um livro novo do mercado",
+      "uses_knowledge": [
+        "K0961"
+      ],
+      "perceived": [
+        "@6"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_mara_casa"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "absorta, esperando o livro",
+        "intentions": [
+          "Ler o livro novo que Mara trouxer"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "Dante desce a pé do palácio para a casa da Berta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "dormiu na casa da Berta depois da guilda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_silbern.json",
+      "path": "privileges",
+      "value": [
+        {
+          "id": "foro_silbern",
+          "name": "Foro Silbern",
+          "kind": "jurisdicao",
+          "what": "todo Quincy jurado em Asura responde só à justiça da casa Silbern; a guarda e os tribunais de Asura o entregam a Dante",
+          "granted_by": "npc_rei_konrad",
+          "document": "carta real selada pelo anel do rei Konrad",
+          "day": 162021,
+          "source": "reward:E000352 (poder_politico A), entregue por Bruno na casa da Berta (T000206)"
+        }
+      ],
+      "reason": "reward:E000352 (poder_politico A): Foro Silbern entregue por Bruno (SCH0021)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars.renome",
+      "value": 4,
+      "reason": "R0011 chegou a Ars: a visita noturna do rei dos Quincy à princesa Hilda, falatório da cozinha e dos guardas do palácio que desce às ruas (dezenas)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0007",
+      "fame_settled": "pago antes da chegada no T000191 (+10, a corte e a cidade, regions.loc_ars)"
+    },
+    {
+      "rumor": "R0008",
+      "fame_settled": "pago antes da chegada no T000191 (+8, centenas, names.Quincy.regions.loc_ars)"
+    },
+    {
+      "rumor": "R0009",
+      "fame_settled": "pago antes da chegada no T000191 (+12, a cidade viu o arco, names.Quincy.regions.loc_ars)"
+    },
+    {
+      "rumor": "R0010",
+      "fame_settled": "pago no T000191 pela venda das carcaças diante de dezenas no pátio da guilda (+5, names.Quincy.regions.loc_ars)"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na alvorada do dia 22, Dante se despede de Hilda no quarto dela; Grete o leva com a lanterna até o portão; os criados do corredor e os guardas do portão o veem sair do palácio de manhã cedo",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_grete_criada"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No desjejum do dia 22, a sós com o pai, Hilda conta que o ouro dos Quincy fica guardado para o Vale e põe na mão dele a carta de mana de Dante, que se abre ao toque do rei; Konrad lê duas vezes, devolve a carta a ela para guardar, diz que ela fez bem em não levá-la à corte e que no próximo jantar ele mesmo dirá à mesa que quem o curou nasceu na estrada de Ars, sem nome de herdeiro nenhum",
+      "witnesses": [],
+      "actors": [
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "fulfills": "SCH0023",
+      "importance": 6
+    },
+    {
+      "type": "domain",
+      "summary": "Na manhã do dia 22, Bruno, camareiro do rei, chega à casa da Berta e entrega a Dante a carta real selada pelo anel de Konrad: o Foro Silbern; todo Quincy jurado em Asura responde só à justiça da casa Silbern, e a guarda e os tribunais de Asura o entregam a Dante",
+      "witnesses": [
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_bruno_camareiro",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "fulfills": "SCH0021",
+      "importance": 8,
+      "reward_of": "E000352",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "A",
+        "item": "foro_silbern",
+        "uso_hoje": "se a guarda de Ars prender Frida, Rolf jurado ou qualquer Quincy, Dante mostra a carta e o preso vem para ele"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "À mesa da casa da Berta, depois de Bruno sair, Frida passa a Dante a pergunta de Albrecht: se o Vale dá a casa para a filial da guilda",
+      "witnesses": [
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_frida",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na taverna da estrada de Ars, Hans pede a um mercador de grãos de passagem a cotação dos mantimentos, agora em nome da fazenda do Vale do Freixo; Marta ouve do balcão",
+      "witnesses": [
+        "npc_marta"
+      ],
+      "actors": [
+        "npc_hans"
+      ],
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na Lanterna Vermelha, Elsa conversa no salão e escolhe os próprios atendimentos da noite; Mara vê",
+      "witnesses": [
+        "npc_mara_casa"
+      ],
+      "actors": [
+        "npc_elsa_casa"
+      ],
+      "offscreen": true,
+      "importance": 1
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na Lanterna Vermelha, Ilse pede a Mara que lhe traga do mercado um livro novo",
+      "witnesses": [],
+      "actors": [
+        "npc_ilse_casa",
+        "npc_mara_casa"
+      ],
+      "offscreen": true,
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "Manhã do dia 22: Dante sai do palácio à vista dos criados; Hilda mostra a carta ao pai no desjejum (Konrad devolve e vai dizer no jantar que o curador é da estrada de Ars); Bruno entrega o Foro Silbern na casa da Berta; Frida pergunta se o Vale dá a casa da filial.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "location": "loc_casa_berta_ars",
+    "time_label": "manhã do dia 22",
+    "present": [
+      "pc_dante",
+      "npc_rolf",
+      "npc_frida",
+      "npc_aden",
+      "npc_bruno_camareiro"
+    ],
+    "situation": "Casa da viúva Berta, rua dos Tanoeiros, manhã do dia 22: Bruno entregou o Foro Silbern e voltou ao palácio; à mesa, Frida perguntou a Dante, por Albrecht, se o Vale dá a casa da filial da guilda; Rolf lê o selo; Gerard e Pernida ainda na cidade (o Elo os sente vivos e bem). Aden no degrau do pátio.",
+    "last_image": "No pátio, Aden está sentado no degrau de pedra do poço, de olhos fechados, e a mão direita segura o balde pela alça para ele não bater."
+  },
+  "menu": {
+    "options": [
+      "— Dá. Diga a Albrecht que o Vale dá a casa, com balcão, à beira da estrada.",
+      "Chamar Gerard e Pernida pelo Elo e perguntar o que acharam na cidade à noite.",
+      "Responder a Frida que a casa da filial espera até os Quincy verem o Vale com os próprios olhos.",
+      "Ir com Frida à guilda e responder a Albrecht pessoalmente."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, manhã · 📅 Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nNa porta do quarto, Hilda levanta o rosto para o último beijo, curto, e não diz nada de despedida. Ajeita a trança torta com uma mão, põe a outra no bolso da saia, onde está a carta, e vai na frente pelo corredor, para o lado da ala do rei, sem olhar para trás.\n\nGrete espera do outro lado da porta da sala, com a lanterna ainda acesa embora já haja luz, e os olhos cuidadosamente no chão.\n\nA escada da frente, a essa hora, é dos criados. Um rapaz carrega lenha para cima, abraçado a ela, e para no patamar para Dante passar; uma copeira com uma bandeja de pão se encosta na parede. No portão, a guarda trocou de novo, e os quatro de agora endireitam as lanças como os da noite. Um deles, o mais novo, olha para a janela alta da ala dos herdeiros, depois para o casaco branco, e fecha a boca depressa.\n\n---\n\nA cidade acorda na descida.\n\nPadeiros abrem as portas de ferro. Um carroceiro de cebolas xinga uma cabra que não sai do meio da rua. Na praça do mercado alto, as lonas das bancas já estão sendo puxadas, e duas mulheres de touca, de cesto no braço, param de falar quando ele passa e voltam a falar mais baixo depois.\n\n— …a noite inteira — diz uma, ainda alto o bastante.\n\n— A princesa?\n\n— Hilda. Foi a cozinha do palácio que contou à minha irmã.\n\nPelo Elo, sem que ele procure, chegam dois fios, quentes e inteiros: Gerard, num lugar barulhento da cidade baixa, aceso como fogo de forja; Pernida perto dele, quieto, atento. Vivos, sem ferida nenhuma.\n\n---\n\n*Longe dali, na ala do rei, o desjejum é de pão branco, queijo e caldo, numa mesa pequena perto da janela, só pai e filha.*\n\n*Hilda diz que o ouro dos Quincy fica guardado para o Vale. Depois põe a folha de luz fria na mão dele. A escrita sobe ao toque do rei.*\n\n*Konrad lê duas vezes. Na segunda, ri sem som, e a tosse que vinha atrás do riso não vem.*\n\n*— Fez bem em não levar isto à mesa grande — diz, rouco, e devolve a folha. — Guarde. — Bebe o caldo. — No próximo jantar, quem diz de onde veio quem me curou sou eu. Da estrada de Ars. — Pousa a tigela. — Sem nome de filho nenhum.*\n\n---\n\nA casa da Berta cheira a pão de centeio e a sabão.\n\nNo pátio, Rolf está sem camisa junto do poço, com o balde na mão, molhando a cabeça. O ombro esquerdo, que ontem estava aberto até o osso, é só pele lisa e uma linha mais clara. Ele vê Dante entrar pelo portão, olha uma vez para o rumo do palácio no alto da colina, volta a olhar para Dante e não diz nada. Joga o resto da água no pescoço.\n\nNa cozinha, Frida está à mesa, de casaco branco já abotoado, com a pena e uma folha de papel ao lado da tigela de mingau. Levanta-se quando ele entra. As orelhas sobem.\n\n— Meu rei.\n\nEla não chega a dizer mais nada. Batem na porta da rua: três batidas, iguais, sem pressa.\n\nÉ Bruno. O camareiro do rei vem de capa cinza e chapéu, com um rapaz da Coroa atrás segurando um estojo de couro. Tira o chapéu na soleira, procura a viúva Berta com os olhos, cumprimenta-a com um aceno, e só então se volta para Dante.\n\n— Senhor da casa Silbern. Da parte do rei.\n\nO rapaz abre o estojo. Dentro há uma carta dobrada em três, de pergaminho grosso, com o selo de cera vermelha do anel de Konrad pendurado numa fita. Bruno a tira, quebra o selo diante de todos e lê com a mesma voz com que contou as cabeças das wyverns:\n\n— \"Por mercê do rei Konrad de Asura. Todo Quincy jurado à casa Silbern que estiver em terra de Asura responde à justiça da casa Silbern, e só a ela. A guarda e os tribunais do reino, se o tiverem, o entregam ao senhor da casa.\" — Ele vira a carta para mostrar o selo. — Selada hoje, no primeiro sino.\n\nEle a entrega a Dante. Depois tira do estojo um livro fino e uma pena.\n\n— O recebimento, por favor.\n\n🎁 Poder político: **Foro Silbern** (carta real de Konrad). Todo Quincy jurado em Asura responde só à justiça da casa Silbern, e a guarda e os tribunais de Asura o entregam a Dante.\n\nDante assina. Bruno sopra a tinta, fecha o livro, põe o chapéu e vai embora com o rapaz pela rua dos Tanoeiros, no mesmo passo com que veio.\n\nRolf entrou do pátio durante a leitura e ficou no batente, pingando. Lê o selo por cima do ombro de Frida.\n\n— Com isso — diz, baixo — nenhum guarda de Asura põe a mão num Quincy jurado. — Esfrega a nuca molhada. — Nem para prender. Nem para soltar.\n\nFrida tem os dedos em cima da folha dela, ainda em branco.\n\n— Meu rei. — Ela engole. — Albrecht perguntou ontem, e eu disse que levava a pergunta. A filial no Vale precisa de casa com balcão. Ele quer saber se o Vale dá a casa.\n\nNo pátio, Aden está sentado no degrau de pedra do poço, de olhos fechados, e a mão direita segura o balde pela alça para ele não bater.\n\n---\n\n*Na estrada de Ars, na taverna dos pais, Hans pede a um mercador de grãos de passagem o preço do centeio e do sal, e diz pela primeira vez, em voz alta, \"para a fazenda do Vale\". Do balcão, Marta ouve e não comenta. Na Lanterna Vermelha, Elsa escolhe no salão com quem vai passar a noite, e Ilse, sem tirar os olhos do livro, pede a Mara que lhe traga outro do mercado. Na guilda, Albrecht sobe a escada do mestre regional com o pedido da filial debaixo do braço.*\n\n1. — Dá. Diga a Albrecht que o Vale dá a casa, com balcão, à beira da estrada.\n2. Chamar Gerard e Pernida pelo Elo e perguntar o que acharam na cidade à noite.\n3. Responder a Frida que a casa da filial espera até os Quincy verem o Vale com os próprios olhos.\n4. Ir com Frida à guilda e responder a Albrecht pessoalmente.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_celine_lirio age fora de cena — lance: avança o próprio plano: Fazer Dante Silbern voltar à casa (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nina_casa age fora de cena — lance: mexe com Vera (npc_vera_casa), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_vera_casa) — se contraria o que ele quer, o próximo: descobre o que não viu: E000180 «Por pedido do jogador, o restante da hora de Dante e Vera termina em elipse, sem descrição de atos n…» (motivo: E000180); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rolf age em cena (está presente) — pelo que quer: Andar com os Quincy até o fim da primavera e então dar a resposta de lealdade (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_sena_lirio age fora de cena — lance: avança o próprio plano: Atender o velho nobre (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Celine (npc_celine_lirio), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_celine_lirio) (depois: descoberta, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 12"
+    ],
+    "events": []
+  },
+  "revision_after": 203,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 451,
+    "label": "K450 Primavera 22, 07:31"
+  },
+  "assigned": {
+    "events": [
+      "E000397",
+      "E000398",
+      "E000399",
+      "E000400",
+      "E000401",
+      "E000402",
+      "E000403"
+    ],
+    "knowledge": [
+      "K1578",
+      "K1579",
+      "K1580",
+      "K1581",
+      "K1582",
+      "K1583",
+      "K1584",
+      "K1585",
+      "K1586",
+      "K1587",
+      "K1588",
+      "K1589",
+      "K1590",
+      "K1591",
+      "K1592",
+      "K1593",
+      "K1594",
+      "K1595",
+      "K1596",
+      "K1597"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:29:11+00:00",
+  "seal": "6bc1cf835524bec35860eb1766a1752c642bcf13af3390031a1ab31682adc7be"
+}

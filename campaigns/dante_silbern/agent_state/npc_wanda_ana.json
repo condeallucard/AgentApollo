@@ -2,17 +2,19 @@
   "npc": "npc_wanda_ana",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": null,
+  "intentions": [
+    "Esperar o do céu voltar para o barril"
+  ],
+  "mood": "rindo, com o braço ainda quente",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Acaba de vencer a queda de braço; vê o casaco branco e diz alto ao salão que ele é dos do céu, medindo Dante de baixo a cima",
+    "turn": "T000199",
+    "decision": "Vê o do céu ir embora sem aceitar o barril e diz alto, rindo, que o barril fica ali e que ele volta",
     "uses_knowledge": [
       "K1536"
     ]
   },
   "reflections": [],
-  "static_decisions": 1,
-  "last_appearance_turn": "T000198"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000199"
 }

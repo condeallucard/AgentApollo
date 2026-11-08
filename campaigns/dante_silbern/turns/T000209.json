@@ -1,0 +1,266 @@
+{
+  "turn": "T000209",
+  "session": "S0004",
+  "base_revision": 205,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 451
+  },
+  "player_input": "Diga a Albrecht que LichtReich dá tudo o que for necessário para a Guilda. Isso não vai ser problema. E Frida, também arrume nossas coisas para irmos ao Vale.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Frida dizer a Albrecht que o Lichtreich dá tudo o que a filial da guilda precisar, sem problema, e arrumar as coisas para irem ao Vale"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: ordens de Dante; Frida e Rolf decidem pelo que querem; iniciativas vencidas de Celine (bilhete que chega ao PC), Sena e Nina",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Escreve a resposta do Lichtreich para Albrecht, vai deixá-la na guilda e depois arruma as coisas da casa para o Vale até o meio-dia",
+      "uses_knowledge": [
+        "K1590"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ocupada e feliz com o trabalho",
+        "intentions": [
+          "Levar a Albrecht a resposta: o Lichtreich dá tudo o que a filial precisar",
+          "Arrumar as coisas da casa para a viagem ao Vale até o meio-dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Diz que vai ao Vale com eles, como combinado até o fim da primavera, e vai ver as provisões para a estrada",
+      "uses_knowledge": [
+        "K1588"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pronto para a estrada",
+        "intentions": [
+          "Ir ao Vale com os Quincy e medir o serviço até o fim da primavera"
+        ]
+      }
+    },
+    {
+      "npc": "npc_celine_lirio",
+      "decision": "Manda um menino levar à casa da Berta um bilhete perfumado convidando o senhor de branco a voltar ao Lírio de Prata quando quiser, a primeira taça por conta da casa e da dona",
+      "uses_knowledge": [
+        "K1030"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "paciente, esperando resposta",
+        "intentions": [
+          "Fazer Dante Silbern voltar à casa"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_sena_lirio",
+      "decision": "Atende o velho nobre",
+      "uses_knowledge": [
+        "K1032"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_nina_casa",
+      "decision": "Pergunta a Vera como foi a noite inteira com o cliente",
+      "uses_knowledge": [
+        "K0971"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_vera_casa"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curiosa",
+        "intentions": [
+          "Ver o que o Quincy faz sem a Vera"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bruno_camareiro.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "voltou ao palácio depois de entregar o Foro (T000206)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "O bilhete de Celine, do Lírio de Prata, convida o senhor de branco a voltar à casa quando quiser; a primeira taça é por conta da casa e da dona",
+        "about": [
+          "npc_celine_lirio"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À mesa da casa da Berta, Dante diz a Frida que diga a Albrecht que o Lichtreich dá tudo o que for necessário para a filial da guilda, sem problema, e que arrume as coisas para irem ao Vale. Frida escreve a resposta para levar à guilda e diz que deixa tudo arrumado até o meio-dia; Rolf diz que vai junto, como combinado até o fim da primavera, e vai ver as provisões para a estrada",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Um menino de recados do Lírio de Prata bate à porta da casa da Berta com um bilhete dobrado, perfumado de íris, para o senhor de branco, da parte de Celine, e espera resposta",
+      "witnesses": [
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Lírio de Prata, Sena atende o velho nobre que pediu por ela",
+      "witnesses": [
+        "npc_celine_lirio"
+      ],
+      "actors": [
+        "npc_sena_lirio"
+      ],
+      "offscreen": true,
+      "importance": 1
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na casa de prazer, Nina pergunta a Vera, de manhã, como foi a noite com o cliente que pagou até o amanhecer",
+      "witnesses": [],
+      "actors": [
+        "npc_nina_casa",
+        "npc_vera_casa"
+      ],
+      "offscreen": true,
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "Dante manda dizer a Albrecht que o Lichtreich dá tudo o que a filial precisar e manda arrumar as coisas para o Vale; Rolf vai junto; Celine manda bilhete chamando Dante ao Lírio de Prata.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_rolf",
+      "npc_frida",
+      "npc_aden"
+    ],
+    "situation": "Casa da viúva Berta, manhã do dia 22: Frida vai à guilda com a resposta do Lichtreich e depois arruma tudo para o Vale até o meio-dia; Rolf vai ver as provisões; um menino do Lírio de Prata espera resposta ao bilhete de Celine, que chama Dante de volta; Gerard e Pernida ainda na cidade.",
+    "last_image": "O bilhete de Celine está aberto na mesa, ao lado da carta do Foro, e o cheiro de íris briga com o do pão de centeio."
+  },
+  "menu": {
+    "options": [
+      "Chamar Gerard e Pernida pelo Elo: voltem, partimos para o Vale.",
+      "Responder ao bilhete de Celine pelo menino.",
+      "Ir ao palácio dizer a Hilda que os Quincy partem para o Vale.",
+      "Ver a viúva Berta e acertar a casa antes de partir."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, manhã · 📅 Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\n— Diga a Albrecht — diz Dante — que o Lichtreich dá tudo o que for necessário para a guilda. — Ele pousa a carta do Foro na mesa, ao lado da tigela dela. — Isso não vai ser problema.\n\nA pena de Frida já está correndo antes de ele terminar. Ela escreve com a língua presa no canto da boca, em letra pequena e redonda, e lê em voz baixa enquanto escreve:\n\n— \"O Lichtreich dá à filial tudo o que ela precisar. Casa, balcão e o resto.\" — Levanta os olhos. — Posso pôr \"sem problema\", meu rei? Ele gosta de palavras certas.\n\n— E arrume as nossas coisas. Vamos ao Vale.\n\nAs orelhas dela sobem até o alto e ficam.\n\n— Ao Vale. — Ela dobra a folha em dois, depois em quatro, e a guarda no bolso do casaco. — Levo isto à guilda agora. Se Albrecht ainda estiver com o mestre regional, deixo com Helga, que entrega na mão dele. Depois arrumo a casa. Ao meio-dia está tudo pronto, meu rei.\n\nNo batente, Rolf termina de enxugar a nuca com a camisa e a veste.\n\n— Vou junto — diz. — Como combinei. Até o fim da primavera. — Puxa a manga sobre o ombro novo. — Vejo as provisões para a estrada. Pão duro, carne seca, odres.\n\nEle sai pelo pátio. Frida já está de pé, com o casaco abotoado até o pescoço, quando batem de novo na porta da rua.\n\nDesta vez as batidas são de mão pequena, rápidas, duas e duas.\n\nÉ um menino de uns dez anos, de cabelo cortado rente e túnica limpa demais para a rua dos Tanoeiros, com um bilhete dobrado na mão. O papel é grosso, cor de creme, e cheira a íris de longe.\n\n— Para o senhor de branco — diz ele, de olho no casaco. — Da parte da senhora Celine. Do Lírio de Prata.\n\nO bilhete é curto, numa letra inclinada e cheia de voltas:\n\n*O senhor de branco subiu uma vez a nossa escada e deixou a casa falando dele. Volte quando quiser. A primeira taça é por conta da casa, e da dona.*\n*— C.*\n\nO menino espera, com as mãos atrás das costas, como quem foi mandado esperar resposta.\n\nFrida olha para o bilhete, depois para Dante, e não diz nada. Tem a boca bem fechada.\n\nNo pátio, Aden continua no degrau do poço, de olhos fechados. A mão direita solta o balde e fica aberta no joelho.\n\nO bilhete de Celine está aberto na mesa, ao lado da carta do Foro, e o cheiro de íris briga com o do pão de centeio.\n\n1. Chamar Gerard e Pernida pelo Elo: voltem, partimos para o Vale.\n2. Responder ao bilhete de Celine pelo menino.\n3. Ir ao palácio dizer a Hilda que os Quincy partem para o Vale.\n4. Ver a viúva Berta e acertar a casa antes de partir.\n5. Outra ação (descreva)",
+  "revision_after": 206,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 471,
+    "label": "K450 Primavera 22, 07:51"
+  },
+  "assigned": {
+    "events": [
+      "E000404",
+      "E000405",
+      "E000406",
+      "E000407"
+    ],
+    "knowledge": [
+      "K1598",
+      "K1599",
+      "K1600",
+      "K1601",
+      "K1602",
+      "K1603",
+      "K1604",
+      "K1605",
+      "K1606",
+      "K1607",
+      "K1608",
+      "K1609"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:54:48+00:00",
+  "seal": "22a9a469f9b48b5e52c248cbda9f0932ebc0d89827185976a866bb5a35d3bc8f"
+}

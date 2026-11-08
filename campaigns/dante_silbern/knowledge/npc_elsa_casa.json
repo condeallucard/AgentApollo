@@ -454,6 +454,25 @@
         "day": 162015,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Na Lanterna Vermelha, Elsa conversa no salão e escolhe os próprios atendimentos da noite; Mara vê",
+      "about": [
+        "npc_elsa_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000402",
+      "confidence": "high",
+      "id": "K1595",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
     }
   ]
 }

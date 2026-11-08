@@ -1,0 +1,137 @@
+{
+  "turn": "T000202",
+  "session": "S0004",
+  "base_revision": 198,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1401
+  },
+  "player_input": "Sábia. Era o que eu esperava da mulher que abriu a porta. Que digam, amanhã a cozinha vai ter razão. O que Rudolf quer saber dos Quincys?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Hilda que foi sábia, o que esperava da mulher que abriu a porta; que digam, amanhã a cozinha vai ter razão; e pergunta o que Rudolf quer saber dos Quincy"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: conversa; Hilda deduz o que Rudolf quer (o que vem depois do núcleo) e aceita Dante (consentimento dela gravado; romance na aresta)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Responde sobre Rudolf pelo que deduz; depois guarda a carta sob o tinteiro, vai até Dante na janela e aceita: diz que então não vão fazer a cozinha mentir",
+      "uses_knowledge": [
+        "K1551",
+        "K1558",
+        "K1554"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "decidida, o rosto quente, sem recuar",
+        "intentions": [
+          "Abrir a carta de Dante diante do pai no desjejum, junto da notícia do ouro do Vale, contra o brinde de Erich",
+          "Ficar com Dante esta noite"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_dante].romance",
+      "value": true,
+      "reason": "Hilda aceita Dante na noite do dia 21: a porta de noite não foi pelo poder nem pelo rei (T000200–T000202)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Rudolf, que perdeu o núcleo do golem para a Coroa, deve querer o que vem depois do núcleo: o labirinto, as carcaças ou quem desce lá; quando ele quer comprar alguém, começa oferecendo mais do que a guilda",
+        "about": [
+          "fac_partido_rudolf"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, à meia-noite, Dante diz que ela foi sábia, o que esperava da mulher que abriu a porta, que digam, que amanhã a cozinha vai ter razão, e pergunta o que Rudolf quer saber dos Quincy. Hilda diz que não sabe ainda; que Rudolf não pergunta preço do que não quer comprar, que perdeu o núcleo para o pai e deve querer o que vem depois dele, o labirinto, as carcaças ou quem desce lá, e que, se mandar alguém a Dante, vai oferecer mais do que a guilda no começo. Depois se levanta, põe a carta na mesa sob o tinteiro, vem até a janela e diz que então não vão fazer a cozinha mentir",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Hilda diz o que deduz de Rudolf (perdeu o núcleo; deve querer o labirinto, as carcaças ou quem desce lá; oferece mais do que a guilda no começo) e aceita Dante: não vão fazer a cozinha mentir.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Sala de Hilda no Palácio de Prata, à meia-noite do dia 21: Hilda contou o que deduz de Rudolf, guardou a carta sob o tinteiro, veio até Dante na janela e disse que não vão fazer a cozinha mentir; a um palmo dele, espera. Aden de pé junto da porta, calado.",
+    "last_image": "Hilda está a um palmo de Dante, de costas para a lareira, e o fogo faz da trança dela um risco vermelho-escuro sobre o vestido azul."
+  },
+  "menu": {
+    "options": [
+      "Tocar o rosto dela e beijá-la.",
+      "Desfazer devagar a fita azul da trança dela, antes de qualquer outra coisa.",
+      "— Aden, saia. — Em pensamento, pedir ao Rei das Almas que os deixe a sós.",
+      "Erguê-la nos braços e levá-la para longe da janela."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, meia-noite · 📅 Hilda abre a carta diante do rei, no desjejum (amanhã, manhã) · Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (amanhã, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera)\n\n— Sábia — diz Dante. — Era o que eu esperava da mulher que abriu a porta.\n\nHilda baixa os olhos para a folha, e o canto da boca, o da pinta, sobe.\n\nEle pega a taça de volta no peitoril e bebe.\n\n— Que digam. — A voz desce mais um tom. — Amanhã a cozinha vai ter razão.\n\nEla não ri desta vez. O rubor que tinha ido embora volta de uma vez, sobe pelo pescoço até a gola quadrada e passa dela, e a mão aberta em cima da carta se fecha devagar na borda.\n\nPor três batidas da lenha, nenhum dos dois diz nada.\n\n— E Rudolf — diz Dante. — O que ele quer saber dos Quincy?\n\nHilda solta o ar devagar, como quem agradece a pergunta que dá onde pôr as mãos.\n\n— Ainda não sei. — Ela se endireita no banco. — Sei como ele pensa. Rudolf não pergunta o preço do que não quer comprar. As casas dele são as das rotas, as que vivem de levar o que os outros precisam aonde ninguém mais leva. Hoje de manhã, o núcleo foi para a mesa do meu pai e saiu do alcance dele. — Ela gira o anel de sinete no dedo. — Um homem que perde o núcleo quer o que vem depois do núcleo. O labirinto. As carcaças. Ou quem desce lá.\n\nOs olhos cinzentos sobem até ele.\n\n— Se ele mandar alguém ao senhor, e vai mandar, vai oferecer mais do que a guilda. No começo, Rudolf sempre oferece mais.\n\nEla se levanta.\n\nVai até a mesa e põe a folha de luz fria debaixo do tinteiro de bronze, alinhada com a borda, como faz com todos os papéis dela. Fica um instante com a ponta dos dedos em cima, e a escrita sobe um palmo e afunda.\n\nDepois volta pelo tapete, sem pressa, e para diante dele, junto da janela. Perto o bastante para Dante sentir o cheiro dela por baixo do vinho, lã limpa, tinta e um fio de lavanda na gola. O vestido azul-escuro sobe e desce no peito largo, mais rápido do que a voz deixa ouvir. Ela tem que levantar um pouco o rosto, não muito.\n\n— Então não vamos fazer a cozinha mentir — diz Hilda.\n\nNo banco da janela, Aden se levanta sem ruído nenhum, de olhos fechados, com a manga esquerda vazia caindo reta. Fica de pé, perto da porta, com a mão direita fechada junto do peito. Não diz nada. Espera.\n\nHilda está a um palmo de Dante, de costas para a lareira, e o fogo faz da trança dela um risco vermelho-escuro sobre o vestido azul.\n\n1. Tocar o rosto dela e beijá-la.\n2. Desfazer devagar a fita azul da trança dela, antes de qualquer outra coisa.\n3. — Aden, saia. — Em pensamento, pedir ao Rei das Almas que os deixe a sós.\n4. Erguê-la nos braços e levá-la para longe da janela.\n5. Outra ação (descreva)",
+  "revision_after": 199,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1411,
+    "label": "K450 Primavera 21, 23:31"
+  },
+  "assigned": {
+    "events": [
+      "E000390"
+    ],
+    "knowledge": [
+      "K1555",
+      "K1556",
+      "K1557",
+      "K1558"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:00:08+00:00",
+  "seal": "d61c35b698261b131d0ba6579a893db7433aed3e17cd3f647e8fae3dda8b8568"
+}

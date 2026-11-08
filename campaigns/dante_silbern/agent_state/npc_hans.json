@@ -25,16 +25,18 @@
     "current_step": 0
   },
   "intentions": [
-    "Aguardar cotação e receber Dante com os companheiros numa próxima visita sem data marcada"
+    "Esperar a cotação do mercador de grãos"
   ],
-  "mood": "contente com a visita e esperançoso pelo propósito do filho",
+  "mood": "ocupado, com a fazenda do Vale na cabeça",
   "next_initiative": {
-    "day": 162019
+    "day": 162025
   },
   "last_decision": {
-    "turn": "T000149",
-    "decision": "Segue esperando a resposta ao pedido de cotação dos mantimentos; nada chega à guilda.",
-    "uses_knowledge": []
+    "turn": "T000206",
+    "decision": "Pede a cotação dos mantimentos a um mercador de passagem, em nome da fazenda do Vale",
+    "uses_knowledge": [
+      "K1194"
+    ]
   },
   "reflections": [
     {
@@ -46,8 +48,8 @@
     }
   ],
   "trajectory": "Conhece o compromisso declarado do filho com um futuro povo e o associa à segurança cotidiana que deseja para sua própria casa",
-  "wants_checked": 162016,
-  "static_decisions": 1,
+  "wants_checked": 162021,
+  "static_decisions": 0,
   "last_appearance_turn": "T000103",
   "quotation_request": "Pedido de cotação enviado; cópia junto da lista de inverno. Sem compra nem preços recebidos."
 }

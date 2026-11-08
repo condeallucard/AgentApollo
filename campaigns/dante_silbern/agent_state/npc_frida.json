@@ -21,21 +21,22 @@
     }
   ],
   "intentions": [
-    "Levar ao rei a pergunta de Albrecht sobre a casa da filial"
+    "Levar a Albrecht a resposta: o Lichtreich dá tudo o que a filial precisar",
+    "Avisar Hilda no palácio da partida para o Vale",
+    "Arrumar as coisas da casa para a viagem ao Vale até o meio-dia"
   ],
-  "mood": "orgulhosa do recado cumprido",
+  "mood": "com três recados e uma mudança",
   "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
-  "wants_checked": 162020,
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Guarda a palavra Lichtreich e vai à guilda na hora; fala com Albrecht e conta a resposta ao rei pelo Elo, com Otto junto",
+    "turn": "T000210",
+    "decision": "Leva a resposta à guilda e depois passa no palácio para avisar Hilda da partida, antes do meio-dia",
     "uses_knowledge": [
-      "K1501",
-      "K1430"
+      "K1602"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000198",
+  "last_appearance_turn": "T000210",
   "next_initiative": {
     "day": 162022
   }

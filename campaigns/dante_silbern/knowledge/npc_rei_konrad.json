@@ -200,6 +200,26 @@
         "day": 162020,
         "turn": "T000179"
       }
+    },
+    {
+      "belief": "No desjejum do dia 22, a sós com o pai, Hilda conta que o ouro dos Quincy fica guardado para o Vale e põe na mão dele a carta de mana de Dante, que se abre ao toque do rei; Konrad lê duas vezes, devolve a carta a ela para guardar, diz que ela fez bem em não levá-la à corte e que no próximo jantar ele mesmo dirá à mesa que quem o curou nasceu na estrada de Ars, sem nome de herdeiro nenhum",
+      "about": [
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000398",
+      "confidence": "high",
+      "id": "K1582",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
     }
   ]
 }

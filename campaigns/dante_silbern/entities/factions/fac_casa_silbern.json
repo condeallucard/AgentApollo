@@ -29,5 +29,17 @@
   "source": "Fundação e soberania expressamente escolhidas peloautor emT119;Silbern é sobrenome deDante e nome dinástico daCasa,sem alterar seu nome pessoal",
   "aliases": [
     "Lichtreich"
+  ],
+  "privileges": [
+    {
+      "id": "foro_silbern",
+      "name": "Foro Silbern",
+      "kind": "jurisdicao",
+      "what": "todo Quincy jurado em Asura responde só à justiça da casa Silbern; a guarda e os tribunais de Asura o entregam a Dante",
+      "granted_by": "npc_rei_konrad",
+      "document": "carta real selada pelo anel do rei Konrad",
+      "day": 162021,
+      "source": "reward:E000352 (poder_politico A), entregue por Bruno na casa da Berta (T000206)"
+    }
   ]
 }

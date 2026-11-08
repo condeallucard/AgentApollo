@@ -38,6 +38,26 @@
         "day": 162020,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "Dante sai do Remo Quebrado sem pôr o braço no barril; Wanda ri alto e diz ao salão que o barril fica ali e que o do céu volta; Lene segue tocando a viela",
+      "about": [
+        "pc_dante",
+        "npc_wanda_ana"
+      ],
+      "source": "witnessed",
+      "event": "E000385",
+      "confidence": "high",
+      "id": "K1539",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000199"
+      }
     }
   ]
 }

@@ -5,19 +5,19 @@
   "intentions": [
     "Ver o que o Quincy faz sem a Vera"
   ],
-  "mood": "desperta e curiosa com o Quincy",
-  "next_initiative": null,
+  "mood": "curiosa",
+  "next_initiative": {
+    "day": 162023
+  },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Acordada à noite, implica com o carregador e o deixa ir; reconhece Dante como o Quincy cliente da Vera, provoca: veio atrás da Vera; ao saber da noite paga, diz que azar o seu, sem sentir muito. Curiosa por ele.",
+    "turn": "T000209",
+    "decision": "Pergunta a Vera como foi a noite inteira com o cliente",
     "uses_knowledge": [
-      "K0465",
-      "K0483",
-      "K0212"
+      "K0971"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
   "last_appearance_turn": "T000140",
-  "wants_checked": 162015
+  "wants_checked": 162021
 }

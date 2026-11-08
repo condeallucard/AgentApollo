@@ -1,0 +1,186 @@
+{
+  "turn": "T000199",
+  "session": "S0004",
+  "base_revision": 195,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1331
+  },
+  "player_input": "Ir até Hilda, já que ela aceitou que ele poderia ir à noite lá.",
+  "intent": {
+    "type": "social.visit",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante deixa o Remo Quebrado e sobe a pé até o Palácio de Prata para ver Hilda, que disse que a porta continua aberta de noite também"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Quando Dante chega ao Palácio de Prata, perto das onze da noite do dia 21, Hilda está na sala dela, acordada e livre para recebê-lo?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Uma hora antes ela disse a Dante que a porta continua aberta de noite também (T000198); mas tinha a intenção de ir contar ao pai que o ouro fica para o Vale, e pode estar no quarto do rei; F0041 é da tarde do dia 19 e não responde",
+      "roll": 17,
+      "answer": "SIM",
+      "log_id": "D000285"
+    }
+  ],
+  "resolution": "Sem resistência: subida a pé em montagem (40 min); oráculo: Hilda na sala, acordada e livre (SIM); Hilda deixou ordem no portão e pergunta a Dante pelo motivo da visita",
+  "npc_decisions": [
+    {
+      "npc": "npc_wanda_ana",
+      "decision": "Vê o do céu ir embora sem aceitar o barril e diz alto, rindo, que o barril fica ali e que ele volta",
+      "uses_knowledge": [
+        "K1536"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "rindo, com o braço ainda quente",
+        "intentions": [
+          "Esperar o do céu voltar para o barril"
+        ]
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Deixou ordem no portão; recebe Dante a sós na sala dela, despacha a criada, diz que o pai dormia e o ouro fica para o desjejum, e pergunta direto se ele veio pela princesa ou por ela",
+      "uses_knowledge": [
+        "K1518",
+        "K1416",
+        "K1510"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "decidida, com o rosto quente",
+        "intentions": [
+          "Contar ao pai no desjejum que o ouro dos Quincy fica guardado para o Vale",
+          "Saber de Dante se ele veio pela princesa ou por ela"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_palacio_prata",
+      "reason": "Dante sobe a pé da Ponte Velha ao Palácio de Prata para ver Hilda"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Quando Dante chega ao Palácio de Prata, perto das onze da noite do dia 21, Hilda está na sala dela, acordada e livre para recebê-lo? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante sai do Remo Quebrado sem pôr o braço no barril; Wanda ri alto e diz ao salão que o barril fica ali e que o do céu volta; Lene segue tocando a viela",
+      "witnesses": [
+        "npc_lene_elfa",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_wanda_ana"
+      ],
+      "location": "loc_remo_quebrado_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No portão do Palácio de Prata, perto das onze da noite, uma criada de Hilda espera com a ordem da princesa e leva Dante à sala dela; Hilda o recebe acordada, despacha a criada e fica a sós com ele; conta que foi dizer ao pai que o ouro fica para o Vale, mas o rei dormia, e deixa para o desjejum; diz que falou de noite também de propósito e pergunta a Dante se ele veio pela princesa ou por ela",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Dante sobe a pé do Remo Quebrado ao Palácio de Prata; a criada de Hilda espera no portão; Hilda o recebe a sós e pergunta se ele veio pela princesa ou por ela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_palacio_prata",
+    "time_label": "noite do dia 21, perto das onze",
+    "present": [
+      "pc_dante",
+      "npc_hilda",
+      "npc_aden"
+    ],
+    "situation": "Sala de Hilda no Palácio de Prata, perto das onze da noite do dia 21: a sós com Dante, depois de despachar a criada, Hilda perguntou se ele veio pela princesa ou por ela; a resposta é de Dante. Aden sentado no banco da janela.",
+    "last_image": "No banco da janela, de olhos fechados, Aden tem a mão direita aberta sobre o joelho, virada para cima, como quem recebe chuva que não está caindo."
+  },
+  "menu": {
+    "options": [
+      "— Pela mulher. A princesa, eu já vi no corredor.",
+      "— Pelas duas. Uma não sai desta sala sem a outra.",
+      "Sentar à janela com ela, aceitar o vinho e deixar a pergunta esperar um pouco.",
+      "[Antecedente: governo e corte] Antes de responder, perguntar o que os irmãos dela fizeram com a notícia da cura."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, tarde da noite · 📅 Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (amanhã, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nDante dá meia-volta na soleira, e o salão do Remo Quebrado solta o ar que estava segurando.\n\nEm cima do barril, a anã abre a mão do carregador como quem larga uma ferramenta e ri, com o dente de ouro aparecendo no canto da boca.\n\n— O barril fica aí! — A voz rouca passa por cima da lareira e chega à rua. — Ouviram? O do céu volta!\n\nOs carregadores batem as canecas na mesa. Junto da lareira, a elfa não para a manivela. A viela continua, baixa, e desce com ele até a ponte.\n\n---\n\nA subida passa em montagem.\n\nAden já não está no parapeito. Dante o sente atrás de si, no ritmo dos próprios passos, sem som de pé nenhum na pedra.\n\nA cidade baixa vai ficando para trás. O cheiro de peixe vira cheiro de pão, e depois de cera e cavalo. Nas ruas altas, as janelas estão quase todas escuras; numa delas, um velho de touca, com uma vela na mão, para de fechar a veneziana para olhar o casaco branco passar, e só fecha quando Dante vira a esquina.\n\nO portão do Palácio de Prata tem duas tochas e quatro lanças. Os guardas são outros, não os do começo da noite, mas endireitam as costas do mesmo jeito.\n\nEntre eles, com um xale de lã cinza sobre o vestido de criada e uma lanterna na mão, espera uma moça humana de rosto redondo, com o nariz vermelho de frio.\n\n🔮 Oráculo (provável, 70%): Hilda está na sala dela, acordada e livre para recebê-lo? → d100 = 17 → SIM\n\n— Senhor Silbern. — Ela faz uma reverência curta, que a lanterna balança junto. — A princesa mandou esperar no portão. Disse que o senhor vinha.\n\nEla vai na frente. Os corredores são compridos e frios, e a luz da lanterna anda pelas paredes antes deles: tapeçarias escuras, uma armadura vazia num nicho, uma porta com um guarda cochilando de pé que acorda com o susto e finge que não dormia. Na escada, Aden sobe um degrau à frente de Dante, de olhos fechados, a manga esquerda vazia balançando, e a criada passa a mão no corrimão pelo lugar onde ele está sem notar nada.\n\nA porta da sala de Hilda está entreaberta, e a luz que sai dela é amarela e baixa.\n\n---\n\nÉ a mesma sala onde ela leu o relatório das wyverns: a mesa coberta de papéis em pilhas retas, o tinteiro, os mapas enrolados num cesto. Mas agora só uma vela de cera está acesa na mesa, e a lareira, bem alimentada, faz o resto. Num aparador, uma jarra de vinho e duas taças. Duas.\n\nHilda está de pé junto da lareira.\n\nAinda está com o vestido de lã azul-escuro do dia, de gola quadrada e corpete justo, que marca a cintura e sobe firme sob os seios grandes e altos; a saia desce reta até o chão sobre os quadris largos. Com um metro e setenta e dois e os ombros retos, ela não precisa erguer muito o rosto para olhar Dante. A trança castanho-escura, quase preta longe da vela, cai até o meio das costas, com a fita azul na ponta, e os fios curtos da têmpora direita se soltaram de vez. No fogo, as sardas miúdas do nariz aparecem, e a pinta no canto esquerdo da boca também. A mão esquerda, com a cicatriz branca atravessando os nós de dois dedos, segura a borda da lareira.\n\n— Pode ir, Grete — diz ela. — Obrigada.\n\nA criada deixa a lanterna no chão do corredor, faz a reverência e puxa a porta. O trinco cai.\n\nNo banco da janela, Aden se senta, a mão direita sobre o joelho. Hilda não olha para lá.\n\n— Fui ao quarto do meu pai contar do ouro — diz ela. — Ele estava dormindo. — Uma pausa curta, com alguma coisa que quase vira riso e não vira. — Dormindo de verdade, de boca aberta, como eu não via fazia muito tempo. Não acordei. Fica para o desjejum.\n\nEla solta a lareira, vai até o aparador e serve as duas taças sem perguntar. Não traz nenhuma ainda. Fica com uma em cada mão, de costas para o fogo, e os olhos cinzentos, com o anel escuro na borda da íris, que são os do pai, ficam em Dante.\n\n— Eu disse \"de noite também\" no salão, na frente da sua gente e dos criados. — A voz é clara e não corre. — Disse de propósito. Na corte, a esta hora, já tem quem esteja contando isso como quer.\n\nAs bochechas dela coram até a gola quadrada, e ela deixa corar, sem baixar o rosto.\n\n— Então eu prefiro saber da sua boca, senhor Silbern, antes de dar uma dessas taças. — Ela levanta um pouco as duas, uma de cada lado. — O senhor veio pela princesa ou por mim?\n\nA lenha estala. Lá fora, longe, um sino de ronda bate a meia hora e para.\n\n1. — Pela mulher. A princesa, eu já vi no corredor.\n2. — Pelas duas. Uma não sai desta sala sem a outra.\n3. Sentar à janela com ela, aceitar o vinho e deixar a pergunta esperar um pouco.\n4. [Antecedente: governo e corte] Antes de responder, perguntar o que os irmãos dela fizeram com a notícia da cura.\n5. Outra ação (descreva)",
+  "revision_after": 196,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1371,
+    "label": "K450 Primavera 21, 22:51"
+  },
+  "assigned": {
+    "events": [
+      "E000385",
+      "E000386"
+    ],
+    "knowledge": [
+      "K1539",
+      "K1540",
+      "K1541",
+      "K1542",
+      "K1543",
+      "K1544",
+      "K1545"
+    ],
+    "facts": [
+      "F0092"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-07T23:00:40+00:00",
+  "seal": "00a1a6d3d78539463e2e5f87262f0e85834f213a0aba730fa922749fcabd0e84"
+}

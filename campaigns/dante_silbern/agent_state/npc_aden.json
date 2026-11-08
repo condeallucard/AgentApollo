@@ -16,7 +16,7 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o filho usar a cúpula pelos que ele escolher"
+    "Segurar as almas do Elo quando caírem"
   ],
   "mood": "satisfeito, em paz com o que deu",
   "reflections": [
@@ -36,18 +36,18 @@
     }
   ],
   "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
-  "last_appearance_turn": "T000198",
+  "last_appearance_turn": "T000210",
   "static_decisions": 0,
   "wants_checked": 162020,
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Sentado no parapeito da Ponte Velha, de olhos fechados, bate a mão direita na pedra no tempo da viela; calado",
+    "turn": "T000205",
+    "decision": "No sonho do filho, entrega a Guarda das Almas por graça livre",
     "uses_knowledge": [
-      "K1512"
+      "K1560"
     ]
   },
   "next_initiative": {
     "day": 162023
   },
-  "last_blessing_turn": "T000189"
+  "last_blessing_turn": "T000205"
 }

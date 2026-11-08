@@ -1,0 +1,272 @@
+{
+  "turn": "T000200",
+  "session": "S0004",
+  "base_revision": 196,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1371
+  },
+  "player_input": "Me encostar na janela e aceitar o vinho, dar um gole. Deixar esperar um pouco e dizer: Princesa ou Mulher, você é as duas e ainda assim é linda. De fato, uma mulher interessante. Quero saber o que seus irmãos falaram sobre a cura e o que os rumores sobre me chamar aqui a noite falam. E você porque me convidou? Pelo poder, pelo homem ou pelo Rei? (Lembre que é uma conversa, não precisa soltar tudo de vez.)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante se encosta na janela, aceita o vinho, bebe e, depois de esperar, diz a Hilda que ela é as duas e linda, uma mulher interessante; pergunta o que os irmãos disseram da cura, o que dizem os rumores de chamá-lo à noite, e por que ela o convidou: pelo poder, pelo homem ou pelo Rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Até perto das onze da noite do dia 21, já chegou a Hilda o que os irmãos Erich e Rudolf fizeram ou disseram sobre a cura do rei?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "A cura foi de manhã diante do escriba; Hilda mesma previu que os irmãos saberiam antes do jantar (K1409); a corte janta junta e ela tem gente nos corredores",
+      "roll": 42,
+      "answer": "SIM",
+      "log_id": "D000286"
+    }
+  ],
+  "resolution": "Sem resistência: conversa; oráculo: o que os irmãos disseram da cura já chegou a Hilda (SIM); Erich brindou que a cura é dívida da Coroa e não de herdeiro; Rudolf mandou perguntar na guilda o que os Quincy vendem; rumor da visita noturna nasce no palácio",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Conta o brinde de Erich e o homem de Rudolf na guilda; dos rumores diz que ainda não sabe; responde que o campo foi pelo poder e a audiência pelo rei, mas a porta de noite não foi por nenhum dos dois; devolve a pergunta: se ele se importa com o que vão dizer",
+      "uses_knowledge": [
+        "K1551",
+        "K1416",
+        "K1409"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "solta pelo vinho e pela coragem, ainda medindo",
+        "intentions": [
+          "Contar ao pai no desjejum que o ouro dos Quincy fica guardado para o Vale",
+          "Saber se Dante se importa com o que a corte vai dizer"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_grete_criada.json",
+      "value": {
+        "id": "npc_grete_criada",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Grete",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 428,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Mulher humana adulta de vinte e dois anos; rosto redondo de bochechas cheias, nariz pequeno que fica vermelho no frio, olhos castanhos miúdos e atentos; cabelo castanho-claro preso num coque baixo sob a touca de criada; pele clara com sardas nas mãos",
+          "build": "1,58 m, cheia de corpo e firme de quem sobe escada o dia inteiro: ombros redondos, braços fortes, cintura curta",
+          "personality": "Discreta, rápida, leal à princesa a quem serve; fala pouco diante de nobre e ouve tudo",
+          "voice": "Baixa e apressada, de quem fala andando",
+          "background": "Criada de quarto da princesa Hilda no Palácio de Prata; leva recados, guarda a porta e sabe o que a cozinha comenta",
+          "wants": "Servir bem a princesa e não estar no corredor errado na hora errada",
+          "wound": "",
+          "outfit": "vestido de criada de lã marrom com avental branco e touca; xale de lã cinza; sapatos baixos de couro",
+          "marks": [
+            "um calo fino no dedo indicador direito, de agulha",
+            "uma marca pequena de queimadura no dorso da mão esquerda, de vela"
+          ],
+          "social_category": "comum",
+          "desire_match": "NÃO"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 11,
+            "CON": 11,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 40,
+            "max": 40,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "criada de Hilda que esperou Dante no portão (T000199)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_grete_criada.json",
+      "value": {
+        "from": "npc_grete_criada",
+        "edges": [
+          {
+            "to": "npc_hilda",
+            "bond": 3,
+            "attitude": "friendly",
+            "wants": "Servir bem a princesa e guardar o que ela manda guardar"
+          }
+        ]
+      },
+      "reason": "criada de quarto da princesa"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Ao fim da tarde do dia 21, o príncipe Rudolf mandou um homem dele à guilda de Ars perguntar o que os Quincy vendem e por quanto",
+        "about": [
+          "fac_partido_rudolf"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grete_criada"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O rei dos Quincy subiu ao Palácio de Prata perto das onze da noite do dia 21, e a princesa Hilda o recebeu a sós na sala dela",
+      "origin": "loc_palacio_prata",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@1",
+      "as": "Dante"
+    }
+  ],
+  "events": [
+    {
+      "type": "faction",
+      "summary": "No jantar da corte do dia 21, o príncipe Erich ergueu a taça à saúde do rei diante das grandes casas e disse que uma cura vinda de fora do reino é dívida da Coroa, não de um herdeiro; o príncipe Rudolf não foi ao jantar",
+      "witnesses": [
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "importance": 5,
+      "actors": [
+        "pc_dante"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante se encosta na janela, aceita a taça e bebe; depois diz que, princesa ou mulher, ela é as duas e linda, uma mulher interessante, e pergunta o que os irmãos disseram da cura, o que dizem os rumores de chamá-lo à noite e por que ela o convidou, se pelo poder, pelo homem ou pelo Rei. Hilda conta o brinde de Erich e que Rudolf mandou perguntar na guilda o que os Quincy vendem; diz que dos rumores ainda não sabe, a cozinha sabe em uma hora e a corte amanhã; e responde que ao campo foi pelo poder, a audiência abriu pelo rei, mas que para esses dois a porta de dia bastava; e pergunta se ele se importa com o que vão dizer amanhã",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Na sala de Hilda: Dante diz que ela é as duas e linda; Hilda conta o brinde de Erich (a cura é dívida da Coroa) e o homem de Rudolf na guilda; a porta de noite não foi pelo poder nem pelo rei; ela pergunta se ele se importa com o que vão dizer.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Sala de Hilda no Palácio de Prata, perto das onze e meia da noite do dia 21: Dante encostado na janela com a taça; Hilda contou o brinde de Erich e o homem de Rudolf na guilda, admitiu que a porta de noite não foi pelo poder nem pelo rei, e perguntou se ele se importa com o que vão dizer amanhã. Aden no banco da janela.",
+    "last_image": "Hilda segura a taça com as duas mãos, junto do peito, e o fogo da lareira bate de lado na trança dela."
+  },
+  "menu": {
+    "options": [
+      "— Que digam. Amanhã a cozinha vai ter razão.",
+      "Pousar a taça no peitoril e ir até ela, junto da lareira.",
+      "[Antecedente: governo e corte] Dizer o que o brinde de Erich faz: põe a dívida na Coroa para tirá-la dela; e perguntar o que ela pretende fazer com isso.",
+      "Perguntar o que Rudolf quer comprar dos Quincy."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, perto da meia-noite · 📅 Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (amanhã, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nDante não responde. Atravessa a sala e se encosta no batente da janela, ao lado do banco onde Aden está sentado, e o vidro frio da noite fica às costas dele.\n\nHilda espera um instante com as duas taças nas mãos. Depois vem, atravessa o tapete e lhe dá uma delas, mesmo sem a resposta.\n\nO vinho é escuro e encorpado, com gosto de ameixa e de barril velho. Dante bebe um gole e deixa o silêncio ficar. A lenha estala duas vezes. Hilda não volta para a lareira; fica a dois passos dele, com a própria taça intocada.\n\n— Princesa ou mulher — diz Dante, baixo. — Você é as duas. E ainda assim é linda.\n\nEle gira a taça uma vez na mão.\n\n— De fato, uma mulher interessante.\n\nHilda solta o ar pelo nariz, quase um riso, e o rosto que já estava quente esquenta mais. Ela bebe, enfim, um gole curto.\n\n— Quero saber o que seus irmãos falaram da cura — continua ele. — E o que os rumores dizem de você me chamar aqui à noite.\n\nOs olhos cinzentos fazem a conta antes de a boca abrir.\n\n🔮 Oráculo (provável, 70%): já chegou a Hilda o que os irmãos fizeram ou disseram da cura? → d100 = 42 → SIM\n\n— Erich falou no jantar. — Ela vira a taça devagar, olhando o vinho e não ele. — Levantou a taça à saúde do meu pai, de pé, na frente das grandes casas, e disse que uma cura que vem de fora do reino é dívida da Coroa, e não de um herdeiro. Todo mundo bebeu. Eu também.\n\nA boca larga fica reta.\n\n— Foi bonito. Ele é bom nisso. Com uma taça, tirou da minha mão o que o senhor fez hoje e pôs na mesa do meu pai, onde todos alcançam.\n\n— E o outro?\n\n— Rudolf não foi ao jantar. — Uma pausa. — Mandou um homem à guilda no fim da tarde perguntar o que os Quincy vendem e por quanto. Grete soube nos corredores. Rudolf não brinda. Rudolf faz conta.\n\nEla bebe outro gole, mais longo.\n\n— Dos rumores eu ainda não sei. — Os fios soltos da têmpora caem no olho, e ela não os afasta. — Faz uma hora. A cozinha vai saber antes de a vela acabar, e amanhã, no desjejum, a corte. Os guardas do portão viram o senhor entrar, e guarda de portão não tem mais nada para fazer à noite além de contar.\n\n— E você — diz Dante. — Por que me convidou? Pelo poder, pelo homem ou pelo Rei?\n\nHilda olha para ele por um tempo que a lenha mede.\n\n— Fui ao campo pelo poder — diz ela. — Não vou mentir para o senhor. Queria ver se o que diziam dos Quincy era verdade, e era mais. — Ela levanta um dedo da taça, o da mancha de tinta. — Abri a audiência pelo Rei. Pelo senhor da casa Silbern, que o meu pai precisava ver.\n\nEla para aí. Toma fôlego como quem vai dizer a terceira coisa e muda de ideia no meio.\n\n— Para esses dois, a porta de dia bastava.\n\nNo banco da janela, Aden vira o rosto de olhos fechados para o lado dela, só um pouco, como quem escuta uma música de longe. Não diz nada.\n\nHilda segura a taça com as duas mãos, junto do peito, e o fogo da lareira bate de lado na trança dela.\n\n— Agora me diga o senhor. — A voz continua clara, mas mais baixa. — Amanhã, quando a cozinha contar a história do jeito dela, o senhor se importa com o que vão dizer?\n\n1. — Que digam. Amanhã a cozinha vai ter razão.\n2. Pousar a taça no peitoril e ir até ela, junto da lareira.\n3. [Antecedente: governo e corte] Dizer o que o brinde de Erich faz: põe a dívida na Coroa para tirá-la dela; e perguntar o que ela pretende fazer com isso.\n4. Perguntar o que Rudolf quer comprar dos Quincy.\n5. Outra ação (descreva)",
+  "revision_after": 197,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1391,
+    "label": "K450 Primavera 21, 23:11"
+  },
+  "assigned": {
+    "events": [
+      "E000387",
+      "E000388"
+    ],
+    "knowledge": [
+      "K1546",
+      "K1547",
+      "K1548",
+      "K1549",
+      "K1550",
+      "K1551"
+    ],
+    "facts": [
+      "F0093"
+    ],
+    "rumors": [
+      "R0011"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T01:34:50+00:00",
+  "seal": "e0ebed633090ca6290c47774726c060fb3f9a21d1615f1a9b9db4506d27a1647"
+}

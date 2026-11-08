@@ -1,0 +1,11 @@
+{
+  "from": "npc_grete_criada",
+  "edges": [
+    {
+      "to": "npc_hilda",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "Servir bem a princesa e guardar o que ela manda guardar"
+    }
+  ]
+}

@@ -192,7 +192,18 @@
         "E000374"
       ],
       "created_turn": "T000191",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000207",
+          "note": "tags do T000191, descartadas pelo apply antes da leva 107"
+        }
+      ],
+      "tags": [
+        "patrono",
+        "recompensa",
+        "blut_vene"
+      ]
     },
     {
       "id": "M0011",
@@ -205,7 +216,42 @@
         "E000379"
       ],
       "created_turn": "T000197",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000207",
+          "note": "tags do T000197, descartadas pelo apply antes da leva 107"
+        }
+      ],
+      "tags": [
+        "vale",
+        "ouro",
+        "dominio"
+      ]
+    },
+    {
+      "id": "M0012",
+      "kind": "consequence",
+      "text": "Dante deu a Hilda uma carta de mana sólida, que só abre ao toque dela ou do rei: a cura foi de um cidadão de Ars por apoio a ela, não de Coroa de fora; Hilda a mostra ao pai no desjejum do dia 22 e a guarda fora da corte enquanto Konrad viver (resposta ao brinde de Erich).",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "events": [
+        "E000389"
+      ],
+      "created_turn": "T000201",
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000207",
+          "note": "tags do T000201, descartadas pelo apply antes da leva 107"
+        }
+      ],
+      "tags": [
+        "hilda",
+        "sucessao",
+        "carta"
+      ]
     }
   ]
 }

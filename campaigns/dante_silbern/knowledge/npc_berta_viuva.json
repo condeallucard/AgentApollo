@@ -1,0 +1,44 @@
+{
+  "holder": "npc_berta_viuva",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na cozinha da casa, Dante propõe à viúva Berta comprar a casa da rua dos Tanoeiros. Berta faz a conta de cabeça, quinze anos de aluguel, e pede 140 ouros (280000 cobres) à vista, preço de quem perde o aluguel; quer o recibo pelo escriba da casa da balança e que a casa do marido continue cheia de gente",
+      "about": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "source": "witnessed",
+      "event": "E000411",
+      "confidence": "high",
+      "id": "K1624",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000210"
+      }
+    },
+    {
+      "belief": "Os inquilinos da casa do marido são os Quincy, do casaco branco; pagaram adiantado, e o camareiro do rei bateu à porta deles",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K1626",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000210"
+      }
+    }
+  ]
+}

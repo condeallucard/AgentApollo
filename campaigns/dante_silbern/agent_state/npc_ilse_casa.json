@@ -3,20 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ler até que alguém a chame"
+    "Ler o livro novo que Mara trouxer"
   ],
-  "mood": "absorta no livro",
-  "next_initiative": null,
+  "mood": "absorta, esperando o livro",
+  "next_initiative": {
+    "day": 162023
+  },
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Ergue os olhos do livro para Dante, demora um instante e volta à leitura.",
+    "turn": "T000206",
+    "decision": "Pede a Mara um livro novo do mercado",
     "uses_knowledge": [
-      "K0466",
-      "K0484"
+      "K0961"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
   "last_appearance_turn": "T000140",
-  "wants_checked": 162015
+  "wants_checked": 162021
 }

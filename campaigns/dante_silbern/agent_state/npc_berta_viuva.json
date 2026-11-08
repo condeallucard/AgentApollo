@@ -1,0 +1,21 @@
+{
+  "npc": "npc_berta_viuva",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Vender a casa do marido por 140 ouros à vista, com recibo no escriba"
+  ],
+  "mood": "desconfiada e tentada, com a conta feita",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000210",
+    "decision": "Aceita vender a casa do marido e pede 140 ouros à vista, com recibo no escriba; quer a casa cheia de gente",
+    "uses_knowledge": [
+      "K1626"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162021,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000210"
+}

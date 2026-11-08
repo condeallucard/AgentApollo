@@ -7,15 +7,19 @@
     "Observar o cliente de branco"
   ],
   "mood": "serena, observando de longe",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162024
+  },
   "last_decision": {
-    "turn": "T000141",
-    "decision": "Segue servindo o velho nobre; quando Talia passa pelo nobre que a esperava, Sena ergue os olhos para a mesa de Dante e volta ao bule.",
-    "uses_knowledge": []
+    "turn": "T000209",
+    "decision": "Atende o velho nobre",
+    "uses_knowledge": [
+      "K1032"
+    ]
   },
   "reflections": [],
-  "wants_checked": 162015,
+  "wants_checked": 162021,
   "trajectory": "não definida",
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000146"
 }

@@ -55,7 +55,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 3345,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -374,6 +374,15 @@
           "heritage_cost_multiplier": 0.5
         },
         "last_relevant_turn": null
+      },
+      {
+        "id": "guarda_das_almas",
+        "kind": "major",
+        "name": "Guarda das Almas",
+        "effect": "quem está no Elo do Sangue e morre não segue: Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação",
+        "source": "reward:E000338,E000370; graça livre do Aden no sonho da madrugada do dia 22 da primavera de K450",
+        "last_relevant_turn": "T000205",
+        "narrative_only": true
       }
     ],
     "heritage": [
@@ -672,7 +681,7 @@
   "money": {
     "copper": 1557527
   },
-  "location": "loc_remo_quebrado_ars",
+  "location": "loc_casa_berta_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

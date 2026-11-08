@@ -30,6 +30,12 @@
       "bond": 1,
       "attitude": "neutral",
       "wants": "Respeito profissional; que leve o pedido do rei ao mestre regional"
+    },
+    {
+      "to": "npc_hilda",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "Que a princesa receba os recados do rei sem espera"
     }
   ]
 }

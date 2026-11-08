@@ -1124,6 +1124,242 @@
         "day": 162020,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "No portão do Palácio de Prata, perto das onze da noite, uma criada de Hilda espera com a ordem da princesa e leva Dante à sala dela; Hilda o recebe acordada, despacha a criada e fica a sós com ele; conta que foi dizer ao pai que o ouro fica para o Vale, mas o rei dormia, e deixa para o desjejum; diz que falou de noite também de propósito e pergunta a Dante se ele veio pela princesa ou por ela",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000386",
+      "confidence": "high",
+      "id": "K1545",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000199"
+      }
+    },
+    {
+      "belief": "No jantar da corte do dia 21, o príncipe Erich ergueu a taça à saúde do rei diante das grandes casas e disse que uma cura vinda de fora do reino é dívida da Coroa, não de um herdeiro; o príncipe Rudolf não foi ao jantar",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000387",
+      "confidence": "high",
+      "id": "K1546",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Na sala de Hilda, Dante se encosta na janela, aceita a taça e bebe; depois diz que, princesa ou mulher, ela é as duas e linda, uma mulher interessante, e pergunta o que os irmãos disseram da cura, o que dizem os rumores de chamá-lo à noite e por que ela o convidou, se pelo poder, pelo homem ou pelo Rei. Hilda conta o brinde de Erich e que Rudolf mandou perguntar na guilda o que os Quincy vendem; diz que dos rumores ainda não sabe, a cozinha sabe em uma hora e a corte amanhã; e responde que ao campo foi pelo poder, a audiência abriu pelo rei, mas que para esses dois a porta de dia bastava; e pergunta se ele se importa com o que vão dizer amanhã",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000388",
+      "confidence": "high",
+      "id": "K1550",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Ao fim da tarde do dia 21, o príncipe Rudolf mandou um homem dele à guilda de Ars perguntar o que os Quincy vendem e por quanto",
+      "about": [
+        "fac_partido_rudolf"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_grete_criada",
+      "id": "K1551",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000200"
+      }
+    },
+    {
+      "belief": "Na sala de Hilda, Dante solidifica mana numa carta de luz que só se abre ao toque de Konrad ou de Hilda, pela mana deles: diz que a cura do rei foi de Dante Silbern, filho de Hans e Marta, nascido na taverna da estrada de Ars, cidadão de Ars, no momento, porque a princesa Hilda ajudou os Quincy; não de uma Coroa de fora. Entrega a Hilda e diz que agora volta para ela, com a chance de usar numa oportunidade, e que seja sábia. Hilda abre a carta com o toque, lê, fecha; diz que o pai disse que a amizade não se escreve e que por isso a carta não vai à corte enquanto ele viver: ela a abre diante do pai no desjejum, junto do ouro do Vale, e guarda; e observa que ele não respondeu se se importa com o que vão dizer, mas que a carta é uma resposta",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000389",
+      "confidence": "high",
+      "id": "K1554",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000201"
+      }
+    },
+    {
+      "belief": "Na sala de Hilda, à meia-noite, Dante diz que ela foi sábia, o que esperava da mulher que abriu a porta, que digam, que amanhã a cozinha vai ter razão, e pergunta o que Rudolf quer saber dos Quincy. Hilda diz que não sabe ainda; que Rudolf não pergunta preço do que não quer comprar, que perdeu o núcleo para o pai e deve querer o que vem depois dele, o labirinto, as carcaças ou quem desce lá, e que, se mandar alguém a Dante, vai oferecer mais do que a guilda no começo. Depois se levanta, põe a carta na mesa sob o tinteiro, vem até a janela e diz que então não vão fazer a cozinha mentir",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000390",
+      "confidence": "high",
+      "id": "K1557",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000202"
+      }
+    },
+    {
+      "belief": "Rudolf, que perdeu o núcleo do golem para a Coroa, deve querer o que vem depois do núcleo: o labirinto, as carcaças ou quem desce lá; quando ele quer comprar alguém, começa oferecendo mais do que a guilda",
+      "about": [
+        "fac_partido_rudolf"
+      ],
+      "source": "deduced",
+      "confidence": "medium",
+      "id": "K1558",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000202"
+      }
+    },
+    {
+      "belief": "Na sala de Hilda, à meia-noite, Dante toca o rosto dela e a beija; Hilda o beija de volta, com as mãos no casaco branco, e, quando se afasta para respirar, pega a mão dele e o leva até a porta do quarto, que abre",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000392",
+      "confidence": "high",
+      "id": "K1562",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000203"
+      }
+    },
+    {
+      "belief": "No quarto de Hilda, à meia-noite do dia 21, Dante entra com ela e fecha a porta; abre devagar os laços do corpete dela; Hilda o deixa fazer, ajuda a soltar as mangas do vestido, que cai até a cintura sobre a camisa de linho, e tira ela mesma o casaco branco dos ombros dele",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000393",
+      "confidence": "high",
+      "id": "K1564",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162020,
+        "turn": "T000204"
+      }
+    },
+    {
+      "belief": "No quarto de Hilda, Dante desfaz a fita azul e solta a trança dela; Hilda termina de despi-lo e tira a camisa de linho; os dois passam a noite juntos (a cena fecha em elipse no limiar, por pedido do jogador) e adormecem na cama de cortinado",
+      "about": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000394",
+      "confidence": "high",
+      "id": "K1566",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "Na alvorada do dia 22, Dante se despede de Hilda no quarto dela; Grete o leva com a lanterna até o portão; os criados do corredor e os guardas do portão o veem sair do palácio de manhã cedo",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_grete_criada"
+      ],
+      "source": "witnessed",
+      "event": "E000397",
+      "confidence": "high",
+      "id": "K1579",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
+    },
+    {
+      "belief": "No desjejum do dia 22, a sós com o pai, Hilda conta que o ouro dos Quincy fica guardado para o Vale e põe na mão dele a carta de mana de Dante, que se abre ao toque do rei; Konrad lê duas vezes, devolve a carta a ela para guardar, diz que ela fez bem em não levá-la à corte e que no próximo jantar ele mesmo dirá à mesa que quem o curou nasceu na estrada de Ars, sem nome de herdeiro nenhum",
+      "about": [
+        "npc_hilda",
+        "npc_rei_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000398",
+      "confidence": "high",
+      "id": "K1581",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
     }
   ]
 }

@@ -1,0 +1,246 @@
+{
+  "turn": "T000205",
+  "session": "S0004",
+  "base_revision": 201,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1421
+  },
+  "player_input": "Desfazer enfim a fita azul e soltar a trança dela. Deixar que ela termine de despi-lo e ela também de se despir. Aí você pode virar o dia, com Dante indo para a casa e o mundo rodando.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_dante",
+    "targets": [
+      "npc_hilda"
+    ],
+    "summary": "Dante solta a trança de Hilda; ela termina de despi-lo e se despe; os dois passam a noite juntos no quarto dela; o dia vira"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: cena íntima entre adultos que consentem (consentimento de Hilda gravado); pulo do jogador no limiar (skip_requested); sono pleno, mana cheia; SCH0020 entregue no sonho: bênção nova Guarda das Almas (S, graça livre)",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Termina de despir Dante, tira ela mesma a camisa de linho e passa a noite com ele",
+      "uses_knowledge": [
+        "K1564"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "em paz, cansada",
+        "intentions": [
+          "Abrir a carta de Dante diante do pai no desjejum, junto da notícia do ouro do Vale, contra o brinde de Erich"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "No sonho do filho, entrega a Guarda das Almas por graça livre",
+      "uses_knowledge": [
+        "K1560"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "satisfeito, em paz com o que deu",
+        "intentions": [
+          "Segurar as almas do Elo quando caírem"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "guarda_das_almas",
+        "kind": "major",
+        "name": "Guarda das Almas",
+        "effect": "quem está no Elo do Sangue e morre não segue: Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação",
+        "source": "reward:E000338,E000370; graça livre do Aden no sonho da madrugada do dia 22 da primavera de K450",
+        "last_relevant_turn": "T000205",
+        "narrative_only": true
+      },
+      "reason": "reward:E000338,E000370 (bencao_nova S): Aden concede no sonho a Guarda das Almas (SCH0020)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "noite inteira de sono (magic.json#recovery): 3345 → 4000"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.body",
+      "value": "Pele clara de quem vive dentro de salas, inteira, sem sol em parte nenhuma; seios grandes e altos, de mamilos escuros, que sobem com o fôlego; cintura fina entre os quadris largos e as coxas cheias; quando cora, o rubor desce do rosto e pinta de rosa o peito até o vale dos seios; cabelo castanho-escuro solto até a cintura, ondulado da trança",
+      "reason": "corpo concreto antes do beat de nudez (content.md §2)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.intimate",
+      "value": "Decide antes e não recua: despe e olha com a mesma atenção que dá aos papéis, sem pressa nem pular nada, e diz o que quer em frases curtas que não termina",
+      "reason": "como Hilda é no íntimo (npc_conduct.md)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Hilda, Dante desfaz a fita azul e solta a trança dela; Hilda termina de despi-lo e tira a camisa de linho; os dois passam a noite juntos (a cena fecha em elipse no limiar, por pedido do jogador) e adormecem na cama de cortinado",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No sonho de Dante, na madrugada do dia 22, Aden aparece sentado num degrau de pedra branca e concede por graça livre a bênção nova Guarda das Almas: quem está no Elo do Sangue e morre não segue; Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_prata",
+      "fulfills": "SCH0020",
+      "importance": 9,
+      "reward_of": [
+        "E000338",
+        "E000370"
+      ],
+      "reward": {
+        "category": "bencao_nova",
+        "rank": "S",
+        "item": "guarda_das_almas",
+        "uso_hoje": "se Gerard, Pernida ou Frida morrerem numa luta, Dante os traz de volta inteiros com um toque, uma vez por estação cada"
+      },
+      "blessing": {
+        "size": "large",
+        "kind": "bencao_nova",
+        "trait": "guarda_das_almas",
+        "cost": "graca_livre"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Dante e Hilda passam a noite juntos (elipse no limiar); no sonho da madrugada, Aden lhe dá a Guarda das Almas (bênção nova S).",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 410,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "alvorada do dia 22",
+    "situation": "Quarto de Hilda no Palácio de Prata, alvorada do dia 22: Dante acorda depois da noite com Hilda e do sonho em que Aden lhe deu a Guarda das Almas; Hilda se veste para o desjejum com o pai.",
+    "last_image": "A primeira luz cinza entra pela fresta do cortinado e acha a fita azul no chão, ao lado do casaco branco."
+  },
+  "menu": {
+    "options": [
+      "Despedir-se de Hilda e voltar a pé para a casa da Berta.",
+      "Descer pela escada da frente, à vista do palácio.",
+      "Descer pela escada dos criados, com Grete."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 22 da primavera de K450, alvorada · 📅 Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (hoje, manhã) · Hilda abre a carta diante do rei, no desjejum (hoje, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera)\n\nDante pega a trança dela por cima do ombro.\n\nA fita azul está amarrada num laço simples, apertado de um dia inteiro. Ele o desfaz com dois dedos, e a fita cai no chão sem som, ao lado do casaco. Depois abre a trança de baixo para cima, gomo por gomo. O cabelo castanho-escuro vai se soltando ondulado da forma em que esteve preso, pesado, e escorre pelas costas dela até a cintura, quase preto no vermelho do braseiro. Cheira a fumaça de lareira e a sabão de cinza.\n\nHilda fecha os olhos enquanto ele trabalha. Quando o último gomo se abre, ela sacode a cabeça uma vez, devagar, e o cabelo se espalha sobre os ombros.\n\nEntão volta aos botões da camisa dele.\n\nEla os abre de cima para baixo, com a mesma atenção que dá aos papéis, sem pular nenhum. Ao terminar, empurra a camisa pelos ombros largos dele e para, com as mãos espalmadas no peito de Dante, olhando. O músculo seco e denso, o tronco comprido que afina até a cintura. Ela passa a palma uma vez, do esterno até o umbigo, como quem confere uma coisa que tinham contado e que agora é verdade. A respiração dela falha no meio.\n\nDepois ela se afasta meio passo, pega a barra da camisa de linho com as duas mãos e a tira pela cabeça.\n\nO linho cai sobre o vestido azul no chão. Hilda fica de pé diante dele no vermelho do braseiro, sem nada, com o cabelo solto caindo pelas costas e um pouco pela frente, sobre um ombro. A pele é clara de quem vive dentro de salas, inteira, sem sol em parte nenhuma. Os seios grandes e altos, de mamilos escuros, sobem com o fôlego curto. A cintura é fina entre os quadris largos e as coxas cheias. O rubor desceu do rosto e pinta de rosa o peito até o vale dos seios. Ela não cobre nada. Levanta o queixo um pouco, os olhos cinzentos nos dele.\n\n— Agora sim, a cozinha — diz, e não termina.\n\nEla pega a mão dele e o leva para a cama de cortinado.\n\n---\n\nO braseiro desce de vermelho para cinza no correr da noite.\n\n---\n\nJá é madrugada funda quando o sonho vem.\n\nDante está de pé num lugar branco, sem paredes, onde o chão é de pedra lisa e não há sombra. Aden está sentado num degrau dessa mesma pedra, de olhos fechados, com a manga esquerda vazia pousada no joelho e a mão direita aberta, a palma para cima.\n\n— Hoje você abriu a cúpula — diz, baixo. A voz não ecoa. — Pelos seus.\n\nUma pausa do tamanho de um batimento.\n\n— Uma cúpula para o golpe. Mas não para o que vem depois do golpe.\n\nEle fecha a mão direita devagar, como quem guarda alguma coisa pequena e quente.\n\n— Quem estiver no seu sangue e cair não segue. Eu seguro. Fica comigo até você chegar. — A mão se abre de novo, vazia. — Você toca, e volta inteiro. Uma vez por estação, cada um.\n\nMuito longe, um sino só, que ninguém mais ouve.\n\n🎁 Bênção nova do patrono, por graça livre: **Guarda das Almas.** Quem está no Elo do Sangue e morre não segue: Aden segura a alma, e Dante a devolve ao corpo inteiro com um toque, uma vez por pessoa por estação.\n\n— Durma, filho — diz Aden. — Ela está dormindo.\n\n---\n\nA primeira luz cinza entra pela fresta do cortinado e acha a fita azul no chão, ao lado do casaco branco.\n\n💧 Mana 4000/4000 (noite inteira de sono).\n\nHilda já está de pé. Prendeu de qualquer jeito o cabelo solto numa trança frouxa e torta e está apertando sozinha, com os braços para trás, os laços de um vestido cinza de manhã. Erra um cruzamento, volta e acerta. Quando vê os olhos dele abertos, não para.\n\n— O desjejum do meu pai é com o primeiro sino. — A voz ainda está rouca de noite. Ela pega a folha de luz fria de cima da mesa da sala, pela porta aberta, e a põe no bolso da saia. — Grete vai estar no corredor com a lanterna. Ela leva o senhor até o portão pela escada dos criados, se o senhor quiser. Ou pela da frente. — Ela olha para ele por cima do ombro, com a pinta no canto da boca subindo. — A cozinha já sabe de qualquer jeito.\n\n1. Despedir-se de Hilda e voltar a pé para a casa da Berta.\n2. Descer pela escada da frente, à vista do palácio.\n3. Descer pela escada dos criados, com Grete.\n4. Outra ação (descreva)",
+  "content_participants": [
+    "npc_hilda"
+  ],
+  "skip_requested": "Deixar que ela termine de despi-lo e ela também de se despir. Aí você pode virar o dia",
+  "world_tick": {
+    "from_day": 162020,
+    "to_day": 162021,
+    "report": [
+      "📅 venceu sem quem o faz no lugar (npc_bruno_camareiro em loc_palacio_prata, longe de loc_casa_berta_ars): Bruno, camareiro do rei, traz à casa da Berta a carta real selada por Konrad pela cura do coração: o Foro Silbern (poder_politico, A): todo Quincy jurado em Asura responde só à justiça da casa Silbern; a guarda e os tribunais de Asura o entregam a Dante. Escolhida pelo jogador; entrega garantida, sem pedido nem gancho — espera a volta: o evento ou a decisão que o joga leva --fulfills SCH0021; o dia virando com ele longe, não aconteceu",
+      "📅 agendado: Albrecht leva ao mestre regional da guilda, em Ars, o pedido de uma filial no Vale do Freixo, com a palavra dele a favor",
+      "📅 venceu, com o PC no lugar: Hilda abre diante do rei Konrad, no desjejum, a carta de mana de Dante e conta que o ouro dos Quincy fica guardado para o Vale — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0023 (fica no recap até lá; o dia virando, acontece sem o PC)",
+      "🗣️ rumor R0007 espalhou-se em loc_palacio_prata, a origem",
+      "🗣️ rumor R0007 chegou a loc_ars",
+      "🗣️ rumor R0008 espalhou-se em loc_palacio_prata, a origem",
+      "🗣️ rumor R0008 chegou a loc_ars",
+      "🗣️ rumor R0009 espalhou-se em loc_ars, a origem",
+      "🗣️ rumor R0010 espalhou-se em loc_guilda_ars, a origem",
+      "🗣️ rumor R0010 chegou a loc_ars",
+      "🗣️ rumor R0011 espalhou-se em loc_palacio_prata, a origem",
+      "🗣️ rumor R0011 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_elsa_casa age fora de cena — lance: avança o próprio plano: Conversar no salão e escolher os próprios atendimentos (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hans age fora de cena — lance: avança o próprio plano: Aguardar resposta ao pedido de cotação dos mantimentos prioritários (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Marta (npc_marta), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_marta) (depois: procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ilse_casa age fora de cena — lance: mexe com Mara (npc_mara_casa), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_mara_casa) — se contraria o que ele quer, o próximo: descobre o que não viu: E000127 «Dante esclarece que não lutou contra a aranha, que entre os Quincys o Rei luta quando é a hora; rela…» (motivo: E000127); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 16"
+    ],
+    "events": [
+      "E000396"
+    ]
+  },
+  "revision_after": 202,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 391,
+    "label": "K450 Primavera 22, 06:31"
+  },
+  "assigned": {
+    "events": [
+      "E000394",
+      "E000395",
+      "E000396"
+    ],
+    "knowledge": [
+      "K1565",
+      "K1566",
+      "K1567",
+      "K1568",
+      "K1569",
+      "K1570",
+      "K1571",
+      "K1572",
+      "K1573",
+      "K1574",
+      "K1575",
+      "K1576",
+      "K1577"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:24:33+00:00",
+  "seal": "084861805ee3f631f4901a0cbda6d8f7ffc573746374d8af12a0fd5be83dadf0"
+}

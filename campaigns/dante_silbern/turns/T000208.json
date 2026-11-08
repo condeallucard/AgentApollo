@@ -1,0 +1,69 @@
+{
+  "turn": "T000208",
+  "session": "S0004",
+  "base_revision": 204,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 451
+  },
+  "player_input": "OOC do Mestre: restaurar o menu em aberto do T000206 e a última imagem, apagados pelo turno meta T000207",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Turno meta: restaura o menu em aberto do T000206 e a última imagem da cena, apagados pelo T000207"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Meta: restaura scene.pending_menu e scene.last_image do T000206; sem tempo",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "last_image": "No pátio, Aden está sentado no degrau de pedra do poço, de olhos fechados, e a mão direita segura o balde pela alça para ele não bater."
+  },
+  "menu": {
+    "options": [
+      "— Dá. Diga a Albrecht que o Vale dá a casa, com balcão, à beira da estrada.",
+      "Chamar Gerard e Pernida pelo Elo e perguntar o que acharam na cidade à noite.",
+      "Responder a Frida que a casa da filial espera até os Quincy verem o Vale com os próprios olhos.",
+      "Ir com Frida à guilda e responder a Albrecht pessoalmente."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da viúva Berta, rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, manhã\n\nOOC: o menu em aberto do T000206 é servido de novo, igual; o turno meta T000207 só devolveu as tags das memórias.\n\nFrida está com os dedos sobre a folha em branco. O Foro Silbern acabou de chegar às mãos de Dante, e Rolf ainda pinga no batente. A pergunta de Albrecht espera: o Vale dá a casa da filial?\n\nNo pátio, Aden está sentado no degrau de pedra do poço, de olhos fechados, e a mão direita segura o balde pela alça para ele não bater.\n\n1. — Dá. Diga a Albrecht que o Vale dá a casa, com balcão, à beira da estrada.\n2. Chamar Gerard e Pernida pelo Elo e perguntar o que acharam na cidade à noite.\n3. Responder a Frida que a casa da filial espera até os Quincy verem o Vale com os próprios olhos.\n4. Ir com Frida à guilda e responder a Albrecht pessoalmente.\n5. Outra ação (descreva)",
+  "revision_after": 205,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 451,
+    "label": "K450 Primavera 22, 07:31"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:52:55+00:00",
+  "seal": "0c44f1188bb1f37ba6b950085aec52b99424e700e5489f1f6b268189f097b5c1"
+}

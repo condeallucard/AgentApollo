@@ -115,6 +115,99 @@
         "day": 162020,
         "turn": "T000176"
       }
+    },
+    {
+      "belief": "Na audiência do Palácio de Prata, o líder dos Quincy pôs a mão no peito do rei Konrad e, com canto e luz, curou o coração doente dele.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad"
+      ],
+      "source": "rumor",
+      "via": "R0007",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1570",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "O rei Konrad cedeu o Vale do Freixo aos Quincy por tratado selado no Palácio de Prata; dizem que foi o preço da cura do coração dele.",
+      "about": [
+        "pc_dante",
+        "npc_rei_konrad",
+        "loc_vale_freixo"
+      ],
+      "source": "rumor",
+      "via": "R0008",
+      "accurate": false,
+      "confidence": "low",
+      "id": "K1572",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "Na tarde do dia 21, um arco de luz do tamanho de uma cidade apareceu acima das nuvens, a oeste de Ars, sobre o labirinto, e disparou flechas para dentro da terra, com um estrondo e um som de sino; dizem que foram os Quincy, que desceram atrás das wyverns da Coroa.",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0009",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1573",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "Os Quincy voltaram do labirinto oeste com as cinco wyverns de caverna da Coroa mortas, todas na mesma tarde do arco; venderam as carcaças sem cabeça à guilda de Ars por quase oitocentos mil cobres, e as cabeças vão para o palácio",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0010",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1575",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
+    },
+    {
+      "belief": "O rei dos Quincy subiu ao Palácio de Prata perto das onze da noite do dia 21, e a princesa Hilda o recebeu a sós na sala dela",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0011",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1577",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000205"
+      }
     }
   ]
 }

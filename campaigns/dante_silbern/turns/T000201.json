@@ -1,0 +1,186 @@
+{
+  "turn": "T000201",
+  "session": "S0004",
+  "base_revision": 197,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1391
+  },
+  "player_input": "Solidificação: Mana vira uma carta para Konrad e Hilda, só se ativa se eles tocarem porque Dante reconhece a mana deles. A carta diz o que aconteceu de fato no dia e a intenção de que fez por apoiar Hilda. E que Dante é nascido em Ars, não foi uma coisa feita por uma Coroa exterior, mas sim no momento, de um Cidadão de Ars que a Princesa Hilda ajudou. E dizer a ela: Agora volta para você e com a chance de usar em alguma oportunidade. Seja sábia.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante solidifica mana numa carta que só se abre ao toque de Konrad e de Hilda, contando o que de fato aconteceu no dia 21 e que a cura foi de um cidadão de Ars, nascido em Ars, por apoio a Hilda, não de uma Coroa de fora; entrega a Hilda e diz que agora volta para ela, para usar quando houver oportunidade, e que seja sábia"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: Solidificação em estágio total, feito casual muito abaixo da escala de Dante (sem dado); a carta se abre só pela mana de Konrad e de Hilda, que Dante conhece (curou o rei; esteve com Hilda); Hilda decide mostrá-la só ao pai no desjejum e guardá-la fora da corte",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Abre a carta com o toque e a lê; decide não levá-la à corte enquanto o pai viver, porque o pai disse que a amizade não se escreve e mostrá-la seria fazer Dante faltar ao tratado; vai abri-la diante do pai no desjejum, contra o brinde de Erich, e guardá-la; diz que a carta responde à pergunta que ele não respondeu",
+      "uses_knowledge": [
+        "K1386",
+        "K1546",
+        "K1416"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "tocada e afiada, com a carta na mão",
+        "intentions": [
+          "Abrir a carta de Dante diante do pai no desjejum, junto da notícia do ouro do Vale, contra o brinde de Erich",
+          "Guardar a carta fora da corte enquanto o pai viver"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "carta_mana_dante_konrad_hilda",
+        "name": "Carta de mana sólida de Dante ao rei Konrad e à princesa Hilda",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "mana_solida",
+          "selada_por_mana"
+        ],
+        "source": "T000201",
+        "text": "Só se abre ao toque de Konrad ou de Hilda, pela mana deles, que Dante reconhece; para qualquer outra mão é uma folha lisa de luz fria. Diz o que aconteceu no dia 21: a cura do rei foi feita por Dante Silbern, filho de Hans e Marta, nascido na taverna da estrada de Ars, cidadão de Ars, no momento e de bom grado, porque a princesa Hilda ajudou os Quincy e por ela os Quincy ajudaram o rei; não foi obra de Coroa de fora."
+      },
+      "reason": "Dante faz a carta de mana sólida e a entrega a Hilda"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0023",
+        "day": 162021,
+        "description": "Hilda abre diante do rei Konrad, no desjejum, a carta de mana de Dante e conta que o ouro dos Quincy fica guardado para o Vale",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_prata",
+          "actors": [
+            "npc_hilda"
+          ],
+          "importance": 5
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Dante fez, por Solidificação, uma carta de mana sólida que só se abre ao toque de Konrad ou de Hilda; ela diz que a cura do rei foi de um cidadão de Ars, nascido na estrada de Ars, por apoio à princesa Hilda, e não de Coroa de fora; Hilda a guarda e não a leva à corte enquanto Konrad viver",
+      "about": [
+        "npc_hilda"
+      ],
+      "tags": [
+        "carta",
+        "sucessao",
+        "cura"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de Hilda, Dante solidifica mana numa carta de luz que só se abre ao toque de Konrad ou de Hilda, pela mana deles: diz que a cura do rei foi de Dante Silbern, filho de Hans e Marta, nascido na taverna da estrada de Ars, cidadão de Ars, no momento, porque a princesa Hilda ajudou os Quincy; não de uma Coroa de fora. Entrega a Hilda e diz que agora volta para ela, com a chance de usar numa oportunidade, e que seja sábia. Hilda abre a carta com o toque, lê, fecha; diz que o pai disse que a amizade não se escreve e que por isso a carta não vai à corte enquanto ele viver: ela a abre diante do pai no desjejum, junto do ouro do Vale, e guarda; e observa que ele não respondeu se se importa com o que vão dizer, mas que a carta é uma resposta",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Dante faz por Solidificação uma carta que só abre ao toque de Konrad ou Hilda (a cura foi de um cidadão de Ars por apoio a ela); Hilda a lê, decide mostrá-la só ao pai no desjejum e guardá-la fora da corte.",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 7,
+        "text": "Dante deu a Hilda uma carta de mana sólida, que só abre ao toque dela ou do rei: a cura foi de um cidadão de Ars por apoio a ela, não de Coroa de fora; Hilda a mostra ao pai no desjejum do dia 22 e a guarda fora da corte enquanto Konrad viver (resposta ao brinde de Erich).",
+        "tags": [
+          "hilda",
+          "sucessao",
+          "carta"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Sala de Hilda no Palácio de Prata, à meia-noite do dia 21: Dante deu a Hilda a carta de mana sólida; ela a leu, decidiu mostrá-la só ao pai no desjejum e guardá-la fora da corte, e disse que a carta respondeu à pergunta dele. Aden no banco da janela.",
+    "last_image": "A carta, apagada de novo, é uma folha lisa de luz fria sobre o colo azul-escuro de Hilda, e ela ainda tem a mão aberta em cima, sem apertar."
+  },
+  "menu": {
+    "options": [
+      "— Sábia. Era o que eu esperava da mulher que abriu a porta.",
+      "Sentar ao lado dela, junto da lareira.",
+      "Perguntar o que ela quer da noite, já que a porta não foi pelo poder nem pelo Rei.",
+      "[Antecedente: governo e corte] Perguntar o que ela fará se Erich pedir ao pai que mostre a carta à corte."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, meia-noite · 📅 Hilda abre a carta diante do rei, no desjejum (amanhã, manhã) · Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (amanhã, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nDante não responde à pergunta.\n\nPousa a taça no peitoril e abre a mão esquerda no ar, entre os dois, com a palma para cima.\n\nA luz da vela se inclina para ela. A mana que estava solta na sala, a da lareira, a das paredes velhas e a do resto do dia, corre para a palma dele num fio azul-claro, fino como linha de costura, com um tilintar baixo de cristal fino. O fio se dobra, se estende e fica chato. Um retângulo do tamanho de uma folha de carta se faz em cima da mão dele, liso e frio, com a luz azul correndo por dentro como água debaixo de gelo. Linhas de escrita sobem do fundo, uma de cada vez, e afundam de novo antes que dê para ler.\n\nHilda está com a taça parada a meio caminho da boca.\n\nDante fecha os olhos um instante. Duas coisas que ele já conhece entram na folha: o fio de mana grosso e cansado do velho de coração novo, que ele teve na mão hoje de manhã, e o fio desta mulher, claro e apertado, de quem pensa antes de falar. A folha recebe os dois e se apaga. Fica branca e lisa, uma folha de luz fria sem nada escrito.\n\nEle a estende para ela.\n\n— Agora volta para você — diz Dante. — Com a chance de usar numa oportunidade. — Uma pausa. — Seja sábia.\n\nHilda pousa a taça no aparador sem olhar para onde pousa. Pega a folha com as duas mãos.\n\nNo toque dos dedos dela, a escrita sobe inteira, na letra dele, azul sobre branco:\n\n*Ao rei Konrad de Asura e à princesa Hilda.*\n\n*No dia 21 da primavera, diante do escriba, o coração do rei foi curado por Dante Silbern, filho de Hans e Marta, nascido na taverna da estrada de Ars, a menos de uma hora destes portões. Um cidadão de Ars. Não foi obra de Coroa de fora: foi no momento e de bom grado, porque a princesa Hilda ajudou os Quincy, e por ela os Quincy ajudaram o rei.*\n\nEla lê duas vezes. Os lábios se mexem na segunda, sem som, na linha da taverna da estrada.\n\nQuando ela tira os dedos, a escrita afunda e a folha fica lisa de novo. Ela põe a ponta do indicador de volta, e a escrita sobe. Tira, e some.\n\n— Só nós dois — diz ela, baixo.\n\nHilda fica um tempo com a folha no colo, sentada na beira do banco da lareira, para onde não viu que tinha ido. A fita azul da trança caiu para a frente, sobre o ombro.\n\n— Meu pai disse hoje de manhã que a amizade não se escreve. — Ela passa o polegar pela borda da folha, que não corta. — O senhor escreveu.\n\nEla levanta os olhos.\n\n— Então ela não vai à corte. Não enquanto ele viver. Se eu mostrar isto às grandes casas, ponho o senhor de pé no conselho, falando por mim com a sua letra, e faço o senhor faltar à palavra que deu ao meu pai no mesmo dia em que ele lhe deu terra. — A boca larga fica reta, depois não fica. — Erich ia adorar.\n\nEla segura a folha com mais cuidado.\n\n— Amanhã, no desjejum, eu abro isto diante dele. Só dele. Junto do ouro do Vale. Erich disse à mesa inteira que a cura veio de fora; meu pai vai ler, na mão dele, que veio da estrada de Ars. — Um meio sorriso, curto. — E depois eu guardo, e espero.\n\nNo banco da janela, Aden mexe os dedos da mão direita sobre o joelho, uma vez, como quem conta algo que ainda não chegou.\n\nHilda olha a folha, depois para ele.\n\n— O senhor não me respondeu se se importa com o que a cozinha vai dizer. — Ela não pergunta de novo. — Acho que isto é a resposta.\n\nA carta, apagada de novo, é uma folha lisa de luz fria sobre o colo azul-escuro de Hilda, e ela ainda tem a mão aberta em cima, sem apertar.\n\n1. — Sábia. Era o que eu esperava da mulher que abriu a porta.\n2. Sentar ao lado dela, junto da lareira.\n3. Perguntar o que ela quer da noite, já que a porta não foi pelo poder nem pelo Rei.\n4. [Antecedente: governo e corte] Perguntar o que ela fará se Erich pedir ao pai que mostre a carta à corte.\n5. Outra ação (descreva)",
+  "revision_after": 198,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1401,
+    "label": "K450 Primavera 21, 23:21"
+  },
+  "assigned": {
+    "events": [
+      "E000389"
+    ],
+    "knowledge": [
+      "K1552",
+      "K1553",
+      "K1554"
+    ],
+    "facts": [
+      "F0094"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0012"
+    ]
+  },
+  "applied_at": "2026-11-08T01:46:27+00:00",
+  "seal": "abd79e84130836e1c0fb5879ef125051c60435f56cb1aa9fb586557e2fa35601"
+}

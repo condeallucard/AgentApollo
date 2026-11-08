@@ -1,0 +1,84 @@
+{
+  "id": "npc_berta_viuva",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Berta",
+    "aliases": [
+      "viúva Berta",
+      "a viúva Berta"
+    ],
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 393,
+      "season": "outono",
+      "day": 20
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Mulher humana de cinquenta e sete anos; rosto largo e corado, queixo duplo, olhos castanhos pequenos e espertos sob sobrancelhas grisalhas e grossas; cabelo grisalho preso num coque apertado debaixo de uma touca branca engomada; mãos grossas de dedos curtos, com a aliança do marido morto no dedo mínimo, que já não passa da junta",
+    "build": "1,60 m, larga e firme, de ombros redondos e braços fortes de quem amassou pão a vida inteira; seios grandes e baixos sob o avental, cintura grossa, quadris largos, pernas curtas",
+    "personality": "Prática, desconfiada de quem fala bonito e contente com quem paga em dia; faz conta de cabeça mais rápido do que o escriba",
+    "voice": "Alta e direta, com o sotaque da cidade baixa; chama todo mundo de 'moço'",
+    "background": "Viúva de um tanoeiro da rua dos Tanoeiros; o marido construiu a casa de pedra de oito quartos para os filhos que não vieram. Desde a morte dele vive do aluguel, numa casinha de dois cômodos duas portas abaixo",
+    "wants": "Não passar outro inverno contando cobre; ver a casa do marido cheia de gente que cuide dela",
+    "wound": "O marido morreu de febre no inverno, e ela vendeu as ferramentas dele para pagar o enterro",
+    "outfit": "vestido de lã marrom com avental de linho branco e touca engomada; xale de tricô cinza; tamancos de madeira",
+    "marks": [
+      "a aliança do marido presa no dedo mínimo esquerdo",
+      "um calo grosso na base do polegar direito, de amassar pão",
+      "uma verruga pequena acima da sobrancelha esquerda"
+    ],
+    "social_category": "comum",
+    "apparent_age": 57,
+    "desire_match": "NÃO"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 9,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 12,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 40,
+      "max": 40,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_casa_berta_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

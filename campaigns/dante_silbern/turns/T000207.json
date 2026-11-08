@@ -1,0 +1,87 @@
+{
+  "turn": "T000207",
+  "session": "S0004",
+  "base_revision": 203,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 451
+  },
+  "player_input": "OOC do Dev (leva 107): devolver as tags das memórias M0010, M0011 e M0012, descartadas pelo apply antes da leva 107",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Turno meta: devolve as tags das memórias M0010, M0011 e M0012 (leva 107 do Dev)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Meta: só memória; sem cena, sem tempo",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0010",
+        "note": "tags do T000191, descartadas pelo apply antes da leva 107",
+        "tags": [
+          "patrono",
+          "recompensa",
+          "blut_vene"
+        ]
+      },
+      {
+        "id": "M0011",
+        "note": "tags do T000197, descartadas pelo apply antes da leva 107",
+        "tags": [
+          "vale",
+          "ouro",
+          "dominio"
+        ]
+      },
+      {
+        "id": "M0012",
+        "note": "tags do T000201, descartadas pelo apply antes da leva 107",
+        "tags": [
+          "hilda",
+          "sucessao",
+          "carta"
+        ]
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: as tags das memórias M0010, M0011 e M0012 foram devolvidas (leva 107 do Dev).",
+  "revision_after": 204,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 451,
+    "label": "K450 Primavera 22, 07:31"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:51:59+00:00",
+  "seal": "e43c6a20523c785ff65e621505efe6ae1686978bf0f311a1ee8b1c59380b6fc5"
+}

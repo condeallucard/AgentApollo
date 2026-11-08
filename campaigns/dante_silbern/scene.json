@@ -1,31 +1,33 @@
 {
-  "location": "loc_remo_quebrado_ars",
-  "time_label": "noite do dia 21",
+  "location": "loc_casa_berta_ars",
+  "time_label": "manhã do dia 22",
   "present": [
     "pc_dante",
+    "npc_frida",
     "npc_aden",
-    "npc_lene_elfa",
-    "npc_wanda_ana"
+    "npc_berta_viuva",
+    "npc_gerard",
+    "npc_pernida"
   ],
-  "situation": "Ninho do quarto andar do labirinto oeste, rodada 1 feita: Dante no meio do monte de ossos com a de escamas escuras em cima dele (mordida aparada); crista cortada, ferrão lascado e cinza presas pelas asas aos nervos de Pernida, e um fio da crista estalando; a menor na boca da escada contra Gerard e Rolf (Rolf 217/300, ombro esquerdo aberto). A reação de Dante desta rodada já foi gasta. Próximo: rodada 2, escolha de Dante.",
+  "situation": "Casa da viúva Berta, fim da manhã do dia 22: Berta pede 140 ouros à vista pela casa, com recibo no escriba; Gerard e Pernida acabaram de voltar (sem candidato achado na noite); Frida foi à guilda e depois ao palácio avisar Hilda; Rolf no mercado; o menino de Celine levou a resposta. Partida para o Vale a decidir.",
   "recent": [
-    "Dante canta e solta o Sankt Bogen imperial: dez flechas, duas em cada wyvern",
-    "Dante corta as cinco cabeças das wyverns para o camareiro, guarda tudo no Bolso, cura Rolf e Gerard, ergue uma escada de luz pelo poço, vai a pé com os três até a guilda de Ars e vende as carcaças sem cabeça a Albrecht, antes de ir ao Palácio de Prata",
-    "Dante aceita em pensamento a cúpula da Blut Vene que Aden ofereceu; reparte a venda das carcaças em quatro com Gerard, Pernida e Rolf; chama Frida pelo Elo e vai com os quatro ao Palácio de Prata entregar as cinco cabeças ao camareiro",
-    "Dante fica com o pagamento da Coroa e o reserva para o Vale do Freixo, para quando for necessário",
-    "Dante libera os quatro pela noite, manda Frida pedir a Albrecht uma filial da guilda no Vale do Lichtreich e desce a pé pela cidade para ver o que há de interessante em Ars"
+    "No quarto de Hilda, porta fechada: Dante abre o corpete dela; ela solta as mangas, o vestido desce até a cintura, e ela tira o casaco dele.",
+    "Dante e Hilda passam a noite juntos (elipse no limiar); no sonho da madrugada, Aden lhe dá a Guarda das Almas (bênção nova S).",
+    "Manhã do dia 22: Dante sai do palácio à vista dos criados; Hilda mostra a carta ao pai no desjejum (Konrad devolve e vai dizer no jantar que o curador é da estrada de Ars); Bruno entrega o Foro Silbern na casa da Berta; Frida pergunta se o Vale dá a casa da filial.",
+    "Dante manda dizer a Albrecht que o Lichtreich dá tudo o que a filial precisar e manda arrumar as coisas para o Vale; Rolf vai junto; Celine manda bilhete chamando Dante ao Lírio de Prata.",
+    "Gerard e Pernida voltam sem candidato; Celine recebe a resposta (terra; filial no Lichtreich); Frida vai avisar Hilda; Berta pede 140 ouros pela casa."
   ],
-  "last_image": "Do lado de fora, no parapeito da Ponte Velha, Aden está sentado de olhos fechados, com a manga esquerda vazia pendurada para o lado do rio. A mão direita bate de leve na pedra, no tempo da viela.",
+  "last_image": "Berta está de braços cruzados sobre o avental, com a aliança do marido presa no dedo mínimo, esperando o número do moço de branco.",
   "pending_menu": {
     "options": [
-      "Entrar, sentar e pedir vinho, e deixar o Remo Quebrado voltar ao barulho dele.",
-      "Ir até o barril e pôr o braço em cima, diante da anã.",
-      "Responder a Frida pelo Elo sobre a casa da filial no Vale.",
-      "Voltar à porta da casa da balança e perguntar ao escriba pela dívida que mudou de dono."
+      "Pagar os 140 ouros à vista e ir ao escriba com ela.",
+      "Oferecer o valor do aluguel, 116 ouros, à vista.",
+      "[Persuasão · CAR] Mostrar a ela o que a casa vai ser e pedir um preço de casa cheia.",
+      "Desistir da compra e só pagar adiantado até o fim da estação."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000198"
+    "served_turn": "T000210"
   },
   "pending_question": null,
-  "updated_turn": "T000198"
+  "updated_turn": "T000210"
 }

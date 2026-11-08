@@ -37,7 +37,9 @@
       "a pinta pequena junto do canto esquerdo da boca",
       "a cicatriz fina e branca atravessando os nós de dois dedos da mão esquerda",
       "a mancha de tinta seca no dedo médio direito"
-    ]
+    ],
+    "body": "Pele clara de quem vive dentro de salas, inteira, sem sol em parte nenhuma; seios grandes e altos, de mamilos escuros, que sobem com o fôlego; cintura fina entre os quadris largos e as coxas cheias; quando cora, o rubor desce do rosto e pinta de rosa o peito até o vale dos seios; cabelo castanho-escuro solto até a cintura, ondulado da trança",
+    "intimate": "Decide antes e não recua: despe e olha com a mesma atenção que dá aos papéis, sem pressa nem pular nada, e diz o que quer em frases curtas que não termina"
   },
   "stats": {
     "attributes": {
@@ -76,7 +78,22 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "carta_mana_dante_konrad_hilda",
+        "name": "Carta de mana sólida de Dante ao rei Konrad e à princesa Hilda",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "tags": [
+          "documento",
+          "mana_solida",
+          "selada_por_mana"
+        ],
+        "source": "T000201",
+        "text": "Só se abre ao toque de Konrad ou de Hilda, pela mana deles, que Dante reconhece; para qualquer outra mão é uma folha lisa de luz fria. Diz o que aconteceu no dia 21: a cura do rei foi feita por Dante Silbern, filho de Hans e Marta, nascido na taverna da estrada de Ars, cidadão de Ars, no momento e de bom grado, porque a princesa Hilda ajudou os Quincy e por ela os Quincy ajudaram o rei; não foi obra de Coroa de fora."
+      }
+    ],
     "equipped": {}
   },
   "location": "loc_palacio_prata",

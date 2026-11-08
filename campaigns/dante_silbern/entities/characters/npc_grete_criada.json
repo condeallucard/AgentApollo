@@ -1,0 +1,78 @@
+{
+  "id": "npc_grete_criada",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Grete",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 428,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Mulher humana adulta de vinte e dois anos; rosto redondo de bochechas cheias, nariz pequeno que fica vermelho no frio, olhos castanhos miúdos e atentos; cabelo castanho-claro preso num coque baixo sob a touca de criada; pele clara com sardas nas mãos",
+    "build": "1,58 m, cheia de corpo e firme de quem sobe escada o dia inteiro: ombros redondos, braços fortes, cintura curta",
+    "personality": "Discreta, rápida, leal à princesa a quem serve; fala pouco diante de nobre e ouve tudo",
+    "voice": "Baixa e apressada, de quem fala andando",
+    "background": "Criada de quarto da princesa Hilda no Palácio de Prata; leva recados, guarda a porta e sabe o que a cozinha comenta",
+    "wants": "Servir bem a princesa e não estar no corredor errado na hora errada",
+    "wound": "",
+    "outfit": "vestido de criada de lã marrom com avental branco e touca; xale de lã cinza; sapatos baixos de couro",
+    "marks": [
+      "um calo fino no dedo indicador direito, de agulha",
+      "uma marca pequena de queimadura no dorso da mão esquerda, de vela"
+    ],
+    "social_category": "comum",
+    "desire_match": "NÃO"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 11,
+      "CON": 11,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 40,
+      "max": 40,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

@@ -340,6 +340,45 @@
         "day": 162015,
         "turn": "T000140"
       }
+    },
+    {
+      "belief": "Na Lanterna Vermelha, Elsa conversa no salão e escolhe os próprios atendimentos da noite; Mara vê",
+      "about": [
+        "npc_elsa_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000402",
+      "confidence": "high",
+      "id": "K1594",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
+    },
+    {
+      "belief": "Na Lanterna Vermelha, Ilse pede a Mara que lhe traga do mercado um livro novo",
+      "about": [
+        "npc_ilse_casa",
+        "npc_mara_casa"
+      ],
+      "source": "witnessed",
+      "event": "E000403",
+      "confidence": "high",
+      "id": "K1597",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
     }
   ]
 }

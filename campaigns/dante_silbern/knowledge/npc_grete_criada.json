@@ -1,0 +1,27 @@
+{
+  "holder": "npc_grete_criada",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na alvorada do dia 22, Dante se despede de Hilda no quarto dela; Grete o leva com a lanterna até o portão; os criados do corredor e os guardas do portão o veem sair do palácio de manhã cedo",
+      "about": [
+        "pc_dante",
+        "npc_hilda",
+        "npc_grete_criada"
+      ],
+      "source": "witnessed",
+      "event": "E000397",
+      "confidence": "high",
+      "id": "K1580",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000206"
+      }
+    }
+  ]
+}

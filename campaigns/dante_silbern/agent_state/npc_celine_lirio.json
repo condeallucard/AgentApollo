@@ -5,15 +5,19 @@
   "intentions": [
     "Fazer Dante Silbern voltar à casa"
   ],
-  "mood": "satisfeita: o cliente de branco subiu e vai voltar",
-  "next_initiative": null,
+  "mood": "paciente, esperando resposta",
+  "next_initiative": {
+    "day": 162024
+  },
   "last_decision": {
-    "turn": "T000144",
-    "decision": "Diz o preço da noite, 1600, e oferece 1200 por ser a primeira vez dele na casa; pergunta a Talia, que aceita; recebe os 400 da hora sem mostrar desagrado e manda preparar o quarto de seda.",
-    "uses_knowledge": []
+    "turn": "T000209",
+    "decision": "Manda um menino levar à casa da Berta um bilhete perfumado convidando o senhor de branco a voltar ao Lírio de Prata quando quiser, a primeira taça por conta da casa e da dona",
+    "uses_knowledge": [
+      "K1030"
+    ]
   },
   "reflections": [],
-  "wants_checked": 162015,
+  "wants_checked": 162021,
   "trajectory": "não definida",
   "static_decisions": 0,
   "last_appearance_turn": "T000146"

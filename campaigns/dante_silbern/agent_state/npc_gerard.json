@@ -32,17 +32,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Achar na cidade quem viu o céu e tem fogo para ser Quincy"
+    "Achar no Vale quem tem fogo para ser Quincy"
   ],
-  "mood": "em fogo, solto na cidade",
+  "mood": "aceso, sem fogo achado mas com estrada pela frente",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Liberado, vai à cidade procurar quem viu o céu e tem fogo para ser Quincy",
+    "turn": "T000210",
+    "decision": "Responde pelo Elo que não achou ninguém com fogo de verdade na noite e volta à casa pronto para o Vale, sem perder o ânimo",
     "uses_knowledge": [
-      "K1498"
+      "K1514"
     ]
   },
   "reflections": [
@@ -62,7 +62,7 @@
     }
   ],
   "trajectory": "O rei confiou ao coração a casa dos Quincy.",
-  "wants_checked": 162020,
+  "wants_checked": 162021,
   "static_decisions": 0,
-  "last_appearance_turn": "T000198"
+  "last_appearance_turn": "T000210"
 }

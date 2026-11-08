@@ -1,0 +1,109 @@
+{
+  "turn": "T000204",
+  "session": "S0004",
+  "base_revision": 200,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162020,
+    "minute": 1416
+  },
+  "player_input": "Opção 1: Entrar com ela e fechar a porta atrás de si. — Entrar com ela e fechar a porta atrás de si. Abrir com os dedos os laços do corpete dela, devagar.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante entra com Hilda no quarto dela, fecha a porta e abre devagar os laços do corpete dela"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: cena íntima entre adultos que consentem (consentimento de Hilda gravado), em beats; para antes da próxima escolha de Dante",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Deixa Dante abrir o corpete, solta ela mesma os punhos das mangas para o vestido descer e tira o casaco branco dos ombros dele",
+      "uses_knowledge": [
+        "K1562"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "acesa, sem pressa",
+        "intentions": [
+          "Abrir a carta de Dante diante do pai no desjejum, junto da notícia do ouro do Vale, contra o brinde de Erich",
+          "Uma noite com Dante, sem promessa"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de Hilda, à meia-noite do dia 21, Dante entra com ela e fecha a porta; abre devagar os laços do corpete dela; Hilda o deixa fazer, ajuda a soltar as mangas do vestido, que cai até a cintura sobre a camisa de linho, e tira ela mesma o casaco branco dos ombros dele",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "No quarto de Hilda, porta fechada: Dante abre o corpete dela; ela solta as mangas, o vestido desce até a cintura, e ela tira o casaco dele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Quarto de Hilda no Palácio de Prata, meia-noite do dia 21, porta fechada: Dante abriu o corpete dela; o vestido azul desceu até a cintura sobre a camisa de linho, e ela tirou o casaco branco dos ombros dele. Os dois a sós, junto da cama de cortinado.",
+    "last_image": "No vermelho do braseiro, a camisa de linho de Hilda, fina, sobe e desce com o fôlego dela, e o casaco branco está no chão entre os pés dos dois."
+  },
+  "menu": {
+    "options": [
+      "Tirar a camisa de linho pelos ombros dela.",
+      "Levá-la até a cama de cortinado.",
+      "Desfazer enfim a fita azul e soltar a trança dela.",
+      "Deixar que ela termine de despi-lo."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 21 da primavera de K450, meia-noite · 📅 Hilda abre a carta diante do rei, no desjejum (amanhã, manhã) · Albrecht leva ao mestre regional da guilda o pedido da filial no Vale (amanhã, manhã) · Arauto da Coroa em Freixo (dia 43 da primavera) · Aluguel da casa da Berta, 1552 cobres (dia 48 da primavera)\n\nO quarto cheira a lençol limpo e a carvão.\n\nDante entra atrás dela e fecha a porta. O trinco cai baixo, um estalo só, e a luz amarela da sala some. Fica o vermelho do braseiro no chão, que pinta de baixo para cima o cortinado da cama, as vigas do teto e o rosto de Hilda.\n\nEla não solta a mão dele até a porta fechar. Depois solta e fica de frente, parada, com os braços ao longo do corpo.\n\nOs laços do corpete estão nas costas, num cordão azul trançado que desce em xis da omoplata até a cintura. Dante põe as mãos nos ombros dela e a vira, devagar. Ela vira.\n\nO primeiro nó cede entre os dedos dele. Depois o segundo. Ele não puxa: desfaz cada cruzamento do cordão, um por vez, e a cada um o corpete abre um dedo e o fôlego dela fica mais fundo, como se até ali ela estivesse respirando pela metade. A nuca de Hilda está curvada para a frente, e os fios curtos da têmpora caem sobre ela. Por baixo da lã, a camisa de linho branco aparece em losangos, cada vez maiores.\n\nNo quinto cruzamento, ela leva as próprias mãos aos punhos das mangas e abre os botõezinhos de osso, sem pressa, um pulso e depois o outro.\n\nO cordão sai inteiro na mão dele.\n\nO vestido escorrega dos ombros retos dela, desce pelos braços e para na curva dos quadris largos, preso ali pelo próprio peso, com a saia azul-escura amontoada até o chão. Fica a camisa de linho, fina e sem manga, com um cordão frouxo no decote. No vermelho do braseiro, o linho deixa ver a pele clara por baixo das costas, a linha funda da espinha e a cintura marcada que o corpete apertava o dia inteiro.\n\nHilda se vira de volta.\n\nA camisa cai mais solta na frente. Os seios grandes e altos, agora sem o corpete, pesam livres contra o linho e sobem e descem com o fôlego curto dela. O decote frouxo escorregou para um lado, até a curva do ombro esquerdo. Ela não o ajeita.\n\nEla levanta as mãos e as põe no peito de Dante, por cima do casaco branco. Sobe com elas até os ombros dele, empurra o casaco para trás e o deixa escorregar pelos braços. O casaco cai no chão entre os pés dos dois sem fazer barulho.\n\n— Agora o senhor — diz ela, baixo, olhando a fileira de botões da camisa dele, e não o rosto.\n\nNo vermelho do braseiro, a camisa de linho de Hilda sobe e desce com o fôlego dela, e o casaco branco está no chão entre os pés dos dois.\n\n1. Tirar a camisa de linho pelos ombros dela.\n2. Levá-la até a cama de cortinado.\n3. Desfazer enfim a fita azul e soltar a trança dela.\n4. Deixar que ela termine de despi-lo.\n5. Outra ação (descreva)",
+  "revision_after": 201,
+  "clock_after": {
+    "absolute_day": 162020,
+    "minute": 1421,
+    "label": "K450 Primavera 21, 23:41"
+  },
+  "assigned": {
+    "events": [
+      "E000393"
+    ],
+    "knowledge": [
+      "K1563",
+      "K1564"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T02:16:05+00:00",
+  "seal": "04c7a41adcc49ba6f4dde6220e53b7ad2a6324c387d42161e3fbe9a8e9604bb4"
+}
