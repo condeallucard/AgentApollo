@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 110 feita, no main e no origin (suíte 799). OOC da dante (lote dev/playtest/leva110/batidas.txt) conferido em 08/11: as seis assinaturas Quincy do pc_dante têm antecipacao/impacto (e residuo onde havia); validate da dante ok (0 erros). Nenhum achado aberto em dev/achados.md. Pendente do autor: OOC da klein em dev/ooc-pendente.md (quando a mesa voltar); j3 (T14 de 30) e raridade por rank com o Designer.
-- **Escrito em:** 2026-11-08 04:13 UTC
+- **Próximo passo:** Leva 111 feita, no main e no origin (3535b2c1, suíte 803): índice cobre a regra que só o GM aplica (27 situações; teste de cobertura com listas ENGINE/DATA em tests/test_lookup.py), commit com roll-forward (.commit.json, COMMIT_INTERRUPTED), --json da seção com body, teste do segredo do NPC. Rejeitados com medida: 📇 da fala no turn new (255 de 320 falas) e teste de rumor com instrução. Resposta ao DEV DO MESTRE: só depois de avisar o autor. Pendente do autor: OOC da klein em dev/ooc-pendente.md; j3 (T14 de 30) e raridade por rank com o Designer; [DEV] dos NPCs que o Designer mandar.
+- **Escrito em:** 2026-11-08 04:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
