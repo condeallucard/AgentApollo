@@ -30,7 +30,11 @@
       "falta a ponta do dedo mínimo da mão esquerda",
       "o grisalho só nas têmporas, em duas faixas largas"
     ],
-    "outfit": "o uniforme do Lichtreich cortado para ele: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, largo nos ombros e justo na cintura estreita; botões com a cruz de cinco pontas; cinto preto de fivela trabalhada com a bainha da espada longa; calça branca e botas de cano; sem manto, ainda sem posto"
+    "outfit": "o uniforme do Lichtreich cortado para ele: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, largo nos ombros e justo na cintura estreita; botões com a cruz de cinco pontas; cinto preto de fivela trabalhada com a bainha da espada longa; calça branca e botas de cano; sem manto, ainda sem posto",
+    "stance": {
+      "admira": "quem cumpre o prazo combinado",
+      "nao_suporta": "quem disputa prestígio por passatempo"
+    }
   },
   "stats": {
     "attributes": {
@@ -102,7 +106,7 @@
   "money": {
     "copper": 254252
   },
-  "location": "loc_ars",
+  "location": "loc_casa_berta_ars",
   "conditions": [],
   "injuries": [],
   "titles": [],

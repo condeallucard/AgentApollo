@@ -1,0 +1,76 @@
+{
+  "turn": "T000223",
+  "session": "S0004",
+  "base_revision": 219,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 466
+  },
+  "player_input": "OOC do Designer (leva 116, recado nº 36): migração do corpo sob a roupa para profile.body",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Migração da leva 116: corpo sob a roupa no profile.body (Frida e Hilda)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "ajuste de mesa (leva 116): o build de Frida volta ao corpo vestido; o body de Hilda ganha as aréolas. Sem retcon do T000218.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios extremamente grandes, pesados e altos, que a fazem andar com os ombros um pouco para trás",
+      "reason": "leva 116 (recado nº 36 do Designer): build é o corpo vestido; aréolas e mamilos ficam no body (T000219)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.body",
+      "value": "Pele clara de quem vive dentro de salas, inteira, sem sol em parte nenhuma; seios grandes e altos, de aréolas pequenas e redondas, castanho-escuras, bem marcadas na pele clara, e mamilos escuros e salientes, que sobem com o fôlego; cintura fina entre os quadris largos e as coxas cheias; quando cora, o rubor desce do rosto e pinta de rosa o peito até o vale dos seios; cabelo castanho-escuro solto até a cintura, ondulado da trança",
+      "reason": "leva 116 (recado nº 36 do Designer): aréolas no body, coerentes com os mamilos escuros e a pele clara"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 220,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 466,
+    "label": "K450 Primavera 23, 07:46"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T07:24:19+00:00",
+  "seal": "fda06ab012c1d2edfda7d984ebb8812b6b2776c95766959858d06121ea801daa"
+}

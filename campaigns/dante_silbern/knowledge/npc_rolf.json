@@ -1789,6 +1789,47 @@
         "day": 162021,
         "turn": "T000209"
       }
+    },
+    {
+      "belief": "Ao anoitecer, Gerard e Pernida voltam com Rolf, que comprou no mercado provisão de estrada para cinco (pão preto, queijo, toucinho, lentilha, sal, vinho); os cinco ceiam na mesa de doze e dormem na casa, cada um num quarto.",
+      "about": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000426",
+      "confidence": "high",
+      "id": "K1672",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000221"
+      }
+    },
+    {
+      "belief": "Udo, armeiro anão da rua dos Ferreiros, ouvindo na rua do duelo em que Gerard fez o Rei do Norte se render e da armadura mordida por wyvern, vem à casa dos Quincy no desjejum e oferece a Gerard uma ombreira nova de aço de anão, de graça, em três dias, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte. Gerard guarda a ombreira mordida.",
+      "about": [
+        "npc_udo_armeiro",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000427",
+      "confidence": "high",
+      "id": "K1678",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
     }
   ]
 }

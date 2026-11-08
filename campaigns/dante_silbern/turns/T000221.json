@@ -1,0 +1,209 @@
+{
+  "turn": "T000221",
+  "session": "S0004",
+  "base_revision": 217,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 1036
+  },
+  "player_input": "Adiantar para o outro dia. Dante enxágua Frida devagar e dá um beijo na boca dela como obrigado pelo banho, carinhoso, sem romance: romance Dante espera dos outros também, e tem que ter certeza.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante fecha o banho com um beijo de gratidão a Frida, sem romance; à noite Rolf volta com provisão e a casa dorme; pulo para a manhã do dia 23"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Frida recebe o beijo como gratidão, sem promessa, e deseja ser chamada de novo ao banho sem pedir mais (intenção gravada); bond inalterado, romance falso. Rolf comprou provisão para cinco. Sono completo até a madrugada do dia 23.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Recebe o beijo de gratidão, entende que não é promessa ('Foi direito, então'), encosta a testa no ombro dele uma vez, sai da tina sem vergonha e seca o chão da cozinha antes de Berta chegar",
+      "uses_knowledge": [
+        "K1667"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Que o Rei a chame de novo para o banho, sem pedir dele mais do que ele dá",
+          "Arrumar as coisas da casa para a viagem ao Vale"
+        ],
+        "mood": "quieta e contente, de orelhas que sobem sozinhas"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Passou o dia no mercado comprando, pelo preço certo, provisão de estrada para cinco, que ninguém tinha comprado, e volta à casa com Gerard e Pernida para a viagem ao Vale",
+      "uses_knowledge": [
+        "K1601"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ir ao Vale com os Quincy e medir o serviço até o fim da primavera"
+        ],
+        "mood": "satisfeito com a provisão feita"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Acha Rolf no mercado e volta com ele à casa, anunciando a briga com o queijeiro como vitória",
+      "uses_knowledge": [
+        "K1662"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Volta com Gerard e Rolf, pergunta por que o chão está molhado e conclui que banho de Rei é molhado assim",
+      "uses_knowledge": [
+        "K1663"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.stance",
+      "value": {
+        "admira": "quem cumpre o prazo combinado",
+        "nao_suporta": "quem disputa prestígio por passatempo"
+      },
+      "reason": "stance ao entrar em cena (personalidade da ficha)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta do mercado com Gerard e Pernida"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na tina, Dante enxágua o cabelo de Frida e lhe dá um beijo curto na boca como obrigado pelo banho, dizendo que é gratidão e que o resto o tempo dirá; Frida diz 'Entendi, Rei. Foi direito, então', sai da tina e seca o chão da cozinha.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Ao anoitecer, Gerard e Pernida voltam com Rolf, que comprou no mercado provisão de estrada para cinco (pão preto, queijo, toucinho, lentilha, sal, vinho); os cinco ceiam na mesa de doze e dormem na casa, cada um num quarto.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 720,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf"
+    ],
+    "summary": "Casa da rua dos Tanoeiros, madrugada do dia 23: os cinco dormiram na casa, cada um num quarto; provisão de estrada para cinco na mesa de doze; Berta chega antes do galo para cozinhar. Partida para o Vale a decidir.",
+    "last_image": "A casa de pedra, pela primeira vez em muitos invernos, tem luz em cinco janelas.",
+    "situation": "Casa da rua dos Tanoeiros, madrugada do dia 23 da primavera: os cinco dormiram na casa; provisão de estrada para cinco na mesa de doze; Berta chega antes do galo para a primeira cozinha. Partida para o Vale a decidir."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Casa da rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, fim da tarde → noite · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Segundo mês de Berta (dia 52 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nDante enxágua o cabelo dela devagar, uma jarra de cada vez, a mão livre em concha na testa dela para a espuma não ir aos olhos. As orelhas se sacodem a cada jarra, e ela já não pede desculpa. Só ri baixo, com a testa quase encostada na dele.\n\nQuando a última água desce limpa, ele larga a jarra na borda e segura o rosto dela com a mão molhada.\n\nO beijo é curto e sem pressa. Os lábios dele nos dela, quentes de vapor, um instante inteiro, e depois nada mais.\n\n— Obrigado pelo banho, Frida — diz ele, baixo, a meio palmo. — Isto é gratidão. O resto, o tempo dirá.\n\nFrida fica parada, as mãos ainda cruzadas na nuca dele, os olhos castanhos procurando alguma coisa no rosto dele. Encontra. As orelhas não descem; ficam em pé, um pouco inclinadas, ouvindo.\n\n— Entendi, Rei. — A voz sai rouca, mas firme, a voz de quem recebe uma ordem clara. — Foi direito, então.\n\nSolta a nuca dele devagar, uma mão de cada vez. Antes de sair da tina, encosta a testa no ombro dele uma vez, rápido, como quem bate continência sem farda. Depois levanta, a água escorrendo pelo corpo sardento, pega o pano do chão e se enrola nele sem pressa nem vergonha.\n\n— Agora eu seco o chão da Berta — diz, de costas, já se abaixando. — Senão amanhã ela me mata antes do galo.\n\nE seca. De joelhos, com o pano e um balde, da tina até o pé do fogão, metódica, até a pedra voltar a ser pedra.\n\n---\n\nGerard e Pernida voltam com o céu ficando roxo sobre o muro leste. Rolf vem com eles, alto e seco de estrada, com um saco de lona no ombro e o grisalho das têmporas branco na meia-luz.\n\n— O Rei do Norte estava no mercado brigando com um queijeiro! — anuncia Gerard do portão. — E venceu!\n\n— Não briguei — diz Rolf. — Paguei o preço certo. — Larga o saco na mesa de doze: pão preto, queijo duro, toucinho, lentilha, sal, um odre de vinho. — Provisão para a estrada, para cinco. Ninguém tinha comprado.\n\n— O chão está molhado até o pátio — diz Pernida, olhando a cozinha do batente, e depois Frida, de cabelo úmido, e depois a tina. — Por quê?\n\n— Banho de Rei — diz Frida, sem levantar os olhos do pano.\n\nPernida pensa nisso por um longo tempo.\n\n— Então é molhado assim.\n\nComem pão e queijo na mesa de doze, os cinco numa ponta só e sete lugares vazios na outra. Gerard come por três, como Berta disse. Rolf fala pouco e só de estrada. Frida come quieta, o cabelo secando em mechas curtas, e de vez em quando as orelhas sobem sem motivo e ela as abaixa com a mão, fingindo coçar.\n\nA noite cai sobre a rua dos Tanoeiros. Cada um escolhe um dos oito quartos. A casa de pedra, pela primeira vez em muitos invernos, tem luz em cinco janelas.",
+  "content_participants": [
+    "npc_frida"
+  ],
+  "skip_requested": "Pode adiantar pro outro dia.",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162022,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_berta_viuva age fora de cena — lance: avança o próprio plano: Cozinhar para a casa a partir do dia 23 antes do galo (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_frida age em cena (está presente) — pelo que quer: Continuar a formação de lâminas com Gerard (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_irma_lirio age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Decidir em outra noite se sobe com Dante (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_talia_lirio age fora de cena — lance: avança o próprio plano: Guardar os nomes Quincy e Lichtreich (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Celine (npc_celine_lirio), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_celine_lirio) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13"
+    ],
+    "events": []
+  },
+  "revision_after": 218,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 316,
+    "label": "K450 Primavera 23, 05:16"
+  },
+  "assigned": {
+    "events": [
+      "E000425",
+      "E000426"
+    ],
+    "knowledge": [
+      "K1668",
+      "K1669",
+      "K1670",
+      "K1671",
+      "K1672",
+      "K1673",
+      "K1674"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T07:13:24+00:00",
+  "seal": "c0d397df47bccb4f65f8cc4d67826f9ff84a0ee6d00de9cf1edace503a2b0565"
+}

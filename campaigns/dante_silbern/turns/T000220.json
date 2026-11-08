@@ -1,0 +1,118 @@
+{
+  "turn": "T000220",
+  "session": "S0004",
+  "base_revision": 216,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 1026
+  },
+  "player_input": "Opção 2: Puxá-la pela cintura até que ela sente no colo dele, e beijá-la. — Puxá-la pela cintura até que ela sente no colo dele, colocar as mãos dela atrás do pescoço de Dante, e Dante lava o cabelo dela com ela bem junto do corpo dele.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante põe Frida no colo, as mãos dela na nuca dele, e lava o cabelo dela bem junto do corpo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Beat de intimidade, sem dado: Frida consente e se entrega ao gesto; o toque na base da orelha cortada é o ponto dela (gravado em profile.intimate). A cena segue em beats.",
+  "npc_decisions": [
+    {
+      "npc": "npc_frida",
+      "decision": "Vem para o colo dele sem resistir, deixa as mãos cruzadas na nuca dele, ri de verdade quando as orelhas se sacodem e, quando ele lhe toca a base da orelha cortada, perde a voz, se fecha em volta dele e diz que ninguém nunca tocou ali",
+      "uses_knowledge": [
+        "K1665"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "entregue e sem fôlego, rindo e corando ao mesmo tempo"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.intimate",
+      "value": "Faz como faz tudo, direito: pergunta o que é para fazer, responde ela mesma antes de ouvir, cora das sardas do peito até a testa e não recua nem se cobre; quando gosta, as orelhas sobem sozinhas e ela não consegue fazê-las descer; a base da orelha esquerda, a da ponta cortada, é o ponto dela: ali ela perde a voz e o corpo se fecha em volta de quem toca (ninguém tinha tocado ali antes de Dante, T000220); as orelhas se sacodem sozinhas quando entra água",
+      "reason": "o que a cena estabeleceu sobre ela no íntimo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na tina, Dante puxa Frida para o colo, cruza as mãos dela na nuca dele e lava o cabelo dela com ela colada ao corpo dele; as orelhas dela se sacodem com a água e ela ri de verdade; quando ele toca a base da orelha cortada, ela perde a voz, se aperta contra ele e diz que ninguém nunca tocou ali.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "summary": "Cozinha da casa da rua dos Tanoeiros, fim da tarde do dia 22, a sós: Frida nua no colo de Dante na tina, as mãos cruzadas na nuca dele, o cabelo dela ensaboado; ele achou o ponto dela na base da orelha cortada. Chão alagado. Gerard e Pernida foram ver Rolf; Aden saiu. Cena íntima em beats.",
+    "last_image": "Frida abre os olhos, escuros e molhados nos cílios, a meio palmo dos dele, as mãos sem sair da nuca de Dante."
+  },
+  "menu": {
+    "options": [
+      "Enxaguar o cabelo dela devagar, sem tirar a outra mão da base da orelha.",
+      "Beijá-la.",
+      "Dizer no ouvido dela, baixo, que agora alguém já sabe 'aí'.",
+      "Perguntar, pelo Elo, só no sangue, o que mais ninguém nunca fez com ela."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Casa da rua dos Tanoeiros, cozinha · 🕰️ Dia 22 da primavera de K450, fim da tarde · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Segundo mês de Berta (dia 52 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nA mão de Dante encontra a cintura dela debaixo d'água.\n\nNão há pressa no gesto. Os dedos longos se fecham na curva firme, onde a cintura marcada se abre para os quadris largos, e puxam. Frida vem pela água sem resistir, os joelhos deslizando pela borda de carvalho, e outra onda transborda e lava o chão da cozinha até o pé do fogão. Ela para sentada no colo dele, as coxas grossas de corredora abertas de cada lado do quadril dele, e prende a respiração.\n\nAgora não há meio palmo. O peito dela encosta no dele, os seios pesados e quentes apertados entre os dois, as aréolas largas roçando a pele dele a cada fôlego curto que ela tenta controlar e não controla. A água bate na altura das sardas do ombro.\n\nAs mãos dela continuam sem lugar, abertas no ar, uma de cada lado.\n\nDante as pega, uma e depois a outra, os dedos calosos de cabo de faca dentro dos dele, e as leva para trás do próprio pescoço. Cruza as mãos dela ali, na nuca, debaixo do cabelo loiro molhado.\n\nFrida fica. Os dedos dela apertam um pouco a nuca dele, por instinto, como quem segura uma corda numa ponte.\n\n— Rei... — começa, e não termina.\n\nEle pega a jarra na borda da tina.\n\nA primeira água desce devagar sobre o cabelo castanho, cortado na altura do queixo, e escorre pelo rosto vermelho dela. Ela fecha os olhos por reflexo. A água entra pela orelha de cão inteira e pela cortada, e as duas se sacodem sozinhas, um estalo molhado que respinga no rosto dele.\n\nFrida abre um olho, horrorizada.\n\n— Desculpa, Rei. Elas fazem isso.\n\nE as orelhas fazem de novo, com a segunda jarra.\n\nDesta vez ela ri. Não pelo nariz: uma risada de verdade, curta e rouca, com a testa encostando no ombro dele para esconder a cara, o corpo inteiro tremendo de riso no colo dele, colado ao dele. Quando levanta o rosto, ainda está rindo, e para de rir quando os olhos encontram os dele de perto.\n\nDante passa a barra de sabão de cinza entre as mãos e enfia os dedos no cabelo dela.\n\nEla era firme e metódica. Ele não tem pressa nenhuma. Os dedos longos entram até o couro, sobem da nuca para o alto da cabeça, contornam devagar a base das orelhas, onde o pelo castanho curto vira cabelo.\n\nNa base da orelha esquerda, a da ponta cortada, Frida solta o ar de uma vez, um som baixo que não é palavra. As mãos na nuca dele se apertam. As coxas se fecham um pouco em volta do quadril dele, sem ela perceber, e o corpo dela se ajeita mais junto do dele, do peito à barriga, a pele cor de pão cru arrepiada da clavícula até onde a água esconde.\n\nAs orelhas sobem. Ficam em pé, trêmulas, inclinadas para trás, entregues à mão dele.\n\n— Aí — diz ela, quase sem voz, de olhos fechados. E depois, mais baixo, como quem confessa um erro de base: — Ninguém nunca... aí.\n\nA espuma escorre pela testa dela e pelas sardas do pescoço, desce pelo vale entre os seios apertados contra ele e se desfaz na água quente. O fogão estala. Lá fora, no muro, o gato malhado do vizinho desistiu da cozinha e foi embora.\n\nFrida abre os olhos. Estão escuros, molhados nos cílios, a meio palmo dos dele. As mãos não saem da nuca de Dante.\n\n1. Enxaguar o cabelo dela devagar, sem tirar a outra mão da base da orelha.\n2. Beijá-la.\n3. Dizer no ouvido dela, baixo, que agora alguém já sabe \"aí\".\n4. Perguntar, pelo Elo, só no sangue, o que mais ninguém nunca fez com ela.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_frida"
+  ],
+  "revision_after": 217,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 1036,
+    "label": "K450 Primavera 22, 17:16"
+  },
+  "assigned": {
+    "events": [
+      "E000424"
+    ],
+    "knowledge": [
+      "K1666",
+      "K1667"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T07:00:57+00:00",
+  "seal": "c2d4deebd432755432fbbddfb58418bcdff49f1e20ca2374f5e97fc9ce9529d8"
+}

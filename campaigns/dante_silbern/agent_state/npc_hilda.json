@@ -9,20 +9,20 @@
     }
   ],
   "intentions": [
-    "Guardar a carta de Dante fora da corte enquanto o pai viver"
+    "Guardar a carta de Dante fora da corte enquanto o pai viver",
+    "Ser o caminho da Casa Silbern até a Coroa no que o tratado prometeu ao Vale, para o pai ver nela um apoio"
   ],
-  "mood": "aliviada, com a carta de volta no bolso",
+  "mood": "contente sem mostrar, com a resposta guardada junto da carta",
   "trajectory": "Autorizada a relatar a cura; viu Dante fazer chover sobre o campo.",
   "next_initiative": {
     "day": 162022
   },
-  "wants_checked": 162020,
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000206",
-    "decision": "Conta ao pai que o ouro fica para o Vale e põe a carta de Dante na mão dele",
+    "turn": "T000218",
+    "decision": "Lê a resposta de Dante na frente de Frida, guarda junto da carta dele e manda só: 'Diga a ele que eu li'",
     "uses_knowledge": [
-      "K1554",
-      "K1510"
+      "K1650"
     ]
   },
   "static_decisions": 0,

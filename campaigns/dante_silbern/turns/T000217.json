@@ -1,0 +1,284 @@
+{
+  "turn": "T000217",
+  "session": "S0004",
+  "base_revision": 213,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 596
+  },
+  "player_input": "Aceitar os dois preços e pagar o primeiro mês agora. Dizer que se precisarem dela no Vale, peço para alguém buscá-la via sombra. Depois: composto ou skip de até 2 dias, gente se arrumando para o Vale, NPCs podem parar Dante.",
+  "intent": {
+    "type": "social.negotiation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante paga o primeiro mês de Berta, promete buscá-la pela sombra se o Vale precisar, e a casa se arruma para a partida; Frida volta com o bilhete de Hilda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: sem dado. Berta contratada (300/150), primeiro mês pago; à tarde, Frida volta da guilda (Albrecht escreve ao mestre regional) e do palácio com o bilhete de Hilda (a porta aberta, ela é o caminho até a Coroa). Montagem até o começo da tarde; a decisão sobre o bilhete para a cena.",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Aceita as três pratas, aceita ir ao Vale pela sombra se for mais rápido que carroça, com a touca e a gamela, e marca começar amanhã antes do galo; volta à casinha dela contando a venda a cada porta",
+      "uses_knowledge": [
+        "K1641",
+        "K1636"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "intentions": [
+          "Cozinhar para a casa a partir do dia 23 antes do galo",
+          "Cuidar da casa fechada enquanto os Quincy estiverem no Vale"
+        ],
+        "mood": "contente, com a bolsa pesada e o nome da casa vendida na boca da rua"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Ouvindo da partida, escreve a Dante um bilhete: que vá; que escreva a ela, não ao camareiro, se a ponte ou outra promessa do pai atrasar; e que a porta da sala dela continua aberta, de dia e de noite",
+      "uses_knowledge": [
+        "K1581",
+        "K1579"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Guardar a carta de Dante fora da corte enquanto o pai viver",
+          "Ser o caminho da Casa Silbern até a Coroa no que o tratado prometeu ao Vale, para o pai ver nela um apoio"
+        ],
+        "mood": "satisfeita e prática, com a noite ainda na cabeça"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Cumpre os dois recados, volta ao meio-dia e entrega a Dante a resposta de Albrecht e o bilhete de Hilda, oferecendo-se para levar a resposta",
+      "uses_knowledge": [
+        "K1619"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Levar a resposta a Hilda, se houver",
+          "Arrumar as coisas da casa para a viagem ao Vale"
+        ],
+        "mood": "firme, de recado cumprido"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -300,
+      "reason": "primeiro mês do salário de Berta, a cozinheira da casa (pago a Berta)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "volta à casinha dela, duas portas abaixo da casa de pedra"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0024",
+        "day": 162051,
+        "description": "Vence o segundo mês da cozinha de Berta: 300 cobres, ou 150 se a casa estiver fechada",
+        "status": "pending",
+        "event": {
+          "type": "trade",
+          "location": "loc_casa_berta_ars",
+          "actors": [
+            "npc_berta_viuva"
+          ],
+          "importance": 3
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "volta da casa da balança"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.stance",
+      "value": {
+        "admira": "quem conhece o próprio limite e treina para passar dele",
+        "nao_suporta": "quem se diz graduado sem ser"
+      },
+      "reason": "leva 114: stance da NPC principal ao entrar em cena (personalidade da ficha)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "bilhete_hilda_22",
+        "name": "Bilhete da princesa Hilda, cera azul sem selo",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "source": "T000217",
+        "text": "Frida me disse. Vá. Se a ponte da Coroa demorar, ou faltar alguma coisa do que meu pai prometeu, escreva a mim, e não ao camareiro. Eu faço andar. A porta da minha sala continua aberta. De dia e de noite. — H."
+      },
+      "reason": "bilhete de Hilda trazido por Frida"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Berta é a cozinheira da casa da rua dos Tanoeiros desde o dia 22 da primavera de K450: 300 cobres por mês cozinhando todo dia, 150 cuidando da casa fechada, mantimentos por conta da casa com conta escrita; o primeiro mês foi pago no dia 22. Dante disse que, se o Vale precisar dela, manda buscá-la pela sombra, e ela aceitou.",
+      "about": [
+        "npc_berta_viuva",
+        "pc_dante",
+        "loc_casa_berta_ars"
+      ],
+      "tags": [
+        "ars",
+        "quincy",
+        "casa",
+        "salario"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Na casa da balança, Dante aceita os dois preços de Berta (300 cobres por mês cozinhando, 150 com a casa fechada) e paga o primeiro mês, três pratas; diz que, se o Vale precisar da cozinha dela, manda alguém buscá-la pela sombra. Berta aceita ir se for mais rápido que carroça, com a touca e a gamela, e diz que amanhã cedo está na cozinha.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_balanca_ars",
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na guilda, Frida entrega a Albrecht a resposta de Dante: o Lichtreich dá tudo o que a filial do Vale precisar; Albrecht diz que escreve hoje ao mestre regional, a favor.",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No palácio, a princesa Hilda recebe Frida de pé na antessala, ouve que os Quincy partem para o Vale e escreve na mesa do secretário um bilhete a Dante, fechado com cera azul: que vá; se a ponte da Coroa demorar ou faltar algo do que o pai prometeu, que escreva a ela e não ao camareiro; a porta da sala dela continua aberta, de dia e de noite. Diz que não precisa de resposta, e que Frida a leva se houver.",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "location": "loc_casa_berta_ars",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden",
+      "npc_frida"
+    ],
+    "summary": "Pátio da casa da rua dos Tanoeiros, já dos Quincy, começo da tarde do dia 22: Berta contratada (começa amanhã antes do galo); Gerard guarda a ombreira mordida como troféu; Pernida conta os oito quartos e pergunta quem fica; Frida trouxe a resposta de Albrecht e o bilhete de Hilda (porta aberta de dia e de noite; escrever a ela se a Coroa atrasar) e espera para levar resposta. Rolf no mercado. Partida para o Vale a decidir.",
+    "last_image": "Frida fica em pé no pátio, esperando, as mãos perto das facas por costume, as orelhas viradas para Dante."
+  },
+  "menu": {
+    "options": [
+      "Subir ao palácio esta noite e partir para o Vale amanhã cedo.",
+      "Mandar uma resposta escrita pela Frida e partir para o Vale amanhã cedo.",
+      "Partir para o Vale ainda hoje, por Schatten, e deixar o bilhete sem resposta.",
+      "Reunir todos no pátio e dizer quem vai ao Vale e quem fica na casa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da balança de Ars → casa da rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, manhã → começo da tarde · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Segundo mês de Berta: 300 cobres, ou 150 com a casa fechada (dia 52 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\n— Os dois preços, Berta — diz Dante. — E o primeiro mês agora.\n\nEle põe três pratas no balcão, ao lado da mancha de cera que esfria. Berta as pega uma por uma e não morde nenhuma, o que, vindo dela, é quase um abraço.\n\n— E se o Vale precisar da sua cozinha — continua Dante —, mando alguém buscá-la. Pela sombra.\n\nBerta para com as pratas no meio do caminho para a bolsa.\n\n— Pela sombra, moço? Sombra de quê?\n\n— Da sombra do Rei, senhora! — Gerard abre os braços, e o escriba segura o tinteiro com as duas mãos. — Um passo aqui, outro lá! Um milagre de estrada, sem estrada!\n\n— A senhora tem medo de sombra? — pergunta Pernida.\n\nBerta olha para Pernida, depois para o chão de pedra, onde a sombra dela se estica comprida até o pé do balcão, como se a medisse.\n\n— Tenho medo é de carroça que atola e de estalagem que cobra a água. — Enfia as pratas na bolsa. — Se for mais rápido que carroça, eu vou. Mas a touca vai comigo, e a minha gamela de pão também. — Bate na bolsa duas vezes. — Amanhã cedo eu estou na cozinha. Antes do galo.\n\n-300 cobres (primeiro mês da cozinha de Berta) · Berta cozinha para a casa: 300 por mês, 150 com a casa fechada.\n\n---\n\nA rua dos Tanoeiros sobe de volta mais devagar, porque Berta para em cada porta para dizer que vendeu a casa. Na terceira porta, a vizinha dos barris já sabe antes de ela abrir a boca. Duas portas abaixo da casa de pedra, Berta entra na casinha dela sem se despedir, já falando sozinha sobre onde deixou a gamela.\n\nO meio-dia esquenta o pátio de terra batida.\n\nGerard tirou a ombreira amassada e está sentado no muro baixo do poço, com a peça no joelho. Passa o polegar enorme pela marca dos dentes da wyvern, quatro furos e um vinco fundo no aço.\n\n— Um ferreiro desamassa isto em uma tarde, Rei — diz ele. — E eu não vou deixar. — Ergue a ombreira contra o sol, e a luz passa pelos furos. — No Vale, quem me vir vai perguntar. E eu vou contar!\n\nPernida está na porta do segundo andar, contando os quartos em voz alta, de um em um, abrindo e fechando cada porta.\n\n— São oito. Quantos vão ficar aqui quando formos?\n\nNinguém responde. No degrau do poço, ao lado de Gerard, Aden está sentado de olhos fechados, com a manga esquerda vazia, e a mão direita segura uma pedrinha do pátio, que ele vira devagar entre os dedos.\n\nFrida chega com o sol a pino. O portão do pátio range, e as orelhas de cão dela se levantam com o rangido, caídas de novo no passo seguinte; falta a ponta da esquerda, o corte antigo rosado no meio da pelagem castanha. Vem no uniforme branco do Lichtreich, o casaco trespassado fechado na cintura e cortado largo no peito para os seios extremamente grandes, pesados e altos, que a fazem andar com os ombros um pouco para trás; o cinto preto logo abaixo do peito, com as duas facas curtas. As botas brancas trazem a poeira da subida do palácio até o cano.\n\n— Rei. — Para diante de Dante e fala direto, sem tomar fôlego. — Na guilda, o mestre Albrecht recebeu a resposta: o Lichtreich dá tudo o que a filial do Vale precisar. Ele disse que escreve hoje ao mestre regional, a favor.\n\nEla tira do casaco um papel dobrado em quatro, fechado com um pingo de cera azul sem selo.\n\n— No palácio, a princesa me recebeu na antessala, de pé. Ouviu que vamos para o Vale, escreveu isto ali mesmo, na mesa do secretário, e disse que não precisa de resposta. — Uma pausa curta. — Disse também que, se tiver, eu levo.\n\nO papel está quente da mão de Frida. A letra é estreita e firme, sem floreio:\n\n> *Frida me disse. Vá.*\n> *Se a ponte da Coroa demorar, ou faltar alguma coisa do que meu pai prometeu, escreva a mim, e não ao camareiro. Eu faço andar.*\n> *A porta da minha sala continua aberta. De dia e de noite.*\n> *— H.*\n\nGerard espia por cima do ombro de Dante, sem nenhuma discrição, e não diz nada, o que já é muito dele.\n\n— De dia e de noite — lê Pernida, do outro lado. — É a mesma porta?\n\nFrida fica em pé no pátio, esperando, as mãos perto das facas por costume, as orelhas viradas para Dante.\n\n1. Subir ao palácio esta noite e partir para o Vale amanhã cedo.\n2. Mandar uma resposta escrita pela Frida e partir para o Vale amanhã cedo.\n3. Partir para o Vale ainda hoje, por Schatten, e deixar o bilhete sem resposta.\n4. Reunir todos no pátio e dizer quem vai ao Vale e quem fica na casa.\n5. Outra ação (descreva)",
+  "revision_after": 214,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 776,
+    "label": "K450 Primavera 22, 12:56"
+  },
+  "assigned": {
+    "events": [
+      "E000415",
+      "E000416",
+      "E000417"
+    ],
+    "knowledge": [
+      "K1642",
+      "K1643",
+      "K1644",
+      "K1645",
+      "K1646",
+      "K1647",
+      "K1648",
+      "K1649",
+      "K1650"
+    ],
+    "facts": [
+      "F0100"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T06:04:36+00:00",
+  "seal": "1dd632da9592950c2061f1baa271002dfc1d170136fff0ee92f56ef605385d5e"
+}

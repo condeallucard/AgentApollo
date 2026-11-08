@@ -1,0 +1,130 @@
+{
+  "turn": "T000216",
+  "session": "S0004",
+  "base_revision": 212,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 586
+  },
+  "player_input": "Aceitar a cozinha e perguntar quanto ela quer por mês. Dizer a ela que logo logo estaremos indo para o Vale.",
+  "intent": {
+    "type": "social.negotiation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aceita a cozinha de Berta, pergunta o salário e avisa que logo a casa parte para o Vale"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: sem dado. Berta pede 300 cobres por mês, com os mantimentos por conta da casa; ao saber da partida, propõe 150 por mês para cuidar da casa fechada e pergunta quem fica. Nada pago ainda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Pede 300 cobres por mês para cozinhar, com os mantimentos por conta da casa e a conta escrita; ao saber da partida para o Vale, propõe cuidar da casa fechada por meio salário e pergunta quem fica",
+      "uses_knowledge": [
+        "K1636",
+        "K1626"
+      ],
+      "agent_state": {
+        "intentions": [
+          "Cozinhar para a gente da casa por 300 cobres por mês, mantimentos por conta da casa",
+          "Cuidar da casa fechada por 150 cobres por mês enquanto os Quincy estiverem no Vale"
+        ],
+        "mood": "satisfeita com a conta, e com a casa do marido na cabeça"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Berta propõe a Dante cozinhar todo dia para a casa da rua dos Tanoeiros por 300 cobres por mês, com farinha, carne, lenha e sal por conta da casa e a conta escrita; com a casa fechada, cuidar dela por 150 cobres por mês, e salário inteiro se alguém da casa ficar. Proposta ainda sem resposta de Dante (dia 22 da primavera de K450).",
+      "about": [
+        "npc_berta_viuva",
+        "pc_dante",
+        "loc_casa_berta_ars"
+      ],
+      "tags": [
+        "ars",
+        "quincy",
+        "casa"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Na casa da balança, Dante aceita que Berta cozinhe para a casa e pergunta o salário; ela pede 300 cobres por mês, com farinha, carne, lenha e sal por conta da casa e conta escrita. Dante diz que em breve a casa parte para o Vale; Berta propõe cuidar da casa fechada por 150 cobres por mês (janelas, varrer, fogão uma vez por semana, ninguém pular o muro) e salário inteiro se alguém ficar, e pergunta quem fica. Gerard proclama que o Vale espera o Rei.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_balanca_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "summary": "Casa da balança de Ars, manhã do dia 22: casa comprada e selada; Dante aceitou a cozinha de Berta e avisou da partida para o Vale. Berta pede 300 cobres por mês (mantimentos por conta da casa), 150 com a casa fechada, salário inteiro se alguém ficar, e pergunta quem fica. Gerard e Pernida junto; Frida no palácio avisando Hilda; Rolf no mercado.",
+    "last_image": "Berta cruza as mãos sobre a bolsa e espera, de pé no meio do salão da balança, com o queixo para cima."
+  },
+  "menu": {
+    "options": [
+      "Aceitar os dois preços e pagar o primeiro mês agora.",
+      "Chamar Berta para ir ao Vale e cozinhar para a casa lá.",
+      "Dizer quem fica na casa de Ars enquanto o resto vai ao Vale.",
+      "Pagar o salário inteiro mesmo com a casa fechada."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da balança de Ars · 🕰️ Dia 22 da primavera de K450, manhã · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nO anão da lentilha ganhou a discussão por dois gramas e sai arrastando a saca, resmungando do mesmo jeito. O aferidor chama a mulher-fera dos ovos. Ninguém mais olha para o balcão dos fundos, a não ser o escriba, que ainda olha para Gerard.\n\n— A cozinha é sua, Berta — diz Dante. — Diga quanto vale um mês dela.\n\nBerta nem pisca. A conta já estava pronta.\n\n— Três pratas por mês, moço. Trezentos cobres. — Ela levanta um dedo grosso antes que alguém abra a boca. — A farinha, a carne, a lenha e o sal são por conta da casa. Eu compro, trago a conta escrita e o senhor confere. Eu cozinho, não sustento.\n\n— Três pratas — repete Pernida. — É muito?\n\n— É o que paga uma mulher que faz pão desde menina — diz Berta. — E é pouco pra quem vai alimentar esse aí. — O queixo aponta Gerard.\n\nGerard ri, e o escriba derruba a pena.\n\n— Pouco é a palavra certa, senhora! Este corpo carrega um milagre, e milagre come!\n\n— Come por três, isso eu já vi. — Berta amarra melhor o xale. — Começo amanhã cedo, se o moço quiser.\n\n— Em breve a casa parte para o Vale — diz Dante. — Logo, Berta.\n\nBerta para com a mão no nó do xale. Os olhos pequenos fazem a conta de novo, mais devagar dessa vez.\n\n— Parte quem? A casa toda?\n\n— Todos nós vamos? — pergunta Pernida, para Dante. — Ela também?\n\n— O Vale espera o Rei! — troveja Gerard, e a mulher-fera dá um passo para o lado com os cestos. — Lá tem gente que ainda não sabe que é dele. Vamos achar quem tem fogo!\n\nBerta espera o grandão acabar, como quem espera a chuva passar debaixo de um toldo.\n\n— Então é assim. — Ela fala para Dante, baixo para o tamanho da voz dela. — Casa de pedra fechada estraga. A umidade sobe do muro leste, o pátio enche de mato, e o primeiro que vê a janela escura acha que pode entrar. — Bate de leve na bolsa da cintura. — Enquanto o senhor estiver fora, eu abro as janelas, varro, acendo o fogão uma vez por semana pra secar a pedra e não deixo ninguém pular o muro. Isso é meio salário. Cento e cinquenta cobres por mês. Quando voltarem, volta o salário inteiro e o pão de todo dia.\n\nEla olha para Gerard, e depois para Dante de novo.\n\n— E me digam quem fica. Se ficar alguém na casa, esse alguém come, e aí é salário inteiro.\n\nPerto da porta, Aden continua no banco de pedra, de olhos fechados. Larga o peso de latão e apoia a mão direita no joelho, e o canto da boca dele se mexe, como se tivesse ouvido uma coisa de que gosta.\n\nBerta cruza as mãos sobre a bolsa e espera, de pé no meio do salão da balança, com o queixo para cima.\n\n1. Aceitar os dois preços e pagar o primeiro mês agora.\n2. Chamar Berta para ir ao Vale e cozinhar para a casa lá.\n3. Dizer quem fica na casa de Ars enquanto o resto vai ao Vale.\n4. Pagar o salário inteiro mesmo com a casa fechada.\n5. Outra ação (descreva)",
+  "revision_after": 213,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 596,
+    "label": "K450 Primavera 22, 09:56"
+  },
+  "assigned": {
+    "events": [
+      "E000414"
+    ],
+    "knowledge": [
+      "K1637",
+      "K1638",
+      "K1639",
+      "K1640",
+      "K1641"
+    ],
+    "facts": [
+      "F0099"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T05:56:53+00:00",
+  "seal": "a79fc38ae8ee8034146c869ea9dee6ccc4e78d4190af72cb7c9c8d262bd664f2"
+}

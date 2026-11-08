@@ -17,20 +17,20 @@
   "intentions": [
     "Ir ao Vale com os Quincy e medir o serviço até o fim da primavera"
   ],
-  "mood": "pronto para a estrada",
+  "mood": "satisfeito com a provisão feita",
   "trajectory": "Deixou o Porto Leste para depois e entrou no labirinto atrás de Dante.",
   "next_initiative": {
     "day": 162024
   },
-  "wants_checked": 162021,
+  "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000209",
-    "decision": "Diz que vai ao Vale com eles, como combinado até o fim da primavera, e vai ver as provisões para a estrada",
+    "turn": "T000222",
+    "decision": "Assiste ao treino; no desjejum diz que pagou o preço certo e cala diante da concha de Berta",
     "uses_knowledge": [
-      "K1588"
+      "K1672"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -39,6 +39,6 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000209",
+  "last_appearance_turn": "T000222",
   "location_note": "na cidade, por conta própria"
 }

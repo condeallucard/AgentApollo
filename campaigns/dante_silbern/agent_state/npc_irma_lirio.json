@@ -3,18 +3,21 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Decidir em outra noite se sobe com Dante",
-    "Contar às outras a aposta do senhor de branco"
+    "Decidir em outra noite se sobe com Dante"
   ],
   "mood": "intrigada com o cliente que perde e não cobra",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162024
+  },
   "last_decision": {
-    "turn": "T000144",
-    "decision": "Estranha ser liberada, ri, diz que nunca um cliente perdeu e ainda devolveu a escolha a ela; guarda os 400 e diz que a decisão fica para outra noite.",
-    "uses_knowledge": []
+    "turn": "T000222",
+    "decision": "Conta às outras a aposta do senhor de branco e deixa para outra noite a decisão de subir com ele",
+    "uses_knowledge": [
+      "K1011"
+    ]
   },
   "reflections": [],
-  "wants_checked": 162015,
+  "wants_checked": 162022,
   "trajectory": "não definida",
   "static_decisions": 0,
   "last_appearance_turn": "T000146"

@@ -1,0 +1,235 @@
+{
+  "turn": "T000219",
+  "session": "S0004",
+  "base_revision": 215,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 1016
+  },
+  "player_input": "Pelo Elo, mandar Gerard e Pernida verem como está Rolf. Dizer que Frida faz isso tão bem quanto luta, deveria fazer mais. Perguntar se ela quer entrar na tina, que a água ainda está quente, e aproveitar um tempo sozinhos.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Gerard e Pernida ver Rolf pelo Elo, elogia Frida e a convida a entrar na tina com ele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 10,
+      "dc_basis": "CD 10 = passiva de quem resiste: npc_frida Carisma 10 (CAR 11) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 26 +4 distribuicao_da_alma → mod +10 (ficha pc_dante) · CD 10 = passiva de quem resiste: npc_frida Carisma 10 (CAR 11) (rules/checks.json#forms) · faixa: CAR 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'gente comum' → 4 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Persuasão: sucesso automático pela escala (CAR 30 vs passiva 11); o sim é decisão de Frida, coerente com o que ela já mostrou no banho (consent). Gerard e Pernida saem para ver Rolf; Aden sai pelo portão. Frida responde ao elogio com o orgulho dela, tira a roupa e entra na tina. Beat de intimidade e nudez; a cena segue em beats.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Obedece à ordem do Elo na hora e sai do posto da porta para ir ver Rolf no mercado, levando Pernida e proclamando que o Rei manda",
+      "uses_knowledge": [
+        "K1658"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ver como está Rolf no mercado, por ordem do Rei"
+        ],
+        "mood": "obediente e alegre, com uma ordem do Rei para cumprir"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Vai com Gerard ver Rolf, perguntando por que agora, e olha a cozinha até o muro tapar",
+      "uses_knowledge": [
+        "K1657"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ver como está Rolf, e entender por que o Rei mandou agora"
+        ],
+        "mood": "curioso, com duas perguntas sem resposta"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Levanta-se do degrau do poço e sai pelo portão fechado sem dizer nada, deixando a casa ao filho, como na noite do palácio",
+      "uses_knowledge": [
+        "K1560"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Ao elogio, responde seca que faz os dois, banho de manhã e faca de tarde, e agradece; ao convite para entrar na tina, escuta o pátio vazio, decide sozinha, tira a camisa e a calça sem se cobrir e entra, sentando de frente para ele",
+      "uses_knowledge": [
+        "K1660",
+        "K1652"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ficar na tina com o Rei, do jeito que ele quiser e ela também",
+          "Arrumar as coisas da casa para a viagem ao Vale"
+        ],
+        "mood": "vermelha até a testa, de orelhas em pé, decidida"
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.body",
+      "value": "Braços e pescoço morenos de estrada; onde a roupa cobre, pele mais clara, cor de pão cru; sardas escuras espalhadas pelos ombros e pelo alto do peito, rareando no vale entre os seios; seios extremamente grandes, pesados e altos, de aréolas largas e redondas, castanho-rosadas, e mamilos grossos e salientes; barriga firme, com a linha dos músculos aparecendo quando ela se dobra; quadris largos e coxas grossas e musculosas de corredora, com uma cicatriz fina e branca de faca na coxa esquerda, acima do joelho; pelos castanhos e curtos entre as pernas, da cor do cabelo",
+      "reason": "corpo sob a roupa, antes do beat de nudez (state_format: nudez exige profile.body)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.intimate",
+      "value": "Faz como faz tudo, direito: pergunta o que é para fazer, responde ela mesma antes de ouvir, cora das sardas do peito até a testa e não recua nem se cobre; quando gosta, as orelhas sobem sozinhas e ela não consegue fazê-las descer",
+      "reason": "como é no íntimo, antes da cena íntima"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_rolf",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Entender por que o Rei do Norte se rendeu e ainda anda com os Quincy",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "laço de Pernida com Rolf, que anda com os Quincy desde o duelo com Gerard"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Pelo Elo do Sangue, Dante manda Gerard e Pernida irem ver como está Rolf; os dois saem da casa, Gerard proclamando que o Rei manda, Pernida perguntando por que agora.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha, a sós, Dante diz a Frida que ela faz o banho tão bem quanto luta e devia fazer mais; ela responde que faz os dois e agradece. Ele a convida a entrar na tina, que a água ainda está quente; ela aceita, tira a roupa e entra, sentando de frente para ele; a água transborda pelo chão.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida"
+    ],
+    "summary": "Cozinha da casa da rua dos Tanoeiros, fim da tarde do dia 22, a sós: Dante e Frida nus na tina de carvalho, ela sentada de frente para ele, joelhos batendo, a água transbordada pelo chão; ela de orelhas em pé, esperando. Gerard e Pernida foram ver Rolf no mercado; Aden saiu. Cena íntima em beats.",
+    "last_image": "Frida olha para Dante de frente, a meio palmo do rosto dele, as maçãs em brasa, os olhos castanhos firmes, e espera."
+  },
+  "menu": {
+    "options": [
+      "Pegar as mãos dela que não acham lugar e trazê-las para o próprio peito.",
+      "Puxá-la pela cintura até que ela sente no colo dele, e beijá-la.",
+      "Perguntar, baixo, o que ela quer, já que ela sempre faz direito.",
+      "Pegar a jarra e lavar o cabelo dela, em troca."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Casa da rua dos Tanoeiros, cozinha · 🕰️ Dia 22 da primavera de K450, fim da tarde · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Segundo mês de Berta (dia 52 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nDo lado de fora da porta, a voz de Gerard para no meio de uma proclamação.\n\n*Vão ver como está Rolf.* A ordem chega aos dois pelo sangue, grave e baixa, sem pressa.\n\n— O Rei manda! — troveja Gerard, já saindo da porta, e a armadura retine no pátio. — Vamos, mão! O Rei quer notícia do Rei do Norte!\n\n— Por que agora? — A voz de Pernida vem do lado da janela. — Rolf está no mercado desde de manhã.\n\n— Porque o Rei manda agora!\n\n— Isso não é um porquê.\n\n— É o melhor porquê que existe!\n\nOs passos pesados atravessam o pátio. O portão range. Pela fresta da janela, a última coisa que se vê de Pernida é a cabeça virada para trás, olhando a cozinha até o muro tapar. O portão bate.\n\nNo degrau do poço, Aden se levanta sem ajuda da mão. De olhos fechados, com a manga esquerda pendendo vazia, atravessa o pátio até o portão fechado e passa por ele como quem passa por uma cortina. Não diz nada. Não precisa.\n\nA casa fica quieta. Só o fogão estala e a água pinga do cabelo de Dante no chão de pedra.\n\n— Você faz isso tão bem quanto luta — diz Dante, sem se virar. — Devia fazer mais.\n\nO pente para no meio da mecha.\n\n— Mais o quê, Rei? — Frida fala para as costas dele, e a voz sai seca, a de quem não admite ser posta num canto. — Mais banho ou mais luta?\n\nEla mesma responde antes dele, enfiando o pente de novo no cabelo molhado:\n\n— Eu faço os dois. Banho de manhã, faca de tarde. — Uma pausa. As orelhas, que estavam caídas, sobem um dedo. — Mas obrigada.\n\nTermina a mecha. Começa a outra.\n\n— A água ainda está quente — diz Dante. — Entre, Frida. Temos um tempo sozinhos.\n\n🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 10 · 4 faixas acima\n⚙️ Persuasão → CAR · CAR 26 +4 distribuição da alma → mod +10 (ficha) · CD 10 = passiva de Frida (CAR 11) · o sim é dela\n\nO pente para de novo, e desta vez não volta a andar.\n\nAtrás da tina, ela fica ajoelhada e quieta tanto tempo que a gota que escorre do cabelo dele cai três vezes no chão. As orelhas sobem devagar, retas, até a ponta cortada da esquerda, e ficam lá em cima, viradas para a porta e depois para a janela, escutando o pátio vazio.\n\nEla põe o pente na mesa de doze, ao lado das facas. Volta. Fica de pé ao lado da tina, de frente para ele, vermelha do pescoço até a testa.\n\n— Com a camisa ou sem, Rei? — pergunta, e se arrepende na metade da pergunta, porque responde ela mesma, de novo, antes dele: — Sem. Molhada já está.\n\nCruza os braços na barra do linho e puxa a camisa pela cabeça num gesto só, de quem tira a roupa depois de uma escolta, sem cerimônia. Embola o pano molhado e o joga em cima do casaco dobrado.\n\nO vapor da cozinha cola na pele dela. Os braços e o pescoço são morenos de estrada; dali para baixo, onde a roupa sempre cobriu, a pele é mais clara, cor de pão cru. As sardas escuras se espalham pelos ombros e pelo alto do peito e rareiam no vale entre os seios. Os seios extremamente grandes, pesados e altos sobem com a respiração curta, as aréolas largas e redondas, castanho-rosadas, os mamilos grossos e duros no ar da cozinha. Embaixo deles, a barriga é firme, e a linha dos músculos aparece quando ela se dobra para desatar a calça. A calça branca desce pelas coxas grossas e musculosas de corredora, e uma cicatriz fina e branca de faca corta a coxa esquerda por cima do joelho. Os pelos entre as pernas são castanhos e curtos como o cabelo.\n\nEla não cobre nada com as mãos. Fica de pé um segundo, os punhos fechados junto das coxas, o queixo para cima, como na frente de Gerard quando ele aponta um erro de base.\n\nDepois entra.\n\nA tina foi feita para um homem só, e um homem de quase dois metros já a enchia. Frida põe um pé, depois o outro, e senta de frente para Dante, os joelhos dobrados batendo nos dele. A água sobe de uma vez, transborda pela borda de carvalho e se espalha num lençol pelo chão de pedra da cozinha, até a mesa de doze.\n\n— O chão da Berta — diz ela, olhando a água correr, e solta uma risada curta pelo nariz, a primeira do dia, que escapa antes que ela a segure.\n\nA água quente chega ao meio dos seios dela, que boiam um pouco, pesados, tocando quase o peito dele. O cabelo loiro dele se espalha na superfície entre os dois e encosta nos ombros sardentos dela. Ela não sabe onde pôr as mãos: tenta a borda da tina, os próprios joelhos, a borda de novo.\n\nAs orelhas estão em pé. Não descem.\n\nFrida olha para Dante de frente, a meio palmo do rosto dele, as maçãs em brasa, os olhos castanhos firmes, e espera.\n\n1. Pegar as mãos dela que não acham lugar e trazê-las para o próprio peito.\n2. Puxá-la pela cintura até que ela sente no colo dele, e beijá-la.\n3. Perguntar, baixo, o que ela quer, já que ela sempre faz direito.\n4. Pegar a jarra e lavar o cabelo dela, em troca.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_frida"
+  ],
+  "blessing_deferred": "Aden só atravessa o pátio e sai pelo portão, deixando a casa ao filho na hora íntima; uma bênção pequena aqui seria intromissão, e ela entra na próxima cena em que ele aparecer",
+  "revision_after": 216,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 1026,
+    "label": "K450 Primavera 22, 17:06"
+  },
+  "assigned": {
+    "events": [
+      "E000422",
+      "E000423"
+    ],
+    "knowledge": [
+      "K1661",
+      "K1662",
+      "K1663",
+      "K1664",
+      "K1665"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T06:49:47+00:00",
+  "seal": "95b162122f6f608f1c61a8c79331e619011d0d6fa7ed43db57bdc620e257cb46"
+}

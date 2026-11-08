@@ -125,6 +125,13 @@
       "price_copper": 40,
       "turn": "T000159",
       "basis": "carneiro, pão branco, cebolas, ervas, queijo duro e mel para cinco; cinco refeições de taberna (economy.json#items.refeicao_taberna, base 8)"
+    },
+    {
+      "item": "tina_banho_com_sabao",
+      "region": "loc_ars",
+      "price_copper": 42,
+      "turn": "T000218",
+      "basis": "tina grande de carvalho cintada de ferro, de tanoeiro da rua dos Tanoeiros, mais uma barra de sabão de cinza; régua: uns quatro dias de trabalho de artesão (1 diária simples = 10 cobres), acima do cobertor (15) e da mochila; a tabela não tem tina"
     }
   ]
 }

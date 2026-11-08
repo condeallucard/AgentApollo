@@ -1,0 +1,210 @@
+{
+  "turn": "T000215",
+  "session": "S0004",
+  "base_revision": 211,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 511
+  },
+  "player_input": "Opção 1: Aceitar os 100 ouros e ir com ela agora ao escriba da casa da balança.",
+  "intent": {
+    "type": "social.negotiation",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aceita os 100 ouros e vai com Berta ao escriba da casa da balança fechar a compra"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Transação consensual, sem resistência: sem dado. Dante paga 100 ouros (200000 cobres), o escriba sela o recibo; a casa é dos Quincy e o aluguel agendado cai. Berta cobra a resposta sobre a cozinha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Leva Dante ao escriba na hora, confere as cem moedas uma a uma, guarda a bolsa e, com a casa paga, cobra a resposta da cozinha: quer cozinhar para a casa com salário",
+      "uses_knowledge": [
+        "K1624",
+        "K1626"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "intentions": [
+          "Cozinhar para a gente da casa, com salário"
+        ],
+        "mood": "aliviada, com a bolsa pesada na cintura e a conta da cozinha na ponta da língua"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_casa_balanca_ars.json",
+      "value": {
+        "id": "loc_casa_balanca_ars",
+        "name": "Casa da balança de Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "state": "Casa de pedra junto do mercado de Ars onde a balança pública pesa e afere mercadoria; no balcão dos fundos, os escribas lavram e selam vendas, aluguéis e contratos entre gente comum (criação do GM, T000215)",
+        "changes": []
+      },
+      "reason": "lugar novo: o escriba que Berta pediu (F0097)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -200000,
+      "reason": "compra da casa da rua dos Tanoeiros: 100 ouros à vista a Berta (F0097)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_dante.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "recibo_casa_tanoeiros",
+        "name": "Recibo selado da compra da casa da rua dos Tanoeiros, lavrado na casa da balança de Ars",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "source": "T000215"
+      },
+      "reason": "recibo e selo da compra"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_casa_berta_ars.json",
+      "path": "state",
+      "value": "Casa de pedra até o segundo andar junto do muro leste de Ars: 8 quartos, pátio murado de terra batida e a mesa de doze que o tanoeiro fez, meia hora a pé da guilda. Dos Quincy, casa Silbern, desde o dia 22 da primavera de K450: comprada da viúva Berta por 100 ouros à vista, recibo e selo na casa da balança; chave com Gerard.",
+      "reason": "a casa passa a Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[13].status",
+      "value": "cancelled",
+      "reason": "a casa foi comprada: não há mais aluguel"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_berta_viuva.json",
+      "path": "edges[0].wants",
+      "value": "Cozinhar para a casa que foi do marido, com salário justo e sem caridade",
+      "reason": "Berta deixa de ser senhoria: a casa foi vendida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_casa_balanca_ars",
+      "reason": "Dante vai com Berta à casa da balança"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A casa de pedra da rua dos Tanoeiros, em Ars, é dos Quincy, casa Silbern, desde o dia 22 da primavera de K450: comprada da viúva Berta por 100 ouros à vista, com recibo e selo da casa da balança (o recibo fica com Dante).",
+      "about": [
+        "loc_casa_berta_ars",
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "tags": [
+        "propriedade",
+        "ars",
+        "quincy"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Na casa da balança de Ars, Dante compra da viúva Berta a casa da rua dos Tanoeiros por 100 ouros à vista; Berta conta as moedas e o escriba lavra e sela o recibo, que fica com Dante. Gerard proclama a primeira casa do império; Pernida pergunta se a casa agora é do papel. Berta cobra a resposta sobre a cozinha.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_balanca_ars",
+      "public_summary": "Um moço de branco paga cem ouros à vista à viúva Berta pela casa de pedra da rua dos Tanoeiros, com recibo selado na casa da balança, acompanhado de um gigante de armadura amassada e capa branca.",
+      "importance": 5,
+      "public": "Um moço de branco paga cem ouros à vista à viúva Berta pela casa de pedra da rua dos Tanoeiros, com recibo selado na casa da balança, acompanhado de um gigante de armadura amassada e capa branca."
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 75
+  },
+  "scene": {
+    "location": "loc_casa_balanca_ars",
+    "present": [
+      "pc_dante",
+      "npc_berta_viuva",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_aden"
+    ],
+    "summary": "Casa da balança de Ars, manhã do dia 22: a casa da rua dos Tanoeiros está comprada e selada (100 ouros, recibo com Dante); Berta, com a bolsa na cintura, cobra a resposta sobre cozinhar para a casa com salário. Gerard e Pernida junto; Frida no palácio avisando Hilda; Rolf no mercado. Partida para o Vale a decidir.",
+    "last_image": "Berta espera, as mãos cruzadas sobre a bolsa, e no salão só se ouve o aferidor arrastando uma saca para o prato."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a cozinha e perguntar quanto ela quer por mês.",
+      "Dizer que ela mesma põe o preço, e que a casa paga o que ela disser.",
+      "Aceitar, e pedir que ela comece hoje mesmo, com a ceia da casa.",
+      "Deixar a cozinha para quando voltarem do Vale."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da balança de Ars · 🕰️ Dia 22 da primavera de K450, manhã · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\n— Cem, Berta — diz Dante. — À vista. Vamos ao escriba.\n\nBerta solta a colher de pau dentro da panela fria e já está desamarrando o avental antes de ele terminar.\n\n— Agora, moço. Antes que o senhor pense melhor.\n\nA rua dos Tanoeiros desce para o mercado entre barris empilhados e o cheiro de aduela queimada. Berta vai na frente, nos tamancos, num passo curto e rápido que não espera ninguém. Gerard vem atrás, ocupando a rua de parede a parede. Um carroceiro encosta a mula no muro para deixá-lo passar e fica olhando a armadura de aço, amassada no ombro pela mordida da wyvern, e a capa branca rasgada na barra, até a esquina. Pernida anda ao lado de Dante, a cabeça virando para cada porta aberta.\n\n— Por que a casa precisa de papel, se ela já está lá?\n\n— Pra ninguém dizer amanhã que não está, mão! — troveja Gerard.\n\n— Pra nem eu poder dizer — corrige Berta, sem virar o rosto.\n\nA casa da balança fica na boca do mercado: um salão de pedra fria com cheiro de cera e de grão. No meio, a balança pública, de braço de ferro preto e pratos de latão do tamanho de uma roda de carroça, pesa sacas de lentilha de um anão que discute cada grama com o aferidor. Uma mulher-fera de orelhas pardas espera a vez com dois cestos de ovos, e o rabo bate devagar contra a saia. No balcão dos fundos, um escriba velho, de dedos manchados de tinta até a segunda junta, levanta os olhos para Gerard e não volta a baixá-los tão cedo.\n\nBerta põe as duas mãos no balcão.\n\n— Venda de casa. Rua dos Tanoeiros, a de pedra, a do meu marido, que descanse. Cem ouros à vista. Com recibo e selo.\n\nO escriba molha a pena e pede os nomes. Dante dá o dele. A pena risca devagar, com a letra redonda de quem cobra pelo tempo.\n\nDante põe as moedas no balcão. Cem ouros, contados em pilhas de dez, que tinem uma vez contra a madeira e param. O anão da lentilha esquece o aferidor e estica o pescoço.\n\nBerta não confere de longe. Pega cada pilha, conta com o polegar caloso, morde uma moeda da quinta pilha porque sim, e devolve à pilha. Depois põe tudo na bolsa de pano que trouxe dobrada no xale, e a bolsa pesa na mão dela de um jeito que ela não esconde.\n\nO escriba derrete a cera vermelha na chama, pinga no pé do papel e aperta o selo da casa da balança. O cheiro de cera quente sobe.\n\n— Isso é a casa? — pergunta Pernida, olhando a mancha vermelha.\n\n— É o que diz que a casa é de vocês — diz o escriba, e assopra a tinta.\n\n— Então a casa agora é do papel?\n\nO escriba abre a boca, fecha, e entrega o recibo a Dante, porque responder Pernida não está no preço.\n\n— É do Rei! — Gerard bate no peito, e a balança pública oscila um dedo nos pratos. — Primeira casa do império, selada na frente de um anão e de uma cesta de ovos! Nenhum milagre começou maior!\n\nA mulher-fera dos ovos ri pelo nariz. O anão, não.\n\nPerto da porta, num banco de pedra que ninguém está usando, Aden está sentado de olhos fechados, com a manga esquerda vazia. A mão direita descansa sobre um dos pesos de latão da balança, ao lado dele no banco, e o polegar corre uma vez pela borda gasta, como quem sente quanto uma coisa pesa.\n\nRecibo selado da casa da rua dos Tanoeiros no bolso de Dante · -200.000 cobres (100 ouros) · o aluguel do dia 48 deixa de existir.\n\nBerta amarra a bolsa na cintura, por baixo do xale, e dá duas batidinhas nela. Depois vira para Dante com o queixo duplo para cima.\n\n— A casa está paga. — Uma pausa curta. — E a cozinha, moço? O senhor respondeu uma coisa só.\n\nEla espera, as mãos cruzadas sobre a bolsa, e no salão só se ouve o aferidor arrastando uma saca para o prato.\n\n1. Aceitar a cozinha e perguntar quanto ela quer por mês.\n2. Dizer que ela mesma põe o preço, e que a casa paga o que ela disser.\n3. Aceitar, e pedir que ela comece hoje mesmo, com a ceia da casa.\n4. Deixar a cozinha para quando voltarem do Vale.\n5. Outra ação (descreva)",
+  "revision_after": 212,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 586,
+    "label": "K450 Primavera 22, 09:46"
+  },
+  "assigned": {
+    "events": [
+      "E000413"
+    ],
+    "knowledge": [
+      "K1632",
+      "K1633",
+      "K1634",
+      "K1635",
+      "K1636"
+    ],
+    "facts": [
+      "F0098"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T05:51:58+00:00",
+  "seal": "a3f2a70cd468c8f77e78fe70b466cb2aafcc86b4fb2eb72801585eca611ee191"
+}

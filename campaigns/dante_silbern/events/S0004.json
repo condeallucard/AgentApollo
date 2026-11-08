@@ -2735,6 +2735,418 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na casa da balança de Ars, Dante compra da viúva Berta a casa da rua dos Tanoeiros por 100 ouros à vista; Berta conta as moedas e o escriba lavra e sela o recibo, que fica com Dante. Gerard proclama a primeira casa do império; Pernida pergunta se a casa agora é do papel. Berta cobra a resposta sobre a cozinha.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_balanca_ars",
+      "public_summary": "Um moço de branco paga cem ouros à vista à viúva Berta pela casa de pedra da rua dos Tanoeiros, com recibo selado na casa da balança, acompanhado de um gigante de armadura amassada e capa branca.",
+      "importance": 5,
+      "public": "Um moço de branco paga cem ouros à vista à viúva Berta pela casa de pedra da rua dos Tanoeiros, com recibo selado na casa da balança, acompanhado de um gigante de armadura amassada e capa branca.",
+      "id": "E000413",
+      "turn": "T000215",
+      "day": 162021,
+      "minute": 586,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na casa da balança, Dante aceita que Berta cozinhe para a casa e pergunta o salário; ela pede 300 cobres por mês, com farinha, carne, lenha e sal por conta da casa e conta escrita. Dante diz que em breve a casa parte para o Vale; Berta propõe cuidar da casa fechada por 150 cobres por mês (janelas, varrer, fogão uma vez por semana, ninguém pular o muro) e salário inteiro se alguém ficar, e pergunta quem fica. Gerard proclama que o Vale espera o Rei.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_balanca_ars",
+      "importance": 4,
+      "id": "E000414",
+      "turn": "T000216",
+      "day": 162021,
+      "minute": 596,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na casa da balança, Dante aceita os dois preços de Berta (300 cobres por mês cozinhando, 150 com a casa fechada) e paga o primeiro mês, três pratas; diz que, se o Vale precisar da cozinha dela, manda alguém buscá-la pela sombra. Berta aceita ir se for mais rápido que carroça, com a touca e a gamela, e diz que amanhã cedo está na cozinha.",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_casa_balanca_ars",
+      "importance": 4,
+      "id": "E000415",
+      "turn": "T000217",
+      "day": 162021,
+      "minute": 776,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na guilda, Frida entrega a Albrecht a resposta de Dante: o Lichtreich dá tudo o que a filial do Vale precisar; Albrecht diz que escreve hoje ao mestre regional, a favor.",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000416",
+      "turn": "T000217",
+      "day": 162021,
+      "minute": 776,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No palácio, a princesa Hilda recebe Frida de pé na antessala, ouve que os Quincy partem para o Vale e escreve na mesa do secretário um bilhete a Dante, fechado com cera azul: que vá; se a ponte da Coroa demorar ou faltar algo do que o pai prometeu, que escreva a ela e não ao camareiro; a porta da sala dela continua aberta, de dia e de noite. Diz que não precisa de resposta, e que Frida a leva se houver.",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000417",
+      "turn": "T000217",
+      "day": 162021,
+      "minute": 776,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na saída de Frida para o palácio, Dante lhe diz pelo Elo do Sangue, só para ela, que vá e volte logo, porque hoje ela dá banho no Rei e cuida do cabelo dele; ela responde 'Sim, Rei. Água quente?'",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000418",
+      "turn": "T000218",
+      "day": 162021,
+      "minute": 1016,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No palácio, Hilda lê na frente de Frida a resposta de Dante (sim, falará com ela, e as portas dele também estão abertas), guarda-a junto da carta dele e manda dizer: 'Diga a ele que eu li.'",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000419",
+      "turn": "T000218",
+      "day": 162021,
+      "minute": 1016,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Frida pergunta a Berta, na casinha dela, pela tina do tanoeiro; Berta conta que a vendeu com as ferramentas do marido para pagar o enterro.",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000420",
+      "turn": "T000218",
+      "day": 162021,
+      "minute": 1016,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha da casa, Frida prepara o banho do Rei numa tina comprada na rua (Gerard a traz e puxa a água, Pernida alimenta o fogo), põe os dois para fora, desfaz a fita do cabelo de Dante e lava o cabelo dele; a água molha a camisa de linho dela, que fica transparente, e ela continua com o rosto em brasa, dizendo que é só água. Pernida espia pela janela perguntando se é assim o banho de Rei; Frida joga o pano molhado no vidro. Gerard guarda a porta de fora.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000421",
+      "turn": "T000218",
+      "day": 162021,
+      "minute": 1016,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo do Sangue, Dante manda Gerard e Pernida irem ver como está Rolf; os dois saem da casa, Gerard proclamando que o Rei manda, Pernida perguntando por que agora.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 2,
+      "id": "E000422",
+      "turn": "T000219",
+      "day": 162021,
+      "minute": 1026,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha, a sós, Dante diz a Frida que ela faz o banho tão bem quanto luta e devia fazer mais; ela responde que faz os dois e agradece. Ele a convida a entrar na tina, que a água ainda está quente; ela aceita, tira a roupa e entra, sentando de frente para ele; a água transborda pelo chão.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 5,
+      "id": "E000423",
+      "turn": "T000219",
+      "day": 162021,
+      "minute": 1026,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na tina, Dante puxa Frida para o colo, cruza as mãos dela na nuca dele e lava o cabelo dela com ela colada ao corpo dele; as orelhas dela se sacodem com a água e ela ri de verdade; quando ele toca a base da orelha cortada, ela perde a voz, se aperta contra ele e diz que ninguém nunca tocou ali.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000424",
+      "turn": "T000220",
+      "day": 162021,
+      "minute": 1036,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na tina, Dante enxágua o cabelo de Frida e lhe dá um beijo curto na boca como obrigado pelo banho, dizendo que é gratidão e que o resto o tempo dirá; Frida diz 'Entendi, Rei. Foi direito, então', sai da tina e seca o chão da cozinha.",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "id": "E000425",
+      "turn": "T000221",
+      "day": 162022,
+      "minute": 316,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao anoitecer, Gerard e Pernida voltam com Rolf, que comprou no mercado provisão de estrada para cinco (pão preto, queijo, toucinho, lentilha, sal, vinho); os cinco ceiam na mesa de doze e dormem na casa, cada um num quarto.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf",
+        "npc_gerard",
+        "npc_pernida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3,
+      "id": "E000426",
+      "turn": "T000221",
+      "day": 162022,
+      "minute": 316,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Udo, armeiro anão da rua dos Ferreiros, ouvindo na rua do duelo em que Gerard fez o Rei do Norte se render e da armadura mordida por wyvern, vem à casa dos Quincy no desjejum e oferece a Gerard uma ombreira nova de aço de anão, de graça, em três dias, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte. Gerard guarda a ombreira mordida.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_berta_viuva",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_udo_armeiro",
+        "npc_gerard"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "echo_of": "E000245",
+      "echo_kind": "presente",
+      "id": "E000427",
+      "turn": "T000222",
+      "day": 162022,
+      "minute": 466,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao passar por Aden no degrau do poço, Dante tem a sombra tocada pela mão dele; até o fim do dia 23, o Vislumbre de Dante vê o peso das almas: dívida, luto e medo grande pesam na pessoa, sem dizer de quê.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "Até o fim do dia 23 da primavera, o Vislumbre de Dante vê o peso das almas: dívida, luto e medo grande aparecem como peso na pessoa, sem dizer de quê"
+      },
+      "id": "E000428",
+      "turn": "T000222",
+      "day": 162022,
+      "minute": 466,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Lírio de Prata, Celine conta a Talia que o senhor de branco respondeu pelo menino: agora tem uma terra, e que a casa visite o Lichtreich se quiser uma filial; Talia guarda os nomes e a notícia da terra.",
+      "witnesses": [],
+      "actors": [
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000429",
+      "turn": "T000222",
+      "day": 162022,
+      "minute": 466,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Lírio de Prata, Irma conta às outras moças a aposta de dados com o senhor de branco, que perdeu a hora dela e pagou sem subir; ainda não decidiu se sobe com ele.",
+      "witnesses": [],
+      "actors": [
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000430",
+      "turn": "T000222",
+      "day": 162022,
+      "minute": 466,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

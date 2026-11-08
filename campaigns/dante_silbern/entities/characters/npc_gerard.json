@@ -47,7 +47,12 @@
       "uma pinta escura no lóbulo da orelha esquerda"
     ],
     "outfit": "armadura de placas de aço polido, amassada no ombro direito e na gola pela mordida da wyvern, com sangue seco por dentro e por fora; capa branca de lã até os tornozelos, rasgada na barra e manchada de sangue e poeira de osso; luvas de malha de aço; grevas e botas de aço",
-    "apparent_age": 38
+    "apparent_age": 38,
+    "stance": {
+      "admira": "quem o impressiona na luta",
+      "nao_suporta": "quem desrespeita o rei",
+      "teme": "truque estranho que prende sem lutar"
+    }
   },
   "stats": {
     "attributes": {

@@ -223,6 +223,26 @@
         "day": 162021,
         "turn": "T000210"
       }
+    },
+    {
+      "belief": "No Lírio de Prata, Celine conta a Talia que o senhor de branco respondeu pelo menino: agora tem uma terra, e que a casa visite o Lichtreich se quiser uma filial; Talia guarda os nomes e a notícia da terra.",
+      "about": [
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "source": "witnessed",
+      "event": "E000429",
+      "confidence": "high",
+      "id": "K1685",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
     }
   ]
 }

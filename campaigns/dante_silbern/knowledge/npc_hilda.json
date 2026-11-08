@@ -1360,6 +1360,46 @@
         "day": 162021,
         "turn": "T000206"
       }
+    },
+    {
+      "belief": "No palácio, a princesa Hilda recebe Frida de pé na antessala, ouve que os Quincy partem para o Vale e escreve na mesa do secretário um bilhete a Dante, fechado com cera azul: que vá; se a ponte da Coroa demorar ou faltar algo do que o pai prometeu, que escreva a ela e não ao camareiro; a porta da sala dela continua aberta, de dia e de noite. Diz que não precisa de resposta, e que Frida a leva se houver.",
+      "about": [
+        "npc_frida",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000417",
+      "confidence": "high",
+      "id": "K1650",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000217"
+      }
+    },
+    {
+      "belief": "No palácio, Hilda lê na frente de Frida a resposta de Dante (sim, falará com ela, e as portas dele também estão abertas), guarda-a junto da carta dele e manda dizer: 'Diga a ele que eu li.'",
+      "about": [
+        "npc_frida",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000419",
+      "confidence": "high",
+      "id": "K1654",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000218"
+      }
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "turn": "T000214",
+  "session": "S0004",
+  "base_revision": 210,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 511
+  },
+  "player_input": "OOC: stance de Pernida e de Gerard sempre canônica, se o cânone tiver",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Regra de mesa: stance canônica de Gerard e Pernida"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "ajuste de mesa: Gerard ganha a stance do cânone (admira quem o impressiona na luta, não suporta quem desrespeita o rei, teme truque estranho que prende sem lutar); Pernida troca o não suporta pelo do cânone (quem insulta os Quincy) e mantém o admira da mesa; TR0004 grava a regra",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.stance",
+      "value": {
+        "admira": "quem o impressiona na luta",
+        "nao_suporta": "quem desrespeita o rei",
+        "teme": "truque estranho que prende sem lutar"
+      },
+      "reason": "OOC do jogador: stance canônica (Bleach Wiki, Gerard Valkyrie, Personalidade: elogia o adversário que o impressiona; repreende Lille Barro por deixar o corpo de Senjumaru no caminho de Yhwach; a jaula de árvores de Hikifune o inquieta, 'truque sinistro')"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.stance",
+      "value": {
+        "admira": "quem vai mesmo com medo",
+        "nao_suporta": "quem insulta os Quincy"
+      },
+      "reason": "OOC do jogador: stance canônica onde o cânone tem (Bleach Wiki, Pernida Parnkgjas, Personalidade: não perdoa quem insulta os Quincy); admira fica a da mesa (o cânone não diz); teme: o cânone não diz"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0004",
+        "scope": "mundo",
+        "turn": "T000214",
+        "text": "A profile.stance de Gerard e Pernida segue o cânone de Bleach onde ele diz (Bleach Wiki, Personalidade); a linha que o cânone não dá fica a da mesa ou vazia. Pedido do jogador em T000214."
+      },
+      "reason": "OOC do jogador: stance de Pernida e Gerard sempre canônica, se tiver"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 211,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 511,
+    "label": "K450 Primavera 22, 08:31"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T05:44:06+00:00",
+  "seal": "edf50cc1663fe4f28b3c93a0fb631a1f9ca418deb58339cf0931bb5928dd1887"
+}

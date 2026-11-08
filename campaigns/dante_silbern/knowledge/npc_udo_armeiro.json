@@ -1,0 +1,58 @@
+{
+  "holder": "npc_udo_armeiro",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Udo, armeiro anão da rua dos Ferreiros, ouvindo na rua do duelo em que Gerard fez o Rei do Norte se render e da armadura mordida por wyvern, vem à casa dos Quincy no desjejum e oferece a Gerard uma ombreira nova de aço de anão, de graça, em três dias, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte. Gerard guarda a ombreira mordida.",
+      "about": [
+        "npc_udo_armeiro",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000427",
+      "confidence": "high",
+      "id": "K1681",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
+    },
+    {
+      "belief": "No campo ao norte de Ars, Gerard, dos Quincy, fez Rolf, o Rei do Norte, se render em duas trocas diante da princesa Hilda e do barão Walter",
+      "about": [],
+      "source": "rumor",
+      "confidence": "high",
+      "via": "a rua dos Ferreiros",
+      "id": "K1688",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
+    },
+    {
+      "belief": "Os Quincy voltaram do labirinto oeste com as cinco wyverns da Coroa mortas, e o grandalhão voltou com a armadura mordida",
+      "about": [],
+      "source": "rumor",
+      "confidence": "high",
+      "via": "a rua dos Ferreiros",
+      "id": "K1689",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
+    }
+  ]
+}

@@ -3967,6 +3967,106 @@
         "day": 162021,
         "turn": "T000211"
       }
+    },
+    {
+      "belief": "Um moço de branco paga cem ouros à vista à viúva Berta pela casa de pedra da rua dos Tanoeiros, com recibo selado na casa da balança, acompanhado de um gigante de armadura amassada e capa branca.",
+      "about": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "source": "witnessed",
+      "event": "E000413",
+      "confidence": "high",
+      "id": "K1634",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000215"
+      }
+    },
+    {
+      "belief": "Na casa da balança, Dante aceita que Berta cozinhe para a casa e pergunta o salário; ela pede 300 cobres por mês, com farinha, carne, lenha e sal por conta da casa e conta escrita. Dante diz que em breve a casa parte para o Vale; Berta propõe cuidar da casa fechada por 150 cobres por mês (janelas, varrer, fogão uma vez por semana, ninguém pular o muro) e salário inteiro se alguém ficar, e pergunta quem fica. Gerard proclama que o Vale espera o Rei.",
+      "about": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "source": "witnessed",
+      "event": "E000414",
+      "confidence": "high",
+      "id": "K1639",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000216"
+      }
+    },
+    {
+      "belief": "Na casa da balança, Dante aceita os dois preços de Berta (300 cobres por mês cozinhando, 150 com a casa fechada) e paga o primeiro mês, três pratas; diz que, se o Vale precisar da cozinha dela, manda alguém buscá-la pela sombra. Berta aceita ir se for mais rápido que carroça, com a touca e a gamela, e diz que amanhã cedo está na cozinha.",
+      "about": [
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "source": "witnessed",
+      "event": "E000415",
+      "confidence": "high",
+      "id": "K1644",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000217"
+      }
+    },
+    {
+      "belief": "Udo, armeiro anão da rua dos Ferreiros, ouvindo na rua do duelo em que Gerard fez o Rei do Norte se render e da armadura mordida por wyvern, vem à casa dos Quincy no desjejum e oferece a Gerard uma ombreira nova de aço de anão, de graça, em três dias, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte. Gerard guarda a ombreira mordida.",
+      "about": [
+        "npc_udo_armeiro",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000427",
+      "confidence": "high",
+      "id": "K1680",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
+    },
+    {
+      "belief": "Ao passar por Aden no degrau do poço, Dante tem a sombra tocada pela mão dele; até o fim do dia 23, o Vislumbre de Dante vê o peso das almas: dívida, luto e medo grande pesam na pessoa, sem dizer de quê.",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000428",
+      "confidence": "high",
+      "id": "K1683",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000222"
+      }
     }
   ]
 }

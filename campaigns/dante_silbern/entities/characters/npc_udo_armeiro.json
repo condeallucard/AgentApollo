@@ -1,0 +1,90 @@
+{
+  "id": "npc_udo_armeiro",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Udo",
+    "aliases": [
+      "Udo, o armeiro"
+    ],
+    "race": "race_anao",
+    "sex": "m",
+    "birth": {
+      "year": 310,
+      "season": "inverno",
+      "day": 4
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Anão de barba ruiva trançada em duas tranças grossas presas com anéis de ferro; careca queimada de forja no alto da cabeça, com o resto do cabelo ruivo curto nas laterais; sobrancelhas grossas e chamuscadas sobre olhos cinza miúdos; nariz largo, quebrado uma vez e colado torto; pele avermelhada de fogo",
+    "build": "1,35 m, largo como um barril, peito fundo e barriga dura; braços grossos e peludos, mãos enormes de dedos curtos, cheias de pequenas queimaduras",
+    "marks": [
+      "uma queimadura em meia-lua no antebraço esquerdo",
+      "anéis de ferro nas duas tranças da barba",
+      "o nariz colado torto para a esquerda"
+    ],
+    "outfit": "avental de couro grosso, chamuscado, sobre camisa de lã cinza de mangas arregaçadas; calça de couro; botas de bico de ferro; gorro de feltro marrom na mão",
+    "personality": "Orgulhoso do ofício, direto e barulhento; quer o nome da forja ligado a obra de herói e não dá ponto sem nó",
+    "voice": "Grossa e rouca de fumaça; fala alto, como quem fala por cima do martelo",
+    "background": "Armeiro anão da rua dos Ferreiros de Ars, com forja própria; ouviu na rua do duelo de Gerard contra Rolf e da armadura mordida por wyvern",
+    "wants": "Ligar o nome da forja a uma obra de herói, para ter freguês de casa grande",
+    "wound": "",
+    "topics": [
+      "armaduras e aço",
+      "o ofício da forja",
+      "quem anda armado em Ars"
+    ],
+    "stance": {
+      "admira": "quem leva a marca da luta sem esconder"
+    },
+    "social_category": "comum",
+    "apparent_age": 45
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 15,
+      "AGI": 9,
+      "VIT": 15,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 14,
+      "current": 14
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_casa_berta_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

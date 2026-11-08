@@ -4,19 +4,21 @@
   "plan": null,
   "intentions": [
     "Guardar os nomes Quincy e Lichtreich",
-    "Saber mais do que Dante Silbern é, se ele voltar"
+    "Saber onde fica a terra do Lichtreich, para o dia em que Ars der errado"
   ],
   "mood": "aliviada como não se sentia há décadas",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162025
+  },
   "last_decision": {
-    "turn": "T000146",
-    "decision": "Solta o fôlego guardado, ri e chora ao mesmo tempo, repete Quincy e Lichtreich em voz baixa para guardar, e o leva até a porta; diz que nunca um homem pagou uma hora para lhe dar uma saída.",
+    "turn": "T000222",
+    "decision": "Guarda os nomes Quincy e Lichtreich e, sabendo por Celine que Dante agora tem uma terra, passa a querer saber onde ela fica, para o dia em que Ars der errado",
     "uses_knowledge": [
-      "K1042"
+      "K1029"
     ]
   },
   "reflections": [],
-  "wants_checked": 162015,
+  "wants_checked": 162022,
   "trajectory": "não definida",
   "static_decisions": 0,
   "last_appearance_turn": "T000146"

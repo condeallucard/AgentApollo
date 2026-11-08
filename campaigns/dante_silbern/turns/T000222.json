@@ -1,0 +1,474 @@
+{
+  "turn": "T000222",
+  "session": "S0004",
+  "base_revision": 218,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 316
+  },
+  "player_input": "(continuação do pulo) manhã do dia 23: Berta cozinha, a casa se apronta para o Vale",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Manhã do dia 23: Berta assume a cozinha, Frida treina com Gerard, Aden dá uma bênção pequena, e o armeiro Udo oferece uma ombreira nova a Gerard"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Tick do dia 23: iniciativas de Berta (cozinha, i1), Frida (treino com Gerard, G2), Talia (sabe por Celine da terra do Lichtreich) e Irma (conta a aposta; nada visível ao PC). Bênção pequena devida de Aden, sem pedido: peso das almas no Vislumbre até o fim do dia. Eco do duelo E000245 (presente): o armeiro Udo oferece a ombreira. Partida para o Vale a decidir.",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta_viuva",
+      "decision": "Chega antes do galo com a gamela e a farinha, passa a mão na tina nova encaixada na marca da velha, acende o fogão e serve o desjejum; diz a Rolf que ele pagou caro o toucinho e que a carne, daqui em diante, ela compra",
+      "uses_knowledge": [
+        "K1646"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Comprar ela mesma a carne e os mantimentos da casa",
+          "Cuidar da casa fechada enquanto os Quincy estiverem no Vale"
+        ],
+        "mood": "no lugar dela, de concha na mão"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Treina facas com Gerard no pátio ao clarear, corrigindo o pé de trás",
+      "uses_knowledge": [
+        "K1671"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Treina Frida com a vara de freixo ao clarear; no desjejum ri de Rolf; à oferta do armeiro, ergue a ombreira mordida e não a entrega",
+      "uses_knowledge": [
+        "K1673"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Assiste ao treino; no desjejum diz que pagou o preço certo e cala diante da concha de Berta",
+      "uses_knowledge": [
+        "K1672"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_talia_lirio",
+      "decision": "Guarda os nomes Quincy e Lichtreich e, sabendo por Celine que Dante agora tem uma terra, passa a querer saber onde ela fica, para o dia em que Ars der errado",
+      "uses_knowledge": [
+        "K1029"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Guardar os nomes Quincy e Lichtreich",
+          "Saber onde fica a terra do Lichtreich, para o dia em que Ars der errado"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_irma_lirio",
+      "decision": "Conta às outras a aposta do senhor de branco e deixa para outra noite a decisão de subir com ele",
+      "uses_knowledge": [
+        "K1011"
+      ],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Decidir em outra noite se sobe com Dante"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_udo_armeiro",
+      "decision": "Vem à casa dos Quincy oferecer a Gerard uma ombreira nova de aço de anão, de graça, em três dias de forja, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte; a ombreira mordida fica com Gerard",
+      "uses_knowledge": [
+        "K1688",
+        "K1689"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Forjar a ombreira de Gerard se o senhor dos Quincy aceitar"
+        ],
+        "mood": "maravilhado com a mordida, ansioso pela resposta"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_udo_armeiro.json",
+      "value": {
+        "id": "npc_udo_armeiro",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Udo",
+          "aliases": [
+            "Udo, o armeiro"
+          ],
+          "race": "race_anao",
+          "sex": "m",
+          "birth": {
+            "year": 310,
+            "season": "inverno",
+            "day": 4
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Anão de barba ruiva trançada em duas tranças grossas presas com anéis de ferro; careca queimada de forja no alto da cabeça, com o resto do cabelo ruivo curto nas laterais; sobrancelhas grossas e chamuscadas sobre olhos cinza miúdos; nariz largo, quebrado uma vez e colado torto; pele avermelhada de fogo",
+          "build": "1,35 m, largo como um barril, peito fundo e barriga dura; braços grossos e peludos, mãos enormes de dedos curtos, cheias de pequenas queimaduras",
+          "marks": [
+            "uma queimadura em meia-lua no antebraço esquerdo",
+            "anéis de ferro nas duas tranças da barba",
+            "o nariz colado torto para a esquerda"
+          ],
+          "outfit": "avental de couro grosso, chamuscado, sobre camisa de lã cinza de mangas arregaçadas; calça de couro; botas de bico de ferro; gorro de feltro marrom na mão",
+          "personality": "Orgulhoso do ofício, direto e barulhento; quer o nome da forja ligado a obra de herói e não dá ponto sem nó",
+          "voice": "Grossa e rouca de fumaça; fala alto, como quem fala por cima do martelo",
+          "background": "Armeiro anão da rua dos Ferreiros de Ars, com forja própria; ouviu na rua do duelo de Gerard contra Rolf e da armadura mordida por wyvern",
+          "wants": "Ligar o nome da forja a uma obra de herói, para ter freguês de casa grande",
+          "wound": "",
+          "topics": [
+            "armaduras e aço",
+            "o ofício da forja",
+            "quem anda armado em Ars"
+          ],
+          "stance": {
+            "admira": "quem leva a marca da luta sem esconder"
+          },
+          "social_category": "comum",
+          "apparent_age": 45
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 15,
+            "AGI": 9,
+            "VIT": 15,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 14,
+            "current": 14
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_casa_berta_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "figurante que decide com consequência: o armeiro do eco do duelo (E000245)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_udo_armeiro.json",
+      "value": {
+        "from": "npc_udo_armeiro",
+        "edges": [
+          {
+            "to": "npc_gerard",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Pôr o ombro dele dentro do aço da forja e dizer na porta que armou o homem que venceu o Rei do Norte",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_rolf",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Nada dele: é o vencido da história que a forja vai contar",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_dante",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Freguês de casa grande para a forja",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "laços do armeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "path": "location",
+      "value": "loc_casa_berta_ars",
+      "reason": "chega antes do galo para cozinhar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "path": "profile.body",
+      "value": "Pele clara, curtida de sol só nos antebraços e no pescoço; seios grandes e baixos, de aréolas largas, rosado-pálidas, e mamilos pequenos; ventre redondo e macio, com estrias claras dos lados; pelos grisalhos; uma pinta grande e escura no ombro esquerdo",
+      "reason": "corpo sob a roupa completo (aviso BODY_MISSING; OOC do jogador das aréolas)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_udo_armeiro",
+      "item": {
+        "belief": "No campo ao norte de Ars, Gerard, dos Quincy, fez Rolf, o Rei do Norte, se render em duas trocas diante da princesa Hilda e do barão Walter",
+        "about": [],
+        "source": "rumor",
+        "confidence": "high",
+        "via": "a rua dos Ferreiros"
+      },
+      "label": "duelo"
+    },
+    {
+      "holder": "npc_udo_armeiro",
+      "item": {
+        "belief": "Os Quincy voltaram do labirinto oeste com as cinco wyverns da Coroa mortas, e o grandalhão voltou com a armadura mordida",
+        "about": [],
+        "source": "rumor",
+        "confidence": "high",
+        "via": "a rua dos Ferreiros"
+      },
+      "label": "wyvern"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Udo, armeiro anão da rua dos Ferreiros, ouvindo na rua do duelo em que Gerard fez o Rei do Norte se render e da armadura mordida por wyvern, vem à casa dos Quincy no desjejum e oferece a Gerard uma ombreira nova de aço de anão, de graça, em três dias, em troca de dizer na porta da forja que armou o homem que venceu o Rei do Norte. Gerard guarda a ombreira mordida.",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_berta_viuva",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_udo_armeiro",
+        "npc_gerard"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "echo_of": "E000245",
+      "echo_kind": "presente"
+    },
+    {
+      "type": "social",
+      "summary": "Ao passar por Aden no degrau do poço, Dante tem a sombra tocada pela mão dele; até o fim do dia 23, o Vislumbre de Dante vê o peso das almas: dívida, luto e medo grande pesam na pessoa, sem dizer de quê.",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "Até o fim do dia 23 da primavera, o Vislumbre de Dante vê o peso das almas: dívida, luto e medo grande aparecem como peso na pessoa, sem dizer de quê"
+      }
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Lírio de Prata, Celine conta a Talia que o senhor de branco respondeu pelo menino: agora tem uma terra, e que a casa visite o Lichtreich se quiser uma filial; Talia guarda os nomes e a notícia da terra.",
+      "witnesses": [],
+      "actors": [
+        "npc_celine_lirio",
+        "npc_talia_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Lírio de Prata, Irma conta às outras moças a aposta de dados com o senhor de branco, que perdeu a hora dela e pagou sem subir; ainda não decidiu se sobe com ele.",
+      "witnesses": [],
+      "actors": [
+        "npc_irma_lirio"
+      ],
+      "location": "loc_lirio_prata_ars",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_berta_viuva",
+      "npc_udo_armeiro"
+    ],
+    "summary": "Cozinha da casa da rua dos Tanoeiros, manhã do dia 23, no desjejum: Berta cozinha; Gerard, Frida, Pernida e Rolf à mesa de doze, com a provisão de estrada pronta; o armeiro anão Udo oferece a Gerard ombreira nova de graça em três dias. Dante vê o peso das almas até a noite (bênção de Aden). Partida para o Vale a decidir.",
+    "situation": "Casa da rua dos Tanoeiros, manhã do dia 23 da primavera, no desjejum: Udo, armeiro anão, espera resposta à oferta da ombreira; provisão pronta; partida para o Vale a decidir.",
+    "last_image": "Berta enche a tigela de Udo sem perguntar, e a provisão de Rolf espera empilhada na ponta da mesa."
+  },
+  "menu": {
+    "options": [
+      "Aceitar a oferta de Udo, e partir para o Vale hoje: a ombreira fica para a volta.",
+      "Partir agora, por Schatten, com Gerard, Pernida, Frida e Rolf; Berta cuida da casa fechada.",
+      "Partir pela estrada, com Rolf e a provisão, para ver os povoados chegando.",
+      "Decidir na mesa de doze quem vai ao Vale e quem fica em Ars."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da rua dos Tanoeiros · 🕰️ Dia 23 da primavera de K450, madrugada → manhã · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Segundo mês de Berta (dia 52 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nO galo da rua dos Tanoeiros ainda não cantou quando o portão range.\n\nBerta entra no escuro azul com a gamela de pão debaixo do braço, a touca engomada branca como uma vela e um saco de farinha no ombro. Atravessa o pátio sem lanterna, porque conhece cada pedra, e empurra a porta da cozinha.\n\nPara.\n\nA tina de carvalho nova está encostada na parede, em cima da marca redonda e mais clara que a velha deixou na pedra. Encaixa quase exata, um dedo maior de cada lado.\n\nBerta fica olhando um tempo. Depois larga a gamela na mesa, chega perto e passa a mão grossa pela borda, sentindo o veio da madeira e as cintas de ferro, como o marido devia passar.\n\n— Carvalho bom — diz, para ninguém. — Cinta bem batida.\n\nE vai acender o fogão.\n\n---\n\nQuando o céu clareia sobre o muro leste, o pátio já está ocupado.\n\nFrida e Gerard estão no meio da terra batida, ela de camisa de linho e calça branca, as duas facas curtas na mão, ele sem a ombreira, de túnica, com uma vara de freixo do tamanho de uma lança. Gerard ataca devagar, de propósito, e mesmo devagar a vara assobia.\n\n— O pé, mocinha! O pé de trás está dormindo!\n\nFrida corrige o pé de trás. Gira por dentro da vara, a faca da esquerda para no meio palmo da costela dele, e as orelhas estão em pé, atentas, desde a primeira troca.\n\n— Melhor! — troveja Gerard. — Quase um milagre pequeno!\n\n— Quase — diz Frida, que conhece os próprios limites, e repete o giro.\n\nRolf assiste encostado no poço, de braços cruzados, mastigando um pedaço de pão de ontem. Pernida está sentado no muro, as pernas balançando, contando em voz baixa quantas vezes a vara passa perto e quantas a faca chega.\n\nNo degrau do poço, ao lado de Rolf, sem que Rolf saiba, Aden está sentado de olhos fechados, a manga esquerda vazia. Quando Dante sai para o pátio e passa por ele, a mão direita de Aden se estende sem pressa e toca, de leve, a sombra de Dante no chão, onde ela cruza o degrau. Só isso.\n\nO mundo pesa diferente.\n\nDante sente antes de entender. O Vislumbre continua aberto como sempre, mas agora há mais nele: cada pessoa no pátio carrega um peso que não é do corpo. Gerard é leve como uma fogueira. Pernida não pesa nada que Dante saiba nomear. Rolf traz um peso antigo e assentado, que ele carrega sem curvar. Frida, ao terminar o giro, não pesa nada que puxe para baixo.\n\nPela janela da cozinha, Berta. O peso de Berta é grande, velho, de inverno, e é o único no pátio que puxa para o chão.\n\n🌌 Bênção pequena de Aden, sem pedido: até o fim do dia 23, o Vislumbre de Dante vê o peso das almas: dívida, luto e medo grande aparecem como peso na pessoa, sem dizer de quê.\n\nAden recolhe a mão para o joelho. Não diz nada.\n\n---\n\nO desjejum é mingau de aveia com mel, pão quente da gamela de Berta, que estala quando se parte, e o toucinho de Rolf frito na frigideira grande. Berta serve de pé, com a concha, e enche a tigela de Gerard três vezes antes que ele peça.\n\n— Quem comprou este toucinho? — pergunta, virando uma fatia no garfo. — Pagou demais.\n\n— Paguei o preço certo — diz Rolf.\n\n— Pagou o preço de quem tem cara de estrangeiro. — Berta vira a fatia de novo. — Da próxima vez, a carne quem compra sou eu.\n\nRolf abre a boca, olha para a concha na mão dela e fecha a boca.\n\n— Ele perdeu! — Gerard bate na mesa, e as tigelas pulam. — O Rei do Norte perdeu duas vezes! Uma para mim, outra para a cozinheira!\n\nEstão rindo quando batem no portão.\n\nÉ um anão. Quase da largura do portão e só um pouco mais alto que a tranca, a barba ruiva trançada em duas tranças grossas presas com anéis de ferro, careca queimada de forja no alto da cabeça, sobrancelhas grossas chamuscadas sobre olhos cinza miúdos. O nariz largo foi quebrado uma vez e colou torto. Usa avental de couro grosso, chamuscado, sobre camisa de lã cinza de mangas arregaçadas, e os antebraços peludos têm uma queimadura em meia-lua no esquerdo. Botas de bico de ferro. Na mão, um gorro de feltro que ele torce.\n\n— Udo, armeiro, da rua dos Ferreiros — diz, alto, com a voz grossa e rouca de fumaça, por cima de um martelo que não está ali. — Procuro o grandalhão que fez o Rei do Norte se render no campo, na frente da princesa e do barão. — Os olhos miúdos acham Gerard na mesa e se arregalam. — Esse. E dizem na rua que ele voltou do labirinto com a armadura mordida por wyvern.\n\nGerard se levanta. A cozinha encolhe.\n\n— Dizem a verdade! — Ele pega a ombreira do banco e a ergue contra a janela. A luz da manhã passa pelos quatro furos. — Eis a mordida!\n\nUdo chega perto da ombreira como quem chega perto de uma relíquia. Passa o polegar enorme pela borda dos furos, pelo vinco.\n\n— Aço bom, mal batido no ombro — resmunga. — Quem fez isto não pensou em wyvern. — Vira para Dante, porque é para quem todos olham quando o assunto é decisão. — Senhor. Eu faço uma ombreira nova para ele. De graça. Aço de anão, batido para aguentar dente e garra. Três dias de forja. — Torce o gorro. — Em troca, só quero poder dizer na minha porta que fui eu que armei o homem que venceu o Rei do Norte.\n\n— A mordida fica comigo! — troveja Gerard, abraçando a ombreira velha contra o peito.\n\n— Fica — diz Udo, rápido. — Pendura na parede, põe num altar, faz o que quiser. Eu quero o ombro dele dentro do meu aço, não a lata velha.\n\nRolf, do outro lado da mesa, olha para o anão com o rosto sem expressão nenhuma de quem acabou de ouvir, pela terceira vez em dois dias, que perdeu.\n\nBerta enche a tigela de Udo sem perguntar, porque gente que chega no desjejum come.\n\nA provisão de Rolf está empilhada na ponta da mesa, pronta, e a manhã do dia 23 está inteira pela frente.\n\n1. Aceitar a oferta de Udo, e partir para o Vale hoje: a ombreira fica para a volta.\n2. Partir agora, por Schatten, com Gerard, Pernida, Frida e Rolf; Berta cuida da casa fechada.\n3. Partir pela estrada, com Rolf e a provisão, para ver os povoados chegando.\n4. Decidir na mesa de doze quem vai ao Vale e quem fica em Ars.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162022,
+    "to_day": 162022,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_lina_candeeiro age fora de cena — lance: avança o próprio plano: Servir fregueses tardios e fechar as contas da noite (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mara_casa age fora de cena — lance: mexe com Vera (npc_vera_casa), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_vera_casa) — se contraria o que ele quer, o próximo: descobre o que não viu: E000179 «Dante aceita a mão de Vera, senta ao lado dela e a beija com carinho. Ela corresponde, toca sua nuca…» (motivo: E000179); grave como ele soube (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_silas_tecidos age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Encontrar escolta confiável para uma remessa de tecidos (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_udo_armeiro age em cena (está presente) — pelo que quer: Forjar a ombreira de Gerard se o senhor dos Quincy aceitar (motivo: i1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 10"
+    ],
+    "events": []
+  },
+  "revision_after": 219,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 466,
+    "label": "K450 Primavera 23, 07:46"
+  },
+  "assigned": {
+    "events": [
+      "E000427",
+      "E000428",
+      "E000429",
+      "E000430"
+    ],
+    "knowledge": [
+      "K1675",
+      "K1676",
+      "K1677",
+      "K1678",
+      "K1679",
+      "K1680",
+      "K1681",
+      "K1682",
+      "K1683",
+      "K1684",
+      "K1685",
+      "K1686",
+      "K1687",
+      "K1688",
+      "K1689"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T07:17:02+00:00",
+  "seal": "a4f9007fd6edb2ade79ad34d04f3b89d405f7bb9afe53eb546740bb412cef498"
+}

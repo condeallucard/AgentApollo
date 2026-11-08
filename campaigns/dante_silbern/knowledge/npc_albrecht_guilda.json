@@ -1247,6 +1247,26 @@
         "day": 162020,
         "turn": "T000198"
       }
+    },
+    {
+      "belief": "Na guilda, Frida entrega a Albrecht a resposta de Dante: o Lichtreich dá tudo o que a filial do Vale precisar; Albrecht diz que escreve hoje ao mestre regional, a favor.",
+      "about": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000416",
+      "confidence": "high",
+      "id": "K1648",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000217"
+      }
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "id": "loc_casa_balanca_ars",
+  "name": "Casa da balança de Ars",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "state": "Casa de pedra junto do mercado de Ars onde a balança pública pesa e afere mercadoria; no balcão dos fundos, os escribas lavram e selam vendas, aluguéis e contratos entre gente comum (criação do GM, T000215)",
+  "changes": []
+}

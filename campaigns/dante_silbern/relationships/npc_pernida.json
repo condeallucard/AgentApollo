@@ -59,6 +59,16 @@
       "bond": 2,
       "attitude": "friendly",
       "wants": "entender por que ela tem medo e vai mesmo assim; não perdê-la no labirinto"
+    },
+    {
+      "to": "npc_rolf",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Entender por que o Rei do Norte se rendeu e ainda anda com os Quincy",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

@@ -21,23 +21,22 @@
     }
   ],
   "intentions": [
-    "Levar a Albrecht a resposta: o Lichtreich dá tudo o que a filial precisar",
-    "Avisar Hilda no palácio da partida para o Vale",
-    "Arrumar as coisas da casa para a viagem ao Vale até o meio-dia"
+    "Que o Rei a chame de novo para o banho, sem pedir dele mais do que ele dá",
+    "Arrumar as coisas da casa para a viagem ao Vale"
   ],
-  "mood": "com três recados e uma mudança",
+  "mood": "quieta e contente, de orelhas que sobem sozinhas",
   "trajectory": "Entrou num labirinto A pela primeira vez, atrás do rei.",
-  "wants_checked": 162021,
+  "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000210",
-    "decision": "Leva a resposta à guilda e depois passa no palácio para avisar Hilda da partida, antes do meio-dia",
+    "turn": "T000222",
+    "decision": "Treina facas com Gerard no pátio ao clarear, corrigindo o pé de trás",
     "uses_knowledge": [
-      "K1602"
+      "K1671"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000210",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000222",
   "next_initiative": {
-    "day": 162022
+    "day": 162025
   }
 }

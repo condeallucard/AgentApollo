@@ -1,32 +1,35 @@
 {
   "location": "loc_casa_berta_ars",
-  "time_label": "manhã do dia 22",
+  "time_label": "manhã do dia 23",
   "present": [
     "pc_dante",
+    "npc_frida",
+    "npc_gerard",
+    "npc_pernida",
+    "npc_rolf",
     "npc_aden",
     "npc_berta_viuva",
-    "npc_gerard",
-    "npc_pernida"
+    "npc_udo_armeiro"
   ],
-  "situation": "Cozinha da casa da viúva Berta, fim da manhã do dia 22: Berta baixou a casa para 100 ouros à vista, com recibo e selo no escriba, e se ofereceu para cozinhar para a casa com salário; Gerard e Pernida na porta da cozinha; Frida na guilda e depois no palácio avisando Hilda; Rolf no mercado. Partida para o Vale a decidir.",
+  "situation": "Casa da rua dos Tanoeiros, manhã do dia 23 da primavera, no desjejum: Udo, armeiro anão, espera resposta à oferta da ombreira; provisão pronta; partida para o Vale a decidir.",
   "recent": [
-    "Dante e Hilda passam a noite juntos (elipse no limiar); no sonho da madrugada, Aden lhe dá a Guarda das Almas (bênção nova S).",
-    "Manhã do dia 22: Dante sai do palácio à vista dos criados; Hilda mostra a carta ao pai no desjejum (Konrad devolve e vai dizer no jantar que o curador é da estrada de Ars); Bruno entrega o Foro Silbern na casa da Berta; Frida pergunta se o Vale dá a casa da filial.",
-    "Dante manda dizer a Albrecht que o Lichtreich dá tudo o que a filial precisar e manda arrumar as coisas para o Vale; Rolf vai junto; Celine manda bilhete chamando Dante ao Lírio de Prata.",
-    "Gerard e Pernida voltam sem candidato; Celine recebe a resposta (terra; filial no Lichtreich); Frida vai avisar Hilda; Berta pede 140 ouros pela casa.",
-    "Dante mostra a Berta o que a casa vai ser; ela baixa para 100 ouros e se oferece para cozinhar para a casa, com salário."
+    "Dante responde a Hilda pela Frida e, pelo Elo, manda Frida voltar logo para lhe dar banho e cuidar do cabelo dele",
+    "Dante manda Gerard e Pernida ver Rolf pelo Elo, elogia Frida e a convida a entrar na tina com ele",
+    "Dante põe Frida no colo, as mãos dela na nuca dele, e lava o cabelo dela bem junto do corpo",
+    "Dante fecha o banho com um beijo de gratidão a Frida, sem romance; à noite Rolf volta com provisão e a casa dorme; pulo para a manhã do dia 23",
+    "Manhã do dia 23: Berta assume a cozinha, Frida treina com Gerard, Aden dá uma bênção pequena, e o armeiro Udo oferece uma ombreira nova a Gerard"
   ],
-  "last_image": "Berta pega de volta a colher de pau e espera, com a outra mão no quadril, o moço de branco responder às duas coisas.",
+  "last_image": "Berta enche a tigela de Udo sem perguntar, e a provisão de Rolf espera empilhada na ponta da mesa.",
   "pending_menu": {
     "options": [
-      "Aceitar os 100 ouros e ir com ela agora ao escriba da casa da balança.",
-      "Aceitar a casa e a cozinha, e perguntar quanto ela quer por mês.",
-      "Pagar os 140 que ela pediu primeiro: o que passa dos 100 é o salário adiantado da cozinha.",
-      "Fechar só a casa e deixar a cozinha para quando voltarem do Vale."
+      "Aceitar a oferta de Udo, e partir para o Vale hoje: a ombreira fica para a volta.",
+      "Partir agora, por Schatten, com Gerard, Pernida, Frida e Rolf; Berta cuida da casa fechada.",
+      "Partir pela estrada, com Rolf e a provisão, para ver os povoados chegando.",
+      "Decidir na mesa de doze quem vai ao Vale e quem fica em Ars."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000211"
+    "served_turn": "T000222"
   },
   "pending_question": null,
-  "updated_turn": "T000213"
+  "updated_turn": "T000224"
 }

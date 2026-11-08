@@ -26,17 +26,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o Vale do Freixo"
+    "Ver como está Rolf, e entender por que o Rei mandou agora"
   ],
-  "mood": "curioso com o Vale",
+  "mood": "curioso, com duas perguntas sem resposta",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Pergunta se cem é menos que cento e dezesseis, e depois se ela vai cozinhar para eles",
+    "turn": "T000221",
+    "decision": "Volta com Gerard e Rolf, pergunta por que o chão está molhado e conclui que banho de Rei é molhado assim",
     "uses_knowledge": [
-      "K1515"
+      "K1663"
     ]
   },
   "reflections": [
@@ -55,9 +55,13 @@
       ]
     }
   ],
-  "trajectory": "A mão cuida das contas da casa nova.",
-  "wants_checked": 162021,
+  "trajectory": {
+    "procura": "entender o mundo e as pessoas ao lado do Rei",
+    "evita": "ficar sem resposta para o que vê",
+    "oferece": "a mão do Rei: o que toca, aprende e devolve a ele"
+  },
+  "wants_checked": 162022,
   "static_decisions": 1,
-  "last_appearance_turn": "T000211",
+  "last_appearance_turn": "T000222",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

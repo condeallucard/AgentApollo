@@ -1,0 +1,35 @@
+{
+  "from": "npc_udo_armeiro",
+  "edges": [
+    {
+      "to": "npc_gerard",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Pôr o ombro dele dentro do aço da forja e dizer na porta que armou o homem que venceu o Rei do Norte",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_rolf",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Nada dele: é o vencido da história que a forja vai contar",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_dante",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Freguês de casa grande para a forja",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

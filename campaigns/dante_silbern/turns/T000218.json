@@ -1,0 +1,287 @@
+{
+  "turn": "T000218",
+  "session": "S0004",
+  "base_revision": 214,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 776
+  },
+  "player_input": "Mandar resposta escrita pela Frida: sim, fala com ela, e as portas também estão abertas. Pelo Elo, privado, dizer a Frida que vá logo e volte, porque hoje ela dá banho no Rei e cuida do cabelo longo de Dante.",
+  "intent": {
+    "type": "social.interaction",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante responde a Hilda pela Frida e, pelo Elo, manda Frida voltar logo para lhe dar banho e cuidar do cabelo dele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A casa de pedra do tanoeiro tem uma tina grande de banho?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a casa foi construída por um tanoeiro, que faz barris e tinas; casa de oito quartos para uma família grande",
+      "roll": 100,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000290"
+    }
+  ],
+  "resolution": "Sem resistência: sem dado. Frida aceita pelo Elo e leva a resposta (Hilda: 'diga a ele que eu li'). Oráculo (provável, 70%): a casa tem tina? d100 100 → NÃO excepcional: não há tina, e a do tanoeiro Berta vendeu com as ferramentas para pagar o enterro (só ficou a marca redonda no chão da cozinha). Frida compra uma na rua por 42 cobres; o banho começa no fim da tarde; a camisa dela molha; Pernida espia e leva o pano no vidro.",
+  "npc_decisions": [
+    {
+      "npc": "npc_hilda",
+      "decision": "Lê a resposta de Dante na frente de Frida, guarda junto da carta dele e manda só: 'Diga a ele que eu li'",
+      "uses_knowledge": [
+        "K1650"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "contente sem mostrar, com a resposta guardada junto da carta"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Aceita pelo Elo dar banho no Rei e cuidar do cabelo dele, corada; leva a resposta a Hilda, compra a tina, prepara o banho, põe Gerard e Pernida para fora e faz o serviço direito, sem parar quando a camisa molha",
+      "uses_knowledge": [
+        "K1649"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Terminar o banho e pentear o cabelo do Rei direito",
+          "Arrumar as coisas da casa para a viagem ao Vale"
+        ],
+        "mood": "envergonhada até as orelhas e teimosa em fazer o serviço direito"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Traz da rua a maior tina, puxa vinte baldes do poço e se posta de fora da porta da cozinha como guarda do banho do Rei, proclamando que ninguém passa",
+      "uses_knowledge": [
+        "K1642"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": {
+          "procura": "glória ao lado do Rei, e no Vale quem tenha fogo para ser Quincy",
+          "evita": "recuar de luta ou deixar o Rei sem guarda",
+          "oferece": "a força e a voz do coração do Rei em toda porta"
+        },
+        "mood": "orgulhoso da tina e do posto na porta"
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Alimenta o fogo perguntando como é banho de Rei; posto para fora, espia pela janela para entender, e some quando o pano molhado bate no vidro",
+      "uses_knowledge": [
+        "K1643"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": {
+          "procura": "entender o mundo e as pessoas ao lado do Rei",
+          "evita": "ficar sem resposta para o que vê",
+          "oferece": "a mão do Rei: o que toca, aprende e devolve a ele"
+        },
+        "mood": "curioso, com uma pergunta nova sem resposta"
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios extremamente grandes, pesados e altos, que a fazem andar com os ombros um pouco para trás; aréolas largas e redondas, de um castanho-rosado escuro, um pouco mais escuras que as sardas do peito, e mamilos grossos e salientes",
+      "reason": "retrato do corpo completo antes de narrar (OOC do jogador: aréolas e mamilos; policies/content.md)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.outfit",
+      "value": "o uniforme do Lichtreich ajustado ao corpo dela: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, cortado largo no peito para os seios extremamente grandes e fechado na cintura; botões com a cruz de cinco pontas, no lugar dos de osso; cinto preto de fivela trabalhada logo abaixo do peito, com as duas facas curtas; calça branca justa nas pernas musculosas; botas brancas de cano, de couro engraxado; sem manto, ainda sem posto; por baixo do casaco, uma camisa curta de linho branco fino, sem mangas",
+      "reason": "o que ela veste por baixo do casaco, antes de narrar"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_frida.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_berta_viuva",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que a cozinheira da casa tenha o que precisa e não passe aperto",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "laço novo: Frida conhece Berta, a cozinheira da casa"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -42,
+      "reason": "tina de banho do tanoeiro da frente e uma barra de sabão de cinza (Frida paga com a bolsa do Rei)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "tina_banho_com_sabao",
+        "region": "loc_ars",
+        "price_copper": 42,
+        "turn": "T000218",
+        "basis": "tina grande de carvalho cintada de ferro, de tanoeiro da rua dos Tanoeiros, mais uma barra de sabão de cinza; régua: uns quatro dias de trabalho de artesão (1 diária simples = 10 cobres), acima do cobertor (15) e da mochila; a tabela não tem tina"
+      },
+      "reason": "preço novo praticado"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A casa de pedra do tanoeiro tem uma tina grande de banho? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na saída de Frida para o palácio, Dante lhe diz pelo Elo do Sangue, só para ela, que vá e volte logo, porque hoje ela dá banho no Rei e cuida do cabelo dele; ela responde 'Sim, Rei. Água quente?'",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No palácio, Hilda lê na frente de Frida a resposta de Dante (sim, falará com ela, e as portas dele também estão abertas), guarda-a junto da carta dele e manda dizer: 'Diga a ele que eu li.'",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_prata",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Frida pergunta a Berta, na casinha dela, pela tina do tanoeiro; Berta conta que a vendeu com as ferramentas do marido para pagar o enterro.",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_berta_viuva"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha da casa, Frida prepara o banho do Rei numa tina comprada na rua (Gerard a traz e puxa a água, Pernida alimenta o fogo), põe os dois para fora, desfaz a fita do cabelo de Dante e lava o cabelo dele; a água molha a camisa de linho dela, que fica transparente, e ela continua com o rosto em brasa, dizendo que é só água. Pernida espia pela janela perguntando se é assim o banho de Rei; Frida joga o pano molhado no vidro. Gerard guarda a porta de fora.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_gerard"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_casa_berta_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 240
+  },
+  "scene": {
+    "summary": "Cozinha da casa da rua dos Tanoeiros, fim da tarde do dia 22: Dante na tina de carvalho nova, Frida ajoelhada atrás dele com a camisa de linho molhada e transparente, penteando o cabelo dele; Gerard guarda a porta de fora; Pernida foi enxotado da janela; Aden no degrau do poço, de costas para a janela. Hilda leu a resposta. Partida para o Vale amanhã cedo.",
+    "last_image": "Frida, ajoelhada atrás da tina, separa a primeira mecha do cabelo dele com o pente de osso, sem olhar para baixo, com as orelhas caídas e as bochechas em brasa."
+  },
+  "menu": {
+    "options": [
+      "Puxar conversa enquanto ela penteia: perguntar como está o sangue nela, três dias depois.",
+      "Dizer, sem se virar, que ela faz isso tão bem quanto luta.",
+      "Chamar Frida para dentro da tina, que a água ainda está quente.",
+      "Pelo Elo, mandar Gerard e Pernida ao mercado, atrás de Rolf."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Casa da rua dos Tanoeiros · 🕰️ Dia 22 da primavera de K450, começo da tarde → fim da tarde · 📅 O arauto da Coroa chega a Freixo e anuncia a cessão do Vale (dia 43 da primavera) · Segundo mês de Berta (dia 52 da primavera) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão)\n\nDante escreve no verso do próprio bilhete de Hilda, apoiado na borda do poço, com o carvão que Pernida tira do fogão sem que ninguém peça:\n\n> *Sim. Falarei com você.*\n> *E as minhas portas também estão abertas.*\n> *— D.*\n\nDobra em quatro e entrega a Frida. Ela guarda o papel dentro do casaco, contra o peito, e já está se virando para o portão quando a voz dele chega por outro caminho.\n\nNão pelo ar. Pelo sangue. Uma corrente quente que sobe da gota que ela bebeu no vinho, três dias atrás, e fala dentro dela com a voz grave e baixa dele, só para ela:\n\n*Vá logo e volte logo. Hoje você dá banho no Rei. E cuida do cabelo dele.*\n\nFrida para no meio do passo.\n\nAs duas orelhas de cão sobem retas, as duas ao mesmo tempo, até a ponta cortada da esquerda. O rubor começa nas sardas escuras do alto do peito, sobe pelo pescoço e chega às maçãs do rosto, e ela fica parada no pátio, de costas para todos, com a mão ainda no portão.\n\nA resposta volta pelo mesmo fio, um pouco atrasada:\n\n*...Sim, Rei.* Uma pausa. *Água quente?*\n\n— Por que ela ficou vermelha? — pergunta Pernida.\n\n— Sol — diz Frida, sem se virar.\n\nPernida olha para o sol, depois para Frida.\n\n— O sol esquentou só você?\n\n— Subi a ladeira correndo — corrige Frida, e sai pelo portão sem fechar.\n\nGerard, que não ouviu nada, levanta a ombreira mordida contra a luz.\n\n— Ela corre bem, essa! Fui eu que ensinei o passo!\n\n---\n\nFrida volta no meio da tarde, com a poeira do palácio de novo nas botas.\n\n— A princesa leu na minha frente — diz, de pé diante de Dante, olhando um ponto um palmo à esquerda da orelha dele. — Guardou junto com a outra carta. Disse: \"Diga a ele que eu li.\" — Engole. — Só isso, Rei.\n\nDepois vai direto para a cozinha procurar a tina.\n\nNão acha. O fogão largo de pedra, a mesa de doze, os ganchos vazios. No chão, junto da parede, só uma marca redonda e mais clara na pedra, do tamanho de uma tina grande, onde uma ficou por muitos anos e não está mais.\n\n🔮 Oráculo (provável, 70%): a casa do tanoeiro tem uma tina grande de banho? → d100 = 100 → NÃO (excepcional)\n⚙️ provável: a casa foi feita por um tanoeiro, que faz barris e tinas\n\nFrida desce as duas portas até a casinha de Berta. Volta com a resposta e com a cara de quem ouviu mais do que perguntou.\n\n— A tina do tanoeiro ela vendeu — diz, para Dante, baixo. — Junto com as ferramentas dele. Pra pagar o enterro.\n\nO pátio fica quieto um instante. Em cima do muro, o gato malhado do vizinho se lambe.\n\n— Na rua tem tanoeiro de porta em porta — diz Frida, mais firme. — Eu compro uma.\n\n⚖️ Tina de banho do tanoeiro da frente, com uma barra de sabão de cinza: 42 cobres (pela régua: quatro dias de trabalho de artesão).\n\nQuem traz a tina é Gerard. Desce a rua, volta com ela na cabeça como um chapéu de carvalho, cintada de ferro, larga o bastante para um homem de quase dois metros sentar com as pernas dobradas, e entra pela porta da cozinha de lado, raspando a armadura no batente.\n\n— Uma tina digna de um Rei! — anuncia. — Escolhi a maior da rua. O tanoeiro chorou!\n\n— Ele chorou porque você pechinchou gritando — diz Frida, que foi quem pagou.\n\n— Eu não gritei! Proclamei!\n\nGerard puxa vinte baldes do poço sem suar, um atrás do outro, com o balde sumindo inteiro na mão dele. Pernida alimenta o fogão, ajoelhado, enfiando lenha e olhando a chama de perto demais.\n\n— Por que o Rei precisa de água quente, se a fria também molha?\n\n— Porque é banho de Rei — diz Frida, mexendo o caldeirão grande que pendurou no gancho do meio. — Não é banho de cavalo.\n\n— E como é banho de Rei?\n\nFrida não responde. Quando a água fumega na tina, ela vira para os dois com a concha ainda na mão.\n\n— Fora.\n\n— Eu guardo a porta! — Gerard estufa o peito. — Nenhum inimigo passa! Nem uma mosca!\n\n— Lá fora, Gerard.\n\nGerard sai e fica do lado de fora da porta, de braços cruzados, ocupando-a inteira. Pernida sai atrás, devagar, olhando para trás até a porta fechar.\n\nNo pátio, Aden está sentado no degrau do poço, de costas para a janela da cozinha, com a manga esquerda vazia caída ao lado. A mão direita repousa no joelho, quieta.\n\n---\n\nA cozinha está quente e cheia de vapor. A luz baixa da tarde entra pela janela do pátio e fica amarela no vapor sobre a água.\n\nDante está sentado na tina de carvalho, a água até o peito. O corpo longo de quase dois metros não cabe sem dobrar os joelhos: ombros largos, músculo seco e denso, a pele clara avermelhando no calor. Frida tirou o casaco branco e o dobrou na mesa de doze, com o cinto e as facas por cima. Ficou com a camisa curta de linho branco fino que usa por baixo, sem mangas, os braços firmes de quem carregou carga nus até os ombros sardentos. Está ajoelhada no chão de pedra atrás da tina.\n\nEla desfaz a fita vermelha devagar, como quem desfaz um nó de carga que não pode estragar. O cabelo loiro-claro desce liso pelas costas dele até a cintura e cai na água, espalhado e pesado.\n\n— É muito cabelo, Rei — diz ela, e é a primeira coisa que diz desde que fechou a porta.\n\nEla enche a jarra na tina e despeja devagar sobre a cabeça dele, uma mão em concha na testa para a água não ir aos olhos. Ensaboa com a barra de sabão de cinza, os dedos calosos de quem aperta cabo de faca entrando no cabelo até o couro, firmes, metódicos, de trás para a frente. Faz como faz tudo: direito.\n\nNa terceira jarra, a água bate no ombro dele e salta.\n\nMolha a frente da camisa dela de uma vez, do decote até a cintura.\n\nO linho fino gruda no corpo e fica quase transparente. Os seios extremamente grandes, pesados e altos aparecem inteiros por baixo do pano molhado. As aréolas largas e redondas, de um castanho-rosado escuro um pouco mais escuro que as sardas do peito, mostram-se pelo linho, e os mamilos grossos e salientes marcam o tecido, endurecidos pela água que já esfria no ar.\n\nFrida percebe dois segundos tarde. As orelhas caem de uma vez, rentes à cabeça. Ela olha para baixo, para a camisa, para a jarra na própria mão, e fica vermelha até a raiz do cabelo castanho.\n\nNão para. Ajoelhada, com o queixo para cima, enche a jarra de novo.\n\n— Isso — diz, com a voz um pouco mais alta do que precisa — é água, Rei. Só água.\n\nE despeja a quarta jarra, com cuidado redobrado, sobre o cabelo dele.\n\nA janela do pátio range.\n\nO rosto de Pernida aparece no canto de baixo do vidro, os olhos na altura do peitoril, sério, atento, estudando.\n\n— Então é assim o banho de Rei?\n\nO pano de enxugar voa da mão de Frida e bate molhado no vidro, bem na frente do rosto de Pernida, e escorrega devagar.\n\n— Fora da janela também!\n\nDo lado de fora da porta, a voz de Gerard troveja:\n\n— Ninguém passa por esta porta, Rei! Por esta porta, não!\n\nPernida some do peitoril. Frida respira uma vez, fundo, com a camisa molhada subindo e descendo. Depois tira do bolso do casaco dobrado um pente de osso e se ajoelha de novo atrás da tina, separando a primeira mecha comprida do cabelo dele, sem olhar para baixo, com as orelhas ainda caídas e as bochechas em brasa.\n\n1. Puxar conversa enquanto ela penteia: perguntar como está o sangue nela, três dias depois.\n2. Dizer, sem se virar, que ela faz isso tão bem quanto luta.\n3. Chamar Frida para dentro da tina, que a água ainda está quente.\n4. Pelo Elo, mandar Gerard e Pernida ao mercado, atrás de Rolf.\n5. Outra ação (descreva)",
+  "revision_after": 215,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 1016,
+    "label": "K450 Primavera 22, 16:56"
+  },
+  "assigned": {
+    "events": [
+      "E000418",
+      "E000419",
+      "E000420",
+      "E000421"
+    ],
+    "knowledge": [
+      "K1651",
+      "K1652",
+      "K1653",
+      "K1654",
+      "K1655",
+      "K1656",
+      "K1657",
+      "K1658",
+      "K1659",
+      "K1660"
+    ],
+    "facts": [
+      "F0101"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T06:19:34+00:00",
+  "seal": "4075087cd36ce0dbec8abf75f9223c32357d45a52d234e03ecdc6609a7d229db"
+}

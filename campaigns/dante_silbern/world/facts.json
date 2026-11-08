@@ -1465,6 +1465,83 @@
         "day": 162021,
         "by": "event"
       }
+    },
+    {
+      "id": "F0098",
+      "statement": "A casa de pedra da rua dos Tanoeiros, em Ars, é dos Quincy, casa Silbern, desde o dia 22 da primavera de K450: comprada da viúva Berta por 100 ouros à vista, com recibo e selo da casa da balança (o recibo fica com Dante).",
+      "about": [
+        "loc_casa_berta_ars",
+        "pc_dante",
+        "npc_berta_viuva"
+      ],
+      "tags": [
+        "propriedade",
+        "ars",
+        "quincy"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000215",
+        "day": 162021,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0099",
+      "statement": "Berta propõe a Dante cozinhar todo dia para a casa da rua dos Tanoeiros por 300 cobres por mês, com farinha, carne, lenha e sal por conta da casa e a conta escrita; com a casa fechada, cuidar dela por 150 cobres por mês, e salário inteiro se alguém da casa ficar. Proposta ainda sem resposta de Dante (dia 22 da primavera de K450).",
+      "about": [
+        "npc_berta_viuva",
+        "pc_dante",
+        "loc_casa_berta_ars"
+      ],
+      "tags": [
+        "ars",
+        "quincy",
+        "casa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000216",
+        "day": 162021,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0100",
+      "statement": "Berta é a cozinheira da casa da rua dos Tanoeiros desde o dia 22 da primavera de K450: 300 cobres por mês cozinhando todo dia, 150 cuidando da casa fechada, mantimentos por conta da casa com conta escrita; o primeiro mês foi pago no dia 22. Dante disse que, se o Vale precisar dela, manda buscá-la pela sombra, e ela aceitou.",
+      "about": [
+        "npc_berta_viuva",
+        "pc_dante",
+        "loc_casa_berta_ars"
+      ],
+      "tags": [
+        "ars",
+        "quincy",
+        "casa",
+        "salario"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000217",
+        "day": 162021,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0101",
+      "statement": "A casa de pedra do tanoeiro tem uma tina grande de banho? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000218",
+        "day": 162021,
+        "by": "oracle"
+      }
     }
   ]
 }

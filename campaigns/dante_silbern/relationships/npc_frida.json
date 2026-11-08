@@ -36,6 +36,16 @@
       "bond": 1,
       "attitude": "friendly",
       "wants": "Que a princesa receba os recados do rei sem espera"
+    },
+    {
+      "to": "npc_berta_viuva",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que a cozinheira da casa tenha o que precisa e não passe aperto",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

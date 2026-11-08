@@ -36,12 +36,12 @@
     }
   ],
   "trajectory": "Oferece bênção pequena sem pedido:arlimpo no toque,dura só a conjuração,sem bônus guardado.",
-  "last_appearance_turn": "T000211",
-  "static_decisions": 0,
-  "wants_checked": 162020,
+  "last_appearance_turn": "T000222",
+  "static_decisions": 1,
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000205",
-    "decision": "No sonho do filho, entrega a Guarda das Almas por graça livre",
+    "turn": "T000219",
+    "decision": "Levanta-se do degrau do poço e sai pelo portão fechado sem dizer nada, deixando a casa ao filho, como na noite do palácio",
     "uses_knowledge": [
       "K1560"
     ]
@@ -49,5 +49,5 @@
   "next_initiative": {
     "day": 162023
   },
-  "last_blessing_turn": "T000205"
+  "last_blessing_turn": "T000222"
 }

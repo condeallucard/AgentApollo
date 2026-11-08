@@ -32,17 +32,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Achar no Vale quem tem fogo para ser Quincy"
+    "Ver como está Rolf no mercado, por ordem do Rei"
   ],
-  "mood": "aceso, sem fogo achado mas com estrada pela frente",
+  "mood": "obediente e alegre, com uma ordem do Rei para cumprir",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Proclama que cem ouros é o preço de um milagre e leva uma cortada de Berta, que o ouve de duas ruas",
+    "turn": "T000222",
+    "decision": "Treina Frida com a vara de freixo ao clarear; no desjejum ri de Rolf; à oferta do armeiro, ergue a ombreira mordida e não a entrega",
     "uses_knowledge": [
-      "K1514"
+      "K1673"
     ]
   },
   "reflections": [
@@ -61,8 +61,12 @@
       ]
     }
   ],
-  "trajectory": "O rei confiou ao coração a casa dos Quincy.",
-  "wants_checked": 162021,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000211"
+  "trajectory": {
+    "procura": "glória ao lado do Rei, e no Vale quem tenha fogo para ser Quincy",
+    "evita": "recuar de luta ou deixar o Rei sem guarda",
+    "oferece": "a força e a voz do coração do Rei em toda porta"
+  },
+  "wants_checked": 162022,
+  "static_decisions": 2,
+  "last_appearance_turn": "T000222"
 }

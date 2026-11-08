@@ -689,6 +689,23 @@
         "name": "Três placas de aventureiro achadas com os ossos de um grupo na câmara da descida",
         "value_copper": 0,
         "source": "T000150"
+      },
+      {
+        "id": "recibo_casa_tanoeiros",
+        "name": "Recibo selado da compra da casa da rua dos Tanoeiros, lavrado na casa da balança de Ars",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "source": "T000215"
+      },
+      {
+        "id": "bilhete_hilda_22",
+        "name": "Bilhete da princesa Hilda, cera azul sem selo",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "source": "T000217",
+        "text": "Frida me disse. Vá. Se a ponte da Coroa demorar, ou faltar alguma coisa do que meu pai prometeu, escreva a mim, e não ao camareiro. Eu faço andar. A porta da minha sala continua aberta. De dia e de noite. — H."
       }
     ],
     "equipped": {
@@ -696,7 +713,7 @@
     }
   },
   "money": {
-    "copper": 1557527
+    "copper": 1357185
   },
   "location": "loc_casa_berta_ars",
   "conditions": [],
