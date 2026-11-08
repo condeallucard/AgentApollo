@@ -16,7 +16,7 @@ import sys
 from support import PC, SandboxCase, character
 
 from engine import cli
-from engine import turns
+from engine import lookup, turns
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 from engine.knowledge import knowledge_ids, knowledge_of
@@ -117,6 +117,23 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(turn["menu"]["free"], "4. Outra ação (descreva)")
         turns.discard_turn(self.c, tid)
         self.assert_refused("SCHEMA", memory={"episodic": "jura", "persistent": item, "resolve_persistent": [], "chronicle": None})
+
+    def test_persistent_memory_keeps_tags_and_refuses_unknown_keys(self):
+        """O apply descartava calado o que não era do formato: as tags da dante (T000191, T000197, T000201) e o about da
+        klein (T000187–T000195). As tags ficam e o `engine find` acha a memória por elas; outra chave recusa (SCHEMA)."""
+        item = {"kind": "promise", "text": "Ana jura guardar a vila", "importance": 5, "tags": ["juramento"]}
+        self.play(memory={"episodic": "jura", "persistent": [item], "resolve_persistent": [], "chronicle": None})
+        self.c = self.reopen()
+        self.assertEqual(self.c.load("memory/persistent.json")["items"][-1]["tags"], ["juramento"])
+        self.assertEqual([m["text"] for m in lookup.find(self.c, "juramento")["memory"]], ["Ana jura guardar a vila"])
+        mid = self.c.load("memory/persistent.json")["items"][-1]["id"]  # o perdido se devolve pelo amend, só acrescentando
+        self.play(memory={"episodic": "lembra", "persistent": [], "resolve_persistent": [], "chronicle": None,
+                          "amend": [{"id": mid, "note": "o que o apply descartou", "tags": ["juramento", "vila"], "related": ["npc_bruno"]}]})
+        got = next(m for m in self.reopen().load("memory/persistent.json")["items"] if m["id"] == mid)
+        self.assertEqual((got["tags"], got["related"], got["text"]), (["juramento", "vila"], ["npc_bruno"], item["text"]))
+        self.c = self.reopen()
+        self.assert_refused("SCHEMA", memory={"episodic": "jura", "persistent": [dict(item, about=["npc_bruno"])],
+                                              "resolve_persistent": [], "chronicle": None})
 
     def test_refused_batch_names_the_line_and_whose_knowledge_it_is(self):
         """NPC só usa o que sabe (AGENTS.md §13.4). Medido: 15 recusas NPC_UNKNOWN_KNOWLEDGE, o K era de outro ou

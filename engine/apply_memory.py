@@ -13,6 +13,8 @@ from .validate import EVENT_TYPES, MEMORY_KINDS, turn_seal
 from .world import deliver_rumor, rumor_reach
 from .apply_base import DEFAULT_SCENE, LEAK_OVERLAP, WORD4, _words, turn_rel
 
+MEMORY_KEYS = ("kind", "text", "importance", "status", "related", "events", "tags")  # o item de memory.persistent no turno
+
 
 # ---------------------------------------------------------------- eventos
 def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:
@@ -450,12 +452,19 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
             rep.error("SCHEMA", "memory.persistent é lista: [{\"kind\", \"text\", \"importance\"}, …]")
             persist = []
         for i, p in enumerate(persist):
-            if not isinstance(p, dict) or p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text"):
-                rep.error("SCHEMA", f"memory.persistent[{i}]: kind ({'|'.join(MEMORY_KINDS)}), text e importance (1–10) obrigatórios")
+            extra = sorted(set(p) - set(MEMORY_KEYS)) if isinstance(p, dict) else []
+            if extra:  # a chave fora do formato sumia calada (as tags da dante, o about da klein)
+                rep.error("SCHEMA", f"memory.persistent[{i}]: {', '.join(extra)} fora do formato (vale: {', '.join(MEMORY_KEYS)}; "
+                                    f"ids em related, palavras de busca em tags)")
+                continue
+            if not isinstance(p, dict) or p.get("kind") not in MEMORY_KINDS or not isinstance(p.get("importance"), int) or not p.get("text") \
+                    or not isinstance(p.get("tags", []), list):
+                rep.error("SCHEMA", f"memory.persistent[{i}]: kind ({'|'.join(MEMORY_KINDS)}), text e importance (1–10) obrigatórios; "
+                                    f"tags em lista")
                 continue
             mid = c.next_id("memory", "M", 4)
             data["items"].append({"id": mid, "kind": p["kind"], "text": p["text"], "importance": p["importance"],
-                                  "status": p.get("status", "open"), "related": p.get("related", []),
+                                  "status": p.get("status", "open"), "related": p.get("related", []), "tags": p.get("tags", []),
                                   "events": p.get("events", event_ids), "created_turn": turn["turn"], "resolved_turn": None})
             ids.append(mid)
         for mid in resolve:
@@ -470,7 +479,13 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
             if target is None or not a.get("note"):
                 rep.error("REF", f"memory.amend[{i}]: id de memória persistente existente e note obrigatórios")
                 continue
+            if not all(isinstance(a.get(k, []), list) for k in ("related", "tags")):
+                rep.error("SCHEMA", f"memory.amend[{i}]: related e tags em lista")
+                continue
             target.setdefault("notes", []).append({"turn": turn["turn"], "note": a["note"]})
+            for k in ("related", "tags"):  # só acrescenta, como a nota (o que o apply descartava antes da leva 107)
+                if a.get(k):
+                    target[k] = list(dict.fromkeys([*(target.get(k) or []), *a[k]]))
         c.stage("memory/persistent.json", data)
     # crônica: eventos de importância >= 6 (e texto explícito)
     lines = []

@@ -476,7 +476,7 @@ def find(c, term: str, limit: int = 8) -> dict:
                 knows.setdefault(data.get("holder"), []).append({"id": k.get("id"), "belief": k.get("belief")})
     memory = [{"id": m.get("id"), "importance": m.get("importance"), "status": m.get("status"), "text": m.get("text")}
               for m in c.load("memory/persistent.json", {"items": []}).get("items", [])
-              if hit(m.get("text"), [m.get("id"), *(m.get("related") or []), *(m.get("events") or [])])]
+              if hit(" ".join([m.get("text") or "", *(m.get("tags") or [])]), [m.get("id"), *(m.get("related") or []), *(m.get("events") or [])])]
     events.sort(key=lambda e: (e.get("day") or 0, e.get("id") or ""), reverse=True)
     return {"term": term, "ids": {i: names.get(i, i) for i in sorted(ids)}, "events": events, "facts": facts,
             "knows": knows, "memory": memory, "limit": limit}

@@ -859,12 +859,15 @@ da sessão.
 
 ```json
 {"items": [{"id": "M0001", "kind": "promise", "text": "Rudi prometeu ajudar Lilia a chegar ao rank D", "importance": 6, "status": "open",
-  "related": ["npc_lilia", "pc_rudi"], "events": ["E000004"], "created_turn": "T000003", "resolved_turn": null}]}
+  "related": ["npc_lilia", "pc_rudi"], "tags": ["rank", "treino"], "events": ["E000004"], "created_turn": "T000003", "resolved_turn": null}]}
 ```
 
-`kind`: `promise | debt | wound | mystery | decision | consequence | secret | goal`.
+`kind`: `promise | debt | wound | mystery | decision | consequence | secret | goal`. No turno, o item leva só
+`kind`, `text`, `importance`, `status`, `related` (ids), `events` e `tags` (palavras que o `engine find` acha); outra
+chave recusa (`SCHEMA`), para nada sumir calado.
 O `text` nunca se reescreve; um esclarecimento entra por `memory.amend: [{"id": "M0003", "note": "…"}]` no
-turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra embaixo da memória.
+turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra embaixo da memória. O mesmo amend
+leva `related` e `tags` opcionais, que só se acrescentam aos da memória.
 
 - `chronicle.md`: `## K450 — Primavera` → `- dia 12: … (E000005)`.
 - `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios

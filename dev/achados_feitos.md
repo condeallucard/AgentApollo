@@ -4,6 +4,15 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-07 · `dante_silbern` e `klein_caelwyn` (achado do Dev na leva 106, pedido do autor: "pode fazer e consertar") ·
+  **[DEV] a memória persistente descartava calada a chave fora do formato** · **leva 107**. Medido: as `tags` de 3 memórias
+  da dante (M0010–M0012) e o `about` de 4 da klein (M0082–M0085) sumiram no apply. Agora o item guarda `tags` (o
+  `engine find` acha a memória por elas, como o AGENTS §11 promete), qualquer outra chave recusa (`SCHEMA`, com as que
+  valem), e o `memory.amend` acrescenta `related` e `tags` além da nota (`memory/` só muda pelos campos do turno, e não
+  havia como devolver o perdido). Teste novo em `test_turn_builder` (reprova no código antigo); o turno meta da dante
+  jogado numa cópia (o `find sucessao` acha a M0012 só pela tag; `validate` limpo). OOC da dante ao SESSÃO; o da klein em
+  `dev/ooc-pendente.md`.
+
 - 2026-11-07 · `dante_silbern` (T000200–T000203; o T000201 anotado pelo Mestre, os outros do transcript) · **[DEV] o
   objeto no lugar da lista, `--free` sem texto e o que é `romance`** · **leva 106**. (1) `set memory.persistent '{…}'`
   (um objeto, com `type` no lugar de `kind`) caía no apply com `BAD_INPUT AttributeError`, sem linha nem formato. **Causa:**

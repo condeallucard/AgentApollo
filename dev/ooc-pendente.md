@@ -2,6 +2,21 @@
 
 > 2026-11-07 (leva 106): a dante não tem OOC pendente. Os das levas 103 e 104 entraram no T000192 e o da 105 no
 > T000194 (conferido no estado: gesto nas assinaturas, `barrier_over_others` na Blut Vene). Sobra só a klein.
+> Leva 107: o OOC da dante (as tags das M0010–M0012) foi direto ao SESSÃO; o da klein está logo abaixo.
+
+## klein_caelwyn: leva 107 (colar quando a mesa voltar)
+
+```
+OOC: o apply da memória persistente mudou (leva 107). Ele descartava calado a chave fora do formato: o "about" das
+M0082–M0085 (T000187, T000188, T000193, T000195) sumiu. Agora o item leva só kind, text, importance, status, related
+(ids), events e tags (palavras que o engine find acha); outra chave recusa (SCHEMA). Num turno meta (menu null),
+devolva os ids pelo amend, que só acrescenta:
+set memory.amend '{"id": "M0082", "note": "about do T000187, descartado pelo apply antes da leva 107", "related": ["npc_kira", "pc_klein"]}' --append
+set memory.amend '{"id": "M0083", "note": "about do T000188, descartado pelo apply antes da leva 107", "related": ["npc_lorenz", "npc_mirabel", "pc_klein"]}' --append
+set memory.amend '{"id": "M0084", "note": "about do T000193, descartado pelo apply antes da leva 107", "related": ["pc_klein"]}' --append
+set memory.amend '{"id": "M0085", "note": "about do T000195, descartado pelo apply antes da leva 107", "related": ["loc_erlen", "quest_b_salteadores_leste"]}' --append
+Sirva o menu em aberto igual.
+```
 
 ## klein_caelwyn: levas 97 e 98 (colar quando a mesa voltar; ainda não usado)
 
