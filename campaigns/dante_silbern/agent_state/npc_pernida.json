@@ -26,17 +26,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver como está Rolf, e entender por que o Rei mandou agora"
+    "Saber quantos de Freixo vieram e quem olha o Rei com medo, com fome ou com fogo"
   ],
-  "mood": "curioso, com uma pergunta para Rolf",
+  "mood": "atento, contando o povo",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000225",
-    "decision": "Vai pela própria sombra e pergunta a Rolf como foi dentro da do Rei",
+    "turn": "T000231",
+    "decision": "Sobe na mureta do poço e olha as caras da praça uma por uma, como quem conta quantos vieram e como olham",
     "uses_knowledge": [
-      "K1677"
+      "K1395"
     ]
   },
   "reflections": [
@@ -61,6 +61,14 @@
         "K1348",
         "K1710"
       ]
+    },
+    {
+      "session": "S0005",
+      "text": "Freixo olha para o chão porque gente nova traz papel da Coroa; o Rei respondeu onde vai morar com pedra branca, e a praça inteira veio ver",
+      "from_knowledge": [
+        "K1723",
+        "K1726"
+      ]
     }
   ],
   "trajectory": {
@@ -70,6 +78,6 @@
   },
   "wants_checked": 162022,
   "static_decisions": 0,
-  "last_appearance_turn": "T000225",
+  "last_appearance_turn": "T000231",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

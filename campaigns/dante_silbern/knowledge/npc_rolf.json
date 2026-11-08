@@ -1894,6 +1894,76 @@
         "day": 162022,
         "turn": "T000225"
       }
+    },
+    {
+      "belief": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, subiram do vau ao mercado de Freixo em dia de feira; o da frente é alto, de cabelo claro até a cintura, e um deles é um gigante de armadura amassada",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000434",
+      "confidence": "high",
+      "id": "K1719",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000228"
+      },
+      "retracted": {
+        "turn": "T000229",
+        "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+      }
+    },
+    {
+      "belief": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, subiram do vau ao mercado de Freixo em dia de feira; o da frente é alto, de cabelo claro até a cintura, e um deles é um gigante de armadura amassada",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000436",
+      "confidence": "high",
+      "id": "K1725",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "Enquanto o sino de Freixo batia como nunca, um palácio branco do tamanho de uma fortaleza subiu da serra ao norte do povoado em poucos minutos, com uma cruz de cinco pontas sobre o portão; um gigante de armadura gritou da torre que o Rei vai falar, e o homem alto de branco apareceu na praça",
+      "about": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000437",
+      "confidence": "high",
+      "id": "K1728",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000231"
+      }
     }
   ]
 }

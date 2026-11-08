@@ -27,6 +27,11 @@
           "turn": "T000227",
           "change": 0,
           "reason": "Já é casa/família (5); recebeu por carta a regência do Vale por ora, sem cena com o filho"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "why": "Casa/família (5); fora de cena, guardando a regência por carta; sem cena com o filho"
         }
       ]
     },

@@ -21,10 +21,9 @@
     }
   ],
   "intentions": [
-    "Que o Rei a chame de novo para o banho, sem pedir dele mais do que ele dá",
-    "Arrumar as coisas da casa para a viagem ao Vale"
+    "Ficar perto do Rei no degrau enquanto ele fala"
   ],
-  "mood": "quieta, de orelhas em pé, no Vale pela primeira vez",
+  "mood": "de orelhas em pé, com o peito apertado",
   "trajectory": {
     "procura": "um lugar no Lichtreich pelo próprio trabalho, perto do Rei, sem pedir dele mais do que ele dá",
     "evita": "graduação que não tem e parecer mais do que é",
@@ -32,14 +31,14 @@
   },
   "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000225",
-    "decision": "Vai ao Vale com o Rei; põe a mão no braço dele para entrar na sombra, sem perguntar",
+    "turn": "T000231",
+    "decision": "Abre caminho até o degrau da capela, debaixo da torre, e espera ali o Rei, de orelhas viradas para o norte",
     "uses_knowledge": [
-      "K1676"
+      "K1396"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000225",
+  "last_appearance_turn": "T000231",
   "next_initiative": {
     "day": 162025
   },
@@ -50,6 +49,14 @@
       "from_knowledge": [
         "K1284",
         "K1707"
+      ]
+    },
+    {
+      "session": "S0005",
+      "text": "O Vale não tem quadro de pedidos nem guilda; o Rei ergueu o palácio e ela esperou por ele no degrau da capela",
+      "from_knowledge": [
+        "K1724",
+        "K1727"
       ]
     }
   ]

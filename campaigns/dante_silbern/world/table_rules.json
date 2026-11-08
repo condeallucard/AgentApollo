@@ -23,6 +23,12 @@
       "scope": "mundo",
       "turn": "T000214",
       "text": "A profile.stance de Gerard e Pernida segue o cânone de Bleach onde ele diz (Bleach Wiki, Personalidade); a linha que o cânone não dá fica a da mesa ou vazia. Pedido do jogador em T000214."
+    },
+    {
+      "id": "TR0005",
+      "scope": "dominio:dom_vale_freixo",
+      "turn": "T000232",
+      "text": "Quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito: tem a própria vida, casa, trabalho e escolha. Ser Quincy (o sangue de Dante) segue a TR0002: só adulto, com consentimento e lealdade extrema prévios; morar no Vale não obriga a jurar nem a receber o sangue. Decisão do jogador em 2026-11-08, antes do discurso de Dante na praça de Freixo."
     }
   ]
 }

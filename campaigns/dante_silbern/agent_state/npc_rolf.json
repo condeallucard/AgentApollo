@@ -15,9 +15,9 @@
     }
   ],
   "intentions": [
-    "Medir o serviço no Vale até o fim da primavera"
+    "Guardar a praça enquanto o Rei fala"
   ],
-  "mood": "desconfiado da sombra, atento ao vau",
+  "mood": "alerta, sem tirar os olhos das ruelas",
   "trajectory": {
     "procura": "medir o serviço dos Quincy até o fim da primavera antes de dar a resposta de lealdade",
     "evita": "disputar prestígio por passatempo e prometer o que não vai cumprir",
@@ -28,10 +28,10 @@
   },
   "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000225",
-    "decision": "Vai ao Vale com os Quincy e aceita entrar na sombra de Dante, de cara fechada; ao sair, mede o rio e a ponte antes de falar",
+    "turn": "T000231",
+    "decision": "Fica encostado no poço com a mão perto da espada, de olho em todas as ruelas enquanto a praça enche; ninguém empurra nem corre",
     "uses_knowledge": [
-      "K1678"
+      "K1373"
     ]
   },
   "static_decisions": 0,
@@ -43,7 +43,7 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000225",
+  "last_appearance_turn": "T000231",
   "location_note": "na cidade, por conta própria",
   "reflections": [
     {
@@ -53,6 +53,14 @@
         "K1282",
         "K1423",
         "K1708"
+      ]
+    },
+    {
+      "session": "S0005",
+      "text": "Freixo não tem um guarda; um palácio-fortaleza subiu em minutos e a praça encheu sem tumulto",
+      "from_knowledge": [
+        "K1725",
+        "K1728"
       ]
     }
   ]

@@ -1579,6 +1579,162 @@
         "day": 162022,
         "by": "event"
       }
+    },
+    {
+      "id": "F0104",
+      "statement": "A mulher do cesto de nabos, a de peso mais fundo da margem, é de uma das nove famílias de Freixo presas em servidão por dívida dos atrasados à Coroa? → SIM, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000228",
+        "day": 162022,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000229",
+        "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+      }
+    },
+    {
+      "id": "F0105",
+      "statement": "A mulher do cesto de nabos de Freixo é de uma das nove famílias em servidão por dívida dos atrasados à Coroa: a chapa de latão no cinto dela, com o selo da Coroa, está no nome do marido morto, Jakob, de Freixo (a cruz riscada a prego ao lado do nome é mais nova); ela herdou a dívida e a servidão dele (oráculo SIM, mas)",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "escravidao",
+        "servidao",
+        "tragedia",
+        "asura"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000228",
+        "day": 162022,
+        "by": "world"
+      },
+      "retracted": {
+        "turn": "T000229",
+        "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+      }
+    },
+    {
+      "id": "F0106",
+      "statement": "Debaixo da torre do sino de Freixo, num dia de feira, um homem de meia-idade de gibão marrom, com tinteiro de chifre e livro grosso, recebe e conta as entregas das famílias em servidão por dívida e risca a linha no livro",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "servidao",
+        "asura"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000228",
+        "day": 162022,
+        "by": "world"
+      },
+      "retracted": {
+        "turn": "T000229",
+        "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+      }
+    },
+    {
+      "id": "F0107",
+      "statement": "O perdão dos atrasados do tratado do dia 21 da primavera de K450 vale desde esse dia: as nove famílias do Vale que serviam por essa dívida estão livres de direito desde então, e o arauto da Coroa, no dia 43, só anuncia o que já vale",
+      "about": [
+        "loc_vale_freixo",
+        "dom_vale_freixo"
+      ],
+      "tags": [
+        "tratado",
+        "servidao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000229",
+        "day": 162022,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0108",
+      "statement": "Em Freixo, o povo ainda separa moeda para os atrasados da Coroa, que o tratado do dia 21 perdoou: ninguém no povoado sabe do perdão nem da cessão antes do arauto do dia 43",
+      "about": [
+        "loc_vila_freixo",
+        "dom_vale_freixo"
+      ],
+      "tags": [
+        "tratado",
+        "dominio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162022,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0109",
+      "statement": "Acima das últimas casas de Freixo, ao norte, a encosta vira um ombro de pedra cinzenta da serra, com capim ralo e cabras, que se vê do rio",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "terreno"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162022,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0110",
+      "statement": "O mercado de Freixo não tem quadro de pedidos nem guarda à vista; na porta da capela, só um papel velho e amarelo preso por dois pregos",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "dominio",
+        "guilda"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162022,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0111",
+      "statement": "Na manhã do dia 23 da primavera de K450, o Silbern, palácio branco do tamanho de uma fortaleza, subiu em minutos do ombro de pedra da serra ao norte de Freixo, à vista do povoado inteiro, enquanto o sino batia",
+      "about": [
+        "loc_palacio_silbern",
+        "loc_vila_freixo",
+        "pc_dante"
+      ],
+      "tags": [
+        "dominio",
+        "feito"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162022,
+        "by": "world"
+      }
     }
   ]
 }

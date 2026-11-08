@@ -1,0 +1,231 @@
+{
+  "turn": "T000233",
+  "session": "S0005",
+  "base_revision": 229,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "/salvar: fim da S0005",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Revisão de fim da S0005: vínculos, reflexões dos NPCs e gancho do fio do Wandenreich"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Vínculos revistos (todos ficam, com o porquê); reflexões de Gerard, Pernida, Frida, Rolf e Aden; o gancho do fio do Wandenreich passa a ter o Silbern, a cidadania (TR0005) e o perdão em vigor desde o dia 21. A fama em Freixo sobe no turno do discurso, com a praça ouvindo.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_wandenreich].hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. No dia 21 da primavera de K450, por tratado com o rei Konrad, o Vale do Freixo virou território soberano da casa (dom_vale_freixo): a Coroa conserta a ponte, perdoou os atrasados, com efeito desde o dia 21 (as nove famílias em servidão por essa dívida estão livres de direito desde então; o arauto só anuncia, em Freixo, no dia 43), e deixa 40 guardas no máximo uma estação; o núcleo foi para a Coroa; o ninho das cinco wyverns foi limpo e pago na mesma noite (1.200.000 cobres, reservados ao Vale); neutralidade na sucessão enquanto Konrad viver; porta aberta no palácio e Foro Silbern. Os Quincy são donos da casa de pedra da rua dos Tanoeiros, em Ars, fechada aos cuidados de Berta desde o dia 23. No dia 23 de manhã, os cinco chegaram pela sombra a Freixo; no mercado, o povo ainda guardava moeda para os atrasados perdoados. Dante ergueu com terra imperial o Silbern, palácio branco do tamanho de uma fortaleza, no ombro da serra ao norte de Freixo (vazio por dentro), mandou Gerard tocar o sino, e centenas de pessoas esperam na praça o discurso dele. Quem mora no Vale é cidadão do Lichtreich, não súdito (TR0005); o sangue Quincy segue a TR0002. Pernida é a inteligência e Rolf a defesa do Vale (temporário); Marta regente e Hans fazenda, por carta. Rolf jura ou não no fim da primavera; Frida é a primeira portadora do sangue. Gerard busca a ombreira de Udo no dia 26. Gerard e Pernida buscam adultos voluntários com potencial (G3).",
+      "reason": "revisão da S0005: o Silbern, a TR0005 e o perdão em vigor"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Já é casa/família (5); engoliu o anúncio no mercado pela ordem do Rei, depois tocou o sino e anunciou o Rei com orgulho; o laço não muda, só se mostra"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Já é casa/família (5); perguntou onde o Rei vai morar e contou o povo da praça; curiosidade ao lado do Rei, sem mudança no laço"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_frida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Confiança (2); viu o Vale pela primeira vez e esperou o Rei no degrau da capela; a cena não trouxe nada novo entre os dois"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Confiança (2); guardou a praça como trabalho enquanto o Silbern subia; mede o serviço até o fim da primavera, como combinado"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Declarado (4); viu o filho erguer a casa no Vale e falou em três batidas, sem decidir por ele"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Casa/família (5); fora de cena, guardando a regência por carta; sem cena com o filho"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mira_candeeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Sem cena com Dante na S0005; procura escolta em Ars"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_udo_armeiro.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "why": "Sem cena com Dante na S0005; forja a ombreira de Gerard para o dia 26"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_gerard.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0005",
+        "text": "Tocou o sino de Freixo como ninguém tocou e anunciou o Rei; o Silbern subiu onde ele apontou, porque se vê do rio",
+        "from_knowledge": [
+          "K1731"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_pernida.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0005",
+        "text": "Freixo olha para o chão porque gente nova traz papel da Coroa; o Rei respondeu onde vai morar com pedra branca, e a praça inteira veio ver",
+        "from_knowledge": [
+          "K1723",
+          "K1726"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_frida.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0005",
+        "text": "O Vale não tem quadro de pedidos nem guilda; o Rei ergueu o palácio e ela esperou por ele no degrau da capela",
+        "from_knowledge": [
+          "K1724",
+          "K1727"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rolf.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0005",
+        "text": "Freixo não tem um guarda; um palácio-fortaleza subiu em minutos e a praça encheu sem tumulto",
+        "from_knowledge": [
+          "K1725",
+          "K1728"
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_aden.json",
+      "path": "reflections",
+      "value": {
+        "session": "S0005",
+        "text": "O filho fez a casa antes do nome; o povo vai lembrar o que ele disser na praça",
+        "from_knowledge": [
+          "K1729"
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).",
+      "Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).",
+      "Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso)."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: revisão de fim da S0005 (vínculos ficam, com o porquê; reflexões dos companheiros; fio do Wandenreich atualizado). O menu do discurso continua em aberto.\n\n1. Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).\n2. Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).\n3. Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso).\n4. Outra ação (descreva)",
+  "revision_after": 230,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T21:11:44+00:00",
+  "seal": "b703da1ef08c744e91ecba8d1e76eba4ff75d1928085d9ba2af10859ba6ba590"
+}

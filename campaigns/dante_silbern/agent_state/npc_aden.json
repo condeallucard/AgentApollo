@@ -42,6 +42,13 @@
         "K1567",
         "K1705"
       ]
+    },
+    {
+      "session": "S0005",
+      "text": "O filho fez a casa antes do nome; o povo vai lembrar o que ele disser na praça",
+      "from_knowledge": [
+        "K1729"
+      ]
     }
   ],
   "trajectory": {
@@ -49,14 +56,14 @@
     "evita": "resolver o problema do filho por ele ou falar por cima da decisão dele",
     "oferece": "bênção pequena sem pedido, a voz em três batidas, e o coração e a mão (Gerard e Pernida) agindo no mundo"
   },
-  "last_appearance_turn": "T000225",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000231",
+  "static_decisions": 1,
   "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000225",
-    "decision": "Vai junto, como sempre; em Freixo senta na pedra caída da ponte e põe a mão direita na água do rio, calado",
+    "turn": "T000231",
+    "decision": "Fecha a mão aberta no joelho quando o Silbern sobe e diz a Dante, em três batidas, que a casa veio antes do nome e que o povo vai lembrar o que ele disser agora",
     "uses_knowledge": [
-      "K1680"
+      "K1567"
     ]
   },
   "next_initiative": {

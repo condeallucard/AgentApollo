@@ -451,6 +451,100 @@
         "loc_palacio_prata",
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0012",
+      "about_event": "E000434",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, apareceram no mercado de Freixo em dia de feira, sem papel nem cavalo; uns dizem que são cobradores novos da Coroa",
+      "accurate": false,
+      "origin": "loc_vila_freixo",
+      "started_day": 162022,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162023
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162112
+        },
+        {
+          "to": "loc_asura",
+          "day": 162112
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162387
+        }
+      ],
+      "delivered": [],
+      "retracted": {
+        "turn": "T000229",
+        "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+      }
+    },
+    {
+      "id": "R0013",
+      "about_event": "E000436",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, andaram pelo mercado de Freixo em dia de feira, sem papel nem cavalo; ninguém sabe de onde vieram, e o gigante deles olha para a serra como quem mede terreno",
+      "accurate": true,
+      "origin": "loc_vila_freixo",
+      "started_day": 162022,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162023
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162112
+        },
+        {
+          "to": "loc_asura",
+          "day": 162112
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162387
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0014",
+      "about_event": "E000437",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Em Freixo, um palácio branco do tamanho de uma fortaleza subiu da serra em poucos minutos, enquanto o sino batia, com uma cruz de cinco pontas sobre o portão; um gigante gritou da torre que o Rei ia falar à praça",
+      "accurate": true,
+      "origin": "loc_vila_freixo",
+      "started_day": 162022,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162023
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162112
+        },
+        {
+          "to": "loc_asura",
+          "day": 162112
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162387
+        }
+      ],
+      "delivered": []
     }
   ]
 }

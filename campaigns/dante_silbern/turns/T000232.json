@@ -1,0 +1,80 @@
+{
+  "turn": "T000232",
+  "session": "S0005",
+  "base_revision": 228,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "OOC do jogador: súditos é demais, eles têm a própria vida; cidadãos sim.",
+  "intent": {
+    "type": "meta.table",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Regra de mesa decidida pelo jogador: quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Grava a TR0005; o menu do T000231 (o discurso na praça) continua em aberto",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0005",
+        "scope": "dominio:dom_vale_freixo",
+        "turn": "T000232",
+        "text": "Quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito: tem a própria vida, casa, trabalho e escolha. Ser Quincy (o sangue de Dante) segue a TR0002: só adulto, com consentimento e lealdade extrema prévios; morar no Vale não obriga a jurar nem a receber o sangue. Decisão do jogador em 2026-11-08, antes do discurso de Dante na praça de Freixo."
+      },
+      "reason": "decisão do jogador (OOC, 2026-11-08)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).",
+      "Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).",
+      "Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso)."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: regra de mesa TR0005 gravada: quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito, com a própria vida; o sangue Quincy segue a TR0002 (adulto, consentimento e lealdade). O menu do discurso continua em aberto.\n\n1. Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).\n2. Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).\n3. Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso).\n4. Outra ação (descreva)",
+  "revision_after": 229,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T21:10:29+00:00",
+  "seal": "dd003eb68aad7b535d463912c913eafad41371b5120e01c4e7bafc4daf120b07"
+}

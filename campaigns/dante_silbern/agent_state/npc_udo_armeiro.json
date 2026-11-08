@@ -13,13 +13,13 @@
     "Forjar a ombreira de Gerard até o fim da tarde do dia 26"
   ],
   "mood": "contente, com o cordão de nós no bolso",
-  "next_initiative": null,
+  "next_initiative": {
+    "day": 162026
+  },
   "last_decision": {
-    "turn": "T000225",
-    "decision": "Tira a medida do ombro de Gerard com um cordão de nós, promete a ombreira para o fim da tarde do dia 26 e volta à forja da rua dos Ferreiros",
-    "uses_knowledge": [
-      "K1681"
-    ]
+    "turn": "T000228",
+    "decision": "Na forja da rua dos Ferreiros, em Ars, bate a ombreira de aço de anão pelo cordão de nós; não tem como saber o que se passou à mesa fechada da casa da Berta",
+    "uses_knowledge": []
   },
   "reflections": [],
   "wants_checked": 162022,

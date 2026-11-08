@@ -21,6 +21,11 @@
           "turn": "T000137",
           "change": 0,
           "reason": "Revisão da S0003: Uma cena: fica"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "why": "Sem cena com Dante na S0005; procura escolta em Ars"
         }
       ]
     }

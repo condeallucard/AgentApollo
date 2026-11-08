@@ -1,0 +1,163 @@
+{
+  "turn": "T000229",
+  "session": "S0005",
+  "base_revision": 225,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 546
+  },
+  "player_input": "OOC do jogador: refaça o turno T000228 com algo que faça sentido para a campanha (o perdão do tratado vale; nada de servidão nem escrivão)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon aprovado pelo jogador: desfaz a cena do mercado do T000228 (a chapa de servidão da mulher dos nabos e o escrivão do livro) para refazer a opção 1 com sentido para a fundação do Lichtreich"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retira os fatos F0104, F0105 e F0106, o rumor R0012 e o saber K1714–K1719 do T000228; o evento E000434 fica no ledger, corrigido; grava que o perdão do tratado vale desde o dia 21 e restaura o menu do T000225 para refazer a opção 1. O estado do local (loc_vila_freixo) e as decisões fora de cena de Marta, Mira e Udo ficam.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_aden",
+      "retract": "K1714",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K1715",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K1716",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K1717",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "holder": "npc_frida",
+      "retract": "K1718",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "holder": "npc_rolf",
+      "retract": "K1719",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    }
+  ],
+  "facts": [
+    {
+      "retract": "F0104",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "retract": "F0105",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "retract": "F0106",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "statement": "O perdão dos atrasados do tratado do dia 21 da primavera de K450 vale desde esse dia: as nove famílias do Vale que serviam por essa dívida estão livres de direito desde então, e o arauto da Coroa, no dia 43, só anuncia o que já vale",
+      "about": [
+        "loc_vale_freixo",
+        "dom_vale_freixo"
+      ],
+      "tags": [
+        "tratado",
+        "servidao"
+      ],
+      "secret": false,
+      "by": "gm",
+      "domain": "world"
+    }
+  ],
+  "rumors": [
+    {
+      "retract": "R0012",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    }
+  ],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado pelo jogador: a cena do mercado de Freixo do T000228 (a chapa de servidão e o escrivão do livro) é desfeita e refeita; o perdão do tratado vale desde o dia 21",
+      "witnesses": [],
+      "location": "loc_vila_freixo",
+      "importance": 2,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "time_label": "manhã do dia 23, sob a ponte quebrada de Freixo",
+    "situation": "Freixo, sob o arco da ponte quebrada, manhã do dia 23: os cinco chegaram pela sombra sem ser vistos; Aden está com a mão no rio; o povo ainda não sabe que mudou de senhor",
+    "last_image": "Uma mulher de lenço atravessa o vau com um cesto de nabos na cabeça, e o peso dela é o mais fundo da margem."
+  },
+  "menu": {
+    "options": [
+      "Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.",
+      "Perguntar na margem quem fala por Freixo e ir até essa pessoa como o novo senhor do Vale.",
+      "[Olhar do Rei] Abrir o Vislumbre sobre o povoado inteiro e ler onde o peso se junta.",
+      "Mandar Pernida ouvir o mercado e Gerard olhar a ponte, e seguir com Frida e Rolf atrás da mulher do cesto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: o T000228 foi desfeito a pedido do jogador (a servidão e o escrivão contradiziam o perdão do tratado, que vale desde o dia 21). A opção 1 do menu do T000225 é refeita no turno seguinte.\n\n1. Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.\n2. Perguntar na margem quem fala por Freixo e ir até essa pessoa como o novo senhor do Vale.\n3. [Olhar do Rei] Abrir o Vislumbre sobre o povoado inteiro e ler onde o peso se junta.\n4. Mandar Pernida ouvir o mercado e Gerard olhar a ponte, e seguir com Frida e Rolf atrás da mulher do cesto.\n5. Outra ação (descreva)",
+  "event_amend": [
+    {
+      "event": "E000434",
+      "field": "summary",
+      "value": "Desfeito pelo retcon do T000229, a pedido do jogador: a subida ao mercado de Freixo do T000228 foi refeita no turno seguinte.",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    },
+    {
+      "event": "E000434",
+      "field": "public_summary",
+      "value": "Desfeito pelo retcon do T000229.",
+      "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+    }
+  ],
+  "revision_after": 226,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 546,
+    "label": "K450 Primavera 23, 09:06"
+  },
+  "assigned": {
+    "events": [
+      "E000435"
+    ],
+    "knowledge": [],
+    "facts": [
+      "F0107"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T20:12:38+00:00",
+  "seal": "0b856ad79ef5f6c77d015dfb43b4ad4b87c7d1b3a9b4e78bf2d8131234b919a8"
+}

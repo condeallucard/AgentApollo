@@ -32,17 +32,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Buscar pela sombra a ombreira nova na forja de Udo no dia 26"
+    "Ficar à direita do Rei enquanto ele fala ao povo do Vale"
   ],
-  "mood": "orgulhoso, de ombro medido",
+  "mood": "exultante, com o sino ainda nos braços",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000225",
-    "decision": "Aceita o aço de Udo para o ombro e guarda a ombreira mordida; diz que ele mesmo vai buscar a nova pela sombra no dia 26; deixa Udo tirar a medida e parte com o Rei",
+    "turn": "T000231",
+    "decision": "Toca o sino de Freixo com o corpo todo, mais forte do que já foi tocado, e troveja da torre que o Rei vai falar e que todo Freixo vá à praça; depois sai e fica um passo atrás do Rei, à direita",
     "uses_knowledge": [
-      "K1682"
+      "K1394"
     ]
   },
   "reflections": [
@@ -67,6 +67,13 @@
         "K1436",
         "K1696"
       ]
+    },
+    {
+      "session": "S0005",
+      "text": "Tocou o sino de Freixo como ninguém tocou e anunciou o Rei; o Silbern subiu onde ele apontou, porque se vê do rio",
+      "from_knowledge": [
+        "K1731"
+      ]
     }
   ],
   "trajectory": {
@@ -76,5 +83,5 @@
   },
   "wants_checked": 162022,
   "static_decisions": 0,
-  "last_appearance_turn": "T000225"
+  "last_appearance_turn": "T000231"
 }

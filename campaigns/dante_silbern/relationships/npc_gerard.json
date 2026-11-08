@@ -33,6 +33,11 @@
           "turn": "T000227",
           "change": 0,
           "reason": "Já é casa/família (5); na S0004 lutou o golem e o ninho ao lado do Rei e ganhou o aço de Udo: o nível não tem para onde subir"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "why": "Já é casa/família (5); engoliu o anúncio no mercado pela ordem do Rei, depois tocou o sino e anunciou o Rei com orgulho; o laço não muda, só se mostra"
         }
       ]
     },

@@ -20,11 +20,11 @@
   ],
   "mood": "afetuosa, preparando a casa",
   "next_initiative": {
-    "day": 162019
+    "day": 162025
   },
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Pede a Hans o quarto de cima arrumado para quando Dante levar os companheiros, como ele prometeu.",
+    "turn": "T000228",
+    "decision": "Na taverna da estrada de Ars, mantém a casa de pé e o quarto de cima arrumado e guarda a carta da regência na caixa do dinheiro, à espera de notícia do filho; nada que chegue ao PC agora",
     "uses_knowledge": []
   },
   "reflections": [
@@ -44,8 +44,12 @@
       ]
     }
   ],
-  "trajectory": "Acolhe o desejo do filho de governar cuidando das pessoas e preserva o vínculo da família com os companheiros dele",
-  "wants_checked": 162017,
+  "trajectory": {
+    "procura": "que o filho fique bem e governe cuidando das pessoas",
+    "evita": "que a casa caia ou que a família se afaste dos companheiros dele",
+    "oferece": "a casa de pé, o quarto de cima pronto e a regência do Vale por carta"
+  },
+  "wants_checked": 162022,
   "static_decisions": 0,
   "last_appearance_turn": "T000103",
   "stock_note": "Lista distingue reposição e estoque já guardado; sem compra ou transferência de moedas.",

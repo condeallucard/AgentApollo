@@ -27,6 +27,11 @@
           "turn": "T000225",
           "change": 1,
           "reason": "Na S0004 desceu ao labirinto atrás de Dante, aceitou a pasta da defesa do Vale como trabalho, fez a provisão da casa e entra na sombra do Rei para ir ao Vale; ainda não jurou"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "why": "Confiança (2); guardou a praça como trabalho enquanto o Silbern subia; mede o serviço até o fim da primavera, como combinado"
         }
       ]
     },

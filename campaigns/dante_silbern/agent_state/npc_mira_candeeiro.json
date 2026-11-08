@@ -15,19 +15,19 @@
     }
   ],
   "intentions": [
-    "Procurar quem precisa de acompanhamento de carga em Ars"
+    "Aceitar a próxima escolta que sair de Ars, mesmo pagando menos"
   ],
-  "mood": "à procura do próximo trabalho",
-  "wants_checked": 162016,
+  "mood": "impaciente, com a bolsa mais leve",
+  "wants_checked": 162022,
   "next_initiative": {
-    "day": 162018
+    "day": 162024
   },
   "last_decision": {
-    "turn": "T000150",
-    "decision": "Pergunta no balcão pelo cartão de Silas e deixa o nome para a escolta.",
+    "turn": "T000228",
+    "decision": "No Candeeiro, em Ars, depois de seis dias sem escolta, aceita perguntar por carga até para a estrada do sul, mesmo pagando menos; nada que chegue ao PC agora",
     "uses_knowledge": []
   },
-  "static_decisions": 2,
+  "static_decisions": 0,
   "last_appearance_turn": "T000059",
   "reflections": [
     {

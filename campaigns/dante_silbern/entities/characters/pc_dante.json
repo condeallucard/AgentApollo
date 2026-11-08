@@ -55,7 +55,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 3950,
+      "current": 3350,
       "max": 4000,
       "category": "calamidade"
     },
@@ -216,7 +216,7 @@
           "Vislumbre",
           "The Almighty"
         ],
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000230"
       },
       {
         "id": "distribuicao_da_alma",
@@ -263,7 +263,7 @@
         "kind": "major",
         "name": "Olhar do Rei",
         "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la",
-        "last_relevant_turn": "T000110",
+        "last_relevant_turn": "T000228",
         "narrative_only": true
       },
       {

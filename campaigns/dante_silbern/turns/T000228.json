@@ -1,0 +1,267 @@
+{
+  "turn": "T000228",
+  "session": "S0005",
+  "base_revision": 224,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 506
+  },
+  "player_input": "Opção 1: Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.",
+  "intent": {
+    "type": "exploration.scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, para ver de perto as pessoas que pesam"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A mulher do cesto de nabos, a de peso mais fundo da margem, é de uma das nove famílias de Freixo presas em servidão por dívida dos atrasados à Coroa?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Nove famílias em servidão num vale de 4500 almas são poucas, mas ela tem o peso mais fundo da margem e trabalha desde antes do sol; peso de alma também pode ser luto ou outra coisa: incerto",
+      "roll": 47,
+      "answer": "SIM, mas",
+      "log_id": "D000291"
+    }
+  ],
+  "resolution": "Sem resistência: caminhada no próprio povoado. O povo nota os cinco de branco (CAR de Dante notada sempre) e cochicha cobrança. De perto, Dante vê a chapa de servidão por dívida no cinto da mulher dos nabos (oráculo SIM, mas: a chapa está no nome do marido morto) e o homem do livro debaixo da torre, que anota as entregas.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Engole o anúncio do Rei porque Dante sobe sem dizer quem é; resmunga que o Rei anda pelo próprio reino como vendedor de agulhas e, quando Pernida fala do palácio, promete pedra branca, torres e o nome do Rei no portão, segurando a voz no meio",
+      "uses_knowledge": [
+        "K1394"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Anda pelas bancas e pergunta à anã das facas por que todos olham para o chão; depois pergunta baixo a Dante quando Freixo vai saber que o Vale é dele e onde ele vai morar",
+      "uses_knowledge": [
+        "K1395"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Fica ao lado de Frida e lê a praça como defesa: nenhum guarda; aponta o homem do livro como a única coisa que trabalha para alguém de fora",
+      "uses_knowledge": [
+        "K1373"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Fica calada, de orelhas viradas para a capela, e segue a mulher dos nabos com os olhos",
+      "uses_knowledge": [
+        "K1396"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Na taverna da estrada de Ars, mantém a casa de pé e o quarto de cima arrumado e guarda a carta da regência na caixa do dinheiro, à espera de notícia do filho; nada que chegue ao PC agora",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "trajectory": {
+          "procura": "que o filho fique bem e governe cuidando das pessoas",
+          "evita": "que a casa caia ou que a família se afaste dos companheiros dele",
+          "oferece": "a casa de pé, o quarto de cima pronto e a regência do Vale por carta"
+        }
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mira_candeeiro",
+      "decision": "No Candeeiro, em Ars, depois de seis dias sem escolta, aceita perguntar por carga até para a estrada do sul, mesmo pagando menos; nada que chegue ao PC agora",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "impaciente, com a bolsa mais leve",
+        "intentions": [
+          "Aceitar a próxima escolta que sair de Ars, mesmo pagando menos"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_udo_armeiro",
+      "decision": "Na forja da rua dos Ferreiros, em Ars, bate a ombreira de aço de anão pelo cordão de nós; não tem como saber o que se passou à mesa fechada da casa da Berta",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "keeps": "o compromisso do E000336 foi à mesa fechada, só com os Quincy; nada o leva à forja",
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_vila_freixo.json",
+      "path": "state",
+      "value": "Capital do Vale do Freixo, território soberano da casa Silbern desde o tratado do dia 21 da primavera de K450; o povo ainda não sabe (arauto da Coroa no dia 43). Praça do mercado em volta de um poço, torre do sino encostada numa capela pequena; dia de feira.",
+      "reason": "o tratado do dia 21 cedeu o Vale; o estado do local estava parado no cadastro antigo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A mulher do cesto de nabos, a de peso mais fundo da margem, é de uma das nove famílias de Freixo presas em servidão por dívida dos atrasados à Coroa? → SIM, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A mulher do cesto de nabos de Freixo é de uma das nove famílias em servidão por dívida dos atrasados à Coroa: a chapa de latão no cinto dela, com o selo da Coroa, está no nome do marido morto, Jakob, de Freixo (a cruz riscada a prego ao lado do nome é mais nova); ela herdou a dívida e a servidão dele (oráculo SIM, mas)",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "escravidao",
+        "servidao",
+        "tragedia",
+        "asura"
+      ],
+      "secret": true,
+      "by": "world",
+      "domain": "world"
+    },
+    {
+      "statement": "Debaixo da torre do sino de Freixo, num dia de feira, um homem de meia-idade de gibão marrom, com tinteiro de chifre e livro grosso, recebe e conta as entregas das famílias em servidão por dívida e risca a linha no livro",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "servidao",
+        "asura"
+      ],
+      "secret": false,
+      "by": "world",
+      "domain": "world"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, apareceram no mercado de Freixo em dia de feira, sem papel nem cavalo; uns dizem que são cobradores novos da Coroa",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": false,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, todos de branco com a cruz de cinco pontas. O povo nota os cinco e cochicha cobrança; Gerard engole o anúncio do Rei; Pernida pergunta à anã das facas por que olham para o chão, e ela diz que gente nova costuma trazer papel; Rolf nota que não há guarda na praça. Debaixo da torre do sino, a mulher dos nabos entrega o cesto ao homem do gibão marrom, que conta e risca uma linha no livro; Dante vê no cinto dela a chapa de servidão por dívida, com o selo da Coroa e o nome Jakob, de Freixo, e uma cruz riscada a prego ao lado. Pernida pergunta quando o povo vai saber e onde o Rei vai morar; Gerard promete um palácio de pedra branca; Rolf diz que o homem do livro é a única coisa na praça que trabalha para alguém de fora.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, subiram do vau ao mercado de Freixo em dia de feira; o da frente é alto, de cabelo claro até a cintura, e um deles é um gigante de armadura amassada",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "time_label": "manhã do dia 23, no mercado de Freixo, debaixo da torre do sino",
+    "situation": "Mercado de Freixo, dia de feira, manhã do dia 23: o povo nota os cinco de branco e cochicha cobrança; a mulher dos nabos, com chapa de servidão no nome de Jakob, de Freixo, entregou o cesto ao homem do livro debaixo da torre do sino e desceu pela rua de trás; nenhum guarda na praça",
+    "last_image": "Debaixo da torre do sino, o homem do gibão marrom sopra a tinta da linha nova no livro."
+  },
+  "menu": {
+    "options": [
+      "Ir até a mesa debaixo da torre e perguntar ao homem do livro, como forasteiro, de quem é a dívida que a mulher dos nabos paga.",
+      "Seguir a mulher pela rua de trás e falar com ela longe do livro: quem é Jakob, de Freixo.",
+      "[Olhar do Rei] Ler com o Vislumbre o homem do livro e o próprio livro: quanto pesa quem anota o peso dos outros.",
+      "Responder a Pernida e a Gerard ali mesmo, baixo, o que o Rei pensa de quando e de como Freixo vai saber."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Freixo · 🕰️ dia 23 da primavera de K450, manhã · 📅 ombreira de Gerard na forja de Udo (dia 26, tarde) · arauto da Coroa em Freixo (dia 43, manhã) · segundo mês da cozinha de Berta, 150 cobres com a casa fechada (dia 52, manhã) · os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\nA encosta de Freixo é uma rua só, de pedra solta. Sobe do vau em curvas largas, entre muros baixos de onde pendem rabanetes postos para secar. O cheiro de pão vem de três fornos ao mesmo tempo. O sino continua batendo a hora devagar, lá em cima.\n\nO mercado fica no alto, numa praça torta de terra batida em volta de um poço com tampa de madeira. A torre do sino, de pedra clara, encosta numa capela pequena com a porta aberta. É dia de feira, e a praça está cheia sem estar apertada. Tem queijo branco embrulhado em folha de couve, ovos em palha, um porco amarrado pela pata que grita sempre que alguém passa perto e uma carroça de sal com o dono dormindo em cima dos sacos. Uma anã de barba trançada até o peito e braços grossos de ferreira, com avental de couro queimado, afia facas numa roda de pedra que o filho gira com o pé. Cobra dois cobres por lâmina e não para de falar enquanto trabalha. Ao lado dela, uma mulher alta de quadris largos, com o cabelo ruivo preso num pano verde e sardas até os ombros nus, vende mel em potes de barro. Ri alto de alguma coisa que a anã disse, e o riso para no meio quando ela levanta os olhos.\n\nEla foi a primeira a ver os cinco.\n\nNão dá para não ver. Cinco forasteiros sobem do rio vestidos de branco, com a cruz de cinco pontas no peito, num lugar onde o branco só aparece no domingo, na toalha do altar. O da frente é alto como uma porta e bonito de um jeito que faz a mulher do mel esquecer o pote que tinha na mão. O cabelo claro desce até a cintura, preso por uma fita vermelha. Atrás dele vem um gigante de armadura amassada, um encapuzado magro de luvas até o cotovelo, uma moça de orelhas de cão caídas e um homem de barba grisalha que olha para os telhados antes de olhar para as pessoas.\n\nA praça não para, mas abaixa o volume. A roda da anã continua girando. O homem do sal acorda e senta nos sacos. Duas mulheres que escolhiam ovos se encostam uma na outra, e Dante ouve, sem querer ouvir, uma palavra passar de boca em boca:\n\n— Cobrança.\n\n— De branco? — responde a outra, baixinho. — Cobrador não anda de branco.\n\n— Esse anda.\n\nO peso cresce no Vislumbre quando a palavra passa. Não em todos, mas nos que já pesavam: os ombros descem mais um dedo, como se a palavra também tivesse peso.\n\nGerard enche o peito. Dante sente pelo Elo o anúncio chegando à garganta dele: o Rei, o Vale, o milagre. Gerard olha para as costas de Dante, lembra a ordem e engole o anúncio inteiro. O que sobra sai num trovão abafado, que para ele é sussurro e para a praça é só um pouco menos que um grito:\n\n— O meu Rei anda pelo próprio reino como um vendedor de agulhas. — E, mais baixo, para ninguém: — Que milagre de paciência.\n\nTrês cabeças se viram para ele. Gerard cruza os braços e encara o porco.\n\nPernida já saiu do lado de Rolf e anda pela beira das bancas, de capuz, com as mãos atrás das costas, olhando para as pessoas como quem olha frutas. Para diante da anã das facas.\n\n— Por que todos aqui olham para o chão quando passa gente nova? — pergunta.\n\nA anã olha para ele de cima a baixo, depois para o gigante de armadura, depois de novo para ele.\n\n— Porque gente nova, aqui, costuma trazer papel — diz, e volta para a lâmina. — E papel nunca traz coisa boa.\n\nPernida guarda a resposta como quem guarda uma pedra bonita e segue para a banca do mel sem comprar nada.\n\nRolf não sai do lado de Frida. Tem os olhos no alto da torre, nas duas ruelas que descem da praça e no telhado da capela. Fala sem virar a cabeça:\n\n— Nenhum guarda. Nem na praça, nem na torre.\n\nFrida não responde. As orelhas dela estão viradas para a capela, e Dante vê o porquê antes de ela ver.\n\nA mulher do cesto chegou primeiro, pela rua de trás. Está debaixo da torre, onde a sombra é mais fria, diante de uma mesa de tábua com um homem sentado atrás. É um homem de meia-idade, de gibão marrom bom demais para o mercado, com um tinteiro de chifre e um livro grosso aberto em cima da mesa. Ela tira o cesto da cabeça, põe os nabos na mesa um por um para ele contar e fica parada, esperando. O homem molha a pena e risca uma linha no livro. Não olha para ela. Não diz obrigado. Faz um gesto curto com dois dedos, e ela pega o cesto vazio.\n\nDe perto, o peso dela ainda é o mais fundo da praça. Do lado de fora, a mulher é magra e seca, de mãos rachadas de terra e um rosto que foi bonito há uns quinze invernos. Os olhos são castanhos e cansados demais para a idade. O lenço desbotado está amarrado atrás da nuca. Quando ela se vira com o cesto vazio, a saia de lã mexe e mostra o que o vau escondeu: presa no cinto de corda, uma chapa de latão do tamanho da palma de uma mão, gasta nas bordas, com um furo por onde passa o cordão.\n\n🔮 Oráculo (incerto, 50%): a mulher do cesto é de uma das nove famílias em servidão por dívida? → d100 47 → SIM, mas\n\nDante conhece aquela chapa. Viu uma igual no cinto do serviçal grisalho que repunha a água na casa do barão Walter. Em Asura, é assim que se marca quem serve por uma dívida que não consegue pagar. Esta tem o selo da Coroa gravado em cima. Embaixo vem um nome, e o nome não é de mulher: Jakob, de Freixo. Ao lado, alguém riscou uma cruz pequena com a ponta de um prego, um risco mais novo que o resto.\n\nA mulher passa a três passos de Dante. Não levanta os olhos para ele, nem para o branco, nem para a cruz no peito dele. Segue para a rua de trás com o cesto vazio debaixo do braço, como quem já sabe que amanhã vai trazer outro.\n\nNa banca do mel, a mulher ruiva ainda não achou o pote.\n\nAden está sentado no primeiro degrau da torre do sino, logo atrás da mesa do homem do livro, de olhos fechados. A manga esquerda está dobrada no colo. A mão direita está aberta em cima do joelho, com a palma para cima, como quem pede esmola ou espera alguma coisa cair do alto. Ninguém olha para o degrau. Ele não diz nada.\n\nPernida volta pela beira das bancas e para do lado de Dante, falando baixo, o que nele é sempre uma pergunta:\n\n— Eles vão saber quando, meu Rei? Que o Vale é seu? — Inclina a cabeça para a torre. — E onde o Rei vai morar? Aqui não tem palácio. Tem uma capela, um poço e um homem com um livro.\n\nGerard ouve e não aguenta:\n\n— Vai ter! — E quase sai alto; ele mesmo segura a frase no meio. — Pedra branca. Torres. O nome do Rei em cima do portão, em letra que se veja do rio.\n\nRolf não comenta o palácio. Olha para a mesa debaixo da torre, onde o homem do gibão sopra a tinta da linha nova.\n\n— Aquele homem — diz — é a única coisa nesta praça que trabalha para alguém de fora.\n\n1. Ir até a mesa debaixo da torre e perguntar ao homem do livro, como forasteiro, de quem é a dívida que a mulher dos nabos paga.\n2. Seguir a mulher pela rua de trás e falar com ela longe do livro: quem é Jakob, de Freixo.\n3. [Olhar do Rei] Ler com o Vislumbre o homem do livro e o próprio livro: quanto pesa quem anota o peso dos outros.\n4. Responder a Pernida e a Gerard ali mesmo, baixo, o que o Rei pensa de quando e de como Freixo vai saber.\n5. Outra ação (descreva)",
+  "revision_after": 225,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 546,
+    "label": "K450 Primavera 23, 09:06"
+  },
+  "assigned": {
+    "events": [
+      "E000434"
+    ],
+    "knowledge": [
+      "K1714",
+      "K1715",
+      "K1716",
+      "K1717",
+      "K1718",
+      "K1719"
+    ],
+    "facts": [
+      "F0104",
+      "F0105",
+      "F0106"
+    ],
+    "rumors": [
+      "R0012"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T20:00:44+00:00",
+  "seal": "ea3ce91faf0c69e499e358e39416fde8fb4809d15b8418a1897df5ce4f0fef13"
+}

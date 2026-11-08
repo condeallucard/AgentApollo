@@ -1,0 +1,122 @@
+{
+  "session": "S0005",
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Desfeito pelo retcon do T000229, a pedido do jogador: a subida ao mercado de Freixo do T000228 foi refeita no turno seguinte.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Desfeito pelo retcon do T000229.",
+      "importance": 5,
+      "id": "E000434",
+      "turn": "T000228",
+      "day": 162022,
+      "minute": 546,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000229",
+          "field": "summary",
+          "old": "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, todos de branco com a cruz de cinco pontas. O povo nota os cinco e cochicha cobrança; Gerard engole o anúncio do Rei; Pernida pergunta à anã das facas por que olham para o chão, e ela diz que gente nova costuma trazer papel; Rolf nota que não há guarda na praça. Debaixo da torre do sino, a mulher dos nabos entrega o cesto ao homem do gibão marrom, que conta e risca uma linha no livro; Dante vê no cinto dela a chapa de servidão por dívida, com o selo da Coroa e o nome Jakob, de Freixo, e uma cruz riscada a prego ao lado. Pernida pergunta quando o povo vai saber e onde o Rei vai morar; Gerard promete um palácio de pedra branca; Rolf diz que o homem do livro é a única coisa na praça que trabalha para alguém de fora.",
+          "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+        },
+        {
+          "turn": "T000229",
+          "field": "public_summary",
+          "old": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, subiram do vau ao mercado de Freixo em dia de feira; o da frente é alto, de cabelo claro até a cintura, e um deles é um gigante de armadura amassada",
+          "reason": "retcon:T000228 refeito a pedido do jogador; a servidão e o escrivão contradiziam o perdão do tratado"
+        }
+      ]
+    },
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado pelo jogador: a cena do mercado de Freixo do T000228 (a chapa de servidão e o escrivão do livro) é desfeita e refeita; o perdão do tratado vale desde o dia 21",
+      "witnesses": [],
+      "location": "loc_vila_freixo",
+      "importance": 2,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000435",
+      "turn": "T000229",
+      "day": 162022,
+      "minute": 546,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, todos de branco com a cruz de cinco pontas. O povo nota os cinco e não sabe quem são; Gerard engole o anúncio do Rei. Pernida pergunta à anã das facas por que olham para o chão, e ela diz que gente nova costuma trazer papel da Coroa, que é sempre conta; o carroceiro do vau diz que, se cobrarem os atrasados antes da colheita, vende o boi; a mulher dos nabos guarda uma moeda em cada três num nó do lenço para a Coroa. Dante entende que parte do peso da praça são os atrasados que o rei perdoou no dia 21, e que ninguém em Freixo sabe. Frida nota que não há quadro de pedidos; Rolf, que não há guarda. Pernida pergunta quando o povo vai saber e onde o Rei vai morar; Gerard aponta o ombro de pedra da serra, ao norte, para o Silbern, porque se vê do rio.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, subiram do vau ao mercado de Freixo em dia de feira; o da frente é alto, de cabelo claro até a cintura, e um deles é um gigante de armadura amassada",
+      "importance": 5,
+      "id": "E000436",
+      "turn": "T000230",
+      "day": 162022,
+      "minute": 546,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Na praça de Freixo, Dante manda Gerard tocar o sino; Gerard toca com o corpo todo e anuncia que o Rei vai falar e que todo Freixo vá à praça. Dante some, aparece no ombro de pedra da serra ao norte e canta a terra imperial: o Silbern sobe da rocha, branco, do tamanho de uma fortaleza, com muralha, cinco torres, pátio de armas, salão de colunas, duas alas e uma torre de menagem, e a cruz de cinco pontas sobre o portão virado para o rio; por dentro, só pedra. Centenas de pessoas enchem a praça, os muros e os telhados. Dante reaparece ao pé da torre do sino, com Gerard atrás, e a praça cala para ouvi-lo.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Enquanto o sino de Freixo batia como nunca, um palácio branco do tamanho de uma fortaleza subiu da serra ao norte do povoado em poucos minutos, com uma cruz de cinco pontas sobre o portão; um gigante de armadura gritou da torre que o Rei vai falar, e o homem alto de branco apareceu na praça",
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "S",
+      "id": "E000437",
+      "turn": "T000231",
+      "day": 162022,
+      "minute": 561,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

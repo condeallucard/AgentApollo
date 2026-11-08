@@ -28,6 +28,11 @@
           "turn": "T000225",
           "change": 1,
           "reason": "Na S0004 jurou ao Rei lealdade da vida inteira, recebeu a gota do sangue (primeira portadora), desceu atrás dele ao labirinto e deu banho nele na tina nova; agora entra na sombra dele sem perguntar"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "why": "Confiança (2); viu o Vale pela primeira vez e esperou o Rei no degrau da capela; a cena não trouxe nada novo entre os dois"
         }
       ]
     },

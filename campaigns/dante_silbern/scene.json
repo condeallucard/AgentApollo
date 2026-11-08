@@ -1,6 +1,6 @@
 {
   "location": "loc_vila_freixo",
-  "time_label": "manhã do dia 23, sob a ponte quebrada de Freixo",
+  "time_label": "manhã do dia 23, na praça de Freixo, ao pé da torre do sino, com o Silbern de pé na serra",
   "present": [
     "pc_dante",
     "npc_frida",
@@ -9,25 +9,24 @@
     "npc_rolf",
     "npc_aden"
   ],
-  "situation": "Casa da rua dos Tanoeiros, manhã do dia 23 da primavera, no desjejum: Udo, armeiro anão, espera resposta à oferta da ombreira; provisão pronta; partida para o Vale a decidir.",
+  "situation": "Praça de Freixo, manhã do dia 23: o Silbern acabou de subir branco no ombro de pedra da serra ao norte; Gerard tocou o sino e anunciou que o Rei vai falar; centenas de pessoas de Freixo encheram a praça, os muros e os telhados e esperam em silêncio; Dante está ao pé da torre do sino, com Gerard um passo atrás; o discurso é do jogador",
   "recent": [
-    "Dante manda Gerard e Pernida ver Rolf pelo Elo, elogia Frida e a convida a entrar na tina com ele",
-    "Dante põe Frida no colo, as mãos dela na nuca dele, e lava o cabelo dela bem junto do corpo",
-    "Dante fecha o banho com um beijo de gratidão a Frida, sem romance; à noite Rolf volta com provisão e a casa dorme; pulo para a manhã do dia 23",
     "Manhã do dia 23: Berta assume a cozinha, Frida treina com Gerard, Aden dá uma bênção pequena, e o armeiro Udo oferece uma ombreira nova a Gerard",
-    "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra; Gerard aceita o aço de Udo, que tira a medida e marca o dia 26. Berta fica com a casa fechada. Os Quincy partem pelo Schatten: Gerard e Pernida pela sombra deles, Frida e Rolf dentro da sombra de Dante, até o arco da ponte quebrada de Freixo"
+    "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra; Gerard aceita o aço de Udo, que tira a medida e marca o dia 26. Berta fica com a casa fechada. Os Quincy partem pelo Schatten: Gerard e Pernida pela sombra deles, Frida e Rolf dentro da sombra de Dante, até o arco da ponte quebrada de Freixo",
+    "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, para ver de perto as pessoas que pesam",
+    "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, para ver de perto as pessoas que pesam (refeito depois do retcon do T000229)",
+    "Dante manda Gerard tocar o sino para chamar Freixo à praça, ergue o Silbern com magia de terra no ombro de pedra da serra e volta à praça para falar"
   ],
-  "last_image": "Uma mulher de lenço atravessa o vau com um cesto de nabos na cabeça, e o peso dela é o mais fundo da margem.",
+  "last_image": "Centenas de pessoas na praça de Freixo, viradas para Dante ao pé da torre do sino, esperam em silêncio; atrás delas, o Silbern branco na serra.",
   "pending_menu": {
     "options": [
-      "Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.",
-      "Perguntar na margem quem fala por Freixo e ir até essa pessoa como o novo senhor do Vale.",
-      "[Olhar do Rei] Abrir o Vislumbre sobre o povoado inteiro e ler onde o peso se junta.",
-      "Mandar Pernida ouvir o mercado e Gerard olhar a ponte, e seguir com Frida e Rolf atrás da mulher do cesto."
+      "Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).",
+      "Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).",
+      "Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso)."
     ],
-    "free": "5. Outra ação (descreva)",
-    "served_turn": "T000225"
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000233"
   },
   "pending_question": null,
-  "updated_turn": "T000227"
+  "updated_turn": "T000233"
 }

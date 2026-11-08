@@ -1,0 +1,208 @@
+{
+  "turn": "T000230",
+  "session": "S0005",
+  "base_revision": 226,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 546
+  },
+  "player_input": "Opção 1: Subir à margem e andar pelo mercado de Freixo sem dizer quem é, para ver de perto as pessoas que pesam.",
+  "intent": {
+    "type": "exploration.scene",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, para ver de perto as pessoas que pesam (refeito depois do retcon do T000229)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: caminhada no próprio povoado. O povo nota os cinco de branco (CAR de Dante notada sempre). Pelo que se fala na praça e pelo Vislumbre, Dante entende que parte do peso de Freixo são os atrasados da Coroa, perdoados no dia 21, que ninguém ali sabe que acabaram; o povo ainda guarda moeda para eles. Gerard aponta o ombro de pedra da serra para o Silbern; Frida nota que não há quadro de pedidos; Rolf, que não há guarda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Engole o anúncio do Rei porque Dante sobe sem dizer quem é; resmunga que o Rei anda pelo próprio reino como vendedor de agulhas e, quando Pernida pergunta onde o Rei vai morar, aponta o ombro de pedra da serra para o Silbern, porque se vê do rio",
+      "uses_knowledge": [
+        "K1394"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Anda pelas bancas e pergunta à anã das facas por que todos olham para o chão; depois pergunta baixo a Dante quando Freixo vai saber que o Vale é dele e onde ele vai morar, e pergunta a Gerard por que ali",
+      "uses_knowledge": [
+        "K1395"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Fica ao lado de Frida e lê a praça como defesa: nenhum guarda na praça nem na torre; um vale sem guarda espera alguém chegar primeiro",
+      "uses_knowledge": [
+        "K1373"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Olha a porta da capela e nota que Freixo não tem quadro de pedidos: quem precisa de escolta pede a quem",
+      "uses_knowledge": [
+        "K1396"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Em Freixo, o povo ainda separa moeda para os atrasados da Coroa, que o tratado do dia 21 perdoou: ninguém no povoado sabe do perdão nem da cessão antes do arauto do dia 43",
+      "about": [
+        "loc_vila_freixo",
+        "dom_vale_freixo"
+      ],
+      "tags": [
+        "tratado",
+        "dominio"
+      ],
+      "secret": false,
+      "by": "world",
+      "domain": "world"
+    },
+    {
+      "statement": "Acima das últimas casas de Freixo, ao norte, a encosta vira um ombro de pedra cinzenta da serra, com capim ralo e cabras, que se vê do rio",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "terreno"
+      ],
+      "secret": false,
+      "by": "world",
+      "domain": "world"
+    },
+    {
+      "statement": "O mercado de Freixo não tem quadro de pedidos nem guarda à vista; na porta da capela, só um papel velho e amarelo preso por dois pregos",
+      "about": [
+        "loc_vila_freixo"
+      ],
+      "tags": [
+        "dominio",
+        "guilda"
+      ],
+      "secret": false,
+      "by": "world",
+      "domain": "world"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, andaram pelo mercado de Freixo em dia de feira, sem papel nem cavalo; ninguém sabe de onde vieram, e o gigante deles olha para a serra como quem mede terreno",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, todos de branco com a cruz de cinco pontas. O povo nota os cinco e não sabe quem são; Gerard engole o anúncio do Rei. Pernida pergunta à anã das facas por que olham para o chão, e ela diz que gente nova costuma trazer papel da Coroa, que é sempre conta; o carroceiro do vau diz que, se cobrarem os atrasados antes da colheita, vende o boi; a mulher dos nabos guarda uma moeda em cada três num nó do lenço para a Coroa. Dante entende que parte do peso da praça são os atrasados que o rei perdoou no dia 21, e que ninguém em Freixo sabe. Frida nota que não há quadro de pedidos; Rolf, que não há guarda. Pernida pergunta quando o povo vai saber e onde o Rei vai morar; Gerard aponta o ombro de pedra da serra, ao norte, para o Silbern, porque se vê do rio.",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Cinco forasteiros de branco, com uma cruz de cinco pontas no peito, subiram do vau ao mercado de Freixo em dia de feira; o da frente é alto, de cabelo claro até a cintura, e um deles é um gigante de armadura amassada",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "time_label": "manhã do dia 23, no mercado de Freixo",
+    "situation": "Mercado de Freixo, dia de feira, manhã do dia 23: o povo nota os cinco de branco e não sabe quem são; ainda guardam moeda para os atrasados da Coroa, perdoados no dia 21; nenhum guarda nem quadro de pedidos; Gerard apontou o ombro de pedra da serra, ao norte, acima das últimas casas, para o Silbern",
+    "last_image": "No ombro de pedra da serra, acima das últimas casas de Freixo, três cabras pastam onde Gerard quer o Silbern."
+  },
+  "menu": {
+    "options": [
+      "Mandar tocar o sino e falar à praça de Freixo como o novo senhor do Vale: os atrasados acabaram.",
+      "Perguntar na praça quem fala por Freixo e ir até o regedor, ainda sem dizer quem é.",
+      "Subir com Gerard e Pernida ao ombro de pedra da serra e ver dali onde vai ficar o Silbern.",
+      "[Antecedente: governo e corte] Abrir o Tesouro do Vale: separar os 1.200.000 cobres das wyverns e dizer o que vem primeiro (ponte, guarda, casa do senhor)."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Freixo · 🕰️ dia 23 da primavera de K450, manhã · 📅 ombreira de Gerard na forja de Udo (dia 26, tarde) · arauto da Coroa em Freixo (dia 43, manhã) · segundo mês da cozinha de Berta, 150 cobres com a casa fechada (dia 52, manhã) · os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\nA encosta de Freixo é uma rua só, de pedra solta. Sobe do vau em curvas largas, entre muros baixos de onde pendem rabanetes postos para secar. O cheiro de pão vem de três fornos ao mesmo tempo. O sino continua batendo a hora devagar, lá em cima.\n\nO mercado fica no alto, numa praça torta de terra batida em volta de um poço com tampa de madeira. A torre do sino, de pedra clara, encosta numa capela pequena de porta aberta. É dia de feira, e a praça está cheia sem estar apertada. Tem queijo branco embrulhado em folha de couve, ovos em palha, um porco amarrado pela pata que grita sempre que alguém passa perto e uma carroça de sal com o dono dormindo em cima dos sacos. Uma anã de barba trançada até o peito e braços grossos de ferreira, com avental de couro queimado, afia facas numa roda de pedra que o filho gira com o pé. Cobra dois cobres por lâmina e não para de falar enquanto trabalha. Ao lado dela, uma mulher alta de quadris largos, com o cabelo ruivo preso num pano verde e sardas até os ombros nus, vende mel em potes de barro. Ri alto de alguma coisa que a anã disse, e o riso para no meio quando ela levanta os olhos.\n\nEla foi a primeira a ver os cinco.\n\nNão dá para não ver. Cinco forasteiros sobem do rio vestidos de branco, com a cruz de cinco pontas no peito, num lugar onde o branco só aparece no domingo, na toalha do altar. O da frente é alto como uma porta e bonito de um jeito que faz a mulher do mel esquecer o pote que tinha na mão. O cabelo claro desce até a cintura, preso por uma fita vermelha. Atrás dele vem um gigante de armadura amassada, um encapuzado magro de luvas até o cotovelo, uma moça de orelhas de cão caídas e um homem de barba grisalha que olha para os telhados antes de olhar para as pessoas.\n\nA praça não para, mas abaixa o volume. Duas mulheres que escolhiam ovos se encostam uma na outra.\n\n— Gente da igreja?\n\n— A igreja não manda gigante.\n\nGerard enche o peito. Dante sente pelo Elo o anúncio chegando à garganta dele: o Rei, o Vale, o milagre. Gerard olha para as costas de Dante, lembra a ordem e engole o anúncio inteiro. O que sobra sai num trovão abafado, que para ele é sussurro e para a praça é só um pouco menos que um grito:\n\n— O meu Rei anda pelo próprio reino como um vendedor de agulhas. — E, mais baixo, para ninguém: — Que milagre de paciência.\n\nTrês cabeças se viram para ele. Gerard cruza os braços e encara o porco.\n\nPernida já saiu do lado de Rolf e anda pela beira das bancas, de capuz, com as mãos atrás das costas, olhando para as pessoas como quem olha frutas. Para diante da anã das facas.\n\n— Por que todos aqui olham para o chão quando passa gente nova? — pergunta.\n\nA anã olha para ele de cima a baixo, depois para o gigante de armadura, depois de novo para ele.\n\n— Porque gente nova, aqui, costuma trazer papel da Coroa — diz, e volta para a lâmina. — E papel da Coroa é sempre conta.\n\nO carroceiro de barba grisalha do vau, o do boi vazio, está ali do lado esperando a faca dele, e não espera Pernida ir embora para responder:\n\n— Os atrasados da Coroa nas costas, e a ponte caída. Carroça cheia não passa o vau com chuva. — Cospe no chão. — Se mandarem cobrar antes da colheita, eu vendo o boi.\n\nDante ouve, e o Vislumbre mostra o que a frase pesa. O peso do carroceiro é o mesmo que ele viu no vau, velho, dobrando os ombros mais que o boi. Não é o único. Na banca dos nabos, a mulher do lenço desbotado estende o pano no chão e arruma os nabos em fileiras. A cada três moedas que recebe, uma vai para um nó apertado na ponta do lenço, separada das outras.\n\n— Ainda guardando para a Coroa? — pergunta a vizinha do queijo.\n\n— Até o último cobre — diz a mulher, e aperta o nó.\n\nO Vislumbre não diz de que é feito o peso dela, que continua o mais fundo da praça. Mas Dante sabe de onde vem uma parte do peso desta praça. Esses atrasados não existem mais. Morreram faz dois dias, numa sala do Palácio de Prata, com o selo do rei Konrad em cima. Ninguém em Freixo sabe. O arauto ainda tem vinte dias de estrada pela frente, e até lá o Vale inteiro continua guardando cobre num nó de lenço para pagar uma conta perdoada.\n\nAden está sentado no primeiro degrau da torre do sino, de olhos fechados. A manga esquerda está dobrada no colo. A mão direita está aberta em cima do joelho, com a palma para cima, como quem espera alguma coisa cair do alto. Ninguém olha para o degrau. Ele não diz nada.\n\nFrida não acompanha os outros com os olhos. Está olhando para a porta da capela, onde dois pregos tortos seguram um papel velho, amarelo de chuva, que ninguém lê.\n\n— Não tem quadro de pedidos — diz, baixo. — Nem um. Quem precisa de escolta aqui pede a quem?\n\nRolf não sai do lado dela. Tem os olhos no alto da torre, nas duas ruelas que descem da praça e no telhado da capela.\n\n— Nenhum guarda — diz, sem virar a cabeça. — Nem na praça, nem na torre. Um vale sem guarda é um vale esperando alguém chegar primeiro.\n\nPernida volta pela beira das bancas e para do lado de Dante, falando baixo, o que nele é sempre uma pergunta:\n\n— Eles vão saber quando, meu Rei? Que o Vale é seu? — Inclina a cabeça para as casas. — E onde o Rei vai morar? Aqui tem uma capela, um poço e um porco.\n\nGerard ouve e não aguenta. Vira o corpo inteiro para o norte, onde a encosta continua subindo além das últimas casas e vira um ombro de pedra cinzenta da serra, com capim ralo e três cabras pastando na beira.\n\n— Ali! — E quase sai alto; ele mesmo segura a frase no meio. — Pedra branca. Torres. O Silbern em cima do Vale, e o nome do Rei no portão, em letra que se veja do rio.\n\n— Por que ali? — pergunta Pernida.\n\n— Porque se vê do rio! — diz Gerard, como se fosse óbvio.\n\nPernida olha para o ombro da serra, depois para o rio, depois de novo para a serra, e guarda a resposta.\n\n1. Mandar tocar o sino e falar à praça de Freixo como o novo senhor do Vale: os atrasados acabaram.\n2. Perguntar na praça quem fala por Freixo e ir até o regedor, ainda sem dizer quem é.\n3. Subir com Gerard e Pernida ao ombro de pedra da serra e ver dali onde vai ficar o Silbern.\n4. [Antecedente: governo e corte] Abrir o Tesouro do Vale: separar os 1.200.000 cobres das wyverns e dizer o que vem primeiro (ponte, guarda, casa do senhor).\n5. Outra ação (descreva)",
+  "revision_after": 227,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 546,
+    "label": "K450 Primavera 23, 09:06"
+  },
+  "assigned": {
+    "events": [
+      "E000436"
+    ],
+    "knowledge": [
+      "K1720",
+      "K1721",
+      "K1722",
+      "K1723",
+      "K1724",
+      "K1725"
+    ],
+    "facts": [
+      "F0108",
+      "F0109",
+      "F0110"
+    ],
+    "rumors": [
+      "R0013"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T20:13:52+00:00",
+  "seal": "b8157f239991d1dd8c13e90ac401c9c2c15cb8929d8cce87c0647fdadd6ed66c"
+}

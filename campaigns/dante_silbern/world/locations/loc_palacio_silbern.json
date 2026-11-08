@@ -1,0 +1,10 @@
+{
+  "id": "loc_palacio_silbern",
+  "name": "Silbern",
+  "kind": "palacio",
+  "size": "fortaleza",
+  "parent": "loc_vale_freixo",
+  "canon_ref": null,
+  "state": "Palácio da casa Silbern, erguido por Dante com magia de terra imperial na manhã do dia 23 da primavera de K450, no ombro de pedra da serra ao norte de Freixo, acima das últimas casas e visível do rio. Pedra branca lisa, do tamanho de uma fortaleza: muralha de três homens de altura com ameias e cinco torres de vigia; pátio de armas onde o mercado de Freixo cabe três vezes; salão comprido de colunas, duas alas de dois andares e uma torre de menagem alta e estreita de onde se vê o rio inteiro; portão em arco virado para o sul, sem folha, com a cruz de cinco pontas cortada em cima. Só pedra por dentro: sem portas, vidros, móveis nem gente.",
+  "source": "T000231 (cast terra imperial, ranks.json#work_scale.imperial: fortaleza)"
+}

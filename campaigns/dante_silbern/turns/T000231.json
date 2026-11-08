@@ -1,0 +1,277 @@
+{
+  "turn": "T000231",
+  "session": "S0005",
+  "base_revision": 227,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 546
+  },
+  "player_input": "Dante cria o Palácio usando magia de Terra e manda alguém tocar o sino para falar à praça de Freixo, enquanto Dante termina o Palácio e vai para a praça para falar. Não avance a cena, deixe eu fazer o discurso.",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Gerard tocar o sino para chamar Freixo à praça, ergue o Silbern com magia de terra no ombro de pedra da serra e volta à praça para falar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: obra no rank da arte (terra imperial, canto pleno, 600 de mana): o Silbern sobe do tamanho de uma fortaleza, só pedra por dentro. Gerard toca o sino e anuncia que o Rei vai falar; centenas de pessoas enchem a praça. A cena para no limiar do discurso de Dante.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Toca o sino de Freixo com o corpo todo, mais forte do que já foi tocado, e troveja da torre que o Rei vai falar e que todo Freixo vá à praça; depois sai e fica um passo atrás do Rei, à direita",
+      "uses_knowledge": [
+        "K1394"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "exultante, com o sino ainda nos braços",
+        "intentions": [
+          "Ficar à direita do Rei enquanto ele fala ao povo do Vale"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Sobe na mureta do poço e olha as caras da praça uma por uma, como quem conta quantos vieram e como olham",
+      "uses_knowledge": [
+        "K1395"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "atento, contando o povo",
+        "intentions": [
+          "Saber quantos de Freixo vieram e quem olha o Rei com medo, com fome ou com fogo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Fica encostado no poço com a mão perto da espada, de olho em todas as ruelas enquanto a praça enche; ninguém empurra nem corre",
+      "uses_knowledge": [
+        "K1373"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "alerta, sem tirar os olhos das ruelas",
+        "intentions": [
+          "Guardar a praça enquanto o Rei fala"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Abre caminho até o degrau da capela, debaixo da torre, e espera ali o Rei, de orelhas viradas para o norte",
+      "uses_knowledge": [
+        "K1396"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "de orelhas em pé, com o peito apertado",
+        "intentions": [
+          "Ficar perto do Rei no degrau enquanto ele fala"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Fecha a mão aberta no joelho quando o Silbern sobe e diz a Dante, em três batidas, que a casa veio antes do nome e que o povo vai lembrar o que ele disser agora",
+      "uses_knowledge": [
+        "K1567"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -600,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_palacio_silbern.json",
+      "value": {
+        "id": "loc_palacio_silbern",
+        "name": "Silbern",
+        "kind": "palacio",
+        "size": "fortaleza",
+        "parent": "loc_vale_freixo",
+        "canon_ref": null,
+        "state": "Palácio da casa Silbern, erguido por Dante com magia de terra imperial na manhã do dia 23 da primavera de K450, no ombro de pedra da serra ao norte de Freixo, acima das últimas casas e visível do rio. Pedra branca lisa, do tamanho de uma fortaleza: muralha de três homens de altura com ameias e cinco torres de vigia; pátio de armas onde o mercado de Freixo cabe três vezes; salão comprido de colunas, duas alas de dois andares e uma torre de menagem alta e estreita de onde se vê o rio inteiro; portão em arco virado para o sul, sem folha, com a cruz de cinco pontas cortada em cima. Só pedra por dentro: sem portas, vidros, móveis nem gente.",
+        "source": "T000231 (cast terra imperial, ranks.json#work_scale.imperial: fortaleza)"
+      },
+      "reason": "Dante ergue o Silbern com terra imperial (T000231)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "problemas_abertos",
+      "value": "o Silbern está de pé, mas só pedra: faltam portas, vidros, móveis, água e gente para o palácio",
+      "reason": "o Silbern nasceu vazio (T000231)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na manhã do dia 23 da primavera de K450, o Silbern, palácio branco do tamanho de uma fortaleza, subiu em minutos do ombro de pedra da serra ao norte de Freixo, à vista do povoado inteiro, enquanto o sino batia",
+      "about": [
+        "loc_palacio_silbern",
+        "loc_vila_freixo",
+        "pc_dante"
+      ],
+      "tags": [
+        "dominio",
+        "feito"
+      ],
+      "secret": false,
+      "by": "world",
+      "domain": "world"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Em Freixo, um palácio branco do tamanho de uma fortaleza subiu da serra em poucos minutos, enquanto o sino batia, com uma cruz de cinco pontas sobre o portão; um gigante gritou da torre que o Rei ia falar à praça",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Na praça de Freixo, Dante manda Gerard tocar o sino; Gerard toca com o corpo todo e anuncia que o Rei vai falar e que todo Freixo vá à praça. Dante some, aparece no ombro de pedra da serra ao norte e canta a terra imperial: o Silbern sobe da rocha, branco, do tamanho de uma fortaleza, com muralha, cinco torres, pátio de armas, salão de colunas, duas alas e uma torre de menagem, e a cruz de cinco pontas sobre o portão virado para o rio; por dentro, só pedra. Centenas de pessoas enchem a praça, os muros e os telhados. Dante reaparece ao pé da torre do sino, com Gerard atrás, e a praça cala para ouvi-lo.",
+      "witnesses": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Enquanto o sino de Freixo batia como nunca, um palácio branco do tamanho de uma fortaleza subiu da serra ao norte do povoado em poucos minutos, com uma cruz de cinco pontas sobre o portão; um gigante de armadura gritou da torre que o Rei vai falar, e o homem alto de branco apareceu na praça",
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "S"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "time_label": "manhã do dia 23, na praça de Freixo, ao pé da torre do sino, com o Silbern de pé na serra",
+    "situation": "Praça de Freixo, manhã do dia 23: o Silbern acabou de subir branco no ombro de pedra da serra ao norte; Gerard tocou o sino e anunciou que o Rei vai falar; centenas de pessoas de Freixo encheram a praça, os muros e os telhados e esperam em silêncio; Dante está ao pé da torre do sino, com Gerard um passo atrás; o discurso é do jogador",
+    "last_image": "Centenas de pessoas na praça de Freixo, viradas para Dante ao pé da torre do sino, esperam em silêncio; atrás delas, o Silbern branco na serra."
+  },
+  "menu": {
+    "options": [
+      "Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).",
+      "Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).",
+      "Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso)."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Freixo · 🕰️ dia 23 da primavera de K450, manhã · 📅 ombreira de Gerard na forja de Udo (dia 26, tarde) · arauto da Coroa em Freixo (dia 43, manhã) · segundo mês da cozinha de Berta, 150 cobres com a casa fechada (dia 52, manhã) · os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\n— Gerard — diz Dante, sem levantar a voz. — O sino.\n\nGerard demora meio batimento para entender que ouviu certo. Depois o rosto inteiro dele se abre, como uma porta de celeiro.\n\nA corda do sino pende pela porta baixa da torre, gasta de mão, com um nó na ponta. Gerard passa por baixo do lintel quase de joelhos, agarra a corda com as duas mãos e puxa uma vez, com o corpo todo.\n\nO sino de Freixo nunca foi tocado assim. A primeira badalada sai rachada e enorme, rola pela encosta, desce até o vau e volta da outra margem. A segunda vem antes de a primeira acabar. As pombas da torre saem todas de uma vez. O porco para de gritar.\n\n— O REI VAI FALAR! — troveja Gerard de dentro da torre, entre uma badalada e outra, e agora ninguém pede que ele abaixe a voz. — TODO FREIXO À PRAÇA! O REI VAI FALAR!\n\nQuando a praça se vira para a torre, Dante não está mais nela.\n\n---\n\nO ombro de pedra da serra fica acima das últimas casas, ao norte. É cinzento, de capim ralo, com uma laje inclinada que as cabras usam para tomar sol. Dante aparece em cima da laje sem ter subido, e as três cabras saem correndo encosta abaixo, berrando.\n\nLá embaixo, Freixo é um tabuleiro de telhados de palha e telha, com fumaça de três fornos. O rio passa largo e marrom pelo vau, e a ponte quebrada ficou de pé pela metade. O sino continua batendo.\n\nDante abre a mão sobre a pedra e canta, na voz grave que não sobe:\n\n> *Ouça, pedra que dorme debaixo do Vale. Levante-se branca e guarde o que é meu. O que foi chão vira casa; o que é casa vira trono.*\n\n✨ Terra imperial, canto pleno · 🎲 sem dado: obra no rank da arte\n⚙️ terra=imperial (ficha pc_dante) · custo 600 (rules/ranks.json#mana_cost[imperial]) · sobrecarga efetiva ×3, potência ×2.5 · 📐 obra: distrito, fortaleza (narrar nesse tamanho)\n💧 mana 3950 → 3350\n\nA serra responde de baixo para cima.\n\nPrimeiro vem um som que Freixo sente nos pés antes de ouvir, um gemido longo de pedra se mexendo dentro da pedra. A laje cinzenta racha numa linha reta, de lado a lado. Da rachadura sobe pedra nova, branca como osso lavado e lisa como se alguém a tivesse polido por cem anos. Sobe em muros. Os muros dobram em esquinas, as esquinas viram torres, e as torres continuam subindo enquanto embaixo delas o chão se abre em pátios e escadarias.\n\nNão é uma casa. É do tamanho de uma fortaleza.\n\nUma muralha branca de três homens de altura abraça o ombro da serra inteiro, com ameias retas e cinco torres de vigia. Dentro dela, um pátio de armas grande o bastante para o mercado de Freixo caber três vezes. No fundo, encostado na rocha viva da serra, ergue-se o corpo do palácio: um salão comprido de colunas grossas, alas de dois andares dos dois lados e, no meio, uma torre de menagem alta e estreita, mais alta que qualquer coisa que o Vale já teve. Do topo dela se vê o rio inteiro, de ponta a ponta.\n\nO portão principal fica virado para o sul, para Freixo e para o vau. É um arco enorme, ainda sem folha, aberto como uma boca. Em cima dele, cortada na pedra no último instante, nítida e grande o bastante para ser lida da margem do rio, a cruz de cinco pontas.\n\nA pedra para de subir. Por um momento a serra inteira fica em silêncio, e dá para ouvir os últimos grãos de pó escorrendo pelas paredes novas. Por dentro, o Silbern é só pedra: salões vazios, escadas sem corrimão, buracos de janela sem vidro e de porta sem madeira, um eco que responde a cada passo. Mas está de pé, inteiro, sobre o Vale.\n\nO sino ainda bate.\n\n---\n\nEm Freixo, ninguém mais está ocupado com o mercado.\n\nA praça encheu enquanto a pedra subia. Veio quem estava na feira e quem estava em casa, quem estava no forno, no vau, na roça de baixo. Desceram de banco e carroça, subiram pela rua de trás. Tem gente nos muros, em cima da carroça de sal, pendurada na beira do poço, no telhado da capela. São centenas, e ainda chega mais gente pelas ruelas. Todos olham para o norte, para o branco que não existia ali na hora do desjejum.\n\nUma velha reza em voz alta, depressa, errando as palavras. Um homem de avental de açougueiro ajoelhou no meio da terra batida e não sabe por quê. Duas crianças sobem no muro para ver melhor, e a mãe nem puxa. A anã das facas largou a roda e está de pé, com uma lâmina meio afiada na mão, olhando para as torres com o olho apertado de quem mede trabalho.\n\n— Isso não é pedreiro — diz, para ninguém.\n\nA mulher do mel achou o pote que procurava. Segura o pote contra o peito com as duas mãos e esqueceu de novo que ele existe.\n\nA mulher dos nabos está de pé no meio do povo, com a mão fechada em volta do nó do lenço.\n\nRolf ficou na praça, encostado na boca do poço, com uma mão perto do cabo da espada e os olhos em todas as ruelas ao mesmo tempo. Ninguém empurra ninguém. Ninguém corre para longe também. Pernida está em cima da mureta do poço, de capuz abaixado, olhando as caras uma por uma, como quem conta.\n\nFrida abriu caminho até o degrau da capela, debaixo da torre, e espera ali, sem tirar as orelhas do norte.\n\nAden continua sentado no degrau, ao lado dela, sem que ela saiba. A mão aberta em cima do joelho se fechou. Os olhos continuam fechados, e o rosto está virado para o branco da serra como se pudesse vê-lo.\n\n— Casa — diz, baixo, e a voz chega a Dante de onde Aden está. — Antes do nome. — Uma pausa do tamanho de um batimento. — Eles vão lembrar o que você disser agora.\n\nGerard solta a corda. A última badalada rola encosta abaixo e morre no rio.\n\nE Dante está na praça.\n\nNinguém o viu descer. Está ao pé da torre do sino, de branco, com a fita vermelha no cabelo e o manto preto-bordô parado, como se tivesse estado ali o tempo todo. Gerard sai da torre e para um passo atrás dele, à direita, enorme, com o peito ainda subindo e descendo do sino. A praça inteira vira para Dante, e o barulho morre de fora para dentro, das ruelas para o centro, até sobrar só o vento passando pelo telhado da capela.\n\nCentenas de pessoas olham para ele e esperam.\n\n1. Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).\n2. Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).\n3. Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso).\n4. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "imperial",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 600,
+      "mana_before": 3950,
+      "mana_after": 3350,
+      "effective_rank": "imperial",
+      "potency_multiplier": 2.5,
+      "damage": "narrative",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "o Silbern: palácio de pedra branca do tamanho de uma fortaleza, erguido do ombro de pedra da serra ao norte, acima das últimas casas de Freixo, visível do rio",
+      "velocidade": "contínua, enquanto o sino chama a praça: alguns minutos",
+      "verso": "Ouça, pedra que dorme debaixo do Vale. Levante-se branca e guarde o que é meu. O que foi chão vira casa; o que é casa vira trono.",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 228,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [
+      "E000437"
+    ],
+    "knowledge": [
+      "K1726",
+      "K1727",
+      "K1728",
+      "K1729",
+      "K1730",
+      "K1731"
+    ],
+    "facts": [
+      "F0111"
+    ],
+    "rumors": [
+      "R0014"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-08T20:55:09+00:00",
+  "seal": "4cf53e0d770a636a447ea9c46f360bc97b52f846bdb95ceeaecb83205ad06091"
+}
