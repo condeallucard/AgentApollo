@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 116 feita (recado nº 36, achado dante T000218): portrait.slots.sob_a_roupa e BODY_MISSING (recusa na NPC nova do attracted_to sem profile.body, aviso na antiga sem body ou sem aréola/mamilo), a flag exposicao (trava de idade, BODY_UNDESCRIBED, BODY_SHOWN só com o piso de 3) e EXPOSURE_UNFLAGGED; quem está em exposed passa pela trava. OOC da dante em dev/ooc-pendente.md (Frida: aréolas e mamilos fora do build; Hilda: aréolas no body), para o autor colar no SESSÃO. PRÓXIMA LEVA: achado novo em dev/achados.md ou escolha do autor. Pendente do autor: OOC da dante (116) e da klein (levas 97/98, 107, 114, 115); j3 (T14 de 30) e raridade por rank com o Designer.
-- **Escrito em:** 2026-11-08 07:10 UTC
+- **Próximo passo:** Leva 117 feita (achados [DEV] da dante T000225): rules/social.json#bond_review (4 cenas) com BOND_STALE e o vínculo no 🫂 (world.bond_scenes deriva dos turnos; last_scene é legado), TRAJECTORY_DUE na decisão do NPC de vínculo, e o apply grava last_relevant_turn da bênção que a narração nomeia (UNUSED_TRAIT da dante de 5 para 3 reais). OOC da dante enviado ao SESSÃO; o da klein (117) em dev/ooc-pendente.md. Os dois [Design] do T000222/T000225 (linha 🤝 na prosa, menu com decisão do companheiro) ficam com o Designer em dev/achados.md. PRÓXIMA LEVA: achado novo ou escolha do autor. Pendente do autor: OOC da klein (levas 97/98, 107, 114, 115, 117); j3 (T14 de 30) e raridade por rank com o Designer.
+- **Escrito em:** 2026-11-08 18:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

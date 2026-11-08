@@ -4,6 +4,38 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern/T000225 · **[DEV] o vínculo não anda no turno (só o /salvar lembrava) e o 🫂 não mostrava
+  o nível com o PC** · **leva 117**. Medido nas duas mesas (cena = dia e lugar de um turno de jogo com o NPC e o PC na
+  cena): sem revisão, dante até 11 cenas (Aden), Gerard e Pernida 9, Rolf 7, Frida e Hilda 6; klein até 10 (Apeiron).
+  Recusas que o limiar daria no histórico (~228 turnos cada): 3 cenas = dante 40, klein 25; 4 = 25 e 10; 5 = 15 e 6.
+  Feito: `rules/social.json#bond_review` (`scenes` 4, com a medida e a régua: Persona, Monsterhearts e Masks revisam
+  por cena; a fase de inverno do Pendragon é o modelo do session review, que falha em sessão longa);
+  `engine/world.py#bond_scenes` (deriva dos turnos as cenas desde a última revisão: op na aresta para o PC que toca
+  `bond` ou `history`, ou o `turn` da última linha) e `bond_reviewed`; o 🫂 do `turn new` abre a linha "com o PC" com
+  `vínculo N (nome) · revisto T… · N cena(s) desde` e, no limiar, "revise neste turno"; `BOND_STALE` no apply (depois
+  da cena: quem está nela no fim do turno) até a linha em `history` no mesmo turno (change 0 = fica, ±1 com o inc).
+  **Crítica:** o `last_scene` que o achado pedia para o apply preencher não entrou: nenhum código o lê (já fechado sem
+  código antes) e gravar em toda aresta a cada turno é estado duplicado; a última cena sai dos turnos e o
+  `state_format.md` o marca como legado. O `wants` da aresta não ganhou trava: a revisão pede o porquê, e o
+  `NPC_WANTS_UNCHECKED` cobre o que o NPC quer. Testes: `BondReviewTest` em `test_family.py` (reprovam no código
+  antigo e passam); o fixture ganhou `review_bonds` (o Bruno anda com a Ana sem revisão).
+- 2026-11-08 · dante_silbern/T000225 · **[DEV] avisos do Mestre que só saíam no `validate` (`TRAJECTORY_MISSING`,
+  `UNUSED_TRAIT`, sequência parada)** · **leva 117**. (1) `TRAJECTORY_DUE`: o NPC com vínculo ≥
+  `cast_rotation.bond_at_least` na aresta dele para o PC decide com a trajetória `{procura, evita, oferece}` ou "não
+  definida", ou a decisão recusa (o aviso dizia "na próxima decisão dele" e nada cobrava; hoje dante Hans e Marta,
+  klein 12 NPCs, uma recusa por NPC). (2) `UNUSED_TRAIT` era quase sempre falso: o `last_relevant_turn` só se marcava
+  à mão (dante 4 vezes em 227 turnos, klein 9) e o Vislumbre que a prosa nomeou 7 vezes seguia "nunca usado". O apply
+  agora grava `last_relevant_turn` do traço do PC que a narração ou a resolução nomeia (nome, nome antes de "(" ou ":",
+  o dos parênteses, aliases; o nome que serve a dois traços fica de fora, e o que vem depois do ":" também, porque
+  descreve e marcaria qualquer cena) ou que o turno cita como `trait:<id>`. Medido no histórico: dante de 5 avisos
+  para 3, e os 3 são sinal real (Grimório da Alma, Blut Arterie e Mestre de Todas as Artes nunca aparecem na prosa);
+  klein, Seis Olhos de 5 marcações à mão para 70. **Crítica:** o 📏 "quando a cena toca o domínio do traço" não entrou:
+  casar assunto com a fala é o mesmo detector do 📇, medido em 32% de acerto (o autor pediu ≥ 80%); com o campo
+  agora verdadeiro, o `validate` do começo e do fim da sessão basta para o uso por arco (SM XI-4). (3) A sequência
+  parada não precisava de nada: o `NPC_STATIC` já avisa no apply depois de `static_after` decisões (decisão do autor de
+  2026-10-23 de manter aviso). Testes: `test_bond_npc_decision_writes_the_trajectory` e
+  `test_trait_named_in_the_scene_marks_its_last_turn` (reprovam no código antigo e passam).
+
 - 2026-11-08 · dante_silbern/T000218 · **[DEV] recado nº 36 do Designer: o corpo sob a roupa (aréolas e mamilos) e a
   exposição em parte com flag** · **leva 116**. Medido antes (disco ao vivo, dante no T000220): o detector estreito
   (`aréol`, `mamil`, `seios nus`) acha 3 turnos de 439 aplicados (dante 216, klein 223), e só o T000218 sem flag do
