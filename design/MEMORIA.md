@@ -38,24 +38,16 @@
    `law_status` do Vale = crime, sem F0104–F0106 no 🌑; o primeiro 🌑 de tema novo como quadro de fundo.
 3. O próximo recado é o nº 38.
 
-## Recado nº 38 (rascunho; escrever no `recado-dev.md` só depois de o nº 37 ser aplicado e conferido)
+## Storytelling (para conversar com o autor; nada proposto)
 
-Aprovado pelo autor em 08/11 ("G1 e G2 até dá para ir"). São só texto, saldo negativo, e tiram trava:
-- **G1, `gm_conduct.md` §3 (−21).** Atual: "- **Tamanho da iniciativa:** entra na altitude da cena e não abre arco /
-  sozinha; arco é escolha do jogador, e reagir ao que um NPC / trouxe não é escolher (teto: 🏠,
-  `social.json#initiative_ceiling`)." Novo: "- **Iniciativa:** quem tem interesse leva o assunto dele à porta do PC, /
-  avisa e faz; o PC escolhe se entra, e reagir não é escolher (teto: 🏠, / `social.json#initiative_ceiling`)." Origem: o
-  "não abre arco sozinha" veio do **meu recado nº 6** (leva 54); o Grokbot "colocou o pessoal da Igreja de Milis logo,
-  avisou e fez".
-- **G2, `gm_conduct.md` §9 (−8).** Atual: "**dar ou oferecer** algo por iniciativa própria em reação ao feito, com /
-  motivo de NPC. De preferência positivo; medo e cobiça só quando o feito / pede." Novo: "**dar, oferecer ou tomar**
-  algo por iniciativa própria em reação ao feito, / com motivo de NPC: devoção, medo, cobiça ou inveja, pelo que ele é."
-- **Recusados pelo autor:** N1 (o defeito em quase todo mundo) e A1 (o NPC age pelo defeito): "Se o defeito for ele não
-  é leal? Você bagaçou com a história toda"; e o pacote anterior (quem perde, relógio por cena), que só tornava a
-  história mais difícil e abria buracos ("teria Quincy leal a mim sendo 'Quem perde'").
-- **Para depois, com o autor:** o storytelling. Medido em 08/11: o turno mediano cobre 15 minutos na dante e 40 no
-  Grokbot; os últimos 40 turnos da dante cobrem 2 dias, e os do Grokbot 13; há 0 de 28 objetivos de NPC contra o Dante.
-  O autor: o Grokbot "não criou nenhuma regra", só aceitou o lado ruim e corrupto e fez os NPCs agirem assim.
+- **Recusado pelo autor em 08/11, não voltar:** "quem perde" em cada marco; relógio por cena; defeito obrigatório e NPC
+  agindo pelo defeito ("Se o defeito for ele não é leal? Você bagaçou com a história toda"); e tirar o "não abre arco
+  sozinha" e o "de preferência positivo" do eco (`gm_conduct.md` §3 e §9): "isso eu não quero, eu justamente resolvi
+  isso porque vocês quebravam o negócio". As duas travas são decisões do autor e ficam.
+- **Medido em 08/11, só para a conversa:** turno mediano de 15 minutos na dante e 40 no Grokbot; últimos 40 turnos em
+  2 dias na dante e 13 no Grokbot; 0 de 28 objetivos de NPC contra o Dante. O autor: o Grokbot "não criou nenhuma
+  regra", aceitava o lado ruim e corrupto e fazia os NPCs agirem assim.
+- O próximo recado é o nº 38, sem conteúdo ainda.
 
 ## Medir na dante (abertos de recados já aplicados)
 
