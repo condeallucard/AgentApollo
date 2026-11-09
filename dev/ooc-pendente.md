@@ -1,8 +1,17 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 120): o OOC da dante da leva 120 foi ao SESSÃO; os das levas 118 e 119 já foram aplicados (T000235–T000236 e T000240). A klein segue com os dela (a 120 no topo da seção dela).
+> 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
 
-## dante_silbern: leva 121 (dado ao autor em 2026-11-09)
+## dante_silbern: leva 122 (dado ao autor em 2026-11-09)
+
+```
+OOC: o engine mudou (leva 122; responde ao achado do TIME_LABEL_CLOCK do T000243). Nada a aplicar; sem retcon.
+1. O rótulo da cena vale pelo período que o abre: "manhã do dia 23, … com a grande mesa anunciada para o entardecer" às 10:21 não avisa mais. O período depois de "para o/a" é compromisso e não conta; "antes do amanhecer" continua sendo a hora da cena.
+2. O rótulo pode citar o horário de um compromisso ("para o entardecer", "para a noite"); a hora da cena é o período do começo.
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
+## dante_silbern: leva 121 (aplicado no T000242)
 
 ```
 OOC: o engine mudou (leva 121; responde ao achado do 🌹 do T000241). Sem retcon.

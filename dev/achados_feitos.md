@@ -4,6 +4,15 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · dante_silbern T000243 (Mestre) · **[DEV] TIME_LABEL_CLOCK em falso: "manhã do dia 23, … com a grande mesa
+  anunciada para o entardecer" às 10:21** · **leva 122**. Causa: `calendar.period_in` escolhia o nome de período mais
+  longo do texto ("entardecer" vence "manhã"), não o que abre o rótulo. Agora vale o primeiro que aparece (no mesmo ponto,
+  o mais longo: "tarde da noite" segue antes de "tarde"), e no rótulo da cena (`label_mismatch`, `outside_period`) o
+  período depois de "para o/a" (compromisso) não conta; "antes do amanhecer" continua contando (é a hora da cena na
+  klein T000128, e o "antes/até" foi medido e deixado de fora por isso). O agendado (`SCHEDULED_NO_TIME`) segue lendo o
+  "para o entardecer" da descrição. Medido nas duas mesas: de 240 rótulos, 339 começos de situação e 54 agendados, só o
+  T000243 muda de leitura. Teste novo em `tests/test_world_tick.py` (reprova no código antigo).
+
 - 2026-11-09 · dante_silbern T000241 (autor) · **[DEV] o 🌹 da leva 120 rolou temperamento e guarda para Gerard, Rolf e
   Pernida (homens; Pernida andrógino e sem sexo) e pediu `profile.fetish` à Pernida** · **leva 121**. Decisões do autor:
   «como meu personagem não tem romance com homens, os homens não deveriam rolar» e «para homens não deveria sair tímida, e

@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 121 feita (achado dante T000241; suíte 847 OK): o 🌹 rola só para NPC de um sexo do profile.desire.attracted_to do PC (Gerard, Rolf e Pernida não rolam mais), o rótulo no gênero da ficha (forms: tímido, curioso), TEMPERAMENT_OFF_RULE e o op remove aceito só fora da regra. OOC da 121 da dante dado ao autor (dev/ooc-pendente.md): 7 op remove num turno meta; conferir que os 3 avisos zeraram. A medir numa sessão da dante: a proporção do dado nas NPCs novas e as famílias das fichas novas. Pendente do autor: OOC da klein (97/98, 107, 114, 115, 117, 119, 120 com o item 2 reescrito pela 121); j3 (T14 de 30); raridade por rank com o Designer.
-- **Escrito em:** 2026-11-09 UTC
+- **Próximo passo:** Leva 122 feita (achado dante T000243; suíte 847 OK): o rótulo da cena vale pelo período que o abre, e o período depois de 'para o/a' (compromisso) não conta no TIME_LABEL_CLOCK; medido nas duas mesas, só o T000243 muda. OOC da 122 dado ao autor (dev/ooc-pendente.md), só aviso, nada a aplicar; o da 121 já foi aplicado (T000242). A medir numa sessão da dante: a proporção do dado nas NPCs novas e as famílias das fichas novas. Pendente do autor: OOC da klein (97/98, 107, 114, 115, 117, 119, 120 com o item 2 reescrito pela 121); j3 (T14 de 30); raridade por rank com o Designer.
+- **Escrito em:** 2026-11-09 12:41 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

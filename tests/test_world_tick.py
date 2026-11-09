@@ -698,6 +698,12 @@ class SceneClockTest(SandboxCase):
         self.assertIsNone(label_mismatch(cal, "fim da tarde", at(19)))
         self.assertTrue(label_mismatch(cal, "fim da tarde", at(19 + 5 / 60)).endswith("cabe: anoitecer, noite"))
         self.assertIn("cabe: madrugada", label_mismatch(cal, "tarde", at(1)))
+        # achado dante_silbern T000243: o período do compromisso ("para o entardecer") não é a hora da cena; vale o que abre
+        label = "manhã do dia 3, na praça de Freixo, à porta da capela, com a grande mesa anunciada para o entardecer"
+        self.assertIsNone(label_mismatch(cal, label, at(10 + 21 / 60)))
+        self.assertIsNotNone(label_mismatch(cal, label, at(17.5)))
+        self.assertIsNone(label_mismatch(cal, "na praça, a reunião marcada para a noite", at(10)))  # só o plano: não opina
+        self.assertIsNotNone(label_mismatch(cal, "antes do amanhecer do dia 3", at(14)))  # a hora da cena (klein T000128)
 
     def test_scene_ahead_of_the_clock_warns(self):
         def codes(res):

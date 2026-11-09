@@ -67,11 +67,27 @@ def label(cal: dict, clock: dict) -> str:
     )
 
 
-def period_in(cal: dict, text: str) -> str | None:
-    """O período do dia (``day_periods``) citado no texto; o nome mais longo vence ("tarde da noite" antes de "tarde")."""
-    lab = (text or "").lower()
-    periods = cal.get("day_periods", {})
-    return next((p for p in sorted(periods, key=len, reverse=True) if re.search(rf"(?<![\w-]){re.escape(p)}(?![\w-])", lab)), None)
+# o período de um compromisso não é a hora da cena ("a mesa anunciada para o entardecer"; achado dante_silbern T000243);
+# "antes do amanhecer" é (klein_caelwyn T000128) e continua contando
+_PLAN = re.compile(r"\bpara\s+[ao]s?\s*$")
+
+
+def _period_at(cal: dict, lab: str, skip_plans: bool) -> tuple[int, str] | None:
+    """O período que aparece primeiro no texto e onde; no mesmo ponto, o nome mais longo ("tarde da noite", não "tarde")."""
+    hits = []
+    for p in cal.get("day_periods", {}):
+        for m in re.finditer(rf"(?<![\w-]){re.escape(p)}(?![\w-])", lab):
+            if not (skip_plans and _PLAN.search(lab[:m.start()])):
+                hits.append((m.start(), -len(p), p))
+                break
+    return (min(hits)[0], min(hits)[2]) if hits else None
+
+
+def period_in(cal: dict, text: str, skip_plans: bool = False) -> str | None:
+    """O período do dia (``day_periods``) citado no texto: o primeiro que aparece. Com ``skip_plans`` (o rótulo da cena),
+    o período de um compromisso ("para o entardecer") não conta."""
+    hit = _period_at(cal, (text or "").lower(), skip_plans)
+    return hit[1] if hit else None
 
 
 def period_of(cal: dict, clock: dict) -> str:
@@ -83,7 +99,7 @@ def period_of(cal: dict, clock: dict) -> str:
 
 def outside_period(cal: dict, label: str, clock: dict) -> bool:
     """O período citado no rótulo não contém a hora do relógio, sem folga."""
-    name = period_in(cal, label)
+    name = period_in(cal, label, skip_plans=True)
     if not name:
         return False
     lo, hi = cal["day_periods"][name]
@@ -99,11 +115,12 @@ def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     if m and int(m.group(1)) != int(clock["day"]):
         return f"'dia {m.group(1)}' na cena, relógio no dia {clock['day']}"
     periods = cal.get("day_periods", {})
-    name = period_in(cal, lab)
-    if not name:
+    hit = _period_at(cal, lab, skip_plans=True)
+    if not hit:
         return None
+    at, name = hit
     lo, hi = periods[name]
-    before = lab[:lab.index(name)]
+    before = lab[:at]
     if re.search(r"(começo|início|inicio) d[aoe]s?\s*$", before):
         hi = (lo + hi) / 2
     elif re.search(r"fim d[aoe]s?\s*$", before):
