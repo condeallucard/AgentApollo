@@ -20,7 +20,9 @@
 129 testes dos arquivos tocados passam, validate da dante limpo; a Magda nova e a Greta SIM no T000261. Os 7 [Design]
 foram para o `dev/achados_feitos.md`. Sobra na dante (avisos, viram recusa quando a ficha for tocada): o build da
 Magda sem comparação (`TASTE_WORD_BARE`) e Irma, Tália e Vera, SIM sem a palavra do gosto nem `chest`
-(`DESIRE_BODY_MISMATCH`). Caminho barato: uma linha no OOC que o autor cola na mesa, sem recado novo. Medir: a
+(`DESIRE_BODY_MISMATCH`). A linha do OOC foi dada ao autor em 09/11, sem número nem objeto no peito, para ele colar
+com o OOC da leva 123. Aberto: a crítica à proposta do DEV sobre o peito copiado da ficha (achados 1402818b), o
+recado nº 40 se o autor liberar. Medir: a
 recompensa sai no turno do feito (o DEV mediu 15 de 16 turnos antigos sem ela).
 
 **Recado nº 37 aplicado na leva 119 (`1a8b079a`) e conferido** (08/11): o diff bate com as Partes A–E e com os
