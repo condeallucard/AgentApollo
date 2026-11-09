@@ -41,10 +41,11 @@ mais).
 - **Medido em 08/11, só para a conversa:** turno mediano de 15 minutos na dante e 40 no Grokbot; últimos 40 turnos em
   2 dias na dante e 13 no Grokbot; 0 de 28 objetivos de NPC contra o Dante. O autor: o Grokbot "não criou nenhuma
   regra", aceitava o lado ruim e corrupto e fazia os NPCs agirem assim.
-- **Recado nº 38 enviado ao DEV em 08/11** (liberado pelo autor; `design/recado-dev.md`, `e2628cae`): o rótulo do gosto
-  volta, as quatro perguntas, as famílias de traço sem exemplo literal (nenhuma marca obrigatória) e o temperamento e a
-  guarda pelo dado. Falta conferir o "pronto" do DEV (diff e medida). Lição: exemplo literal no que o Mestre lê vira a
-  resposta dele (as marcas da Hilda copiadas da recusa do PORTRAIT_MARKS).
+- **Recado nº 38 aplicado na leva 120 (`1bd4ea25`) e conferido** (08/11; resumo em `design/recado-dev.md`): o rótulo
+  do gosto volta, as quatro perguntas (`profile.chest`), as famílias de traço sem exemplo literal (nenhuma marca
+  obrigatória), o temperamento e a guarda pelo dado. Falta: o autor liberar o OOC da leva 120; depois, medir uma sessão
+  da dante (proporção do dado, famílias das fichas novas, rótulo a cada 3 aparições, a comparação virando molde).
+  Lição: exemplo literal no que o Mestre lê vira a resposta dele (as marcas da Hilda copiadas da recusa do PORTRAIT_MARKS).
 
 ## Medir na dante (abertos de recados já aplicados)
 
