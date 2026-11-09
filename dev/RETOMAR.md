@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 123 e 124 FECHADAS no main (7501287a; suíte 858). Leva 124 = recado nº 40 (PORTRAIT_COPY, a régua só na ficha, sem chest.objects; check_first_look só pede os seios nomeados). 'Pronto' mandado ao Designer; ele confere e move os dois achados do 1402818b. O OOC único das levas 123+124 (com a linha das 4 fichas do Designer) foi entregue ao autor no chat, para colar na dante. Próximo: recado nº 41 do Designer ou achado novo da mesa.
-- **Escrito em:** 2026-11-09 22:31 UTC
+- **Próximo passo:** Leva 125 FECHADA no main (140d62a3; suíte 859): os 3 achados [DEV] da dante (T000262: a troca do autor vence o dado do log no temperament_ops e no interest_ops; PORTRAIT_OFFICE só com o nome da marca, não o verbo; T000263: rumor_reach lê a rota gravada no outro povoado). OOC entregue ao autor no chat e em dev/ooc-pendente.md (refazer o alcance do R0011 num meta.retcon; o contorno da Magda acabou). Próximo: recado nº 41 do Designer ou achado novo da mesa.
+- **Escrito em:** 2026-11-09 23:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
