@@ -6,7 +6,7 @@
 
 ## Nº 39 — RASCUNHO (2026-11-09), espera o OK do autor
 
-Os sete [Design] abertos do `dev/achados.md`, duas anotações do autor (idade e altura; a nova Magda) e o pedido do
+Os sete [Design] abertos do `dev/achados.md`, o [DEV] do corpo contra o 💗 (o DEV o passou ao Designer), duas anotações do autor (idade e altura; a nova Magda) e o pedido do
 autor de reescrever o peito das 8 fichas da dante.
 
 **Autorização única do autor (2026-11-09):** neste recado, e só nele, o DEV escreve no estado da `dante_silbern`
@@ -14,7 +14,7 @@ autor de reescrever o peito das 8 fichas da dante.
 `meta.retcon` aprovado pelo autor, nunca em JSON editado à mão. O ledger fica como está, e a leva fecha com o OOC à
 mesa (G6). O próximo recado volta à regra de sempre: campanha só pelo GM da mesa.
 
-**Ordem:** H → A–F → G. A Parte G troca valores que vieram do dado e depende da H.
+**Ordem:** H → A–F e I → G. A Parte G troca valores que vieram do dado e depende da H.
 
 ---
 
@@ -153,6 +153,44 @@ apply a cobra na narração, como as outras linhas de consequência.
 
 ---
 
+### Parte I — O corpo contra o 💗, e a linha do dado que não chega ao jogador (achado [DEV] de 2026-11-09, T000249 e T000252; o DEV passou ao Designer)
+
+**Medido na dante (23 fichas com `desire_match`):**
+- Pela palavra do gosto (`taste_words`: "extremamente grande") no `build` ou no `chest`, 6 fichas destoam da faixa. A
+  Greta tem NÃO (excepcional) e a palavra; a Parte G2 resolve. Frida, Irma, Tália e Vera têm SIM e Wanda tem SIM
+  (excepcional), todas sem a palavra. Vera ("muito grandes") e Wanda ("enorme") estão no grau, só com outra palavra;
+  Irma, Tália e Frida ficam no meio. Os dois casos do achado (Anke "pequenos", Liesel "médios") já foram corrigidos no
+  T000255.
+- **A linha 💗 na prosa do turno em que a NPC rolou: 4 de 23** (Vera, Lene, Wanda e Magda). Desde a regra de mesa do
+  T000255 no DNA da dante, 1 de 1 (a Magda). A regra funciona onde existe, mas só a dante a tem.
+
+**Causa:** o `pc_desire.rule` diz "o engine não lê o build". O dado fixa o fato, e nada confere a prosa da ficha com o
+dado. A linha 💗 é dado, e o AGENTS.md §8 já manda mostrar ao jogador toda linha 🎲; ela só não está na lista que o
+apply cobra.
+
+**Esperado:**
+1. **O apply confere a faixa** (`DESIRE_BODY_MISMATCH`): nas três faixas SIM, a palavra do gosto está no `build` ou no
+   `chest`, ao lado da forma (o `TASTE_WORD_BARE` já cobra a comparação); nas três faixas NÃO, nenhuma palavra do gosto.
+   É recusa na ficha nova ou tocada e aviso na que aparece, como o `chest`. Na dante de hoje, pegaria a Greta (G2) e as
+   5 SIM sem a palavra: a Frida entra na G3, e Irma, Tália, Vera e Wanda ganham o `chest` com a palavra quando
+   aparecerem (o `BODY_MISSING` já as cobra). A régua é a palavra, não um léxico de graus: "enorme" e "muito grandes"
+   não passam, porque o rótulo do gosto voltou à ficha no nº 38 A. A distância entre SIM e SIM (excepcional) não se
+   mede por palavra e fica com a prosa.
+2. **A linha do dado chega ao jogador** (`DESIRE_LINE_UNSHOWN`, nome a critério do DEV): no turno em que a NPC aparece
+   pela primeira vez com o PC, as linhas 💗, 💞 e 🌹 que o `turn add` imprimiu para ela estão na narração, uma por
+   linha, como as 🎲. Sem elas, o apply recusa. Vale para toda mesa, e a regra de mesa da dante (DNA, T000255–T000258)
+   passa a ser do engine. A ficha antiga que rola agora entra no mesmo turno em que rola.
+
+**Troca I** (`rules/social.json#pc_desire`, saldo −37 bytes):
+- `rule`, trecho atual: `O engine não lê o build: o dado fixa o fato, a prosa é do Mestre`
+- `rule`, trecho novo: `O apply confere a faixa no build e no chest (DESIRE_BODY_MISMATCH): palavra do gosto em todo SIM, nenhuma no NÃO`
+- `taste_words`, sai o fim: ` Recado nº 38: o nº 37 D as proibia, e o autor queria variedade, não proibição` (o porquê já está no git e no
+  `source`).
+
+A linha 💗 não ganha texto: quem ensina é a recusa no ponto de uso.
+
+---
+
 ### Parte G — A campanha `dante_silbern` (autorização única)
 
 Tudo num turno `meta.retcon` com reason `retcon:autor:<motivo>` (Parte H). O dice/log guarda o dado e a troca. O ledger
@@ -217,9 +255,9 @@ na tabela ficam como estão.
 | Elin | `build`, trecho | `cada um maior que a mão aberta de um homem` → `cada um mais largo que um palmo aberto` |
 | Elin | `chest.size` | `cada um mais largo que um palmo aberto e pesado como um cântaro cheio; com a faixa, ocupam o gibão inteiro de couro até os cordões; soltos, sobem e descem com a respiração lenta dela` |
 | Elin | `chest.areolae` | `uns 7 cm de largura, cor de pêssego maduro do lado que não pega sol, lisas, de borda macia, sem linha marcada` |
-| Frida | `build`, trecho | `cada um maior que a mão aberta de um homem` → `pesados como uma moringa cheia` |
+| Frida | `build`, trecho | `cada um maior que a mão aberta de um homem` → `extremamente grandes, pesados como uma moringa cheia` (a palavra do gosto, Parte I) |
 | Frida | `body`, trecho | `que transbordam da mão aberta, de aréolas largas e redondas, castanho-rosadas, e mamilos grossos e salientes` → `que balançam pesados no passo de corredora` (o peito fica no `chest`) |
-| Frida | `chest.size` | `cada um com mão e meia de largura e pesado como uma moringa cheia d'água; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela` |
+| Frida | `chest.size` | `extremamente grandes: cada um com mão e meia de largura e pesado como uma moringa cheia d'água; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela` |
 | Greta | `chest.shape` | `fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira, e no passo sobem e descem atrasados, como água num balde` |
 | Greta | `chest.size` | `extremamente grandes: cada um mais largo que as duas mãos abertas de um homem juntas, e mais pesado do que parece; o avental os junta, e eles sobram pelos lados do peitilho` |
 | Gunda | `chest.shape` | `redondos, firmes e pesados para o corpo baixo, juntos sob o avental; quase não se mexem no passo curto dela, e balançam de uma vez quando ela desce o martelo` |
@@ -257,7 +295,7 @@ nos 7 peitos; as regras novas (idade e altura na primeira aparição, menu, turn
 
 ---
 
-**Saldo do texto que o Mestre lê:** A −7, B −150, B2 −85, C −6, D −24, E −2, F −2. Total: −276 bytes.
+**Saldo do texto que o Mestre lê:** A −7, B −150, B2 −85, C −6, D −24, E −2, F −2, I −37. Total: −313 bytes.
 
 **Fica para medir (de antes, ainda abertos):** a proporção do dado de temperamento e guarda nas NPCs novas; o rótulo do
 gosto a cada 3 aparições; as duas miudezas do contador de imagens ("canelas" contando como "anel"; "pele sem sinal"),
